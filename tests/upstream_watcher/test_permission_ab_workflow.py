@@ -97,11 +97,41 @@ def defaults():
     return {name: item['default'] for name, item in trigger['workflow_dispatch']['inputs'].items()}
 
 
+def before_schedule_correction(current):
+    """Undo only the audited schedule compatibility patch for the older byte pins."""
+    changes = (
+        ("        if: ${{ github.event_name != 'schedule' }}\n", ""),
+        ("      # Staged batching (#2283) remains dispatch-only planning until its separate rollout.\n"
+         "      # The scheduled legacy writer never reads or saves the staging cache.\n",
+         "      # Staged batching switch (#2283). Present only when staging resolves to weekly; with the repository variable\n"
+         "      # UPSTREAM_BATCH_STAGING unset (the default) these two steps are skipped and the job is exactly as before.\n"),
+        ("        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly'",
+         "        if: ${{ (inputs.staging == 'weekly'"),
+        ("        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}",
+         "        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}"),
+        ('              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."\n'
+         '              exit 1\n',
+         '              # Activation: the repository variable moves the daily run onto the staged batch contract. The durable\n'
+         '              # initialized marker (outside the cache) must already be set, so a later cache eviction is recognised\n'
+         '              # as a LOST journal and fails closed instead of looking like a first run.\n'
+         '              if [ "${STAGING_INITIALIZED:-}" != true ]; then\n'
+         '                echo "::error::Scheduled staging needs the repo variable UPSTREAM_STAGING_INITIALIZED=true (set it after the bootstrap dispatch)."\n'
+         '                exit 1\n'
+         '              fi\n'
+         '              MODE=batch\n'),
+        ('          if [ "$EVENT_NAME" = schedule ]; then\n            ARGS+=(--scheduled-legacy-fanout)\n          fi\n', ""),
+    )
+    for after, before in changes:
+        assert current.count(after) == 1
+        current = current.replace(after, before, 1)
+    return current
+
+
 def test_ordinary_bodies_and_trigger_bytes_unchanged_except_authorized_read_scope():
     baselineText = subprocess.check_output(['git', 'show', f'{BASE}:{WORKFLOW}'], text=True)
-    currentText = WORKFLOW.read_text()
+    currentText = before_schedule_correction(WORKFLOW.read_text())
     baseline = yaml.safe_load(baselineText)
-    current = workflow()
+    current = yaml.safe_load(currentText)
     # Byte equality for global permission blob and entire challenge job, which
     # alone has its preexisting contents-write permission override.
     def permissionBlob(text):
@@ -192,9 +222,9 @@ def test_authorized_ordinary_scope_is_only_workflow_delta_from_paired_receipt_he
     baselineText = subprocess.check_output([
         'git', 'show', f'ef05149256f6091429f4f618bccaade3c3da7ee1:{WORKFLOW}',
     ], text=True)
-    currentText = WORKFLOW.read_text()
+    currentText = before_schedule_correction(WORKFLOW.read_text())
     baseline = yaml.safe_load(baselineText)
-    current = workflow()
+    current = yaml.safe_load(currentText)
     ordinary = current['jobs']['watcher']
     # Explicit maps replace inherited defaults: retain contents/issue access,
     # add only PR READ for mixed issue/PR inventory; metadata read is implicit.
@@ -223,8 +253,8 @@ def test_authorized_ordinary_scope_is_only_workflow_delta_from_paired_receipt_he
     )
     assert currentText.count(permissionText) == 2  # ordinary + existing treatment
     assert currentText.count(pinFetchText) == 1  # ordinary watcher read-only pin fetch only
-    # Stronger than parsed equality: ALL routing, commands, other jobs, comments,
-    # global permissions and inputs stay byte-identical, except these two exact blocks.
+    # After undoing only the exact schedule patch, ALL other routing, commands,
+    # jobs, comments, permissions and inputs stay identical except these two blocks.
     assert currentText.replace(permissionText, '', 1).replace(pinFetchText, '', 1) == baselineText
 
 

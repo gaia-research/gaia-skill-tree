@@ -678,7 +678,9 @@ def test_entrypoint_separate_artifact_and_safe_internal_error(tmp_path, monkeypa
 
 
 def test_workflow_optin_inheritance_and_unchanged_normal_jobs():
-    workflow = yaml.safe_load(Path(".github/workflows/upstream-watcher.yml").read_text())
+    from test_permission_ab_workflow import before_schedule_correction
+
+    workflow = yaml.safe_load(before_schedule_correction(Path(".github/workflows/upstream-watcher.yml").read_text()))
     trigger = workflow.get("on", workflow.get(True))
     inputs = trigger["workflow_dispatch"]["inputs"]
     assert inputs["metadata_probe"]["type"] == "boolean"

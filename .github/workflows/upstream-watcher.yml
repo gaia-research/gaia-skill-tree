@@ -91,6 +91,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Fetch pinned historical authority commit
+        if: ${{ github.event_name != 'schedule' }}
         run: |
           set -euo pipefail
           COMMIT=$(python3 -c 'import json; print(json.load(open("scripts/upstream_watcher/legacy_plan_policy.json"))["historicalAuthorityCommit"])')
@@ -99,12 +100,12 @@ jobs:
           fi
           git cat-file -e "${COMMIT}^{commit}"
 
-      # Staged batching switch (#2283). Present only when staging resolves to weekly; with the repository variable
-      # UPSTREAM_BATCH_STAGING unset (the default) these two steps are skipped and the job is exactly as before.
+      # Staged batching (#2283) remains dispatch-only planning until its separate rollout.
+      # The scheduled legacy writer never reads or saves the staging cache.
       # The journal is required state, not a convenience: a cache miss or eviction FAILS CLOSED (every suite held,
       # nothing written, job red) until a human re-dispatches with staging_bootstrap=true. Nothing resets silently.
       - name: Restore staging journal
-        if: ${{ (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
         uses: actions/cache/restore@v4
         with:
           path: generated-output/staging-journal.json
@@ -163,14 +164,8 @@ jobs:
           fi
           if [ "$STAGING" = weekly ]; then
             if [ "$EVENT_NAME" = "schedule" ]; then
-              # Activation: the repository variable moves the daily run onto the staged batch contract. The durable
-              # initialized marker (outside the cache) must already be set, so a later cache eviction is recognised
-              # as a LOST journal and fails closed instead of looking like a first run.
-              if [ "${STAGING_INITIALIZED:-}" != true ]; then
-                echo "::error::Scheduled staging needs the repo variable UPSTREAM_STAGING_INITIALIZED=true (set it after the bootstrap dispatch)."
-                exit 1
-              fi
-              MODE=batch
+              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."
+              exit 1
             elif [ "$MODE" != batch ]; then
               echo "::error::staging=weekly requires child_mode=batch; fanout cannot be staged."
               exit 1
@@ -186,6 +181,9 @@ jobs:
             exit 0
           fi
           ARGS=(--child-mode "$MODE" "${APPLY[@]}" --report generated-output/upstream-watcher-report.json)
+          if [ "$EVENT_NAME" = schedule ]; then
+            ARGS+=(--scheduled-legacy-fanout)
+          fi
           if [ "$STAGING" = weekly ]; then
             ARGS+=(--staging weekly --staging-journal generated-output/staging-journal.json)
             if [ "${STAGING_INITIALIZED:-}" = true ]; then
@@ -202,7 +200,7 @@ jobs:
           python scripts/upstream_watcher/watcher.py "${ARGS[@]}"
 
       - name: Save staging journal
-        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
         uses: actions/cache/save@v4
         with:
           path: generated-output/staging-journal.json

@@ -9,8 +9,8 @@ Usage
 Flags
 -----
 --dry-run         (default) Print findings as a markdown report; do NOT create issues.
---apply           Plan-only guarded: ordinary watcher envelope routes hold --apply
-                  fail-closed (exit 4, zero writes) while preserving dry-run planning.
+--apply           Envelope routes hold --apply fail-closed (exit 4, zero writes).
+                  The scheduled workflow alone selects the existing legacy fanout writer.
 --skill <id>      Scope to a single suite skill-id (e.g. mattpocock/skills).
 --child-mode M    fanout (default): preserve the deployed emission contract.
                   batch: opt-in payloadVersion 2 record, no per-candidate children.
@@ -438,6 +438,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Plan-only guarded: ordinary watcher envelope routes hold --apply fail-closed (exit 4, zero writes).",
     )
     parser.add_argument(
+        "--scheduled-legacy-fanout",
+        action="store_true",
+        help="Internal: retain the deployed unstaged fanout writer on the scheduled workflow only.",
+    )
+    parser.add_argument(
         "--skill",
         metavar="SKILL_ID",
         default=None,
@@ -448,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=("batch", "fanout"),
         default="fanout",
         help="batch: repository-envelope planner (unstaged --apply held fail-closed at watcher entry point, exit 4). "
-             "fanout (default): read-only planned; --apply held fail-closed (exit 4) until rollout.",
+             "fanout (default): envelope planning outside the scheduled legacy writer.",
     )
     parser.add_argument(
         "--escalate",
@@ -587,6 +592,16 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.get("GAIA_CHALLENGE_WATCH_ENABLED", "").lower() in {"1", "true", "yes"}
     )
 
+    if args.scheduled_legacy_fanout and (
+        os.environ.get("GITHUB_EVENT_NAME") != "schedule" or not apply
+        or args.child_mode != "fanout" or stagingConfig.active
+        or args.skill is not None or args.escalate is not None or args.reset_records is not None
+        or challenge_watch_enabled
+    ):
+        print("[watcher] scheduled legacy writer requires the schedule event and unscoped, "
+              "unstaged fanout --apply; refusing before polling.", file=sys.stderr)
+        return 1
+
     if args.challenge_only:
         if args.escalate or args.reset_records:
             print("[watcher] --challenge-only cannot be combined with --escalate or --reset-records.", file=sys.stderr)
@@ -720,11 +735,33 @@ def main(argv: list[str] | None = None) -> int:
             f"{challenge_result.active_count} active challenge(s) monitored."
         )
 
-    # Repository envelopes are the normal release path in every child mode.
-    # Ordinary watcher routing is fenced plan-only at this entry point so
-    # native unstaged batch --apply, fanout, staging, and record resets all
-    # hold fail-closed (exit 4, zero issue writes), while direct calls to
-    # run_repository_batch(..., apply=True) stay testable offline.
+    if args.scheduled_legacy_fanout:
+        # Preserve main's unstaged fanout contract. Never fall back here from
+        # an envelope plan or a failed read; the global poll guard has passed.
+        from scripts.upstream_watcher.issuer import IdempotencyLookupError, UmbrellaWriteError, create_issues
+
+        report = new_report()
+        report.update(childMode="fanout", dryRun=False, unavailable=unavailable)
+        try:
+            summaries = create_issues(full_findings, apply=True, verbose=verbose)
+        except IdempotencyLookupError as exc:
+            report["unknownEvidence"].append({"source": "github-list", "detail": str(exc)})
+            _write_report(report, args.report)
+            print(f"[watcher] Unknown evidence, legacy fanout stopped: {exc}", file=sys.stderr)
+            return 3
+        except UmbrellaWriteError as exc:
+            report["unknownEvidence"].append({"source": "github-write", "detail": str(exc)})
+            _write_report(report, args.report)
+            print(f"[watcher] Umbrella write failed, run stopped: {exc}", file=sys.stderr)
+            return 3
+        report["issuesCreated"] = sum(1 for row in summaries if row.get("umbrella") and not row.get("updated"))
+        report["issuesUpdated"] = sum(1 for row in summaries if row.get("updated"))
+        _write_report(report, args.report)
+        print(f"[watcher] Issue creation complete. {len(summaries)} finding(s) processed.")
+        return 0
+
+    # All envelope routes (including manual fanout, batch, staging and reset)
+    # stay plan-only. The existing scheduled legacy writer is not a fallback.
     from scripts.upstream_watcher.repository_batch import run_repository_batch
     report, code = run_repository_batch(
         full_findings, LiveGh(), apply=apply, authority=registry_map,
