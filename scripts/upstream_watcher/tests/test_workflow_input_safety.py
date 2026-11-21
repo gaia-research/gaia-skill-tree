@@ -76,8 +76,8 @@ def test_watcher_job_stays_read_only_and_never_runs_challenge_watch():
     workflow = _workflow()
     assert workflow["permissions"] == {"issues": "write", "contents": "read"}
     watcher = workflow["jobs"]["watcher"]
-    # No job-level override: the poll/issue job inherits the workflow-level contents: read.
-    assert "permissions" not in watcher
+    # P1 pins explicit job-level permissions: contents remains read (never write) with pull-requests: read for #2278.
+    assert watcher["permissions"] == {"issues": "write", "contents": "read", "pull-requests": "read"}
     step = _step()
     assert not any(key.startswith("INPUT_CHALLENGE") for key in step["env"])
     assert "GAIA_CHALLENGE_WATCH_ENABLED" not in step["env"], "the env gate would make watcher.py push the ledger itself"
