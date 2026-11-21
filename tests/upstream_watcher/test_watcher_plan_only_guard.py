@@ -3,7 +3,6 @@
 Exercises real ``watcher.main`` routing with ``LiveGh`` and read-only fake
 ``subprocess.run`` transport (zero mutating calls, zero network).
 """
-import copy
 import json
 import socket
 import subprocess

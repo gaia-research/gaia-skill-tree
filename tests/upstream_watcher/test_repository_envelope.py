@@ -8,7 +8,6 @@ import pytest
 
 from scripts.upstream_watcher import batch, envelope as wire, repository_batch as rb
 from scripts.upstream_watcher.approval import PayloadError
-from scripts.upstream_watcher.live import read_live
 from upstream_fakes import FakeGh
 
 

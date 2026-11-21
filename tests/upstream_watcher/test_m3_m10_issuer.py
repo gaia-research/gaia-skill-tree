@@ -115,7 +115,6 @@ def test_fanout_umbrella_create_failure_creates_no_children():
 
 
 def test_fanout_umbrella_create_failure_is_reported_as_exit_3(tmp_path, monkeypatch):
-    import json
     from scripts.upstream_watcher import repository_batch as rb, watcher
     from scripts.upstream_watcher.live import GhError
     from upstream_fakes import FakeGh

@@ -16,7 +16,6 @@ import pytest
 
 from scripts.upstream_watcher import issuer, watcher
 from scripts.upstream_watcher.issuer import render_bootstrap_body
-from scripts.upstream_watcher.batch import new_report
 from scripts.upstream_watcher.issuer import IdempotencyLookupError, UmbrellaWriteError, create_issues
 from upstream_fakes import RestGhRunner
 

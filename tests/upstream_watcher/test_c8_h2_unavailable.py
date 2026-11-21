@@ -24,7 +24,7 @@ import pytest
 
 from scripts.lib import github_api
 from scripts.lib.github_api import GitHubFetchError, GitHubNotFound, fetch_json, is_permanent_unavailable, is_rate_limited
-from scripts.upstream_watcher import batch, liveness, watcher
+from scripts.upstream_watcher import liveness, watcher
 from scripts.upstream_watcher.batch import layout, new_report, run_batch
 from scripts.upstream_watcher.live import SuiteUnavailable, UnknownEvidenceError
 from scripts.upstream_watcher.liveness import fetch_component_diff

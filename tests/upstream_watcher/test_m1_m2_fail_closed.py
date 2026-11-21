@@ -22,7 +22,6 @@ import pytest
 from scripts.lib import github_api
 from scripts.lib.github_api import GitHubFetchError, GitHubNotFound, fetch_json
 from scripts.upstream_watcher import liveness, watcher
-from scripts.upstream_watcher.batch import new_report
 from scripts.upstream_watcher.live import SuiteUnavailable, UnknownEvidenceError
 from scripts.upstream_watcher.liveness import fetch_component_diff
 

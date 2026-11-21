@@ -78,7 +78,6 @@ from scripts.lib.github_api import (
     GitHubNotFound,
     fetch_json,
     is_permanent_unavailable,
-    parse_owner_repo,
 )
 from scripts.lib.named_iterator import iter_named_skills
 from scripts.upstream_watcher.challenge_watch import (

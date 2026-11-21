@@ -10,7 +10,7 @@ from scripts.upstream_watcher import batch as bt
 from scripts.upstream_watcher import prechecks as pc
 from scripts.upstream_watcher import watcher
 from scripts.upstream_watcher.live import GhError, LiveGh, read_live
-from scripts.upstream_watcher.batch import canonical_hash, new_report, parse_payload, plan_suite, run_batch, escalate_candidate
+from scripts.upstream_watcher.batch import canonical_hash, parse_payload, plan_suite, run_batch, escalate_candidate
 from upstream_fakes import FakeGh, FakeRunner, RestGhRunner, fixture_issue_rows, fixture_registry_entries, index_from_entries
 
 FIXTURE = json.loads(

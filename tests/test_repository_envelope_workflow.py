@@ -18,7 +18,7 @@ import sys
 import pytest
 import yaml
 
-from scripts.upstream_watcher import approval, batch, envelope, repository_batch as rb
+from scripts.upstream_watcher import approval, batch, envelope
 from test_upstream_approve_workflow import run_step, world
 
 ROOT = Path(__file__).resolve().parents[1]

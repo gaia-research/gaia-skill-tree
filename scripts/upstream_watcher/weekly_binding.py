@@ -77,7 +77,6 @@ from scripts.upstream_watcher import (
     prechecks,
     records,
     repository_batch,
-    weekly_collector,
     weekly_reducer,
 )
 from scripts.upstream_watcher.approval import PayloadError, canonical_hash, extract_payload
