@@ -120,6 +120,9 @@ def before_schedule_correction(current):
          '              fi\n'
          '              MODE=batch\n'),
         ('          if [ "$EVENT_NAME" = schedule ]; then\n            ARGS+=(--scheduled-legacy-fanout)\n          fi\n', ""),
+        ('          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer\n'
+         '          # failure can leave partial effects. The report is still uploaded below.\n',
+         '          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.\n'),
     )
     for after, before in changes:
         assert current.count(after) == 1

@@ -49,8 +49,9 @@ Exit codes
 0  Success (even when some suites are skipped or have no findings).
 1  Hard failure (import error, unrecoverable exception).
 2  Escalation target not found in any open umbrella.
-3  Unknown evidence (registry unreadable or a GitHub list/get failed). Zero
-   issue writes were made; the report still lists unknownEvidence.
+3  Unknown evidence or a stopped writer; see unknownEvidence in the report.
+   Global poll failure stops before issue writes. Once legacy fanout starts,
+   later list, identity, or write failures may leave partial effects.
 4  Plan-only / operational hold: --apply was requested on a held or plan-only
    watcher envelope route (zero issue writes were made).
 

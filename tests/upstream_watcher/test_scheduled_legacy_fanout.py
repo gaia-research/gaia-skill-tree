@@ -97,7 +97,9 @@ FINDING = {
 }
 
 
-@pytest.mark.parametrize("case", ["create", "update", "poll-unknown", "list-unknown", "identity-conflict", "write-failed"])
+@pytest.mark.parametrize("case", [
+    "create", "update", "poll-unknown", "list-unknown", "identity-conflict", "write-failed", "update-failed",
+])
 def test_scheduled_cli_matches_production_legacy_writer(production, offline, monkeypatch, tmp_path, case):
     events = []
 
@@ -110,7 +112,7 @@ def test_scheduled_cli_matches_production_legacy_writer(production, offline, mon
         events.append("snapshot")
         if case == "list-unknown":
             raise issuer.IdempotencyLookupError("offline issue list incomplete")
-        if case in {"update", "identity-conflict"}:
+        if case in {"update", "update-failed", "identity-conflict"}:
             legacy = {**FINDING, "skillId": "ruvnet/agentdb" if case == "identity-conflict" else "ruvnet/ruflo"}
             number = 1833 if case == "identity-conflict" else 99
             return {"upstream:release": [{"number": number, "title": "[upstream] ruvnet/ruflo → v1",
@@ -123,14 +125,15 @@ def test_scheduled_cli_matches_production_legacy_writer(production, offline, mon
         return None if case == "write-failed" else 456
 
     def update(number, title, body, **kw):
-        assert case == "update" and "gaia-upstream-payload" in body
+        assert case in {"update", "update-failed"} and "gaia-upstream-payload" in body
         events.append(("update", number, title))
-        return True
+        return case == "update"
 
     monkeypatch.setattr(issuer, "_open_snapshot", snapshot)
     monkeypatch.setattr(issuer, "_create_issue", create)
     monkeypatch.setattr(issuer, "_update_issue", update)
-    monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: events.append(("approval-check", number)))
+    # Model a successful approval reset followed by a failed umbrella update.
+    monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: events.append(("approval-reset", number)))
     monkeypatch.setattr(issuer, "_edit_umbrella_body", lambda number, *a, **k: events.append(("payload", number)))
     # Concurrent-lookups use the same offline snapshot in both programs.
     listed_open = issuer._listed_open
@@ -151,7 +154,8 @@ def test_scheduled_cli_matches_production_legacy_writer(production, offline, mon
     assert (report["issuesCreated"], report["issuesUpdated"]) == (int(case == "create"), int(case == "update"))
     assert effects == {
         "create": ["snapshot", ("create", "[upstream] ruvnet/ruflo → v2"), ("payload", 456)],
-        "update": ["snapshot", ("approval-check", 99), ("update", 99, "[upstream] ruvnet/ruflo → v2"), ("payload", 99)],
+        "update": ["snapshot", ("approval-reset", 99), ("update", 99, "[upstream] ruvnet/ruflo → v2"), ("payload", 99)],
+        "update-failed": ["snapshot", ("approval-reset", 99), ("update", 99, "[upstream] ruvnet/ruflo → v2")],
         "poll-unknown": [], "list-unknown": ["snapshot"], "identity-conflict": ["snapshot"],
         "write-failed": ["snapshot", ("create", "[upstream] ruvnet/ruflo → v2")],
     }[case]

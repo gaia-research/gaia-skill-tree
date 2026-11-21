@@ -196,7 +196,8 @@ jobs:
           if [ -n "$INPUT_SKILL_ID" ]; then
             ARGS+=(--skill "$INPUT_SKILL_ID")
           fi
-          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.
+          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer
+          # failure can leave partial effects. The report is still uploaded below.
           python scripts/upstream_watcher/watcher.py "${ARGS[@]}"
 
       - name: Save staging journal
