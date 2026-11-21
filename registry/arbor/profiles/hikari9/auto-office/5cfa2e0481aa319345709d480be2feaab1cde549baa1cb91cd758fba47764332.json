@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "hikari9 — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 45-62 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:SKILL.md (sha256 b3ca7a9a64002a384acdb2e8c35ed01335e431f218a2a4987babd85f2f6dad5b); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person explicitly invokes the lifecycle, there is no suitable existing tracking issue, and it can be filed safely in the configured tracker. Later deployment and other gated operations are outside this claim.",
+      "declarationId": "arbor-ultra-126.hikari9.auto-office.v1",
+      "declarationSource": "4d3df5e1a9cf382c649f2be1d4f907dfaa22c9e51c3434bdf0dbcf0be0249734",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "open-tracking-issue-at-intake",
+      "interpretationSource": null,
+      "rationale": "The intake says “create or reuse exactly one tracking GitHub issue” (line 53) and “do not ask for a draft or routine approval” (line 54), stopping if it cannot safely file. Falsified if a suitable repository with no duplicate always requires another approval to open the intake issue.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "31765f86c1d64bccf0b8aac3919c26042ec882b6d723ae6877885b0b388510d4",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+    "id": "hikari9/auto-office"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "4d3df5e1a9cf382c649f2be1d4f907dfaa22c9e51c3434bdf0dbcf0be0249734"
+    ],
+    "interpretations": []
+  }
+}

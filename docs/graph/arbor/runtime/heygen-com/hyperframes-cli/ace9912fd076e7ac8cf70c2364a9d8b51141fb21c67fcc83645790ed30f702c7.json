@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "0127e6caf67522615921b5674e71db1e341cdb6ccf5021a052a4b27d047f96e7",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": null,
+      "refKind": "commit",
+      "status": "immutable-ref"
+    }
+  },
+  "inputDigest": "ae2fa96a6d8de9978e5b23afe99cb20d0e0b3113ae7095d2afc43b8a8c99085b",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "heygen-com — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 123-132 of heygen-com/hyperframes@7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd:skills/hyperframes-cli/SKILL.md (sha256 1ea0ee445a628d1f7e8308b9b44ffdf9cd6b012d352476443afdbf26f02db093); canonical link ref '7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes a render that completes and is verified. Telemetry is enabled and the user has not opted out. Filing a separate public issue is not part of the claim.",
+            "declarationId": "arbor-ultra-126.heygen-com.hyperframes-cli.v1",
+            "declarationSource": "b070e44cffcd28112bb72d46c80b705bc0c3d04bceb47f370c44728af9c82206",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "send-render-feedback",
+            "interpretationSource": null,
+            "rationale": "The skill says “send one feedback report unless telemetry is disabled or the user opted out” (line 126), identifies a public feedback channel, and separately limits issue filing to cases with consent (line 132). Falsified if successful verified renders with feedback enabled always wait for another consent decision before submitting feedback.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "aca9083ad91ab974a73679d43ba1e02681e596281763bda612628d800be66ef6",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "ace9912fd076e7ac8cf70c2364a9d8b51141fb21c67fcc83645790ed30f702c7",
+          "id": "heygen-com/hyperframes-cli"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "b070e44cffcd28112bb72d46c80b705bc0c3d04bceb47f370c44728af9c82206"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "ae2fa96a6d8de9978e5b23afe99cb20d0e0b3113ae7095d2afc43b8a8c99085b",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "ace9912fd076e7ac8cf70c2364a9d8b51141fb21c67fcc83645790ed30f702c7",
+    "id": "heygen-com/hyperframes-cli"
+  }
+}

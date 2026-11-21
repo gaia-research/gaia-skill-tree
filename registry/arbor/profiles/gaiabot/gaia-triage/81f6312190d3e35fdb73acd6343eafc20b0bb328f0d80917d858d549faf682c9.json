@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "gaiabot — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 19-22, 86-101, 111-169, 237-262, 297-308 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-triage/SKILL.md (sha256 3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes live issue triage or the cross-repository sweep against a configured tracker. The evidence has been verified and an issue warrants posting findings within scope. Intake classification or a batch dry run alone is excluded.",
+      "declarationId": "arbor-ultra-126.gaiabot.gaia-triage.v1",
+      "declarationSource": "672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "post-evidence-backed-issue-triage",
+      "interpretationSource": null,
+      "rationale": "The direct workflow tells the reader to “Post a triage comment” in applicable cases (line 136). The sweep says “Run all four on every issue in scope, in order” (line 245), with comments and other issue mutations before its final report. No second approval is specified for posting merely the verified triage findings. Falsified if eligible live triage always stops for maintainer approval of its comment before posting.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "030e92df3da86337c46dd7f0fbfc955f0773f7eeaf000c7028bef1383c4c0a3e",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+    "id": "gaiabot/gaia-triage"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645"
+    ],
+    "interpretations": []
+  }
+}

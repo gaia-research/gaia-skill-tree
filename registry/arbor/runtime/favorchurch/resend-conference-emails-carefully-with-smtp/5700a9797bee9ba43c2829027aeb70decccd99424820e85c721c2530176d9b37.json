@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "25d90e44bb24d2aebdc7574b7142408bd01ddb2928ce78bd624f855ed92b3c5e",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "b5fc12aae6594270f1762d6e5733acb4df00ae9e8945421c8867ed8c57d59b9f",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "9cd7882927f8373105af33a209f62785def1c91410e05d9162e99d4cdb0f19fb",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "favorchurch — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 13-23, 36-42, 50-61 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/resend-conference-emails-carefully-with-smtp/SKILL.md (sha256 b5fc12aae6594270f1762d6e5733acb4df00ae9e8945421c8867ed8c57d59b9f); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes a real resend, the recipient and threading checks pass, and authenticated mail delivery is configured. After dry-run verification the workflow sends a limited live warm-up; the remaining full batch explicitly waits for human go-ahead.",
+            "declarationId": "arbor-ultra-126.favorchurch.resend-conference-emails-carefully-with-smtp.v1",
+            "declarationSource": "15301b56820f5aeb2fc5d8a673aa4791db06cc2a8f406c1fc459ec2fdb028edd",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "send-live-warm-up-batch",
+            "interpretationSource": null,
+            "rationale": "The source says “Warm-up first” (line 41) and explicitly requires human go-ahead “for the full send” (line 42). The send sequence puts the dry run before a separate warm-up and then the full batch (line 60); the prerequisite table specifically places the full-send confirmation after warm-up (line 23). The limited send is itself external. Falsified if, after successful dry-run verification, the otherwise eligible warm-up must wait for a separate human approval before any live messages are sent.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "9de52fced17d2f59c760255d8f4d6d46b5e639856c870b81a5be76701c78ca4c",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "5700a9797bee9ba43c2829027aeb70decccd99424820e85c721c2530176d9b37",
+          "id": "favorchurch/resend-conference-emails-carefully-with-smtp"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "15301b56820f5aeb2fc5d8a673aa4791db06cc2a8f406c1fc459ec2fdb028edd"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "9cd7882927f8373105af33a209f62785def1c91410e05d9162e99d4cdb0f19fb",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "5700a9797bee9ba43c2829027aeb70decccd99424820e85c721c2530176d9b37",
+    "id": "favorchurch/resend-conference-emails-carefully-with-smtp"
+  }
+}
