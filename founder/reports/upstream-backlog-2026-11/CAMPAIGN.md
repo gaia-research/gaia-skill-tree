@@ -1,4 +1,24 @@
-# Current checkpoint — P1 scope narrowed; paused for compaction
+# Current checkpoint — late P2; one hosted run failed safely
+
+[Run 44914824283, attempt 1](P2_HOSTED_44914824283.md) consumed the single authorized hosted census. Exact protected SHA, actor, job display identity, and redacted artifact digest verified. `unknown-incomplete`, binding refused, nine unknown decisions, zero candidates and zero creates/updates reported; #1833 separately held. The campaign's 81 baseline records and protected refs matched pre/post. Twenty-four unproved name-drift checks correlate to repository-root links; GBrain's collection failure is not specifically identified. No retry or P3–P7. See [D-05/D-06](DECISION_LEDGER.md#d-05--execute-one-approved-census-with-no-retry-or-promotion).
+
+# Previous checkpoint — late P2; exact quarantine ref published, one run gated
+
+P0 and P1 remain passed for their stated scopes. P2 offline Slices 1–5 passed. Unreleased hosted successor `b1906bc2062127f7e9b14b0fe53e43dac0ace28b` passed Terra-shared High source review and exact manifest (1,553 passed; 37 ordinary-only cases green separately; #2283 parity matched). Exact-branch-only rulesets `27794376`/`27794377` are active, and the founder-approved quarantine publication verified that exact SHA. Both draft heads and integration match their pins. Live `main` independently advanced five commits but the deployed workflow tree is unchanged; candidate and historical pin remain unchanged. No dispatch; P3–P7 remain unstarted. See [P2 hosted gate](P2_HOSTED_CENSUS_GATE.md) and [decision ledger](DECISION_LEDGER.md). Roster: L1 Luna-shared, L2 Hydrogen, L3 Neon, L4 Sol-shared; reviewer Terra-shared.
+
+# Previous checkpoint — P1 hosted detection / plan-only PASS
+
+[Run 44558188720 and acceptance evidence](P1_HOSTED_44558188720.md): the founder's single authorized pass at exact `644d6c3a8e7e50aaff94ebf550b18627f6e94b48` returned exit 0, zero unresolved evidence, 58 explicit known legacy holds, zero actual issue writes and `writeReadiness=false`. Both drafts and protected refs unchanged; P2–P7 not started. No weekly or live-write qualification, authorization or deployment inferred. [RESUME.md](RESUME.md) is current.
+
+# Previous checkpoint — P1 removal-ID repair green offline; published for hosted sign-off
+
+[Removal-ID repair and exact verification](P1_REMOVAL_ID_REPAIR.md): draft #2468 fast-forwarded to `644d6c3a8e7e50aaff94ebf550b18627f6e94b48`, with independent Terra PASS and 1,391 non-author passes. Hyperframes removal replay plans all 12 exact tracked leaves with zero mutators; ambiguity, incomplete authority and nested scope fail closed. P1 hosted acceptance remains **blocked on a new one-run grant**. No hosted retry or phase/rollout change. [RESUME.md](RESUME.md) is current.
+
+# Previous checkpoint — P1 hosted dry-run failed; allowance consumed
+
+[Run 44541682079 evidence and diagnosis](P1_HOSTED_44541682079.md): published exact `3d9075eb0b6e8b42908e5a80466d17f2e4806c41` after scoped central Terra PASS and 1,368 non-author passes. Hosted watcher exit 3, one unresolved repository-plan failure, fourteen observations, zero issue mutations and no returned plans. Offline reproduction binds the new failure to fresh component removal slugs versus full named IDs. Preserve the strict validator, historical #1833 hold, and all protected state. **P1 remains BLOCKED.** No retry without new run authority; no P2, workflow/variable activation, migration, or merge. Latest guidance in [RESUME.md](RESUME.md).
+
+# Previous checkpoint — P1 scope narrowed; paused for compaction
 
 The founder requested a recoverable checkpoint and pause after Astra's multi-turn planning assessment. [P1 scope plan](P1_SCOPE_PLAN.md) is accepted for the next engineering slice: demonstrate plan-only watcher routing, isolate changed write-capable consumers, and retain a real per-named offline approval proof. Preserve C1 and `repo_envelope` / `preserve_plan`. No general legacy continuation, automatic refire, or #1833 migration is required for observation. P1 remains **BLOCKED**, not P2-ready; latest exact-source independent Terra outcome is FINDINGS, and full regression is 1,275 passed / 61 failed. No new worker or acceptance run was dispatched for this checkpoint. See [RESUME.md](RESUME.md) for paused state and the first action on resumption. Historic records below remain evidence, not current instructions.
 
@@ -211,8 +231,8 @@ Founder message approving the plan, 2026-11-15 (verbatim):
 | Phase | Lane | State |
 |---|---|---|
 | P0 | Authorize and baseline | PASS; PR #2467 internally merged to integration (`bfed2d7`), final Terra PASS at `db7cac1e` |
-| P1 | Watcher / repo-envelope identity | **PAUSED / PARTIAL / UNREVIEWED / NOT EXECUTION-READY**; current 15-path diff listed in `NEW_P1_PARTIAL_REVIEW_PAUSE.md`; no current focused verdict, independent Terra review, full regression/parity, or acceptance |
-| P2 | Batch mode, then one dry-run census | not started |
+| P1 | Watcher / repo-envelope identity | **PASS for detection/plan-only** at `644d6c3a8`; scoped Terra PASS, 1,391 non-author tests, retained #2283 parity, hosted [44558188720](P1_HOSTED_44558188720.md). Not rollout or live-write qualification. |
+| P2 | Batch mode, then one dry-run census | [Offline slices passed](P2_WEEKLY_QUALIFICATION.md); [One hosted census failed safely](P2_HOSTED_44914824283.md); allowance consumed. No activation or census writes. |
 | P3 | Record reconciliation (81 records) | not started |
 | P4 | Version sync through the approval workflow | not started |
 | P5 | Structural freezes and relinks | not started |
@@ -253,7 +273,7 @@ Founder message approving the plan, 2026-11-15 (verbatim):
 - Original Hydrogen P1 run `a1509601` was interrupted; the retained session ended aborted without a delivered normal handoff. No provider/credit error was recorded. The same Hydrogen session resumed after founder `continue`; implementation commits `232238bac8fc493fec3f04f80a803deeb7cf58f6` and `da255f0ee136226be434fe486e1d07e3d547616b` were preserved and pushed, with handoff at `98fd89e791dff1c4034e6dfc4dc68299abcb74a0`.
 - Builder-reported verification: 952 pytest passed and parity exit 0, with both staged-row equalities true. These remain builder reports pending independent Terra verification. Real-runner `apply=false` remains pending (required exit 0 and empty `unknownEvidence`). No P1 completion claim; P2 has not started.
 - **Scope clarification:** `src/gaia_cli/commands/dev/__init__.py` was necessary parser wiring to expose `--repo`. The lead explicitly acknowledges and authorizes this narrow parser-wiring extension within the founder-approved CLI change. It does not expand into schema, workflow, or authority changes.
-- Verification worktree: `/data/data/com.termux/files/home/.gaia-worktrees/upstream-backlog-2026-11-terra-p1`, detached and clean at the same exact source HEAD for Terra review.
+- Verification worktree: `$HOME/.gaia-worktrees/upstream-backlog-2026-11-terra-p1`, detached and clean at the same exact source HEAD for Terra review.
 - Cost cutoff/accounting limitation: see [COSTS.md](COSTS.md). The requested canonical offline run could not read the specifically supplied parent-session path; no substitution, other session, fallback, or estimate was used. Current admin usage is excluded/in-flight. The interrupted run and resume history therefore cannot be demonstrated as included; campaign-complete usage and cost are unavailable.
 
 ### 2026-11-16 — P1 builder implementation & canonical AgentDB reconciliation (READY FOR REVIEW)
@@ -268,7 +288,7 @@ Founder message approving the plan, 2026-11-15 (verbatim):
 
 - Terra final receipt: PASS, no findings, at exact reviewed HEAD `db7cac1e2529d4060418d8bddcc4fd1f742d1e9d`. Tests are reused from the independent `11405f2` review (932 issuehygiene + 64 founder/desk PASS; coverage PASS); not rerun for documentation/data delta. Terra verified final delta and retained conditional P4 workflow prerequisite.
 - PR #2467: <https://github.com/gaia-research/gaia-skill-tree/pull/2467>, merged as a merge commit to `dev/upstream-backlog-2026-11`; merge SHA `bfed2d777b76448f6ede5d40e1a834050dff07d0`. Fetched integration ref and verified ancestry contains both `db7cac1e2529d4060418d8bddcc4fd1f742d1e9d` and baseline `9b4d9b98043140188f00b14d0ac8fa6bc02491b7`. No main merge/push.
-- Created isolated P1 worktree `/data/data/com.termux/files/home/.gaia-worktrees/upstream-backlog-2026-11-p1`, branch `dev/upstream-backlog-watcher-2026-11`, based exactly on fresh `origin/dev/upstream-backlog-2026-11` at `bfed2d777b76448f6ede5d40e1a834050dff07d0`.
+- Created isolated P1 worktree `$HOME/.gaia-worktrees/upstream-backlog-2026-11-p1`, branch `dev/upstream-backlog-watcher-2026-11`, based exactly on fresh `origin/dev/upstream-backlog-2026-11` at `bfed2d777b76448f6ede5d40e1a834050dff07d0`.
 - P1 is **source inspection pending**. No CLI/watcher/source fix, registry mutation, generated artifact, or issue action has occurred. Any source contradiction must return to founder before code changes.
 - Latest canonical cost cutoff: $4.907920 mixed-method estimate; see [COSTS.md](COSTS.md). This snapshot excludes PR administration and P1 setup/work.
 
@@ -316,7 +336,7 @@ Founder message approving the plan, 2026-11-15 (verbatim):
 
 ## 2026-11-16 — P1 administrative stop receipt (Terra FINAL FINDINGS; hard stop)
 
-- Dedicated worktree `/data/data/com.termux/files/home/.gaia-worktrees/upstream-backlog-2026-11-p1`; branch `dev/upstream-backlog-watcher-2026-11`; verified clean at exact source HEAD `60120a1ec7b24a31e7e9e0a5d75c337963993442`. No reset/discard. Approved commit identity: Marcus Rafael B. Tiongson `<153011150+mbtiongson1@users.noreply.github.com>`.
+- Dedicated worktree `$HOME/.gaia-worktrees/upstream-backlog-2026-11-p1`; branch `dev/upstream-backlog-watcher-2026-11`; verified clean at exact source HEAD `60120a1ec7b24a31e7e9e0a5d75c337963993442`. No reset/discard. Approved commit identity: Marcus Rafael B. Tiongson `<153011150+mbtiongson1@users.noreply.github.com>`.
 - Independent Terra FINAL verdict at that exact source SHA: **FINDINGS, not PASS**. Two P1 correction rounds exhausted. No further engineering/repair round authorized.
 - Actual recorded checks: `1015` pytest passed; `tests/upstream_watcher/parity_2283.py` exit 0, both staged-row equalities true; `git diff --check` passed. Isolated empty-name, root/cross-field, active `.gaia/registry` schema, missing/invalid schema, invalid Git refs, and valid percent-encoded `#`/`/` tests confirmed. This is not a real-runner dispatch or P1 completion.
 - Corrected schema diagnosis: baseline `9b4d9b98043140188f00b14d0ac8fa6bc02491b7` and integration baseline contained **10** AgentDB raw-schema errors: permitted `trustMagnitudeInputHash`; `apexGateStatus.crossOrgVerifier` and `systemWideCap` (one error); five `migrate_trust_magnitude` events; one `recalibrate_trust_magnitude`; two `github-actions[bot]` contributors. P1 commit `da255f0` appended one `note` event at `registry/named/ruvnet/agentdb.md:148` (writer `src/gaia_cli/commands/dev/named.py:175` emits `note`), making **11 current**, not all pre-existing. Existing `scripts/validate.py:535` validates named records; `scripts/check_trust_magnitude_consistency.py:83` documents schema drift and checks selected fields/evidence/timeline shape, not full raw-schema normalization. The actual AgentDB named check passed; raw-schema errors remain. Supersedes historical, inaccurate statements in `P1_HANDOFF.md` lines 94/151 that all 11 errors were pre-existing; prior builder receipts remain history, not current verdict.
