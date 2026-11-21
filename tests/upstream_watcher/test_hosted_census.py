@@ -1626,3 +1626,104 @@ def test_p2_recovery_root_homepage_missing_component_path_and_reason_projection(
         proof_reason={"raw": "leak"},  # type: ignore[arg-type]
     )
     assert weekly_census._sanitize_collection_reason(non_str_res, invalid_observed=False, incomplete_component=False) == "unknown"
+
+
+def test_hosted_oversize_tree_preserves_validated_release_observation(tmp_path: Path) -> None:
+    authority, _ = _scope_authority()
+    repo = "gaia-research/gaia-skill-tree"
+    node_id = "R_kgDO100"
+    expected_current_version = authority["obra/superpowers"]["upstream"]["version"]
+
+    def handler(method: str, url: str, _h: dict[str, str], _d: bytes | None) -> tuple[int, bytes | str, dict[str, str]]:
+        path, q = _parse_url(url)
+        if path == f"/repos/{repo}":
+            return 200, json.dumps({"id": 100, "node_id": node_id, "full_name": repo, "open_issues_count": 0}), {}
+        if method == "POST" and path == "/graphql":
+            return 200, _gql_repo_response(node_id, repo, 0, 0), {}
+        if path == f"/repos/{repo}/issues":
+            return 200, "[]", {}
+        if path == "/repos/obra/superpowers/releases/latest":
+            return 200, json.dumps({
+                "tag_name": "v1.2.0",
+                "published_at": "2026-11-23T08:00:00Z",
+                "html_url": "https://github.com/obra/superpowers/releases/tag/v1.2.0",
+            }), {}
+        if path == "/repos/obra/superpowers/git/ref/tags/v1.2.0":
+            return 200, json.dumps({"ref": "refs/tags/v1.2.0", "object": {"type": "commit", "sha": "1" * 40}}), {}
+        if path == f"/repos/obra/superpowers/git/commits/{'1' * 40}":
+            return 200, json.dumps({"sha": "1" * 40, "tree": {"sha": "2" * 40}}), {}
+        if path == f"/repos/obra/superpowers/git/trees/{'2' * 40}" and q.get("recursive") == "1":
+            return 200, b"x" * (rip.MAX_BYTES + 1), {}
+        if path.endswith("/releases/latest"):
+            rp = path[len("/repos/"):-len("/releases/latest")]
+            return 200, json.dumps({
+                "tag_name": "v1.0.0",
+                "published_at": "2026-11-10T00:00:00Z",
+                "html_url": f"https://github.com/{rp}/releases/tag/v1.0.0",
+            }), {}
+        raise AssertionError(f"unexpected url: {url}")
+
+    collected = weekly_collector.collect_suites(
+        [authority["obra/superpowers"]],
+        authority,
+        poll_id="p-oversize",
+        upstream_client=rip.HostedUpstreamClient(opener=_FakeOpener(handler)),
+    )
+    assert collected.observed_findings == ()
+    assert collected.complete_inventories == ()
+    assert len(collected.unknown_evidence) == 1
+    assert collected.results[0].status == "unknown"
+    assert collected.results[0].proof_reason == "tree-response-too-large"
+    assert collected.results[0].release_status == "release-observed"
+
+    reg_dir = tmp_path / "registry_named_oversize_tree"
+    for nid, meta in authority.items():
+        md = reg_dir / f"{nid}.md"
+        md.parent.mkdir(parents=True, exist_ok=True)
+        md.write_text(f"---\n{yaml.safe_dump(meta)}---\n", encoding="utf-8")
+
+    issue_opener = _FakeOpener(handler)
+    upstream_opener = _FakeOpener(handler)
+    receipt = hosted_census.run_hosted_census(
+        scope_path=SCOPE_PATH,
+        issue_port=rip.ReadOnlyIssuePort(repo, "tok", opener=issue_opener),
+        upstream_client=rip.HostedUpstreamClient(opener=upstream_opener),
+        registry_root=reg_dir,
+        index_loader=lambda: {"byId": {}, "bySlug": {}},
+        historical_loader=lambda _ident: {},
+        verify_historical_commit=False,
+        now=dt.datetime(2026, 11, 23, 9, 0, 0, tzinfo=dt.timezone.utc),
+        provenance_env={},
+    )
+
+    assert all(
+        method == "GET" or (method == "POST" and url.endswith("/graphql"))
+        for method, url, _h, _d in issue_opener.requests + upstream_opener.requests
+    )
+    assert receipt["status"] == "unknown-incomplete"
+    assert receipt["logicalCandidateCount"] == 0
+    assert receipt["actualCreates"] == 0
+    assert receipt["actualUpdates"] == 0
+    assert receipt["writeAuthorized"] is False
+    assert receipt["writeReadiness"] is False
+    assert receipt["persisted"] is False
+
+    by_id = {s["namedId"]: s for s in receipt["scopes"]}
+    obs = by_id["obra/superpowers"]
+    assert obs["collectionStatus"] == "unknown"
+    assert obs["collectionReason"] == "tree-response-too-large"
+    assert obs["proofStatus"] == "unknown"
+    assert obs["decision"] == "unknown"
+    assert obs["inventoryStatus"] == "unknown"
+    assert obs["deltaStatus"] == "unknown"
+    assert obs["nameDriftStatus"] == "unknown"
+    assert obs["nameDriftCount"] is None
+    assert obs["componentAddCount"] == 0
+    assert obs["componentRemoveCount"] == 0
+    assert obs["canonicalRemovalCount"] == 0
+    assert obs["livenessCount"] == 0
+    assert obs["versionStatus"] == "release-observed"
+    assert obs["currentVersion"] == expected_current_version
+    assert obs["releaseVersion"] == "v1.2.0"
+    assert obs["releaseSource"] == "https://github.com/obra/superpowers/releases/tag/v1.2.0"
+    assert obs["releaseTime"] == "2026-11-23T08:00:00Z"

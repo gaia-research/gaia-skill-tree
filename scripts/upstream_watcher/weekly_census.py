@@ -253,6 +253,55 @@ def _validate_hosted_name_drift(
     return True, nd.status, tuple(sorted(unchanged_set)), tuple(sorted(unknown_pairs))
 
 
+def _validate_hosted_release_fields(
+    result: Any,
+    authority: Mapping[str, dict[str, Any]],
+    *,
+    expect_same_version: bool,
+) -> tuple[str | None, str, str, str] | None:
+    """Validate hosted release-only observation fields against local authority."""
+    if not isinstance(result.finding, dict):
+        return None
+    try:
+        finding_id = result.finding.get("skillId")
+        if finding_id is not None and finding_id != result.named_id:
+            return None
+        auth_repo = envelope.authority_repository(result.named_id, authority)
+        if auth_repo != result.repository:
+            return None
+        rel_ver = result.finding.get("newVersion")
+        rel_url = result.finding.get("sourceUrl")
+        rel_time = result.finding.get("releasedAt")
+        rel_cur = result.finding.get("currentVersion")
+        auth_ver = (authority.get(result.named_id, {}).get("upstream") or {}).get("version")
+        if not isinstance(rel_ver, str) or not _TOKEN.fullmatch(rel_ver):
+            return None
+        if expect_same_version:
+            if rel_ver != auth_ver:
+                return None
+            rel_cur = rel_ver
+        else:
+            if rel_ver == auth_ver:
+                return None
+            if rel_cur is not None and (not isinstance(rel_cur, str) or not _TOKEN.fullmatch(rel_cur)):
+                return None
+            if rel_cur != auth_ver:
+                return None
+        if (
+            not isinstance(rel_url, str)
+            or len(rel_url) > 512
+            or not isinstance(rel_time, str)
+            or envelope.release_repository(rel_url, rel_ver) != auth_repo
+        ):
+            return None
+        weekly_reducer.parse_strict_utc(rel_time)
+        from scripts.upstream_watcher.releaseidentity import validateReleaseSource
+        validateReleaseSource({"skillId": result.named_id, "sourceUrl": rel_url})
+        return rel_cur, rel_ver, rel_url, rel_time
+    except Exception:
+        return None
+
+
 def _safe_release_projection(result, authority, accepted):
     empty = _EMPTY_PROJECTION
     if result.status != "observed" or not accepted or not isinstance(result.finding, dict):
@@ -518,34 +567,27 @@ def _run_weekly_census_impl(
     held_repo_set, held_named_set, unavailable_set = set(poll.held_repos), set(poll.held_named_ids), set(poll.unavailable_named_ids)
     scopes = []
     for result in collected.results:
-        same_version_ok = False
-        if (
-            allow_hosted_release_projection
-            and result.status == "up-to-date"
-            and result.release_status == "same-version"
-            and result.proof_reason == "same-version"
-            and isinstance(result.finding, dict)
-        ):
-            try:
-                sv_ver = result.finding.get("newVersion")
-                sv_url = result.finding.get("sourceUrl")
-                sv_time = result.finding.get("releasedAt")
-                auth_ver = (authority.get(result.named_id, {}).get("upstream") or {}).get("version")
-                if (
-                    isinstance(sv_ver, str)
-                    and _TOKEN.fullmatch(sv_ver)
-                    and sv_ver == auth_ver
-                    and isinstance(sv_url, str)
-                    and len(sv_url) <= 512
-                    and isinstance(sv_time, str)
-                    and envelope.release_repository(sv_url, sv_ver) == result.repository
-                ):
-                    weekly_reducer.parse_strict_utc(sv_time)
-                    from scripts.upstream_watcher.releaseidentity import validateReleaseSource
-                    validateReleaseSource({"skillId": result.named_id, "sourceUrl": sv_url})
-                    same_version_ok = True
-            except Exception:
-                same_version_ok = False
+        validated_same_version = (
+            _validate_hosted_release_fields(result, authority, expect_same_version=True)
+            if (
+                allow_hosted_release_projection
+                and result.status == "up-to-date"
+                and result.release_status == "same-version"
+                and result.proof_reason == "same-version"
+            )
+            else None
+        )
+        same_version_ok = validated_same_version is not None
+        validated_release_obs = (
+            _validate_hosted_release_fields(result, authority, expect_same_version=False)
+            if (
+                allow_hosted_release_projection
+                and result.status == "unknown"
+                and result.release_status == "release-observed"
+            )
+            else None
+        )
+        release_observed_ok = validated_release_obs is not None
         no_visible_latest_ok = (
             allow_hosted_release_projection
             and result.status == "up-to-date"
@@ -664,7 +706,7 @@ def _run_weekly_census_impl(
             hold_reason = "non-flush-window"
         else:
             hold_reason = None
-        if result.named_id in invalid_observed_ids:
+        if result.named_id in invalid_observed_ids or release_observed_ok:
             nd_status, nd_unchanged, nd_unknown = "unknown", (), ()
         elif same_version_ok or no_visible_latest_ok or result.status != "observed":
             nd_status, nd_unchanged, nd_unknown = "not-applicable", (), ()
@@ -672,11 +714,8 @@ def _run_weekly_census_impl(
             nd_status, nd_unchanged, nd_unknown = validated_name_drift.get(
                 result.named_id, ("not-applicable", (), ())
             )
-        if same_version_ok and isinstance(result.finding, dict):
-            current_version = result.finding.get("currentVersion")
-            version = result.finding.get("newVersion")
-            source = result.finding.get("sourceUrl")
-            released = result.finding.get("releasedAt")
+        if same_version_ok and validated_same_version is not None:
+            current_version, version, source, released = validated_same_version
             collection_status = "same-version"
             proof = "same-version"
             inventory = "not-applicable"
@@ -688,6 +727,13 @@ def _run_weekly_census_impl(
             inventory = "not-applicable"
             version_status = "no-visible-latest-release"
             delta_status = "not-applicable"
+        elif release_observed_ok and validated_release_obs is not None:
+            current_version, version, source, released = validated_release_obs
+            collection_status = "unknown"
+            proof = "unknown"
+            inventory = "unknown"
+            version_status = "release-observed"
+            delta_status = "unknown"
         else:
             collection_status = "no-finding-unconfirmed" if result.status == "up-to-date" else result.status
             version_status = "release-observed" if checked else ("no-finding-unconfirmed" if result.status == "up-to-date" else "unknown")

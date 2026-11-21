@@ -350,9 +350,16 @@ def _collect_suite_hosted(
     enumeration: ComponentTreeEnumeration | None = None
     drift_result: HostedNameDriftResult | None = None
     if finding["finding_type"] == "update" and mode == "components":
+        release_obs = {
+            "skillId": named_id,
+            "currentVersion": finding.get("currentVersion"),
+            "newVersion": proof.release_version,
+            "sourceUrl": proof.release_source,
+            "releasedAt": proof.release_time,
+        }
         tree_proof = upstream_client.fetch_verified_tag_tree(owner, repo, new_version)
         if not tree_proof.ok or tree_proof.tree_data is None or tree_proof.tree_sha is None:
-            return "unknown", None, None, _sanitize_release_proof_unknown_reason(tree_proof.reason), None
+            return "unknown", release_obs, None, _sanitize_release_proof_unknown_reason(tree_proof.reason), None
         try:
             enumeration = watcher_liveness.enumerate_component_tree_from_verified_data(
                 owner,
@@ -365,7 +372,7 @@ def _collect_suite_hosted(
             )
         except UnknownEvidenceError as exc:
             reason = _sanitize_release_proof_unknown_reason(str(exc))
-            return "unknown", None, None, reason if reason != "unknown-evidence" else "tree-malformed", None
+            return "unknown", release_obs, None, reason if reason != "unknown-evidence" else "tree-malformed", None
         finding["componentAdds"] = list(enumeration.adds)
         finding["componentRemoves"] = list(enumeration.removes)
         live_rows = watcher_liveness.check_component_liveness(
@@ -453,9 +460,14 @@ def collect_suite_observation(
                     named_id=named_id,
                     repository=auth_repo,
                     status="unknown",
+                    finding=finding,
                     proof_reason=safe_reason,
                     error_detail=safe_reason,
-                    release_status="bare-404-uncorroborated" if safe_reason == "bare-404-uncorroborated" else None,
+                    release_status=(
+                        "release-observed"
+                        if finding is not None
+                        else ("bare-404-uncorroborated" if safe_reason == "bare-404-uncorroborated" else None)
+                    ),
                 )
             if rel_status in {"same-version", "no-visible-latest-release"}:
                 return SuiteCollectionResult(
