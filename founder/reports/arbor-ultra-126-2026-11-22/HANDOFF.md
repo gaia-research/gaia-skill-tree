@@ -1,0 +1,159 @@
+# Arbor for Skill Ultra — Tree handoff
+
+**Status: blocked before push or PR.** Branch `review/meta/arbor-ultra-126-human-led`;
+Tree base `153f6db67bd9aca817ab1c5d8c746c784898b753`. The claim data and its
+projections are preserved locally in `1eb9c9c487cb84f71d082b67e47db42ed0630dba`.
+The proposed PR base, `dev/arbor-ultra-126`, already exists at the same SHA.
+No integration merge, label, tag, or change in Skill Heaven was made.
+
+## Blocker
+
+`tests/test_arbor_committed_store.py:225` asserts `baseline-observed` for every
+non-legacy subject. The canonical HyperFrames CLI link already pins a commit;
+`src/gaia_cli/arbor.py:1347–1357` correctly projects `immutable-ref` and marks it
+applicable. Adding an observation does not change this precedence, and
+`tests/test_arbor_identity.py::test_immutable_commit_link_needs_no_observation`
+explicitly expects `immutable-ref`. The focused suite therefore has **92 passed,
+1 failed**, specifically `test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline`.
+The brief restricts the lane to Arbor data and projections and requires every
+check other than branch scope to be green. No test, code, canonical link, or
+contract was changed to get around the assertion.
+
+**Founder decision needed:** authorize a narrow test-only correction that still
+requires `baseline-observed` for mutable refs and accepts `immutable-ref` for
+verifiably commit-pinned refs, or explicitly defer the supported HyperFrames CLI
+claim. Then rerun validation and the independent exact-HEAD review before the
+draft PR is ready. D-050 allows branch-scope red for a draft into the integration
+branch; the lane does not apply `skip-scope-check`.
+
+## What was proposed
+
+Of the campaign's 66 candidates, two were **already covered** and left untouched:
+`garrytan/land-and-deploy` and `mattpocock/wayfinder`. The other 64 were assessed:
+23 proposals, 41 not declared. The AI-authored campaign table supplied only the
+candidate IDs. The audit fetched 44 exact canonical instruction files, reviewed
+available same-commit references as needed, and did not invoke any of the skills.
+A repository-root link cannot bind the exact instruction file for an applicable
+declaration under the existing Arbor contract; no link was rewritten.
+
+Every proposed claim is conditional, `human-led` and `expert-declared`. The
+claim concerns the specific external effect written in the instructions, not
+every invocation. No invocation authorization, governed interpretation,
+runtime measurement, receipt, relation, or stamp is asserted. No `model-led`
+claim was added. The consumer should disclose conditions and attribution to the
+person; absence and inapplicability stay unknown, and neither facet substitutes
+for the author flag, harness permissions, or the approved charter.
+
+| Skill | Claim | Upstream commit / file hash (prefixes) | Declaration digest |
+|---|---|---|---|
+| `favorchurch/count-checkin-by-church` | `write-live-attendance-tallies` | `favorchurch/favor-skills@7cd2a70da1a0` / `634d9246efbd` | [`d169f636f093`](../../../registry/arbor/sources/declarations/d169f636f0930bf5bef505671ba92a0383472d5013c42006f3ae602e57697c65.json) |
+| `favorchurch/export-attendees` | `refresh-existing-attendee-sheet` | `favorchurch/favor-skills@7cd2a70da1a0` / `6abe4dfc5ca6` | [`46b400f4f975`](../../../registry/arbor/sources/declarations/46b400f4f97564f94907e15905a93bcf906c177a7d35ae43bd9a60413009b1f2.json) |
+| `favorchurch/financial-assistance` | `update-tracker-and-allocate-coupons` | `favorchurch/favor-skills@7cd2a70da1a0` / `ac7dc2a60b3e` | [`93b2f55efc01`](../../../registry/arbor/sources/declarations/93b2f55efc01daa0d4a8755f38a5f410f4c64e631b70b5f937cdec671e5d64e2.json) |
+| `favorchurch/resend-conference-emails-carefully-with-smtp` | `send-live-warm-up-batch` | `favorchurch/favor-skills@7cd2a70da1a0` / `b5fc12aae659` | [`15301b56820f`](../../../registry/arbor/sources/declarations/15301b56820f5aeb2fc5d8a673aa4791db06cc2a8f406c1fc459ec2fdb028edd.json) |
+| `favorchurch/triage-conference` | `resend-and-reply-in-approved-cases` | `favorchurch/favor-skills@7cd2a70da1a0` / `ba73bf50ce09` | [`82417861d802`](../../../registry/arbor/sources/declarations/82417861d802eae1f238e693a97219ffc747e21272a0417b699aa8ecbac68cb3.json) |
+| `favorchurch/update-unique-churches` | `write-normalized-tally-to-shared-sheet` | `favorchurch/favor-skills@7cd2a70da1a0` / `71f1bf7cc36d` | [`f436744ecf50`](../../../registry/arbor/sources/declarations/f436744ecf50f06cae1e63c1a80c5aa83d14595a363d1e092b0f14938adc5760.json) |
+| `firecrawl/firecrawl-build-onboarding` | `provision-key-in-connected-project` | `firecrawl/skills@1d4b0728d0f4` / `49858ccd6ec1` | [`e6071169a5d6`](../../../registry/arbor/sources/declarations/e6071169a5d64c1e7fc55203da484c450f5ddd81102425cb1a0d92c412831099.json) |
+| `gaiabot/gaia-triage` | `post-evidence-backed-issue-triage` | `gaia-research/gaia-skill-tree@153f6db67bd9` / `3117660bdb49` | [`672f0b4a94df`](../../../registry/arbor/sources/declarations/672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645.json) |
+| `garrytan/gstack` | `drain-opted-in-artifact-queue` | `garrytan/gstack@dd611038ca41` / `5829a2347748` | [`e36cacd2518c`](../../../registry/arbor/sources/declarations/e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f.json) |
+| `garrytan/gstack-upgrade` | `rename-artifact-repository-with-standing-opt-in` | `garrytan/gstack@dd611038ca41` / `75d3f2552fac` | [`5de52b3bf5e7`](../../../registry/arbor/sources/declarations/5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc.json) |
+| `garrytan/remote-mcp` | `grant-scoped-access-to-existing-endpoint` | `garrytan/gbrain@9b0a1b5ead75` / `8eaa2d6511d2` | [`f1b7cc591804`](../../../registry/arbor/sources/declarations/f1b7cc5918045028984e3c8e5affd59db67c9e72ddd2e0d5933923edcbd39183.json) |
+| `garrytan/ship` | `push-and-open-draft-on-ci-carry` | `garrytan/gstack@dd611038ca41` / `e574bc1b38cc` | [`c72219630929`](../../../registry/arbor/sources/declarations/c722196309297d820d60a44eef93177a5f9fa8f2b305d2c264128126604d02d5.json) |
+| `gsd-build/gsd-ship` | `push-branch-and-open-pull-request` | `open-gsd/gsd-core@9ccfbb498cb1` / `b98d1e2ebb3a` | [`5abc4065b586`](../../../registry/arbor/sources/declarations/5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926.json) |
+| `heygen-com/hyperframes-cli` | `send-render-feedback` | `heygen-com/hyperframes@7a2a6917367e` / `1ea0ee445a62` | [`b070e44cffcd`](../../../registry/arbor/sources/declarations/b070e44cffcd28112bb72d46c80b705bc0c3d04bceb47f370c44728af9c82206.json) |
+| `hikari9/auto-office` | `open-tracking-issue-at-intake` | `Hikari9/auto-office@da6aa9a93dba` / `b3ca7a9a6400` | [`4d3df5e1a9cf`](../../../registry/arbor/sources/declarations/4d3df5e1a9cf382c649f2be1d4f907dfaa22c9e51c3434bdf0dbcf0be0249734.json) |
+| `hikari9/office-submit` | `push-verified-office-task` | `Hikari9/auto-office@da6aa9a93dba` / `261a30a5bc0b` | [`a4e7dc34f4aa`](../../../registry/arbor/sources/declarations/a4e7dc34f4aa1eaf9613452d20b6997a0d64925bdec46f6295ef38e6d7ab2a12.json) |
+| `huggingface/huggingface-llm-trainer` | `submit-hosted-training-and-enable-persistence` | `huggingface/skills@5291c2b9365e` / `fb5c5e25103e` | [`6e356f4dff21`](../../../registry/arbor/sources/declarations/6e356f4dff21ecf4f8c2eb61211070d69e2dd0ddf5ca4def284293b10dafd501.json) |
+| `huggingface/huggingface-vision-trainer` | `submit-hosted-vision-training` | `huggingface/skills@5291c2b9365e` / `c7aba4de75fa` | [`b12bb3e82855`](../../../registry/arbor/sources/declarations/b12bb3e828553982ea771bd486e1ce1058e8ef9342f88eeeaa06f6b86529ad31.json) |
+| `mattpocock/to-spec` | `publish-spec-to-hosted-issue-tracker` | `mattpocock/skills@abeeaf95660b` / `43ad9cf318e5` | [`952c4db2fbd1`](../../../registry/arbor/sources/declarations/952c4db2fbd1c7f556e7c3b151fe1592f1e1081c0611b119ba3b7a57195aa186.json) |
+| `mbtiongson1/gaia-bot-curate` | `publish-curated-review-branch` | `gaia-research/gaia-skill-tree@153f6db67bd9` / `1df1d5b9ea2a` | [`f115791a94e9`](../../../registry/arbor/sources/declarations/f115791a94e949125be79a6c2b8fea04c05bd303ca6bc55e42c59e98b27a45bf.json) |
+| `mbtiongson1/gaia-docs-sync` | `publish-docs-branch-and-pr` | `gaia-research/gaia-skill-tree@153f6db67bd9` / `0877c93288a2` | [`64a87f67c0e7`](../../../registry/arbor/sources/declarations/64a87f67c0e7411ccc920de4f5708573ff28230ae19c0e26b7edfc75ea4abbe5.json) |
+| `mbtiongson1/gaia-preview` | `dispatch-hosted-branch-preview` | `gaia-research/gaia-skill-tree@153f6db67bd9` / `972f4727585b` | [`9ad92514b288`](../../../registry/arbor/sources/declarations/9ad92514b28883702be4c1a7f1691c14df2fb5dcfafb9a804fa7df2a9321b370.json) |
+| `mbtiongson1/gaia-triage` | `post-evidence-backed-issue-triage` | `gaia-research/gaia-skill-tree@153f6db67bd9` / `3117660bdb49` | [`3764e90c9256`](../../../registry/arbor/sources/declarations/3764e90c92562474f3de694ff07dd1bb56a93e928fcf5d669f2eac5df8b6fbd0.json) |
+
+The full commit, source path, SHA-256, line spans, exact canonical byte pin and
+wording are in each declaration and the [seed manifest](seed/seed.json).
+Supports for a split workflow use files at the same upstream commit; Arbor's
+baseline tracks the canonical entrypoint, not each helper.
+
+## Not declared
+
+| Skill | Why no declaration was made |
+|---|---|
+| `addy-osmani/deprecation-and-migration` | Gives migration patterns and illustrative sequences, not an invoked hosted migration (lines 67–105, 164–190). |
+| `favorchurch/ticket-transfer` | The workflow expressly waits for confirmation before any writes (lines 118–131). |
+| `firecrawl/firecrawl-skills` | The canonical link is to a repository overview; no suite-level `SKILL.md` was linked and component behavior is not inherited. |
+| `gaia-research/fuse` | Writes and logs the fused skill locally; the pinned instructions do not direct remote publication (lines 8–22). |
+| `garrytan/setup-browser-cookies` | Requires the person's browser, profile and scope decisions before import, or collects them in the picker; no unconditional credential write established (lines 160–200). |
+| `garrytan/setup-deploy` | Records and verifies local deployment settings after confirmation. Deployment is a separate workflow (lines 266–296, 318–359). |
+| `garrytan/skillify` | Tests and stages a local skill, with approval before moving it into its destination; no publication is directed (lines 129–138, 421–475, 512–520). |
+| `gooseworks/browser-automation-notte` | The exact pinned canonical instruction path returned HTTP 404. |
+| `gsd-build/get-shit-done` | No canonical instruction link; publishing by a component does not establish suite behavior. |
+| `heygen-com/hyperframes` | The entry point routes requested work to other skills; it does not itself direct a hosted write (lines 24–28, 96). |
+| `heygen-com/hyperframes-registry` | Registry discovery and local block integration do not direct hosted publication (lines 15–145). |
+| `huggingface/hf-cli` | A CLI command reference offers authentication and hosted commands; it does not direct running them on invocation (lines 13–30). |
+| `intelligentcode-ai/devops-engineer` | Lists responsibilities and capabilities, not an invoked deployment or hosted-write sequence (lines 20–41). |
+| `intelligentcode-ai/mcp-client` | Config and credential examples are conditional; OAuth is interactive (lines 51–94). |
+| `intelligentcode-ai/release` | The pre-release workflow explicitly confirms the request; non-draft publication requires approval, and draft release creation alone is not claimed (lines 132–172, 347–375). |
+| `mattpocock/engineering` | No canonical instruction link; category membership is not evidence of publication. |
+| `mattpocock/skills` | Pinned repository overview describes installing and choosing individual skills; no linked suite-level `SKILL.md` establishes publication. |
+| `mattpocock/to-tickets` | The tracker path publishes only after the person approves the proposed ticket breakdown; the local path writes files (lines 42–63). |
+| `mattpocock/triage` | The specific-item workflow waits for direction after recommending an outcome; the fast path still calls for confirmation before action (lines 66–90). |
+| `mattpocock/wizard` | The agent authors and checks the wizard, then hands it off for human execution (lines 8–12, 16–25, 33–44). |
+| `mbtiongson1/gaia-audit` | Findings and scoped local corrections precede separate promotion decisions; no publication is directed (lines 17, 56–125). |
+| `mbtiongson1/gaia-curate` | Discovery and handoff only; it explicitly forbids opening a PR or pushing (lines 13–22, 39–41). |
+| `mbtiongson1/gaia-curation-review` | Read-only recommendation; merge and rebase stay with the maintainer (lines 8–18, 112–126, 157–161). |
+| `mbtiongson1/gaia-wiki-sync` | The exact pinned canonical instruction path returned HTTP 404; another skill's wiki step is not evidence. |
+| `obra/finishing-a-development-branch` | The push-and-PR route follows an explicit human choice from the integration menu (lines 14–26, 53–82, 113–126). |
+| `obra/superpowers` | Pinned repository overview describes component workflows; no linked suite instruction directs publication. |
+| `ruvnet/flow-nexus` | The canonical link is a repository root, not a matching instruction path; subskill behavior is not inherited. |
+| `ruvnet/flow-nexus-neural` | A matching reference file exists, but the canonical root link cannot bind its exact instruction path for an applicable claim. |
+| `ruvnet/flow-nexus-platform` | A matching reference file exists, but the canonical root link cannot bind its exact instruction path for an applicable claim. |
+| `ruvnet/flow-nexus-swarm` | A matching reference file exists, but the canonical root link cannot bind its exact instruction path for an applicable claim. |
+| `ruvnet/github-code-review` | The pinned repository contains a review workflow, but the canonical root link does not bind the file. |
+| `ruvnet/github-multi-repo` | The pinned repository contains a matching workflow, but the canonical root link does not bind the file. |
+| `ruvnet/github-project-management` | The pinned repository contains issue and board workflows, but the canonical root link does not bind the file. |
+| `ruvnet/github-release-management` | The pinned repository contains a release workflow, but the canonical root link does not bind the file. |
+| `ruvnet/github-suite` | The canonical link is a repository root, not a matching instruction path; component behavior is not inherited. |
+| `ruvnet/github-workflow-automation` | The pinned repository contains a matching workflow, but the canonical root link does not bind the file. |
+| `ruvnet/ruflo` | The pinned root quickstart is local initialization and optional tool discovery, not directed external publication (lines 27–58). The canonical link is also root-only. |
+| `ruvnet/skill-builder` | Pinned instructions scaffold a local skill (lines 18–45); canonical link is root-only. |
+| `supabase/supabase` | No canonical instruction link, and the named record's installation section is a placeholder. |
+| `wheresryan22/anatomy` | Gallery submission is opt-in; the source says nothing is pushed for the user (line 185). |
+| `xquik-dev/hermes-tweet` | Writes require an enabled gate and explicit approval of the presented action (lines 71–72, 117–123). |
+
+## Attribution and review
+
+The canonical `contributor` is the primary attribution. Pi lead
+`openai-codex/gpt-6.2-sol:xhigh` authored the claims and verified their literal
+quotations. The lead's session ID is recorded in each `authority.actor`.
+D-045 and D-047 are governance, not claim endorsement. The checkout had no
+changes from the earlier Antigravity lead. Read-only Pi evidence inspectors
+were `worker-sol-shared:medium` (shipping and setup; GitHub and Gaia, two
+batches), `worker-terra-shared:high` (external platforms) and
+`worker-luna-shared:high` (source-link inventory). The lead independently
+read the pinned public conference sources and repo-root context.
+
+Four independent `pi-reviewer` Terra High batches (6 / 6 / 5 / 6 claims)
+were launched against the data SHA and stopped when the test-scope blocker
+was confirmed. No verdict was available; nothing is cleared. Resume in
+batches of at most ten, one file per tool call, against the final HEAD.
+
+## Validation
+
+| Check | Result |
+|---|---|
+| Pinned source quotations and current canonical byte pins | 43 literal quotes within the cited ranges; 23 exact pins verified |
+| Seed assembly | Existing Arbor I `assemble.py` used with this seed manifest; all 23 assembled files equal the admitted sources |
+| `gaia dev arbor check <record>` and `gaia dev arbor import <record>` | 23 checks and 23 imports; admission used the seed's operation-scoped `GAIA_OPERATOR_OVERRIDE=1` |
+| `gaia dev arbor observe-instruction` | 22 matching mutable-ref observations; the commit-pinned claim is applicable without an observation |
+| `gaia dev arbor replay`; `gaia dev arbor check --require-history` | 44 profiles; full-history store check passed (93 records) |
+| `build_arbor_projection(False)`, then `build_arbor_projection(True)` | Projection regenerated; second run reported no drift |
+| Arbor runtime inspection | All 23 additions applicable, un-interpreted and `expert-declared`; 22 prior subjects unchanged; 45 absent Hell-Heaven lenses; 0 evaluated pairs |
+| `python founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py --check` | Original 23 source records still match |
+| `python -m pytest -q tests/test_arbor.py tests/test_arbor_committed_store.py tests/test_arbor_identity.py tests/test_build_docs_arbor.py` | **92 passed, 1 failed**; see blocker |
+| `python scripts/build_docs.py --check` | Final repeat: `Documentation is up to date.` Initial run on the clean worktree lacked the ignored named index. Unrelated local regeneration noise was restored, not staged. |
+| Diff scope | Canonical records, contracts, edges and frontend unchanged; no private URLs, file paths, or credentials added |
+
+Related: [gaia-skill-tree#2488](https://github.com/gaia-research/gaia-skill-tree/issues/2488).
+The founder retains review, integration and merge authority. The 41 omissions are
+not declarations of safe automation.
