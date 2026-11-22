@@ -327,12 +327,12 @@ def test_valid_agent_passes() -> None:
     validateAgent(BUILD, BUILDERMODELS, "builder")
 
 
-@pytest.mark.parametrize("model", ["copilot", "codex", "pi"])
+@pytest.mark.parametrize("model", ["copilot", "codex", "pi", "gemini-4-hydrogen"])
 def test_other_agent_engines_are_accepted_as_builders(model: str) -> None:
     validateAgent({**BUILD, "model": model}, BUILDERMODELS, "builder")
 
 
-@pytest.mark.parametrize("model", ["copilot", "codex", "pi"])
+@pytest.mark.parametrize("model", ["copilot", "codex", "pi", "gemini-4-hydrogen"])
 def test_other_agent_engines_are_accepted_as_verifiers(model: str) -> None:
     validateAgent({**VERIFY, "model": model}, VERIFIERMODELS, "verifier")
 

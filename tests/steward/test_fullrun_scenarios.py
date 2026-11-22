@@ -197,7 +197,7 @@ def test_scenario_c_class_b_build_verify_integrate_land_and_resolve(tmp_path: Pa
     assert actionTypes(view) == ["agent.build"]
     build = view.actions[0]
     params = build["params"]
-    assert params["allowedModels"] == ["haiku", "sonnet", "copilot", "codex", "pi"]
+    assert params["allowedModels"] == ["haiku", "sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen"]
     assert params["effortRequired"] is True and params["base"] == INTEGRATION
     assert params["branch"].startswith("steward/b/repository-hygiene-")
     assert set(params["outputs"]) == {"diffPath", "proofPath"}
@@ -242,7 +242,7 @@ def test_scenario_c_class_b_build_verify_integrate_land_and_resolve(tmp_path: Pa
     assert actionTypes(verifying) == ["agent.verify"]
     verify = verifying.actions[0]
     assert verify["params"]["forbiddenAgentIds"] == ["builder-1"]
-    assert verify["params"]["allowedModels"] == ["sonnet", "copilot", "codex", "pi"]
+    assert verify["params"]["allowedModels"] == ["sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen"]
     assert "scripts/fix.py" in (repo / verify["params"]["verifierPromptPath"]).read_text()
 
     # 5. the same agent may not judge its own work; a different one may.
