@@ -1,5 +1,5 @@
 {
- "generation": 2050,
+ "generation": 2051,
  "lane": {
   "entries": [
    {
@@ -6894,7 +6894,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-22T19:29:39.410092Z",
-   "expiresAt": "2026-11-22T20:06:25.480403Z",
+   "expiresAt": "2026-11-22T20:06:33.488113Z",
    "holder": "run-20261122T175721Z-2d748c8e"
   }
  },
@@ -167375,7 +167375,7 @@
     "push": true,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -167388,43 +167388,9 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-31cae5acdc5144c46b5a",
-     "dispatched": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
-     "dispatchedAll": [
-      {
-       "dispatchId": "dispatch-31cae5acdc5144c46b5a",
-       "dispatched": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
-       "stepId": "build:7e42a9299170:2"
-      },
-      {
-       "dispatchId": "dispatch-fcd3113f87d4eb8c9905",
-       "dispatched": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
-       "stepId": "build:70c6c5849b04:2"
-      },
-      {
-       "dispatchId": "dispatch-9df3264ba7df2a0c859f",
-       "dispatched": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
-       "stepId": "build:14dd0fde7ebb:1"
-      },
-      {
-       "dispatchId": "dispatch-c67fdb645aeedd7e5eaa",
-       "dispatched": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
-       "stepId": "build:3f4037a95742:1"
-      },
-      {
-       "dispatchId": "dispatch-091dd2ef53ad4f3477a3",
-       "dispatched": "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1",
-       "stepId": "build:22a7e078c65b:1"
-      },
-      {
-       "dispatchId": "dispatch-a90f2ee7feb00248fb09",
-       "dispatched": "debt:workflow_hygiene:github-workflows-labels-sync-yml:5bbae5258760516f",
-       "stepId": "build:77257ae3f8ba:1"
-      }
-     ],
-     "status": "awaiting-build",
-     "stepId": "build:7e42a9299170:2",
-     "stopReason": "dispatch not rendered: sensor coverage is unknown; refusing routing: pr-maintenance"
+     "dispatched": null,
+     "reason": "this run already dispatched 6 (maxDispatchesPerRun 8)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -168577,6 +168543,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:77257ae3f8ba:1"
+    },
+    {
+     "at": "2026-11-22T19:36:32.129637Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -168590,7 +168562,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T19:36:25.486043Z",
+ "updatedAt": "2026-11-22T19:36:33.488832Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
