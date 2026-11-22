@@ -99,6 +99,17 @@ def serializeSkillIndex(index: dict) -> bytes:
     return (_stringify(index, pretty=True) + "\n").encode("utf-8")
 
 
+def _requireNamedFields(skill: dict) -> None:
+    """Refuse records the named-skill schema forbids; never invent a value for them."""
+    for field in ("name", "contributor", "description"):
+        value = skill.get(field)
+        if not isinstance(value, str) or not value:
+            raise ValueError(
+                f"{skill['id']}: named record has no {field} "
+                "(registry/schema/namedSkill.schema.json requires it)"
+            )
+
+
 def _bucketed_skills(projection: dict) -> list[dict]:
     buckets = projection.get("buckets") or {}
     return [skill for key in _object_keys(buckets) for skill in buckets[key]]
@@ -167,6 +178,7 @@ def _field_text(doc: dict, field: str) -> str:
 
 
 def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dict:
+    _requireNamedFields(skill)
     status = expansionStatus(skill, expansion)
     links = skill.get("links") or {}
     github = links.get("github")
@@ -188,12 +200,10 @@ def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dic
         "id": skill["id"],
         "name": skill["name"],
         **({"title": skill["title"]} if skill.get("title") else {}),
-        "contributor": skill["id"].split("/", 1)[0]
-        if skill.get("contributor") is None
-        else skill["contributor"],
+        "contributor": skill["contributor"],
         **({"genericSkillRef": skill["genericSkillRef"]} if skill.get("genericSkillRef") else {}),
         **({"catalogRef": skill["catalogRef"]} if skill.get("catalogRef") else {}),
-        "description": skill.get("description") or "",
+        "description": skill["description"],
         "tags": list(skill.get("tags") or []),
         "links": {"github": github} if isinstance(github, str) else {},
         # A legacy link-shape hint, not an assessment or a fetch.

@@ -22,6 +22,12 @@ revision. Changes to used expansions still change the artifact and are checked
 byte for byte. `generatedAt` is midnight UTC of that latest declared day, not
 build, publication, or consumer acquisition time.
 
+**Required named fields.** `registry/schema/namedSkill.schema.json` requires
+`name`, `contributor` and a `description` of at least 10 characters, so the
+contract keeps them required and non-empty. The builder never invents a value:
+a record missing or emptying one of them stops the build with an error naming
+the skill id.
+
 **Drift gating.** `gaia dev docs --check` treats the index like the named mirror
 (`docs/graph/named/index.json`, `evaluateNamedIndexFreshness`). Routine drift is
 warn-only: only per-skill `trust.trustNumber` / `trust.grade` and the values

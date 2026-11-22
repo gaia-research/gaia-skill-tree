@@ -35,7 +35,7 @@ def arborRepo(tmp_path, monkeypatch):
     named = registry / "named-skills.json"
     named.write_text(json.dumps({
         "buckets": {},
-        "awaitingClassification": [{"id": "tester/skill", "name": "Skill",
+        "awaitingClassification": [{"id": "tester/skill", "name": "Skill", "contributor": "tester",
                                     "description": "A fixture skill", "updatedAt": "2026-11-02"}],
     }), encoding="utf-8")
     return buildDocs

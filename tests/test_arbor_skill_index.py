@@ -20,6 +20,7 @@ OPTIONS = {
 }
 HEALTH = {
     "id": "acme/health",
+    "contributor": "acme",
     "name": "Health",
     "title": "Acme Health",
     "genericSkillRef": "automated-testing",
@@ -36,12 +37,16 @@ HEALTH = {
 }
 NO_SOURCE = {
     "id": "acme/no-source",
+    "contributor": "acme",
     "name": "No Source",
+    "description": "A skill whose repository link has no source file.",
     "links": {"github": "https://github.com/acme/repo"},
 }
 UNCLASSIFIED = {
     "id": "someone/unclassified",
+    "contributor": "someone",
     "name": "Unclassified",
+    "description": "A skill waiting for classification.",
     "genericSkillRef": "not-enough",
 }
 PROJECTION = {"buckets": {"testing": [NO_SOURCE, HEALTH]}, "awaitingClassification": [UNCLASSIFIED]}
@@ -109,9 +114,12 @@ def test_classification_trust_links_and_omissions():
 
 
 def test_merge_keeps_first_metadata_and_suite_reachability():
-    suite = {"id": "a/suite", "name": "Suite", "suiteComponents": ["a/one"]}
+    suite = {"id": "a/suite", "contributor": "a", "name": "Suite",
+             "description": "A suite of skills.", "suiteComponents": ["a/one"]}
     locked = {
         "id": "a/locked",
+        "contributor": "a",
+        "description": "A registry-only skill.",
         "name": "Locked",
         "suiteComponents": ["a/two"],
         "installable": False,
@@ -252,6 +260,7 @@ def test_valid_fingerprint_without_reviewed_phrases_needs_expansion(phrases):
 def test_fingerprint_and_lexical_js_unicode_semantics():
     skill = {
         "id": "acme/𐐀",
+        "contributor": "acme",
         "name": "Café İ 𝔘",
         "title": "line\u2028end\u2029",
         "tags": ["\ue000", "𐐀", "É", "É", "a"],
@@ -264,7 +273,8 @@ def test_fingerprint_and_lexical_js_unicode_semantics():
         {**skill, "tags": skill["tags"][::-1], "level": "1★", "links": {}}
     ) == ("sha256:eba46c7db771")
     assert expansionFingerprint({**skill, "description": "changed"}) != expansionFingerprint(skill)
-    lexical = {"id": "acme/\ue000", "name": "Café İ 𝔘 ＡＢＣ déjà-vu Straße ﬁle Ångström"}
+    lexical = {"id": "acme/\ue000", "contributor": "acme", "description": "xy",
+               "name": "Café İ 𝔘 ＡＢＣ déjà-vu Straße ﬁle Ångström"}
     projection = {"awaitingClassification": [lexical, skill]}
     phrase = "CAFE Straße déjà x xy"
     index = buildSkillIndex(projection, {lexical["id"]: _expansion(lexical, phrase)}, **OPTIONS)
@@ -332,13 +342,14 @@ def test_empty_and_rounding_half_up():
         ),
     }
     docs = [
-        {"id": f"a/{i}", "name": "A", "description": "one" if i == 0 else ""} for i in range(32)
+        {"id": f"a/{i}", "contributor": "a", "name": "A",
+         "description": "one two" if i == 0 else "one"} for i in range(32)
     ]
     assert (
         buildSkillIndex({"awaitingClassification": docs}, {}, **OPTIONS)["stats"]["avgFieldLen"][
             "description"
         ]
-        == 0.0313
+        == 1.0313
     )
 
 
@@ -360,3 +371,19 @@ def test_freshness_classifies_routine_and_structural_drift():
     removed = copy.deepcopy(base)
     removed["docs"].pop()
     assert evaluateSkillIndexFreshness(base, removed)[0] is True
+
+
+@pytest.mark.parametrize("field,value", [
+    ("description", None), ("description", ""), ("contributor", ""), ("contributor", None), ("name", ""),
+])
+def test_builder_refuses_records_the_named_schema_forbids(field, value):
+    # registry/schema/namedSkill.schema.json requires name, contributor and a
+    # description of at least 10 characters; nothing is invented for them here.
+    bad = {**HEALTH, "contributor": "acme"}
+    if value is None:
+        bad.pop(field)
+    else:
+        bad[field] = value
+    projection = {"buckets": {"testing": [bad]}, "awaitingClassification": []}
+    with pytest.raises(ValueError, match="acme/health"):
+        buildSkillIndex(projection, None, **OPTIONS)
