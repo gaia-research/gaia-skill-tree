@@ -3,6 +3,14 @@ name: Upstream Watcher
 on:
   workflow_dispatch:
     inputs:
+      permission_ab:
+        description: "DIAGNOSTIC ONLY: paired permission A/B; skips ALL ordinary jobs regardless of other inputs"
+        type: boolean
+        default: false
+      metadata_probe:
+        description: "DIAGNOSTIC ONLY: read typed backlog metadata; skips all watcher jobs"
+        type: boolean
+        default: false
       skill_id:
         description: "Optional: single skill to poll (default = all suites)"
         required: false
@@ -55,8 +63,13 @@ permissions:
 
 jobs:
   watcher:
+    if: ${{ inputs.metadata_probe != true && !inputs.permission_ab }}
     name: Poll upstream repos for new releases
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,12 +90,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      # Staged batching switch (#2283). Present only when staging resolves to weekly; with the repository variable
-      # UPSTREAM_BATCH_STAGING unset (the default) these two steps are skipped and the job is exactly as before.
+      - name: Fetch pinned historical authority commit
+        if: ${{ github.event_name != 'schedule' }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(python3 -c 'import json; print(json.load(open("scripts/upstream_watcher/legacy_plan_policy.json"))["historicalAuthorityCommit"])')
+          if ! git cat-file -e "${COMMIT}^{commit}" 2>/dev/null; then
+            git fetch --depth=1 --no-tags origin "$COMMIT"
+          fi
+          git cat-file -e "${COMMIT}^{commit}"
+
+      # Staged batching (#2283) remains dispatch-only planning until its separate rollout.
+      # The scheduled legacy writer never reads or saves the staging cache.
       # The journal is required state, not a convenience: a cache miss or eviction FAILS CLOSED (every suite held,
       # nothing written, job red) until a human re-dispatches with staging_bootstrap=true. Nothing resets silently.
       - name: Restore staging journal
-        if: ${{ (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
         uses: actions/cache/restore@v4
         with:
           path: generated-output/staging-journal.json
@@ -141,14 +164,8 @@ jobs:
           fi
           if [ "$STAGING" = weekly ]; then
             if [ "$EVENT_NAME" = "schedule" ]; then
-              # Activation: the repository variable moves the daily run onto the staged batch contract. The durable
-              # initialized marker (outside the cache) must already be set, so a later cache eviction is recognised
-              # as a LOST journal and fails closed instead of looking like a first run.
-              if [ "${STAGING_INITIALIZED:-}" != true ]; then
-                echo "::error::Scheduled staging needs the repo variable UPSTREAM_STAGING_INITIALIZED=true (set it after the bootstrap dispatch)."
-                exit 1
-              fi
-              MODE=batch
+              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."
+              exit 1
             elif [ "$MODE" != batch ]; then
               echo "::error::staging=weekly requires child_mode=batch; fanout cannot be staged."
               exit 1
@@ -164,6 +181,9 @@ jobs:
             exit 0
           fi
           ARGS=(--child-mode "$MODE" "${APPLY[@]}" --report generated-output/upstream-watcher-report.json)
+          if [ "$EVENT_NAME" = schedule ]; then
+            ARGS+=(--scheduled-legacy-fanout)
+          fi
           if [ "$STAGING" = weekly ]; then
             ARGS+=(--staging weekly --staging-journal generated-output/staging-journal.json)
             if [ "${STAGING_INITIALIZED:-}" = true ]; then
@@ -176,11 +196,12 @@ jobs:
           if [ -n "$INPUT_SKILL_ID" ]; then
             ARGS+=(--skill "$INPUT_SKILL_ID")
           fi
-          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.
+          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer
+          # failure can leave partial effects. The report is still uploaded below.
           python scripts/upstream_watcher/watcher.py "${ARGS[@]}"
 
       - name: Save staging journal
-        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}
         uses: actions/cache/save@v4
         with:
           path: generated-output/staging-journal.json
@@ -193,6 +214,105 @@ jobs:
           name: upstream-watcher-report
           path: generated-output/upstream-watcher-report.json
           if-no-files-found: ignore
+
+  metadata-probe:
+    name: DIAGNOSTIC ONLY - typed backlog visibility
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.metadata_probe == true && !inputs.permission_ab }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    # Inherits exactly issues: write / contents: read; no additional grant.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read diagnostic metadata only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.upstream_watcher.metadata_probe
+      - name: Upload DIAGNOSTIC ONLY metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIAGNOSTIC-upstream-metadata-probe
+          path: generated-output/diagnostic-upstream-metadata.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Independent jobs: a nonhealthy control (exit 3) cannot gate/cancel treatment.
+  # Each gets its own job-scoped GITHUB_TOKEN. No outputs or credentials cross jobs.
+  # Explicit permissions replace workflow inheritance; metadata read is implicit.
+  permission-ab-control:
+    name: DIAGNOSTIC ONLY - permission A/B CONTROL
+    if: ${{ github.event_name == 'workflow_dispatch' && toJSON(inputs.permission_ab) == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read diagnostic metadata only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.upstream_watcher.metadata_probe
+      - name: Upload DIAGNOSTIC ONLY metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIAGNOSTIC-upstream-metadata-permission-ab-CONTROL
+          path: generated-output/diagnostic-upstream-metadata.json
+          if-no-files-found: error
+          retention-days: 7
+
+  permission-ab-treatment:
+    name: DIAGNOSTIC ONLY - permission A/B TREATMENT
+    if: ${{ github.event_name == 'workflow_dispatch' && toJSON(inputs.permission_ab) == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      issues: write
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read diagnostic metadata only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.upstream_watcher.metadata_probe
+      - name: Upload DIAGNOSTIC ONLY metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIAGNOSTIC-upstream-metadata-permission-ab-TREATMENT
+          path: generated-output/diagnostic-upstream-metadata.json
+          if-no-files-found: error
+          retention-days: 7
 
   # Opt-in challenge watch, kept out of the job above so the poll/issue job stays at contents: read. This is the only
   # job with contents: write, because the shared CAS ledger (GitRefLedgerStore) pushes the dedicated steward/ledger ref.
