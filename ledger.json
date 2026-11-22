@@ -1,5 +1,5 @@
 {
- "generation": 2010,
+ "generation": 2011,
  "lane": {
   "entries": [
    {
@@ -6843,7 +6843,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-11-22T17:43:52.281481Z",
+   "expiresAt": "2026-11-22T18:13:52.281481Z",
+   "holder": "run-20261122T174352Z-b8e9d028"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -164776,10 +164782,67 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": []
+  },
+  "run-20261122T174352Z-b8e9d028": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "finishedAt": null,
+   "integrationBranch": null,
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-11-22T17:43:52.281481Z",
+     "holder": "run-20261122T174352Z-b8e9d028",
+     "key": "run"
+    }
+   ],
+   "mode": "triage",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": false,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": false,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "runId": "run-20261122T174352Z-b8e9d028",
+   "sequence": 62,
+   "sourceHead": null,
+   "startedAt": "2026-11-22T17:43:52.281481Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-11-22T17:43:52.281481Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T17:43:40.715437Z",
+ "updatedAt": "2026-11-22T17:43:53.815745Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
