@@ -139,15 +139,15 @@ def test_merge_keeps_first_metadata_and_suite_reachability():
     assert allProjectionSkills(projection) == [merged, locked]
     reviewed = _expansion(merged, "collection of skills")
     index = buildSkillIndex(projection, {suite["id"]: reviewed}, **OPTIONS)
-    locked_doc, suite_doc = index["docs"]
-    assert suite_doc["name"] == "Suite"
+    lockedDoc, suiteDoc = index["docs"]
+    assert suiteDoc["name"] == "Suite"
     assert (
-        suite_doc["classified"] and not suite_doc["installable"] and not suite_doc["registryOnly"]
+        suiteDoc["classified"] and not suiteDoc["installable"] and not suiteDoc["registryOnly"]
     )
-    assert suite_doc["suiteComponents"] == merged["suiteComponents"]
-    assert suite_doc["retrieval"]["expansions"] == reviewed["expansions"]
+    assert suiteDoc["suiteComponents"] == merged["suiteComponents"]
+    assert suiteDoc["retrieval"]["expansions"] == reviewed["expansions"]
     assert suite["suiteComponents"] == ["a/one"]
-    assert locked_doc["registryOnly"] and locked_doc["installable"]
+    assert lockedDoc["registryOnly"] and lockedDoc["installable"]
     assert index["stats"]["unreachable"] == 1
 
 
@@ -226,14 +226,14 @@ def test_fresh_stale_missing_expansions_and_stats():
     )  # Includes repetition, divided by all docs.
     assert index["stats"]["avgFieldLen"]["terms"] == 5.6667
     assert b"leak-marker" not in serializeSkillIndex(index)
-    no_current = buildSkillIndex(projection, {changed["id"]: stale}, **OPTIONS)
-    assert no_current["builder"]["expansion"] == "none"
+    noCurrent = buildSkillIndex(projection, {changed["id"]: stale}, **OPTIONS)
+    assert noCurrent["builder"]["expansion"] == "none"
     assert (
-        no_current["stats"]["avgFieldLen"]["expansions"]
-        == no_current["stats"]["avgFieldLen"]["terms"]
+        noCurrent["stats"]["avgFieldLen"]["expansions"]
+        == noCurrent["stats"]["avgFieldLen"]["terms"]
         == 0
     )
-    assert all(not doc["retrieval"]["terms"] for doc in no_current["docs"])
+    assert all(not doc["retrieval"]["terms"] for doc in noCurrent["docs"])
 
 
 @pytest.mark.parametrize(

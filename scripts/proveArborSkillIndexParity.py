@@ -55,16 +55,16 @@ def main() -> None:
     args = parser.parse_args()
 
     projection = args.projection.read_bytes()
-    projection_digest = "sha256:" + _sha256(projection)
-    print(f"Original named projection: {projection_digest}")
+    projectionDigest = "sha256:" + _sha256(projection)
+    print(f"Original named projection: {projectionDigest}")
     _require(
-        projection_digest == SOURCE_DIGEST, f"Expected the original Tree projection at {REVISION}"
+        projectionDigest == SOURCE_DIGEST, f"Expected the original Tree projection at {REVISION}"
     )
     expansions = args.expansions.read_bytes()
-    raw_baseline = args.baseline.read_bytes()
+    rawBaseline = args.baseline.read_bytes()
     print(f"Reviewed expansions: {_sha256(expansions)}")
-    print(f"Unfiltered baseline: {_sha256(raw_baseline)}")
-    baseline = json.loads(raw_baseline)
+    print(f"Unfiltered baseline: {_sha256(rawBaseline)}")
+    baseline = json.loads(rawBaseline)
     _require(
         {k: v for k, v in baseline.items() if k not in ("docs", "stats")} == ENVELOPE,
         "Unexpected historical baseline envelope",
@@ -83,29 +83,29 @@ def main() -> None:
 
     # Independently remove the legacy fields from the raw baseline, keeping all
     # other bytes (no reserialization of the reference through Tree code).
-    no_floors, count = re.subn(
+    noFloors, count = re.subn(
         rb',\n    "floor": [^\n]+,\n    "floorCalibration": \{\n.*?\n    \}(?=\n  \},\n  "docs":)',
         b"",
-        raw_baseline,
+        rawBaseline,
         flags=re.S,
     )
     _require(count == 1, "Expected exactly one raw floor block")
     del stats["floor"], stats["floorCalibration"]
-    _require(json.loads(no_floors) == baseline, "Raw floor deletion changed other data")
-    published_reference, count = re.subn(
-        rb'^      "invocation": "any",\n', b"", no_floors, flags=re.M
+    _require(json.loads(noFloors) == baseline, "Raw floor deletion changed other data")
+    publishedReference, count = re.subn(
+        rb'^      "invocation": "any",\n', b"", noFloors, flags=re.M
     )
     _require(count == DOCS, f"Expected exactly {DOCS} raw invocation lines")
     for doc in baseline["docs"]:
         del doc["invocation"]
     _require(
-        json.loads(published_reference) == baseline, "Raw invocation deletion changed other data"
+        json.loads(publishedReference) == baseline, "Raw invocation deletion changed other data"
     )
 
     index = buildSkillIndex(
         json.loads(projection),
         json.loads(expansions),
-        sourceDigest=projection_digest,
+        sourceDigest=projectionDigest,
         sourceRevision=REVISION,
         generatedAt=ENVELOPE["generatedAt"],
         sourceVersion=ENVELOPE["sourceVersion"],
@@ -117,20 +117,20 @@ def main() -> None:
     _compare(
         "Published output (no floors or invocation)",
         serializeSkillIndex(index),
-        published_reference,
+        publishedReference,
     )
-    legacy_docs = []
+    legacyDocs = []
     for doc in index["docs"]:
-        legacy_doc = {}
+        legacyDoc = {}
         for key, value in doc.items():
-            legacy_doc[key] = value
+            legacyDoc[key] = value
             if key == "links":
-                legacy_doc["invocation"] = "any"
-        legacy_docs.append(legacy_doc)
+                legacyDoc["invocation"] = "any"
+        legacyDocs.append(legacyDoc)
     _compare(
         "Historical wire shape (no floors)",
-        serializeSkillIndex({**index, "docs": legacy_docs}),
-        no_floors,
+        serializeSkillIndex({**index, "docs": legacyDocs}),
+        noFloors,
     )
     print(f"PASS: both byte comparisons; all {DOCS} legacy invocation placeholders accounted for.")
 

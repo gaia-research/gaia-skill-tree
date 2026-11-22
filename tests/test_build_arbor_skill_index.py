@@ -34,10 +34,10 @@ SCHEMA = json.loads((ROOT / "registry/arbor/contracts/skill-index.schema.json").
 COMMITTED = json.loads((ROOT / "docs/graph/arbor/skill-index.json").read_text("utf-8"))
 
 
-def _skill(skill_id: str, day: str = "2026-11-02", **extra) -> dict:
-    return {"id": skill_id, "contributor": skill_id.split("/")[0],
-            "name": skill_id.split("/")[1].title(),
-            "description": f"Does {skill_id} things", "updatedAt": day, **extra}
+def _skill(skillId: str, day: str = "2026-11-02", **extra) -> dict:
+    return {"id": skillId, "contributor": skillId.split("/")[0],
+            "name": skillId.split("/")[1].title(),
+            "description": f"Does {skillId} things", "updatedAt": day, **extra}
 
 
 def _projection() -> dict:

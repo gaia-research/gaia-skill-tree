@@ -60,13 +60,13 @@ def _number(value: int | float) -> str:
     return f"{digits}e{int(exponent):+d}"
 
 
-def _object_keys(obj: dict) -> list[str]:
+def _objectKeys(obj: dict) -> list[str]:
     # Object.values / JSON.stringify enumerate canonical array-index keys first.
     indexed = [
         key for key in obj if re.fullmatch(r"0|[1-9][0-9]{0,9}", key) and int(key) < 2**32 - 1
     ]
-    indexed_set = set(indexed)
-    return sorted(indexed, key=int) + [key for key in obj if key not in indexed_set]
+    indexedSet = set(indexed)
+    return sorted(indexed, key=int) + [key for key in obj if key not in indexedSet]
 
 
 def _stringify(value, *, pretty: bool = False, depth: int = 0) -> str:
@@ -81,7 +81,7 @@ def _stringify(value, *, pretty: bool = False, depth: int = 0) -> str:
         colon = ": " if pretty else ":"
         items = [
             _quote(key) + colon + _stringify(value[key], pretty=pretty, depth=depth + 1)
-            for key in _object_keys(value)
+            for key in _objectKeys(value)
         ]
     elif isinstance(value, list):
         left, right = "[", "]"
@@ -110,24 +110,24 @@ def _requireNamedFields(skill: dict) -> None:
             )
 
 
-def _bucketed_skills(projection: dict) -> list[dict]:
+def _bucketedSkills(projection: dict) -> list[dict]:
     buckets = projection.get("buckets") or {}
-    return [skill for key in _object_keys(buckets) for skill in buckets[key]]
+    return [skill for key in _objectKeys(buckets) for skill in buckets[key]]
 
 
 def allProjectionSkills(projection: dict) -> list[dict]:
     """Unify buckets and awaiting classification, preserving first-record metadata."""
-    by_id = {}
-    for skill in _bucketed_skills(projection) + (projection.get("awaitingClassification") or []):
-        skill_id = skill["id"]
-        if skill_id not in by_id:
-            by_id[skill_id] = skill
+    byId = {}
+    for skill in _bucketedSkills(projection) + (projection.get("awaitingClassification") or []):
+        skillId = skill["id"]
+        if skillId not in byId:
+            byId[skillId] = skill
             continue
-        previous = by_id[skill_id]
+        previous = byId[skillId]
         components = (previous.get("suiteComponents") or []) + (skill.get("suiteComponents") or [])
         if components:
-            by_id[skill_id] = {**previous, "suiteComponents": list(dict.fromkeys(components))}
-    return list(by_id.values())
+            byId[skillId] = {**previous, "suiteComponents": list(dict.fromkeys(components))}
+    return list(byId.values())
 
 
 def expansionFingerprint(skill: dict) -> str:
@@ -169,7 +169,7 @@ def _tokens(value: str) -> list[str]:
     return normalized.split()
 
 
-def _field_text(doc: dict, field: str) -> str:
+def _fieldText(doc: dict, field: str) -> str:
     if field in ("expansions", "terms"):
         return " ".join(doc["retrieval"][field])
     if field == "tags":
@@ -177,7 +177,7 @@ def _field_text(doc: dict, field: str) -> str:
     return doc.get(field, "")
 
 
-def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dict:
+def _indexedSkill(skill: dict, expansion: dict | None, classified: bool) -> dict:
     _requireNamedFields(skill)
     status = expansionStatus(skill, expansion)
     links = skill.get("links") or {}
@@ -223,7 +223,7 @@ def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dic
     }
     if retrieval["expansions"]:
         source = " ".join(
-            _field_text(doc, field)
+            _fieldText(doc, field)
             for field in ("name", "title", "tags", "genericSkillRef", "description", "expansions")
         )
         retrieval["terms"] = list(
@@ -232,10 +232,10 @@ def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dic
     return doc
 
 
-def _average_field_len(docs: list[dict], field: str) -> float | int:
+def _averageFieldLen(docs: list[dict], field: str) -> float | int:
     if not docs:
         return 0
-    average = sum(len(_tokens(_field_text(doc, field))) for doc in docs) / len(docs)
+    average = sum(len(_tokens(_fieldText(doc, field))) for doc in docs) / len(docs)
     # Math.round rounds ties upward, unlike Python round().
     whole, fraction = divmod(average * 10_000, 1)
     return (whole + (fraction >= 0.5)) / 10_000
@@ -253,10 +253,10 @@ def buildSkillIndex(
     sourceWorkflow: str = SOURCE_WORKFLOW,
 ) -> dict:
     """Build the deterministic index without touching disk, network or clock."""
-    bucketed_ids = {skill["id"] for skill in _bucketed_skills(projection)}
+    bucketedIds = {skill["id"] for skill in _bucketedSkills(projection)}
     expansions = expansions or {}
     docs = [
-        _indexed_skill(skill, expansions.get(skill["id"]), skill["id"] in bucketed_ids)
+        _indexedSkill(skill, expansions.get(skill["id"]), skill["id"] in bucketedIds)
         for skill in sorted(allProjectionSkills(projection), key=lambda skill: _utf16(skill["id"]))
     ]
     expanded = sum(bool(doc["retrieval"]["expansions"]) for doc in docs)
@@ -279,7 +279,7 @@ def buildSkillIndex(
             "missingTags": sum(not doc["tags"] for doc in docs),
             "expandedDocs": expanded,
             "staleExpansions": sum(doc["retrieval"].get("stale", False) for doc in docs),
-            "avgFieldLen": {field: _average_field_len(docs, field) for field in INDEX_FIELDS},
+            "avgFieldLen": {field: _averageFieldLen(docs, field) for field in INDEX_FIELDS},
         },
         "docs": docs,
     }

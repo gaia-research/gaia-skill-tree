@@ -125,13 +125,13 @@ def expansionPlan(projection: dict, expansions: dict) -> dict:
     missing, stale = [], []
     current = 0
     for skill in skills:
-        skill_id = skill["id"]
-        held = expansions.get(skill_id)
+        skillId = skill["id"]
+        held = expansions.get(skillId)
         status = expansionStatus(skill, held)
         if status == "current":
             current += 1
             continue
-        item = {"id": skill_id, "fingerprint": expansionFingerprint(skill)}
+        item = {"id": skillId, "fingerprint": expansionFingerprint(skill)}
         observed = held.get("expandedFrom") if isinstance(held, dict) else None
         if isinstance(observed, str):
             item["expandedFrom"] = observed
