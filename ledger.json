@@ -1,5 +1,5 @@
 {
- "generation": 2059,
+ "generation": 2060,
  "lane": {
   "entries": [
    {
@@ -6370,14 +6370,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-31cae5acdc5144c46b5a",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-22T20:43:24.053174Z",
+      "from": "dispatched",
+      "reason": "verification escalated (independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemini-4-hydrogen, effort high))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-22T18:04:55.890294Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-22T20:43:24.053174Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 2,
@@ -166730,6 +166736,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
      "emittedAt": "2026-11-22T19:37:01.344084Z",
      "idempotencyKey": "verify:dispatch-31cae5acdc5144c46b5a:2",
+     "outcome": {
+      "agentId": "agy-hydrogen-verifier-7e42a9299170-a2",
+      "effort": "high",
+      "model": "gemini-4-hydrogen",
+      "rationale": "The 3 missing-timeout findings on .github/workflows/challenge-receipt-issuer.yml (jobs issue, prepare, show) reproduce via CiWorkflowSensor and _workflow_findings, so the no-change non-reproduction claim cannot be accepted. However, Class B repair is blocked by three stop conditions: (1) workflowBlobSha 5f63fbebc87ec832eb2677c950bb0a2d4dff9e39 is pinned in forbidden src/gaia_cli/data/trust/challenge-receipt-issuer.json and enforced by tests/steward/test_challenge_receipt_issuer.py; (2) gh run list returned 0 runs and workflowproof fetch exited 3 (history unreadable: no completed runs); (3) job issue declares environment: challenge-receipt-issuer waiting on founder approval.",
+      "verdict": "escalate"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -166747,7 +166760,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-7e42a9299170.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-22T20:43:24.052973Z",
+     "status": "done",
      "stepId": "verify:7e42a9299170:2",
      "type": "agent.verify"
     },
@@ -166896,6 +166910,18 @@
      "model": "gemini-4-hydrogen",
      "role": "builder",
      "stepId": "build:77257ae3f8ba:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-7e42a9299170-a2",
+     "at": "2026-11-22T20:43:24.053174Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:7e42a9299170:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -168717,11 +168743,11 @@
      "stepId": "phase:class_b"
     },
     {
-     "at": "2026-11-22T19:37:01.344084Z",
+     "at": "2026-11-22T20:43:24.052973Z",
      "debtId": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
      "idempotencyKey": "verify:dispatch-31cae5acdc5144c46b5a:2",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:7e42a9299170:2"
     },
     {
@@ -168756,11 +168782,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-22T19:29:24.051646Z"
+   "updatedAt": "2026-11-22T20:43:24.052973Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T20:39:35.978040Z",
+ "updatedAt": "2026-11-22T20:43:24.066094Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -175933,6 +175959,17 @@
      "stepId": "build:7e42a9299170:2",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-7e42a9299170-a2",
+     "at": "2026-11-22T20:43:24.053174Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:7e42a9299170:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
@@ -175971,22 +176008,37 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-31cae5acdc5144c46b5a (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-22T20:43:24.053174Z",
+     "from": "building",
+     "reason": "independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemini-4-hydrogen, effort high): escalate",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "mode": "no-change",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-7e42a9299170.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-7e42a9299170.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261122T175721Z-2d748c8e",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-22T19:28:19.715041Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-22T20:43:24.053174Z",
    "verification": {
-    "mode": "no-change",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-7e42a9299170.prompt.md"
+    "agentId": "agy-hydrogen-verifier-7e42a9299170-a2",
+    "rationale": "The 3 missing-timeout findings on .github/workflows/challenge-receipt-issuer.yml (jobs issue, prepare, show) reproduce via CiWorkflowSensor and _workflow_findings, so the no-change non-reproduction claim cannot be accepted. However, Class B repair is blocked by three stop conditions: (1) workflowBlobSha 5f63fbebc87ec832eb2677c950bb0a2d4dff9e39 is pinned in forbidden src/gaia_cli/data/trust/challenge-receipt-issuer.json and enforced by tests/steward/test_challenge_receipt_issuer.py; (2) gh run list returned 0 runs and workflowproof fetch exited 3 (history unreadable: no completed runs); (3) job issue declares environment: challenge-receipt-issuer waiting on founder approval.",
+    "recordedAt": "2026-11-22T20:43:24.053174Z",
+    "stage": "judged",
+    "verdict": "escalate"
    }
   },
   "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d": {
