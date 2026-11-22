@@ -1,5 +1,5 @@
 {
- "generation": 2061,
+ "generation": 2062,
  "lane": {
   "entries": [
    {
@@ -166802,6 +166802,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
      "emittedAt": "2026-11-22T20:13:04.478155Z",
      "idempotencyKey": "verify:dispatch-9df3264ba7df2a0c859f:1",
+     "outcome": {
+      "agentId": "agy-hydrogen-verifier-14dd0fde7ebb-a1",
+      "effort": "high",
+      "model": "gemini-4-hydrogen",
+      "rationale": "Finding confirmed on .github/workflows/docs-cohesion.yml job cohesion. Candidate diff inserts only '    timeout-minutes: 5' under runs-on: ubuntu-latest, parses as strict YAML, complies with workflow-timeout.md, and independent workflowproof fetch/history recomputation was byte-identical (sha256 2310ea9ba433ea79e480b79c4f373186ad84b9856f8996980fa133a904139797, 46 rows, 40 success -> 5 min).",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -166818,7 +166825,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-14dd0fde7ebb.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-22T20:43:47.322894Z",
+     "status": "done",
      "stepId": "verify:14dd0fde7ebb:1",
      "type": "agent.verify"
     },
@@ -166859,6 +166867,21 @@
      },
      "status": "pending",
      "stepId": "integrate:70c6c5849b04:2",
+     "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
+     "emittedAt": "2026-11-22T20:43:47.323065Z",
+     "idempotencyKey": "integrate:dispatch-9df3264ba7df2a0c859f:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/workflow-hygiene-14dd0fde7ebb",
+      "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
+      "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-14dd0fde7ebb.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:14dd0fde7ebb:1",
      "type": "lead.integrate"
     }
    ],
@@ -166957,6 +166980,18 @@
      "model": "gemini-4-hydrogen",
      "role": "verifier",
      "stepId": "verify:70c6c5849b04:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-14dd0fde7ebb-a1",
+     "at": "2026-11-22T20:43:47.323065Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:14dd0fde7ebb:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -168794,11 +168829,11 @@
      "stepId": "verify:70c6c5849b04:2"
     },
     {
-     "at": "2026-11-22T20:13:04.478155Z",
+     "at": "2026-11-22T20:43:47.322894Z",
      "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
      "idempotencyKey": "verify:dispatch-9df3264ba7df2a0c859f:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:14dd0fde7ebb:1"
     },
     {
@@ -168816,6 +168851,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:70c6c5849b04:2"
+    },
+    {
+     "at": "2026-11-22T20:43:47.323065Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
+     "idempotencyKey": "integrate:dispatch-9df3264ba7df2a0c859f:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:14dd0fde7ebb:1"
     }
    ],
    "thinkingEfforts": [
@@ -168825,11 +168868,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-22T20:43:35.616734Z"
+   "updatedAt": "2026-11-22T20:43:47.322894Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T20:43:35.624944Z",
+ "updatedAt": "2026-11-22T20:43:47.331257Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -176212,6 +176255,17 @@
      "stepId": "build:14dd0fde7ebb:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-14dd0fde7ebb-a1",
+     "at": "2026-11-22T20:43:47.323065Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:14dd0fde7ebb:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
@@ -176238,22 +176292,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-9df3264ba7df2a0c859f (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-22T20:43:47.323065Z",
+     "from": "building",
+     "reason": "independent verification by agy-hydrogen-verifier-14dd0fde7ebb-a1 (gemini-4-hydrogen, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261122T195415Z-4eaef4491742bc62",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-14dd0fde7ebb.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-14dd0fde7ebb.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261122T175721Z-2d748c8e",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-22T19:28:47.344145Z",
+   "state": "verified",
+   "updatedAt": "2026-11-22T20:43:47.323065Z",
    "verification": {
-    "receipt": "steward-20261122T195415Z-4eaef4491742bc62",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-14dd0fde7ebb.prompt.md"
+    "agentId": "agy-hydrogen-verifier-14dd0fde7ebb-a1",
+    "rationale": "Finding confirmed on .github/workflows/docs-cohesion.yml job cohesion. Candidate diff inserts only '    timeout-minutes: 5' under runs-on: ubuntu-latest, parses as strict YAML, complies with workflow-timeout.md, and independent workflowproof fetch/history recomputation was byte-identical (sha256 2310ea9ba433ea79e480b79c4f373186ad84b9856f8996980fa133a904139797, 46 rows, 40 success -> 5 min).",
+    "recordedAt": "2026-11-22T20:43:47.323065Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01": {
