@@ -8,7 +8,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -87,6 +87,21 @@ def normalizeProjection(projection: dict) -> dict:
     return normalized
 
 
+def futureDatedSkills(projection: dict, today: date | None = None) -> list[str]:
+    """Name every record whose updatedAt is later than today's UTC date.
+
+    One such record would make `generatedAt` claim a future day. This is a
+    validation only; it never changes the bytes.
+    """
+    today = today or datetime.now(timezone.utc).date()
+    flagged = []
+    for skill in allProjectionSkills(projection):
+        declared = skill.get("updatedAt")
+        if isinstance(declared, str) and date.fromisoformat(declared) > today:
+            flagged.append(f"{skill['id']} (updatedAt {declared})")
+    return sorted(flagged)
+
+
 def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
     """Compute validated publication bytes without writes or ambient inputs."""
     projection, expansions = _loadInputs(root, projectionPath)
@@ -162,6 +177,11 @@ def main(argv: list[str] | None = None) -> int:
             plan = expansionPlan(*_loadInputs(ROOT, projectionPath))
             print(json.dumps({"input": label, **plan}, indent=2))
             return 0
+        flagged = futureDatedSkills(_readObject(projectionPath))
+        if flagged:
+            print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
+            if args.mode == "check":
+                return 1
         expected = expectedSkillIndexBytes(ROOT, projectionPath)
         destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
         if destination.exists() and destination.read_bytes() == expected:

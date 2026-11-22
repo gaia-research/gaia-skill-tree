@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -201,3 +202,15 @@ def test_builder_makes_no_network_or_model_call(path):
     source = (ROOT / path).read_text("utf-8")
     for needle in ("urllib", "requests", "http.client", "socket", "subprocess", "anthropic", "openai"):
         assert needle not in source
+
+
+def test_future_dated_records_are_named_and_flagged(repo, capsys):
+    future = _projection()
+    future["buckets"]["testing"][1]["updatedAt"] = "2999-01-01"
+    assert builder.futureDatedSkills(future, today=date(2026, 11, 22)) == ["a/two (updatedAt 2999-01-01)"]
+    assert builder.futureDatedSkills(_projection(), today=date(2026, 11, 22)) == []
+    (repo / "registry/named-skills.json").write_text(json.dumps(future), encoding="utf-8")
+    assert builder.main(["build"]) == 0  # warns, still builds
+    assert "a/two" in capsys.readouterr().err
+    assert builder.main(["check"]) == 1  # a check fails and names the skill
+    assert "a/two" in capsys.readouterr().err

@@ -174,3 +174,15 @@ def test_index_step_names_a_missing_candidate_instead_of_a_temp_path(tmp_path, a
         buildDocs.build_arbor_skill_index(check=True)
     message = str(failure.value)
     assert "named-index" in message and "gone" not in message
+
+
+def test_index_step_flags_future_dated_records(tmp_path, arborRepo, capsys):
+    buildDocs = arborRepo
+    named = tmp_path / "registry" / "named-skills.json"
+    projection = json.loads(named.read_text(encoding="utf-8"))
+    projection["awaitingClassification"][0]["updatedAt"] = "2999-01-01"
+    named.write_text(json.dumps(projection), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="tester/skill"):
+        buildDocs.build_arbor_skill_index(check=True)
+    assert buildDocs.build_arbor_skill_index(check=False) is True  # write mode warns
+    assert "tester/skill" in capsys.readouterr().err

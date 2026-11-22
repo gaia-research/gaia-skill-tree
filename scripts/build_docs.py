@@ -1464,7 +1464,7 @@ def build_arbor_skill_index(check: bool) -> bool:
     Its own step: a failure here is reported under its own name and never stops
     Arbor replay, edges or runtime publication.
     """
-    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes
+    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes, futureDatedSkills
     from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
     from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
 
@@ -1477,6 +1477,12 @@ def build_arbor_skill_index(check: bool) -> bool:
             else f"skill index input missing: {CLASS_P} (run `gaia dev docs`)"
         )
     expected = expectedSkillIndexBytes(ROOT, source)
+    flagged = futureDatedSkills(json.loads(source.read_bytes()))
+    if flagged:
+        message = f"skill index: future-dated updatedAt: {', '.join(flagged)}"
+        if check:
+            raise RuntimeError(message)
+        print(f"::warning::{message}", file=sys.stderr)
     directory = managedPath(ROOT, "docs", "graph", "arbor")
     assertManagedTree(directory)
     destination = managedChild(directory, ARTIFACT)

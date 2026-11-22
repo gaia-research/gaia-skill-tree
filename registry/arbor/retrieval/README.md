@@ -29,6 +29,11 @@ contract keeps them required and non-empty. The builder never invents a value:
 a record missing or emptying one of them stops the build with an error naming
 the skill id.
 
+**Future dates.** A record whose `updatedAt` is later than today's UTC date would
+make `generatedAt` claim a future day. It is flagged by name: `gaia dev docs
+--check` and the standalone `check` fail, and `build` / `gaia dev docs` warn.
+The flag never changes the bytes.
+
 **Drift gating.** `gaia dev docs --check` treats the index like the named mirror
 (`docs/graph/named/index.json`, `evaluateNamedIndexFreshness`). Routine drift is
 warn-only: only per-skill `trust.trustNumber` / `trust.grade` and the values
