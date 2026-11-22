@@ -1030,11 +1030,21 @@ _NAMED_CANDIDATE: Path | None = None
 
 
 def build_named_index(check: bool) -> bool:
-    """Generate a fresh Class P candidate for comparison and downstream builders."""
+    """Generate a fresh Class P candidate for comparison and downstream builders.
+
+    Inside main() the candidate lives at ``_NAMED_CANDIDATE`` so the arbor step
+    reads the same fresh bytes; called alone it uses a private temp directory.
+    """
+    if _NAMED_CANDIDATE is not None:
+        return _build_named_index(check, _NAMED_CANDIDATE)
+    with tempfile.TemporaryDirectory() as tmp:
+        return _build_named_index(check, Path(tmp) / "named-skills.json")
+
+
+def _build_named_index(check: bool, out_path: Path) -> bool:
     script = SCRIPTS / "generateNamedIndex.py"
-    out_path = _NAMED_CANDIDATE
-    if out_path is None:
-        raise RuntimeError("named-index needs the run's candidate path (call via main)")
+    if not script.exists():
+        return False
     committed = ROOT / "registry" / "named-skills.json"
     rc, output = _run_script(script, ["--out", str(out_path)] + (["--no-frontmatter-sync"] if check else []))
     if rc != 0:
