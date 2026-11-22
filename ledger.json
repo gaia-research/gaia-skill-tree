@@ -1,5 +1,5 @@
 {
- "generation": 2073,
+ "generation": 2074,
  "lane": {
   "entries": [
    {
@@ -6475,14 +6475,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-c67fdb645aeedd7e5eaa",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-22T21:24:10.022900Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by agy-neon-orchestrator; verified by agy-hydrogen-verifier-3f4037a95742-a1)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-11-22T18:04:55.890294Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-22T21:24:10.022900Z",
+    "lastVerdict": "accept",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -166920,6 +166926,11 @@
      "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
      "emittedAt": "2026-11-22T20:43:58.940878Z",
      "idempotencyKey": "integrate:dispatch-c67fdb645aeedd7e5eaa:1",
+     "outcome": {
+      "by": "agy-neon-orchestrator",
+      "decision": "integrate",
+      "mergedSha": "02e3a374b1a601307badc9685f7cc405b6297c74"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-integration",
@@ -166927,7 +166938,8 @@
       "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
       "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-3f4037a95742.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-22T21:24:10.022827Z",
+     "status": "done",
      "stepId": "integrate:3f4037a95742:1",
      "type": "lead.integrate"
     },
@@ -167118,6 +167130,13 @@
      "at": "2026-11-22T21:23:49.210938Z",
      "by": "agy-neon-orchestrator",
      "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-11-22T21:24:10.022900Z",
+     "by": "agy-neon-orchestrator",
+     "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -168945,11 +168964,11 @@
      "stepId": "integrate:14dd0fde7ebb:1"
     },
     {
-     "at": "2026-11-22T20:43:58.940878Z",
+     "at": "2026-11-22T21:24:10.022827Z",
      "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
      "idempotencyKey": "integrate:dispatch-c67fdb645aeedd7e5eaa:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:3f4037a95742:1"
     },
     {
@@ -168976,11 +168995,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-22T21:23:49.210868Z"
+   "updatedAt": "2026-11-22T21:24:10.022827Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T21:23:49.228342Z",
+ "updatedAt": "2026-11-22T21:24:10.039601Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -176502,9 +176521,16 @@
      "from": "building",
      "reason": "independent verification by agy-hydrogen-verifier-3f4037a95742-a1 (gemini-4-hydrogen, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-11-22T21:24:10.022900Z",
+     "from": "verified",
+     "reason": "integrated by agy-neon-orchestrator",
+     "to": "landed"
     }
    ],
    "kind": "workflow_hygiene",
+   "mergedSha": "02e3a374b1a601307badc9685f7cc405b6297c74",
    "notes": [],
    "priorVerifications": [
     {
@@ -176519,8 +176545,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261122T175721Z-2d748c8e",
    "source": "ci-workflow",
-   "state": "verified",
-   "updatedAt": "2026-11-22T20:43:58.940878Z",
+   "state": "landed",
+   "updatedAt": "2026-11-22T21:24:10.022900Z",
    "verification": {
     "agentId": "agy-hydrogen-verifier-3f4037a95742-a1",
     "rationale": "Finding confirmed on .github/workflows/fast-track-ci.yml job fast-track. Candidate diff inserts only '    timeout-minutes: 5' under runs-on: ubuntu-latest, parses as strict YAML, complies with workflow-timeout.md, and independent workflowproof fetch/history recomputation was byte-identical (sha256 d5a085fdf5987908f0804a342e4cc7a4392e5622b1e8143117914eca4fc67c84, 46 rows, 3 success: 13s, 15s, 20s -> 5 min).",
