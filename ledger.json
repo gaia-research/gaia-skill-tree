@@ -1,5 +1,5 @@
 {
- "generation": 2058,
+ "generation": 2059,
  "lane": {
   "entries": [
    {
@@ -6894,7 +6894,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-22T19:29:39.410092Z",
-   "expiresAt": "2026-11-22T21:09:25.611593Z",
+   "expiresAt": "2026-11-22T21:09:35.977419Z",
    "holder": "run-20261122T175721Z-2d748c8e"
   }
  },
@@ -166915,7 +166915,7 @@
     }
    ],
    "desk": {
-    "asOf": "2026-11-22T18:44:57.712341Z",
+    "asOf": "2026-11-22T20:39:34.330536Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -167438,7 +167438,17 @@
       "subject": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d"
      },
      {
-      "detail": "last scheduled run was 495h ago (limit 48h).",
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1"
+     },
+     {
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-labels-sync-yml:5bbae5258760516f"
+     },
+     {
+      "detail": "last scheduled run was 497h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
      },
@@ -167471,7 +167481,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 4 pending action(s) (agent.verify), record each with `gaia steward full record run-20261122T175721Z-2d748c8e <stepId> --input FILE`, then `gaia steward full run --resume run-20261122T175721Z-2d748c8e`",
    "options": {
     "afk": true,
     "agents": true,
@@ -168620,7 +168630,7 @@
    "sequence": 63,
    "sourceHead": "9ef06ede20db64c658e4f8d30a0c69c564b44d98",
    "startedAt": "2026-11-22T17:57:21.507683Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-11-22T17:57:21.507683Z",
@@ -168750,7 +168760,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T20:39:25.613968Z",
+ "updatedAt": "2026-11-22T20:39:35.978040Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
