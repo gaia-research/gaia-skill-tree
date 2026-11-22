@@ -38,6 +38,8 @@ from gaia_cli.steward.primitives import SensorUnavailable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INTEGRATION = "dev/integration"
+CAMPAIGN_BRANCH = "dev/steward-integration"
+CAMPAIGN_CLOCK = "2026-11-22T18:00:00+00:00"
 HYDROGEN_ROSTER_DECISION = "steward-agy-hydrogen-roster-2026-11-22"
 
 
@@ -200,6 +202,23 @@ def makeRunner(repo: Path, store: Any, sensors: Sequence[Any], **overrides: Any)
     config = FullRunConfig(**options)
     config.controller_factory = lambda: StewardController(sensors=tuple(sensors))
     return FullRunner(config)
+
+
+def makeCampaignFixture(tmp_path: Path, *, mirrorDrift: bool = False) -> tuple[Path, Path]:
+    repo, bare = makeFixture(tmp_path, mirrorDrift=mirrorDrift)
+    git(repo, "push", "-q", "origin", f"main:refs/heads/{CAMPAIGN_BRANCH}")
+    return repo, bare
+
+
+def makeCampaignRunner(repo: Path, store: Any, sensors: Sequence[Any], **overrides: Any) -> FullRunner:
+    options: dict[str, Any] = dict(
+        integration_branch=CAMPAIGN_BRANCH,
+        trigger="manual",
+        clock=Clock(CAMPAIGN_CLOCK),
+        roster_decision=HYDROGEN_ROSTER_DECISION,
+    )
+    options.update(overrides)
+    return makeRunner(repo, store, sensors, **options)
 
 
 def fileStore(tmp_path: Path) -> FileLedgerStore:
@@ -437,20 +456,20 @@ def test_default_run_refuses_gemini_4_hydrogen_for_builder_and_verifier(tmp_path
 def test_missing_open_or_rejected_roster_decision_fails_closed_on_start_and_record(
     tmp_path: Path, recordOverrides: dict[str, Any] | None
 ) -> None:
-    repo, _ = makeFixture(tmp_path)
+    repo, _ = makeCampaignFixture(tmp_path)
     store = fileStore(tmp_path)
     sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
     if recordOverrides is not None:
         writeRosterDecision(repo, **recordOverrides)
 
-    runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    runner = makeCampaignRunner(repo, store, [sensor])
     with pytest.raises(FullRunError):
         runner.start("full")
     assert not store.path.exists()
 
     # Now start validly, then revoke/remove the decision file before record() and resume().
     decisionPath = writeRosterDecision(repo, status="decided", resolution="approved")
-    liveRunner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    liveRunner = makeCampaignRunner(repo, store, [sensor])
     view = liveRunner.start("full")
     buildStep = view.actions[0]["stepId"]
 
@@ -470,12 +489,12 @@ def test_missing_open_or_rejected_roster_decision_fails_closed_on_start_and_reco
 
 
 def test_mismatched_roster_decision_against_recorded_run_fails_closed(tmp_path: Path) -> None:
-    repo, _ = makeFixture(tmp_path)
+    repo, _ = makeCampaignFixture(tmp_path)
     store = fileStore(tmp_path)
     writeRosterDecision(repo)
     sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
 
-    runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    runner = makeCampaignRunner(repo, store, [sensor])
     view = runner.start("full")
     buildStep = view.actions[0]["stepId"]
 
@@ -496,21 +515,84 @@ def test_mismatched_roster_decision_against_recorded_run_fails_closed(tmp_path: 
 
 
 def test_default_run_cannot_be_retroactively_widened_with_campaign_roster(tmp_path: Path) -> None:
-    repo, _ = makeFixture(tmp_path)
+    repo, _ = makeCampaignFixture(tmp_path)
     store = fileStore(tmp_path)
     writeRosterDecision(repo)
     sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
 
-    defaultRunner = makeRunner(repo, store, [sensor])
+    defaultRunner = makeCampaignRunner(repo, store, [sensor], roster_decision=None)
     view = defaultRunner.start("full")
     buildStep = view.actions[0]["stepId"]
     assert "rosterDecision" not in ledgerDoc(store)["runs"][view.runId]
 
-    widenedRunner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    widenedRunner = makeCampaignRunner(repo, store, [sensor])
     with pytest.raises(FullRunError, match="conflicting"):
         widenedRunner.resume(view.runId)
     with pytest.raises(RecordRefused, match="conflicting"):
         widenedRunner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"integration_branch": "dev/integration"},
+        {"integration_branch": None},
+        {"trigger": "scheduled"},
+        {"clock": Clock("2026-10-20T00:00:00+00:00")},
+        {"clock": Clock("2026-11-25T00:00:00+00:00")},
+    ],
+)
+def test_hydrogen_roster_decision_enforces_campaign_scope_on_start(
+    tmp_path: Path, overrides: dict[str, Any]
+) -> None:
+    repo, _ = makeCampaignFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeCampaignRunner(repo, store, [sensor], **overrides)
+    with pytest.raises(FullRunError):
+        runner.start("full")
+    assert not store.path.exists()
+
+
+@pytest.mark.parametrize(
+    "field,badValue",
+    [
+        ("integrationBranch", "dev/integration"),
+        ("integrationBranch", None),
+        ("trigger", "scheduled"),
+        ("startedAt", "2026-10-20T00:00:00Z"),
+        ("startedAt", "2026-11-25T00:00:00Z"),
+        ("startedAt", "not-a-timestamp"),
+        ("startedAt", None),
+    ],
+)
+def test_hydrogen_roster_decision_enforces_persisted_run_scope_on_resume_and_record(
+    tmp_path: Path, field: str, badValue: Any
+) -> None:
+    repo, _ = makeCampaignFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeCampaignRunner(repo, store, [sensor])
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+
+    def tamper(doc: dict[str, Any]) -> None:
+        doc["runs"][view.runId][field] = badValue
+
+    editLedger(store, tamper)
+
+    with pytest.raises(FullRunError):
+        runner.resume(view.runId)
+    with pytest.raises(RecordRefused):
+        runner.record(
             view.runId,
             buildStep,
             {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},

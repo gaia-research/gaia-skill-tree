@@ -13,10 +13,11 @@
 
 - Verified `gh auth status` (`mbtiongson1`), Git identity, `gaia whoami` (`mbtiongson1`, Verifier), `agy models`, and non-interactive `agy --model gemini-4-hydrogen-high` dispatch.
 - Live `origin/steward/ledger` size was `10,130,806` bytes (~9.66 MiB, exceeding the 8 MiB default); applied founder-approved `GAIA_STEWARD_LEDGER_MAX_BYTES=67108864` (`steward-ledger-capacity-64mib-2283`).
-- Narrowly scoped roster authorization amendment landed at `f21f1a19d`:
-  - `founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json` (`status: decided`, `resolution: approved`, `landedIn: branch:dev/steward-integration`)
-  - `src/gaia_cli/steward/fullrun.py` and `src/gaia_cli/commands/steward.py` (`BUILDERMODELS` and `VERIFIERMODELS` keep global defaults unchanged; `"gemini-4-hydrogen"` is enabled strictly via campaign-scoped `rosterDecision` / `--roster-decision` / `GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22` backed by the decided, approved decision record, preserving `forbiddenAgentIds` verifier independence)
-  - `tests/steward/test_fullrun.py` and `tests/steward/test_fullrun_scenarios.py` (208 tests passed)
+- Phase 0 roster authorization before `run-20261122T175721Z-2d748c8e` landed at `f21f1a19d`:
+  - Added `founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json` (`status: decided`, `resolution: approved`, `landedIn: branch:dev/steward-integration`) and temporarily included `"gemini-4-hydrogen"` directly in `BUILDERMODELS` and `VERIFIERMODELS` in `src/gaia_cli/steward/fullrun.py` (with `forbiddenAgentIds` verifier independence preserved) so the historical run could record Hydrogen outcomes.
+- Post-run PR #2491 review hardening (starting in `28e4e801b` and its follow-up scope-binding fix):
+  - `src/gaia_cli/steward/fullrun.py` and `src/gaia_cli/commands/steward.py` restored the unchanged global `BUILDERMODELS` and `VERIFIERMODELS` defaults and gated `"gemini-4-hydrogen"` strictly behind `--roster-decision` / `GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22`, backed by the decided, approved decision record and bound to `trigger == "manual"`, `integrationBranch == "dev/steward-integration"`, and run timestamps in `2026-11-22T00:00:00Z`–`2026-11-25T00:00:00Z`.
+  - The already-completed historical run `run-20261122T175721Z-2d748c8e` on `steward/ledger` was not rewritten and carries no retroactive `rosterDecision` field.
 
 ---
 
@@ -79,6 +80,7 @@ From `run-20261122T175721Z-2d748c8e` desk (`84` open Class C debts across `9` de
 - **Consolidated PR:** [#2491](https://github.com/gaia-research/gaia-skill-tree/pull/2491) (`dev/steward-integration` → `main`)
 - **Workflow Hygiene Baseline Prune:** `python3 scripts/check_workflow_hygiene.py --prune-baseline` removed the 6 newly fixed jobs (`cli-wrapper.yml:test`, `docs-cohesion.yml:cohesion`, `fast-track-ci.yml:fast-track`, `intake-approval.yml:evidence-approved`, `intake-approval.yml:topology-approved`, `labels-sync.yml:labels`) from `scripts/lint/workflow-timeout-baseline.json` so `check_workflow_hygiene.py --stale fail --base-ref origin/main` passes.
 - **Independent Hydrogen Review (`agy-hydrogen-reviewer-integration`):** **PASS** across workflow diffs (`workflowproof.prove_timeout_additions` = 0 violations, `CiWorkflowSensor` = 0 findings on all 5 files), both `steward-decision-v1` records, `fullrun.py` scope/ceilings/independence, PR #2471 byte-identity, and 0 leaked `.gaia/steward/` or Class P files.
+- **Post-Review Scope-Binding Fix (PR #2491):** Bound `steward-agy-hydrogen-roster-2026-11-22` in `src/gaia_cli/steward/fullrun.py` (`CAMPAIGN_ROSTER_MODELS` and `_allowedModels`) to `trigger == "manual"`, `integrationBranch == "dev/steward-integration"`, and run timestamps in `2026-11-22T00:00:00Z`–`2026-11-25T00:00:00Z` (enforced on both `start()` via `config`/`clock()` and `resume()`/`record()`/`reverify_escalated()` via persisted run fields), updated `founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json` to document these bounds, and updated positive/negative campaign-roster tests (`PYTHONPATH=src python3 -m pytest tests/steward/test_fullrun.py tests/steward/test_fullrun_scenarios.py tests/steward/test_fullrun_cli.py tests/steward/test_founder_records.py tests/steward/test_steward_reverify.py tests/steward/test_desk.py -q` — **280 passed**).
 - `python3 scripts/validate.py` — **PASSED** (317 skills, 501 edges, all 11 checks)
 - `python3 scripts/sync_agent_skill_mirror.py --check` — **PASSED**
 - `python3 scripts/sync_bundled_schemas.py --check` — **PASSED**

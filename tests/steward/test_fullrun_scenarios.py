@@ -26,6 +26,8 @@ from gaia_cli.steward.primitives import SensorUnavailable
 from tests.steward.sensor_fixtures import make_repo
 from tests.steward.test_fullrun import (
     BUILD,
+    CAMPAIGN_BRANCH,
+    CAMPAIGN_CLOCK,
     Clock,
     INTEGRATION,
     VERIFY,
@@ -38,6 +40,7 @@ from tests.steward.test_fullrun import (
     editLedger,
     fileStore,
     git,
+    makeCampaignFixture,
     makeFixture,
     makeRunner,
     pinMaxInFlight,
@@ -1469,14 +1472,21 @@ def test_class_a_no_change_is_retried_when_the_integration_base_later_gains_the_
 def test_campaign_scoped_hydrogen_roster_decision_end_to_end(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, via: str
 ) -> None:
-    repo, _bare, sensor, store, _ = hygieneRunner(tmp_path)
+    repo, _bare = makeCampaignFixture(tmp_path)
+    sensor = StubSensor(HYGIENE, "repository_hygiene", ["leaked-artifact"])
+    store = fileStore(tmp_path)
     writeRosterDecision(repo, HYDROGEN_ROSTER_DECISION, status="decided", resolution="approved")
 
+    campaignArgs: dict[str, Any] = {
+        "integration_branch": CAMPAIGN_BRANCH,
+        "trigger": "manual",
+        "clock": Clock(CAMPAIGN_CLOCK),
+    }
     if via == "env":
         monkeypatch.setenv("GAIA_STEWARD_ROSTER_DECISION", HYDROGEN_ROSTER_DECISION)
-        runner = makeRunner(repo, store, [sensor])
+        runner = makeRunner(repo, store, [sensor], **campaignArgs)
     else:
-        runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+        runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION, **campaignArgs)
 
     view = runner.start("full")
     assert view.status == "awaiting-action"

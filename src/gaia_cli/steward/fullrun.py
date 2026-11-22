@@ -137,10 +137,14 @@ VERIFIERMODELS = ("sonnet", "copilot", "codex", "pi")
 BADEFFORTS = frozenset({"", "default", "inherit"})
 ROSTER_DECISION_ENV = "GAIA_STEWARD_ROSTER_DECISION"
 ROSTER_DECISION_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-CAMPAIGN_ROSTER_MODELS: dict[str, dict[str, tuple[str, ...]]] = {
+CAMPAIGN_ROSTER_MODELS: dict[str, dict[str, Any]] = {
     "steward-agy-hydrogen-roster-2026-11-22": {
         "builder": ("gemini-4-hydrogen",),
         "verifier": ("gemini-4-hydrogen",),
+        "triggers": ("manual",),
+        "integrationBranches": ("dev/steward-integration",),
+        "notBefore": datetime(2026, 11, 22, 0, 0, 0, tzinfo=timezone.utc),
+        "expiresAt": datetime(2026, 11, 25, 0, 0, 0, tzinfo=timezone.utc),
     },
 }
 
@@ -615,7 +619,32 @@ class FullRunner:
                 f"campaign roster decision {decisionId} is not decided and approved "
                 f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
             )
-        return base + CAMPAIGN_ROSTER_MODELS[decisionId][role]
+        spec = CAMPAIGN_ROSTER_MODELS[decisionId]
+        trigger = run.get("trigger") if run is not None else self.config.trigger
+        if trigger not in spec["triggers"]:
+            raise FullRunError(
+                f"campaign roster decision {decisionId} is not authorized for trigger {trigger!r}"
+            )
+        branch = run.get("integrationBranch") if run is not None else self.config.integration_branch
+        if branch not in spec["integrationBranches"]:
+            raise FullRunError(
+                f"campaign roster decision {decisionId} is not authorized for integration branch {branch!r}"
+            )
+        if run is not None:
+            try:
+                runTime = parseTime(run.get("startedAt"))
+            except ValueError as exc:
+                raise FullRunError(
+                    f"campaign roster decision {decisionId} requires valid startedAt: {exc}"
+                ) from exc
+        else:
+            runTime = self.config.clock().astimezone(timezone.utc)
+        if not (spec["notBefore"] <= runTime < spec["expiresAt"]):
+            raise FullRunError(
+                f"campaign roster decision {decisionId} is outside authorized campaign window "
+                f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {runTime.isoformat()})"
+            )
+        return base + spec[role]
 
     # ------------------------------------------------------------------
     # public API
