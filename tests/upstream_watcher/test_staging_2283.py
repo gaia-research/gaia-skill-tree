@@ -797,17 +797,29 @@ def test_workflow_default_has_no_staging_and_keeps_the_deployed_contract(tmp_pat
     assert result.returncode == 0 and "--staging" not in calls[0]
 
 
-def test_workflow_variable_weekly_moves_the_schedule_onto_staged_batch_only_when_v2_is_on(tmp_path):
-    (tmp_path / "a").mkdir()
-    result, calls = _run_block_with(tmp_path / "a", "schedule", {"STAGING_VAR": "weekly", "V2_ENABLED": "true",
-                                                                  "STAGING_INITIALIZED": "true"})
+def test_workflow_scheduled_weekly_is_refused_and_dispatch_weekly_still_needs_v2(tmp_path):
+    for name, env in [
+        ("ready", {"STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true"}),
+        ("no-v2", {"STAGING_VAR": "weekly", "V2_ENABLED": ""}),
+    ]:
+        (tmp_path / name).mkdir()
+        result, calls = _run_block_with(tmp_path / name, "schedule", env)
+        assert result.returncode == 1 and calls == [], (
+            name, "the schedule keeps legacy fanout; weekly staging needs a separate rollout")
+        assert "separate rollout" in result.stdout + result.stderr
+    # The dispatch route retains the rollout contract an authorized weekly cutover will need.
+    (tmp_path / "dispatch-no-v2").mkdir()
+    result, calls = _run_block_with(tmp_path / "dispatch-no-v2", "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "batch", "INPUT_APPLY": "true", "V2_ENABLED": ""})
+    assert result.returncode == 1 and calls == [], "fails closed: staged writes still need STEWARD_ISSUE_HYGIENE_V2"
+    (tmp_path / "dispatch-ready").mkdir()
+    result, calls = _run_block_with(tmp_path / "dispatch-ready", "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "batch", "INPUT_APPLY": "true", "V2_ENABLED": "true",
+        "STAGING_INITIALIZED": "true"})
     assert result.returncode == 0
     assert "--child-mode batch" in calls[0] and "--apply" in calls[0] and "--staging-initialized" in calls[0]
     assert "--staging weekly --staging-journal generated-output/staging-journal.json" in calls[0]
-    assert "--staging-bootstrap" not in calls[0], "the schedule never bootstraps"
-    (tmp_path / "b").mkdir()
-    result, calls = _run_block_with(tmp_path / "b", "schedule", {"STAGING_VAR": "weekly", "V2_ENABLED": ""})
-    assert result.returncode == 1 and calls == [], "fails closed: staged writes still need STEWARD_ISSUE_HYGIENE_V2"
+    assert "--staging-bootstrap" not in calls[0]
 
 
 def test_workflow_dispatch_staging_rules(tmp_path):
@@ -837,7 +849,7 @@ def test_workflow_bootstrap_is_an_explicit_dispatch_input_only(tmp_path):
     (tmp_path / "b").mkdir()
     result, calls = _run_block_with(tmp_path / "b", "schedule", {
         "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true", "INPUT_STAGING_BOOTSTRAP": "true"})
-    assert result.returncode == 0 and "--staging-bootstrap" not in calls[0]
+    assert result.returncode == 1 and calls == [], "the schedule never bootstraps: it never runs staged"
 
 
 def test_workflow_escalation_never_stages(tmp_path):
@@ -864,13 +876,15 @@ def test_workflow_cache_steps_run_only_when_staging_is_on_and_triggers_are_uncha
     assert doc["permissions"] == {"issues": "write", "contents": "read"}
 
 
-def test_workflow_scheduled_staging_requires_the_durable_initialized_marker(tmp_path):
-    for name, marker, code in [("unset", "", 1), ("false", "false", 1), ("true", "true", 0)]:
+def test_workflow_scheduled_staging_is_refused_for_every_marker_value(tmp_path):
+    # The durable marker still governs a dispatched staged cutover (see the test below); the
+    # schedule refuses weekly staging before that branch, so no marker value can enable it.
+    for name, marker in [("unset", ""), ("false", "false"), ("true", "true")]:
         (tmp_path / name).mkdir()
         result, calls = _run_block_with(tmp_path / name, "schedule", {
             "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": marker})
-        assert result.returncode == code, (name, result.stdout)
-        assert (calls == []) is (code == 1), "refused before the watcher runs"
+        assert result.returncode == 1 and calls == [], (name, result.stdout)
+        assert "separate rollout" in result.stdout
 
 
 def test_workflow_dispatch_passes_the_initialized_marker_so_a_loss_is_recognised(tmp_path):
