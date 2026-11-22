@@ -8,9 +8,9 @@ import unicodedata
 from decimal import Decimal
 from typing import Literal
 
-INDEX_BUILDER_VERSION = "skill-index-builder/0.1.0"
+INDEX_BUILDER_VERSION = "skill-index-builder/0.2.0"
 SOURCE = "https://gaiaskilltree.com"
-SOURCE_WORKFLOW = "gaia-skill-tree/scripts/generateNamedIndex.py -> docs/graph/named/index.json"
+SOURCE_WORKFLOW = "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json"
 INDEX_FIELDS = (
     "name",
     "id",

@@ -1,4 +1,40 @@
-# Retrieval expansion provenance
+# Arbor retrieval index
+
+The Tree publishes [`gaia.skill-index/v2`](../contracts/skill-index.schema.json)
+at `docs/graph/arbor/skill-index.json` (public path `/graph/arbor/skill-index.json`).
+`gaia dev docs` builds it from a freshly generated `registry/named-skills.json`
+(Class P) and this directory's `expansions.json`. `gaia dev docs --check` compares
+its exact bytes. This artifact contains no `invocation`, deny list, consumer
+installability assessments, relevance floor, or floor calibration. The legacy
+`installable`/`unreachable` fields reflect link shape and registry metadata, not
+verified installability. Missing or stale expansions leave a skill indexed on
+its original fields; stale rows have `retrieval.stale: true` and no expansion
+phrases or terms.
+
+`sourceRevision` is a content-addressed named-corpus revision, not a Git commit.
+It equals `sourceDigest`: `sha256:` plus the SHA-256 of the same normalized input.
+The input is compact, ASCII-escaped JSON sorted by object key, containing the
+latest declared `updatedAt` day and the deduplicated named rows sorted by ID in
+their classified or unclassified group. Only builder-consumed skill fields and
+the two consumed link fields are included. The projection generation clock,
+other fields, and the expansions themselves are excluded from this **named**
+revision. Changes to used expansions still change the artifact and are checked
+byte for byte. `generatedAt` is midnight UTC of that latest declared day, not
+build, publication, or consumer acquisition time.
+
+```sh
+python scripts/buildArborSkillIndex.py plan                           # local public named mirror
+python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json
+python scripts/buildArborSkillIndex.py build                          # local Class P input
+python scripts/buildArborSkillIndex.py check                          # same input, read-only
+```
+
+`plan` lists missing and stale IDs with expected fingerprints (and stored
+fingerprints when present), counts current expansions, and lists orphan IDs.
+It does not generate data. Expansion changes remain reviewed data changes; the
+builder and CI do not contact a model or the network.
+
+## Expansion provenance
 
 The three expansion files are byte-for-byte copies of
 `packages/core/bench/corpus/` in the Skill Heaven repository. Upstream commit

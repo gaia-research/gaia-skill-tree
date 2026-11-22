@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import shutil
 import sys
-import pytest
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,13 +23,26 @@ def loadBuildDocs():
     return module
 
 
-def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, monkeypatch):
+@pytest.fixture
+def arborRepo(tmp_path, monkeypatch):
     buildDocs = loadBuildDocs()
     monkeypatch.setattr(buildDocs, "ROOT", tmp_path)
-    shutil.copytree(
-        ROOT / "registry" / "arbor" / "contracts",
-        tmp_path / "registry" / "arbor" / "contracts",
-    )
+    registry = tmp_path / "registry"
+    shutil.copytree(ROOT / "registry" / "arbor" / "contracts", registry / "arbor" / "contracts")
+    expansions = registry / "arbor" / "retrieval" / "expansions.json"
+    expansions.parent.mkdir()
+    expansions.write_text("{}", encoding="utf-8")
+    named = registry / "named-skills.json"
+    named.write_text(json.dumps({
+        "buckets": {},
+        "awaitingClassification": [{"id": "tester/skill", "name": "Skill",
+                                    "description": "A fixture skill", "updatedAt": "2026-11-02"}],
+    }), encoding="utf-8")
+    return buildDocs
+
+
+def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, arborRepo):
+    buildDocs = arborRepo
     outside = tmp_path / "docs" / "graph" / "untouched.json"
     outside.parent.mkdir(parents=True)
     outside.write_text("keep", encoding="utf-8")
@@ -40,6 +55,10 @@ def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, monkeypa
         for path in (tmp_path / "docs" / "graph" / "arbor").rglob("*")
         if path.is_file()
     }
+    index = json.loads(first[Path("skill-index.json")])
+    assert index["stats"]["docs"] == 1
+    assert index["docs"][0]["id"] == "tester/skill"
+    assert buildDocs.build_arbor_projection(check=True) is False
     stale = tmp_path / "docs" / "graph" / "arbor" / "stale.txt"
     stale.write_text("stale", encoding="utf-8")
     assert buildDocs.build_arbor_projection(check=True) is True
@@ -58,14 +77,9 @@ def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, monkeypa
 
 @pytest.mark.parametrize("shape", ["root", "parent", "nested", "leaf"])
 def test_arbor_publisher_rejects_symlinked_managed_paths_without_deleting_target(
-    tmp_path, monkeypatch, shape
+    tmp_path, arborRepo, shape
 ):
-    buildDocs = loadBuildDocs()
-    monkeypatch.setattr(buildDocs, "ROOT", tmp_path)
-    shutil.copytree(
-        ROOT / "registry" / "arbor" / "contracts",
-        tmp_path / "registry" / "arbor" / "contracts",
-    )
+    buildDocs = arborRepo
     buildDocs.build_arbor_projection(check=False)
 
     outside = tmp_path / "outside"

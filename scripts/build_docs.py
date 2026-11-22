@@ -1024,45 +1024,32 @@ def _failure_detail(output: str, tail_lines: int = 12) -> str:
     return "\n".join("  " + line for line in lines) + hint
 
 
-def build_named_index(check: bool) -> bool:
-    """Run generateNamedIndex.py and compare against registry/named-skills.json."""
+def build_named_index(check: bool, out_path: Path) -> bool:
+    """Generate a fresh Class P candidate for comparison and downstream builders."""
     script = SCRIPTS / "generateNamedIndex.py"
-    if not script.exists():
-        return False
     committed = ROOT / "registry" / "named-skills.json"
-    with tempfile.TemporaryDirectory() as tmp:
-        out_path = Path(tmp) / "named-skills.json"
-        rc, output = _run_script(script, ["--out", str(out_path)] + (["--no-frontmatter-sync"] if check else []))
-        if rc != 0:
-            if check:
-                print(f"diff registry/named-skills.json (regen failed: rc={rc})")
-                print(output)
-            raise RuntimeError(
-                f"named-skills.json regen failed: rc={rc}\n{_failure_detail(output)}"
-            )
-        if not committed.exists():
-            if check:
-                print("diff registry/named-skills.json (missing committed file)")
-                return True
-            # Bootstrap: registry/named-skills.json is Class P and gitignored,
-            # so a fresh clone / CI runner starts without it. Downstream steps
-            # (api-projection, docs-named-index, docs-index, syncDocsGraphAssets)
-            # CONSUME it, and nothing materializes it until tree-md's
-            # generateProjections rebuilds it much later — so they all die on
-            # ENOENT. This step already generated a good copy; write it out
-            # instead of reporting "changed" and leaving the path missing.
-            committed.parent.mkdir(parents=True, exist_ok=True)
-            committed.write_bytes(out_path.read_bytes())
-            return True
+    rc, output = _run_script(script, ["--out", str(out_path)] + (["--no-frontmatter-sync"] if check else []))
+    if rc != 0:
         if check:
-            if _equal_ignoring_dates(committed, out_path):
-                return False
-            print("diff registry/named-skills.json")
+            print(f"diff registry/named-skills.json (regen failed: rc={rc})")
+            print(output)
+        raise RuntimeError(
+            f"named-skills.json regen failed: rc={rc}\n{_failure_detail(output)}"
+        )
+    if check:
+        if not committed.exists():
+            print("diff registry/named-skills.json (missing committed file)")
             return True
-        if filecmp.cmp(committed, out_path, shallow=False):
+        if _equal_ignoring_dates(committed, out_path):
             return False
-        committed.write_bytes(out_path.read_bytes())
+        print("diff registry/named-skills.json")
         return True
+    if committed.exists() and filecmp.cmp(committed, out_path, shallow=False):
+        return False
+    # Bootstrap Class P in a fresh clone for downstream consumers of this path.
+    committed.parent.mkdir(parents=True, exist_ok=True)
+    committed.write_bytes(out_path.read_bytes())
+    return True
 
 
 # Threaded state: tracks whether the Trust Ledger was evaluated as routine (warn-only).
@@ -1370,7 +1357,7 @@ def build_benchmark_projection(check: bool) -> bool:
         return "nothing changed" not in result.stdout
 
 
-def build_arbor_projection(check: bool) -> bool:
+def build_arbor_projection(check: bool, named_projection: Path | None = None) -> bool:
     """Project immutable Arbor sources into the owned Class S artifact directory."""
 
     from gaia_cli.arbor import (
@@ -1382,6 +1369,12 @@ def build_arbor_projection(check: bool) -> bool:
         managedPath,
         replay,
         serializeRecord,
+    )
+    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes
+
+    # Validate retrieval bytes before changing any Arbor outputs.
+    index_bytes = expectedSkillIndexBytes(
+        ROOT, named_projection if named_projection is not None else managedPath(ROOT, *Path(CLASS_P).parts),
     )
 
     # One operation keeps every tracked Arbor output coherent (#2441): the
@@ -1412,6 +1405,7 @@ def build_arbor_projection(check: bool) -> bool:
         relative: serializeRecord(record)
         for relative, record in projection.items()
     }
+    expected[ARTIFACT] = index_bytes
     actual = {}
     if committed.exists():
         actual = {
@@ -2178,7 +2172,20 @@ def main(argv: list[str] | None = None) -> int:
     # diffs against the committed copy. CSS tokens are already covered above;
     # syncDocsGraphAssets fans out gaia.json / tree.md / named-index — the
     # named-index drift specifically is the one most likely to land out of sync.
-    named_index_changed = _run_step("named-index", build_named_index, args.check)
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh_named = Path(tmp) / "named-skills.json"
+        named_index_changed = _run_step(
+            "named-index", partial(build_named_index, out_path=fresh_named), args.check
+        )
+        # Use the newly generated Class P input, not a possibly stale local
+        # registry cache or public mirror (especially in --check mode).
+        before_arbor = len(warnings)
+        arbor_changed = _run_step(
+            "arbor-projection", partial(build_arbor_projection, named_projection=fresh_named), args.check
+        )
+        if not args.check and len(warnings) > before_arbor:
+            print(warnings[-1], file=sys.stderr)
+            return 1
     docs_named_changed = _run_step("docs-named-index", build_docs_named_index, args.check)
     # Must run AFTER docs-named-index: the installability projection reads the
     # Class S mirror docs/graph/named/index.json (see installability.py
@@ -2187,7 +2194,6 @@ def main(argv: list[str] | None = None) -> int:
     installability_changed = _run_step(
         "installability-projection", build_installability_projection, args.check
     )
-    arbor_changed = _run_step("arbor-projection", build_arbor_projection, args.check)
     trust_ledger_changed = _run_step("trust-ledger", build_trust_ledger, args.check)
     api_changed = _run_step("api-projection", build_api_projection, args.check)
     challenge_proj_changed = _run_step("challenge-projection", build_challenge_projection, args.check)
