@@ -1,5 +1,5 @@
 {
- "generation": 2041,
+ "generation": 2042,
  "lane": {
   "entries": [
    {
@@ -166535,6 +166535,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
      "emittedAt": "2026-11-22T18:04:55.890294Z",
      "idempotencyKey": "dispatch-fcd3113f87d4eb8c9905:2",
+     "outcome": {
+      "agentId": "agy-hydrogen-builder-70c6c5849b04-a2",
+      "diffPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.diff",
+      "effort": "high",
+      "model": "gemini-4-hydrogen",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.proof.json",
+      "summary": "Added timeout-minutes: 30 to job test in .github/workflows/cli-wrapper.yml based on 44/50 successful completed runs (p95=588s, max=1066s, ceil5(26.65m)=30m via workflowproof history)."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -166556,7 +166565,8 @@
       },
       "promptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-22T19:28:32.674925Z",
+     "status": "done",
      "stepId": "build:70c6c5849b04:2",
      "type": "agent.build"
     },
@@ -166688,6 +166698,18 @@
      "model": "gemini-4-hydrogen",
      "role": "builder",
      "stepId": "build:7e42a9299170:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-builder-70c6c5849b04-a2",
+     "at": "2026-11-22T19:28:32.674975Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "builder",
+     "stepId": "build:70c6c5849b04:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -168345,7 +168367,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
+     "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.diff",
+     "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.proof.json",
+     "stepId": "build:70c6c5849b04:2"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -168398,11 +168427,11 @@
      "stepId": "build:7e42a9299170:2"
     },
     {
-     "at": "2026-11-22T18:04:55.890294Z",
+     "at": "2026-11-22T19:28:32.674925Z",
      "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
      "idempotencyKey": "dispatch-fcd3113f87d4eb8c9905:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:70c6c5849b04:2"
     },
     {
@@ -168445,11 +168474,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-22T19:28:19.714925Z"
+   "updatedAt": "2026-11-22T19:28:32.674925Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T19:28:19.719947Z",
+ "updatedAt": "2026-11-22T19:28:32.678767Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -175696,13 +175725,33 @@
      "stepId": "verify:70c6c5849b04:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-builder-70c6c5849b04-a2",
+     "at": "2026-11-22T19:28:32.674975Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "builder",
+     "stepId": "build:70c6c5849b04:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "dev/steward-integration",
    "branch": "steward/b/workflow-hygiene-70c6c5849b04",
-   "build": null,
+   "build": {
+    "agentId": "agy-hydrogen-builder-70c6c5849b04-a2",
+    "attempt": 2,
+    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.diff",
+    "dispatchId": "dispatch-fcd3113f87d4eb8c9905",
+    "noChange": false,
+    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-70c6c5849b04.proof.json",
+    "recordedAt": "2026-11-22T19:28:32.674975Z",
+    "summary": "Added timeout-minutes: 30 to job test in .github/workflows/cli-wrapper.yml based on 44/50 successful completed runs (p95=588s, max=1066s, ceil5(26.65m)=30m via workflowproof history)."
+   },
    "createdAt": "2026-11-07T22:34:17.166999Z",
    "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
    "dispatchId": "dispatch-fcd3113f87d4eb8c9905",
@@ -175735,7 +175784,7 @@
    "runId": "run-20261122T175721Z-2d748c8e",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-11-22T18:04:55.890294Z",
+   "updatedAt": "2026-11-22T19:28:32.674975Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8": {
