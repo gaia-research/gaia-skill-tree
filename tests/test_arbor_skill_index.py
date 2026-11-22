@@ -83,7 +83,7 @@ def test_classification_trust_links_and_omissions():
     assert index["sourceVersion"] == "v8.4.1"
     assert (
         index["sourceWorkflow"]
-        == "gaia-skill-tree/scripts/generateNamedIndex.py -> docs/graph/named/index.json"
+        == "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json"
     )
     assert index["builder"] == {"version": "test/0.0.0", "expansion": "none"}
     health, bare, awaiting = index["docs"]

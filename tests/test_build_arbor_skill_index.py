@@ -1,0 +1,173 @@
+"""Tree-owned retrieval index: contract, drift gate, plan command, no invented facts."""
+
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft7Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from gaia_cli.arborSkillIndex import expansionFingerprint  # noqa: E402
+
+
+def _load():
+    spec = importlib.util.spec_from_file_location(
+        "buildArborSkillIndex", ROOT / "scripts" / "buildArborSkillIndex.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+builder = _load()
+SCHEMA = json.loads((ROOT / "registry/arbor/contracts/skill-index.schema.json").read_text("utf-8"))
+COMMITTED = json.loads((ROOT / "docs/graph/arbor/skill-index.json").read_text("utf-8"))
+
+
+def _skill(skill_id: str, day: str = "2026-11-02", **extra) -> dict:
+    return {"id": skill_id, "name": skill_id.split("/")[1].title(),
+            "description": f"Does {skill_id} things", "updatedAt": day, **extra}
+
+
+def _projection() -> dict:
+    return {
+        "buckets": {"testing": [_skill("a/one", tags=["ci"], evidence=["noise"]),
+                                _skill("a/two", day="2026-11-05")]},
+        "awaitingClassification": [_skill("b/three")],
+    }
+
+
+def _validator() -> Draft7Validator:
+    return Draft7Validator(SCHEMA, format_checker=FormatChecker())
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    shutil.copytree(ROOT / "registry/arbor/contracts", tmp_path / "registry/arbor/contracts")
+    (tmp_path / "registry/arbor/retrieval").mkdir(parents=True)
+    projection = tmp_path / "registry" / "named-skills.json"
+    projection.write_text(json.dumps(_projection()), encoding="utf-8")
+    expansions = {}
+    for skill in _projection()["buckets"]["testing"]:
+        expansions[skill["id"]] = {"expansions": ["a phrase"], "expandedBy": "test/0.0.0",
+                                   "expandedFrom": expansionFingerprint(skill)}
+    (tmp_path / "registry/arbor/retrieval/expansions.json").write_text(
+        json.dumps(expansions), encoding="utf-8")
+    monkeypatch.setattr(builder, "ROOT", tmp_path)
+    return tmp_path
+
+
+def test_committed_artifact_satisfies_contract_and_omits_unowned_facts():
+    _validator().validate(COMMITTED)
+    assert COMMITTED["schema"] == "gaia.skill-index/v2"
+    assert "floor" not in COMMITTED["stats"] and "floorCalibration" not in COMMITTED["stats"]
+    for doc in COMMITTED["docs"]:
+        assert "invocation" not in doc
+        if doc["retrieval"].get("stale"):
+            assert doc["retrieval"]["expansions"] == [] and doc["retrieval"]["terms"] == []
+    assert COMMITTED["stats"]["staleExpansions"] == sum(
+        bool(doc["retrieval"].get("stale")) for doc in COMMITTED["docs"])
+
+
+def test_contract_is_closed_to_unknown_fields():
+    for mutate in (
+        lambda d: d.update(extra=1),
+        lambda d: d["stats"].update(floor=0.3),
+        lambda d: d["stats"].update(floorCalibration={}),
+        lambda d: d["docs"][0].update(invocation="any"),
+        lambda d: d["docs"][0]["trust"].update(extra=1),
+        lambda d: d["docs"][0]["retrieval"].update(extra=1),
+        lambda d: d["docs"][0]["links"].update(installable=False),
+        lambda d: d["builder"].update(extra=1),
+    ):
+        broken = copy.deepcopy(COMMITTED)
+        mutate(broken)
+        assert not _validator().is_valid(broken)
+
+
+def test_stale_expansion_cannot_carry_terms_under_the_contract():
+    broken = copy.deepcopy(COMMITTED)
+    doc = next(d for d in broken["docs"] if d["retrieval"].get("stale"))
+    doc["retrieval"]["terms"] = ["leaked"]
+    assert not _validator().is_valid(broken)
+
+
+def test_build_is_deterministic_and_check_detects_drift(repo, capsys):
+    assert builder.main(["check"]) == 1  # nothing published yet
+    assert builder.main(["build"]) == 0
+    artifact = repo / "docs/graph/arbor/skill-index.json"
+    first = artifact.read_bytes()
+    assert builder.main(["check"]) == 0
+    assert builder.main(["build"]) == 0 and artifact.read_bytes() == first
+    artifact.write_bytes(first.replace(b'"docs": 3', b'"docs": 4'))
+    assert builder.main(["check"]) == 1
+    index = json.loads(first)
+    assert index["stats"]["docs"] == 3 and index["generatedAt"] == "2026-11-05T00:00:00.000Z"
+    assert all("invocation" not in doc for doc in index["docs"])
+    assert index["sourceRevision"] == index["sourceDigest"]
+
+
+def test_revision_ignores_unconsumed_fields_but_follows_consumed_ones(repo):
+    base = builder.expectedSkillIndexBytes(repo, repo / "registry/named-skills.json")
+    noisy = _projection()
+    noisy["buckets"]["testing"][0]["evidence"] = ["other noise"]
+    noisy["buckets"]["testing"][0]["links"] = {"other": "x"}
+    path = repo / "noisy.json"
+    path.write_text(json.dumps(noisy), encoding="utf-8")
+    assert builder.expectedSkillIndexBytes(repo, path) == base
+    noisy["buckets"]["testing"][0]["description"] = "Changed text"
+    path.write_text(json.dumps(noisy), encoding="utf-8")
+    changed = json.loads(builder.expectedSkillIndexBytes(repo, path))
+    assert changed["sourceDigest"] != json.loads(base)["sourceDigest"]
+    # The old expansion no longer matches its source text: published unenriched.
+    one = next(d for d in changed["docs"] if d["id"] == "a/one")
+    assert one["retrieval"]["stale"] is True
+    assert one["retrieval"]["expansions"] == [] and one["retrieval"]["terms"] == []
+
+
+def test_plan_reports_missing_stale_current_and_orphaned(repo):
+    projection = _projection()
+    projection["buckets"]["testing"][0]["description"] = "Changed text"
+    projection["awaitingClassification"].append(_skill("c/four"))
+    expansions = json.loads((repo / "registry/arbor/retrieval/expansions.json").read_text("utf-8"))
+    expansions["gone/skill"] = expansions["a/two"]
+    plan = builder.expansionPlan(projection, expansions)
+    assert plan["counts"] == {"corpus": 4, "current": 1, "missing": 2, "stale": 1, "orphaned": 1}
+    assert [row["id"] for row in plan["stale"]] == ["a/one"]
+    assert plan["stale"][0]["expandedFrom"] != plan["stale"][0]["fingerprint"]
+    assert [row["id"] for row in plan["missing"]] == ["b/three", "c/four"]
+    assert plan["orphaned"] == ["gone/skill"]
+
+
+def test_plan_cli_is_offline_and_writes_nothing(repo, capsys):
+    mirror = repo / "docs/graph/named"
+    mirror.mkdir(parents=True)
+    (mirror / "index.json").write_text(json.dumps(_projection()), encoding="utf-8")
+    before = sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file())
+    assert builder.main(["plan"]) == 0
+    assert json.loads(capsys.readouterr().out)["counts"]["missing"] == 1
+    assert sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file()) == before
+
+
+def test_malformed_projection_fails_closed(repo, capsys):
+    bad = _projection()
+    del bad["buckets"]["testing"][0]["updatedAt"]
+    (repo / "registry/named-skills.json").write_text(json.dumps(bad), encoding="utf-8")
+    assert builder.main(["build"]) == 1
+    assert not (repo / "docs/graph/arbor/skill-index.json").exists()
+    assert "updatedAt" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("path", ["scripts/buildArborSkillIndex.py", "src/gaia_cli/arborSkillIndex.py"])
+def test_builder_makes_no_network_or_model_call(path):
+    source = (ROOT / path).read_text("utf-8")
+    for needle in ("urllib", "requests", "http.client", "socket", "subprocess", "anthropic", "openai"):
+        assert needle not in source
