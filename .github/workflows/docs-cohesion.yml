@@ -145,9 +145,10 @@ jobs:
           # plain English word "rarity" doesn't false-positive). Dated
           # journals under docs/meta/ and docs/superpowers/ are historical
           # records and stay excluded, as does CONTEXT.md's own notice.
-          # docs/graph/arbor/skill-index.json is a generated retrieval index
-          # whose `terms` are tokens of skill descriptions (one real skill
-          # description uses the English word), not a rarity reference.
+          # Exactly docs/graph/arbor/skill-index.json is exempt: a generated
+          # retrieval index whose `terms` are tokens of skill descriptions (one
+          # real skill description uses the English word), not a rarity
+          # reference. The filter matches that path, not the file name.
           RARITY_HITS=$(grep -RnE \
                '"rarity"|rarityLabels|highestRarity|rs-legendary|\.rarity\b|rarity:' \
                docs/ scripts/ src/gaia_cli/ packages/ tests/ registry/schema/ \
@@ -155,8 +156,7 @@ jobs:
                --exclude-dir='meta' \
                --exclude-dir='superpowers' \
                --exclude-dir='node_modules' \
-               --exclude='skill-index.json' \
-               2>/dev/null || true)
+               2>/dev/null | grep -v '^docs/graph/arbor/skill-index\.json:' || true)
           HITS=$(printf '%s\n%s' "$HITS" "$RARITY_HITS" | sed '/^$/d')
 
           if [ -n "$HITS" ]; then
