@@ -217,7 +217,7 @@ def _indexed_skill(skill: dict, expansion: dict | None, classified: bool) -> dic
         "trust": {
             **({"level": level} if level else {}),
             **({"grade": grade} if grade else {}),
-            **({"trustNumber": skill["trustMagnitude"]} if "trustMagnitude" in skill else {}),
+            **({"trustNumber": skill["trustMagnitude"]} if skill.get("trustMagnitude") is not None else {}),
         },
         "retrieval": retrieval,
     }

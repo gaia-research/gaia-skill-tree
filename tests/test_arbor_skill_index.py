@@ -387,3 +387,14 @@ def test_builder_refuses_records_the_named_schema_forbids(field, value):
     projection = {"buckets": {"testing": [bad]}, "awaitingClassification": []}
     with pytest.raises(ValueError, match="acme/health"):
         buildSkillIndex(projection, None, **OPTIONS)
+
+
+def test_null_trust_magnitude_is_omitted_not_published_as_null():
+    projection = {
+        "buckets": {"testing": [{**NO_SOURCE, "trustMagnitude": None, "overallTrustGrade": "ungraded"}]},
+        "awaitingClassification": [],
+    }
+    doc = buildSkillIndex(projection, None, **OPTIONS)["docs"][0]
+    assert doc["trust"] == {"grade": "ungraded"}
+    zero = {"buckets": {"testing": [{**NO_SOURCE, "trustMagnitude": 0}]}, "awaitingClassification": []}
+    assert buildSkillIndex(zero, None, **OPTIONS)["docs"][0]["trust"] == {"trustNumber": 0}
