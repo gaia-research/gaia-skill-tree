@@ -1,5 +1,5 @@
 {
- "generation": 2069,
+ "generation": 2070,
  "lane": {
   "entries": [
    {
@@ -6900,7 +6900,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-22T19:29:39.410092Z",
-   "expiresAt": "2026-11-22T21:51:46.113836Z",
+   "expiresAt": "2026-11-22T21:51:57.232872Z",
    "holder": "run-20261122T175721Z-2d748c8e"
   }
  },
@@ -167083,16 +167083,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
-   "deferred": [
-    {
-     "debtId": "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1",
-     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
-    },
-    {
-     "debtId": "debt:workflow_hygiene:github-workflows-labels-sync-yml:5bbae5258760516f",
-     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
-    }
-   ],
+   "deferred": [],
    "desk": {
     "asOf": "2026-11-22T20:39:34.330536Z",
     "decisions": [
@@ -168718,49 +168709,20 @@
      "skippedActive": []
     },
     "verify": {
-     "deferred": [
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1",
-       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-labels-sync-yml:5bbae5258760516f",
-       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
-      }
-     ],
+     "deferred": [],
      "expired": [],
      "results": [
       {
-       "debtId": "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
-       "mode": "no-change",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-cli-wrapper-yml:3fcd5fcc3af0ce4d",
-       "receipt": "steward-20261122T193710Z-6c9375f79922853b",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-docs-cohesion-yml:331205eb910bc7e8",
-       "receipt": "steward-20261122T195415Z-4eaef4491742bc62",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
-       "receipt": "steward-20261122T201313Z-55380566689e2c2c",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      },
-      {
        "debtId": "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1",
-       "result": "deferred"
+       "receipt": "steward-20261122T204550Z-82ecf5ff38c577eb",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
       },
       {
        "debtId": "debt:workflow_hygiene:github-workflows-labels-sync-yml:5bbae5258760516f",
-       "result": "deferred"
+       "receipt": "steward-20261122T210225Z-6eed98bbdfa5fb1b",
+       "result": "awaiting-verifier",
+       "verdict": "pending"
       }
      ],
      "status": "awaiting-verifier"
@@ -168979,7 +168941,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T21:21:46.114727Z",
+ "updatedAt": "2026-11-22T21:21:57.233568Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
