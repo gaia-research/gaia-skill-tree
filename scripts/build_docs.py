@@ -1388,14 +1388,7 @@ def build_arbor_projection(check: bool) -> bool:
         replay,
         serializeRecord,
     )
-    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes
-    from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
-
-    # Validate retrieval bytes before changing any Arbor outputs.
-    index_bytes = expectedSkillIndexBytes(
-        ROOT,
-        _NAMED_CANDIDATE if _NAMED_CANDIDATE is not None else managedPath(ROOT, *Path(CLASS_P).parts),
-    )
+    from buildArborSkillIndex import ARTIFACT
 
     # One operation keeps every tracked Arbor output coherent (#2441): the
     # registry projection (profiles, runtime, edges.json) and the published
@@ -1425,33 +1418,15 @@ def build_arbor_projection(check: bool) -> bool:
         relative: serializeRecord(record)
         for relative, record in projection.items()
     }
-    expected[ARTIFACT] = index_bytes
+    # The retrieval index is published by its own step (build_arbor_skill_index)
+    # so its failure never blocks Arbor replay; this publisher leaves it alone.
     actual = {}
     if committed.exists():
         actual = {
             str(path.relative_to(committed)): path.read_bytes()
             for path in committed.rglob("*")
-            if path.is_file() or path.is_symlink()
+            if (path.is_file() or path.is_symlink()) and str(path.relative_to(committed)) != ARTIFACT
         }
-    if check and ARTIFACT in actual and actual[ARTIFACT] != expected[ARTIFACT]:
-        # Same gating rule as docs-named-index: routine trust/adoption-evidence
-        # and date drift is warn-only; structural drift stays a hard failure.
-        try:
-            material, blocking, routine = evaluateSkillIndexFreshness(
-                json.loads(actual[ARTIFACT]), json.loads(expected[ARTIFACT])
-            )
-        except ValueError:
-            material, blocking, routine = True, ["committed skill index is not valid JSON"], []
-        if material:
-            for reason in blocking:
-                print(f"skill index drift: {reason}")
-        else:
-            print(
-                f"::warning::docs/graph/arbor/skill-index.json has routine trust/adoption-evidence "
-                f"drift (warn-only: {len(routine)} change(s), no structural changes).",
-                file=sys.stderr,
-            )
-            expected[ARTIFACT] = actual[ARTIFACT]
     if actual == expected:
         return registryStale
     if check:
@@ -1469,6 +1444,8 @@ def build_arbor_projection(check: bool) -> bool:
     # Arbor owns this directory exclusively; stale cleanup cannot escape it.
     if committed.exists():
         for path in sorted(committed.rglob("*"), key=lambda item: len(item.parts), reverse=True):
+            if path == committed / ARTIFACT and path.is_file() and not path.is_symlink():
+                continue
             if path.is_file() or path.is_symlink():
                 path.unlink()
             elif path.is_dir():
@@ -1478,6 +1455,61 @@ def build_arbor_projection(check: bool) -> bool:
         destination = managedChild(committed, *Path(relative).parts)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)
+    return True
+
+
+def build_arbor_skill_index(check: bool) -> bool:
+    """Publish docs/graph/arbor/skill-index.json from the run's fresh Class P input.
+
+    Its own step: a failure here is reported under its own name and never stops
+    Arbor replay, edges or runtime publication.
+    """
+    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes
+    from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
+    from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
+
+    source = _NAMED_CANDIDATE if _NAMED_CANDIDATE is not None else managedPath(ROOT, *Path(CLASS_P).parts)
+    if not source.is_file():
+        raise RuntimeError(
+            "skill index input missing: the named-index step produced no candidate "
+            "(see the named-index error)"
+            if _NAMED_CANDIDATE is not None
+            else f"skill index input missing: {CLASS_P} (run `gaia dev docs`)"
+        )
+    expected = expectedSkillIndexBytes(ROOT, source)
+    directory = managedPath(ROOT, "docs", "graph", "arbor")
+    assertManagedTree(directory)
+    destination = managedChild(directory, ARTIFACT)
+    if destination.is_symlink():
+        raise RuntimeError(f"skill index destination cannot be a symlink: docs/graph/arbor/{ARTIFACT}")
+    actual = destination.read_bytes() if destination.is_file() else None
+    if actual == expected:
+        return False
+    if check:
+        if actual is None:
+            print(f"diff docs/graph/arbor/{ARTIFACT} (missing)")
+            return True
+        # Same gating rule as docs-named-index: routine trust/adoption-evidence
+        # and date drift is warn-only; structural drift stays a hard failure.
+        try:
+            material, blocking, routine = evaluateSkillIndexFreshness(
+                json.loads(actual), json.loads(expected)
+            )
+        except ValueError:
+            material, blocking, routine = True, ["committed skill index is not valid JSON"], []
+        if material:
+            print(f"diff docs/graph/arbor/{ARTIFACT}")
+            for reason in blocking:
+                print(f"  {reason}")
+            return True
+        print(
+            f"::warning::docs/graph/arbor/{ARTIFACT} has routine trust/adoption-evidence "
+            f"drift (warn-only: {len(routine)} change(s), no structural changes).",
+            file=sys.stderr,
+        )
+        return False
+    directory.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(expected)
     return True
 
 
@@ -2219,6 +2251,7 @@ def main(argv: list[str] | None = None) -> int:
             # Use the newly generated Class P input, not a possibly stale local
             # registry cache or public mirror (especially in --check mode).
             arbor_changed = _run_step("arbor-projection", build_arbor_projection, args.check)
+            arbor_index_changed = _run_step("arbor-skill-index", build_arbor_skill_index, args.check)
         finally:
             _NAMED_CANDIDATE = None
     docs_named_changed = _run_step("docs-named-index", build_docs_named_index, args.check)
@@ -2348,6 +2381,7 @@ def main(argv: list[str] | None = None) -> int:
         or installability_changed
         or docs_named_changed
         or arbor_changed
+        or arbor_index_changed
         or trust_ledger_changed
         or api_changed
         or challenge_proj_changed
@@ -2384,6 +2418,7 @@ def main(argv: list[str] | None = None) -> int:
             ("installability", installability_changed),
             ("docs-named-index", docs_named_changed),
             ("arbor-projection", arbor_changed),
+            ("arbor-skill-index", arbor_index_changed),
             ("trust-ledger", trust_ledger_changed),
             ("api-projection", api_changed),
             ("challenge-projection", challenge_proj_changed),

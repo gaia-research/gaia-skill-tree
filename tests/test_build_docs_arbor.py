@@ -50,6 +50,8 @@ def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, arborRep
     assert buildDocs.build_arbor_projection(check=True) is True
     assert not (tmp_path / "docs" / "graph" / "arbor").exists()
     assert buildDocs.build_arbor_projection(check=False) is True
+    assert buildDocs.build_arbor_skill_index(check=True) is True
+    assert buildDocs.build_arbor_skill_index(check=False) is True
     first = {
         path.relative_to(tmp_path / "docs" / "graph" / "arbor"): path.read_bytes()
         for path in (tmp_path / "docs" / "graph" / "arbor").rglob("*")
@@ -59,11 +61,13 @@ def test_arbor_projection_is_offline_scoped_and_deterministic(tmp_path, arborRep
     assert index["stats"]["docs"] == 1
     assert index["docs"][0]["id"] == "tester/skill"
     assert buildDocs.build_arbor_projection(check=True) is False
+    assert buildDocs.build_arbor_skill_index(check=True) is False
     stale = tmp_path / "docs" / "graph" / "arbor" / "stale.txt"
     stale.write_text("stale", encoding="utf-8")
     assert buildDocs.build_arbor_projection(check=True) is True
     assert stale.exists()
     assert buildDocs.build_arbor_projection(check=False) is True
+    assert buildDocs.build_arbor_skill_index(check=True) is False  # preserved, not pruned
     second = {
         path.relative_to(tmp_path / "docs" / "graph" / "arbor"): path.read_bytes()
         for path in (tmp_path / "docs" / "graph" / "arbor").rglob("*")
@@ -125,7 +129,7 @@ def _rewrite(root, mutate):
 
 def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborRepo, capsys):
     buildDocs = arborRepo
-    assert buildDocs.build_arbor_projection(check=False) is True
+    assert buildDocs.build_arbor_skill_index(check=False) is True
 
     def routine(index):
         index["generatedAt"] = "2026-10-01T00:00:00.000Z"
@@ -133,7 +137,7 @@ def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborR
         index["docs"][0]["trust"].update(trustNumber=12.5, grade="B")
 
     _rewrite(tmp_path, routine)
-    assert buildDocs.build_arbor_projection(check=True) is False
+    assert buildDocs.build_arbor_skill_index(check=True) is False
     assert "routine" in capsys.readouterr().err
 
 
@@ -147,6 +151,26 @@ def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborR
 ])
 def test_structural_index_drift_still_hard_fails(tmp_path, arborRepo, mutate):
     buildDocs = arborRepo
-    assert buildDocs.build_arbor_projection(check=False) is True
+    assert buildDocs.build_arbor_skill_index(check=False) is True
     _rewrite(tmp_path, mutate)
-    assert buildDocs.build_arbor_projection(check=True) is True
+    assert buildDocs.build_arbor_skill_index(check=True) is True
+
+
+def test_index_failure_never_blocks_arbor_publication(tmp_path, arborRepo):
+    buildDocs = arborRepo
+    (tmp_path / "registry" / "named-skills.json").write_text("not json", encoding="utf-8")
+    assert buildDocs.build_arbor_projection(check=False) is True
+    assert (tmp_path / "docs" / "graph" / "arbor" / "edges.json").is_file()
+    with pytest.raises(Exception) as failure:
+        buildDocs.build_arbor_skill_index(check=False)
+    assert not isinstance(failure.value, FileNotFoundError)
+    assert not (tmp_path / "docs" / "graph" / "arbor" / "skill-index.json").exists()
+
+
+def test_index_step_names_a_missing_candidate_instead_of_a_temp_path(tmp_path, arborRepo, monkeypatch):
+    buildDocs = arborRepo
+    monkeypatch.setattr(buildDocs, "_NAMED_CANDIDATE", tmp_path / "gone" / "named-skills.json")
+    with pytest.raises(RuntimeError) as failure:
+        buildDocs.build_arbor_skill_index(check=True)
+    message = str(failure.value)
+    assert "named-index" in message and "gone" not in message

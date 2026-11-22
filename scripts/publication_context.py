@@ -55,6 +55,7 @@ AUXILIARY_SPECS = {
     "json-ld": ("injectJsonLd.py", ("docs/",)),
     "installability-projection": (None, ("docs/graph/installability/index.json",)),
     "arbor-projection": (None, ("docs/graph/arbor/",)),
+    "arbor-skill-index": (None, ("docs/graph/arbor/skill-index.json",)),
 }
 # These legacy scripts write in place rather than to --out temp candidates.
 # Successful invocation alone cannot prove that they did not skip their work.
