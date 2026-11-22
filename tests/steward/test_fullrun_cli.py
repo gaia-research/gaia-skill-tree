@@ -45,6 +45,7 @@ def runCli(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], 
 @pytest.fixture(autouse=True)
 def noIntegrationEnv(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GAIA_STEWARD_INTEGRATION_BRANCH", raising=False)
+    monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
 
 
 # --- parsing -------------------------------------------------------------------------
@@ -68,8 +69,26 @@ def test_run_defaults_are_safe() -> None:
     parser, _ = get_parser()
     args = parser.parse_args(["--registry", ".", "steward", "full", "run"])
     assert (args.push, args.afk, args.noAgents, args.ledger, args.trigger) == (False, False, False, "auto", "manual")
-    assert args.integrationBranch is None and args.resume is None
+    assert args.integrationBranch is None and args.resume is None and args.rosterDecision is None
     assert StewardCommand._fullModeOf(args) == "full"
+
+
+def test_roster_decision_flag_parses_and_unauthorized_exits_two(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+) -> None:
+    parser, _ = get_parser()
+    args = parser.parse_args([
+        "--registry", ".", "steward", "full", "run",
+        "--roster-decision", "steward-agy-hydrogen-roster-2026-11-22",
+    ])
+    assert args.rosterDecision == "steward-agy-hydrogen-roster-2026-11-22"
+
+    repo, _ = makeFixture(tmp_path)
+    useSensors(monkeypatch, [])
+    code, _out, err = runCli(
+        monkeypatch, capsys, repo, "run", "--ledger", "local", "--roster-decision", "other"
+    )
+    assert code == 2 and "roster decision" in err
 
 
 def test_mode_flags_are_mutually_exclusive() -> None:

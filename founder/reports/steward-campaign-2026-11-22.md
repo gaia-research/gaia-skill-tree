@@ -15,7 +15,7 @@
 - Live `origin/steward/ledger` size was `10,130,806` bytes (~9.66 MiB, exceeding the 8 MiB default); applied founder-approved `GAIA_STEWARD_LEDGER_MAX_BYTES=67108864` (`steward-ledger-capacity-64mib-2283`).
 - Narrowly scoped roster authorization amendment landed at `f21f1a19d`:
   - `founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json` (`status: decided`, `resolution: approved`, `landedIn: branch:dev/steward-integration`)
-  - `src/gaia_cli/steward/fullrun.py` (`BUILDERMODELS` and `VERIFIERMODELS` include `"gemini-4-hydrogen"`, preserving `forbiddenAgentIds` verifier independence)
+  - `src/gaia_cli/steward/fullrun.py` and `src/gaia_cli/commands/steward.py` (`BUILDERMODELS` and `VERIFIERMODELS` keep global defaults unchanged; `"gemini-4-hydrogen"` is enabled strictly via campaign-scoped `rosterDecision` / `--roster-decision` / `GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22` backed by the decided, approved decision record, preserving `forbiddenAgentIds` verifier independence)
   - `tests/steward/test_fullrun.py` and `tests/steward/test_fullrun_scenarios.py` (208 tests passed)
 
 ---
@@ -45,7 +45,7 @@ Superseded PRs: `0`.
 - **Repaired:** `0`.
 - **Blocked / Gated:** `2` (`issueHygiene.writesEnabled` is `false` in `founder/steward/POLICY.yaml`; no closures emitted or performed).
 
-### Class B Summary (6 Attempted, 6 Independently Verified, 5 Completed / 10 Max)
+### Class B Summary (6 Attempted, 6 Independently Verified, 5 Completed; Authorized Run Ceiling: 8, Requested Target: 10)
 Canonical limits (`maxDispatchesPerRun: 8`, `maxInFlight: 8`, `maxAttempts: 2`) were respected without restarting runs to circumvent the cap. Open founder-reviewable amendment `founder/steward/decisions/steward-class-b-cap-10-amendment-2026-11-22.json` (`status: "open"`) documents the 8 → 10 option for remaining backlog.
 
 | Workflow / Debt | Dispatch & Attempt | Builder Outcome | Independent Verifier Verdict | Integration Commit |

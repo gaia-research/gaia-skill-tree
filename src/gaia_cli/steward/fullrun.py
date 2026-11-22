@@ -126,14 +126,23 @@ TERMINALRUNSTATES = ("completed", "blocked", "failed", "abandoned")
 # Agent *families*, never version identifiers: the runner constrains who may
 # build and verify, not which release of a model answers. For Claude these are
 # model families (haiku, sonnet); for other agents the token is the engine name
-# (copilot, codex, pi) or founder-authorized AGY roster family (gemini-4-hydrogen).
+# (copilot, codex, pi). Campaign-scoped roster decisions may extend these sets
+# when backed by an approved decision record in founder/steward/decisions/.
 # `outcome.model` is matched against these tokens exactly.
 # Independence (verifier agentId != builder agentId, forbiddenAgentIds) is
 # enforced separately from the family check, so the family set is not a
 # separation mechanism.
-BUILDERMODELS = ("haiku", "sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen")
-VERIFIERMODELS = ("sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen")
+BUILDERMODELS = ("haiku", "sonnet", "copilot", "codex", "pi")
+VERIFIERMODELS = ("sonnet", "copilot", "codex", "pi")
 BADEFFORTS = frozenset({"", "default", "inherit"})
+ROSTER_DECISION_ENV = "GAIA_STEWARD_ROSTER_DECISION"
+ROSTER_DECISION_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+CAMPAIGN_ROSTER_MODELS: dict[str, dict[str, tuple[str, ...]]] = {
+    "steward-agy-hydrogen-roster-2026-11-22": {
+        "builder": ("gemini-4-hydrogen",),
+        "verifier": ("gemini-4-hydrogen",),
+    },
+}
 
 # Lane limits live in policy (maxInFlight, maxAttempts, cooldownSeconds). This
 # one is the runner's own: work that has been `building` this long without a
@@ -279,6 +288,7 @@ class FullRunConfig:
     # durable on the shared steward/evidence ref and read back. None resolves GAIA_STEWARD_EVIDENCE.
     evidence: str | None = None
     evidence_remote: str = "origin"
+    roster_decision: str | None = None
 
     def __post_init__(self) -> None:
         from gaia_cli.steward.custody import requestedMode
@@ -294,6 +304,17 @@ class FullRunConfig:
                 f"a {getattr(self.store, 'transport', 'local')} ledger is not durable across containers"
             )
         self.repo_root = Path(self.repo_root).resolve()
+        if self.roster_decision is None:
+            self.roster_decision = os.environ.get(ROSTER_DECISION_ENV, "").strip() or None
+        if self.roster_decision is not None:
+            if (
+                not isinstance(self.roster_decision, str)
+                or not ROSTER_DECISION_PATTERN.fullmatch(self.roster_decision)
+                or self.roster_decision not in CAMPAIGN_ROSTER_MODELS
+            ):
+                raise FullRunError(
+                    f"unknown or unauthorized campaign roster decision {self.roster_decision!r}"
+                )
         if self.trigger not in {"manual", "scheduled"}:
             raise ValueError("trigger must be manual or scheduled")
         if self.browser_collection not in {"local", "external"}:
@@ -545,6 +566,57 @@ class FullRunner:
             raise UnknownRun(f"unknown run {runId}")
         return run
 
+    def _campaignRosterDecision(self, run: Mapping[str, Any] | None = None) -> str | None:
+        configured = self.config.roster_decision
+        if run is None:
+            return configured
+        recorded = run.get("rosterDecision")
+        if configured is not None and configured != recorded:
+            raise FullRunError(
+                f"run {run.get('runId', '')} was started with rosterDecision {recorded!r}; "
+                f"refusing conflicting {configured!r}"
+            )
+        return recorded
+
+    def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
+        if role not in {"builder", "verifier"}:
+            raise ValueError(f"unknown role {role!r}")
+        base = BUILDERMODELS if role == "builder" else VERIFIERMODELS
+        decisionId = self._campaignRosterDecision(run)
+        if decisionId is None:
+            return base
+        if (
+            not isinstance(decisionId, str)
+            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
+            or decisionId not in CAMPAIGN_ROSTER_MODELS
+        ):
+            raise FullRunError(f"unknown or unauthorized campaign roster decision {decisionId!r}")
+
+        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
+
+        recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
+        if recordPath.is_symlink() or not recordPath.is_file():
+            raise FullRunError(f"campaign roster decision record not found: {decisionId}")
+        try:
+            record = json.loads(recordPath.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise FullRunError(f"cannot read campaign roster decision record {decisionId}: {exc}") from exc
+        if not isinstance(record, dict):
+            raise FullRunError(f"campaign roster decision record {decisionId} must be a JSON object")
+        checkErr = _check_record({**record, "_source": f"{DECISIONS_RELATIVE_DIR}/{decisionId}.json"})
+        if checkErr:
+            raise FullRunError(f"invalid campaign roster decision record {decisionId}: {checkErr}")
+        if record.get("id") != decisionId:
+            raise FullRunError(
+                f"campaign roster decision record id {record.get('id')!r} does not match {decisionId!r}"
+            )
+        if record.get("status") != "decided" or record.get("resolution") != "approved":
+            raise FullRunError(
+                f"campaign roster decision {decisionId} is not decided and approved "
+                f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
+            )
+        return base + CAMPAIGN_ROSTER_MODELS[decisionId][role]
+
     # ------------------------------------------------------------------
     # public API
     # ------------------------------------------------------------------
@@ -556,6 +628,8 @@ class FullRunner:
             raise FullRunError(f"unknown mode {mode!r}; choose from {', '.join(MODEPHASES)}")
         if routine is not None and not 1 <= int(routine) <= 19:
             raise FullRunError("routine must be between 1 and 19")
+        if self.config.roster_decision is not None:
+            self._allowedModels("builder")
         now = self._now()
         runId = f"run-{self.config.clock().astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
         phases = MODEPHASES[mode]
@@ -597,7 +671,7 @@ class FullRunner:
             self._compact(doc)
             # A monotonic sequence orders runs: the store is written with sorted keys, and two runs can share a start second.
             sequence = 1 + max((int(r.get("sequence", 0)) for r in doc["runs"].values()), default=0)
-            doc["runs"][runId] = {
+            runEntry: dict[str, Any] = {
                 "runId": runId, "mode": mode, "trigger": self.config.trigger, "sequence": sequence,
                 "actor": self.config.holder, "startedAt": now, "finishedAt": None,
                 "sourceHead": None, "integrationBranch": self.config.integration_branch,
@@ -611,6 +685,9 @@ class FullRunner:
                 "modelIds": [], "thinkingEfforts": [], "tokensIn": 0, "tokensOut": 0, "costUsd": 0.0,
                 "mutated": False, "nextAction": "",
             }
+            if self.config.roster_decision is not None:
+                runEntry["rosterDecision"] = self.config.roster_decision
+            doc["runs"][runId] = runEntry
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
 
@@ -645,6 +722,8 @@ class FullRunner:
                     f"refusing to resume it with {requested!r}. Resume without --integration-branch "
                     "to use the recorded one, or start a new run."
                 )
+            if self._campaignRosterDecision(run) is not None:
+                self._allowedModels("builder", run)
             held = leaseHolder(doc, RUNLEASE, now)
             if held is not None and held != runId:
                 other = doc["runs"].get(held, {})
@@ -1131,6 +1210,7 @@ class FullRunner:
         run = doc["runs"].get(runId)
         if run is None:
             raise UnknownRun(f"unknown run {runId}")
+        self._allowedModels("verifier", run)
 
         target_debt_ids: list[str] = []
         if item_ids:
@@ -1398,7 +1478,7 @@ class FullRunner:
                             "verifierPromptPath": v["prompt_path"],
                             "forbiddenAgentIds": builders,
                             "attempt": work.get("attempt", 1),
-                            "allowedModels": list(VERIFIERMODELS),
+                            "allowedModels": list(self._allowedModels("verifier", run)),
                             "effortRequired": True,
                             "ruling": ruling,
                             "reverification": True,
@@ -1540,7 +1620,13 @@ class FullRunner:
     # -- agent.build -----------------------------------------------------
 
     def _recordBuild(self, runId: str, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
-        validateAgent(outcome, BUILDERMODELS, "builder")
+        try:
+            allowed = self._allowedModels("builder", self._loadRun(runId))
+        except UnknownRun:
+            raise
+        except FullRunError as exc:
+            raise RecordRefused(str(exc)) from exc
+        validateAgent(outcome, allowed, "builder")
         noChange = outcome.get("noChange")
         if not isinstance(noChange, bool):
             raise RecordRefused("builder outcome needs a boolean noChange")
@@ -1640,7 +1726,13 @@ class FullRunner:
     # -- agent.verify ----------------------------------------------------
 
     def _recordVerify(self, runId: str, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
-        validateAgent(outcome, VERIFIERMODELS, "verifier")
+        try:
+            allowed = self._allowedModels("verifier", self._loadRun(runId))
+        except UnknownRun:
+            raise
+        except FullRunError as exc:
+            raise RecordRefused(str(exc)) from exc
+        validateAgent(outcome, allowed, "verifier")
         verdict = outcome.get("verdict")
         if verdict not in {"accept", "reject", "escalate"}:
             raise RecordRefused("verifier verdict must be accept, reject, or escalate")
@@ -3024,7 +3116,7 @@ class FullRunner:
             self._addAction(record, stepId, "agent.build", debt.id, f"{packet.dispatch_id}:{attempt}", {
                 "debtId": debt.id, "dispatchId": packet.dispatch_id,
                 "promptPath": self._relative(promptPath), "base": record["integrationBranch"],
-                "attempt": attempt, "branch": branchName, "allowedModels": list(BUILDERMODELS), "effortRequired": True,
+                "attempt": attempt, "branch": branchName, "allowedModels": list(self._allowedModels("builder", record)), "effortRequired": True,
                 "outputs": dict(outputs),
             }, now)
             outcome.update(dispatched=debt.id, dispatchId=packet.dispatch_id, stepId=stepId)
@@ -3090,7 +3182,7 @@ class FullRunner:
                             f"{item['dispatchId']}:{item.get('attempt', 1)}", {
                 "debtId": item["debtId"], "dispatchId": item["dispatchId"], "promptPath": promptPath,
                 "base": run["integrationBranch"], "attempt": item.get("attempt", 1), "branch": item.get("branch"),
-                "allowedModels": list(BUILDERMODELS), "effortRequired": True,
+                "allowedModels": list(self._allowedModels("builder", run)), "effortRequired": True,
                 "outputs": dict(outputs),
             }, now)
             summary = run["phases"].get("class_b") or {}
@@ -3345,7 +3437,7 @@ class FullRunner:
                             f"verify:{work.get('dispatchId')}:{work.get('attempt', 1)}", {
                 "debtId": debtId, "verifierPromptPath": promptPath, "forbiddenAgentIds": builders,
                 "attempt": work.get("attempt", 1),
-                "allowedModels": list(VERIFIERMODELS), "effortRequired": True,
+                "allowedModels": list(self._allowedModels("verifier", run)), "effortRequired": True,
             }, now)
 
         self._mutateRun(runId, apply, message="steward full verify emit")

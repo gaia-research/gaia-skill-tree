@@ -4,17 +4,18 @@
   "status": "decided",
   "resolution": "approved",
   "landedIn": "branch:dev/steward-integration",
-  "decision": "Authorize the AGY Termux campaign roster (Gemini 4 Neon orchestrator, Gemini 4 Hydrogen builders and independent verifiers) in fullrun BUILDERMODELS and VERIFIERMODELS.",
-  "whyItMatters": "fullrun.py previously restricted outcome.model to haiku/sonnet/copilot/codex/pi, blocking non-cloud AGY Termux runs where the founder authorized Gemini 4 Hydrogen workers under independent agentId separation.",
+  "decision": "Authorize the AGY Termux campaign roster (Gemini 4 Neon orchestrator, Gemini 4 Hydrogen builders and independent verifiers) strictly via campaign-scoped rosterDecision opt-in rather than modifying global BUILDERMODELS or VERIFIERMODELS.",
+  "whyItMatters": "fullrun.py restricts global outcome.model defaults to haiku/sonnet/copilot/codex/pi for builders and sonnet/copilot/codex/pi for verifiers. Campaign-scoped opt-in (--roster-decision steward-agy-hydrogen-roster-2026-11-22 or GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22) enables Gemini 4 Hydrogen only when backed by this decided and approved record while leaving all other Steward runs unchanged.",
   "evidence": [
     "Founder campaign authorization 2026-11-22: Orchestrator Gemini 4 Neon; Workers Gemini 4 Hydrogen only; Environment Antigravity (AGY), Termux.",
-    "Narrowly scoped amendment in src/gaia_cli/steward/fullrun.py adding 'gemini-4-hydrogen' to BUILDERMODELS and VERIFIERMODELS while preserving forbiddenAgentIds independence, maxInFlight 8, maxDispatchesPerRun 8, maxAttempts 2, and all Class C / L4 gates."
+    "Campaign-scoped opt-in in src/gaia_cli/steward/fullrun.py and src/gaia_cli/commands/steward.py (--roster-decision steward-agy-hydrogen-roster-2026-11-22 / GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22) keeping global BUILDERMODELS and VERIFIERMODELS defaults unchanged while preserving forbiddenAgentIds independence, maxInFlight 8, maxDispatchesPerRun 8, maxAttempts 2, and all Class C / L4 gates."
   ],
-  "recommended": "Add 'gemini-4-hydrogen' to BUILDERMODELS and VERIFIERMODELS in src/gaia_cli/steward/fullrun.py and update unit tests.",
-  "alternative": "Leave BUILDERMODELS/VERIFIERMODELS restricted and falsify model metadata during recording (prohibited).",
-  "unblocks": "Authentic recording of Gemini 4 Hydrogen Class B build and independent verify outcomes during the AGY Termux Steward campaign.",
+  "recommended": "Keep global BUILDERMODELS and VERIFIERMODELS unchanged and gate 'gemini-4-hydrogen' behind campaign-scoped --roster-decision steward-agy-hydrogen-roster-2026-11-22 / GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-22 verified against this decided, approved record.",
+  "alternative": "Leave BUILDERMODELS/VERIFIERMODELS restricted without a campaign opt-in and falsify model metadata during recording (prohibited).",
+  "unblocks": "Authentic recording of Gemini 4 Hydrogen Class B build and independent verify outcomes during the AGY Termux Steward campaign without widening global defaults.",
   "links": [
     "src/gaia_cli/steward/fullrun.py",
+    "src/gaia_cli/commands/steward.py",
     "tests/steward/test_fullrun.py",
     "tests/steward/test_fullrun_scenarios.py"
   ]

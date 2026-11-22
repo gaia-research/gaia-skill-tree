@@ -38,6 +38,40 @@ from gaia_cli.steward.primitives import SensorUnavailable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INTEGRATION = "dev/integration"
+HYDROGEN_ROSTER_DECISION = "steward-agy-hydrogen-roster-2026-11-22"
+
+
+@pytest.fixture(autouse=True)
+def noRosterEnv(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
+
+
+def writeRosterDecision(
+    repo: Path,
+    decisionId: str = HYDROGEN_ROSTER_DECISION,
+    *,
+    status: str = "decided",
+    resolution: str | None = "approved",
+) -> Path:
+    directory = repo / "founder" / "steward" / "decisions"
+    directory.mkdir(parents=True, exist_ok=True)
+    record: dict[str, Any] = {
+        "schemaVersion": "steward-decision-v1",
+        "id": decisionId,
+        "status": status,
+        "decision": "Authorize AGY Termux Hydrogen campaign roster.",
+        "whyItMatters": "Campaign opt-in only.",
+        "evidence": ["Founder campaign authorization 2026-11-22."],
+        "recommended": "Opt in via --roster-decision.",
+        "alternative": "Stay on global defaults.",
+        "unblocks": "AGY Termux Hydrogen execution.",
+        "links": ["src/gaia_cli/steward/fullrun.py"],
+    }
+    if resolution is not None:
+        record["resolution"] = resolution
+    path = directory / f"{decisionId}.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return path
 
 
 # --- fixtures and helpers (shared with the scenario and CLI test modules) -----
@@ -323,16 +357,21 @@ def test_negative_cost_is_refused() -> None:
         validateAgent({**BUILD, "costUsd": -1}, BUILDERMODELS, "builder")
 
 
+def test_global_model_defaults_exclude_campaign_models() -> None:
+    assert BUILDERMODELS == ("haiku", "sonnet", "copilot", "codex", "pi")
+    assert VERIFIERMODELS == ("sonnet", "copilot", "codex", "pi")
+
+
 def test_valid_agent_passes() -> None:
     validateAgent(BUILD, BUILDERMODELS, "builder")
 
 
-@pytest.mark.parametrize("model", ["copilot", "codex", "pi", "gemini-4-hydrogen"])
+@pytest.mark.parametrize("model", ["copilot", "codex", "pi"])
 def test_other_agent_engines_are_accepted_as_builders(model: str) -> None:
     validateAgent({**BUILD, "model": model}, BUILDERMODELS, "builder")
 
 
-@pytest.mark.parametrize("model", ["copilot", "codex", "pi", "gemini-4-hydrogen"])
+@pytest.mark.parametrize("model", ["copilot", "codex", "pi"])
 def test_other_agent_engines_are_accepted_as_verifiers(model: str) -> None:
     validateAgent({**VERIFY, "model": model}, VERIFIERMODELS, "verifier")
 
@@ -342,12 +381,140 @@ def test_haiku_is_not_a_verifier_family() -> None:
         validateAgent({**VERIFY, "model": "haiku"}, VERIFIERMODELS, "verifier")
 
 
-@pytest.mark.parametrize("model", ["opus", "gpt5"])
+@pytest.mark.parametrize("model", ["opus", "gpt5", "gemini-4-hydrogen"])
 def test_unlisted_families_are_refused_for_builders_and_verifiers(model: str) -> None:
     with pytest.raises(RecordRefused, match="not permitted"):
         validateAgent({**BUILD, "model": model}, BUILDERMODELS, "builder")
     with pytest.raises(RecordRefused, match="not permitted"):
         validateAgent({**VERIFY, "model": model}, VERIFIERMODELS, "verifier")
+
+
+@pytest.mark.parametrize("bad", ["other", "../steward-agy-hydrogen-roster-2026-11-22", "", "  "])
+def test_unknown_or_path_traversal_roster_decision_fails_closed(tmp_path: Path, bad: str) -> None:
+    repo, _ = makeFixture(tmp_path)
+    with pytest.raises(FullRunError, match="unknown or unauthorized campaign roster decision"):
+        FullRunConfig(repo_root=repo, store=fileStore(tmp_path), roster_decision=bad)
+
+
+def test_unknown_roster_decision_in_env_fails_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo, _ = makeFixture(tmp_path)
+    monkeypatch.setenv("GAIA_STEWARD_ROSTER_DECISION", "../steward-agy-hydrogen-roster-2026-11-22")
+    with pytest.raises(FullRunError, match="unknown or unauthorized campaign roster decision"):
+        FullRunConfig(repo_root=repo, store=fileStore(tmp_path))
+
+
+def test_default_run_refuses_gemini_4_hydrogen_for_builder_and_verifier(tmp_path: Path) -> None:
+    repo, _ = makeFixture(tmp_path)
+    store = fileStore(tmp_path)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    runner = makeRunner(repo, store, [sensor])
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    assert view.actions[0]["params"]["allowedModels"] == list(BUILDERMODELS)
+    assert "rosterDecision" not in ledgerDoc(store)["runs"][view.runId]
+
+    diff, proof = writeBuildArtifacts(repo)
+    with pytest.raises(RecordRefused, match="not permitted"):
+        runner.record(view.runId, buildStep, {**BUILD, "model": "gemini-4-hydrogen", "diffPath": str(diff), "proofPath": str(proof)})
+
+    runner.record(view.runId, buildStep, {**BUILD, "diffPath": str(diff), "proofPath": str(proof)})
+    verifying = runner.resume(view.runId)
+    verifyStep = verifying.actions[0]["stepId"]
+    assert verifying.actions[0]["params"]["allowedModels"] == list(VERIFIERMODELS)
+    with pytest.raises(RecordRefused, match="not permitted"):
+        runner.record(view.runId, verifyStep, {**VERIFY, "model": "gemini-4-hydrogen"})
+
+
+@pytest.mark.parametrize(
+    "recordOverrides",
+    [
+        None,
+        {"status": "open", "resolution": None},
+        {"status": "decided", "resolution": "rejected"},
+        {"status": "decided", "resolution": None},
+    ],
+)
+def test_missing_open_or_rejected_roster_decision_fails_closed_on_start_and_record(
+    tmp_path: Path, recordOverrides: dict[str, Any] | None
+) -> None:
+    repo, _ = makeFixture(tmp_path)
+    store = fileStore(tmp_path)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    if recordOverrides is not None:
+        writeRosterDecision(repo, **recordOverrides)
+
+    runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    with pytest.raises(FullRunError):
+        runner.start("full")
+    assert not store.path.exists()
+
+    # Now start validly, then revoke/remove the decision file before record() and resume().
+    decisionPath = writeRosterDecision(repo, status="decided", resolution="approved")
+    liveRunner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    view = liveRunner.start("full")
+    buildStep = view.actions[0]["stepId"]
+
+    if recordOverrides is None:
+        decisionPath.unlink()
+    else:
+        writeRosterDecision(repo, **recordOverrides)
+
+    with pytest.raises(RecordRefused):
+        liveRunner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
+    with pytest.raises(FullRunError):
+        liveRunner.resume(view.runId)
+
+
+def test_mismatched_roster_decision_against_recorded_run_fails_closed(tmp_path: Path) -> None:
+    repo, _ = makeFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+
+    # Simulate a run recorded with a different rosterDecision than the active runner config.
+    def tamper(doc: dict[str, Any]) -> None:
+        doc["runs"][view.runId]["rosterDecision"] = "different-decision"
+
+    editLedger(store, tamper)
+
+    with pytest.raises(FullRunError, match="conflicting"):
+        runner.resume(view.runId)
+    with pytest.raises(RecordRefused, match="conflicting"):
+        runner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
+
+
+def test_default_run_cannot_be_retroactively_widened_with_campaign_roster(tmp_path: Path) -> None:
+    repo, _ = makeFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    defaultRunner = makeRunner(repo, store, [sensor])
+    view = defaultRunner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    assert "rosterDecision" not in ledgerDoc(store)["runs"][view.runId]
+
+    widenedRunner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION)
+    with pytest.raises(FullRunError, match="conflicting"):
+        widenedRunner.resume(view.runId)
+    with pytest.raises(RecordRefused, match="conflicting"):
+        widenedRunner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
 
 
 # --- landing target, idempotency keys, phases ---------------------------------------
