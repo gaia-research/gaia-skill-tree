@@ -273,3 +273,62 @@ def buildSkillIndex(
         },
         "docs": docs,
     }
+
+
+# Fields that move with routine adoption-evidence refreshes and dated named
+# records, mirroring what evaluateNamedIndexFreshness treats as warn-only for
+# the named mirror: per-skill trust magnitude and grade, and the values derived
+# from them (the named-input digest/revision) and from `updatedAt` days.
+_ROUTINE_ENVELOPE_KEYS = ("generatedAt", "sourceDigest", "sourceRevision")
+_ROUTINE_TRUST_KEYS = ("trustNumber", "grade")
+
+
+def _withoutRoutine(index: dict) -> dict:
+    stripped = {key: value for key, value in index.items() if key not in _ROUTINE_ENVELOPE_KEYS}
+    docs = []
+    for doc in index.get("docs") or []:
+        trust = {k: v for k, v in (doc.get("trust") or {}).items() if k not in _ROUTINE_TRUST_KEYS}
+        docs.append({**doc, "trust": trust})
+    stripped["docs"] = docs
+    return stripped
+
+
+def evaluateSkillIndexFreshness(committed: dict, fresh: dict) -> tuple[bool, list[str], list[str]]:
+    """Classify drift between a committed and a fresh index as material or routine.
+
+    Routine: only trust number/grade and the dates/digests derived from named
+    records changed. Material: skills added or removed, any text, tag, link,
+    level, expansion or term change, or an envelope/schema change.
+    """
+    blocking: list[str] = []
+    routine: list[str] = []
+    old, new = _withoutRoutine(committed), _withoutRoutine(fresh)
+    if old == new:
+        before = {doc["id"]: doc.get("trust") or {} for doc in committed.get("docs") or []}
+        for doc in fresh.get("docs") or []:
+            if before.get(doc["id"]) != (doc.get("trust") or {}):
+                routine.append(f"{doc['id']}: trust changed")
+        if any(committed.get(key) != fresh.get(key) for key in _ROUTINE_ENVELOPE_KEYS):
+            routine.append("generatedAt/sourceDigest/sourceRevision moved with named records")
+        return False, blocking, routine
+
+    oldDocs = {doc["id"]: doc for doc in old["docs"]}
+    newDocs = {doc["id"]: doc for doc in new["docs"]}
+    added, removed = sorted(newDocs.keys() - oldDocs.keys()), sorted(oldDocs.keys() - newDocs.keys())
+    if added:
+        blocking.append(f"skills added to skill index: {added}")
+    if removed:
+        blocking.append(f"skills removed from skill index: {removed}")
+    for skillId in sorted(newDocs.keys() & oldDocs.keys()):
+        changed = sorted(
+            key for key in oldDocs[skillId].keys() | newDocs[skillId].keys()
+            if oldDocs[skillId].get(key) != newDocs[skillId].get(key)
+        )
+        if changed:
+            blocking.append(f"{skillId}: skill index fields changed: {changed}")
+    for key in sorted(old.keys() | new.keys()):
+        if key != "docs" and old.get(key) != new.get(key):
+            blocking.append(f"skill index {key} changed")
+    if not blocking:  # Same ids and docs: ordering or another structural difference.
+        blocking.append("skill index docs changed")
+    return True, blocking, routine

@@ -108,3 +108,45 @@ def test_arbor_publisher_rejects_symlinked_managed_paths_without_deleting_target
     with pytest.raises(ArborError, match="Arbor managed path"):
         buildDocs.build_arbor_projection(check=True)
     assert marker.read_text(encoding="utf-8") == "must survive"
+
+
+def _publishedIndex(root):
+    return root / "docs" / "graph" / "arbor" / "skill-index.json"
+
+
+def _rewrite(root, mutate):
+    from gaia_cli.arborSkillIndex import serializeSkillIndex
+
+    path = _publishedIndex(root)
+    index = json.loads(path.read_bytes())
+    mutate(index)
+    path.write_bytes(serializeSkillIndex(index))
+
+
+def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborRepo, capsys):
+    buildDocs = arborRepo
+    assert buildDocs.build_arbor_projection(check=False) is True
+
+    def routine(index):
+        index["generatedAt"] = "2026-10-01T00:00:00.000Z"
+        index["sourceDigest"] = index["sourceRevision"] = "sha256:" + "0" * 64
+        index["docs"][0]["trust"].update(trustNumber=12.5, grade="B")
+
+    _rewrite(tmp_path, routine)
+    assert buildDocs.build_arbor_projection(check=True) is False
+    assert "routine" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("mutate", [
+    lambda index: index["docs"][0].update(description="Edited text"),
+    lambda index: index["docs"][0]["retrieval"].update(terms=["edited"]),
+    lambda index: index["docs"].append({**index["docs"][0], "id": "tester/other"}),
+    lambda index: index["docs"].clear(),
+    lambda index: index.update(schema="gaia.skill-index/v3"),
+    lambda index: index["docs"][0]["trust"].update(level="5★"),
+])
+def test_structural_index_drift_still_hard_fails(tmp_path, arborRepo, mutate):
+    buildDocs = arborRepo
+    assert buildDocs.build_arbor_projection(check=False) is True
+    _rewrite(tmp_path, mutate)
+    assert buildDocs.build_arbor_projection(check=True) is True

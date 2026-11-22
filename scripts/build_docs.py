@@ -1389,6 +1389,7 @@ def build_arbor_projection(check: bool) -> bool:
         serializeRecord,
     )
     from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes
+    from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
 
     # Validate retrieval bytes before changing any Arbor outputs.
     index_bytes = expectedSkillIndexBytes(
@@ -1432,6 +1433,25 @@ def build_arbor_projection(check: bool) -> bool:
             for path in committed.rglob("*")
             if path.is_file() or path.is_symlink()
         }
+    if check and ARTIFACT in actual and actual[ARTIFACT] != expected[ARTIFACT]:
+        # Same gating rule as docs-named-index: routine trust/adoption-evidence
+        # and date drift is warn-only; structural drift stays a hard failure.
+        try:
+            material, blocking, routine = evaluateSkillIndexFreshness(
+                json.loads(actual[ARTIFACT]), json.loads(expected[ARTIFACT])
+            )
+        except ValueError:
+            material, blocking, routine = True, ["committed skill index is not valid JSON"], []
+        if material:
+            for reason in blocking:
+                print(f"skill index drift: {reason}")
+        else:
+            print(
+                f"::warning::docs/graph/arbor/skill-index.json has routine trust/adoption-evidence "
+                f"drift (warn-only: {len(routine)} change(s), no structural changes).",
+                file=sys.stderr,
+            )
+            expected[ARTIFACT] = actual[ARTIFACT]
     if actual == expected:
         return registryStale
     if check:

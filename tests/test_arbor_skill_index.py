@@ -340,3 +340,23 @@ def test_empty_and_rounding_half_up():
         ]
         == 0.0313
     )
+
+
+def test_freshness_classifies_routine_and_structural_drift():
+    from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
+
+    base = buildSkillIndex(PROJECTION, None, **OPTIONS)
+    moved = copy.deepcopy(base)
+    moved["generatedAt"] = "2026-10-01T00:00:00.000Z"
+    moved["docs"][0]["trust"].update(trustNumber=1, grade="C")
+    material, blocking, routine = evaluateSkillIndexFreshness(base, moved)
+    assert (material, blocking) == (False, []) and routine
+    assert evaluateSkillIndexFreshness(base, base) == (False, [], [])
+
+    edited = copy.deepcopy(base)
+    edited["docs"][1]["description"] = "different"
+    material, blocking, _ = evaluateSkillIndexFreshness(base, edited)
+    assert material and any(row.startswith("acme/no-source") for row in blocking)
+    removed = copy.deepcopy(base)
+    removed["docs"].pop()
+    assert evaluateSkillIndexFreshness(base, removed)[0] is True

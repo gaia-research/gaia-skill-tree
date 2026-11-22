@@ -22,6 +22,14 @@ revision. Changes to used expansions still change the artifact and are checked
 byte for byte. `generatedAt` is midnight UTC of that latest declared day, not
 build, publication, or consumer acquisition time.
 
+**Drift gating.** `gaia dev docs --check` treats the index like the named mirror
+(`docs/graph/named/index.json`, `evaluateNamedIndexFreshness`). Routine drift is
+warn-only: only per-skill `trust.trustNumber` / `trust.grade` and the values
+derived from named records (`generatedAt`, `sourceDigest`, `sourceRevision`)
+moved. Structural drift is a hard failure: a skill added or removed, any change
+to text, tags, links, level, expansions, terms, stats or the schema envelope.
+`gaia dev docs` (write mode) always republishes the exact bytes.
+
 ```sh
 python scripts/buildArborSkillIndex.py plan                           # local public named mirror
 python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json
