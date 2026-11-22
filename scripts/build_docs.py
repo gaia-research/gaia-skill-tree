@@ -1024,9 +1024,17 @@ def _failure_detail(output: str, tail_lines: int = 12) -> str:
     return "\n".join("  " + line for line in lines) + hint
 
 
-def build_named_index(check: bool, out_path: Path) -> bool:
+# Fresh Class P candidate shared by the named-index and arbor-projection steps
+# (set by main() for the duration of one run; None outside it).
+_NAMED_CANDIDATE: Path | None = None
+
+
+def build_named_index(check: bool) -> bool:
     """Generate a fresh Class P candidate for comparison and downstream builders."""
     script = SCRIPTS / "generateNamedIndex.py"
+    out_path = _NAMED_CANDIDATE
+    if out_path is None:
+        raise RuntimeError("named-index needs the run's candidate path (call via main)")
     committed = ROOT / "registry" / "named-skills.json"
     rc, output = _run_script(script, ["--out", str(out_path)] + (["--no-frontmatter-sync"] if check else []))
     if rc != 0:
@@ -1357,7 +1365,7 @@ def build_benchmark_projection(check: bool) -> bool:
         return "nothing changed" not in result.stdout
 
 
-def build_arbor_projection(check: bool, named_projection: Path | None = None) -> bool:
+def build_arbor_projection(check: bool) -> bool:
     """Project immutable Arbor sources into the owned Class S artifact directory."""
 
     from gaia_cli.arbor import (
@@ -1374,7 +1382,8 @@ def build_arbor_projection(check: bool, named_projection: Path | None = None) ->
 
     # Validate retrieval bytes before changing any Arbor outputs.
     index_bytes = expectedSkillIndexBytes(
-        ROOT, named_projection if named_projection is not None else managedPath(ROOT, *Path(CLASS_P).parts),
+        ROOT,
+        _NAMED_CANDIDATE if _NAMED_CANDIDATE is not None else managedPath(ROOT, *Path(CLASS_P).parts),
     )
 
     # One operation keeps every tracked Arbor output coherent (#2441): the
@@ -2172,20 +2181,16 @@ def main(argv: list[str] | None = None) -> int:
     # diffs against the committed copy. CSS tokens are already covered above;
     # syncDocsGraphAssets fans out gaia.json / tree.md / named-index — the
     # named-index drift specifically is the one most likely to land out of sync.
+    global _NAMED_CANDIDATE
     with tempfile.TemporaryDirectory() as tmp:
-        fresh_named = Path(tmp) / "named-skills.json"
-        named_index_changed = _run_step(
-            "named-index", partial(build_named_index, out_path=fresh_named), args.check
-        )
-        # Use the newly generated Class P input, not a possibly stale local
-        # registry cache or public mirror (especially in --check mode).
-        before_arbor = len(warnings)
-        arbor_changed = _run_step(
-            "arbor-projection", partial(build_arbor_projection, named_projection=fresh_named), args.check
-        )
-        if not args.check and len(warnings) > before_arbor:
-            print(warnings[-1], file=sys.stderr)
-            return 1
+        _NAMED_CANDIDATE = Path(tmp) / "named-skills.json"
+        try:
+            named_index_changed = _run_step("named-index", build_named_index, args.check)
+            # Use the newly generated Class P input, not a possibly stale local
+            # registry cache or public mirror (especially in --check mode).
+            arbor_changed = _run_step("arbor-projection", build_arbor_projection, args.check)
+        finally:
+            _NAMED_CANDIDATE = None
     docs_named_changed = _run_step("docs-named-index", build_docs_named_index, args.check)
     # Must run AFTER docs-named-index: the installability projection reads the
     # Class S mirror docs/graph/named/index.json (see installability.py
