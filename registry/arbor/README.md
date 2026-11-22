@@ -252,7 +252,9 @@ registry/arbor/runtime/<skill-id path>/<skill-content-sha256>.json
 ```
 
 The site publisher projects the same deterministic state into
-`docs/graph/arbor/edges.json` and `docs/graph/arbor/runtime/`. Its `--check`
+`docs/graph/arbor/edges.json` and `docs/graph/arbor/runtime/`, plus the
+retrieval index `docs/graph/arbor/skill-index.json` (named records and reviewed
+expansions; see [`retrieval/README.md`](retrieval/README.md)). Its `--check`
 path is offline and deletes stale files only inside the Arbor artifact
 directory. No generated timestamp is written.
 
