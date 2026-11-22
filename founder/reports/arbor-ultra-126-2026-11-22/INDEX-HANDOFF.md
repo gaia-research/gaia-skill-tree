@@ -71,13 +71,14 @@ The proof runs the builder with the historical envelope (builder version `skill-
 - `python3 scripts/buildArborSkillIndex.py check` prints "Arbor skill index is current."
 - `python3 scripts/build_docs.py --check` (the command behind CI's `gaia dev docs --check`): exit 0, "Documentation is up to date." The only drift it reports is warn-only and pre-existing (rolling-window trending, badges, adoption evidence); no Arbor path drifts.
 - `gaia dev arbor check --require-history`: "Arbor check passed (47 records)". `gaia dev validate`: all gates OK.
-- Focused tests: `tests/test_publication_context.py tests/test_build_docs_*.py tests/test_arbor*.py tests/test_build_arbor_skill_index.py`: 173 passed, 2 skipped (Linux-only). Full suite: see the PR description for the final count.
+- Focused tests: `tests/test_publication_context.py tests/test_build_docs_*.py tests/test_arbor*.py tests/test_build_arbor_skill_index.py`: 173 passed, 2 skipped (Linux-only). Full local suite not run (about 10,500 tests, over an hour serially); CI "Test, Build, and Smoke Test" runs it on the PR. A 620-test subset around workflows, scope, publication context and schemas passed before the final fixes, and the focused set above passes after them.
 
 ## Inherited work, kept and undone
 
 - Kept unchanged: the port and parity proof, the expansions import, the contract, `scripts/buildArborSkillIndex.py`, the artifact, `SOURCE_WORKFLOW` now naming `registry/named-skills.json`, the retrieval README.
 - Fixed (commit `c564bf406`): the Pi lead rebound `build_named_index` and `build_arbor_projection` with `functools.partial` keyword arguments, which broke `tests/test_publication_context.py::test_production_warning_compatibility_and_strict_worker_refusal` (it stubs every `build_*` as `f(check)`). The fresh Class P candidate is now shared through module state set by `main()`. Undone: the write-mode hard failure the Pi lead added when the arbor step warned; the step stays warn-only like every other generator, while `--check` still fails on any warning or drift.
 - Fixed: `tests/test_arbor_skill_index.py` asserted the old `sourceWorkflow` default.
+- Added (commit `ac1925633`): `docs-cohesion.yml` Guard B's rarity-reference grep now skips `skill-index.json`. The index tokenises one real skill description (`google-deepmind/gnomad-database`) into the quoted term `"rarity"`, which the guard reads as a reintroduced rarity axis. Terms are derived data pinned by the parity proof, so the guard changes, not the data. It is the one CI-file change outside `validate.yml`.
 - Left alone: `.pi/` (tool leftover, never committed).
 
 ## Scope and branch check
