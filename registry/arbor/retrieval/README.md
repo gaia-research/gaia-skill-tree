@@ -3,8 +3,9 @@
 The Tree publishes [`gaia.skill-index/v2`](../contracts/skill-index.schema.json)
 at `docs/graph/arbor/skill-index.json` (public path `/graph/arbor/skill-index.json`).
 `gaia dev docs` builds it from a freshly generated `registry/named-skills.json`
-(Class P) and this directory's `expansions.json`. `gaia dev docs --check` compares
-its exact bytes. This artifact contains no `invocation`, deny list, consumer
+(Class P) and this directory's `expansions.json`, as its own build step
+(`arbor-skill-index`), so a failure there never blocks Arbor replay, edges or
+runtime publication. This artifact contains no `invocation`, deny list, consumer
 installability assessments, relevance floor, or floor calibration. The legacy
 `installable`/`unreachable` fields reflect link shape and registry metadata, not
 verified installability. Missing or stale expansions leave a skill indexed on
@@ -37,11 +38,18 @@ to text, tags, links, level, expansions, terms, stats or the schema envelope.
 `gaia dev docs` (write mode) always republishes the exact bytes.
 
 ```sh
-python scripts/buildArborSkillIndex.py plan                           # local public named mirror
+python scripts/buildArborSkillIndex.py plan                           # Class P input
 python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json
-python scripts/buildArborSkillIndex.py build                          # local Class P input
-python scripts/buildArborSkillIndex.py check                          # same input, read-only
+python scripts/buildArborSkillIndex.py build                          # Class P input
+python scripts/buildArborSkillIndex.py check                          # same input, read-only, exact bytes
 ```
+
+All three print `Input: <path> (sha256 <12 hex>)` on stderr. Without
+`--projection` they read the gitignored Class P `registry/named-skills.json` and
+refuse when it is missing or older than `registry/named`; run `gaia dev docs` to
+refresh it. (`gaia dev docs` itself always uses a freshly generated candidate.)
+The standalone `check` compares exact bytes; only `gaia dev docs --check`
+applies the routine/structural gating above.
 
 `plan` lists missing and stale IDs with expected fingerprints (and stored
 fingerprints when present), counts current expansions, and lists orphan IDs.

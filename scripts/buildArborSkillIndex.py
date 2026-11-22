@@ -131,18 +131,36 @@ def expansionPlan(projection: dict, expansions: dict) -> dict:
     }
 
 
+def resolveInput(root: Path, explicit: Path | None) -> tuple[Path, str]:
+    """Pick the named input and say which one: an explicit file, else a fresh Class P."""
+    if explicit is not None:
+        return explicit, str(explicit)
+    path = managedPath(root, *Path(CLASS_P).parts)
+    if not path.is_file():
+        raise ValueError(f"{CLASS_P} is missing; run `gaia dev docs` or pass --projection FILE")
+    records = root / "registry" / "named"
+    newest = max((p.stat().st_mtime for p in records.rglob("*") if p.is_file()), default=0.0)
+    if path.stat().st_mtime < newest:
+        raise ValueError(
+            f"{CLASS_P} is older than registry/named; run `gaia dev docs` to refresh it "
+            "or pass --projection FILE"
+        )
+    return path, CLASS_P
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("build", "check", "plan"))
     parser.add_argument("--projection", type=Path,
-                        help="Local named projection (default: Class P for build/check, public mirror for plan)")
+                        help="Local named projection (default: Class P, refused when older than registry/named)")
     args = parser.parse_args(argv)
     try:
-        projectionPath = args.projection or managedPath(
-            ROOT, *Path(NAMED_MIRROR if args.mode == "plan" else CLASS_P).parts,
-        )
+        projectionPath, label = resolveInput(ROOT, args.projection)
+        digest = hashlib.sha256(projectionPath.read_bytes()).hexdigest()[:12]
+        print(f"Input: {label} (sha256 {digest})", file=sys.stderr)
         if args.mode == "plan":
-            print(json.dumps(expansionPlan(*_loadInputs(ROOT, projectionPath)), indent=2))
+            plan = expansionPlan(*_loadInputs(ROOT, projectionPath))
+            print(json.dumps({"input": label, **plan}, indent=2))
             return 0
         expected = expectedSkillIndexBytes(ROOT, projectionPath)
         destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)

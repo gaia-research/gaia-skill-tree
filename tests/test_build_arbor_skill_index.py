@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -149,13 +150,41 @@ def test_plan_reports_missing_stale_current_and_orphaned(repo):
 
 
 def test_plan_cli_is_offline_and_writes_nothing(repo, capsys):
-    mirror = repo / "docs/graph/named"
-    mirror.mkdir(parents=True)
-    (mirror / "index.json").write_text(json.dumps(_projection()), encoding="utf-8")
     before = sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file())
     assert builder.main(["plan"]) == 0
-    assert json.loads(capsys.readouterr().out)["counts"]["missing"] == 1
+    captured = capsys.readouterr()
+    plan = json.loads(captured.out)
+    assert plan["counts"]["missing"] == 1
+    assert plan["input"] == "registry/named-skills.json"
+    assert "Input: registry/named-skills.json" in captured.err
     assert sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file()) == before
+
+
+def _makeNamedNewerThanCache(repo):
+    named = repo / "registry" / "named" / "a"
+    named.mkdir(parents=True)
+    record = named / "one.md"
+    record.write_text("---\nid: a/one\n---\n", encoding="utf-8")
+    cache = repo / "registry" / "named-skills.json"
+    later = cache.stat().st_mtime + 100
+    os.utime(record, (later, later))
+
+
+@pytest.mark.parametrize("mode", ["build", "check", "plan"])
+def test_standalone_commands_refuse_a_class_p_cache_older_than_the_records(repo, capsys, mode):
+    _makeNamedNewerThanCache(repo)
+    assert builder.main([mode]) == 1
+    error = capsys.readouterr().err
+    assert "older than registry/named" in error and "gaia dev docs" in error
+    assert not (repo / "docs/graph/arbor/skill-index.json").exists()
+
+
+def test_explicit_projection_bypasses_the_cache_age_check_and_is_reported(repo, capsys):
+    _makeNamedNewerThanCache(repo)
+    explicit = repo / "explicit.json"
+    explicit.write_text(json.dumps(_projection()), encoding="utf-8")
+    assert builder.main(["build", "--projection", str(explicit)]) == 0
+    assert "Input: " in capsys.readouterr().err
 
 
 def test_malformed_projection_fails_closed(repo, capsys):
