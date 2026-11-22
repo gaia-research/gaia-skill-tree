@@ -1,5 +1,5 @@
 {
- "generation": 2062,
+ "generation": 2063,
  "lane": {
   "entries": [
    {
@@ -166834,6 +166834,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
      "emittedAt": "2026-11-22T20:28:34.170676Z",
      "idempotencyKey": "verify:dispatch-c67fdb645aeedd7e5eaa:1",
+     "outcome": {
+      "agentId": "agy-hydrogen-verifier-3f4037a95742-a1",
+      "effort": "high",
+      "model": "gemini-4-hydrogen",
+      "rationale": "Finding confirmed on .github/workflows/fast-track-ci.yml job fast-track. Candidate diff inserts only '    timeout-minutes: 5' under runs-on: ubuntu-latest, parses as strict YAML, complies with workflow-timeout.md, and independent workflowproof fetch/history recomputation was byte-identical (sha256 d5a085fdf5987908f0804a342e4cc7a4392e5622b1e8143117914eca4fc67c84, 46 rows, 3 success: 13s, 15s, 20s -> 5 min).",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -166850,7 +166857,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-3f4037a95742.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-22T20:43:58.940664Z",
+     "status": "done",
      "stepId": "verify:3f4037a95742:1",
      "type": "agent.verify"
     },
@@ -166882,6 +166890,21 @@
      },
      "status": "pending",
      "stepId": "integrate:14dd0fde7ebb:1",
+     "type": "lead.integrate"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
+     "emittedAt": "2026-11-22T20:43:58.940878Z",
+     "idempotencyKey": "integrate:dispatch-c67fdb645aeedd7e5eaa:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-integration",
+      "branch": "steward/b/workflow-hygiene-3f4037a95742",
+      "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
+      "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261122T175721Z-2d748c8e/build-3f4037a95742.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:3f4037a95742:1",
      "type": "lead.integrate"
     }
    ],
@@ -166992,6 +167015,18 @@
      "model": "gemini-4-hydrogen",
      "role": "verifier",
      "stepId": "verify:14dd0fde7ebb:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-3f4037a95742-a1",
+     "at": "2026-11-22T20:43:58.940878Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:3f4037a95742:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -168837,11 +168872,11 @@
      "stepId": "verify:14dd0fde7ebb:1"
     },
     {
-     "at": "2026-11-22T20:28:34.170676Z",
+     "at": "2026-11-22T20:43:58.940664Z",
      "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
      "idempotencyKey": "verify:dispatch-c67fdb645aeedd7e5eaa:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:3f4037a95742:1"
     },
     {
@@ -168859,6 +168894,14 @@
      "kind": "lead.integrate",
      "status": "awaiting",
      "stepId": "integrate:14dd0fde7ebb:1"
+    },
+    {
+     "at": "2026-11-22T20:43:58.940878Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-fast-track-ci-yml:4c822d02f38dfe01",
+     "idempotencyKey": "integrate:dispatch-c67fdb645aeedd7e5eaa:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:3f4037a95742:1"
     }
    ],
    "thinkingEfforts": [
@@ -168868,11 +168911,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-22T20:43:47.322894Z"
+   "updatedAt": "2026-11-22T20:43:58.940664Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-22T20:43:47.331257Z",
+ "updatedAt": "2026-11-22T20:43:58.949334Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -176337,6 +176380,17 @@
      "stepId": "build:3f4037a95742:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "agy-hydrogen-verifier-3f4037a95742-a1",
+     "at": "2026-11-22T20:43:58.940878Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "verifier",
+     "stepId": "verify:3f4037a95742:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
@@ -176363,22 +176417,37 @@
      "from": "queued",
      "reason": "dispatched as dispatch-c67fdb645aeedd7e5eaa (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-22T20:43:58.940878Z",
+     "from": "building",
+     "reason": "independent verification by agy-hydrogen-verifier-3f4037a95742-a1 (gemini-4-hydrogen, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261122T201313Z-55380566689e2c2c",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-3f4037a95742.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/build-3f4037a95742.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261122T175721Z-2d748c8e",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-22T19:28:59.727166Z",
+   "state": "verified",
+   "updatedAt": "2026-11-22T20:43:58.940878Z",
    "verification": {
-    "receipt": "steward-20261122T201313Z-55380566689e2c2c",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261122T175721Z-2d748c8e/verify-3f4037a95742.prompt.md"
+    "agentId": "agy-hydrogen-verifier-3f4037a95742-a1",
+    "rationale": "Finding confirmed on .github/workflows/fast-track-ci.yml job fast-track. Candidate diff inserts only '    timeout-minutes: 5' under runs-on: ubuntu-latest, parses as strict YAML, complies with workflow-timeout.md, and independent workflowproof fetch/history recomputation was byte-identical (sha256 d5a085fdf5987908f0804a342e4cc7a4392e5622b1e8143117914eca4fc67c84, 46 rows, 3 success: 13s, 15s, 20s -> 5 min).",
+    "recordedAt": "2026-11-22T20:43:58.940878Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:workflow_hygiene:github-workflows-intake-approval-yml:30877071ea0ea0d1": {
