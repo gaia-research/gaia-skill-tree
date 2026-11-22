@@ -74,12 +74,15 @@ From `run-20261122T175721Z-2d748c8e` desk (`84` open Class C debts across `9` de
 
 ---
 
-## Phase 3: Validation & Verification
+## Phase 3: Validation, Independent Review & Consolidated PR
 
+- **Consolidated PR:** [#2491](https://github.com/gaia-research/gaia-skill-tree/pull/2491) (`dev/steward-integration` → `main`)
+- **Workflow Hygiene Baseline Prune:** `python3 scripts/check_workflow_hygiene.py --prune-baseline` removed the 6 newly fixed jobs (`cli-wrapper.yml:test`, `docs-cohesion.yml:cohesion`, `fast-track-ci.yml:fast-track`, `intake-approval.yml:evidence-approved`, `intake-approval.yml:topology-approved`, `labels-sync.yml:labels`) from `scripts/lint/workflow-timeout-baseline.json` so `check_workflow_hygiene.py --stale fail --base-ref origin/main` passes.
+- **Independent Hydrogen Review (`agy-hydrogen-reviewer-integration`):** **PASS** across workflow diffs (`workflowproof.prove_timeout_additions` = 0 violations, `CiWorkflowSensor` = 0 findings on all 5 files), both `steward-decision-v1` records, `fullrun.py` scope/ceilings/independence, PR #2471 byte-identity, and 0 leaked `.gaia/steward/` or Class P files.
 - `python3 scripts/validate.py` — **PASSED** (317 skills, 501 edges, all 11 checks)
 - `python3 scripts/sync_agent_skill_mirror.py --check` — **PASSED**
 - `python3 scripts/sync_bundled_schemas.py --check` — **PASSED**
 - `python3 scripts/verify_lockstep.py` — **PASSED**
 - `python3 scripts/check_steward_coverage.py --check` — **PASSED**
-- `PYTHONPATH=src python3 -m pytest tests/steward/test_sensors_ci.py tests/steward/test_fullrun.py tests/steward/test_desk.py -q` — **156 passed**
-- Earlier post-amendment run (`test_fullrun.py`, `test_fullrun_scenarios.py`, `test_desk.py`, `test_routing_models.py`) — **208 passed**
+- `PYTHONPATH=src python3 -m pytest tests/steward/test_fullrun.py tests/steward/test_fullrun_scenarios.py tests/steward/test_desk.py tests/steward/test_sensors_ci.py -q` — **226 passed**
+
