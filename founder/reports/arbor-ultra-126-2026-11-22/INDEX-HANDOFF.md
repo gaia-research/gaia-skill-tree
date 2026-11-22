@@ -1,0 +1,93 @@
+# INDEX-HANDOFF: Arbor publishes the retrieval index (Skill Ultra #126, unit TREE-INDEX)
+
+- Unit: TREE-INDEX. Repository: `gaia-skill-tree`. Branch `infra/arbor-ultra-126-retrieval-index`, PR (draft) into `dev/arbor-ultra-126`.
+- Review: pending orchestrator /code-review (D-053). No Terra / pi-reviewer run.
+
+## Who did what
+
+| Part | Model and harness |
+|---|---|
+| Port of the builder to Python, expansions import with provenance, historical parity proof (commits `c333cfa4f`, `5fd6b01f9`) | Earlier lead: Gemini, Antigravity (stopped at a usage cap) |
+| Current-revision build, `build_docs.py` wiring, contract file, `plan`/`build`/`check` script, CI path trigger, README (uncommitted at the time, committed unchanged as `f184118b2`) | Earlier lead: Pi Sol `xhigh`, `openai-codex` (stopped at a quota cap) |
+| Takeover: re-ran parity, verified the inherited work against the brief, fixed two defects, added tests, handoff | Claude Sonnet 5.5, Claude Code (Claude Team lane) |
+
+## Where it is published, what a consumer reads
+
+- Artifact: `docs/graph/arbor/skill-index.json` (public path `/graph/arbor/skill-index.json`), schema `gaia.skill-index/v2`.
+- Contract: `registry/arbor/contracts/skill-index.schema.json` (Draft 7, `additionalProperties: false` at every object level, like the other Arbor contracts).
+- Current build (this branch, from Tree `origin/main` 153f6db67): 482 docs, 397 expanded, 2 stale, 46 awaiting classification; `generatedAt` `2026-11-18T00:00:00.000Z`;
+  `sourceDigest` = `sourceRevision` = `sha256:5150d7dc74abd21881b4e285fcb070db59576c9d4d11c9b90c59902f5da78992`; file sha256 `24ec7b956f44ba59c8875b032d4f2a6bc938e3cb4cafbf962cf7ba8bede76d1c`.
+
+## Byte parity (item 5)
+
+Tree revision `dc07528884a759dbd3668d4a0007469265ab396f` (v8.29.1), same expansions, against Skill Heaven's committed `plugins/skill-heaven/data/skill-index.json`.
+
+```sh
+git show dc07528884a759dbd3668d4a0007469265ab396f:docs/graph/named/index.json > <scratch>/named-at-dc07528.json
+PYTHONPATH=src python3 scripts/proveArborSkillIndexParity.py \
+  <scratch>/named-at-dc07528.json registry/arbor/retrieval/expansions.json \
+  <skill-heaven-integration>/plugins/skill-heaven/data/skill-index.json
+```
+
+Output (exit 0):
+
+```
+Original named projection: sha256:6e6d6513428c6f7654e2098712cd4939c2a4cc7c5c3ccfb3394b984a75b55b10
+Reviewed expansions: 10726a6e2a578ca06fb52c8ff08bdd25d1ec98c80dc4708b5546c77f302b45e4
+Unfiltered baseline: 949d012e7a2df7aaa58b87fcd1a505feed3077d059bfcbe17584db085f514f77
+Published output (no floors or invocation):
+  built    70a899a1b04b58f9dc0b941fa274821763a2c87e6cfaedf2c56da26bfd67b861
+  baseline 70a899a1b04b58f9dc0b941fa274821763a2c87e6cfaedf2c56da26bfd67b861
+Historical wire shape (no floors):
+  built    1701898558b863d0a97377811304dae15c3fda00a5172d9598976a6cf5d6f371
+  baseline 1701898558b863d0a97377811304dae15c3fda00a5172d9598976a6cf5d6f371
+PASS: both byte comparisons; all 400 legacy invocation placeholders accounted for.
+```
+
+How to read it. The baseline is reduced independently by regex on its raw bytes (no reserialisation through Tree code):
+- "Historical wire shape (no floors)": baseline minus `stats.floor` and `stats.floorCalibration` only. The Tree builder's output with a test-only `invocation: "any"` re-inserted after `links` matches it byte for byte. So the two fields item 6 removes are the only difference of substance.
+- "Published output": additionally minus the 400 `invocation: "any"` lines, which item 7 requires the Tree to omit. This is what the production serializer emits, and it matches.
+
+The proof runs the builder with the historical envelope (builder version `skill-index-builder/0.1.0`, `sourceWorkflow` pointing at `docs/graph/named/index.json`, the Tree commit as `sourceRevision`). Production builds use `skill-index-builder/0.2.0` and the content-addressed revision below.
+
+## Build, CI gate, plan command
+
+- Builder: `src/gaia_cli/arborSkillIndex.py` (pure, no disk, network or clock). Port rationale: the Tree's generators are Python, so a port keeps the build in `gaia dev docs` with no Node step in CI and no consumer runtime dependency; parity above is the proof the port is right. Tests: `tests/test_arbor_skill_index.py` (the builder's cases), `tests/test_build_arbor_skill_index.py` (contract, drift, plan, fail-closed, no network).
+- Entry points: `python scripts/buildArborSkillIndex.py {build|check|plan}`. `gaia dev docs` builds it as part of the `arbor-projection` step from a freshly generated Class P `registry/named-skills.json`; `gaia dev docs --check` (CI step "Check generated docs" in `validate.yml`) compares exact bytes and fails on drift.
+- CI trigger: `validate.yml` already triggers on `registry/**` and `scripts/**`; this branch adds `docs/graph/arbor/skill-index.json` and `docs/graph/named/index.json` to the push path list. No model call and no network access anywhere in the build.
+- Plan: `python scripts/buildArborSkillIndex.py plan [--projection FILE]` prints JSON with `counts` (corpus, current, missing, stale, orphaned) and the ids, expected fingerprint, and stored fingerprint when present. It reads the public named mirror by default. It generates nothing. Today: corpus 482, current 397, missing 83, stale 2 (`google-deepmind/workflow-skill-creator`, `mattpocock/grill-me`), orphaned 1 (`gaiabot/repo-docs-before-pr`).
+- Expansions as Tree data: `registry/arbor/retrieval/{expansions.json,expansions.raw.jsonl,expansions.rejected.json}` are byte copies of Skill Heaven's `packages/core/bench/corpus/` at 75a7c0d (sha256s equal; see `registry/arbor/retrieval/README.md` for who expanded what). Fingerprint rule kept exactly: an expansion belongs to the source text it was generated from; a changed text makes it stale and the skill is published unenriched.
+
+## What U10 must know
+
+- Omitted, by ruling: `stats.floor`, `stats.floorCalibration` (item 6; Skill Heaven's own admission policy), and `docs[].invocation` (item 7: the Tree's named records carry no such field, nothing invented, no named-skill schema change). U10 must not expect `invocation` and must not default it here; the Tree has no fact to give.
+- Fields present in v2 and unchanged in meaning: `installable`, `registryOnly`, `stats.unreachable` are legacy link-shape hints, not verified installability.
+- `sourceRevision` is not a Git commit. It is `sha256:` + SHA-256 of the normalised named input (consumed fields only, sorted, plus the latest declared `updatedAt` day) and equals `sourceDigest`. It changes when a consumed skill field changes and does not change for other record edits or for expansion-only edits (those still change the artifact bytes, which the CI gate compares). `sourceVersion` is absent (the Tree publishes no version for this input). `generatedAt` is the latest declared `updatedAt` day at UTC midnight, not a build or acquisition time. To bind a copy to a Tree release, read the Tree commit that published the file.
+- Staleness: a skill whose held expansion no longer matches its text has `retrieval.stale: true`, `expandedFrom` set, and empty `expansions` and `terms` (the contract enforces this); `stats.staleExpansions` counts them. A skill with no expansion has neither `expandedBy` nor `expandedFrom`. Both are still indexed on their original fields.
+- `builder.version` is `skill-index-builder/0.2.0`; `builder.expansion` is `generated` when any doc is enriched.
+
+## Verification (this branch)
+
+- `python3 scripts/buildArborSkillIndex.py check` prints "Arbor skill index is current."
+- `python3 scripts/build_docs.py --check` (the command behind CI's `gaia dev docs --check`): exit 0, "Documentation is up to date." The only drift it reports is warn-only and pre-existing (rolling-window trending, badges, adoption evidence); no Arbor path drifts.
+- `gaia dev arbor check --require-history`: "Arbor check passed (47 records)". `gaia dev validate`: all gates OK.
+- Focused tests: `tests/test_publication_context.py tests/test_build_docs_*.py tests/test_arbor*.py tests/test_build_arbor_skill_index.py`: 173 passed, 2 skipped (Linux-only). Full suite: see the PR description for the final count.
+
+## Inherited work, kept and undone
+
+- Kept unchanged: the port and parity proof, the expansions import, the contract, `scripts/buildArborSkillIndex.py`, the artifact, `SOURCE_WORKFLOW` now naming `registry/named-skills.json`, the retrieval README.
+- Fixed (commit `c564bf406`): the Pi lead rebound `build_named_index` and `build_arbor_projection` with `functools.partial` keyword arguments, which broke `tests/test_publication_context.py::test_production_warning_compatibility_and_strict_worker_refusal` (it stubs every `build_*` as `f(check)`). The fresh Class P candidate is now shared through module state set by `main()`. Undone: the write-mode hard failure the Pi lead added when the arbor step warned; the step stays warn-only like every other generator, while `--check` still fails on any warning or drift.
+- Fixed: `tests/test_arbor_skill_index.py` asserted the old `sourceWorkflow` default.
+- Left alone: `.pi/` (tool leftover, never committed).
+
+## Scope and branch check
+
+- No change to any canonical skill record, the named-skill schema, any site page, or Skill Heaven. No new dependency.
+- Branch `infra/...` crosses scopes, as ruled (D-050): a red `branch-scope` check on the PR into `dev/arbor-ultra-126` is expected and accepted. `skip-scope-check` was not added.
+- `dev/arbor-ultra-126` already existed on the Tree remote (at `origin/main`, 153f6db67); nothing was created.
+
+## What remains for the founder
+
+- Review and merge (integration into `main` is the one gate that must be green); Skill Heaven's U10 then switches to reading the Tree's file.
+- The 83 missing and 2 stale expansions are a reviewed data change (a person or an agent), deliberately not done here and never a CI step. The one orphan expansion (`gaiabot/repo-docs-before-pr`) is harmless to the build; remove it in that data change if the skill is gone.
+- Decide whether `sourceRevision` should stay a content digest or also carry a release version once the Tree publishes one for this input.
