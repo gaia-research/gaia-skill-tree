@@ -82,76 +82,159 @@ def _repoOf(finding: dict) -> str:
     return batch.owner_repo_of(finding)
 
 
-def _readBack(finding: dict, snapshot: dict) -> tuple[int | None, list[str]]:
-    """``(umbrella number or None, missing child slugs)`` for *finding* in *snapshot*, by the issuer's own dedup keys."""
+_LABELS = ("upstream:release", "intake")
+
+
+def _contributorOf(finding: dict) -> str:
+    return finding["skillId"].split("/")[0] if "/" in finding["skillId"] else finding["skillId"]
+
+
+def _expectedPayload(finding: dict) -> dict:
+    """The payload the legacy writer would render into this finding's umbrella (same call as ``create_issues``)."""
     from scripts.upstream_watcher import issuer
 
-    ownerRepo = _repoOf(finding)
-    prefix = f"[upstream] {ownerRepo} → "
+    return issuer.fanout_payload(finding, finding.get("mode", "version-only"), finding.get("componentAdds", []),
+                                 finding.get("componentRemoves", []), finding.get("linkLiveness", []),
+                                 finding.get("nameDrift", []))
+
+
+def _umbrellaRow(finding: dict, snapshot: dict) -> dict | None:
+    """The canonical open umbrella for *finding* at ITS version in *snapshot* (the issuer's own dedup key), or None."""
+    from scripts.upstream_watcher import issuer
+
+    prefix = f"[upstream] {_repoOf(finding)} → "
     found = issuer._find_existing_suite_issue(prefix, "upstream:release", None, snapshot)
     if found is None or found[1][len(prefix):] != finding["newVersion"]:
-        return None, list(finding.get("componentAdds", []))
-    contributor = finding["skillId"].split("/")[0] if "/" in finding["skillId"] else finding["skillId"]
-    missing = [slug for slug in finding.get("componentAdds", [])
-               if not issuer._find_existing_issue(f"[intake] {contributor}/{slug}", "intake", None, snapshot)]
-    return found[0], missing
+        return None
+    return next((row for row in snapshot.get("upstream:release", []) if row["number"] == found[0]), None)
+
+
+def _payloadCurrent(finding: dict, row: dict) -> bool:
+    """Does the umbrella still carry the content this flush intends? The issuer skips a same-version umbrella without
+    looking, so a changed component list or link-liveness would otherwise be settled while the old content stays."""
+    from scripts.upstream_watcher import issuer
+
+    return issuer._payload_of_body(row.get("body")) == _expectedPayload(finding)
+
+
+def _missingChildren(finding: dict, snapshot: dict) -> list[str]:
+    from scripts.upstream_watcher import issuer
+
+    contributor = _contributorOf(finding)
+    return [slug for slug in finding.get("componentAdds", [])
+            if not issuer._find_existing_issue(f"[intake] {contributor}/{slug}", "intake", None, snapshot)]
+
+
+def _listComments(number: int) -> list[dict]:
+    from scripts.upstream_watcher.live import LiveGh
+
+    return LiveGh().list_comments(number)
+
+
+def _refsPosted(umbrella: int, numbers: list[int]) -> bool:
+    """Is every new child number named in a ``Child intakes:`` comment? The issuer swallows a failed comment, so a normal
+    return of ``_edit_umbrella_body`` proves nothing."""
+    try:
+        text = "\n".join(row.get("body") or "" for row in _listComments(umbrella) if "Child intakes:" in (row.get("body") or ""))
+    except Exception:  # noqa: BLE001 - unreadable comments are unverified, not posted
+        return False
+    return all(f"#{number}" in text for number in numbers)
+
+
+def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool) -> None:
+    """Verify one flushed suite and repair it with the smallest idempotent writes. Mutates *verdict*; may raise (the
+    caller turns any exception into an unverified verdict that keeps the journal)."""
+    from scripts.upstream_watcher import issuer
+    from scripts.upstream_watcher.releaseidentity import validateUmbrellaIdentity
+
+    snapshot = issuer._open_snapshot(_LABELS)
+    row = _umbrellaRow(finding, snapshot)
+    if row is None:
+        verdict["reason"] = "umbrella-missing-or-not-current"
+        return
+    if not _payloadCurrent(finding, row):
+        # Same version, other content: reconcile exactly as the issuer's update branch does (identity check, approval
+        # reset before the body write), then require GitHub to show it.
+        validateUmbrellaIdentity(finding, row, generated=False)
+        payload = _expectedPayload(finding)
+        body = issuer.render_umbrella_body(finding, finding.get("mode", "version-only"), finding.get("componentAdds", []),
+                                           finding.get("componentRemoves", []), finding.get("linkLiveness", []),
+                                           finding.get("nameDrift", []))
+        validateUmbrellaIdentity(finding, {"number": row["number"], "body": body}, generated=True)
+        issuer._fanout_approval_reset(row["number"], payload)
+        updated = issuer._update_issue(
+            row["number"], f"[upstream] {_repoOf(finding)} → {finding['newVersion']}", body,
+            comment=f"Refreshed the umbrella payload for **`{finding['newVersion']}`** at the weekly flush: the release "
+                    "was already tracked here, but its component diff or link liveness had changed.",
+            dry_run=False, verbose=verbose)
+        verdict["reconciledPayload"] = bool(updated)
+        snapshot = issuer._open_snapshot(_LABELS)
+        row = _umbrellaRow(finding, snapshot)
+        if not updated or row is None or not _payloadCurrent(finding, row):
+            verdict["reason"] = "umbrella-payload-stale"
+            return
+    contributor = _contributorOf(finding)
+    missing = _missingChildren(finding, snapshot)
+    verdict["missing"] = list(missing)
+    created: list[tuple[str, int]] = []
+    for slug in missing:
+        title = f"[intake] {contributor}/{slug}"
+        if title in attempted:
+            continue                     # one attempt per child per run, whatever its result: no repeated creates
+        attempted.add(title)
+        # Re-read immediately before the write: another suite's repair, or an earlier ambiguous create, may have made it.
+        if issuer._find_existing_issue(title, "intake", None, issuer._open_snapshot(("intake",))):
+            continue
+        try:
+            number = issuer._create_issue(
+                title, ["intake", "needs-triage", "upstream:child"],
+                issuer.render_child_body(slug=slug, contributor=contributor, umbrella_number=row["number"],
+                                         suite_gh_url=finding.get("sourceUrl", "")),
+                dry_run=False, verbose=verbose)
+        except Exception as exc:  # noqa: BLE001 - a timeout can follow a create that landed: resolve by reading, never by retrying
+            number = None
+            verdict.setdefault("ambiguous", []).append(f"{slug}: {type(exc).__name__}")
+        if number is None and not any(entry.startswith(f"{slug}:") for entry in verdict.get("ambiguous", [])):
+            verdict.setdefault("ambiguous", []).append(f"{slug}: no-number")   # refused and unparseable-but-created look alike
+        landed = issuer._find_existing_issue(title, "intake", None, issuer._open_snapshot(("intake",)))
+        if landed:
+            created.append((slug, landed))
+    verdict["repaired"] = [slug for slug, _number in created]
+    if created:
+        numbers = [number for _slug, number in created]
+        issuer._edit_umbrella_body(row["number"], numbers, dry_run=False)
+        if not _refsPosted(row["number"], numbers):
+            verdict["refsUnverified"] = [slug for slug, _number in created]
+    snapshot = issuer._open_snapshot(_LABELS)
+    row = _umbrellaRow(finding, snapshot)
+    verdict["missing"] = _missingChildren(finding, snapshot)
+    if row is None:
+        verdict["reason"] = "umbrella-missing-or-not-current"
+    elif not _payloadCurrent(finding, row):
+        verdict["reason"] = "umbrella-payload-stale"
+    elif verdict["missing"]:
+        verdict["reason"] = "child-intake-missing"
+    else:
+        verdict["complete"] = True
 
 
 def _verifyAndRepair(flush: list[dict], verbose: bool) -> dict[str, dict]:
-    """Read every flushed suite back from GitHub and create any missing child intake. Returns a verdict per skill id.
+    """Verify every flushed suite against GitHub and repair what the issuer left incomplete. A verdict per skill id:
+    ``complete`` only when the umbrella carries the flushed version AND payload and every added component has its child.
 
-    A verdict is ``{"complete": bool, "reason": str, "repaired": [slugs], "missing": [slugs]}``. A failed read leaves the
-    suite unverified (incomplete): completion is never assumed.
+    Nothing here raises: any exception, including a timeout after a write that may have landed, is an UNVERIFIED verdict
+    (``reason`` starts ``unverified``), which keeps the journal's pending state and fails the run closed.
     """
-    from scripts.upstream_watcher import issuer
-
     verdicts: dict[str, dict] = {}
-    try:
-        snapshot = issuer._open_snapshot(("upstream:release", "intake"))
-    except issuer.IdempotencyLookupError as exc:
-        return {f["skillId"]: {"complete": False, "reason": f"unverified: {exc}", "repaired": [], "missing": []}
-                for f in flush}
-    repairedAny = False
+    attempted: set[str] = set()
     for finding in flush:
-        umbrella, missing = _readBack(finding, snapshot)
-        verdict = {"complete": False, "reason": "", "repaired": [], "missing": missing}
+        verdict = {"complete": False, "reason": "", "repaired": [], "missing": []}
         verdicts[finding["skillId"]] = verdict
-        if umbrella is None:
-            verdict["reason"] = "umbrella-missing-or-not-current"
-            continue
-        if missing:
-            contributor = finding["skillId"].split("/")[0] if "/" in finding["skillId"] else finding["skillId"]
-            created = []
-            for slug in missing:
-                number = issuer._create_issue(
-                    f"[intake] {contributor}/{slug}", ["intake", "needs-triage", "upstream:child"],
-                    issuer.render_child_body(slug=slug, contributor=contributor, umbrella_number=umbrella,
-                                             suite_gh_url=finding.get("sourceUrl", "")),
-                    dry_run=False, verbose=verbose)
-                if number:
-                    created.append((slug, number))
-            if created:
-                repairedAny = True
-                issuer._edit_umbrella_body(umbrella, [number for _slug, number in created], dry_run=False)
-            verdict["repaired"] = [slug for slug, _number in created]
-    if repairedAny or any(v["missing"] for v in verdicts.values()):
-        # Read back again: a repair counts only when GitHub shows it.
         try:
-            snapshot = issuer._open_snapshot(("upstream:release", "intake"))
-        except issuer.IdempotencyLookupError as exc:
-            return {key: {**v, "complete": False, "reason": f"unverified: {exc}"} for key, v in verdicts.items()}
-    for finding in flush:
-        verdict = verdicts[finding["skillId"]]
-        if verdict["reason"]:
-            continue
-        umbrella, missing = _readBack(finding, snapshot)
-        verdict["missing"] = missing
-        if umbrella is None:
-            verdict["reason"] = "umbrella-missing-or-not-current"
-        elif missing:
-            verdict["reason"] = "child-intake-missing"
-        else:
-            verdict["complete"] = True
+            _checkOne(finding, verdict, attempted, verbose)
+        except Exception as exc:  # noqa: BLE001 - unknown evidence: preserve everything, settle nothing
+            verdict["complete"] = False
+            verdict["reason"] = f"unverified: {type(exc).__name__}: {exc}"[:300]
     return verdicts
 
 
@@ -205,6 +288,9 @@ def runStagedFanout(
         # The Stager keeps ONE row per repository; per-suite decisions are reported in flushedSuites / heldSuites.
         (held if row["decision"] == staging.DECISIONHOLD else flush).append(finding)
 
+    # Observations are on disk BEFORE any remote write: a crash, kill or exception after a write that may have landed
+    # then cannot lose them (a blocked journal never reaches here).
+    stager.checkpoint(apply)
     toWrite = flush + passthrough
     summaries: list[dict] = []
     verdicts: dict[str, dict] = {}
@@ -218,6 +304,11 @@ def runStagedFanout(
             outcome = "failed"
         except UmbrellaWriteError as exc:
             report["unknownEvidence"].append({"source": "github-write", "detail": str(exc), "stopped": True})
+            outcome = "failed"
+        except Exception as exc:  # noqa: BLE001 - e.g. a subprocess timeout: a write may have landed, so nothing is settled
+            report["unknownEvidence"].append({
+                "source": "github-write", "stopped": True,
+                "detail": f"unexpected {type(exc).__name__} from the writer; a remote write may have landed: {exc}"})
             outcome = "failed"
         if outcome == "updated" and flush:
             verdicts = _verifyAndRepair(flush, verbose)
@@ -269,6 +360,9 @@ def runStagedFanout(
     report["staging"]["heldSuites"] = sorted(f["skillId"] for f in held)
     report["staging"]["passthroughBootstrap"] = sorted(f["skillId"] for f in passthrough)
     report["staging"]["incomplete"] = incomplete
+    report["staging"]["childRefsUnverified"] = {k: v["refsUnverified"] for k, v in sorted(verdicts.items()) if v.get("refsUnverified")}
+    report["staging"]["ambiguousCreates"] = {k: v["ambiguous"] for k, v in sorted(verdicts.items()) if v.get("ambiguous")}
+    report["staging"]["reconciledPayloads"] = sorted(k for k, v in verdicts.items() if v.get("reconciledPayload"))
     report["staging"]["repairedChildren"] = {k: v["repaired"] for k, v in sorted(verdicts.items()) if v["repaired"]}
     report["staging"]["unresolvedSiblings"] = unresolved if apply else {}
     return report, 3 if (outcome == "failed" or incomplete) else 0

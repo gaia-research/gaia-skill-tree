@@ -42,6 +42,11 @@ class FakeGitHub:
         self.failChild = {}      # title -> number of creates still to fail (None = always)
         self.failAfter = None    # raise on every snapshot after this many have been taken
         self.snapshots = 0
+        self.timeoutAfterCreate = set()   # titles whose create SUCCEEDS remotely and then raises TimeoutExpired
+        self.creates = []        # every create attempt, by title
+        self.resets = []         # approval resets, (number, payload)
+        self.comments = {}       # umbrella number -> child-reference comments
+        self.dropComments = False
 
     def snapshot(self, labels=issuer.IDEMPOTENCY_LABELS):
         self.snapshots += 1
@@ -55,6 +60,7 @@ class FakeGitHub:
     def create(self, title, labels, body, dry_run, verbose=False):
         if dry_run:
             return None
+        self.creates.append(title)
         if title in self.failChild:
             left = self.failChild[title]
             if left is None or left > 0:
@@ -63,7 +69,17 @@ class FakeGitHub:
                 return None
         self.next += 1
         self.issues.append({"number": self.next, "title": title, "labels": list(labels), "body": body})
+        if title in self.timeoutAfterCreate:
+            import subprocess
+            raise subprocess.TimeoutExpired("gh issue create", 60)
         return self.next
+
+    def edit(self, umbrella, children, dry_run):
+        if not dry_run and children and not self.dropComments:
+            self.comments.setdefault(umbrella, []).append(children)
+
+    def listComments(self, number):
+        return [{"body": "Child intakes: " + ", ".join(f"#{n}" for n in numbers)} for numbers in self.comments.get(number, [])]
 
     def update(self, number, title, body, comment=None, dry_run=False, verbose=False, **kw):
         for issue in self.issues:
@@ -104,8 +120,9 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(issuer, "_create_issue", gh.create)
     monkeypatch.setattr(issuer, "_update_issue", gh.update)
     monkeypatch.setattr(issuer, "_live_issue", lambda number: {"labels": [], "body": ""})
-    monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: None)
-    monkeypatch.setattr(issuer, "_edit_umbrella_body", lambda umbrella, children, dry_run: None)
+    monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: gh.resets.append((number, payload)))
+    monkeypatch.setattr(issuer, "_edit_umbrella_body", gh.edit)
+    monkeypatch.setattr("scripts.upstream_watcher.staged_fanout._listComments", gh.listComments, raising=False)
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: {})
     monkeypatch.setattr(watcher, "iter_suite_skills",
                         lambda: [(None, {"id": f["skillId"]}) for f in state["findings"]])
@@ -547,3 +564,106 @@ def test_preflight_gives_the_same_verdict_as_the_deployed_writer(env, findings, 
     assert (staged is not None) == conflict == ("identity conflicts" in (writer or ""))
     if conflict:
         assert staged == writer
+
+
+# --- adversarial: ambiguity, duplicates and stale same-version content (Terra final review of 9ebfc47f) ---------------
+
+
+def seedUmbrella(env, finding_, **overrides):
+    """An open umbrella for the finding's version whose payload is built from *overrides* (stale content)."""
+    stale = {**finding_, **overrides}
+    body = issuer.render_umbrella_body(stale, stale["mode"], stale["componentAdds"], stale["componentRemoves"],
+                                       stale["linkLiveness"], stale["nameDrift"])
+    owner = issuer.parse_owner_repo(stale["sourceUrl"]) if hasattr(issuer, "parse_owner_repo") else None
+    repo = "/".join(owner) if owner else stale["skillId"]
+    env.gh.next += 1
+    env.gh.issues.append({"number": env.gh.next, "title": f"[upstream] {repo} \u2192 {finding_['newVersion']}",
+                          "labels": ["upstream:release"], "body": body})
+    return env.gh.next
+
+
+def test_two_repositories_needing_the_same_child_create_it_once(env):
+    bootstrap(env)
+    env.state["now"] = MON
+    env.state["findings"] = [finding(adds=("alpha",)), finding("garrytan/gstack", "garrytan/gstack", adds=("alpha",))]
+    env.gh.failChild["[intake] garrytan/alpha"] = 2           # both writer attempts are swallowed by the issuer
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    assert env.gh.titles("intake") == ["[intake] garrytan/alpha"], "one intake, not one per repair loop"
+    assert env.gh.creates.count("[intake] garrytan/alpha") == 3, "2 swallowed writer attempts + exactly 1 repair"
+
+
+def test_an_ambiguous_create_is_reread_never_repeated_and_never_crashes_the_run(env):
+    flush_day(env, adds=("alpha", "beta"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1            # the writer's create is swallowed
+    env.gh.timeoutAfterCreate.add("[intake] garrytan/beta")   # the repair's create lands remotely, then times out
+    code, rep = env.run()
+    assert code == 0, (rep["staging"]["incomplete"], rep["unknownEvidence"])
+    assert env.gh.titles("intake") == ["[intake] garrytan/alpha", "[intake] garrytan/beta"]
+    assert env.gh.creates.count("[intake] garrytan/beta") == 2, "one swallowed + one ambiguous; the re-read prevented a third"
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_an_ambiguous_create_that_cannot_be_verified_keeps_pending_state(env):
+    flush_day(env, adds=("alpha", "beta"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1
+    env.gh.timeoutAfterCreate.add("[intake] garrytan/beta")
+    env.gh.failAfter = 2                                      # writer snapshot + the pre-create read work; the re-read fails
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"], "an unverifiable repair is never settled"
+    kept = json.loads(env.journal.read_text())["repos"]["garrytan/gbrain"]
+    assert kept["candidates"], "today's observations and the pending state are persisted despite the exception"
+
+
+def test_a_current_version_umbrella_with_a_stale_payload_is_reconciled_before_settlement(env):
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("old",)), componentAdds=["old"])   # same version v1, previous content
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    umbrella = [i for i in env.gh.issues if "upstream:release" in i["labels"]]
+    assert len(umbrella) == 1
+    payload = issuer._payload_of_body(umbrella[0]["body"])
+    assert payload["componentAdds"] == ["alpha"], "the stale same-version payload was not left behind"
+    assert env.gh.resets and env.gh.resets[0][0] == umbrella[0]["number"], "approval reset runs before the body write, as in the issuer"
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_a_stale_payload_that_cannot_be_reconciled_keeps_the_journal(env, monkeypatch):
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("old",)), componentAdds=["old"])
+    updates = []
+    monkeypatch.setattr(issuer, "_update_issue", lambda *a, **k: updates.append(a) or False)
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "umbrella-payload-stale"
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+
+
+def test_an_unexpected_writer_exception_after_remote_effects_still_persists_the_observations(env):
+    flush_day(env)
+    env.spy.fail = RuntimeError("TimeoutExpired after a possible remote write")
+    code, rep = env.run()
+    assert code == 3 and rep["unknownEvidence"][-1]["stopped"] is True
+    kept = json.loads(env.journal.read_text())["repos"]["garrytan/gbrain"]
+    assert kept["candidates"]["garrytan/gbrain:alpha"]["observationDays"] >= 2, "today's observation is on disk"
+
+
+def test_observations_are_checkpointed_before_any_remote_write(env):
+    flush_day(env)
+    seen = {}
+
+    def dies(findings, apply, verbose=False):
+        seen["journal"] = json.loads(env.journal.read_text())["repos"]["garrytan/gbrain"]
+        raise SystemExit("killed mid-write")
+    env.spy.real = dies
+    with pytest.raises(SystemExit):
+        env.run()
+    assert seen["journal"]["candidates"]["garrytan/gbrain:alpha"]["observationDays"] == 2, \
+        "the journal already held Monday's observation (Sunday's bootstrap was day 1) when the write began"
+
+
+def test_unverified_child_reference_comments_are_reported_not_assumed(env):
+    flush_day(env, adds=("alpha", "beta"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1
+    env.gh.dropComments = True                                 # the issuer-style swallowed comment failure
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["beta"]}

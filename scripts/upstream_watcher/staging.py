@@ -481,6 +481,12 @@ class Stager:
         if suiteRow["outcome"] in SETTLEDOUTCOMES and not self.blocked:
             self.journal.clear(repo)
 
+    def checkpoint(self, apply: bool) -> None:
+        """Persist today's observations NOW, before any remote write, so a crash, kill or exception after a possibly
+        successful write can never lose them. Same persistence rule as ``finish``; never over a blocked journal."""
+        if not self.blocked and (apply or self.config.bootstrap) and self.config.journalPath:
+            self.journal.save(self.config.journalPath)
+
     def finish(self, report: dict, apply: bool, persist: bool = True) -> None:
         """Attach the staging section to *report*; persist the journal on an apply or explicit-bootstrap run.
 
