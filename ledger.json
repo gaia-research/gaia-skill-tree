@@ -1,5 +1,5 @@
 {
- "generation": 2115,
+ "generation": 2116,
  "lane": {
   "entries": [
    {
@@ -6960,7 +6960,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-23T03:36:50.636042Z",
-   "expiresAt": "2026-11-23T04:07:13.617557Z",
+   "expiresAt": "2026-11-23T04:13:00.833470Z",
    "holder": "run-20261123T020733Z-02002a51"
   }
  },
@@ -170913,6 +170913,7 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
+   "coverageBlocked": true,
    "decisions": [],
    "desk": {
     "asOf": "2026-11-23T02:53:19.623594Z",
@@ -171450,7 +171451,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -171463,33 +171464,11 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-44c874f494c7c70e52f0",
-     "dispatched": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
-     "dispatchedAll": [
-      {
-       "dispatchId": "dispatch-44c874f494c7c70e52f0",
-       "dispatched": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
-       "stepId": "build:e23dff29af5e:1"
-      },
-      {
-       "dispatchId": "dispatch-26a771d7695623c830c4",
-       "dispatched": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
-       "stepId": "build:73073015adde:1"
-      },
-      {
-       "dispatchId": "dispatch-d15efda4cbd14247bf7b",
-       "dispatched": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
-       "stepId": "build:2c52f1cc3fc6:1"
-      },
-      {
-       "dispatchId": "dispatch-a3b7fb595f0d20de3669",
-       "dispatched": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
-       "stepId": "build:cec3dbdfa8d9:1"
-      }
+     "coverageUnknown": [
+      "pr-maintenance"
      ],
-     "status": "awaiting-build",
-     "stepId": "build:e23dff29af5e:1",
-     "stopReason": "dispatch not rendered: sensor coverage is unknown; refusing routing: pr-maintenance"
+     "reason": "sensor coverage is unknown; refusing Class B dispatch",
+     "status": "blocked"
     },
     "observe": {
      "authorityCounts": {
@@ -172610,6 +172589,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:cec3dbdfa8d9:1"
+    },
+    {
+     "at": "2026-11-23T03:42:59.261624Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -172623,7 +172608,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-23T03:37:13.618043Z",
+ "updatedAt": "2026-11-23T03:43:00.835057Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
