@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
-import os
 import shutil
 import sys
 from datetime import date
@@ -65,6 +64,11 @@ def repo(tmp_path, monkeypatch):
     (tmp_path / "registry/arbor/retrieval/expansions.json").write_text(
         json.dumps(expansions), encoding="utf-8")
     monkeypatch.setattr(builder, "ROOT", tmp_path)
+
+    def standIn(root, out):  # the fixture file plays the freshly generated projection
+        out.write_bytes((root / "registry" / "named-skills.json").read_bytes())
+
+    monkeypatch.setattr(builder, "generateCandidate", standIn)
     return tmp_path
 
 
@@ -156,36 +160,55 @@ def test_plan_cli_is_offline_and_writes_nothing(repo, capsys):
     captured = capsys.readouterr()
     plan = json.loads(captured.out)
     assert plan["counts"]["missing"] == 1
-    assert plan["input"] == "registry/named-skills.json"
-    assert "Input: registry/named-skills.json" in captured.err
+    assert plan["input"] == builder.GENERATED_LABEL
+    assert f"Input: {builder.GENERATED_LABEL}" in captured.err
     assert sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file()) == before
 
 
-def _makeNamedNewerThanCache(repo):
-    named = repo / "registry" / "named" / "a"
-    named.mkdir(parents=True)
-    record = named / "one.md"
-    record.write_text("---\nid: a/one\n---\n", encoding="utf-8")
-    cache = repo / "registry" / "named-skills.json"
-    later = cache.stat().st_mtime + 100
-    os.utime(record, (later, later))
-
-
 @pytest.mark.parametrize("mode", ["build", "check", "plan"])
-def test_standalone_commands_refuse_a_class_p_cache_older_than_the_records(repo, capsys, mode):
-    _makeNamedNewerThanCache(repo)
-    assert builder.main([mode]) == 1
-    error = capsys.readouterr().err
-    assert "older than registry/named" in error and "gaia dev docs" in error
+def test_standalone_commands_use_a_fresh_candidate_not_a_stale_class_p(repo, capsys, monkeypatch, mode):
+    # A deleted record leaves no newer file for an mtime comparison to find, so the
+    # cache is never trusted: the candidate is regenerated from registry/named.
+    stale = _projection()
+    stale["awaitingClassification"].append(_skill("gone/deleted"))
+    (repo / "registry" / "named-skills.json").write_text(json.dumps(stale), encoding="utf-8")
+    fresh = json.dumps(_projection())
+
+    def generate(root, out):
+        out.write_text(fresh, encoding="utf-8")
+
+    monkeypatch.setattr(builder, "generateCandidate", generate)
+    if mode == "check":
+        assert builder.main(["build"]) == 0
+        capsys.readouterr()
+    assert builder.main([mode]) == 0
+    captured = capsys.readouterr()
+    assert f"Input: {builder.GENERATED_LABEL}" in captured.err
+    assert "gone/deleted" not in captured.out
+    artifact = repo / "docs/graph/arbor/skill-index.json"
+    if mode == "build":
+        assert "gone/deleted" not in artifact.read_text(encoding="utf-8")
+
+
+def test_generator_failure_is_reported_not_swallowed(repo, capsys, monkeypatch):
+    def broken(root, out):
+        raise ValueError("generateNamedIndex.py failed: boom")
+
+    monkeypatch.setattr(builder, "generateCandidate", broken)
+    assert builder.main(["build"]) == 1
+    assert "boom" in capsys.readouterr().err
     assert not (repo / "docs/graph/arbor/skill-index.json").exists()
 
 
-def test_explicit_projection_bypasses_the_cache_age_check_and_is_reported(repo, capsys):
-    _makeNamedNewerThanCache(repo)
+def test_explicit_projection_skips_the_generator_and_is_reported(repo, capsys, monkeypatch):
+    def forbidden(root, out):
+        raise AssertionError("generator must not run")
+
+    monkeypatch.setattr(builder, "generateCandidate", forbidden)
     explicit = repo / "explicit.json"
     explicit.write_text(json.dumps(_projection()), encoding="utf-8")
     assert builder.main(["build", "--projection", str(explicit)]) == 0
-    assert "Input: " in capsys.readouterr().err
+    assert f"Input: {explicit}" in capsys.readouterr().err
 
 
 def test_malformed_projection_fails_closed(repo, capsys):
@@ -200,7 +223,10 @@ def test_malformed_projection_fails_closed(repo, capsys):
 @pytest.mark.parametrize("path", ["scripts/buildArborSkillIndex.py", "src/gaia_cli/arborSkillIndex.py"])
 def test_builder_makes_no_network_or_model_call(path):
     source = (ROOT / path).read_text("utf-8")
-    for needle in ("urllib", "requests", "http.client", "socket", "subprocess", "anthropic", "openai"):
+    needles = ["urllib", "requests", "http.client", "socket", "anthropic", "openai"]
+    if path.startswith("src/"):  # the pure builder; the script runs the Tree's local generator
+        needles.append("subprocess")
+    for needle in needles:
         assert needle not in source
 
 

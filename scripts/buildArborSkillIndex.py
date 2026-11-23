@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -146,58 +147,76 @@ def expansionPlan(projection: dict, expansions: dict) -> dict:
     }
 
 
-def resolveInput(root: Path, explicit: Path | None) -> tuple[Path, str]:
-    """Pick the named input and say which one: an explicit file, else a fresh Class P."""
+GENERATED_LABEL = "fresh generateNamedIndex.py candidate"
+
+
+def generateCandidate(root: Path, out: Path) -> None:
+    """Regenerate the named projection exactly as `gaia dev docs --check` does.
+
+    No registry file is written (`--no-frontmatter-sync`) and nothing leaves the
+    machine. The gitignored Class P cache is never trusted: an mtime comparison
+    cannot see a deleted record, so the candidate is rebuilt from registry/named.
+    """
+    script = root / "scripts" / "generateNamedIndex.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--out", str(out), "--no-frontmatter-sync"],
+        cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if result.returncode != 0 or not out.is_file():
+        tail = "\n".join((result.stdout + result.stderr).strip().splitlines()[-6:])
+        raise ValueError(f"generateNamedIndex.py failed (rc={result.returncode}); is registry/gaia.json "
+                         f"built? run `gaia dev docs`:\n{tail}")
+
+
+def resolveInput(root: Path, explicit: Path | None, scratch: Path) -> tuple[Path, str]:
+    """Pick the named input and say which one: an explicit file, else a fresh candidate."""
     if explicit is not None:
         return explicit, str(explicit)
-    path = managedPath(root, *Path(CLASS_P).parts)
-    if not path.is_file():
-        raise ValueError(f"{CLASS_P} is missing; run `gaia dev docs` or pass --projection FILE")
-    records = root / "registry" / "named"
-    newest = max((p.stat().st_mtime for p in records.rglob("*") if p.is_file()), default=0.0)
-    if path.stat().st_mtime < newest:
-        raise ValueError(
-            f"{CLASS_P} is older than registry/named; run `gaia dev docs` to refresh it "
-            "or pass --projection FILE"
-        )
-    return path, CLASS_P
+    candidate = scratch / "named-skills.json"
+    generateCandidate(root, candidate)
+    return candidate, GENERATED_LABEL
+
+
+def _execute(args: argparse.Namespace, scratch: Path) -> int:
+    projectionPath, label = resolveInput(ROOT, args.projection, scratch)
+    digest = hashlib.sha256(projectionPath.read_bytes()).hexdigest()[:12]
+    print(f"Input: {label} (sha256 {digest})", file=sys.stderr)
+    if args.mode == "plan":
+        plan = expansionPlan(*_loadInputs(ROOT, projectionPath))
+        print(json.dumps({"input": label, **plan}, indent=2))
+        return 0
+    flagged = futureDatedSkills(_readObject(projectionPath))
+    if flagged:
+        print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
+        if args.mode == "check":
+            return 1
+    expected = expectedSkillIndexBytes(ROOT, projectionPath)
+    destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
+    if destination.exists() and destination.read_bytes() == expected:
+        print("Arbor skill index is current.")
+        return 0
+    if args.mode == "check":
+        print(f"diff {destination.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    # This scoped entry point replaces only the index, not other Arbor data.
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".skill-index-", dir=destination.parent) as temp:
+        local = Path(temp) / ARTIFACT
+        local.write_bytes(expected)
+        os.replace(local, destination)
+    print(f"Wrote {destination.relative_to(ROOT)}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("build", "check", "plan"))
     parser.add_argument("--projection", type=Path,
-                        help="Local named projection (default: Class P, refused when older than registry/named)")
+                        help="Local named projection (default: regenerate a fresh candidate with generateNamedIndex.py)")
     args = parser.parse_args(argv)
     try:
-        projectionPath, label = resolveInput(ROOT, args.projection)
-        digest = hashlib.sha256(projectionPath.read_bytes()).hexdigest()[:12]
-        print(f"Input: {label} (sha256 {digest})", file=sys.stderr)
-        if args.mode == "plan":
-            plan = expansionPlan(*_loadInputs(ROOT, projectionPath))
-            print(json.dumps({"input": label, **plan}, indent=2))
-            return 0
-        flagged = futureDatedSkills(_readObject(projectionPath))
-        if flagged:
-            print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
-            if args.mode == "check":
-                return 1
-        expected = expectedSkillIndexBytes(ROOT, projectionPath)
-        destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
-        if destination.exists() and destination.read_bytes() == expected:
-            print("Arbor skill index is current.")
-            return 0
-        if args.mode == "check":
-            print(f"diff {destination.relative_to(ROOT)}", file=sys.stderr)
-            return 1
-        # This scoped entry point replaces only the index, not other Arbor data.
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix=".skill-index-", dir=destination.parent) as temp:
-            local = Path(temp) / ARTIFACT
-            local.write_bytes(expected)
-            os.replace(local, destination)
-        print(f"Wrote {destination.relative_to(ROOT)}")
-        return 0
+        with TemporaryDirectory(prefix="skill-index-input-") as scratch:
+            return _execute(args, Path(scratch))
     except (ArborError, OSError, ValueError, TypeError, KeyError, ValidationError) as exc:
         print(f"Arbor skill index: {exc}", file=sys.stderr)
         return 1
