@@ -1,5 +1,5 @@
 {
- "generation": 2118,
+ "generation": 2119,
  "lane": {
   "entries": [
    {
@@ -6960,7 +6960,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-23T03:36:50.636042Z",
-   "expiresAt": "2026-11-23T04:13:20.396007Z",
+   "expiresAt": "2026-11-23T04:34:02.860552Z",
    "holder": "run-20261123T020733Z-02002a51"
   }
  },
@@ -170915,6 +170915,24 @@
    "costUsd": 0.0,
    "coverageBlocked": true,
    "decisions": [],
+   "deferred": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+    }
+   ],
    "desk": {
     "asOf": "2026-11-23T02:53:19.623594Z",
     "decisions": [
@@ -171451,7 +171469,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -172486,6 +172504,46 @@
       "debt:code_duplication:dup-e245ce730793f073:7fee7ed425bfc841"
      ],
      "skippedActive": []
+    },
+    "verify": {
+     "deferred": [
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+       "reason": "sensor coverage is unknown; refusing routing: pr-maintenance"
+      }
+     ],
+     "expired": [],
+     "results": [
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+       "result": "deferred"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+       "result": "deferred"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+       "result": "deferred"
+      },
+      {
+       "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+       "result": "deferred"
+      }
+     ],
+     "status": "deferred"
     }
    },
    "proofArtifacts": [
@@ -172595,6 +172653,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2026-11-23T04:04:01.574317Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -172608,7 +172672,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-23T03:43:20.430537Z",
+ "updatedAt": "2026-11-23T04:04:02.862092Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
