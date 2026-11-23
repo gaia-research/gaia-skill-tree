@@ -98,19 +98,29 @@ def defaults():
 
 
 def before_schedule_correction(current):
-    """Undo only the audited schedule compatibility patch for the older byte pins."""
+    """Undo only the audited schedule compatibility patches for the older byte pins.
+
+    The P1 patch made the schedule legacy-only. The weekly cutover (this table's second group) routes the schedule to
+    the weekly-gated legacy fanout when UPSTREAM_BATCH_STAGING=weekly; everything it adds is undone here, so the
+    ordinary job bodies stay byte-pinned to the deployed baseline.
+    """
     changes = (
         ("        if: ${{ github.event_name != 'schedule' }}\n", ""),
-        ("      # Staged batching (#2283) remains dispatch-only planning until its separate rollout.\n"
-         "      # The scheduled legacy writer never reads or saves the staging cache.\n",
+        ("      # Staged batching (#2283). With UPSTREAM_BATCH_STAGING unset or off (the default) these two steps are skipped, the\n"
+         "      # schedule runs the deployed unstaged legacy writer and nothing below changes.\n"
+         "      # With UPSTREAM_BATCH_STAGING=weekly the schedule observes daily into the journal and writes only flushed or urgent\n"
+         "      # findings through that same legacy writer (--staged-fanout); the unstaged writer is not selected, so no\n"
+         "      # observation is written twice. A dispatched weekly fanout run is observation only and never writes.\n",
          "      # Staged batching switch (#2283). Present only when staging resolves to weekly; with the repository variable\n"
          "      # UPSTREAM_BATCH_STAGING unset (the default) these two steps are skipped and the job is exactly as before.\n"),
-        ("        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly'",
-         "        if: ${{ (inputs.staging == 'weekly'"),
-        ("        if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit'))) && inputs.escalate_candidate == '' }}",
-         "        if: ${{ always() && ((inputs.staging == 'weekly' || (vars.UPSTREAM_BATCH_STAGING == 'weekly' && (inputs.staging == '' || inputs.staging == 'inherit')))) && inputs.escalate_candidate == '' }}"),
-        ('              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."\n'
-         '              exit 1\n',
+        ('            # Activation: the repository variable moves the daily run from the unstaged legacy writer to the weekly-gated\n'
+         '            # legacy fanout. The durable initialized marker (outside the cache) must already be set, so a later cache\n'
+         '            # eviction is recognised as a LOST journal and fails closed instead of looking like a first run.\n'
+         '            if [ "$EVENT_NAME" = "schedule" ] && [ "${STAGING_INITIALIZED:-}" != true ]; then\n'
+         '              echo "::error::Scheduled staging needs the repo variable UPSTREAM_STAGING_INITIALIZED=true (set it after the bootstrap dispatch)."\n'
+         '              exit 1\n'
+         '            fi\n',
+         '            if [ "$EVENT_NAME" = "schedule" ]; then\n'
          '              # Activation: the repository variable moves the daily run onto the staged batch contract. The durable\n'
          '              # initialized marker (outside the cache) must already be set, so a later cache eviction is recognised\n'
          '              # as a LOST journal and fails closed instead of looking like a first run.\n'
@@ -118,11 +128,27 @@ def before_schedule_correction(current):
          '                echo "::error::Scheduled staging needs the repo variable UPSTREAM_STAGING_INITIALIZED=true (set it after the bootstrap dispatch)."\n'
          '                exit 1\n'
          '              fi\n'
-         '              MODE=batch\n'),
-        ('          if [ "$EVENT_NAME" = schedule ]; then\n            ARGS+=(--scheduled-legacy-fanout)\n          fi\n', ""),
+         '              MODE=batch\n'
+         '            elif [ "$MODE" != batch ]; then\n'
+         '              echo "::error::staging=weekly requires child_mode=batch; fanout cannot be staged."\n'
+         '              exit 1\n'
+         '            fi\n'),
+        ('          STAGED_FANOUT=false\n'
+         '          if [ "$STAGING" = weekly ] && [ "$MODE" = fanout ]; then STAGED_FANOUT=true; fi\n'
+         '          if { [ "$MODE" = batch ] || [ "$STAGED_FANOUT" = true ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n',
+         '          if { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n'),
+        ('          if [ "$STAGED_FANOUT" = true ]; then\n'
+         '            # The weekly-gated legacy fanout replaces the unstaged writer, never runs beside it.\n'
+         '            ARGS+=(--staged-fanout)\n'
+         '          elif [ "$EVENT_NAME" = schedule ]; then\n'
+         '            ARGS+=(--scheduled-legacy-fanout)\n'
+         '          fi\n', ""),
         ('          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer\n'
          '          # failure can leave partial effects. The report is still uploaded below.\n',
          '          # Exit 3 = unknown evidence (zero writes); the report is still uploaded below.\n'),
+        ('weekly + child_mode=fanout = weekly-gated legacy fanout (dispatch is a no-write observation; only the schedule writes). '
+         'weekly + child_mode=batch = plan-only envelope route."',
+         'weekly requires child_mode=batch."'),
     )
     for after, before in changes:
         assert current.count(after) == 1
