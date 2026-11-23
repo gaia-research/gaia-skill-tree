@@ -1,6 +1,52 @@
+## 2026-11-23 — Reconciliation repair (PR #2436, not a routine)
+
+**Branch:** `docs/routines/071` (open PR #2436, ready for review, not merged). Merged `origin/main`
+(`5e9e12d74`) into the branch with a merge commit; no rebase, no force-push. The branch had been 136
+commits behind `main`.
+
+**Task chosen:** Repair the three findings from the independent Terra review
+(PR #2436 comment 7088260336, reviewed head `610d9c163`).
+
+### What I did
+
+1. **F1 — `timeline-audit.html` (CLI-gap table, ~L847 and ~L852).** Both `gaia dev timeline`
+   workarounds lacked the required positional `<skill-id>` and `--notes`, so the CLI rejected them
+   (`required: skill_id, --notes`). Both now carry them. Checked the new forms parse: they stop at the
+   Verifier authorization gate, and nothing is written.
+2. **F2 — `skill-hierarchy.html` (Named Skills, ~L908).** Replaced "Past Origin stays on record as
+   history." with "Only current Origin is shown; the build records no change of holder." This matches
+   `src/gaia_cli/origin.py`. It does not say historical `origin` attribution is erased.
+3. **F3 — `mcp-server.html` (summon card, ~L600).** Removed the new four-row `.tool-card-params`
+   block. It changed the card's composition and switched on dormant CSS, which is a founder-gated
+   frontend change. Its facts now sit in the existing `.tool-card-desc` sentence. Also fixed the
+   Overview line (~L568) so summon's source is the configured Skill Tree or a flat GitHub fleet, not
+   only Named Skills.
+4. **Root cause.** `ROUTINE_PROMPT.md` told the routine to rebase on `origin/main`, which caused the
+   repeated conflicts logged in 076–078. It now says to merge `origin/main` and never rebase or
+   force-push. Step 4 has a words-only rule: edit words and code text inside existing blocks only; no
+   new markup, classes or components. Anything else is flagged for the weekly editor and founder review.
+5. **Bookkeeping.** DOCS.md rows 4, 9 and 12 note the repair. Corrected the routine 078, 079 and 080
+   entries: the PR stopped being a draft on 2026-11-17, and the 079 claim that the branch contained
+   `origin/main` was wrong.
+
+### Design decisions
+
+- No new markup, classes or CSS. The PR is now copy-only.
+
+### Files
+
+- `docs/en/timeline-audit.html`, `docs/en/skill-hierarchy.html`, `docs/en/mcp-server.html`
+- `docs/en/ROUTINE_PROMPT.md`, `docs/en/DOCS.md`, `docs/en/MEMORY.md` (this entry)
+
+### Planned next (Routine 081)
+
+- Unchanged from routine 080: ROTATE to `contributing.html`. Words and one code comment only.
+
+---
+
 ## 2026-11-23 — Routine 080
 
-**Branch:** `docs/routines/071` (open draft PR #2436, not merged). Continued on it; no new branch or PR.
+**Branch:** `docs/routines/071` (open draft PR #2436, not merged). Continued on it; no new branch or PR. *[Corrected 2026-11-23, repair-2436: PR #2436 was not a draft; it was marked ready for review on 2026-11-17. The branch was 136 commits behind `main` at this commit.]*
 
 **Task chosen:** CONTINUE from "Planned next (Routine 080)" in 079: ROTATE to `evidence-classes.html` and check its Evidence Type and Grade tables against the source.
 
@@ -45,7 +91,7 @@
 
 ## 2026-11-19 — Routine 079
 
-**Branch:** `docs/routines/071` (open PR #2436, not merged). Continued on it; no new branch or PR. The branch tip already contains `origin/main`.
+**Branch:** `docs/routines/071` (open PR #2436, not merged). Continued on it; no new branch or PR. The branch tip already contains `origin/main`. *[Corrected 2026-11-23, repair-2436: it did not. `main` had moved on 2026-11-18 (PR #2474), so the tip was 19 commits behind `main` when this ran.]*
 
 **Task chosen:** CONTINUE from "Planned next (Routine 079)" in 078: ROTATE to `mcp-server.html`. The carry-over in `named-skills.html` was already fixed by the editor pass (the only "permanent" hit left is the correct "not a permanent title" line), so I did not touch it.
 
@@ -78,7 +124,7 @@
 
 ## 2026-11-18 — Routine 078
 
-**Branch:** `docs/routines/071` (open draft PR #2436, not merged). Continued on it; no new branch or PR. `git rebase origin/main` conflicted again in `DOCS.md`, `MEMORY.md` and `faq.html` (the branch replays older commits onto the newer release stamps), so I aborted it and committed on the branch tip. The branch already contains `origin/main`.
+**Branch:** `docs/routines/071` (open draft PR #2436, not merged). Continued on it; no new branch or PR. `git rebase origin/main` conflicted again in `DOCS.md`, `MEMORY.md` and `faq.html` (the branch replays older commits onto the newer release stamps), so I aborted it and committed on the branch tip. The branch already contains `origin/main`. *[Corrected 2026-11-23, repair-2436: the PR was not a draft (marked ready for review on 2026-11-17). The `origin/main` claim was true when this ran; `main` moved later that day.]*
 
 **Task chosen:** CONTINUE from "Planned next (Routine 078)" in 077: ROTATE to `skill-hierarchy.html` and check its Type/Branch wording against `CONTEXT.md` § Taxonomy v6.
 

@@ -9,7 +9,7 @@ Use this prompt to configure a scheduled agent (e.g., in Antigravity or Claude C
 - **Schedule Cadence**: Daily (e.g., `0 8 * * *` - 8:00 AM UTC).
 - **Branch Strategy**:
   1. If the previous routine's PR is already merged: Start from `origin/main` and create a dedicated branch `docs/routines/<routine_number>`. (Never use the `documentation` branch).
-  2. If the previous routine's PR is NOT yet merged: Rebase the existing branch from `origin/main` and continue work on that same branch. This ensures only a single pull request is active for the documentation routines at one time.
+  2. If the previous routine's PR is NOT yet merged: Merge `origin/main` into the existing branch (`git merge origin/main`; never rebase or force-push) and continue work on that same branch. This ensures only a single pull request is active for the documentation routines at one time.
 
 ---
 
@@ -35,7 +35,7 @@ You are the Technical Documentation Agent for the Gaia project. Your objective i
 
 ### Step 3: Choose and Execute a Task
 You have full agency to choose what kind of documentation updates to perform. To consider the routine run **DONE**, you must complete at least one of the following tasks:
-- **Novel Page:** Create a new page from a novel idea.
+- **Novel Page proposal:** Write up a new-page idea in MEMORY.md for the weekly editor and founder review. Do not build it: a new page is a founder-gated frontend change (see the words-only rule in Step 4).
 - **Edit/Improve:** Edit and improve an existing page.
 - **Memory Continuation:** Continue from the previous task planned in [MEMORY.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/docs/en/MEMORY.md).
 - **GitHub Issue:** Address an issue from GitHub with the `documentation` label (if it can be documented under `docs/en/`).
@@ -49,6 +49,7 @@ You have full agency to choose what kind of documentation updates to perform. To
    - Half-Merged tone with minimal ceremony. No marketing fluff.
    - Target a **Grade 7 English level** with short, direct sentences.
    - Use commanding directives (e.g., "Use commands correctly", "Verify changes").
+5. **Words-only rule.** Edit words and code text inside existing blocks only. Add no new markup, classes or components (no new elements, cards, tables, sections or pages, and no CSS or JS changes). Anything else is flagged in MEMORY.md for the weekly editor and founder review, not built.
 
 ### Step 5: Log the Routine in MEMORY.md
 Add a new entry to [MEMORY.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/docs/en/MEMORY.md) following this exact schema:
@@ -79,7 +80,7 @@ Add a new entry to [MEMORY.md](file:///Users/marcotiongson/Documents/gaia-skill-
 - Maintain: [Next maintenance task]
 
 ### Step 6: Branch & Open PR
-1. If the previous PR is not yet merged, rebase your existing branch from `origin/main` and continue committing on it. Otherwise, create a new branch: `git checkout -b docs/routines/<routine_number>`.
+1. If the previous PR is not yet merged, merge `origin/main` into your existing branch (`git merge origin/main`; never rebase or force-push) and continue committing on it. If the merge conflicts, run `git merge --abort`, commit on the branch tip, and flag the conflict for the weekly editor. Otherwise, create a new branch: `git checkout -b docs/routines/<routine_number>`.
 2. Stage only files inside `docs/en/` (do not stage Class P artifacts or other generated files).
 3. Commit and push the changes:
    ```bash
