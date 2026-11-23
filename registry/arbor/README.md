@@ -204,8 +204,13 @@ retrieval index `docs/graph/arbor/skill-index.json`, which is rebuilt from every
 named record: an added or removed named skill or a change to any consumed field
 (level, so a calibration; title, tags, description, links, `genericSkillRef`)
 changes it and makes `gaia dev docs --check` hard-fail until it is regenerated;
-trust number/grade drift there is warn-only, and a named `updatedAt` later than
-today's UTC date fails `--check` (see [`retrieval/README.md`](retrieval/README.md)).
+trust number/grade drift there is warn-only, as is a new latest named
+`updatedAt` day (an `updatedAt`-only edit that moves it, such as a timeline
+event, still changes `generatedAt`, `sourceDigest` and `sourceRevision`, so
+`gaia dev docs` rewrites the file), and a named `updatedAt` later than today's
+UTC date fails `--check` (see [`retrieval/README.md`](retrieval/README.md)).
+Only `gaia dev docs --check` gates the index; `gaia dev arbor check` does not
+read it.
 `gaia dev docs` replays `registry/arbor/{profiles,runtime,edges.json}` and the published
 `docs/graph/arbor/` copy in one step; `gaia dev docs --check` and
 `gaia dev arbor check --require-history` (run by `validate.yml`) fail on
