@@ -40,9 +40,10 @@ Exit codes
      built and nothing is written. Stdout then carries one ``refused`` outcome line with a machine-readable
      ``reason`` code (B8 H-3a): the driver records it, which settles the step, and a later run may emit the pair again.
   3  blocked: auth, rate or transport failure, or no token. The batch stops.
-  4  pilot stop (``--pilot-decision`` only): the outcome is not ``closed`` (already-closed, stale-skip or resumed-done,
-     each an exit 0 without a pilot). The outcome line is still printed and says which. A pilot stops at its first
-     non-closed outcome, so this is never 0. ``--pilot-recover`` keeps 0 for a resolution and 2 for a refusal.
+  4  pilot stop (``--pilot-decision`` or ``GAIA_STEWARD_ISSUE_HYGIENE_PILOT`` only): the outcome is not ``closed``
+     (already-closed, stale-skip or resumed-done, each an exit 0 without a pilot). The outcome line is still printed
+     and says which. A pilot stops at its first non-closed outcome, so this is never 0. ``--pilot-recover`` keeps 0
+     for a resolution and 2 for a refusal.
 """
 
 from __future__ import annotations

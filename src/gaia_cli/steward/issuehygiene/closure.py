@@ -863,7 +863,7 @@ def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | st
     no new receipt (B8 H-1): the own-marker ``updatedAt`` tolerance is never reached for a done pair. Ownership of the
     closing comment is decided by its author, not by its text alone.
 
-    ``reserve``, when given, is called once the pair is known not to be done and before any forge call. It takes the
+    ``reserve``, when given, is called once the pair is known not to be done and before any forge write. It takes the
     budget reservation (B8 M-3) and may raise ``ActionRefused``, which propagates with nothing written.
 
     ``beforeComment``, when given, is called immediately before the closing comments are posted (and ``beforeClose``

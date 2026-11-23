@@ -580,7 +580,7 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
 def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
                    runId: str, repo: str, *, pilotDecision: str | None = None) -> int | None:
     """Take one closure slot: re-check the run cap and the hourly budget under the repository's budget lock, then write a
-    ``reserved`` line to the receipts file. The line is written before the forge is called (B8 M-3). A pilot first takes its
+    ``reserved`` line to the receipts file. The line is written before any forge write (B8 M-3). A pilot first takes its
     slot in the SHARED ledger (one compare-and-swap with the cap check, readable by every host); a retry of the same pair
     never spends a second slot and an unresolved attempt blocks it until ``recover``. Returns the pilot's ledger attempt
     number (None without a pilot), which the closure re-checks before each GitHub write. Raises ActionRefused."""

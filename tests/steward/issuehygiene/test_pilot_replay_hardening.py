@@ -25,7 +25,7 @@ from gaia_cli.steward.clock import setClock
 from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX, ActionRefused
 from gaia_cli.steward.issuehygiene.executor import PILOT_SPECS, pilotLedger, pilotSpecDigest, recoverPilotPair
 from gaia_cli.steward.issuehygiene.pilotledger import REMOTE_ENV, githubRepoOf
-from scripts.steward_issue_close import EXIT_OK, EXIT_REFUSED
+from scripts.steward_issue_close import EXIT_FAILED, EXIT_OK, EXIT_REFUSED
 from tests.steward.issuehygiene.test_b5_closure_guard import receiptsOf
 from tests.steward.issuehygiene.test_pilot_gate_exact import (  # noqa: F401 - the two fixtures are autouse
     PILOT,
@@ -241,7 +241,7 @@ def test_a_revocation_merged_before_the_marker_stops_it_before_any_github_write(
             publishMain(tmp_path, rootB, RECORD)                  # the revocation is merged inside the window
         return real(target)
     monkeypatch.setattr(closureModule, "closerIdentity", revokeThenIdentify)
-    assert run(root, actions[10], forge) != EXIT_OK
+    assert run(root, actions[10], forge) == EXIT_FAILED
     capsys.readouterr()
     assert seen == {"attempts": [[1]]}, "the revocation landed after the reservation"
     assert forge.writes() == [], "no marker, no close"
@@ -285,6 +285,8 @@ def test_an_earlier_reservation_without_a_record_digest_refuses_with_its_own_rea
     assert run(root, actions[11], forge) == EXIT_REFUSED
     out = capsys.readouterr()
     assert "predates record stamping" in out.err and "approval record changed" not in out.err
+    assert "only clearing the pilot ledger ref with founder approval lifts this" in out.err
+    assert "recover it" not in out.err, "recovery never stamps a digest, so it cannot lift this refusal"
     assert json.loads(out.out.strip().splitlines()[-1])["reason"] == "pilot-unauthorized"
     assert forge.writes() == []
     assert [entry["key"] for entry in ledgerEntries(root)] == [key10], "no reservation for #11"

@@ -332,8 +332,8 @@ class PilotLedger:
             earlier = {entry.get("recordSha256") for entry in found.values()}
             if None in earlier:
                 raise ActionRefused("an earlier reservation in this pilot's ledger predates record stamping (it carries no "
-                                    "recordSha256), so the approval it ran under cannot be compared; recover it or clear the "
-                                    "ledger with founder approval", code="pilot-unauthorized")
+                                    "recordSha256), so the approval it ran under cannot be compared; only clearing the pilot "
+                                    "ledger ref with founder approval lifts this", code="pilot-unauthorized")
             if earlier and earlier != {recordSha256}:
                 raise ActionRefused("the approval record changed during this pilot (earlier reservations ran under different "
                                     "record bytes); a changed record is a new founder decision, never a continuation",
