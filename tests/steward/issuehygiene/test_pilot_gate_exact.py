@@ -104,6 +104,17 @@ def cleanSpec():
     PILOT_SPECS.pop(PILOT, None)
 
 
+@pytest.fixture(autouse=True)
+def localRemoteIsThePilotRepo(tmp_path, monkeypatch):
+    """The fixtures share a local bare remote instead of github.com. Only that exact path stands in for the pilot repository;
+    every other URL goes through the real binding check (R7), which refuses it."""
+    from gaia_cli.steward.issuehygiene import pilotledger
+
+    real = pilotledger.githubRepoOf
+    shared = str(tmp_path / "remote.git")
+    monkeypatch.setattr(pilotledger, "githubRepoOf", lambda url: REPO if url == shared else real(url))
+
+
 def live(document: dict, **labelsOf) -> Forge:
     return PilotForge({row["number"]: liveOf(row) for row in document["issues"]})
 
@@ -468,12 +479,12 @@ def test_an_attempt_that_closed_but_lost_its_ledger_write_is_adopted_not_repeate
 
     def lost(*a, **k):
         raise ActionRefused("ledger unreachable", code="pilot-ledger")
-    monkeypatch.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
     import gaia_cli.steward.issuehygiene.executor as executorModule
-    monkeypatch.setattr(executorModule, "recordPilotReceipt", lost)
-    assert run(root, actions[10], forge) == EXIT_OK
+    with monkeypatch.context() as patched:          # undo only these two, not the autouse remote binding
+        patched.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
+        patched.setattr(executorModule, "recordPilotReceipt", lost)
+        assert run(root, actions[10], forge) == EXIT_OK
     assert "PILOT LEDGER WRITE FAILED" in capsys.readouterr().err and closes(forge) == [10]
-    monkeypatch.undo()
     path = root / "action.json"
     path.write_text(json.dumps(actions[10]), encoding="utf-8")
     assert closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--pilot-decision", PILOT, "--pilot-recover"],

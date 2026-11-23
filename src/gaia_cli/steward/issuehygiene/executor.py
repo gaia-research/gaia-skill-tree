@@ -277,13 +277,14 @@ def resolvePilotDecision(pilotDecision: str | None = None, environ: Mapping[str,
 
 def pilotLedger(root: Path, pilotDecision: str):
     """The cross-host pilot ledger (a compare-and-swap git ref on the existing Steward evidence store). A checkout-local or
-    git-common-dir file is not shared by independent clones or hosts, so it is never used as pilot authority."""
+    git-common-dir file is not shared by independent clones or hosts, so it is never used as pilot authority. Its remote
+    must resolve to the spec's repository on github.com (R7), or it is refused."""
 
     if not isinstance(pilotDecision, str) or PILOT_ID_RE.fullmatch(pilotDecision) is None or pilotDecision not in PILOT_SPECS:
         raise ActionRefused(f"unauthorized pilot decision: {pilotDecision!r}", code="pilot-unauthorized")
     from .pilotledger import PilotLedger
 
-    return PilotLedger(root, pilotDecision)
+    return PilotLedger(root, pilotDecision, PILOT_SPECS[pilotDecision]["repo"])
 
 
 def pilotClosureCount(root: Path, pilotDecision: str) -> int:

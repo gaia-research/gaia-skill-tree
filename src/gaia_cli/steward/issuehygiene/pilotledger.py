@@ -16,6 +16,11 @@ Ref ``steward/pilot-<decision id>``, one directory per (key, issue) pair, every 
 The cap counts DISTINCT pairs that have any ``reserved`` file, so a retry of the same pair never spends a second slot and an
 uncertain slot is never released. An attempt with no ``closed`` and no matching ``abandoned`` is **ambiguous**: a new attempt
 for that pair is refused until ``recover`` resolves it from live GitHub evidence. Nothing here ever deletes or edits.
+
+The ledger is only shared if every host talks to the SAME remote, so the remote is bound to the pilot's repository: its
+fetch and push URLs (resolved by ``GitRefLedgerStore.resolveUrls``, ``insteadOf`` rewrites included) must both name
+``github.com/<spec repo>`` over https or ssh. A checkout whose ``origin``, or whose ``GAIA_STEWARD_PILOT_REMOTE``, points
+anywhere else is refused before anything is read or written (#2494 hardening, R7).
 """
 
 from __future__ import annotations
@@ -23,6 +28,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
@@ -34,6 +40,25 @@ from gaia_cli.steward.ledger import LedgerConflict, LedgerUnavailable
 REMOTE_ENV = "GAIA_STEWARD_PILOT_REMOTE"
 ATTEMPTS = 6
 PAIRS = "pairs"
+# https://[user[:token]@]github.com/<owner>/<repo>[.git][/], ssh://git@github.com[:22]/<owner>/<repo>[.git] and the scp form
+# git@github.com:<owner>/<repo>[.git]. Anything else (another host, a local path, plain http, a lookalike host) is not
+# the pilot repository.
+GITHUB_REMOTE_RE = re.compile(
+    r"^(?:https://(?:[^@/\s]+@)?github\.com(?::443)?/|ssh://git@github\.com(?::22)?/|git@github\.com:)"
+    r"([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/([A-Za-z0-9._-]+?)(?:\.git)?/?$",
+    re.IGNORECASE,
+)
+
+
+def githubRepoOf(url: object) -> str | None:
+    """``owner/repo`` (lower case) for a github.com https or ssh remote URL, or None for anything else."""
+
+    if not isinstance(url, str):
+        return None
+    found = GITHUB_REMOTE_RE.fullmatch(url.strip())
+    if found is None or found.group(2) in (".", ".."):
+        return None
+    return f"{found.group(1)}/{found.group(2)}".lower()
 
 
 def pairHash(key: str, issue: int) -> str:
@@ -51,13 +76,34 @@ def canonical(data: Mapping[str, Any]) -> bytes:
 class PilotLedger:
     """The shared pilot ledger for one decision id. Every failure is an ``ActionRefused`` (fail closed)."""
 
-    def __init__(self, root: Path, decisionId: str, *, remote: str | None = None, store: GitEvidenceStore | None = None) -> None:
+    def __init__(self, root: Path, decisionId: str, repo: str, *, remote: str | None = None,
+                 store: GitEvidenceStore | None = None) -> None:
         self.decisionId = decisionId
+        self.repo = repo
         self.ref = f"steward/pilot-{decisionId}"
         try:
             self.store = store or GitEvidenceStore(root, remote or os.environ.get(REMOTE_ENV, "origin"), self.ref)
         except (ValueError, CustodyError) as exc:
             raise ActionRefused(f"the shared pilot ledger is unavailable: {exc}", code="pilot-ledger") from exc
+        self.bindRemote()
+
+    def bindRemote(self) -> None:
+        """Refuse unless the remote's fetch AND push URLs both name ``github.com/<pilot repo>`` (R7). The URLs are never
+        echoed: they can carry a credential."""
+
+        want = githubRepoOf(f"https://github.com/{self.repo}") if isinstance(self.repo, str) else None
+        if want is None:
+            raise ActionRefused(f"pilot {self.decisionId} names no valid GitHub repository", code="pilot-ledger-remote")
+        try:
+            urls = self.store.resolveUrls()
+        except (LedgerUnavailable, CustodyError) as exc:
+            raise ActionRefused(f"the shared pilot ledger remote {self.store.remote!r} has no usable URL: {exc}",
+                                code="pilot-ledger-remote") from exc
+        if any(githubRepoOf(url) != want for url in urls):
+            raise ActionRefused(f"the shared pilot ledger remote {self.store.remote!r} does not resolve to github.com/{self.repo} "
+                                "for both fetch and push; a ledger on any other remote is not shared with the other hosts, "
+                                f"so it bounds nothing (set {REMOTE_ENV} to a remote of the pilot repository)",
+                                code="pilot-ledger-remote")
 
     # -- reads -------------------------------------------------------------------------------------------------------
     def tip(self) -> str | None:
