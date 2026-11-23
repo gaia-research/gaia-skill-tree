@@ -17,6 +17,12 @@ the proof from the checkout:
 6. Reconciliation of that census must reproduce the action's ``manifestSha256``, and the closure's digests
    (``closureSha8``, ``preservedSha256``) must match the re-derived closure.
 
+With ``--pilot-decision`` (or ``GAIA_STEWARD_ISSUE_HYGIENE_PILOT``) item 1 is replaced, never relaxed, by the bounded
+pilot gate: the exact (key, issue) pair, rule and repository of the reviewed spec in ``executor.PILOT_SPECS``, the
+pinned receipts file, a decided and approved founder record carrying the spec digest and byte-identical to ``main`` of
+the pilot repository, complete collector evidence, the live downstream checks, and the shared ledger on
+``steward/pilot-<id>`` (cap, replay and in-flight attempts). ``writesEnabled`` is neither read nor changed for a pilot.
+
 Only then does ``closure.executeClosure`` re-read the live issue, post or find the marked comments, close
 the issue and append one receipt. Nothing is deleted and no registry file is touched. The plan that runs
 is the re-derived one, never the action file's copy. ``--now`` is not accepted for writes: freshness is checked
@@ -34,6 +40,9 @@ Exit codes
      built and nothing is written. Stdout then carries one ``refused`` outcome line with a machine-readable
      ``reason`` code (B8 H-3a): the driver records it, which settles the step, and a later run may emit the pair again.
   3  blocked: auth, rate or transport failure, or no token. The batch stops.
+  4  pilot stop (``--pilot-decision`` only): the outcome is not ``closed`` (already-closed, stale-skip or resumed-done,
+     each an exit 0 without a pilot). The outcome line is still printed and says which. A pilot stops at its first
+     non-closed outcome, so this is never 0. ``--pilot-recover`` keeps 0 for a resolution and 2 for a refusal.
 """
 
 from __future__ import annotations
@@ -74,6 +83,7 @@ EXIT_OK = 0
 EXIT_FAILED = 1
 EXIT_REFUSED = 2
 EXIT_BLOCKED = 3
+EXIT_PILOT_STOP = 4
 EXIT_BY_OUTCOME = {
     "closed": EXIT_OK, "already-closed": EXIT_OK, "stale-skip": EXIT_OK, "resumed-done": EXIT_OK,
     "blocked-identity": EXIT_FAILED, "failed": EXIT_FAILED, "blocked": EXIT_BLOCKED,
@@ -158,7 +168,7 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
         done = recordedReceipt(receipt, action["key"], action["issue"]) if receipt is not None and action else None
         if done is None:
             return refusal(exc, action)
-        return printRecorded(done, action["issue"], repo, action)
+        return printRecorded(done, action["issue"], repo, action, pilotDecision=pilotDecision)
     except ActionRefused as exc:
         return refusal(exc, action)
     try:
@@ -185,7 +195,7 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
         if done is None:
             return refusal(ActionRefused("the pair is recorded as done elsewhere in the receipts store", code="already-recorded"), action)
         executed = done
-    return printRecorded(executed, plan["issue"], repo, action)
+    return printRecorded(executed, plan["issue"], repo, action, pilotDecision=pilotDecision)
 
 
 def recoverMain(args: argparse.Namespace, actionPath: Path, root: Path, repo: str, pilotDecision: str | None,
@@ -207,11 +217,15 @@ def recoverMain(args: argparse.Namespace, actionPath: Path, root: Path, repo: st
     return EXIT_OK
 
 
-def printRecorded(executed: dict[str, Any], issue: int, repo: str, action: dict[str, Any] | None = None) -> int:
+def printRecorded(executed: dict[str, Any], issue: int, repo: str, action: dict[str, Any] | None = None, *,
+                  pilotDecision: str | None = None) -> int:
     """Print the outcome of a fresh or replayed closure. A terminal outcome (closed or already-closed) is reported
     only if its receipt passes the same ``receiptProblem`` check the full-run record step applies: attribution,
     approved authority, the proof matching the action, an open before state and a consistent after state. A legacy,
-    malformed or contradictory receipt is refused, never reported as a close. Nothing is re-closed either way."""
+    malformed or contradictory receipt is refused, never reported as a close. Nothing is re-closed either way.
+
+    Under a pilot, an outcome that would exit 0 but is not ``closed`` exits ``EXIT_PILOT_STOP``: the stop signal is the
+    exit code, not only the JSON line."""
     outcome = outcomeFrom(executed)
     if outcome["outcome"] == "closed" and not closureProven(outcome, issue, repo):
         print("steward issue close refused: the outcome carries no single valid proof", file=sys.stderr)
@@ -221,7 +235,11 @@ def printRecorded(executed: dict[str, Any], issue: int, repo: str, action: dict[
         if problem is not None:
             return refusal(ActionRefused(f"the recorded receipt does not prove the closure: {problem}", code="receipt-invalid"), action)
     print(json.dumps(outcome, sort_keys=True))
-    return EXIT_BY_OUTCOME[outcome["outcome"]]
+    code = EXIT_BY_OUTCOME[outcome["outcome"]]
+    if pilotDecision is not None and code == EXIT_OK and outcome["outcome"] != "closed":
+        print(f"pilot {pilotDecision}: outcome {outcome['outcome']} is not closed; stop the pilot here", file=sys.stderr)
+        return EXIT_PILOT_STOP
+    return code
 
 
 if __name__ == "__main__":

@@ -1152,12 +1152,12 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         if target is not None and not sameRepo(target, repo):
             raise ActionRefused(f"the forge targets {target!r}, not {repo}", code="repo-mismatch")
 
-    def stillAuthorized(checkBudget: bool = True) -> HygienePolicy:
+    def stillAuthorized() -> HygienePolicy:
         from .authority import closureAuthorityApproved
         try:
-            policy = loadEffectiveHygienePolicy(root, resolvedPilot, checkBudget=checkBudget)
+            policy = loadEffectiveHygienePolicy(root, resolvedPilot)
         except ActionRefused as exc:
-            if exc.code in ("pilot-cap", "pilot-unauthorized"):
+            if exc.code == "pilot-unauthorized":
                 raise
             raise ActionRefused(f"closure authority withdrawn: {exc}", code=exc.code) from exc
         if not closureAuthorityApproved(root) or not policy.writesEnabled or not policy.ruleEnabled(proven["ruleId"]):
@@ -1167,7 +1167,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     attempt: list[int | None] = [None]
 
     def reserve() -> None:
-        attempt[0] = reserveClosure(root, receipt, stillAuthorized(checkBudget=True), utcNow(), proven["key"],
+        attempt[0] = reserveClosure(root, receipt, stillAuthorized(), utcNow(), proven["key"],
                                     proven["issue"], runId, repo, pilotDecision=resolvedPilot)
 
     def attemptStillLive() -> None:
@@ -1178,7 +1178,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         pilotLedger(root, resolvedPilot).requireCurrentAttempt(proven["key"], proven["issue"], attempt[0])
 
     def beforeClose() -> None:
-        stillAuthorized(checkBudget=False)
+        stillAuthorized()
         if resolvedPilot is not None:
             attemptStillLive()
             # Immediately before the write, after our own marker comment exists: the marker is OUR marker, so it is not a

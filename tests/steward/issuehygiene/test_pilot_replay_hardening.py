@@ -387,6 +387,53 @@ def test_abandon_refuses_a_closed_pair_an_abandoned_attempt_and_a_superseded_one
     ledger.requireCurrentAttempt(key11, 11, 2)                     # the latest, unresolved attempt is live
 
 
+# --- pilot exit semantics: the stop signal is the exit code ------------------------------------------------------------
+
+
+def test_a_pilot_stale_skip_exits_non_zero(tmp_path, capsys):
+    from scripts.steward_issue_close import EXIT_PILOT_STOP
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    forge.issues[10]["title"] = forge.issues[10]["title"] + " (edited)"     # the live issue drifted from the census
+    assert run(root, actions[10], forge) == EXIT_PILOT_STOP
+    out = capsys.readouterr()
+    assert json.loads(out.out.strip().splitlines()[-1])["outcome"] == "stale-skip"
+    assert "is not closed; stop the pilot here" in out.err and forge.writes() == []
+
+
+def test_a_pilot_already_closed_exits_non_zero_and_only_closed_is_zero(tmp_path, capsys):
+    from scripts.steward_issue_close import EXIT_PILOT_STOP
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    forge.issues[10]["state"] = "closed"                                    # someone else closed it first
+    assert run(root, actions[10], forge) == EXIT_PILOT_STOP
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["outcome"] == "already-closed"
+    forge11 = live(document)
+    assert run(root, actions[11], forge11) == EXIT_OK and closes(forge11) == [11]
+    capsys.readouterr()
+
+
+def test_without_a_pilot_a_stale_skip_still_exits_zero(tmp_path, capsys):
+    from tests.steward.issuehygiene.test_pilot_gate_exact import OWNER, PilotForge
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+    from scripts.steward_issue_close import main as closeMain
+
+    root, document, actions = build(tmp_path)
+    from tests.steward.issuehygiene.e_fakes import editPolicy
+    editPolicy(root, {"writesEnabled": True})
+    forge = PilotForge({row["number"]: liveOf(row) for row in document["issues"]})
+    forge.issues[10]["title"] = forge.issues[10]["title"] + " (edited)"
+    path = root / "general.json"
+    path.write_text(json.dumps(dict(actions[10], receiptPath=".gaia/steward/issue-hygiene/receipts/general.jsonl")),
+                    encoding="utf-8")
+    code = closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--run-id", "general", *OWNER],
+                     forgeFactory=lambda name, secret: forge)
+    assert code == EXIT_OK, capsys.readouterr()
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["outcome"] == "stale-skip"
+
+
 # --- the founder-reviewed scope is untouched ---------------------------------------------------------------------------
 
 

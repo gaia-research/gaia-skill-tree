@@ -317,7 +317,7 @@ def pilotSpecDigest(pilotDecision: str) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
-def _validateDecisionRecordFile(root: Path, decisionId: str, *, allowPendingFailure: bool = False) -> dict[str, Any]:
+def _validateDecisionRecordFile(root: Path, decisionId: str) -> dict[str, Any]:
     """Validate a founder decision JSON file: no symlinks, valid schema via ``_check_record``, decided and approved."""
 
     from gaia_cli.steward.desk import _check_record
@@ -344,7 +344,7 @@ def _validateDecisionRecordFile(root: Path, decisionId: str, *, allowPendingFail
         raise ActionRefused(f"decision record {decisionId!r} is invalid: {problem}", code="pilot-unauthorized")
     if record.get("id") != decisionId:
         raise ActionRefused(f"decision record {decisionId!r} id mismatch", code="pilot-unauthorized")
-    if not allowPendingFailure and (record.get("status") != "decided" or record.get("resolution") != "approved"):
+    if record.get("status") != "decided" or record.get("resolution") != "approved":
         raise ActionRefused(
             f"decision record {decisionId!r} is not a decided, approved record", code="pilot-unauthorized"
         )
@@ -407,13 +407,14 @@ def loadHygienePolicyOrRefuse(root: Path) -> HygienePolicy:
     return loaded.issue_hygiene
 
 
-def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, checkBudget: bool = True) -> HygienePolicy:  # noqa: ARG001
+def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None) -> HygienePolicy:
     """The policy a closure runs under. Global ``writesEnabled`` stays off unless an authorized pilot gates it.
 
     A pilot needs the ratified closure authority, a reviewed spec in ``PILOT_SPECS`` AND a founder decision record of the
-    same id that is decided and approved (an open record is a pending authorization and refuses). The effective policy is
-    narrowed to the spec's rules and cap; it never writes ``POLICY.yaml`` and it enables nothing outside the exact pairs
-    that ``authorizePilotAction`` admits one by one.
+    same id that is decided and approved (an open record is a pending authorization and refuses), and both records must be
+    byte-identical to ``main`` of the bound remote (R6). The effective policy is narrowed to the spec's rules and cap; it
+    never writes ``POLICY.yaml`` and it enables nothing outside the exact pairs that ``authorizePilotAction`` admits one by
+    one. The pilot budget is not checked here: the shared ledger checks it in the reservation's compare-and-swap.
     """
 
     policy = loadHygienePolicyOrRefuse(root)
