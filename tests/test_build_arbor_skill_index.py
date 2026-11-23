@@ -154,15 +154,29 @@ def test_plan_reports_missing_stale_current_and_orphaned(repo):
     assert plan["orphaned"] == ["gone/skill"]
 
 
-def test_plan_cli_is_offline_and_writes_nothing(repo, capsys):
-    before = sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file())
+def test_plan_cli_is_offline_and_changes_nothing(repo, capsys, monkeypatch):
+    import socket
+
+    def noNetwork(*args, **kwargs):
+        raise AssertionError("network access attempted")
+
+    monkeypatch.setattr(socket, "socket", noNetwork)
+    monkeypatch.setattr(socket, "create_connection", noNetwork)
+    (repo / "docs/graph/arbor").mkdir(parents=True)
+    (repo / "docs/graph/arbor/skill-index.json").write_text("keep", encoding="utf-8")
+
+    def snapshot():
+        return {str(p.relative_to(repo)): (p.read_bytes(), p.stat().st_mtime_ns)
+                for p in repo.rglob("*") if p.is_file()}
+
+    before = snapshot()
     assert builder.main(["plan"]) == 0
     captured = capsys.readouterr()
     plan = json.loads(captured.out)
     assert plan["counts"]["missing"] == 1
     assert plan["input"] == builder.GENERATED_LABEL
     assert f"Input: {builder.GENERATED_LABEL}" in captured.err
-    assert sorted(p.relative_to(repo) for p in repo.rglob("*") if p.is_file()) == before
+    assert snapshot() == before
 
 
 @pytest.mark.parametrize("mode", ["build", "check", "plan"])
