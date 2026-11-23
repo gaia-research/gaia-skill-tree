@@ -43,6 +43,27 @@ declaration, seed, pin, profile, runtime or test file was changed.
   `docs/graph/arbor` or `registry/arbor` drift (warn-only trending and badge
   drift only; regenerated noise restored). The four Arbor test files passed
   93 tests.
+- **Support files are sha-cited and were verified, but drift in them is not
+  observed.** Four claims also rely on support files beyond the one pinned
+  `SKILL.md`: `garrytan/gstack` (`bin/gstack-skill-end`,
+  `bin/gstack-brain-sync`), `garrytan/gstack-upgrade`
+  (`gstack-upgrade/migrations/v1.27.0.0.sh`), `garrytan/ship`
+  (`ship/sections/tests.md`) and `gsd-build/gsd-ship`
+  (`gsd-core/workflows/ship.md`). Each support file is cited with its sha256 in
+  the declaration basis. Terra batch 2 fetched all 13 cited files at their
+  declared commits and matched every SHA-256, helper files included. The gap
+  is narrower: Arbor's mutable-ref observation covers only the one pinned
+  `SKILL.md` per claim, so a later change to a support file on the upstream
+  branch would go undetected.
+- **Label record.** The branch-scope note below says `skip-scope-check` was
+  intentionally not applied, which was true when written. The public
+  issue-events API shows it was applied to #2490 at 2026-11-23T18:51:16Z and
+  to #2492 at 18:51:19Z, both by `mbtiongson1`. This campaign's GitHub tool
+  log records no write call between 18:49:57Z and 18:57:03Z, so no agent in
+  this campaign applied it; who applied it outside the campaign cannot be
+  determined from here. With the label present, `Verify branch scope matches
+  changed files` is skipped at the current head, not red. Keeping or removing
+  the label is left to the founder under D-050.
 
 ## Resolution of test-scope mismatch (flagged for founder review)
 
