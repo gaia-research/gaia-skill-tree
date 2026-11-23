@@ -43,18 +43,20 @@ to text, tags, links, level, expansions, terms, stats or the schema envelope.
 `gaia dev docs` (write mode) always republishes the exact bytes.
 
 ```sh
-python scripts/buildArborSkillIndex.py plan                           # Class P input
+python scripts/buildArborSkillIndex.py plan
 python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json
-python scripts/buildArborSkillIndex.py build                          # Class P input
-python scripts/buildArborSkillIndex.py check                          # same input, read-only, exact bytes
+python scripts/buildArborSkillIndex.py build
+python scripts/buildArborSkillIndex.py check                          # read-only, exact bytes
 ```
 
-All three print `Input: <path> (sha256 <12 hex>)` on stderr. Without
-`--projection` they read the gitignored Class P `registry/named-skills.json` and
-refuse when it is missing or older than `registry/named`; run `gaia dev docs` to
-refresh it. (`gaia dev docs` itself always uses a freshly generated candidate.)
-The standalone `check` compares exact bytes; only `gaia dev docs --check`
-applies the routine/structural gating above.
+All three print `Input: <label> (sha256 <12 hex>)` on stderr. Without
+`--projection` they regenerate a fresh candidate with the Tree's own
+`generateNamedIndex.py` (`--no-frontmatter-sync`, scratch directory, about
+seven seconds, needs the assembled `registry/gaia.json`; run `gaia dev docs` if
+it is missing), exactly the input `gaia dev docs` uses. They never trust the
+gitignored Class P cache: an mtime comparison cannot see a deleted record. The
+standalone `check` compares exact bytes; only `gaia dev docs --check` applies
+the routine/structural gating above.
 
 `plan` lists missing and stale IDs with expected fingerprints (and stored
 fingerprints when present), counts current expansions, and lists orphan IDs.
