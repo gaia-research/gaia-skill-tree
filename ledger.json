@@ -1,5 +1,5 @@
 {
- "generation": 2124,
+ "generation": 2125,
  "lane": {
   "entries": [
    {
@@ -6957,13 +6957,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-11-23T03:36:50.636042Z",
-   "expiresAt": "2026-11-23T04:40:11.318368Z",
-   "holder": "run-20261123T020733Z-02002a51"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -170934,7 +170928,7 @@
     }
    ],
    "desk": {
-    "asOf": "2026-11-23T02:53:19.623594Z",
+    "asOf": "2026-11-23T04:10:20.219943Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -171418,12 +171412,37 @@
     ],
     "operations": [
      {
+      "detail": "Steward could not observe this surface, so it refuses Class A repair and dispatch until it can. Cause: SensorUnavailable: pull-request census is stale: fetchedAt-too-old:8535s",
+      "kind": "coverage_unknown",
+      "subject": "pr-maintenance"
+     },
+     {
       "detail": "not evaluated: browser collection failed: Playwright is not installed; rendered frontend facts are NOT EVALUATED, not healthy",
       "kind": "not_evaluated",
       "subject": "browser-render"
      },
      {
-      "detail": "last scheduled run was 504h ago (limit 48h).",
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2"
+     },
+     {
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87"
+     },
+     {
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc"
+     },
+     {
+      "detail": "verification deferred: sensor coverage is unknown; refusing routing: pr-maintenance",
+      "kind": "failed_dispatch",
+      "subject": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b"
+     },
+     {
+      "detail": "last scheduled run was 505h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
      },
@@ -171437,7 +171456,7 @@
     "schemaVersion": "steward-desk-v1"
    },
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
-   "finishedAt": null,
+   "finishedAt": "2026-11-23T04:10:20.219943Z",
    "floor": {
     "branch": "dev/steward-continuation-2026-11-23",
     "ok": true,
@@ -171445,6 +171464,14 @@
    },
    "integrationBranch": "dev/steward-continuation-2026-11-23",
    "integrationHead": "df2f8a2ba6d47f39e3b72318d167c1ef16db8ece",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 2,
+    "openIssues": 252,
+    "readyWritesDisabled": 47,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-11-23T02:07:33.880643Z",
@@ -171457,7 +171484,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "sensor coverage is unknown (pr-maintenance); fix the failing sensor(s) and start a new run",
    "options": {
     "afk": false,
     "agents": true,
@@ -171469,7 +171496,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -174115,7 +174142,7 @@
    "sequence": 64,
    "sourceHead": "df2f8a2ba6d47f39e3b72318d167c1ef16db8ece",
    "startedAt": "2026-11-23T02:07:33.880643Z",
-   "status": "active",
+   "status": "blocked",
    "steps": [
     {
      "at": "2026-11-23T02:07:33.880643Z",
@@ -174202,6 +174229,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-11-23T04:10:20.219943Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -174215,7 +174248,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-23T04:10:11.318911Z",
+ "updatedAt": "2026-11-23T04:10:22.965362Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
