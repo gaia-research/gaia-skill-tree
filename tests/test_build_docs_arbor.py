@@ -186,3 +186,39 @@ def test_index_step_flags_future_dated_records(tmp_path, arborRepo, capsys):
         buildDocs.build_arbor_skill_index(check=True)
     assert buildDocs.build_arbor_skill_index(check=False) is True  # write mode warns
     assert "tester/skill" in capsys.readouterr().err
+
+
+def _stubEveryStep(buildDocs, monkeypatch):
+    for name in buildDocs.main.__code__.co_names:
+        if name.startswith("build_"):
+            monkeypatch.setattr(buildDocs, name, lambda check: False)
+    buildDocs.ROOT.mkdir(exist_ok=True)
+
+
+@pytest.mark.parametrize("failing", ["arbor-skill-index", "arbor-projection"])
+def test_docs_pipeline_runs_both_arbor_steps_even_when_one_fails(tmp_path, monkeypatch, capsys, failing):
+    buildDocs = loadBuildDocs()
+    monkeypatch.setattr(buildDocs, "ROOT", tmp_path / "scratch")
+    monkeypatch.setattr(buildDocs, "_STRICT_REHEARSAL", False, raising=False)
+    _stubEveryStep(buildDocs, monkeypatch)
+    ran = []
+
+    def step(name):
+        def run(check):
+            ran.append(name)
+            if name == failing:
+                raise RuntimeError(f"{name} exploded")
+            return False
+        return run
+
+    monkeypatch.setattr(buildDocs, "build_arbor_projection", step("arbor-projection"))
+    monkeypatch.setattr(buildDocs, "build_arbor_skill_index", step("arbor-skill-index"))
+    # Write mode: the real orchestration keeps going and reports the failure by step name.
+    assert buildDocs.main([]) == 0
+    assert ran == ["arbor-projection", "arbor-skill-index"]
+    assert f"{failing}: {failing} exploded" in capsys.readouterr().err
+    # Check mode: fails, still after having run both.
+    ran.clear()
+    assert buildDocs.main(["--check"]) == 1
+    assert ran == ["arbor-projection", "arbor-skill-index"]
+    assert f"{failing} exploded" in capsys.readouterr().err
