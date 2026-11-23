@@ -1,7 +1,7 @@
 # INDEX-HANDOFF: Arbor publishes the retrieval index (Skill Ultra #126, unit TREE-INDEX)
 
 - Unit: TREE-INDEX. Repository: `gaia-skill-tree`. Branch `infra/arbor-ultra-126-retrieval-index`, PR (draft) into `dev/arbor-ultra-126`.
-- Review: pending orchestrator /code-review (D-053). No Terra / pi-reviewer run.
+- Review: pending orchestrator Terra review (D-056). The lane ran no reviewer.
 
 ## Who did what
 
@@ -96,7 +96,7 @@ The proof runs the builder with the historical envelope (builder version `skill-
 
 ## Review rounds
 
-Round 1: orchestrator `/code-review` of `3baf7a39e` (record: `reviews/TREE-INDEX-3baf7a3-code-review.md`, committed unchanged): changes required, 4 important and 4 nits. All eight fixed, one commit each, each with a test that failed before the fix. Review of the new HEAD: pending orchestrator /code-review (D-053).
+Round 1: orchestrator `/code-review` of `3baf7a39e` (record: `reviews/TREE-INDEX-3baf7a3-code-review.md`, committed unchanged): changes required, 4 important and 4 nits. All eight fixed, one commit each, each with a test that failed before the fix. Review of the new HEAD: pending orchestrator Terra review (D-056).
 
 | # | Finding | Fix | Commit |
 |---|---|---|---|
