@@ -323,6 +323,17 @@ The shipped policy has `writesEnabled: false`. With the authority record open, n
 closure plan or action is emitted. In an explicitly approved fixture, disabling
 writes reports proven items as `ready (writes disabled)`; neither case can close.
 
+A bounded pilot is a separate, narrower path through the same executor, and it is not current authorization:
+`steward_issue_close.py --pilot-decision <id>` admits only the exact `(key, issue)` pairs of a reviewed spec in
+`PILOT_SPECS`, and only while the founder record of that id is decided, approved, carries the spec's digest and is
+byte-identical to the record on `main` of the pilot repository (fetched afresh before the gate, the reservation and
+the close, so approval is the merged record and a revocation on `main` stops every host). It neither reads nor
+changes `writesEnabled`. Its cap, replay protection and in-flight attempts live on the shared ref `steward/pilot-<id>`
+of the pilot repository (the ledger remote must resolve to it for fetch and push). Recovery never abandons an attempt
+younger than 30 minutes, and a run re-reads its own attempt before posting its marker and before closing. The
+downstream umbrella check is enforced unconditionally. The procedure and its residual limits are in
+`gaia-steward-issue-hygiene` and `founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md`.
+
 The executor does not trust the action file. `scripts/steward_issue_close.py` re-derives the
 proof from the checkout (writes, rule, A5 workflows, per-run cap, receipt path, census, manifest
 digest, closing comments) and exits 2 on any gap, before a forge is built. It re-reads the live
@@ -338,7 +349,7 @@ Closures are exactly-once: the runner never emits a pair already recorded in the
 a receipts file, and such a pair is skipped with no forge call and no new receipt. A live re-read
 that finds the issue already closed, without our receipt, writes an `already-closed` receipt. Exit
 codes are documented in `gaia-steward-issue-hygiene` (0 done, 1 failed or blocked-identity, 2 refused,
-3 blocked). An exit-2 refusal is recorded as a `refused` outcome with a reason code: the step settles, and a later
+3 blocked, and for a pilot only, 4 when the outcome is not `closed`). An exit-2 refusal is recorded as a `refused` outcome with a reason code: the step settles, and a later
 emission may try the pair again. Three refusals of one pair escalate to one founder question (`closure-refused`).
 
 A pair the steward closed is never closed again, even when a person reopens it. The sensor raises one founder note

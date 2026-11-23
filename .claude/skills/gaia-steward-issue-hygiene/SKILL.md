@@ -77,6 +77,8 @@ The executor re-derives every gate below before any forge is built:
 1. `founder/steward/POLICY.yaml` sets `issueHygiene.writesEnabled: true`, and the policy parses.
    Changing this switch alone cannot ratify Class A issue-write authority, and the ratified record alone
    never turns writes on. It stays false until the lead has independently verified the path.
+   A bounded pilot (`--pilot-decision <id>`, see "Pilot procedure") neither reads nor changes this switch: it
+   replaces this item with the stricter pilot gate, and every other item below still applies.
 2. The action's rule is in `issueHygiene.enabledRules`. An A5 closure also needs a
    non-empty `a5Disabled` covering every workflow its evidence names.
 2a. The pair is not recorded as done in ANY receipts file or in the outcome store (B8 H-1). A pair the steward
@@ -118,31 +120,62 @@ Exit codes, as the script prints them:
   `reason` code (for example `item-changed`, `hour-budget`, `already-recorded`, `census-not-complete`). The driver
   records it as the step's outcome, which settles the step (B8 H-3a).
 - 3 — blocked: auth, rate limit or transport failure, or no token. The batch stops.
+- 4 — pilot stop, only with `--pilot-decision`: the outcome is not `closed` (already-closed, stale-skip or
+  resumed-done, which exit 0 without a pilot). The outcome line is still printed. Under a pilot only `closed` exits 0,
+  so any non-zero exit is the stop signal.
 
 Exit 0 also covers `resumed-done`: a repeat of a closure already recorded, printed from its receipt.
 
 ### Pilot procedure (contract section 6)
 
-Historical procedure, NOT current authorization: do not execute a pilot in this mission.
-Only after an explicit founder ruling and separate operational authorization could a
-pilot run in a throwaway checkout; merely enabling writes is insufficient:
+NOT current authorization: do not execute a pilot in this mission. A bounded pilot runs only after the founder
+decides its record and gives separate operational authorization. Enabling writes is neither sufficient nor how a
+pilot runs.
 
-1. Copy the checkout to a throwaway directory. In that copy only, edit `founder/steward/POLICY.yaml`:
-   `issueHygiene.writesEnabled: true` and `maxClosuresPerRun: 5`. Do not commit the edit.
-2. Run the one executor, the same gate this skill uses:
+A pilot is authorized at the executor by two things that must agree, never by a cap, an action list or `writesEnabled`:
+
+- a reviewed spec in `PILOT_SPECS` (`src/gaia_cli/steward/issuehygiene/executor.py`): the exact `(key, issue)` pairs,
+  rules, repository, cap and pinned receipts file;
+- the founder record `founder/steward/decisions/<id>.json`, `decided` with `resolution: "approved"`, carrying
+  `pilot-spec-sha256: <digest of that spec>`, and byte-identical to the same record (and to the closure-authority
+  record) on `main` of the pilot repository, fetched afresh before the gate, the reservation and the close. Approval
+  is the record merged to `main`: a branch or checkout whose record differs authorizes nothing, and a revocation
+  merged to `main` stops every host.
+
+The executor also requires complete authenticated collector evidence in the census; a live re-read of the child and
+its umbrella before any reservation and again immediately before the close (a release, bootstrap, rejected or approved
+label on the child, or an open approved or unreadable umbrella, refuses; this is enforced unconditionally, whatever
+the spec's `refuseOpenApprovedUmbrella` says); no closing marker for the key already on the issue; and the shared
+pilot ledger on the ref `steward/pilot-<id>`, whose remote must resolve to `github.com/<spec repo>` for fetch and
+push. The reservation is taken there before any forge call, in the compare-and-swap that checks the cap. A closed
+pair is never closed again on any host. Immediately before posting the marker and before the close, the run re-reads
+its own attempt and writes nothing if another host abandoned or superseded it.
+
+Emit the actions immediately before running them (they go stale with the census), then run one at a time:
 
 ```bash
-python scripts/steward_issue_reconcile.py --apply-closures --receipts .gaia/steward/issue-hygiene/receipts/pilot.jsonl \
-  --i-understand-writes --repo gaia-research/gaia-skill-tree --max-closures 5
+python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree
+python scripts/steward_issue_pilot_actions.py --issue <N> --repo gaia-research/gaia-skill-tree \
+  --receipts <the spec's receipts file name> --pilot-decision <id>
+python scripts/steward_issue_close.py --action <batch>/ACTION-<N>.json --repo gaia-research/gaia-skill-tree \
+  --run-id <run> --pilot-decision <id> --steward-owner "<owner>" --worker "<worker>"
 ```
 
-`--now`, `--policy` and `--census` are refused on this path. `--max-closures` can only lower the cap.
-With `writesEnabled` false the command refuses (exit 2) and makes no forge call.
+Stop at the first exit that is not 0. An attempt left unresolved (neither closed nor abandoned) blocks its pair until
+the same command with `--pilot-recover` resolves it from live GitHub only: closed with our marker is recorded closed;
+open with no marker is abandoned only when the reservation is at least 30 minutes old (younger refuses with
+`pilot-attempt-in-flight`, since it may be a run in flight on another host); anything else is a founder decision.
+`POLICY.yaml` is never edited for a pilot.
+
+The older cap-based path (`steward_issue_reconcile.py --apply-closures --max-closures N` in a throwaway copy with
+`writesEnabled: true`) is historical and is not a pilot path: `--max-closures` is a cap, not an issue allowlist.
 
 ## Stop conditions
 
 - Exit 3 (`blocked`): stop the batch and report. Do not retry in the same run; the forge is
   not trustworthy until a person looks.
+- Exit 4 (pilot stop, only under `--pilot-decision`): the outcome is not `closed`. Stop the pilot, report the
+  outcome line, and do not run the next action.
 - Exit 2 (`refused`): record the refused outcome the script printed (the driver does this). Report the gate
   that refused it. A pair refused three times (`RETRYLIMIT`) is not emitted again: it becomes one Class C
   question, `closure-refused`, on the founder desk.
@@ -165,7 +198,7 @@ With `writesEnabled` false the command refuses (exit 2) and makes no forge call.
 - Closures for the same pair are serialized twice: a lock beside the receipts store, and a lock keyed by
   (repo, issue) in the user-level lock directory, so two checkouts on one machine cannot both comment. A
   second closer waits, then re-reads the live issue and finds it closed: it writes nothing. Across machines
-  the marker check and the live re-read are the guard.
+  the marker check and the live re-read are the guard, plus, for a pilot, the shared pilot ledger.
 - Recording an identical outcome again is a no-op. A different outcome for a terminal step is refused.
 
 ## Failure states
@@ -192,4 +225,6 @@ python scripts/check_steward_coverage.py --check
 `tests/steward/issuehygiene/test_closure_proof.py`, `tests/steward/issuehygiene/test_b5_policy_docs.py`,
 `tests/steward/issuehygiene/test_b7_executor.py` (the one gate), `tests/steward/issuehygiene/test_b7_runner.py`
 (kill switch, receipts, malformed policy), `tests/steward/issuehygiene/test_b7_scrub.py`,
-`tests/steward/issuehygiene/test_b7_lock.py`, `tests/steward/test_steward_skills.py`.
+`tests/steward/issuehygiene/test_b7_lock.py`, `tests/steward/test_steward_skills.py`,
+`tests/steward/issuehygiene/test_pilot_gate_exact.py` and `tests/steward/issuehygiene/test_pilot_replay_hardening.py`
+(the bounded pilot gate, its shared ledger and replay safety).

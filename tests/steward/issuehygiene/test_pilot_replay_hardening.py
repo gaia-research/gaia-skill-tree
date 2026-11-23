@@ -387,6 +387,25 @@ def test_abandon_refuses_a_closed_pair_an_abandoned_attempt_and_a_superseded_one
     ledger.requireCurrentAttempt(key11, 11, 2)                     # the latest, unresolved attempt is live
 
 
+# --- R3 (residual, documented): the marker is the backstop when the ledger ref is deleted ------------------------------
+
+
+def test_a_deleted_ledger_ref_still_meets_the_closing_marker_backstop(tmp_path, capsys):
+    """Deleting ``steward/pilot-<id>`` alone does not re-open a closed pair: the closing marker on the reopened issue refuses.
+    Deleting the ref AND removing the marker is the documented residual (a founder decision on ref protection)."""
+    rootA, docA, actionsA = build(tmp_path)
+    forge = live(docA)
+    assert run(rootA, actionsA[10], forge) == EXIT_OK
+    subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "update-ref", "-d", f"refs/heads/steward/pilot-{PILOT}"], check=True)
+    forge.issues[10]["state"] = "open"                             # reopened; our marker comment stays on the issue
+    rootB, _docB, actionsB = second(tmp_path)
+    before = list(forge.writes())
+    capsys.readouterr()
+    assert run(rootB, actionsB[10], forge) == EXIT_REFUSED
+    assert "already carries a closing marker" in capsys.readouterr().err
+    assert forge.writes() == before
+
+
 # --- pilot exit semantics: the stop signal is the exit code ------------------------------------------------------------
 
 

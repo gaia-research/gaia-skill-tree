@@ -2,7 +2,8 @@
 """Emit issue-bound ``forge.close_issue`` actions for an explicit list of issues (#2130 pilot).
 
     python scripts/steward_issue_pilot_actions.py --issue 1926 --issue 1929 --issue 1930 \
-        --repo gaia-research/gaia-skill-tree --receipts pilot-2026-11-23.jsonl
+        --repo gaia-research/gaia-skill-tree --receipts pilot-b-2026-11-23.jsonl \
+        --pilot-decision steward-issue-hygiene-pilot-b-2026-11-23
 
 ``steward_issue_reconcile.py --apply-closures --max-closures N`` is a CAP, not an allowlist: it closes the first N
 proven plans in manifest order, so a new proven row with a lower number silently takes a pilot slot. This script
@@ -20,8 +21,11 @@ does, one action at a time. The emitter is NOT the authorization: a pilot is aut
 files exist::
 
     python scripts/steward_issue_close.py --action <batch>/ACTION-1926.json \
-        --repo gaia-research/gaia-skill-tree --run-id pilot-b-2026-11-23 --pilot-decision <pilot id> \
-        --steward-owner "<owner>" --worker "<worker>"
+        --repo gaia-research/gaia-skill-tree --run-id pilot-b-2026-11-23 \
+        --pilot-decision steward-issue-hygiene-pilot-b-2026-11-23 --steward-owner "<owner>" --worker "<worker>"
+
+That command is not current authorization: it refuses until the founder record is decided, approved and merged to
+``main`` (the executor compares it with ``main`` before every write).
 
 Only ``A1-child-curated`` closures can be bound: an A2 umbrella (for example #2020, which ``main`` proves as A2 but a hardened
 identity guard on an unmerged branch fails closed) is refused here, never emitted.
