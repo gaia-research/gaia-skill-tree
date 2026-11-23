@@ -8,6 +8,42 @@ code/data commit is `c5e9852bc8a1bc27f65e05ebc29f7188cc4bb59c`.
 The proposed PR base, `dev/arbor-ultra-126`, sits at `153f6db67bd9aca817ab1c5d8c746c784898b753`.
 No integration merge, label, tag, or change in Skill Heaven was made.
 
+## Reconciliation correction (2026-11-23)
+
+The original text below is kept as written; this section corrects it. No
+declaration, seed, pin, profile, runtime or test file was changed.
+
+- **Observation and commit-pin counts.** The Validation row for
+  `gaia dev arbor observe-instruction` says "22 matching mutable-ref
+  observations; the commit-pinned claim (`heygen-com/hyperframes-cli`)". The
+  branch actually adds 20 instruction-observation records (one per mutable-ref
+  subject) and 3 commit-pinned subjects that project `immutable-ref` with
+  `applicable: true` and no observation: `heygen-com/hyperframes-cli`
+  (`heygen-com/hyperframes@7a2a6917367e`), `hikari9/auto-office` and
+  `hikari9/office-submit` (both `Hikari9/auto-office@da6aa9a93dba`). 20 + 3 = 23.
+- **The test alignment covers three subjects, not one.** Commit `c5e9852bc`
+  (`tests/test_arbor_committed_store.py`, +7/-2) makes every subject with
+  `refKind == "commit"` expect `immutable-ref`, so it applies to all three
+  commit-pinned subjects. Deferring only `heygen-com/hyperframes-cli` would not
+  restore the old `baseline-observed` assertion: the two `hikari9` subjects
+  would still fail it. The founder's choice is to approve the alignment or to
+  defer all three.
+- **Where the office-submit `GIT` line is.** The instruction behind Terra's
+  batch-2 warning is at line 72 of the pinned `skills/office-submit/SKILL.md`
+  (sha256 `261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2`,
+  re-fetched and verified 2026-11-23): "When the brief has a `GIT` line, push to
+  that branch, and never force-push." It sits inside the declaration's cited
+  range (lines 60-82), at line 72, not line 82.
+- **Base and re-verification.** `dev/arbor-ultra-126` had no commits of its own
+  and was fast-forwarded from `153f6db67` to `main` `5e9e12d74`, then merged into
+  this branch at `e6b0a72ce` with no conflicts. No regeneration was needed,
+  because none of the 23 named records changed on `main`. After the merge:
+  `gaia dev arbor check --require-history` printed "Arbor check passed (93
+  records)". `python3 scripts/build_docs.py --check` exited 0 with no
+  `docs/graph/arbor` or `registry/arbor` drift (warn-only trending and badge
+  drift only; regenerated noise restored). The four Arbor test files passed
+  93 tests.
+
 ## Resolution of test-scope mismatch (flagged for founder review)
 
 The prior handoff stopped on `tests/test_arbor_committed_store.py:225`, which
