@@ -483,6 +483,53 @@ def test_a2_negative_unknown_payload_stays_b(tmp_path: Path):
     assert "payload-absent" in umbrella["unknowns"]
 
 
+def test_a2_negative_legacy_component_adds_absent_from_suite_components_fails_closed(tmp_path: Path):
+    suiteRegistry(tmp_path, version="v7.0.0")
+    pr = mkRow(77, "[upstream sync] obra/superpowers v7.0.0", "", author=BOT, isPullRequest=True, mergedAt=FETCHED, state="closed")
+    row = umbrellaRow(2020, "obra/superpowers", "v7.0.0", adds=["diagnosing-superpowers", "writing-skills"])
+    manifest = run(censusOf([row], closed=[pr]), tmp_path)
+    umbrella = item(manifest, 2020)
+    assert umbrella["authority"] == "B"
+    assert umbrella["ruleId"] is None
+    assert "legacy-component-add-unresolved:diagnosing-superpowers" in umbrella["notProven"]
+    assert "legacy-component-add-unresolved:writing-skills" in umbrella["notProven"]
+
+
+def test_a2_positive_legacy_component_adds_present_in_suite_components_succeeds(tmp_path: Path):
+    extra = (
+        "suiteComponents:\n"
+        "  - obra/diagnosing-superpowers\n"
+        "  - obra/writing-skills\n"
+        "upstream:\n"
+        "  repo: obra/superpowers\n"
+        "  version: v7.0.0\n"
+    )
+    writeNamed(tmp_path, "obra/superpowers", skill("obra/superpowers", extra=extra))
+    row = umbrellaRow(2020, "obra/superpowers", "v7.0.0", adds=["diagnosing-superpowers", "writing-skills"])
+    manifest = run(censusOf([row]), tmp_path)
+    umbrella = item(manifest, 2020)
+    assert umbrella["authority"] == "A"
+    assert umbrella["ruleId"] == "A2-umbrella-synced"
+    assert umbrella["notProven"] == []
+
+
+def test_a2_negative_legacy_component_add_cross_contributor_slug_collision_fails_closed(tmp_path: Path):
+    extra = (
+        "suiteComponents:\n"
+        "  - other/foo\n"
+        "upstream:\n"
+        "  repo: owner/suite\n"
+        "  version: v7.0.0\n"
+    )
+    writeNamed(tmp_path, "owner/suite", skill("owner/suite", extra=extra))
+    row = umbrellaRow(2021, "owner/suite", "v7.0.0", adds=["foo"])
+    manifest = run(censusOf([row]), tmp_path)
+    umbrella = item(manifest, 2021)
+    assert umbrella["authority"] != "A"
+    assert umbrella["ruleId"] is None
+    assert "legacy-component-add-unresolved:foo" in umbrella["notProven"]
+
+
 # ------------------------------------------------------------------ A3 umbrella-superseded
 
 def supersedeRows(olderAdds=("foo",), newerAdds=("foo",), newerVersion="v7.0.0", listFoo=True):

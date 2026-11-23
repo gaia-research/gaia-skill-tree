@@ -60,10 +60,12 @@ from gaia_cli.steward.issuehygiene.closure import (  # noqa: E402
 )
 from gaia_cli.steward.issuehygiene.executor import (  # noqa: E402
     AlreadyRecorded,
+    enforcePilotReceiptPath,
     gateClosure,
     loadActionFile,
     receiptFor,
     recordedReceipt,
+    resolvePilotDecision,
 )
 from steward_issue_census import DEFAULT_REPO  # noqa: E402
 from steward_issue_reconcile import GhForge  # noqa: E402
@@ -92,7 +94,7 @@ def outcomeFrom(receipt: dict[str, Any]) -> dict[str, Any]:
         outcome["commentId"] = receipt["commentId"]
     elif receipt.get("markerVerified") is True:
         outcome["markerVerified"] = True
-    for field in ("stewardOwner", "worker"):
+    for field in ("stewardOwner", "worker", "pilotDecision"):
         if isinstance(receipt.get(field), str):
             outcome[field] = receipt[field]
     return outcome
@@ -120,6 +122,8 @@ def parseArgs(argv: list[str] | None) -> argparse.Namespace:
                         help="the accountable Steward owner recorded in the receipt (default: $GAIA_STEWARD_OWNER)")
     parser.add_argument("--worker", default=None,
                         help="the worker performing the closure, recorded in the receipt (default: $GAIA_STEWARD_WORKER)")
+    parser.add_argument("--pilot-decision", default=None,
+                        help="bounded pilot decision id (default: $GAIA_STEWARD_ISSUE_HYGIENE_PILOT)")
     parser.add_argument("--now", default=None,
                         help="accepted for compatibility and IGNORED: freshness uses the real clock")
     return parser.parse_args(argv)
@@ -133,13 +137,15 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
         print("note: --now is ignored by the closure executor; freshness uses the real clock", file=sys.stderr)
     now = utcNow()
     repo = args.repo or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO
+    pilotDecision = resolvePilotDecision(args.pilot_decision)
     action: dict[str, Any] | None = None
     receipt: Path | None = None
     try:
         action = loadActionFile(actionPath)
         receipt = receiptFor(root, action["receiptPath"])
+        enforcePilotReceiptPath(root, receipt, pilotDecision)
         runId = args.run_id or receipt.stem
-        plan = gateClosure(root, action, receipt, runId, now, repo)
+        plan = gateClosure(root, action, receipt, runId, now, repo, pilotDecision=pilotDecision)
     except AlreadyRecorded as exc:
         # A repeat of a closure this checkout already recorded: report the recorded outcome. Recorded elsewhere: refuse.
         done = recordedReceipt(receipt, action["key"], action["issue"]) if receipt is not None and action else None
@@ -158,7 +164,7 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
         forge = (forgeFactory or GhForge)(repo, token)
         executed = executeClosure(
             plan, forge, receipt, now, runId, repo,
-            root=root, attribution=attribution,
+            root=root, attribution=attribution, pilotDecision=pilotDecision,
         )
     except ActionRefused as exc:  # the budget reservation, or the policy, refused: nothing was written
         return refusal(exc, action)
