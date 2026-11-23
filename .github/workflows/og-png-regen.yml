@@ -16,6 +16,7 @@ jobs:
   regen:
     name: Convert OG SVGs to PNGs (sequential)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: "!contains(github.event.head_commit.message, '[skip-gen]')"
     steps:
       - uses: actions/checkout@v4
