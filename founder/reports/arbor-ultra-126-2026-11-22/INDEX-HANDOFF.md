@@ -2,6 +2,7 @@
 
 - Unit: TREE-INDEX. Repository: `gaia-skill-tree`. Branch `infra/arbor-ultra-126-retrieval-index`, PR (draft) into `dev/arbor-ultra-126`.
 - Review: pending orchestrator Terra review (D-056), re-run on the round-2 HEAD. The lane ran no reviewer.
+- Review outcome (recorded 2026-11-23, reconciliation; supersedes the line above, which is kept as written): complete, no open blocking finding. Terra X1 PASS at `f025a9644`; X2r and X3r PASS at `448bc2b69`; X4rr PASS at `c16193e04` with no findings (`reviews/TREE-INDEX-c16193e04-terra-X4rr.md`, evidence commit `4f7d00ff8`). Skill Heaven ledger D-060 (2026-11-23) accepted TREE-INDEX as ready for the founder's review; not merged. The "pending" lines under Review rounds are the status at the time each round was written.
 
 ## Who did what
 
@@ -17,6 +18,8 @@
 - Contract: `registry/arbor/contracts/skill-index.schema.json` (Draft 7, `additionalProperties: false` at every object level, like the other Arbor contracts).
 - Current build (this branch, from Tree `origin/main` 153f6db67): 482 docs, 397 expanded, 2 stale, 46 awaiting classification; `generatedAt` `2026-11-18T00:00:00.000Z`;
   `sourceDigest` = `sourceRevision` = `sha256:5150d7dc74abd21881b4e285fcb070db59576c9d4d11c9b90c59902f5da78992`; file sha256 `24ec7b956f44ba59c8875b032d4f2a6bc938e3cb4cafbf962cf7ba8bede76d1c`.
+- Current build after the 2026-11-23 reconciliation (supersedes the line above for the branch HEAD): `dev/arbor-ultra-126` was fast-forwarded to Tree `origin/main` `5e9e12d74`, merged into this branch at `79391f05e`, and the index regenerated at `3122ccbbb` because main changed a consumed named field (`ruvnet/agentdb` `links.github` → `https://github.com/ruvnet/agentdb/blob/2a8115de9ddbc672df4d725069b77228b43af53d/README.md`). Counts unchanged (482 docs, 397 expanded, 2 stale, 46 awaiting classification); `generatedAt` unchanged `2026-11-18T00:00:00.000Z`;
+  `sourceDigest` = `sourceRevision` = `sha256:98fa5d524d198d354bab56963dcd793567b37572d6e992f07380ac54d4bf4402`; file sha256 `7c9061609adad746497cc67b3df0d1b6dd3481a5bc44a793a2d9df0555533914`. The diff is those three lines only.
 
 ## Byte parity (item 5)
 
@@ -97,6 +100,7 @@ The proof runs the builder with the historical envelope (builder version `skill-
 ## Review rounds
 
 Round 1: orchestrator `/code-review` of `3baf7a39e` (record: `reviews/TREE-INDEX-3baf7a3-code-review.md`, committed unchanged): changes required, 4 important and 4 nits. All eight fixed, one commit each, each with a test that failed before the fix. Review of the new HEAD: pending orchestrator Terra review (D-056).
+*Outcome (recorded 2026-11-23): Terra reviewed the fixed HEAD `f025a9644` in round 2 below.*
 
 | # | Finding | Fix | Commit |
 |---|---|---|---|
@@ -117,6 +121,7 @@ Findings 3 and 4 did not move them: every historical record has a contributor, a
 Checks after the fixes: focused set (`tests/test_publication_context.py tests/test_build_docs_*.py tests/test_arbor*.py tests/test_build_arbor_skill_index.py tests/test_docs_cohesion_rarity_guard.py`) 199 passed, 2 skipped; `python3 scripts/build_docs.py --check` exit 0 "Documentation is up to date." (warn-only pre-existing drift only); `gaia dev arbor check --require-history` passed (47 records); `gaia dev validate` OK; `check_ruff.py --base origin/main` passed.
 
 Round 2: Terra review of `f025a9644` by `reviewer-shared`, four slices (records `reviews/TREE-INDEX-f025a9644-terra-X1..X4.md`, committed unchanged). X1 PASS; X2, X3, X4 CHANGES REQUIRED. All findings fixed, one commit each. Review of the new HEAD: pending orchestrator Terra review (D-056).
+*Outcome (recorded 2026-11-23): Terra re-reviewed the fixed HEAD `448bc2b69` in round 3 below: X2r and X3r PASS.*
 
 | Slice | Finding | Fix | Commit |
 |---|---|---|---|
@@ -131,3 +136,13 @@ Byte parity after round 2 (same command, same inputs): unchanged. `Published out
 Checks after round 2: focused set 204 passed, 2 skipped; `python3 scripts/build_docs.py --check` exit 0 "Documentation is up to date."; `gaia dev arbor check --require-history` passed; ruff gate passed; privacy grep clean.
 
 Round 3 (Terra re-review of `448bc2b69`): X2r and X3r PASS (closed); X4r one warning left open (the plan test's network block did not cover the real generator subprocess; records `reviews/TREE-INDEX-448bc2b69-terra-X2r/X3r/X4r.md`, committed unchanged). Fixed in one commit: `tests/test_build_arbor_skill_index.py` now runs the real `buildArborSkillIndex.py plan` as a subprocess, which runs the real `generateNamedIndex.py` subprocess, with a `sitecustomize` shim on `PYTHONPATH` that makes every socket connect, `create_connection` and `getaddrinfo` fail in both processes (chained to any sitecustomize it shadows; a canary test proves subprocesses inherit it). The plan must succeed and leave `docs/graph/arbor/`, Class P and the named mirror byte- and mtime-identical, with `git status` unchanged. Mutation-checked: a socket call and a file write inside `generateNamedIndex.py` each fail it. The test skips only when `registry/gaia.json` is absent (CI builds it first). A static check also asserts `generateNamedIndex.py` has no network or model import. Limit: the shim blocks Python sockets; a child spawned in another language would not be covered, and the generator spawns none. Review of the new HEAD: pending orchestrator Terra review (D-056).
+
+*Outcome (recorded 2026-11-23): Terra X4rr PASS at `c16193e04`, no findings, both prior findings closed (`reviews/TREE-INDEX-c16193e04-terra-X4rr.md`, committed unchanged as `4f7d00ff8`). Skill Heaven ledger D-060 accepted the unit as ready for the founder's review; not merged.*
+
+## Reconciliation update (2026-11-23)
+
+- `dev/arbor-ultra-126` had no commits of its own and was an ancestor of `origin/main`; it was fast-forwarded from `153f6db67` to `5e9e12d74` (no force) so this PR's diff is measured against current main.
+- Merge of the integration branch into this branch: `79391f05e` (no conflicts). Index regeneration: `3122ccbbb` (see Current build above).
+- Verification at `3122ccbbb`: `python3 scripts/buildArborSkillIndex.py check` → "Arbor skill index is current."; `python3 scripts/build_docs.py --check` → exit 0, "Documentation is up to date." (warn-only drift only: rolling-window trending, badges, named-index adoption evidence with 0 skills updated; no Arbor path drifts; regenerated noise was restored, not committed). In a fresh worktree the first `--check` run fails on the missing gitignored Class P `registry/named-skills.json`; the run after it creates that file is the one reported. Focused tests (`tests/test_arbor_skill_index.py tests/test_build_arbor_skill_index.py tests/test_build_docs_arbor.py tests/test_docs_cohesion_rarity_guard.py tests/test_arbor_index_naming.py tests/test_arbor_committed_store.py`): 80 passed.
+- Doc drift corrected in the same PR: `CLAUDE.md` (Curation PR commit set) and `registry/arbor/README.md` said a prestige-only edit changes no generated Arbor file and that no generated timestamp is written. Both are now qualified for `docs/graph/arbor/skill-index.json`, which covers every named skill (added/removed skills and consumed-field changes, including level, hard-fail `--check`; trust number/grade drift is warn-only; a future-dated `updatedAt` fails `--check`), and whose `generatedAt` is the deterministic latest-`updatedAt` day. `.agents/skills/gaia-docs-sync/SKILL.md` was deliberately left unchanged: PR #2492 pins it as an Arbor claim source on mutable main.
+- Still the founder's: ratify the new closed Arbor contract `registry/arbor/contracts/skill-index.schema.json` (`gaia.skill-index/v2`); the Guard B exact-path exemption; `sourceRevision` semantics; expansion scope (83 missing, 2 stale, 1 orphan); the merge into `dev/arbor-ultra-126`; and integration → `main` together with gaia-skill-heaven#256.
