@@ -8,6 +8,7 @@ byte-identical and the recomputed value matches).
 
 from __future__ import annotations
 
+import base64
 import json
 import shlex
 import subprocess
@@ -54,10 +55,32 @@ def _row(name: str, conclusion: str, start: str, end: str) -> dict[str, Any]:
 
 
 class FakeGh:
-    """Answers exactly the two GETs fetch makes; records every call."""
+    """Answers the read-only GETs fetch makes; records every call."""
 
-    def __init__(self, runs: list[tuple[int, int]], jobs: dict[int, list[dict[str, Any]]], *, total: dict[int, int] | None = None):
-        self.runs, self.jobs, self.total, self.calls = runs, jobs, total or {}, []
+    def __init__(
+        self,
+        runs: list[tuple[int, int]],
+        jobs: dict[int, list[dict[str, Any]]],
+        *,
+        total: dict[int, int] | None = None,
+        run_shas: dict[int, Any] | None = None,
+        workflows: dict[str, str] | None = None,
+        default_workflow: str = WORKFLOW,
+        raw_contents: dict[str, str] | None = None,
+    ):
+        self.runs = runs
+        self.jobs = jobs
+        self.total = total or {}
+        self.run_shas = run_shas if run_shas is not None else {}
+        self.workflows = workflows or {}
+        self.default_workflow = default_workflow
+        self.raw_contents = raw_contents or {}
+        self.calls: list[list[str]] = []
+
+    def _sha_for(self, run_id: int) -> Any:
+        if run_id in self.run_shas:
+            return self.run_shas[run_id]
+        return f"sha-{run_id}"
 
     def __call__(self, args: Sequence[str]) -> str:
         self.calls.append(list(args))
@@ -65,11 +88,33 @@ class FakeGh:
             assert "--status" in args and "completed" in args and "--limit" in args
             limit = int(args[args.index("--limit") + 1])
             assert limit == wh.RUN_SAMPLE
-            return json.dumps([{"databaseId": r, "attempt": a} for r, a in self.runs[:limit]])
+            payload = []
+            for r, a in self.runs[:limit]:
+                row: dict[str, Any] = {"databaseId": r, "attempt": a}
+                sha = self._sha_for(r)
+                if sha is not None:
+                    row["headSha"] = sha
+                payload.append(row)
+            return json.dumps(payload)
         assert args[0] == "api"
-        run_id = int(args[1].split("/runs/")[1].split("/")[0])
-        listed = self.jobs.get(run_id, [])
-        return json.dumps({"total_count": self.total.get(run_id, len(listed)), "jobs": listed})
+        endpoint = args[1]
+        if "/contents/" in endpoint:
+            ref = endpoint.split("?ref=", 1)[1]
+            if ref in self.raw_contents:
+                return self.raw_contents[ref]
+            text = self.workflows.get(ref, self.default_workflow)
+            encoded = base64.b64encode(text.encode("utf-8")).decode("ascii")
+            return json.dumps({"type": "file", "encoding": "base64", "content": encoded})
+        if "/attempts/" in endpoint:
+            run_id = int(endpoint.split("/runs/")[1].split("/")[0])
+            listed = self.jobs.get(run_id, [])
+            return json.dumps({"total_count": self.total.get(run_id, len(listed)), "jobs": listed})
+        run_id = int(endpoint.split("/runs/")[1].split("?")[0])
+        sha = self._sha_for(run_id)
+        body: dict[str, Any] = {"id": run_id}
+        if sha is not None:
+            body["head_sha"] = sha
+        return json.dumps(body)
 
 
 CURRENT = "Create releases for all tags missing one"
@@ -85,6 +130,8 @@ def _renamed_gh() -> FakeGh:
             20: [_row(CURRENT, "success", "2026-10-01T00:00:00Z", "2026-10-01T00:01:00Z")],
             10: [_row(OLD, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:30:00Z")],
         },
+        run_shas={30: "sha-new", 20: "sha-new", 10: "sha-old"},
+        workflows={"sha-old": WORKFLOW.replace(CURRENT, OLD)},
     )
 
 
@@ -156,6 +203,25 @@ def test_two_jobs_sharing_a_display_name_are_refused() -> None:
         wh.resolve_job(text, "a")
     with pytest.raises(wh.HistoryRefused, match="matches 2"):
         wh.resolve_job(text, "Same")
+
+
+@pytest.mark.parametrize(
+    "sibling_block",
+    [
+        "  mystery:\n    name: Build ${{ github.ref }}\n    runs-on: ubuntu-latest\n",
+        "  mystery:\n    strategy:\n      matrix: ${{ fromJSON(inputs.m) }}\n    runs-on: ubuntu-latest\n",
+    ],
+)
+def test_sibling_with_unresolvable_display_name_or_matrix_is_refused(
+    checkout: Path, tmp_path: Path, sibling_block: str
+) -> None:
+    workflow_text = WORKFLOW + sibling_block
+    with pytest.raises(wh.HistoryRefused, match="mystery"):
+        wh.resolve_job(workflow_text, "backfill")
+    (checkout / WF).write_text(workflow_text, encoding="utf-8")
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, _renamed_gh(), job="backfill") == 2
+    assert not out.exists()
 
 
 # --- fetch ----------------------------------------------------------------------------
@@ -263,6 +329,34 @@ def test_out_inside_the_checkout_is_refused(checkout: Path) -> None:
     out = checkout / ".gaia" / "steward" / "h.json"
     assert _fetch(checkout, out, _renamed_gh()) == 2
     assert not out.exists()
+
+
+def test_missing_checkout_root_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(wh.HistoryRefused, match="checkout root"):
+        wh.check_out_path(tmp_path / "out.json", None)
+    non_git = tmp_path / "non_git"
+    (non_git / ".github" / "workflows").mkdir(parents=True)
+    (non_git / WF).write_text(WORKFLOW, encoding="utf-8")
+    out = tmp_path / "outside" / "h.json"
+    args = build_parser().parse_args(["fetch", "--workflow", WF, "--job", "backfill", "--out", str(out)])
+    assert wh.fetch_main(args, cwd=non_git, gh=_renamed_gh()) == 2
+    assert not out.exists()
+    assert not out.parent.exists()
+
+
+def test_symlink_outside_checkout_resolving_inside_checkout_is_refused(checkout: Path, tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    file_link = outside / "file_link.json"
+    file_link.symlink_to(checkout / "inside.json")
+    assert _fetch(checkout, file_link, _renamed_gh()) == 2
+    assert not (checkout / "inside.json").exists()
+
+    dir_link = outside / "dir_link"
+    dir_link.symlink_to(checkout)
+    nested_out = dir_link / "sub" / "h.json"
+    assert _fetch(checkout, nested_out, _renamed_gh()) == 2
+    assert not (checkout / "sub").exists()
 
 
 @pytest.mark.parametrize("workflow", [".github/workflows/x.lock.yml", ".github/workflows/shared/x.yml", "ci.yml"])
@@ -555,20 +649,73 @@ def test_a_packet_dispatched_before_fetch_keeps_its_envelope() -> None:
     assert workflow_history_check(old, "{}") is None
 
 
+def test_shared_out_across_flagged_jobs_is_rejected(checkout: Path, tmp_path: Path, capsys) -> None:
+    rule = StewardPolicy.load(REPO_ROOT).dispatch_rules[RULE]
+    packet = DispatchPacket.create(
+        debt={"id": "debt:workflow_hygiene:x", "kind": "workflow_hygiene", "subject": {"type": "workflow", "id": WF}},
+        evidence={"observedState": {"findings": [
+            {"rule": "missing-timeout", "detail": "job backfill has no timeout-minutes"},
+            {"rule": "missing-timeout", "detail": "job plain has no timeout-minutes"},
+        ]}, "subject": {"type": "workflow", "id": WF}},
+        authority=AuthorityClass.B, rule=rule.id, routine=rule.routine, objective=rule.objective,
+        allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands, forbidden_paths=rule.forbidden_paths,
+        stop_conditions=rule.stop_conditions, proof=rule.proof,
+        budget=RoutingBudget(model_calls=0, max_tokens=0, max_minutes=0), capability=rule.capability,
+    )
+    shared = tmp_path / "shared.json"
+    other = tmp_path / "plain.json"
+    assert _fetch(checkout, shared, _renamed_gh(), job="backfill") == 0
+    fetch_backfill_out = capsys.readouterr().out
+    assert _fetch(checkout, other, _renamed_gh(), job="plain") == 0
+    fetch_plain_out = capsys.readouterr().out
+    assert proof_main(["history", "--history", str(shared)]) == 0
+    hist_shared_out = capsys.readouterr().out
+    assert proof_main(["history", "--history", str(other)]) == 0
+    hist_other_out = capsys.readouterr().out
+
+    base_entries = [{"contractIndex": i, "command": f"proof item {i}", "exitCode": 0, "output": "ok"} for i in (1, 3, 4, 5)]
+    distinct_text = json.dumps({"schemaVersion": PROOF_TRANSCRIPT_SCHEMA, "entries": [
+        *base_entries,
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job backfill --out {shared}", "exitCode": 0, "output": fetch_backfill_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job plain --out {other}", "exitCode": 0, "output": fetch_plain_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {shared}", "exitCode": 0, "output": hist_shared_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {other}", "exitCode": 0, "output": hist_other_out},
+    ]})
+    problems, commands = workflow_history_check(packet, distinct_text)
+    assert problems == [] and len(commands) == 4
+
+    shared_fetch_plain = {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job plain --out {shared}", "exitCode": 0, "output": fetch_plain_out}
+    shared_hist = {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {shared}", "exitCode": 0, "output": hist_shared_out}
+    for hist_entries in ([shared_hist], [shared_hist, dict(shared_hist)]):
+        text = json.dumps({"schemaVersion": PROOF_TRANSCRIPT_SCHEMA, "entries": [
+            *base_entries,
+            {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job backfill --out {shared}", "exitCode": 0, "output": fetch_backfill_out},
+            shared_fetch_plain,
+            *hist_entries,
+        ]})
+        problems, commands = workflow_history_check(packet, text)
+        assert any("duplicate --out" in p for p in problems), problems
+        assert commands == []
+        verdict = _evaluate(packet, text)
+        assert verdict.verdict == "reject"
+        assert verdict.recompute == ()
+
+
 # --- review r2397 P1-b: canonical bytes -----------------------------------------------
 
 
 def test_review_probe_reordered_api_rows_hash_identically(checkout: Path, tmp_path: Path, capsys) -> None:
-    (checkout / WF).write_text("jobs:\n  backfill:\n    strategy:\n      matrix:\n        os: [linux, macos]\n", encoding="utf-8")
+    matrix_wf = "jobs:\n  backfill:\n    strategy:\n      matrix:\n        os: [linux, macos]\n"
+    (checkout / WF).write_text(matrix_wf, encoding="utf-8")
     rows = [_row("backfill (linux)", "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z"),
             _row("backfill (macos)", "success", "2026-11-01T00:00:00Z", "2026-11-01T00:01:00Z")]
-    assert _fetch(checkout, tmp_path / "a.json", FakeGh([(30, 1), (20, 1)], {30: rows, 20: rows})) == 0
+    assert _fetch(checkout, tmp_path / "a.json", FakeGh([(30, 1), (20, 1)], {30: rows, 20: rows}, default_workflow=matrix_wf)) == 0
     first = _lines(capsys.readouterr().out)
-    reordered = FakeGh([(20, 1), (30, 1)], {30: list(reversed(rows)), 20: list(reversed(rows))})
+    reordered = FakeGh([(20, 1), (30, 1)], {30: list(reversed(rows)), 20: list(reversed(rows))}, default_workflow=matrix_wf)
     code = _fetch(checkout, tmp_path / "b.json", reordered, "--run-ids", "20:1,30:1", "--expect-sha256", first["sha256"])
     assert code == 0, capsys.readouterr().out
     assert (tmp_path / "a.json").read_bytes() == (tmp_path / "b.json").read_bytes()
-    unpinned = FakeGh([(20, 1), (30, 1)], {30: list(reversed(rows)), 20: rows})
+    unpinned = FakeGh([(20, 1), (30, 1)], {30: list(reversed(rows)), 20: rows}, default_workflow=matrix_wf)
     assert _fetch(checkout, tmp_path / "c.json", unpinned) == 0
     assert _lines(capsys.readouterr().out)["sha256"] == first["sha256"]
 
@@ -688,3 +835,274 @@ def test_a_successful_fetch_replaces_atomically(checkout: Path, tmp_path: Path) 
     assert _fetch(checkout, out, _renamed_gh()) == 0
     assert json.loads(out.read_text(encoding="utf-8"))["schemaVersion"] == wh.SCHEMA
     assert [p.name for p in out.parent.iterdir()] == ["backfill.json"]
+
+
+# --- Finding 1 & Finding 2 regressions ------------------------------------------------
+
+
+def test_symlink_alias_out_is_refused_by_fetch_and_provenance(checkout: Path, tmp_path: Path, capsys) -> None:
+    target = tmp_path / "real.json"
+    alias = tmp_path / "alias.json"
+    alias.symlink_to(target)
+
+    with pytest.raises(wh.HistoryRefused, match="symlink"):
+        wh.check_out_path(alias, checkout)
+    assert _fetch(checkout, alias, _renamed_gh(), job="plain") == 2
+    assert "symlink" in capsys.readouterr().out
+    assert not target.exists()
+
+    rule = StewardPolicy.load(REPO_ROOT).dispatch_rules[RULE]
+    packet = DispatchPacket.create(
+        debt={"id": "debt:workflow_hygiene:x", "kind": "workflow_hygiene", "subject": {"type": "workflow", "id": WF}},
+        evidence={"observedState": {"findings": [
+            {"rule": "missing-timeout", "detail": "job backfill has no timeout-minutes"},
+            {"rule": "missing-timeout", "detail": "job plain has no timeout-minutes"},
+        ]}, "subject": {"type": "workflow", "id": WF}},
+        authority=AuthorityClass.B, rule=rule.id, routine=rule.routine, objective=rule.objective,
+        allowed_paths=rule.allowed_paths, allowed_commands=rule.allowed_commands, forbidden_paths=rule.forbidden_paths,
+        stop_conditions=rule.stop_conditions, proof=rule.proof,
+        budget=RoutingBudget(model_calls=0, max_tokens=0, max_minutes=0), capability=rule.capability,
+    )
+    other = tmp_path / "plain.json"
+    assert _fetch(checkout, target, _renamed_gh(), job="backfill") == 0
+    fetch_backfill_out = capsys.readouterr().out
+    assert _fetch(checkout, other, _renamed_gh(), job="plain") == 0
+    fetch_plain_out = capsys.readouterr().out
+    assert proof_main(["history", "--history", str(target)]) == 0
+    hist_target_out = capsys.readouterr().out
+    assert proof_main(["history", "--history", str(other)]) == 0
+    hist_other_out = capsys.readouterr().out
+
+    base_entries = [{"contractIndex": i, "command": f"proof item {i}", "exitCode": 0, "output": "ok"} for i in (1, 3, 4, 5)]
+    alias_fetch_text = json.dumps({"schemaVersion": PROOF_TRANSCRIPT_SCHEMA, "entries": [
+        *base_entries,
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job backfill --out {target}", "exitCode": 0, "output": fetch_backfill_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job plain --out {alias}", "exitCode": 0, "output": fetch_plain_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {target}", "exitCode": 0, "output": hist_target_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {alias}", "exitCode": 0, "output": hist_other_out},
+    ]})
+    problems, commands = workflow_history_check(packet, alias_fetch_text)
+    assert any("duplicate --out" in p and "alias" in p for p in problems), problems
+    assert commands == []
+    verdict = _evaluate(packet, alias_fetch_text)
+    assert verdict.verdict == "reject"
+    assert verdict.recompute == ()
+
+    alias_history_text = json.dumps({"schemaVersion": PROOF_TRANSCRIPT_SCHEMA, "entries": [
+        *base_entries,
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job backfill --out {target}", "exitCode": 0, "output": fetch_backfill_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof fetch --workflow {WF} --job plain --out {other}", "exitCode": 0, "output": fetch_plain_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {alias}", "exitCode": 0, "output": hist_target_out},
+        {"contractIndex": 2, "command": f"python -m gaia_cli.steward.workflowproof history --history {other}", "exitCode": 0, "output": hist_other_out},
+    ]})
+    problems, commands = workflow_history_check(packet, alias_history_text)
+    assert any("was not produced by a workflowproof fetch entry" in p for p in problems), problems
+    assert commands == []
+    assert _evaluate(packet, alias_history_text).verdict == "reject"
+
+
+@pytest.mark.parametrize("backfill_present_at_old", [True, False])
+def test_historical_reassigned_display_name_is_refused(
+    checkout: Path, tmp_path: Path, capsys, backfill_present_at_old: bool
+) -> None:
+    old_wf = (
+        "name: Backfill\non: workflow_dispatch\njobs:\n"
+        f"  legacy_other:\n    name: {CURRENT}\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo old\n"
+    )
+    if backfill_present_at_old:
+        old_wf += f"  backfill:\n    name: {OLD}\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo legacy\n"
+    gh = FakeGh(
+        [(30, 1), (10, 1)],
+        {
+            30: [_row(CURRENT, "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+            10: [_row(CURRENT, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:30:00Z")],
+        },
+        run_shas={30: "sha_new", 10: "sha_old"},
+        workflows={"sha_old": old_wf},
+    )
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, gh) == 2
+    printed = capsys.readouterr().out
+    assert "run 10" in printed and "sha_old" in printed and "legacy_other" in printed
+    assert not out.exists()
+    assert _fetch(checkout, out, gh, "--run-ids", "10:1,30:1") == 2
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("backfill_present_at_old", [True, False])
+def test_historical_unattributed_row_is_refused(
+    checkout: Path, tmp_path: Path, capsys, backfill_present_at_old: bool
+) -> None:
+    old_wf = "name: Backfill\non: workflow_dispatch\njobs:\n  plain:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+    if backfill_present_at_old:
+        old_wf += f"  backfill:\n    name: {OLD}\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo old\n"
+    gh = FakeGh(
+        [(30, 1), (10, 1)],
+        {
+            30: [_row(CURRENT, "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+            10: [_row(CURRENT, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:30:00Z")],
+        },
+        run_shas={30: "sha_new", 10: "sha_old"},
+        workflows={"sha_old": old_wf},
+    )
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, gh) == 2
+    assert "sha_old" in capsys.readouterr().out
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "missing-head-sha",
+        "empty-head-sha",
+        "not-found-content",
+        "non-json-content",
+        "bad-base64-content",
+        "malformed-yaml",
+    ],
+)
+def test_missing_or_unreadable_historical_revision_fails_closed(
+    checkout: Path, tmp_path: Path, capsys, case: str
+) -> None:
+    jobs = {
+        30: [_row(CURRENT, "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+        10: [_row(CURRENT, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:10:00Z")],
+    }
+    if case == "missing-head-sha":
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: None})
+    elif case == "empty-head-sha":
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: ""})
+    elif case == "not-found-content":
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: "sha_old"},
+                    raw_contents={"sha_old": json.dumps({"message": "Not Found", "status": "404"})})
+    elif case == "non-json-content":
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: "sha_old"},
+                    raw_contents={"sha_old": "<html>502</html>"})
+    elif case == "bad-base64-content":
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: "sha_old"},
+                    raw_contents={"sha_old": json.dumps({"type": "file", "encoding": "base64", "content": "!!!"})})
+    else:
+        gh = FakeGh([(30, 1), (10, 1)], jobs, run_shas={30: "sha_new", 10: "sha_old"},
+                    workflows={"sha_old": "jobs: ["})
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, gh) == 3
+    assert "history unreadable" in capsys.readouterr().out
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    "sibling_block",
+    [
+        "  mystery:\n    name: Build ${{ github.ref }}\n    runs-on: ubuntu-latest\n",
+        "  mystery:\n    strategy:\n      matrix: ${{ fromJSON(inputs.m) }}\n    runs-on: ubuntu-latest\n",
+    ],
+)
+def test_historical_unresolvable_sibling_is_refused(
+    checkout: Path, tmp_path: Path, capsys, sibling_block: str
+) -> None:
+    gh = FakeGh(
+        [(30, 1), (10, 1)],
+        {
+            30: [_row(CURRENT, "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+            10: [_row(OLD, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:10:00Z")],
+        },
+        run_shas={30: "sha_new", 10: "sha_old"},
+        workflows={"sha_old": WORKFLOW.replace(CURRENT, OLD) + sibling_block},
+    )
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, gh) == 2
+    printed = capsys.readouterr().out
+    assert "sha_old" in printed and "mystery" in printed
+    assert not out.exists()
+
+
+def test_historical_revision_check_caches_by_head_sha_and_accepts_raw_json(checkout: Path, tmp_path: Path) -> None:
+    gh = FakeGh(
+        [(30, 1), (20, 1), (10, 1)],
+        {
+            30: [_row(CURRENT, "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+            20: [_row(CURRENT, "success", "2026-10-01T00:00:00Z", "2026-10-01T00:00:50Z")],
+            10: [_row(CURRENT, "success", "2026-09-01T00:00:00Z", "2026-09-01T00:01:00Z")],
+        },
+        run_shas={30: "sha_shared", 20: "sha_shared", 10: "sha_shared"},
+        raw_contents={"sha_shared": json.dumps(WORKFLOW)},
+    )
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, gh) == 0
+    content_calls = [c for c in gh.calls if c[0] == "api" and "/contents/" in c[1]]
+    assert len(content_calls) == 1
+
+
+def test_current_reusable_workflow_sibling_is_refused(checkout: Path, tmp_path: Path, capsys) -> None:
+    workflow_text = WORKFLOW + "  caller:\n    uses: ./.github/workflows/callee.yml\n"
+    with pytest.raises(wh.HistoryRefused, match="caller") as exc_info:
+        wh.resolve_job(workflow_text, "backfill")
+    assert "reusable-workflow call" in str(exc_info.value)
+    assert "caller / ..." in str(exc_info.value)
+
+    (checkout / WF).write_text(workflow_text, encoding="utf-8")
+    out = tmp_path / "hist" / "backfill.json"
+    assert _fetch(checkout, out, _renamed_gh(), job="backfill") == 2
+    printed = capsys.readouterr().out
+    assert "refused:" in printed and "caller" in printed
+    assert not out.exists()
+
+
+def test_reusable_workflow_candidate_does_not_match_display_name_lookup() -> None:
+    workflow_text = (
+        "jobs:\n"
+        "  caller:\n"
+        "    name: Same\n"
+        "    uses: ./.github/workflows/callee.yml\n"
+        "  worker:\n"
+        "    name: Same\n"
+        "    runs-on: ubuntu-latest\n"
+    )
+    with pytest.raises(wh.HistoryRefused, match="reusable-workflow call"):
+        wh.resolve_job(workflow_text, "Same")
+
+    only_caller = "jobs:\n  caller:\n    name: Caller Display\n    uses: ./.github/workflows/callee.yml\n"
+    with pytest.raises(wh.HistoryRefused, match="matches 0 job display names"):
+        wh.resolve_job(only_caller, "Caller Display")
+
+
+def test_historical_reusable_workflow_sibling_with_colliding_called_job_row_is_refused(
+    checkout: Path, tmp_path: Path, capsys
+) -> None:
+    current_wf = (
+        "name: Backfill\non: workflow_dispatch\njobs:\n"
+        "  flagged:\n"
+        "    name: caller / build\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      - run: echo current\n"
+    )
+    old_wf = (
+        "name: Backfill\non: workflow_dispatch\njobs:\n"
+        "  caller:\n"
+        "    name: caller\n"
+        "    uses: ./.github/workflows/callee.yml\n"
+        "  flagged:\n"
+        "    name: old-build\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      - run: echo old\n"
+    )
+    (checkout / WF).write_text(current_wf, encoding="utf-8")
+    gh = FakeGh(
+        [(30, 1), (10, 1)],
+        {
+            30: [_row("caller / build", "success", "2026-11-01T00:00:00Z", "2026-11-01T00:00:40Z")],
+            10: [_row("caller / build", "success", "2026-09-01T00:00:00Z", "2026-09-01T00:30:00Z")],
+        },
+        run_shas={30: "sha_new", 10: "sha_old"},
+        workflows={"sha_new": current_wf, "sha_old": old_wf},
+    )
+    out = tmp_path / "hist" / "flagged.json"
+    assert _fetch(checkout, out, gh, job="flagged") == 2
+    printed = capsys.readouterr().out
+    assert "run 10" in printed and "sha_old" in printed and "caller" in printed and "reusable-workflow call" in printed
+    assert not out.exists()
+    assert _fetch(checkout, out, gh, "--run-ids", "10:1,30:1", job="flagged") == 2
+    assert not out.exists()
