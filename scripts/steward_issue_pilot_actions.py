@@ -10,12 +10,17 @@ binds the pilot to named issues instead, using the same canonical builders and t
 
 Read-only against GitHub: it reads the checkout census, reconciles it with the canonical ``reconcile``, plans with the
 canonical ``planClosures`` (ignoring the policy switch, exactly as the reconcile dry-run's own count does) and writes one
-``ACTION-<issue>.json`` per requested issue under ``--out-dir`` (default ``.gaia/steward/pilot``). Each file is the
-``params`` of a ``forge.close_issue`` action, built by ``closure.closureAction``. It performs no closure; the existing
-executor does, one action at a time::
+``ACTION-<issue>.json`` per requested issue into ONE NEW batch directory under ``--out-dir`` (default
+``.gaia/steward/pilot``), named from the census time and manifest digest, with a ``BATCH.json`` that lists each file's
+sha256. Each action is the ``params`` of a ``forge.close_issue`` action, built by ``closure.closureAction``. A batch
+directory is written under a temporary name and renamed into place, so a partial batch is never visible; an existing
+destination is refused and nothing earlier is ever deleted or overwritten. It performs no closure; the existing executor
+does, one action at a time. The emitter is NOT the authorization: a pilot is authorized at the executor
+(``--pilot-decision``, ``PILOT_SPECS`` and an approved founder record), which admits only its exact issues whatever
+files exist::
 
-    python scripts/steward_issue_close.py --action .gaia/steward/pilot/ACTION-1926.json \
-        --repo gaia-research/gaia-skill-tree --run-id pilot-2026-11-23 \
+    python scripts/steward_issue_close.py --action <batch>/ACTION-1926.json \
+        --repo gaia-research/gaia-skill-tree --run-id pilot-b-2026-11-23 --pilot-decision <pilot id> \
         --steward-owner "<owner>" --worker "<worker>"
 
 Only ``A1-child-curated`` closures can be bound: an A2 umbrella (for example #2020, which ``main`` proves as A2 but a hardened
@@ -30,7 +35,10 @@ built from: the executor re-derives the proof and refuses a stale one, so emit t
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import shutil
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -42,7 +50,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gaia_cli.steward.clock import utcNow  # noqa: E402
 from gaia_cli.steward.issuehygiene.census import loadCensus  # noqa: E402
 from gaia_cli.steward.issuehygiene.closure import ActionRefused, closureAction, planClosures  # noqa: E402
-from gaia_cli.steward.issuehygiene.executor import PLAN_CEILING, RECEIPTDIR, receiptFor, sameRepo  # noqa: E402
+from gaia_cli.steward.issuehygiene.executor import (  # noqa: E402
+    PILOT_SPECS,
+    PLAN_CEILING,
+    RECEIPTDIR,
+    authorizePilotAction,
+    fileEntries,
+    pilotEvidenceProblems,
+    receiptFor,
+    resolvePilotDecision,
+    sameRepo,
+)
 from gaia_cli.steward.issuehygiene.outcomes import OutcomeStoreError, donePairs  # noqa: E402
 from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions  # noqa: E402
 from gaia_cli.steward.issuehygiene.reconcile import reconcile, workflowProbesFor  # noqa: E402
@@ -69,7 +87,11 @@ def parseArgs(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--receipts", required=True, metavar="NAME.jsonl",
                         help="receipts file name under .gaia/steward/issue-hygiene/receipts/ (shared by the actions)")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="repository checkout (default: this repo)")
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="where ACTION-<issue>.json files go")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT,
+                        help="parent of the new batch directory that holds the ACTION-<issue>.json files")
+    parser.add_argument("--pilot-decision", default=None,
+                        help="bounded pilot id (default: $GAIA_STEWARD_ISSUE_HYGIENE_PILOT): emit only its exact issues, "
+                             "into its pinned receipts file, from a census with complete closed-history evidence")
     return parser.parse_args(argv)
 
 
@@ -81,9 +103,24 @@ def main(argv: list[str] | None = None) -> int:
         return refuse("an issue is named twice")
     receiptRelative = (RECEIPTDIR / args.receipts).as_posix()
     try:
-        receiptFor(root, receiptRelative)
+        receiptPath = receiptFor(root, receiptRelative)
     except ActionRefused as exc:
         return refuse(str(exc))
+    pilot = resolvePilotDecision(args.pilot_decision)
+    if pilot is not None:
+        spec = PILOT_SPECS.get(pilot)
+        if spec is None:
+            return refuse(f"unauthorized pilot decision: {pilot!r}")
+        if receiptRelative != spec["receiptPath"]:
+            return refuse(f"pilot {pilot} writes only {spec['receiptPath']}; --receipts names {receiptRelative}")
+        foreign = [entry for entry in (fileEntries(receiptPath) if receiptPath.is_file() else [])
+                   if entry.get("pilotDecision") != pilot]
+        if foreign:
+            return refuse("the pinned pilot receipts file already holds entries from another run; a pilot never shares or "
+                          "overwrites an earlier receipts identity")
+        outsiders = [number for number in issues if number not in {issue for _key, issue in spec["pairs"]}]
+        if outsiders:
+            return refuse("pilot " + pilot + " does not authorize " + ", ".join(f"#{n}" for n in outsiders))
     try:
         policy = StewardPolicy.load(root).issue_hygiene
     except PolicyError as exc:
@@ -96,6 +133,10 @@ def main(argv: list[str] | None = None) -> int:
         return refuse(f"census is {census.status.status}; nothing is proven")
     if not sameRepo((census.document or {}).get("repo"), args.repo):
         return refuse("--repo does not name the census repository")
+    if pilot is not None:
+        evidence = pilotEvidenceProblems(census.document)
+        if evidence:
+            return refuse("the census lacks the complete collector evidence a pilot closure needs: " + ", ".join(evidence))
     manifest = reconcile(census, buildRegistryIndex(root), policy, now, workflowDisabled=workflowProbesFor(census, policy),
                          decisionRecords=loadIssueDecisions(root))
     try:
@@ -125,20 +166,43 @@ def main(argv: list[str] | None = None) -> int:
                   file=sys.stderr)
         return refuse("a named issue is not an A1 child closure; no action was written")
     digest = observedDigest(manifest)
-    out = args.out_dir if args.out_dir.is_absolute() else root / args.out_dir
-    out.mkdir(parents=True, exist_ok=True)
-    # Only now that every issue is proven: drop actions left by an earlier emission so none can be run by mistake.
-    for stale in out.glob("ACTION-*.json"):
-        stale.unlink()
+    actions = {number: closureAction(plans[number], receiptRelative, digest, args.repo) for number in issues}
+    if pilot is not None:
+        try:
+            for action in actions.values():
+                authorizePilotAction(action, pilot)
+        except ActionRefused as exc:
+            return refuse(str(exc))
+    base = args.out_dir if args.out_dir.is_absolute() else root / args.out_dir
+    stamp = "".join(ch for ch in str(manifest["censusFetchedAt"]) if ch.isdigit())
+    batchId = f"batch-{stamp}-{digest[:8]}-{'-'.join(str(n) for n in issues)}"
+    destination = base / batchId
+    if destination.exists() or destination.is_symlink():
+        return refuse(f"the batch destination {destination} already exists; a batch is never overwritten or reused")
+    base.mkdir(parents=True, exist_ok=True)
+    staging = base / f".tmp-{batchId}-{os.getpid()}"
     written = []
-    for number in issues:
-        action = closureAction(plans[number], receiptRelative, digest, args.repo)
-        target = out / f"ACTION-{number}.json"
-        target.write_text(json.dumps(action, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-        written.append({"issue": number, "key": action["key"], "ruleId": action["ruleId"], "file": str(target),
+    try:
+        staging.mkdir()
+        files = {}
+        for number, action in actions.items():
+            text = json.dumps(action, sort_keys=True, indent=2) + "\n"
+            (staging / f"ACTION-{number}.json").write_text(text, encoding="utf-8")
+            files[f"ACTION-{number}.json"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        (staging / "BATCH.json").write_text(json.dumps({
+            "batch": batchId, "pilotDecision": pilot, "repo": args.repo, "receiptPath": receiptRelative,
+            "censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest, "files": files,
+        }, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        os.rename(staging, destination)  # atomic on one filesystem: the batch appears whole or not at all
+    except OSError as exc:
+        shutil.rmtree(staging, ignore_errors=True)
+        return refuse(f"the batch could not be published atomically: {exc}")
+    for number, action in actions.items():
+        written.append({"issue": number, "key": action["key"], "ruleId": action["ruleId"],
+                        "file": str(destination / f"ACTION-{number}.json"),
                         "itemSha256": action["itemSha256"], "closureSha8": action["closureSha8"]})
-    print(json.dumps({"censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest,
-                      "receiptPath": receiptRelative, "actions": written}, sort_keys=True))
+    print(json.dumps({"censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest, "batch": str(destination),
+                      "pilotDecision": pilot, "receiptPath": receiptRelative, "actions": written}, sort_keys=True))
     return EXIT_OK
 
 

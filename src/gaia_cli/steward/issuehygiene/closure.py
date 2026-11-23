@@ -577,6 +577,7 @@ def buildReceipt(
     commentId: int | None = None, markerVerified: bool = False, closer: str | None = None,
     preservedParts: int | None = None, attribution: Mapping[str, str] | None = None,
     authorityRecord: Mapping[str, Any] | None = None, after: Mapping[str, Any] | None = None,
+    pilotDecision: str | None = None,
 ) -> dict:
     assert outcome in OUTCOMES, outcome
     receipt = {
@@ -617,6 +618,8 @@ def buildReceipt(
         }
     if after is not None:
         receipt["after"] = dict(after)
+    if pilotDecision is not None:
+        receipt["pilotDecision"] = pilotDecision
     return receipt
 
 
@@ -670,6 +673,10 @@ def receiptProblem(entry: Mapping[str, Any], params: Mapping[str, Any]) -> str |
         return "the receipt's verified after state is not closed"
     if after["verified"] is False and after["state"] is not None:
         return "the receipt's unverified after state must be null, not an asserted state"
+    if entry.get("pilotDecision") is not None:
+        pilot = entry.get("pilotDecision")
+        if not isinstance(pilot, str) or re.fullmatch(r"[a-z0-9][a-z0-9._-]*", pilot) is None:
+            return "the receipt pilotDecision is invalid"
     return None
 
 
@@ -847,7 +854,8 @@ def closerIdentity(forge: Any) -> str | None:
 def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now: Any, runId: str = "",
                           repo: str | None = None, reserve: Any = None, beforeClose: Any = None,
                           closedClock: Any = None, attribution: Mapping[str, str] | None = None,
-                          authorityRecord: Mapping[str, Any] | None = None) -> dict:
+                          authorityRecord: Mapping[str, Any] | None = None,
+                          pilotDecision: str | None = None, onReceipt: Any = None) -> dict:
     """Close one planned issue after a live re-read, under a per-pair lock. Returns the receipt it appended.
 
     A pair that ANY receipts file in the store records as done is returned as ``resumed-done`` with no forge call and
@@ -873,8 +881,11 @@ def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | st
         receipt = buildReceipt(plan, runId, outcome, recordedAt, commentUrl, failure, commentId=commentId,
                                markerVerified=markerVerified, closer=closer, preservedParts=preservedParts,
                                attribution=attribution, authorityRecord=authorityRecord,
-                               after=afterBox[0] if outcome in DONE_OUTCOMES else None)
+                               after=afterBox[0] if outcome in DONE_OUTCOMES else None,
+                               pilotDecision=pilotDecision)
         appendReceipt(receiptsPath, receipt)
+        if onReceipt is not None:
+            onReceipt(receipt)
         return receipt
 
     with closureLock(receiptsPath, key, issue, repo):
@@ -1075,7 +1086,8 @@ def _executeProvenClosures(plans: list[dict], forge: IssueForge, receiptsPath: P
 
 def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now: Any, runId: str = "",
                    repo: str | None = None, *, root: Path | None = None,
-                   attribution: Mapping[str, str] | None = None) -> dict:
+                   attribution: Mapping[str, str] | None = None,
+                   pilotDecision: str | None = None) -> dict:
     """Public executor: re-derive authority and proof even for direct library calls.
 
     No checkout means no authority. A supplied plan or clock cannot bypass the
@@ -1084,10 +1096,24 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     Founder ruling #10: the closure also needs an attributable Steward owner and worker (``attribution`` or the
     ``GAIA_STEWARD_OWNER`` and ``GAIA_STEWARD_WORKER`` environment). Without both, nothing is written. Every receipt
     then names them, the ratified authority record, the exact proof, and the issue's state before and after.
+
+    A bounded pilot (``pilotDecision`` or ``GAIA_STEWARD_ISSUE_HYGIENE_PILOT``) additionally admits only the exact pairs of
+    its spec, refuses a closure whose downstream workflow could make an unauthorized secondary write, and mirrors every
+    reservation and receipt into the budget shared by all checkouts of the repository.
     """
     from gaia_cli.steward.clock import utcNow
     from .authority import authorityReceipt
-    from .executor import AlreadyRecorded, gateClosure, receiptFor, reserveClosure, loadHygienePolicyOrRefuse
+    from .executor import (
+        AlreadyRecorded,
+        enforcePilotReceiptPath,
+        gateClosure,
+        loadEffectiveHygienePolicy,
+        pilotDownstreamProblem,
+        receiptFor,
+        recordPilotReceipt,
+        reserveClosure,
+        resolvePilotDecision,
+    )
 
     if root is None or not repo:
         raise ActionRefused("a checkout and target repository are required", code="authority")
@@ -1099,38 +1125,64 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     receipt = receiptFor(root, relative)
     instant = utcNow()
     action = closureAction(plan, relative, "", repo)
+    resolvedPilot = resolvePilotDecision(pilotDecision)
+    enforcePilotReceiptPath(root, receipt, resolvedPilot)
     try:
-        proven = gateClosure(root, action, receipt, runId, instant, repo)
+        proven = gateClosure(root, action, receipt, runId, instant, repo, pilotDecision=resolvedPilot)
     except AlreadyRecorded:
         return {"key": plan["key"], "issue": plan["issue"], "outcome": "resumed-done"}
     named = resolveAttribution(attribution)
     authorityRecord = authorityReceipt(root)
+    if resolvedPilot is not None:
+        # Before any reservation or write: a refusal here consumes no pilot budget.
+        downstream = pilotDownstreamProblem(proven, forge, resolvedPilot)
+        if downstream is not None:
+            raise ActionRefused(downstream, code="pilot-downstream")
 
-    def stillAuthorized() -> HygienePolicy:
+    def stillAuthorized(checkBudget: bool = True) -> HygienePolicy:
         from .authority import closureAuthorityApproved
-        policy = loadHygienePolicyOrRefuse(root)
+        try:
+            policy = loadEffectiveHygienePolicy(root, resolvedPilot, checkBudget=checkBudget)
+        except ActionRefused as exc:
+            if exc.code in ("pilot-cap", "pilot-unauthorized"):
+                raise
+            raise ActionRefused(f"closure authority withdrawn: {exc}", code=exc.code) from exc
         if not closureAuthorityApproved(root) or not policy.writesEnabled or not policy.ruleEnabled(proven["ruleId"]):
             raise ActionRefused("closure authority withdrawn", code="authority")
         return policy
 
     return _executeProvenClosure(
         proven, forge, receipt, instant, runId, repo,
-        reserve=lambda: reserveClosure(root, receipt, stillAuthorized(), utcNow(), proven["key"], proven["issue"], runId, repo),
-        beforeClose=stillAuthorized, closedClock=utcNow, attribution=named, authorityRecord=authorityRecord,
+        reserve=lambda: reserveClosure(
+            root, receipt, stillAuthorized(checkBudget=True), utcNow(), proven["key"], proven["issue"],
+            runId, repo, pilotDecision=resolvedPilot,
+        ),
+        beforeClose=lambda: stillAuthorized(checkBudget=False),
+        closedClock=utcNow, attribution=named, authorityRecord=authorityRecord,
+        pilotDecision=resolvedPilot,
+        onReceipt=(lambda rec: recordPilotReceipt(root, resolvedPilot, repo, rec)) if resolvedPilot is not None else None,
     )
 
 
 def executeClosures(plans: list[dict], forge: IssueForge, receiptsPath: Path | str, now: Any, runId: str = "",
                     repo: str | None = None, *, root: Path | None = None,
-                    attribution: Mapping[str, str] | None = None) -> list[dict]:
-    """Batch facade; each item goes through the same public policy/proof gate."""
+                    attribution: Mapping[str, str] | None = None,
+                    pilotDecision: str | None = None) -> list[dict]:
+    """Batch facade; each item goes through the same public policy/proof gate. A pilot stops at the first non-closure."""
+    from .executor import resolvePilotDecision
+
     if root is None:
         raise ActionRefused("a checkout is required", code="authority")
+    resolvedPilot = resolvePilotDecision(pilotDecision)
     results = []
     for plan in plans:
-        receipt = executeClosure(plan, forge, receiptsPath, now, runId, repo, root=root, attribution=attribution)
+        receipt = executeClosure(plan, forge, receiptsPath, now, runId, repo, root=root, attribution=attribution,
+                                 pilotDecision=resolvedPilot)
         results.append(receipt)
-        if receipt["outcome"] == "blocked":
+        if resolvedPilot is not None:
+            if receipt["outcome"] != "closed":
+                break
+        elif receipt["outcome"] == "blocked":
             break
     return results
 

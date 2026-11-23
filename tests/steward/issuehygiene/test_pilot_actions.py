@@ -28,13 +28,18 @@ def emit(root: Path, *issues: int, receipts: str = "pilot.jsonl") -> int:
     return emitMain(argv)
 
 
+def batchOf(capsys) -> Path:
+    """The batch directory the last successful emission printed."""
+    return Path(json.loads(capsys.readouterr().out)["batch"])
+
+
 def test_only_the_named_issue_gets_an_action_even_when_a_lower_numbered_one_is_proven(tmp_path: Path, capsys) -> None:
     root = twoChildCheckout(tmp_path, policy={"writesEnabled": False})
     assert emit(root, 11) == 0
-    capsys.readouterr()
-    files = sorted(path.name for path in (root / ".gaia/steward/pilot").iterdir())
-    assert files == ["ACTION-11.json"], "#10 is proven and lower, and must not be bound"
-    action = json.loads((root / ".gaia/steward/pilot/ACTION-11.json").read_text())
+    batch = batchOf(capsys)
+    files = sorted(path.name for path in batch.iterdir())
+    assert files == ["ACTION-11.json", "BATCH.json"], "#10 is proven and lower, and must not be bound"
+    action = json.loads((batch / "ACTION-11.json").read_text())
     assert action["issue"] == 11 and action["ruleId"] == "A1-child-curated" and action["repo"] == REPO
     assert action["receiptPath"] == ".gaia/steward/issue-hygiene/receipts/pilot.jsonl"
 
@@ -42,10 +47,11 @@ def test_only_the_named_issue_gets_an_action_even_when_a_lower_numbered_one_is_p
 def test_the_emitted_action_runs_through_the_existing_executor_and_closes_only_that_issue(tmp_path: Path, capsys) -> None:
     root = twoChildCheckout(tmp_path, policy={"writesEnabled": True})
     assert emit(root, 11) == 0
+    batch = batchOf(capsys)
     # The live issue is the census row itself: any drift would be a stale-skip, never a close.
     forge = Forge({11: liveOf(childRow(11, "obra/other-skill", SECOND))})
     code = closeMain(
-        ["--root", str(root), "--action", str(root / ".gaia/steward/pilot/ACTION-11.json"), "--repo", REPO,
+        ["--root", str(root), "--action", str(batch / "ACTION-11.json"), "--repo", REPO,
          "--run-id", "pilot", "--steward-owner", "Owner Name", "--worker", "Worker Name"],
         forgeFactory=lambda name, secret: forge,
     )
@@ -81,8 +87,9 @@ def test_two_actions_from_one_emission_close_in_order_through_the_executor(tmp_p
     from tests.steward.issuehygiene.test_b_closure import scenarioRow
     root = twoChildCheckout(tmp_path, policy={"writesEnabled": True})
     assert emit(root, 10, 11) == 0
+    batch = batchOf(capsys)
     forge = Forge({10: liveOf(scenarioRow(10)), 11: liveOf(childRow(11, "obra/other-skill", SECOND))})
-    codes = [closeMain(["--root", str(root), "--action", str(root / f".gaia/steward/pilot/ACTION-{n}.json"), "--repo", REPO,
+    codes = [closeMain(["--root", str(root), "--action", str(batch / f"ACTION-{n}.json"), "--repo", REPO,
                         "--run-id", "pilot", "--steward-owner", "Owner", "--worker", "Worker"],
                        forgeFactory=lambda name, secret: forge) for n in (10, 11)]
     capsys.readouterr()
@@ -91,18 +98,16 @@ def test_two_actions_from_one_emission_close_in_order_through_the_executor(tmp_p
     assert sorted(r["issue"] for r in receiptsOf(pilotReceipts(root)) if r["outcome"] == "closed") == [10, 11]
 
 
-def test_a_stale_action_from_an_earlier_emission_is_removed_only_after_a_successful_one(tmp_path: Path, capsys) -> None:
+def test_an_earlier_batch_is_never_deleted_and_a_refused_emission_writes_nothing(tmp_path: Path, capsys) -> None:
     root = twoChildCheckout(tmp_path, policy={"writesEnabled": False})
     assert emit(root, 10) == 0
-    stale = root / ".gaia/steward/pilot/ACTION-10.json"
-    assert stale.is_file()
+    first = batchOf(capsys)
     assert emit(root, 11) == 0
-    capsys.readouterr()
-    assert sorted(p.name for p in stale.parent.iterdir()) == ["ACTION-11.json"], "the earlier emission was removed"
-    # A refused emission leaves the previous files alone (nothing proven, nothing changed).
+    second = batchOf(capsys)
+    assert first != second and (first / "ACTION-10.json").is_file(), "emitting another batch deletes nothing"
     assert emit(root, 999) == 2
-    assert sorted(p.name for p in stale.parent.iterdir()) == ["ACTION-11.json"]
     capsys.readouterr()
+    assert sorted(p.name for p in first.parent.iterdir()) == sorted([first.name, second.name])
 
 
 def test_an_a2_umbrella_plan_is_refused_even_when_it_is_proven(tmp_path: Path, capsys, monkeypatch) -> None:

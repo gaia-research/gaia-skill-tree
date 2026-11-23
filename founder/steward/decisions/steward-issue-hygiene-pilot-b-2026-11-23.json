@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-issue-hygiene-pilot-b-2026-11-23",
+  "status": "open",
+  "decision": "Authorize a second, exact-ID live issue-hygiene pilot: close #1926, #1929 and #1930 (the garrytan/gbrain child intakes ask-user, brain-ingest-gate and brain-link-discipline), A1-child-curated only, through the canonical executor, with issueHygiene.writesEnabled left false?",
+  "whyItMatters": "The 2026-11-23 pilot (up to two A1/A2 closures) is spent on #1925 and #2229 and is not authority for three more. The executor now enforces a separately authorized, exact-ID pilot (PILOT_SPECS in src/gaia_cli/steward/issuehygiene/executor.py) that admits only these three (key, issue) pairs, A1 only, into a unique pinned receipts file with a budget shared by every checkout, after a census with complete closed-umbrella history, and refuses a closure that could re-fire upstream-approve.yml. It is inert until THIS record is decided and approved: an open record refuses every closure.",
+  "evidence": [
+    "Independent Terra High review of PR #2494 at de8b59fe: BLOCKER, the requested pilot authority was not independently enforced at the executor; a cap and an operator action list are not an exact-ID gate.",
+    "Exact pairs: upstream-candidate:garrytan/gbrain:ask-user #1926, upstream-candidate:garrytan/gbrain:brain-ingest-gate #1929, upstream-candidate:garrytan/gbrain:brain-link-discipline #1930 (A1-child-curated; Q-bfd37238 permits closing baseline garrytan/* children with exact proof).",
+    "Not authorized by this record: any other issue, A2-A5 closures, #2020, identifier migration, #2276, the writesEnabled flag, or any closure by a general policy switch.",
+    "Verified at run time, not here: a fresh census, the live re-read of each child, the live umbrella labels and siblings, STEWARD_ISSUE_HYGIENE_V2, and the original pilot-2026-11-23.jsonl receipts (kept separate; this pilot writes only pilot-b-2026-11-23.jsonl)."
+  ],
+  "recommended": "Approve only after the independent Terra review of the executor gate is clean and a fresh census proves exactly these three closures; run them in the documented order, stop on any non-closed outcome, and keep every receipt.",
+  "alternative": "Leave the record open: no closure is performed, and the three children stay open for a human to close.",
+  "unblocks": "Exactly three A1 child closures through steward_issue_close.py --pilot-decision steward-issue-hygiene-pilot-b-2026-11-23, with attributable owner and worker receipts. Nothing else.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2494",
+    "founder/steward/decisions/steward-issue-closure-authority.json",
+    "src/gaia_cli/steward/issuehygiene/executor.py",
+    "founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md"
+  ]
+}
