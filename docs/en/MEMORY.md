@@ -1,3 +1,48 @@
+## 2026-11-23 — Routine 080
+
+**Branch:** `docs/routines/071` (open draft PR #2436, not merged). Continued on it; no new branch or PR.
+
+**Task chosen:** CONTINUE from "Planned next (Routine 080)" in 079: ROTATE to `evidence-classes.html` and check its Evidence Type and Grade tables against the source.
+
+### What I did
+
+- Checked the Trust Number section against the live schema and grader. `registry/schema/meta.json` →
+  `evidence.gradeThresholds` is S 250 / A 100 / B 50 / C 20, and `src/gaia_cli/grading.py` `derive_grade`
+  uses the same numbers. The page's grade table already matched.
+- The same section called the trust number "an internal 0–100 score", which contradicts those thresholds
+  on the same page. Removed the range and pointed at the table's scale. No markup or layout change.
+
+### Design decisions
+
+- Words-only fix inside one paragraph. The Evidence Type table was not checked in this pass and was not
+  changed. It is still open for a later rotation.
+
+### Issues informed
+
+- None filed.
+
+### Flags for the weekly editor (not changed here)
+
+- `CONTEXT.md` § Evidence Grade / Trust Number still gives a 0–100 score with S ≥ 90, A ≥ 80, B ≥ 60,
+  C ≥ 40. The schema and grader use 250 / 100 / 50 / 20. Docs follow the live code. CONTEXT is outside
+  `docs/en/`, so it is for a human to reconcile.
+- `contributing.html` (around line 645) still says "trust score" in a code comment. The Trust Number
+  section says not to use that term.
+
+### Files
+
+- `docs/en/evidence-classes.html` (Trust Number paragraph)
+- `docs/en/DOCS.md` (Page Map row 7)
+- `docs/en/MEMORY.md` (this entry)
+
+### Planned next (Routine 081)
+
+- ROTATE to `contributing.html` (last substantive routine 043). Fix the "trust score" wording in the
+  `dev evidence` example comment to "trust number", and check that the example flags match the live CLI.
+  Words and one code comment only.
+
+---
+
 ## 2026-11-19 — Routine 079
 
 **Branch:** `docs/routines/071` (open PR #2436, not merged). Continued on it; no new branch or PR. The branch tip already contains `origin/main`.
