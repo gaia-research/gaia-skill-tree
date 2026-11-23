@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-class-b-cap-10-amendment-2026-11-22",
+  "status": "open",
+  "decision": "Temporarily raise Steward Full's Class B per-run dispatch ceiling (routing.maxDispatchesPerRun and routing.lane.maxInFlight) from 8 to 10 (code cap 8 -> 10) to accommodate up to 10 distinct Class B repairs per campaign run?",
+  "whyItMatters": "The canonical implementation currently caps routing.maxDispatchesPerRun and routing.lane.maxInFlight at 8 in founder/steward/POLICY.yaml, src/gaia_cli/steward/policy.py, and src/gaia_cli/steward/fullrun.py. Triage on dev/steward-integration identified 52 eligible routable Class B debts (32 workflow_hygiene, 18 trust_calibration_drift, 2 issue_suite_review), exceeding the 8-item single-run cap when a 10-repair ceiling is requested.",
+  "evidence": [
+    "Current policy and code ceiling: routing.maxDispatchesPerRun: 8 and routing.lane.maxInFlight: 8 in founder/steward/POLICY.yaml (established by decision steward-class-b-throughput-2026-11-06).",
+    "Campaign run run-20261122T175721Z-2d748c8e respected the 8-item canonical ceiling without circumventing it by restarting runs (6 workflow_hygiene dispatches emitted; 5 independently verified and integrated, 1 escalated to founder desk).",
+    "46+ additional eligible Class B debts remain in the queue (workflow_hygiene, trust_calibration_drift, issue_suite_review)."
+  ],
+  "recommended": "Keep the canonical 8-item code/policy cap unchanged for standard runs, or approve a bounded amendment raising MAX_IN_FLIGHT / maxDispatchesPerRun to 10 only if >8 parallel AGY dispatches per run are desired.",
+  "alternative": "Retain the current cap of 8 dispatches per run and burn remaining Class B backlog across separate founder-scheduled runs.",
+  "unblocks": "Executing repairs 9-10 within a single canonical Steward Full run instead of capping at 8.",
+  "links": [
+    "founder/steward/POLICY.yaml",
+    "founder/steward/decisions/steward-class-b-throughput-2026-11-06.json",
+    "src/gaia_cli/steward/policy.py"
+  ]
+}

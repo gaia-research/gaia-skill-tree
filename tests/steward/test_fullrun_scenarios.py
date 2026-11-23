@@ -26,6 +26,8 @@ from gaia_cli.steward.primitives import SensorUnavailable
 from tests.steward.sensor_fixtures import make_repo
 from tests.steward.test_fullrun import (
     BUILD,
+    CAMPAIGN_BRANCH,
+    CAMPAIGN_CLOCK,
     Clock,
     INTEGRATION,
     VERIFY,
@@ -38,14 +40,22 @@ from tests.steward.test_fullrun import (
     editLedger,
     fileStore,
     git,
+    makeCampaignFixture,
     makeFixture,
     makeRunner,
     pinMaxInFlight,
     write,
     writeBuildArtifacts,
+    writeRosterDecision,
 )
 
 HYGIENE = "repository-hygiene"
+HYDROGEN_ROSTER_DECISION = "steward-agy-hydrogen-roster-2026-11-22"
+
+
+@pytest.fixture(autouse=True)
+def noRosterEnv(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
 
 
 def ledgerOf(store: Any) -> dict[str, Any]:
@@ -1456,3 +1466,74 @@ def test_class_a_no_change_is_retried_when_the_integration_base_later_gains_the_
     (item,) = ledgerOf(store)["work"].values()
     assert item["state"] == "proposed", second.to_dict()
     assert len(stewardRefs(bare)) == 1
+
+
+@pytest.mark.parametrize("via", ["config", "env"])
+def test_campaign_scoped_hydrogen_roster_decision_end_to_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, via: str
+) -> None:
+    repo, _bare = makeCampaignFixture(tmp_path)
+    sensor = StubSensor(HYGIENE, "repository_hygiene", ["leaked-artifact"])
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_DECISION, status="decided", resolution="approved")
+
+    campaignArgs: dict[str, Any] = {
+        "integration_branch": CAMPAIGN_BRANCH,
+        "trigger": "manual",
+        "clock": Clock(CAMPAIGN_CLOCK),
+    }
+    if via == "env":
+        monkeypatch.setenv("GAIA_STEWARD_ROSTER_DECISION", HYDROGEN_ROSTER_DECISION)
+        runner = makeRunner(repo, store, [sensor], **campaignArgs)
+    else:
+        runner = makeRunner(repo, store, [sensor], roster_decision=HYDROGEN_ROSTER_DECISION, **campaignArgs)
+
+    view = runner.start("full")
+    assert view.status == "awaiting-action"
+    build = view.actions[0]
+    assert build["type"] == "agent.build"
+    assert build["params"]["allowedModels"] == ["haiku", "sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen"]
+    assert ledgerOf(store)["runs"][view.runId]["rosterDecision"] == HYDROGEN_ROSTER_DECISION
+
+    diff, proof = writeBuildArtifacts(repo)
+    runner.record(
+        view.runId,
+        build["stepId"],
+        {
+            **BUILD,
+            "agentId": "agy-hydrogen-builder-1",
+            "model": "gemini-4-hydrogen",
+            "diffPath": str(diff),
+            "proofPath": str(proof),
+        },
+    )
+    verifying = runner.resume(view.runId)
+    verify = verifying.actions[0]
+    assert verify["type"] == "agent.verify"
+    assert verify["params"]["allowedModels"] == ["sonnet", "copilot", "codex", "pi", "gemini-4-hydrogen"]
+
+    # Same-agentId separation remains enforced even when both use gemini-4-hydrogen.
+    with pytest.raises(RecordRefused, match="independent"):
+        runner.record(
+            view.runId,
+            verify["stepId"],
+            {**VERIFY, "agentId": "agy-hydrogen-builder-1", "model": "gemini-4-hydrogen"},
+        )
+
+    runner.record(
+        view.runId,
+        verify["stepId"],
+        {**VERIFY, "agentId": "agy-hydrogen-verifier-1", "model": "gemini-4-hydrogen"},
+    )
+    integrating = runner.resume(view.runId)
+    assert actionTypes(integrating) == ["lead.integrate"]
+    runner.record(
+        view.runId,
+        integrating.actions[0]["stepId"],
+        {"decision": "integrate", "by": "lead", "mergedSha": "b" * 40},
+    )
+    done = runner.resume(view.runId)
+    assert done.status == "completed"
+    run = ledgerOf(store)["runs"][view.runId]
+    assert run["modelIds"] == ["gemini-4-hydrogen"]
+    assert [a["role"] for a in run["agentAssignments"]] == ["builder", "verifier"]
