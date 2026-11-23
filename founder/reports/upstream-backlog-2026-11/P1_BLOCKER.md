@@ -1,3 +1,5 @@
+> **Superseded status (2026-11-23):** P1 passed for detection/plan-only ([P1_HOSTED_44558188720.md](P1_HOSTED_44558188720.md)) and the P1 code reached `main` via #2487 (`5af59020`). This page is kept as history. Current state: [RECONCILIATION_ADDENDUM_2026-11-23.md](RECONCILIATION_ADDENDUM_2026-11-23.md).
+
 # Current P1 blocker — paused partial source; unreviewed
 
 **PAUSED / PARTIAL / UNREVIEWED / NOT EXECUTION-READY.** User's explicit pause overrides earlier standing code-only continuation authority for now. The current 15-path diff is preserved as-is; see [NEW_P1_PARTIAL_REVIEW_PAUSE.md](NEW_P1_PARTIAL_REVIEW_PAUSE.md) for exact scope and plain unfinished checklist. No full focused/adversarial test result, independent Terra verdict, parent regression/parity, or acceptance is available for this diff. Prior d176-era results are not current evidence. No dispatch, migration/data action, P2–P7, ready/review transition, or merge. #1833 body/history and canonical data remain untouched.

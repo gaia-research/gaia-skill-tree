@@ -1,3 +1,5 @@
+> **Status update (2026-11-23):** #2487 merged the P1 work to `main` at `5af59020`. The first scheduled run on `main` then refused on a shared-source identity conflict ([#2495](https://github.com/gaia-research/gaia-skill-tree/issues/2495)). The lane table below predates both. See [RECONCILIATION_ADDENDUM_2026-11-23.md](RECONCILIATION_ADDENDUM_2026-11-23.md).
+
 # Current checkpoint — bounded recovery and record reconciliation
 
 [Recovery handoff](RECOVERY.md) and [verified 81-record dispositions](VERIFIED_DISPOSITION.csv). The founder superseded the prior pause and one-shot read-only limit for bounded diagnostics only. Prior run evidence and founder write/merge gates remain intact.
