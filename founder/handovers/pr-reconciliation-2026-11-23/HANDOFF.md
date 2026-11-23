@@ -1,0 +1,112 @@
+# PR reconciliation round — handoff (2026-11-23)
+
+**Status: READY FOR REVIEW.** Every open PR has been evaluated and taken as far as agent authority allows. Each remaining step is a founder decision or the Terra review gate this harness cannot run.
+
+- **Founder review packet** (Artifact, choices are saved to it): see the link in PR #2506 and in the session report.
+- **Choices record:** [`founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md`](../../reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md). Choices are recorded there verbatim before anything is acted on.
+- **This handoff:** PR #2506 (`claude/gaia-skill-tree-reconcile-w6vakl`, draft), head given in the PR.
+
+## 1. What was asked, and the authority envelope
+
+Reconcile all open PRs against the latest `origin/main` (`5e9e12d7`): preserve legitimate work, eliminate duplication, and take each PR to its furthest authorized state.
+
+The rules applied throughout:
+
+- **Branch handling.** Integrate by merge, never rebase. No force-push. Nothing pushed to `main`.
+- **Gates honoured, none passed:** frontend, schema, evidence, trust, production, release and integration-to-`main` founder gates. No variable activation, pilot closures, upstream writes, release publication, merges or closures.
+- **Reviewer.** The independent reviewer named by the rulings (Terra Shared via `pi-reviewer`) does not exist in this harness. Independent Claude reviews were run and are labelled supplementary, not substitutes.
+
+## 2. Method and receipts
+
+### Bootstrap
+
+- Loaded `/gaia-orchestrator` and read CLAUDE.md, AGENTS.md, META.md, GOVERNANCE.md and `founder/ORCHESTRATOR.md`.
+- **Skill Hell (`high`).** The Skill Heaven plugin's MCP is not registered in this harness, so the bundled `plugins/skill-heaven/mcp/skill-summon.mjs` (gaia-skill-heaven `cc8888d`) was driven over stdio with `surface: "hell"`.
+  - The tree's committed retrieval index (generated 2026-10-30) predates the tstack intake (2026-11-17), so queries against gaiaskilltree.com returned `below_floor`.
+  - `source: "t3dotgg/tstack"` summoned `modernize`, `takeover`, `babysit-pr`, `full-send` and `full-stop`. All five were safety-checked before use.
+  - Two parts of those skills were overridden by repository rules: their rebase/`--force-with-lease` guidance became merge-not-rebase, and `full-send`'s merge grant does not apply here. `sol-loop` and `council` were not used.
+- **Shallow checkout.** The shared checkout was shallow (26 boundaries), which made ancestry checks and merge bases unreliable. It was unshallowed (`git fetch --unshallow`) before any executor merged anything.
+
+### Phases
+
+1. **Investigation (read-only).** One investigator per PR group, each followed by an adversarial verifier that re-checked SHAs, CI logs, threads and supersession claims against live state. All seven verdicts agreed with the dispositions, with corrections; see §5.
+2. **Execution.** Each item ran in its own worktree, followed by an independent read-only review and one bounded fix round where needed.
+3. **Tech-debt filing.** Candidates were deduplicated, then filed as #2495–#2505, #2508 and #2510.
+
+## 3. PR table
+
+| PR | Original SHA | Final SHA | CI at final | Review | Action | Merge/close evidence | Blocker |
+|---|---|---|---|---|---|---|---|
+| [#2468](https://github.com/gaia-research/gaia-skill-tree/pull/2468) | `644d6c3a` | `644d6c3a` | Stale reds. All fixed on `main` (`5b05b7bc`, `802f8d4c`, `37882d3d`, `1858ab78`) | 0 reviews | CLOSE proposed (delivered) | Head is an ancestor of `main` via #2487 merge `5af59020`. [Proof comment](https://github.com/gaia-research/gaia-skill-tree/pull/2468#issuecomment-7110986710) | Founder U1 |
+| [#2469](https://github.com/gaia-research/gaia-skill-tree/pull/2469) | `6bed0edf` | `6bed0edf` | Branch scope red (moot) | 0 reviews | CLOSE proposed (delivered) | Head is an ancestor of `main` via #2487. Schema mirrors are blob `956dfac5`. [Proof comment](https://github.com/gaia-research/gaia-skill-tree/pull/2469#issuecomment-7110988876) | Founder U1, U2 (two-Core approval gap) |
+| [#2493](https://github.com/gaia-research/gaia-skill-tree/pull/2493) | `643da4df` | `643da4df` (not pushed; scope pin kept) | Green; branch scope skipped under the founder's SHA-pinned exception | Terra PASS-with-conditions at `9ebfc47f`. Delta to `643da4df` unreviewed | HOLD. Staging-off equivalence proven (4,624 env combinations). [Live-evidence comment](https://github.com/gaia-research/gaia-skill-tree/pull/2493#issuecomment-7110992860) | Not superseded. It amends #2487's scheduled-weekly refusal | Founder W1–W3, U3; Terra (X1); X2 |
+| [#2494](https://github.com/gaia-research/gaia-skill-tree/pull/2494) | `f4dabafb` | `f4dabafb` (not pushed; scope pin kept) | Green; branch scope skipped under the pin | Terra NOT READY at `6e1a1cac`. `f4dabafb` unreviewed by Terra | HOLD. Hardening stacked in #2507. [Findings comment](https://github.com/gaia-research/gaia-skill-tree/pull/2494#issuecomment-7111429209) | Not superseded. Conflicts with `dev/steward-continuation-2026-11-23` in 3 executor files | Founder S1–S4; Terra (X1); X2 |
+| [#2507](https://github.com/gaia-research/gaia-skill-tree/pull/2507) (new, stacked on #2494) | — | see PR (`d68c5423` + review follow-up) | Green at `d68c5423`, including branch scope | Independent Claude review: PASS-with-nits. Follow-up closes all five findings | Fixes R4 (concurrent recover → duplicate marker), R6 (stale-checkout authorization; approval = record on `main`), R7 (unpinned ledger remote). Docs drift fixed. Spec digest `13d2099a…ef9e` and pilot-b record unchanged | Stacked into #2494's branch | Founder S1, S2; Terra (X1) |
+| [#2436](https://github.com/gaia-research/gaia-skill-tree/pull/2436) | `de63aa10` | `4fd98f7e` | Green (11 success, 2 skipped) | Terra issues_found at `610d9c16`, now repaired. Independent Claude review: PASS-with-nits; nits fixed in `4fd98f7e` | MODERNIZE. `main` merged (`c6fbdfe3`, 0 conflicts). Terra F1 and F2 fixed. F3 resolved by folding the parameters into prose, so the PR is copy-only and no longer frontend-gated. Routine prompt now merges instead of rebasing, with a words-only rule. [Repair comment](https://github.com/gaia-research/gaia-skill-tree/pull/2436#issuecomment-7110692916) | #2491 directive: conditional on independent review, branch currency and checks | Terra re-review at `4fd98f7e` (X1); founder D1–D3; **scheduled routine prompt** (§4) |
+| [#2479](https://github.com/gaia-research/gaia-skill-tree/pull/2479) | `98d42c48` | `98d42c48` (bot-owned; not touched) | CodeQL green; 11 PR workflows `action_required` | 0 reviews | HOLD. Content fresh: version/date stamps only, `build_docs --check` passes. Cause is a `RELEASE_PAT` fallback (#2496). [Status comment](https://github.com/gaia-research/gaia-skill-tree/pull/2479#issuecomment-7110996195) | Only `Schema + DAG + Integrity Checks` and `Verify branch scope` are ruleset-required | Founder R1–R3 (timing, version, PAT); run approval at the final head |
+| [#2455](https://github.com/gaia-research/gaia-skill-tree/pull/2455) | `40cb03d6` | `b9e56865` | Green (17 success, 4 skipped) | Independent Claude review: PASS-with-nits | MODERNIZE. `main` merged; the 17 generated conflicts were regenerated with `gaia dev docs`; the silent trending revert from `40cb03d6` was undone. 29 files; source blobs byte-identical | Not superseded. Overlaps #2479 on 11 generated paths | Founder C1–C5 (2026-11-14 HOLD, provenance fields, rulings record, intake close) |
+| [#2490](https://github.com/gaia-research/gaia-skill-tree/pull/2490) | `4f7d00ff` | `bf4b91a0` | Green; branch scope skipped (label applied 18:51Z, outside this campaign) | Terra X1/X2r/X3r/X4rr PASS (prior lane). Independent Claude review: issues → fixed | MODERNIZE. Base `dev/arbor-ultra-126` fast-forwarded `153f6db6`→`5e9e12d7`; merged (`79391f05`); skill index regenerated (`3122ccbb`, sha256 `7c906160…`); CLAUDE.md and `registry/arbor/README.md` drift qualified; stale review status corrected | Not superseded | Founder A1–A4, A8; merge into `dev/arbor-ultra-126` |
+| [#2492](https://github.com/gaia-research/gaia-skill-tree/pull/2492) | `52c14483` | `027cd10b` | 1 flaky failure (#2510, unrelated to this diff), failed job re-run queued | Terra batches 1–3 (prior lane). Independent Claude review: issues → fixed | MODERNIZE. Merged base (`e6b0a72c`, no regeneration, `arbor check` 93 records). Counts corrected to 20 observations + 3 commit-pinned. Support-file verification recorded | Not superseded | Founder A5–A7; merge into `dev/arbor-ultra-126` |
+| [#2506](https://github.com/gaia-research/gaia-skill-tree/pull/2506) (new) | — | see PR | Green | Self-authored founder docs | Records: this handoff, upstream addendum, decisions record, MEMORY snapshot | — | Founder merge |
+
+No integration→`main` PR was opened:
+
+- **`dev/arbor-ultra-126`:** one should open only after #2490 and #2492 are founder-merged and the index is regenerated against the latest `main`. It then lands together with gaia-skill-heaven#256, as ruled on #2488 (card A8).
+- **`dev/upstream-backlog-2026-11`:** already fully on `main`; it only needs retiring (card U1).
+
+## 4. Time-sensitive item
+
+**The daily docs routine for #2436 runs at about 01:02 UTC.** `docs/en/ROUTINE_PROMPT.md` now says to merge `main` rather than rebase, and adds a words-only rule. The file says to "copy and paste the block below as the prompt", so the live schedule almost certainly runs a pasted copy. No scheduled task is visible to this account (`list_triggers` returned none).
+
+Before the next run, either replace the routine's pasted prompt with the updated block, or pause it. Otherwise it may try `git rebase origin/main` on a branch that now contains merge commits.
+
+## 5. Findings the investigation surfaced (beyond the PR list)
+
+### Production and process
+
+- **Production watcher writes nothing.** Run 45219761675 refused on the `garrytan/gstack` shared-source identity conflict. That is a structural limit of the legacy per-suite writer under the 2026-11-20 `repo_envelope` ruling, not a registry error. #2493's staged path copies the same check. Tracked in #2495; card U3.
+- **`skip-scope-check` applied to #2490 and #2492** at 18:51:16Z and 18:51:19Z under the founder's account. No tool call in this campaign applied it; session transcripts were checked. D-050 says the lanes do not add it, so this needs your confirmation. Both PR bodies and handoffs record the events.
+- **Steward continuation campaign.** `dev/steward-continuation-2026-11-23` (`bf22cdce`, no PR) is paused mid-Wave 2A with its own roster, a runner lease and four `steward/b/*` builds. It holds the #2491 directive records and the first-pilot record, and conflicts with #2494 in 3 files. It was deliberately left untouched because its roster cannot run here. Card S4.
+
+### Governance and records
+
+- **Unrecorded claim:** "Terra rounds stopped by founder ruling (2026-11-23)" appears only in the #2493 and #2494 PR bodies. Card X2.
+- **Schema approval gap:** the `namedSkill` schema widening is on `main` without the two Core Maintainer approvals. Card U2.
+- **Cook rulings off `main`:** the verbatim rulings live only on unmerged branch `claude/leonxlnx-cook-intake-2446` (`b1c598af`). Card C4.
+
+### Tooling
+
+- **Footer stripped.** The issue-write path strips the required "Generated by Claude Code" footer from issue bodies: all 11 issues filed in this round lost it, and re-adding it was stripped again. It was not worked around.
+
+## 6. Tech-debt issues filed (deduplicated first)
+
+| Issue | Topic |
+|---|---|
+| #2495 | Scheduled watcher fails closed on shared-source sibling suites |
+| #2496 | `RELEASE_PAT` silently falls back to `GITHUB_TOKEN` |
+| #2497 | Bump classifier reads only the main HEAD message |
+| #2498 | `gaia dev docs` exits 0 on partial failure |
+| #2499 | `review_meta_close.py` allowlist drift and mid-merge leak false positive |
+| #2500 | Merging main can silently revert warn-only Class S artifacts (trending) |
+| #2501 | Release commit scope vs CLAUDE.md Class S rules; decorative version stamps |
+| #2502 | CONTEXT.md / GOVERNANCE.md drift vs META §4.1 and meta.json |
+| #2503 | `og-png-regen` direct push to `main` rejected by ruleset (GH013); 108 SVGs without PNG |
+| #2504 | Evidence Health Check fails: missing `automated` label |
+| #2505 | Arbor upstream drift unrecorded for 9 `garrytan` subjects |
+| #2508 | Steward issue-hygiene conftest ordering quirk |
+| #2510 | Flaky `test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environment` |
+
+## 7. Skill Heaven dogfooding note (kept local, not filed)
+
+The `below_floor` result came from the tree's committed index predating the tstack intake. It reported `stale: false` at 24 days, under the 30-day threshold. That is a documented coverage limit, and index ownership is already moving to the Tree (#2490, with gaia-skill-heaven#256). Naming the source repo worked. This is not new actionable friction, so nothing was filed in gaia-skill-heaven.
+
+## 8. Next pickup
+
+1. Read the founder's saved choices from the review packet and record them verbatim in `FOUNDER_DECISIONS.md`.
+2. Act only on what each card approves.
+3. Before any approved merge, re-fetch and verify the PR head, required checks and up-to-date status.
+4. Merge order for approved main-bound merges:
+   - #2455 first.
+   - Then #2436 (after Terra) and #2494 + #2507 (after Terra and scope re-sanction).
+   - Then the Arbor integration with gaia-skill-heaven#256.
+   - #2479 (or its 9.6.0 successor) last, with run approval at its final head.
