@@ -29,7 +29,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -47,7 +46,7 @@ from gaia_cli.steward.issuehygiene.closure import (
     planClosures,
 )
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy
-from gaia_cli.steward.issuehygiene.outcomes import OutcomeStoreError, donePairs, loadOutcomes
+from gaia_cli.steward.issuehygiene.outcomes import OutcomeStoreError, donePairs
 from gaia_cli.steward.issuehygiene.reconcile import RULE_A5, reconcile, workflowProbesFor
 from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex
 from gaia_cli.steward.issuehygiene.sensor import CENSUS_INPUT
@@ -88,8 +87,8 @@ __all__ = [
     "RECORDED_OUTCOMES", "AlreadyRecorded",
     "closedCountFor", "closedEntries", "closuresInUtcHour", "closuresWithinHour", "compactPlan",
     "enforcePilotReceiptPath", "gateClosure", "hourlyBudget", "loadActionFile", "loadEffectiveHygienePolicy",
-    "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotDownstreamProblem",
-    "pilotEvidenceProblems", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure",
+    "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotForgeProblem", "pilotLedger",
+    "pilotLiveProblem", "pilotEvidenceProblems", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure",
     "resolvePilotDecision", "sameRepo", "storeFiles",
 ]
 
@@ -276,105 +275,39 @@ def resolvePilotDecision(pilotDecision: str | None = None, environ: Mapping[str,
     return raw
 
 
-def _sharedPilotBudgetPath(root: Path, pilotDecision: str) -> Path:
-    """Return the shared per-git-repo pilot budget JSONL path across worktrees; fail closed outside a git repo."""
+def pilotLedger(root: Path, pilotDecision: str):
+    """The cross-host pilot ledger (a compare-and-swap git ref on the existing Steward evidence store). A checkout-local or
+    git-common-dir file is not shared by independent clones or hosts, so it is never used as pilot authority."""
 
-    if not isinstance(pilotDecision, str) or PILOT_ID_RE.fullmatch(pilotDecision) is None:
+    if not isinstance(pilotDecision, str) or PILOT_ID_RE.fullmatch(pilotDecision) is None or pilotDecision not in PILOT_SPECS:
         raise ActionRefused(f"unauthorized pilot decision: {pilotDecision!r}", code="pilot-unauthorized")
-    gitMarker = root / ".git"
-    if gitMarker.is_symlink():
-        raise ActionRefused("repository .git marker must not be a symlink", code="pilot-unauthorized")
-    if not gitMarker.exists():
-        raise ActionRefused("pilot execution requires a git checkout (.git missing)", code="pilot-unauthorized")
-    cleanEnv = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    proc = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
-        env=cleanEnv,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        raise ActionRefused(
-            "pilot execution requires a valid git repository (git rev-parse failed)",
-            code="pilot-unauthorized",
-        )
-    raw = proc.stdout.strip()
-    if not raw:
-        raise ActionRefused("pilot execution requires a non-empty git common dir", code="pilot-unauthorized")
-    common = Path(raw)
-    if not common.is_absolute():
-        walked = root
-        for part in common.parts:
-            if part in ("", "."):
-                continue
-            walked = walked / part
-            if walked.is_symlink():
-                raise ActionRefused("git common dir parent component must not be a symlink", code="pilot-unauthorized")
-        common = root / common
-    elif common.is_symlink():
-        raise ActionRefused("git common dir must not be a symlink", code="pilot-unauthorized")
-    commonDir = common.resolve()
-    if not commonDir.is_dir():
-        raise ActionRefused("pilot execution requires an existing git common dir", code="pilot-unauthorized")
-    budgetDir = commonDir / "steward-pilot-budget"
-    if budgetDir.is_symlink():
-        raise ActionRefused("shared pilot budget directory is a symlink", code="pilot-unauthorized")
-    if budgetDir.exists() and not budgetDir.is_dir():
-        raise ActionRefused("shared pilot budget path is not a directory", code="pilot-unauthorized")
-    target = budgetDir / f"{pilotDecision}.jsonl"
-    if target.is_symlink():
-        raise ActionRefused("shared pilot budget file is a symlink", code="pilot-unauthorized")
-    if budgetDir.exists() and target.resolve().parent != budgetDir.resolve():
-        raise ActionRefused("shared pilot budget file resolves outside the budget store", code="pilot-unauthorized")
-    return target
+    from .pilotledger import PilotLedger
 
-
-def _pilotPairsInFile(path: Path, pilotDecision: str) -> set[tuple[Any, Any]]:
-    """Unique (key, issue) pairs closed or openly reserved under ``pilotDecision`` in one JSONL file."""
-
-    pairs: set[tuple[Any, Any]] = set()
-    for entry in fileEntries(path):
-        if entry.get("pilotDecision") == pilotDecision and entry.get("outcome") in RECORDED_OUTCOMES:
-            pairs.add((entry.get("key"), entry.get("issue")))
-    for entry in openReservations(path):
-        if entry.get("pilotDecision") == pilotDecision:
-            pairs.add((entry.get("key"), entry.get("issue")))
-    return pairs
+    return PilotLedger(root, pilotDecision)
 
 
 def pilotClosureCount(root: Path, pilotDecision: str) -> int:
-    """Unique closures and open reservations recorded under ``pilotDecision`` across checkout, outcomes, and shared budget."""
+    """Distinct pairs holding a slot (any reservation, closed or not) in the shared ledger. Fails closed when unreadable."""
 
-    walked = Path(".")
-    for part in RECEIPTDIR.parts:
-        walked = walked / part
-        if (root / walked).is_symlink():
-            raise ActionRefused("the receipts store is reached through a symlink", code="receipt-path")
-    pairs: set[tuple[Any, Any]] = set()
-    for path in storeFiles(root):
-        pairs |= _pilotPairsInFile(path, pilotDecision)
-    shared = _sharedPilotBudgetPath(root, pilotDecision)
-    if shared.is_file():
-        pairs |= _pilotPairsInFile(shared, pilotDecision)
-    try:
-        outcomes = loadOutcomes(root)
-    except OutcomeStoreError as exc:
-        raise ActionRefused(f"closure outcomes unreadable: {exc}", code="store-unreadable") from exc
-    for entry in outcomes.values():
-        if entry.get("pilotDecision") == pilotDecision and entry.get("outcome") in RECORDED_OUTCOMES:
-            pairs.add((entry.get("key"), entry.get("issue")))
-    return len(pairs)
+    ledger = pilotLedger(root, pilotDecision)
+    return len(ledger.state(ledger.tip()))
 
 
 def recordPilotReceipt(root: Path, pilotDecision: str | None, repo: str | None, receiptEntry: Mapping[str, Any]) -> None:
-    """Mirror a pilot reservation or terminal receipt into the git-common-dir shared budget file."""
+    """Mirror a terminal ``closed`` receipt into the shared ledger. Other outcomes leave the attempt unresolved on purpose."""
 
-    if pilotDecision is None:
+    if pilotDecision is None or receiptEntry.get("outcome") not in RECORDED_OUTCOMES:
         return
-    shared = _sharedPilotBudgetPath(root, pilotDecision)
-    with budgetLock(repo):
-        appendReceipt(shared, dict(receiptEntry))
+    pilotLedger(root, pilotDecision).close(receiptEntry["key"], receiptEntry["issue"], receiptEntry)
+
+
+def pilotSpecDigest(pilotDecision: str) -> str:
+    """sha256 of the reviewed spec. The founder record must carry it, so an approval authorizes exactly this scope."""
+
+    import hashlib
+
+    body = json.dumps(PILOT_SPECS[pilotDecision], sort_keys=True, separators=(",", ":"), default=list)
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
 def _validateDecisionRecordFile(root: Path, decisionId: str, *, allowPendingFailure: bool = False) -> dict[str, Any]:
@@ -467,7 +400,7 @@ def loadHygienePolicyOrRefuse(root: Path) -> HygienePolicy:
     return loaded.issue_hygiene
 
 
-def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, checkBudget: bool = True) -> HygienePolicy:
+def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, checkBudget: bool = True) -> HygienePolicy:  # noqa: ARG001
     """The policy a closure runs under. Global ``writesEnabled`` stays off unless an authorized pilot gates it.
 
     A pilot needs the ratified closure authority, a reviewed spec in ``PILOT_SPECS`` AND a founder decision record of the
@@ -487,10 +420,14 @@ def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, 
         raise ActionRefused("issue closure authority is unratified: steward-issue-closure-authority is not a decided, approved record",
                             code="pilot-unauthorized")
     _validateDecisionRecordFile(root, AUTHORITY_DECISION_ID)
-    _validateDecisionRecordFile(root, pilotDecision)
+    record = _validateDecisionRecordFile(root, pilotDecision)
+    # The approval must name THIS scope: the record carries the digest of the reviewed spec, so changing a pair, rule,
+    # repository, cap or receipts file in code without a fresh founder decision refuses.
+    needle = f"pilot-spec-sha256: {pilotSpecDigest(pilotDecision)}"
+    if needle not in record.get("evidence", []):
+        raise ActionRefused("the approved decision record does not carry this pilot's exact scope digest; the approval "
+                            f"covers a different or unreviewed scope (expected evidence line {needle!r})", code="pilot-unauthorized")
     spec = PILOT_SPECS[pilotDecision]
-    if checkBudget and pilotClosureCount(root, pilotDecision) >= spec["maxClosures"]:
-        raise ActionRefused(f"pilot cap ({spec['maxClosures']}) already exhausted", code="pilot-cap")
     return replace(
         policy,
         writesEnabled=True,
@@ -541,6 +478,8 @@ def pilotEvidenceProblems(document: Any) -> list[str]:
     if not isinstance(history, dict):
         problems.append("closed-history-telemetry-absent")
         return problems
+    if history.get("auth") != "token" or history.get("provider") != "gh-api" or document.get("source") != "rest":
+        problems.append("closed-history-not-authenticated-collection")
     count = history.get("count")
     if not isinstance(count, dict) or count.get("verified") is not True or count.get("checked") is not True:
         problems.append("closed-count-not-verified")
@@ -555,25 +494,61 @@ def pilotEvidenceProblems(document: Any) -> list[str]:
     return problems
 
 
-def pilotDownstreamProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) -> str | None:
-    """Refuse a closure whose downstream workflow could make a secondary write the pilot does not authorize.
+FORBIDDEN_CHILD_LABELS = frozenset({"upstream:release", "upstream:bootstrap", "upstream:rejected", "upstream:approved"})
 
-    Closing an ``upstream:child`` fires ``upstream-close-children.yml`` (when ``STEWARD_ISSUE_HYGIENE_V2`` is true, which
-    a checkout cannot read), and its Case 1 re-fires ``upstream-approve.yml`` once every sibling is closed, but only for an
-    umbrella that is open and ``upstream:approved``. This reads the live child and umbrella before anything is written.
-    Anything it cannot read is a refusal, never a pass. Returns the reason, or None when no such write is reachable.
+
+def labelNames(issue: Mapping[str, Any]) -> set[str]:
+    return {label if isinstance(label, str) else label.get("name") for label in issue.get("labels") or []}
+
+
+def pilotForgeProblem(forge: Any, pilotDecision: str) -> str | None:
+    """The forge must demonstrably target the pilot's repository: the caller-supplied ``repo`` string alone is not trusted.
+    A forge that does not state its target is refused for a pilot."""
+
+    target = getattr(forge, "repo", None)
+    if not sameRepo(target, PILOT_SPECS[pilotDecision]["repo"]):
+        return f"the forge targets {target!r}, not {PILOT_SPECS[pilotDecision]['repo']}; a pilot never writes through an unbound forge"
+    return None
+
+
+def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) -> str | None:
+    """Everything a pilot closure must still see on GitHub immediately before it writes (and again just before the close).
+
+    * the forge targets the pilot repository (the live issue's ``htmlUrl``, when given, must agree);
+    * replay: the child's history carries no closing marker for this key from any run or host, which is how a closed-then-
+      reopened pair is recognised when no ledger entry covers it; the ledger itself refuses the pairs it knows;
+    * downstream workflows, V2 (``close-children``) AND legacy (``legacy-close-children``), which fire on ``issues: closed``
+      for ``upstream:child`` or ``upstream:release``: an issue carrying a release, bootstrap, rejected or approved label is
+      refused (the rejection cascade), and so is a child whose umbrella is open and ``upstream:approved`` (Case 1 re-fires
+      ``upstream-approve.yml``) or cannot be read. Both jobs share these conditions, so the effective ``STEWARD_ISSUE_HYGIENE_V2``
+      value, which a checkout cannot read, does not change the answer.
+
+    Anything unreadable is a refusal. Returns the reason, or None.
     """
 
-    spec = PILOT_SPECS.get(pilotDecision) or {}
-    if not spec.get("refuseOpenApprovedUmbrella"):
-        return None
+    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
     from gaia_cli.steward.issuehygiene.identity import UMBRELLA_REF_RE
 
+    problem = pilotForgeProblem(forge, pilotDecision)
+    if problem:
+        return problem
+    number = plan["issue"]
     try:
-        child = forge.getIssue(plan["issue"])
+        child = forge.getIssue(number)
+        comments = forge.listComments(number)
     except Exception as exc:  # noqa: BLE001 - any forge failure is unknown evidence: nothing is written
-        return f"the live child #{plan['issue']} could not be read for the downstream check: {exc}"
-    labels = {label if isinstance(label, str) else label.get("name") for label in child.get("labels") or []}
+        return f"the live child #{number} could not be read for the pilot check: {exc}"
+    url = child.get("htmlUrl")
+    if isinstance(url, str) and url and f"github.com/{PILOT_SPECS[pilotDecision]['repo']}/issues/{number}".lower() not in url.lower():
+        return f"the live issue #{number} is not in {PILOT_SPECS[pilotDecision]['repo']} ({url})"
+    needle = f"{MARKER_PREFIX}{plan['key']}:"
+    if any(needle in (row.get("body") or "") for row in comments if isinstance(row, dict)) and not plan.get("resumeOwnMarker"):
+        return (f"#{number} already carries a closing marker for {plan['key']}: it was closed and reopened, or a closure "
+                "was interrupted. That is a founder decision, never a second pilot closure (use --pilot-recover to resolve an interrupted attempt)")
+    labels = labelNames(child)
+    forbidden = sorted(labels & FORBIDDEN_CHILD_LABELS)
+    if forbidden:
+        return f"#{number} carries {', '.join(forbidden)}: closing it can trigger the umbrella approve/reject workflows"
     if "upstream:child" not in labels:
         return None
     found = UMBRELLA_REF_RE.search(child.get("body") or "")
@@ -584,18 +559,18 @@ def pilotDownstreamProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: s
         live = forge.getIssue(umbrella)
     except Exception as exc:  # noqa: BLE001 - unknown evidence: nothing is written
         return f"umbrella #{umbrella} could not be read for the downstream check: {exc}"
-    umbrellaLabels = {label if isinstance(label, str) else label.get("name") for label in live.get("labels") or []}
-    if live.get("state") == "open" and "upstream:approved" in umbrellaLabels:
-        return (f"closing child #{plan['issue']} could re-fire upstream-approve.yml for open, approved umbrella #{umbrella} "
-                "(upstream-close-children.yml Case 1): that secondary write is not authorized by the pilot")
+    if live.get("state") == "open" and "upstream:approved" in labelNames(live):
+        return (f"closing child #{number} could re-fire upstream-approve.yml for open, approved umbrella #{umbrella} "
+                "(Case 1 of both close-children jobs): that secondary write is not authorized by the pilot")
     return None
 
 
 def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
                    runId: str, repo: str, *, pilotDecision: str | None = None) -> None:
     """Take one closure slot: re-check the run cap and the hourly budget under the repository's budget lock, then write a
-    ``reserved`` line to the receipts file. The line is written before the forge is called (B8 M-3). A pilot reservation
-    also re-checks the pilot's own cap across every checkout and mirrors the line into the shared budget. Raises ActionRefused."""
+    ``reserved`` line to the receipts file. The line is written before the forge is called (B8 M-3). A pilot first takes its
+    slot in the SHARED ledger (one compare-and-swap with the cap check, readable by every host); a retry of the same pair
+    never spends a second slot and an unresolved attempt blocks it until ``recover``. Raises ActionRefused."""
 
     with budgetLock(repo):
         if closedCountFor(receipt, runId) >= policy.maxClosuresPerRun:
@@ -603,25 +578,56 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
         if hourlyBudget(root, now, policy) <= 0:
             raise ActionRefused("the closure budget for this hour is spent (policy cap, or the hard cap of 25 in 60 minutes)",
                                 code="hour-budget")
-        shared = None
-        if pilotDecision is not None:
-            spec = PILOT_SPECS.get(pilotDecision)
-            if spec is None:
-                raise ActionRefused(f"unauthorized pilot decision: {pilotDecision!r}", code="pilot-unauthorized")
-            if (key, issue) not in spec["pairs"]:
-                raise ActionRefused(f"{key} #{issue} is not authorized by pilot {pilotDecision}", code="pilot-unauthorized")
-            if pilotClosureCount(root, pilotDecision) >= spec["maxClosures"]:
-                raise ActionRefused(f"pilot cap ({spec['maxClosures']}) already exhausted", code="pilot-cap")
-            shared = _sharedPilotBudgetPath(root, pilotDecision)
         entry: dict[str, Any] = {
             "schemaVersion": RECEIPT_SCHEMA, "outcome": RESERVED, "key": key, "issue": issue, "runId": runId,
             "reservedAt": isoTime(now),
         }
         if pilotDecision is not None:
+            spec = PILOT_SPECS.get(pilotDecision)
+            if spec is None or (key, issue) not in spec["pairs"]:
+                raise ActionRefused(f"{key} #{issue} is not authorized by pilot {pilotDecision}", code="pilot-unauthorized")
             entry["pilotDecision"] = pilotDecision
+            entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"])
         appendReceipt(receipt, entry)
-        if shared is not None:
-            appendReceipt(shared, entry)
+
+
+def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge: Any) -> dict[str, Any]:
+    """Resolve an ambiguous (unresolved) pilot attempt from live GitHub evidence, without releasing the pair's slot.
+
+    * the issue is closed AND carries this key's closing marker  -> record ``closed`` (the closure did happen);
+    * the issue is open AND carries no marker for the key         -> write ``abandoned`` (nothing was written; retry allowed);
+    * anything else (open with a marker, closed without one, unreadable) -> refuse: a founder decision.
+    """
+
+    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
+
+    problem = pilotForgeProblem(forge, pilotDecision)
+    if problem:
+        raise ActionRefused(problem, code="pilot-forge-target")
+    ledger = pilotLedger(root, pilotDecision)
+    from .pilotledger import pairHash
+
+    entry = ledger.state(ledger.tip()).get(pairHash(key, issue))
+    if entry is None or entry["closed"]:
+        raise ActionRefused("there is no unresolved attempt for this pair in the shared ledger", code="pilot-ledger")
+    unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
+    if not unresolved:
+        raise ActionRefused("every attempt for this pair is already resolved", code="pilot-ledger")
+    try:
+        live = forge.getIssue(issue)
+        comments = forge.listComments(issue)
+    except Exception as exc:  # noqa: BLE001 - unknown evidence: nothing is resolved
+        raise ActionRefused(f"the live issue #{issue} could not be read: {exc}", code="pilot-ambiguous") from exc
+    marked = any(f"{MARKER_PREFIX}{key}:" in (row.get("body") or "") for row in comments if isinstance(row, dict))
+    if live.get("state") == "closed" and marked:
+        ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": unresolved[-1],
+                                  "observedAt": isoTime(datetime.now(timezone.utc)), "after": {"state": "closed", "verified": True}})
+        return {"resolution": "closed"}
+    if live.get("state") == "open" and not marked:
+        ledger.abandon(key, issue, unresolved[-1], {"state": "open", "marker": False})
+        return {"resolution": "abandoned", "attempt": unresolved[-1]}
+    raise ActionRefused(f"#{issue} is {live.get('state')} with marker={marked}: the attempt cannot be resolved mechanically; "
+                        "that is a founder decision", code="pilot-ambiguous")
 
 
 def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str, now: datetime,
@@ -650,6 +656,8 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
     else:
         authorizePilotAction(action, resolvedPilot)
         policy = loadEffectiveHygienePolicy(root, resolvedPilot)
+        # Shared, cross-host view: a closed pair (replay, reopened issue), an unresolved attempt, or a full cap refuses here.
+        pilotLedger(root, resolvedPilot).check(action["key"], action["issue"], PILOT_SPECS[resolvedPilot]["maxClosures"])
         enforcePilotReceiptPath(root, receipt, resolvedPilot)
         if "receiptPath" in action:
             enforcePilotReceiptPath(root, action["receiptPath"], resolvedPilot)

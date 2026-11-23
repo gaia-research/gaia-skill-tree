@@ -1,0 +1,180 @@
+"""Cross-host, durable, transactional accounting for a bounded issue-hygiene pilot (#2494 review).
+
+A checkout-local file, or a file in a git common directory, is not shared by independent clones or hosts, so it cannot
+bound a live pilot or stop a replay. The existing Steward coordination primitive does: ``GitEvidenceStore`` appends files
+to a dedicated ref by fast-forward push only (git itself refuses a stale writer; no force, no lease, no lock service) and
+never replaces an existing path. This module is a thin, append-only protocol on that primitive; it adds no service.
+
+Ref ``steward/pilot-<decision id>``, one directory per (key, issue) pair, every file immutable:
+
+* ``reserved-<n>.json``   attempt *n* took the pair's slot. Written BEFORE the forge is called, in the same compare-and-swap
+                          that checks the cap, so two hosts cannot both take the last slot.
+* ``closed.json``         the pair was closed (the terminal receipt). A pair with this file is never reserved again, on any
+                          host: that is the replay and reopened-pair protection.
+* ``abandoned-<n>.json``  attempt *n* is proven not to have closed anything (written only by ``recover``).
+
+The cap counts DISTINCT pairs that have any ``reserved`` file, so a retry of the same pair never spends a second slot and an
+uncertain slot is never released. An attempt with no ``closed`` and no matching ``abandoned`` is **ambiguous**: a new attempt
+for that pair is refused until ``recover`` resolves it from live GitHub evidence. Nothing here ever deletes or edits.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Mapping
+
+from gaia_cli.steward.custody import CustodyError, GitEvidenceStore
+from gaia_cli.steward.issuehygiene.closure import ActionRefused
+from gaia_cli.steward.ledger import LedgerConflict, LedgerUnavailable
+
+REMOTE_ENV = "GAIA_STEWARD_PILOT_REMOTE"
+ATTEMPTS = 6
+PAIRS = "pairs"
+
+
+def pairHash(key: str, issue: int) -> str:
+    return hashlib.sha256(f"{key}\n{issue}".encode("utf-8")).hexdigest()[:20]
+
+
+def stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def canonical(data: Mapping[str, Any]) -> bytes:
+    return (json.dumps(data, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
+class PilotLedger:
+    """The shared pilot ledger for one decision id. Every failure is an ``ActionRefused`` (fail closed)."""
+
+    def __init__(self, root: Path, decisionId: str, *, remote: str | None = None, store: GitEvidenceStore | None = None) -> None:
+        self.decisionId = decisionId
+        self.ref = f"steward/pilot-{decisionId}"
+        try:
+            self.store = store or GitEvidenceStore(root, remote or os.environ.get(REMOTE_ENV, "origin"), self.ref)
+        except (ValueError, CustodyError) as exc:
+            raise ActionRefused(f"the shared pilot ledger is unavailable: {exc}", code="pilot-ledger") from exc
+
+    # -- reads -------------------------------------------------------------------------------------------------------
+    def tip(self) -> str | None:
+        try:
+            return self.store.snapshot()
+        except (CustodyError, LedgerUnavailable) as exc:
+            raise ActionRefused(f"the shared pilot ledger could not be read: {exc}", code="pilot-ledger") from exc
+
+    def state(self, tip: str | None) -> dict[str, dict[str, Any]]:
+        """``{pair hash: {key, issue, attempts: [n], abandoned: [n], closed: bool}}`` at *tip*."""
+        if tip is None:
+            return {}
+        try:
+            listing = self.store.git(["ls-tree", "-r", "--name-only", tip], timeout=self.store.localTimeout)
+            if listing.returncode != 0:
+                raise ActionRefused("the shared pilot ledger tree could not be listed", code="pilot-ledger")
+            found: dict[str, dict[str, Any]] = {}
+            for name in listing.stdout.decode("utf-8", "replace").split():
+                parts = name.split("/")
+                if len(parts) != 3 or parts[0] != PAIRS:
+                    continue
+                entry = found.setdefault(parts[1], {"attempts": [], "abandoned": [], "closed": False})
+                leaf = parts[2]
+                if leaf == "closed.json":
+                    entry["closed"] = True
+                elif leaf.startswith("reserved-") and leaf.endswith(".json"):
+                    entry["attempts"].append(int(leaf[len("reserved-"):-5]))
+                elif leaf.startswith("abandoned-") and leaf.endswith(".json"):
+                    entry["abandoned"].append(int(leaf[len("abandoned-"):-5]))
+            for digest, entry in found.items():
+                first = min(entry["attempts"]) if entry["attempts"] else None
+                if first is None:
+                    raise ActionRefused(f"pilot ledger pair {digest} has no reservation; refusing to interpret it", code="pilot-ledger")
+                raw = self.store.readFile(tip, f"{PAIRS}/{digest}/reserved-{first}.json", limit=64 * 1024)
+                record = json.loads(raw or b"{}")
+                entry["key"], entry["issue"] = record.get("key"), record.get("issue")
+                if pairHash(str(entry["key"]), int(entry["issue"])) != digest:
+                    raise ActionRefused(f"pilot ledger pair {digest} does not match its own record", code="pilot-ledger")
+            return found
+        except ActionRefused:
+            raise
+        except (CustodyError, LedgerUnavailable, ValueError, TypeError) as exc:
+            raise ActionRefused(f"the shared pilot ledger could not be interpreted: {exc}", code="pilot-ledger") from exc
+
+    def check(self, key: str, issue: int, maxClosures: int) -> dict[str, Any]:
+        """Read-only gate view: refuses a closed pair, an ambiguous attempt, or a full cap; else returns the pair's state."""
+        found = self.state(self.tip())
+        return self.admit(found, key, issue, maxClosures)
+
+    @staticmethod
+    def admit(found: Mapping[str, dict[str, Any]], key: str, issue: int, maxClosures: int) -> dict[str, Any]:
+        entry = found.get(pairHash(key, issue))
+        if entry is not None:
+            if entry["closed"]:
+                raise ActionRefused(f"{key} #{issue} is already closed in the shared pilot ledger; a reopened issue is a "
+                                    "founder decision, never a second closure", code="pilot-replay")
+            unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
+            if unresolved:
+                raise ActionRefused(f"{key} #{issue} has an unresolved attempt ({unresolved[-1]}) in the shared pilot ledger; "
+                                    "resolve it with --pilot-recover from live GitHub evidence before any retry",
+                                    code="pilot-ambiguous")
+            return entry
+        if len(found) >= maxClosures:
+            raise ActionRefused(f"pilot cap ({maxClosures}) already exhausted in the shared pilot ledger", code="pilot-cap")
+        return {"attempts": [], "abandoned": [], "closed": False}
+
+    # -- writes (compare-and-swap, append-only) ---------------------------------------------------------------------------
+    def append(self, build: Any, message: str) -> Any:
+        """Run ``build(state) -> (files, result)`` against the freshest tip and CAS-publish ``files``; retry only on a lost
+        race, re-deciding from the new state. The result is returned only after the write is read back."""
+        last: Exception | None = None
+        for _ in range(ATTEMPTS):
+            tip = self.tip()
+            files, result = build(self.state(tip))
+            try:
+                self.store.commitFiles(tip, files, message)
+            except LedgerConflict as exc:
+                last = exc
+                continue
+            except (CustodyError, LedgerUnavailable) as exc:
+                raise ActionRefused(f"the shared pilot ledger write failed: {exc}", code="pilot-ledger") from exc
+            for path, data in files.items():       # a write counts only when the remote shows it
+                after = self.tip()
+                if after is None or self.store.readFile(after, path, limit=64 * 1024) != data:
+                    raise ActionRefused("the shared pilot ledger write could not be read back", code="pilot-ledger")
+            return result
+        raise ActionRefused(f"the shared pilot ledger stayed contended: {last}", code="pilot-ledger")
+
+    def reserve(self, key: str, issue: int, runId: str, maxClosures: int) -> int:
+        """Take the pair's slot in one compare-and-swap with the cap check. Returns the attempt number."""
+
+        def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], int]:
+            entry = self.admit(found, key, issue, maxClosures)
+            number = (max(entry["attempts"]) if entry["attempts"] else 0) + 1
+            record = {"schemaVersion": "steward-pilot-reservation-v1", "decision": self.decisionId, "key": key, "issue": issue,
+                      "attempt": number, "runId": runId, "reservedAt": stamp(), "host": os.uname().nodename}
+            return {f"{PAIRS}/{pairHash(key, issue)}/reserved-{number}.json": canonical(record)}, number
+
+        return self.append(build, f"pilot {self.decisionId}: reserve {key} #{issue}")
+
+    def close(self, key: str, issue: int, receipt: Mapping[str, Any]) -> None:
+        """Record the terminal closed receipt. Idempotent for the same bytes; refuses different bytes."""
+
+        def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], None]:
+            return {f"{PAIRS}/{pairHash(key, issue)}/closed.json": canonical(
+                {"schemaVersion": "steward-pilot-closed-v1", "decision": self.decisionId, "key": key, "issue": issue,
+                 "receipt": dict(receipt)})}, None
+
+        self.append(build, f"pilot {self.decisionId}: closed {key} #{issue}")
+
+    def abandon(self, key: str, issue: int, attempt: int, evidence: Mapping[str, Any]) -> None:
+        def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], None]:
+            entry = found.get(pairHash(key, issue))
+            if entry is None or attempt not in entry["attempts"]:
+                raise ActionRefused("no such attempt to abandon", code="pilot-ledger")
+            return {f"{PAIRS}/{pairHash(key, issue)}/abandoned-{attempt}.json": canonical(
+                {"schemaVersion": "steward-pilot-abandoned-v1", "decision": self.decisionId, "key": key, "issue": issue,
+                 "attempt": attempt, "evidence": dict(evidence), "abandonedAt": stamp()})}, None
+
+        self.append(build, f"pilot {self.decisionId}: abandon {key} #{issue} attempt {attempt}")

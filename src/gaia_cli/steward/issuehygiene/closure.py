@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import tempfile
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -1108,11 +1109,12 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         enforcePilotReceiptPath,
         gateClosure,
         loadEffectiveHygienePolicy,
-        pilotDownstreamProblem,
+        pilotLiveProblem,
         receiptFor,
         recordPilotReceipt,
         reserveClosure,
         resolvePilotDecision,
+        sameRepo,
     )
 
     if root is None or not repo:
@@ -1134,10 +1136,15 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     named = resolveAttribution(attribution)
     authorityRecord = authorityReceipt(root)
     if resolvedPilot is not None:
-        # Before any reservation or write: a refusal here consumes no pilot budget.
-        downstream = pilotDownstreamProblem(proven, forge, resolvedPilot)
-        if downstream is not None:
-            raise ActionRefused(downstream, code="pilot-downstream")
+        # The trusted boundary binds the forge actually used, then reads GitHub before any reservation or write: a refusal
+        # here spends nothing. The same checks run again immediately before the close.
+        live = pilotLiveProblem(proven, forge, resolvedPilot)
+        if live is not None:
+            raise ActionRefused(live, code="pilot-live")
+    else:
+        target = getattr(forge, "repo", None)
+        if target is not None and not sameRepo(target, repo):
+            raise ActionRefused(f"the forge targets {target!r}, not {repo}", code="repo-mismatch")
 
     def stillAuthorized(checkBudget: bool = True) -> HygienePolicy:
         from .authority import closureAuthorityApproved
@@ -1151,16 +1158,33 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             raise ActionRefused("closure authority withdrawn", code="authority")
         return policy
 
+    def beforeClose() -> None:
+        stillAuthorized(checkBudget=False)
+        if resolvedPilot is not None:
+            # Immediately before the write, after our own marker comment exists: the marker is OUR marker, so it is not a
+            # replay; everything else (forge, labels, umbrella state, forbidden labels) is read again.
+            again = pilotLiveProblem({**proven, "resumeOwnMarker": True}, forge, resolvedPilot)
+            if again is not None:
+                raise ActionRefused(again, code="pilot-live")
+
+    def mirror(rec: dict) -> None:
+        try:
+            recordPilotReceipt(root, resolvedPilot, repo, rec)
+        except ActionRefused as exc:
+            # The closure already happened and its local receipt exists. Say so loudly; --pilot-recover adopts it.
+            print(f"PILOT LEDGER WRITE FAILED after a recorded closure of #{rec.get('issue')}: {exc}. "
+                  "Run steward_issue_close.py --pilot-recover before anything else.", file=sys.stderr)
+
     return _executeProvenClosure(
         proven, forge, receipt, instant, runId, repo,
         reserve=lambda: reserveClosure(
             root, receipt, stillAuthorized(checkBudget=True), utcNow(), proven["key"], proven["issue"],
             runId, repo, pilotDecision=resolvedPilot,
         ),
-        beforeClose=lambda: stillAuthorized(checkBudget=False),
+        beforeClose=beforeClose,
         closedClock=utcNow, attribution=named, authorityRecord=authorityRecord,
         pilotDecision=resolvedPilot,
-        onReceipt=(lambda rec: recordPilotReceipt(root, resolvedPilot, repo, rec)) if resolvedPilot is not None else None,
+        onReceipt=mirror if resolvedPilot is not None else None,
     )
 
 

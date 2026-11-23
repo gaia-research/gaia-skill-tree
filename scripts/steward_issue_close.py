@@ -125,6 +125,10 @@ def parseArgs(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--pilot-decision", default=None,
                         help="bounded pilot decision id (default: $GAIA_STEWARD_ISSUE_HYGIENE_PILOT); admits only that "
                              "pilot's exact issues and does not change issueHygiene.writesEnabled")
+    parser.add_argument("--pilot-recover", action="store_true",
+                        help="resolve an AMBIGUOUS pilot attempt for this action's pair from live GitHub evidence (closed with "
+                             "its marker -> recorded closed; open with no marker -> abandoned so a retry is allowed); never "
+                             "closes anything, never releases the pilot slot")
     parser.add_argument("--now", default=None,
                         help="accepted for compatibility and IGNORED: freshness uses the real clock")
     return parser.parse_args(argv)
@@ -141,6 +145,8 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
     pilotDecision = resolvePilotDecision(args.pilot_decision)
     action: dict[str, Any] | None = None
     receipt: Path | None = None
+    if args.pilot_recover:
+        return recoverMain(args, actionPath, root, repo, pilotDecision, forgeFactory)
     try:
         action = loadActionFile(actionPath)
         receipt = receiptFor(root, action["receiptPath"])
@@ -180,6 +186,25 @@ def main(argv: list[str] | None = None, forgeFactory: Callable[[str, str | None]
             return refusal(ActionRefused("the pair is recorded as done elsewhere in the receipts store", code="already-recorded"), action)
         executed = done
     return printRecorded(executed, plan["issue"], repo, action)
+
+
+def recoverMain(args: argparse.Namespace, actionPath: Path, root: Path, repo: str, pilotDecision: str | None,
+                forgeFactory: Callable[[str, str | None], Any] | None) -> int:
+    """``--pilot-recover``: reads GitHub, writes only to the shared pilot ledger, never to an issue."""
+
+    from gaia_cli.steward.issuehygiene.executor import recoverPilotPair
+
+    action: dict[str, Any] | None = None
+    try:
+        if pilotDecision is None:
+            raise ActionRefused("--pilot-recover needs --pilot-decision", code="pilot-unauthorized")
+        action = loadActionFile(actionPath)
+        forge = (forgeFactory or GhForge)(repo, os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))
+        resolved = recoverPilotPair(root, pilotDecision, action["key"], action["issue"], forge)
+    except ActionRefused as exc:
+        return refusal(exc, action)
+    print(json.dumps({"outcome": "pilot-recovered", "key": action["key"], "issue": action["issue"], **resolved}, sort_keys=True))
+    return EXIT_OK
 
 
 def printRecorded(executed: dict[str, Any], issue: int, repo: str, action: dict[str, Any] | None = None) -> int:

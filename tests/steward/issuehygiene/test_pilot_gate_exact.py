@@ -10,10 +10,17 @@ from pathlib import Path
 
 import pytest
 
-from gaia_cli.steward.issuehygiene import executor
 from gaia_cli.steward.issuehygiene.authority import DECISION_PATH as AUTHORITY_PATH
 from gaia_cli.steward.issuehygiene.closure import ActionRefused, closureAction, planClosures
-from gaia_cli.steward.issuehygiene.executor import PILOT_SPECS, authorizePilotAction, gateClosure, pilotEvidenceProblems
+from gaia_cli.steward.issuehygiene.executor import (
+    PILOT_SPECS,
+    authorizePilotAction,
+    gateClosure,
+    pilotEvidenceProblems,
+    pilotLedger,
+    pilotSpecDigest,
+    recoverPilotPair,
+)
 from gaia_cli.steward.issuehygiene.reconcile import reconcile
 from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex
 from gaia_cli.steward.issuehygiene.sensor import observedDigest
@@ -39,25 +46,39 @@ def withEvidence(document: dict) -> dict:
     document["completeness"]["open"] = {"complete": True}
     document["completeness"]["closed"] = {"complete": True}
     document["closedHistory"] = {
-        "provider": "gh-api", "refusal": None, "pagination": {"pagesFetched": 4, "reason": None},
+        "provider": "gh-api", "auth": "token", "refusal": None, "pagination": {"pagesFetched": 4, "reason": None},
         "count": {"value": 733, "verified": True, "checked": True}, "baseline": {"problem": None, "state": "restored"},
     }
     return document
 
 
+class PilotForge(Forge):
+    """The fake forge, stating the repository it targets (a pilot refuses a forge that does not)."""
+
+    repo = REPO
+
+
+def remoteFor(tmp_path: Path) -> Path:
+    remote = tmp_path / "remote.git"
+    if not remote.exists():
+        subprocess.run(["git", "init", "--bare", "-q", "-b", "main", str(remote)], check=True)
+    return remote
+
+
 def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int = 2, evidence: bool = True,
-          umbrellaLabels=("upstream:release",)):
+          umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True):
     rows = [umbrellaRow(20, "obra/superpowers", "v7.0.0", labels=umbrellaLabels),
             childRow(10, "obra/writing-skills", BLOB), childRow(11, "obra/second-skill", SECOND),
             childRow(12, "obra/third-skill", THIRD)]
     document = censusOf(rows).document
     if evidence:
         document = withEvidence(document)
-    root = makeCheckout(tmp_path, census=document, policy={"writesEnabled": False}, named={
+    root = makeCheckout(tmp_path / name, census=document, policy={"writesEnabled": False}, named={
         "obra/writing-skills": skill("obra/writing-skills", github=BLOB),
         "obra/second-skill": skill("obra/second-skill", github=SECOND),
         "obra/third-skill": skill("obra/third-skill", github=THIRD)})
     shutil.copy(REPO_ROOT / AUTHORITY_PATH, root / AUTHORITY_PATH)
+    subprocess.run(["git", "-C", str(root), "remote", "add", "origin", str(remoteFor(tmp_path))], check=True)
     manifest = reconcile(censusOfDocument(document, NOW), buildRegistryIndex(root), policyFor(), NOW)
     plans = {plan["issue"]: plan for plan in planClosures(manifest, policyFor())}
     spec = {"rules": ("A1-child-curated",), "repo": REPO, "receiptPath": RECEIPT, "maxClosures": maxClosures,
@@ -69,7 +90,8 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
         target.write_text(json.dumps({
             "schemaVersion": "steward-decision-v1", "id": PILOT, "status": "decided" if record == "approved" else "open",
             **({"resolution": "approved"} if record == "approved" else {}),
-            "decision": "d", "whyItMatters": "w", "evidence": ["e"], "recommended": "r", "alternative": "a",
+            "decision": "d", "whyItMatters": "w", "recommended": "r", "alternative": "a",
+            "evidence": ["e"] + ([f"pilot-spec-sha256: {pilotSpecDigest(PILOT)}"] if digest else []),
             "unblocks": "u", "links": ["l"]}), encoding="utf-8")
     digest = observedDigest(manifest)
     actions = {n: closureAction(plans[n], RECEIPT, digest, REPO) for n in (10, 11, 12)}
@@ -83,7 +105,7 @@ def cleanSpec():
 
 
 def live(document: dict, **labelsOf) -> Forge:
-    return Forge({row["number"]: liveOf(row) for row in document["issues"]})
+    return PilotForge({row["number"]: liveOf(row) for row in document["issues"]})
 
 
 def run(root: Path, action: dict, forge: Forge, *extra: str, pilot: str | None = PILOT) -> int:
@@ -124,8 +146,10 @@ def test_the_approved_pilot_closes_its_exact_issue_without_touching_policy(tmp_p
     assert (root / "founder/steward/POLICY.yaml").read_bytes() == policyBefore, "writesEnabled is never flipped"
     receipt = [r for r in receiptsOf(root / RECEIPT) if r["outcome"] == "closed"][0]
     assert receipt["pilotDecision"] == PILOT and receipt["stewardOwner"] == "Owner Name"
-    shared = executor._sharedPilotBudgetPath(root, PILOT)
-    assert shared.is_file() and PILOT in shared.read_text(), "the budget is mirrored where every checkout can see it"
+    ledger = pilotLedger(root, PILOT)
+    state = ledger.state(ledger.tip())
+    assert [(v["key"], v["issue"], v["closed"]) for v in state.values()] == [(actions[10]["key"], 10, True)], \
+        "the closure is recorded on the shared remote ref, where every host can see it"
 
 
 def test_without_a_pilot_the_global_switch_still_refuses(tmp_path, capsys):
@@ -163,17 +187,6 @@ def test_the_receipts_file_is_pinned(tmp_path, capsys):
     assert "requires receiptPath" in capsys.readouterr().err and forge.writes() == []
 
 
-def test_the_pilot_budget_survives_a_fresh_receipts_store_and_checkout_copy(tmp_path, capsys):
-    root, document, actions = build(tmp_path, maxClosures=1)
-    forge = live(document)
-    assert run(root, actions[10], forge) == EXIT_OK
-    capsys.readouterr()
-    shutil.rmtree(root / ".gaia/steward/issue-hygiene/receipts")   # a new checkout starts with no local receipts
-    assert run(root, actions[11], forge) == EXIT_REFUSED
-    assert "pilot cap (1) already exhausted" in capsys.readouterr().err
-    assert closes(forge) == [10]
-
-
 def test_a_closure_that_could_refire_the_approve_workflow_is_refused_before_any_write(tmp_path, capsys):
     root, document, actions = build(tmp_path, umbrellaLabels=("upstream:release", "upstream:approved"))
     forge = live(document)
@@ -195,6 +208,8 @@ def test_an_unreadable_umbrella_is_a_refusal_not_a_pass(tmp_path, capsys):
     (lambda d: d["closedHistory"]["count"].update(verified=False), "closed-count-not-verified"),
     (lambda d: d["closedHistory"].update(refusal={"why": "x"}), "closed-history-refused"),
     (lambda d: d["closedHistory"]["pagination"].update(reason="short-page"), "closed-history-pagination-incomplete"),
+    (lambda d: d["closedHistory"].update(auth="anonymous"), "closed-history-not-authenticated-collection"),
+    (lambda d: d["closedHistory"].update(provider="hand-written"), "closed-history-not-authenticated-collection"),
     (lambda d: d["closedHistory"]["baseline"].update(problem="unreadable"), "closed-baseline-problem"),
     (lambda d: d["closedUmbrellas"].update(complete=False), "closed-umbrella-history-incomplete"),
     (lambda d: d["completeness"].pop("closed"), "completeness-closed-not-complete"),
@@ -241,15 +256,28 @@ def test_the_emitter_writes_one_new_batch_and_never_reuses_or_deletes(tmp_path, 
     assert sorted(p.name for p in batch.parent.iterdir()) == [batch.name], "no temporary directory is left behind"
 
 
-def test_an_interrupted_publication_leaves_no_batch(tmp_path, capsys, monkeypatch):
-    root, _document, _actions = build(tmp_path)
+def test_an_interrupted_publication_leaves_no_batch_and_a_raced_destination_is_never_replaced(tmp_path, capsys, monkeypatch):
+    import builtins
 
-    def boom(src, dst):
-        raise OSError("disk went away")
-    monkeypatch.setattr(emitter.os, "rename", boom)
+    root, _document, _actions = build(tmp_path)
+    real = builtins.open
+
+    def failing(path, mode="r", *a, **k):
+        if str(path).endswith("BATCH.json") and "x" in mode:
+            raise OSError("disk went away")
+        return real(path, mode, *a, **k)
+    monkeypatch.setattr(builtins, "open", failing)
     assert emit(root, 10) == 2
-    assert "could not be published atomically" in capsys.readouterr().err
-    assert list((root / ".gaia/steward/pilot").iterdir()) == [], "neither a partial batch nor its temporary directory"
+    monkeypatch.setattr(builtins, "open", real)
+    assert "could not be written" in capsys.readouterr().err
+    assert list((root / ".gaia/steward/pilot").iterdir()) == [], "no partial batch, and nothing without its manifest"
+    # A concurrent writer created the (empty) destination between any check and our creation: mkdir fails, nothing is replaced.
+    assert emit(root, 10) == 0
+    batch = Path(json.loads(capsys.readouterr().out)["batch"])
+    for child in batch.iterdir():
+        child.unlink()
+    assert emit(root, 10) == 2 and batch.is_dir() and list(batch.iterdir()) == [], "an empty raced directory is not replaced"
+    assert "already exists" in capsys.readouterr().err
 
 
 def test_the_emitter_refuses_issues_outside_the_pilot_and_a_foreign_receipts_file(tmp_path, capsys):
@@ -281,3 +309,200 @@ def test_gate_is_inert_for_an_unknown_pilot_id(tmp_path):
         gateClosure(root, actions[10], root / RECEIPT, "r", NOW, REPO, pilotDecision="not-a-pilot")
     assert raised.value.code == "pilot-unauthorized"
     assert subprocess.run(["git", "-C", str(root), "status", "--porcelain"], capture_output=True).returncode == 0
+
+
+# --- shared, cross-host accounting; replay; scope; forge target; recovery (Terra final review of 6e1a1cac) ---------------
+
+
+def second(tmp_path, **kw):
+    """An independent clone ("another host"): its own checkout and receipts, sharing only the git remote."""
+    return build(tmp_path, name="b", **kw)
+
+
+def test_a_closed_pair_cannot_be_closed_again_from_another_host_even_after_a_reopen(tmp_path, capsys):
+    rootA, docA, actionsA = build(tmp_path)
+    forgeA = live(docA)
+    assert run(rootA, actionsA[10], forgeA) == EXIT_OK
+    capsys.readouterr()
+    rootB, docB, actionsB = second(tmp_path)
+    forgeB = live(docB)                       # GitHub shows #10 open again (reopened), and no marker the new host can see
+    assert run(rootB, actionsB[10], forgeB) == EXIT_REFUSED
+    assert "already closed in the shared pilot ledger" in capsys.readouterr().err
+    assert forgeB.writes() == [] and not (rootB / RECEIPT).exists()
+
+
+def test_the_pilot_cap_is_shared_by_every_host(tmp_path, capsys):
+    rootA, docA, actionsA = build(tmp_path, maxClosures=1)
+    assert run(rootA, actionsA[10], live(docA)) == EXIT_OK
+    capsys.readouterr()
+    rootB, docB, actionsB = second(tmp_path, maxClosures=1)
+    forgeB = live(docB)
+    assert run(rootB, actionsB[11], forgeB) == EXIT_REFUSED
+    assert "pilot cap (1) already exhausted in the shared pilot ledger" in capsys.readouterr().err
+    assert forgeB.writes() == []
+
+
+def test_two_hosts_racing_for_the_last_slot_cannot_both_have_it(tmp_path):
+    import threading
+
+    rootA, docA, actionsA = build(tmp_path, maxClosures=1)
+    rootB, _docB, actionsB = second(tmp_path, maxClosures=1)
+    barrier, results = threading.Barrier(2), {}
+
+    def take(name, root, action):
+        barrier.wait()
+        try:
+            results[name] = pilotLedger(root, PILOT).reserve(action["key"], action["issue"], f"run-{name}", 1)
+        except ActionRefused as exc:
+            results[name] = exc.code
+    threads = [threading.Thread(target=take, args=("a", rootA, actionsA[10])), threading.Thread(target=take, args=("b", rootB, actionsB[11]))]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert sorted(map(str, results.values())) == ["1", "pilot-cap"], results
+
+
+def test_a_reopened_pair_with_a_closing_marker_is_refused_by_the_live_check(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
+    forge.comments[10] = [{"body": f"{MARKER_PREFIX}{actions[10]['key']}:deadbeef -->", "url": "u", "author": "someone"}]
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert "already carries a closing marker" in capsys.readouterr().err and forge.writes() == []
+
+
+def test_an_approval_without_this_exact_scope_digest_authorizes_nothing(tmp_path, capsys):
+    root, document, actions = build(tmp_path, digest=False)
+    forge = live(document)
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert "exact scope digest" in capsys.readouterr().err and forge.writes() == []
+
+
+def test_changing_the_reviewed_spec_after_approval_invalidates_the_approval(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    PILOT_SPECS[PILOT]["maxClosures"] = 3        # a code change the founder never saw
+    forge = live(document)
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert "exact scope digest" in capsys.readouterr().err and forge.writes() == []
+
+
+def test_a_forge_aimed_elsewhere_is_refused_even_with_the_allowed_repo_string(tmp_path, capsys):
+    from gaia_cli.steward.issuehygiene.closure import executeClosure, planClosures
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    forge.repo = "someone/else"
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert "forge targets 'someone/else'" in capsys.readouterr().err and forge.writes() == []
+    # the direct library call, which has no CLI in front of it
+    manifest = reconcile(censusOfDocument(document, NOW), buildRegistryIndex(root), policyFor(), NOW)
+    plan = [p for p in planClosures(manifest, policyFor()) if p["issue"] == 10][0]
+    with pytest.raises(ActionRefused) as raised:
+        executeClosure(plan, forge, root / RECEIPT, NOW, "r", REPO, root=root,
+                       attribution={"stewardOwner": "O", "worker": "W"}, pilotDecision=PILOT)
+    assert raised.value.code in ("pilot-live", "pilot-unauthorized") and forge.writes() == []
+    bare = Forge({row["number"]: liveOf(row) for row in document["issues"]})   # states no target at all
+    assert run(root, actions[10], bare) == EXIT_REFUSED, "a forge that states no target is refused for a pilot"
+    assert bare.writes() == []
+
+
+def test_a_forbidden_label_on_the_child_is_refused(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    forge.issues[10]["labels"] = ["upstream:child", "upstream:release", "upstream:rejected"]
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert "upstream:rejected" in capsys.readouterr().err and forge.writes() == []
+
+
+def test_the_downstream_state_is_checked_again_immediately_before_the_close(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    real = forge.addComment
+
+    def approveAfterComment(number, body):
+        url = real(number, body)
+        forge.issues[20]["labels"] = ["upstream:release", "upstream:approved"]   # the umbrella is approved mid-closure
+        return url
+    forge.addComment = approveAfterComment
+    assert run(root, actions[10], forge) != EXIT_OK
+    assert closes(forge) == [], "the close was never sent"
+    failed = [r for r in receiptsOf(root / RECEIPT) if r["outcome"] == "failed"]
+    assert failed and "re-fire upstream-approve.yml" in failed[0]["failure"], "refused by the second check, after our marker comment"
+    capsys.readouterr()
+    ledger = pilotLedger(root, PILOT)
+    assert [v["closed"] for v in ledger.state(ledger.tip()).values()] == [False], "the attempt stays unresolved for recover"
+
+
+class FlakyForge(PilotForge):
+    """Raises on chosen getIssue call numbers, after possible remote effects (ambiguity)."""
+
+    failOn: set = set()
+
+    def getIssue(self, number):
+        self.reads = getattr(self, "reads", 0) + 1
+        if self.reads in self.failOn:
+            raise RuntimeError("503 from GitHub")
+        return super().getIssue(number)
+
+
+def test_an_attempt_that_died_before_any_write_recovers_without_a_second_slot(tmp_path, capsys):
+    root, document, actions = build(tmp_path, maxClosures=1)
+    forge = FlakyForge({row["number"]: liveOf(row) for row in document["issues"]})
+    forge.failOn = {4}                                  # reads: live check child, umbrella, comments?, then the executor's own read
+    code = run(root, actions[10], forge)
+    assert code != EXIT_OK and closes(forge) == [] and forge.writes() == []
+    capsys.readouterr()
+    ledger = pilotLedger(root, PILOT)
+    assert any(v["attempts"] and not v["abandoned"] for v in ledger.state(ledger.tip()).values()), "the slot is held, uncertain"
+    assert run(root, actions[10], live(document)) == EXIT_REFUSED, "a retry is refused while the attempt is unresolved"
+    assert "unresolved attempt" in capsys.readouterr().err
+    fresh = live(document)
+    assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, fresh)["resolution"] == "abandoned"
+    assert run(root, actions[10], fresh) == EXIT_OK, "the same pair retries without needing a second slot (cap is 1)"
+    assert closes(fresh) == [10]
+
+
+def test_an_attempt_that_closed_but_lost_its_ledger_write_is_adopted_not_repeated(tmp_path, capsys, monkeypatch):
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    from gaia_cli.steward.issuehygiene import closure as closureModule
+
+    def lost(*a, **k):
+        raise ActionRefused("ledger unreachable", code="pilot-ledger")
+    monkeypatch.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
+    import gaia_cli.steward.issuehygiene.executor as executorModule
+    monkeypatch.setattr(executorModule, "recordPilotReceipt", lost)
+    assert run(root, actions[10], forge) == EXIT_OK
+    assert "PILOT LEDGER WRITE FAILED" in capsys.readouterr().err and closes(forge) == [10]
+    monkeypatch.undo()
+    path = root / "action.json"
+    path.write_text(json.dumps(actions[10]), encoding="utf-8")
+    assert closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--pilot-decision", PILOT, "--pilot-recover"],
+                     forgeFactory=lambda name, secret: forge) == EXIT_OK
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["resolution"] == "closed"
+    ledger = pilotLedger(root, PILOT)
+    assert [v["closed"] for v in ledger.state(ledger.tip()).values()] == [True]
+
+
+def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_path, capsys):
+    from tests.steward.issuehygiene.test_b5_closure_guard import SimulatedCrash
+
+    root, document, actions = build(tmp_path)
+    forge = PilotForge({row["number"]: liveOf(row) for row in document["issues"]}, crashAfter={("addComment", 10)})
+    with pytest.raises(SimulatedCrash):
+        run(root, actions[10], forge)
+    capsys.readouterr()
+    with pytest.raises(ActionRefused) as raised:                  # open, and our marker is on it
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous"
+    ledger = pilotLedger(root, PILOT)
+    assert any(v["attempts"] and not v["abandoned"] and not v["closed"] for v in ledger.state(ledger.tip()).values())
+
+
+def test_the_committed_record_is_open_and_names_the_committed_spec():
+    real = "steward-issue-hygiene-pilot-b-2026-11-23"
+    record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{real}.json").read_text())
+    assert record["status"] == "open" and "resolution" not in record, "nothing is authorized until the founder decides it"
+    assert f"pilot-spec-sha256: {pilotSpecDigest(real)}" in record["evidence"], "the record and the spec have drifted apart"
+    spec = PILOT_SPECS[real]
+    assert spec["maxClosures"] == 3 and [issue for _key, issue in spec["pairs"]] == [1926, 1929, 1930]
+    assert spec["rules"] == ("A1-child-curated",)

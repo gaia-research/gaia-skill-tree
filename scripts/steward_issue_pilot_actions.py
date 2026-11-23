@@ -13,8 +13,8 @@ canonical ``planClosures`` (ignoring the policy switch, exactly as the reconcile
 ``ACTION-<issue>.json`` per requested issue into ONE NEW batch directory under ``--out-dir`` (default
 ``.gaia/steward/pilot``), named from the census time and manifest digest, with a ``BATCH.json`` that lists each file's
 sha256. Each action is the ``params`` of a ``forge.close_issue`` action, built by ``closure.closureAction``. A batch
-directory is written under a temporary name and renamed into place, so a partial batch is never visible; an existing
-destination is refused and nothing earlier is ever deleted or overwritten. It performs no closure; the existing executor
+directory is created with the atomic no-replace ``mkdir`` and ``BATCH.json`` is written last, so a partial batch has no manifest; an
+existing destination is refused and nothing earlier is ever deleted or overwritten. It performs no closure; the existing executor
 does, one action at a time. The emitter is NOT the authorization: a pilot is authorized at the executor
 (``--pilot-decision``, ``PILOT_SPECS`` and an approved founder record), which admits only its exact issues whatever
 files exist::
@@ -37,7 +37,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
 import sys
 from dataclasses import replace
@@ -177,26 +176,31 @@ def main(argv: list[str] | None = None) -> int:
     stamp = "".join(ch for ch in str(manifest["censusFetchedAt"]) if ch.isdigit())
     batchId = f"batch-{stamp}-{digest[:8]}-{'-'.join(str(n) for n in issues)}"
     destination = base / batchId
-    if destination.exists() or destination.is_symlink():
-        return refuse(f"the batch destination {destination} already exists; a batch is never overwritten or reused")
     base.mkdir(parents=True, exist_ok=True)
-    staging = base / f".tmp-{batchId}-{os.getpid()}"
+    # ``mkdir`` is the atomic no-replace primitive: it creates the destination or fails, with no window between a check and
+    # the creation (a rename onto a concurrently created empty directory would silently replace it). Only a directory this
+    # call created is ever filled or removed. Files are written exclusively, and ``BATCH.json`` LAST: a batch without it, or
+    # whose hashes differ, is incomplete and must not be used.
+    try:
+        destination.mkdir()
+    except FileExistsError:
+        return refuse(f"the batch destination {destination} already exists; a batch is never overwritten or reused")
     written = []
     try:
-        staging.mkdir()
         files = {}
         for number, action in actions.items():
             text = json.dumps(action, sort_keys=True, indent=2) + "\n"
-            (staging / f"ACTION-{number}.json").write_text(text, encoding="utf-8")
+            with open(destination / f"ACTION-{number}.json", "x", encoding="utf-8") as handle:
+                handle.write(text)
             files[f"ACTION-{number}.json"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        (staging / "BATCH.json").write_text(json.dumps({
-            "batch": batchId, "pilotDecision": pilot, "repo": args.repo, "receiptPath": receiptRelative,
-            "censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest, "files": files,
-        }, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-        os.rename(staging, destination)  # atomic on one filesystem: the batch appears whole or not at all
+        with open(destination / "BATCH.json", "x", encoding="utf-8") as handle:
+            handle.write(json.dumps({
+                "batch": batchId, "pilotDecision": pilot, "repo": args.repo, "receiptPath": receiptRelative,
+                "censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest, "files": files,
+            }, sort_keys=True, indent=2) + "\n")
     except OSError as exc:
-        shutil.rmtree(staging, ignore_errors=True)
-        return refuse(f"the batch could not be published atomically: {exc}")
+        shutil.rmtree(destination, ignore_errors=True)
+        return refuse(f"the batch could not be written: {exc}")
     for number, action in actions.items():
         written.append({"issue": number, "key": action["key"], "ruleId": action["ruleId"],
                         "file": str(destination / f"ACTION-{number}.json"),
