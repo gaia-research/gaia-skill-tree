@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-11-18T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:5150d7dc74abd21881b4e285fcb070db59576c9d4d11c9b90c59902f5da78992",
-  "sourceRevision": "sha256:5150d7dc74abd21881b4e285fcb070db59576c9d4d11c9b90c59902f5da78992",
+  "sourceDigest": "sha256:98fa5d524d198d354bab56963dcd793567b37572d6e992f07380ac54d4bf4402",
+  "sourceRevision": "sha256:98fa5d524d198d354bab56963dcd793567b37572d6e992f07380ac54d4bf4402",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -36982,7 +36982,7 @@
         "memory-platform"
       ],
       "links": {
-        "github": "https://github.com/ruvnet/ruflo"
+        "github": "https://github.com/ruvnet/agentdb/blob/2a8115de9ddbc672df4d725069b77228b43af53d/README.md"
       },
       "installable": false,
       "suiteComponents": [
