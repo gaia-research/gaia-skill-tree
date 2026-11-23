@@ -566,7 +566,7 @@
         <div class="section-body">
           <p>
             The core runtime mechanic is <code>summon</code>. It reads public Gaia Registry projections
-            to materialize a matching Named Skill into an ephemeral session directory on demand &mdash;
+            to materialize the best-matching skill (from the configured Skill Tree or a flat GitHub fleet) into an ephemeral session directory on demand &mdash;
             leaving zero ambient debt and writing nothing permanently to your repository.
           </p>
         </div>
@@ -596,13 +596,7 @@
         <div class="tool-grid">
           <div class="tool-card">
             <div class="tool-card-name">summon</div>
-            <div class="tool-card-desc">Materialize the best-matching skill's full directory into an ephemeral session. The source is the configured Skill Tree or a flat GitHub fleet, not only Named Skills.</div>
-            <div class="tool-card-params">
-              <div class="tool-param"><span class="tool-param-name">query</span><span class="tool-param-opt">required</span><span class="tool-param-desc">Task or capability to summon a skill for.</span></div>
-              <div class="tool-param"><span class="tool-param-name">surface</span><span class="tool-param-opt">optional</span><span class="tool-param-desc">Lane filter: <code>heaven</code>, <code>hell</code> or <code>any</code>. Defaults to <code>hell</code>.</span></div>
-              <div class="tool-param"><span class="tool-param-name">preview</span><span class="tool-param-opt">optional</span><span class="tool-param-desc">Rank and disclose without writing anything to disk.</span></div>
-              <div class="tool-param"><span class="tool-param-name">limit</span><span class="tool-param-opt">optional</span><span class="tool-param-desc">How many skills to summon for this query.</span></div>
-            </div>
+            <div class="tool-card-desc">Materialize the best-matching skill's full directory into an ephemeral session. The source is the configured Skill Tree or a flat GitHub fleet, not only Named Skills. Takes a required <code>query</code>, plus optional <code>surface</code> (<code>heaven</code>, <code>hell</code> or <code>any</code>; default <code>hell</code>), <code>preview</code> (rank without writing to disk) and <code>limit</code>.</div>
           </div>
         </div>
       </section>
