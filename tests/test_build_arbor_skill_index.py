@@ -5,7 +5,9 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import os
 import shutil
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -254,3 +256,72 @@ def test_future_dated_records_are_named_and_flagged(repo, capsys):
     assert "a/two" in capsys.readouterr().err
     assert builder.main(["check"]) == 1  # a check fails and names the skill
     assert "a/two" in capsys.readouterr().err
+
+
+BLOCK_NETWORK = '''
+import socket
+
+def _blocked(*args, **kwargs):
+    raise OSError("network access blocked by the test")
+
+socket.socket.connect = _blocked
+socket.socket.connect_ex = _blocked
+socket.create_connection = _blocked
+socket.getaddrinfo = _blocked
+
+# Chain to any sitecustomize this shim shadows (environments configure site paths there).
+import os
+here = os.path.dirname(os.path.abspath(__file__))
+import sys
+for entry in sys.path:
+    candidate = os.path.join(entry or ".", "sitecustomize.py")
+    if os.path.abspath(entry or ".") != here and os.path.isfile(candidate):
+        exec(compile(open(candidate).read(), candidate, "exec"), {"__name__": "sitecustomize", "__file__": candidate})
+        break
+'''
+
+
+def _networkBlockedEnv(tmp_path):
+    """Environment whose Python processes (and their children) cannot open a socket."""
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "sitecustomize.py").write_text(BLOCK_NETWORK, encoding="utf-8")
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(
+        [str(shim)] + [p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p])}
+
+
+def test_the_network_block_is_inherited_by_subprocesses(tmp_path):
+    probe = [sys.executable, "-c", "import socket; socket.create_connection(('127.0.0.1', 9))"]
+    result = subprocess.run(probe, capture_output=True, text=True, env=_networkBlockedEnv(tmp_path))
+    assert result.returncode != 0 and "blocked by the test" in result.stderr
+
+
+@pytest.mark.skipif(not (ROOT / "registry" / "gaia.json").is_file(),
+                    reason="needs the assembled registry/gaia.json (CI builds it first)")
+@pytest.mark.timeout(180)
+def test_real_plan_runs_offline_through_the_real_generator_and_changes_nothing(tmp_path):
+    # Real CLI, real generateNamedIndex.py subprocess, every socket call failing in
+    # both processes. Class P and the committed artifacts must stay byte-identical.
+    watched = [ROOT / "docs/graph/arbor", ROOT / "registry/named-skills.json",
+               ROOT / "docs/graph/named/index.json"]
+
+    def snapshot():
+        files = [f for w in watched for f in ([w] if w.is_file() else sorted(w.rglob("*"))) if f.is_file()]
+        return {str(f.relative_to(ROOT)): (f.read_bytes(), f.stat().st_mtime_ns) for f in files}
+
+    status = lambda: subprocess.run(["git", "status", "--porcelain", "--", "registry", "docs", "skill-trees"],
+                                    cwd=ROOT, capture_output=True, text=True).stdout
+    before, tracked = snapshot(), status()
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "buildArborSkillIndex.py"), "plan"],
+                            cwd=ROOT, capture_output=True, text=True, env=_networkBlockedEnv(tmp_path))
+    assert result.returncode == 0, result.stderr
+    assert "blocked by the test" not in result.stderr
+    plan = json.loads(result.stdout)
+    assert plan["input"] == builder.GENERATED_LABEL and plan["counts"]["corpus"] > 0
+    assert snapshot() == before and status() == tracked
+
+
+def test_the_named_generator_makes_no_network_or_model_call():
+    source = (ROOT / "scripts" / "generateNamedIndex.py").read_text("utf-8")
+    for needle in ("urllib", "requests", "http.client", "socket", "anthropic", "openai"):
+        assert needle not in source
