@@ -13,6 +13,7 @@ jobs:
   labels:
     name: Reconcile labels from .github/labels.yml
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: github.ref == 'refs/heads/main'
     permissions:
       issues: write

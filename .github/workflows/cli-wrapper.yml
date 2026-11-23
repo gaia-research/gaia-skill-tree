@@ -19,6 +19,7 @@ jobs:
   test:
     name: Build, Test, and Package
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: >-
       !startsWith(github.head_ref || '', 'docs/') &&
       !startsWith(github.head_ref || '', 'design/') &&
