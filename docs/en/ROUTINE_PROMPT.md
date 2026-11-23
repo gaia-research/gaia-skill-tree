@@ -49,7 +49,7 @@ You have full agency to choose what kind of documentation updates to perform. To
    - Half-Merged tone with minimal ceremony. No marketing fluff.
    - Target a **Grade 7 English level** with short, direct sentences.
    - Use commanding directives (e.g., "Use commands correctly", "Verify changes").
-5. **Words-only rule.** Edit words and code text inside existing blocks only. Add no new markup, classes or components (no new elements, cards, tables, sections or pages, and no CSS or JS changes). Anything else is flagged in MEMORY.md for the weekly editor and founder review, not built.
+5. **Words-only rule.** Edit words and code text inside existing blocks only. Inline `<code>` or `<strong>` around words, commands and flags inside an existing block is allowed. Add no new block elements, classes or components (no new cards, tables, sections or pages, and no CSS or JS changes). Anything else is flagged in MEMORY.md for the weekly editor and founder review, not built.
 
 ### Step 5: Log the Routine in MEMORY.md
 Add a new entry to [MEMORY.md](file:///Users/marcotiongson/Documents/gaia-skill-tree/docs/en/MEMORY.md) following this exact schema:

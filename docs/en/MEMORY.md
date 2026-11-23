@@ -28,6 +28,7 @@ commits behind `main`.
 5. **Bookkeeping.** DOCS.md rows 4, 9 and 12 note the repair. Corrected the routine 078, 079 and 080
    entries: the PR stopped being a draft on 2026-11-17, and the 079 claim that the branch contained
    `origin/main` was wrong.
+6. **Wording follow-up (independent review).** Overview now says summon reads the configured source (public Gaia Skill Tree projections or a flat GitHub fleet); the summon card says "optional parameters include" so the list does not read as complete; the words-only rule now allows inline `<code>`/`<strong>` inside an existing block.
 
 ### Design decisions
 
