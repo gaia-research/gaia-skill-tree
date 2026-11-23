@@ -65,6 +65,32 @@ def remoteFor(tmp_path: Path) -> Path:
     return remote
 
 
+def publishMain(tmp_path: Path, source: Path, *relPaths: str | Path) -> str:
+    """Merge-to-main stand-in: commit these files, with their bytes in ``source``, on top of the shared remote's ``main`` and
+    fast-forward push it. A pilot's approval is the record on ``main`` (R6), so every approved fixture publishes it."""
+    import uuid
+
+    remote = remoteFor(tmp_path)
+    work = tmp_path / f"main-{uuid.uuid4().hex[:8]}"
+    subprocess.run(["git", "clone", "-q", str(remote), str(work)], check=True, capture_output=True)
+    for rel in relPaths:
+        target = work / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((source / rel).read_bytes())
+    identity = ["-c", "user.name=Founder", "-c", "user.email=founder@example.invalid", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "-C", str(work), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(work), *identity, "commit", "-q", "--allow-empty", "-m", "decide"], check=True)
+    subprocess.run(["git", "-C", str(work), "push", "-q", "origin", "HEAD:refs/heads/main"], check=True, capture_output=True)
+    head = subprocess.run(["git", "-C", str(work), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    shutil.rmtree(work)
+    return head
+
+
+def remoteHasMain(tmp_path: Path) -> bool:
+    return subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "rev-parse", "--verify", "-q", "refs/heads/main"],
+                          capture_output=True).returncode == 0
+
+
 def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int = 2, evidence: bool = True,
           umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True):
     rows = [umbrellaRow(20, "obra/superpowers", "v7.0.0", labels=umbrellaLabels),
@@ -93,6 +119,8 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
             "decision": "d", "whyItMatters": "w", "recommended": "r", "alternative": "a",
             "evidence": ["e"] + ([f"pilot-spec-sha256: {pilotSpecDigest(PILOT)}"] if digest else []),
             "unblocks": "u", "links": ["l"]}), encoding="utf-8")
+        if not remoteHasMain(tmp_path):            # the first host's records are the founder-merged ones on main
+            publishMain(tmp_path, root, AUTHORITY_PATH, f"founder/steward/decisions/{PILOT}.json")
     digest = observedDigest(manifest)
     actions = {n: closureAction(plans[n], RECEIPT, digest, REPO) for n in (10, 11, 12)}
     return root, document, actions
@@ -363,7 +391,8 @@ def test_two_hosts_racing_for_the_last_slot_cannot_both_have_it(tmp_path):
     def take(name, root, action):
         barrier.wait()
         try:
-            results[name] = pilotLedger(root, PILOT).reserve(action["key"], action["issue"], f"run-{name}", 1)
+            results[name] = pilotLedger(root, PILOT).reserve(action["key"], action["issue"], f"run-{name}", 1,
+                                                             recordSha256="0" * 64)
         except ActionRefused as exc:
             results[name] = exc.code
     threads = [threading.Thread(target=take, args=("a", rootA, actionsA[10])), threading.Thread(target=take, args=("b", rootB, actionsB[11]))]

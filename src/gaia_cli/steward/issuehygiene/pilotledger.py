@@ -21,6 +21,13 @@ The ledger is only shared if every host talks to the SAME remote, so the remote 
 fetch and push URLs (resolved by ``GitRefLedgerStore.resolveUrls``, ``insteadOf`` rewrites included) must both name
 ``github.com/<spec repo>`` over https or ssh. A checkout whose ``origin``, or whose ``GAIA_STEWARD_PILOT_REMOTE``, points
 anywhere else is refused before anything is read or written (#2494 hardening, R7).
+
+Approval is the founder-merged record on ``main`` of that same remote, not whatever a checkout holds (R6): before every
+pilot gate, reservation and close, ``requirePublished`` fetches ``main`` afresh into a private ref and requires each
+decision record's local bytes to equal the bytes at that fetched commit. A host with a stale checkout therefore stops as
+soon as ``main`` revokes or changes the record, and a host that cannot fetch ``main`` refuses. Each reservation also
+carries the record's sha256; a reservation whose digest differs from an earlier one is refused, so a record changed in
+the middle of a pilot stops it rather than silently continuing under different text.
 """
 
 from __future__ import annotations
@@ -29,17 +36,20 @@ import hashlib
 import json
 import os
 import re
-from datetime import datetime, timezone
+import time
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
 
+from gaia_cli.steward.clock import utcNow
 from gaia_cli.steward.custody import CustodyError, GitEvidenceStore
 from gaia_cli.steward.issuehygiene.closure import ActionRefused
-from gaia_cli.steward.ledger import LedgerConflict, LedgerUnavailable
+from gaia_cli.steward.ledger import FETCH_LOCK_MARKERS, LedgerConflict, LedgerUnavailable
 
 REMOTE_ENV = "GAIA_STEWARD_PILOT_REMOTE"
 ATTEMPTS = 6
 PAIRS = "pairs"
+AUTHORITY_BRANCH = "main"
+RECORD_LIMIT = 256 * 1024
 # https://[user[:token]@]github.com/<owner>/<repo>[.git][/], ssh://git@github.com[:22]/<owner>/<repo>[.git] and the scp form
 # git@github.com:<owner>/<repo>[.git]. Anything else (another host, a local path, plain http, a lookalike host) is not
 # the pilot repository.
@@ -66,7 +76,8 @@ def pairHash(key: str, issue: int) -> str:
 
 
 def stamp() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    """The Steward clock (the real UTC clock in production; tests pin it), so ledger times and gate times agree."""
+    return utcNow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def canonical(data: Mapping[str, Any]) -> bytes:
@@ -81,6 +92,8 @@ class PilotLedger:
         self.decisionId = decisionId
         self.repo = repo
         self.ref = f"steward/pilot-{decisionId}"
+        self.authorityRef = "refs/steward/pilot-authority-" + hashlib.sha256(
+            f"{remote or os.environ.get(REMOTE_ENV, 'origin')}\0{decisionId}".encode("utf-8")).hexdigest()[:12]
         try:
             self.store = store or GitEvidenceStore(root, remote or os.environ.get(REMOTE_ENV, "origin"), self.ref)
         except (ValueError, CustodyError) as exc:
@@ -104,6 +117,61 @@ class PilotLedger:
                                 "for both fetch and push; a ledger on any other remote is not shared with the other hosts, "
                                 f"so it bounds nothing (set {REMOTE_ENV} to a remote of the pilot repository)",
                                 code="pilot-ledger-remote")
+
+    # -- authority: the founder-merged record on main (R6) -----------------------------------------------------------
+    def publishedTip(self) -> str:
+        """Fetch ``main`` of the bound remote afresh into a private ref and return its commit. Refuses when it cannot."""
+
+        store = self.store
+        try:
+            fetchUrl, _ = store.resolveUrls()
+            refspec = f"+refs/heads/{AUTHORITY_BRANCH}:{self.authorityRef}"
+            with store.fetchGuard:
+                for attempt in range(ATTEMPTS):
+                    result = store.git(["fetch", "--no-tags", "--quiet", "--refmap=", store.ephemeralRemote, refspec],
+                                       timeout=store.remoteTimeout, env=store._remoteEnv(fetchUrl))
+                    if result.returncode == 0:
+                        break
+                    text = store.outputText(result)
+                    if any(marker in text for marker in FETCH_LOCK_MARKERS) and attempt < ATTEMPTS - 1:
+                        time.sleep(0.05 * (attempt + 1))
+                        continue
+                    raise ActionRefused(f"{AUTHORITY_BRANCH} of github.com/{self.repo} could not be fetched, so the approval "
+                                        "cannot be confirmed against the founder-merged record", code="pilot-authority-unverified")
+                return store.plumb(["rev-parse", "--verify", f"{self.authorityRef}^{{commit}}"])
+        except ActionRefused:
+            raise
+        except (CustodyError, LedgerUnavailable) as exc:
+            raise ActionRefused(f"{AUTHORITY_BRANCH} of github.com/{self.repo} could not be fetched: {exc}",
+                                code="pilot-authority-unverified") from exc
+
+    def requirePublished(self, root: Path, paths: Iterable[Path | str]) -> dict[str, str]:
+        """Each decision record's local bytes must equal the bytes at freshly fetched ``main``. Returns ``{path: sha256}``.
+
+        An approval that exists only in this checkout (a branch, an edit, or a stale copy that ``main`` has since revoked or
+        changed) authorizes nothing."""
+
+        tip = self.publishedTip()
+        digests: dict[str, str] = {}
+        for path in paths:
+            relative = Path(path).as_posix()
+            try:
+                local = (root / relative).read_bytes()
+                published = self.store.readFile(tip, relative, limit=RECORD_LIMIT)
+            except OSError as exc:
+                raise ActionRefused(f"{relative} could not be read: {type(exc).__name__}", code="pilot-unauthorized") from exc
+            except (CustodyError, LedgerUnavailable) as exc:
+                raise ActionRefused(f"{relative} could not be read at {AUTHORITY_BRANCH}: {exc}",
+                                    code="pilot-authority-unverified") from exc
+            if published is None:
+                raise ActionRefused(f"{relative} is not on {AUTHORITY_BRANCH} of github.com/{self.repo}: a pilot runs only on "
+                                    "the founder-merged record, never on a checkout's own copy", code="pilot-unauthorized")
+            if published != local:
+                raise ActionRefused(f"{relative} in this checkout differs from {AUTHORITY_BRANCH} of github.com/{self.repo} "
+                                    f"(commit {tip[:12]}): the approval was revoked or changed there, or this checkout is stale; "
+                                    "update the checkout and decide again", code="pilot-unauthorized")
+            digests[relative] = hashlib.sha256(local).hexdigest()
+        return digests
 
     # -- reads -------------------------------------------------------------------------------------------------------
     def tip(self) -> str | None:
@@ -140,6 +208,7 @@ class PilotLedger:
                 raw = self.store.readFile(tip, f"{PAIRS}/{digest}/reserved-{first}.json", limit=64 * 1024)
                 record = json.loads(raw or b"{}")
                 entry["key"], entry["issue"] = record.get("key"), record.get("issue")
+                entry["recordSha256"] = record.get("recordSha256")
                 if pairHash(str(entry["key"]), int(entry["issue"])) != digest:
                     raise ActionRefused(f"pilot ledger pair {digest} does not match its own record", code="pilot-ledger")
             return found
@@ -192,14 +261,26 @@ class PilotLedger:
             return result
         raise ActionRefused(f"the shared pilot ledger stayed contended: {last}", code="pilot-ledger")
 
-    def reserve(self, key: str, issue: int, runId: str, maxClosures: int) -> int:
-        """Take the pair's slot in one compare-and-swap with the cap check. Returns the attempt number."""
+    def reserve(self, key: str, issue: int, runId: str, maxClosures: int, *, recordSha256: str) -> int:
+        """Take the pair's slot in one compare-and-swap with the cap check. Returns the attempt number.
+
+        ``recordSha256`` is the digest of the approval record this reservation runs under (already proven equal to
+        ``main``). It is stamped on the reservation, and a digest that differs from any earlier reservation's is refused."""
+
+        if not isinstance(recordSha256, str) or re.fullmatch(r"[0-9a-f]{64}", recordSha256) is None:
+            raise ActionRefused("a pilot reservation needs the approval record's sha256", code="pilot-unauthorized")
 
         def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], int]:
+            earlier = {entry.get("recordSha256") for entry in found.values()}
+            if earlier and earlier != {recordSha256}:
+                raise ActionRefused("the approval record changed during this pilot (earlier reservations ran under different "
+                                    "record bytes); a changed record is a new founder decision, never a continuation",
+                                    code="pilot-unauthorized")
             entry = self.admit(found, key, issue, maxClosures)
             number = (max(entry["attempts"]) if entry["attempts"] else 0) + 1
             record = {"schemaVersion": "steward-pilot-reservation-v1", "decision": self.decisionId, "key": key, "issue": issue,
-                      "attempt": number, "runId": runId, "reservedAt": stamp(), "host": os.uname().nodename}
+                      "attempt": number, "runId": runId, "reservedAt": stamp(), "host": os.uname().nodename,
+                      "recordSha256": recordSha256}
             return {f"{PAIRS}/{pairHash(key, issue)}/reserved-{number}.json": canonical(record)}, number
 
         return self.append(build, f"pilot {self.decisionId}: reserve {key} #{issue}")

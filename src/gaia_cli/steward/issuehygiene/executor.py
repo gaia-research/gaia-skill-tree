@@ -26,6 +26,7 @@ closing comments are rebuilt from the census at execution time, so they are neve
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -88,7 +89,7 @@ __all__ = [
     "closedCountFor", "closedEntries", "closuresInUtcHour", "closuresWithinHour", "compactPlan",
     "enforcePilotReceiptPath", "gateClosure", "hourlyBudget", "loadActionFile", "loadEffectiveHygienePolicy",
     "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotForgeProblem", "pilotLedger",
-    "pilotLiveProblem", "pilotEvidenceProblems", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure",
+    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure",
     "resolvePilotDecision", "sameRepo", "storeFiles",
 ]
 
@@ -302,6 +303,11 @@ def recordPilotReceipt(root: Path, pilotDecision: str | None, repo: str | None, 
     pilotLedger(root, pilotDecision).close(receiptEntry["key"], receiptEntry["issue"], receiptEntry)
 
 
+def pilotRecordPath(pilotDecision: str) -> Path:
+    """The pilot's founder decision record, relative to the checkout (and to ``main``)."""
+    return Path("founder/steward/decisions") / f"{pilotDecision}.json"
+
+
 def pilotSpecDigest(pilotDecision: str) -> str:
     """sha256 of the reviewed spec. The founder record must carry it, so an approval authorizes exactly this scope."""
 
@@ -415,7 +421,7 @@ def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, 
         return policy
     if not isinstance(pilotDecision, str) or PILOT_ID_RE.fullmatch(pilotDecision) is None or pilotDecision not in PILOT_SPECS:
         raise ActionRefused(f"unauthorized pilot decision: {pilotDecision!r}", code="pilot-unauthorized")
-    from .authority import DECISION_ID as AUTHORITY_DECISION_ID, closureAuthorityApproved
+    from .authority import DECISION_ID as AUTHORITY_DECISION_ID, DECISION_PATH as AUTHORITY_PATH, closureAuthorityApproved
 
     if not closureAuthorityApproved(root):
         raise ActionRefused("issue closure authority is unratified: steward-issue-closure-authority is not a decided, approved record",
@@ -428,6 +434,9 @@ def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None, *, 
     if needle not in record.get("evidence", []):
         raise ActionRefused("the approved decision record does not carry this pilot's exact scope digest; the approval "
                             f"covers a different or unreviewed scope (expected evidence line {needle!r})", code="pilot-unauthorized")
+    # R6: the approval is the founder-merged record on main of the bound remote, fetched afresh on every call (the gate, the
+    # reservation and immediately before the close), not this checkout's copy. A stale checkout stops when main revokes it.
+    pilotLedger(root, pilotDecision).requirePublished(root, (AUTHORITY_PATH, pilotRecordPath(pilotDecision)))
     spec = PILOT_SPECS[pilotDecision]
     return replace(
         policy,
@@ -587,8 +596,14 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
             spec = PILOT_SPECS.get(pilotDecision)
             if spec is None or (key, issue) not in spec["pairs"]:
                 raise ActionRefused(f"{key} #{issue} is not authorized by pilot {pilotDecision}", code="pilot-unauthorized")
+            try:
+                recordSha256 = hashlib.sha256((root / pilotRecordPath(pilotDecision)).read_bytes()).hexdigest()
+            except OSError as exc:
+                raise ActionRefused(f"decision record {pilotDecision!r} unreadable: {type(exc).__name__}",
+                                    code="pilot-unauthorized") from exc
             entry["pilotDecision"] = pilotDecision
-            entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"])
+            entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"],
+                                                                              recordSha256=recordSha256)
         appendReceipt(receipt, entry)
 
 
