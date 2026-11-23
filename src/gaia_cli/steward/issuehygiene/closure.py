@@ -1177,6 +1177,12 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             raise ActionRefused("this pilot run holds no ledger attempt; nothing is written", code="pilot-attempt-superseded")
         pilotLedger(root, resolvedPilot).requireCurrentAttempt(proven["key"], proven["issue"], attempt[0])
 
+    def beforeComment() -> None:
+        # R6 before the FIRST GitHub write: a revocation merged to main between the reservation and the marker stops the
+        # item here, with nothing posted. Same authorization re-check as the close, then our own ledger attempt (R4).
+        stillAuthorized()
+        attemptStillLive()
+
     def beforeClose() -> None:
         stillAuthorized()
         if resolvedPilot is not None:
@@ -1202,7 +1208,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         closedClock=utcNow, attribution=named, authorityRecord=authorityRecord,
         pilotDecision=resolvedPilot,
         onReceipt=mirror if resolvedPilot is not None else None,
-        beforeComment=attemptStillLive if resolvedPilot is not None else None,
+        beforeComment=beforeComment if resolvedPilot is not None else None,
     )
 
 

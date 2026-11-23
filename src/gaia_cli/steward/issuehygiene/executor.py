@@ -436,7 +436,8 @@ def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None) -> 
         raise ActionRefused("the approved decision record does not carry this pilot's exact scope digest; the approval "
                             f"covers a different or unreviewed scope (expected evidence line {needle!r})", code="pilot-unauthorized")
     # R6: the approval is the founder-merged record on main of the bound remote, fetched afresh on every call (the gate, the
-    # reservation and immediately before the close), not this checkout's copy. A stale checkout stops when main revokes it.
+    # reservation, and immediately before the marker and the close), not this checkout's copy. A stale checkout stops when
+    # main revokes it.
     pilotLedger(root, pilotDecision).requirePublished(root, (AUTHORITY_PATH, pilotRecordPath(pilotDecision)))
     spec = PILOT_SPECS[pilotDecision]
     return replace(
@@ -637,6 +638,7 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
     unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
     if not unresolved:
         raise ActionRefused("every attempt for this pair is already resolved", code="pilot-ledger")
+    latest = max(unresolved)                        # by attempt number, never by listing order
     try:
         live = forge.getIssue(issue)
         comments = forge.listComments(issue)
@@ -644,21 +646,21 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
         raise ActionRefused(f"the live issue #{issue} could not be read: {exc}", code="pilot-ambiguous") from exc
     marked = any(f"{MARKER_PREFIX}{key}:" in (row.get("body") or "") for row in comments if isinstance(row, dict))
     if live.get("state") == "closed" and marked:
-        ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": unresolved[-1],
+        ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": latest,
                                   "observedAt": isoTime(datetime.now(timezone.utc)), "after": {"state": "closed", "verified": True}})
         return {"resolution": "closed"}
     if live.get("state") == "open" and not marked:
         from .pilotledger import RECOVER_MIN_AGE
 
-        age = ledger.reservationAge(tip, key, issue, unresolved[-1], utcNow())
+        age = ledger.reservationAge(tip, key, issue, latest, utcNow())
         if age < RECOVER_MIN_AGE:
             minutes = int(RECOVER_MIN_AGE.total_seconds() // 60)
-            raise ActionRefused(f"attempt {unresolved[-1]} for #{issue} was reserved {max(0, int(age.total_seconds()))}s ago, "
+            raise ActionRefused(f"attempt {latest} for #{issue} was reserved {max(0, int(age.total_seconds()))}s ago, "
                                 f"under {minutes} minutes: it may be a run still in flight on another host, so it is not "
                                 f"abandoned; recover again after {minutes} minutes", code="pilot-attempt-in-flight")
-        ledger.abandon(key, issue, unresolved[-1], {"state": "open", "marker": False,
-                                                    "reservationAgeSeconds": int(age.total_seconds())})
-        return {"resolution": "abandoned", "attempt": unresolved[-1]}
+        ledger.abandon(key, issue, latest, {"state": "open", "marker": False,
+                                            "reservationAgeSeconds": int(age.total_seconds())})
+        return {"resolution": "abandoned", "attempt": latest}
     raise ActionRefused(f"#{issue} is {live.get('state')} with marker={marked}: the attempt cannot be resolved mechanically; "
                         "that is a founder decision", code="pilot-ambiguous")
 

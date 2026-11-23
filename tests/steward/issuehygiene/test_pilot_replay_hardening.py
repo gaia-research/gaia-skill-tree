@@ -223,6 +223,35 @@ def test_a_revocation_merged_mid_closure_stops_it_before_the_close(tmp_path, cap
     assert failed and "differs from main" in failed[0]["failure"]
 
 
+def test_a_revocation_merged_before_the_marker_stops_it_before_any_github_write(tmp_path, capsys, monkeypatch):
+    """The published record is re-checked immediately before the marker comment too: a revocation merged to main between
+    the reservation and the marker stops the item with nothing posted to GitHub (not only before the close)."""
+    from gaia_cli.steward.issuehygiene import closure as closureModule
+
+    root, document, actions = build(tmp_path)
+    rootB, _docB, _actionsB = second(tmp_path)
+    forge = live(document)
+    real = closureModule.closerIdentity
+    seen: dict = {}
+
+    def revokeThenIdentify(target):                                # after the reservation, before the marker
+        if not seen:
+            seen["attempts"] = [entry["attempts"] for entry in ledgerEntries(root)]
+            rewriteRecord(rootB, status="open", resolution=None)
+            publishMain(tmp_path, rootB, RECORD)                  # the revocation is merged inside the window
+        return real(target)
+    monkeypatch.setattr(closureModule, "closerIdentity", revokeThenIdentify)
+    assert run(root, actions[10], forge) != EXIT_OK
+    capsys.readouterr()
+    assert seen == {"attempts": [[1]]}, "the revocation landed after the reservation"
+    assert forge.writes() == [], "no marker, no close"
+    assert forge.issues[10]["state"] == "open"
+    outcomes = [r for r in receiptsOf(root / RECEIPT) if r["outcome"] != "reserved"]
+    assert [r["outcome"] for r in outcomes] == ["failed"] and "differs from main" in outcomes[0]["failure"]
+    [entry] = ledgerEntries(root)
+    assert not entry["closed"] and entry["attempts"] == [1] and entry["abandoned"] == []
+
+
 def test_a_record_changed_during_the_pilot_refuses_the_next_reservation(tmp_path, capsys):
     root, document, actions = build(tmp_path)
     forge = live(document)
@@ -239,6 +268,26 @@ def test_a_record_changed_during_the_pilot_refuses_the_next_reservation(tmp_path
     assert "approval record changed during this pilot" in capsys.readouterr().err
     assert closes(forge) == [10]
     assert len(ledgerEntries(root)) == 1, "no second reservation"
+
+
+def test_an_earlier_reservation_without_a_record_digest_refuses_with_its_own_reason(tmp_path, capsys):
+    """A reservation written before record stamping cannot be compared with today's approval: refuse, and say so."""
+    from gaia_cli.steward.issuehygiene.pilotledger import PAIRS, canonical, pairHash
+
+    root, document, actions = build(tmp_path)
+    key10 = actions[10]["key"]
+    unstamped = canonical({"schemaVersion": "steward-pilot-reservation-v1", "decision": PILOT, "key": key10, "issue": 10,
+                           "attempt": 1, "runId": "x", "reservedAt": "2026-10-21T19:30:00Z", "host": "h"})
+    pilotLedger(root, PILOT).append(lambda found: ({f"{PAIRS}/{pairHash(key10, 10)}/reserved-1.json": unstamped}, None),
+                                    "a reservation from before record stamping")
+    forge = live(document)
+    capsys.readouterr()
+    assert run(root, actions[11], forge) == EXIT_REFUSED
+    out = capsys.readouterr()
+    assert "predates record stamping" in out.err and "approval record changed" not in out.err
+    assert json.loads(out.out.strip().splitlines()[-1])["reason"] == "pilot-unauthorized"
+    assert forge.writes() == []
+    assert [entry["key"] for entry in ledgerEntries(root)] == [key10], "no reservation for #11"
 
 
 # --- R4: an in-flight attempt is never abandoned under a live run, and an abandoned one never writes ---------------------
@@ -385,6 +434,33 @@ def test_abandon_refuses_a_closed_pair_an_abandoned_attempt_and_a_superseded_one
         ledger.requireCurrentAttempt(key11, 11, 1)
     assert raised.value.code == "pilot-attempt-superseded"
     ledger.requireCurrentAttempt(key11, 11, 2)                     # the latest, unresolved attempt is live
+
+
+def test_attempts_are_ordered_by_number_so_recovery_takes_attempt_10_not_attempt_2(tmp_path):
+    """``ls-tree`` lists ``reserved-10`` before ``reserved-2``; state, admit and recovery must use the attempt number."""
+    from gaia_cli.steward.issuehygiene.pilotledger import PAIRS, canonical, pairHash
+
+    root, document, actions = build(tmp_path)
+    ledger = pilotLedger(root, PILOT)
+    key = actions[10]["key"]
+    assert ledger.reserve(key, 10, "r", 2, recordSha256="0" * 64) == 1
+    ledger.abandon(key, 10, 1, {"why": "test"})
+
+    def reservation(number: int) -> bytes:
+        return canonical({"schemaVersion": "steward-pilot-reservation-v1", "decision": PILOT, "key": key, "issue": 10,
+                          "attempt": number, "runId": "x", "reservedAt": "2026-10-21T19:30:00Z", "host": "h",
+                          "recordSha256": "0" * 64})
+    folder = f"{PAIRS}/{pairHash(key, 10)}"
+    ledger.append(lambda found: ({f"{folder}/reserved-2.json": reservation(2), f"{folder}/reserved-10.json": reservation(10)},
+                                 None), "attempts 2 and 10, inconsistent on purpose")
+    [entry] = ledgerEntries(root)
+    assert entry["attempts"] == [1, 2, 10] and entry["abandoned"] == [1]
+    with pytest.raises(ActionRefused, match=r"unresolved attempt \(10\)"):
+        ledger.check(key, 10, 2)
+    setClock(lambda: NOW + timedelta(minutes=31))
+    assert recoverPilotPair(root, PILOT, key, 10, live(document)) == {"resolution": "abandoned", "attempt": 10}
+    [entry] = ledgerEntries(root)
+    assert entry["abandoned"] == [1, 10]
 
 
 # --- R3 (residual, documented): the marker is the backstop when the ledger ref is deleted ------------------------------

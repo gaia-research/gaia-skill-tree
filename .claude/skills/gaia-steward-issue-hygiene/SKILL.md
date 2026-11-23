@@ -120,7 +120,7 @@ Exit codes, as the script prints them:
   `reason` code (for example `item-changed`, `hour-budget`, `already-recorded`, `census-not-complete`). The driver
   records it as the step's outcome, which settles the step (B8 H-3a).
 - 3 — blocked: auth, rate limit or transport failure, or no token. The batch stops.
-- 4 — pilot stop, only with `--pilot-decision`: the outcome is not `closed` (already-closed, stale-skip or
+- 4 — pilot stop, only with `--pilot-decision` (or `GAIA_STEWARD_ISSUE_HYGIENE_PILOT`): the outcome is not `closed` (already-closed, stale-skip or
   resumed-done, which exit 0 without a pilot). The outcome line is still printed. Under a pilot only `closed` exits 0,
   so any non-zero exit is the stop signal.
 
@@ -138,7 +138,7 @@ A pilot is authorized at the executor by two things that must agree, never by a 
   rules, repository, cap and pinned receipts file;
 - the founder record `founder/steward/decisions/<id>.json`, `decided` with `resolution: "approved"`, carrying
   `pilot-spec-sha256: <digest of that spec>`, and byte-identical to the same record (and to the closure-authority
-  record) on `main` of the pilot repository, fetched afresh before the gate, the reservation and the close. Approval
+  record) on `main` of the pilot repository, fetched afresh before the gate, the reservation, the marker and the close. Approval
   is the record merged to `main`: a branch or checkout whose record differs authorizes nothing, and a revocation
   merged to `main` stops every host.
 
@@ -147,9 +147,10 @@ its umbrella before any reservation and again immediately before the close (a re
 label on the child, or an open approved or unreadable umbrella, refuses; this is enforced unconditionally, whatever
 the spec's `refuseOpenApprovedUmbrella` says); no closing marker for the key already on the issue; and the shared
 pilot ledger on the ref `steward/pilot-<id>`, whose remote must resolve to `github.com/<spec repo>` for fetch and
-push. The reservation is taken there before any forge call, in the compare-and-swap that checks the cap. A closed
-pair is never closed again on any host. Immediately before posting the marker and before the close, the run re-reads
-its own attempt and writes nothing if another host abandoned or superseded it.
+push. The reservation is taken there before any forge write, in the compare-and-swap that checks the cap. A closed
+pair is never closed again on any host. Immediately before posting the marker and again before the close, the run
+re-checks the record on `main` and re-reads its own attempt, and writes nothing if the record was revoked or another
+host abandoned or superseded the attempt.
 
 Emit the actions immediately before running them (they go stale with the census), then run one at a time:
 
@@ -165,6 +166,9 @@ Stop at the first exit that is not 0. An attempt left unresolved (neither closed
 the same command with `--pilot-recover` resolves it from live GitHub only: closed with our marker is recorded closed;
 open with no marker is abandoned only when the reservation is at least 30 minutes old (younger refuses with
 `pilot-attempt-in-flight`, since it may be a run in flight on another host); anything else is a founder decision.
+The 30-minute floor compares this host's clock with the reserving host's `reservedAt`, so it assumes roughly
+synchronized host clocks; under clock skew, the run's own in-flight re-read before the marker and before the close is
+the backstop.
 `POLICY.yaml` is never edited for a pilot.
 
 The older cap-based path (`steward_issue_reconcile.py --apply-closures --max-closures N` in a throwaway copy with
@@ -174,7 +178,7 @@ The older cap-based path (`steward_issue_reconcile.py --apply-closures --max-clo
 
 - Exit 3 (`blocked`): stop the batch and report. Do not retry in the same run; the forge is
   not trustworthy until a person looks.
-- Exit 4 (pilot stop, only under `--pilot-decision`): the outcome is not `closed`. Stop the pilot, report the
+- Exit 4 (pilot stop, only under `--pilot-decision` or `GAIA_STEWARD_ISSUE_HYGIENE_PILOT`): the outcome is not `closed`. Stop the pilot, report the
   outcome line, and do not run the next action.
 - Exit 2 (`refused`): record the refused outcome the script printed (the driver does this). Report the gate
   that refused it. A pair refused three times (`RETRYLIMIT`) is not emitted again: it becomes one Class C

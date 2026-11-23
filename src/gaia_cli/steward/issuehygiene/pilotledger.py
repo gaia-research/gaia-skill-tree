@@ -7,7 +7,7 @@ never replaces an existing path. This module is a thin, append-only protocol on 
 
 Ref ``steward/pilot-<decision id>``, one directory per (key, issue) pair, every file immutable:
 
-* ``reserved-<n>.json``   attempt *n* took the pair's slot. Written BEFORE the forge is called, in the same compare-and-swap
+* ``reserved-<n>.json``   attempt *n* took the pair's slot. Written BEFORE any forge write, in the same compare-and-swap
                           that checks the cap, so two hosts cannot both take the last slot.
 * ``closed.json``         the pair was closed (the terminal receipt). A pair with this file is never reserved again, on any
                           host: that is the replay and reopened-pair protection.
@@ -23,7 +23,7 @@ fetch and push URLs (resolved by ``GitRefLedgerStore.resolveUrls``, ``insteadOf`
 anywhere else is refused before anything is read or written (#2494 hardening, R7).
 
 Approval is the founder-merged record on ``main`` of that same remote, not whatever a checkout holds (R6): before every
-pilot gate, reservation and close, ``requirePublished`` fetches ``main`` afresh into a private ref and requires each
+pilot gate, reservation, closing marker and close, ``requirePublished`` fetches ``main`` afresh into a private ref and requires each
 decision record's local bytes to equal the bytes at that fetched commit. A host with a stale checkout therefore stops as
 soon as ``main`` revokes or changes the record, and a host that cannot fetch ``main`` refuses. Each reservation also
 carries the record's sha256; a reservation whose digest differs from an earlier one is refused, so a record changed in
@@ -59,7 +59,9 @@ AUTHORITY_BRANCH = "main"
 RECORD_LIMIT = 256 * 1024
 # An executor run (gate, reservation, marker, re-reads, close) takes seconds to a few minutes. Recovery may abandon an
 # attempt only when it is far older than that, so a live run on another host is never abandoned under it. There is no
-# override: an attempt younger than this waits.
+# override: an attempt younger than this waits. The age compares this host's clock with the reserving host's ``reservedAt``,
+# so the floor assumes roughly synchronized host clocks; under clock skew the run's own re-read of its attempt immediately
+# before the marker and before the close is the backstop.
 RECOVER_MIN_AGE = timedelta(minutes=30)
 # https://[user[:token]@]github.com/<owner>/<repo>[.git][/], ssh://git@github.com[:22]/<owner>/<repo>[.git] and the scp form
 # git@github.com:<owner>/<repo>[.git]. Anything else (another host, a local path, plain http, a lookalike host) is not
@@ -213,7 +215,10 @@ class PilotLedger:
                 elif leaf.startswith("abandoned-") and leaf.endswith(".json"):
                     entry["abandoned"].append(int(leaf[len("abandoned-"):-5]))
             for digest, entry in found.items():
-                first = min(entry["attempts"]) if entry["attempts"] else None
+                # ``ls-tree`` lists names lexically (``reserved-10`` before ``reserved-2``); attempts are numbers.
+                entry["attempts"].sort()
+                entry["abandoned"].sort()
+                first = entry["attempts"][0] if entry["attempts"] else None
                 if first is None:
                     raise ActionRefused(f"pilot ledger pair {digest} has no reservation; refusing to interpret it", code="pilot-ledger")
                 raw = self.store.readFile(tip, f"{PAIRS}/{digest}/reserved-{first}.json", limit=64 * 1024)
@@ -284,7 +289,7 @@ class PilotLedger:
                                     "founder decision, never a second closure", code="pilot-replay")
             unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
             if unresolved:
-                raise ActionRefused(f"{key} #{issue} has an unresolved attempt ({unresolved[-1]}) in the shared pilot ledger; "
+                raise ActionRefused(f"{key} #{issue} has an unresolved attempt ({max(unresolved)}) in the shared pilot ledger; "
                                     "resolve it with --pilot-recover from live GitHub evidence before any retry",
                                     code="pilot-ambiguous")
             return entry
@@ -325,6 +330,10 @@ class PilotLedger:
 
         def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], int]:
             earlier = {entry.get("recordSha256") for entry in found.values()}
+            if None in earlier:
+                raise ActionRefused("an earlier reservation in this pilot's ledger predates record stamping (it carries no "
+                                    "recordSha256), so the approval it ran under cannot be compared; recover it or clear the "
+                                    "ledger with founder approval", code="pilot-unauthorized")
             if earlier and earlier != {recordSha256}:
                 raise ActionRefused("the approval record changed during this pilot (earlier reservations ran under different "
                                     "record bytes); a changed record is a new founder decision, never a continuation",
