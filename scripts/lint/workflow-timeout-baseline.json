@@ -60,30 +60,6 @@
       "job": "show"
     },
     {
-      "workflow": ".github/workflows/cli-wrapper.yml",
-      "job": "test"
-    },
-    {
-      "workflow": ".github/workflows/docs-cohesion.yml",
-      "job": "cohesion"
-    },
-    {
-      "workflow": ".github/workflows/fast-track-ci.yml",
-      "job": "fast-track"
-    },
-    {
-      "workflow": ".github/workflows/intake-approval.yml",
-      "job": "evidence-approved"
-    },
-    {
-      "workflow": ".github/workflows/intake-approval.yml",
-      "job": "topology-approved"
-    },
-    {
-      "workflow": ".github/workflows/labels-sync.yml",
-      "job": "labels"
-    },
-    {
       "workflow": ".github/workflows/meta-guard.yml",
       "job": "apex-gate"
     },

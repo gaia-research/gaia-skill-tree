@@ -231,6 +231,13 @@ class StewardCommand(Command):
             "--integration-branch", dest="integrationBranch", metavar="B",
             help="Branch Class A repairs land on (default: $GAIA_STEWARD_INTEGRATION_BRANCH). Never main.",
         )
+        run.add_argument(
+            "--roster-decision", dest="rosterDecision", metavar="ID", default=None,
+            help=(
+                "Campaign-scoped roster decision id in founder/steward/decisions/ "
+                "(default: $GAIA_STEWARD_ROSTER_DECISION)."
+            ),
+        )
         run.add_argument("--push", action="store_true", help="Push Class A landing branches to the remote")
         ledgerOptions(run)
         evidenceFlags(run)
@@ -852,6 +859,11 @@ class StewardCommand(Command):
                 holder=os.environ.get("GAIA_STEWARD_ACTOR", "cli"),
                 evidence=getattr(args, "evidence", None),
                 evidence_remote=getattr(args, "evidence_remote", "origin"),
+                roster_decision=(
+                    getattr(args, "rosterDecision", None)
+                    or os.environ.get("GAIA_STEWARD_ROSTER_DECISION")
+                    or None
+                ),
             )
             runner = FullRunner(config)
             if action == "status":

@@ -49,6 +49,7 @@ jobs:
   topology-approved:
     name: Queue evidence review after topology approval
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     # Validates and comments only; it never pushes or opens a PR.
     permissions:
       contents: read
@@ -279,6 +280,7 @@ jobs:
   evidence-approved:
     name: Open the single promotion PR after evidence approval
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     # Pushes review/meta/intake-<N>, opens the draft PR, and comments.
     permissions:
       actions: read

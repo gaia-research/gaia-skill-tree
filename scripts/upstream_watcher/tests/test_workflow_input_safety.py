@@ -76,8 +76,8 @@ def test_watcher_job_stays_read_only_and_never_runs_challenge_watch():
     workflow = _workflow()
     assert workflow["permissions"] == {"issues": "write", "contents": "read"}
     watcher = workflow["jobs"]["watcher"]
-    # No job-level override: the poll/issue job inherits the workflow-level contents: read.
-    assert "permissions" not in watcher
+    # P1 pins explicit job-level permissions: contents remains read (never write) with pull-requests: read for #2278.
+    assert watcher["permissions"] == {"issues": "write", "contents": "read", "pull-requests": "read"}
     step = _step()
     assert not any(key.startswith("INPUT_CHALLENGE") for key in step["env"])
     assert "GAIA_CHALLENGE_WATCH_ENABLED" not in step["env"], "the env gate would make watcher.py push the ledger itself"
@@ -144,7 +144,7 @@ def test_workflow_preserves_schedule_and_default_off_gates():
 # --- argv handling ---------------------------------------------------------------------------------------------
 
 
-def test_scheduled_watcher_run_keeps_apply_behavior_and_adds_no_challenge_flags(tmp_path):
+def test_scheduled_watcher_explicitly_selects_legacy_apply_without_challenge_flags(tmp_path):
     _, argv = _run_argv(tmp_path, "watcher", WATCHER_STEP, {**WATCHER_ENV, "EVENT_NAME": "schedule"})
     assert argv == [
         "--child-mode",
@@ -152,6 +152,7 @@ def test_scheduled_watcher_run_keeps_apply_behavior_and_adds_no_challenge_flags(
         "--apply",
         "--report",
         "generated-output/upstream-watcher-report.json",
+        "--scheduled-legacy-fanout",
     ]
 
 

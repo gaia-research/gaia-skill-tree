@@ -9,7 +9,8 @@ Usage
 Flags
 -----
 --dry-run         (default) Print findings as a markdown report; do NOT create issues.
---apply           Create GitHub issues (requires gh CLI + GH_TOKEN).
+--apply           Envelope routes hold --apply fail-closed (exit 4, zero writes).
+                  The scheduled workflow alone selects the existing legacy fanout writer.
 --skill <id>      Scope to a single suite skill-id (e.g. mattpocock/skills).
 --child-mode M    fanout (default): preserve the deployed emission contract.
                   batch: opt-in payloadVersion 2 record, no per-candidate children.
@@ -48,8 +49,11 @@ Exit codes
 0  Success (even when some suites are skipped or have no findings).
 1  Hard failure (import error, unrecoverable exception).
 2  Escalation target not found in any open umbrella.
-3  Unknown evidence (registry unreadable or a GitHub list/get failed). Zero
-   issue writes were made; the report still lists unknownEvidence.
+3  Unknown evidence or a stopped writer; see unknownEvidence in the report.
+   Global poll failure stops before issue writes. Once legacy fanout starts,
+   later list, identity, or write failures may leave partial effects.
+4  Plan-only / operational hold: --apply was requested on a held or plan-only
+   watcher envelope route (zero issue writes were made).
 
 A suite that is permanently refused, or whose truncated tree cannot be walked within budget, is skipped for the
 run and listed under ``unavailable`` (its ``reason`` is ``permanent`` or ``tree-truncated``). It never blocks the
@@ -75,7 +79,6 @@ from scripts.lib.github_api import (
     GitHubNotFound,
     fetch_json,
     is_permanent_unavailable,
-    parse_owner_repo,
 )
 from scripts.lib.named_iterator import iter_named_skills
 from scripts.upstream_watcher.challenge_watch import (
@@ -83,10 +86,14 @@ from scripts.upstream_watcher.challenge_watch import (
     WatchBudget,
     run_challenge_watch,
 )
-from scripts.upstream_watcher.finder import compute_finding, detect_mode, iter_suite_skills
+from scripts.upstream_watcher.finder import (
+    compute_finding,
+    detect_mode,
+    iter_suite_skills,
+    resolve_suite_source,
+)
 from scripts.upstream_watcher import staging
-from scripts.upstream_watcher.batch import batch_stopped, escalate_candidate, new_report, run_batch
-from scripts.upstream_watcher.issuer import IdempotencyLookupError, UmbrellaWriteError, create_issues
+from scripts.upstream_watcher.batch import new_report
 from scripts.upstream_watcher.live import (
     LiveGh,
     SuiteUnavailable,
@@ -94,7 +101,12 @@ from scripts.upstream_watcher.live import (
     retry_transient,
     unknown_read_detail,
 )
-from scripts.upstream_watcher.liveness import check_component_liveness, fetch_component_diff
+from scripts.upstream_watcher.liveness import (
+    ComponentTreeEnumeration,
+    check_component_liveness,
+    enumerate_component_tree,
+    fetch_component_diff,
+)
 from scripts.upstream_watcher.name_drift import check_name_drift
 
 # ---------------------------------------------------------------------------
@@ -104,7 +116,15 @@ from scripts.upstream_watcher.name_drift import check_name_drift
 
 def _build_registry_map(root: Path | None = None) -> dict[str, dict]:
     """Return a dict mapping skill-id → frontmatter for all named skills."""
-    return {fm["id"]: fm for _, fm in iter_named_skills(root=root) if fm.get("id")}
+    authority = {}
+    for _path, fm in iter_named_skills(root=root):
+        identifier = fm.get("id")
+        if not identifier:
+            continue
+        if identifier in authority:
+            raise ValueError(f"duplicate canonical named identity: {identifier}")
+        authority[identifier] = fm
+    return authority
 
 
 # ---------------------------------------------------------------------------
@@ -210,24 +230,26 @@ def _status_of(exc: Exception) -> int | None:
     return getattr(exc.__cause__, "status", None)
 
 
-def _poll_suite(
+def _poll_suite_impl(
     fm: dict,
     registry_map: dict[str, dict],
     verbose: bool,
-) -> dict | None:
-    """Poll a single suite and return a full finding dict or None."""
+    *,
+    include_enumeration: bool = False,
+) -> tuple[dict | None, ComponentTreeEnumeration | None]:
+    """Poll a single suite and return ``(finding, enumeration)`` from one shared read."""
     skill_id = fm.get("id", "?")
     gh_url = (fm.get("links") or {}).get("github", "")
 
-    parsed = parse_owner_repo(gh_url)
-    if not parsed:
+    resolved = resolve_suite_source(fm)
+    if not resolved:
         print(
             f"  [warn] {skill_id} — cannot derive owner/repo from links.github={gh_url!r}; skipping.",
             file=sys.stderr,
         )
-        return None
+        return None, None
 
-    owner, repo = parsed
+    owner, repo, source_url_for_identity = resolved
     # A stored version belongs to its declared source, never to a newly relinked
     # repository by coincidence. Reconcile the baseline through the canonical CLI.
     declared = (fm.get("upstream") or {}).get("repo")
@@ -237,7 +259,7 @@ def _poll_suite(
     from scripts.upstream_watcher.live import GhError
 
     try:
-        validateReleaseSource({"skillId": skill_id, "sourceUrl": gh_url})
+        validateReleaseSource({"skillId": skill_id, "sourceUrl": source_url_for_identity})
     except GhError as exc:
         raise UnknownEvidenceError(str(exc)) from exc
 
@@ -256,7 +278,7 @@ def _poll_suite(
             f"  [skip] {skill_id} — {owner}/{repo} has no releases tagged (HTTP 404).",
             file=sys.stderr,
         )
-        return None
+        return None, None
     except GitHubFetchError as exc:
         # H2: a permanent refusal (451, 410, or a 403 without a rate-limit signal) skips this suite only.
         if is_permanent_unavailable(exc):
@@ -273,7 +295,7 @@ def _poll_suite(
     if finding is None:
         if verbose:
             print(f"  [ok] {skill_id} — up-to-date at {fm.get('upstream', {}).get('version', '?')}.", file=sys.stderr)
-        return None
+        return None, None
 
     # Auto-detect mode
     mode = detect_mode(fm, registry_map)
@@ -285,10 +307,17 @@ def _poll_suite(
 
     # Only do component diff, liveness, and name-drift for update findings
     # in components mode.
+    enumeration: ComponentTreeEnumeration | None = None
     if finding["finding_type"] == "update" and mode == "components":
-        adds, removes = fetch_component_diff(
-            owner, repo, new_version, component_root, components
-        )
+        if include_enumeration:
+            enumeration = enumerate_component_tree(
+                owner, repo, new_version, component_root, components
+            )
+            adds, removes = list(enumeration.adds), list(enumeration.removes)
+        else:
+            adds, removes = fetch_component_diff(
+                owner, repo, new_version, component_root, components
+            )
         finding["componentAdds"] = adds
         finding["componentRemoves"] = removes
 
@@ -312,7 +341,26 @@ def _poll_suite(
         finding["linkLivenessUnknown"] = []
         finding["nameDrift"] = []
 
+    return finding, enumeration
+
+
+def _poll_suite(
+    fm: dict,
+    registry_map: dict[str, dict],
+    verbose: bool,
+) -> dict | None:
+    """Poll a single suite and return a full finding dict or None."""
+    finding, _ = _poll_suite_impl(fm, registry_map, verbose, include_enumeration=False)
     return finding
+
+
+def _poll_suite_with_enumeration(
+    fm: dict,
+    registry_map: dict[str, dict],
+    verbose: bool = False,
+) -> tuple[dict | None, ComponentTreeEnumeration | None]:
+    """Internal offline seam: poll a suite and return its single-read tree enumeration."""
+    return _poll_suite_impl(fm, registry_map, verbose, include_enumeration=True)
 
 
 def runChallengeWatchStep(args: argparse.Namespace, registry_map: dict[str, dict], verbose: bool) -> ChallengeWatchResult:
@@ -388,7 +436,12 @@ def main(argv: list[str] | None = None) -> int:
         "--apply",
         action="store_true",
         default=False,
-        help="Actually create GitHub issues (requires gh CLI + GH_TOKEN).",
+        help="Plan-only guarded: ordinary watcher envelope routes hold --apply fail-closed (exit 4, zero writes).",
+    )
+    parser.add_argument(
+        "--scheduled-legacy-fanout",
+        action="store_true",
+        help="Internal: retain the deployed unstaged fanout writer on the scheduled workflow only.",
     )
     parser.add_argument(
         "--skill",
@@ -400,13 +453,14 @@ def main(argv: list[str] | None = None) -> int:
         "--child-mode",
         choices=("batch", "fanout"),
         default="fanout",
-        help="fanout (default): deployed children. batch: opt-in umbrella batch record.",
+        help="batch: repository-envelope planner (unstaged --apply held fail-closed at watcher entry point, exit 4). "
+             "fanout (default): envelope planning outside the scheduled legacy writer.",
     )
     parser.add_argument(
         "--escalate",
         metavar="CANDIDATE_ID",
         default=None,
-        help="Create or adopt one intake child for batch row CANDIDATE_ID, then exit.",
+        help="Held fail-closed (exit 3) under repository-envelope until exact named-selector escalation is added.",
     )
     parser.add_argument(
         "--report",
@@ -539,6 +593,16 @@ def main(argv: list[str] | None = None) -> int:
         os.environ.get("GAIA_CHALLENGE_WATCH_ENABLED", "").lower() in {"1", "true", "yes"}
     )
 
+    if args.scheduled_legacy_fanout and (
+        os.environ.get("GITHUB_EVENT_NAME") != "schedule" or not apply
+        or args.child_mode != "fanout" or stagingConfig.active
+        or args.skill is not None or args.escalate is not None or args.reset_records is not None
+        or challenge_watch_enabled
+    ):
+        print("[watcher] scheduled legacy writer requires the schedule event and unscoped, "
+              "unstaged fanout --apply; refusing before polling.", file=sys.stderr)
+        return 1
+
     if args.challenge_only:
         if args.escalate or args.reset_records:
             print("[watcher] --challenge-only cannot be combined with --escalate or --reset-records.", file=sys.stderr)
@@ -577,9 +641,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.escalate:
-        result, code = escalate_candidate(args.escalate, LiveGh(), apply=apply)
-        print(json.dumps(result, indent=2, ensure_ascii=False))
-        return code
+        # A repository-only candidate selector cannot select a named sibling.
+        # Do not route it into the legacy single-ID escalation writer.
+        print(json.dumps({"candidate": args.escalate, "dryRun": not apply,
+                          "outcome": "unknown", "writeReadiness": False,
+                          "detail": "repository envelopes require an exact named candidate selector; legacy escalation cannot prove the target and is read-only"}))
+        return 3
 
     batch_mode = args.child_mode == "batch"
     try:
@@ -669,54 +736,42 @@ def main(argv: list[str] | None = None) -> int:
             f"{challenge_result.active_count} active challenge(s) monitored."
         )
 
-    if not batch_mode:
+    if args.scheduled_legacy_fanout:
+        # Preserve main's unstaged fanout contract. Never fall back here from
+        # an envelope plan or a failed read; the global poll guard has passed.
+        from scripts.upstream_watcher.issuer import IdempotencyLookupError, UmbrellaWriteError, create_issues
+
         report = new_report()
-        report["childMode"] = "fanout"
-        report["dryRun"] = not apply
-        report["unavailable"] = unavailable
-        summaries: list[dict] = []
-        if apply:
-            try:
-                summaries = create_issues(full_findings, apply=True, verbose=verbose)
-            except IdempotencyLookupError as exc:
-                # Fail closed: every duplicate check ran before the first write, so nothing was created.
-                report["unknownEvidence"].append({"source": "github-list", "detail": str(exc)})
-                _write_report(report, args.report)
-                print(f"[watcher] Unknown evidence, no issues written: {exc}", file=sys.stderr)
-                return 3
-            except UmbrellaWriteError as exc:
-                # M10: an umbrella write failed. Its children were not written, and later suites stop.
-                report["unknownEvidence"].append({"source": "github-write", "detail": str(exc)})
-                _write_report(report, args.report)
-                print(f"[watcher] Umbrella write failed, run stopped: {exc}", file=sys.stderr)
-                return 3
+        report.update(childMode="fanout", dryRun=False, unavailable=unavailable)
+        try:
+            summaries = create_issues(full_findings, apply=True, verbose=verbose)
+        except IdempotencyLookupError as exc:
+            report["unknownEvidence"].append({"source": "github-list", "detail": str(exc)})
+            _write_report(report, args.report)
+            print(f"[watcher] Unknown evidence, legacy fanout stopped: {exc}", file=sys.stderr)
+            return 3
+        except UmbrellaWriteError as exc:
+            report["unknownEvidence"].append({"source": "github-write", "detail": str(exc)})
+            _write_report(report, args.report)
+            print(f"[watcher] Umbrella write failed, run stopped: {exc}", file=sys.stderr)
+            return 3
         report["issuesCreated"] = sum(1 for row in summaries if row.get("umbrella") and not row.get("updated"))
         report["issuesUpdated"] = sum(1 for row in summaries if row.get("updated"))
         _write_report(report, args.report)
-        if apply:
-            print(f"[watcher] Issue creation complete. {len(summaries)} finding(s) processed.")
+        print(f"[watcher] Issue creation complete. {len(summaries)} finding(s) processed.")
         return 0
 
-    # The staging kwarg is passed only when staging is on, so the default call is exactly the deployed one.
-    stagingKwargs = {"staging": stagingConfig} if stagingConfig.active else {}
-    report, code = run_batch(
-        full_findings, LiveGh(), apply=apply, reset_records=args.reset_records, **stagingKwargs
+    # All envelope routes (including manual fanout, batch, staging and reset)
+    # stay plan-only. The existing scheduled legacy writer is not a fallback.
+    from scripts.upstream_watcher.repository_batch import run_repository_batch
+    report, code = run_repository_batch(
+        full_findings, LiveGh(), apply=apply, authority=registry_map,
+        mode=args.child_mode, staging=stagingConfig, reset_records=args.reset_records,
+        plan_only=True,
     )
     report["unavailable"] = unavailable
-    # The bootstrap pass runs unless a GitHub read or write stopped the batch. A record-level failure on one
-    # suite does not stop it (H2), and the exit code is still 3 at the end.
-    if not batch_stopped(report):
-        bootstrap = [finding for finding in full_findings if finding["finding_type"] == "bootstrap"]
-        if bootstrap:
-            try:
-                create_issues(bootstrap, apply=apply, verbose=verbose)
-            except IdempotencyLookupError as exc:
-                report["unknownEvidence"].append({"source": "github-list", "detail": str(exc), "stopped": True})
-                code = 3
-            except UmbrellaWriteError as exc:
-                # L4: a bootstrap write GitHub refused is unknown evidence, not an uncaught crash.
-                report["unknownEvidence"].append({"source": "github-write", "detail": str(exc), "stopped": True})
-                code = 3
+    # Bootstrap observations share the same verified-repository envelope and
+    # exact per-named approval scope. Never run the old per-suite bootstrap writer.
     _write_report(report, args.report)
     print(json.dumps({k: report[k] for k in ("issuesCreated", "issuesUpdated", "suppressedDuplicates",
                                              "retainedCandidates", "unknownEvidence")},

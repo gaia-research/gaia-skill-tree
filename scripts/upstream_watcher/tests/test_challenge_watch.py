@@ -673,6 +673,24 @@ def test_watcher_cli_invocation_with_challenge_watch(tmp_path: Path, monkeypatch
     sim.register_release("pbakaus", "impeccable", tag="v1.1.0")
     monkeypatch.setattr("scripts.upstream_watcher.challenge_watch.HttpTransport", lambda: sim)
 
+    # Scoped plan-only seam so watcher CLI never invokes live gh
+    planner_calls = []
+
+    def fake_plan_only_repo_batch(findings, gh, apply, authority, **kwargs):
+        assert apply is False
+        assert kwargs.get("plan_only") is True
+        planner_calls.append((findings, apply, kwargs.get("plan_only")))
+        return {
+            "issuesCreated": 0,
+            "issuesUpdated": 0,
+            "suppressedDuplicates": 0,
+            "retainedCandidates": 0,
+            "unknownEvidence": [],
+        }, 0
+
+    monkeypatch.setattr("scripts.upstream_watcher.watcher.LiveGh", lambda: object())
+    monkeypatch.setattr("scripts.upstream_watcher.repository_batch.run_repository_batch", fake_plan_only_repo_batch)
+
     # Run watcher main with --challenge-watch
     exit_code = watcher_main([
         "--dry-run",
@@ -682,4 +700,5 @@ def test_watcher_cli_invocation_with_challenge_watch(tmp_path: Path, monkeypatch
         "--challenge-output", str(packets_dir),
     ])
     assert exit_code == 0
+    assert len(planner_calls) == 1
     assert ledger_file.is_file()
