@@ -856,7 +856,7 @@ def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | st
                           repo: str | None = None, reserve: Any = None, beforeClose: Any = None,
                           closedClock: Any = None, attribution: Mapping[str, str] | None = None,
                           authorityRecord: Mapping[str, Any] | None = None,
-                          pilotDecision: str | None = None, onReceipt: Any = None) -> dict:
+                          pilotDecision: str | None = None, onReceipt: Any = None, beforeComment: Any = None) -> dict:
     """Close one planned issue after a live re-read, under a per-pair lock. Returns the receipt it appended.
 
     A pair that ANY receipts file in the store records as done is returned as ``resumed-done`` with no forge call and
@@ -865,6 +865,9 @@ def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | st
 
     ``reserve``, when given, is called once the pair is known not to be done and before any forge call. It takes the
     budget reservation (B8 M-3) and may raise ``ActionRefused``, which propagates with nothing written.
+
+    ``beforeComment``, when given, is called immediately before the closing comments are posted (and ``beforeClose``
+    immediately before the close). Either may raise; the item then ends ``failed`` and that write is never sent.
     """
     if plan.get("authority") != "A" or plan.get("ruleId") not in KNOWN_RULE_IDS:
         raise ValueError("closure plans must carry authority A and a registered rule")
@@ -994,6 +997,8 @@ def _executeProvenClosure(plan: dict, forge: IssueForge, receiptsPath: Path | st
         commentId = None
         markerVerified = False
         try:
+            if beforeComment is not None:
+                beforeComment()
             if ownMarker is not None:
                 commentUrl = ownMarker.get("url")
                 commentId = commentIdFromUrl(commentUrl)
@@ -1109,6 +1114,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         enforcePilotReceiptPath,
         gateClosure,
         loadEffectiveHygienePolicy,
+        pilotLedger,
         pilotLiveProblem,
         receiptFor,
         recordPilotReceipt,
@@ -1158,9 +1164,23 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             raise ActionRefused("closure authority withdrawn", code="authority")
         return policy
 
+    attempt: list[int | None] = [None]
+
+    def reserve() -> None:
+        attempt[0] = reserveClosure(root, receipt, stillAuthorized(checkBudget=True), utcNow(), proven["key"],
+                                    proven["issue"], runId, repo, pilotDecision=resolvedPilot)
+
+    def attemptStillLive() -> None:
+        # R4: a recovery on another host may have abandoned or superseded this run's attempt while it was in flight. Read
+        # the shared ledger again immediately before each GitHub write; anything but our own live attempt writes nothing.
+        if not isinstance(attempt[0], int):
+            raise ActionRefused("this pilot run holds no ledger attempt; nothing is written", code="pilot-attempt-superseded")
+        pilotLedger(root, resolvedPilot).requireCurrentAttempt(proven["key"], proven["issue"], attempt[0])
+
     def beforeClose() -> None:
         stillAuthorized(checkBudget=False)
         if resolvedPilot is not None:
+            attemptStillLive()
             # Immediately before the write, after our own marker comment exists: the marker is OUR marker, so it is not a
             # replay; everything else (forge, labels, umbrella state, forbidden labels) is read again.
             again = pilotLiveProblem({**proven, "resumeOwnMarker": True}, forge, resolvedPilot)
@@ -1177,14 +1197,12 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
 
     return _executeProvenClosure(
         proven, forge, receipt, instant, runId, repo,
-        reserve=lambda: reserveClosure(
-            root, receipt, stillAuthorized(checkBudget=True), utcNow(), proven["key"], proven["issue"],
-            runId, repo, pilotDecision=resolvedPilot,
-        ),
+        reserve=reserve,
         beforeClose=beforeClose,
         closedClock=utcNow, attribution=named, authorityRecord=authorityRecord,
         pilotDecision=resolvedPilot,
         onReceipt=mirror if resolvedPilot is not None else None,
+        beforeComment=attemptStillLive if resolvedPilot is not None else None,
     )
 
 

@@ -28,6 +28,12 @@ decision record's local bytes to equal the bytes at that fetched commit. A host 
 soon as ``main`` revokes or changes the record, and a host that cannot fetch ``main`` refuses. Each reservation also
 carries the record's sha256; a reservation whose digest differs from an earlier one is refused, so a record changed in
 the middle of a pilot stops it rather than silently continuing under different text.
+
+An attempt belongs to the run that reserved it until it closes or is abandoned (R4). The executor calls
+``requireCurrentAttempt`` immediately before it posts the closing marker and again immediately before the close, so a run
+whose attempt another host has abandoned (or superseded with a later attempt, or closed) stops without writing to GitHub.
+``abandon`` refuses a pair that is closed, an attempt already abandoned and an attempt that is not the latest, and the
+executor's recovery refuses to abandon a reservation younger than ``RECOVER_MIN_AGE``.
 """
 
 from __future__ import annotations
@@ -37,6 +43,7 @@ import json
 import os
 import re
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -50,6 +57,10 @@ ATTEMPTS = 6
 PAIRS = "pairs"
 AUTHORITY_BRANCH = "main"
 RECORD_LIMIT = 256 * 1024
+# An executor run (gate, reservation, marker, re-reads, close) takes seconds to a few minutes. Recovery may abandon an
+# attempt only when it is far older than that, so a live run on another host is never abandoned under it. There is no
+# override: an attempt younger than this waits.
+RECOVER_MIN_AGE = timedelta(minutes=30)
 # https://[user[:token]@]github.com/<owner>/<repo>[.git][/], ssh://git@github.com[:22]/<owner>/<repo>[.git] and the scp form
 # git@github.com:<owner>/<repo>[.git]. Anything else (another host, a local path, plain http, a lookalike host) is not
 # the pilot repository.
@@ -217,6 +228,48 @@ class PilotLedger:
         except (CustodyError, LedgerUnavailable, ValueError, TypeError) as exc:
             raise ActionRefused(f"the shared pilot ledger could not be interpreted: {exc}", code="pilot-ledger") from exc
 
+    def reservation(self, tip: str | None, key: str, issue: int, attempt: int) -> dict[str, Any]:
+        """The ``reserved-<attempt>.json`` record of a pair at *tip*. Refuses when it is missing or unreadable."""
+        try:
+            raw = None if tip is None else self.store.readFile(
+                tip, f"{PAIRS}/{pairHash(key, issue)}/reserved-{attempt}.json", limit=64 * 1024)
+            record = json.loads(raw) if raw is not None else None
+        except (CustodyError, LedgerUnavailable, ValueError) as exc:
+            raise ActionRefused(f"pilot ledger reservation {attempt} for {key} #{issue} is unreadable: {exc}",
+                                code="pilot-ledger") from exc
+        if not isinstance(record, dict) or record.get("key") != key or record.get("issue") != issue \
+                or record.get("attempt") != attempt:
+            raise ActionRefused(f"pilot ledger reservation {attempt} for {key} #{issue} is missing or does not match",
+                                code="pilot-ledger")
+        return record
+
+    def reservationAge(self, tip: str | None, key: str, issue: int, attempt: int, now: datetime) -> timedelta:
+        """How long ago attempt *attempt* was reserved. An unreadable or future time refuses (it is never treated as old)."""
+        record = self.reservation(tip, key, issue, attempt)
+        try:
+            moment = datetime.strptime(str(record.get("reservedAt")), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except ValueError as exc:
+            raise ActionRefused(f"pilot ledger reservation {attempt} for {key} #{issue} has no valid reservedAt",
+                                code="pilot-ledger") from exc
+        return now - moment
+
+    def requireCurrentAttempt(self, key: str, issue: int, attempt: int) -> None:
+        """Refuse unless *attempt* is still this pair's live attempt on the shared remote: not closed, not abandoned, and no
+        later attempt. Read fresh; called immediately before each GitHub write of a pilot closure (R4)."""
+        entry = self.state(self.tip()).get(pairHash(key, issue))
+        if entry is None or attempt not in entry["attempts"]:
+            raise ActionRefused(f"attempt {attempt} for {key} #{issue} is not in the shared pilot ledger; nothing is written",
+                                code="pilot-attempt-superseded")
+        if entry["closed"]:
+            raise ActionRefused(f"{key} #{issue} was recorded closed by another attempt while attempt {attempt} was in flight; "
+                                "nothing is written", code="pilot-attempt-superseded")
+        if attempt in entry["abandoned"]:
+            raise ActionRefused(f"attempt {attempt} for {key} #{issue} was abandoned by a recovery while it was in flight; "
+                                "nothing is written", code="pilot-attempt-superseded")
+        if max(entry["attempts"]) != attempt:
+            raise ActionRefused(f"a later attempt ({max(entry['attempts'])}) for {key} #{issue} exists; attempt {attempt} "
+                                "writes nothing", code="pilot-attempt-superseded")
+
     def check(self, key: str, issue: int, maxClosures: int) -> dict[str, Any]:
         """Read-only gate view: refuses a closed pair, an ambiguous attempt, or a full cap; else returns the pair's state."""
         found = self.state(self.tip())
@@ -296,10 +349,21 @@ class PilotLedger:
         self.append(build, f"pilot {self.decisionId}: closed {key} #{issue}")
 
     def abandon(self, key: str, issue: int, attempt: int, evidence: Mapping[str, Any]) -> None:
+        """Record that *attempt* closed nothing. Decided again inside the compare-and-swap: a closed pair, an attempt already
+        abandoned, or an attempt that is not the pair's latest is refused (R4)."""
+
         def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], None]:
             entry = found.get(pairHash(key, issue))
             if entry is None or attempt not in entry["attempts"]:
                 raise ActionRefused("no such attempt to abandon", code="pilot-ledger")
+            if entry["closed"]:
+                raise ActionRefused(f"{key} #{issue} is closed in the shared pilot ledger; an attempt of a closed pair is "
+                                    "never abandoned", code="pilot-ledger")
+            if attempt in entry["abandoned"]:
+                raise ActionRefused(f"attempt {attempt} for {key} #{issue} is already abandoned", code="pilot-ledger")
+            if max(entry["attempts"]) != attempt:
+                raise ActionRefused(f"attempt {attempt} for {key} #{issue} is not the latest attempt; refusing to abandon it",
+                                    code="pilot-ledger")
             return {f"{PAIRS}/{pairHash(key, issue)}/abandoned-{attempt}.json": canonical(
                 {"schemaVersion": "steward-pilot-abandoned-v1", "decision": self.decisionId, "key": key, "issue": issue,
                  "attempt": attempt, "evidence": dict(evidence), "abandonedAt": stamp()})}, None

@@ -576,11 +576,12 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
 
 
 def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
-                   runId: str, repo: str, *, pilotDecision: str | None = None) -> None:
+                   runId: str, repo: str, *, pilotDecision: str | None = None) -> int | None:
     """Take one closure slot: re-check the run cap and the hourly budget under the repository's budget lock, then write a
     ``reserved`` line to the receipts file. The line is written before the forge is called (B8 M-3). A pilot first takes its
     slot in the SHARED ledger (one compare-and-swap with the cap check, readable by every host); a retry of the same pair
-    never spends a second slot and an unresolved attempt blocks it until ``recover``. Raises ActionRefused."""
+    never spends a second slot and an unresolved attempt blocks it until ``recover``. Returns the pilot's ledger attempt
+    number (None without a pilot), which the closure re-checks before each GitHub write. Raises ActionRefused."""
 
     with budgetLock(repo):
         if closedCountFor(receipt, runId) >= policy.maxClosuresPerRun:
@@ -605,16 +606,21 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
             entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"],
                                                                               recordSha256=recordSha256)
         appendReceipt(receipt, entry)
+        return entry.get("ledgerAttempt")
 
 
 def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge: Any) -> dict[str, Any]:
     """Resolve an ambiguous (unresolved) pilot attempt from live GitHub evidence, without releasing the pair's slot.
 
     * the issue is closed AND carries this key's closing marker  -> record ``closed`` (the closure did happen);
-    * the issue is open AND carries no marker for the key         -> write ``abandoned`` (nothing was written; retry allowed);
+    * the issue is open AND carries no marker for the key, AND the attempt was reserved at least ``RECOVER_MIN_AGE`` ago
+                                                                  -> write ``abandoned`` (nothing was written; retry allowed);
+    * an open, unmarked attempt younger than that                 -> refuse: it may be a live run on another host that is
+                                                                     about to post its marker (R4); wait and recover again;
     * anything else (open with a marker, closed without one, unreadable) -> refuse: a founder decision.
     """
 
+    from gaia_cli.steward.clock import utcNow
     from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
 
     problem = pilotForgeProblem(forge, pilotDecision)
@@ -623,7 +629,8 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
     ledger = pilotLedger(root, pilotDecision)
     from .pilotledger import pairHash
 
-    entry = ledger.state(ledger.tip()).get(pairHash(key, issue))
+    tip = ledger.tip()
+    entry = ledger.state(tip).get(pairHash(key, issue))
     if entry is None or entry["closed"]:
         raise ActionRefused("there is no unresolved attempt for this pair in the shared ledger", code="pilot-ledger")
     unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
@@ -640,7 +647,16 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
                                   "observedAt": isoTime(datetime.now(timezone.utc)), "after": {"state": "closed", "verified": True}})
         return {"resolution": "closed"}
     if live.get("state") == "open" and not marked:
-        ledger.abandon(key, issue, unresolved[-1], {"state": "open", "marker": False})
+        from .pilotledger import RECOVER_MIN_AGE
+
+        age = ledger.reservationAge(tip, key, issue, unresolved[-1], utcNow())
+        if age < RECOVER_MIN_AGE:
+            minutes = int(RECOVER_MIN_AGE.total_seconds() // 60)
+            raise ActionRefused(f"attempt {unresolved[-1]} for #{issue} was reserved {max(0, int(age.total_seconds()))}s ago, "
+                                f"under {minutes} minutes: it may be a run still in flight on another host, so it is not "
+                                f"abandoned; recover again after {minutes} minutes", code="pilot-attempt-in-flight")
+        ledger.abandon(key, issue, unresolved[-1], {"state": "open", "marker": False,
+                                                    "reservationAgeSeconds": int(age.total_seconds())})
         return {"resolution": "abandoned", "attempt": unresolved[-1]}
     raise ActionRefused(f"#{issue} is {live.get('state')} with marker={marked}: the attempt cannot be resolved mechanically; "
                         "that is a founder decision", code="pilot-ambiguous")

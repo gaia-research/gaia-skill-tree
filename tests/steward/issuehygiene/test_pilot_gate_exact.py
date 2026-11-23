@@ -496,6 +496,13 @@ def test_an_attempt_that_died_before_any_write_recovers_without_a_second_slot(tm
     assert run(root, actions[10], live(document)) == EXIT_REFUSED, "a retry is refused while the attempt is unresolved"
     assert "unresolved attempt" in capsys.readouterr().err
     fresh = live(document)
+    with pytest.raises(ActionRefused) as young:                    # R4: a fresh attempt may still be in flight elsewhere
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, fresh)
+    assert young.value.code == "pilot-attempt-in-flight"
+    from datetime import timedelta
+
+    from gaia_cli.steward.clock import setClock
+    setClock(lambda: NOW + timedelta(minutes=31))                  # the conftest fixture restores the clock afterwards
     assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, fresh)["resolution"] == "abandoned"
     assert run(root, actions[10], fresh) == EXIT_OK, "the same pair retries without needing a second slot (cap is 1)"
     assert closes(fresh) == [10]

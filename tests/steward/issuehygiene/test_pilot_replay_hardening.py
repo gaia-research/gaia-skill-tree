@@ -6,6 +6,9 @@ Exact-ID binding held everywhere; three replay gaps did not, and each has a regr
       private "shared" ledger. The remote is now bound to ``github.com/<spec repo>``.
 * R6  authorization was read from each host's own checkout, so revoking the record on ``main`` did not stop a host with a
       stale checkout. The record bytes must now equal ``main`` of the bound remote, fetched afresh at every gate.
+* R4  ``--pilot-recover`` on one host could abandon another host's live attempt; both then closed and GitHub got two
+      closing-marker comments. Recovery now refuses a young attempt, ``abandon`` refuses closed, abandoned or superseded
+      attempts, and a run re-reads its attempt immediately before posting the marker and before the close.
 
 Every closure is by a fake forge; nothing touches GitHub. Hosts are independent clones sharing one bare remote.
 """
@@ -14,11 +17,13 @@ from __future__ import annotations
 
 import json
 import subprocess
+from datetime import timedelta
 
 import pytest
 
-from gaia_cli.steward.issuehygiene.closure import ActionRefused
-from gaia_cli.steward.issuehygiene.executor import PILOT_SPECS, pilotLedger, pilotSpecDigest
+from gaia_cli.steward.clock import setClock
+from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX, ActionRefused
+from gaia_cli.steward.issuehygiene.executor import PILOT_SPECS, pilotLedger, pilotSpecDigest, recoverPilotPair
 from gaia_cli.steward.issuehygiene.pilotledger import REMOTE_ENV, githubRepoOf
 from scripts.steward_issue_close import EXIT_OK, EXIT_REFUSED
 from tests.steward.issuehygiene.test_b5_closure_guard import receiptsOf
@@ -36,6 +41,7 @@ from tests.steward.issuehygiene.test_pilot_gate_exact import (  # noqa: F401 - t
     run,
     second,
 )
+from tests.steward.issuehygiene.test_b_reconcile import NOW
 
 RECORD = f"founder/steward/decisions/{PILOT}.json"
 
@@ -233,6 +239,152 @@ def test_a_record_changed_during_the_pilot_refuses_the_next_reservation(tmp_path
     assert "approval record changed during this pilot" in capsys.readouterr().err
     assert closes(forge) == [10]
     assert len(ledgerEntries(root)) == 1, "no second reservation"
+
+
+# --- R4: an in-flight attempt is never abandoned under a live run, and an abandoned one never writes ---------------------
+
+
+@pytest.fixture
+def twoMachines(tmp_path, monkeypatch):
+    """Per-host user lock directories, so the two hosts are not serialized by one machine's flock (as on real hosts)."""
+    from gaia_cli.steward.issuehygiene import closure as closureModule
+
+    host = {"name": "a"}
+    monkeypatch.setattr(closureModule, "userLockDir", lambda: tmp_path / f"locks-{host['name']}")
+    return host
+
+
+def markersOn(forge, key: str, issue: int) -> list[dict]:
+    return [c for c in forge.comments.get(issue, []) if f"{MARKER_PREFIX}{key}:" in c["body"]]
+
+
+def test_a_concurrent_recover_refuses_a_fresh_reservation_and_only_one_marker_is_posted(tmp_path, capsys, twoMachines):
+    """Probe R4: host A reserved and is posting its marker; host B runs --pilot-recover and then the same closure."""
+    rootA, docA, actionsA = build(tmp_path)
+    rootB, _docB, actionsB = second(tmp_path)
+    forge = live(docA)                                             # one GitHub, two hosts
+    key = actionsA[10]["key"]
+    real = forge.addComment
+    seen: dict = {}
+
+    def raceThenComment(number, body):
+        if not seen:
+            twoMachines["name"] = "b"
+            with pytest.raises(ActionRefused) as raised:
+                recoverPilotPair(rootB, PILOT, key, 10, forge)
+            seen["recover"] = raised.value.code
+            seen["runB"] = run(rootB, actionsB[10], forge)
+            twoMachines["name"] = "a"
+        return real(number, body)
+    forge.addComment = raceThenComment
+    assert run(rootA, actionsA[10], forge) == EXIT_OK
+    capsys.readouterr()
+    assert seen == {"recover": "pilot-attempt-in-flight", "runB": EXIT_REFUSED}
+    assert len(markersOn(forge, key, 10)) == 1 and closes(forge) == [10]
+    [entry] = ledgerEntries(rootA)
+    assert entry["closed"] and entry["attempts"] == [1] and entry["abandoned"] == []
+    assert not (rootB / RECEIPT).exists(), "host B wrote nothing, not even a reservation"
+
+
+def test_an_attempt_abandoned_while_in_flight_never_posts_its_marker(tmp_path, capsys, monkeypatch, twoMachines):
+    """A hung run's attempt is old enough to abandon; when the run wakes it re-reads the ledger and writes nothing."""
+    from gaia_cli.steward.issuehygiene import closure as closureModule
+
+    rootA, docA, actionsA = build(tmp_path)
+    rootB, _docB, actionsB = second(tmp_path)
+    forge = live(docA)
+    key = actionsA[10]["key"]
+    real = closureModule.closerIdentity
+    seen: dict = {}
+
+    def hangThenIdentify(target):                                  # after A's reservation, before its marker
+        if not seen:
+            twoMachines["name"] = "b"
+            setClock(lambda: NOW + timedelta(minutes=31))          # A has been stuck for 31 minutes
+            seen["recover"] = recoverPilotPair(rootB, PILOT, key, 10, forge)["resolution"]
+            twoMachines["name"] = "a"
+        return real(target)
+    monkeypatch.setattr(closureModule, "closerIdentity", hangThenIdentify)
+    assert run(rootA, actionsA[10], forge) != EXIT_OK
+    capsys.readouterr()
+    assert seen == {"recover": "abandoned"}
+    assert forge.writes() == [], "no marker, no close"
+    failed = [r for r in receiptsOf(rootA / RECEIPT) if r["outcome"] == "failed"]
+    assert failed and "abandoned by a recovery" in failed[0]["failure"]
+    twoMachines["name"] = "b"
+    assert run(rootB, actionsB[10], forge) == EXIT_OK, "the abandoned pair retries on another host with the same slot"
+    assert len(markersOn(forge, key, 10)) == 1 and closes(forge) == [10]
+    [entry] = ledgerEntries(rootA)
+    assert entry["closed"] and entry["attempts"] == [1, 2] and entry["abandoned"] == [1]
+
+
+def test_an_attempt_abandoned_after_its_marker_is_never_closed(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    rootB, _docB, _actionsB = second(tmp_path)
+    forge = live(document)
+    key = actions[10]["key"]
+    real = forge.addComment
+
+    def abandonAfterComment(number, body):
+        url = real(number, body)
+        pilotLedger(rootB, PILOT).abandon(key, 10, 1, {"state": "open", "marker": False})   # another host, straight to the ledger
+        return url
+    forge.addComment = abandonAfterComment
+    assert run(root, actions[10], forge) != EXIT_OK
+    capsys.readouterr()
+    assert closes(forge) == [], "the close was never sent"
+    failed = [r for r in receiptsOf(root / RECEIPT) if r["outcome"] == "failed"]
+    assert failed and "abandoned by a recovery" in failed[0]["failure"]
+
+
+def test_recovery_still_refuses_a_reservation_from_the_future(tmp_path, capsys):
+    root, document, actions = build(tmp_path)
+    ledger = pilotLedger(root, PILOT)
+    ledger.reserve(actions[10]["key"], 10, "r", 2, recordSha256="0" * 64)
+    setClock(lambda: NOW - timedelta(hours=2))                     # this host's clock is behind the reserving host's
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, live(document))
+    assert raised.value.code == "pilot-attempt-in-flight"
+
+
+def test_the_recover_command_reports_an_in_flight_attempt_as_a_refusal(tmp_path, capsys):
+    from scripts.steward_issue_close import main as closeMain
+
+    root, document, actions = build(tmp_path)
+    pilotLedger(root, PILOT).reserve(actions[10]["key"], 10, "r", 2, recordSha256="0" * 64)
+    path = root / "action.json"
+    path.write_text(json.dumps(actions[10]), encoding="utf-8")
+    forge = live(document)
+    assert closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--pilot-decision", PILOT, "--pilot-recover"],
+                     forgeFactory=lambda name, secret: forge) == EXIT_REFUSED
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["reason"] == "pilot-attempt-in-flight"
+    assert forge.writes() == [] and ledgerEntries(root)[0]["abandoned"] == []
+
+
+def test_abandon_refuses_a_closed_pair_an_abandoned_attempt_and_a_superseded_one(tmp_path):
+    from gaia_cli.steward.issuehygiene.pilotledger import PAIRS, canonical, pairHash
+
+    root, _document, actions = build(tmp_path)
+    ledger = pilotLedger(root, PILOT)
+    key10, key11 = actions[10]["key"], actions[11]["key"]
+    assert ledger.reserve(key10, 10, "r", 2, recordSha256="0" * 64) == 1
+    ledger.abandon(key10, 10, 1, {"why": "test"})
+    with pytest.raises(ActionRefused, match="already abandoned"):
+        ledger.abandon(key10, 10, 1, {"why": "again"})
+    assert ledger.reserve(key10, 10, "r", 2, recordSha256="0" * 64) == 2
+    ledger.close(key10, 10, {"outcome": "closed"})
+    with pytest.raises(ActionRefused, match="is closed in the shared pilot ledger"):
+        ledger.abandon(key10, 10, 2, {"why": "after close"})
+    assert ledger.reserve(key11, 11, "r", 2, recordSha256="0" * 64) == 1
+    later = canonical({"schemaVersion": "steward-pilot-reservation-v1", "decision": PILOT, "key": key11, "issue": 11,
+                       "attempt": 2, "runId": "x", "reservedAt": "2026-10-21T19:30:00Z", "host": "h", "recordSha256": "0" * 64})
+    ledger.append(lambda found: ({f"{PAIRS}/{pairHash(key11, 11)}/reserved-2.json": later}, None), "inconsistent on purpose")
+    with pytest.raises(ActionRefused, match="not the latest attempt"):
+        ledger.abandon(key11, 11, 1, {"why": "superseded"})
+    with pytest.raises(ActionRefused) as raised:
+        ledger.requireCurrentAttempt(key11, 11, 1)
+    assert raised.value.code == "pilot-attempt-superseded"
+    ledger.requireCurrentAttempt(key11, 11, 2)                     # the latest, unresolved attempt is live
 
 
 # --- the founder-reviewed scope is untouched ---------------------------------------------------------------------------
