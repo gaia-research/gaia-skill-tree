@@ -728,17 +728,17 @@ def test_cli_staging_requires_batch_a_journal_and_valid_values(capsys):
 
 
 def stubWatcher(monkeypatch, seen):
+    from scripts.upstream_watcher import repository_batch as rb
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: seen.setdefault("polled", True) and {})
     monkeypatch.setattr(watcher, "iter_suite_skills", lambda: [])
-    monkeypatch.setattr(watcher, "run_batch", lambda *a, **k: seen.update(k) or (bt.new_report(), 0))
-    monkeypatch.setattr(watcher, "batch_stopped", lambda report: False)
+    monkeypatch.setattr(rb, "run_repository_batch", lambda *a, **k: seen.update(k) or (bt.new_report(), 0))
 
 
 def test_cli_off_is_the_default_and_passes_no_staging_argument(monkeypatch):
     seen = {}
     stubWatcher(monkeypatch, seen)
     assert watcher.main(["--child-mode", "batch", "--apply"]) == 0
-    assert "staging" not in seen, "the default call is exactly the deployed one"
+    assert seen["staging"].mode == "off" and not seen["staging"].active and seen["plan_only"] is True
 
 
 def test_cli_passes_the_resolved_staging_config(monkeypatch):
@@ -751,6 +751,7 @@ def test_cli_passes_the_resolved_staging_config(monkeypatch):
     config = seen["staging"]
     assert (config.mode, config.flushWeekday, config.journalPath, config.bootstrap) == ("weekly", 4, "/tmp/x.json", True)
     assert config.now == TUE
+    assert seen["plan_only"] is True
 
 
 @pytest.mark.parametrize("value", [None, "", "false", "False", "TRUE", "1", "yes"])
@@ -796,17 +797,29 @@ def test_workflow_default_has_no_staging_and_keeps_the_deployed_contract(tmp_pat
     assert result.returncode == 0 and "--staging" not in calls[0]
 
 
-def test_workflow_variable_weekly_moves_the_schedule_onto_staged_batch_only_when_v2_is_on(tmp_path):
-    (tmp_path / "a").mkdir()
-    result, calls = _run_block_with(tmp_path / "a", "schedule", {"STAGING_VAR": "weekly", "V2_ENABLED": "true",
-                                                                  "STAGING_INITIALIZED": "true"})
+def test_workflow_scheduled_weekly_is_refused_and_dispatch_weekly_still_needs_v2(tmp_path):
+    for name, env in [
+        ("ready", {"STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true"}),
+        ("no-v2", {"STAGING_VAR": "weekly", "V2_ENABLED": ""}),
+    ]:
+        (tmp_path / name).mkdir()
+        result, calls = _run_block_with(tmp_path / name, "schedule", env)
+        assert result.returncode == 1 and calls == [], (
+            name, "the schedule keeps legacy fanout; weekly staging needs a separate rollout")
+        assert "separate rollout" in result.stdout + result.stderr
+    # The dispatch route retains the rollout contract an authorized weekly cutover will need.
+    (tmp_path / "dispatch-no-v2").mkdir()
+    result, calls = _run_block_with(tmp_path / "dispatch-no-v2", "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "batch", "INPUT_APPLY": "true", "V2_ENABLED": ""})
+    assert result.returncode == 1 and calls == [], "fails closed: staged writes still need STEWARD_ISSUE_HYGIENE_V2"
+    (tmp_path / "dispatch-ready").mkdir()
+    result, calls = _run_block_with(tmp_path / "dispatch-ready", "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "batch", "INPUT_APPLY": "true", "V2_ENABLED": "true",
+        "STAGING_INITIALIZED": "true"})
     assert result.returncode == 0
     assert "--child-mode batch" in calls[0] and "--apply" in calls[0] and "--staging-initialized" in calls[0]
     assert "--staging weekly --staging-journal generated-output/staging-journal.json" in calls[0]
-    assert "--staging-bootstrap" not in calls[0], "the schedule never bootstraps"
-    (tmp_path / "b").mkdir()
-    result, calls = _run_block_with(tmp_path / "b", "schedule", {"STAGING_VAR": "weekly", "V2_ENABLED": ""})
-    assert result.returncode == 1 and calls == [], "fails closed: staged writes still need STEWARD_ISSUE_HYGIENE_V2"
+    assert "--staging-bootstrap" not in calls[0]
 
 
 def test_workflow_dispatch_staging_rules(tmp_path):
@@ -836,7 +849,7 @@ def test_workflow_bootstrap_is_an_explicit_dispatch_input_only(tmp_path):
     (tmp_path / "b").mkdir()
     result, calls = _run_block_with(tmp_path / "b", "schedule", {
         "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": "true", "INPUT_STAGING_BOOTSTRAP": "true"})
-    assert result.returncode == 0 and "--staging-bootstrap" not in calls[0]
+    assert result.returncode == 1 and calls == [], "the schedule never bootstraps: it never runs staged"
 
 
 def test_workflow_escalation_never_stages(tmp_path):
@@ -863,13 +876,15 @@ def test_workflow_cache_steps_run_only_when_staging_is_on_and_triggers_are_uncha
     assert doc["permissions"] == {"issues": "write", "contents": "read"}
 
 
-def test_workflow_scheduled_staging_requires_the_durable_initialized_marker(tmp_path):
-    for name, marker, code in [("unset", "", 1), ("false", "false", 1), ("true", "true", 0)]:
+def test_workflow_scheduled_staging_is_refused_for_every_marker_value(tmp_path):
+    # The durable marker still governs a dispatched staged cutover (see the test below); the
+    # schedule refuses weekly staging before that branch, so no marker value can enable it.
+    for name, marker in [("unset", ""), ("false", "false"), ("true", "true")]:
         (tmp_path / name).mkdir()
         result, calls = _run_block_with(tmp_path / name, "schedule", {
             "STAGING_VAR": "weekly", "V2_ENABLED": "true", "STAGING_INITIALIZED": marker})
-        assert result.returncode == code, (name, result.stdout)
-        assert (calls == []) is (code == 1), "refused before the watcher runs"
+        assert result.returncode == 1 and calls == [], (name, result.stdout)
+        assert "separate rollout" in result.stdout
 
 
 def test_workflow_dispatch_passes_the_initialized_marker_so_a_loss_is_recognised(tmp_path):
@@ -928,21 +943,21 @@ def test_eviction_fails_closed_then_the_explicit_recovery_reobserves_and_every_p
 
 
 def cliWorld(monkeypatch, gh):
-    index = index_from_entries([])
     suites = {
         "garrytan/gbrain": finding("v1", ["alpha"]),
         "x/newsuite": {"finding_type": "bootstrap", "skillId": "x/newsuite", "currentVersion": None, "newVersion": "v1",
                        "releasedAt": "2026-11-03T00:00:00Z", "sourceUrl": "https://github.com/x/newsuite/releases/tag/v1"},
     }
-    calls = []
+    authority = {
+        "garrytan/gbrain": {"id": "garrytan/gbrain", "links": {"github": "https://github.com/garrytan/gbrain"}},
+        "x/newsuite": {"id": "x/newsuite", "links": {"github": "https://github.com/x/newsuite"}},
+    }
     monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
-    monkeypatch.setattr(watcher, "_build_registry_map", lambda: {})
+    monkeypatch.setattr(watcher, "_build_registry_map", lambda: authority)
     monkeypatch.setattr(watcher, "iter_suite_skills", lambda: iter([(None, {"id": key}) for key in suites]))
     monkeypatch.setattr(watcher, "_poll_suite", lambda fm, rm, verbose: suites[fm["id"]])
     monkeypatch.setattr(watcher, "LiveGh", lambda *a, **k: gh)
-    monkeypatch.setattr(watcher, "run_batch", lambda *a, **k: bt.run_batch(*a, index_loader=lambda: index, **k))
-    monkeypatch.setattr(watcher, "create_issues", lambda *a, **k: calls.append((a, k)) or [])
-    return calls
+    return []
 
 
 @pytest.mark.parametrize("damage", ["missing", "garbage", "tamper", "lost"])
@@ -960,13 +975,12 @@ def test_cli_missing_or_corrupt_journal_stops_before_every_github_write_bootstra
             data["repos"][REPO]["pendingSince"] = "2020-01-01T00:00:00Z"
             path.write_text(json.dumps(data), encoding="utf-8")
     gh = FakeGh()
-    calls = cliWorld(monkeypatch, gh)
+    cliWorld(monkeypatch, gh)
     argv = ["--child-mode", "batch", "--apply", "--staging", "weekly", "--staging-journal", str(path),
             "--staging-as-of", "2026-11-09T06:00:00Z", "--report", str(tmp_path / "report.json")]
     if damage == "lost":
         argv.append("--staging-initialized")
     assert watcher.main(argv) == 3
-    assert calls == [], "create_issues (bootstrap findings) was never reached"
     assert gh.write_count() == 0 and gh.writes == [], "zero create/edit/comment/label calls"
     assert not [w for w in gh.writes if w[0] in ("create", "edit", "comment", "labels")]
     report = json.loads((tmp_path / "report.json").read_text())
@@ -976,11 +990,17 @@ def test_cli_missing_or_corrupt_journal_stops_before_every_github_write_bootstra
 def test_cli_with_a_good_journal_does_reach_the_bootstrap_pass(monkeypatch, tmp_path):
     path = tmp_path / "journal.json"
     gh = FakeGh()
-    calls = cliWorld(monkeypatch, gh)
+    cliWorld(monkeypatch, gh)
+    report_path = tmp_path / "report.json"
     argv = ["--child-mode", "batch", "--apply", "--staging", "weekly", "--staging-journal", str(path),
-            "--staging-bootstrap", "--staging-as-of", "2026-11-09T06:00:00Z"]
-    assert watcher.main(argv) == 0
-    assert len(calls) == 1 and [f["skillId"] for f in calls[0][0][0]] == ["x/newsuite"]
+            "--staging-bootstrap", "--staging-as-of", "2026-11-09T06:00:00Z", "--report", str(report_path)]
+    # Journal bootstrap unblocks planning (exit 4 operational/plan-only hold, not exit 3 journal block)
+    # and plans both the regular update and the bootstrap finding with zero GitHub writes.
+    assert watcher.main(argv) == 4
+    assert gh.write_count() == 0 and gh.writes == []
+    report = json.loads(report_path.read_text())
+    assert report["unknownEvidence"] == []
+    assert sorted(r["repository"] for r in report["repositories"]) == ["garrytan/gbrain", "x/newsuite"]
 
 
 # --- B4 of the second review: records-mode create is guarded ----------------------------------------------------------
@@ -1154,9 +1174,10 @@ def test_cli_rejects_staging_with_escalation_and_challenge_watch_with_zero_write
     gh = FakeGh()
     reached = []
     monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
+    from scripts.upstream_watcher import repository_batch as rb
     monkeypatch.setattr(watcher, "LiveGh", lambda *a, **k: gh)
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: reached.append("registry") or {})
-    monkeypatch.setattr(watcher, "escalate_candidate", lambda *a, **k: reached.append("escalate") or ({}, 0))
+    monkeypatch.setattr(rb, "run_repository_batch", lambda *a, **k: reached.append("repo-batch") or ({}, 0))
     monkeypatch.setattr(watcher, "runChallengeWatchStep", lambda *a, **k: reached.append("challenge") or None)
     argv = ["--child-mode", "batch", "--apply", "--staging", "weekly", "--staging-journal", str(path)]
     if damage == "lost":
@@ -1174,12 +1195,12 @@ def test_cli_rejects_staging_with_the_challenge_watch_env_switch(monkeypatch, tm
     assert watcher.main(["--child-mode", "batch", "--staging", "weekly", "--staging-journal", str(tmp_path / "j")]) == 1
 
 
-def test_unstaged_escalation_and_challenge_watch_are_untouched(monkeypatch):
-    seen = []
+def test_unstaged_escalation_and_challenge_watch_are_untouched(monkeypatch, capsys):
     monkeypatch.delenv("STEWARD_ISSUE_HYGIENE_V2", raising=False)
-    monkeypatch.setattr(watcher, "escalate_candidate", lambda *a, **k: seen.append("escalate") or ({}, 0))
-    assert watcher.main(["--child-mode", "batch", "--apply", "--escalate", "garrytan/gbrain:alpha"]) == 0
-    assert seen == ["escalate"]
+    # Unstaged --escalate is not rejected by the staging gate (exit 1); it reaches the explicit read-only hold (exit 3).
+    assert watcher.main(["--child-mode", "batch", "--apply", "--escalate", "garrytan/gbrain:alpha"]) == 3
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["outcome"] == "unknown" and payload["writeReadiness"] is False
 
 
 # --- round 4: a vanished candidate keeps its exact journal provenance even when carried rows already hold it ------------

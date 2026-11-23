@@ -185,10 +185,24 @@
       "previousValue": "v3.63.5",
       "newValue": "v3.67.0",
       "details": "synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+    },
+    {
+      "timestamp": "2026-11-15T18:09:39Z",
+      "action": "upstream_synced",
+      "contributor": "mbtiongson1",
+      "previousValue": "ruvnet/ruflo@v3.67.0",
+      "newValue": "ruvnet/agentdb@v3.10.0",
+      "details": "repointed from ruvnet/ruflo@v3.67.0 (https://github.com/ruvnet/ruflo/releases/tag/v3.67.0) to ruvnet/agentdb@v3.10.0; synced from https://github.com/ruvnet/agentdb/releases/tag/v3.10.0"
+    },
+    {
+      "timestamp": "2026-11-15T18:09:53Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Updated GitHub link to https://github.com/ruvnet/agentdb/blob/2a8115de9ddbc672df4d725069b77228b43af53d/README.md"
     }
   ],
   "links": {
-    "github": "https://github.com/ruvnet/ruflo"
+    "github": "https://github.com/ruvnet/agentdb/blob/2a8115de9ddbc672df4d725069b77228b43af53d/README.md"
   },
   "suiteComponents": [
     "ruvnet/agentdb-advanced",

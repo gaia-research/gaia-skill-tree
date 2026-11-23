@@ -21,8 +21,7 @@ def test_challenge_only_runs_the_watch_and_never_polls_or_writes_issues(monkeypa
         raise AssertionError("must not poll suites or write issues")
 
     monkeypatch.setattr(watcher, "iter_suite_skills", boom)
-    monkeypatch.setattr(watcher, "create_issues", boom)
-    monkeypatch.setattr(watcher, "run_batch", boom)
+    monkeypatch.setattr("scripts.upstream_watcher.repository_batch.run_repository_batch", boom)
     monkeypatch.setattr(watcher, "LiveGh", boom)
 
     assert watcher.main(["--challenge-only", "--apply", "--challenge-output", "out"]) == 0
