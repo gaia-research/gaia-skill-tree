@@ -46,6 +46,7 @@ def runCli(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], 
 def noIntegrationEnv(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GAIA_STEWARD_INTEGRATION_BRANCH", raising=False)
     monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
+    monkeypatch.delenv("GAIA_STEWARD_DISPATCH_CAP_DECISION", raising=False)
 
 
 # --- parsing -------------------------------------------------------------------------
@@ -69,7 +70,12 @@ def test_run_defaults_are_safe() -> None:
     parser, _ = get_parser()
     args = parser.parse_args(["--registry", ".", "steward", "full", "run"])
     assert (args.push, args.afk, args.noAgents, args.ledger, args.trigger) == (False, False, False, "auto", "manual")
-    assert args.integrationBranch is None and args.resume is None and args.rosterDecision is None
+    assert (
+        args.integrationBranch is None
+        and args.resume is None
+        and args.rosterDecision is None
+        and args.dispatchCapDecision is None
+    )
     assert StewardCommand._fullModeOf(args) == "full"
 
 
@@ -89,6 +95,24 @@ def test_roster_decision_flag_parses_and_unauthorized_exits_two(
         monkeypatch, capsys, repo, "run", "--ledger", "local", "--roster-decision", "other"
     )
     assert code == 2 and "roster decision" in err
+
+
+def test_dispatch_cap_decision_flag_parses_and_unauthorized_exits_two(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+) -> None:
+    parser, _ = get_parser()
+    args = parser.parse_args([
+        "--registry", ".", "steward", "full", "run",
+        "--dispatch-cap-decision", "steward-class-b-cap-10-campaign-2026-11-23",
+    ])
+    assert args.dispatchCapDecision == "steward-class-b-cap-10-campaign-2026-11-23"
+
+    repo, _ = makeFixture(tmp_path)
+    useSensors(monkeypatch, [])
+    code, _out, err = runCli(
+        monkeypatch, capsys, repo, "run", "--ledger", "local", "--dispatch-cap-decision", "other"
+    )
+    assert code == 2 and "dispatch cap decision" in err
 
 
 def test_mode_flags_are_mutually_exclusive() -> None:

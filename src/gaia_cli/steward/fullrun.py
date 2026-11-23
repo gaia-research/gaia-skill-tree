@@ -40,7 +40,7 @@ import re
 import subprocess
 import unicodedata
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
@@ -63,6 +63,7 @@ from gaia_cli.steward.ledger import (
 from gaia_cli.steward.lane import (
     Lane,
     LaneError,
+    LanePolicy,
     lane_document,
     load_lane,
     mark_dispatched,
@@ -146,6 +147,25 @@ CAMPAIGN_ROSTER_MODELS: dict[str, dict[str, Any]] = {
         "notBefore": datetime(2026, 11, 22, 0, 0, 0, tzinfo=timezone.utc),
         "expiresAt": datetime(2026, 11, 25, 0, 0, 0, tzinfo=timezone.utc),
     },
+    "steward-agy-hydrogen-roster-2026-11-23": {
+        "builder": ("gemini-4-hydrogen",),
+        "verifier": ("gemini-4-hydrogen",),
+        "triggers": ("manual",),
+        "integrationBranches": ("dev/steward-continuation-2026-11-23",),
+        "notBefore": datetime(2026, 11, 23, 0, 0, 0, tzinfo=timezone.utc),
+        "expiresAt": datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc),
+    },
+}
+DISPATCH_CAP_DECISION_ENV = "GAIA_STEWARD_DISPATCH_CAP_DECISION"
+CAMPAIGN_DISPATCH_CAPS: dict[str, dict[str, Any]] = {
+    "steward-class-b-cap-10-campaign-2026-11-23": {
+        "maxDispatchesPerRun": 10,
+        "maxInFlight": 10,
+        "triggers": ("manual",),
+        "integrationBranches": ("dev/steward-continuation-2026-11-23",),
+        "notBefore": datetime(2026, 11, 23, 0, 0, 0, tzinfo=timezone.utc),
+        "expiresAt": datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc),
+    },
 }
 
 # Lane limits live in policy (maxInFlight, maxAttempts, cooldownSeconds). This
@@ -178,6 +198,10 @@ class UnknownRun(FullRunError):
 
 class LeaseLost(FullRunError):
     """This run no longer holds the `run` lease; another run owns the ledger."""
+
+
+class CampaignAuthorizationError(FullRunError):
+    """Raised when campaign roster or dispatch-cap authorization fails or expires."""
 
 
 def _checkpoint(name: str) -> None:
@@ -293,6 +317,7 @@ class FullRunConfig:
     evidence: str | None = None
     evidence_remote: str = "origin"
     roster_decision: str | None = None
+    dispatch_cap_decision: str | None = None
 
     def __post_init__(self) -> None:
         from gaia_cli.steward.custody import requestedMode
@@ -318,6 +343,17 @@ class FullRunConfig:
             ):
                 raise FullRunError(
                     f"unknown or unauthorized campaign roster decision {self.roster_decision!r}"
+                )
+        if self.dispatch_cap_decision is None:
+            self.dispatch_cap_decision = os.environ.get(DISPATCH_CAP_DECISION_ENV, "").strip() or None
+        if self.dispatch_cap_decision is not None:
+            if (
+                not isinstance(self.dispatch_cap_decision, str)
+                or not ROSTER_DECISION_PATTERN.fullmatch(self.dispatch_cap_decision)
+                or self.dispatch_cap_decision not in CAMPAIGN_DISPATCH_CAPS
+            ):
+                raise FullRunError(
+                    f"unknown or unauthorized campaign dispatch cap decision {self.dispatch_cap_decision!r}"
                 )
         if self.trigger not in {"manual", "scheduled"}:
             raise ValueError("trigger must be manual or scheduled")
@@ -570,23 +606,84 @@ class FullRunner:
             raise UnknownRun(f"unknown run {runId}")
         return run
 
-    def _campaignRosterDecision(self, run: Mapping[str, Any] | None = None) -> str | None:
-        configured = self.config.roster_decision
+    def _campaignDecisionFor(
+        self, configured: str | None, field: str, run: Mapping[str, Any] | None = None,
+    ) -> str | None:
         if run is None:
             return configured
-        recorded = run.get("rosterDecision")
+        recorded = run.get(field)
         if configured is not None and configured != recorded:
-            raise FullRunError(
-                f"run {run.get('runId', '')} was started with rosterDecision {recorded!r}; "
+            raise CampaignAuthorizationError(
+                f"run {run.get('runId', '')} was started with {field} {recorded!r}; "
                 f"refusing conflicting {configured!r}"
             )
         return recorded
+
+    def _validateCampaignDecision(
+        self,
+        decisionId: str,
+        spec: Mapping[str, Any],
+        *,
+        kindLabel: str,
+        run: Mapping[str, Any] | None = None,
+    ) -> None:
+        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
+
+        recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
+        if recordPath.is_symlink() or not recordPath.is_file():
+            raise CampaignAuthorizationError(f"{kindLabel} record not found: {decisionId}")
+        try:
+            record = json.loads(recordPath.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise CampaignAuthorizationError(f"cannot read {kindLabel} record {decisionId}: {exc}") from exc
+        if not isinstance(record, dict):
+            raise CampaignAuthorizationError(f"{kindLabel} record {decisionId} must be a JSON object")
+        checkErr = _check_record({**record, "_source": f"{DECISIONS_RELATIVE_DIR}/{decisionId}.json"})
+        if checkErr:
+            raise CampaignAuthorizationError(f"invalid {kindLabel} record {decisionId}: {checkErr}")
+        if record.get("id") != decisionId:
+            raise CampaignAuthorizationError(
+                f"{kindLabel} record id {record.get('id')!r} does not match {decisionId!r}"
+            )
+        if record.get("status") != "decided" or record.get("resolution") != "approved":
+            raise CampaignAuthorizationError(
+                f"{kindLabel} {decisionId} is not decided and approved "
+                f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
+            )
+        trigger = run.get("trigger") if run is not None else self.config.trigger
+        if trigger not in spec["triggers"]:
+            raise CampaignAuthorizationError(
+                f"{kindLabel} {decisionId} is not authorized for trigger {trigger!r}"
+            )
+        branch = run.get("integrationBranch") if run is not None else self.config.integration_branch
+        if branch not in spec["integrationBranches"]:
+            raise CampaignAuthorizationError(
+                f"{kindLabel} {decisionId} is not authorized for integration branch {branch!r}"
+            )
+        nowTime = self.config.clock().astimezone(timezone.utc)
+        if not (spec["notBefore"] <= nowTime < spec["expiresAt"]):
+            raise CampaignAuthorizationError(
+                f"{kindLabel} {decisionId} is outside authorized campaign window "
+                f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {nowTime.isoformat()})"
+            )
+        if run is not None:
+            try:
+                runTime = parseTime(run.get("startedAt"))
+            except ValueError as exc:
+                raise CampaignAuthorizationError(
+                    f"{kindLabel} {decisionId} requires valid startedAt: {exc}"
+                ) from exc
+            if not (spec["notBefore"] <= runTime < spec["expiresAt"]):
+                raise CampaignAuthorizationError(
+                    f"{kindLabel} {decisionId} is outside authorized campaign window "
+                    f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {runTime.isoformat()})"
+                )
 
     def _allowedModels(self, role: str, run: Mapping[str, Any] | None = None) -> tuple[str, ...]:
         if role not in {"builder", "verifier"}:
             raise ValueError(f"unknown role {role!r}")
         base = BUILDERMODELS if role == "builder" else VERIFIERMODELS
-        decisionId = self._campaignRosterDecision(run)
+        decisionId = self._campaignDecisionFor(self.config.roster_decision, "rosterDecision", run)
         if decisionId is None:
             return base
         if (
@@ -594,57 +691,37 @@ class FullRunner:
             or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
             or decisionId not in CAMPAIGN_ROSTER_MODELS
         ):
-            raise FullRunError(f"unknown or unauthorized campaign roster decision {decisionId!r}")
-
-        from gaia_cli.steward.desk import DECISIONS_RELATIVE_DIR, _check_record
-
-        recordPath = self.root / DECISIONS_RELATIVE_DIR / f"{decisionId}.json"
-        if recordPath.is_symlink() or not recordPath.is_file():
-            raise FullRunError(f"campaign roster decision record not found: {decisionId}")
-        try:
-            record = json.loads(recordPath.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise FullRunError(f"cannot read campaign roster decision record {decisionId}: {exc}") from exc
-        if not isinstance(record, dict):
-            raise FullRunError(f"campaign roster decision record {decisionId} must be a JSON object")
-        checkErr = _check_record({**record, "_source": f"{DECISIONS_RELATIVE_DIR}/{decisionId}.json"})
-        if checkErr:
-            raise FullRunError(f"invalid campaign roster decision record {decisionId}: {checkErr}")
-        if record.get("id") != decisionId:
-            raise FullRunError(
-                f"campaign roster decision record id {record.get('id')!r} does not match {decisionId!r}"
-            )
-        if record.get("status") != "decided" or record.get("resolution") != "approved":
-            raise FullRunError(
-                f"campaign roster decision {decisionId} is not decided and approved "
-                f"(status={record.get('status')!r}, resolution={record.get('resolution')!r})"
-            )
+            raise CampaignAuthorizationError(f"unknown or unauthorized campaign roster decision {decisionId!r}")
         spec = CAMPAIGN_ROSTER_MODELS[decisionId]
-        trigger = run.get("trigger") if run is not None else self.config.trigger
-        if trigger not in spec["triggers"]:
-            raise FullRunError(
-                f"campaign roster decision {decisionId} is not authorized for trigger {trigger!r}"
-            )
-        branch = run.get("integrationBranch") if run is not None else self.config.integration_branch
-        if branch not in spec["integrationBranches"]:
-            raise FullRunError(
-                f"campaign roster decision {decisionId} is not authorized for integration branch {branch!r}"
-            )
-        if run is not None:
-            try:
-                runTime = parseTime(run.get("startedAt"))
-            except ValueError as exc:
-                raise FullRunError(
-                    f"campaign roster decision {decisionId} requires valid startedAt: {exc}"
-                ) from exc
-        else:
-            runTime = self.config.clock().astimezone(timezone.utc)
-        if not (spec["notBefore"] <= runTime < spec["expiresAt"]):
-            raise FullRunError(
-                f"campaign roster decision {decisionId} is outside authorized campaign window "
-                f"({spec['notBefore'].isoformat()} to {spec['expiresAt'].isoformat()}; got {runTime.isoformat()})"
-            )
+        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign roster decision", run=run)
         return base + spec[role]
+
+    def _effectiveDispatchCaps(
+        self, policy: StewardPolicy, run: Mapping[str, Any] | None = None,
+    ) -> tuple[int, LanePolicy]:
+        decisionId = self._campaignDecisionFor(self.config.dispatch_cap_decision, "dispatchCapDecision", run)
+        if decisionId is None:
+            return policy.max_dispatches_per_run, policy.lane
+        if (
+            not isinstance(decisionId, str)
+            or not ROSTER_DECISION_PATTERN.fullmatch(decisionId)
+            or decisionId not in CAMPAIGN_DISPATCH_CAPS
+        ):
+            raise CampaignAuthorizationError(f"unknown or unauthorized campaign dispatch cap decision {decisionId!r}")
+        spec = CAMPAIGN_DISPATCH_CAPS[decisionId]
+        self._validateCampaignDecision(decisionId, spec, kindLabel="campaign dispatch cap decision", run=run)
+        # Policy limits below the global default 8 were explicitly narrowed in POLICY.yaml;
+        # campaign overrides only raise the global default 8->10 without overriding narrower caps.
+        maxDispatches = policy.max_dispatches_per_run if policy.max_dispatches_per_run < 8 else spec["maxDispatchesPerRun"]
+        maxInFlight = policy.lane.max_in_flight if policy.lane.max_in_flight < 8 else spec["maxInFlight"]
+        return maxDispatches, replace(policy.lane, max_in_flight=maxInFlight)
+
+    def _validateRunCampaignDecisions(
+        self, run: Mapping[str, Any] | None = None, policy: StewardPolicy | None = None,
+    ) -> None:
+        """Validate both campaign roster and dispatch-cap decisions for a run."""
+        self._allowedModels("builder", run)
+        self._effectiveDispatchCaps(policy or self._policyLoaded(), run)
 
     # ------------------------------------------------------------------
     # public API
@@ -657,8 +734,7 @@ class FullRunner:
             raise FullRunError(f"unknown mode {mode!r}; choose from {', '.join(MODEPHASES)}")
         if routine is not None and not 1 <= int(routine) <= 19:
             raise FullRunError("routine must be between 1 and 19")
-        if self.config.roster_decision is not None:
-            self._allowedModels("builder")
+        self._validateRunCampaignDecisions(None)
         now = self._now()
         runId = f"run-{self.config.clock().astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
         phases = MODEPHASES[mode]
@@ -716,6 +792,8 @@ class FullRunner:
             }
             if self.config.roster_decision is not None:
                 runEntry["rosterDecision"] = self.config.roster_decision
+            if self.config.dispatch_cap_decision is not None:
+                runEntry["dispatchCapDecision"] = self.config.dispatch_cap_decision
             doc["runs"][runId] = runEntry
             acquire_lease(doc, RUNLEASE, runId, now, self.config.lease_ttl_seconds)
             return {"existing": False, "unresolved": len(unresolved)}
@@ -751,8 +829,7 @@ class FullRunner:
                     f"refusing to resume it with {requested!r}. Resume without --integration-branch "
                     "to use the recorded one, or start a new run."
                 )
-            if self._campaignRosterDecision(run) is not None:
-                self._allowedModels("builder", run)
+            self._validateRunCampaignDecisions(run)
             held = leaseHolder(doc, RUNLEASE, now)
             if held is not None and held != runId:
                 other = doc["runs"].get(held, {})
@@ -775,11 +852,12 @@ class FullRunner:
     def advance(self, runId: str) -> RunView:
         """Run phases from the recorded phase until done or a driver is needed."""
 
-        try:
-            while True:
-                run = self._loadRun(runId)
-                if run["status"] not in OPENRUNSTATES:
-                    break
+        while True:
+            run = self._loadRun(runId)
+            if run["status"] not in OPENRUNSTATES:
+                break
+            self._validateRunCampaignDecisions(run)
+            try:
                 self._supersede(runId)
                 self._recoverLostPackets(runId)
                 run = self._loadRun(runId)
@@ -797,17 +875,18 @@ class FullRunner:
                 if not handler(runId):
                     self._markAwaiting(runId)
                     break
-        except LeaseLost as exc:
-            doc = self._load()
-            view = self._view(doc, runId)
-            view.status = "abandoned"
-            view.error = str(exc)
-            view.nextAction = "this run lost the run lease; start a new run"
-            return view
-        except (LedgerConflict, LedgerUnavailable):
-            raise
-        except Exception as exc:  # noqa: BLE001 - a failing phase fails the run, loudly
-            self._failRun(runId, f"{type(exc).__name__}: {exc}")
+            except LeaseLost as exc:
+                doc = self._load()
+                view = self._view(doc, runId)
+                view.status = "abandoned"
+                view.error = str(exc)
+                view.nextAction = "this run lost the run lease; start a new run"
+                return view
+            except (LedgerConflict, LedgerUnavailable, CampaignAuthorizationError):
+                raise
+            except Exception as exc:  # noqa: BLE001 - a failing phase fails the run, loudly
+                self._failRun(runId, f"{type(exc).__name__}: {exc}")
+                break
         return self._view(self._load(), runId)
 
     def _recoverLostPackets(self, runId: str) -> None:
@@ -1136,15 +1215,22 @@ class FullRunner:
         counts: dict[str, int] = {}
         for item in doc["work"].values():
             counts[item["state"]] = counts.get(item["state"], 0) + 1
-        lane = None
-        try:
-            policy = self._policyLoaded()
-            lane = load_lane(doc["lane"], policy.lane).summary()
-        except Exception:  # noqa: BLE001 - status is read-only and must not fail on policy
-            lane = None
         runs = sorted(doc["runs"].values(), key=lambda value: value["startedAt"], reverse=True)
         scheduled = [r["startedAt"] for r in runs if r.get("trigger") == "scheduled" and r.get("status") != "abandoned"]
         latestDesk = next((r for r in runs if r.get("desk") is not None), None)
+        targetRun = doc["runs"].get(held) if held and held in doc["runs"] else latestDesk
+        lane = None
+        try:
+            policy = self._policyLoaded()
+            lanePolicy = policy.lane
+            if targetRun is not None:
+                try:
+                    _, lanePolicy = self._effectiveDispatchCaps(policy, targetRun)
+                except FullRunError:
+                    lanePolicy = policy.lane
+            lane = load_lane(doc["lane"], lanePolicy).summary()
+        except Exception:  # noqa: BLE001 - status is read-only and must not fail on policy
+            lane = None
         return StatusView(
             desk=self._reconcileDesk(copy.deepcopy(latestDesk["desk"])) if latestDesk else None,
             deskRunId=latestDesk["runId"] if latestDesk else None,
@@ -1239,7 +1325,7 @@ class FullRunner:
         run = doc["runs"].get(runId)
         if run is None:
             raise UnknownRun(f"unknown run {runId}")
-        self._allowedModels("verifier", run)
+        self._validateRunCampaignDecisions(run)
 
         target_debt_ids: list[str] = []
         if item_ids:
@@ -1426,9 +1512,11 @@ class FullRunner:
         action_results: list[dict[str, Any]] = []
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
+            self._validateRunCampaignDecisions(run, policy)
             now = self._now()
             lane_data = doc.get("lane")
-            lane = load_lane(lane_data, policy.lane) if lane_data else None
+            _, lane_policy = self._effectiveDispatchCaps(policy, run)
+            lane = load_lane(lane_data, lane_policy) if lane_data else None
 
             for v in verifications:
                 debt_id = v["debtId"]
@@ -1593,6 +1681,12 @@ class FullRunner:
         action = next((a for a in run["actions"] if a["stepId"] == stepId), None)
         if action is None:
             raise RecordRefused(f"run {runId} has no action with step id {stepId!r}")
+        try:
+            self._validateRunCampaignDecisions(run)
+        except UnknownRun:
+            raise
+        except FullRunError as exc:
+            raise RecordRefused(str(exc)) from exc
         handlers = {
             "agent.build": self._recordBuild,
             "agent.verify": self._recordVerify,
@@ -1624,6 +1718,12 @@ class FullRunner:
                 raise RecordRefused(
                     f"step {stepId} is already {live['status']}; a different outcome cannot replace it"
                 )
+            try:
+                self._validateRunCampaignDecisions(run)
+            except UnknownRun:
+                raise
+            except FullRunError as exc:
+                raise RecordRefused(str(exc)) from exc
             now = self._now()
             prepared(doc, run, live)
             keepPending = live.pop("keepPending", False)
@@ -1650,7 +1750,10 @@ class FullRunner:
 
     def _recordBuild(self, runId: str, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
         try:
-            allowed = self._allowedModels("builder", self._loadRun(runId))
+            run = self._loadRun(runId)
+            allowed = self._allowedModels("builder", run)
+            if self.config.dispatch_cap_decision is not None or run.get("dispatchCapDecision") is not None:
+                self._effectiveDispatchCaps(self._policyLoaded(), run)
         except UnknownRun:
             raise
         except FullRunError as exc:
@@ -1756,7 +1859,10 @@ class FullRunner:
 
     def _recordVerify(self, runId: str, action: dict[str, Any], outcome: dict[str, Any]) -> Callable:
         try:
-            allowed = self._allowedModels("verifier", self._loadRun(runId))
+            run = self._loadRun(runId)
+            allowed = self._allowedModels("verifier", run)
+            policy = self._policyLoaded()
+            self._effectiveDispatchCaps(policy, run)
         except UnknownRun:
             raise
         except FullRunError as exc:
@@ -1769,7 +1875,6 @@ class FullRunner:
         if not isinstance(rationale, str) or not rationale.strip():
             raise RecordRefused("verifier outcome needs a non-empty rationale")
         debtId = action["debtId"]
-        policy = self._policyLoaded()
 
         def prepared(doc: dict[str, Any], run: dict[str, Any], live: dict[str, Any]) -> None:
             item = doc["work"].get(debtId)
@@ -1784,7 +1889,8 @@ class FullRunner:
                     f"verifier {outcome['agentId']!r} built this work; verification must be independent"
                 )
             now = self._now()
-            lane = load_lane(doc["lane"], policy.lane)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+            lane = load_lane(doc["lane"], lanePolicy)
             if lane.by_id(debtId) is None:
                 raise RecordRefused(f"the shared lane is not tracking {debtId}")
             note = f"independent verification by {outcome['agentId']} ({outcome['model']}, effort {outcome['effort']})"
@@ -1865,7 +1971,13 @@ class FullRunner:
             raise RecordRefused("lead.integrate outcome needs by (who decided)")
         debtId = action["debtId"]
 
-        policy = self._policyLoaded()
+        try:
+            policy = self._policyLoaded()
+            self._effectiveDispatchCaps(policy, self._loadRun(runId))
+        except UnknownRun:
+            raise
+        except FullRunError as exc:
+            raise RecordRefused(str(exc)) from exc
 
         def prepared(doc: dict[str, Any], run: dict[str, Any], live: dict[str, Any]) -> None:
             item = doc["work"].get(debtId)
@@ -1876,7 +1988,8 @@ class FullRunner:
             now = self._now()
             run["decisions"].append({"type": "integrate", "debtId": debtId, "decision": decision, "by": by, "at": now})
             verifier = (item.get("verification") or {}).get("agentId", "unknown")
-            lane = load_lane(doc["lane"], policy.lane)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+            lane = load_lane(doc["lane"], lanePolicy)
             entry = lane.by_id(debtId)
             if decision != "hold" and entry is not None:
                 if entry.state != "dispatched":
@@ -2053,6 +2166,7 @@ class FullRunner:
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
             if run["phase"] != phase:
                 return  # a replayed phase that already committed
+            self._validateRunCampaignDecisions(run)
             if summary is not None:
                 run["phases"][phase] = summary
             if updates is not None:
@@ -2912,9 +3026,19 @@ class FullRunner:
         entries = tuple(e for e in lane.entries if e.state != "queued" or e.debt_id in eligible)
         return Lane(entries=entries, policy=lane.policy)
 
-    def _chooseCandidate(self, doc: dict[str, Any], scan: ScanResult, eligible: set[str], now: str) -> tuple[Lane, Any, str]:
+    def _chooseCandidate(
+        self,
+        doc: dict[str, Any],
+        scan: ScanResult,
+        eligible: set[str],
+        now: str,
+        *,
+        run: Mapping[str, Any] | None = None,
+        lanePolicy: LanePolicy | None = None,
+    ) -> tuple[Lane, Any, str]:
         policy = self._policyLoaded()
-        lane = load_lane(doc["lane"], policy.lane)
+        effectiveLanePolicy = lanePolicy if lanePolicy is not None else self._effectiveDispatchCaps(policy, run)[1]
+        lane = load_lane(doc["lane"], effectiveLanePolicy)
         kinds = {rule.debt_kind: rule.id for rule in policy.dispatch_rules.values()}
         fresh = tuple(d for d in scan.open_debts if d.id in scan.fresh_open_debt_ids)
         lane = reconcile(lane, open_debts=fresh, dispatchable_kinds=kinds, now=now)
@@ -2929,10 +3053,10 @@ class FullRunner:
             1 for item in doc["work"].values()
             if item.get("authority") == "B" and item["state"] in {"building", "verified"}
         )
-        if unreviewed >= policy.lane.max_in_flight:
+        if unreviewed >= effectiveLanePolicy.max_in_flight:
             return lane, None, (
                 f"{unreviewed} dispatch(es) are building or verified but not integrated, at the "
-                f"maxInFlight ceiling of {policy.lane.max_in_flight}"
+                f"maxInFlight ceiling of {effectiveLanePolicy.max_in_flight}"
             )
         entry, reason = next_dispatchable(self._dispatchView(lane, eligible), now=now)
         return lane, entry, reason
@@ -2977,6 +3101,7 @@ class FullRunner:
                 "status": "blocked", "reason": floor["reason"], "floor": False,
                 "detail": "no Class B action is emitted without a valid integration branch"})
         self._expireStuck(runId)
+        maxDispatches, lanePolicy = self._effectiveDispatchCaps(policy, run)
         builds = sum(1 for s in run["steps"] if s["kind"] == "agent.build")
         # One run hands out its builds as a single parallel batch (up to maxDispatchesPerRun,
         # and never past the lane's maxInFlight). Once any build exists in this run the batch
@@ -2985,8 +3110,8 @@ class FullRunner:
         if builds >= 1:
             return self._finish(runId, "class_b", {
                 "status": "ok", "dispatched": None,
-                "reason": f"this run already dispatched {builds} (maxDispatchesPerRun {policy.max_dispatches_per_run})"})
-        remaining = policy.max_dispatches_per_run - builds
+                "reason": f"this run already dispatched {builds} (maxDispatchesPerRun {maxDispatches})"})
+        remaining = maxDispatches - builds
 
         doc = self._load()
         sets = self._triageSets(scan, run, doc["work"])
@@ -3017,12 +3142,17 @@ class FullRunner:
         stop = ""
         while len(handed) < remaining:
             doc = self._load()
-            lane, candidate, reason = self._chooseCandidate(doc, scan, eligible, now)
+            curRun = doc["runs"][runId]
+            self._validateRunCampaignDecisions(curRun, policy)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, curRun)
+            lane, candidate, reason = self._chooseCandidate(doc, scan, eligible, now, lanePolicy=lanePolicy)
             if candidate is None:
                 stop = reason
                 if not handed:
                     def keepLane(d: dict[str, Any], _run: dict[str, Any]) -> None:
-                        _lane, _entry, _reason = self._chooseCandidate(d, scan, eligible, now)
+                        self._validateRunCampaignDecisions(_run, policy)
+                        _, freshLanePolicy = self._effectiveDispatchCaps(policy, _run)
+                        _lane, _entry, _reason = self._chooseCandidate(d, scan, eligible, now, lanePolicy=freshLanePolicy)
                         set_lane(d, lane_document(_lane))
 
                     self._mutateRun(runId, keepLane, message="steward full lane")
@@ -3046,6 +3176,7 @@ class FullRunner:
             return self._finish(runId, "class_b", {"status": "ok", "dispatched": None, "reason": stop})
 
         def record(_d: dict[str, Any], run: dict[str, Any]) -> None:
+            self._validateRunCampaignDecisions(run, policy)
             first = handed[0]
             summary: dict[str, Any] = {
                 "status": "awaiting-build", "dispatched": first["dispatched"],
@@ -3124,7 +3255,7 @@ class FullRunner:
             if active_debt is None:
                 outcome.update(dispatched=None, reason="debt is no longer eligible after rescan")
                 return
-            laneNow, chosen, why = self._chooseCandidate(d, active_scan, active_eligible, now)
+            laneNow, chosen, why = self._chooseCandidate(d, active_scan, active_eligible, now, run=record)
             if chosen is None or chosen.debt_id != debt.id:
                 set_lane(d, lane_document(laneNow))
                 outcome.update(dispatched=None, reason=f"the lane changed during rendering: {why}")
@@ -3251,7 +3382,8 @@ class FullRunner:
         expired: list[str] = []
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
-            lane = load_lane(doc["lane"], policy.lane)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+            lane = load_lane(doc["lane"], lanePolicy)
             changed = False
             for debtId, item in sorted(doc["work"].items()):
                 if item.get("authority") != "B" or item["state"] != "building":
@@ -3429,7 +3561,8 @@ class FullRunner:
         result = {"debtId": debtId, "result": f"mechanical-{verdict}", "reasons": reasons}
 
         def apply(doc: dict[str, Any], run: dict[str, Any]) -> None:
-            lane = load_lane(doc["lane"], policy.lane)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, run)
+            lane = load_lane(doc["lane"], lanePolicy)
             entry = lane.by_id(debtId)
             work = doc["work"][debtId]
             note = f"mechanical verification ({receipt or 'input refusal'})"
@@ -3495,7 +3628,8 @@ class FullRunner:
                 return
             resolvedNow: list[str] = []
             notes: list[dict[str, str]] = []
-            lane = load_lane(doc["lane"], policy.lane)
+            _, lanePolicy = self._effectiveDispatchCaps(policy, record)
+            lane = load_lane(doc["lane"], lanePolicy)
             if lane.entries:
                 # Free lane capacity held by debt that is no longer observed.
                 set_lane(doc, lane_document(self._closeVanished(lane, openIds, now)))
@@ -3803,10 +3937,11 @@ class FullRunner:
             {"subject": d["debtId"], "detail": f"verification deferred: {d['reason']}"}
             for d in run.get("deferred") or []
         ]
+        _, lanePolicy = self._effectiveDispatchCaps(policy, run)
         desk = build_desk(
             open_debts=scan.open_debts,
             founder_queue=self._founderQueue(scan.open_debts),
-            lane=load_lane(doc["lane"], policy.lane) if doc["lane"] is not None else None,
+            lane=load_lane(doc["lane"], lanePolicy) if doc["lane"] is not None else None,
             coverage_unknown=observed.get("coverageUnknown", []),
             coverage_unknown_reasons=observed.get("coverageUnknownReasons", {}),
             not_evaluated=list(observed.get("notEvaluated", [])) + [
