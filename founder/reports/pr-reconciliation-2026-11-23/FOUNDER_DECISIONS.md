@@ -20,12 +20,14 @@ Context, evidence and recommendations for every card: [`founder/handovers/pr-rec
 | S2 | #2494 | Protect the pilot ledger ref | — | — | — |
 | S3 | pilot-b record | Approve #1926/#1929/#1930 A1-only pilot | — | — | — |
 | S4 | dev/steward-continuation-2026-11-23 | Disposition of the paused campaign branch | — | — | — |
+| D0 | #2436 docs routine | Pause or update the routine before ~01:02 UTC | — | — | — |
 | D1 | #2436 | Merge after Terra and checks | — | — | — |
 | D2 | #2436 | Keep F3 prose (applied) or restore the component | — | — | — |
 | D3 | CONTEXT.md / GOVERNANCE.md | Alignment and the historical-attribution clause | — | — | — |
 | R1 | #2479 | Release timing | — | — | — |
 | R2 | #2479 | Version (9.5.1 / promote / 9.6.0) | — | — | — |
 | R3 | sync-artifacts | Rotate or replace `RELEASE_PAT` | — | — | — |
+| R4 | #2509 | Merge order of the weekly report (feat title forces 9.6.0) | — | — | — |
 | C1 | #2455 | Lift the HOLD and merge order | — | — | — |
 | C2 | leonxlnx/cook | Add post-#2473 social provenance fields | — | — | — |
 | C3 | leonxlnx/cook | Confirm 4★ | — | — | — |
@@ -39,3 +41,4 @@ Context, evidence and recommendations for every card: [`founder/handovers/pr-rec
 | A6 | #2492 | Narrow hikari9/office-submit before admission | — | — | — |
 | A7 | #2492 | Admit the 23 claims | — | — | — |
 | A8 | dev/arbor-ultra-126 | Land with gaia-skill-heaven#256 or first | — | — | — |
+| A9 | #2490 #2492 | Keep or remove `skip-scope-check` applied at 18:51Z | — | — | — |

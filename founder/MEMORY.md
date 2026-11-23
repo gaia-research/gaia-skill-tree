@@ -18,7 +18,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 ## State Snapshot (2026-11-23, PR reconciliation round — all open PRs taken to founder gates)
 
 ### TLDR
-- **All 9 open PRs reconciled against `main` `5e9e12d7`.** Handoff: `founder/handovers/pr-reconciliation-2026-11-23/HANDOFF.md`. Choices record: `founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md`. Founder packet: an Artifact page with 31 decision cards, linked from PR #2506.
+- **All 9 open PRs reconciled against `main` `5e9e12d7`.** Handoff: `founder/handovers/pr-reconciliation-2026-11-23/HANDOFF.md`. Choices record: `founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md`. Founder packet: an Artifact page with 34 decision cards, linked from PR #2506.
 - **Delivered, close proposed:** #2468 and #2469 are fully on `main` via #2487 (`5af59020`), along with their base `dev/upstream-backlog-2026-11`. P1 is a PASS for detection/plan-only, so the 11-16/17 snapshots below ("P1 BLOCKED") are historical. Upstream addendum: `founder/reports/upstream-backlog-2026-11/RECONCILIATION_ADDENDUM_2026-11-23.md`.
 - **Modernized and pushed (merge, never rebase):**
 
@@ -29,6 +29,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
   | #2490 Arbor index | `bf4b91a0` | Base `dev/arbor-ultra-126` fast-forwarded to `main`; skill index regenerated |
   | #2492 Arbor claims | `027cd10b` | Counts corrected; one flaky test (#2510), re-run queued |
 
+- **New open PR during the round:** #2509 (bot weekly report; feat title forces 9.6.0 if merged before the release, card R4).
 - **New PRs:** #2507 (stacked on #2494: R4/R6/R7 replay-safety hardening; spec digest and pilot-b record unchanged) and #2506 (these records).
 - **Held, no push:** #2493 and #2494 keep the founder's SHA-pinned `skip-scope-check` exceptions. #2479 is fresh and blocked only on `RELEASE_PAT` → `action_required` runs plus release authority.
 - **No merges, closures, label changes, variable activation, pilot execution or release publication by the campaign.**
