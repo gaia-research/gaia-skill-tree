@@ -18,6 +18,9 @@ executor does, one action at a time::
         --repo gaia-research/gaia-skill-tree --run-id pilot-2026-11-23 \
         --steward-owner "<owner>" --worker "<worker>"
 
+Only ``A1-child-curated`` closures can be bound: an A2 umbrella (for example #2020, which ``main`` proves as A2 but a hardened
+identity guard on an unmerged branch fails closed) is refused here, never emitted.
+
 Refuses (exit 2, nothing written) when the census is not complete and fresh, when ``--repo`` is not the census
 repository, when an issue is repeated, when more issues are named than ``maxClosuresPerRun`` allows, or when ANY named
 issue has no proven closure plan (the reason from the manifest is printed). Actions are bound to the census they were
@@ -50,6 +53,7 @@ from gaia_cli.steward.policy import PolicyError, StewardPolicy  # noqa: E402
 EXIT_OK = 0
 EXIT_REFUSED = 2
 DEFAULT_OUT = Path(".gaia/steward/pilot")
+PILOT_RULE = "A1-child-curated"
 
 
 def refuse(message: str) -> int:
@@ -105,14 +109,27 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         for number in missing:
             item = byIssue.get(number)
-            why = ("not an open issue in this census (closed or absent)" if item is None else
-                   f"authority={item['authority']} state={item['state']} rule={item['ruleId']} "
-                   f"notProven={item.get('notProven')}")
+            if item is None:
+                why = "not an open issue in this census (closed or absent)"
+            elif item["authority"] == "A":
+                why = (f"proven ({item['ruleId']}) but absent from the plan: already recorded as done in the closure "
+                       "receipts or outcome store")
+            else:
+                why = f"authority={item['authority']} state={item['state']} rule={item['ruleId']} notProven={item.get('notProven')}"
             print(f"#{number}: no proven closure plan: {why}", file=sys.stderr)
         return refuse("a named issue is not proven; no action was written")
+    wrongRule = [number for number in issues if plans[number]["ruleId"] != PILOT_RULE]
+    if wrongRule:
+        for number in wrongRule:
+            print(f"#{number}: rule {plans[number]['ruleId']} is not {PILOT_RULE}; this pilot binds A1 child closures only",
+                  file=sys.stderr)
+        return refuse("a named issue is not an A1 child closure; no action was written")
     digest = observedDigest(manifest)
     out = args.out_dir if args.out_dir.is_absolute() else root / args.out_dir
     out.mkdir(parents=True, exist_ok=True)
+    # Only now that every issue is proven: drop actions left by an earlier emission so none can be run by mistake.
+    for stale in out.glob("ACTION-*.json"):
+        stale.unlink()
     written = []
     for number in issues:
         action = closureAction(plans[number], receiptRelative, digest, args.repo)

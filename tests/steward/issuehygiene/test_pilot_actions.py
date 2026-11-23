@@ -75,3 +75,41 @@ def test_repeated_issues_over_cap_and_foreign_repo_are_refused(tmp_path: Path, c
     assert emitMain(["--root", str(root), "--repo", REPO, "--receipts", "../escape.jsonl", "--issue", "10"]) == 2
     capsys.readouterr()
     assert not (root / ".gaia/steward/pilot").exists()
+
+
+def test_two_actions_from_one_emission_close_in_order_through_the_executor(tmp_path: Path, capsys) -> None:
+    from tests.steward.issuehygiene.test_b_closure import scenarioRow
+    root = twoChildCheckout(tmp_path, policy={"writesEnabled": True})
+    assert emit(root, 10, 11) == 0
+    forge = Forge({10: liveOf(scenarioRow(10)), 11: liveOf(childRow(11, "obra/other-skill", SECOND))})
+    codes = [closeMain(["--root", str(root), "--action", str(root / f".gaia/steward/pilot/ACTION-{n}.json"), "--repo", REPO,
+                        "--run-id", "pilot", "--steward-owner", "Owner", "--worker", "Worker"],
+                       forgeFactory=lambda name, secret: forge) for n in (10, 11)]
+    capsys.readouterr()
+    assert codes == [0, 0]
+    assert sorted(call[1] for call in forge.writes() if call[0] == "close") == [10, 11]
+    assert sorted(r["issue"] for r in receiptsOf(pilotReceipts(root)) if r["outcome"] == "closed") == [10, 11]
+
+
+def test_a_stale_action_from_an_earlier_emission_is_removed_only_after_a_successful_one(tmp_path: Path, capsys) -> None:
+    root = twoChildCheckout(tmp_path, policy={"writesEnabled": False})
+    assert emit(root, 10) == 0
+    stale = root / ".gaia/steward/pilot/ACTION-10.json"
+    assert stale.is_file()
+    assert emit(root, 11) == 0
+    capsys.readouterr()
+    assert sorted(p.name for p in stale.parent.iterdir()) == ["ACTION-11.json"], "the earlier emission was removed"
+    # A refused emission leaves the previous files alone (nothing proven, nothing changed).
+    assert emit(root, 999) == 2
+    assert sorted(p.name for p in stale.parent.iterdir()) == ["ACTION-11.json"]
+    capsys.readouterr()
+
+
+def test_an_a2_umbrella_plan_is_refused_even_when_it_is_proven(tmp_path: Path, capsys, monkeypatch) -> None:
+    import scripts.steward_issue_pilot_actions as module
+    real = module.planClosures
+    monkeypatch.setattr(module, "planClosures", lambda *a, **k: [dict(p, ruleId="A2-umbrella-synced") for p in real(*a, **k)])
+    root = twoChildCheckout(tmp_path, policy={"writesEnabled": False})
+    assert emit(root, 10) == 2
+    assert "binds A1 child closures only" in capsys.readouterr().err
+    assert not (root / ".gaia/steward/pilot").exists()

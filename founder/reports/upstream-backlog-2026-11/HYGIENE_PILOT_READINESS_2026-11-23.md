@@ -43,7 +43,7 @@ Consequences: the four children are eligible (they are among the 47). Closing on
 
 ## 5. Pilot: three exact issue-bound actions
 
-**Why not `--max-closures 3`:** it takes the first three proven plans in manifest order, so any newly proven lower-numbered row would take a slot silently. `scripts/steward_issue_pilot_actions.py` (new, read-only) builds the actions with the canonical `reconcile`, `planClosures` and `closureAction` for **exactly the named issues**. It refuses, writing nothing, if any named issue has no proven plan, an issue repeats, more are named than `maxClosuresPerRun`, `--repo` is not the census repository, or the census is not complete and fresh. The existing executor then performs each action: `steward_issue_close.py` closes exactly `params.issue` and nothing else.
+**Why not `--max-closures 3`:** it takes the first three proven plans in manifest order, so any newly proven lower-numbered row would take a slot silently. `scripts/steward_issue_pilot_actions.py` (new, read-only) builds the actions with the canonical `reconcile`, `planClosures` and `closureAction` for **exactly the named issues**. It binds **A1 child closures only** (an A2 umbrella such as #2020 is refused even if `main` proves it), and refuses, writing nothing, if any named issue has no proven plan, an issue repeats, more are named than `maxClosuresPerRun`, `--repo` is not the census repository, or the census is not complete and fresh. The existing executor then performs each action: `steward_issue_close.py` closes exactly `params.issue` and nothing else.
 
 | Issue | Key | Rule | `closureSha8` | `itemSha256` (prefix) |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ Both digests are independent of unrelated census churn, and were identical acros
 **Evidence gathered now (no write to GitHub):**
 - Fresh census 2026-11-23T08:30:57Z, complete (section 1).
 - **Executor gate:** in a throwaway copy with `writesEnabled: true` and the fresh census, `executor.gateClosure` returned the re-derived plan (A1, `completed`) for all three actions, with no forge built. The gate itself re-checks the closure authority record, rule allowlist, per-run and hourly budgets, receipt path, census freshness and repository, and the manifest, closure and item digests.
-- **Live re-read, 08:31Z:** all three open, unlocked, `updatedAt` equal to the census (2026-09-23), 0 comments; timeline events are `labeled` plus `cross-referenced` (the latter created by this PR's text mentioning the numbers; they are not comments or edits).
+- **Live re-read, 08:31Z:** all three open, unlocked, `updatedAt` equal to the census (2026-09-23), 0 comments; timeline events are `labeled` plus `cross-referenced`. The cross-references come from this PR's text mentioning the numbers; I observed that they did **not** move `updatedAt`. Re-census immediately before execution regardless.
 
 **To run it (founder-authorized, at execution time; the actions are bound to the census they were built from and go stale after 6 hours, so emit them immediately before):**
 
@@ -70,7 +70,7 @@ python scripts/steward_issue_close.py --action .gaia/steward/pilot/ACTION-<N>.js
     --steward-owner "<accountable Steward owner>" --worker "<this worker>"
 ```
 
-Run in a throwaway checkout whose copy of `POLICY.yaml` has `issueHygiene.writesEnabled: true` (never committed), one action at a time, stopping at the first outcome that is not `closed`. The executor refuses without both attribution values (exit 2, `attribution-missing`) and reserves the closure budget before the forge is called.
+Run in a throwaway checkout whose copy of `POLICY.yaml` has `issueHygiene.writesEnabled: true` (never committed), one action at a time, stopping at the first outcome that is not `closed`. **Before the first closure, copy the original `pilot-2026-11-23.jsonl` into that checkout's `.gaia/steward/issue-hygiene/receipts/`:** `main`'s executor has no `--pilot-decision` gate and a fresh checkout has an empty budget, so the earlier 2-closure cap is not enforced by tooling here. The new cap is the authorization itself (exactly these three issue-bound actions); carrying the old receipts makes the hourly budget and the already-recorded check see #1925 and #2229. The executor refuses without both attribution values (exit 2, `attribution-missing`) and reserves the closure budget before the forge is called.
 
 **Verification after each closure:** the receipt in `pilot-b-2026-11-23.jsonl` has `outcome: closed`, `stewardOwner` and `worker`, `before` open and `after` closed, the exact proof; the marker comment appears once; the issue is `completed`; the parent umbrella #1835 is untouched. **Durable receipts:** copy `pilot-b-2026-11-23.jsonl` (and `pilot-2026-11-23.jsonl`) out of the throwaway checkout, record both SHA-256 values in this report's record, and attach the files to the pilot PR or commit them verbatim; `.gaia/` is gitignored and does not survive the container.
 
