@@ -33,10 +33,53 @@ def dead(status):
             "rawUrl": "https://raw.githubusercontent.com/garrytan/gbrain/main/skills/alpha/SKILL.md", "status": status}
 
 
-class Spy:
-    """Stands in for issuer.create_issues. Records every call; can be told to fail."""
+class FakeGitHub:
+    """An in-memory GitHub under the REAL issuer: open issues, creates, updates, and scripted child-create failures."""
 
     def __init__(self):
+        self.issues = []
+        self.next = 100
+        self.failChild = {}      # title -> number of creates still to fail (None = always)
+        self.failAfter = None    # raise on every snapshot after this many have been taken
+        self.snapshots = 0
+
+    def snapshot(self, labels=issuer.IDEMPOTENCY_LABELS):
+        self.snapshots += 1
+        if self.failAfter is not None and self.snapshots > self.failAfter:
+            raise issuer.IdempotencyLookupError("open issue list failed (scripted)")
+        out = {label: [dict(i) for i in self.issues if label in i["labels"]] for label in labels}
+        if "upstream:bootstrap" in labels:
+            out[issuer.CLOSED_BOOTSTRAP_KEY] = []
+        return out
+
+    def create(self, title, labels, body, dry_run, verbose=False):
+        if dry_run:
+            return None
+        if title in self.failChild:
+            left = self.failChild[title]
+            if left is None or left > 0:
+                if left is not None:
+                    self.failChild[title] = left - 1
+                return None
+        self.next += 1
+        self.issues.append({"number": self.next, "title": title, "labels": list(labels), "body": body})
+        return self.next
+
+    def update(self, number, title, body, comment=None, dry_run=False, verbose=False, **kw):
+        for issue in self.issues:
+            if issue["number"] == number:
+                issue.update(title=title, body=body)
+        return True
+
+    def titles(self, label):
+        return sorted(i["title"] for i in self.issues if label in i["labels"])
+
+
+class Spy:
+    """Wraps the real ``issuer.create_issues``: records each call, can be told to fail before writing."""
+
+    def __init__(self, real):
+        self.real = real
         self.calls = []
         self.fail = None
 
@@ -44,7 +87,7 @@ class Spy:
         self.calls.append([dict(f) for f in findings])
         if self.fail:
             raise self.fail
-        return [{"suite": f["skillId"], "umbrella": 100 + i, "updated": True} for i, f in enumerate(findings)]
+        return self.real(findings, apply=apply, verbose=verbose)
 
     @property
     def written(self):
@@ -53,9 +96,16 @@ class Spy:
 
 @pytest.fixture
 def env(monkeypatch, tmp_path):
-    spy = Spy()
+    spy = Spy(issuer.create_issues)
+    gh = FakeGitHub()
     state = {"now": TUE, "findings": [finding()]}
     monkeypatch.setattr(issuer, "create_issues", spy)
+    monkeypatch.setattr(issuer, "_open_snapshot", gh.snapshot)
+    monkeypatch.setattr(issuer, "_create_issue", gh.create)
+    monkeypatch.setattr(issuer, "_update_issue", gh.update)
+    monkeypatch.setattr(issuer, "_live_issue", lambda number: {"labels": [], "body": ""})
+    monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: None)
+    monkeypatch.setattr(issuer, "_edit_umbrella_body", lambda umbrella, children, dry_run: None)
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: {})
     monkeypatch.setattr(watcher, "iter_suite_skills",
                         lambda: [(None, {"id": f["skillId"]}) for f in state["findings"]])
@@ -81,7 +131,7 @@ def env(monkeypatch, tmp_path):
         code = watcher.main(argv)
         return code, (json.loads(report.read_text()) if report.exists() else None)
 
-    return type("Env", (), {"spy": spy, "state": state, "journal": journal, "report": report, "run": staticmethod(run)})
+    return type("Env", (), {"spy": spy, "gh": gh, "state": state, "journal": journal, "report": report, "run": staticmethod(run)})
 
 
 def bootstrap(env):
@@ -123,7 +173,7 @@ def test_weekly_holds_daily_and_writes_once_on_the_flush_day(env):
     code, rep = env.run()
     assert code == 0 and env.spy.written == ["garrytan/gbrain"] and len(env.spy.calls) == 1
     assert rep["staging"]["flushDay"] and rep["staging"]["flushedSuites"] == ["garrytan/gbrain"]
-    assert rep["staging"]["writerCalls"] == 1 and rep["issuesUpdated"] == 1
+    assert rep["staging"]["writerCalls"] == 1 and rep["issuesCreated"] == 1
     assert json.loads(env.journal.read_text())["repos"] == {}, "the flush settled the pending observations"
 
 
@@ -293,16 +343,117 @@ def test_writer_failure_keeps_pending_observations_and_the_next_flush_retries(en
 # --- sibling suites in one repository (Ruflo) ----------------------------------------------------------------------
 
 
-def test_a_held_sibling_keeps_its_pending_clock_when_another_suite_of_the_repo_flushes(env):
+def ruflo(skill="ruvnet/ruflo", **kwargs):
+    return finding(skill, "ruvnet/ruflo", **kwargs)
+
+
+def test_conflicting_sibling_identities_stop_the_run_before_any_write_even_when_one_is_held(env):
+    """The deployed writer refuses two suite identities for one upstream repository over the WHOLE poll. The staged
+    route must not narrow that to the flushed subset: an urgent sibling may not write while a conflicting one is held."""
     bootstrap(env)
-    env.state["findings"] = [
-        finding("ruvnet/ruflo", "ruvnet/ruflo", liveness=[dead(404)]),
-        finding("ruvnet/reasoningbank", "ruvnet/ruflo"),
-    ]
+    before = env.journal.read_bytes()
+    env.state["findings"] = [ruflo(liveness=[dead(404)]), ruflo("ruvnet/reasoningbank")]
+    code, rep = env.run()
+    assert code == 3 and env.spy.calls == [] and env.gh.issues == []
+    assert "identity conflicts for ruvnet/ruflo" in rep["unknownEvidence"][0]["detail"]
+    assert env.journal.read_bytes() == before, "a refused run observes nothing and saves nothing"
+    assert rep["staging"]["writerCalls"] == 0
+
+
+def test_an_absent_sibling_keeps_its_pending_state_when_another_suite_of_the_repo_flushes(env):
+    """Pending state of a suite that is not in today's poll is unresolved: it is never cleared by a sibling's flush."""
+    bootstrap(env)
+    env.state["findings"] = [ruflo("ruvnet/reasoningbank")]
+    assert env.run()[0] == 0 and env.spy.calls == []           # Tuesday: reasoningbank pends in the repository bucket
+    since = json.loads(env.journal.read_text())["repos"]["ruvnet/ruflo"]["pendingSince"]
+    env.state["now"] = WED
+    env.state["findings"] = [ruflo(liveness=[dead(404)])]       # reasoningbank is absent today; ruflo is urgent
     code, rep = env.run()
     assert code == 0 and env.spy.written == ["ruvnet/ruflo"]
-    assert rep["staging"]["heldSuites"] == ["ruvnet/reasoningbank"]
-    assert "ruvnet/ruflo" in json.loads(env.journal.read_text())["repos"], "the held sibling's observation is not cleared"
+    kept = json.loads(env.journal.read_text())["repos"]["ruvnet/ruflo"]
+    assert kept["pendingSince"] == since and "ruvnet/reasoningbank" in kept["suites"], "the sibling's clock is intact"
+    assert rep["staging"]["unresolvedSiblings"] == {"ruvnet/ruflo": ["ruvnet/reasoningbank"]}
+    assert rep["staging"]["urgent"][0]["outcome"] == "flushed-sibling-unresolved"
+
+
+def test_a_flushed_suite_is_rewritten_daily_while_a_sibling_stays_unresolved(env):
+    """Documented limit: the repository leaves the journal only when every suite the journal holds for it is resolved."""
+    bootstrap(env)
+    env.state["findings"] = [ruflo("ruvnet/reasoningbank")]
+    assert env.run()[0] == 0
+    env.state["findings"] = [ruflo(liveness=[dead(404)])]
+    for day in (WED, THU):
+        env.state["now"] = day
+        assert env.run()[0] == 0
+    assert env.spy.written == ["ruvnet/ruflo", "ruvnet/ruflo"], "the urgent suite is rewritten each run, as documented"
+    assert len(env.gh.titles("upstream:release")) == 1, "the real writer found the current umbrella and made no duplicate"
+
+
+def test_siblings_resolve_together_once_the_other_suite_flushes_too(env):
+    bootstrap(env)
+    env.state["findings"] = [ruflo("ruvnet/reasoningbank")]
+    assert env.run()[0] == 0
+    env.state["now"] = WED
+    env.state["findings"] = [ruflo(liveness=[dead(404)])]
+    assert env.run()[0] == 0 and "ruvnet/ruflo" in json.loads(env.journal.read_text())["repos"]
+    env.state["now"] = MON                                       # flush day: both suites present and flushed
+    env.state["findings"] = [ruflo()]
+    assert env.run()[0] == 0
+    assert "ruvnet/ruflo" in json.loads(env.journal.read_text())["repos"], "reasoningbank is still absent"
+
+
+# --- completion: a normal writer return is not a completed write -----------------------------------------------------
+
+
+def flush_day(env, adds=("alpha", "beta")):
+    bootstrap(env)
+    env.state["now"] = MON
+    env.state["findings"] = [finding(adds=adds)]
+
+
+def test_a_child_create_the_issuer_swallowed_is_repaired_in_the_same_run(env):
+    flush_day(env)
+    env.gh.failChild["[intake] garrytan/beta"] = 1               # the issuer returns None and carries on
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["repairedChildren"] == {"garrytan/gbrain": ["beta"]}
+    assert env.gh.titles("intake") == ["[intake] garrytan/alpha", "[intake] garrytan/beta"]
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_an_unrepaired_partial_write_keeps_the_journal_and_the_next_flush_repairs_a_current_umbrella(env):
+    flush_day(env)
+    env.gh.failChild["[intake] garrytan/beta"] = None            # GitHub keeps refusing the child
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-intake-missing"
+    assert rep["staging"]["flushed"][0]["outcome"] == "incomplete"
+    assert rep["unknownEvidence"][-1]["stopped"] is True
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"], "nothing cleared on a partial write"
+    umbrellas = env.gh.titles("upstream:release")
+    assert umbrellas == ["[upstream] garrytan/gbrain → v1"] and env.gh.titles("intake") == ["[intake] garrytan/alpha"]
+
+    env.gh.failChild.clear()                                      # GitHub recovers; the umbrella is already current
+    env.state["now"] = MON + dt.timedelta(days=1)                 # window-elapsed: the pending clock is older than a week
+    code, rep = env.run()
+    assert code == 0, "the issuer skips the current umbrella; the staged repair still creates the missing child"
+    assert rep["staging"]["repairedChildren"] == {"garrytan/gbrain": ["beta"]}
+    assert env.gh.titles("upstream:release") == umbrellas and "[intake] garrytan/beta" in env.gh.titles("intake")
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_a_failed_read_back_is_unverified_not_complete(env):
+    flush_day(env)
+    env.gh.failAfter = 1                                       # the writer's own snapshot works; the read back fails
+    code, rep = env.run()
+    assert code == 3 and "unverified" in rep["staging"]["incomplete"][0]["reason"]
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+
+
+def test_a_complete_write_clears_only_after_the_read_back_shows_it(env):
+    flush_day(env)
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["incomplete"] == [] and rep["staging"]["repairedChildren"] == {}
+    assert env.gh.titles("intake") == ["[intake] garrytan/alpha", "[intake] garrytan/beta"]
+    assert json.loads(env.journal.read_text())["repos"] == {}
 
 
 # --- rollback ------------------------------------------------------------------------------------------------------
@@ -328,12 +479,71 @@ def test_scheduled_apply_never_bootstraps(env, monkeypatch, capsys):
     assert env.spy.calls == [] and not env.journal.exists()
 
 
-def test_a_sibling_flush_without_the_other_suite_rewrites_daily_until_the_sibling_flushes(env):
-    """Documented limit: the repository leaves the journal only when every suite of it flushed."""
-    bootstrap(env)
-    env.state["findings"] = [finding("ruvnet/ruflo", "ruvnet/ruflo", liveness=[dead(404)]),
-                             finding("ruvnet/reasoningbank", "ruvnet/ruflo")]
-    for day in (TUE, WED):
-        env.state["now"] = day
-        assert env.run()[0] == 0
-    assert env.spy.written == ["ruvnet/ruflo", "ruvnet/ruflo"], "the urgent suite is rewritten each run, as documented"
+# --- journal cache across rerun attempts ---------------------------------------------------------------------------
+
+
+def _watcherSteps():
+    import pathlib
+    import yaml
+
+    workflow = yaml.safe_load((pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/upstream-watcher.yml").read_text())
+    for job in workflow["jobs"].values():
+        names = [step.get("name", "") for step in job.get("steps", [])]
+        if "Restore staging journal" in names:
+            return job["steps"], names
+    raise AssertionError("no job restores the staging journal")
+
+
+def test_journal_cache_is_attempt_unique_and_restored_before_the_run_and_saved_after_it():
+    steps, names = _watcherSteps()
+    restore, save = steps[names.index("Restore staging journal")], steps[names.index("Save staging journal")]
+    assert names.index("Restore staging journal") < names.index("Run upstream watcher") < names.index("Save staging journal")
+    unique = "upstream-staging-journal-${{ github.run_id }}-${{ github.run_attempt }}"
+    assert restore["with"]["key"] == unique and save["with"]["key"] == unique, \
+        "a rerun shares run_id; an immutable cache key must also carry the attempt"
+    assert unique.startswith(restore["with"]["restore-keys"]), "the latest attempt's entry is the prefix match"
+    assert restore["with"]["path"] == save["with"]["path"] == "generated-output/staging-journal.json"
+    assert "always()" in save["if"], "the advanced journal is saved even when the writer step exits 3"
+
+
+def test_rerun_attempts_never_collide_on_a_cache_key():
+    """Simulates the cache service: keys are immutable, restore takes the newest prefix match."""
+    cache = {}
+
+    def attempt(run_id, number, advance):
+        key = f"upstream-staging-journal-{run_id}-{number}"
+        hit = next((v for k, v in reversed(list(cache.items())) if k.startswith("upstream-staging-journal-")), None)
+        state = (hit or 0) + advance
+        assert key not in cache, "save would be refused: the key exists"
+        cache[key] = state
+        return state
+
+    assert attempt(7, 1, 1) == 1          # attempt 1 advanced the journal and saved it
+    assert attempt(7, 2, 1) == 2          # the rerun restores attempt 1's state, advances it and can save under its own key
+    assert attempt(8, 1, 1) == 3          # tomorrow's run restores the rerun's journal, not the first attempt's
+
+
+# --- the pre-write checks are the deployed writer's, over the whole poll -------------------------------------------
+
+
+@pytest.mark.parametrize("findings,conflict", [
+    ([finding(), finding("ruvnet/ruflo", "ruvnet/ruflo")], False),
+    ([finding("ruvnet/ruflo", "ruvnet/ruflo"), finding("ruvnet/reasoningbank", "ruvnet/ruflo")], True),
+    ([finding(), finding("garrytan/gstack", "garrytan/gbrain", kind="bootstrap")], False),
+    ([finding("A/x", "o/r"), finding("a/X", "O/R")], False),
+])
+def test_preflight_gives_the_same_verdict_as_the_deployed_writer(env, findings, conflict):
+    from scripts.upstream_watcher import staged_fanout
+    real = env.spy.real
+
+    def verdict(call):
+        try:
+            call()
+        except issuer.IdempotencyLookupError as exc:
+            return str(exc)
+        return None
+    writer = verdict(lambda: real(findings, apply=False))
+    staged = verdict(lambda: staged_fanout.preflightFindings(findings))
+    assert (staged is not None) == conflict == ("identity conflicts" in (writer or ""))
+    if conflict:
+        assert staged == writer

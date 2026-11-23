@@ -157,7 +157,15 @@ def before_schedule_correction(current):
     for after, before in changes:
         assert current.count(after) == 1
         current = current.replace(after, before, 1)
-    return current
+    # The attempt-unique journal cache key (#2493 review): both the restore and the save step, and its comment.
+    keyAfter = "key: upstream-staging-journal-${{ github.run_id }}-${{ github.run_attempt }}\n"
+    assert current.count(keyAfter) == 2
+    current = current.replace(keyAfter, "key: upstream-staging-journal-${{ github.run_id }}\n")
+    note = ("      # The cache key carries run_attempt: github.run_id is shared by every rerun attempt, and a cache key is immutable,\n"
+            "      # so a rerun that advanced the journal could not replace the entry the first attempt saved and a later run would\n"
+            "      # restore the stale one. restore-keys takes the most recently created entry, which is the latest attempt's.\n")
+    assert current.count(note) == 1
+    return current.replace(note, "")
 
 
 def test_ordinary_bodies_and_trigger_bytes_unchanged_except_authorized_read_scope():

@@ -105,6 +105,9 @@ jobs:
       # With UPSTREAM_BATCH_STAGING=weekly the schedule observes daily into the journal and writes only flushed or urgent
       # findings through that same legacy writer (--staged-fanout); the unstaged writer is not selected, so no
       # observation is written twice. A dispatched weekly fanout run is observation only and never writes.
+      # The cache key carries run_attempt: github.run_id is shared by every rerun attempt, and a cache key is immutable,
+      # so a rerun that advanced the journal could not replace the entry the first attempt saved and a later run would
+      # restore the stale one. restore-keys takes the most recently created entry, which is the latest attempt's.
       # The journal is required state, not a convenience: a cache miss or eviction FAILS CLOSED (every suite held,
       # nothing written, job red) until a human re-dispatches with staging_bootstrap=true. Nothing resets silently.
       - name: Restore staging journal
@@ -112,7 +115,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: generated-output/staging-journal.json
-          key: upstream-staging-journal-${{ github.run_id }}
+          key: upstream-staging-journal-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: upstream-staging-journal-
 
       - name: Run upstream watcher
@@ -217,7 +220,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: generated-output/staging-journal.json
-          key: upstream-staging-journal-${{ github.run_id }}
+          key: upstream-staging-journal-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload watcher report
         if: always()
