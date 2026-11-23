@@ -634,6 +634,8 @@ def main(argv: list[str] | None = None) -> int:
             problem = "writes only on the schedule event; a dispatched run is an observation (dry run)"
         elif apply and args.staging_as_of:
             problem = "--staging-as-of is for dry-run replays; a write uses the real clock"
+        elif apply and stagingConfig.bootstrap:
+            problem = "never bootstraps on a write: --staging-bootstrap is a no-write dispatch observation"
         if problem:
             print(f"[watcher] --staged-fanout {problem}; refusing before polling.", file=sys.stderr)
             return 1

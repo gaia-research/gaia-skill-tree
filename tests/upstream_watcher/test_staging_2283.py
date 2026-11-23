@@ -831,6 +831,14 @@ def test_workflow_scheduled_weekly_routes_to_staged_fanout_and_still_needs_v2_an
     assert "--staging-bootstrap" not in calls[0]
 
 
+def test_workflow_dispatched_weekly_fanout_apply_is_rejected_before_the_watcher(tmp_path):
+    result, calls = _run_block_with(tmp_path, "workflow_dispatch", {
+        "INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "fanout", "INPUT_APPLY": "true", "V2_ENABLED": "true",
+        "STAGING_INITIALIZED": "true"})
+    assert result.returncode == 1 and calls == []
+    assert "writes only on the schedule" in result.stdout + result.stderr
+
+
 def test_workflow_dispatch_staging_rules(tmp_path):
     for name, env, code, staged in [
         ("weekly-fanout", {"INPUT_STAGING": "weekly", "INPUT_CHILD_MODE": "fanout"}, 0, True),

@@ -77,10 +77,12 @@ def runStagedFanout(
         repo = _repoOf(finding)
         rows = batch.candidate_rows(finding)
         stager.prepare(finding, repo, rows)
+        # prepare() registers the repository's current rows and marks it seen; its journal annotations (pendingRows,
+        # pendingFirstSeen) are consumed only by the envelope planner, never by the legacy writer, so the return value
+        # is deliberately unused. A flushed legacy issue therefore reflects the current poll only (disclosed limit 1).
         row = stager.gate(finding, {"suite": repo, "action": "update", "newRows": []})
+        # The Stager keeps ONE row per repository; per-suite decisions are reported in flushedSuites / heldSuites.
         (held if row["decision"] == staging.DECISIONHOLD else flush).append(finding)
-        # The row is keyed per repository by the Stager; remember the suite so a held sibling is visible.
-        row["skillId"] = finding["skillId"]
 
     heldRepos = {_repoOf(f) for f in held}
     toWrite = flush + passthrough

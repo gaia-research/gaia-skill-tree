@@ -176,6 +176,10 @@ jobs:
           fi
           STAGED_FANOUT=false
           if [ "$STAGING" = weekly ] && [ "$MODE" = fanout ]; then STAGED_FANOUT=true; fi
+          if [ "$STAGED_FANOUT" = true ] && [ "$EVENT_NAME" != schedule ] && [ "${APPLY[0]}" = --apply ]; then
+            echo "::error::Weekly staged fanout writes only on the schedule; a dispatched run is a no-write observation (apply=false)."
+            exit 1
+          fi
           if { [ "$MODE" = batch ] || [ "$STAGED_FANOUT" = true ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then
             echo "::error::Staged issue writes require STEWARD_ISSUE_HYGIENE_V2=true and founder rollout approval."
             exit 1

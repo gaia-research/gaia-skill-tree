@@ -135,6 +135,10 @@ def before_schedule_correction(current):
          '            fi\n'),
         ('          STAGED_FANOUT=false\n'
          '          if [ "$STAGING" = weekly ] && [ "$MODE" = fanout ]; then STAGED_FANOUT=true; fi\n'
+         '          if [ "$STAGED_FANOUT" = true ] && [ "$EVENT_NAME" != schedule ] && [ "${APPLY[0]}" = --apply ]; then\n'
+         '            echo "::error::Weekly staged fanout writes only on the schedule; a dispatched run is a no-write observation (apply=false)."\n'
+         '            exit 1\n'
+         '          fi\n'
          '          if { [ "$MODE" = batch ] || [ "$STAGED_FANOUT" = true ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n',
          '          if { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then\n'),
         ('          if [ "$STAGED_FANOUT" = true ]; then\n'

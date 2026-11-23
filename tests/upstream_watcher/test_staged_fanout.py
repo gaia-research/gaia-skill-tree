@@ -319,3 +319,21 @@ def test_rollback_to_off_restores_daily_unstaged_writes_and_leaves_the_journal_a
     env.spy.calls.clear()
     code, rep = env.run()
     assert code == 0 and rep["staging"]["journal"]["status"] == "ok" and env.spy.calls == []
+
+
+def test_scheduled_apply_never_bootstraps(env, monkeypatch, capsys):
+    """A local caller can set GITHUB_EVENT_NAME, so the guard must also refuse a bootstrap on a write."""
+    assert env.run(bootstrap=True, initialized=False)[0] == 1
+    assert "never bootstraps on a write" in capsys.readouterr().err
+    assert env.spy.calls == [] and not env.journal.exists()
+
+
+def test_a_sibling_flush_without_the_other_suite_rewrites_daily_until_the_sibling_flushes(env):
+    """Documented limit: the repository leaves the journal only when every suite of it flushed."""
+    bootstrap(env)
+    env.state["findings"] = [finding("ruvnet/ruflo", "ruvnet/ruflo", liveness=[dead(404)]),
+                             finding("ruvnet/reasoningbank", "ruvnet/ruflo")]
+    for day in (TUE, WED):
+        env.state["now"] = day
+        assert env.run()[0] == 0
+    assert env.spy.written == ["ruvnet/ruflo", "ruvnet/ruflo"], "the urgent suite is rewritten each run, as documented"
