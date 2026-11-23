@@ -1375,6 +1375,12 @@ def build_benchmark_projection(check: bool) -> bool:
         return "nothing changed" not in result.stdout
 
 
+# Published name of the retrieval index inside docs/graph/arbor/. A plain constant
+# (asserted equal to buildArborSkillIndex.ARTIFACT by a test) so the Arbor step
+# never imports the index builder: its import-time failure must not block Arbor.
+ARBOR_INDEX_ARTIFACT = "skill-index.json"
+
+
 def build_arbor_projection(check: bool) -> bool:
     """Project immutable Arbor sources into the owned Class S artifact directory."""
 
@@ -1388,7 +1394,6 @@ def build_arbor_projection(check: bool) -> bool:
         replay,
         serializeRecord,
     )
-    from buildArborSkillIndex import ARTIFACT
 
     # One operation keeps every tracked Arbor output coherent (#2441): the
     # registry projection (profiles, runtime, edges.json) and the published
@@ -1425,7 +1430,7 @@ def build_arbor_projection(check: bool) -> bool:
         actual = {
             str(path.relative_to(committed)): path.read_bytes()
             for path in committed.rglob("*")
-            if (path.is_file() or path.is_symlink()) and str(path.relative_to(committed)) != ARTIFACT
+            if (path.is_file() or path.is_symlink()) and str(path.relative_to(committed)) != ARBOR_INDEX_ARTIFACT
         }
     if actual == expected:
         return registryStale
@@ -1444,7 +1449,7 @@ def build_arbor_projection(check: bool) -> bool:
     # Arbor owns this directory exclusively; stale cleanup cannot escape it.
     if committed.exists():
         for path in sorted(committed.rglob("*"), key=lambda item: len(item.parts), reverse=True):
-            if path == committed / ARTIFACT and path.is_file() and not path.is_symlink():
+            if path == committed / ARBOR_INDEX_ARTIFACT and path.is_file() and not path.is_symlink():
                 continue
             if path.is_file() or path.is_symlink():
                 path.unlink()

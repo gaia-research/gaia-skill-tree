@@ -222,3 +222,20 @@ def test_docs_pipeline_runs_both_arbor_steps_even_when_one_fails(tmp_path, monke
     assert buildDocs.main(["--check"]) == 1
     assert ran == ["arbor-projection", "arbor-skill-index"]
     assert f"{failing} exploded" in capsys.readouterr().err
+
+
+def test_arbor_projection_does_not_import_the_index_builder(tmp_path, arborRepo, monkeypatch):
+    # An import-time failure in the index builder must not block Arbor publication.
+    for module in ("buildArborSkillIndex", "gaia_cli.arborSkillIndex"):
+        monkeypatch.setitem(sys.modules, module, None)  # any import now raises ImportError
+    assert arborRepo.build_arbor_projection(check=False) is True
+    assert (tmp_path / "docs" / "graph" / "arbor" / "edges.json").is_file()
+    with pytest.raises(ImportError):
+        arborRepo.build_arbor_skill_index(check=False)
+
+
+def test_arbor_index_artifact_constant_matches_the_builder():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from buildArborSkillIndex import ARTIFACT
+
+    assert loadBuildDocs().ARBOR_INDEX_ARTIFACT == ARTIFACT
