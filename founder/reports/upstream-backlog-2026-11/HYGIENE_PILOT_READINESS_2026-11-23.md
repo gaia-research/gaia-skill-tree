@@ -1,83 +1,85 @@
-# Steward issue hygiene: fresh census and pilot readiness (2026-11-23)
+# Steward issue hygiene: fresh census and issue-bound pilot readiness (2026-11-23)
 
-Read-only. No issue was commented on, closed or edited by this work. `issueHygiene.writesEnabled` is still `false` on `main`; this PR changes no policy, registry or workflow. The Steward policy (A1-A5, ruling #10) is ratified. Ratification is not the deployment gate, and nothing here turns writes on.
+Read-only. No issue was commented on, closed or edited by this work. `issueHygiene.writesEnabled` is still `false` on `main`. This PR adds one read-only action emitter, its tests and this report; it changes no policy, registry or workflow.
+
+**Corrections to the first revision of this report (the earlier text was wrong on these):**
+
+1. `--max-closures 3` is a **cap, not an issue-ID allowlist**: `steward_issue_reconcile.py --apply-closures` closes the first N proven plans in manifest order. A pilot is now bound to named issues (section 5).
+2. The four `addyosmani/agent-skills` children are **released for exact-proof closure** by the 2026-11-15 Ruling 3 (section 4). I wrongly said they waited on the identity hold.
+3. #1925 and #2229 were not unexplained: they were an **authorized 2-issue pilot** (section 3).
+4. #2020 (A2 on `main`) is not executable (section 2).
 
 ## 1. Fresh census (canonical collector, unmodified)
 
-`python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree --out .gaia/steward/inputs/github-issues.json --baseline-state empty-store`, run 2026-11-23T07:13:35Z, 13 s, exit 0, authenticated (`auth: token`). The census file is gitignored; its SHA-256 is `4d0979b5ca064eaf…`.
+`python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree --out .gaia/steward/inputs/github-issues.json`, last run **2026-11-23T08:30:57Z**, exit 0, authenticated. The census file is gitignored.
 
 | Evidence | Result |
 |---|---|
-| Open issues | **259 listed = 259 expected** (`openIssuesCount` metadata equals `listedItems`); 7 pull requests excluded, so **252 open issues** in the reconciliation. Paginated 7/7 pages, plus 3 confirm pages (the second walk agrees). |
-| Closed history | all-time closed-issue count **733, verified** by the independent `search/issues` cross-check; `completeness.closed.complete = true`; 84 rows in the 30-day window. |
-| Closed umbrellas | read **by label** (`upstream:release`, `upstream:bootstrap`), 2 pages, **no age window**, `complete = true`. This is not the 30-day substitute. |
-| Identity and freshness | `repo = gaia-research/gaia-skill-tree`; `fetchedAt` is the run time; reconcile accepted it as `complete` with 0 not-evaluated items. |
-| Registry and workflows | local checkout at `main` 5e9e12d7; workflow listing `complete`; `a5Disabled: []` so A5 stays Class B/C. |
+| Open issues | **252 open issues** (261 listed items less 9 pull requests, the two newest being #2493 and #2494). The listing count equals the expected `openIssuesCount`; paginated plus a confirm walk. |
+| Closed history | all-time closed count **733, verified** by the independent `search/issues` cross-check; `completeness.closed.complete = true`. |
+| Closed umbrellas | read **by label** (`upstream:release`, `upstream:bootstrap`), **no age window**, `complete = true`. |
+| Identity and freshness | `repo = gaia-research/gaia-skill-tree`; reconcile accepted it as `complete`, 0 not-evaluated. |
+| Reconciliation | manifest `30ce46cd47fa`: **48 proven closures held as debt** (47 `A1-child-curated` + 1 `A2-umbrella-synced`, see #2020 below). |
 
-The closed-issue baseline was seeded (`empty-store`: no prior artifact is retrievable in this Cloud environment). It is a diagnostic written only after the whole census proved complete, and it gates no write. It is not proof of completeness; the live count cross-check above is.
+## 2. The 81-record baseline and the 48 prepared rows (no reclassification)
 
-Reconciliation: `scripts/steward_issue_reconcile.py` against that census, manifest `f00822a63781`: `census complete`, **48 proven closures held as debt** (`issueHygiene.writesEnabled is false`), 0 plans, 0 founder questions.
+- **47 of the 48 prepared A1 rows are executable** and byte-identical to their prepared snapshot. The 48th, #1925, was closed by the pilot in section 3.
+- 2 of the 81 baseline rows have closed since the 2026-11-21 verification: #1925 (A1) and #2229 (A2). The other 79 are open with unchanged body digests, and the held, reconciled, structural and decision rows keep their status and locks.
+- **#2020 is not executable, despite `main` reconciling it as A2.** `main`'s reconcile treats the Superpowers umbrella (v7.0.1) as synced, but the hardened pilot gate on the unmerged `dev/steward-continuation-2026-11-23` (commit `2e7087d76`) reports it fails closed as class B `legacy-component-add-unresolved` (a legacy `componentAdds` identity guard that `main` lacks). It is also tied to the unapproved v7.0.2. **Do not close #2020 with `main`'s executor.** This is a false-positive A2 on `main` that the dev branch fixes.
+- No new contradictions. The two known HIGH-PRIORITY closed-umbrella discrepancies (#1796 `ruvnet/agentdb`, #1823 `heygen-com/hyperframes`) are preserved, not reconciled.
 
-## 2. Against the 81-record baseline and the 48 prepared rows (no reclassification)
+## 3. Existing closures #1925 and #2229: authorized, receipts not recoverable from here
 
-| Question | Answer |
-|---|---|
-| Of the 48 prepared A1 rows, how many now qualify for an executable A1 action? | **47.** All 47 are still open, byte-identical to their prepared snapshot (body SHA and `updatedAt` match), and the canonical reconciler independently re-proves each as `A1-child-curated` (`confidence: proven`). |
-| Held? | **1: #1925** is no longer open. It was closed by the A1 rule at 2026-11-23T01:28:12Z (see §3). |
-| A new executable row outside the 48? | **1: #2020**, A2 (`obra/superpowers`, umbrella for **v7.0.1**, registry is at v7.0.1). The baseline had it as "requires approved version synchronization" for v7.0.2. Not in the pilot: the rule proves the umbrella's own version is synced, but closing it is a Superpowers decision tied to the unapproved v7.0.2. It stays with the founder, and I did not reclassify it. |
-| Baseline rows already changed or closed | **2 of 81 closed since the 2026-11-21 verification: #1925 (A1) and #2229 (Matt Pocock umbrella, A2).** The other 79 are open with body digests unchanged. |
-| Held rows | The 26 explicitly held, 4 registry-reconciled, 1 structural, 1 founder-decision rows are unchanged: #1833 / #1835 / #2002 / #2227 still held (founder locks Q-08ecd62d and Q-bfd37238, `upstream-needs-info-hold`, `registry-version-differs`). |
-| Newly detected contradictions | **None new.** Both HIGH-PRIORITY `closeout-discrepancy` items are the known ones and are preserved, not reconciled: closed umbrella #1796 `ruvnet/agentdb` v3.41.2 (`registry-behind-closure`, registry v3.10.0) and #1823 `heygen-com/hyperframes` v0.8.207 (`unfinished-children:1`). |
+- **Authority:** `founder/steward/decisions/steward-issue-hygiene-pilot-2026-11-23.json` (on `dev/steward-continuation-2026-11-23`, not yet on `main`) records the founder directive on PR #2491 (comment 7086954155): *"Authorize a live pilot of up to two A1/A2 issue closures after independent Terra verification. Stop on any failed proof or unexpected outcome. Broader activation requires separate authorization."* `writesEnabled` stays false globally.
+- **Execution:** the handover `founder/handovers/2026-11-23-steward-continuation-checkpoint.md` (same branch) records one canonical run of `steward_issue_reconcile.py --apply-closures`: #2229 (A2-umbrella-synced) closed `completed`, comment 7089159651; #1925 (A1-child-curated) closed `completed`, comment 7089164073. It records `receiptProblem(rec, action) == None` for both rows in `.gaia/steward/issue-hygiene/receipts/pilot-2026-11-23.jsonl`, a shared pilot budget count of 2, and `POLICY.yaml` untouched. Both slots are consumed.
+- **Receipts, recoverability:** the receipts file lives in `.gaia/` on the Steward host named in the handover ("Termux host"). I looked for it everywhere reachable from Cloud: the repository (no tracked receipts), the `steward/ledger` and `dev/steward-continuation-2026-11-23` branches, and Actions artifacts (`steward-receipts` artifacts exist only for 2026-11-21 and 2026-11-22, before the closures; none after). **It is not recoverable from GitHub or CI.** What GitHub does preserve and anyone can verify: the marker comments, the `completed` close events, the closer identity (`mbtiongson1`), no reopen, and umbrella #1835 untouched. **Action for the founder: copy `pilot-2026-11-23.jsonl` off that host and keep it (record its SHA-256 here) before any further run on it.** The new pilot below uses a different receipts name so the two cannot collide.
+- Closing a child fires `Upstream Close Children`. For #1925 and #2229 it ran and concluded success (it was gated on `vars.STEWARD_ISSUE_HYGIENE_V2 == 'true'`, so that variable appears to be set now; repository variables are not readable from Cloud, so this is an inference). I did not inspect its steps beyond the conclusion; #1835 shows no activity from it.
 
-## 3. Finding to acknowledge: two closures already happened
+## 4. The Addy Osmani ruling
 
-Two baseline issues were closed about six hours before the census, by the founder's own account, using the Steward closure marker:
+`issue-question-q-2568173e.json`, Ruling 3 (2026-11-15, B. Records and version sync, migration still deferred): *"Close the four children with proof, sync the version under the existing identifiers."* The released scope is exactly #2008, #2013, #2014, #2015 for **A1 proof-based reconciliation only**, plus version-only sync under existing identifiers with fresh human umbrella approval. **Handle migration (`addy-osmani` to `addyosmani`) and published-ID renames remain held.**
 
-| Issue | Rule | Closed (UTC) | Evidence on GitHub |
-|---|---|---|---|
-| #2229 `mattpocock/skills → v1.3.2` | A2-umbrella-synced | 2026-11-23T01:27:51Z | marker comment `gaia-steward-closure:upstream-release:mattpocock/skills@v1.3.2:2b0e0834`, `state_reason: completed` |
-| #1925 `[intake] garrytan/article-enrichment` | A1-child-curated | 2026-11-23T01:28:12Z | marker comment `gaia-steward-closure:upstream-candidate:garrytan/gbrain:article-enrichment:99279ff9`, cites manifest `d36e6eff`, Q-bfd37238, the registry record and a preserved-payload digest |
+Consequences: the four children are eligible (they are among the 47). Closing one changes no identifier, registry, user-tree or published surface. They are not in this pilot only to keep it to one family; a later authorization may include them without any identity step. #2002 (the umbrella) stays open and held.
 
-- Neither appears in any commit or PR on `main`, so the work was done outside the repo (consistent with the documented throwaway-checkout pilot procedure). I did not perform or request them.
-- **Independently verifiable from GitHub:** marker, closing event, `completed` reason, closer identity (`mbtiongson1`), no reopen.
-- **Not independently verifiable from the repo:** the receipts (`.gaia/steward/issue-hygiene/receipts/*.jsonl`) are gitignored and local, and the closing comment does not carry `stewardOwner` or `worker`, which the policy requires on every receipt. **The attribution requirement can currently be checked only by whoever holds that checkout.** Before any further closure, the pilot receipts should be preserved somewhere reviewable (for example attached to the pilot PR or report) and the `stewardOwner` / `worker` values recorded verbatim.
-- Net effect: these two closures are consistent with the A1/A2 allowlist (the census re-proves the same class of rows). Whether they count as "the pilot" is the founder's call; this report treats them as already-executed live closures and gives a new, disjoint set below.
+## 5. Pilot: three exact issue-bound actions
 
-## 4. Pilot readiness: exact IDs
+**Why not `--max-closures 3`:** it takes the first three proven plans in manifest order, so any newly proven lower-numbered row would take a slot silently. `scripts/steward_issue_pilot_actions.py` (new, read-only) builds the actions with the canonical `reconcile`, `planClosures` and `closureAction` for **exactly the named issues**. It refuses, writing nothing, if any named issue has no proven plan, an issue repeats, more are named than `maxClosuresPerRun`, `--repo` is not the census repository, or the census is not complete and fresh. The existing executor then performs each action: `steward_issue_close.py` closes exactly `params.issue` and nothing else.
 
-Recommended first pilot, **3 A1 closures**, all `garrytan/gbrain` children under umbrella #1835, covered by the 2026-11-15 ruling for the 67 baseline `garrytan/*` children (Q-bfd37238: "Close the children whose skill is in the registry, each with per-row proof and a receipt"):
+| Issue | Key | Rule | `closureSha8` | `itemSha256` (prefix) |
+|---|---|---|---|---|
+| #1926 | `upstream-candidate:garrytan/gbrain:ask-user` | A1-child-curated, `completed` | `368ab342` | `c868e9071e6a855c` |
+| #1929 | `upstream-candidate:garrytan/gbrain:brain-ingest-gate` | A1-child-curated, `completed` | `38ff0e0a` | `f8a08e21de73e40a` |
+| #1930 | `upstream-candidate:garrytan/gbrain:brain-link-discipline` | A1-child-curated, `completed` | `3fee4c8d` | `a38ba9bb4956ed45` |
 
-| Issue | Candidate | Registry record | Proof |
-|---|---|---|---|
-| #1926 | `garrytan/ask-user` | `registry/named/garrytan/ask-user.md` (`status: named`, 2★) | evidence `…/gbrain/blob/main/skills/ask-user/SKILL.md`; record `links.github` = `…/blob/v0.60.474.0/skills/ask-user/SKILL.md` |
-| #1929 | `garrytan/brain-ingest-gate` | `registry/named/garrytan/brain-ingest-gate.md` | same pattern |
-| #1930 | `garrytan/brain-link-discipline` | `registry/named/garrytan/brain-link-discipline.md` | same pattern |
+Both digests are independent of unrelated census churn, and were identical across my 08:28Z and 08:30Z emissions, so they can be compared at execution time. Proof is the exact repo and file match of the candidate evidence URL to `links.github` of `registry/named/garrytan/<slug>.md` (git ref differs: `main` vs release tag, which the rule tolerates, shown on each closing comment as `ref-differs`), under founder authority Q-bfd37238 (2026-11-15: close the baseline `garrytan/*` children whose skill is in the registry, each with per-row proof and a receipt; new candidates, #2276, skip-child-gate, trust/rank stay held).
 
-**Independent proof (re-derived without the reconcile code, over all 47):** parsed each issue body (suggested id and evidence URL) and each registry file's `links.github`. The repo, owner and file path are an exact match for **47 / 47**. The git ref differs for 47 / 47 (`main` vs a release tag or version): the rule explicitly tolerates this, and it is shown on every closing comment (`ref-differs`). All 47 registry records have `status: named`, and none of the 47 is a pull request. The three pilot records (and `garrytan/gbrain`) contain no `frozen` marker; I did not grep the other 44. **Live re-read at 2026-11-23T07:29Z** of all 47 plus #1926/#1929/#1930 again: open, not locked, `updatedAt` equal to the census, 0 comments, timeline events limited to `labeled` (reactions were not inspected); no reopen or objection history.
+**Evidence gathered now (no write to GitHub):**
+- Fresh census 2026-11-23T08:30:57Z, complete (section 1).
+- **Executor gate:** in a throwaway copy with `writesEnabled: true` and the fresh census, `executor.gateClosure` returned the re-derived plan (A1, `completed`) for all three actions, with no forge built. The gate itself re-checks the closure authority record, rule allowlist, per-run and hourly budgets, receipt path, census freshness and repository, and the manifest, closure and item digests.
+- **Live re-read, 08:31Z:** all three open, unlocked, `updatedAt` equal to the census (2026-09-23), 0 comments; timeline events are `labeled` plus `cross-referenced` (the latter created by this PR's text mentioning the numbers; they are not comments or edits).
 
-**Not in the pilot, and why:** the 4 `addyosmani/agent-skills` A1 rows (#2008, #2013, #2014, #2015) are proven but sit under Q-2568173e ("migration of published addy-osmani/* identities is deferred"), so they follow after the gbrain pilot. #2020 per §2.
+**To run it (founder-authorized, at execution time; the actions are bound to the census they were built from and go stale after 6 hours, so emit them immediately before):**
 
-### How to run it (existing procedure, no new tooling)
+```
+python scripts/steward_issue_census.py --repo gaia-research/gaia-skill-tree
+python scripts/steward_issue_pilot_actions.py --issue 1926 --issue 1929 --issue 1930 \
+    --repo gaia-research/gaia-skill-tree --receipts pilot-b-2026-11-23.jsonl
+# compare each printed itemSha256 and closureSha8 with the table above; stop on any difference, then, per issue:
+python scripts/steward_issue_close.py --action .gaia/steward/pilot/ACTION-<N>.json \
+    --repo gaia-research/gaia-skill-tree --run-id pilot-b-2026-11-23 \
+    --steward-owner "<accountable Steward owner>" --worker "<this worker>"
+```
 
-Authorization lives with the founder. This is the documented throwaway-checkout pilot from the `gaia-steward-issue-hygiene` skill, not a new procedure:
+Run in a throwaway checkout whose copy of `POLICY.yaml` has `issueHygiene.writesEnabled: true` (never committed), one action at a time, stopping at the first outcome that is not `closed`. The executor refuses without both attribution values (exit 2, `attribution-missing`) and reserves the closure budget before the forge is called.
 
-1. Copy the checkout to a throwaway directory. In that copy only, set `issueHygiene.writesEnabled: true` and `maxClosuresPerRun: 3`. Do not commit the edit.
-2. Refresh the census (so every re-read gate is fresh), then:
-   ```
-   python scripts/steward_issue_reconcile.py --apply-closures \
-     --receipts .gaia/steward/issue-hygiene/receipts/pilot-2026-11-23.jsonl --i-understand-writes \
-     --repo gaia-research/gaia-skill-tree --max-closures 3 \
-     --steward-owner "<accountable Steward owner>" --worker "<this worker>"
-   ```
-3. Verify each closure: the receipt names `stewardOwner` and `worker`, `before: open`, `after: closed`, the exact proof; the closing comment's marker is present once; the issue is `completed`. The executor re-reads the live issue and refuses with `stale-skip` on any change. Then **preserve the receipts file**.
+**Verification after each closure:** the receipt in `pilot-b-2026-11-23.jsonl` has `outcome: closed`, `stewardOwner` and `worker`, `before` open and `after` closed, the exact proof; the marker comment appears once; the issue is `completed`; the parent umbrella #1835 is untouched. **Durable receipts:** copy `pilot-b-2026-11-23.jsonl` (and `pilot-2026-11-23.jsonl`) out of the throwaway checkout, record both SHA-256 values in this report's record, and attach the files to the pilot PR or commit them verbatim; `.gaia/` is gitignored and does not survive the container.
 
-The executor already enforces the A1-A5 allowlist, attribution (exit 2 / `attribution-missing`), at most 10 closures a run and 25 an hour, live re-read with `expectedSnapshot`, reopened-issue respect, and a record-before-call budget. No code change was needed or made.
+**Executor version.** The commands above use `main`'s executor. The earlier pilot ran from the hardened, unmerged `dev/steward-continuation-2026-11-23` (a `--pilot-decision` gate, a git-common-dir shared budget, strict stop on any non-`closed` outcome, the #2020 identity guard). I have not run my emitter against that branch's `gateClosure`; if the founder prefers the hardened path, merge it first and re-validate the emitter's output there.
 
-## 5. After a successful pilot
+## 6. Authorization needed
 
-To let the existing bounded Steward executor continue passes without a decision per issue, the only change is the committed policy switch: `founder/steward/POLICY.yaml` `issueHygiene.writesEnabled: false → true` (the ratified record already exists, and `maxClosuresPerRun` stays 10). That edit is **not prepared as a PR here**: merging it is itself the activation, so it should be opened by the founder, or by the lead on explicit instruction, once the pilot receipts are verified. The remaining A1 backlog at that point is 44 gbrain/agent-skills children, plus #2020 and the held rows, which stay held by their own locks.
+The 2026-11-23 pilot decision capped live closures at two and states broader activation needs separate authorization. Running these three therefore needs a **new, separate authorization**: closures #1926, #1929, #1930 only, by the procedure above, stopping on any failed proof or unexpected outcome, with a named owner and worker. After a verified pilot, flipping `issueHygiene.writesEnabled` is a separate decision; it is not prepared as a PR (merging it is the activation).
 
-## 6. Limits of this evidence
+## 7. Independent review
 
-- The census, reconciliation and independent re-derivation were run in an ephemeral Cloud container; the artifacts under `.gaia/` and the scratchpad are not committed. They can be reproduced with the commands above; the census SHA-256 and manifest `f00822a63781` identify this run.
-- Independent review by `pi-reviewer` (Terra) was not available in Cloud; none was substituted.
+Independent Terra review through the central `pi-reviewer` route could not be obtained: that route is not reachable from this Cloud environment (no `pi` binary, no credentials), and a Claude reviewer would be a self-review. Nothing was substituted. Reviewer packet for the external Terra run: head `ec1ca3d8…` plus the commit that carries this revision; check (1) `steward_issue_pilot_actions.py` binds only to the named issues and refuses all-or-nothing, (2) it composes `reconcile`/`planClosures`/`closureAction` unchanged and never builds a forge, (3) `tests/steward/issuehygiene/test_pilot_actions.py` (4 tests; run with `PYTHONPATH=src:. python -m pytest tests/steward/issuehygiene/test_pilot_actions.py`), (4) every claim in this report against the census, executor docs and decision records cited.

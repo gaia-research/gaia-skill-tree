@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Emit issue-bound ``forge.close_issue`` actions for an explicit list of issues (#2130 pilot).
+
+    python scripts/steward_issue_pilot_actions.py --issue 1926 --issue 1929 --issue 1930 \
+        --repo gaia-research/gaia-skill-tree --receipts pilot-2026-11-23.jsonl
+
+``steward_issue_reconcile.py --apply-closures --max-closures N`` is a CAP, not an allowlist: it closes the first N
+proven plans in manifest order, so a new proven row with a lower number silently takes a pilot slot. This script
+binds the pilot to named issues instead, using the same canonical builders and the same executor.
+
+Read-only against GitHub: it reads the checkout census, reconciles it with the canonical ``reconcile``, plans with the
+canonical ``planClosures`` (ignoring the policy switch, exactly as the reconcile dry-run's own count does) and writes one
+``ACTION-<issue>.json`` per requested issue under ``--out-dir`` (default ``.gaia/steward/pilot``). Each file is the
+``params`` of a ``forge.close_issue`` action, built by ``closure.closureAction``. It performs no closure; the existing
+executor does, one action at a time::
+
+    python scripts/steward_issue_close.py --action .gaia/steward/pilot/ACTION-1926.json \
+        --repo gaia-research/gaia-skill-tree --run-id pilot-2026-11-23 \
+        --steward-owner "<owner>" --worker "<worker>"
+
+Refuses (exit 2, nothing written) when the census is not complete and fresh, when ``--repo`` is not the census
+repository, when an issue is repeated, when more issues are named than ``maxClosuresPerRun`` allows, or when ANY named
+issue has no proven closure plan (the reason from the manifest is printed). Actions are bound to the census they were
+built from: the executor re-derives the proof and refuses a stale one, so emit them just before running them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gaia_cli.steward.clock import utcNow  # noqa: E402
+from gaia_cli.steward.issuehygiene.census import loadCensus  # noqa: E402
+from gaia_cli.steward.issuehygiene.closure import ActionRefused, closureAction, planClosures  # noqa: E402
+from gaia_cli.steward.issuehygiene.executor import PLAN_CEILING, RECEIPTDIR, receiptFor, sameRepo  # noqa: E402
+from gaia_cli.steward.issuehygiene.outcomes import OutcomeStoreError, donePairs  # noqa: E402
+from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions  # noqa: E402
+from gaia_cli.steward.issuehygiene.reconcile import reconcile, workflowProbesFor  # noqa: E402
+from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex  # noqa: E402
+from gaia_cli.steward.issuehygiene.sensor import CENSUS_INPUT, observedDigest  # noqa: E402
+from gaia_cli.steward.policy import PolicyError, StewardPolicy  # noqa: E402
+
+EXIT_OK = 0
+EXIT_REFUSED = 2
+DEFAULT_OUT = Path(".gaia/steward/pilot")
+
+
+def refuse(message: str) -> int:
+    print(f"refusing: {message}", file=sys.stderr)
+    return EXIT_REFUSED
+
+
+def parseArgs(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--issue", type=int, action="append", required=True, metavar="N",
+                        help="an issue to bind an action to (repeat for each; every one must be proven)")
+    parser.add_argument("--repo", required=True, help="owner/name; must be the census repository")
+    parser.add_argument("--receipts", required=True, metavar="NAME.jsonl",
+                        help="receipts file name under .gaia/steward/issue-hygiene/receipts/ (shared by the actions)")
+    parser.add_argument("--root", type=Path, default=REPO_ROOT, help="repository checkout (default: this repo)")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="where ACTION-<issue>.json files go")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parseArgs(argv)
+    root = args.root.resolve()
+    issues = args.issue
+    if len(set(issues)) != len(issues):
+        return refuse("an issue is named twice")
+    receiptRelative = (RECEIPTDIR / args.receipts).as_posix()
+    try:
+        receiptFor(root, receiptRelative)
+    except ActionRefused as exc:
+        return refuse(str(exc))
+    try:
+        policy = StewardPolicy.load(root).issue_hygiene
+    except PolicyError as exc:
+        return refuse(f"steward policy unreadable: {exc}")
+    if len(issues) > policy.maxClosuresPerRun:
+        return refuse(f"{len(issues)} issues named; issueHygiene.maxClosuresPerRun is {policy.maxClosuresPerRun}")
+    now = utcNow()
+    census = loadCensus(root / CENSUS_INPUT, now=now, maxAgeSeconds=policy.maxCensusAgeSeconds)
+    if not census.status.complete:
+        return refuse(f"census is {census.status.status}; nothing is proven")
+    if not sameRepo((census.document or {}).get("repo"), args.repo):
+        return refuse("--repo does not name the census repository")
+    manifest = reconcile(census, buildRegistryIndex(root), policy, now, workflowDisabled=workflowProbesFor(census, policy),
+                         decisionRecords=loadIssueDecisions(root))
+    try:
+        recorded = donePairs(root)
+    except OutcomeStoreError as exc:
+        return refuse(f"closure outcomes unreadable: {exc}")
+    plans = {plan["issue"]: plan for plan in
+             planClosures(manifest, replace(policy, writesEnabled=True, maxClosuresPerRun=PLAN_CEILING), done=recorded)}
+    byIssue = {item["issue"]: item for item in manifest["items"]}
+    missing = [number for number in issues if number not in plans]
+    if missing:
+        for number in missing:
+            item = byIssue.get(number)
+            why = ("not an open issue in this census (closed or absent)" if item is None else
+                   f"authority={item['authority']} state={item['state']} rule={item['ruleId']} "
+                   f"notProven={item.get('notProven')}")
+            print(f"#{number}: no proven closure plan: {why}", file=sys.stderr)
+        return refuse("a named issue is not proven; no action was written")
+    digest = observedDigest(manifest)
+    out = args.out_dir if args.out_dir.is_absolute() else root / args.out_dir
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for number in issues:
+        action = closureAction(plans[number], receiptRelative, digest, args.repo)
+        target = out / f"ACTION-{number}.json"
+        target.write_text(json.dumps(action, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        written.append({"issue": number, "key": action["key"], "ruleId": action["ruleId"], "file": str(target),
+                        "itemSha256": action["itemSha256"], "closureSha8": action["closureSha8"]})
+    print(json.dumps({"censusFetchedAt": manifest["censusFetchedAt"], "manifestSha256": digest,
+                      "receiptPath": receiptRelative, "actions": written}, sort_keys=True))
+    return EXIT_OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())
