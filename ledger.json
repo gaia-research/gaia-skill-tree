@@ -1,5 +1,5 @@
 {
- "generation": 2165,
+ "generation": 2166,
  "lane": {
   "entries": [
    {
@@ -6586,14 +6586,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T15:55:27.604998Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by pi:reviewer-shared (pi, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-11-24T15:32:19.273724Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T15:55:27.604998Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -170940,6 +170946,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
      "emittedAt": "2026-11-24T15:32:19.273724Z",
      "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:1:reverify:1",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "All three pinned-history fetches exited 4: 24 newer completed runs were absent from the pins, so byte-identical independent recomputation could not occur against the live latest sample. Candidate applies cleanly to integration HEAD and supplied calculations match the build rows, so rebuild against a fresh sample.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -170958,7 +170971,8 @@
       "ruling": "steward-wave2a-reverify-2026-11-24",
       "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T15:55:27.604902Z",
+     "status": "done",
      "stepId": "verify:e23dff29af5e:1:reverify:1",
      "type": "agent.verify"
     },
@@ -171036,6 +171050,18 @@
      "model": "gemini-4-hydrogen",
      "role": "builder",
      "stepId": "build:2c52f1cc3fc6:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T15:55:27.604998Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:e23dff29af5e:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -171617,7 +171643,8 @@
    ],
    "mode": "full",
    "modelIds": [
-    "gemini-4-hydrogen"
+    "gemini-4-hydrogen",
+    "pi"
    ],
    "mutated": true,
    "nextAction": "perform pending verification action(s), record each with `gaia steward full record run-20261123T020733Z-02002a51 <stepId> --input FILE`, then `gaia steward full run --resume run-20261123T020733Z-02002a51`",
@@ -174373,11 +174400,11 @@
      "stepId": "phase:report"
     },
     {
-     "at": "2026-11-24T15:32:19.273724Z",
+     "at": "2026-11-24T15:55:27.604902Z",
      "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
      "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:1:reverify:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:e23dff29af5e:1:reverify:1"
     },
     {
@@ -174396,7 +174423,7 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-23T03:36:40.160569Z"
+   "updatedAt": "2026-11-24T15:55:27.604902Z"
   },
   "run-20261123T041231Z-5d4ed4e6": {
    "actions": [
@@ -177192,7 +177219,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T15:53:39.789475Z",
+ "updatedAt": "2026-11-24T15:55:27.642404Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185030,22 +185057,28 @@
      "stepId": "build:e23dff29af5e:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T15:55:27.604998Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:e23dff29af5e:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
+   "blockedReason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - All three pinned-history fetches exited 4: 24 newer completed runs were absent from the pins, so byte-identical independent recomputation could not occur agains",
    "branch": "steward/b/workflow-hygiene-e23dff29af5e",
-   "build": {
-    "agentId": "hydrogen-builder-e23dff29af5e",
-    "attempt": 1,
-    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-e23dff29af5e.diff",
-    "dispatchId": "dispatch-44c874f494c7c70e52f0",
-    "noChange": false,
-    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-e23dff29af5e.proof.json",
-    "recordedAt": "2026-11-23T03:33:31.737356Z",
-    "summary": "Add job-level timeout-minutes (meta-guard: 5, apex-gate: 30, system-wide-cap: 5) to .github/workflows/meta-guard.yml from sampled history and no-history install-build-test rule (commit 33988237e)."
-   },
+   "build": null,
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T02:17:51.470970Z",
    "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
    "dispatchId": "dispatch-44c874f494c7c70e52f0",
@@ -185068,6 +185101,12 @@
      "from": "escalated",
      "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T15:55:27.604998Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - All three pinned-history fetches exited 4: 24 newer completed runs were absent from the pins, so byte-identical independent recomputation could not occur agains",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
@@ -185077,20 +185116,29 @@
      "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
     }
    ],
-   "priorVerifications": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261124T150738Z-27446a3894bebe82",
+     "ruling": "steward-wave2a-reverify-2026-11-24",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/build-e23dff29af5e.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
+   "state": "blocked",
+   "updatedAt": "2026-11-24T15:55:27.604998Z",
    "verification": {
-    "receipt": "steward-20261124T150738Z-27446a3894bebe82",
+    "agentId": "pi:reviewer-shared",
+    "rationale": "All three pinned-history fetches exited 4: 24 newer completed runs were absent from the pins, so byte-identical independent recomputation could not occur against the live latest sample. Candidate applies cleanly to integration HEAD and supplied calculations match the build rows, so rebuild against a fresh sample.",
+    "recordedAt": "2026-11-24T15:55:27.604998Z",
     "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87": {
