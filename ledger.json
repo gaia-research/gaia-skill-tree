@@ -1,5 +1,5 @@
 {
- "generation": 2158,
+ "generation": 2159,
  "lane": {
   "entries": [
    {
@@ -7032,7 +7032,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T09:44:36.719224Z",
-   "expiresAt": "2026-11-24T10:15:14.864860Z",
+   "expiresAt": "2026-11-24T10:15:25.082358Z",
    "holder": "run-20261124T094436Z-9fd920f0"
   }
  },
@@ -175747,6 +175747,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
    "finishedAt": null,
    "floor": {
@@ -175778,8 +175779,24 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
-   "phases": {},
+   "phase": "reobserve",
+   "phases": {
+    "verify": {
+     "deferred": [],
+     "expired": [
+      "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+      "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+      "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+      "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+      "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+      "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
+      "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+      "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729"
+     ],
+     "results": [],
+     "status": "ok"
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
@@ -175795,6 +175812,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-11-24T09:45:23.753192Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [],
@@ -175846,7 +175869,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:45:14.879726Z",
+ "updatedAt": "2026-11-24T09:45:25.083882Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
