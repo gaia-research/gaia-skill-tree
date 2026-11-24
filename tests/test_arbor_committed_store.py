@@ -221,5 +221,10 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
     for runtime in runtimes(store):
         applicability = runtime["applicability"]
         if runtime["subject"]["id"] != "obra/receiving-code-review":
-            # Every Arbor I seed subject cites the exact upstream bytes it was read from.
-            assert applicability["instruction"]["status"] == "baseline-observed", runtime["subject"]
+            assert applicability["applicable"] is True, runtime["subject"]
+            expectedStatus = (
+                "immutable-ref"
+                if applicability["instruction"]["refKind"] == "commit"
+                else "baseline-observed"
+            )
+            assert applicability["instruction"]["status"] == expectedStatus, runtime["subject"]

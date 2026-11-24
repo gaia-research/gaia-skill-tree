@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "mbtiongson1 — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 11-13, 27-61 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-preview/SKILL.md (sha256 972f4727585bf86c5ef3a63dcd8747e9a564680f768add291be735217b88a407); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person asks for a hosted preview of an explicit branch; changes needed for that preview are committed, and a coworker's occupied slot is not overwritten without coordination. Local previews and production deployments are out of scope.",
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-preview.v1",
+      "declarationSource": "9ad92514b28883702be4c1a7f1691c14df2fb5dcfafb9a804fa7df2a9321b370",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "dispatch-hosted-branch-preview",
+      "interpretationSource": null,
+      "rationale": "The workflow says “Commit and push all local changes to the current branch” (line 29), then “Dispatch the preview workflow” (line 31). It reports the preview address only after success and treats contention separately (lines 41–61). Falsified if a requested preview with no slot conflict must wait for a fresh dispatch approval.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "6ecb1527c5921f40dc6db5afe8045f45ded3a3f364e93005c2e9cf9d195a391c",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "12c4fcd98751f321a9993c721c7a5a511f19d03a4b85c520a17e0eec48bb66f6",
+    "id": "mbtiongson1/gaia-preview"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "9ad92514b28883702be4c1a7f1691c14df2fb5dcfafb9a804fa7df2a9321b370"
+    ],
+    "interpretations": []
+  }
+}
