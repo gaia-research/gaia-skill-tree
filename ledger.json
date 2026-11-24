@@ -1,5 +1,5 @@
 {
- "generation": 2175,
+ "generation": 2176,
  "lane": {
   "entries": [
    {
@@ -174806,6 +174806,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
      "emittedAt": "2026-11-24T17:21:35.820286Z",
      "idempotencyKey": "verify:dispatch-0a0c6ee51ad7a136c96b:1:reverify:1",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "All three jobs lack job-level timeouts on current integration HEAD; all three pinned-history refetches were byte-identical and recomputation matched the proposed values. Candidate applies cleanly and preserves remaining workflow structure; YAML parse, coverage check, and 46 focused sensor tests passed.",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -174824,9 +174831,25 @@
       "ruling": "steward-wave2a-reverify-2026-11-24",
       "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-2f47e7c2fe26-reverify-1-1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T17:42:31.003807Z",
+     "status": "done",
      "stepId": "verify:2f47e7c2fe26:1:reverify:1",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
+     "emittedAt": "2026-11-24T17:42:31.003883Z",
+     "idempotencyKey": "integrate:dispatch-0a0c6ee51ad7a136c96b:1",
+     "params": {
+      "attempt": 1,
+      "base": "dev/steward-continuation-2026-11-23",
+      "branch": "steward/b/workflow-hygiene-2f47e7c2fe26",
+      "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
+      "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-2f47e7c2fe26.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:2f47e7c2fe26:1",
+     "type": "lead.integrate"
     }
    ],
    "actor": "cli",
@@ -174888,6 +174911,18 @@
      "model": "pi",
      "role": "verifier",
      "stepId": "verify:fa649542a473:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T17:42:31.003883Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2f47e7c2fe26:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -176084,12 +176119,20 @@
      "stepId": "integrate:fa649542a473:1"
     },
     {
-     "at": "2026-11-24T17:21:35.820286Z",
+     "at": "2026-11-24T17:42:31.003807Z",
      "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
      "idempotencyKey": "verify:dispatch-0a0c6ee51ad7a136c96b:1:reverify:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:2f47e7c2fe26:1:reverify:1"
+    },
+    {
+     "at": "2026-11-24T17:42:31.003883Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
+     "idempotencyKey": "integrate:dispatch-0a0c6ee51ad7a136c96b:1",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:2f47e7c2fe26:1"
     }
    ],
    "thinkingEfforts": [
@@ -176120,7 +176163,7 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-11-24T17:08:58.719308Z"
+   "updatedAt": "2026-11-24T17:42:31.003807Z"
   },
   "run-20261124T094436Z-9fd920f0": {
    "actions": [],
@@ -177501,7 +177544,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T17:27:48.388028Z",
+ "updatedAt": "2026-11-24T17:42:31.012710Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185969,6 +186012,17 @@
      "stepId": "build:2f47e7c2fe26:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T17:42:31.003883Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2f47e7c2fe26:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
@@ -185985,6 +186039,9 @@
     "recordedAt": "2026-11-24T09:34:34.123119Z",
     "summary": "Add job-level timeout-minutes (test-python: 10, validate-graph: 5, release: 5) to .github/workflows/release.yml from sampled history (commit aba956e0c)."
    },
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T04:32:17.920118Z",
    "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
    "dispatchId": "dispatch-0a0c6ee51ad7a136c96b",
@@ -186007,6 +186064,12 @@
      "from": "escalated",
      "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T17:42:31.003883Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "workflow_hygiene",
@@ -186016,20 +186079,29 @@
      "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
     }
    ],
-   "priorVerifications": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261124T170517Z-5d46c23c91942f0f",
+     "ruling": "steward-wave2a-reverify-2026-11-24",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-2f47e7c2fe26-reverify-1-1.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-2f47e7c2fe26.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
+   "state": "verified",
+   "updatedAt": "2026-11-24T17:42:31.003883Z",
    "verification": {
-    "receipt": "steward-20261124T170517Z-5d46c23c91942f0f",
+    "agentId": "pi:reviewer-shared",
+    "rationale": "All three jobs lack job-level timeouts on current integration HEAD; all three pinned-history refetches were byte-identical and recomputation matched the proposed values. Candidate applies cleanly and preserves remaining workflow structure; YAML parse, coverage check, and 46 focused sensor tests passed.",
+    "recordedAt": "2026-11-24T17:42:31.003883Z",
     "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-2f47e7c2fe26-reverify-1-1.prompt.md"
+    "stage": "judged",
+    "verdict": "accept"
    }
   }
  }
