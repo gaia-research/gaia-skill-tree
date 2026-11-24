@@ -959,3 +959,24 @@ def test_patch_with_backslashes_in_content(tmp_path):
     finally:
         module.INDEX_FILE = saved_index
         module.META_FILE = saved_meta
+
+
+def test_inline_code_protects_markdown_links_and_html():
+    module = _load_add_post()
+
+    rendered_link_in_code = module._inline("Use `[click](https://example.com)` carefully")
+    assert rendered_link_in_code == "Use <code>[click](https://example.com)</code> carefully"
+    assert "<a " not in rendered_link_in_code
+
+    rendered_xss_in_code = module._inline(
+        "`[x](javascript:alert(1))` and `<script>alert(1)</script>`"
+    )
+    assert (
+        rendered_xss_in_code
+        == "<code>[x](javascript:alert(1))</code> and <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>"
+    )
+    assert "<a " not in rendered_xss_in_code
+    assert "<script>" not in rendered_xss_in_code
+
+    rendered_code_in_link = module._inline("[`code_label`](https://example.com)")
+    assert rendered_code_in_link == '<a href="https://example.com"><code>code_label</code></a>'

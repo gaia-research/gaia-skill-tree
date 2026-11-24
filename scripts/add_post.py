@@ -242,7 +242,17 @@ def _esc(text: str) -> str:
 
 def _inline(text: str) -> str:
     """Render inline markdown while treating all source text as untrusted."""
-    # First protect markdown links so URLs containing underscores/asterisks
+    # First protect inline code spans so literal markdown syntax (such as
+    # [label](href) or underscores/asterisks) inside backticks stays literal.
+    codes: list[str] = []
+
+    def save_code(m: re.Match) -> str:
+        codes.append(m.group(1))
+        return f"\x00GAIACODE{len(codes) - 1}END\x00"
+
+    text = re.sub(r"`([^`]+)`", save_code, text)
+
+    # Next protect markdown links so URLs containing underscores/asterisks
     # do not have emphasis formatting mistakenly applied inside their targets.
     links: list[tuple[str, str]] = []
 
@@ -256,7 +266,6 @@ def _inline(text: str) -> str:
 
     # Escape plain text so HTML tags in markdown body do not execute
     text = _esc(text)
-    text = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", text)
     text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__",
                   lambda m: f"<strong>{m.group(1) or m.group(2)}</strong>", text)
     text = re.sub(r"\*(.+?)\*|_(.+?)_",
@@ -274,6 +283,14 @@ def _inline(text: str) -> str:
         return f'<a href="{esc_href}">{esc_label}</a>'
 
     text = re.sub(r"\x00GAIALINK(\d+)END\x00", restore_link, text)
+
+    def restore_code(m: re.Match) -> str:
+        idx = int(m.group(1))
+        if idx >= len(codes):
+            return m.group(0)
+        return f"<code>{_esc(codes[idx])}</code>"
+
+    text = re.sub(r"\x00GAIACODE(\d+)END\x00", restore_code, text)
     return text
 
 

@@ -39,7 +39,7 @@
    - Verified `receiptProblem(rec, action) == None` for both closed rows in `.gaia/steward/issue-hygiene/receipts/pilot-2026-11-23.jsonl`, shared pilot budget count `2`, `founder/steward/POLICY.yaml` untouched (`issueHygiene.writesEnabled: false`), and re-observed census (`issues=258 closed=317`, `open=252`, remaining `A1-child-curated: 47`).
 5. **Nov 23 Founder Decision Records & Campaign Runner Hardening (`df2f8a2ba`):**
    - Added `founder/steward/decisions/steward-{campaign-directives,issue-hygiene-pilot,rank-governance,class-b-cap-10-campaign,agy-hydrogen-roster}-2026-11-23.json` and superseded `steward-class-b-cap-10-amendment-2026-11-22.json`.
-   - Hardened `CampaignAuthorizationError` propagation across `start()`, `resume()`, `advance()`, `record()`, `_applyRecord()`, `_finish()`, `reverify_escalated()`, and `_phaseClassB()` no-candidate `keepLane`, preserving `< 8` policy ceilings (`319 passed in 594.17s`, Terra Shared `clean`, `validate.py`, `verify_lockstep.py`, `check_steward_coverage.py --check` all passed).
+   - Strengthened `CampaignAuthorizationError` propagation across `start()`, `resume()`, `advance()`, `record()`, `_applyRecord()`, `_finish()`, `reverify_escalated()`, and `_phaseClassB()` no-candidate `keepLane`, preserving `< 8` policy ceilings (`319 passed in 594.17s`, Terra Shared `clean`, `validate.py`, `verify_lockstep.py`, `check_steward_coverage.py --check` all passed).
 
 ---
 

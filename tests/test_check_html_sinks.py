@@ -913,9 +913,18 @@ def test_pr_guard_passes_base_ref_locally_but_not_in_ci():
             api["PY"], "scripts/check_html_sinks.py", "--check-baseline-growth",
             "--base-ref", "origin/main",
         ]
+        for event in ("", "pull_request", "push"):
+            run_mock.reset_mock()
+            assert api["runStep"](step, {"GITHUB_EVENT_NAME": event}, base="origin/main", inCi=True) is None
+            assert run_mock.call_args.args[0] == step
         run_mock.reset_mock()
-        assert api["runStep"](step, {}, base="origin/main", inCi=True) is None
-        assert run_mock.call_args.args[0] == step
+        assert api["runStep"](
+            step, {"GITHUB_EVENT_NAME": "workflow_dispatch"}, base="origin/main", inCi=True
+        ) is None
+        assert run_mock.call_args.args[0] == [
+            api["PY"], "scripts/check_html_sinks.py", "--check-baseline-growth",
+            "--base-ref", "origin/main",
+        ]
 
 
 def test_selftest(scanner):
