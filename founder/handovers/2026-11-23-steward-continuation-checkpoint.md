@@ -82,8 +82,11 @@ python3 scripts/steward_pr_census.py --root . --repo gaia-research/gaia-skill-tr
 python3 scripts/steward_issue_census.py --root . --repo gaia-research/gaia-skill-tree
 
 # 2. Reverify both Wave 2A runs under the approved founder ruling, then run Terra Shared verification & lead integration
-# (Runs against the local Termux `.gaia/steward/full/run-*/build-*.{diff,proof.json}` paths recorded on the ledger;
-#  if running on another host, reconstruct those `.diff` and `.proof.json` files at the recorded paths via `git diff` + `workflowproof` first.)
+# Must run on the Termux campaign worktree where the recorded absolute `build.diffPath`/`build.proofPath` files under
+# `.gaia/steward/full/<runId>/` AND the original dispatch + scan-baseline receipts (`steward-*.json`) under
+# `.gaia/steward/receipts/` live (`reverify_escalated()` does not rebase absolute paths and `render_verification()`
+# fails closed without both receipts; if moving hosts, archive and restore `.gaia/steward/receipts/` plus the
+# `.gaia/steward/full/<runId>/` files at `/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/`).
 python3 -m gaia_cli steward reverify run-20261123T020733Z-02002a51 --ruling steward-wave2a-reverify-2026-11-24
 python3 -m gaia_cli steward reverify run-20261123T041231Z-5d4ed4e6 --ruling steward-wave2a-reverify-2026-11-24
 ```
