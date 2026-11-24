@@ -112,10 +112,10 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ · ○ garrytan/correction-pipeline  [2★]  (↑ see above)
   ├─ ✓ ○ mattpocock/edit-article  [3★]
   ├─ · · firecrawl/firecrawl-build  [2★]  (↑ see above)
-  ├─ ✓ · zhaoxuya520/reverse-skill  [2★]
+  ├─ ✓ · zhaoxuya520/reverse-skill  [4★]
   │  ├─ ✓ · garrytan/plan-eng-review  [3★]  (↑ see above)
   │  └─ ✓ ○ garrytan/benchmark  [2★]  (↑ see above)
-  ├─ ✓ ○ browser-use/browser-harness  [3★]
+  ├─ ✓ ○ browser-use/browser-harness  [4★]
   ├─ ✓ · firecrawl/firecrawl-build-scrape  [4★]
   │  ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   │  ├─ · ○ /parse-html  (↑ see above)
@@ -431,7 +431,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  ├─ · ○ /parse-html
   │  └─ · ○ /extract-entities
   ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
-  ├─ ✓ ○ browser-use/browser-harness  [3★]
+  ├─ ✓ ○ browser-use/browser-harness  [4★]
   ├─ · · mattpocock/setup-matt-pocock-skills  [3★]
   │  ├─ ✓ ○ mattpocock/edit-article  [3★]
   │  └─ · ○ /tool-use
@@ -489,6 +489,7 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
   · ◉ obra/brainstorming  [4★]
     ├─ · ○ ████████/requirements-engineer
     └─ ✓ ○ garrytan/office-hours  [3★]
+  ✓ ◉ browser-use/browser-harness  [4★]
   · ◉ trailhq/graft  [4★]
     ├─ · · safishamsi/graphify  [5★]
     │  ├─ · ○ /extract-entities
@@ -523,6 +524,12 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ ✓ ○ emilkowalski/write-swift  [4★]
     ├─ ✓ ○ garrytan/benchmark  [2★]
     └─ · ○ leonxlnx/image-to-code-skill  [2★]
+  ✓ ◉ zhaoxuya520/reverse-skill  [4★]
+    ├─ ✓ · garrytan/plan-eng-review  [3★]
+    │  ├─ ✓ ○ emilkowalski/write-swift  [4★]
+    │  ├─ · ○ /diff-content
+    │  └─ ✓ ○ garrytan/benchmark  [2★]
+    └─ ✓ ○ garrytan/benchmark  [2★]  (↑ see above)
   · ◉ obra/subagent-driven-development  [4★]
     ├─ · · obra/executing-plans  [3★]
     │  ├─ · · obra/writing-plans  [4★]

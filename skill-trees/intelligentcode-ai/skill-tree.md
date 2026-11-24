@@ -73,10 +73,10 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ · ○ garrytan/correction-pipeline  [2★]  (↑ see above)
   ├─ · ○ mattpocock/edit-article  [3★]
   ├─ · · firecrawl/firecrawl-build  [2★]  (↑ see above)
-  ├─ ✓ · zhaoxuya520/reverse-skill  [2★]
+  ├─ ✓ · zhaoxuya520/reverse-skill  [4★]
   │  ├─ · · garrytan/plan-eng-review  [3★]  (↑ see above)
   │  └─ · ○ garrytan/benchmark  [2★]  (↑ see above)
-  ├─ · ○ browser-use/browser-harness  [3★]
+  ├─ · ○ browser-use/browser-harness  [4★]
   ├─ · · firecrawl/firecrawl-build-scrape  [4★]
   │  ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   │  ├─ · ○ /parse-html  (↑ see above)
@@ -409,6 +409,12 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     │     ├─ · ○ /code-execution
     │     └─ · ○ /self-critique
     └─ · · obra/verification-before-completion  [3★]  (↑ see above)
+  ✓ ◉ zhaoxuya520/reverse-skill  [4★]
+    ├─ · · garrytan/plan-eng-review  [3★]
+    │  ├─ · ○ emilkowalski/write-swift  [4★]
+    │  ├─ · ○ /diff-content
+    │  └─ · ○ garrytan/benchmark  [2★]
+    └─ · ○ garrytan/benchmark  [2★]  (↑ see above)
   · ◉ obra/subagent-driven-development  [4★]
     ├─ · · obra/executing-plans  [3★]
     │  ├─ · · obra/writing-plans  [4★]

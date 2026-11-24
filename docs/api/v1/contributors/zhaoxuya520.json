@@ -4,15 +4,15 @@
     {
       "id": "zhaoxuya520/reverse-skill",
       "name": "reverse-skill-router",
-      "level": "2★",
+      "level": "4★",
       "trustMagnitude": 127.37,
       "overallTrustGrade": "A",
       "fusionScore": 80.0,
       "contributor": "zhaoxuya520",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
       },
@@ -22,7 +22,7 @@
   "namedSkillsCount": 1,
   "topSkill": {
     "id": "zhaoxuya520/reverse-skill",
-    "level": "2★",
+    "level": "4★",
     "trustMagnitude": 127.37
   },
   "prestigeScore": 127.37,

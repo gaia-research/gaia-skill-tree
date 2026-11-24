@@ -96,7 +96,7 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
@@ -268,7 +268,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -2200,7 +2200,7 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",
@@ -4426,7 +4426,7 @@
         "origin": true,
         "genericSkillRef": "browser-control",
         "status": "named",
-        "level": "3★",
+        "level": "4★",
         "description": "Self-healing harness for direct browser control via CDP, enabling agents to write custom helpers at runtime.",
         "title": "The Dom Whispering",
         "tags": [
@@ -4492,7 +4492,7 @@
           }
         ],
         "createdAt": "2026-05-14",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-11-24",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:32:59Z",
@@ -4619,6 +4619,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 73.59 -> 118.59, grade B -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-24T10:30:10Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
           }
         ],
         "trustMagnitude": 118.59,
@@ -4636,11 +4642,15 @@
         },
         "type": "basic",
         "role": "origin",
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
         "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 graded source(s) at S+, have 0"
+        },
         "fusionScore": 0.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
@@ -14923,7 +14933,7 @@
         "origin": true,
         "genericSkillRef": "security-audit",
         "status": "named",
-        "level": "2★",
+        "level": "4★",
         "description": "Routes reverse engineering, exploitation, penetration testing, malware, mobile, firmware, browser automation, documentation, and security tasks to the appropriate specialist skill.",
         "title": "Reverse Skill Router",
         "links": {
@@ -14941,7 +14951,7 @@
           }
         ],
         "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-11-24",
         "timeline": [
           {
             "timestamp": "2026-11-02T21:55:12Z",
@@ -14960,6 +14970,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 127.37, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-24T10:29:49Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 4★"
           }
         ],
         "trustMagnitude": 127.37,
@@ -14978,11 +14994,15 @@
           "crossOrgVerifier": null,
           "systemWideCap": null
         },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
         "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "only 1/3 graded evidence sources"
+        },
         "fusionScore": 80.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
@@ -17265,6 +17285,190 @@
         }
       },
       {
+        "id": "mattpocock/tdd",
+        "name": "TDD",
+        "contributor": "mattpocock",
+        "origin": false,
+        "genericSkillRef": "test-driven-development",
+        "status": "named",
+        "level": "3★",
+        "description": "Test-driven development with red-green-refactor, verifying behavior through public interfaces.",
+        "title": "Test-Driven Development",
+        "links": {
+          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+            "evaluator": "unknown",
+            "date": "2026-06-19",
+            "class": "B"
+          },
+          {
+            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-20",
+            "type": "repo-own",
+            "trustNumber": 65.0,
+            "notes": "I13 classify: repo-own evidence backfill (skill file)",
+            "skillCountInRepo": 34,
+            "sourceStartedAt": "2026-06-19"
+          },
+          {
+            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-20",
+            "type": "self-attestation",
+            "trustNumber": 45.0,
+            "grade": "C",
+            "notes": "I13 classify: contributor-owned skill directory evidence",
+            "sourceStartedAt": "2026-06-19"
+          },
+          {
+            "source": "https://github.com/mattpocock/skills",
+            "evaluator": "mbtiongson1",
+            "date": "2026-08-20",
+            "type": "repo-own",
+            "commits": 525,
+            "contributors": 7,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-06-19",
+        "updatedAt": "2026-11-24",
+        "timeline": [
+          {
+            "timestamp": "2026-06-19T13:02:23Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill mattpocock/tdd"
+          },
+          {
+            "timestamp": "2026-06-19T13:07:04Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:38Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:41Z",
+            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T18:37:47Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-06-19T18:37:48Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md as B (trustNumber: 65.0)"
+          },
+          {
+            "timestamp": "2026-06-19T18:37:49Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd (type: self-attestation)"
+          },
+          {
+            "timestamp": "2026-06-19T18:37:49Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd as C (trustNumber: 45.0)"
+          },
+          {
+            "timestamp": "2026-06-19T18:41:32Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "I13 classify: status promoted from awakened to named (evidence floor met: repo-own B + self-attestation C)"
+          },
+          {
+            "timestamp": "2026-06-20T06:31:32Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+          },
+          {
+            "timestamp": "2026-08-20T05:13:27Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/mattpocock/skills (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-08-20T05:15:21Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:54Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 0.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-04T10:58:45Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-04T18:43:51Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-09T20:31:08Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          {
+            "timestamp": "2026-11-24T10:30:24Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 3★"
+          }
+        ],
+        "trustMagnitude": 50.0,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "5776f9e6e804dbac770a2622d062d478cf949cfcaf4d4881bb9577a3272e8055",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "basic",
+        "installBody": "This skill is included in the Matt Pocock skills suite. It is highly recommended to install the full suite to enable cross-skill context sharing.\n\n```bash\nnpx skills@latest add mattpocock/skills\n```\n\nNo additional setup required beyond the main suite installation.",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 0.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 0,
+          "transitiveCount": 0,
+          "maxDepth": 0,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "addy-osmani/test-driven-development",
         "name": "Test-Driven Development",
         "contributor": "addy-osmani",
@@ -17377,184 +17581,6 @@
         },
         "type": "basic",
         "installBody": "This skill is included in the Addy Osmani agent skills suite. Install the suite with:\n\n```bash\n/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills\n```\n\nInvoke the matching slash command from the installed suite.",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "mattpocock/tdd",
-        "name": "TDD",
-        "contributor": "mattpocock",
-        "origin": false,
-        "genericSkillRef": "test-driven-development",
-        "status": "named",
-        "level": "2★",
-        "description": "Test-driven development with red-green-refactor, verifying behavior through public interfaces.",
-        "title": "Test-Driven Development",
-        "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-20",
-            "type": "repo-own",
-            "trustNumber": 65.0,
-            "notes": "I13 classify: repo-own evidence backfill (skill file)",
-            "skillCountInRepo": 34,
-            "sourceStartedAt": "2026-06-19"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-20",
-            "type": "self-attestation",
-            "trustNumber": 45.0,
-            "grade": "C",
-            "notes": "I13 classify: contributor-owned skill directory evidence",
-            "sourceStartedAt": "2026-06-19"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills",
-            "evaluator": "mbtiongson1",
-            "date": "2026-08-20",
-            "type": "repo-own",
-            "commits": 525,
-            "contributors": 7,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-10",
-        "timeline": [
-          {
-            "timestamp": "2026-06-19T13:02:23Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill mattpocock/tdd"
-          },
-          {
-            "timestamp": "2026-06-19T13:07:04Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:41Z",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T18:37:47Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-06-19T18:37:48Z",
-            "action": "evidence_graded",
-            "contributor": "mbtiongson1",
-            "details": "Graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md as B (trustNumber: 65.0)"
-          },
-          {
-            "timestamp": "2026-06-19T18:37:49Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd (type: self-attestation)"
-          },
-          {
-            "timestamp": "2026-06-19T18:37:49Z",
-            "action": "evidence_graded",
-            "contributor": "mbtiongson1",
-            "details": "Graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd as C (trustNumber: 45.0)"
-          },
-          {
-            "timestamp": "2026-06-19T18:41:32Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "I13 classify: status promoted from awakened to named (evidence floor met: repo-own B + self-attestation C)"
-          },
-          {
-            "timestamp": "2026-06-20T06:31:32Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
-          },
-          {
-            "timestamp": "2026-08-20T05:13:27Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/mattpocock/skills (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-08-20T05:15:21Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 1★ to 3★"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:54Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 0.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:45Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T18:43:51Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:08Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 2★"
-          }
-        ],
-        "trustMagnitude": 50.0,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "5776f9e6e804dbac770a2622d062d478cf949cfcaf4d4881bb9577a3272e8055",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "basic",
-        "installBody": "This skill is included in the Matt Pocock skills suite. It is highly recommended to install the full suite to enable cross-skill context sharing.\n\n```bash\nnpx skills@latest add mattpocock/skills\n```\n\nNo additional setup required beyond the main suite installation.",
         "role": "variant",
         "branch": "standard",
         "rank": 2,
@@ -34101,7 +34127,7 @@
         "origin": false,
         "genericSkillRef": "ux-audit",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Audits a UI interface against Jakob Nielsen's 10 usability heuristics step-by-step, scoring each heuristic, surfacing violations, and producing a prioritized remediation report.",
         "title": "The Ten Laws of Sight",
         "catalogRef": "martin-stepanoski-nielsen-heuristics-audit",
@@ -34149,7 +34175,7 @@
           }
         ],
         "createdAt": "2026-04-30",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-11-24",
         "timeline": [
           {
             "timestamp": "2026-06-02T01:42:59Z",
@@ -34283,6 +34309,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 31.93 -> 31.93, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-24T10:30:38Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
           }
         ],
         "trustMagnitude": 31.93,
@@ -34301,8 +34333,8 @@
         "type": "basic",
         "role": "variant",
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -52694,7 +52726,7 @@
         "origin": true,
         "genericSkillRef": "agent-reach",
         "status": "named",
-        "level": "3★",
+        "level": "4★",
         "description": "Gives an AI agent internet access by routing web requests across 16+ platforms with MCP support and harness-agnostic integration.",
         "title": "Agent Reach",
         "links": {
@@ -52781,7 +52813,7 @@
           }
         ],
         "createdAt": "2026-07-30",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-11-24",
         "timeline": [
           {
             "timestamp": "2026-07-29T20:14:41Z",
@@ -52886,6 +52918,12 @@
             "action": "note",
             "contributor": "mbtiongson1",
             "details": "Founder ruling 2026-10-30 (r3-adj-judgement, ADJ-126; agent-reach is a highly regarded skill, rederive): basis for the 3-star level, re-derived from verified evidence. Live skill-file blob link (HTTP 200); GitHub Panniantong/Agent-Reach has 106,622 stars, 9,463 forks, 444 commits, 38 contributors (REST API, 2026-10-30); independent Wavect review (2026-09-02); Better Stack tutorial (12,681 views). TM 53.86 (B) -> 260.83 (A) after adding the missing github-stars-own, repo-own and peer-review rows. Level not lowered and not changed (3-star); the G7 mapping of the new grade would allow 4-star, which is left for a calibration decision. Supersedes the unrecorded basis of the 2026-09-09 restoration."
+          },
+          {
+            "timestamp": "2026-11-24T10:29:23Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 4★"
           }
         ],
         "trustMagnitude": 260.83,
@@ -52904,11 +52942,15 @@
           "crossOrgVerifier": null,
           "systemWideCap": null
         },
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
         "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 graded source(s) at S+, have 0"
+        },
         "fusionScore": 0.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
@@ -59235,7 +59277,7 @@
         "github": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md"
       },
       "createdAt": "2026-05-10",
-      "updatedAt": "2026-05-10",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "action": "migrate_trust_magnitude",
@@ -59257,11 +59299,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:24Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "f5d76bb435e95dce64f4fb2bab2dc3d4e5242664209a4fa9ca9f4a3086977baa",
+      "trustMagnitudeInputHash": "e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64027,7 +64075,7 @@
         "github": "https://github.com/langgenius/dify/blob/main/.agents/skills/backend-code-review/SKILL.md"
       },
       "createdAt": "2026-05-31",
-      "updatedAt": "2026-06-04",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "timestamp": "2026-05-31T02:06:53Z",
@@ -64055,11 +64103,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:29Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "1cab0c86ef4c80e32d377726ad2950e01b210c70395174b4285b107e0c0742dd",
+      "trustMagnitudeInputHash": "5df6133d3ac08d61a94ff20cc7bd6555df4f759fa94d66ed842616048ca00268",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64164,7 +64218,7 @@
         "github": "https://github.com/langgenius/dify/blob/main/.agents/skills/e2e-cucumber-playwright/SKILL.md"
       },
       "createdAt": "2026-05-31",
-      "updatedAt": "2026-06-04",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "timestamp": "2026-05-31T02:07:01Z",
@@ -64192,11 +64246,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:34Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "964628827f5d8ad831c8ea7aeffd354a80ff28a5e97e0359ed3a301c606bc714",
+      "trustMagnitudeInputHash": "7fe78ef33962195e30428ae965d7deabfceb5863a00497be57fe338800ed6127",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64228,7 +64288,7 @@
         "github": "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md"
       },
       "createdAt": "2026-05-31",
-      "updatedAt": "2026-06-04",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "timestamp": "2026-05-31T02:06:56Z",
@@ -64256,11 +64316,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:39Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "c1db6428eb8f75e1dfb4073907dac971a31ee4d03991411f645ac12efeac3af5",
+      "trustMagnitudeInputHash": "19b2b0358e953a9af5dc11a7d3c17310cb6aa4cb3112e57888bcf515a8226d00",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64292,7 +64358,7 @@
         "github": "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-testing/SKILL.md"
       },
       "createdAt": "2026-05-31",
-      "updatedAt": "2026-06-04",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "timestamp": "2026-05-31T02:07:08Z",
@@ -64320,11 +64386,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:44Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "66682d883177ca84aa4aa4cb57dc47c455bb2ff922a4d1f468340e43e67a8ed8",
+      "trustMagnitudeInputHash": "c267646fac30b782c9d05df56e827c02005811fd4892511b0adcbf2517566d68",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64491,7 +64563,7 @@
       "level": "1★",
       "description": "MCP tool for finding AI dev jobs.",
       "createdAt": "2026-05-22",
-      "updatedAt": "2026-06-10",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "action": "migrate_trust_magnitude",
@@ -64513,11 +64585,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:49Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "5f0ee7848aabdf1f12e350f0917addc9ac00831b16547c9dd148e96b27653d21",
+      "trustMagnitudeInputHash": "83c348a9158922f11db88f5c8d614ee0c99c51c1fa6c8865444d16db3714fd3c",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64547,7 +64625,7 @@
       "description": "A community implementation of the MCP builder skill from the antigravity-awesome-skills repository, capable of creating Model Context Protocol servers in Python and Node.js.",
       "installable": false,
       "createdAt": "2026-05-27",
-      "updatedAt": "2026-06-10",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "timestamp": "2026-05-27T23:24:24Z",
@@ -64581,11 +64659,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 3★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:54Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "29aaab30000ac114bcf0293dc42016584f4ba66c3918f07d0ebe835ce90c17e3",
+      "trustMagnitudeInputHash": "b5e93ed0805696ae74354178570d53680e74eb6137b0571a4f0996a0f7b8e808",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,
@@ -64614,7 +64698,7 @@
       "level": "1★",
       "description": "Expert at integrating n8n with MCP (Model Context Protocol). Build n8n workflows that expose MCP tools, or use MCP tools within n8n workflows.",
       "createdAt": "2026-05-22",
-      "updatedAt": "2026-06-10",
+      "updatedAt": "2026-11-24",
       "timeline": [
         {
           "action": "migrate_trust_magnitude",
@@ -64636,11 +64720,17 @@
           "action": "demote",
           "contributor": "mbtiongson1",
           "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
+        },
+        {
+          "timestamp": "2026-11-24T10:28:59Z",
+          "action": "recalibrate_trust_magnitude",
+          "contributor": "mbtiongson1",
+          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
         }
       ],
       "trustMagnitude": 0.0,
       "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "e7a063e718f959cc7eade220ab2ba64852d73d402b757ea61579962b7abe5110",
+      "trustMagnitudeInputHash": "86b144c0474d812e82a326c5822c3a4dc3dfe486d888a7faaa01fb6a4c7e50ef",
       "apexGateStatus": {
         "aGradedOriginsGte5": false,
         "sourceTenureDaysGte180AorS": false,

@@ -2,13 +2,13 @@
   "id": "mattpocock/tdd",
   "name": "TDD",
   "contributor": "mattpocock",
-  "level": "2★",
+  "level": "3★",
   "type": "basic",
   "status": "named",
   "trustMagnitude": 50.0,
   "overallTrustGrade": "B",
   "branch": "standard",
-  "rankWord": "Named",
+  "rankWord": "Evolved",
   "medallion": "◇",
   "_links": {
     "self": "/api/v1/skills/mattpocock/tdd.json",
@@ -168,6 +168,12 @@
       "action": "demote",
       "contributor": "mbtiongson1",
       "details": "Calibrated level from 3★ to 2★"
+    },
+    {
+      "timestamp": "2026-11-24T10:30:24Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 2★ to 3★"
     }
   ],
   "links": {

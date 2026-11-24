@@ -2,14 +2,14 @@
   "id": "browser-use/browser-harness",
   "name": "Browser Harness",
   "contributor": "browser-use",
-  "level": "3★",
+  "level": "4★",
   "type": "basic",
   "status": "named",
   "trustMagnitude": 118.59,
   "overallTrustGrade": "A",
-  "branch": "standard",
-  "rankWord": "Evolved",
-  "medallion": "◇",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
   "_links": {
     "self": "/api/v1/skills/browser-use/browser-harness.json",
     "contributor": "/api/v1/contributors/browser-use.json",
@@ -222,6 +222,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 73.59 -> 118.59, grade B -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-24T10:30:10Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 3★ to 4★"
     }
   ],
   "links": {
