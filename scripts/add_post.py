@@ -26,6 +26,7 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).parent.parent
 POSTS_FILE = ROOT / "docs" / "meta" / "posts.json"
