@@ -424,3 +424,41 @@ def test_real_bounded_builders_double_replay_and_surface_corruption(tmp_path, mo
             pc._check_semantic_parity(root)
         path.write_text(before)
     assert pc.verify_outputs(root, manifests[0]["snapshotId"])
+
+
+def test_arbor_skill_index_has_exactly_one_producer(tmp_path):
+    # docs/graph/arbor/ is the Arbor projection's prefix, but the retrieval index
+    # inside it is published by its own step and credited only to that step.
+    index = "docs/graph/arbor/skill-index.json"
+    edges = "docs/graph/arbor/edges.json"
+    for rel in (index, edges):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("{}", encoding="utf-8")
+    stages = {}
+    for name in ("arbor-projection", "arbor-skill-index"):
+        pc.begin_stage(name, tmp_path)
+        stages[name] = pc.finish_stage(name, tmp_path)
+    assert set(stages["arbor-projection"]["outputs"]) == {edges}
+    assert set(stages["arbor-skill-index"]["outputs"]) == {index}
+    assert pc.stageProduces("arbor-skill-index", index) and not pc.stageProduces("arbor-projection", index)
+    assert pc.stageProduces("arbor-projection", edges) and not pc.stageProduces("arbor-skill-index", edges)
+
+
+def test_stage_records_crediting_the_index_to_the_projection_are_rejected():
+    def record(name, rel):
+        script = (pc.STAGE_SPECS.get(name) or pc.AUXILIARY_SPECS[name])[0]
+        return {"status": "success", "outputs": {rel: "0" * 64},
+                "executions": [{"generator": script, "status": "success", "candidateOutputs": {}}] if script else [],
+                "freshWrites": list(pc.FRESH_OUTPUTS.get(name, ())), "changedOutputs": {}, "removedOutputs": []}
+
+    def firstOutput(name):
+        selector = pc.STAGE_SPECS[name][1][0]
+        return selector + "x.json" if selector.endswith("/") else selector
+
+    stages = {name: record(name, firstOutput(name)) for name in pc.STAGE_SPECS}
+    stages["arbor-skill-index"] = record("arbor-skill-index", "docs/graph/arbor/skill-index.json")
+    stages["arbor-projection"] = record("arbor-projection", "docs/graph/arbor/edges.json")
+    pc._validate_stages(stages)  # each artifact credited to its one producer
+    stages["arbor-projection"] = record("arbor-projection", "docs/graph/arbor/skill-index.json")
+    with pytest.raises(ValueError, match="mixed generator output attribution"):
+        pc._validate_stages(stages)
