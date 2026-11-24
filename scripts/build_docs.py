@@ -1026,27 +1026,27 @@ def _failure_detail(output: str, tail_lines: int = 12) -> str:
 
 # Fresh Class P candidate shared by the named-index and arbor-projection steps
 # (set by main() for the duration of one run; None outside it).
-_NAMED_CANDIDATE: Path | None = None
+namedCandidate: Path | None = None
 
 
 def build_named_index(check: bool) -> bool:
     """Generate a fresh Class P candidate for comparison and downstream builders.
 
-    Inside main() the candidate lives at ``_NAMED_CANDIDATE`` so the arbor step
+    Inside main() the candidate lives at ``namedCandidate`` so the arbor step
     reads the same fresh bytes; called alone it uses a private temp directory.
     """
-    if _NAMED_CANDIDATE is not None:
-        return _build_named_index(check, _NAMED_CANDIDATE)
+    if namedCandidate is not None:
+        return generateNamedCandidate(check, namedCandidate)
     with tempfile.TemporaryDirectory() as tmp:
-        return _build_named_index(check, Path(tmp) / "named-skills.json")
+        return generateNamedCandidate(check, Path(tmp) / "named-skills.json")
 
 
-def _build_named_index(check: bool, out_path: Path) -> bool:
+def generateNamedCandidate(check: bool, outPath: Path) -> bool:
     script = SCRIPTS / "generateNamedIndex.py"
     if not script.exists():
         return False
     committed = ROOT / "registry" / "named-skills.json"
-    rc, output = _run_script(script, ["--out", str(out_path)] + (["--no-frontmatter-sync"] if check else []))
+    rc, output = _run_script(script, ["--out", str(outPath)] + (["--no-frontmatter-sync"] if check else []))
     if rc != 0:
         if check:
             print(f"diff registry/named-skills.json (regen failed: rc={rc})")
@@ -1058,15 +1058,15 @@ def _build_named_index(check: bool, out_path: Path) -> bool:
         if not committed.exists():
             print("diff registry/named-skills.json (missing committed file)")
             return True
-        if _equal_ignoring_dates(committed, out_path):
+        if _equal_ignoring_dates(committed, outPath):
             return False
         print("diff registry/named-skills.json")
         return True
-    if committed.exists() and filecmp.cmp(committed, out_path, shallow=False):
+    if committed.exists() and filecmp.cmp(committed, outPath, shallow=False):
         return False
     # Bootstrap Class P in a fresh clone for downstream consumers of this path.
     committed.parent.mkdir(parents=True, exist_ok=True)
-    committed.write_bytes(out_path.read_bytes())
+    committed.write_bytes(outPath.read_bytes())
     return True
 
 
@@ -1473,12 +1473,12 @@ def build_arbor_skill_index(check: bool) -> bool:
     from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
     from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
 
-    source = _NAMED_CANDIDATE if _NAMED_CANDIDATE is not None else managedPath(ROOT, *Path(CLASS_P).parts)
+    source = namedCandidate if namedCandidate is not None else managedPath(ROOT, *Path(CLASS_P).parts)
     if not source.is_file():
         raise RuntimeError(
             "skill index input missing: the named-index step produced no candidate "
             "(see the named-index error)"
-            if _NAMED_CANDIDATE is not None
+            if namedCandidate is not None
             else f"skill index input missing: {CLASS_P} (run `gaia dev docs`)"
         )
     expected = expectedSkillIndexBytes(ROOT, source)
@@ -2254,9 +2254,9 @@ def main(argv: list[str] | None = None) -> int:
     # diffs against the committed copy. CSS tokens are already covered above;
     # syncDocsGraphAssets fans out gaia.json / tree.md / named-index — the
     # named-index drift specifically is the one most likely to land out of sync.
-    global _NAMED_CANDIDATE
+    global namedCandidate
     with tempfile.TemporaryDirectory() as tmp:
-        _NAMED_CANDIDATE = Path(tmp) / "named-skills.json"
+        namedCandidate = Path(tmp) / "named-skills.json"
         try:
             named_index_changed = _run_step("named-index", build_named_index, args.check)
             # Use the newly generated Class P input, not a possibly stale local
@@ -2264,7 +2264,7 @@ def main(argv: list[str] | None = None) -> int:
             arbor_changed = _run_step("arbor-projection", build_arbor_projection, args.check)
             arbor_index_changed = _run_step("arbor-skill-index", build_arbor_skill_index, args.check)
         finally:
-            _NAMED_CANDIDATE = None
+            namedCandidate = None
     docs_named_changed = _run_step("docs-named-index", build_docs_named_index, args.check)
     # Must run AFTER docs-named-index: the installability projection reads the
     # Class S mirror docs/graph/named/index.json (see installability.py

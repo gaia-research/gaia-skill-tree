@@ -114,14 +114,14 @@ def test_arbor_publisher_rejects_symlinked_managed_paths_without_deleting_target
     assert marker.read_text(encoding="utf-8") == "must survive"
 
 
-def _publishedIndex(root):
+def publishedIndex(root):
     return root / "docs" / "graph" / "arbor" / "skill-index.json"
 
 
-def _rewrite(root, mutate):
+def rewriteIndex(root, mutate):
     from gaia_cli.arborSkillIndex import serializeSkillIndex
 
-    path = _publishedIndex(root)
+    path = publishedIndex(root)
     index = json.loads(path.read_bytes())
     mutate(index)
     path.write_bytes(serializeSkillIndex(index))
@@ -136,7 +136,7 @@ def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborR
         index["sourceDigest"] = index["sourceRevision"] = "sha256:" + "0" * 64
         index["docs"][0]["trust"].update(trustNumber=12.5, grade="B")
 
-    _rewrite(tmp_path, routine)
+    rewriteIndex(tmp_path, routine)
     assert buildDocs.build_arbor_skill_index(check=True) is False
     assert "routine" in capsys.readouterr().err
 
@@ -152,7 +152,7 @@ def test_routine_trust_and_date_drift_in_the_index_is_warn_only(tmp_path, arborR
 def test_structural_index_drift_still_hard_fails(tmp_path, arborRepo, mutate):
     buildDocs = arborRepo
     assert buildDocs.build_arbor_skill_index(check=False) is True
-    _rewrite(tmp_path, mutate)
+    rewriteIndex(tmp_path, mutate)
     assert buildDocs.build_arbor_skill_index(check=True) is True
 
 
@@ -169,7 +169,7 @@ def test_index_failure_never_blocks_arbor_publication(tmp_path, arborRepo):
 
 def test_index_step_names_a_missing_candidate_instead_of_a_temp_path(tmp_path, arborRepo, monkeypatch):
     buildDocs = arborRepo
-    monkeypatch.setattr(buildDocs, "_NAMED_CANDIDATE", tmp_path / "gone" / "named-skills.json")
+    monkeypatch.setattr(buildDocs, "namedCandidate", tmp_path / "gone" / "named-skills.json")
     with pytest.raises(RuntimeError) as failure:
         buildDocs.build_arbor_skill_index(check=True)
     message = str(failure.value)
@@ -188,7 +188,7 @@ def test_index_step_flags_future_dated_records(tmp_path, arborRepo, capsys):
     assert "tester/skill" in capsys.readouterr().err
 
 
-def _stubEveryStep(buildDocs, monkeypatch):
+def stubEveryStep(buildDocs, monkeypatch):
     for name in buildDocs.main.__code__.co_names:
         if name.startswith("build_"):
             monkeypatch.setattr(buildDocs, name, lambda check: False)
@@ -200,7 +200,7 @@ def test_docs_pipeline_runs_both_arbor_steps_even_when_one_fails(tmp_path, monke
     buildDocs = loadBuildDocs()
     monkeypatch.setattr(buildDocs, "ROOT", tmp_path / "scratch")
     monkeypatch.setattr(buildDocs, "_STRICT_REHEARSAL", False, raising=False)
-    _stubEveryStep(buildDocs, monkeypatch)
+    stubEveryStep(buildDocs, monkeypatch)
     ran = []
 
     def step(name):

@@ -27,17 +27,17 @@ ENVELOPE = {
 DOCS = 400
 
 
-def _sha256(data: bytes) -> str:
+def sha256Hex(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _require(condition: bool, message: str) -> None:
+def requireThat(condition: bool, message: str) -> None:
     if not condition:
         raise SystemExit(message)
 
 
-def _compare(label: str, actual: bytes, reference: bytes) -> None:
-    print(f"{label}:\n  built    {_sha256(actual)}\n  baseline {_sha256(reference)}", flush=True)
+def compareBytes(label: str, actual: bytes, reference: bytes) -> None:
+    print(f"{label}:\n  built    {sha256Hex(actual)}\n  baseline {sha256Hex(reference)}", flush=True)
     if actual != reference:
         offset = next(
             (i for i, pair in enumerate(zip(actual, reference)) if pair[0] != pair[1]),
@@ -55,28 +55,28 @@ def main() -> None:
     args = parser.parse_args()
 
     projection = args.projection.read_bytes()
-    projectionDigest = "sha256:" + _sha256(projection)
+    projectionDigest = "sha256:" + sha256Hex(projection)
     print(f"Original named projection: {projectionDigest}")
-    _require(
+    requireThat(
         projectionDigest == SOURCE_DIGEST, f"Expected the original Tree projection at {REVISION}"
     )
     expansions = args.expansions.read_bytes()
     rawBaseline = args.baseline.read_bytes()
-    print(f"Reviewed expansions: {_sha256(expansions)}")
-    print(f"Unfiltered baseline: {_sha256(rawBaseline)}")
+    print(f"Reviewed expansions: {sha256Hex(expansions)}")
+    print(f"Unfiltered baseline: {sha256Hex(rawBaseline)}")
     baseline = json.loads(rawBaseline)
-    _require(
+    requireThat(
         {k: v for k, v in baseline.items() if k not in ("docs", "stats")} == ENVELOPE,
         "Unexpected historical baseline envelope",
     )
     stats = baseline["stats"]
-    _require(stats["docs"] == len(baseline["docs"]) == DOCS, f"Expected {DOCS} baseline docs")
-    _require(
+    requireThat(stats["docs"] == len(baseline["docs"]) == DOCS, f"Expected {DOCS} baseline docs")
+    requireThat(
         list(stats)[-2:] == ["floor", "floorCalibration"], "Missing historical floor fields/order"
     )
     for doc in baseline["docs"]:
         keys = list(doc)
-        _require(
+        requireThat(
             doc.get("invocation") == "any" and keys[keys.index("links") + 1] == "invocation",
             f"Missing historical invocation placeholder/order for {doc['id']}",
         )
@@ -89,16 +89,16 @@ def main() -> None:
         rawBaseline,
         flags=re.S,
     )
-    _require(count == 1, "Expected exactly one raw floor block")
+    requireThat(count == 1, "Expected exactly one raw floor block")
     del stats["floor"], stats["floorCalibration"]
-    _require(json.loads(noFloors) == baseline, "Raw floor deletion changed other data")
+    requireThat(json.loads(noFloors) == baseline, "Raw floor deletion changed other data")
     publishedReference, count = re.subn(
         rb'^      "invocation": "any",\n', b"", noFloors, flags=re.M
     )
-    _require(count == DOCS, f"Expected exactly {DOCS} raw invocation lines")
+    requireThat(count == DOCS, f"Expected exactly {DOCS} raw invocation lines")
     for doc in baseline["docs"]:
         del doc["invocation"]
-    _require(
+    requireThat(
         json.loads(publishedReference) == baseline, "Raw invocation deletion changed other data"
     )
 
@@ -114,7 +114,7 @@ def main() -> None:
     )
     # Production output is checked directly. The following compatibility
     # view is only a test fixture, never an output of the Tree builder.
-    _compare(
+    compareBytes(
         "Published output (no floors or invocation)",
         serializeSkillIndex(index),
         publishedReference,
@@ -127,7 +127,7 @@ def main() -> None:
             if key == "links":
                 legacyDoc["invocation"] = "any"
         legacyDocs.append(legacyDoc)
-    _compare(
+    compareBytes(
         "Historical wire shape (no floors)",
         serializeSkillIndex({**index, "docs": legacyDocs}),
         noFloors,

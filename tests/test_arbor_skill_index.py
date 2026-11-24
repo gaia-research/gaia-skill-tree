@@ -53,7 +53,7 @@ PROJECTION = {"buckets": {"testing": [NO_SOURCE, HEALTH]}, "awaitingClassificati
 EMPTY_RETRIEVAL = {"expansions": [], "terms": [], "vector": None}
 
 
-def _expansion(skill: dict, *phrases: str) -> dict:
+def sampleExpansion(skill: dict, *phrases: str) -> dict:
     return {
         "expansions": list(phrases),
         "expandedBy": "test/0.0.0",
@@ -137,7 +137,7 @@ def test_merge_keeps_first_metadata_and_suite_reachability():
     }
     merged = {**suite, "suiteComponents": ["a/one", "a/two", "a/three"]}
     assert allProjectionSkills(projection) == [merged, locked]
-    reviewed = _expansion(merged, "collection of skills")
+    reviewed = sampleExpansion(merged, "collection of skills")
     index = buildSkillIndex(projection, {suite["id"]: reviewed}, **OPTIONS)
     lockedDoc, suiteDoc = index["docs"]
     assert suiteDoc["name"] == "Suite"
@@ -172,8 +172,8 @@ def test_legacy_link_shape(links, expected):
 
 
 def test_fresh_stale_missing_expansions_and_stats():
-    fresh = _expansion(HEALTH, "Did anything break in it? Health Health.")
-    stale = _expansion(NO_SOURCE, "leak-marker")
+    fresh = sampleExpansion(HEALTH, "Did anything break in it? Health Health.")
+    stale = sampleExpansion(NO_SOURCE, "leak-marker")
     changed = {**NO_SOURCE, "description": "A changed source field."}
     invalid = {"expandedBy": "test", "expansions": ["leak-marker"], "expandedFrom": "sha256:bad"}
     assert expansionStatus(HEALTH, fresh) == "current"
@@ -251,7 +251,7 @@ def test_missing_or_malformed_fingerprint_never_enriches(fingerprint):
 
 @pytest.mark.parametrize("phrases", [None, [], "not a list", [1]])
 def test_valid_fingerprint_without_reviewed_phrases_needs_expansion(phrases):
-    expansion = {**_expansion(HEALTH), "expansions": phrases}
+    expansion = {**sampleExpansion(HEALTH), "expansions": phrases}
     assert expansionStatus(HEALTH, expansion) == "missing"
     index = buildSkillIndex(PROJECTION, {HEALTH["id"]: expansion}, **OPTIONS)
     assert index["docs"][0]["retrieval"] == EMPTY_RETRIEVAL
@@ -277,7 +277,7 @@ def test_fingerprint_and_lexical_js_unicode_semantics():
                "name": "Café İ 𝔘 ＡＢＣ déjà-vu Straße ﬁle Ångström"}
     projection = {"awaitingClassification": [lexical, skill]}
     phrase = "CAFE Straße déjà x xy"
-    index = buildSkillIndex(projection, {lexical["id"]: _expansion(lexical, phrase)}, **OPTIONS)
+    index = buildSkillIndex(projection, {lexical["id"]: sampleExpansion(lexical, phrase)}, **OPTIONS)
     assert [doc["id"] for doc in index["docs"]] == [skill["id"], lexical["id"]]
     assert index["docs"][1]["retrieval"]["terms"] == ["cafe", "abc", "stra", "file", "ngstro"]
     data = serializeSkillIndex(index)

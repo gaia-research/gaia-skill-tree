@@ -1,4 +1,8 @@
-"""Root CLAUDE.md: avoid underscores in new function and variable names."""
+"""Root CLAUDE.md: avoid underscores in new function and variable names.
+
+That includes a leading underscore: only dunders and the throwaway `_` keep one. Upper-case module
+constants follow the files' existing UPPER_SNAKE convention.
+"""
 
 import ast
 from pathlib import Path
@@ -15,7 +19,7 @@ FILES = (
 PYTEST_PROVIDED = {"tmp_path", "monkeypatch"}
 
 
-def _violations(path: str) -> list[str]:
+def namingViolations(path: str) -> list[str]:
     names = set()
     for node in ast.walk(ast.parse((ROOT / path).read_text("utf-8"))):
         if isinstance(node, ast.FunctionDef) and not node.name.startswith("test_"):
@@ -24,12 +28,15 @@ def _violations(path: str) -> list[str]:
             names.add(node.arg)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
             names.add(node.id)
-    return sorted(
-        name for name in names - PYTEST_PROVIDED
-        if "_" in name.strip("_") and not name.isupper()
-    )
+
+    def violates(name: str) -> bool:
+        if name == "_" or (name.startswith("__") and name.endswith("__")):
+            return False  # the throwaway name and dunders
+        return name.startswith("_") or ("_" in name and not name.isupper())
+
+    return sorted(name for name in names - PYTEST_PROVIDED if violates(name))
 
 
 def test_new_arbor_index_code_uses_camel_case_names():
-    found = {path: _violations(path) for path in FILES}
+    found = {path: namingViolations(path) for path in FILES}
     assert {path: names for path, names in found.items() if names} == {}

@@ -40,16 +40,16 @@ SKILL_FIELDS = (
 )
 
 
-def _readObject(path: Path) -> dict:
+def readObject(path: Path) -> dict:
     value = json.loads(path.read_bytes())
     if not isinstance(value, dict):
         raise ValueError(f"Not a JSON object: {path}")
     return value
 
 
-def _loadInputs(root: Path, projectionPath: Path) -> tuple[dict, dict]:
+def loadInputs(root: Path, projectionPath: Path) -> tuple[dict, dict]:
     expansions = managedPath(root, "registry", "arbor", "retrieval", "expansions.json")
-    return _readObject(projectionPath), _readObject(expansions)
+    return readObject(projectionPath), readObject(expansions)
 
 
 def normalizeProjection(projection: dict) -> dict:
@@ -105,7 +105,7 @@ def futureDatedSkills(projection: dict, today: date | None = None) -> list[str]:
 
 def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
     """Compute validated publication bytes without writes or ambient inputs."""
-    projection, expansions = _loadInputs(root, projectionPath)
+    projection, expansions = loadInputs(root, projectionPath)
     normalized = normalizeProjection(projection)
     canonical = json.dumps(normalized, sort_keys=True, separators=(",", ":"),
                            ensure_ascii=True, allow_nan=False).encode("utf-8")
@@ -114,7 +114,7 @@ def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
         normalized, expansions, sourceDigest=digest, sourceRevision=digest,
         generatedAt=normalized["asOf"] + "T00:00:00.000Z",
     ))
-    schema = _readObject(managedPath(root, "registry", "arbor", "contracts", "skill-index.schema.json"))
+    schema = readObject(managedPath(root, "registry", "arbor", "contracts", "skill-index.schema.json"))
     Draft7Validator.check_schema(schema)
     Draft7Validator(schema, format_checker=FormatChecker()).validate(json.loads(payload))
     return payload
@@ -177,15 +177,15 @@ def resolveInput(root: Path, explicit: Path | None, scratch: Path) -> tuple[Path
     return candidate, GENERATED_LABEL
 
 
-def _execute(args: argparse.Namespace, scratch: Path) -> int:
+def execute(args: argparse.Namespace, scratch: Path) -> int:
     projectionPath, label = resolveInput(ROOT, args.projection, scratch)
     digest = hashlib.sha256(projectionPath.read_bytes()).hexdigest()[:12]
     print(f"Input: {label} (sha256 {digest})", file=sys.stderr)
     if args.mode == "plan":
-        plan = expansionPlan(*_loadInputs(ROOT, projectionPath))
+        plan = expansionPlan(*loadInputs(ROOT, projectionPath))
         print(json.dumps({"input": label, **plan}, indent=2))
         return 0
-    flagged = futureDatedSkills(_readObject(projectionPath))
+    flagged = futureDatedSkills(readObject(projectionPath))
     if flagged:
         print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
         if args.mode == "check":
@@ -216,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         with TemporaryDirectory(prefix="skill-index-input-") as scratch:
-            return _execute(args, Path(scratch))
+            return execute(args, Path(scratch))
     except (ArborError, OSError, ValueError, TypeError, KeyError, ValidationError) as exc:
         print(f"Arbor skill index: {exc}", file=sys.stderr)
         return 1

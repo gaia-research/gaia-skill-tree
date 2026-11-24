@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from gaia_cli.arborSkillIndex import expansionFingerprint  # noqa: E402
 
 
-def _load():
+def loadBuilder():
     spec = importlib.util.spec_from_file_location(
         "buildArborSkillIndex", ROOT / "scripts" / "buildArborSkillIndex.py"
     )
@@ -30,26 +30,26 @@ def _load():
     return module
 
 
-builder = _load()
+builder = loadBuilder()
 SCHEMA = json.loads((ROOT / "registry/arbor/contracts/skill-index.schema.json").read_text("utf-8"))
 COMMITTED = json.loads((ROOT / "docs/graph/arbor/skill-index.json").read_text("utf-8"))
 
 
-def _skill(skillId: str, day: str = "2026-11-02", **extra) -> dict:
+def sampleSkill(skillId: str, day: str = "2026-11-02", **extra) -> dict:
     return {"id": skillId, "contributor": skillId.split("/")[0],
             "name": skillId.split("/")[1].title(),
             "description": f"Does {skillId} things", "updatedAt": day, **extra}
 
 
-def _projection() -> dict:
+def sampleProjection() -> dict:
     return {
-        "buckets": {"testing": [_skill("a/one", tags=["ci"], evidence=["noise"]),
-                                _skill("a/two", day="2026-11-05")]},
-        "awaitingClassification": [_skill("b/three")],
+        "buckets": {"testing": [sampleSkill("a/one", tags=["ci"], evidence=["noise"]),
+                                sampleSkill("a/two", day="2026-11-05")]},
+        "awaitingClassification": [sampleSkill("b/three")],
     }
 
 
-def _validator() -> Draft7Validator:
+def indexValidator() -> Draft7Validator:
     return Draft7Validator(SCHEMA, format_checker=FormatChecker())
 
 
@@ -58,9 +58,9 @@ def repo(tmp_path, monkeypatch):
     shutil.copytree(ROOT / "registry/arbor/contracts", tmp_path / "registry/arbor/contracts")
     (tmp_path / "registry/arbor/retrieval").mkdir(parents=True)
     projection = tmp_path / "registry" / "named-skills.json"
-    projection.write_text(json.dumps(_projection()), encoding="utf-8")
+    projection.write_text(json.dumps(sampleProjection()), encoding="utf-8")
     expansions = {}
-    for skill in _projection()["buckets"]["testing"]:
+    for skill in sampleProjection()["buckets"]["testing"]:
         expansions[skill["id"]] = {"expansions": ["a phrase"], "expandedBy": "test/0.0.0",
                                    "expandedFrom": expansionFingerprint(skill)}
     (tmp_path / "registry/arbor/retrieval/expansions.json").write_text(
@@ -75,7 +75,7 @@ def repo(tmp_path, monkeypatch):
 
 
 def test_committed_artifact_satisfies_contract_and_omits_unowned_facts():
-    _validator().validate(COMMITTED)
+    indexValidator().validate(COMMITTED)
     assert COMMITTED["schema"] == "gaia.skill-index/v2"
     assert "floor" not in COMMITTED["stats"] and "floorCalibration" not in COMMITTED["stats"]
     for doc in COMMITTED["docs"]:
@@ -99,7 +99,7 @@ def test_contract_is_closed_to_unknown_fields():
     ):
         broken = copy.deepcopy(COMMITTED)
         mutate(broken)
-        assert not _validator().is_valid(broken)
+        assert not indexValidator().is_valid(broken)
 
 
 def test_stale_expansion_cannot_carry_terms_under_the_contract():
@@ -108,9 +108,9 @@ def test_stale_expansion_cannot_carry_terms_under_the_contract():
     staled = copy.deepcopy(COMMITTED)
     doc = next(d for d in staled["docs"] if d["retrieval"].get("expandedBy"))
     doc["retrieval"].update(expansions=[], terms=[], stale=True)
-    assert _validator().is_valid(staled)
+    assert indexValidator().is_valid(staled)
     doc["retrieval"]["terms"] = ["leaked"]
-    assert not _validator().is_valid(staled)
+    assert not indexValidator().is_valid(staled)
 
 
 def test_build_is_deterministic_and_check_detects_drift(repo, capsys):
@@ -130,7 +130,7 @@ def test_build_is_deterministic_and_check_detects_drift(repo, capsys):
 
 def test_revision_ignores_unconsumed_fields_but_follows_consumed_ones(repo):
     base = builder.expectedSkillIndexBytes(repo, repo / "registry/named-skills.json")
-    noisy = _projection()
+    noisy = sampleProjection()
     noisy["buckets"]["testing"][0]["evidence"] = ["other noise"]
     noisy["buckets"]["testing"][0]["links"] = {"other": "x"}
     path = repo / "noisy.json"
@@ -147,9 +147,9 @@ def test_revision_ignores_unconsumed_fields_but_follows_consumed_ones(repo):
 
 
 def test_plan_reports_missing_stale_current_and_orphaned(repo):
-    projection = _projection()
+    projection = sampleProjection()
     projection["buckets"]["testing"][0]["description"] = "Changed text"
-    projection["awaitingClassification"].append(_skill("c/four"))
+    projection["awaitingClassification"].append(sampleSkill("c/four"))
     expansions = json.loads((repo / "registry/arbor/retrieval/expansions.json").read_text("utf-8"))
     expansions["gone/skill"] = expansions["a/two"]
     plan = builder.expansionPlan(projection, expansions)
@@ -189,10 +189,10 @@ def test_plan_cli_is_offline_and_changes_nothing(repo, capsys, monkeypatch):
 def test_standalone_commands_use_a_fresh_candidate_not_a_stale_class_p(repo, capsys, monkeypatch, mode):
     # A deleted record leaves no newer file for an mtime comparison to find, so the
     # cache is never trusted: the candidate is regenerated from registry/named.
-    stale = _projection()
-    stale["awaitingClassification"].append(_skill("gone/deleted"))
+    stale = sampleProjection()
+    stale["awaitingClassification"].append(sampleSkill("gone/deleted"))
     (repo / "registry" / "named-skills.json").write_text(json.dumps(stale), encoding="utf-8")
-    fresh = json.dumps(_projection())
+    fresh = json.dumps(sampleProjection())
 
     def generate(root, out):
         out.write_text(fresh, encoding="utf-8")
@@ -226,13 +226,13 @@ def test_explicit_projection_skips_the_generator_and_is_reported(repo, capsys, m
 
     monkeypatch.setattr(builder, "generateCandidate", forbidden)
     explicit = repo / "explicit.json"
-    explicit.write_text(json.dumps(_projection()), encoding="utf-8")
+    explicit.write_text(json.dumps(sampleProjection()), encoding="utf-8")
     assert builder.main(["build", "--projection", str(explicit)]) == 0
     assert f"Input: {explicit}" in capsys.readouterr().err
 
 
 def test_malformed_projection_fails_closed(repo, capsys):
-    bad = _projection()
+    bad = sampleProjection()
     del bad["buckets"]["testing"][0]["updatedAt"]
     (repo / "registry/named-skills.json").write_text(json.dumps(bad), encoding="utf-8")
     assert builder.main(["build"]) == 1
@@ -251,10 +251,10 @@ def test_builder_makes_no_network_or_model_call(path):
 
 
 def test_future_dated_records_are_named_and_flagged(repo, capsys):
-    future = _projection()
+    future = sampleProjection()
     future["buckets"]["testing"][1]["updatedAt"] = "2999-01-01"
     assert builder.futureDatedSkills(future, today=date(2026, 11, 22)) == ["a/two (updatedAt 2999-01-01)"]
-    assert builder.futureDatedSkills(_projection(), today=date(2026, 11, 22)) == []
+    assert builder.futureDatedSkills(sampleProjection(), today=date(2026, 11, 22)) == []
     (repo / "registry/named-skills.json").write_text(json.dumps(future), encoding="utf-8")
     assert builder.main(["build"]) == 0  # warns, still builds
     assert "a/two" in capsys.readouterr().err
@@ -265,13 +265,13 @@ def test_future_dated_records_are_named_and_flagged(repo, capsys):
 BLOCK_NETWORK = '''
 import socket
 
-def _blocked(*args, **kwargs):
+def blockedCall(*args, **kwargs):
     raise OSError("network access blocked by the test")
 
-socket.socket.connect = _blocked
-socket.socket.connect_ex = _blocked
-socket.create_connection = _blocked
-socket.getaddrinfo = _blocked
+socket.socket.connect = blockedCall
+socket.socket.connect_ex = blockedCall
+socket.create_connection = blockedCall
+socket.getaddrinfo = blockedCall
 
 # Chain to any sitecustomize this shim shadows (environments configure site paths there).
 import os
@@ -285,7 +285,7 @@ for entry in sys.path:
 '''
 
 
-def _networkBlockedEnv(tmp_path):
+def networkBlockedEnv(tmp_path):
     """Environment whose Python processes (and their children) cannot open a socket."""
     shim = tmp_path / "shim"
     shim.mkdir()
@@ -296,7 +296,7 @@ def _networkBlockedEnv(tmp_path):
 
 def test_the_network_block_is_inherited_by_subprocesses(tmp_path):
     probe = [sys.executable, "-c", "import socket; socket.create_connection(('127.0.0.1', 9))"]
-    result = subprocess.run(probe, capture_output=True, text=True, env=_networkBlockedEnv(tmp_path))
+    result = subprocess.run(probe, capture_output=True, text=True, env=networkBlockedEnv(tmp_path))
     assert result.returncode != 0 and "blocked by the test" in result.stderr
 
 
@@ -317,7 +317,7 @@ def test_real_plan_runs_offline_through_the_real_generator_and_changes_nothing(t
                                     cwd=ROOT, capture_output=True, text=True).stdout
     before, tracked = snapshot(), status()
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "buildArborSkillIndex.py"), "plan"],
-                            cwd=ROOT, capture_output=True, text=True, env=_networkBlockedEnv(tmp_path))
+                            cwd=ROOT, capture_output=True, text=True, env=networkBlockedEnv(tmp_path))
     assert result.returncode == 0, result.stderr
     assert "blocked by the test" not in result.stderr
     plan = json.loads(result.stdout)
