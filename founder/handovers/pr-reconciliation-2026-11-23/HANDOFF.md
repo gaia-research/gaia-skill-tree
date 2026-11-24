@@ -1,6 +1,6 @@
 # PR reconciliation round — handoff (2026-11-23)
 
-**Status: READY FOR REVIEW.** Every open PR has been evaluated (12, including #2509, opened during the round) and taken as far as agent authority allows. Each remaining step is a founder decision or the Terra review gate this harness cannot run.
+**Status: DECISIONS EXECUTED (2026-11-24); see §9.** The founder decided all 34 cards on 2026-11-23, recorded verbatim in FOUNDER_DECISIONS.md. §9 records what was executed and what still needs the founder. Sections 1–8 are the original 2026-11-23 handoff and are kept as written.
 
 - **Founder review packet** (Artifact, choices are saved to it): see the link in PR #2506 and in the session report.
 - **Choices record:** [`founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md`](../../reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md). Choices are recorded there verbatim before anything is acted on.
@@ -115,3 +115,39 @@ The `below_floor` result came from the tree's committed index predating the tsta
    - Then the Arbor integration with gaia-skill-heaven#256.
    - #2479 (or its 9.6.0 successor) last, with run approval at its final head. Every other `main` merge makes `sync-artifacts` rebuild it.
    - **If R2 is A or B (stay on 9.5.x):** merge #2479 before any `feat(...)`-titled PR (#2509, the Arbor integration), or edit those merge messages so no line starts with `feat(`. **If R2 is C:** the first `feat` merge opens `chore/auto-release-v9.6.0`; close #2479 then.
+
+## 9. Decision execution (2026-11-24)
+
+Review of record for every Terra-gated PR was `/code-review medium`, at most three rounds, with the last round's fix shipped without another round (X1 = B). Every merge used a merge commit, except in gaia-skill-heaven, which squashes.
+
+| PR | Decision | Final head | Result |
+|---|---|---|---|
+| #2468 / #2469 | U1 = B | `644d6c3a` / `6bed0edf` | Merged into base `61cdf086`; #2469 auto-recorded as merged. Head branches auto-deleted. |
+| #2511 (new) | D3 = A, U2 = B | `1fe15753` | Auto-merged `ee0d9979`; closed #2502. Two-Core rule retired for **schema** changes only. |
+| #2512 (issue) | U3 = A | — | repo_envelope writer filed; #2495 discloses red zero-write runs. |
+| #2436 | D1 = A, D2 = A | `716e73d2` | 3 rounds; merged `2547c166`. |
+| #2509 | R4 = A | `5afbe7e8` | Merged `6d3cfa52`. |
+| #2514 (new) | C4 = C | `0ac08c7c` | Cook intake record on main `ce76920b`. |
+| #2455 | C1–C3 = A | `27f973c4` | C2 fields added (TM 142.65, A, 4★); merged `7e76be14`. |
+| #2452 / #2446 | C5 = A | — | Closed (#2452 by merge, #2446 by agent); rulings quoted verbatim. |
+| #2519 (new) | C5 = A | `17a667e2` | Cook badge merged `a3af1169`. |
+| #2522 (new) | (fallout) | `2d368814` | Badge-registry test counts 43 → 44; merged `874bc7c1`. |
+| #2493 | W1 = B, W2 = B, W3 = B | `1cc8202e` | 3 rounds on the write-safety delta; **held as draft**; activation is gated by this review set. |
+| #2507 → #2494 | S1 = A, S2 = A, S3 = A | `12c5365c` → `08fdeb08` | 3 rounds; ledger ref renamed; pilot-b approved; scope re-sanctioned (comment 7119488237, skipped ≠ passed); merged `415e1dd4`. **Pilot not run** (S4 = C). |
+| #2492 → dev | A5–A7, A9 = A | `00867139` | office-submit narrowed and re-issued (digest `bc54854f`); merged `9f22e70c`. |
+| #2490 → dev | A1–A4 = A/A/A/B | `598bf08f` | 2 rounds (round 2 nits only); merged `04f9617c`; backlog #2517. |
+| SH #292 → #256 | A1 = A, in-session "Arbor together" | `cf0bff99` | Parity pin + #256 CI repair + 3 rounds on #256; squashed `239b8f45`. |
+| SH #256 → main | A8 = A | `239b8f45` | Squashed `84468035`. |
+| #2523 dev → main | A8 = A | `5a27b7d6` | Merged `2f6e5726`, back to back with SH #256. |
+| Release | R1 = B, R2 any, R4 = A | pending | See below. |
+
+**Still with the founder**
+- **Branch deletes blocked (proxy HTTP 403):** `dev/upstream-backlog-2026-11`, `inspection/upstream-backlog-2026-11-pause`, `review/meta/leonxlnx--cook`.
+- **R3 (rotate `RELEASE_PAT`):** a secrets action the agent cannot perform. Until it's done, release-PR runs stay action_required; the agent approved them by re-running them as the session account.
+- **GOVERNANCE.md §1.3/§2:** still require two Core Maintainers for 5★/6★ promotions. U2 covered schema changes only; the founder decides whether "retire the 2 approval rule" also covers promotions.
+- **CodeQL on gaia-skill-heaven:** the `record.ts` `--endpoint-regex` alert (operator-supplied by design, pre-existing) needs dismissal, or acceptance as red.
+- **Skill Heaven behaviour change (round-3 fix):** the dead session root a resumed conversation would reattach is now kept 7 days (`INDEXED_SESSION_RETENTION_HOURS`); paused campaigns keep their charter retention.
+- **Bundled Arbor publication** in Skill Heaven is pinned at `9b4d9b9` while the corpus is at `dc07528`; re-pinning is a data refresh.
+- **#2506 (this record):** not merged by the agent; it has no card of its own.
+- **Leftover labels:** `needs-triage` on #2446, `needs-review` on #2452.
+- **Issues filed this round:** #2512, #2513, #2515, #2516, #2517, #2520.
