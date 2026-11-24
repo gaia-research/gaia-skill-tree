@@ -1,4 +1,9 @@
-"""Guard B's rarity grep skips exactly the generated retrieval index, nothing else."""
+"""Guard B's rarity grep skips Arbor paths and nothing else.
+
+The rarity ban covers the Yggdrasil taxonomy, not Arbor (CONTEXT.md § Rarity,
+founder decision A2 on #2490). The approved exemption for the generated
+retrieval index stays covered as part of that Arbor scope.
+"""
 
 import os
 import subprocess
@@ -44,4 +49,19 @@ def test_a_same_named_file_elsewhere_is_still_scanned(tmp_path):
 
 
 def test_other_rarity_references_are_still_scanned(tmp_path):
-    assert "found=true" in _run(tmp_path, "docs/graph/arbor/skill-index.json", "docs/graph/arbor/edges.json")
+    result = _run(tmp_path, "docs/graph/arbor/skill-index.json", "docs/graph/gaia.json")
+    assert "found=true" in result and "docs/graph/gaia.json" in result
+    assert "docs/graph/arbor/skill-index.json" not in result
+
+
+def test_arbor_paths_are_not_flagged(tmp_path):
+    arbor = ("docs/graph/arbor/edges.json", "docs/graph/arbor/runtime/owner/skill/abc.json",
+             "registry/arbor/retrieval/expansions.json")
+    assert "found=false" in _run(tmp_path, *arbor)
+
+
+def test_a_lookalike_of_an_arbor_path_is_still_scanned(tmp_path):
+    for rel in ("docs/graph/arbor-old/edges.json", "docs/arbor/edges.json", "scripts/arbor/edges.json"):
+        result = _run(tmp_path, rel)
+        assert "found=true" in result and rel in result
+        (tmp_path / rel).unlink()

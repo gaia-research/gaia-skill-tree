@@ -181,9 +181,11 @@ _Avoid_: treating "verified" as a grade; "verification stars" (verification is n
 
 **Rarity** was a legacy schema-defined axis on a scale of **common → uncommon → rare → epic → legendary**. It was originally intended as a third orthogonal axis alongside **tier** (Basic / Extra / Unique / Ultimate) and **stars** (0★–6★), but in practice it duplicated signal already carried by the other two axes and was never surfaced to users.
 
-**Status: removed.** The field is gone from the schemas (`skill.schema.json`, `skillTree.schema.json`, `meta.json`), from every registry node and skill tree, from the generated mirrors, and from all CLI/MCP code paths (issue #356). Historical references survive only in `docs/archive/`, dated meta reports, and this notice. CI (`docs-cohesion.yml` Guard B) fails any new code-level rarity reference.
+**Status: removed.** The field is gone from the schemas (`skill.schema.json`, `skillTree.schema.json`, `meta.json`), from every registry node and skill tree, from the generated mirrors, and from all CLI/MCP code paths (issue #356). Historical references survive only in `docs/archive/`, dated meta reports, and this notice. CI (`docs-cohesion.yml` Guard B) fails any new code-level rarity reference outside Arbor.
 
-_Avoid_: introducing **any** new reference to rarity — in CLI output, docs, agent skills, review tables, or curation workflows. If you find yourself reaching for the word, you almost certainly want **tier** or **stars** instead.
+**Scope: Yggdrasil only.** The removal and the ban apply to the Yggdrasil skill-tree taxonomy: the registry schemas, nodes, named skills and skill trees, the site copy, agent skills, curation workflows and the CLI. They do not apply to Arbor (`registry/arbor/**`, `docs/graph/arbor/**`). Arbor projections are data, and they may carry the English word, for example a retrieval term taken from a skill description. Guard B does not scan Arbor paths for rarity (founder decision A2 on #2490, 2026-11-23).
+
+_Avoid_: introducing **any** new reference to rarity in the Yggdrasil taxonomy: CLI output, docs, agent skills, review tables, or curation workflows. If you find yourself reaching for the word, you almost certainly want **tier** or **stars** instead.
 
 ### Contribution
 
@@ -505,7 +507,7 @@ Single source of truth for CI grep. Any term below appearing in user-facing copy
 - `Pure / Undeveloped` — section label that conflates tier and stars axes; section header is **Basics**, and a 0★ skill can carry the **Pure** pill inline
 - `Pure skill` — as tier synonym; "Pure" is only a 0★ stars-axis descriptor
 - `rank` / `level` / `tier` — when used alone to mean the **stars axis** (these are reserved for the rank-name label, the verbs, and the tier taxonomy respectively)
-- `rarity` / `Rarity` / `rare` / `epic` / `uncommon` — the rarity axis is removed (see Rarity section above). Do not introduce new references in CLI copy, docs, agent skills, or curation workflows.
+- `rarity` / `Rarity` / `rare` / `epic` / `uncommon` — the rarity axis is removed (see Rarity section above). Do not introduce new references in CLI copy, docs, agent skills, or curation workflows. The ban covers the Yggdrasil taxonomy, not Arbor (`registry/arbor/**`, `docs/graph/arbor/**`).
 - `Skill lifecycle` — diagram name; use **Ascension Cycle**
 - `standalone skill` / `solo skill` — for Unique; use **Unique Skill**
 - `Top contributors` / `Named contributors section` — section; use **Hall of Heroes**
