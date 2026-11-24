@@ -1127,9 +1127,11 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         pilotRecordPath,
         reserveClosure,
         resolvePilotDecision,
+        readStateEvents,
         resumeHistoryProblem,
         resumePilotReservation,
         sameRepo,
+        stateEventsBaseline,
     )
 
     if root is None or not repo:
@@ -1153,6 +1155,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         return {"key": plan["key"], "issue": plan["issue"], "outcome": "resumed-done"}
     named = resolveAttribution(attribution)
     authorityRecord = authorityReceipt(root)
+    baseline: list[dict[str, Any] | None] = [None]
     if resolvedPilot is not None:
         # The trusted boundary binds the forge actually used, then reads GitHub before any reservation or write: a refusal
         # here spends nothing. The same checks run again immediately before the close.
@@ -1164,6 +1167,10 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             reopened = resumeHistoryProblem(root, resolvedPilot, proven["key"], proven["issue"], resumeAttempt, forge)
             if reopened is not None:
                 raise ActionRefused(reopened, code="pilot-ambiguous")
+        else:
+            # The close/reopen history as it stands now, recorded on the reservation: recovery later compares the history
+            # with it by position (GitHub's own order), never by a host clock. Unreadable refuses before any slot is taken.
+            baseline[0] = stateEventsBaseline(readStateEvents(forge, proven["issue"]))
     else:
         target = getattr(forge, "repo", None)
         if target is not None and not sameRepo(target, repo):
@@ -1192,7 +1199,9 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             return
         attempt[0] = reserveClosure(root, receipt, stillAuthorized(), utcNow(), proven["key"],
                                     proven["issue"], runId, repo, pilotDecision=resolvedPilot,
-                                    closureSha8=proven.get("closureSha8") if resolvedPilot is not None else None)
+                                    closureSha8=proven.get("closureSha8") if resolvedPilot is not None else None,
+                                    stateEventsBaseline=baseline[0],
+                                    stateReason=proven.get("stateReason") if resolvedPilot is not None else None)
 
     def attemptStillLive() -> None:
         # R4: a recovery on another host may have abandoned or superseded this run's attempt while it was in flight. Read

@@ -350,13 +350,16 @@ class PilotLedger:
         raise ActionRefused(f"the shared pilot ledger stayed contended: {last}", code="pilot-ledger")
 
     def reserve(self, key: str, issue: int, runId: str, maxClosures: int, *, recordSha256: str,
-                closureSha8: str | None = None) -> int:
+                closureSha8: str | None = None, stateEventsBaseline: Mapping[str, Any] | None = None,
+                stateReason: str | None = None) -> int:
         """Take the pair's slot in one compare-and-swap with the cap check. Returns the attempt number.
 
         ``recordSha256`` is the digest of the approval record this reservation runs under (already proven equal to
         ``main``). It is stamped on the reservation, and a digest that differs from any earlier reservation's is refused.
         ``closureSha8`` is the closure decision whose marker this attempt may post; a resume requires the marker on the
-        issue to carry exactly this value."""
+        issue to carry exactly this value. ``stateEventsBaseline`` (the count and digest of the issue's close/reopen events
+        when the slot is taken) and ``stateReason`` (the planned close reason) let recovery decide from GitHub's own
+        history, by position and never by a host clock, whether anything was closed or reopened since."""
 
         if not isinstance(recordSha256, str) or re.fullmatch(r"[0-9a-f]{64}", recordSha256) is None:
             raise ActionRefused("a pilot reservation needs the approval record's sha256", code="pilot-unauthorized")
@@ -380,6 +383,10 @@ class PilotLedger:
                       "recordSha256": recordSha256}
             if closureSha8 is not None:
                 record["closureSha8"] = closureSha8
+            if stateEventsBaseline is not None:
+                record["stateEventsBaseline"] = dict(stateEventsBaseline)
+            if stateReason is not None:
+                record["stateReason"] = stateReason
             return {f"{PAIRS}/{pairHash(key, issue)}/reserved-{number}.json": canonical(record)}, number
 
         return self.append(build, f"pilot {self.decisionId}: reserve {key} #{issue}")

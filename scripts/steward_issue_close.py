@@ -46,8 +46,9 @@ Exit codes
      which. A pilot stops at its first non-closed outcome, so this is never 0. A repeat of a pair the shared pilot ledger
      records as closed is refused before anything else with exit 2 (reason ``pilot-replay``), never reported as
      resumed-done; a replay of this checkout's own receipt that does reach the report also exits 4, never 0.
-     ``--pilot-recover`` exits 0 for a ledger-only resolution (``closed`` or ``abandoned``) and 2 for a refusal; when it
-     resumes an attempt whose own marker is on the issue, it exits as a closure does (0 only for a fresh ``closed``).
+     ``--pilot-recover`` exits 0 for a ledger-only resolution (``closed`` or ``abandoned``), 2 for a refusal and 3 for a
+     blocked forge; when it resumes an attempt whose own marker is on the issue, it exits as a closure does (0 only for a
+     fresh ``closed``).
 """
 
 from __future__ import annotations
@@ -227,6 +228,9 @@ def recoverMain(args: argparse.Namespace, actionPath: Path, root: Path, repo: st
         resolved = recoverPilotPair(root, pilotDecision, action["key"], action["issue"], forge)
     except ActionRefused as exc:
         return refusal(exc, action)
+    except ForgeBlockedError as exc:            # no token, auth, rate or transport: blocked, as for a closure
+        print(f"steward issue close blocked: {exc}", file=sys.stderr)
+        return EXIT_BLOCKED
     if resolved.get("resolution") == "resume":
         return resumeMain(args, action, root, repo, pilotDecision, forge, resolved["attempt"])
     print(json.dumps({"outcome": "pilot-recovered", "key": action["key"], "issue": action["issue"], **resolved}, sort_keys=True))

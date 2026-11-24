@@ -89,7 +89,7 @@ __all__ = [
     "closedCountFor", "closedEntries", "closuresInUtcHour", "closuresWithinHour", "compactPlan",
     "enforcePilotReceiptPath", "gateClosure", "hourlyBudget", "loadActionFile", "loadEffectiveHygienePolicy",
     "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotForgeProblem", "pilotLedger",
-    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "pilotReopenProblem", "recoverPilotPair", "receiptFor", "resumeHistoryProblem", "recordPilotReceipt", "recordedReceipt", "reserveClosure", "resumePilotReservation",
+    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "resumeHistoryProblem", "readStateEvents", "stateEventsBaseline", "stateEventsSince", "recordPilotReceipt", "recordedReceipt", "reserveClosure", "resumePilotReservation",
     "validateDecisionRecordFile",
     "resolvePilotDecision", "sameRepo", "storeFiles",
 ]
@@ -311,9 +311,12 @@ def pilotClosureCount(root: Path, pilotDecision: str) -> int:
 
 
 def recordPilotReceipt(root: Path, pilotDecision: str | None, repo: str | None, receiptEntry: Mapping[str, Any]) -> None:
-    """Mirror a terminal ``closed`` receipt into the shared ledger. Other outcomes leave the attempt unresolved on purpose."""
+    """Mirror a terminal ``closed`` receipt into the shared ledger. Other outcomes leave the attempt unresolved on purpose:
+    ``already-closed`` (the issue was closed when this run read it) is NOT proof that the pilot closed it, so it stays for
+    ``--pilot-recover``, which records it only when the close/reopen history shows our closer's close since the
+    reservation."""
 
-    if pilotDecision is None or receiptEntry.get("outcome") not in RECORDED_OUTCOMES:
+    if pilotDecision is None or receiptEntry.get("outcome") != "closed":
         return
     pilotLedger(root, pilotDecision).close(receiptEntry["key"], receiptEntry["issue"], receiptEntry)
 
@@ -604,7 +607,8 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
 
 
 def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
-                   runId: str, repo: str, *, pilotDecision: str | None = None, closureSha8: str | None = None) -> int | None:
+                   runId: str, repo: str, *, pilotDecision: str | None = None, closureSha8: str | None = None,
+                   stateEventsBaseline: Mapping[str, Any] | None = None, stateReason: str | None = None) -> int | None:
     """Take one closure slot: re-check the run cap and the hourly budget under the repository's budget lock, then write a
     ``reserved`` line to the receipts file. The line is written before any forge write (B8 M-3). A pilot first takes its
     slot in the SHARED ledger (one compare-and-swap with the cap check, readable by every host); a retry of the same pair
@@ -632,58 +636,100 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
                                     code="pilot-unauthorized") from exc
             if not isinstance(closureSha8, str) or re.fullmatch(r"[0-9a-f]{8}", closureSha8) is None:
                 raise ActionRefused("a pilot reservation needs the closure decision's closureSha8", code="pilot-ledger")
+            if baselineProblem(stateEventsBaseline) is not None:
+                raise ActionRefused("a pilot reservation needs the issue's close/reopen baseline", code="pilot-ledger")
+            if not isinstance(stateReason, str) or not stateReason:
+                raise ActionRefused("a pilot reservation needs the closure's stateReason", code="pilot-ledger")
             entry["pilotDecision"] = pilotDecision
             entry["closureSha8"] = closureSha8
             entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"],
                                                                               recordSha256=recordSha256,
-                                                                              closureSha8=closureSha8)
+                                                                              closureSha8=closureSha8,
+                                                                              stateEventsBaseline=dict(stateEventsBaseline),
+                                                                              stateReason=stateReason)
         appendReceipt(receipt, entry)
         return entry.get("ledgerAttempt")
 
 
-# GitHub stamps events with its own clock and a reservation carries the reserving host's clock. A close or reopen within this
-# margin BEFORE the reservation still refuses a resume, so clock skew can only make the check stricter.
-RESUME_HISTORY_SKEW = timedelta(hours=1)
+STATE_EVENTS = ("closed", "reopened")
 
 
-def pilotReopenProblem(forge: Any, issue: int, since: datetime) -> str | None:
-    """Why a resume must not touch *issue*: it was closed or reopened at or after ``since - RESUME_HISTORY_SKEW``, or its
-    close/reopen history cannot be read. A reopened issue is never re-closed (a crash after our close but before its receipt,
-    then a person reopened it without commenting, looks exactly like a stranded attempt otherwise). None when clean."""
+def readStateEvents(forge: Any, issue: int) -> list[dict[str, Any]]:
+    """The issue's complete close/reopen history, normalized to ``{event, createdAt, actor}``, oldest first.
+
+    Anything the forge cannot answer completely (no reader, an error, a row that is not a close or reopen with a time) is a
+    refusal: an unread history is never "no close"."""
 
     reader = getattr(forge, "listStateEvents", None)
     if not callable(reader):
-        return f"the forge cannot read #{issue}'s close/reopen history, so a reopen since the reservation cannot be ruled out"
+        raise ActionRefused(f"the forge cannot read #{issue}'s close/reopen history", code="pilot-ambiguous")
     try:
         events = reader(issue)
     except Exception as exc:  # noqa: BLE001 - unknown history is never "no close"
-        return f"#{issue}'s close/reopen history could not be read: {exc}"
+        raise ActionRefused(f"#{issue}'s close/reopen history could not be read: {exc}", code="pilot-ambiguous") from exc
     if not isinstance(events, list):
-        return f"#{issue}'s close/reopen history is unreadable"
-    threshold = since - RESUME_HISTORY_SKEW
+        raise ActionRefused(f"#{issue}'s close/reopen history is unreadable", code="pilot-ambiguous")
+    normalized: list[dict[str, Any]] = []
     for event in events:
-        if not isinstance(event, Mapping) or not isinstance(event.get("event"), str):
-            return f"#{issue}'s close/reopen history has an unreadable row"
-        if event["event"] not in ("closed", "reopened"):
-            continue
-        moment = parseClosedAt(event["createdAt"]) if isinstance(event.get("createdAt"), str) else None
-        if moment is None:
-            return f"#{issue}'s close/reopen history has an event with no readable time"
-        if moment >= threshold:
-            return (f"#{issue} was {event['event']} at {event['createdAt']}, after the attempt was reserved: a reopened issue "
-                    "is never closed again by the pilot; that is a founder decision")
+        if not isinstance(event, Mapping) or event.get("event") not in STATE_EVENTS \
+                or not isinstance(event.get("createdAt"), str) or not event["createdAt"]:
+            raise ActionRefused(f"#{issue}'s close/reopen history has an unreadable row", code="pilot-ambiguous")
+        actor = event.get("actor")
+        normalized.append({"event": event["event"], "createdAt": event["createdAt"],
+                           "actor": actor if isinstance(actor, str) and actor else None})
+    return normalized
+
+
+def eventsDigest(events: list[dict[str, Any]]) -> str:
+    return hashlib.sha256(json.dumps(events, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def stateEventsBaseline(events: list[dict[str, Any]]) -> dict[str, Any]:
+    """What a reservation records about the issue's close/reopen history when it is taken: the count and a digest."""
+    return {"count": len(events), "sha256": eventsDigest(events)}
+
+
+def baselineProblem(baseline: Any) -> str | None:
+    if not isinstance(baseline, Mapping):
+        return "the reservation carries no close/reopen baseline"
+    count = baseline.get("count")
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0 \
+            or not isinstance(baseline.get("sha256"), str) or re.fullmatch(r"[0-9a-f]{64}", baseline["sha256"]) is None:
+        return "the reservation's close/reopen baseline is malformed"
     return None
 
 
+def stateEventsSince(record: Mapping[str, Any], forge: Any, issue: int) -> list[dict[str, Any]]:
+    """Every close or reopen of *issue* after the reservation's baseline, by position in GitHub's own history (never by a
+    host's clock). The recorded prefix must still be there byte for byte. Raises ActionRefused (a founder decision) when
+    the reservation has no baseline, the history cannot be read, or the recorded part of it changed."""
+
+    problem = baselineProblem(record.get("stateEventsBaseline"))
+    if problem is not None:
+        raise ActionRefused(f"{problem}; whether #{issue} was closed or reopened since cannot be decided", code="pilot-ambiguous")
+    baseline = record["stateEventsBaseline"]
+    events = readStateEvents(forge, issue)
+    count = baseline["count"]
+    if len(events) < count or eventsDigest(events[:count]) != baseline["sha256"]:
+        raise ActionRefused(f"#{issue}'s close/reopen history no longer matches the reservation's baseline",
+                            code="pilot-ambiguous")
+    return events[count:]
+
+
 def resumeHistoryProblem(root: Path, pilotDecision: str, key: str, issue: int, attempt: int, forge: Any) -> str | None:
-    """``pilotReopenProblem`` measured from the reservation time of *attempt* on the shared ledger."""
+    """Why a resume of *attempt* must not touch *issue*: any close or reopen since the reservation's baseline, or a history
+    that cannot be compared with it. A reopened issue is never re-closed. None when clean."""
 
     ledger = pilotLedger(root, pilotDecision)
     record = ledger.reservation(ledger.tip(), key, issue, attempt)
-    since = parseClosedAt(record["reservedAt"]) if isinstance(record.get("reservedAt"), str) else None
-    if since is None:
-        return f"attempt {attempt} for {key} #{issue} has no readable reservation time"
-    return pilotReopenProblem(forge, issue, since)
+    try:
+        since = stateEventsSince(record, forge, issue)
+    except ActionRefused as exc:
+        return str(exc)
+    if since:
+        return (f"#{issue} was {since[0]['event']} at {since[0]['createdAt']} after attempt {attempt} was reserved: a "
+                "reopened issue is never closed again by the pilot; that is a founder decision")
+    return None
 
 
 def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
@@ -729,10 +775,14 @@ def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now
 def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge: Any) -> dict[str, Any]:
     """Resolve an ambiguous (unresolved) pilot attempt from live GitHub evidence, without releasing the pair's slot.
 
+    Recovery needs the pilot's authority first (the exact pair of the spec, and the approved record byte-identical to
+    ``main``); the close/reopen history is compared with the baseline the reservation recorded, by position, never by clock.
+
     * the issue is closed AND every closing marker for the key is OUR marker (the closure decision the latest attempt
-      reserved, authored by the closer identity)                  -> record ``closed`` (the closure did happen);
-    * the issue is open AND carries no marker for the key, AND the attempt was reserved at least ``RECOVER_MIN_AGE`` ago
-                                                                  -> write ``abandoned`` (nothing was written; retry allowed);
+      reserved, authored by the closer identity) AND the history since the reservation is exactly one close by the closer
+      identity AND the live state reason is the planned one    -> record ``closed`` (the closure did happen);
+    * the issue is open AND carries no marker for the key, AND the attempt was reserved at least ``RECOVER_MIN_AGE`` ago,
+      AND it was neither closed nor reopened since the reservation -> write ``abandoned`` (retry allowed);
     * an open, unmarked attempt younger than that                 -> refuse: it may be a live run on another host that is
                                                                      about to post its marker (R4); wait and recover again;
     * the issue is open AND every closing marker for the key is exactly the marker of the closure decision the latest
@@ -751,6 +801,12 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
     problem = pilotForgeProblem(forge, pilotDecision)
     if problem:
         raise ActionRefused(problem, code="pilot-forge-target")
+    # Recovery writes to the permanent ledger, so it needs the same authority as a closure: the exact pair of the reviewed
+    # spec, and the approved record byte-identical to main (a revoked, changed or stale record refuses before anything).
+    spec = PILOT_SPECS.get(pilotDecision)
+    if spec is None or (key, issue) not in spec["pairs"]:
+        raise ActionRefused(f"{key} #{issue} is not authorized by pilot {pilotDecision}", code="pilot-unauthorized")
+    loadEffectiveHygienePolicy(root, pilotDecision)
     ledger = pilotLedger(root, pilotDecision)
     from .pilotledger import pairHash
 
@@ -769,13 +825,24 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
         raise ActionRefused(f"the live issue #{issue} could not be read: {exc}", code="pilot-ambiguous") from exc
     rows = [row for row in comments if isinstance(row, dict) and f"{MARKER_PREFIX}{key}:" in (row.get("body") or "")]
     marked = bool(rows)
-    sha8 = ledger.reservation(tip, key, issue, latest).get("closureSha8")
-    closer = closerIdentity(forge) if marked else None
+    reservation = ledger.reservation(tip, key, issue, latest)
+    sha8 = reservation.get("closureSha8")
+    closer = closerIdentity(forge) if marked else None      # only a marked issue needs it (closed and resume branches)
     # Our marker, and only ours: exactly the closure decision the attempt reserved, written by the closer identity. A foreign,
     # older or unattributable marker is never evidence that this attempt closed (or may close) anything.
     ownOnly = marked and isinstance(sha8, str) and bool(closer) and all(
         markerLine(key, sha8) in (row.get("body") or "") and row.get("author") == closer for row in rows)
     if live.get("state") == "closed" and ownOnly:
+        # Who closed it, and how: since the reservation the history must hold exactly one event, a close by our closer
+        # identity, with no reopen, and the live state reason must be the plan's. Anything else is a founder decision.
+        since = stateEventsSince(reservation, forge, issue)
+        if len(since) != 1 or since[0]["event"] != "closed" or since[0]["actor"] != closer:
+            raise ActionRefused(f"#{issue} is closed with our marker, but its close/reopen history since attempt {latest} was "
+                                f"reserved is {[(e['event'], e['actor']) for e in since]}, not exactly one close by {closer}: "
+                                "that is a founder decision", code="pilot-ambiguous")
+        if not isinstance(reservation.get("stateReason"), str) or live.get("stateReason") != reservation["stateReason"]:
+            raise ActionRefused(f"#{issue} is closed as {live.get('stateReason')!r}, not as the planned "
+                                f"{reservation.get('stateReason')!r}: that is a founder decision", code="pilot-ambiguous")
         ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": latest,
                                   "observedAt": isoTime(utcNow()), "after": {"state": "closed", "verified": True}})
         return {"resolution": "closed"}
@@ -788,6 +855,13 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
             raise ActionRefused(f"attempt {latest} for #{issue} was reserved {max(0, int(age.total_seconds()))}s ago, "
                                 f"under {minutes} minutes: it may be a run still in flight on another host, so it is not "
                                 f"abandoned; recover again after {minutes} minutes", code="pilot-attempt-in-flight")
+        # Open and unmarked is not proof that nothing was closed: a close, a crash, a reopen and a deleted comment look the
+        # same. Any close or reopen since the reservation (or an unreadable history) refuses.
+        since = stateEventsSince(reservation, forge, issue)
+        if since:
+            raise ActionRefused(f"#{issue} was {since[0]['event']} at {since[0]['createdAt']} after attempt {latest} was "
+                                "reserved; open with no marker is not proof that nothing was closed: that is a founder "
+                                "decision", code="pilot-ambiguous")
         ledger.abandon(key, issue, latest, {"state": "open", "marker": False,
                                             "reservationAgeSeconds": int(age.total_seconds())})
         return {"resolution": "abandoned", "attempt": latest}

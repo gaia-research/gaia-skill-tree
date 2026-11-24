@@ -37,8 +37,9 @@ def test_list_state_events_returns_only_closes_and_reopens_in_order() -> None:
         {"event": "closed", "created_at": "2026-11-23T11:00:00Z", "actor": {"login": "steward-bot"}},
         {"event": "reopened", "created_at": "2026-11-23T12:00:00Z", "actor": {"login": "someone"}},
     ]
-    transport = Transport([ok(rows), ok([])])
+    transport = Transport([ok(rows), ok([]), ok({"state": "open", "closed_at": None})])
     events = GhForge("o/r", SENTINEL, transport).listStateEvents(3)
+    assert transport.responses == []
     assert events == [{"event": "closed", "createdAt": "2026-11-23T11:00:00Z", "actor": "steward-bot"},
                       {"event": "reopened", "createdAt": "2026-11-23T12:00:00Z", "actor": "someone"}]
     assert transport.requests[0] == ("GET", "https://api.github.com/repos/o/r/issues/3/events?per_page=100&page=1")
@@ -54,3 +55,31 @@ def test_list_state_events_returns_only_closes_and_reopens_in_order() -> None:
 def test_list_state_events_fails_closed(responses) -> None:
     with pytest.raises((ForgeBlockedError, ForgeItemError)):
         GhForge("o/r", SENTINEL, Transport(responses)).listStateEvents(3)
+
+
+@pytest.mark.parametrize("rows, issue", [
+    ([], {"state": "closed", "closed_at": "2026-11-23T11:00:00Z"}),                        # closed, yet no close event
+    ([{"event": "closed", "created_at": "2026-11-23T11:00:00Z"}], {"state": "open"}),      # open after a close event
+    ([{"event": "reopened", "created_at": "2026-11-23T12:00:00Z"}], {"state": "closed"}),  # closed after a reopen event
+    ([], {"state": "open", "closed_at": "2026-11-23T11:00:00Z"}),                          # closed_at with no close event
+    ([], {"state": "unknown"}),                                                           # state unreadable
+])
+def test_list_state_events_cross_checks_the_live_issue_state(rows, issue) -> None:
+    """Round 3: an empty or short page with no Link must not read as "no events"; the issue's own state must agree."""
+    pages = [ok(rows), ok([])] if rows else [ok(rows)]           # a non-empty unlinked last page is followed by one probe
+    transport = Transport([*pages, ok(issue)])
+    with pytest.raises(ForgeBlockedError, match="event-history-(inconsistent|unverifiable)"):
+        GhForge("o/r", SENTINEL, transport).listStateEvents(3)
+    assert transport.responses == [] and transport.requests[-1] == ("GET", "https://api.github.com/repos/o/r/issues/3")
+
+
+def test_list_state_events_accepts_an_issue_never_closed() -> None:
+    transport = Transport([ok([]), ok({"state": "open", "closed_at": None})])
+    assert GhForge("o/r", SENTINEL, transport).listStateEvents(3) == [] and transport.responses == []
+
+
+def test_list_state_events_accepts_a_consistent_closed_issue() -> None:
+    rows = [{"event": "closed", "created_at": "2026-11-23T11:00:00Z", "actor": {"login": "steward-bot"}}]
+    issue = {"state": "closed", "closed_at": "2026-11-23T11:00:00Z"}
+    transport = Transport([ok(rows), ok([]), ok(issue)])
+    assert GhForge("o/r", SENTINEL, transport).listStateEvents(3)[-1]["event"] == "closed" and transport.responses == []

@@ -448,10 +448,13 @@ def test_attempts_are_ordered_by_number_so_recovery_takes_attempt_10_not_attempt
     assert ledger.reserve(key, 10, "r", 2, recordSha256="0" * 64) == 1
     ledger.abandon(key, 10, 1, {"why": "test"})
 
+    from gaia_cli.steward.issuehygiene.executor import stateEventsBaseline
+
     def reservation(number: int) -> bytes:
         return canonical({"schemaVersion": "steward-pilot-reservation-v1", "decision": PILOT, "key": key, "issue": 10,
                           "attempt": number, "runId": "x", "reservedAt": "2026-10-21T19:30:00Z", "host": "h",
-                          "recordSha256": "0" * 64})
+                          "recordSha256": "0" * 64, "stateEventsBaseline": stateEventsBaseline([]),
+                          "stateReason": "completed"})
     folder = f"{PAIRS}/{pairHash(key, 10)}"
     ledger.append(lambda found: ({f"{folder}/reserved-2.json": reservation(2), f"{folder}/reserved-10.json": reservation(10)},
                                  None), "attempts 2 and 10, inconsistent on purpose")
@@ -792,12 +795,12 @@ def test_a_resume_refuses_when_the_close_history_cannot_be_read(tmp_path, capsys
     with pytest.raises(ActionRefused) as raised:
         recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
     assert raised.value.code == "pilot-ambiguous" and "could not be read" in str(raised.value)
-    from gaia_cli.steward.issuehygiene.executor import pilotReopenProblem
-    from datetime import datetime, timezone
+    from gaia_cli.steward.issuehygiene.executor import readStateEvents
 
     class Bare:
         pass
-    assert "cannot read" in pilotReopenProblem(Bare(), 10, datetime(2026, 1, 1, tzinfo=timezone.utc))
+    with pytest.raises(ActionRefused, match="cannot read"):
+        readStateEvents(Bare(), 10)
 
 
 def test_the_last_pair_of_a_three_pair_pilot_recovers_from_a_crash_after_its_marker(tmp_path, capsys):
@@ -832,6 +835,8 @@ def test_recovery_never_records_a_close_from_a_foreign_marker(tmp_path, capsys):
         recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
     assert ledgerEntries(root)[0]["closed"] is False
     marker["body"] = marker["body"].replace(":0badc0de -->", f":{actions[10]['closureSha8']} -->")
+    forge.issues[10]["state"] = "open"                                       # (the manual close above left no event)
+    forge.closeIssue(10, actions[10]["stateReason"])                         # our closer closes it: one close event
     assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)["resolution"] == "closed"   # our own: recorded
 
 
@@ -847,3 +852,190 @@ def test_a_resume_that_finds_the_pair_done_is_refused_like_already_recorded(tmp_
     capsys.readouterr()
     assert recover(root, actions[10], forge) == EXIT_REFUSED
     assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["reason"] == "already-recorded"
+
+
+# --- /code-review round 3 (final): recovery reads GitHub's own close/reopen history, by position; recovery authority ----
+
+
+class CrashAfterCloseMixin:
+    def closeIssue(self, number, stateReason, duplicateOf=None):
+        from tests.steward.issuehygiene.e_fakes import SimulatedCrash
+
+        super().closeIssue(number, stateReason, duplicateOf)
+        if getattr(self, "crashOnClose", True):
+            self.crashOnClose = False
+            raise SimulatedCrash(f"closeIssue #{number}")
+
+
+def crashedAfterClose(tmp_path):
+    """Our close went through, then the run died before its receipt and its ledger write: an unresolved attempt."""
+    from tests.steward.issuehygiene.e_fakes import SimulatedCrash
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+
+    root, document, actions = build(tmp_path)
+    forge = type("CrashAfterClose", (CrashAfterCloseMixin, PilotForge), {})(
+        {row["number"]: liveOf(row) for row in document["issues"]})
+    with pytest.raises(SimulatedCrash):
+        run(root, actions[10], forge)
+    assert closes(forge) == [10] and ledgerEntries(root)[0]["closed"] is False
+    return root, document, actions, forge
+
+
+def test_abandon_refuses_an_issue_closed_and_reopened_since_the_reservation(tmp_path, capsys):
+    """Round 3 finding 1: close, crash, a person reopens AND our comment is deleted: open and unmarked, like an attempt that
+    never wrote. The history since the reservation shows the close, so the attempt is never abandoned for a second close."""
+    root, document, actions, forge = crashedAfterClose(tmp_path)
+    forge.reopen(10)
+    forge.comments[10] = []                                                  # the bot comment was deleted
+    setClock(lambda: NOW + timedelta(minutes=31))
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous" and "not proof that nothing was closed" in str(raised.value)
+    [entry] = ledgerEntries(root)
+    assert entry["abandoned"] == [] and not entry["closed"]
+    capsys.readouterr()
+    assert run(root, actions[10], forge) == EXIT_REFUSED and closes(forge) == [10], "no second close"
+
+
+def test_abandon_refuses_when_the_history_cannot_be_read(tmp_path):
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    forge.comments[10] = []                                                  # open, unmarked
+    setClock(lambda: NOW + timedelta(minutes=31))
+
+    def unreadable(number):
+        raise RuntimeError("502 from GitHub")
+    forge.listStateEvents = unreadable
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous" and ledgerEntries(root)[0]["abandoned"] == []
+
+
+def test_a_recovered_close_must_be_exactly_our_closers_close_with_the_planned_reason(tmp_path):
+    """Round 3 finding 2: closed with our marker is recorded only when, since the reservation, the history holds exactly one
+    close by the closer identity and the live state reason is the planned one."""
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    key, reason = actions[10]["key"], actions[10]["stateReason"]
+    events = forge.stateEvents().setdefault(10, [])
+
+    forge.issues[10].update(state="closed", stateReason=reason)              # a person closed it (our marker is on it)
+    events.append({"event": "closed", "createdAt": "2026-10-21T19:40:00Z", "actor": "a-person"})
+    with pytest.raises(ActionRefused, match="not exactly one close by"):
+        recoverPilotPair(root, PILOT, key, 10, forge)
+
+    events[-1]["actor"] = forge.login                                        # our closer, but another reason
+    forge.issues[10]["stateReason"] = "not_planned"
+    with pytest.raises(ActionRefused, match="not as the planned"):
+        recoverPilotPair(root, PILOT, key, 10, forge)
+
+    forge.issues[10]["stateReason"] = reason                                 # close, reopen, close: more than one event
+    events.extend([{"event": "reopened", "createdAt": "2026-10-21T19:41:00Z", "actor": "a-person"},
+                   {"event": "closed", "createdAt": "2026-10-21T19:42:00Z", "actor": forge.login}])
+    with pytest.raises(ActionRefused, match="not exactly one close by"):
+        recoverPilotPair(root, PILOT, key, 10, forge)
+    assert ledgerEntries(root)[0]["closed"] is False
+
+    del events[-2:]                                                          # exactly our close, the planned reason
+    assert recoverPilotPair(root, PILOT, key, 10, forge)["resolution"] == "closed"
+
+
+def test_the_history_check_is_positional_not_clock_based(tmp_path):
+    """Round 3 finding 3: a reopen stamped long before the reservation (a host clock far ahead of GitHub's) still refuses,
+    and so does a history whose recorded part changed."""
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    key = actions[10]["key"]
+    events = forge.stateEvents().setdefault(10, [])
+    events.extend([{"event": "closed", "createdAt": "2020-01-01T00:00:00Z", "actor": "a-person"},
+                   {"event": "reopened", "createdAt": "2020-01-01T00:01:00Z", "actor": "a-person"}])
+    with pytest.raises(ActionRefused, match="after attempt 1 was reserved"):
+        recoverPilotPair(root, PILOT, key, 10, forge)
+    del events[:]
+    assert recoverPilotPair(root, PILOT, key, 10, forge)["resolution"] == "resume"
+
+
+def test_a_rewritten_history_prefix_refuses(tmp_path):
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+    from tests.steward.issuehygiene.e_fakes import SimulatedCrash
+
+    root, document, actions = build(tmp_path)
+    forge = PilotForge({row["number"]: liveOf(row) for row in document["issues"]}, crashAfter={("addComment", 10)})
+    forge.stateEvents()[10] = [{"event": "closed", "createdAt": "2025-01-01T00:00:00Z", "actor": "x"},
+                               {"event": "reopened", "createdAt": "2025-01-02T00:00:00Z", "actor": "x"}]
+    with pytest.raises(SimulatedCrash):
+        run(root, actions[10], forge)                                        # the baseline holds those two events
+    assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)["resolution"] == "resume"
+    forge.stateEvents()[10][0]["actor"] = "someone-else"                    # the recorded part no longer matches
+    with pytest.raises(ActionRefused, match="no longer matches the reservation's baseline"):
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+
+
+def test_recover_reports_a_blocked_forge_as_blocked(tmp_path, capsys):
+    """Round 3 finding 5: no token (or auth, rate, transport) during --pilot-recover is exit 3, never a traceback."""
+    from gaia_cli.steward.issuehygiene.closure import ForgeBlockedError
+    from scripts.steward_issue_close import EXIT_BLOCKED, main as closeMain
+
+    root, document, actions = build(tmp_path)
+    path = root / "action.json"
+    path.write_text(json.dumps(actions[10]), encoding="utf-8")
+
+    def blocked(name, secret):
+        raise ForgeBlockedError("no-token: set GH_TOKEN or GITHUB_TOKEN")
+    assert closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--pilot-decision", PILOT,
+                      "--pilot-recover"], forgeFactory=blocked) == EXIT_BLOCKED
+    assert "blocked: no-token" in capsys.readouterr().err
+
+
+def test_an_already_closed_outcome_is_never_mirrored_into_the_permanent_ledger(tmp_path, capsys):
+    """Round 3 finding 6: an issue already closed when the run read it is not the pilot's closure; the attempt stays
+    unresolved, and recovery refuses it unless the history shows our closer's close."""
+    from gaia_cli.steward.issuehygiene.executor import recordPilotReceipt
+    from scripts.steward_issue_close import EXIT_PILOT_STOP
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    real = forge.getIssue
+
+    def closedByAPerson(number):                         # closed by a person between the live check and the executor read
+        if number == 10 and any(call == ("get", 20) for call in forge.calls) and forge.issues[10]["state"] == "open":
+            forge.issues[10].update(state="closed", stateReason="completed")
+            forge.stateEvents().setdefault(10, []).append(
+                {"event": "closed", "createdAt": "2026-10-21T19:40:00Z", "actor": "a-person"})
+        return real(number)
+    forge.getIssue = closedByAPerson
+    assert run(root, actions[10], forge) == EXIT_PILOT_STOP
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["outcome"] == "already-closed"
+    [entry] = ledgerEntries(root)
+    assert entry["closed"] is False and closes(forge) == []
+    with pytest.raises(ActionRefused):
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)        # no marker, a person's close
+    recordPilotReceipt(root, PILOT, REPO, {"outcome": "already-closed", "key": actions[10]["key"], "issue": 10})
+    assert ledgerEntries(root)[0]["closed"] is False
+
+
+def test_recovery_needs_the_pilot_authority_before_any_ledger_write(tmp_path):
+    """Round 3 finding 7: a revoked record on main, a stale checkout copy, or a pair outside the spec refuses recovery."""
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    key = actions[10]["key"]
+    with pytest.raises(ActionRefused) as outside:
+        recoverPilotPair(root, PILOT, actions[12]["key"], 12, forge)
+    assert outside.value.code == "pilot-unauthorized"
+    rewriteRecord(root, recommended="edited only in this checkout")          # stale / unmerged copy
+    with pytest.raises(ActionRefused) as stale:
+        recoverPilotPair(root, PILOT, key, 10, forge)
+    assert stale.value.code == "pilot-unauthorized"
+    rewriteRecord(root, status="open", resolution=None, recommended="r")     # revoked, and merged to main
+    publishMain(tmp_path, root, RECORD)
+    with pytest.raises(ActionRefused) as revoked:
+        recoverPilotPair(root, PILOT, key, 10, forge)
+    assert revoked.value.code == "pilot-unauthorized"
+    [entry] = ledgerEntries(root)
+    assert not entry["closed"] and entry["abandoned"] == []
