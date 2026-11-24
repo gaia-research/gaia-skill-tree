@@ -38,15 +38,16 @@ Verifiers are trusted members of the community who hold at least one **4★ (Ext
 Decisions are made through Pull Requests. Most PRs require one Maintainer approval.
 - **Basic / Fusion nodes**: 1 Maintainer approval.
 - **5★ Ultimate / 6★ Apex promotions**: 2 Core Maintainer approvals. (named-fusion criteria apply — see §2.2)
-- **Schema Changes**: 2 Core Maintainer approvals.
+- **Schema Changes**: the founder's (repository owner's) approval.
+  Founder ruling 2026-11-23 (reconciliation decision U2): the two-Core-Maintainer approval rule is retired; the #2487 merge counts as the schema approval for the #2469 widening.
 - **Named Skills**: 1 Maintainer approval (standard intake process, then `gaia propose` promotion).
 
 ## 2.1 Named Skill Governance
 
 ### Naming Rights
-- An initial approved claim may create the **first current Origin**, but `META.md` §4.1 governs ongoing merit-based selection of the most renowned qualified Named Skill.
-- There is **exactly one current Origin per claimed, eligible generic node**. A challenge cannot vacate it; a qualified successor may assume Origin via approved transfer at any time.
-- **Historical Origin attribution remains permanent; current Origin ownership is transferable.** Another implementation can earn current Origin without erasing the earlier holder's achievement.
+- Origin is **automatic** (founder rulings 2026-10-30, `META.md` §4.1). An approved claim creates a named implementation; the build then derives each bucket's Origin from merit — highest published level, then Trust Magnitude. It is never set by hand (`gaia dev update-named --origin` refuses) and never by earliest claim.
+- **Every contender tied at the top merit holds Origin.** There is no star floor (a 1★ skill can hold it) and no vacancy: a bucket with a named implementation always has an Origin. Frozen skills compete with their locked Trust Magnitude and grade. A challenge alone cannot vacate Origin; Origin moves only when the merit inputs (evidence, level) change.
+- **Historical attribution remains permanent as source attribution.** Frontmatter `origin` is historical, non-authoritative attribution of where a skill came from; builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 
 ### Promotion Process
 - A skill must first be accepted via the standard intake review process (lifecycle: "awakened").
