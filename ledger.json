@@ -1,5 +1,5 @@
 {
- "generation": 2163,
+ "generation": 2164,
  "lane": {
   "entries": [
    {
@@ -6580,14 +6580,20 @@
       "from": "dispatched",
       "reason": "verification escalated (building for more than 24h without a verified outcome)",
       "to": "escalated"
+     },
+     {
+      "at": "2026-11-24T15:32:19.273724Z",
+      "from": "escalated",
+      "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
-    "lastVerdict": "escalate",
+    "lastTransitionAt": "2026-11-24T15:32:19.273724Z",
+    "lastVerdict": "pending",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "escalated"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -170923,6 +170929,32 @@
      "status": "done",
      "stepId": "build:cec3dbdfa8d9:1",
      "type": "agent.build"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "emittedAt": "2026-11-24T15:32:19.273724Z",
+     "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:1:reverify:1",
+     "params": {
+      "allowedModels": [
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi",
+       "gemini-4-hydrogen"
+      ],
+      "attempt": 1,
+      "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+      "effortRequired": true,
+      "forbiddenAgentIds": [
+       "hydrogen-builder-e23dff29af5e"
+      ],
+      "reverification": true,
+      "ruling": "steward-wave2a-reverify-2026-11-24",
+      "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "verify:e23dff29af5e:1:reverify:1",
+     "type": "agent.verify"
     }
    ],
    "actor": "cli",
@@ -171556,7 +171588,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "sensor coverage is unknown (pr-maintenance); fix the failing sensor(s) and start a new run",
+   "nextAction": "perform pending verification action(s), record each with `gaia steward full record run-20261123T020733Z-02002a51 <stepId> --input FILE`, then `gaia steward full run --resume run-20261123T020733Z-02002a51`",
    "options": {
     "afk": false,
     "agents": true,
@@ -171568,7 +171600,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "done",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -174214,7 +174246,7 @@
    "sequence": 64,
    "sourceHead": "df2f8a2ba6d47f39e3b72318d167c1ef16db8ece",
    "startedAt": "2026-11-23T02:07:33.880643Z",
-   "status": "blocked",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-11-23T02:07:33.880643Z",
@@ -174307,6 +174339,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:report"
+    },
+    {
+     "at": "2026-11-24T15:32:19.273724Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:1:reverify:1",
+     "kind": "agent.verify",
+     "status": "awaiting",
+     "stepId": "verify:e23dff29af5e:1:reverify:1"
     }
    ],
    "thinkingEfforts": [
@@ -177112,7 +177152,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:51:14.162227Z",
+ "updatedAt": "2026-11-24T15:32:19.287600Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -184982,18 +185022,36 @@
      "from": "building",
      "reason": "building for more than 24h without a verified outcome",
      "to": "escalated"
+    },
+    {
+     "at": "2026-11-24T15:32:19.273724Z",
+     "from": "escalated",
+     "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
+     "to": "building"
     }
    ],
    "kind": "workflow_hygiene",
-   "notes": [],
+   "notes": [
+    {
+     "at": "2026-11-24T15:32:19.273724Z",
+     "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
+    }
+   ],
+   "priorVerifications": [],
    "promptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/build-e23dff29af5e.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "escalated",
+   "state": "building",
    "updatedAt": "2026-11-24T09:45:13.565938Z",
-   "verification": null
+   "verification": {
+    "receipt": "steward-20261124T150738Z-27446a3894bebe82",
+    "ruling": "steward-wave2a-reverify-2026-11-24",
+    "stage": "awaiting-verifier",
+    "verdict": "pending",
+    "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
+   }
   },
   "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87": {
    "adoptedBy": "run-20261124T094436Z-9fd920f0",
