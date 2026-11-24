@@ -199,8 +199,20 @@ cited bytes would restore applicable knowledge.
 
 Because the projection reads only behavioural digests, a prestige-only edit
 (new evidence, a timeline event, a calibration) changes no generated Arbor
-file, and a behavioural edit changes it deterministically. `gaia dev docs`
-replays `registry/arbor/{profiles,runtime,edges.json}` and the published
+file, and a behavioural edit changes it deterministically. The exception is the
+retrieval index `docs/graph/arbor/skill-index.json`, which is rebuilt from every
+named record: an added or removed named skill or a change to any consumed field
+(level, so a calibration; title, tags, description, links, `genericSkillRef`)
+changes it and makes `gaia dev docs --check` hard-fail until it is regenerated;
+trust number/grade drift there is warn-only, as is a new latest named
+`updatedAt` day (an `updatedAt`-only edit that moves it, such as a timeline
+event, still changes `generatedAt`, `sourceDigest` and `sourceRevision`, so
+`gaia dev docs` rewrites the file), and a named `updatedAt` later than the
+current date in every time zone (UTC+14) fails `--check` (see
+[`retrieval/README.md`](retrieval/README.md)).
+Only `gaia dev docs --check` gates the index; `gaia dev arbor check` does not
+read it.
+`gaia dev docs` replays `registry/arbor/{profiles,runtime,edges.json}` and the published
 `docs/graph/arbor/` copy in one step; `gaia dev docs --check` and
 `gaia dev arbor check --require-history` (run by `validate.yml`) fail on
 either drift. `meta-guard.yml` applies the Verifier rule to PRs that touch
@@ -252,9 +264,12 @@ registry/arbor/runtime/<skill-id path>/<skill-content-sha256>.json
 ```
 
 The site publisher projects the same deterministic state into
-`docs/graph/arbor/edges.json` and `docs/graph/arbor/runtime/`. Its `--check`
+`docs/graph/arbor/edges.json` and `docs/graph/arbor/runtime/`, plus the
+retrieval index `docs/graph/arbor/skill-index.json` (named records and reviewed
+expansions; see [`retrieval/README.md`](retrieval/README.md)). Its `--check`
 path is offline and deletes stale files only inside the Arbor artifact
-directory. No generated timestamp is written.
+directory. No wall-clock timestamp is written: the retrieval index's
+`generatedAt` is deterministic, midnight UTC of the latest named `updatedAt` day.
 
 No timestamp is generated, so replay is deterministic. Declaration and
 interpretation times are copied from immutable sources. Full `check` recomputes

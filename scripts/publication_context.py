@@ -55,6 +55,13 @@ AUXILIARY_SPECS = {
     "json-ld": ("injectJsonLd.py", ("docs/",)),
     "installability-projection": (None, ("docs/graph/installability/index.json",)),
     "arbor-projection": (None, ("docs/graph/arbor/",)),
+    "arbor-skill-index": (None, ("docs/graph/arbor/skill-index.json",)),
+}
+# Paths a stage's prefix selector would match but another stage produces, so
+# every artifact has exactly one producer. The Arbor projection owns
+# docs/graph/arbor/ except the retrieval index, which its own step publishes.
+SELECTOR_EXCLUSIONS = {
+    "arbor-projection": ("docs/graph/arbor/skill-index.json",),
 }
 # These legacy scripts write in place rather than to --out temp candidates.
 # Successful invocation alone cannot prove that they did not skip their work.
@@ -395,6 +402,14 @@ def verify_copied_inputs(output_root: Path, context: dict, allow_context=False) 
         raise ValueError("copied source input differs from snapshot (missing, extra or changed bytes)")
 
 
+def stageProduces(name, rel):
+    """Whether stage `name` is the producer of `rel` (selector match minus exclusions)."""
+    spec = STAGE_SPECS.get(name) or AUXILIARY_SPECS.get(name)
+    if not spec or rel in SELECTOR_EXCLUSIONS.get(name, ()):
+        return False
+    return any(rel.startswith(s) if s.endswith("/") else rel == s for s in spec[1])
+
+
 def _selected(root, selectors):
     return {rel: digest for rel, digest in _inventory(root, True).items()
             if any(rel.startswith(s) if s.endswith("/") else rel == s for s in selectors)}
@@ -443,8 +458,7 @@ def finish_stage(name, root):
             raise ValueError(f"required generator skipped output write: {name}: {rel}")
     after = _inventory(root, True)
     changed = {rel: digest for rel, digest in after.items() if _before_stage.get(rel) != digest}
-    outputs = {rel: digest for rel, digest in after.items()
-               if any(rel.startswith(s) if s.endswith("/") else rel == s for s in spec[1])} if spec else changed
+    outputs = {rel: digest for rel, digest in after.items() if stageProduces(name, rel)} if spec else changed
     if name == "json-ld":
         outputs = changed  # transforms HTML; it does not generate every static deploy asset
     if spec and not outputs and name != "json-ld":
@@ -506,7 +520,7 @@ def _validate_stages(stages):
             raise ValueError("rehearsal incomplete: required in-place writes unobserved")
         for rel in stage["outputs"]:
             _safe_path(Path("/"), rel)
-            if not any(rel.startswith(s) if s.endswith("/") else rel == s for s in spec[1]):
+            if not stageProduces(name, rel):
                 raise ValueError("mixed generator output attribution")
 
 
