@@ -997,16 +997,32 @@ def test_inline_code_protects_markdown_links_and_html():
     assert '<a href="<code>' not in crafted_nul
 
 
-def test_discovery_report_figures_render_via_trusted_includes():
+def test_sanitized_figure_blocks_reject_xss():
+    module = _load_add_post()
+
+    for bad_figure in (
+        '<figure><img src="assets/a.svg" onerror="alert(1)" /></figure>',
+        '<figure><img src="javascript:alert(1)" alt="bad" /></figure>',
+        '<figure id="x"><img src="assets/a.svg" style="background:url(x)" /></figure>',
+        '<figure><img src="assets/a.svg" alt="ok" /><script>alert(1)</script></figure>',
+        '<figure><img src="assets/a.svg" alt="ok" /><figcaption><img src=x onerror=alert(1)></figcaption></figure>',
+    ):
+        rendered = module.md_to_html(f"Before.\n\n{bad_figure}\n\nAfter.")
+        assert "<script>" not in rendered
+        if "figcaption" not in bad_figure:
+            assert "<figure" not in rendered
+            assert "<img" not in rendered
+            assert "&lt;figure" in rendered
+        else:
+            assert "<img src=x" not in rendered
+            assert "&lt;img src=x onerror=alert(1)&gt;" in rendered
+
+
+def test_discovery_report_figures_render_sanitized():
     module = _load_add_post()
     report_md = REPO_ROOT / "docs" / "meta" / "2026-09-discovery-is-not-admission.md"
     _, body_md = module.parse_frontmatter(report_md.read_text(encoding="utf-8"))
-    saved_base = module.INCLUDE_BASE
-    try:
-        module.INCLUDE_BASE = report_md.parent
-        rendered = module.md_to_html(body_md)
-    finally:
-        module.INCLUDE_BASE = saved_base
+    rendered = module.md_to_html(body_md)
 
     for fig_id, img_src in (
         ("decision-funnel", "assets/discovery-is-not-admission.svg"),
@@ -1015,4 +1031,5 @@ def test_discovery_report_figures_render_via_trusted_includes():
     ):
         assert f'<figure id="{fig_id}">' in rendered
         assert f'src="{img_src}"' in rendered
+        assert "<figcaption><strong>Figure" in rendered
         assert f"&lt;figure id=&quot;{fig_id}&quot;&gt;" not in rendered

@@ -306,6 +306,52 @@ def _inline(text: str, _outer_codes: Optional[list[str]] = None) -> str:
     return text
 
 
+def _sanitize_figure_block(figure_lines: list[str]) -> Optional[str]:
+    """Render a strict SVG/figure block safely, or return None to fail closed."""
+    block = "\n".join(line.strip() for line in figure_lines).strip()
+    fig_match = re.fullmatch(
+        r'<figure(?:\s+id="([A-Za-z0-9_-]+)")?\s*>\s*(.*?)\s*</figure>',
+        block,
+        flags=re.DOTALL,
+    )
+    if not fig_match:
+        return None
+    fig_id, body = fig_match.group(1), fig_match.group(2)
+    body_match = re.fullmatch(
+        r'<img\s+([^>]+?)\s*/?>\s*(?:<figcaption>(.*?)</figcaption>)?',
+        body,
+        flags=re.DOTALL,
+    )
+    if not body_match:
+        return None
+    img_attr_str, raw_cap = body_match.group(1), body_match.group(2)
+    leftover = re.sub(r'[a-zA-Z][a-zA-Z0-9_-]*\s*=\s*"[^"]*"', "", img_attr_str).strip()
+    if leftover:
+        return None
+    attr_pairs = re.findall(r'([a-zA-Z][a-zA-Z0-9_-]*)\s*=\s*"([^"]*)"', img_attr_str)
+    attr_map = {k.lower(): v for k, v in attr_pairs}
+    if len(attr_map) != len(attr_pairs):
+        return None
+    if not set(attr_map).issubset({"src", "alt", "style"}):
+        return None
+    raw_src = html.unescape(attr_map.get("src", "").strip())
+    if not raw_src or not _is_safe_url(raw_src):
+        return None
+    safe_style = "display:block;max-width:100%;height:auto;margin:auto"
+    if "style" in attr_map and attr_map["style"].strip() != safe_style:
+        return None
+
+    esc_alt = html.escape(html.unescape(attr_map.get("alt", "")), quote=True)
+    esc_src = html.escape(raw_src, quote=True)
+    fig_open = f'<figure id="{html.escape(fig_id, quote=True)}">' if fig_id else "<figure>"
+    style_attr = f' style="{safe_style}"' if "style" in attr_map else ""
+    img_tag = f'  <img src="{esc_src}" alt="{esc_alt}"{style_attr} />'
+    if raw_cap is None:
+        return f"{fig_open}\n{img_tag}\n</figure>"
+    cap_md = re.sub(r"<strong>([^<]*)</strong>", lambda cm: f"**{cm.group(1)}**", raw_cap.strip())
+    return f"{fig_open}\n{img_tag}\n  <figcaption>{_inline(cap_md)}</figcaption>\n</figure>"
+
+
 def md_to_html(md: str) -> str:
     """Convert markdown body to inner HTML for the academic paper template."""
     lines = md.splitlines()
@@ -480,6 +526,27 @@ def md_to_html(md: str) -> str:
             flush_list()
             i += 1
             continue
+
+        # Narrowly sanitized standalone <figure> blocks for existing Markdown reports.
+        # Only exact <figure[ id="..."]> + one safe <img src alt [style]> + optional
+        # <figcaption> is rendered; any unexpected markup fails closed as escaped text.
+        if line.strip().startswith("<figure"):
+            flush_list()
+            fig_lines = [line]
+            j = i + 1
+            closed = line.strip().endswith("</figure>")
+            while j < len(lines) and not closed:
+                fig_lines.append(lines[j])
+                if lines[j].strip().endswith("</figure>"):
+                    closed = True
+                    j += 1
+                    break
+                j += 1
+            sanitized_fig = _sanitize_figure_block(fig_lines) if closed else None
+            if sanitized_fig is not None:
+                out.append(sanitized_fig)
+                i = j
+                continue
 
         # Paragraph (consume until blank line or block-level marker)
         flush_list()
