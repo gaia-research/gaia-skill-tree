@@ -1,13 +1,14 @@
 {
   "schemaVersion": "steward-decision-v1",
   "id": "steward-wave2a-reverify-2026-11-24",
-  "status": "open",
+  "status": "decided",
   "decision": "Authorize `gaia steward reverify` for the 8 already-built Wave 2A workflow-timeout repairs (`run-20261123T020733Z-02002a51` and `run-20261123T041231Z-5d4ed4e6`) escalated by the 24h `STUCKBUILDINGSECONDS` pause expiry?",
   "whyItMatters": "All 8 Wave 2A `workflow_hygiene` repairs were built by Gemini 4 Hydrogen, pushed to `origin/steward/b/workflow-hygiene-*`, and recorded on `origin/steward/ledger` with absolute Termux-host `build.diffPath` / `build.proofPath` pointers (`/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-*/build-*.{diff,proof.json}`). Because the ledger stores those gitignored absolute paths rather than file contents, `reverify_escalated()` reads them without rebasing, and `render_verification()` also requires the original dispatch receipt and referenced scan-baseline receipt (`steward-*.json`) in `.gaia/steward/receipts/`, reverification must run in the preserved Termux campaign worktree (or on another host only after transferring `.gaia/steward/receipts/` plus materializing `.gaia/steward/full/` at that exact recorded absolute path). Because the campaign paused overnight (>24h between `dispatchedAt` on 2026-11-23 and `--verify` at 2026-11-24T09:45:13Z), `_expireStuck` transitioned all 8 items from `building` to `escalated` (`building for more than 24h without a verified outcome`) before `_phaseVerify` could emit `agent.verify` actions. Approving `reverify` lets Terra Shared independently verify and integrate the 8 existing builds without rebuilding or resetting attempt counters.",
   "evidence": [
     "Run `run-20261124T094436Z-9fd920f0` (`gaia steward full run --verify`) expired all 8 `building` items at `2026-11-24T09:45:13.565938Z` (`steward/ledger` commit `fa59f2626`) solely due to `STUCKBUILDINGSECONDS` (86400s) elapsed since 2026-11-23 `dispatchedAt`.",
     "Batch 1 (`run-20261123T020733Z-02002a51`, 4 items): `meta-guard.yml` (`steward/b/workflow-hygiene-e23dff29af5e` @ `33988237e6f09897f19995845fe335775910a1ad`), `og-png-regen.yml` (`steward/b/workflow-hygiene-73073015adde` @ `c1c1c5fdf0cd6d1a72586700991f4b6a8032b844`), `pr-author-identity.yml` (`steward/b/workflow-hygiene-2c52f1cc3fc6` @ `648c23e98078f802685795b2dfee49f37a08b322`), `pr-first-time-contributor.yml` (`steward/b/workflow-hygiene-cec3dbdfa8d9` @ `bab664cb7ddb7ab15fcda539a4dea9e3abac2237`).",
-    "Batch 2 (`run-20261123T041231Z-5d4ed4e6`, 4 items): `pr-guards.yml` (`steward/b/workflow-hygiene-8b4275035138` @ `3c0319b1021d09acdd1d5a45859dece6e1e3dffc`), `publish-pypi.yml` (`steward/b/workflow-hygiene-fa649542a473` @ `9e4c3a79140648bcae009fe6ca2dcfd9b56baff3`), `python-package.yml` (`steward/b/workflow-hygiene-6105ab1d2b2d` @ `6a524711aed2333b007629cf73a6206a8547718a`), `release.yml` (`steward/b/workflow-hygiene-2f47e7c2fe26` @ `aba956e0c23f08d3b33b36151f2da6118c00a5ef`)."
+    "Batch 2 (`run-20261123T041231Z-5d4ed4e6`, 4 items): `pr-guards.yml` (`steward/b/workflow-hygiene-8b4275035138` @ `3c0319b1021d09acdd1d5a45859dece6e1e3dffc`), `publish-pypi.yml` (`steward/b/workflow-hygiene-fa649542a473` @ `9e4c3a79140648bcae009fe6ca2dcfd9b56baff3`), `python-package.yml` (`steward/b/workflow-hygiene-6105ab1d2b2d` @ `6a524711aed2333b007629cf73a6206a8547718a`), `release.yml` (`steward/b/workflow-hygiene-2f47e7c2fe26` @ `aba956e0c23f08d3b33b36151f2da6118c00a5ef`).",
+    "Founder approval ruling (2026-11-24T12:51:43Z, verbatim): \"Founder decision: APPROVED. Approve \\\"steward-wave2a-reverify-2026-11-24\\\" for exactly the eight authorized targets recorded in the decision log. Record this approval through the canonical decision mechanism and proceed with \\\"gaia steward reverify\\\". - Preserve original build artifacts, dispatch receipts, ledger history and attempt counters. - Revalidate against current integration HEAD. - Use Terra Shared via \\\"pi-reviewer\\\" for independent verification. - Integrate only successfully verified candidates. - Hydrogen first for remediation, Neon for escalation. - Carbon remains explicitly gated by founder authorization. - Do not rebuild unnecessarily or weaken timeout safeguards.\""
   ],
   "recommended": "Approve `gaia steward reverify` for these 8 already-built items so Terra Shared (`pi-reviewer`) can independently verify and integrate them without re-dispatching builds or bypassing attempt limits.",
   "alternative": "Leave all 8 items escalated on the founder desk and handle them manually outside the campaign.",
@@ -17,6 +18,7 @@
     "founder/steward/decisions/steward-verification-reverify-2283.json",
     "src/gaia_cli/steward/fullrun.py"
   ],
+  "resolution": "approved",
   "authorizedDebtIds": [
     "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
     "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
