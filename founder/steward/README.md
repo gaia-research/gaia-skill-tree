@@ -328,8 +328,11 @@ A bounded pilot is a separate, narrower path through the same executor, and it i
 `PILOT_SPECS`, and only while the founder record of that id is decided, approved, carries the spec's digest and is
 byte-identical to the record on `main` of the pilot repository (fetched afresh before the gate, the reservation, the
 marker and the close, so approval is the merged record and a revocation on `main` stops every host). It neither reads nor
-changes `writesEnabled`. Its cap, replay protection and in-flight attempts live on the shared ref `steward/pilot-<id>`
-of the pilot repository (the ledger remote must resolve to it for fetch and push). Recovery never abandons an attempt
+changes `writesEnabled`. Its cap, replay protection and in-flight attempts live on the shared ref
+`steward/evidence-pilot-<id>` of the pilot repository (the ledger remote must resolve to it for fetch and push). That ref
+is inside the protected `steward/evidence-*` namespace (founder decision S2, 2026-11-23), so it is permanent and
+append-only: the repository ruleset forbids deleting or rewriting it, and `scripts/check_steward_evidence_protection.py`
+proves the namespace is covered. A pilot ledger, once created, cannot be cleaned up. Recovery never abandons an attempt
 younger than 30 minutes (a floor that assumes roughly synchronized host clocks), and a run re-checks the record on `main`
 and re-reads its own attempt before posting its marker and before closing; under clock skew that re-read is the
 backstop. The reservation is taken before any forge write. The

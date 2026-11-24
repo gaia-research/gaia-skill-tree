@@ -21,7 +21,8 @@ With ``--pilot-decision`` (or ``GAIA_STEWARD_ISSUE_HYGIENE_PILOT``) item 1 is re
 pilot gate: the exact (key, issue) pair, rule and repository of the reviewed spec in ``executor.PILOT_SPECS``, the
 pinned receipts file, a decided and approved founder record carrying the spec digest and byte-identical to ``main`` of
 the pilot repository, complete collector evidence, the live downstream checks, and the shared ledger on
-``steward/pilot-<id>`` (cap, replay and in-flight attempts). ``writesEnabled`` is neither read nor changed for a pilot.
+``steward/evidence-pilot-<id>`` (cap, replay and in-flight attempts; permanent and append-only under the
+``steward/evidence-*`` ruleset). ``writesEnabled`` is neither read nor changed for a pilot.
 
 Only then does ``closure.executeClosure`` re-read the live issue, post or find the marked comments, close
 the issue and append one receipt. Nothing is deleted and no registry file is touched. The plan that runs

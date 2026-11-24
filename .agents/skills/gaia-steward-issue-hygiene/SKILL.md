@@ -146,7 +146,8 @@ The executor also requires complete authenticated collector evidence in the cens
 its umbrella before any reservation and again immediately before the close (a release, bootstrap, rejected or approved
 label on the child, or an open approved or unreadable umbrella, refuses; this is enforced unconditionally, whatever
 the spec's `refuseOpenApprovedUmbrella` says); no closing marker for the key already on the issue; and the shared
-pilot ledger on the ref `steward/pilot-<id>`, whose remote must resolve to `github.com/<spec repo>` for fetch and
+pilot ledger on the ref `steward/evidence-pilot-<id>` (permanent and append-only: the `steward/evidence-*` ruleset
+forbids its deletion and rewrite), whose remote must resolve to `github.com/<spec repo>` for fetch and
 push. The reservation is taken there before any forge write, in the compare-and-swap that checks the cap. A closed
 pair is never closed again on any host. Immediately before posting the marker and again before the close, the run
 re-checks the record on `main` and re-reads its own attempt, and writes nothing if the record was revoked or another

@@ -5,7 +5,10 @@ bound a live pilot or stop a replay. The existing Steward coordination primitive
 to a dedicated ref by fast-forward push only (git itself refuses a stale writer; no force, no lease, no lock service) and
 never replaces an existing path. This module is a thin, append-only protocol on that primitive; it adds no service.
 
-Ref ``steward/pilot-<decision id>``, one directory per (key, issue) pair, every file immutable:
+Ref ``steward/evidence-pilot-<decision id>``, one directory per (key, issue) pair, every file immutable. The ref sits inside
+the ``steward/evidence-*`` namespace on purpose (founder decision S2, 2026-11-23): the repository ruleset that blocks
+deletion and non-fast-forward updates there, and ``scripts/check_steward_evidence_protection.py``, cover it, so the ledger
+is permanent and append-only on the remote:
 
 * ``reserved-<n>.json``   attempt *n* took the pair's slot. Written BEFORE any forge write, in the same compare-and-swap
                           that checks the cap, so two hosts cannot both take the last slot.
@@ -53,6 +56,8 @@ from gaia_cli.steward.issuehygiene.closure import ActionRefused
 from gaia_cli.steward.ledger import FETCH_LOCK_MARKERS, LedgerConflict, LedgerUnavailable
 
 REMOTE_ENV = "GAIA_STEWARD_PILOT_REMOTE"
+# Under the protected ``steward/evidence-*`` namespace (S2): a pilot ledger ref can be neither deleted nor rewritten.
+LEDGER_REF_PREFIX = "steward/evidence-pilot-"
 ATTEMPTS = 6
 PAIRS = "pairs"
 AUTHORITY_BRANCH = "main"
@@ -104,7 +109,7 @@ class PilotLedger:
                  store: GitEvidenceStore | None = None) -> None:
         self.decisionId = decisionId
         self.repo = repo
-        self.ref = f"steward/pilot-{decisionId}"
+        self.ref = f"{LEDGER_REF_PREFIX}{decisionId}"
         self.authorityRef = "refs/steward/pilot-authority-" + hashlib.sha256(
             f"{remote or os.environ.get(REMOTE_ENV, 'origin')}\0{decisionId}".encode("utf-8")).hexdigest()[:12]
         try:

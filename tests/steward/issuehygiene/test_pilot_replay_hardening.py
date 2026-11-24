@@ -469,12 +469,15 @@ def test_attempts_are_ordered_by_number_so_recovery_takes_attempt_10_not_attempt
 
 
 def test_a_deleted_ledger_ref_still_meets_the_closing_marker_backstop(tmp_path, capsys):
-    """Deleting ``steward/pilot-<id>`` alone does not re-open a closed pair: the closing marker on the reopened issue refuses.
-    Deleting the ref AND removing the marker is the documented residual (a founder decision on ref protection)."""
+    """Deleting ``steward/evidence-pilot-<id>`` alone does not re-open a closed pair: the closing marker on the reopened issue
+    refuses. On GitHub the ``steward/evidence-*`` ruleset forbids that deletion (founder decision S2); this test simulates it
+    on a local bare remote, where no ruleset applies, to keep the marker backstop honest."""
     rootA, docA, actionsA = build(tmp_path)
     forge = live(docA)
     assert run(rootA, actionsA[10], forge) == EXIT_OK
-    subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "update-ref", "-d", f"refs/heads/steward/pilot-{PILOT}"], check=True)
+    ledgerRef = f"refs/heads/steward/evidence-pilot-{PILOT}"
+    subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "rev-parse", "--verify", "--quiet", ledgerRef], check=True)
+    subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "update-ref", "-d", ledgerRef], check=True)
     forge.issues[10]["state"] = "open"                             # reopened; our marker comment stays on the issue
     rootB, _docB, actionsB = second(tmp_path)
     before = list(forge.writes())
@@ -482,6 +485,19 @@ def test_a_deleted_ledger_ref_still_meets_the_closing_marker_backstop(tmp_path, 
     assert run(rootB, actionsB[10], forge) == EXIT_REFUSED
     assert "already carries a closing marker" in capsys.readouterr().err
     assert forge.writes() == before
+
+
+def test_the_ledger_ref_is_inside_the_protected_evidence_namespace(tmp_path):
+    """S2 (founder, 2026-11-23): the pilot ledger lives under ``steward/evidence-*``, the namespace the append-only ruleset
+    covers and ``check_steward_evidence_protection.py`` proves by containment, so it can be neither deleted nor rewritten."""
+    from scripts.check_steward_evidence_protection import NAMESPACE_ROOTS, NAMESPACES, globMatch
+
+    for decision in (PILOT, REAL):
+        ref = "refs/heads/steward/evidence-pilot-" + decision
+        assert any(globMatch(namespace, ref) for namespace in NAMESPACES), ref
+        assert any(ref.startswith(root) for root in NAMESPACE_ROOTS), ref
+    rootA, _docA, _actionsA = build(tmp_path)
+    assert pilotLedger(rootA, PILOT).ref == f"steward/evidence-pilot-{PILOT}"
 
 
 # --- pilot exit semantics: the stop signal is the exit code ------------------------------------------------------------
