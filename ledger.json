@@ -1,5 +1,5 @@
 {
- "generation": 2243,
+ "generation": 2244,
  "lane": {
   "entries": [
    {
@@ -6598,14 +6598,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-44c874f494c7c70e52f0",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T23:42:39.245147Z",
+      "from": "dispatched",
+      "reason": "verification escalated (independent verification by pi:reviewer-shared (pi, effort high))",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-24T22:53:41.540622Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T23:42:39.245147Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 2,
@@ -180640,6 +180646,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
      "emittedAt": "2026-11-24T23:31:42.372083Z",
      "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:2",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "The three pinned history refetches were byte-identical and recomputed values matched (apex-gate 30 minutes, meta-guard 5, system-wide-cap 5). However, .github/workflows/meta-guard.yml:194 (apex-gate) has no successful history, so the no-history rule requires third-party action waits to be readable and bounded from pinned source. The offered proof asserts zero waits but does not establish that for its actions, including checkout@v4 and setup-python@v5, which use mutable tags. Do not integrate pending resolution.",
+      "verdict": "escalate"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -180657,7 +180670,8 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261124T224423Z-08c1ec3a/verify-e23dff29af5e.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T23:42:39.245040Z",
+     "status": "done",
      "stepId": "verify:e23dff29af5e:2",
      "type": "agent.verify"
     }
@@ -180673,6 +180687,18 @@
      "model": "gemini-4-hydrogen",
      "role": "builder",
      "stepId": "build:e23dff29af5e:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T23:42:39.245147Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:e23dff29af5e:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -181176,7 +181202,8 @@
    ],
    "mode": "full",
    "modelIds": [
-    "gemini-4-hydrogen"
+    "gemini-4-hydrogen",
+    "pi"
    ],
    "mutated": true,
    "nextAction": "perform 1 pending action(s) (agent.verify), record each with `gaia steward full record run-20261124T224423Z-08c1ec3a <stepId> --input FILE`, then `gaia steward full run --resume run-20261124T224423Z-08c1ec3a`",
@@ -181997,11 +182024,11 @@
      "stepId": "phase:class_b"
     },
     {
-     "at": "2026-11-24T23:31:42.372083Z",
+     "at": "2026-11-24T23:42:39.245040Z",
      "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
      "idempotencyKey": "verify:dispatch-44c874f494c7c70e52f0:2",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:e23dff29af5e:2"
     }
    ],
@@ -182012,11 +182039,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-24T23:07:16.929769Z"
+   "updatedAt": "2026-11-24T23:42:39.245040Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T23:32:05.647324Z",
+ "updatedAt": "2026-11-24T23:42:39.281089Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -189898,6 +189925,17 @@
      "stepId": "build:e23dff29af5e:2",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T23:42:39.245147Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:e23dff29af5e:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
@@ -189951,6 +189989,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-44c874f494c7c70e52f0 (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T23:42:39.245147Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high): escalate",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -189967,6 +190011,12 @@
      "stage": "awaiting-verifier",
      "verdict": "pending",
      "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-e23dff29af5e-reverify-1-1.prompt.md"
+    },
+    {
+     "receipt": "steward-20261124T231453Z-eea604954964b6ff",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261124T224423Z-08c1ec3a/verify-e23dff29af5e.prompt.md"
     }
    ],
    "promptPath": ".gaia/steward/full/run-20261124T224423Z-08c1ec3a/build-e23dff29af5e.prompt.md",
@@ -189974,13 +190024,14 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261124T224423Z-08c1ec3a",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T23:07:16.929808Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T23:42:39.245147Z",
    "verification": {
-    "receipt": "steward-20261124T231453Z-eea604954964b6ff",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261124T224423Z-08c1ec3a/verify-e23dff29af5e.prompt.md"
+    "agentId": "pi:reviewer-shared",
+    "rationale": "The three pinned history refetches were byte-identical and recomputed values matched (apex-gate 30 minutes, meta-guard 5, system-wide-cap 5). However, .github/workflows/meta-guard.yml:194 (apex-gate) has no successful history, so the no-history rule requires third-party action waits to be readable and bounded from pinned source. The offered proof asserts zero waits but does not establish that for its actions, including checkout@v4 and setup-python@v5, which use mutable tags. Do not integrate pending resolution.",
+    "recordedAt": "2026-11-24T23:42:39.245147Z",
+    "stage": "judged",
+    "verdict": "escalate"
    }
   },
   "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87": {
