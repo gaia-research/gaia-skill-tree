@@ -11,7 +11,8 @@ reach ``issuer.create_issues``, the writer the daily schedule uses today; held f
 Why the legacy writer and not the repository-envelope writer: the envelope writer has no live settlement yet (see
 ``weekly_binding`` "Next-Slice Seam"), and every live umbrella is a legacy umbrella that the P1 ``preserve_plan`` record
 holds. Writing through the envelope would hold every repository and silence the queue. This module changes only WHEN
-the deployed writer runs for a finding, never WHAT it writes, so every legacy protection (identity, release authority,
+the deployed writer runs for a finding, never WHAT it writes (one exception: L2 settles a transient link error against
+the umbrella's recorded state before the write), so every legacy protection (identity, release authority,
 C1/#1833, closed-epic handling) is the deployed one.
 
 Contract
@@ -150,6 +151,28 @@ def _settled(finding: dict, row: dict) -> dict:
     return {**settled, "linkLiveness": _sortedLiveness(settled.get("linkLiveness"))}
 
 
+def _preSettle(flush: list[dict]) -> list[dict]:
+    """L2 across an in-place version bump. The issuer writes ``linkLiveness`` as given, so a flushed finding whose HEAD
+    check hit a network error is settled against the payload its umbrella holds BEFORE the writer runs (the canonical
+    open umbrella of the repository at any version). The writer then renders the carried rows in its one write, and the
+    repair's own settle, which reads the post-write body, agrees with it. Read only when some flushed finding has an
+    unknown link; a failed read raises ``IdempotencyLookupError`` before any write (the writer's own list would fail)."""
+    from scripts.upstream_watcher import issuer
+
+    if not any(f.get("linkLivenessUnknown") for f in flush):
+        return flush
+    snapshot = issuer._open_snapshot(("upstream:release",))
+    out = []
+    for finding in flush:
+        if not finding.get("linkLivenessUnknown"):
+            out.append(finding)
+            continue
+        found = issuer._find_existing_suite_issue(f"[upstream] {_repoOf(finding)} → ", "upstream:release", None, snapshot)
+        row = next((r for r in snapshot.get("upstream:release", []) if found and r["number"] == found[0]), None)
+        out.append(_settled(finding, row or {}))
+    return out
+
+
 def _umbrellaRow(finding: dict, snapshot: dict) -> dict | None:
     """The canonical open umbrella for *finding* at ITS version in *snapshot* (the issuer's own dedup key), or None."""
     from scripts.upstream_watcher import issuer
@@ -170,21 +193,88 @@ def _payloadCurrent(finding: dict, row: dict) -> bool:
     return _comparable(_legacyView(issuer._payload_of_body(row.get("body")))) == _comparable(_expectedPayload(finding))
 
 
-def _childNumbers(finding: dict, snapshot: dict) -> dict[str, int]:
-    """slug -> open child intake number, for every added component that has one in *snapshot*."""
+def _listClosed(label: str) -> list[dict]:
+    from scripts.upstream_watcher.live import LiveGh
+
+    return LiveGh().list_issues("closed", labels=label)
+
+
+def _getIssue(number: int) -> dict:
+    from scripts.upstream_watcher.live import LiveGh
+
+    return LiveGh().get_issue(number)
+
+
+_CHILDREFRE = re.compile(r"#(\d+)\b")
+
+
+class ChildHistory:
+    """Child intakes that EXIST OR EXISTED, so the repair never recreates one a reviewer closed.
+
+    Open children come from the run snapshot (the issuer's own lookup). For a title not open, two more sources are read,
+    lazily and at most once per run: the full closed ``intake`` and ``upstream:child`` histories (a child keeps one of
+    them when the other is removed), and the umbrella's own ``Child intakes:`` references, resolved by number (which also
+    covers a closed child stripped of both labels). Every read is fail closed: a failure raises, so a child that cannot
+    be proven never to have existed is not created. A referenced number GitHub answers 404 for does not exist."""
+
+    def __init__(self) -> None:
+        self.closed: dict[str, int] | None = None
+        self.referenced: dict[int, dict[str, int]] = {}
+
+    def closedNumber(self, title: str) -> int | None:
+        if self.closed is None:
+            found: dict[str, int] = {}
+            for label in ("intake", "upstream:child"):
+                for issue in _listClosed(label):
+                    if issue.get("pull_request"):
+                        continue
+                    key = issue.get("title", "").strip().lower()
+                    if key not in found or issue["number"] < found[key]:
+                        found[key] = issue["number"]
+            self.closed = found
+        return self.closed.get(title.strip().lower())
+
+    def referencedNumber(self, umbrella: int, title: str, known: set[int]) -> int | None:
+        from scripts.upstream_watcher.live import GhNotFound
+
+        if umbrella not in self.referenced:
+            text = "\n".join(row.get("body") or "" for row in _listComments(umbrella)
+                             if "Child intakes:" in (row.get("body") or ""))
+            titles: dict[str, int] = {}
+            for number in sorted({int(n) for n in _CHILDREFRE.findall(text)} - known):
+                try:
+                    issue = _getIssue(number)
+                except GhNotFound:
+                    continue                    # transferred or deleted: it does not exist here
+                titles.setdefault(issue.get("title", "").strip().lower(), number)
+            self.referenced[umbrella] = titles
+        return self.referenced[umbrella].get(title.strip().lower())
+
+
+def _childNumbers(finding: dict, snapshot: dict, history: ChildHistory | None = None,
+                  umbrella: int | None = None) -> dict[str, int]:
+    """slug -> child intake number, for every added component whose child is open in *snapshot* or, with *history*,
+    existed (closed, or referenced on *umbrella*)."""
     from scripts.upstream_watcher import issuer
 
     contributor = _contributorOf(finding)
     found = {}
+    openNumbers = {issue["number"] for issue in snapshot.get("intake", [])}
     for slug in finding.get("componentAdds", []):
-        number = issuer._find_existing_issue(f"[intake] {contributor}/{slug}", "intake", None, snapshot)
+        title = f"[intake] {contributor}/{slug}"
+        number = issuer._find_existing_issue(title, "intake", None, snapshot)
+        if not number and history is not None:
+            number = history.closedNumber(title)
+            if not number and umbrella is not None:
+                number = history.referencedNumber(umbrella, title, openNumbers | set((history.closed or {}).values()))
         if number:
             found[slug] = number
     return found
 
 
-def _missingChildren(finding: dict, snapshot: dict) -> list[str]:
-    present = _childNumbers(finding, snapshot)
+def _missingChildren(finding: dict, snapshot: dict, history: ChildHistory | None = None,
+                     umbrella: int | None = None) -> list[str]:
+    present = _childNumbers(finding, snapshot, history, umbrella)
     return [slug for slug in finding.get("componentAdds", []) if slug not in present]
 
 
@@ -232,15 +322,18 @@ def _postRefs(umbrella: int, numbers: list[int]) -> None:
 
 
 def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
-              runRefs: dict[int, set[int]] | None = None) -> None:
+              runRefs: dict[int, set[int]] | None = None, history: ChildHistory | None = None) -> None:
     """Verify one flushed suite and repair it with the smallest idempotent writes. Mutates *verdict*; may raise (the
     caller turns any exception into an unverified verdict that keeps the journal; an ``IdentityStop`` also stops every
-    later repair write of the run). *runRefs* maps an umbrella to the child numbers already referenced on it in this run
-    (the writer's own ``Child intakes:`` comment and the repair's), so a lagging comment list never causes a repost."""
+    later repair write of the run). *runRefs* maps an umbrella to the child numbers THE REPAIR already posted a reference
+    for in this run; each child gets at most one repair post per run, so a lagging comment list costs at most one
+    harmless repeat, never a loop. The writer's own claimed references are not counted: the issuer swallows a failed
+    comment, so they are trusted only once a read back shows them. *history* is the run's ``ChildHistory``."""
     from scripts.upstream_watcher import approval, issuer
     from scripts.upstream_watcher.live import GhError
 
     runRefs = {} if runRefs is None else runRefs
+    history = ChildHistory() if history is None else history
     try:
         repo = _repoOf(finding)
     except GhError as exc:
@@ -255,10 +348,19 @@ def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
     stored = issuer._payload_of_body(row.get("body"))
     if _isForeignPayload(stored):
         # Not a legacy fanout payload: the issuer skips it at this version, and so does the repair. No approval reset,
-        # no body write, no child create (batch children are escalation-only), no ref comment. It is reported under
-        # staging.foreignPayloads and settles as the deployed daily skip would: the umbrella already tracks this release
-        # in its own contract, and failing closed here would wedge every later flush on an issue this writer never owns.
-        verdict["foreignPayload"] = {"issue": row["number"], "keys": sorted(set(stored) - {"payloadSha256"} - batch.LEGACY_KEYS)}
+        # no body write, no child create (batch children are escalation-only), no ref comment. It settles only when its
+        # own record covers every flushed component (a candidate row ``owner/repo:slug`` each); otherwise the flushed
+        # adds would be lost with the journal entry, so the suite stays pending (``foreign-payload-uncovered``).
+        rows = stored.get("candidates") if isinstance(stored.get("candidates"), list) else []
+        ids = {str(r.get("id", "")).lower() for r in rows if isinstance(r, dict)}
+        uncovered = [r["slug"] for r in batch.candidate_rows(finding) if r["id"].lower() not in ids]
+        verdict["foreignPayload"] = {"issue": row["number"],
+                                     "keys": sorted(set(stored) - {"payloadSha256"} - batch.LEGACY_KEYS),
+                                     "uncovered": uncovered}
+        if uncovered:
+            verdict["reason"] = "foreign-payload-uncovered"
+            verdict["missing"] = uncovered
+            return
         verdict["complete"] = True
         return
     finding = _settled(finding, row)
@@ -283,10 +385,11 @@ def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
         row = _umbrellaRow(finding, snapshot)
         if not updated or row is None or not _payloadCurrent(finding, row):
             verdict["reason"] = "umbrella-payload-stale"
-            verdict["missing"] = _missingChildren(finding, snapshot) if row is not None else list(finding.get("componentAdds", []))
+            verdict["missing"] = (_missingChildren(finding, snapshot, history, row["number"]) if row is not None
+                                  else list(finding.get("componentAdds", [])))
             return
     contributor = _contributorOf(finding)
-    missing = _missingChildren(finding, snapshot)
+    missing = _missingChildren(finding, snapshot, history, row["number"])
     verdict["missing"] = list(missing)
     posted: list[int] = []
     try:
@@ -307,23 +410,21 @@ def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
                     dry_run=False, verbose=verbose)
             except Exception as exc:  # noqa: BLE001 - a timeout can follow a create that landed: resolve by reading, never by retrying
                 number, raised = None, type(exc).__name__
-            entry = f"{slug}: {raised or 'no-number'}"
+            # The issuer returns None both for a non-zero gh exit and for an exit-0 reply it could not parse (it is
+            # byte-pinned, so its exit code is not visible here); a LIST that does not show the child yet cannot tell a
+            # refusal from a lagging list either, so neither is reported as a definite refusal.
+            entry = f"{slug}: {raised}" if raised else f"{slug}: no-number (refused-or-unlisted)"
             if number is None:
-                # Never repeated: resolved by a fresh LIST read. The issuer returns None both for a non-zero gh exit and
-                # for an exit-0 reply it could not parse (it is byte-pinned, so its exit code is not visible here). The
-                # entry is recorded BEFORE the read, so a read that raises still leaves it in the verdict.
+                # Never repeated: resolved by a fresh LIST read. The entry is recorded BEFORE the read, so a read that
+                # raises still leaves it in the verdict.
                 verdict.setdefault("ambiguous", []).append(entry)
             landed = issuer._find_existing_issue(title, "intake", None, issuer._open_snapshot(("intake",)))
             if number is not None:
                 landed = landed or number        # GitHub returned its number: it landed even if the LIST lags
-            if number is None and (landed or raised is None):
+            elif landed:
+                # It did land (an unparsable success, or a timeout after the write): settled, and annotated.
                 verdict["ambiguous"].remove(entry)
-                if landed:
-                    # It did land (an unparsable success, or a timeout after the write): settled, and annotated.
-                    verdict.setdefault("ambiguousResolved", []).append(f"{entry} -> landed #{landed}")
-                else:
-                    # No exception, no number, and a fresh list does not show it: GitHub refused the create.
-                    verdict.setdefault("refused", []).append(slug)
+                verdict.setdefault("ambiguousResolved", []).append(f"{entry} -> landed #{landed}")
             if landed:
                 verdict["repaired"].append(slug)         # recorded as each child lands, not after the loop
                 posted.append(landed)
@@ -335,17 +436,20 @@ def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
         verdict.pop("ambiguous", None)
     snapshot = issuer._open_snapshot(_LABELS)
     row = _umbrellaRow(finding, snapshot)
-    verdict["missing"] = _missingChildren(finding, snapshot)
+    verdict["missing"] = (_missingChildren(finding, snapshot, history, row["number"]) if row is not None
+                          else list(finding.get("componentAdds", [])))
     if row is not None and finding.get("componentAdds"):
         # Every current child must be referenced, not only those created this run: a child the repair found already on
-        # GitHub, or one whose reference a crashed run never posted, gets its one reference comment here.
-        children = _childNumbers(finding, snapshot)
+        # GitHub (open or closed), one whose reference a crashed run never posted, or one whose writer comment the issuer
+        # swallowed, gets its reference comment here.
+        children = _childNumbers(finding, snapshot, history, row["number"])
         unreferenced = _refsMissing(row["number"], sorted(children.values())) if children else []
         if unreferenced is None:
             unreferenced = sorted(children.values())   # unreadable: nothing is posted blind, every child is unverified
         elif unreferenced:
-            # Post only for children nobody referenced in this run. One the writer or the repair already named may just
-            # be missing from a lagging list: it stays unverified (and pending) rather than being posted twice.
+            # One repair post per child per run. A child the writer claimed but the read back does not show is posted
+            # once (if the writer's comment did land and the list lags, the repeat is harmless: references are matched
+            # by whole token). A child the repair itself already posted stays unverified (and pending) instead.
             already = runRefs.setdefault(row["number"], set())
             fresh = [n for n in unreferenced if n not in already]
             _postRefs(row["number"], fresh)
@@ -368,7 +472,7 @@ def _checkOne(finding: dict, verdict: dict, attempted: set[str], verbose: bool,
         verdict["complete"] = True
 
 
-def _verifyAndRepair(flush: list[dict], verbose: bool, summaries: list[dict] | None = None) -> dict[str, dict]:
+def _verifyAndRepair(flush: list[dict], verbose: bool) -> dict[str, dict]:
     """Verify every flushed suite against GitHub and repair what the issuer left incomplete. A verdict per skill id:
     ``complete`` only when the umbrella carries the flushed version AND payload and every added component has its child.
 
@@ -380,11 +484,8 @@ def _verifyAndRepair(flush: list[dict], verbose: bool, summaries: list[dict] | N
     verdicts: dict[str, dict] = {}
     attempted: set[str] = set()
     stopped: str | None = None
-    # The writer posts one ``Child intakes:`` comment per umbrella it wrote; those numbers count as referenced this run.
-    runRefs: dict[int, set[int]] = {}
-    for summary in summaries or []:
-        if summary.get("umbrella") and summary.get("children"):
-            runRefs.setdefault(summary["umbrella"], set()).update(summary["children"])
+    runRefs: dict[int, set[int]] = {}       # references the REPAIR posted this run, per umbrella
+    history = ChildHistory()                 # closed-child history, read at most once per run
     for finding in flush:
         verdict = {"complete": False, "reason": "", "repaired": [], "missing": []}
         verdicts[finding["skillId"]] = verdict
@@ -393,7 +494,7 @@ def _verifyAndRepair(flush: list[dict], verbose: bool, summaries: list[dict] | N
             verdict["missing"] = list(finding.get("componentAdds", []))
             continue
         try:
-            _checkOne(finding, verdict, attempted, verbose, runRefs)
+            _checkOne(finding, verdict, attempted, verbose, runRefs, history)
         except IdentityStop as exc:
             verdict["complete"] = False
             verdict["reason"] = f"unverified: identity conflict, repair stopped for the run: {exc}"[:300]
@@ -457,13 +558,15 @@ def runStagedFanout(
     # Observations are on disk BEFORE any remote write: a crash, kill or exception after a write that may have landed
     # then cannot lose them (a blocked journal never reaches here).
     stager.checkpoint(apply)
-    toWrite = flush + passthrough
     summaries: list[dict] = []
     verdicts: dict[str, dict] = {}
     outcome = "planned"
-    if apply and toWrite:
+    writerCalls = 0
+    if apply and (flush or passthrough):
         try:
-            summaries = write(toWrite, apply=True, verbose=verbose)
+            flush = _preSettle(flush)    # read only; settles link liveness against the pre-write umbrella (L2)
+            writerCalls = 1
+            summaries = write(flush + passthrough, apply=True, verbose=verbose)
             outcome = "updated"
         except IdempotencyLookupError as exc:
             report["unknownEvidence"].append({"source": "github-list", "detail": str(exc), "stopped": True})
@@ -477,7 +580,7 @@ def runStagedFanout(
                 "detail": f"unexpected {type(exc).__name__} from the writer; a remote write may have landed: {exc}"})
             outcome = "failed"
         if outcome == "updated" and flush:
-            verdicts = _verifyAndRepair(flush, verbose, summaries)
+            verdicts = _verifyAndRepair(flush, verbose)
     elif apply:
         outcome = "nothing-to-write"
 
@@ -521,7 +624,7 @@ def runStagedFanout(
                                                     "its journal entry is kept and the next flush repairs it: "
                                                     + "; ".join(f"{i['suite']} ({i['reason']})" for i in incomplete)})
     stager.finish(report, apply)
-    report["staging"]["writerCalls"] = 1 if (apply and toWrite) else 0
+    report["staging"]["writerCalls"] = writerCalls
     report["staging"]["flushedSuites"] = sorted(f["skillId"] for f in flush)
     report["staging"]["heldSuites"] = sorted(f["skillId"] for f in held)
     report["staging"]["passthroughBootstrap"] = sorted(f["skillId"] for f in passthrough)
@@ -530,7 +633,6 @@ def runStagedFanout(
     report["staging"]["ambiguousCreates"] = {k: v["ambiguous"] for k, v in sorted(verdicts.items()) if v.get("ambiguous")}
     report["staging"]["ambiguousResolved"] = {k: v["ambiguousResolved"] for k, v in sorted(verdicts.items())
                                               if v.get("ambiguousResolved")}
-    report["staging"]["refusedCreates"] = {k: v["refused"] for k, v in sorted(verdicts.items()) if v.get("refused")}
     report["staging"]["foreignPayloads"] = {k: v["foreignPayload"] for k, v in sorted(verdicts.items())
                                             if v.get("foreignPayload")}
     report["staging"]["repairStopped"] = next((v["reason"] for _k, v in sorted(verdicts.items())

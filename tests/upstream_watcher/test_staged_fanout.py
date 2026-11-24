@@ -50,6 +50,10 @@ class FakeGitHub:
         self.updateComments = []  # (number, comment) for every body update
         self.lagOnCreate = set()  # titles a fresh LIST misses once, right after their create (eventual consistency)
         self.hidden = {}          # title -> intake snapshots still to miss it
+        self.closedIssues = []    # closed issues (any labels), read by the repair's closed-child history
+        self.failClosed = False   # the closed history read fails
+        self.dropNext = 0         # drop the next N child-reference comments only (an issuer-swallowed failure)
+        self.closedReads = 0
 
     def snapshot(self, labels=issuer.IDEMPOTENCY_LABELS):
         self.snapshots += 1
@@ -83,6 +87,9 @@ class FakeGitHub:
         return self.next
 
     def edit(self, umbrella, children, dry_run):
+        if not dry_run and children and self.dropNext:
+            self.dropNext -= 1
+            return
         if not dry_run and children and not self.dropComments:
             self.comments.setdefault(umbrella, []).append(children)
 
@@ -95,6 +102,20 @@ class FakeGitHub:
             if issue["number"] == number:
                 issue.update(title=title, body=body)
         return True
+
+    def listClosed(self, label):
+        self.closedReads += 1
+        if self.failClosed:
+            from scripts.upstream_watcher.live import GhError
+            raise GhError("closed issue list failed (scripted)")
+        return [dict(i) for i in self.closedIssues if label in i["labels"]]
+
+    def getIssue(self, number):
+        from scripts.upstream_watcher.live import GhNotFound
+        for issue in self.issues + self.closedIssues:
+            if issue["number"] == number:
+                return dict(issue)
+        raise GhNotFound(f"#{number} not found")
 
     def titles(self, label):
         return sorted(i["title"] for i in self.issues if label in i["labels"])
@@ -132,6 +153,8 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(issuer, "_fanout_approval_reset", lambda number, payload: gh.resets.append((number, payload)))
     monkeypatch.setattr(issuer, "_edit_umbrella_body", gh.edit)
     monkeypatch.setattr("scripts.upstream_watcher.staged_fanout._listComments", gh.listComments, raising=False)
+    monkeypatch.setattr("scripts.upstream_watcher.staged_fanout._listClosed", gh.listClosed, raising=False)
+    monkeypatch.setattr("scripts.upstream_watcher.staged_fanout._getIssue", gh.getIssue, raising=False)
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: {})
     monkeypatch.setattr(watcher, "iter_suite_skills",
                         lambda: [(None, {"id": f["skillId"]}) for f in state["findings"]])
@@ -819,10 +842,11 @@ def test_a_refused_create_and_a_landed_timeout_are_reported_apart(env):
     env.gh.failChild["[intake] garrytan/gamma"] = None        # GitHub refuses every create
     code, rep = env.run()
     assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-intake-missing"
-    assert rep["staging"]["ambiguousCreates"] == {}
     beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
     assert rep["staging"]["ambiguousResolved"] == {"garrytan/gbrain": [f"beta: TimeoutExpired -> landed #{beta}"]}
-    assert rep["staging"]["refusedCreates"] == {"garrytan/gbrain": ["gamma"]}
+    # Round 3 #4: no number and not (yet) listed is not a definite refusal; it stays ambiguous, labelled as such.
+    assert rep["staging"]["ambiguousCreates"] == {"garrytan/gbrain": ["gamma: no-number (refused-or-unlisted)"]}
+    assert "refusedCreates" not in rep["staging"]
 
 
 def test_a_missing_umbrella_reports_every_added_component_as_missing(env):
@@ -939,6 +963,101 @@ def test_a_lagging_comment_list_never_reposts_a_reference_and_an_unreadable_rere
     monkeypatch.setattr(staged_fanout, "_listComments", lagging)
     code, rep = env.run()
     umbrella = umbrellaOf(env)["number"]
-    assert len(env.gh.comments[umbrella]) == 1, "only the writer's own comment; nothing reposted"
+    beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
+    # Round 3 #1: the writer's claim is trusted only once read back, so beta gets exactly ONE repair post (harmless if
+    # the writer's comment did land); never a loop. The unreadable re-read keeps [beta] as the unverified list.
+    assert env.gh.comments[umbrella] == [env.gh.comments[umbrella][0], [beta]], "the writer's comment + one repost"
     assert rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["beta"]}
     assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-refs-unverified"
+
+
+# --- code-review round 3, final (/code-review medium of 643da4df..4a38c56d) -----------------------------------------
+
+
+def test_a_writer_reference_the_issuer_swallowed_is_posted_once_and_settles(env):
+    """Round 3 #1: a writer-claimed reference that never landed is reposted once by the repair, then confirmed."""
+    flush_day(env, adds=("alpha", "beta"))
+    env.gh.dropNext = 1                                        # the writer's 'Child intakes:' comment fails silently
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    umbrella = umbrellaOf(env)["number"]
+    children = sorted(i["number"] for i in env.gh.issues if "intake" in i["labels"])
+    assert env.gh.comments[umbrella] == [children], "exactly one repair post naming both children"
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_a_foreign_payload_that_does_not_cover_the_flushed_components_stays_pending(env):
+    """Round 3 #2: a batch payload settles only when its candidate rows cover every flushed component."""
+    flush_day(env, adds=("alpha", "beta"))
+    seedUmbrella(env, finding(adds=("alpha", "beta")))
+    issue = umbrellaOf(env)
+    legacy = issuer._payload_of_body(issue["body"])
+    issue["body"] = issuer._payload_block({**legacy, "payloadVersion": 2,
+                                           "candidates": [{"id": "garrytan/gbrain:alpha", "status": "new"}]})
+    before = issue["body"]
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "foreign-payload-uncovered"
+    assert rep["staging"]["incomplete"][0]["missing"] == ["beta"]
+    assert rep["staging"]["foreignPayloads"]["garrytan/gbrain"]["uncovered"] == ["beta"]
+    assert umbrellaOf(env)["body"] == before and env.gh.resets == [] and env.gh.titles("intake") == []
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"], "the flushed adds are not lost"
+
+
+@pytest.mark.parametrize("labels", [["intake", "upstream:child"], ["upstream:child"], ["intake"]])
+def test_a_child_a_reviewer_closed_is_never_recreated(env, labels):
+    """Round 3 #3: a closed child (either label kept) counts as existing; the repair creates only a never-seen child."""
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("alpha",)))               # current umbrella: the issuer skips it
+    env.gh.closedIssues.append({"number": 7, "title": "[intake] garrytan/alpha", "labels": labels, "body": ""})
+    code, rep = env.run()
+    assert "[intake] garrytan/alpha" not in env.gh.creates, "closed child not recreated"
+    assert rep["staging"]["repairedChildren"] == {} and env.gh.closedReads == 2, "closed history read once, per label"
+    assert code == 0, rep["staging"]["incomplete"]
+
+
+def test_a_closed_child_stripped_of_its_labels_is_found_through_the_umbrella_reference(env):
+    """Round 3 #3: the umbrella's own 'Child intakes:' reference proves a child existed, labels or not."""
+    flush_day(env, adds=("alpha",))
+    number = seedUmbrella(env, finding(adds=("alpha",)))
+    env.gh.closedIssues.append({"number": 7, "title": "[intake] garrytan/alpha", "labels": [], "body": ""})
+    env.gh.comments[number] = [[7]]
+    code, rep = env.run()
+    assert code == 0 and "[intake] garrytan/alpha" not in env.gh.creates
+
+
+def test_an_unreadable_closed_history_never_creates_a_child(env):
+    """Round 3 #3: a child that cannot be proven never to have existed is not created; the suite stays pending."""
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("alpha",)))
+    env.gh.failClosed = True
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"].startswith("unverified")
+    assert "[intake] garrytan/alpha" not in env.gh.creates
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+
+
+def test_liveness_is_carried_across_an_in_place_version_bump(env):
+    """Round 3 #5: settled against the payload read BEFORE the writer, so the bump keeps the recorded row (one write)."""
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(version="v0", adds=("alpha",)), linkLiveness=[deadFor("alpha", 403)])
+    flaky = finding(adds=("alpha",))                          # v1: the writer updates the v0 umbrella in place
+    flaky["linkLivenessUnknown"] = ["garrytan/alpha"]
+    env.state["findings"] = [flaky]
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    payload = issuer._payload_of_body(umbrellaOf(env)["body"])
+    assert payload["newVersion"] == "v1" and payload["linkLiveness"] == [deadFor("alpha", 403)]
+    assert rep["staging"]["reconciledPayloads"] == [] and len(env.gh.updateComments) == 1, "the writer's one write"
+
+
+def test_an_unreadable_pre_write_umbrella_stops_before_the_writer(env):
+    """Round 3 #5: the pre-write read is fail closed; the writer is never called and nothing is settled."""
+    flush_day(env, adds=("alpha",))
+    flaky = finding(adds=("alpha",))
+    flaky["linkLivenessUnknown"] = ["garrytan/alpha"]
+    env.state["findings"] = [flaky]
+    env.gh.failAfter = env.gh.snapshots                       # the very next list (the pre-write read) fails
+    code, rep = env.run()
+    assert code == 3 and env.spy.calls == [] and rep["staging"]["writerCalls"] == 0
+    assert rep["unknownEvidence"][-1]["source"] == "github-list"
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
