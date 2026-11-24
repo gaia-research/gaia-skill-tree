@@ -152,6 +152,7 @@ jobs:
   guards:
     name: PR guards (vocabulary, taxonomy, version stamp, HTML sinks, licenses)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       # Depth 2 is enough: a pull_request checkout is the PR merge commit, and
       # its first parent is the base tip, so HEAD^1..HEAD is the PR's diff.
