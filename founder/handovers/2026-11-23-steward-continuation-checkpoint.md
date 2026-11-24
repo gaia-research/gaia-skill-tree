@@ -81,15 +81,20 @@ export PYTHONPATH="$PWD/src"
 python3 scripts/steward_pr_census.py --root . --repo gaia-research/gaia-skill-tree
 python3 scripts/steward_issue_census.py --root . --repo gaia-research/gaia-skill-tree
 
-# 2. Reverify the 8 escalated Wave 2A items under the approved founder decision, then run Terra Shared verification & lead integration
-python3 -m gaia_cli steward reverify --decision steward-wave2a-reverify-2026-11-24
+# 2. Reverify both Wave 2A runs under the approved founder ruling, then run Terra Shared verification & lead integration
+# (Runs against the local Termux `.gaia/steward/full/run-*/build-*.{diff,proof.json}` paths recorded on the ledger;
+#  if running on another host, reconstruct those `.diff` and `.proof.json` files at the recorded paths via `git diff` + `workflowproof` first.)
+python3 -m gaia_cli steward reverify run-20261123T020733Z-02002a51 --ruling steward-wave2a-reverify-2026-11-24
+python3 -m gaia_cli steward reverify run-20261123T041231Z-5d4ed4e6 --ruling steward-wave2a-reverify-2026-11-24
 ```
 
 Then run Terra Shared (`pi-reviewer --agent-file /data/data/com.termux/files/home/pi-config/agents/reviewer-shared.md`) on every emitted `agent.verify` across all 8 Wave 2A items, record `agent.verify`, integrate verified branches into the integration branch, and record `lead.integrate`. Do not bypass `origin/steward/ledger` or rewrite authorization windows to avoid the open founder gate.
 
 ---
 
-## 4. Remaining Wave 2 Backlog & Pre-Collected Telemetry
+## 4. Historical Nov 23 Backlog Snapshot (Superseded — See 2026-11-24 Consolidated Handoff)
+
+> **Historical note:** The pre-collected Wave 2B–2D items below reflect the state captured at the 2026-11-23 pause and are retained only as provenance/telemetry. Wave 2B stale-stamp refreshes and governed calibrations, `#2405` HTML sink changes, closed-umbrella/credential audits, `origin/main` merge reconciliation, and Wave 2D Class S docs regeneration have already been executed; consult [`founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`](2026-11-24-steward-campaign-continuation-handoff.md) for current completed work and open founder items instead of re-running this section.
 
 1. **Historical Class B Escalations:**
    - Reverify/requeue `panniantong/agent-reach` (live `trust_appraise`: TM `260.8` Grade `A`, stored `3★`), `theqtcompanyrnd/qt-qml-review` (`59.7` Grade `B`), and `zhaoxuya520/reverse-skill` (`127.4` Grade `A`, stored `2★`) via `gaia steward reverify` / governed calibration where supported.
