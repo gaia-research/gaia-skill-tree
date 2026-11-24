@@ -558,3 +558,182 @@ def test_the_reviewed_spec_and_its_approved_record_are_unchanged():
     record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{REAL}.json").read_text(encoding="utf-8"))
     assert record["status"] == "decided" and record["resolution"] == "approved"     # founder decision S3=A, 2026-11-23
     assert f"pilot-spec-sha256: {REAL_DIGEST}" in record["evidence"]
+
+
+# --- /code-review round 1 (founder decisions X1/S1): recovery after the marker, record drift, URL, replay exit ----------
+
+
+def recover(root, action, forge) -> int:
+    from scripts.steward_issue_close import main as closeMain
+    from tests.steward.issuehygiene.test_pilot_gate_exact import OWNER
+
+    path = root / "action.json"
+    path.write_text(json.dumps(action, sort_keys=True), encoding="utf-8")
+    return closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--run-id", "pilot-exact", *OWNER,
+                      "--pilot-decision", PILOT, "--pilot-recover"], forgeFactory=lambda name, secret: forge)
+
+
+def closingMarkers(forge, issue: int) -> list[dict]:
+    return [row for row in forge.comments.get(issue, []) if MARKER_PREFIX in row["body"]]
+
+
+class UmbrellaBlipAfterMarker:
+    """Mixin: the first umbrella read AFTER our marker is posted fails transiently (a 503), as the second live check runs."""
+
+    def getIssue(self, number):
+        if number == 20 and self.comments.get(10) and not getattr(self, "tripped", False):
+            self.tripped = True
+            raise RuntimeError("503 from GitHub")
+        return super().getIssue(number)
+
+
+def test_a_transient_failure_after_the_marker_is_resumed_under_the_same_attempt(tmp_path, capsys):
+    """Finding 1: the second live check runs after the marker. A transient read failure there used to strand the pair (a
+    retry refused on the marker, recovery refused 'open with marker'). Recovery now resumes the SAME attempt: every check
+    again, the existing marker reused, one close."""
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+
+    root, document, actions = build(tmp_path)
+    forge = type("Blip", (UmbrellaBlipAfterMarker, PilotForge), {})({row["number"]: liveOf(row) for row in document["issues"]})
+    assert run(root, actions[10], forge) == EXIT_FAILED
+    assert closes(forge) == [] and len(closingMarkers(forge, 10)) == 1 and forge.issues[10]["state"] == "open"
+    capsys.readouterr()
+    assert run(root, actions[10], forge) == EXIT_REFUSED, "a fresh run still refuses: the attempt is unresolved"
+    capsys.readouterr()
+    assert recover(root, actions[10], forge) == EXIT_OK
+    outcome = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert outcome["outcome"] == "closed" and outcome["pilotDecision"] == PILOT
+    assert closes(forge) == [10] and len(closingMarkers(forge, 10)) == 1, "no second marker, exactly one close"
+    entry = ledgerEntries(root)[0]
+    assert entry["closed"] and entry["attempts"] == [1] and entry["abandoned"] == [], "the same attempt, no second slot"
+    assert run(root, actions[10], forge) == EXIT_REFUSED                       # and now it is a replay
+    assert "pilot-replay" in capsys.readouterr().out
+
+
+def test_a_crash_after_the_marker_is_resumed_only_from_the_checkout_that_reserved_it(tmp_path, capsys):
+    from tests.steward.issuehygiene.test_b5_closure_guard import SimulatedCrash
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+
+    rootA, docA, actionsA = build(tmp_path)
+    forge = PilotForge({row["number"]: liveOf(row) for row in docA["issues"]}, crashAfter={("addComment", 10)})
+    with pytest.raises(SimulatedCrash):
+        run(rootA, actionsA[10], forge)
+    rootB, _docB, actionsB = second(tmp_path)
+    before = list(forge.writes())
+    capsys.readouterr()
+    assert recover(rootB, actionsB[10], forge) == EXIT_REFUSED, "another host holds neither the reservation nor the baseline"
+    assert "pilot-ambiguous" in capsys.readouterr().out and forge.writes() == before
+    assert recover(rootA, actionsA[10], forge) == EXIT_OK
+    assert closes(forge) == [10] and len(closingMarkers(forge, 10)) == 1
+
+
+def test_a_marker_from_another_closure_decision_is_never_resumed(tmp_path, capsys):
+    from tests.steward.issuehygiene.test_b5_closure_guard import SimulatedCrash
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+
+    root, document, actions = build(tmp_path)
+    forge = PilotForge({row["number"]: liveOf(row) for row in document["issues"]}, crashAfter={("addComment", 10)})
+    with pytest.raises(SimulatedCrash):
+        run(root, actions[10], forge)
+    sha8 = actions[10]["closureSha8"]
+    marker = closingMarkers(forge, 10)[0]
+    marker["body"] = marker["body"].replace(f":{sha8} -->", ":0badc0de -->")    # an older or foreign decision's marker
+    before = list(forge.writes())
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous"
+    capsys.readouterr()
+    assert recover(root, actions[10], forge) == EXIT_REFUSED and forge.writes() == before
+    marker["author"] = "someone-else"                                            # and a foreign author with OUR marker
+    marker["body"] = marker["body"].replace(":0badc0de -->", f":{sha8} -->")
+    with pytest.raises(ActionRefused):
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+
+
+def test_a_record_changed_after_the_reservation_stops_before_the_close(tmp_path, capsys):
+    """Finding 2: the record's bytes are re-proven equal to main before the marker and the close; they must also still be
+    the bytes the attempt was reserved under. Here main itself changes (still approved, still the same digest line)."""
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+
+    root, document, actions = build(tmp_path)
+
+    class Amended(PilotForge):
+        def addComment(self, number, body):
+            url = super().addComment(number, body)
+            rewriteRecord(root, recommended="amended after the reservation")
+            publishMain(tmp_path, root, RECORD)
+            return url
+
+    forge = Amended({row["number"]: liveOf(row) for row in document["issues"]})
+    assert run(root, actions[10], forge) == EXIT_FAILED
+    assert closes(forge) == []
+    assert "approval record changed after attempt 1" in json.dumps(receiptsOf(root / RECEIPT)[-1])
+
+
+def test_the_live_issue_url_must_equal_the_pilot_issue_url():
+    """Finding 3: equality after dropping a fragment and a trailing slash, never a substring."""
+    from gaia_cli.steward.issuehygiene.executor import pilotLiveProblem
+
+    class Tiny:
+        repo = REPO
+
+        def __init__(self, url):
+            self.url = url
+
+        def getIssue(self, number):
+            return {"number": number, "htmlUrl": self.url, "labels": [], "body": "", "state": "open"}
+
+        def listComments(self, number):
+            return []
+
+    plan = {"issue": 1926, "key": "upstream-candidate:garrytan/gbrain:ask-user", "closureSha8": "0" * 8}
+    base = f"https://github.com/{REPO}/issues/1926"
+    for good in (base, base + "/", base + "#issuecomment-1", base.upper()):
+        assert pilotLiveProblem(plan, Tiny(good), REAL) is None, good
+    for bad in (base + "0", f"https://github.com/{REPO}/issues/19260", f"https://evil.example/x/{base}",
+                f"https://github.com/{REPO}-fork/issues/1926"):
+        assert "is not in" in pilotLiveProblem(plan, Tiny(bad), REAL), bad
+
+
+def test_a_replayed_receipt_never_exits_zero_under_a_pilot(tmp_path, capsys):
+    """Finding 4: a repeat of a ledger-closed pair is refused first (exit 2, pilot-replay); a replay of this checkout's own
+    receipt that reaches the report exits 4 under a pilot, even though the recorded outcome is closed."""
+    from scripts.steward_issue_close import EXIT_PILOT_STOP, printRecorded
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+    assert run(root, actions[10], forge) == EXIT_OK
+    capsys.readouterr()
+    assert run(root, actions[10], forge) == EXIT_REFUSED
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["reason"] == "pilot-replay"
+    closed = [entry for entry in receiptsOf(root / RECEIPT) if entry.get("outcome") == "closed"][-1]
+    assert printRecorded(closed, 10, REPO, actions[10], pilotDecision=PILOT, replayed=True) == EXIT_PILOT_STOP
+    assert printRecorded(closed, 10, REPO, actions[10], replayed=True) == EXIT_OK      # unchanged without a pilot
+
+
+def test_recovery_stamps_its_observation_with_the_steward_clock(tmp_path, monkeypatch, capsys):
+    """Finding 5: the recovered closed receipt uses the Steward clock, like every other ledger time."""
+    from gaia_cli.steward.issuehygiene import closure as closureModule
+    from gaia_cli.steward.issuehygiene import executor as executorModule
+    from gaia_cli.steward.issuehygiene.closure import isoTime
+    from gaia_cli.steward.issuehygiene.pilotledger import pairHash
+
+    root, document, actions = build(tmp_path)
+    forge = live(document)
+
+    def lost(*a, **k):
+        raise ActionRefused("ledger unreachable", code="pilot-ledger")
+    with monkeypatch.context() as patched:
+        patched.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
+        patched.setattr(executorModule, "recordPilotReceipt", lost)
+        assert run(root, actions[10], forge) == EXIT_OK
+    pinned = NOW + timedelta(minutes=7)
+    setClock(lambda: pinned)
+    assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)["resolution"] == "closed"
+    ledger = pilotLedger(root, PILOT)
+    raw = ledger.store.readFile(ledger.tip(), f"pairs/{pairHash(actions[10]['key'], 10)}/closed.json", limit=65536)
+    assert json.loads(raw)["receipt"]["observedAt"] == isoTime(pinned)

@@ -18,7 +18,10 @@ is permanent and append-only on the remote:
 
 The cap counts DISTINCT pairs that have any ``reserved`` file, so a retry of the same pair never spends a second slot and an
 uncertain slot is never released. An attempt with no ``closed`` and no matching ``abandoned`` is **ambiguous**: a new attempt
-for that pair is refused until ``recover`` resolves it from live GitHub evidence. Nothing here ever deletes or edits.
+for that pair is refused until ``recover`` resolves it from live GitHub evidence, or the checkout that reserved it resumes
+that same attempt when only its own marker is on the open issue (``check(..., resumeAttempt=n)``; no new slot). Each
+reservation records the approval record's sha256 and the closure decision (``closureSha8``) its marker may carry. Nothing
+here ever deletes or edits.
 
 The ledger is only shared if every host talks to the SAME remote, so the remote is bound to the pilot's repository: its
 fetch and push URLs (resolved by ``GitRefLedgerStore.resolveUrls``, ``insteadOf`` rewrites included) must both name
@@ -263,10 +266,15 @@ class PilotLedger:
                                 code="pilot-ledger") from exc
         return now - moment
 
-    def requireCurrentAttempt(self, key: str, issue: int, attempt: int) -> None:
+    def requireCurrentAttempt(self, key: str, issue: int, attempt: int, *, recordSha256: str | None = None) -> None:
         """Refuse unless *attempt* is still this pair's live attempt on the shared remote: not closed, not abandoned, and no
-        later attempt. Read fresh; called immediately before each GitHub write of a pilot closure (R4)."""
-        entry = self.state(self.tip()).get(pairHash(key, issue))
+        later attempt. Read fresh; called immediately before each GitHub write of a pilot closure (R4).
+
+        ``recordSha256``, when given, is the digest of the approval record as it stands now (already proven equal to
+        ``main``); it must equal the digest stamped on the reservation, so a record changed after the reservation stops the
+        run before its marker and before its close, not only at the next reservation."""
+        tip = self.tip()
+        entry = self.state(tip).get(pairHash(key, issue))
         if entry is None or attempt not in entry["attempts"]:
             raise ActionRefused(f"attempt {attempt} for {key} #{issue} is not in the shared pilot ledger; nothing is written",
                                 code="pilot-attempt-superseded")
@@ -279,15 +287,32 @@ class PilotLedger:
         if max(entry["attempts"]) != attempt:
             raise ActionRefused(f"a later attempt ({max(entry['attempts'])}) for {key} #{issue} exists; attempt {attempt} "
                                 "writes nothing", code="pilot-attempt-superseded")
+        if recordSha256 is not None and self.reservation(tip, key, issue, attempt).get("recordSha256") != recordSha256:
+            raise ActionRefused(f"the approval record changed after attempt {attempt} for {key} #{issue} was reserved (its bytes "
+                                "no longer match the reservation's recordSha256); a changed record is a new founder decision, "
+                                "so nothing is written", code="pilot-unauthorized")
 
-    def check(self, key: str, issue: int, maxClosures: int) -> dict[str, Any]:
-        """Read-only gate view: refuses a closed pair, an ambiguous attempt, or a full cap; else returns the pair's state."""
+    def check(self, key: str, issue: int, maxClosures: int, *, resumeAttempt: int | None = None) -> dict[str, Any]:
+        """Read-only gate view: refuses a closed pair, an ambiguous attempt, or a full cap; else returns the pair's state.
+
+        ``resumeAttempt`` admits exactly one unresolved attempt: the pair's latest, when it is the only unresolved one. That
+        is the recovery resume of an attempt whose own marker is already on the issue (``--pilot-recover``); it never takes
+        a new slot and never admits any other attempt."""
         found = self.state(self.tip())
-        return self.admit(found, key, issue, maxClosures)
+        return self.admit(found, key, issue, maxClosures, resumeAttempt=resumeAttempt)
 
     @staticmethod
-    def admit(found: Mapping[str, dict[str, Any]], key: str, issue: int, maxClosures: int) -> dict[str, Any]:
+    def admit(found: Mapping[str, dict[str, Any]], key: str, issue: int, maxClosures: int, *,
+              resumeAttempt: int | None = None) -> dict[str, Any]:
         entry = found.get(pairHash(key, issue))
+        if resumeAttempt is not None:
+            if entry is None or entry["closed"]:
+                raise ActionRefused(f"{key} #{issue} has no unresolved attempt {resumeAttempt} to resume", code="pilot-ledger")
+            unresolved = [n for n in entry["attempts"] if n not in entry["abandoned"]]
+            if unresolved != [resumeAttempt] or max(entry["attempts"]) != resumeAttempt:
+                raise ActionRefused(f"attempt {resumeAttempt} for {key} #{issue} is not the pair's only unresolved, latest "
+                                    "attempt; it cannot be resumed", code="pilot-ledger")
+            return entry
         if entry is not None:
             if entry["closed"]:
                 raise ActionRefused(f"{key} #{issue} is already closed in the shared pilot ledger; a reopened issue is a "
@@ -324,14 +349,19 @@ class PilotLedger:
             return result
         raise ActionRefused(f"the shared pilot ledger stayed contended: {last}", code="pilot-ledger")
 
-    def reserve(self, key: str, issue: int, runId: str, maxClosures: int, *, recordSha256: str) -> int:
+    def reserve(self, key: str, issue: int, runId: str, maxClosures: int, *, recordSha256: str,
+                closureSha8: str | None = None) -> int:
         """Take the pair's slot in one compare-and-swap with the cap check. Returns the attempt number.
 
         ``recordSha256`` is the digest of the approval record this reservation runs under (already proven equal to
-        ``main``). It is stamped on the reservation, and a digest that differs from any earlier reservation's is refused."""
+        ``main``). It is stamped on the reservation, and a digest that differs from any earlier reservation's is refused.
+        ``closureSha8`` is the closure decision whose marker this attempt may post; a resume requires the marker on the
+        issue to carry exactly this value."""
 
         if not isinstance(recordSha256, str) or re.fullmatch(r"[0-9a-f]{64}", recordSha256) is None:
             raise ActionRefused("a pilot reservation needs the approval record's sha256", code="pilot-unauthorized")
+        if closureSha8 is not None and (not isinstance(closureSha8, str) or re.fullmatch(r"[0-9a-f]{8}", closureSha8) is None):
+            raise ActionRefused("a pilot reservation's closureSha8 must be eight hex digits", code="pilot-ledger")
 
         def build(found: Mapping[str, dict[str, Any]]) -> tuple[dict[str, bytes], int]:
             earlier = {entry.get("recordSha256") for entry in found.values()}
@@ -348,6 +378,8 @@ class PilotLedger:
             record = {"schemaVersion": "steward-pilot-reservation-v1", "decision": self.decisionId, "key": key, "issue": issue,
                       "attempt": number, "runId": runId, "reservedAt": stamp(), "host": os.uname().nodename,
                       "recordSha256": recordSha256}
+            if closureSha8 is not None:
+                record["closureSha8"] = closureSha8
             return {f"{PAIRS}/{pairHash(key, issue)}/reserved-{number}.json": canonical(record)}, number
 
         return self.append(build, f"pilot {self.decisionId}: reserve {key} #{issue}")

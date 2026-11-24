@@ -1093,7 +1093,7 @@ def _executeProvenClosures(plans: list[dict], forge: IssueForge, receiptsPath: P
 def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now: Any, runId: str = "",
                    repo: str | None = None, *, root: Path | None = None,
                    attribution: Mapping[str, str] | None = None,
-                   pilotDecision: str | None = None) -> dict:
+                   pilotDecision: str | None = None, resumeAttempt: int | None = None) -> dict:
     """Public executor: re-derive authority and proof even for direct library calls.
 
     No checkout means no authority. A supplied plan or clock cannot bypass the
@@ -1106,6 +1106,11 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     A bounded pilot (``pilotDecision`` or ``GAIA_STEWARD_ISSUE_HYGIENE_PILOT``) additionally admits only the exact pairs of
     its spec, refuses a closure whose downstream workflow could make an unauthorized secondary write, and mirrors every
     reservation and receipt into the budget shared by all checkouts of the repository.
+
+    ``resumeAttempt`` (pilot only) re-enters that unresolved ledger attempt instead of reserving a new one: the recovery of
+    an attempt that posted its own closing marker and then stopped before the close (a transient read or ledger failure
+    after the marker, or a crash). Only the checkout that reserved it may resume it, every gate and live check runs again,
+    the existing marker is reused (never a second one), and a marker from any other closure decision refuses.
     """
     from gaia_cli.steward.clock import utcNow
     from .authority import authorityReceipt
@@ -1118,8 +1123,10 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         pilotLiveProblem,
         receiptFor,
         recordPilotReceipt,
+        pilotRecordPath,
         reserveClosure,
         resolvePilotDecision,
+        resumePilotReservation,
         sameRepo,
     )
 
@@ -1134,9 +1141,12 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     instant = utcNow()
     action = closureAction(plan, relative, "", repo)
     resolvedPilot = resolvePilotDecision(pilotDecision)
+    if resumeAttempt is not None and (resolvedPilot is None or not isinstance(resumeAttempt, int) or isinstance(resumeAttempt, bool)):
+        raise ActionRefused("only a pilot attempt can be resumed", code="pilot-unauthorized")
     enforcePilotReceiptPath(root, receipt, resolvedPilot)
     try:
-        proven = gateClosure(root, action, receipt, runId, instant, repo, pilotDecision=resolvedPilot)
+        proven = gateClosure(root, action, receipt, runId, instant, repo, pilotDecision=resolvedPilot,
+                             resumeAttempt=resumeAttempt)
     except AlreadyRecorded:
         return {"key": plan["key"], "issue": plan["issue"], "outcome": "resumed-done"}
     named = resolveAttribution(attribution)
@@ -1144,7 +1154,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     if resolvedPilot is not None:
         # The trusted boundary binds the forge actually used, then reads GitHub before any reservation or write: a refusal
         # here spends nothing. The same checks run again immediately before the close.
-        live = pilotLiveProblem(proven, forge, resolvedPilot)
+        live = pilotLiveProblem({**proven, "resumeOwnMarker": resumeAttempt is not None}, forge, resolvedPilot)
         if live is not None:
             raise ActionRefused(live, code="pilot-live")
     else:
@@ -1167,15 +1177,29 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     attempt: list[int | None] = [None]
 
     def reserve() -> None:
+        if resumeAttempt is not None:
+            attempt[0] = resumePilotReservation(root, receipt, stillAuthorized(), utcNow(), proven["key"], proven["issue"],
+                                                runId, repo, pilotDecision=resolvedPilot, attempt=resumeAttempt,
+                                                closureSha8=proven["closureSha8"])
+            attemptStillLive()
+            return
         attempt[0] = reserveClosure(root, receipt, stillAuthorized(), utcNow(), proven["key"],
-                                    proven["issue"], runId, repo, pilotDecision=resolvedPilot)
+                                    proven["issue"], runId, repo, pilotDecision=resolvedPilot,
+                                    closureSha8=proven.get("closureSha8") if resolvedPilot is not None else None)
 
     def attemptStillLive() -> None:
         # R4: a recovery on another host may have abandoned or superseded this run's attempt while it was in flight. Read
         # the shared ledger again immediately before each GitHub write; anything but our own live attempt writes nothing.
+        # The approval record's bytes (just proven equal to main) must also still be the ones the attempt was reserved under.
         if not isinstance(attempt[0], int):
             raise ActionRefused("this pilot run holds no ledger attempt; nothing is written", code="pilot-attempt-superseded")
-        pilotLedger(root, resolvedPilot).requireCurrentAttempt(proven["key"], proven["issue"], attempt[0])
+        try:
+            current = hashlib.sha256((root / pilotRecordPath(resolvedPilot)).read_bytes()).hexdigest()
+        except OSError as exc:
+            raise ActionRefused(f"decision record {resolvedPilot!r} unreadable: {type(exc).__name__}",
+                                code="pilot-unauthorized") from exc
+        pilotLedger(root, resolvedPilot).requireCurrentAttempt(proven["key"], proven["issue"], attempt[0],
+                                                              recordSha256=current)
 
     def beforeComment() -> None:
         # R6 before the FIRST GitHub write: a revocation merged to main between the reservation and the marker stops the

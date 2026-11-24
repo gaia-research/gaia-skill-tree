@@ -530,7 +530,9 @@ def test_an_attempt_that_closed_but_lost_its_ledger_write_is_adopted_not_repeate
     assert [v["closed"] for v in ledger.state(ledger.tip()).values()] == [True]
 
 
-def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_path, capsys):
+def test_an_interrupted_marker_attempt_is_resumable_but_never_released(tmp_path, capsys):
+    """Open with only this attempt's own marker: recovery reports ``resume`` and writes nothing itself; the slot is never
+    released (no ``abandoned``). The CLI resume and its refusals are in test_pilot_replay_hardening.py."""
     from tests.steward.issuehygiene.test_b5_closure_guard import SimulatedCrash
 
     root, document, actions = build(tmp_path)
@@ -538,9 +540,10 @@ def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_
     with pytest.raises(SimulatedCrash):
         run(root, actions[10], forge)
     capsys.readouterr()
-    with pytest.raises(ActionRefused) as raised:                  # open, and our marker is on it
-        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
-    assert raised.value.code == "pilot-ambiguous"
+    before = list(forge.writes())
+    resolved = recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)   # open, and our own marker is on it
+    assert resolved == {"resolution": "resume", "attempt": 1, "closureSha8": actions[10]["closureSha8"]}
+    assert forge.writes() == before
     ledger = pilotLedger(root, PILOT)
     assert any(v["attempts"] and not v["abandoned"] and not v["closed"] for v in ledger.state(ledger.tip()).values())
 

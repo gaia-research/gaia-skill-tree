@@ -89,7 +89,8 @@ __all__ = [
     "closedCountFor", "closedEntries", "closuresInUtcHour", "closuresWithinHour", "compactPlan",
     "enforcePilotReceiptPath", "gateClosure", "hourlyBudget", "loadActionFile", "loadEffectiveHygienePolicy",
     "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotForgeProblem", "pilotLedger",
-    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure",
+    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure", "resumePilotReservation",
+    "validateDecisionRecordFile",
     "resolvePilotDecision", "sameRepo", "storeFiles",
 ]
 
@@ -317,7 +318,7 @@ def pilotSpecDigest(pilotDecision: str) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
-def _validateDecisionRecordFile(root: Path, decisionId: str) -> dict[str, Any]:
+def validateDecisionRecordFile(root: Path, decisionId: str) -> dict[str, Any]:
     """Validate a founder decision JSON file: no symlinks, valid schema via ``_check_record``, decided and approved."""
 
     from gaia_cli.steward.desk import _check_record
@@ -427,8 +428,8 @@ def loadEffectiveHygienePolicy(root: Path, pilotDecision: str | None = None) -> 
     if not closureAuthorityApproved(root):
         raise ActionRefused("issue closure authority is unratified: steward-issue-closure-authority is not a decided, approved record",
                             code="pilot-unauthorized")
-    _validateDecisionRecordFile(root, AUTHORITY_DECISION_ID)
-    record = _validateDecisionRecordFile(root, pilotDecision)
+    validateDecisionRecordFile(root, AUTHORITY_DECISION_ID)
+    record = validateDecisionRecordFile(root, pilotDecision)
     # The approval must name THIS scope: the record carries the digest of the reviewed spec, so changing a pair, rule,
     # repository, cap or receipts file in code without a fresh founder decision refuses.
     needle = f"pilot-spec-sha256: {pilotSpecDigest(pilotDecision)}"
@@ -538,7 +539,7 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
     Anything unreadable is a refusal. Returns the reason, or None.
     """
 
-    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
+    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX, markerLine
     from gaia_cli.steward.issuehygiene.identity import UMBRELLA_REF_RE
 
     problem = pilotForgeProblem(forge, pilotDecision)
@@ -551,12 +552,23 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
     except Exception as exc:  # noqa: BLE001 - any forge failure is unknown evidence: nothing is written
         return f"the live child #{number} could not be read for the pilot check: {exc}"
     url = child.get("htmlUrl")
-    if isinstance(url, str) and url and f"github.com/{PILOT_SPECS[pilotDecision]['repo']}/issues/{number}".lower() not in url.lower():
+    expected = f"https://github.com/{PILOT_SPECS[pilotDecision]['repo']}/issues/{number}"
+    # Equality after dropping a fragment and a trailing slash, as GhForge.getIssue checks it: a substring test would accept
+    # .../issues/19260 for #1926 or a URL that merely contains the expected one.
+    if isinstance(url, str) and url and url.split("#", 1)[0].rstrip("/").lower() != expected.lower():
         return f"the live issue #{number} is not in {PILOT_SPECS[pilotDecision]['repo']} ({url})"
     needle = f"{MARKER_PREFIX}{plan['key']}:"
-    if any(needle in (row.get("body") or "") for row in comments if isinstance(row, dict)) and not plan.get("resumeOwnMarker"):
+    marked = [row.get("body") or "" for row in comments if isinstance(row, dict) and needle in (row.get("body") or "")]
+    if marked and not plan.get("resumeOwnMarker"):
         return (f"#{number} already carries a closing marker for {plan['key']}: it was closed and reopened, or a closure "
                 "was interrupted. That is a founder decision, never a second pilot closure (use --pilot-recover to resolve an interrupted attempt)")
+    if marked and plan.get("resumeOwnMarker"):
+        # Our own marker is expected here, but only OUR closure decision's: a marker for the key with another closureSha8
+        # (an older or foreign decision) is never ours to continue. Authorship is checked again by the closure itself.
+        own = markerLine(plan["key"], plan["closureSha8"])
+        if any(own not in body for body in marked):
+            return (f"#{number} carries a closing marker for {plan['key']} from a different closure decision than "
+                    f"{plan['closureSha8']}: that is a founder decision, never a continuation")
     labels = labelNames(child)
     forbidden = sorted(labels & FORBIDDEN_CHILD_LABELS)
     if forbidden:
@@ -578,7 +590,7 @@ def pilotLiveProblem(plan: Mapping[str, Any], forge: Any, pilotDecision: str) ->
 
 
 def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
-                   runId: str, repo: str, *, pilotDecision: str | None = None) -> int | None:
+                   runId: str, repo: str, *, pilotDecision: str | None = None, closureSha8: str | None = None) -> int | None:
     """Take one closure slot: re-check the run cap and the hourly budget under the repository's budget lock, then write a
     ``reserved`` line to the receipts file. The line is written before any forge write (B8 M-3). A pilot first takes its
     slot in the SHARED ledger (one compare-and-swap with the cap check, readable by every host); a retry of the same pair
@@ -604,11 +616,54 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
             except OSError as exc:
                 raise ActionRefused(f"decision record {pilotDecision!r} unreadable: {type(exc).__name__}",
                                     code="pilot-unauthorized") from exc
+            if not isinstance(closureSha8, str) or re.fullmatch(r"[0-9a-f]{8}", closureSha8) is None:
+                raise ActionRefused("a pilot reservation needs the closure decision's closureSha8", code="pilot-ledger")
             entry["pilotDecision"] = pilotDecision
+            entry["closureSha8"] = closureSha8
             entry["ledgerAttempt"] = pilotLedger(root, pilotDecision).reserve(key, issue, runId, spec["maxClosures"],
-                                                                              recordSha256=recordSha256)
+                                                                              recordSha256=recordSha256,
+                                                                              closureSha8=closureSha8)
         appendReceipt(receipt, entry)
         return entry.get("ledgerAttempt")
+
+
+def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
+                           runId: str, repo: str, *, pilotDecision: str, attempt: int, closureSha8: str) -> int:
+    """Re-enter an unresolved pilot attempt whose own closing marker is already on the issue, without a new slot.
+
+    Allowed only for the checkout that reserved it: this checkout's pinned receipts must hold the ``reserved`` line of
+    exactly this pilot, pair, attempt and closure decision (the comment-history baseline the closure needs is local too).
+    The shared ledger must still show *attempt* as the pair's only unresolved, latest attempt, reserved for the same
+    ``closureSha8``. The run cap and the hourly budget are checked again and a new ``reserved`` line is written, as for any
+    closure, before the forge is touched. Returns *attempt*. Raises ActionRefused."""
+
+    with budgetLock(repo):
+        if closedCountFor(receipt, runId) >= policy.maxClosuresPerRun:
+            raise ActionRefused(f"maxClosuresPerRun ({policy.maxClosuresPerRun}) already reached for run {runId}", code="run-cap")
+        if hourlyBudget(root, now, policy) <= 0:
+            raise ActionRefused("the closure budget for this hour is spent (policy cap, or the hard cap of 25 in 60 minutes)",
+                                code="hour-budget")
+        owned = receipt.is_file() and any(
+            entry.get("outcome") == RESERVED and entry.get("key") == key and entry.get("issue") == issue
+            and entry.get("pilotDecision") == pilotDecision and entry.get("ledgerAttempt") == attempt
+            and entry.get("closureSha8") == closureSha8
+            for entry in fileEntries(receipt))
+        if not owned:
+            raise ActionRefused(f"attempt {attempt} for {key} #{issue} was not reserved from this checkout's receipts; only the "
+                                "checkout that posted the marker may resume it (anything else is a founder decision)",
+                                code="pilot-ambiguous")
+        ledger = pilotLedger(root, pilotDecision)
+        tip = ledger.tip()
+        ledger.admit(ledger.state(tip), key, issue, PILOT_SPECS[pilotDecision]["maxClosures"], resumeAttempt=attempt)
+        if ledger.reservation(tip, key, issue, attempt).get("closureSha8") != closureSha8:
+            raise ActionRefused(f"attempt {attempt} for {key} #{issue} was reserved for a different closure decision",
+                                code="pilot-ambiguous")
+        appendReceipt(receipt, {
+            "schemaVersion": RECEIPT_SCHEMA, "outcome": RESERVED, "key": key, "issue": issue, "runId": runId,
+            "reservedAt": isoTime(now), "pilotDecision": pilotDecision, "closureSha8": closureSha8,
+            "ledgerAttempt": attempt, "resumed": True,
+        })
+        return attempt
 
 
 def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge: Any) -> dict[str, Any]:
@@ -619,11 +674,16 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
                                                                   -> write ``abandoned`` (nothing was written; retry allowed);
     * an open, unmarked attempt younger than that                 -> refuse: it may be a live run on another host that is
                                                                      about to post its marker (R4); wait and recover again;
-    * anything else (open with a marker, closed without one, unreadable) -> refuse: a founder decision.
+    * the issue is open AND every closing marker for the key is exactly the marker of the closure decision the latest
+      attempt reserved (``closureSha8``), authored by the closer identity -> ``resume``: nothing is written here; the
+                                                                     caller may re-enter that same attempt through the full
+                                                                     closure gate (``steward_issue_close.py --pilot-recover``
+                                                                     does, in the checkout that reserved it);
+    * anything else (a foreign, older or unattributable marker, closed without one, unreadable) -> refuse: a founder decision.
     """
 
     from gaia_cli.steward.clock import utcNow
-    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX
+    from gaia_cli.steward.issuehygiene.closure import MARKER_PREFIX, closerIdentity, markerLine
 
     problem = pilotForgeProblem(forge, pilotDecision)
     if problem:
@@ -647,7 +707,7 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
     marked = any(f"{MARKER_PREFIX}{key}:" in (row.get("body") or "") for row in comments if isinstance(row, dict))
     if live.get("state") == "closed" and marked:
         ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": latest,
-                                  "observedAt": isoTime(datetime.now(timezone.utc)), "after": {"state": "closed", "verified": True}})
+                                  "observedAt": isoTime(utcNow()), "after": {"state": "closed", "verified": True}})
         return {"resolution": "closed"}
     if live.get("state") == "open" and not marked:
         from .pilotledger import RECOVER_MIN_AGE
@@ -661,12 +721,20 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
         ledger.abandon(key, issue, latest, {"state": "open", "marker": False,
                                             "reservationAgeSeconds": int(age.total_seconds())})
         return {"resolution": "abandoned", "attempt": latest}
+    if live.get("state") == "open" and marked:
+        sha8 = ledger.reservation(tip, key, issue, latest).get("closureSha8")
+        closer = closerIdentity(forge)
+        rows = [row for row in comments if isinstance(row, dict) and f"{MARKER_PREFIX}{key}:" in (row.get("body") or "")]
+        if isinstance(sha8, str) and closer and all(
+                markerLine(key, sha8) in (row.get("body") or "") and row.get("author") == closer for row in rows):
+            return {"resolution": "resume", "attempt": latest, "closureSha8": sha8}
     raise ActionRefused(f"#{issue} is {live.get('state')} with marker={marked}: the attempt cannot be resolved mechanically; "
                         "that is a founder decision", code="pilot-ambiguous")
 
 
 def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str, now: datetime,
-                repo: str | None = None, *, pilotDecision: str | None = None) -> dict[str, Any]:
+                repo: str | None = None, *, pilotDecision: str | None = None,
+                resumeAttempt: int | None = None) -> dict[str, Any]:
     """Every check a closure must pass before a forge is built. Returns the re-derived plan. Raises ActionRefused.
 
     ``repo`` is the repository the caller will write to (the close script's ``--repo``, or the reconcile
@@ -677,6 +745,9 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
     pair must be in that pilot's spec, its approved founder record must exist, its receipts file and shared budget are
     pinned, and the census must carry the complete closed-history evidence. ``writesEnabled`` is not consulted for it and
     is not changed; with no pilot the gate is exactly as before.
+
+    ``resumeAttempt`` (pilot only) admits the pair's single unresolved, latest attempt instead of refusing it: the recovery
+    resume of an attempt whose own marker is on the issue. Every other check is unchanged.
     """
 
     if action.get("authority") != "A":
@@ -684,6 +755,8 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
     from .authority import closureAuthorityApproved
 
     resolvedPilot = resolvePilotDecision(pilotDecision)
+    if resumeAttempt is not None and resolvedPilot is None:
+        raise ActionRefused("only a pilot attempt can be resumed", code="pilot-unauthorized")
     if resolvedPilot is None:
         if not closureAuthorityApproved(root):
             raise ActionRefused("issue closure authority is unratified: steward-issue-closure-authority is not a decided, approved record", code="authority-pending")
@@ -692,7 +765,8 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
         authorizePilotAction(action, resolvedPilot)
         policy = loadEffectiveHygienePolicy(root, resolvedPilot)
         # Shared, cross-host view: a closed pair (replay, reopened issue), an unresolved attempt, or a full cap refuses here.
-        pilotLedger(root, resolvedPilot).check(action["key"], action["issue"], PILOT_SPECS[resolvedPilot]["maxClosures"])
+        pilotLedger(root, resolvedPilot).check(action["key"], action["issue"], PILOT_SPECS[resolvedPilot]["maxClosures"],
+                                               resumeAttempt=resumeAttempt)
         enforcePilotReceiptPath(root, receipt, resolvedPilot)
         if "receiptPath" in action:
             enforcePilotReceiptPath(root, action["receiptPath"], resolvedPilot)
