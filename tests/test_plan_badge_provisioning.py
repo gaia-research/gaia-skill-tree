@@ -30,14 +30,16 @@ def test_registry_load_and_deduplication():
     assert "contributors" in reg
     manifest = plan_campaign(reg, {})
 
-    # Invariant: Exactly 43 distinct repositories after deduplication
-    assert manifest["total_unique_repositories"] == 43
+    # Snapshot of the committed docs/badges/registry.json: 44 distinct repositories
+    # after deduplication. A badge PR that adds or removes a contributor repository
+    # must update these pinned counts in the same PR (leonxlnx/cook, #2519, made it 44).
+    assert manifest["total_unique_repositories"] == 44
 
     # Invariant: Sum of classifications equals total repositories
     counts = manifest["classification_counts"]
-    assert sum(counts.values()) == 43
+    assert sum(counts.values()) == 44
     assert counts["PILOT_CANDIDATE"] == 3
-    assert counts["REVIEW"] == 2
+    assert counts["REVIEW"] == 3
     assert counts["SKIP"] == 3
     assert counts["READY"] == 35
 
@@ -754,7 +756,7 @@ def test_graphify_upstream_migration_preserves_history_and_state():
     # Must appear only once under the new canonical repo
     assert "safishamsi/graphify" not in manifest["repositories"]
     assert "Graphify-Labs/graphify" in manifest["repositories"]
-    assert manifest["total_unique_repositories"] == 43
+    assert manifest["total_unique_repositories"] == 44
 
     record = manifest["repositories"]["Graphify-Labs/graphify"]
     assert record["eligibility"] == "PILOT_CANDIDATE"
