@@ -299,28 +299,6 @@ def md_to_html(md: str) -> str:
     while i < len(lines):
         line = lines[i]
 
-        # Explicit opt-in boundary for trusted HTML fragments. Boundary lines
-        # are omitted; content is emitted verbatim until the matching closer.
-        if line.strip() == "<!-- trusted-html -->":
-            flush_list()
-            i += 1
-            trusted_lines: list[str] = []
-            while i < len(lines) and lines[i].strip() != "<!-- /trusted-html -->":
-                trusted_lines.append(lines[i])
-                i += 1
-            if i >= len(lines):
-                raise ValueError("unclosed trusted-html fragment")
-            out.append("\n".join(trusted_lines))
-            i += 1
-            continue
-
-        # Ignore stray closing marker to prevent infinite loops
-        if line.strip() == "<!-- /trusted-html -->":
-            flush_list()
-            out.append(_esc(line))
-            i += 1
-            continue
-
         # Fenced code block
         if line.strip().startswith("```"):
             flush_list()
@@ -484,8 +462,6 @@ def md_to_html(md: str) -> str:
             if re.match(r"^#{1,6}(?:\s|$)", l) or re.match(r"^[-*] ", l):
                 break
             if l.strip().startswith("```") or l.strip().startswith("|") or l.strip().startswith(">"):
-                break
-            if l.strip() in ("<!-- trusted-html -->", "<!-- /trusted-html -->"):
                 break
             if re.match(r"^-{3,}$", l.strip()):
                 break

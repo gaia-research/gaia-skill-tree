@@ -299,7 +299,7 @@ def baseline_repo(scanner):
 def test_baseline_growth_rejected(baseline_repo, findings):
     (baseline_repo.parents[1] / "docs/new.js").write_text("", encoding="utf-8")
     result = run_scan(baseline_repo, "el.textContent = name;", findings,
-                      "--check-baseline-growth")
+                      "--check-baseline-growth", "--base-ref", "origin/main")
     assert result.returncode == 1
     assert "[FAIL] Baseline grew for docs/" in result.stdout
 
@@ -334,18 +334,23 @@ def test_missing_base_baseline_without_sinks_is_zero_budget(baseline_repo):
     assert "[FAIL] Baseline grew for docs/example.js" in result.stdout
 
 
-def test_invalid_base_ref_warns_and_continues(baseline_repo):
+def test_invalid_base_ref_fails_closed(baseline_repo):
     result = run_scan(baseline_repo, "", {}, "--check-baseline-growth",
                       "--base-ref", "refs/heads/nonexistent")
-    assert result.returncode == 0
-    assert "[WARN] Cannot check baseline growth" in result.stderr
+    assert result.returncode == 1
+    assert "[FAIL] Cannot check baseline growth: Git base unavailable" in result.stderr
+    assert "[WARN]" not in result.stderr
+    assert "continuing sink scan" not in result.stderr
+    assert "Traceback" not in result.stderr
 
 
-@pytest.mark.parametrize("source, code", [("", 0), (SINK, 1)])
-def test_outside_git_warns_and_still_checks_sinks(scanner, source, code):
+@pytest.mark.parametrize("source", ["", SINK])
+def test_outside_git_fails_closed(scanner, source):
     result = run_scan(scanner, source, {}, "--check-baseline-growth")
-    assert result.returncode == code
-    assert "[WARN] Cannot check baseline growth" in result.stderr
+    assert result.returncode == 1
+    assert "[FAIL] Cannot check baseline growth: Git base unavailable" in result.stderr
+    assert "[WARN]" not in result.stderr
+    assert "continuing sink scan" not in result.stderr
     assert "Traceback" not in result.stderr
 
 
@@ -389,15 +394,52 @@ def test_external_baseline_growth_has_explicit_error(scanner, tmp_path):
         baseline.unlink()
 
 
-def test_default_falls_back_to_previous_revision(baseline_repo):
+def test_local_missing_base_fails_closed_without_ambient_fallback(baseline_repo):
     scanner = baseline_repo
-    git(scanner, "update-ref", "-d", "refs/remotes/origin/main")
+    git(scanner, "checkout", "-b", "feature")
     run_scan(scanner, "", {"docs/example.js": {"innerhtml-template": 2}})
     git(scanner, "add", "scripts/html_sinks_baseline.json")
     git(scanner, "commit", "-m", "Inflate budget")
+    git(scanner, "checkout", "fixture-base")
+    git(scanner, "merge", "--no-ff", "feature", "-m", "Synthetic merge")
+    # Even with origin/main, main, HEAD~1, and HEAD^2/HEAD^1 present, omitting
+    # --base-ref and GITHUB_BASE_REF locally must fail closed without falling back.
+    git(scanner, "update-ref", "refs/heads/main", "HEAD~1")
     result = run_scan(scanner, "", None, "--check-baseline-growth")
     assert result.returncode == 1
-    assert "1 -> 2" in result.stdout
+    assert "[FAIL] Cannot check baseline growth: Git base unavailable" in result.stderr
+    assert "[WARN]" not in result.stderr
+    assert "continuing sink scan" not in result.stderr
+    assert "Traceback" not in result.stderr
+
+
+def test_local_github_base_ref_does_not_fall_back_to_bare_or_main(baseline_repo, monkeypatch):
+    scanner = baseline_repo
+    git(scanner, "branch", "local-only")
+    monkeypatch.setenv("GITHUB_BASE_REF", "local-only")
+    result = run_scan(scanner, "", None, "--check-baseline-growth")
+    assert result.returncode == 1
+    assert "[FAIL] Cannot check baseline growth: Git base unavailable (origin/local-only)" in result.stderr
+    assert "[WARN]" not in result.stderr
+    assert "continuing sink scan" not in result.stderr
+
+
+def test_undecodable_base_blob_fails_closed(baseline_repo):
+    scanner = baseline_repo
+    root = scanner.parents[1]
+    git(scanner, "rm", "scripts/html_sinks_baseline.json")
+    (root / "docs/bad.js").write_bytes(b"\xff")
+    git(scanner, "add", "docs/bad.js")
+    git(scanner, "commit", "-m", "Base with undecodable blob")
+    (root / "docs/bad.js").unlink()
+    git(scanner, "rm", "docs/bad.js")
+    run_scan(scanner, "", {})
+    git(scanner, "add", "scripts/html_sinks_baseline.json")
+    git(scanner, "commit", "-m", "Remove undecodable blob and add baseline")
+    result = run_scan(scanner, "", None, "--check-baseline-growth", "--base-ref", "HEAD~1")
+    assert result.returncode == 1
+    assert "[FAIL] Cannot check baseline growth" in result.stderr
+    assert "Traceback" not in result.stderr
 
 
 @pytest.mark.parametrize("base", [None, "refs/heads/nonexistent"])
@@ -859,6 +901,21 @@ def test_pr_guard_enables_baseline_growth():
         [api["PY"], "scripts/check_html_sinks.py", "--check-baseline-growth"],
         [api["PY"], "scripts/check_html_sinks.py", "--selftest"],
     ]
+
+
+def test_pr_guard_passes_base_ref_locally_but_not_in_ci():
+    api = runpy.run_path(str(ROOT / "scripts/pr_guards.py"))
+    step = [api["PY"], "scripts/check_html_sinks.py", "--check-baseline-growth"]
+    completed = Mock(returncode=0)
+    with patch("subprocess.run", return_value=completed) as run_mock:
+        assert api["runStep"](step, {}, base="origin/main", inCi=False) is None
+        assert run_mock.call_args.args[0] == [
+            api["PY"], "scripts/check_html_sinks.py", "--check-baseline-growth",
+            "--base-ref", "origin/main",
+        ]
+        run_mock.reset_mock()
+        assert api["runStep"](step, {}, base="origin/main", inCi=True) is None
+        assert run_mock.call_args.args[0] == step
 
 
 def test_selftest(scanner):

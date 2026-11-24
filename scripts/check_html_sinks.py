@@ -21,11 +21,12 @@ Shrink the baseline as sites migrate to DOM APIs or audited markers; never grow
 it. A missing or empty baseline hard-fails on every unsafe sink.
 Use --baseline <path> to select a baseline, or --dump-baseline to inspect the
 current findings as JSON (review only; do not grow the committed baseline).
-Use --check-baseline-growth to also reject budget increases against the Git
-merge-base with GITHUB_BASE_REF or origin/main (override with --base-ref, e.g.
-HEAD~1). A missing baseline at that revision uses a dynamic scan of the base
-commit as its budget; unavailable Git history fails in GitHub Actions, or warns
-and skips the growth comparison locally.
+Use --check-baseline-growth to also reject budget increases against the one exact
+Git base: --base-ref if provided (merge-base locally, rev-parse in CI), else in
+GitHub Actions the pull_request.base.sha or push before SHA, else locally
+origin/$GITHUB_BASE_REF (otherwise fail closed). A missing baseline at that
+revision uses a dynamic scan of the base commit as its budget; unavailable Git
+history or undecodable blobs fail closed.
 ==============================================================================
 
 WHAT IT FLAGS  (the unambiguously-dangerous sink patterns)
@@ -464,18 +465,23 @@ def validateBaseline(payload, repoRoot: Path):
 
 
 def checkBaselineGrowth(repoRoot: Path, baseline: Path, budget: dict, baseRef: str | None):
-    """Compare budgets to the PR base; unavailable history is fatal in CI.
+    """Compare budgets to the one exact Git base; fail closed if unavailable.
 
-    CI PR bases require the exact event SHA; refs and merge parents are not
-    substitutes. Push events require a valid before SHA; initial pushes use
-    a zero baseline, and unavailable nonzero SHAs fail closed.
-    Outside CI an explicit base overrides discovery. A missing baseline file
-    at a resolved revision uses that revision's scanned sinks as its budget.
+    Follows the one-exact-base rule:
+    - Explicit --base-ref: resolve only that ref (rev-parse in CI, merge-base locally).
+    - CI (GITHUB_ACTIONS=true) without --base-ref: pull_request requires
+      pull_request.base.sha in GITHUB_EVENT_PATH; push requires before SHA
+      (all-zero uses a zero baseline).
+    - Local without --base-ref: if GITHUB_BASE_REF is set, resolve only
+      origin/{GITHUB_BASE_REF}; otherwise fail closed.
+
+    A missing baseline file at a resolved revision uses a dynamic scan of that
+    revision's docs tree as its budget.
     """
     def git(*args, strip=True):
         output = subprocess.run(
             ["git", *args], cwd=repoRoot, check=True,
-            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            capture_output=True, text=True, encoding="utf-8", errors="strict",
         ).stdout
         return output.strip() if strip else output
 
@@ -488,11 +494,21 @@ def checkBaselineGrowth(repoRoot: Path, baseline: Path, budget: dict, baseRef: s
         ) from exc
     ciBase = os.environ.get("GITHUB_BASE_REF")
     isCi = os.environ.get("GITHUB_ACTIONS") == "true"
-    candidates = [baseRef] if baseRef else []
     revision = None
-    expectedSha = None
     zeroBaseline = False
-    if isCi:
+    if baseRef is not None:
+        if not baseRef:
+            raise ValueError("Git base unavailable (empty --base-ref)")
+        try:
+            if isCi:
+                revision = git("rev-parse", "--verify", f"{baseRef}^{{commit}}")
+            else:
+                revision = git("merge-base", "HEAD", baseRef)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise ValueError(f"Git base unavailable ({baseRef})") from exc
+        if not revision:
+            raise ValueError(f"Git base unavailable ({baseRef})")
+    elif isCi:
         event = os.environ.get("GITHUB_EVENT_NAME", "").strip().lower()
         isPr = event == "pull_request" or (event in ("pull_request_target", "") and bool(ciBase))
         eventPath = os.environ.get("GITHUB_EVENT_PATH")
@@ -513,7 +529,6 @@ def checkBaselineGrowth(repoRoot: Path, baseline: Path, budget: dict, baseRef: s
             before = eventData.get("before")
             if not isinstance(before, str) or not re.fullmatch(r"[0-9a-fA-F]{40}", before):
                 raise RuntimeError("CI push event requires valid 'before' commit SHA in event payload")
-            candidates = []
             if before == "0" * 40:
                 zeroBaseline = True
             else:
@@ -530,41 +545,34 @@ def checkBaselineGrowth(repoRoot: Path, baseline: Path, budget: dict, baseRef: s
             if not isinstance(expectedSha, str) or not re.fullmatch(r"[0-9a-fA-F]{40}", expectedSha) or set(expectedSha) == {"0"}:
                 raise ValueError("Invalid CI PR base SHA")
             expectedSha = expectedSha.lower()
-            candidates = [expectedSha]
-        # Other CI events require an explicit base; never guess main or a parent.
-    elif not baseRef:
+            try:
+                resolved = git("rev-parse", "--verify", f"{expectedSha}^{{commit}}")
+            except (OSError, subprocess.CalledProcessError) as exc:
+                if ciBase:
+                    raise ValueError(f"Error: Cannot resolve CI PR base ref '{ciBase}'") from exc
+                raise ValueError(f"Git base unavailable ({expectedSha})") from exc
+            if resolved != expectedSha:
+                if ciBase:
+                    raise ValueError(f"Error: Cannot resolve CI PR base ref '{ciBase}'")
+                raise ValueError(f"Git base unavailable ({expectedSha})")
+            revision = resolved
+        else:
+            raise ValueError("Git base unavailable (CI event requires --base-ref)")
+    else:
+        if not ciBase:
+            raise ValueError(
+                "Git base unavailable: pass --base-ref <ref> or set GITHUB_BASE_REF"
+            )
+        candidate = f"origin/{ciBase}"
         try:
-            git("rev-parse", "--verify", "HEAD^2^{commit}")
-            revision = git("rev-parse", "--verify", "HEAD^1^{commit}")
-        except (OSError, subprocess.CalledProcessError):
-            pass
-        if ciBase:
-            candidates.extend([f"origin/{ciBase}", ciBase])
-        candidates.extend(["origin/dev/steward-campaign-2026-11-05",
-                           "origin/main", "main", "HEAD~1"])
-    for candidate in candidates:
-        if revision is not None:
-            break
-        try:
-            if isCi:
-                resolved = git("rev-parse", "--verify", f"{candidate}^{{commit}}")
-                if expectedSha is not None and resolved != expectedSha:
-                    continue
-                revision = resolved
-            else:
-                revision = git("merge-base", "HEAD", candidate)
-            break
-        except (OSError, subprocess.CalledProcessError):
-            continue
+            revision = git("merge-base", "HEAD", candidate)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise ValueError(f"Git base unavailable ({candidate})") from exc
+        if not revision:
+            raise ValueError(f"Git base unavailable ({candidate})")
+
     if revision is None and not zeroBaseline:
-        if isCi and isPr and ciBase:
-            raise ValueError(f"Error: Cannot resolve CI PR base ref '{ciBase}'")
-        message = (f"Cannot check baseline growth: Git base unavailable "
-                   f"({', '.join(candidates)})")
-        if isCi:
-            raise ValueError(f"Git base unavailable ({', '.join(candidates)})")
-        print(f"[WARN] {message}; continuing sink scan", file=sys.stderr)
-        return False
+        raise ValueError("Git base unavailable")
     baseBudget = {}
     if revision is not None:
         if git("ls-tree", "--name-only", revision, "--", relative):
@@ -611,8 +619,8 @@ def main(argv=None):
     parser.add_argument("--check-baseline-growth", action="store_true",
                         help="reject baseline growth since the merge-base with --base-ref")
     parser.add_argument("--base-ref",
-                        help="Git base for baseline growth (default: merge first parent, "
-                             "GITHUB_BASE_REF, then integration/main/previous revision)")
+                        help="Git base for baseline growth (default: origin/$GITHUB_BASE_REF "
+                             "locally or CI event base SHA)")
     parser.add_argument("--selftest", action="store_true", help="check classifier contracts")
     args = parser.parse_args(argv)
     repoRoot = Path(__file__).resolve().parent.parent

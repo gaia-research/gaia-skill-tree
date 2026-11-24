@@ -188,11 +188,14 @@ def changedFiles(base: str) -> Optional[list]:
     return sorted({line for line in listing.splitlines() if line})
 
 
-def runStep(step: Step, env: dict) -> Optional[str]:
+def runStep(step: Step, env: dict, base: Optional[str] = None, inCi: bool = False) -> Optional[str]:
     if callable(step):
         return step()
-    code = subprocess.run(step, cwd=ROOT, env=env).returncode
-    label = " ".join(["python", *step[1:]] if step[0] == PY else step)
+    cmd = list(step)
+    if not inCi and base and cmd == [PY, "scripts/check_html_sinks.py", "--check-baseline-growth"]:
+        cmd.extend(["--base-ref", base])
+    code = subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    label = " ".join(["python", *cmd[1:]] if cmd[0] == PY else cmd)
     return None if code == 0 else f"`{label}` exited {code}"
 
 
@@ -233,7 +236,7 @@ def main(argv: Optional[list] = None) -> int:
                 results.append((g, "SKIP", "npx not found; install Node to run it locally"))
             continue
         print(f"::group::{g.title}" if inCi else f"\n=== {g.title}", flush=True)
-        errors = [e for e in (runStep(s, env) for s in g.steps) if e]
+        errors = [e for e in (runStep(s, env, base=args.base, inCi=inCi) for s in g.steps) if e]
         for e in errors:
             print(e)
         if inCi:

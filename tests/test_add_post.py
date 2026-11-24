@@ -21,7 +21,7 @@ def _load_add_post():
 
 
 def test_md_to_html_preserves_accessible_figure_as_block():
-    """A report's SVG figure inside a trusted-html boundary must not be wrapped in a paragraph."""
+    """Raw HTML figures inside trusted-html boundaries are escaped and never emitted verbatim."""
     figure = (
         '<!-- trusted-html -->\n'
         '<figure id="decision-funnel">\n'
@@ -34,8 +34,16 @@ def test_md_to_html_preserves_accessible_figure_as_block():
     rendered = _load_add_post().md_to_html(f"Before the figure.\n\n{figure}\n\nAfter it.")
 
     assert "<p>Before the figure.</p>" in rendered
-    assert '<figure id="decision-funnel">' in rendered
-    assert "<p><figure" not in rendered
+    assert "<figure" not in rendered
+    assert "<img" not in rendered
+    assert "<figcaption" not in rendered
+    assert "<!-- trusted-html -->" not in rendered
+    assert "<!-- /trusted-html -->" not in rendered
+    assert "&lt;!-- trusted-html --&gt;" in rendered
+    assert '&lt;figure id="decision-funnel"&gt;' in rendered
+    assert '&lt;img src="assets/chart.svg"' in rendered
+    assert "&lt;figcaption&gt;Figure 1. Outcomes.&lt;/figcaption&gt;" in rendered
+    assert "&lt;!-- /trusted-html --&gt;" in rendered
     assert "<p>After it.</p>" in rendered
 
 
@@ -178,8 +186,8 @@ def test_md_to_html_links_preserve_underscores_in_destination():
 def test_md_to_html_unmatched_trusted_closer_does_not_hang():
     module = _load_add_post()
     rendered = module.md_to_html("Some text\n<!-- /trusted-html -->\nMore text")
-    assert "<p>Some text</p>" in rendered
-    assert "<p>More text</p>" in rendered
+    assert "<!-- /trusted-html -->" not in rendered
+    assert rendered == "<p>Some text &lt;!-- /trusted-html --&gt; More text</p>"
 
 
 def test_safe_url_allowlist_enforcement():
@@ -202,18 +210,32 @@ def test_safe_url_allowlist_enforcement():
 
 
 def test_md_to_html_trusted_fragment_boundary_passes_html_verbatim():
-    fragment = '<img src="safe.svg" alt="A chart"><em>Caption</em>'
+    """All raw HTML in Markdown bodies—including trusted-html blocks—must be escaped."""
+    fragment = '<img src="safe.svg" alt="A chart"><script>alert(1)</script><em>Caption</em>'
     rendered = _load_add_post().md_to_html(
         "Before.\n\n<!-- trusted-html -->\n"
         + fragment
         + "\n<!-- /trusted-html -->\n\nAfter."
     )
 
-    assert fragment in rendered
+    assert fragment not in rendered
+    assert "<img " not in rendered
+    assert "<script>" not in rendered
+    assert "<em>Caption</em>" not in rendered
     assert "<!-- trusted-html -->" not in rendered
     assert "<!-- /trusted-html -->" not in rendered
+    assert "&lt;!-- trusted-html --&gt;" in rendered
+    assert '&lt;img src="safe.svg" alt="A chart"&gt;' in rendered
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in rendered
+    assert "&lt;em&gt;Caption&lt;/em&gt;" in rendered
+    assert "&lt;!-- /trusted-html --&gt;" in rendered
     assert "<p>Before.</p>" in rendered
     assert "<p>After.</p>" in rendered
+
+    unclosed = _load_add_post().md_to_html("<!-- trusted-html -->\n<script>alert(2)</script>")
+    assert "<script>" not in unclosed
+    assert "&lt;!-- trusted-html --&gt;" in unclosed
+    assert "&lt;script&gt;alert(2)&lt;/script&gt;" in unclosed
 
 
 def test_post_and_report_escaping_markup(tmp_path):
