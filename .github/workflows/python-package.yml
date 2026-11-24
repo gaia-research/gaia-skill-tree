@@ -39,6 +39,7 @@ jobs:
   package:
     name: Test, Build, and Smoke Test
     runs-on: ubuntu-latest
+    timeout-minutes: 80
     if: >-
       !startsWith(github.head_ref || '', 'docs/') &&
       !startsWith(github.head_ref || '', 'design/')
