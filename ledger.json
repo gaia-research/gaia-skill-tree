@@ -1,5 +1,5 @@
 {
- "generation": 2152,
+ "generation": 2153,
  "lane": {
   "entries": [
    {
@@ -6984,7 +6984,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T09:14:44.024466Z",
-   "expiresAt": "2026-11-24T10:04:53.869060Z",
+   "expiresAt": "2026-11-24T10:05:03.890189Z",
    "holder": "run-20261123T041231Z-5d4ed4e6"
   }
  },
@@ -174511,7 +174511,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "perform 4 pending action(s) (agent.build), record each with `gaia steward full record run-20261123T041231Z-5d4ed4e6 <stepId> --input FILE`, then `gaia steward full run --resume run-20261123T041231Z-5d4ed4e6`",
+   "nextAction": "",
    "options": {
     "afk": false,
     "agents": true,
@@ -175595,7 +175595,7 @@
    "sequence": 65,
    "sourceHead": "df2f8a2ba6d47f39e3b72318d167c1ef16db8ece",
    "startedAt": "2026-11-23T04:12:31.316613Z",
-   "status": "awaiting-action",
+   "status": "active",
    "steps": [
     {
      "at": "2026-11-23T04:12:31.316613Z",
@@ -175692,7 +175692,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:34:53.869498Z",
+ "updatedAt": "2026-11-24T09:35:03.890720Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
