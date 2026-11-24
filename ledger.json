@@ -1,5 +1,5 @@
 {
- "generation": 2255,
+ "generation": 2256,
  "lane": {
   "entries": [
    {
@@ -7137,7 +7137,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-11-24T23:52:29.113952Z",
+   "expiresAt": "2026-11-25T00:22:29.113952Z",
+   "holder": "run-20261124T235229Z-56605787"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -183554,10 +183560,69 @@
    "trigger": "manual",
    "unresolvedWork": [],
    "updatedAt": "2026-11-24T23:42:39.245040Z"
+  },
+  "run-20261124T235229Z-56605787": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-continuation-2026-11-23",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-11-24T23:52:29.113952Z",
+     "holder": "run-20261124T235229Z-56605787",
+     "key": "run"
+    }
+   ],
+   "mode": "full",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": false,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+    "push": false,
+    "routine": null
+   },
+   "phase": "reconcile",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "rosterDecision": "steward-agy-hydrogen-roster-2026-11-23",
+   "runId": "run-20261124T235229Z-56605787",
+   "sequence": 69,
+   "sourceHead": null,
+   "startedAt": "2026-11-24T23:52:29.113952Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-11-24T23:52:29.113952Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": []
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T23:51:27.841898Z",
+ "updatedAt": "2026-11-24T23:52:30.973037Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
