@@ -5,7 +5,7 @@ issues_found
 
 > **Note (added 2026-11-24, not part of the review).** The declaration cited below,
 > `a4e7dc34f4aa…`, was never admitted. It was replaced by the founder-decision A6 re-issue,
-> [`078612b84028`](../../../../registry/arbor/sources/declarations/078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239.json),
+> [`bc54854fa25d`](../../../../registry/arbor/sources/declarations/bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3.json),
 > which narrows the claim as this finding suggests. See `../HANDOFF.md`.
 
 - `registry/arbor/sources/declarations/a4e7dc34f4aa1eaf9613452d20b6997a0d64925bdec46f6295ef38e6d7ab2a12.json:1` — **warning, non-blocking**: The office-submit conditions say the branch must be available for push, but the cited workflow’s operative instruction says to push **when the brief has a `GIT` line**. Availability of a branch does not establish that condition. Narrow the declaration and falsifier to a brief containing that line. The conditional external-action claim remains supportable.

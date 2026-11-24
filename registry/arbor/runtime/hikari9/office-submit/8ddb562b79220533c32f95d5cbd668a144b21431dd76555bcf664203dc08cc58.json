@@ -10,20 +10,20 @@
       "status": "immutable-ref"
     }
   },
-  "inputDigest": "40a77a4fe7ca773c1eb58caed631673790e1f984681bd5af951532e1fe086f2b",
+  "inputDigest": "bfea4313b8569b6904dc22dcff1109f77f6be191aba2163871929b47da4eea7d",
   "lenses": {
     "claims": {
       "profile": {
         "claims": [
           {
             "authority": {
-              "actor": "hikari9 — canonical skill owner (primary attribution). Supporting authors: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and the claim; and a Claude Code session, which narrowed the conditions, rationale and falsifier to the source's line-72 wording under founder decision A6 (2026-11-23).",
-              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 3-8, 60-91 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:skills/office-submit/SKILL.md (sha256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'. The interpretation of the instructions is the first supporting author's; the narrowed wording is the second's. No endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals and, by decision A6, narrowing this claim to the source's wording, but not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+              "actor": "hikari9 — canonical skill owner (primary attribution). Supporting authors: (1) GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, which read the instructions and chose the facet and the claim; (2) a Claude Code session, which narrowed the conditions, rationale and falsifier to the source's line-72 wording under founder decision A6 (2026-11-23).",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 3-8, 60-91 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:skills/office-submit/SKILL.md (sha256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'. The interpretation of the instructions is supporting author (1)'s; the narrowed wording is supporting author (2)'s. No endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals and, by decision A6, narrowing this claim to the source's wording, but not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
             },
             "benchmarkSources": [],
             "conditions": "A person invokes submission in the assigned Office task worktree, and the task's brief has a `GIT` line. Work is ready and the brief's checks and required fixes pass. The push goes only to the branch that `GIT` line names and is never a force-push. The separate Office submission proceeds only on a ready preflight.",
             "declarationId": "arbor-ultra-126.hikari9.office-submit.v1",
-            "declarationSource": "078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239",
+            "declarationSource": "bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3",
             "declaredAt": "2026-11-21T23:42:19Z",
             "facet": "human-led",
             "id": "push-verified-office-task",
@@ -32,7 +32,7 @@
             "support": "expert-declared"
           }
         ],
-        "inputDigest": "aefcebd936201781dd9d22c4c9bc52af73c25990942066557b22f1c3bb114d2f",
+        "inputDigest": "65320392ee48e769a09d5f121959a8145198bc871497731b0a620fdbfe1037d9",
         "schema": "gaia.arbor-profile/v1",
         "skill": {
           "contentSha256": "8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58",
@@ -41,12 +41,12 @@
         "sources": {
           "benchmarkReceipts": [],
           "declarations": [
-            "078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239"
+            "bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3"
           ],
           "interpretations": []
         }
       },
-      "sourceDigest": "40a77a4fe7ca773c1eb58caed631673790e1f984681bd5af951532e1fe086f2b",
+      "sourceDigest": "bfea4313b8569b6904dc22dcff1109f77f6be191aba2163871929b47da4eea7d",
       "status": "present"
     },
     "hellHeaven": {

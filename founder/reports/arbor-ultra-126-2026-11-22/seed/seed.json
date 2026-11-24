@@ -377,8 +377,8 @@
       ],
       "owner": "hikari9",
       "authority": {
-        "claimActor": "{owner} — canonical skill owner (primary attribution). Supporting authors: {supportingAuthor}, who read the instructions and chose the facet and the claim; and a Claude Code session, which narrowed the conditions, rationale and falsifier to the source's line-72 wording under founder decision A6 (2026-11-23).",
-        "basis": "{lead}. The interpretation of the instructions is the first supporting author's; the narrowed wording is the second's. No endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals and, by decision A6, narrowing this claim to the source's wording, but not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+        "claimActor": "{owner} — canonical skill owner (primary attribution). Supporting authors: (1) {supportingAuthor}, which read the instructions and chose the facet and the claim; (2) a Claude Code session, which narrowed the conditions, rationale and falsifier to the source's line-72 wording under founder decision A6 (2026-11-23).",
+        "basis": "{lead}. The interpretation of the instructions is supporting author (1)'s; the narrowed wording is supporting author (2)'s. No endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals and, by decision A6, narrowing this claim to the source's wording, but not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
       }
     },
     "huggingface/huggingface-llm-trainer": {

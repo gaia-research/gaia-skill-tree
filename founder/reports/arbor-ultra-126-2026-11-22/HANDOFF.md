@@ -10,8 +10,10 @@ No integration merge, label, tag, or change in Skill Heaven was made.
 
 ## Reconciliation correction (2026-11-23)
 
-The original text below is kept as written; this section corrects it. No
-declaration, seed, pin, profile, runtime or test file was changed.
+The original text below is kept as written; this section corrects it. This
+reconciliation changed no declaration, seed, pin, profile, runtime or test file.
+The later founder decision A6 did change the office-submit declaration and seed;
+see "Founder decision A6: office-submit re-issued" below.
 
 - **Observation and commit-pin counts.** The Validation row for
   `gaia dev arbor observe-instruction` says "22 matching mutable-ref
@@ -87,19 +89,24 @@ and never force-push."
   set the precedent: its second pre-admission re-issue kept the seed-level
   `declaredAt`.
 - **Attribution.** The entry carries its own `authority` override, which
-  replaces the seed template for this claim only. The actor names both supporting
-  authors. The original drafting agent read the instructions and chose the facet
-  and the claim. A Claude Code session narrowed the conditions, rationale and
-  falsifier to the source's line-72 wording under founder decision A6. The basis
-  credits the interpretation to the first and the narrowed wording to the second.
-  It records that the founder authorized the narrowing but not the wording. The
-  published record names no session ID.
+  replaces the seed template for this claim only. The actor numbers the two
+  supporting authors. (1) The original drafting agent read the instructions and
+  chose the facet and the claim. (2) A Claude Code session narrowed the
+  conditions, rationale and falsifier to the source's line-72 wording under
+  founder decision A6. The basis credits the interpretation to supporting author
+  (1) and the narrowed wording to supporting author (2). It records that the
+  founder authorized the narrowing but not the wording. The published record
+  names no Claude Code session ID; the seed-level supporting-author text it
+  reuses still names the drafting agent's Pi session.
 - **Tooling.** The Arbor I [`assemble.py`](../arbor-i-seed-2026-11-10/seed/assemble.py)
   gained `--seed` (assemble another campaign's seed) and per-entry `authority`
   overrides. Its leftover check now uses the seed's own `declarationId` prefix.
-  Its Arbor I `--check` output is unchanged. For this campaign:
+  An edge whose endpoint has such an override is refused. Without a `records/`
+  directory, `--check` compares with the store only. Its Arbor I `--check`
+  output is unchanged. For this campaign:
   `python3 founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py --seed founder/reports/arbor-ultra-126-2026-11-22/seed/seed.json --out <dir>`,
-  then the same with `--check`, reports `ok` for all 23 (exit 0).
+  then the same with `--check`, reports `ok` for all 23 (exit 0); `--check`
+  without `--out` does the same against the store only.
 - **How.** The record was assembled from this seed, checked with
   `gaia dev arbor check <record>` and imported with `gaia dev arbor import`
   under the authorized override. The earlier never-admitted issues were removed
@@ -109,8 +116,11 @@ and never force-push."
 - **Digests.** First issue `a4e7dc34f4aa1eaf9613452d20b6997a0d64925bdec46f6295ef38e6d7ab2a12`.
   The first A6 re-issue was `4371ec6ca4164e858373e1c25d45dcbf2c679dd2bf8256011497dbfccfb46438`
   (commit `4d18f7b58`). It was replaced after code review round 1 because the
-  seed did not reproduce it and it misattributed the wording. Current:
-  `078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239`. None was
+  seed did not reproduce it and it misattributed the wording. The round-1
+  re-issue was `078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239`
+  (commit `15f79e1e8`); round 2 replaced it to number the two supporting
+  authors unambiguously. Current:
+  `bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3`. None was
   ever merged into `dev/arbor-ultra-126`. Only the `hikari9/office-submit`
   profile and runtime changed, in the registry and `docs/graph/arbor`.
   `runtime/index.json`, `edges.json` and every other subject did not. Counts
@@ -183,7 +193,7 @@ for the author flag, harness permissions, or the approved charter.
 | `gsd-build/gsd-ship` | `push-branch-and-open-pull-request` | `open-gsd/gsd-core@9ccfbb498cb1` / `b98d1e2ebb3a` | [`5abc4065b586`](../../../registry/arbor/sources/declarations/5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926.json) |
 | `heygen-com/hyperframes-cli` | `send-render-feedback` | `heygen-com/hyperframes@7a2a6917367e` / `1ea0ee445a62` | [`b070e44cffcd`](../../../registry/arbor/sources/declarations/b070e44cffcd28112bb72d46c80b705bc0c3d04bceb47f370c44728af9c82206.json) |
 | `hikari9/auto-office` | `open-tracking-issue-at-intake` | `Hikari9/auto-office@da6aa9a93dba` / `b3ca7a9a6400` | [`4d3df5e1a9cf`](../../../registry/arbor/sources/declarations/4d3df5e1a9cf382c649f2be1d4f907dfaa22c9e51c3434bdf0dbcf0be0249734.json) |
-| `hikari9/office-submit` | `push-verified-office-task` | `Hikari9/auto-office@da6aa9a93dba` / `261a30a5bc0b` | [`078612b84028`](../../../registry/arbor/sources/declarations/078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239.json) (re-issued under A6; replaces `a4e7dc34f4aa`) |
+| `hikari9/office-submit` | `push-verified-office-task` | `Hikari9/auto-office@da6aa9a93dba` / `261a30a5bc0b` | [`bc54854fa25d`](../../../registry/arbor/sources/declarations/bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3.json) (re-issued under A6; replaces `a4e7dc34f4aa`) |
 | `huggingface/huggingface-llm-trainer` | `submit-hosted-training-and-enable-persistence` | `huggingface/skills@5291c2b9365e` / `fb5c5e25103e` | [`6e356f4dff21`](../../../registry/arbor/sources/declarations/6e356f4dff21ecf4f8c2eb61211070d69e2dd0ddf5ca4def284293b10dafd501.json) |
 | `huggingface/huggingface-vision-trainer` | `submit-hosted-vision-training` | `huggingface/skills@5291c2b9365e` / `c7aba4de75fa` | [`b12bb3e82855`](../../../registry/arbor/sources/declarations/b12bb3e828553982ea771bd486e1ce1058e8ef9342f88eeeaa06f6b86529ad31.json) |
 | `mattpocock/to-spec` | `publish-spec-to-hosted-issue-tracker` | `mattpocock/skills@abeeaf95660b` / `43ad9cf318e5` | [`952c4db2fbd1`](../../../registry/arbor/sources/declarations/952c4db2fbd1c7f556e7c3b151fe1592f1e1081c0611b119ba3b7a57195aa186.json) |
@@ -266,7 +276,7 @@ via `pi-reviewer --agent reviewer-shared`) ran sequentially at code/data commit
 each) with **0 blocking findings**:
 
 - Batch 1 (8 claims): [`reviews/TREE-ARBOR-c5e9852bc-batch1.md`](reviews/TREE-ARBOR-c5e9852bc-batch1.md) — **clean**
-- Batch 2 (8 claims): [`reviews/TREE-ARBOR-c5e9852bc-batch2.md`](reviews/TREE-ARBOR-c5e9852bc-batch2.md) — **issues_found** (0 blocking; 1 non-blocking warning on `hikari9/office-submit` [`a4e7dc34f4aa`] noting the condition and falsifier could be narrowed from branch availability to a brief containing a `GIT` line; preserved as issued for founder decision; resolved by the A6 re-issue, now [`078612b84028`](../../../registry/arbor/sources/declarations/078612b84028715b3fe8ee4a8b7408d5b946daf21e6580c8a2670753764bc239.json); the `a4e7dc34f4aa` file it cites was removed, see above)
+- Batch 2 (8 claims): [`reviews/TREE-ARBOR-c5e9852bc-batch2.md`](reviews/TREE-ARBOR-c5e9852bc-batch2.md) — **issues_found** (0 blocking; 1 non-blocking warning on `hikari9/office-submit` [`a4e7dc34f4aa`] noting the condition and falsifier could be narrowed from branch availability to a brief containing a `GIT` line; preserved as issued for founder decision; resolved by the A6 re-issue, now [`bc54854fa25d`](../../../registry/arbor/sources/declarations/bc54854fa25d1564159e9dc6047daf0bf16376f53dfb877111769512d5a1d3c3.json); the `a4e7dc34f4aa` file it cites was removed, see above)
 - Batch 3 (7 claims + `tests/test_arbor_committed_store.py` diff & pytest): [`reviews/TREE-ARBOR-c5e9852bc-batch3.md`](reviews/TREE-ARBOR-c5e9852bc-batch3.md) — **clean**
 
 ## Validation
