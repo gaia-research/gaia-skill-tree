@@ -8,7 +8,7 @@ status: awakened
 level: 1★
 description: Trigger when the user requests a review of frontend files.
 createdAt: '2026-05-31'
-updatedAt: '2026-06-04'
+updatedAt: '2026-11-24'
 links:
   github: https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md
 timeline:
@@ -29,6 +29,11 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 2★ to 1★ per G7 final rankings calibration.
+- timestamp: '2026-11-24T10:28:39Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -40,7 +45,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: c1db6428eb8f75e1dfb4073907dac971a31ee4d03991411f645ac12efeac3af5
+trustMagnitudeInputHash: 19b2b0358e953a9af5dc11a7d3c17310cb6aa4cb3112e57888bcf515a8226d00
 ---
 
 ## Installation

@@ -18,7 +18,7 @@ tags:
 - ci-fix
 - packaging
 createdAt: '2026-05-10'
-updatedAt: '2026-05-10'
+updatedAt: '2026-11-24'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -44,7 +44,12 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 2★ to 1★ per G7 final rankings calibration.
-trustMagnitudeInputHash: f5d76bb435e95dce64f4fb2bab2dc3d4e5242664209a4fa9ca9f4a3086977baa
+- timestamp: '2026-11-24T10:28:24Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
+trustMagnitudeInputHash: e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3
 ---
 
 ## Overview
