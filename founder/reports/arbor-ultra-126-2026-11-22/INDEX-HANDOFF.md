@@ -147,3 +147,49 @@ Round 3 (Terra re-review of `448bc2b69`): X2r and X3r PASS (closed); X4r one war
 - Doc drift corrected in the same PR: `CLAUDE.md` (Curation PR commit set) and `registry/arbor/README.md` said a prestige-only edit changes no generated Arbor file and that no generated timestamp is written. Both are now qualified for `docs/graph/arbor/skill-index.json`, which covers every named skill (added/removed skills and consumed-field changes, including level, hard-fail `--check`; trust number/grade drift is warn-only; a future-dated `updatedAt` fails `--check`), and whose `generatedAt` is the deterministic latest-`updatedAt` day. `.agents/skills/gaia-docs-sync/SKILL.md` was deliberately left unchanged: PR #2492 pins it as an Arbor claim source on mutable main.
 - Still the founder's: ratify the new closed Arbor contract `registry/arbor/contracts/skill-index.schema.json` (`gaia.skill-index/v2`); the Guard B exact-path exemption; `sourceRevision` semantics; expansion scope (83 missing, 2 stale, 1 orphan); the merge into `dev/arbor-ultra-126`; and integration → `main` together with gaia-skill-heaven#256.
 - Label record (updates the branch-scope note above, which was true when written): `skip-scope-check` was applied to this PR (#2490) at 2026-11-23T18:51:16Z and to #2492 at 18:51:19Z, both by `mbtiongson1`, per the public issue-events API. This campaign's GitHub tool log records no write call between 18:49:57Z and 18:57:03Z, so no agent in this campaign applied it; who applied it outside the campaign cannot be determined from here. With the label present, `Verify branch scope matches changed files` is skipped at the current head, not red. D-050 accepted a red check on PRs into `dev/*` and the PR text reserves the bypass for the founder, so keeping or removing the label is left to the founder.
+
+## Founder decisions A2 and A4 executed (2026-11-24)
+
+Founder decisions of 2026-11-23 (A1 = A, A2 = A, A3 = A, A4 = B on this PR). A1
+and A3 need no change. Nothing was merged and no label was changed.
+
+- **A4 = B: clean the 2 stale and the 1 orphan in-sprint, file the 83 missing as
+  backlog.** `registry/arbor/retrieval/expansions.json` was regenerated with
+  Skill Heaven's `filter-expansions.ts --rank-cutoff none` against the Tree's
+  fresh named projection. The tool reproduces the committed bytes against its
+  original snapshot. It re-stamps `google-deepmind/workflow-skill-creator` and
+  `mattpocock/grill-me`, whose phrasings were reviewed against the current text
+  and kept, and drops `gaiabot/repo-docs-before-pr`, whose record is gone
+  (`58ce323de`). See the refresh note in `registry/arbor/retrieval/README.md`.
+  `plan`: corpus 482, current 399, missing 83, stale 0, orphaned 0. The index
+  was rebuilt with `buildArborSkillIndex.py build`: 399 expanded docs, 0 stale.
+  The 83 missing are backlog, tracked in #2517.
+- **A2 = A, with the founder's note "update lexicon to only ban rarity in
+  yggdrasil, not arbor".** `CONTEXT.md` § Rarity and its banned-synonym line now
+  scope the ban to the Yggdrasil taxonomy and exclude Arbor (`registry/arbor/**`,
+  `docs/graph/arbor/**`). Guard B's rarity grep in `docs-cohesion.yml` now drops
+  hits under those two path prefixes instead of the single exact path. The
+  approved `docs/graph/arbor/skill-index.json` exemption is covered by that
+  scope and its test is kept. `tests/test_docs_cohesion_rarity_guard.py` keeps
+  the same-named-file test. The other-references test now uses a non-Arbor path
+  (`docs/graph/gaia.json`). It adds a test that Arbor paths are not flagged and a
+  test that lookalike paths (`docs/graph/arbor-old/`, `docs/arbor/`,
+  `scripts/arbor/`) still are. Both new tests were mutation-checked: the old
+  exact-path filter fails the Arbor test, and a prefix without the trailing `/`
+  fails the lookalike test. No other lexicon entry was touched.
+
+- **Byte parity after the refresh.** The parity proof above is pinned to Tree
+  `dc07528` and the pre-refresh expansions. To re-run it now, pass those
+  expansions explicitly:
+  `git show bf4b91a0c:registry/arbor/retrieval/expansions.json > <scratch>/expansions-75a7c0d.json`,
+  then use that file in place of `registry/arbor/retrieval/expansions.json`.
+  Re-run on 2026-11-24: PASS, with the same `70a899a1…67b861` and
+  `17018985…d6f371` digests. The refreshed file is expected to differ from that
+  baseline (first differing byte at offset 634), because it is stamped against
+  the current corpus and no longer holds the removed skill.
+- **Test adjusted for the clean-up.**
+  `tests/test_build_arbor_skill_index.py::test_stale_expansion_cannot_carry_terms_under_the_contract`
+  took its stale doc from the committed index, which now has none. It now builds
+  one from an expanded doc in the published stale shape. It asserts that doc is
+  valid, then that adding terms makes it invalid. The contract check is
+  unchanged.

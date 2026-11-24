@@ -795,20 +795,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:6268b34918ad"
   },
-  "gaiabot/repo-docs-before-pr": {
-    "expansions": [
-      "did I forget to update the docs before opening this PR",
-      "check if my documentation is stale before I submit",
-      "my CI keeps failing on a docs freshness check, what do I run",
-      "remind me to regenerate docs before pushing",
-      "make sure the readme and docs match the code changes in this branch",
-      "is there a drift between my code changes and the docs",
-      "give me the command to fix docs so the PR gate passes",
-      "gate my pull request on documentation being current"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:f176437cb0f7"
-  },
   "garrytan/academic-verify": {
     "expansions": [
       "trace a cited study from the claim back through its methodology, raw data, and replication record",
@@ -2276,7 +2262,7 @@
       "never want to re-explain this workflow again, save it"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:e4d566ba8b48"
+    "expandedFrom": "sha256:8fa6be00bb4b"
   },
   "gooseworks/browser-automation-notte": {
     "expansions": [
@@ -3391,7 +3377,7 @@
       "find what I haven't considered in this design"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:918bd0e107d2"
+    "expandedFrom": "sha256:c520ba9b7614"
   },
   "mattpocock/grill-with-docs": {
     "expansions": [

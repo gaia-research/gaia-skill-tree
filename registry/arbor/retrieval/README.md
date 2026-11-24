@@ -65,8 +65,10 @@ builder and CI do not contact a model or the network.
 
 ## Expansion provenance
 
-The three expansion files are byte-for-byte copies of
-`packages/core/bench/corpus/` in the Skill Heaven repository. Upstream commit
+The three expansion files were imported as byte-for-byte copies of
+`packages/core/bench/corpus/` in the Skill Heaven repository; since the
+2026-11-24 refresh below, only `expansions.raw.jsonl` and
+`expansions.rejected.json` still are. Upstream commit
 `75a7c0d1f3762391e48ecc5810140faa0bee5e07` credits Gemini 4 Argon for the
 refresh: its diff adds terms for 53 skills, restamps five with unchanged texts,
 drops seven, and leaves 342 rows unchanged. The raw data has 400 metadata-only
@@ -75,3 +77,23 @@ IDs and 2,835 phrases; the rejected list is empty and the cutoff is none.
 The predecessor `59e21fa122efcfe0f3624e1a525b4e7eb96bdc41` contains mixed
 credited authors. Individual legacy generation identities are unknown unless
 explicitly sourced; the refresh credit is not attribution for every row.
+
+**Refresh, 2026-11-24 (founder decision A4 = B on #2490).** `expansions.json`
+was regenerated with Skill Heaven's own
+`packages/core/scripts/filter-expansions.ts --rank-cutoff none` (Skill Heaven
+`cc8888d5`, run with `tsx@4.19.2`), with its `named-projection.json` replaced by
+the Tree's fresh `generateNamedIndex.py` candidate (Tree `5e9e12d7`). Run
+against its original snapshot, the same command reproduces the 75a7c0d bytes
+exactly. Against the current Tree it changes three rows and nothing else:
+
+- `google-deepmind/workflow-skill-creator` (a title was added) and
+  `mattpocock/grill-me` (`genericSkillRef` moved from `grill-me` to
+  `interview-me`) get their `expandedFrom` re-stamped. Their phrasings were
+  reviewed against the current text and kept; none was added, removed or edited.
+- `gaiabot/repo-docs-before-pr` is dropped, because its named record was
+  removed from the Tree (`58ce323de`). The filter skips it as an unknown ID. Its
+  row stays in `expansions.raw.jsonl`, the unfiltered generator record.
+
+`expansions.json` now holds 399 skills and 2,827 phrases. `plan` reports corpus
+482, current 399, missing 83, stale 0, orphaned 0. The 83 skills with no
+expansion are backlog, tracked in #2517.

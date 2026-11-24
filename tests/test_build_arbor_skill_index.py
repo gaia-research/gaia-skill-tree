@@ -103,10 +103,14 @@ def test_contract_is_closed_to_unknown_fields():
 
 
 def test_stale_expansion_cannot_carry_terms_under_the_contract():
-    broken = copy.deepcopy(COMMITTED)
-    doc = next(d for d in broken["docs"] if d["retrieval"].get("stale"))
+    # The committed index may hold no stale doc (A4 cleaned both), so make one
+    # from an expanded doc in the shape the builder publishes for stale rows.
+    staled = copy.deepcopy(COMMITTED)
+    doc = next(d for d in staled["docs"] if d["retrieval"].get("expandedBy"))
+    doc["retrieval"].update(expansions=[], terms=[], stale=True)
+    assert _validator().is_valid(staled)
     doc["retrieval"]["terms"] = ["leaked"]
-    assert not _validator().is_valid(broken)
+    assert not _validator().is_valid(staled)
 
 
 def test_build_is_deterministic_and_check_detects_drift(repo, capsys):
