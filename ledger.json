@@ -1,5 +1,5 @@
 {
- "generation": 2208,
+ "generation": 2209,
  "lane": {
   "entries": [
    {
@@ -7128,7 +7128,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T22:29:36.088721Z",
-   "expiresAt": "2026-11-24T23:05:20.103992Z",
+   "expiresAt": "2026-11-24T23:05:37.725416Z",
    "holder": "run-20261124T184105Z-78d105c1"
   }
  },
@@ -177730,6 +177730,7 @@
    "ciResults": [],
    "costUsd": 0.0,
    "decisions": [],
+   "deferred": [],
    "desk": {
     "asOf": "2026-11-24T18:56:10.275753Z",
     "decisions": [
@@ -178242,7 +178243,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -178969,6 +178970,12 @@
      "issueClosure": [],
      "reportOnly": [],
      "skippedActive": []
+    },
+    "verify": {
+     "deferred": [],
+     "expired": [],
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -179036,6 +179043,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_b"
+    },
+    {
+     "at": "2026-11-24T22:35:36.203892Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -179049,7 +179062,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T22:35:20.108201Z",
+ "updatedAt": "2026-11-24T22:35:37.726837Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
