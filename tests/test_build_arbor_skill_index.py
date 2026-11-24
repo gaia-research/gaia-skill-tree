@@ -318,6 +318,37 @@ def test_a_malformed_date_names_its_skill_before_the_future_check(repo, capsys, 
         assert builder.main([mode]) == 1
         assert "b/three: expected a declared updatedAt" in capsys.readouterr().err
 
+
+def test_standalone_reports_a_directory_at_the_index_path(repo, capsys):
+    index = repo / "docs/graph/arbor/skill-index.json"
+    index.mkdir(parents=True)
+    assert builder.main(["check"]) == 1
+    err = capsys.readouterr().err
+    assert "not a regular file" in err and "Is a directory" not in err
+    assert builder.main(["build"]) == 1
+    assert "not a regular file" in capsys.readouterr().err
+    assert index.is_dir()
+
+
+def test_standalone_build_stages_a_sibling_file_and_cleans_up_on_failure(repo, monkeypatch):
+    assert builder.main(["build"]) == 0
+    index = repo / "docs/graph/arbor/skill-index.json"
+    before = index.read_bytes()
+    projection = json.loads((repo / "registry/named-skills.json").read_text("utf-8"))
+    projection["awaitingClassification"][0]["description"] = "Changed fixture text"
+    (repo / "registry/named-skills.json").write_text(json.dumps(projection), encoding="utf-8")
+    staged = []
+
+    def failingReplace(source, target):
+        staged.append(Path(source))
+        raise OSError("simulated rename failure")
+
+    monkeypatch.setattr(builder.os, "replace", failingReplace)
+    assert builder.main(["build"]) == 1
+    assert staged and staged[0].parent == index.parent and staged[0].name.startswith(builder.STAGING_PREFIX)
+    assert index.read_bytes() == before
+    assert sorted(path.name for path in index.parent.iterdir()) == ["skill-index.json"]
+
 BLOCK_NETWORK = '''
 import socket
 

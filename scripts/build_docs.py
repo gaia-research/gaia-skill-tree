@@ -1379,6 +1379,15 @@ def build_benchmark_projection(check: bool) -> bool:
 # (asserted equal to buildArborSkillIndex.ARTIFACT by a test) so the Arbor step
 # never imports the index builder: its import-time failure must not block Arbor.
 ARBOR_INDEX_ARTIFACT = "skill-index.json"
+# Sibling staging files the index step writes before its rename (equal to
+# buildArborSkillIndex.STAGING_PREFIX, asserted by a test). A leftover from an
+# interrupted write is the index step's, never stale Arbor output.
+ARBOR_INDEX_STAGING_PREFIX = ".skill-index-"
+
+
+def ownedByArborIndex(relative: Path) -> bool:
+    """Whether a path under docs/graph/arbor/ belongs to the index step, not the projection."""
+    return str(relative) == ARBOR_INDEX_ARTIFACT or relative.parts[0].startswith(ARBOR_INDEX_STAGING_PREFIX)
 
 
 def build_arbor_projection(check: bool) -> bool:
@@ -1430,7 +1439,7 @@ def build_arbor_projection(check: bool) -> bool:
         actual = {
             str(path.relative_to(committed)): path.read_bytes()
             for path in committed.rglob("*")
-            if (path.is_file() or path.is_symlink()) and str(path.relative_to(committed)) != ARBOR_INDEX_ARTIFACT
+            if (path.is_file() or path.is_symlink()) and not ownedByArborIndex(path.relative_to(committed))
         }
     if actual == expected:
         return registryStale
@@ -1449,7 +1458,10 @@ def build_arbor_projection(check: bool) -> bool:
     # Arbor owns this directory exclusively; stale cleanup cannot escape it.
     if committed.exists():
         for path in sorted(committed.rglob("*"), key=lambda item: len(item.parts), reverse=True):
-            if path == committed / ARBOR_INDEX_ARTIFACT and path.is_file() and not path.is_symlink():
+            relative = path.relative_to(committed)
+            if relative == Path(ARBOR_INDEX_ARTIFACT) and path.is_file() and not path.is_symlink():
+                continue
+            if relative.parts[0].startswith(ARBOR_INDEX_STAGING_PREFIX) and not path.is_symlink():
                 continue
             if path.is_file() or path.is_symlink():
                 path.unlink()
@@ -1469,7 +1481,9 @@ def build_arbor_skill_index(check: bool) -> bool:
     Its own step: a failure here is reported under its own name and never stops
     Arbor replay, edges or runtime publication.
     """
-    from buildArborSkillIndex import ARTIFACT, CLASS_P, expectedSkillIndexBytes, futureDatedSkills
+    from buildArborSkillIndex import (
+        ARTIFACT, CLASS_P, expectedSkillIndexBytes, futureDatedSkills, publishIndexBytes,
+    )
     from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
     from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
 
@@ -1526,11 +1540,8 @@ def build_arbor_skill_index(check: bool) -> bool:
         )
         return False
     directory.mkdir(parents=True, exist_ok=True)
-    # Write beside the destination, then rename: a reader never sees a partial index.
-    with tempfile.TemporaryDirectory(prefix=".skill-index-", dir=directory) as temp:
-        staged = Path(temp) / ARTIFACT
-        staged.write_bytes(expected)
-        os.replace(staged, destination)
+    # Sibling staging file, then rename: a reader never sees a partial index.
+    publishIndexBytes(destination, expected)
     return True
 
 

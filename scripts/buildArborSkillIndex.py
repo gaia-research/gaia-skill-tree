@@ -11,7 +11,7 @@ import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkstemp
 
 from jsonschema import Draft7Validator, FormatChecker, ValidationError
 
@@ -29,6 +29,9 @@ from gaia_cli.arborSkillIndex import (  # noqa: E402
 )
 
 ARTIFACT = "skill-index.json"
+# Staging files are siblings of the index named with this prefix; the Arbor
+# projection ignores it (build_docs.ARBOR_INDEX_STAGING_PREFIX, kept equal by a test).
+STAGING_PREFIX = ".skill-index-"
 CLASS_P = "registry/named-skills.json"
 NAMED_MIRROR = "docs/graph/named/index.json"
 # The allowlist is the named metadata read by the V2 builder. In particular,
@@ -127,7 +130,13 @@ def futureDatedSkills(projection: dict, latestDay: date | None = None) -> list[s
 
 
 def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
-    """Compute validated publication bytes without writes or ambient inputs."""
+    """Compute validated publication bytes without writes or ambient inputs.
+
+    `generatedAt` is midnight UTC of the latest declared `updatedAt` day: a
+    calendar-day stamp, not a build time. Because a curator's local date is
+    accepted up to UTC+14 (see `futureDatedSkills`), it may be up to one UTC
+    day ahead of the wall clock by design.
+    """
     projection, expansions = loadInputs(root, projectionPath)
     normalized = normalizeProjection(projection)
     canonical = json.dumps(normalized, sort_keys=True, separators=(",", ":"),
@@ -216,6 +225,12 @@ def execute(args: argparse.Namespace, scratch: Path) -> int:
         if args.mode == "check":
             return 1
     destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
+    if destination.exists() and not destination.is_file():
+        # A directory (or other non-file) at this path is not a missing index.
+        if args.mode == "check":
+            print(f"diff {destination.relative_to(ROOT)} (not a regular file)", file=sys.stderr)
+            return 1
+        raise ValueError(f"destination is not a regular file: {destination.relative_to(ROOT)}")
     if destination.exists() and destination.read_bytes() == expected:
         print("Arbor skill index is current.")
         return 0
@@ -224,12 +239,27 @@ def execute(args: argparse.Namespace, scratch: Path) -> int:
         return 1
     # This scoped entry point replaces only the index, not other Arbor data.
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".skill-index-", dir=destination.parent) as temp:
-        local = Path(temp) / ARTIFACT
-        local.write_bytes(expected)
-        os.replace(local, destination)
+    publishIndexBytes(destination, expected)
     print(f"Wrote {destination.relative_to(ROOT)}")
     return 0
+
+
+def publishIndexBytes(destination: Path, data: bytes) -> None:
+    """Replace the index atomically through a sibling staging file.
+
+    The staging file (STAGING_PREFIX) sits next to the index, so the rename
+    stays on one filesystem; it is removed if anything fails before the rename.
+    """
+    descriptor, staged = mkstemp(dir=destination.parent, prefix=STAGING_PREFIX)
+    stagedPath = Path(staged)
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(data)
+        os.chmod(stagedPath, 0o644)  # mkstemp creates 0600; publish like write_bytes
+        os.replace(stagedPath, destination)
+    except BaseException:
+        stagedPath.unlink(missing_ok=True)
+        raise
 
 
 def main(argv: list[str] | None = None) -> int:

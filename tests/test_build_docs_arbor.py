@@ -222,11 +222,63 @@ def test_index_write_is_atomic_and_leaves_no_staging_files(tmp_path, arborRepo, 
         replaced.append((Path(source).name, Path(destination)))
         realReplace(source, destination)
 
-    monkeypatch.setattr(buildDocs.os, "replace", recordReplace)
+    monkeypatch.setattr(os, "replace", recordReplace)
     assert buildDocs.build_arbor_skill_index(check=False) is True
     destination = publishedIndex(tmp_path)
-    assert replaced == [("skill-index.json", destination)]
+    assert len(replaced) == 1 and replaced[0][1] == destination
+    assert replaced[0][0].startswith(buildDocs.ARBOR_INDEX_STAGING_PREFIX)  # a sibling, not a subdirectory
     assert sorted(path.name for path in destination.parent.iterdir()) == ["skill-index.json"]
+    assert destination.stat().st_mode & 0o777 == 0o644
+
+
+def test_a_failed_index_write_removes_its_staging_file(tmp_path, arborRepo, monkeypatch):
+    buildDocs = arborRepo
+    assert buildDocs.build_arbor_skill_index(check=False) is True
+    destination = publishedIndex(tmp_path)
+    before = destination.read_bytes()
+    named = tmp_path / "registry" / "named-skills.json"
+    projection = json.loads(named.read_text(encoding="utf-8"))
+    projection["awaitingClassification"][0]["description"] = "A changed fixture skill"
+    named.write_text(json.dumps(projection), encoding="utf-8")
+
+    def failingReplace(source, target):
+        raise OSError("simulated rename failure")
+
+    monkeypatch.setattr(os, "replace", failingReplace)
+    with pytest.raises(OSError, match="simulated"):
+        buildDocs.build_arbor_skill_index(check=False)
+    assert destination.read_bytes() == before
+    assert sorted(path.name for path in destination.parent.iterdir()) == ["skill-index.json"]
+
+
+def test_a_leftover_staging_file_is_not_arbor_output(tmp_path, arborRepo):
+    buildDocs = arborRepo
+    assert buildDocs.build_arbor_projection(check=False) is True
+    assert buildDocs.build_arbor_skill_index(check=False) is True
+    arbor = tmp_path / "docs" / "graph" / "arbor"
+    prefix = buildDocs.ARBOR_INDEX_STAGING_PREFIX
+    leftovers = [arbor / f"{prefix}abc123", arbor / f"{prefix}olddir" / "skill-index.json"]
+    for leftover in leftovers:
+        leftover.parent.mkdir(parents=True, exist_ok=True)
+        leftover.write_text("partial", encoding="utf-8")
+    # Neither flagged stale by --check nor deleted by a write-mode run.
+    assert buildDocs.build_arbor_projection(check=True) is False
+    assert buildDocs.build_arbor_projection(check=False) is False
+    assert all(leftover.read_text(encoding="utf-8") == "partial" for leftover in leftovers)
+    assert buildDocs.build_arbor_skill_index(check=True) is False
+    # A lookalike that is not a staging name is still stale Arbor output.
+    stray = arbor / "skill-index-abc"
+    stray.write_text("stray", encoding="utf-8")
+    assert buildDocs.build_arbor_projection(check=True) is True
+    assert buildDocs.build_arbor_projection(check=False) is True
+    assert not stray.exists() and all(leftover.exists() for leftover in leftovers)
+
+
+def test_staging_prefix_constant_matches_the_builder():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from buildArborSkillIndex import STAGING_PREFIX
+
+    assert loadBuildDocs().ARBOR_INDEX_STAGING_PREFIX == STAGING_PREFIX
 
 
 def test_a_directory_at_the_index_path_is_reported_as_such(tmp_path, arborRepo, capsys):
