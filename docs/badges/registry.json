@@ -584,6 +584,7 @@
     },
     "leonxlnx": {
       "repos": [
+        "Leonxlnx/cook",
         "leonxlnx/taste-skill",
         "leonxlnx/unlazy"
       ],
@@ -604,13 +605,26 @@
         ],
         "leonxlnx/unlazy": [
           "leonxlnx/unlazy"
+        ],
+        "Leonxlnx/cook": [
+          "leonxlnx/cook"
         ]
       },
-      "topSkill": "leonxlnx/taste-skill",
+      "topSkill": "leonxlnx/cook",
       "topRank": 4,
-      "topIsUnique": false,
-      "count": 13,
+      "topIsUnique": true,
+      "count": 14,
       "namedSkills": [
+        {
+          "id": "leonxlnx/cook",
+          "name": "cook",
+          "rank": 4,
+          "type": "fusion",
+          "branch": "unique",
+          "slash": "/cook",
+          "file": "cook.svg",
+          "fileSeal": "cook-seal.svg"
+        },
         {
           "id": "leonxlnx/taste-skill",
           "name": "taste-skill",
