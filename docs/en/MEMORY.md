@@ -14,8 +14,9 @@ commits behind `main`.
    (`required: skill_id, --notes`). Both now carry them. Checked the new forms parse: they stop at the
    Verifier authorization gate, and nothing is written.
 2. **F2 — `skill-hierarchy.html` (Named Skills, ~L908).** Replaced "Past Origin stays on record as
-   history." with "Only current Origin is shown; the build records no change of holder." This matches
-   `src/gaia_cli/origin.py`. It does not say historical `origin` attribution is erased.
+   history." with (as shipped after code-review round 1) "Only current Origin is shown. Earlier attribution
+   stays only as historical source attribution (the frontmatter `origin` key); the build keeps no log of
+   past holders." This matches `src/gaia_cli/origin.py` and CONTEXT.md § Origin Contributor.
 3. **F3 — `mcp-server.html` (summon card, ~L600).** Removed the new four-row `.tool-card-params`
    block. It changed the card's composition and switched on dormant CSS, which is a founder-gated
    frontend change. Its facts now sit in the existing `.tool-card-desc` sentence. Also fixed the

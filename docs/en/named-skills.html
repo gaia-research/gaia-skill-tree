@@ -660,7 +660,7 @@
       <section class="section" id="what-is">
         <h2 class="section-title">What is a Named Skill?</h2>
         <div class="section-body">
-          <p>A <strong>Named Skill</strong> is a canonical registry skill that has been claimed by a real contributor with at least Grade C (Bronze) evidence. At the moment of naming, the skill ranks up to <strong>2★ (Named)</strong> and the contributor is recorded as its Named Contributor. Whether it holds its bucket's <strong>Origin</strong> depends on merit, not on being first.</p>
+          <p>A <strong>Named Skill</strong> is a canonical registry skill that has been claimed by a real contributor with at least Grade C (Bronze) evidence. At the moment of naming, the skill ranks up to <strong>2★ (Named)</strong> and the contributor's name is attached to it. Whether it holds its bucket's <strong>Origin</strong> depends on merit, not on being first.</p>
           <p>Named Skills display in <strong style="color:#dc2626;">honor red</strong> in the CLI and the Atlas. Current Origin is derived by the build from merit, so it can move when another implementation earns a higher level or Trust Magnitude. Tied top contenders all hold it. Earlier attribution stays only as historical source attribution (the frontmatter <code>origin</code> key); the build keeps no log of past holders.</p>
         </div>
 
@@ -713,7 +713,7 @@
         <h2 class="section-title">Origin &amp; variants</h2>
         <div class="section-body">
           <p>Each generic reference can have multiple Named Skill implementations — this is the "bucket." The bucket's <strong>Origin</strong> is the implementation with the highest published level, then the highest Trust Magnitude. Tied top contenders all hold it. All others are <strong>variants</strong>.</p>
-          <p>Origin is derived by the build, not set by hand. You never write <code>origin</code> into frontmatter. To change who holds Origin, raise merit (evidence and level), then run <code>gaia dev docs</code>. The CLI and the UI both surface the role distinction.</p>
+          <p>Origin is derived by the build, not set by hand. The frontmatter <code>origin</code> key is historical, non-authoritative source attribution written by the CLI; never hand-edit it, and the build never reads it to assign Origin. To change who holds Origin, raise merit (evidence and level), then run <code>gaia dev docs</code>. The CLI and the UI both surface the role distinction.</p>
         </div>
 
         <div class="bucket-diagram">
@@ -744,6 +744,7 @@
 id: karpathy/web-scrape
 name: Web Scrape
 contributor: karpathy
+origin: false                  <span class="c"># historical, non-authoritative; written by the CLI</span>
 genericSkillRef: web-scrape    <span class="c"># parent generic node</span>
 status: named
 level: <span class="str">"3★"</span>
@@ -891,7 +892,7 @@ gaia dev verify skill-id <span class="flag">--index</span> 0   <span class="c">#
       <section class="section" id="claiming">
         <h2 class="section-title">Claiming a Named Skill</h2>
         <div class="section-body">
-          <p>Claiming attaches your GitHub identity to a canonical skill as its Named Contributor. Origin is not part of the claim; the build derives it from merit. Do not claim skills you did not originate.</p>
+          <p>Claiming attaches your GitHub identity to a canonical skill. Origin is not part of the claim; the build derives it from merit. Do not claim skills you did not originate.</p>
         </div>
 
         <h3>What you need</h3>
@@ -1015,7 +1016,7 @@ links:
             <tr><td>links.repo</td><td>Rename to <code>links.github</code></td></tr>
             <tr><td>links.docs</td><td>Rename to <code>links.github</code> (strip any <code>#fragment</code>)</td></tr>
             <tr><td>links.arxiv</td><td>Add <code>links.github</code> alongside — keep arxiv</td></tr>
-            <tr><td>origin: https://…</td><td>Set <code>links.github</code> to the URL with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. Leave the <code>origin</code> key in place as historical attribution; builds never rewrite it and it is not hand-edited</td></tr>
+            <tr><td>origin: https://…</td><td>Move the URL to <code>links.github</code> with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. <code>origin</code> must be a boolean and must become <code>false</code>, but no CLI verb does that yet (tracked in issue #2513). Do not hand-edit it; flag the skill in your PR</td></tr>
           </tbody>
         </table>
 
