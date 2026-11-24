@@ -48,14 +48,9 @@ from gaia_cli.steward.issuehygiene.closure import (
     resolveAttribution,
 )
 from gaia_cli.steward.issuehygiene.executor import (
-    PILOT_SPECS,
     AlreadyRecorded,
-    enforcePilotReceiptPath,
     gateClosure,
-    loadEffectiveHygienePolicy,
-    pilotClosureCount,
     receiptFor,
-    resolvePilotDecision,
     sameRepo,
 )
 from gaia_cli.steward.issuehygiene.hygienepolicy import HygienePolicy, loadHygienePolicy
@@ -64,14 +59,13 @@ from gaia_cli.steward.issuehygiene.reconcile import reconcile, workflowProbesFor
 from gaia_cli.steward.issuehygiene.questions import loadIssueDecisions
 from gaia_cli.steward.issuehygiene.registryindex import buildRegistryIndex
 from gaia_cli.steward.issuehygiene.sensor import CENSUS_INPUT, observedDigest
-from gaia_cli.steward.policy import StewardPolicy
+from gaia_cli.steward.policy import PolicyError, StewardPolicy
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CENSUS = Path(".gaia/steward/inputs/github-issues.json")
 DEFAULT_POLICY = Path("founder/steward/POLICY.yaml")
 GITHUB_API = "https://api.github.com"
 EXIT_OK = 0
-EXIT_FAILED = 1
 PLAN_CEILING = 1_000_000
 EXIT_USAGE = 2
 EXIT_REFUSED = 2
@@ -397,10 +391,6 @@ def parseArgs(argv: list[str] | None) -> argparse.Namespace:
                         help="with --apply-closures: the worker performing the closures, recorded in every receipt (default: $GAIA_STEWARD_WORKER)")
     parser.add_argument("--max-closures", type=int, default=None,
                         help="pilot cap for this run (1 to the policy maxClosuresPerRun; default: the policy value)")
-    parser.add_argument("--pilot-decision", default=None,
-                        help="with --apply-closures: bounded pilot decision id (default: $GAIA_STEWARD_ISSUE_HYGIENE_PILOT)")
-    parser.add_argument("--issue", type=int, action="append", default=None,
-                        help="with --apply-closures: target specific proven issue number(s) (repeatable)")
     return parser.parse_args(argv)
 
 
@@ -435,12 +425,13 @@ def applyClosures(args: argparse.Namespace, root: Path, forgeFactory: Callable[[
         receipt = receiptFor(root, relative.as_posix())
     except ActionRefused as exc:
         return refuse(str(exc))
-    pilotDecision = resolvePilotDecision(args.pilot_decision)
     try:
-        policy = loadEffectiveHygienePolicy(root, pilotDecision)
-        enforcePilotReceiptPath(root, receipt, pilotDecision)
-    except ActionRefused as exc:
-        return refuse(str(exc))
+        loaded = StewardPolicy.load(root)
+    except PolicyError as exc:
+        return refuse(f"steward policy unreadable: {exc}")
+    if loaded.issue_hygiene_error:
+        return refuse(loaded.issue_hygiene_error)
+    policy = loaded.issue_hygiene
     if not policy.writesEnabled:
         return refuse("issueHygiene.writesEnabled is false; no closure is performed")
     try:
@@ -455,28 +446,12 @@ def applyClosures(args: argparse.Namespace, root: Path, forgeFactory: Callable[[
         return refuse("--repo does not name the census repository")
     manifest = reconcile(census, buildRegistryIndex(root), policy, now, workflowDisabled=workflowProbesFor(census, policy),
                          decisionRecords=loadIssueDecisions(root))
-    cap = policy.maxClosuresPerRun if args.max_closures is None else min(max(1, args.max_closures), policy.maxClosuresPerRun)
+    cap = policy.maxClosuresPerRun if args.max_closures is None else max(1, min(args.max_closures, policy.maxClosuresPerRun))
     try:
         recorded = donePairs(root)
     except OutcomeStoreError as exc:
         return refuse(f"closure outcomes unreadable: {exc}")
-    if args.issue:
-        allPlans = planClosures(manifest, replace(policy, maxClosuresPerRun=PLAN_CEILING), done=recorded)
-        byIssue = {plan["issue"]: plan for plan in allPlans}
-        requestedIssues = list(dict.fromkeys(args.issue))
-        missing = [num for num in requestedIssues if num not in byIssue]
-        if missing:
-            joined = ", ".join(f"#{num}" for num in missing)
-            return refuse(f"requested --issue {joined} has no proven closure plan (not-proven)")
-        if len(requestedIssues) > cap:
-            return refuse(f"requested {len(requestedIssues)} issues exceeds maxClosuresPerRun ({cap})")
-        if pilotDecision is not None:
-            remaining = PILOT_SPECS[pilotDecision]["maxClosures"] - pilotClosureCount(root, pilotDecision)
-            if len(requestedIssues) > remaining:
-                return refuse(f"pilot cap ({PILOT_SPECS[pilotDecision]['maxClosures']}) allows at most {remaining} more closure(s)")
-        plans = [byIssue[num] for num in requestedIssues]
-    else:
-        plans = planClosures(manifest, replace(policy, maxClosuresPerRun=cap), done=recorded)
+    plans = planClosures(manifest, replace(policy, maxClosuresPerRun=cap), done=recorded)
     digest = observedDigest(manifest)
     runId = args.run_id or receipt.stem
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -487,20 +462,12 @@ def applyClosures(args: argparse.Namespace, root: Path, forgeFactory: Callable[[
         print(f"refusing writes: {exc}", file=sys.stderr)
         return EXIT_BLOCKED
     results: list[dict[str, Any]] = []
-    pilotStopCode: int | None = None
     for plan in plans:
         action = closureAction(plan, relative.as_posix(), digest, args.repo)
         try:
-            gated = gateClosure(root, action, receipt, runId, now, args.repo, pilotDecision=pilotDecision)
+            gated = gateClosure(root, action, receipt, runId, now, args.repo)
         except AlreadyRecorded:
             results.append({"key": plan["key"], "issue": plan["issue"], "outcome": "resumed-done"})
-            if pilotDecision is not None:
-                print(
-                    f"pilot stopped on {plan['key']} (#{plan['issue']}): outcome resumed-done",
-                    file=sys.stderr,
-                )
-                pilotStopCode = EXIT_FAILED
-                break
             continue
         except ActionRefused as exc:
             print(f"refusing {plan['key']} (#{plan['issue']}): {exc}", file=sys.stderr)
@@ -508,7 +475,7 @@ def applyClosures(args: argparse.Namespace, root: Path, forgeFactory: Callable[[
         try:
             result = executeClosure(
                 gated, forge, receipt, now, runId, args.repo,
-                root=root, attribution=attribution, pilotDecision=pilotDecision,
+                root=root, attribution=attribution,
             )
         except ActionRefused as exc:
             print(f"refusing {plan['key']} (#{plan['issue']}): {exc}", file=sys.stderr)
@@ -521,22 +488,12 @@ def applyClosures(args: argparse.Namespace, root: Path, forgeFactory: Callable[[
                 print(f"refusing to report {plan['key']} (#{plan['issue']}) as closed: {problem}", file=sys.stderr)
                 return EXIT_REFUSED
         results.append(result)
-        if pilotDecision is not None and result["outcome"] != "closed":
-            detail = result.get("failure") or result["outcome"]
-            print(
-                f"pilot stopped on {plan['key']} (#{plan['issue']}): outcome {result['outcome']} ({detail})",
-                file=sys.stderr,
-            )
-            pilotStopCode = EXIT_BLOCKED if result["outcome"] == "blocked" else EXIT_FAILED
-            break
         if result["outcome"] == "blocked":
             break
     counts: dict[str, int] = {}
     for result in results:
         counts[result["outcome"]] = counts.get(result["outcome"], 0) + 1
     print(json.dumps({"runId": runId, "plans": len(plans), "outcomes": dict(sorted(counts.items()))}, sort_keys=True))
-    if pilotStopCode is not None:
-        return pilotStopCode
     return EXIT_OK
 
 
