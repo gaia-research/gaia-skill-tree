@@ -1,5 +1,5 @@
 {
- "generation": 2154,
+ "generation": 2155,
  "lane": {
   "entries": [
    {
@@ -6981,7 +6981,13 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {},
+ "leases": {
+  "run": {
+   "acquiredAt": "2026-11-24T09:44:36.719224Z",
+   "expiresAt": "2026-11-24T10:14:36.719224Z",
+   "holder": "run-20261124T094436Z-9fd920f0"
+  }
+ },
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -175684,10 +175690,110 @@
     }
    ],
    "updatedAt": "2026-11-24T09:34:34.123082Z"
+  },
+  "run-20261124T094436Z-9fd920f0": {
+   "actions": [],
+   "actor": "cli",
+   "agentAssignments": [],
+   "branches": [],
+   "ciResults": [],
+   "costUsd": 0.0,
+   "decisions": [],
+   "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
+   "finishedAt": null,
+   "integrationBranch": "dev/steward-continuation-2026-11-23",
+   "integrationHead": null,
+   "leases": [
+    {
+     "acquiredAt": "2026-11-24T09:44:36.719224Z",
+     "holder": "run-20261124T094436Z-9fd920f0",
+     "key": "run"
+    }
+   ],
+   "mode": "verify",
+   "modelIds": [],
+   "mutated": false,
+   "nextAction": "",
+   "options": {
+    "afk": false,
+    "agents": true,
+    "browser": {
+     "headless": true,
+     "interactive": false
+    },
+    "debt": null,
+    "push": false,
+    "routine": null
+   },
+   "phase": "verify",
+   "phases": {},
+   "proofArtifacts": [],
+   "pullRequests": [],
+   "receipts": [],
+   "rosterDecision": "steward-agy-hydrogen-roster-2026-11-23",
+   "runId": "run-20261124T094436Z-9fd920f0",
+   "sequence": 66,
+   "sourceHead": null,
+   "startedAt": "2026-11-24T09:44:36.719224Z",
+   "status": "active",
+   "steps": [
+    {
+     "at": "2026-11-24T09:44:36.719224Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:recover"
+    }
+   ],
+   "thinkingEfforts": [],
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "trigger": "manual",
+   "unresolvedWork": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+     "previousRun": "run-20261123T020733Z-02002a51",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+     "previousRun": "run-20261123T020733Z-02002a51",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "previousRun": "run-20261123T020733Z-02002a51",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "previousRun": "run-20261123T020733Z-02002a51",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+     "previousRun": "run-20261123T041231Z-5d4ed4e6",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
+     "previousRun": "run-20261123T041231Z-5d4ed4e6",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+     "previousRun": "run-20261123T041231Z-5d4ed4e6",
+     "state": "building"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
+     "previousRun": "run-20261123T041231Z-5d4ed4e6",
+     "state": "building"
+    }
+   ]
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:40:43.373310Z",
+ "updatedAt": "2026-11-24T09:44:38.173548Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -183505,7 +183611,7 @@
    }
   },
   "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2": {
-   "adoptedBy": "run-20261123T041231Z-5d4ed4e6",
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-e23dff29af5e",
@@ -183557,7 +183663,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87": {
-   "adoptedBy": "run-20261123T041231Z-5d4ed4e6",
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-73073015adde",
@@ -183609,7 +183715,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc": {
-   "adoptedBy": "run-20261123T041231Z-5d4ed4e6",
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-2c52f1cc3fc6",
@@ -183661,7 +183767,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": {
-   "adoptedBy": "run-20261123T041231Z-5d4ed4e6",
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-cec3dbdfa8d9",
@@ -183713,6 +183819,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f": {
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-8b4275035138",
@@ -183764,6 +183871,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16": {
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-fa649542a473",
@@ -183815,6 +183923,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c": {
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-6105ab1d2b2d",
@@ -183866,6 +183975,7 @@
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729": {
+   "adoptedBy": "run-20261124T094436Z-9fd920f0",
    "assignments": [
     {
      "agentId": "hydrogen-builder-2f47e7c2fe26",
