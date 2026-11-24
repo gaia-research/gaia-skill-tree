@@ -1,5 +1,5 @@
 {
- "generation": 2166,
+ "generation": 2167,
  "lane": {
   "entries": [
    {
@@ -6629,14 +6629,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T15:56:24.534080Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by pi:reviewer-shared (pi, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-11-24T15:53:39.772699Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T15:56:24.534080Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -170980,6 +170986,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
      "emittedAt": "2026-11-24T15:53:39.772699Z",
      "idempotencyKey": "verify:dispatch-26a771d7695623c830c4:1:reverify:1",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "Required fetch exited 4 because the pinned sample omitted newer completed run 45331103992, so independent byte-identical recomputation could not occur. Candidate applies cleanly on integration HEAD and preserves remaining content, so rebuild against a fresh sample.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -170998,7 +171011,8 @@
       "ruling": "steward-wave2a-reverify-2026-11-24",
       "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-73073015adde-reverify-1-1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T15:56:24.533989Z",
+     "status": "done",
      "stepId": "verify:73073015adde:1:reverify:1",
      "type": "agent.verify"
     }
@@ -171062,6 +171076,18 @@
      "model": "pi",
      "role": "verifier",
      "stepId": "verify:e23dff29af5e:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T15:56:24.534080Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:73073015adde:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -174408,11 +174434,11 @@
      "stepId": "verify:e23dff29af5e:1:reverify:1"
     },
     {
-     "at": "2026-11-24T15:53:39.772699Z",
+     "at": "2026-11-24T15:56:24.533989Z",
      "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
      "idempotencyKey": "verify:dispatch-26a771d7695623c830c4:1:reverify:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:73073015adde:1:reverify:1"
     }
    ],
@@ -174423,7 +174449,7 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-24T15:55:27.604902Z"
+   "updatedAt": "2026-11-24T15:56:24.533989Z"
   },
   "run-20261123T041231Z-5d4ed4e6": {
    "actions": [
@@ -177219,7 +177245,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T15:55:27.642404Z",
+ "updatedAt": "2026-11-24T15:56:24.570338Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185154,22 +185180,28 @@
      "stepId": "build:73073015adde:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T15:56:24.534080Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:73073015adde:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
+   "blockedReason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - Required fetch exited 4 because the pinned sample omitted newer completed run 45331103992, so independent byte-identical recomputation could not occur. Candidat",
    "branch": "steward/b/workflow-hygiene-73073015adde",
-   "build": {
-    "agentId": "hydrogen-builder-73073015adde",
-    "attempt": 1,
-    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-73073015adde.diff",
-    "dispatchId": "dispatch-26a771d7695623c830c4",
-    "noChange": false,
-    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-73073015adde.proof.json",
-    "recordedAt": "2026-11-23T03:31:31.618528Z",
-    "summary": "Add timeout-minutes: 5 to jobs.regen in .github/workflows/og-png-regen.yml based on 48 runs / 40 successful runs (p95=36.0s, max=49.0s; commit c1c1c5fdf)."
-   },
+   "build": null,
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T02:17:51.470970Z",
    "debtId": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
    "dispatchId": "dispatch-26a771d7695623c830c4",
@@ -185192,6 +185224,12 @@
      "from": "escalated",
      "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T15:56:24.534080Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - Required fetch exited 4 because the pinned sample omitted newer completed run 45331103992, so independent byte-identical recomputation could not occur. Candidat",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
@@ -185201,20 +185239,29 @@
      "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
     }
    ],
-   "priorVerifications": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261124T153305Z-8edc036792eb1079",
+     "ruling": "steward-wave2a-reverify-2026-11-24",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-73073015adde-reverify-1-1.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/build-73073015adde.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
+   "state": "blocked",
+   "updatedAt": "2026-11-24T15:56:24.534080Z",
    "verification": {
-    "receipt": "steward-20261124T153305Z-8edc036792eb1079",
+    "agentId": "pi:reviewer-shared",
+    "rationale": "Required fetch exited 4 because the pinned sample omitted newer completed run 45331103992, so independent byte-identical recomputation could not occur. Candidate applies cleanly on integration HEAD and preserves remaining content, so rebuild against a fresh sample.",
+    "recordedAt": "2026-11-24T15:56:24.534080Z",
     "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-73073015adde-reverify-1-1.prompt.md"
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc": {
