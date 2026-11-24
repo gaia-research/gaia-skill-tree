@@ -47,6 +47,7 @@ class FakeGitHub:
         self.resets = []         # approval resets, (number, payload)
         self.comments = {}       # umbrella number -> child-reference comments
         self.dropComments = False
+        self.updateComments = []  # (number, comment) for every body update
 
     def snapshot(self, labels=issuer.IDEMPOTENCY_LABELS):
         self.snapshots += 1
@@ -82,6 +83,7 @@ class FakeGitHub:
         return [{"body": "Child intakes: " + ", ".join(f"#{n}" for n in numbers)} for numbers in self.comments.get(number, [])]
 
     def update(self, number, title, body, comment=None, dry_run=False, verbose=False, **kw):
+        self.updateComments.append((number, comment))
         for issue in self.issues:
             if issue["number"] == number:
                 issue.update(title=title, body=body)
@@ -666,4 +668,158 @@ def test_unverified_child_reference_comments_are_reported_not_assumed(env):
     env.gh.failChild["[intake] garrytan/beta"] = 1
     env.gh.dropComments = True                                 # the issuer-style swallowed comment failure
     code, rep = env.run()
-    assert code == 0 and rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["beta"]}
+    # Every current child is checked, not only the repaired one: the writer's own reference for alpha was dropped too.
+    assert code == 0 and rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["alpha", "beta"]}
+
+
+# --- code-review round 1 (/code-review medium of 9ebfc47f..643da4df) ------------------------------------------------
+
+
+def umbrellaOf(env):
+    found = [i for i in env.gh.issues if "upstream:release" in i["labels"]]
+    assert len(found) == 1
+    return found[0]
+
+
+def test_a_transient_link_error_carries_the_recorded_state_and_never_reconciles_or_resets(env):
+    """Finding 1: the watcher drops a network_error row (L2); the repair must settle liveness as the planner does."""
+    flush_day(env, adds=("alpha",))
+    number = seedUmbrella(env, finding(adds=("alpha",)), linkLiveness=[dead(403)])   # the recorded state
+    flaky = finding(adds=("alpha",))
+    flaky["linkLivenessUnknown"] = ["garrytan/alpha"]          # today's HEAD check hit a network error
+    env.state["findings"] = [flaky]
+    before = umbrellaOf(env)["body"]
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    assert env.gh.resets == [] and rep["staging"]["reconciledPayloads"] == [], "a one-off network error is not a change"
+    assert umbrellaOf(env)["body"] == before and not any(n == number for n, _c in env.gh.updateComments)
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_a_batch_mode_payload_is_left_alone_and_reported_not_reconciled_every_flush(env):
+    """Finding 2: a payload with batch keys is not the legacy writer's; never reset, rewritten or given fanout children."""
+    flush_day(env, adds=("alpha",))
+    number = seedUmbrella(env, finding(adds=("alpha",)))
+    issue = umbrellaOf(env)
+    legacy = issuer._payload_of_body(issue["body"])
+    batchPayload = {**legacy, "payloadVersion": 2, "candidates": [{"id": "garrytan/gbrain:alpha", "status": "new"}],
+                    "payloadSha256": "0" * 64}
+    issue["body"] = issuer._payload_block(batchPayload)
+    before = issue["body"]
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    assert env.gh.resets == [] and env.gh.updateComments == [] and umbrellaOf(env)["body"] == before
+    assert rep["staging"]["foreignPayloads"]["garrytan/gbrain"]["issue"] == number
+    assert rep["staging"]["foreignPayloads"]["garrytan/gbrain"]["keys"] == ["candidates", "payloadVersion"]
+    assert env.gh.titles("intake") == [] and env.gh.comments == {}, "batch children are escalation-only"
+
+
+def test_a_legacy_payload_carrying_a_digest_compares_on_legacy_fields_only(env):
+    """Finding 2, legacy half: payloadSha256 is outside the comparison, as approval.changed_fields drops it."""
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("alpha",)))
+    issue = umbrellaOf(env)
+    issue["body"] = issue["body"].replace('"skillId"', '"payloadSha256": "' + "1" * 64 + '",\n  "skillId"', 1)
+    assert issuer._payload_of_body(issue["body"])["payloadSha256"] == "1" * 64
+    code, rep = env.run()
+    assert code == 0 and env.gh.resets == [] and rep["staging"]["reconciledPayloads"] == []
+
+
+def test_children_landed_before_a_mid_loop_exception_keep_their_reference(env):
+    """Finding 3: the repaired list and the reference comment are committed as each child lands, in a finally."""
+    flush_day(env, adds=("alpha", "beta", "gamma"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1
+    env.gh.failChild["[intake] garrytan/gamma"] = 1
+    # writer snapshot, repair snapshot, beta pre-create read, beta post-create read; gamma's pre-create read fails.
+    env.gh.failAfter = env.gh.snapshots + 4
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"].startswith("unverified")
+    assert rep["staging"]["repairedChildren"] == {"garrytan/gbrain": ["beta"]}
+    beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
+    assert any(beta in refs for refs in env.gh.comments[umbrellaOf(env)["number"]]), "beta's reference was posted"
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+
+
+def test_a_child_already_on_github_without_a_reference_gets_one(env):
+    """Finding 3 / nit 9: every current child is checked for its reference, not only those created this run."""
+    flush_day(env, adds=("alpha", "beta"))
+    number = seedUmbrella(env, finding(adds=("alpha", "beta")))     # current umbrella: the issuer skips it
+    env.gh.next += 1
+    env.gh.issues.append({"number": env.gh.next, "title": "[intake] garrytan/alpha",
+                          "labels": ["intake", "needs-triage", "upstream:child"], "body": ""})
+    alpha = env.gh.next
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["childRefsUnverified"] == {}
+    posted = [n for refs in env.gh.comments.get(number, []) for n in refs]
+    beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
+    assert sorted(posted) == sorted([alpha, beta]) and posted.count(beta) == 1, "one reference each, no repeats"
+
+
+def test_reference_matching_is_whole_token(monkeypatch):
+    """Nit 4: #12 is not satisfied by #123."""
+    from scripts.upstream_watcher import staged_fanout
+
+    monkeypatch.setattr(staged_fanout, "_listComments", lambda n: [{"body": "Child intakes: #123, #45"}])
+    assert staged_fanout._refsMissing(7, [12, 123, 45, 4]) == [12, 4]
+    monkeypatch.setattr(staged_fanout, "_listComments", lambda n: (_ for _ in ()).throw(RuntimeError("down")))
+    assert staged_fanout._refsMissing(7, [12]) is None
+
+
+def test_the_reconcile_comment_names_the_fields_that_changed(env):
+    """Nit 5: the posted comment is worded from approval.changed_fields, not a fixed component/liveness blame."""
+    flush_day(env, adds=("alpha",))
+    number = seedUmbrella(env, finding(adds=("alpha",)), releasedAt="2026-10-01T00:00:00Z")
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["reconciledPayloads"] == ["garrytan/gbrain"]
+    comment = next(c for n, c in env.gh.updateComments if n == number)
+    assert "`releasedAt`" in comment and "componentAdds" not in comment and "link liveness" not in comment
+    assert env.gh.resets and env.gh.resets[0][0] == number, "the reset semantics are unchanged"
+
+
+def test_an_identity_conflict_stops_every_later_repair_write(env):
+    """Nit 6: as issuer.create_issues stops the whole run, an identity conflict stops all further repair writes."""
+    bootstrap(env)
+    env.state["now"] = MON
+    env.state["findings"] = [finding(adds=("alpha", "beta")), finding("garrytan/gstack", "garrytan/gstack", adds=("gamma",))]
+    env.gh.failChild["[intake] garrytan/beta"] = 1
+    env.gh.failChild["[intake] garrytan/gamma"] = 1
+    real = env.spy.real
+
+    def writerThenConcurrentEdit(findings, apply, verbose=False):
+        out = real(findings, apply=apply, verbose=verbose)
+        gbrain = next(i for i in env.gh.issues if i["title"].startswith("[upstream] garrytan/gbrain"))
+        gbrain["body"] = gbrain["body"].replace('"skillId": "garrytan/gbrain"', '"skillId": "someone/else"')
+        return out
+    env.spy.real = writerThenConcurrentEdit
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["repairStopped"].startswith("unverified: identity conflict")
+    reasons = {i["suite"]: i["reason"] for i in rep["staging"]["incomplete"]}
+    assert reasons["garrytan/gstack"].startswith("repair-stopped: identity conflict on garrytan/gbrain")
+    assert env.gh.creates.count("[intake] garrytan/gamma") == 1, "the writer's swallowed attempt only; no repair write"
+    assert env.gh.creates.count("[intake] garrytan/beta") == 1
+    kept = json.loads(env.journal.read_text())["repos"]
+    assert "garrytan/gbrain" in kept and "garrytan/gstack" in kept
+
+
+def test_a_refused_create_and_a_landed_timeout_are_reported_apart(env):
+    """Nit 7: a landed ambiguous create is annotated, not left ambiguous; a definite refusal is its own category."""
+    flush_day(env, adds=("alpha", "beta", "gamma"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1
+    env.gh.timeoutAfterCreate.add("[intake] garrytan/beta")   # the repair's create lands, then times out
+    env.gh.failChild["[intake] garrytan/gamma"] = None        # GitHub refuses every create
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-intake-missing"
+    assert rep["staging"]["ambiguousCreates"] == {}
+    beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
+    assert rep["staging"]["ambiguousResolved"] == {"garrytan/gbrain": [f"beta: TimeoutExpired -> landed #{beta}"]}
+    assert rep["staging"]["refusedCreates"] == {"garrytan/gbrain": ["gamma"]}
+
+
+def test_a_missing_umbrella_reports_every_added_component_as_missing(env):
+    """Nit 8: an umbrella that is missing or not current never reports missing: []."""
+    flush_day(env, adds=("alpha", "beta"))
+    env.spy.real = lambda findings, apply, verbose=False: []   # a writer that returned without writing anything
+    code, rep = env.run()
+    assert code == 3
+    incomplete = rep["staging"]["incomplete"][0]
+    assert incomplete["reason"] == "umbrella-missing-or-not-current" and incomplete["missing"] == ["alpha", "beta"]
