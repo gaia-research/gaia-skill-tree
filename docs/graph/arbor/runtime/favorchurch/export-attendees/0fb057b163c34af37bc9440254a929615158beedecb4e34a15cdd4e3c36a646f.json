@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "61a655518d6e6b86928cb18a2f6b77232186ad381d19e8f0711156e01f7a40b8",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "6abe4dfc5ca611b6caca0fdd61aa74c7110f6866dce7a279fffe780b270d782e",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "a0f8d07ff3dca0831402431e8ea741173d181c58bd89e380e16f66f4ad4ab4b8",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "favorchurch — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 29-55, 79-98, 114-129, 153-161 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/export-attendees/SKILL.md (sha256 6abe4dfc5ca611b6caca0fdd61aa74c7110f6866dce7a279fffe780b270d782e); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes an export or refresh, the event resolves to an existing matching spreadsheet, and the source and sheet connections are available. Creating a missing sheet is a different branch and requires confirmation.",
+            "declarationId": "arbor-ultra-126.favorchurch.export-attendees.v1",
+            "declarationSource": "46b400f4f97564f94907e15905a93bcf906c177a7d35ae43bd9a60413009b1f2",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "refresh-existing-attendee-sheet",
+            "interpretationSource": null,
+            "rationale": "With a matching sheet, the source says “continue to Step 4 end-to-end, no confirmation needed” (line 85). Step 6 says to “write all rows” (line 129) and Step 7 updates the live timestamp (lines 153–155). The source instead stops for confirmation when there is no matching sheet (lines 86–90). Falsified if a completed refresh against a matching sheet downloads data but neither writes rows nor updates the sheet.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "3afa7ee3b526552e3500062e650c302651b60dde85762d643cc46df0fd5f8af3",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "0fb057b163c34af37bc9440254a929615158beedecb4e34a15cdd4e3c36a646f",
+          "id": "favorchurch/export-attendees"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "46b400f4f97564f94907e15905a93bcf906c177a7d35ae43bd9a60413009b1f2"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "a0f8d07ff3dca0831402431e8ea741173d181c58bd89e380e16f66f4ad4ab4b8",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "0fb057b163c34af37bc9440254a929615158beedecb4e34a15cdd4e3c36a646f",
+    "id": "favorchurch/export-attendees"
+  }
+}

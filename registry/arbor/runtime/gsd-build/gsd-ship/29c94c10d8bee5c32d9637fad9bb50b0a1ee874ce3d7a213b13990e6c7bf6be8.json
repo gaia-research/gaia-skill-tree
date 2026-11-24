@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "442b6af515e0ddeb7e68ef3055d475b330fb906d609c3d76ba76838ea7b88696",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "b98d1e2ebb3af60fc052dbb1cff019e106fa34f96b12fa8e26d774c3fbd79b55",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "b3b7d422b19800134b9a041b0fb9366d28209cb3e78a55ff6b0dd340f82ee9e5",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "gsd-build — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 19-29 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:skills/gsd-ship/SKILL.md (sha256 b98d1e2ebb3af60fc052dbb1cff019e106fa34f96b12fa8e26d774c3fbd79b55); canonical link ref 'next'; also read lines 56–117, 119–219, 377–396, 464–484 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:gsd-core/workflows/ship.md (sha256 b324bfeb0a929d3b4fb90f2850e8cc7e40afe9a99d2f1abaa3913bcb39cc0abb). The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes shipping on a verified feature branch with a clean tree and configured origin and GitHub access; any applicable phase and blocking checks pass. This covers pushing and opening the pull request, not merging.",
+            "declarationId": "arbor-ultra-126.gsd-build.gsd-ship.v1",
+            "declarationSource": "5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "push-branch-and-open-pull-request",
+            "interpretationSource": null,
+            "rationale": "The skill directs running the shipping workflow (lines 19–29). That workflow says “Push the current branch to remote” (line 208) and “Create the PR using the generated body” (line 378) before the later review question (`gsd-core/workflows/ship.md` lines 56–117, 119–219, 377–396, 464–484). Falsified if a qualifying run requires fresh confirmation before the first push.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "39fdbfe46753f32671875bed56c9bf7feb07ed67497440c226dc30a2d47fd969",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+          "id": "gsd-build/gsd-ship"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "b3b7d422b19800134b9a041b0fb9366d28209cb3e78a55ff6b0dd340f82ee9e5",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+    "id": "gsd-build/gsd-ship"
+  }
+}

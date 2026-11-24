@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "059be75ab722adcde758c761d747d714b7b58aaf578b065a3c4bb07469698578",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "75d3f2552facc6420153b75578b5b47a1a767c9a758489d757fcb08c0205b77f",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "ce27161d37eb73ab7735732589c9a4182add3706a37162039dc20b3e63584aab",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "garrytan — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 24-39, 286-303 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:gstack-upgrade/SKILL.md (sha256 75d3f2552facc6420153b75578b5b47a1a767c9a758489d757fcb08c0205b77f); canonical link ref 'main'; also read lines 138–199, 243–275 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:gstack-upgrade/migrations/v1.27.0.0.sh (sha256 917b95f7885400f5934bbc2d57eed58fcf2ec858fdb06a9307dead78a6164fbb). The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person has already enabled automatic upgrades and explicitly opted into the noninteractive legacy migration. An upgrade crosses the migration version, eligible legacy GitHub state remains, and the necessary access is already configured. Interactive runs can ask; noninteractive runs without migration opt-in skip.",
+            "declarationId": "arbor-ultra-126.garrytan.gstack-upgrade.v1",
+            "declarationSource": "5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "rename-artifact-repository-with-standing-opt-in",
+            "interpretationSource": null,
+            "rationale": "The skill skips the initial question with automatic upgrades enabled (line 34) and directs “run the migrations” after setup (lines 286–303). The cited migration says explicit opt-in “proceeds unattended” (lines 187–199) and performs the GitHub repository rename for the eligible host and state (lines 243–275). Falsified if an opted-in eligible migration asks for another decision before renaming the hosted repository.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "90fcd54789e1f8750998cd3eb6d09c0ab448e07d37214c6bdae7409eb6d3390d",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+          "id": "garrytan/gstack-upgrade"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "ce27161d37eb73ab7735732589c9a4182add3706a37162039dc20b3e63584aab",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+    "id": "garrytan/gstack-upgrade"
+  }
+}

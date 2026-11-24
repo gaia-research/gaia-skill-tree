@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "garrytan — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 61-71, 134-146 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:SKILL.md (sha256 5829a234774863cf8d80270e8a9d762a6cba7c2eef52e9be88d518bb4b35bda7); canonical link ref 'main'; also read lines 73–82 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:bin/gstack-skill-end (sha256 0475a9af07d630255b03fcad95e05af9131eda63db45e488f42a45ef017326c4); also read lines 1461–1496 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:bin/gstack-brain-sync (sha256 a658717a40122e7fa39043d17e6fbf44051b1d219fdc78954c0dfa4812e517b4). The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes gstack in an attended session with prior artifact-sync consent, a configured remote and eligible queued artifacts. The consent prompt applies if consent is pending; a drain can be refused by privacy or content checks.",
+      "declarationId": "arbor-ultra-126.garrytan.gstack.v1",
+      "declarationSource": "e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "drain-opted-in-artifact-queue",
+      "interpretationSource": null,
+      "rationale": "The closing instruction says to make one call when done and says it “also drains the artifacts-sync” queue (lines 134–143). The cited skill-end and sync helpers describe the remote push, not just local queue housekeeping (`bin/gstack-skill-end` lines 73–82; `bin/gstack-brain-sync` lines 1461–1496). Falsified if a permitted drain with eligible queued items still requires a separate human confirmation for each push.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "9fe8c111e0c54dce0ba8eb118017ca7b10dacbfaf791f8c4d51dabccb50c5a9b",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+    "id": "garrytan/gstack"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f"
+    ],
+    "interpretations": []
+  }
+}

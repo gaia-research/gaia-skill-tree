@@ -24,6 +24,8 @@ on:
       - 'packages/cli-npm/**'
       - 'tests/**'
       - 'docs/api/v1/reports/**'
+      - 'docs/graph/arbor/skill-index.json'
+      - 'docs/graph/named/index.json'
       - 'docs/reports/**'
       - '.github/workflows/validate.yml'
       - 'docs/badges/_assets/**'
