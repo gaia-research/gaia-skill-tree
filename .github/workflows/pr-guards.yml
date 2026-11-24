@@ -184,12 +184,12 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
             git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed-files.txt"
             python scripts/pr_guards.py --files-from "$RUNNER_TEMP/changed-files.txt"
-          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$GITHUB_EVENT_NAME" = "push" ] && [ "${BEFORE:-}" = "0000000000000000000000000000000000000000" ]; }; then
             DEFAULT_BRANCH="${DEFAULT_BRANCH:-main}"
             git fetch --no-tags --depth=1 origin "${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
             python scripts/pr_guards.py --all --base "origin/${DEFAULT_BRANCH}"
           else
-            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "${BEFORE:-}" ]; then
               if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
                 git fetch --no-tags --depth=1 origin "$BEFORE"
               fi

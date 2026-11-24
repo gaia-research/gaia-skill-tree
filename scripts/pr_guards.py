@@ -192,8 +192,10 @@ def runStep(step: Step, env: dict, base: Optional[str] = None, inCi: bool = Fals
     if callable(step):
         return step()
     cmd = list(step)
-    isDispatch = env.get("GITHUB_EVENT_NAME", "").strip().lower() == "workflow_dispatch"
-    if base and (not inCi or isDispatch) and cmd == [PY, "scripts/check_html_sinks.py", "--check-baseline-growth"]:
+    event = env.get("GITHUB_EVENT_NAME", "").strip().lower()
+    isDispatch = event == "workflow_dispatch"
+    isNewBranchPush = event == "push" and env.get("BEFORE") == "0" * 40
+    if base and (not inCi or isDispatch or isNewBranchPush) and cmd == [PY, "scripts/check_html_sinks.py", "--check-baseline-growth"]:
         cmd.extend(["--base-ref", base])
     code = subprocess.run(cmd, cwd=ROOT, env=env).returncode
     label = " ".join(["python", *cmd[1:]] if cmd[0] == PY else cmd)

@@ -337,12 +337,15 @@ def _sanitize_figure_block(figure_lines: list[str]) -> Optional[str]:
     raw_src = html.unescape(attr_map.get("src", "").strip())
     if not raw_src or not _is_safe_url(raw_src):
         return None
+    # Source markdown under docs/meta/ references reports/assets/... so GitHub
+    # resolves images cleanly; generated HTML lives inside docs/meta/reports/.
+    html_src = raw_src[len("reports/"):] if raw_src.startswith("reports/assets/") else raw_src
     safe_style = "display:block;max-width:100%;height:auto;margin:auto"
     if "style" in attr_map and attr_map["style"].strip() != safe_style:
         return None
 
     esc_alt = html.escape(html.unescape(attr_map.get("alt", "")), quote=True)
-    esc_src = html.escape(raw_src, quote=True)
+    esc_src = html.escape(html_src, quote=True)
     fig_open = f'<figure id="{html.escape(fig_id, quote=True)}">' if fig_id else "<figure>"
     style_attr = f' style="{safe_style}"' if "style" in attr_map else ""
     img_tag = f'  <img src="{esc_src}" alt="{esc_alt}"{style_attr} />'
