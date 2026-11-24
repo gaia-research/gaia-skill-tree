@@ -21,7 +21,10 @@ the two consumed link fields are included. The projection generation clock,
 other fields, and the expansions themselves are excluded from this **named**
 revision. Changes to used expansions still change the artifact and are checked
 byte for byte. `generatedAt` is midnight UTC of that latest declared day, not
-build, publication, or consumer acquisition time.
+build, publication, or consumer acquisition time. It is a calendar-day stamp,
+so by design it can be up to one UTC day ahead of the wall clock: a curator
+east of UTC writes their local date, which the future-date rule below accepts
+up to UTC+14. Consumers must not read it as a build time.
 
 **Required named fields.** `registry/schema/namedSkill.schema.json` requires
 `name`, `contributor` and a `description` of at least 10 characters, so the
@@ -58,9 +61,14 @@ All three print `Input: <label> (sha256 <12 hex>)` on stderr. Without
 `generateNamedIndex.py` (`--no-frontmatter-sync`, scratch directory, about
 seven seconds, needs the assembled `registry/gaia.json`; run `gaia dev docs` if
 it is missing), exactly the input `gaia dev docs` uses. They never trust the
-gitignored Class P cache: an mtime comparison cannot see a deleted record. The
-standalone `check` compares exact bytes; only `gaia dev docs --check` applies
-the routine/structural gating above.
+gitignored Class P cache: an mtime comparison cannot see a deleted record.
+
+**Which check gates CI.** The standalone `check` is strict: it compares exact
+bytes and fails on any drift, routine trust/date drift included, which makes
+it the tool for confirming a regeneration landed. The CI gate is `gaia dev docs
+--check` (`python scripts/build_docs.py --check`), which applies the
+routine/structural gating above, so routine drift that fails the standalone
+`check` only warns in CI.
 
 `plan` lists missing and stale IDs with expected fingerprints (and stored
 fingerprints when present), counts current expansions, and lists orphan IDs.
