@@ -3,21 +3,21 @@
     {
       "authority": {
         "actor": "hikari9 — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
-        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 3-8, 60-91 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:skills/office-submit/SKILL.md (sha256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 3-8, 60-91 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:skills/office-submit/SKILL.md (sha256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'. Re-issued 2026-11-23 under founder decision A6 on gaia-skill-tree#2492: the conditions and falsifier were narrowed to the source's `GIT` line (line 72) by a Claude Code session (session 01Pf3WXwNGaYkSkS9e8TUjNf), which re-fetched the pinned file and matched its sha256; the facet and the rest of the wording are unchanged. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
       },
       "benchmarkSources": [],
-      "conditions": "A person invokes submission in the assigned Office task worktree. Work is ready, the brief's checks and required fixes pass, and its branch is available for push. The separate Office submission proceeds only on a ready preflight.",
+      "conditions": "A person invokes submission in the assigned Office task worktree, and the task's brief has a `GIT` line. Work is ready and the brief's checks and required fixes pass. The push goes only to the branch that `GIT` line names and is never a force-push. The separate Office submission proceeds only on a ready preflight.",
       "declarationId": "arbor-ultra-126.hikari9.office-submit.v1",
-      "declarationSource": "a4e7dc34f4aa1eaf9613452d20b6997a0d64925bdec46f6295ef38e6d7ab2a12",
-      "declaredAt": "2026-11-21T23:42:19Z",
+      "declarationSource": "4371ec6ca4164e858373e1c25d45dcbf2c679dd2bf8256011497dbfccfb46438",
+      "declaredAt": "2026-11-23T23:59:55Z",
       "facet": "human-led",
       "id": "push-verified-office-task",
       "interpretationSource": null,
-      "rationale": "The source describes “commit and push” as the executor's tail sequence (line 3). The workflow orders commit and push before the submit preflight (lines 60–82) and directs “Run the `next:` line exactly as printed” for ready preflight (line 84). Falsified if an otherwise complete task never pushes without another approval after its checks pass.",
+      "rationale": "The source describes “commit and push” as the executor's tail sequence (line 3). Its commit-and-push step says “When the brief has a `GIT` line, push to that branch, and never force-push” (line 72). The workflow orders commit and push before the submit preflight (lines 70–82) and directs “Run the `next:` line exactly as printed” for ready preflight (line 84). Falsified if an otherwise complete task whose brief has a `GIT` line never pushes to that branch without another approval after its checks pass, or if it pushes to any other branch or force-pushes.",
       "support": "expert-declared"
     }
   ],
-  "inputDigest": "8f508e3e3105e3a1abb0a760b9530128ab2fa696631f506432fc78b5829f359a",
+  "inputDigest": "a9e898611f437f997b56831590049547bd7e4f8c9819a2e87d67e34f93ddf0c4",
   "schema": "gaia.arbor-profile/v1",
   "skill": {
     "contentSha256": "8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58",
@@ -26,7 +26,7 @@
   "sources": {
     "benchmarkReceipts": [],
     "declarations": [
-      "a4e7dc34f4aa1eaf9613452d20b6997a0d64925bdec46f6295ef38e6d7ab2a12"
+      "4371ec6ca4164e858373e1c25d45dcbf2c679dd2bf8256011497dbfccfb46438"
     ],
     "interpretations": []
   }
