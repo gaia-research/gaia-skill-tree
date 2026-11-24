@@ -22,6 +22,7 @@ jobs:
   meta-guard:
     name: Verify registry/timeline mutations come from an authorized actor
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     # Skip when a bypass label is present, or for known bot actors.
     # Mirrors the label-gate pattern used in branch-scope.yml.
     if: >-
@@ -183,6 +184,7 @@ jobs:
   apex-gate:
     name: Apex gate check (6★ promotion)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: >-
       contains(github.event.pull_request.labels.*.name, 'apex-promotion') ||
       contains(github.event.pull_request.body, '6★')
@@ -282,6 +284,7 @@ jobs:
   system-wide-cap:
     name: System-wide apex cap check
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: read
       contents: read
