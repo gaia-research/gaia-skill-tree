@@ -63,7 +63,7 @@
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — garrytan  ·  generated 2026-11-17
+GAIA SKILL TREE — garrytan  ·  generated 2026-11-24
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -519,6 +519,10 @@ Uniques — Basic Skills that reached elite mastery (4★+) through depth alone,
     ├─ · ○ /self-critique
     ├─ ✓ ○ garrytan/benchmark  [2★]
     └─ · ○ /chain-of-thought
+  · ◉ leonxlnx/cook  [4★]
+    ├─ ✓ ○ emilkowalski/write-swift  [4★]
+    ├─ ✓ ○ garrytan/benchmark  [2★]
+    └─ · ○ leonxlnx/image-to-code-skill  [2★]
   · ◉ obra/subagent-driven-development  [4★]
     ├─ · · obra/executing-plans  [3★]
     │  ├─ · · obra/writing-plans  [4★]
