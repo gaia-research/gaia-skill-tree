@@ -166,16 +166,20 @@ python scripts/steward_issue_close.py --action <batch>/ACTION-<N>.json --repo ga
 ```
 
 Stop at the first exit that is not 0. An attempt left unresolved (neither closed nor abandoned) blocks its pair until
-the same command with `--pilot-recover` resolves it from live GitHub only: closed with only our marker (this attempt's
-closure decision, closer's author) is recorded closed;
+the same command with `--pilot-recover` resolves it from live GitHub only, after the same authority check as a
+closure (the exact pair of the spec; the approved record byte-identical to `main`). "Since the reservation" is decided
+by position in GitHub's own close/reopen history, against the count and digest the reservation recorded, never by a
+clock; an unreadable or inconsistent history refuses. Closed with only our marker (this attempt's closure decision,
+closer's author), with exactly one close by the closer identity since the reservation and the planned state reason, is
+recorded closed (an `already-closed` outcome is never recorded by the run itself);
 open with no marker is abandoned only when the reservation is at least 30 minutes old (younger refuses with
-`pilot-attempt-in-flight`, since it may be a run in flight on another host); open with only this attempt's own marker
-(same closure decision, closer's author), and neither closed nor reopened since the reservation (its event history
-must be readable), is resumed under the same attempt, but only in the checkout that reserved it: every gate, the record
+`pilot-attempt-in-flight`, since it may be a run in flight on another host) and nothing was closed or reopened since
+(open and unmarked is not proof: a deleted comment hides a close); open with only this attempt's own marker
+(same closure decision, closer's author), and neither closed nor reopened since the reservation, is resumed under the same attempt, but only in the checkout that reserved it: every gate, the record
 on `main` and the live checks run again; no second marker is posted, and missing payload parts and the close are written
 (this is how a transient failure after the marker, or a crash, recovers). Anything else (an older or foreign marker,
-another checkout, a close or reopen since the reservation, closed without our marker) is a founder decision: a
-reopened issue is never re-closed.
+another checkout, a close or reopen since the reservation, a close by anyone else, closed without our marker) is a
+founder decision: a reopened issue is never re-closed. A blocked forge (no token, auth, rate, transport) exits 3.
 The 30-minute floor compares this host's clock with the reserving host's `reservedAt`, so it assumes roughly
 synchronized host clocks; under clock skew, the run's own in-flight re-read before the marker and before the close is
 the backstop.

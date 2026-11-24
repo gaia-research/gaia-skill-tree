@@ -338,9 +338,12 @@ and re-reads its own attempt (and checks that the record's bytes are still the o
 before posting its marker and before closing; under clock skew that re-read is the backstop. An attempt that posted its
 own marker and then stopped before the close (a transient failure of those checks, or a crash) is resumed by
 `--pilot-recover` under the same attempt, from the checkout that reserved it only and only if the issue was neither
-closed nor reopened since the reservation, with every check run again: no second marker is posted, and missing payload
+closed nor reopened since the reservation (by position in GitHub's close/reopen history against the count and digest
+the reservation recorded, never by a clock), with every check run again: no second marker is posted, and missing payload
 parts and the close are written. Any other marker, a close or reopen since the reservation, or an unreadable event
-history is a founder decision (a reopened issue is never re-closed). Under a pilot, a repeat of a closed pair exits 2
+history is a founder decision (a reopened issue is never re-closed). Recovery writes to the permanent ledger only with the
+pilot's authority, records a close only when the history shows exactly one close by our closer with the planned reason,
+and never abandons an attempt whose issue was closed or reopened since the reservation. Under a pilot, a repeat of a closed pair exits 2
 (`pilot-replay`), never 0. The reservation is taken before any forge write. The
 downstream umbrella check is enforced unconditionally. The procedure and its residual limits are in
 `gaia-steward-issue-hygiene` and `founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md`.
