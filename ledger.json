@@ -1,5 +1,5 @@
 {
- "generation": 2177,
+ "generation": 2178,
  "lane": {
   "entries": [
    {
@@ -6826,14 +6826,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T18:38:18.509731Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by pi:reviewer-shared (pi, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-11-24T18:00:17.419391Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T18:38:18.509731Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -174861,6 +174867,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
      "emittedAt": "2026-11-24T18:00:17.419391Z",
      "idempotencyKey": "verify:dispatch-e2ddc348dd265b90330b:1:reverify:1",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "The required pinned-run fetch exited 4: two runs in the current latest-50 selection were absent from the pins. It did not establish byte-identical recomputation; the contract requires rejection for this mismatch. The required history command then exited 3 because the verify rows file was not produced. The builder's rows independently recomputed to 80 minutes, but that does not substitute for a successful refetch.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -174879,7 +174892,8 @@
       "ruling": "steward-wave2a-reverify-2026-11-24",
       "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-6105ab1d2b2d-reverify-1-1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T18:38:18.509648Z",
+     "status": "done",
      "stepId": "verify:6105ab1d2b2d:1:reverify:1",
      "type": "agent.verify"
     }
@@ -174955,6 +174969,18 @@
      "model": "pi",
      "role": "verifier",
      "stepId": "verify:2f47e7c2fe26:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T18:38:18.509731Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:6105ab1d2b2d:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -176167,11 +176193,11 @@
      "stepId": "integrate:2f47e7c2fe26:1"
     },
     {
-     "at": "2026-11-24T18:00:17.419391Z",
+     "at": "2026-11-24T18:38:18.509648Z",
      "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
      "idempotencyKey": "verify:dispatch-e2ddc348dd265b90330b:1:reverify:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:6105ab1d2b2d:1:reverify:1"
     }
    ],
@@ -176203,7 +176229,7 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-11-24T17:42:31.003807Z"
+   "updatedAt": "2026-11-24T18:38:18.509648Z"
   },
   "run-20261124T094436Z-9fd920f0": {
    "actions": [],
@@ -177584,7 +177610,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T18:00:17.434178Z",
+ "updatedAt": "2026-11-24T18:38:18.554755Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185994,22 +186020,28 @@
      "stepId": "build:6105ab1d2b2d:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T18:38:18.509731Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:6105ab1d2b2d:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
+   "blockedReason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - The required pinned-run fetch exited 4: two runs in the current latest-50 selection were absent from the pins. It did not establish byte-identical recomputation",
    "branch": "steward/b/workflow-hygiene-6105ab1d2b2d",
-   "build": {
-    "agentId": "hydrogen-builder-6105ab1d2b2d",
-    "attempt": 1,
-    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-6105ab1d2b2d.diff",
-    "dispatchId": "dispatch-e2ddc348dd265b90330b",
-    "noChange": false,
-    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-6105ab1d2b2d.proof.json",
-    "recordedAt": "2026-11-24T09:25:35.119938Z",
-    "summary": "Add job-level timeout-minutes (package: 80) to .github/workflows/python-package.yml from sampled history (commit 6a524711a)."
-   },
+   "build": null,
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T04:32:17.920118Z",
    "debtId": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c",
    "dispatchId": "dispatch-e2ddc348dd265b90330b",
@@ -186032,6 +186064,12 @@
      "from": "escalated",
      "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T18:38:18.509731Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - The required pinned-run fetch exited 4: two runs in the current latest-50 selection were absent from the pins. It did not establish byte-identical recomputation",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
@@ -186041,20 +186079,29 @@
      "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
     }
    ],
-   "priorVerifications": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261124T172901Z-e62c6aa52a8ef16c",
+     "ruling": "steward-wave2a-reverify-2026-11-24",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-6105ab1d2b2d-reverify-1-1.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-6105ab1d2b2d.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
+   "state": "blocked",
+   "updatedAt": "2026-11-24T18:38:18.509731Z",
    "verification": {
-    "receipt": "steward-20261124T172901Z-e62c6aa52a8ef16c",
+    "agentId": "pi:reviewer-shared",
+    "rationale": "The required pinned-run fetch exited 4: two runs in the current latest-50 selection were absent from the pins. It did not establish byte-identical recomputation; the contract requires rejection for this mismatch. The required history command then exited 3 because the verify rows file was not produced. The builder's rows independently recomputed to 80 minutes, but that does not substitute for a successful refetch.",
+    "recordedAt": "2026-11-24T18:38:18.509731Z",
     "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/verify-6105ab1d2b2d-reverify-1-1.prompt.md"
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729": {
