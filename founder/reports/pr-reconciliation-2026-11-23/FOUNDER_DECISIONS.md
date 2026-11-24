@@ -83,3 +83,7 @@ The option text is the card's own wording from the packet. Where a note narrows 
 | A7 | A. Admit all 23 (subject to A5 and A6) | Merge #2492 into `dev/arbor-ultra-126`. |
 | A8 | A. Together with gaia-skill-heaven#256 | — |
 | A9 | A. I applied it; keep it | Label stays; A9 finding closed. |
+
+## Founder instruction in session (2026-11-24)
+
+After the decision round, the founder wrote "merge" in the session. Asked which PRs that covered, the founder chose **"Arbor together (A8)"**, with this option text: *"Get #256 and #292 green first: diagnose and fix their red checks, three review rounds per X1. Merge #292 into #256, then land #256 (squash) and #2523 (merge commit) back to back."* This authorizes the agent to land gaia-skill-heaven#256 and gaia-skill-tree#2523 together once both are green. Per R1 = B, the 9.6.0 release (#2518) waits until both have landed.
