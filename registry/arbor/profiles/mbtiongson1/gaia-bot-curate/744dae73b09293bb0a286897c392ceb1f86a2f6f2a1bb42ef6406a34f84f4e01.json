@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "mbtiongson1 — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 19-30, 79-84, 98-123 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-bot-curate/SKILL.md (sha256 1df1d5b9ea2ac4b75bf4b262bd1eb23e665904ac79f1ccdf97ac70545c72892e); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes bot curation; the workflow's human filtration requirement has been met, curated inputs are preserved, and the review branch passes verification. This claim is limited to publishing that review branch and opening its PR, not promoting skills or merging.",
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-bot-curate.v1",
+      "declarationSource": "f115791a94e949125be79a6c2b8fea04c05bd303ca6bc55e42c59e98b27a45bf",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "publish-curated-review-branch",
+      "interpretationSource": null,
+      "rationale": "The skill says crawler output needs human filtration (line 30). The final section says “Push the review branch and open a PR” (line 118) after validation (lines 107–116), with no new publication gate stated after those checks. Falsified if a verified review branch after human filtration stays local until another publication approval.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "07d9a9a6e4418065c133476117c14db17042de17787938995215acf59f03a6e1",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "744dae73b09293bb0a286897c392ceb1f86a2f6f2a1bb42ef6406a34f84f4e01",
+    "id": "mbtiongson1/gaia-bot-curate"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "f115791a94e949125be79a6c2b8fea04c05bd303ca6bc55e42c59e98b27a45bf"
+    ],
+    "interpretations": []
+  }
+}

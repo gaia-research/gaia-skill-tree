@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gaia.skill-index/v2",
+  "title": "Arbor skill retrieval index",
+  "description": "Tree-published skill facts and reviewed lexical enrichment. Invocation is not declared by the named corpus. Admission floor, calibration, deny lists and consumer installability assessments do not belong to this projection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generatedAt", "source", "sourceDigest", "sourceRevision", "builder", "stats", "docs"],
+  "properties": {
+    "schema": {"const": "gaia.skill-index/v2"},
+    "generatedAt": {
+      "type": "string", "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00[.]000Z$",
+      "description": "The latest declared named updatedAt day at UTC midnight, not the acquisition or build time."
+    },
+    "source": {"type": "string", "format": "uri"},
+    "sourceDigest": {"$ref": "#/definitions/sha256"},
+    "sourceRevision": {"$ref": "#/definitions/sha256"},
+    "sourceVersion": {"$ref": "#/definitions/nonEmpty"},
+    "sourceWorkflow": {"$ref": "#/definitions/nonEmpty"},
+    "builder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "expansion"],
+      "properties": {
+        "version": {"$ref": "#/definitions/nonEmpty"},
+        "expansion": {"enum": ["none", "generated"]}
+      }
+    },
+    "stats": {"$ref": "#/definitions/stats"},
+    "docs": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/skill"}}
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "minLength": 71, "maxLength": 71},
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "count": {"type": "integer", "minimum": 0},
+    "length": {"type": "number", "minimum": 0},
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["docs", "awaitingClassification", "unreachable", "missingTags", "expandedDocs", "staleExpansions", "avgFieldLen"],
+      "properties": {
+        "docs": {"$ref": "#/definitions/count"},
+        "awaitingClassification": {"$ref": "#/definitions/count"},
+        "unreachable": {"$ref": "#/definitions/count"},
+        "missingTags": {"$ref": "#/definitions/count"},
+        "expandedDocs": {"$ref": "#/definitions/count"},
+        "staleExpansions": {"$ref": "#/definitions/count"},
+        "avgFieldLen": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "id", "title", "tags", "genericSkillRef", "expansions", "terms", "description"],
+          "properties": {
+            "name": {"$ref": "#/definitions/length"},
+            "id": {"$ref": "#/definitions/length"},
+            "title": {"$ref": "#/definitions/length"},
+            "tags": {"$ref": "#/definitions/length"},
+            "genericSkillRef": {"$ref": "#/definitions/length"},
+            "expansions": {"$ref": "#/definitions/length"},
+            "terms": {"$ref": "#/definitions/length"},
+            "description": {"$ref": "#/definitions/length"}
+          }
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "contributor", "description", "tags", "links", "installable", "suiteComponents", "registryOnly", "classified", "trust", "retrieval"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "name": {"$ref": "#/definitions/nonEmpty"},
+        "title": {"type": "string"},
+        "contributor": {"$ref": "#/definitions/nonEmpty"},
+        "genericSkillRef": {"type": "string"},
+        "catalogRef": {"type": "string"},
+        "description": {"$ref": "#/definitions/nonEmpty"},
+        "tags": {"$ref": "#/definitions/strings"},
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"github": {"type": "string"}}
+        },
+        "installable": {"type": "boolean", "description": "Legacy link-shape hint, not an installability assessment."},
+        "suiteComponents": {"$ref": "#/definitions/strings"},
+        "registryOnly": {"type": "boolean"},
+        "classified": {"type": "boolean"},
+        "level": {"type": "string"},
+        "trust": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "level": {"type": "string"},
+            "grade": {"type": "string"},
+            "trustNumber": {"type": "number"}
+          }
+        },
+        "retrieval": {"$ref": "#/definitions/retrieval"}
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expansions", "terms", "vector"],
+      "properties": {
+        "expansions": {"$ref": "#/definitions/strings"},
+        "terms": {"$ref": "#/definitions/strings"},
+        "vector": {"type": ["array", "null"], "items": {"type": "number"}},
+        "expandedBy": {"$ref": "#/definitions/nonEmpty"},
+        "expandedFrom": {"type": "string", "pattern": "^sha256:[0-9a-f]{12}$", "minLength": 19, "maxLength": 19},
+        "stale": {"const": true, "description": "A held expansion no longer matches the text; its terms and phrases are withheld."}
+      },
+      "if": {"required": ["stale"]},
+      "then": {
+        "required": ["expandedFrom"],
+        "properties": {"expansions": {"maxItems": 0}, "terms": {"maxItems": 0}}
+      },
+      "else": {
+        "if": {"properties": {"expansions": {"minItems": 1}}},
+        "then": {"required": ["expandedBy", "expandedFrom"]},
+        "else": {"properties": {"terms": {"maxItems": 0}}}
+      }
+    }
+  }
+}

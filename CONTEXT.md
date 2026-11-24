@@ -148,7 +148,7 @@ The quality of one demonstration on an **S / A / B / C** axis — Platinum (S), 
 _Avoid_: equating Grade A/B with Class A/B; "evidence tier"; "proof grade".
 
 **trust number**:
-The internal 0–100 score an **Evidence Grade** derives from, via `meta.json` `evidence.gradeThresholds` (S ≥ 90, A ≥ 80, B ≥ 60, C ≥ 40, ungraded < 40). An input to grading, **not user-facing** — surfaces show the grade it yields, never the raw number.
+The internal score a grade derives from. It sits on the **Trust Magnitude** scale, which is unbounded (no 0–100 cap), and is graded via `meta.json` `evidence.gradeThresholds` (S ≥ 250, A ≥ 100, B ≥ 50, C ≥ 20, ungraded < 20; ratified 2026-06-18, TM Index (2026 Q2)). A single row's **Evidence Grade** uses the per-**Evidence Type** floors in `evidence.perRowGradeThresholds`. `meta.json` is the source of truth; this entry only mirrors it. An input to grading, **not user-facing** — surfaces show the grade it yields, never the raw number.
 _Avoid_: showing the trust number in copy; "trust score" (the term is "trust number").
 
 **Overall Trust Grade**:
@@ -181,9 +181,11 @@ _Avoid_: treating "verified" as a grade; "verification stars" (verification is n
 
 **Rarity** was a legacy schema-defined axis on a scale of **common → uncommon → rare → epic → legendary**. It was originally intended as a third orthogonal axis alongside **tier** (Basic / Extra / Unique / Ultimate) and **stars** (0★–6★), but in practice it duplicated signal already carried by the other two axes and was never surfaced to users.
 
-**Status: removed.** The field is gone from the schemas (`skill.schema.json`, `skillTree.schema.json`, `meta.json`), from every registry node and skill tree, from the generated mirrors, and from all CLI/MCP code paths (issue #356). Historical references survive only in `docs/archive/`, dated meta reports, and this notice. CI (`docs-cohesion.yml` Guard B) fails any new code-level rarity reference.
+**Status: removed.** The field is gone from the schemas (`skill.schema.json`, `skillTree.schema.json`, `meta.json`), from every registry node and skill tree, from the generated mirrors, and from all CLI/MCP code paths (issue #356). Historical references survive only in `docs/archive/`, dated meta reports, and this notice. CI (`docs-cohesion.yml` Guard B) fails any new code-level rarity reference outside Arbor.
 
-_Avoid_: introducing **any** new reference to rarity — in CLI output, docs, agent skills, review tables, or curation workflows. If you find yourself reaching for the word, you almost certainly want **tier** or **stars** instead.
+**Scope: Yggdrasil only.** The removal and the ban apply to the Yggdrasil skill-tree taxonomy: the registry schemas, nodes, named skills and skill trees, the site copy, agent skills, curation workflows and the CLI. They do not apply to Arbor (`registry/arbor/**`, `docs/graph/arbor/**`). Arbor projections are data, and they may carry the English word, for example a retrieval term taken from a skill description. Guard B does not scan Arbor paths for rarity (founder decision A2 on #2490, 2026-11-23).
+
+_Avoid_: introducing **any** new reference to rarity in the Yggdrasil taxonomy: CLI output, docs, agent skills, review tables, or curation workflows. If you find yourself reaching for the word, you almost certainly want **tier** or **stars** instead.
 
 ### Contribution
 
@@ -192,7 +194,7 @@ A canonical skill that has been claimed by a real contributor with Class C evide
 _Avoid_: claimed skill, owned skill.
 
 **Origin Contributor**:
-The contributor whose qualified Named Skill holds current Origin in a generic bucket. Current Origin is merit-based and transferable by approved review, not permanently assigned by chronology (`META.md` §4.1). Exactly one current Origin remains in each claimed eligible bucket, including while contested. Earlier Origin attribution remains permanent as historical achievement; a challenge alone never transfers or vacates current Origin.
+The contributor whose qualified Named Skill holds current Origin in a generic bucket. Origin is **automatic** (founder rulings 2026-10-30, `META.md` §4.1): the build derives it from merit — highest published level, then Trust Magnitude — never from chronology and never by hand (`gaia dev update-named --origin` refuses). Every contender tied at the top merit holds Origin; there is no star floor (a 1★ skill can hold it), and frozen skills compete with their locked Trust Magnitude and grade. A challenge alone never transfers or vacates Origin; it moves only when the merit inputs (evidence, level) change. Historical attribution remains permanent as **source attribution**: frontmatter `origin` is historical, non-authoritative attribution of where a skill came from, and builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 _Avoid_: owner, author, creator.
 
 **Named Contributors**:
@@ -267,7 +269,7 @@ _Yggdrasil II (2026-07-07) updates these relationships. Legacy Yggdrasil I copy 
 > **Dev:** "Karpathy demonstrated `/autoresearch` — does that make it a Named Skill?"
 > **Maintainer:** "It does, but only after `gaia propose` lands with Class C evidence or stronger. Until then it sits in **Intake**. Once accepted, Karpathy becomes the **Origin Contributor** and the skill ranks up to **Named** (2★)."
 > **Dev:** "And if `/autoresearch` climbs to Ultimate rank, the same contributor stays attached as it climbs?"
-> **Maintainer:** "The historical attribution stays attached, even at 6★. Current Origin can transfer through approved merit-based review if another qualified implementation earns it; a challenge alone cannot remove it."
+> **Maintainer:** "The source attribution stays attached, even at 6★. Current Origin is automatic: if another implementation reaches higher merit (level, then Trust Magnitude), the build gives Origin to it, and tied top contenders share it. A challenge alone cannot remove it."
 > **Dev:** "Can two fusion skills fuse into a new fusion?"
 > **Maintainer:** "They can. Fusion isn't restricted to basics-only; a `fusion`-type skill can compose with another and the result is still `fusion` by **type**. Where it lands on the star axis — 4★ **Extra**, 5★ **Ultimate**, 6★ **Apex** (Suite branch) — is a **rank** question, decided by Trust Magnitude at curation, not by the type."
 
@@ -505,7 +507,7 @@ Single source of truth for CI grep. Any term below appearing in user-facing copy
 - `Pure / Undeveloped` — section label that conflates tier and stars axes; section header is **Basics**, and a 0★ skill can carry the **Pure** pill inline
 - `Pure skill` — as tier synonym; "Pure" is only a 0★ stars-axis descriptor
 - `rank` / `level` / `tier` — when used alone to mean the **stars axis** (these are reserved for the rank-name label, the verbs, and the tier taxonomy respectively)
-- `rarity` / `Rarity` / `rare` / `epic` / `uncommon` — the rarity axis is removed (see Rarity section above). Do not introduce new references in CLI copy, docs, agent skills, or curation workflows.
+- `rarity` / `Rarity` / `rare` / `epic` / `uncommon` — the rarity axis is removed (see Rarity section above). Do not introduce new references in CLI copy, docs, agent skills, or curation workflows. The ban covers the Yggdrasil taxonomy, not Arbor (`registry/arbor/**`, `docs/graph/arbor/**`).
 - `Skill lifecycle` — diagram name; use **Ascension Cycle**
 - `standalone skill` / `solo skill` — for Unique; use **Unique Skill**
 - `Top contributors` / `Named contributors section` — section; use **Hall of Heroes**

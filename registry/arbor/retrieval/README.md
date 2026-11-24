@@ -1,0 +1,113 @@
+# Arbor retrieval index
+
+The Tree publishes [`gaia.skill-index/v2`](../contracts/skill-index.schema.json)
+at `docs/graph/arbor/skill-index.json` (public path `/graph/arbor/skill-index.json`).
+`gaia dev docs` builds it from a freshly generated `registry/named-skills.json`
+(Class P) and this directory's `expansions.json`, as its own build step
+(`arbor-skill-index`), so a failure there never blocks Arbor replay, edges or
+runtime publication. This artifact contains no `invocation`, deny list, consumer
+installability assessments, relevance floor, or floor calibration. The legacy
+`installable`/`unreachable` fields reflect link shape and registry metadata, not
+verified installability. Missing or stale expansions leave a skill indexed on
+its original fields; stale rows have `retrieval.stale: true` and no expansion
+phrases or terms.
+
+`sourceRevision` is a content-addressed named-corpus revision, not a Git commit.
+It equals `sourceDigest`: `sha256:` plus the SHA-256 of the same normalized input.
+The input is compact, ASCII-escaped JSON sorted by object key, containing the
+latest declared `updatedAt` day and the deduplicated named rows sorted by ID in
+their classified or unclassified group. Only builder-consumed skill fields and
+the two consumed link fields are included. The projection generation clock,
+other fields, and the expansions themselves are excluded from this **named**
+revision. Changes to used expansions still change the artifact and are checked
+byte for byte. `generatedAt` is midnight UTC of that latest declared day, not
+build, publication, or consumer acquisition time. It is a calendar-day stamp,
+so by design it can be up to one UTC day ahead of the wall clock: a curator
+east of UTC writes their local date, which the future-date rule below accepts
+up to UTC+14. Consumers must not read it as a build time.
+
+**Required named fields.** `registry/schema/namedSkill.schema.json` requires
+`name`, `contributor` and a `description` of at least 10 characters, so the
+contract keeps them required and non-empty. The builder never invents a value:
+a record missing or emptying one of them stops the build with an error naming
+the skill id.
+
+**Future dates.** A record whose `updatedAt` is later than the current date in
+every time zone would make `generatedAt` claim a future day. The CLI stamps
+`updatedAt` with the curator's local date, so the comparison is against the
+date in the furthest-ahead zone (UTC+14), not UTC: a curator east of UTC is
+never flagged for a date their own CLI wrote. Such a record is flagged by name:
+`gaia dev docs --check` and the standalone `check` fail, and `build` / `gaia dev
+docs` warn. Dates are validated first, so a malformed one is reported with its
+skill id. The flag never changes the bytes.
+
+**Drift gating.** `gaia dev docs --check` treats the index like the named mirror
+(`docs/graph/named/index.json`, `evaluateNamedIndexFreshness`). Routine drift is
+warn-only: only per-skill `trust.trustNumber` / `trust.grade` and the values
+derived from named records (`generatedAt`, `sourceDigest`, `sourceRevision`)
+moved. Structural drift is a hard failure: a skill added or removed, any change
+to text, tags, links, level, expansions, terms, stats or the schema envelope.
+`gaia dev docs` (write mode) always republishes the exact bytes.
+
+```sh
+python scripts/buildArborSkillIndex.py plan
+python scripts/buildArborSkillIndex.py plan --projection /path/to/named-skills.json
+python scripts/buildArborSkillIndex.py build
+python scripts/buildArborSkillIndex.py check                          # read-only, exact bytes
+```
+
+All three print `Input: <label> (sha256 <12 hex>)` on stderr. Without
+`--projection` they regenerate a fresh candidate with the Tree's own
+`generateNamedIndex.py` (`--no-frontmatter-sync`, scratch directory, about
+seven seconds, needs the assembled `registry/gaia.json`; run `gaia dev docs` if
+it is missing), exactly the input `gaia dev docs` uses. They never trust the
+gitignored Class P cache: an mtime comparison cannot see a deleted record.
+
+**Which check gates CI.** The standalone `check` is strict: it compares exact
+bytes and fails on any drift, routine trust/date drift included, which makes
+it the tool for confirming a regeneration landed. The CI gate is `gaia dev docs
+--check` (`python scripts/build_docs.py --check`), which applies the
+routine/structural gating above, so routine drift that fails the standalone
+`check` only warns in CI.
+
+`plan` lists missing and stale IDs with expected fingerprints (and stored
+fingerprints when present), counts current expansions, and lists orphan IDs.
+It does not generate data. Expansion changes remain reviewed data changes; the
+builder and CI do not contact a model or the network.
+
+## Expansion provenance
+
+The three expansion files were imported as byte-for-byte copies of
+`packages/core/bench/corpus/` in the Skill Heaven repository; since the
+2026-11-24 refresh below, only `expansions.raw.jsonl` and
+`expansions.rejected.json` still are. Upstream commit
+`75a7c0d1f3762391e48ecc5810140faa0bee5e07` credits Gemini 4 Argon for the
+refresh: its diff adds terms for 53 skills, restamps five with unchanged texts,
+drops seven, and leaves 342 rows unchanged. The raw data has 400 metadata-only
+IDs and 2,835 phrases; the rejected list is empty and the cutoff is none.
+
+The predecessor `59e21fa122efcfe0f3624e1a525b4e7eb96bdc41` contains mixed
+credited authors. Individual legacy generation identities are unknown unless
+explicitly sourced; the refresh credit is not attribution for every row.
+
+**Refresh, 2026-11-24 (founder decision A4 = B on #2490).** `expansions.json`
+was regenerated with Skill Heaven's own
+`packages/core/scripts/filter-expansions.ts --rank-cutoff none` (Skill Heaven
+`cc8888d5`, run with `tsx@4.19.2`), with its `named-projection.json` replaced by
+the Tree's fresh `generateNamedIndex.py` candidate (Tree `5e9e12d7`). Run
+against its original snapshot, the same command reproduces the 75a7c0d bytes
+exactly. Against the current Tree it changes three rows and nothing else:
+
+- `google-deepmind/workflow-skill-creator` (a title was added) and
+  `mattpocock/grill-me` (`genericSkillRef` moved from `grill-me` to
+  `interview-me`) get their `expandedFrom` re-stamped. Their phrasings were
+  reviewed against the current text and kept; none was added, removed or edited.
+- `gaiabot/repo-docs-before-pr` is dropped, because its named record was
+  removed from the Tree (`58ce323de`). The filter skips it as an unknown ID. Its
+  row stays in `expansions.raw.jsonl`, the unfiltered generator record.
+
+`expansions.json` now holds 399 skills and 2,827 phrases. `plan` reports corpus
+482, current 399, missing 83, stale 0, orphaned 0. The 83 skills with no
+expansion are out of this sprint by founder decision A4 = B (2026-11-23: "no its
+not, file backlog"). They are backlog, tracked in #2517; until then they stay
+indexed on their original fields only.

@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "b4bec8a9554be6088dc0a08f762b54b80a6527f7a8052c86bc833c3879f9a5cd",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "71f1bf7cc36dcb793a928f68a1e9f04639c2c42ac47c902efcccafed0788b8ef",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "8f10dd9a8fd7b28579a9750c8b3847fafe51c28b8f4defa212629aa2f531e06c",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "favorchurch — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 27-34, 77-92, 110-146 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/update-unique-churches/SKILL.md (sha256 71f1bf7cc36dcb793a928f68a1e9f04639c2c42ac47c902efcccafed0788b8ef); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes the live recount with an authenticated Sheets connection. After uncaptured entries have been classified and the payload has no unmapped rows, the workflow writes the normalized table and logs the update without asking again.",
+            "declarationId": "arbor-ultra-126.favorchurch.update-unique-churches.v1",
+            "declarationSource": "f436744ecf50f06cae1e63c1a80c5aa83d14595a363d1e092b0f14938adc5760",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "write-normalized-tally-to-shared-sheet",
+            "interpretationSource": null,
+            "rationale": "The build requires “no UNMAPPED” (line 114). The next heading is “Write back” (line 118), followed by a shared table write (lines 120–127) and the instruction to “append a dated” update-log row (line 129). Verification is a reread after writing (lines 144–146). Falsified if the workflow reaches completion with a valid payload but only produces local files, without the live update.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "314ea79bbefcc3fa8a84b11d49ef660ce096757330102c8a172ef8353ccf04d9",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "28380514302eba504778508f575bc56516302a12c1159ab1cde716e7d14483d1",
+          "id": "favorchurch/update-unique-churches"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "f436744ecf50f06cae1e63c1a80c5aa83d14595a363d1e092b0f14938adc5760"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "8f10dd9a8fd7b28579a9750c8b3847fafe51c28b8f4defa212629aa2f531e06c",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "28380514302eba504778508f575bc56516302a12c1159ab1cde716e7d14483d1",
+    "id": "favorchurch/update-unique-churches"
+  }
+}

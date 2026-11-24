@@ -2,7 +2,7 @@
 <html lang="en" data-icon-base="../assets/icons.svg">
 
 <head>
-  <script>window.GAIA_VERSION = "9.5.0";</script>
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -16,9 +16,9 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
-  <link rel="stylesheet" href="../css/tokens.css?v=9.5.0">
-  <link rel="stylesheet" href="../css/styles.css?v=9.5.0">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.0">
+  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
   <style>
     *,
     *::before,
@@ -947,10 +947,10 @@
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
-  <script src="../js/mounts.js?v=9.5.0"></script>
-  <script src="../js/site-nav.js?v=9.5.0"></script>
-  <script src="../js/icons.js?v=9.5.0"></script>
-  <script src="../js/ui.js?v=9.5.0"></script>
+  <script src="../js/mounts.js?v=9.5.1"></script>
+  <script src="../js/site-nav.js?v=9.5.1"></script>
+  <script src="../js/icons.js?v=9.5.1"></script>
+  <script src="../js/ui.js?v=9.5.1"></script>
 
 
 
@@ -962,7 +962,7 @@
     <span class="nav-sep">/</span>
     <span class="nav-crumb current">CLI Reference</span>
     <div class="nav-spacer"></div>
-    <span class="nav-version">v9.5.0</span>
+    <span class="nav-version">v9.5.1</span>
   </nav>
 
   <div class="page-layout">
@@ -1761,7 +1761,7 @@
             <ul class="cmd-desc">
               <li>Submits a proposal to claim an unclaimed canonical skill.</li>
               <li>Requires Grade C (Bronze) evidence or better to propose.</li>
-              <li>Attaches your name as the official Origin Contributor on approval.</li>
+              <li>Writes an intake batch, the Named Skill file (<code>registry/named/&lt;contributor&gt;/&lt;skill-name&gt;.md</code>) and a <code>propose</code> event in your skill-tree timeline locally, then opens a GitHub intake issue for review. Origin is derived from merit, not granted by the proposal.</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -1784,7 +1784,7 @@
                 </tr>
                 <tr>
                   <td>--no-pr</td>
-                  <td>Write the proposal locally without opening a GitHub PR.</td>
+                  <td>Skip only the GitHub intake issue. The intake batch, Named Skill file and <code>propose</code> timeline event are still written locally.</td>
                   <td>false</td>
                 </tr>
               </tbody>
@@ -3675,7 +3675,7 @@
 
   <!-- footer -->
   <div id="site-footer-mount"></div>
-  <script src="../js/site-footer.js?v=9.5.0"></script>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
 
   <script>
     /* Sidebar scroll-spy */

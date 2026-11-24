@@ -6007,6 +6007,26 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
+    "leonxlnx/cook": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/Leonxlnx/cook/blob/main/SKILL.md",
+        "owner": "Leonxlnx",
+        "repo": "cook",
+        "ref": "main",
+        "subpath": "",
+        "entrypoint": "SKILL.md",
+        "installSubpath": ""
+      },
+      "currentSkillContentSha256": "d2fadaf25a182e24a8df1b61b9770a58eea4f4dab34fe86e6fae81a72d0d0ab8",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
     "leonxlnx/gpt-tasteskill": {
       "state": "unknown",
       "reason": "not-observed",

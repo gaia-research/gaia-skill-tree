@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Assemble import-ready Arbor source records from the Arbor I seed manifest.
+"""Assemble import-ready Arbor source records from an Arbor seed manifest.
+
+Written for the Arbor I seed (the default `--seed`); `--seed` applies the same
+rules to another campaign's manifest.
 
 This is a campaign-local authoring aid, not a new Arbor contract. It reads
 `seed.json` (the reviewable authoring source), pins every skill to the exact
@@ -11,6 +14,18 @@ script never writes into `registry/arbor/`.
     python founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py            # write records/
     python founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py --check    # records == store?
     python founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py --list-digests
+    python founder/reports/arbor-i-seed-2026-11-10/seed/assemble.py --seed OTHER/seed.json --out DIR
+
+`--seed` assembles another campaign's seed manifest with the same rules (for
+example `founder/reports/arbor-ultra-126-2026-11-22/seed/seed.json`). A skill
+entry may carry its own `authority` object; its keys replace the seed-level
+template keys for that entry only, so one re-issued claim can name who changed
+it without touching the others. An edge whose endpoint carries such an override
+is refused, because the edge wording has no per-entry template.
+
+`--check` compares each record with `records/` (or `--out`) and with the store.
+When that directory does not exist, as for a seed whose records were never
+committed, it compares with the store only and says so.
 
 Attribution follows the founder ruling of 2026-11-11: the owner of the canonical
 skill is the primary attribution and the drafting agent is the supporting
@@ -87,7 +102,7 @@ def sourceLine(entry: dict) -> str:
 
 
 def claimAuthority(seed: dict, entry: dict, lines: str) -> dict:
-    template = seed["authority"]
+    template = {**seed["authority"], **entry.get("authority", {})}
     return {
         "actor": template["claimActor"].format(
             owner=entry["owner"], supportingAuthor=template["supportingAuthor"]
@@ -102,6 +117,10 @@ def edgeAuthority(seed: dict, fromEntry: dict, toEntry: dict, lines: str) -> dic
     if fromEntry["owner"] != toEntry["owner"]:
         raise SeedError(
             "an edge between skills with different owners needs its own attribution wording"
+        )
+    if "authority" in fromEntry or "authority" in toEntry:
+        raise SeedError(
+            "an edge whose endpoint has a per-entry authority override needs its own attribution wording"
         )
     template = seed["authority"]
     sources = "from: " + sourceLine(fromEntry) + "; to: " + sourceLine(toEntry)
@@ -177,10 +196,13 @@ def main() -> int:
         help="print the store-relative source path of every seed record, for removal before a re-issue",
     )
     parser.add_argument("--declared-at")
-    parser.add_argument("--out", default=str(HERE / "records"))
+    parser.add_argument("--seed", default=str(HERE / "seed.json"), help="seed manifest (default: this campaign's)")
+    parser.add_argument("--out", help="records directory (default: records/ beside the seed)")
     args = parser.parse_args()
 
-    seed = json.loads((HERE / "seed.json").read_text(encoding="utf-8"))
+    seedPath = Path(args.seed)
+    seed = json.loads(seedPath.read_text(encoding="utf-8"))
+    args.out = args.out or str(seedPath.resolve().parent / "records")
     try:
         records = buildRecords(
             seed, args.declared_at, strict=not (args.check or args.list_digests)
@@ -195,6 +217,9 @@ def main() -> int:
         return 0
 
     out = Path(args.out)
+    storeOnly = args.check and not out.is_dir()
+    if storeOnly:
+        print(f"note     {out} does not exist; comparing with the store only")
     failures = 0
     for relative, record in sorted(records.items()):
         path = out / relative
@@ -205,7 +230,7 @@ def main() -> int:
             / SOURCE_DIRECTORIES[record["schema"]] / f"{digest}.json"
         )
         if args.check:
-            onDisk = path.read_text(encoding="utf-8") if path.is_file() else None
+            onDisk = text if storeOnly else (path.read_text(encoding="utf-8") if path.is_file() else None)
             inStore = stored.is_file() and stored.read_bytes() == canonicalBytes(record) + b"\n"
             state = "ok" if (onDisk == text and inStore) else "MISMATCH"
             failures += state != "ok"
@@ -221,12 +246,20 @@ def main() -> int:
     return 1 if failures else 0
 
 
+def campaignPrefix(seed: dict) -> str:
+    """The declarationId prefix this seed issues, e.g. `arbor-i-seed.`."""
+
+    ids = [entry["declarationId"] for entry in seed["skills"].values() if entry.get("claims")]
+    ids += [edge["declarationId"] for edge in seed["edges"]]
+    return ids[0].split(".", 1)[0] + "." if ids else "\0"
+
+
 def reportStrays(seed: dict, records: dict[str, dict], out: Path) -> int:
     """Report what `--check` would otherwise miss; return the failure count."""
 
     failures = 0
     expected = {str(out / relative) for relative in records}
-    for path in sorted(out.rglob("*.json")):
+    for path in sorted(out.rglob("*.json")) if out.is_dir() else []:
         if str(path) not in expected:
             failures += 1
             print(f"STRAY    {path.relative_to(out)} is in records/ but not in the seed")
@@ -244,7 +277,7 @@ def reportStrays(seed: dict, records: dict[str, dict], out: Path) -> int:
             relative = f"{directory.name}/{path.name}"
             if relative not in produced:
                 declarationId = json.loads(path.read_text(encoding="utf-8")).get("declarationId")
-                leftover = str(declarationId).startswith("arbor-i-seed.")
+                leftover = str(declarationId).startswith(campaignPrefix(seed))
                 failures += leftover
                 print(f"{'LEFTOVER' if leftover else 'other   '} {path.stem[:12]} {declarationId}")
 

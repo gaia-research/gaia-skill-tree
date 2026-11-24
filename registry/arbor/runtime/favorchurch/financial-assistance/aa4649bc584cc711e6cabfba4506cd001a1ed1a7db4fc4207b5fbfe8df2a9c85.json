@@ -1,0 +1,68 @@
+{
+  "applicability": {
+    "applicable": true,
+    "behavioralSha256": "35683449c69085a40d59d34df26fde53c9c0a17a7cc133a98e01bea23fa2f857",
+    "canonical": "behavior-equivalent",
+    "identityVersion": "gaia.arbor-behavioral-identity/v1",
+    "instruction": {
+      "baselineSha256": "ac7dc2a60b3eeaa0d00d136474bb98e00db553f1569c87da217575f9acfa19c2",
+      "refKind": "mutable",
+      "status": "baseline-observed"
+    }
+  },
+  "inputDigest": "d1bdf5ec1a5de87882a093c481d319dd2e4684ac247f1c8b7e55706b476a09e2",
+  "lenses": {
+    "claims": {
+      "profile": {
+        "claims": [
+          {
+            "authority": {
+              "actor": "favorchurch — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+              "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 64-76, 147-170, 186-217 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/financial-assistance/SKILL.md (sha256 ac7dc2a60b3eeaa0d00d136474bb98e00db553f1569c87da217575f9acfa19c2); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+            },
+            "benchmarkSources": [],
+            "conditions": "A person invokes a tracker update or coupon assignment explicitly, and the connected tools and required applicant information are available. This claim covers those Sheets writes only; a request merely to check, review, or process defaults to dry run. The ordinary email send waits for a go-signal.",
+            "declarationId": "arbor-ultra-126.favorchurch.financial-assistance.v1",
+            "declarationSource": "93b2f55efc01daa0d4a8755f38a5f410f4c64e631b70b5f937cdec671e5d64e2",
+            "declaredAt": "2026-11-21T23:42:19Z",
+            "facet": "human-led",
+            "id": "update-tracker-and-allocate-coupons",
+            "interpretationSource": null,
+            "rationale": "“Proceed with writes” is the instruction for explicitly requested write modes (line 76). The tracker phase writes and then rereads rows (lines 147–155); the assignment phase says “Write in that row” (line 166). The later send checkpoint (lines 186 and 202–217) does not precede these spreadsheet writes. Falsified if an unambiguous coupon assignment completes with no write to the coupon tab.",
+            "support": "expert-declared"
+          }
+        ],
+        "inputDigest": "41673ae3705854689903faa012b852e422c50d7e6e19ccd64dbf3bf9ce0c9472",
+        "schema": "gaia.arbor-profile/v1",
+        "skill": {
+          "contentSha256": "aa4649bc584cc711e6cabfba4506cd001a1ed1a7db4fc4207b5fbfe8df2a9c85",
+          "id": "favorchurch/financial-assistance"
+        },
+        "sources": {
+          "benchmarkReceipts": [],
+          "declarations": [
+            "93b2f55efc01daa0d4a8755f38a5f410f4c64e631b70b5f937cdec671e5d64e2"
+          ],
+          "interpretations": []
+        }
+      },
+      "sourceDigest": "d1bdf5ec1a5de87882a093c481d319dd2e4684ac247f1c8b7e55706b476a09e2",
+      "status": "present"
+    },
+    "hellHeaven": {
+      "result": null,
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    },
+    "interactions": {
+      "edges": [],
+      "sourceDigest": null,
+      "status": "absent-no-accepted-record"
+    }
+  },
+  "schema": "gaia.arbor-runtime/v1",
+  "subject": {
+    "contentSha256": "aa4649bc584cc711e6cabfba4506cd001a1ed1a7db4fc4207b5fbfe8df2a9c85",
+    "id": "favorchurch/financial-assistance"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "run": "20261114-leonxlnx-cook",
+  "phase": 5,
+  "state": "ingested + appraised (TM 126.75, Grade A); awaiting founder calibration decision",
+  "updated": "2026-11-14",
+  "tracking": "https://github.com/gaia-research/gaia-skill-tree/issues/2446",
+  "intake": "https://github.com/gaia-research/gaia-skill-tree/issues/2452",
+  "batchId": "content-4bf605e80e9eefa6a47b772b7b001dfd7edb556f72cc15dab2bf84be138d5e9f-from-file",
+  "prs": [],
+  "source": {
+    "repo": "https://github.com/Leonxlnx/cook",
+    "revision": "b23cac6fd9439dfddcab61b14808e7bf72549b46",
+    "skillSha256": "110a9fe3a94c8d0b52c32ee3ed526d0ed4ea16d73ef9dd0c0d129dbbacf29585",
+    "license": "MIT"
+  },
+  "artifacts": {
+    "packet": {
+      "path": "registry-for-review/discovery-packets/leonxlnx-cook-4043b9f0b8bf9afc18f26cbf1f1b546d307b4457d648e1d0c4dfe3cc364924a9.json",
+      "sha256": "2a630cbf1a8c610872db76ce18c9ad51c48233a19896d42f6641396c96e9d71e",
+      "validator": "VALID discovery-packet-v2",
+      "decision": "DEFER/PREFILL_AWAITING_WORKER (unmodified prefill output)"
+    },
+    "assessment": {
+      "path": "founder/handovers/2026-11-14-leonxlnx-cook-intake-2446/assessment-receipt.json",
+      "sha256": "6e5ae320e87b6645c98f9853dcb79bfe31a2b380277fbf83eed9acf4277852be",
+      "authority": "advisory",
+      "principles": "all unknown by design (--jev off)"
+    },
+    "scout": {
+      "path": "founder/handovers/2026-11-14-leonxlnx-cook-intake-2446/ev-scout-packet.md",
+      "sha256": "db421d9875f53dea701549de0c01f3e96025bab1203ba9a77de9d9f2e72ba9b7"
+    },
+    "evidence": {
+      "manifest": "founder/handovers/2026-11-14-leonxlnx-cook-intake-2446/evidence/ingest-manifest.json",
+      "audit": "evidence/adversarial-audit.md",
+      "scout": "evidence/ev-scout.md"
+    }
+  },
+  "outstandingHumanDecisions": [
+    "calibration of leonxlnx/cook (band says 4\u2605; recommend 3\u2605 \u2014 see HANDOFF)"
+  ],
+  "nextCommand": "gaia dev calibrate leonxlnx/cook <N\u2605> --no-build in .worktrees/intake-2452; then single build, scripts/review_meta_close.py stage/validate, push, independent review, merge, /gaia-intake-close",
+  "carrierBranch": "review/meta/leonxlnx--cook",
+  "carrierCommit": "c2fde76b562628d9178badd02535da09b69dcc3e",
+  "pr": "https://github.com/gaia-research/gaia-skill-tree/pull/2455",
+  "prBranch": "review/meta/intake-2452",
+  "worktree": ".worktrees/intake-2452 (uncommitted ingest: generic node, named skill, 5 evidence rows)"
+}
