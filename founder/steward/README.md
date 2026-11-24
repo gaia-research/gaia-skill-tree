@@ -323,6 +323,31 @@ The shipped policy has `writesEnabled: false`. With the authority record open, n
 closure plan or action is emitted. In an explicitly approved fixture, disabling
 writes reports proven items as `ready (writes disabled)`; neither case can close.
 
+A bounded pilot is a separate, narrower path through the same executor, and it is not current authorization:
+`steward_issue_close.py --pilot-decision <id>` admits only the exact `(key, issue)` pairs of a reviewed spec in
+`PILOT_SPECS`, and only while the founder record of that id is decided, approved, carries the spec's digest and is
+byte-identical to the record on `main` of the pilot repository (fetched afresh before the gate, the reservation, the
+marker and the close, so approval is the merged record and a revocation on `main` stops every host). It neither reads nor
+changes `writesEnabled`. Its cap, replay protection and in-flight attempts live on the shared ref
+`steward/evidence-pilot-<id>` of the pilot repository (the ledger remote must resolve to it for fetch and push). That ref
+is inside the protected `steward/evidence-*` namespace (founder decision S2, 2026-11-23), so it is permanent and
+append-only: the repository ruleset forbids deleting or rewriting it, and `scripts/check_steward_evidence_protection.py`
+proves the namespace is covered. A pilot ledger, once created, cannot be cleaned up. Recovery never abandons an attempt
+younger than 30 minutes (a floor that assumes roughly synchronized host clocks), and a run re-checks the record on `main`
+and re-reads its own attempt (and checks that the record's bytes are still the ones the attempt was reserved under)
+before posting its marker and before closing; under clock skew that re-read is the backstop. An attempt that posted its
+own marker and then stopped before the close (a transient failure of those checks, or a crash) is resumed by
+`--pilot-recover` under the same attempt, from the checkout that reserved it only and only if the issue was neither
+closed nor reopened since the reservation (by position in GitHub's close/reopen history against the count and digest
+the reservation recorded, never by a clock), with every check run again: no second marker is posted, and missing payload
+parts and the close are written. Any other marker, a close or reopen since the reservation, or an unreadable event
+history is a founder decision (a reopened issue is never re-closed). Recovery writes to the permanent ledger only with the
+pilot's authority, records a close only when the history shows exactly one close by our closer with the planned reason,
+and never abandons an attempt whose issue was closed or reopened since the reservation. Under a pilot, a repeat of a closed pair exits 2
+(`pilot-replay`), never 0. The reservation is taken before any forge write. The
+downstream umbrella check is enforced unconditionally. The procedure and its residual limits are in
+`gaia-steward-issue-hygiene` and `founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md`.
+
 The executor does not trust the action file. `scripts/steward_issue_close.py` re-derives the
 proof from the checkout (writes, rule, A5 workflows, per-run cap, receipt path, census, manifest
 digest, closing comments) and exits 2 on any gap, before a forge is built. It re-reads the live
@@ -338,7 +363,7 @@ Closures are exactly-once: the runner never emits a pair already recorded in the
 a receipts file, and such a pair is skipped with no forge call and no new receipt. A live re-read
 that finds the issue already closed, without our receipt, writes an `already-closed` receipt. Exit
 codes are documented in `gaia-steward-issue-hygiene` (0 done, 1 failed or blocked-identity, 2 refused,
-3 blocked). An exit-2 refusal is recorded as a `refused` outcome with a reason code: the step settles, and a later
+3 blocked, and for a pilot only (`--pilot-decision` or `GAIA_STEWARD_ISSUE_HYGIENE_PILOT`), 4 when the outcome is not `closed`). An exit-2 refusal is recorded as a `refused` outcome with a reason code: the step settles, and a later
 emission may try the pair again. Three refusals of one pair escalate to one founder question (`closure-refused`).
 
 A pair the steward closed is never closed again, even when a person reopens it. The sensor raises one founder note

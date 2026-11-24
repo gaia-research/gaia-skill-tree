@@ -205,6 +205,49 @@ class GhForge:
                           "createdAt": row.get("created_at"), "updatedAt": row.get("updated_at")})
         return found
 
+    def listStateEvents(self, number: int) -> list[dict]:
+        """Every ``closed`` and ``reopened`` event of the issue, oldest first, as ``{event, createdAt, actor}``.
+
+        The whole event history is walked; an incomplete walk or a malformed row raises (fail closed), so a caller can never
+        mistake an unread close for no close. The issue's live state (and ``closed_at``) must agree with the last event, or it
+        raises too. Used by pilot recovery, which must never re-close an issue a person reopened."""
+        from steward_issue_census import Response, listAll
+
+        start = f"{GITHUB_API}/repos/{self.repo}/issues/{number}/events?per_page={PAGE_SIZE}&page=1"
+
+        def fetch(url: str) -> Response:
+            path = url.removeprefix(f"{GITHUB_API}/repos/{self.repo}")
+            headers, rows = self.call("GET", path)
+            return Response(200, headers, json.dumps(rows))
+
+        listing = listAll(start, fetch)
+        if listing.reason:
+            raise ForgeBlockedError(f"event-history-incomplete:{listing.reason}")
+        found = []
+        for row in listing.rows:
+            if not isinstance(row, dict) or not isinstance(row.get("event"), str):
+                raise ForgeBlockedError("malformed-event-row")
+            if row["event"] not in ("closed", "reopened"):
+                continue
+            actor = row.get("actor") if isinstance(row.get("actor"), dict) else {}
+            if not isinstance(row.get("created_at"), str):
+                raise ForgeBlockedError("malformed-event-time")
+            found.append({"event": row["event"], "createdAt": row["created_at"], "actor": actor.get("login")})
+        # Independent completeness cross-check: an empty or short page with no Link would otherwise read as "no events".
+        # The issue's own state must agree with the last close/reopen event, and a closed_at needs a close in the history.
+        _, issue = self.call("GET", f"/issues/{number}")
+        state = issue.get("state") if isinstance(issue, dict) else None
+        if state not in ("open", "closed"):
+            raise ForgeBlockedError("event-history-unverifiable:issue-state")
+        last = found[-1]["event"] if found else None
+        if state == "closed" and last != "closed":
+            raise ForgeBlockedError("event-history-inconsistent:closed-without-close-event")
+        if state == "open" and last not in (None, "reopened"):
+            raise ForgeBlockedError("event-history-inconsistent:open-after-close-event")
+        if issue.get("closed_at") and not any(event["event"] == "closed" for event in found):
+            raise ForgeBlockedError("event-history-inconsistent:closed-at-without-close-event")
+        return found
+
     def addComment(self, number: int, body: str) -> str | None:
         headers, data = self.call("POST", f"/issues/{number}/comments", {"body": body})
         return data.get("html_url") if isinstance(data, dict) else None
