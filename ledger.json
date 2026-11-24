@@ -1,5 +1,5 @@
 {
- "generation": 2153,
+ "generation": 2154,
  "lane": {
   "entries": [
    {
@@ -6981,13 +6981,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-11-24T09:14:44.024466Z",
-   "expiresAt": "2026-11-24T10:05:03.890189Z",
-   "holder": "run-20261123T041231Z-5d4ed4e6"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -174491,7 +174485,8 @@
    "costUsd": 0.0,
    "decisions": [],
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
-   "finishedAt": null,
+   "error": "StateError: Steward scan lock exists at /data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/.scan.lock; another scan is active or a prior process crashed. Refusing to continue; remove the lock only after confirming no scan is running.",
+   "finishedAt": "2026-11-24T09:40:41.578290Z",
    "floor": {
     "branch": "dev/steward-continuation-2026-11-23",
     "ok": true,
@@ -174511,7 +174506,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "run failed: StateError: Steward scan lock exists at /data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/.scan.lock; another scan is active or a prior process crashed. Refusing to continue; remove the lock only after confirming no scan is running.",
    "options": {
     "afk": false,
     "agents": true,
@@ -175595,7 +175590,7 @@
    "sequence": 65,
    "sourceHead": "df2f8a2ba6d47f39e3b72318d167c1ef16db8ece",
    "startedAt": "2026-11-23T04:12:31.316613Z",
-   "status": "active",
+   "status": "failed",
    "steps": [
     {
      "at": "2026-11-23T04:12:31.316613Z",
@@ -175692,7 +175687,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:35:03.890720Z",
+ "updatedAt": "2026-11-24T09:40:43.373310Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
