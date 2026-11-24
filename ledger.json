@@ -1,5 +1,5 @@
 {
- "generation": 2174,
+ "generation": 2175,
  "lane": {
   "entries": [
    {
@@ -177501,7 +177501,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T17:21:35.837287Z",
+ "updatedAt": "2026-11-24T17:27:48.388028Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185732,6 +185732,7 @@
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
+   "blockedReason": "mechanical verification (steward-20261124T172221Z-705fa223bdd9e1f6): rejected - a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/pr-guards.yml: the diff does not apply to the baseline (hunk context does not match the baseline); new debt appe",
    "branch": "steward/b/workflow-hygiene-8b4275035138",
    "build": {
     "agentId": "hydrogen-builder-8b4275035138",
@@ -185743,6 +185744,9 @@
     "recordedAt": "2026-11-24T09:22:30.817325Z",
     "summary": "Add job-level timeout-minutes (guards: 5) to .github/workflows/pr-guards.yml from sampled history (commit 3c0319b10)."
    },
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T04:32:17.920118Z",
    "debtId": "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
    "dispatchId": "dispatch-c5e21ac7adb84da03dd1",
@@ -185759,18 +185763,35 @@
      "from": "building",
      "reason": "building for more than 24h without a verified outcome",
      "to": "escalated"
+    },
+    {
+     "at": "2026-11-24T17:27:48.364371Z",
+     "from": "escalated",
+     "reason": "mechanical verification (steward-20261124T172221Z-705fa223bdd9e1f6): rejected - a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/pr-guards.yml: the diff does not apply to the baseline (hunk context does not match the baseline); new debt appe",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
    "notes": [],
+   "priorVerifications": [],
    "promptPath": ".gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-8b4275035138.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "escalated",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
-   "verification": null
+   "state": "blocked",
+   "updatedAt": "2026-11-24T17:27:48.364371Z",
+   "verification": {
+    "reasons": [
+     "a workflow edit must be proven to add only job-level timeout-minutes: .github/workflows/pr-guards.yml: the diff does not apply to the baseline (hunk context does not match the baseline)",
+     "new debt appeared since dispatch (attribution could not be computed, failing closed): debt:credential_leak:tests-steward-issuehygiene-test-pilot-replay-har:0c482a7dec2a45cf",
+     "patch attribution not run: the change set is out of scope"
+    ],
+    "recordedAt": "2026-11-24T17:27:48.364371Z",
+    "ruling": "steward-wave2a-reverify-2026-11-24",
+    "stage": "mechanical",
+    "verdict": "reject"
+   }
   },
   "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16": {
    "adoptedBy": "run-20261124T094436Z-9fd920f0",
