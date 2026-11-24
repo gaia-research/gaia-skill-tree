@@ -1,5 +1,5 @@
 {
- "generation": 2179,
+ "generation": 2180,
  "lane": {
   "entries": [
    {
@@ -6875,14 +6875,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T18:39:23.299762Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead; verified by pi:reviewer-shared)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-11-24T17:21:35.820286Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T18:39:23.299762Z",
+    "lastVerdict": "accept",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 0,
@@ -174864,6 +174870,11 @@
      "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
      "emittedAt": "2026-11-24T17:42:31.003883Z",
      "idempotencyKey": "integrate:dispatch-0a0c6ee51ad7a136c96b:1",
+     "outcome": {
+      "by": "lead",
+      "decision": "integrate",
+      "mergedSha": "151db59e75d17db46599d40fe7cdcdf4912007fd"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-continuation-2026-11-23",
@@ -174871,7 +174882,8 @@
       "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
       "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-2f47e7c2fe26.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T18:39:23.299728Z",
+     "status": "done",
      "stepId": "integrate:2f47e7c2fe26:1",
      "type": "lead.integrate"
     },
@@ -175005,6 +175017,13 @@
      "at": "2026-11-24T18:39:09.978328Z",
      "by": "lead",
      "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
+     "decision": "integrate",
+     "type": "integrate"
+    },
+    {
+     "at": "2026-11-24T18:39:23.299762Z",
+     "by": "lead",
+     "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
      "decision": "integrate",
      "type": "integrate"
     }
@@ -176205,11 +176224,11 @@
      "stepId": "verify:2f47e7c2fe26:1:reverify:1"
     },
     {
-     "at": "2026-11-24T17:42:31.003883Z",
+     "at": "2026-11-24T18:39:23.299728Z",
      "debtId": "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729",
      "idempotencyKey": "integrate:dispatch-0a0c6ee51ad7a136c96b:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:2f47e7c2fe26:1"
     },
     {
@@ -176249,7 +176268,7 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-11-24T18:39:09.978283Z"
+   "updatedAt": "2026-11-24T18:39:23.299728Z"
   },
   "run-20261124T094436Z-9fd920f0": {
    "actions": [],
@@ -177630,7 +177649,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T18:39:10.016785Z",
+ "updatedAt": "2026-11-24T18:39:23.339837Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -186202,9 +186221,16 @@
      "from": "building",
      "reason": "independent verification by pi:reviewer-shared (pi, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-11-24T18:39:23.299762Z",
+     "from": "verified",
+     "reason": "integrated by lead",
+     "to": "landed"
     }
    ],
    "kind": "workflow_hygiene",
+   "mergedSha": "151db59e75d17db46599d40fe7cdcdf4912007fd",
    "notes": [
     {
      "at": "2026-11-24T17:21:35.820286Z",
@@ -186225,8 +186251,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "verified",
-   "updatedAt": "2026-11-24T17:42:31.003883Z",
+   "state": "landed",
+   "updatedAt": "2026-11-24T18:39:23.299762Z",
    "verification": {
     "agentId": "pi:reviewer-shared",
     "rationale": "All three jobs lack job-level timeouts on current integration HEAD; all three pinned-history refetches were byte-identical and recomputation matched the proposed values. Candidate applies cleanly and preserves remaining workflow structure; YAML parse, coverage check, and 46 focused sensor tests passed.",
