@@ -15,6 +15,21 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-11-24, reconciliation decisions executed)
+
+- All 34 founder cards are executed or routed; see `founder/handovers/pr-reconciliation-2026-11-23/HANDOFF.md` §9.
+- Terra is replaced by `/code-review medium` (≤3 rounds, last fix ships) for cloud Claude sessions (X1/X2/U3).
+- On main this round:
+  - Merged: #2511 (governance alignment; two-Core rule retired for schema changes), #2436, #2509, #2514, #2455, #2519, #2522, #2494 (+#2507; pilot-b approved, pilot not run), and #2523 (Arbor Ultra), landed together with gaia-skill-heaven#256.
+  - Released v9.5.1 (canary), with `gaia-cli` 9.5.1 on PyPI.
+- Held: #2493 (draft, W1 = B; review set done, gates activation).
+- Founder-only follow-ups:
+  - Delete branches (proxy 403).
+  - Rotate RELEASE_PAT (R3).
+  - Decide whether the two-Core rule for 5★/6★ promotions is retired too.
+  - Dismiss the Skill Heaven CodeQL `record.ts` alert.
+  - Merge #2506.
+
 ## State Snapshot (2026-11-23, PR reconciliation round — all open PRs taken to founder gates)
 
 ### TLDR

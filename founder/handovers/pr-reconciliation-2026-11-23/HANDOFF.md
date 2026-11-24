@@ -1,6 +1,6 @@
 # PR reconciliation round — handoff (2026-11-23)
 
-**Status: DECISIONS EXECUTED (2026-11-24); see §9.** The founder decided all 34 cards on 2026-11-23, recorded verbatim in FOUNDER_DECISIONS.md. §9 records what was executed and what still needs the founder. Sections 1–8 are the original 2026-11-23 handoff and are kept as written.
+**Status: DECISIONS EXECUTED; RELEASE v9.5.1 PUBLISHED (2026-11-24); see §9.** The founder decided all 34 cards on 2026-11-23, recorded verbatim in FOUNDER_DECISIONS.md. §9 records what was executed and what still needs the founder. Sections 1–8 are the original 2026-11-23 handoff and are kept as written.
 
 - **Founder review packet** (Artifact, choices are saved to it): see the link in PR #2506 and in the session report.
 - **Choices record:** [`founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md`](../../reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md). Choices are recorded there verbatim before anything is acted on.
@@ -139,7 +139,7 @@ Review of record for every Terra-gated PR was `/code-review medium`, at most thr
 | SH #292 → #256 | A1 = A, in-session "Arbor together" | `cf0bff99` | Parity pin + #256 CI repair + 3 rounds on #256; squashed `239b8f45`. |
 | SH #256 → main | A8 = A | `239b8f45` | Squashed `84468035`. |
 | #2523 dev → main | A8 = A | `5a27b7d6` | Merged `2f6e5726`, back to back with SH #256. |
-| Release | R1 = B, R2 any, R4 = A | pending | See below. |
+| Release #2479 | R1 = B, R2 any, R4 = A | `8a589833` | Merged `5eafdeb7`; tag `v9.5.1` (canary pre-release, artifacts attached) is on main. PyPI `gaia-cli` 9.5.1 published by manual `publish-pypi.yml` dispatch from the tag (R1 note); the tag was confirmed on `main` first (gaia-release §4). #2518 (v9.6.0) closed as superseded: sync-artifacts sets the version per push, and #2518 was built on an older main. |
 
 **Still with the founder**
 - **Branch deletes blocked (proxy HTTP 403):** `dev/upstream-backlog-2026-11`, `inspection/upstream-backlog-2026-11-pause`, `review/meta/leonxlnx--cook`.
