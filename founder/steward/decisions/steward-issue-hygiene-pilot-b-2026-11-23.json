@@ -1,15 +1,20 @@
 {
   "schemaVersion": "steward-decision-v1",
   "id": "steward-issue-hygiene-pilot-b-2026-11-23",
-  "status": "open",
+  "status": "decided",
+  "resolution": "approved",
   "decision": "Authorize a second, exact-ID live issue-hygiene pilot: close #1926, #1929 and #1930 (the garrytan/gbrain child intakes ask-user, brain-ingest-gate and brain-link-discipline), A1-child-curated only, through the canonical executor, with issueHygiene.writesEnabled left false?",
-  "whyItMatters": "The 2026-11-23 pilot (up to two A1/A2 closures) is spent on #1925 and #2229 and is not authority for three more. The executor now enforces a separately authorized, exact-ID pilot (PILOT_SPECS in src/gaia_cli/steward/issuehygiene/executor.py) that admits only these three (key, issue) pairs, A1 only, into a unique pinned receipts file with a budget shared by every checkout, after a census with complete closed-umbrella history, and refuses a closure that could re-fire upstream-approve.yml. It is inert until THIS record is decided and approved: an open record refuses every closure.",
+  "whyItMatters": "CURRENT STATUS: decided, resolution approved (founder decision S3=A, 2026-11-23); the approval takes effect only once this record is merged to main (the executor requires the record byte-identical to main), and executing the pilot is a separate Steward run (S4), not part of the approval. The 2026-11-23 pilot (up to two A1/A2 closures) is spent on #1925 and #2229 and is not authority for three more. The executor now enforces a separately authorized, exact-ID pilot (PILOT_SPECS in src/gaia_cli/steward/issuehygiene/executor.py) that admits only these three (key, issue) pairs, A1 only, into a unique pinned receipts file with a budget shared by every checkout, after a census with complete closed-umbrella history, and refuses a closure that could re-fire upstream-approve.yml. It is inert until THIS record is decided and approved: an open record refuses every closure.",
   "evidence": [
     "Independent Terra High review of PR #2494 at de8b59fe: BLOCKER, the requested pilot authority was not independently enforced at the executor; a cap and an operator action list are not an exact-ID gate.",
     "pilot-spec-sha256: 13d2099ad90cfcfad6a32762f5a1510da404cceeb75e862abe2f76e46c55ef9e",
     "Exact pairs: upstream-candidate:garrytan/gbrain:ask-user #1926, upstream-candidate:garrytan/gbrain:brain-ingest-gate #1929, upstream-candidate:garrytan/gbrain:brain-link-discipline #1930 (A1-child-curated; Q-bfd37238 permits closing baseline garrytan/* children with exact proof).",
     "Not authorized by this record: any other issue, A2-A5 closures, #2020, identifier migration, #2276, the writesEnabled flag, or any closure by a general policy switch.",
-    "Verified at run time, not here: a fresh census, the live re-read of each child, the live umbrella labels and siblings, STEWARD_ISSUE_HYGIENE_V2, and the original pilot-2026-11-23.jsonl receipts (kept separate; this pilot writes only pilot-b-2026-11-23.jsonl)."
+    "Verified at run time, not here: a fresh census, the live re-read of each child, the live umbrella labels and siblings, STEWARD_ISSUE_HYGIENE_V2, and the original pilot-2026-11-23.jsonl receipts (kept separate; this pilot writes only pilot-b-2026-11-23.jsonl).",
+    "Founder decision S3, 2026-11-23, recorded verbatim at founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md (PR #2506): card S3 (pilot-b record) \"Approve #1926/#1929/#1930 A1-only pilot\", choice A \"Approve now\", note (empty), saved 2026-11-23T23:38:40.895Z by the founder (mbtiongson1). Agent reading recorded there: \"Record approval of the pilot-b record (#1926, #1929, #1930; A1 only; cap 3). Execution is not part of this round (S4: Steward runs separately).\"",
+    "Scope unchanged by the approval: exactly the three pairs above, A1-child-curated only, cap 3, repository gaia-research/gaia-skill-tree, receipts pilot-b-2026-11-23.jsonl; the pilot-spec-sha256 line above is the digest the executor checks.",
+    "Review of record: the recommendation below names an independent Terra review. Founder decisions X1=B (\"use /code-review medium max 3 times, then ship the last fix.\") and X2=A (\"terra is a temporary available agent\") made /code-review the review of record for #2494 and its stacked #2507 in this round, in place of Terra.",
+    "Ledger: the pilot ledger ref is steward/evidence-pilot-steward-issue-hygiene-pilot-b-2026-11-23 (founder decision S2=A), permanent and append-only under the steward/evidence-* ruleset."
   ],
   "recommended": "Approve only after the independent Terra review of the executor gate is clean and a fresh census proves exactly these three closures; run them in the documented order, stop on any non-closed outcome, and keep every receipt.",
   "alternative": "Leave the record open: no closure is performed, and the three children stay open for a human to close.",
@@ -18,6 +23,8 @@
     "https://github.com/gaia-research/gaia-skill-tree/pull/2494",
     "founder/steward/decisions/steward-issue-closure-authority.json",
     "src/gaia_cli/steward/issuehygiene/executor.py",
-    "founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md"
+    "founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md",
+    "founder/reports/pr-reconciliation-2026-11-23/FOUNDER_DECISIONS.md",
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2506"
   ]
 }

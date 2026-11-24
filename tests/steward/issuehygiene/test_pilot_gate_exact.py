@@ -545,10 +545,11 @@ def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_
     assert any(v["attempts"] and not v["abandoned"] and not v["closed"] for v in ledger.state(ledger.tip()).values())
 
 
-def test_the_committed_record_is_open_and_names_the_committed_spec():
+def test_the_committed_record_is_approved_and_names_the_committed_spec():
     real = "steward-issue-hygiene-pilot-b-2026-11-23"
     record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{real}.json").read_text())
-    assert record["status"] == "open" and "resolution" not in record, "nothing is authorized until the founder decides it"
+    # Founder decision S3=A (2026-11-23): approved. It authorizes only once merged to main (R6), and only this spec.
+    assert record["status"] == "decided" and record["resolution"] == "approved"
     assert f"pilot-spec-sha256: {pilotSpecDigest(real)}" in record["evidence"], "the record and the spec have drifted apart"
     spec = PILOT_SPECS[real]
     assert spec["maxClosures"] == 3 and [issue for _key, issue in spec["pairs"]] == [1926, 1929, 1930]

@@ -550,11 +550,11 @@ def test_without_a_pilot_a_stale_skip_still_exits_zero(tmp_path, capsys):
 # --- the founder-reviewed scope is untouched ---------------------------------------------------------------------------
 
 
-def test_the_reviewed_spec_and_its_open_record_are_unchanged():
+def test_the_reviewed_spec_and_its_approved_record_are_unchanged():
     from tests.steward.issuehygiene.test_pilot_gate_exact import REPO_ROOT
 
     assert pilotSpecDigest(REAL) == REAL_DIGEST, "PILOT_SPECS changed: the founder record no longer names this scope"
     assert PILOT_SPECS[REAL]["repo"] == REPO
     record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{REAL}.json").read_text(encoding="utf-8"))
-    assert record["status"] == "open" and "resolution" not in record
+    assert record["status"] == "decided" and record["resolution"] == "approved"     # founder decision S3=A, 2026-11-23
     assert f"pilot-spec-sha256: {REAL_DIGEST}" in record["evidence"]
