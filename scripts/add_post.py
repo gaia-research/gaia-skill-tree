@@ -240,11 +240,13 @@ def _esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def _inline(text: str) -> str:
+def _inline(text: str, _outer_codes: Optional[list[str]] = None) -> str:
     """Render inline markdown while treating all source text as untrusted."""
+    if _outer_codes is None:
+        text = text.replace("\x00", "")
     # First protect inline code spans so literal markdown syntax (such as
     # [label](href) or underscores/asterisks) inside backticks stays literal.
-    codes: list[str] = []
+    codes: list[str] = list(_outer_codes or ())
 
     def save_code(m: re.Match) -> str:
         codes.append(m.group(1))
@@ -256,8 +258,17 @@ def _inline(text: str) -> str:
     # do not have emphasis formatting mistakenly applied inside their targets.
     links: list[tuple[str, str]] = []
 
+    def restore_raw_code(raw: str) -> str:
+        return re.sub(
+            r"\x00GAIACODE(\d+)END\x00",
+            lambda km: f"`{codes[int(km.group(1))]}`" if int(km.group(1)) < len(codes) else km.group(0),
+            raw,
+        )
+
     def save_link(m: re.Match) -> str:
-        label, raw_href = m.group(1), m.group(2)
+        # Backticks inside a URL target are literal destination characters, never
+        # code spans, so restore them before link validation and HTML escaping.
+        label, raw_href = m.group(1), restore_raw_code(m.group(2))
         links.append((label, raw_href))
         return f"\x00GAIALINK{len(links) - 1}END\x00"
 
@@ -271,6 +282,15 @@ def _inline(text: str) -> str:
     text = re.sub(r"\*(.+?)\*|_(.+?)_",
                   lambda m: f"<em>{m.group(1) or m.group(2)}</em>", text)
 
+    # Restore code spans only in text contexts before links generate attributes
+    def restore_code(m: re.Match) -> str:
+        idx = int(m.group(1))
+        if idx >= len(codes):
+            return m.group(0)
+        return f"<code>{_esc(codes[idx])}</code>"
+
+    text = re.sub(r"\x00GAIACODE(\d+)END\x00", restore_code, text)
+
     # Restore links with scheme validation, label formatting, and attribute escaping
     def restore_link(m: re.Match) -> str:
         idx = int(m.group(1))
@@ -279,18 +299,10 @@ def _inline(text: str) -> str:
         safe_href = href if _is_safe_url(href) else "#"
         esc_href = html.escape(safe_href, quote=True)
         # Label undergoes inline formatting recursively
-        esc_label = _inline(label)
+        esc_label = _inline(label, _outer_codes=codes)
         return f'<a href="{esc_href}">{esc_label}</a>'
 
     text = re.sub(r"\x00GAIALINK(\d+)END\x00", restore_link, text)
-
-    def restore_code(m: re.Match) -> str:
-        idx = int(m.group(1))
-        if idx >= len(codes):
-            return m.group(0)
-        return f"<code>{_esc(codes[idx])}</code>"
-
-    text = re.sub(r"\x00GAIACODE(\d+)END\x00", restore_code, text)
     return text
 
 

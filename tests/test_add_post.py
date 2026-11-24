@@ -980,3 +980,39 @@ def test_inline_code_protects_markdown_links_and_html():
 
     rendered_code_in_link = module._inline("[`code_label`](https://example.com)")
     assert rendered_code_in_link == '<a href="https://example.com"><code>code_label</code></a>'
+
+    adversarial_href = module._inline('[x](`" onmouseover="alert(1)" x="`)')
+    assert "<code>" not in adversarial_href
+    assert '" onmouseover="' not in adversarial_href
+    assert 'onmouseover="' not in adversarial_href
+    assert "&quot;" in adversarial_href
+
+    adversarial_js = module._inline("[x](`javascript:alert(1)`)")
+    assert "<code>" not in adversarial_js
+    assert "javascript:" not in adversarial_js.lower()
+
+    crafted_nul = module._inline("`code` [x](\x00GAIACODE0END\x00)")
+    assert "<code>" in crafted_nul
+    assert "href=" in crafted_nul
+    assert '<a href="<code>' not in crafted_nul
+
+
+def test_discovery_report_figures_render_via_trusted_includes():
+    module = _load_add_post()
+    report_md = REPO_ROOT / "docs" / "meta" / "2026-09-discovery-is-not-admission.md"
+    _, body_md = module.parse_frontmatter(report_md.read_text(encoding="utf-8"))
+    saved_base = module.INCLUDE_BASE
+    try:
+        module.INCLUDE_BASE = report_md.parent
+        rendered = module.md_to_html(body_md)
+    finally:
+        module.INCLUDE_BASE = saved_base
+
+    for fig_id, img_src in (
+        ("decision-funnel", "assets/discovery-is-not-admission.svg"),
+        ("review-pipeline", "assets/review-architecture.svg"),
+        ("integration-boundary", "assets/many-signals-one-boundary.svg"),
+    ):
+        assert f'<figure id="{fig_id}">' in rendered
+        assert f'src="{img_src}"' in rendered
+        assert f"&lt;figure id=&quot;{fig_id}&quot;&gt;" not in rendered
