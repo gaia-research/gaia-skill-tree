@@ -166,13 +166,16 @@ python scripts/steward_issue_close.py --action <batch>/ACTION-<N>.json --repo ga
 ```
 
 Stop at the first exit that is not 0. An attempt left unresolved (neither closed nor abandoned) blocks its pair until
-the same command with `--pilot-recover` resolves it from live GitHub only: closed with our marker is recorded closed;
+the same command with `--pilot-recover` resolves it from live GitHub only: closed with only our marker (this attempt's
+closure decision, closer's author) is recorded closed;
 open with no marker is abandoned only when the reservation is at least 30 minutes old (younger refuses with
 `pilot-attempt-in-flight`, since it may be a run in flight on another host); open with only this attempt's own marker
-(same closure decision, closer's author) is resumed under the same attempt, but only in the checkout that reserved it:
-every gate, the record on `main` and the live checks run again, the marker is reused and only the close is written
-(this is how a transient failure after the marker, or a crash, recovers); anything else (an older or foreign marker,
-another checkout, closed without a marker) is a founder decision.
+(same closure decision, closer's author), and neither closed nor reopened since the reservation (its event history
+must be readable), is resumed under the same attempt, but only in the checkout that reserved it: every gate, the record
+on `main` and the live checks run again; no second marker is posted, and missing payload parts and the close are written
+(this is how a transient failure after the marker, or a crash, recovers). Anything else (an older or foreign marker,
+another checkout, a close or reopen since the reservation, closed without our marker) is a founder decision: a
+reopened issue is never re-closed.
 The 30-minute floor compares this host's clock with the reserving host's `reservedAt`, so it assumes roughly
 synchronized host clocks; under clock skew, the run's own in-flight re-read before the marker and before the close is
 the backstop.
