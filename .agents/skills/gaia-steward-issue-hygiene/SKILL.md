@@ -120,11 +120,13 @@ Exit codes, as the script prints them:
   `reason` code (for example `item-changed`, `hour-budget`, `already-recorded`, `census-not-complete`). The driver
   records it as the step's outcome, which settles the step (B8 H-3a).
 - 3 — blocked: auth, rate limit or transport failure, or no token. The batch stops.
-- 4 — pilot stop, only with `--pilot-decision` (or `GAIA_STEWARD_ISSUE_HYGIENE_PILOT`): the outcome is not `closed` (already-closed, stale-skip or
-  resumed-done, which exit 0 without a pilot). The outcome line is still printed. Under a pilot only `closed` exits 0,
-  so any non-zero exit is the stop signal.
+- 4 — pilot stop, only with `--pilot-decision` (or `GAIA_STEWARD_ISSUE_HYGIENE_PILOT`): the outcome is not a fresh
+  `closed` (already-closed or stale-skip, which exit 0 without a pilot). The outcome line is still printed. Under a
+  pilot only a fresh `closed` exits 0, so any non-zero exit is the stop signal.
 
-Exit 0 also covers `resumed-done`: a repeat of a closure already recorded, printed from its receipt.
+Without a pilot, exit 0 also covers `resumed-done`: a repeat of a closure already recorded, printed from its receipt.
+Under a pilot a repeat of a pair the shared ledger records as closed is refused first, exit 2 with reason
+`pilot-replay`; a replayed receipt that does reach the report exits 4, never 0.
 
 ### Pilot procedure (contract section 6)
 
@@ -166,7 +168,11 @@ python scripts/steward_issue_close.py --action <batch>/ACTION-<N>.json --repo ga
 Stop at the first exit that is not 0. An attempt left unresolved (neither closed nor abandoned) blocks its pair until
 the same command with `--pilot-recover` resolves it from live GitHub only: closed with our marker is recorded closed;
 open with no marker is abandoned only when the reservation is at least 30 minutes old (younger refuses with
-`pilot-attempt-in-flight`, since it may be a run in flight on another host); anything else is a founder decision.
+`pilot-attempt-in-flight`, since it may be a run in flight on another host); open with only this attempt's own marker
+(same closure decision, closer's author) is resumed under the same attempt, but only in the checkout that reserved it:
+every gate, the record on `main` and the live checks run again, the marker is reused and only the close is written
+(this is how a transient failure after the marker, or a crash, recovers); anything else (an older or foreign marker,
+another checkout, closed without a marker) is a founder decision.
 The 30-minute floor compares this host's clock with the reserving host's `reservedAt`, so it assumes roughly
 synchronized host clocks; under clock skew, the run's own in-flight re-read before the marker and before the close is
 the backstop.

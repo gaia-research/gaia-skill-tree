@@ -334,8 +334,12 @@ is inside the protected `steward/evidence-*` namespace (founder decision S2, 202
 append-only: the repository ruleset forbids deleting or rewriting it, and `scripts/check_steward_evidence_protection.py`
 proves the namespace is covered. A pilot ledger, once created, cannot be cleaned up. Recovery never abandons an attempt
 younger than 30 minutes (a floor that assumes roughly synchronized host clocks), and a run re-checks the record on `main`
-and re-reads its own attempt before posting its marker and before closing; under clock skew that re-read is the
-backstop. The reservation is taken before any forge write. The
+and re-reads its own attempt (and checks that the record's bytes are still the ones the attempt was reserved under)
+before posting its marker and before closing; under clock skew that re-read is the backstop. An attempt that posted its
+own marker and then stopped before the close (a transient failure of those checks, or a crash) is resumed by
+`--pilot-recover` under the same attempt, from the checkout that reserved it only, with every check run again and the
+marker reused; any other marker is a founder decision. Under a pilot, a repeat of a closed pair exits 2
+(`pilot-replay`), never 0. The reservation is taken before any forge write. The
 downstream umbrella check is enforced unconditionally. The procedure and its residual limits are in
 `gaia-steward-issue-hygiene` and `founder/reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md`.
 
