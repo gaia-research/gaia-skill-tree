@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "mattpocock/git-guardrails-claude-code",
+      "name": "Git Guardrails Claude Code",
+      "level": "2★",
+      "trustMagnitude": 41.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "mattpocock",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mattpocock/git-guardrails-claude-code.json"
+      },
+      "genericSkillRef": "guardrails"
+    },
+    {
       "id": "mattpocock/grilling",
       "name": "Grilling",
       "level": "2★",
@@ -843,28 +860,11 @@
         "self": "/api/v1/skills/mbtiongson1/graphify-triage.json"
       },
       "genericSkillRef": "graph-driven-issue-triage"
-    },
-    {
-      "id": "nexu-io/open-design",
-      "name": "Open Design",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "nexu-io",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/nexu-io/open-design.json"
-      },
-      "genericSkillRef": "design-generation"
     }
   ],
   "page": 6,
   "totalPages": 7,
-  "totalSkills": 347,
+  "totalSkills": 348,
   "_links": {
     "self": "/api/v1/skills/page-6.json",
     "prev": "/api/v1/skills/page-5.json",

@@ -95,9 +95,10 @@ meticulously. The data speaks. The prose doesn't oversell it.
    Apex must be unmistakable. Level VI shimmer, orbit sparkles, and Apex
    Gold are hard-locked to that tier only — never repurposed as decoration elsewhere.
 
-4. **Attribution is structural, not decorative.** The **current merit-based Origin**
-   handle renders in Honor Red at the same visual weight as the tier. Historical Origin
-   holders retain recognition even after an approved transfer; current Origin is not permanent.
+4. **Attribution is structural, not decorative.** The **current Origin** handle
+   (automatic, highest merit; tied top contenders all hold it) renders in Honor Red at
+   the same visual weight as the tier. Source attribution stays with the skill; current
+   Origin is not permanent and moves with merit.
 
 5. **Half-Merged voice, all the way down.** Every copy surface — headers, CTAs,
    tooltips, empty states — must pass the Half-Merged test: canonical primary labels,

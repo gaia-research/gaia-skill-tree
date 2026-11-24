@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "obra/writing-plans",
+      "name": "Writing Plans",
+      "level": "4★",
+      "trustMagnitude": 110.15,
+      "overallTrustGrade": "A",
+      "fusionScore": 40.0,
+      "contributor": "obra",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/obra/writing-plans.json"
+      },
+      "genericSkillRef": "writing-plans"
+    },
+    {
       "id": "firecrawl/firecrawl-build-scrape",
       "name": "Firecrawl Scrape",
       "level": "4★",
@@ -877,28 +894,11 @@
         "self": "/api/v1/skills/heygen-com/hyperframes-core.json"
       },
       "genericSkillRef": "video-rendering"
-    },
-    {
-      "id": "heygen-com/hyperframes-creative",
-      "name": "Hyperframes Creative",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/hyperframes-creative.json"
-      },
-      "genericSkillRef": "creative-direction"
     }
   ],
   "page": 2,
   "totalPages": 7,
-  "totalSkills": 347,
+  "totalSkills": 348,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",
