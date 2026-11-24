@@ -143,9 +143,9 @@ def parseArgs(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--pilot-recover", action="store_true",
                         help="resolve an AMBIGUOUS pilot attempt for this action's pair from live GitHub evidence (closed with "
                              "its marker -> recorded closed; open with no marker -> abandoned so a retry is allowed; open with "
-                             "this checkout's own marker for the same closure decision -> resumed under the same attempt, "
-                             "through every gate and live check, needing --steward-owner and --worker); never releases the "
-                             "pilot slot and never posts a second marker")
+                             "this checkout's own marker for the same closure decision, not closed or reopened since the "
+                             "reservation -> resumed under the same attempt, through every gate and live check, needing "
+                             "--steward-owner and --worker); never releases the pilot slot and never posts a second marker")
     parser.add_argument("--now", default=None,
                         help="accepted for compatibility and IGNORED: freshness uses the real clock")
     return parser.parse_args(argv)
@@ -211,9 +211,10 @@ def recoverMain(args: argparse.Namespace, actionPath: Path, root: Path, repo: st
     """``--pilot-recover``: resolve an unresolved pilot attempt from live GitHub evidence.
 
     ``closed`` and ``abandoned`` write only to the shared pilot ledger, never to an issue. ``resume`` (open, carrying only
-    this attempt's own marker) re-enters the same attempt through the full closure path: the gate, the record on ``main``,
-    the live checks, the attempt re-reads and the comment-history baseline of the checkout that reserved it; the existing
-    marker is reused and only the close is written. Its outcome is reported like a closure (exit 0 only for ``closed``)."""
+    this attempt's own marker, and neither closed nor reopened since the reservation) re-enters the same attempt through
+    the full closure path: the gate, the record on ``main``, the live checks, the attempt re-reads and the comment-history
+    baseline of the checkout that reserved it. No second marker is posted; missing payload parts and the close are written.
+    Its outcome is reported like a closure (exit 0 only for a fresh ``closed``)."""
 
     from gaia_cli.steward.issuehygiene.executor import recoverPilotPair
 
@@ -253,8 +254,10 @@ def resumeMain(args: argparse.Namespace, action: dict[str, Any], root: Path, rep
     except ForgeBlockedError as exc:
         print(f"steward issue close blocked: {exc}", file=sys.stderr)
         return EXIT_BLOCKED
-    return printRecorded(executed, plan["issue"], repo, action, pilotDecision=pilotDecision,
-                         replayed=executed.get("outcome") == "resumed-done")
+    if executed.get("outcome") == "resumed-done":
+        # The same answer as the gate's AlreadyRecorded refusal: a resume never reports an earlier closure as its own.
+        return refusal(AlreadyRecorded("the pair is already recorded as done; a resume closes nothing"), action)
+    return printRecorded(executed, plan["issue"], repo, action, pilotDecision=pilotDecision)
 
 
 def printRecorded(executed: dict[str, Any], issue: int, repo: str, action: dict[str, Any] | None = None, *,

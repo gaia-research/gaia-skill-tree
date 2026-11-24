@@ -1110,7 +1110,8 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
     ``resumeAttempt`` (pilot only) re-enters that unresolved ledger attempt instead of reserving a new one: the recovery of
     an attempt that posted its own closing marker and then stopped before the close (a transient read or ledger failure
     after the marker, or a crash). Only the checkout that reserved it may resume it, every gate and live check runs again,
-    the existing marker is reused (never a second one), and a marker from any other closure decision refuses.
+    the existing marker is reused (never a second one; missing payload parts and the close are written), a marker from
+    any other closure decision refuses, and so does an issue closed or reopened since the reservation.
     """
     from gaia_cli.steward.clock import utcNow
     from .authority import authorityReceipt
@@ -1126,6 +1127,7 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         pilotRecordPath,
         reserveClosure,
         resolvePilotDecision,
+        resumeHistoryProblem,
         resumePilotReservation,
         sameRepo,
     )
@@ -1157,6 +1159,11 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
         live = pilotLiveProblem({**proven, "resumeOwnMarker": resumeAttempt is not None}, forge, resolvedPilot)
         if live is not None:
             raise ActionRefused(live, code="pilot-live")
+        if resumeAttempt is not None:
+            # A reopened issue is never re-closed: a close or reopen since the reservation (or an unreadable history) refuses.
+            reopened = resumeHistoryProblem(root, resolvedPilot, proven["key"], proven["issue"], resumeAttempt, forge)
+            if reopened is not None:
+                raise ActionRefused(reopened, code="pilot-ambiguous")
     else:
         target = getattr(forge, "repo", None)
         if target is not None and not sameRepo(target, repo):
@@ -1216,6 +1223,10 @@ def executeClosure(plan: dict, forge: IssueForge, receiptsPath: Path | str, now:
             again = pilotLiveProblem({**proven, "resumeOwnMarker": True}, forge, resolvedPilot)
             if again is not None:
                 raise ActionRefused(again, code="pilot-live")
+            if resumeAttempt is not None:
+                reopened = resumeHistoryProblem(root, resolvedPilot, proven["key"], proven["issue"], resumeAttempt, forge)
+                if reopened is not None:
+                    raise ActionRefused(reopened, code="pilot-ambiguous")
 
     def mirror(rec: dict) -> None:
         try:

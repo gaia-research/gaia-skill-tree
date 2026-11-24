@@ -737,3 +737,113 @@ def test_recovery_stamps_its_observation_with_the_steward_clock(tmp_path, monkey
     ledger = pilotLedger(root, PILOT)
     raw = ledger.store.readFile(ledger.tip(), f"pairs/{pairHash(actions[10]['key'], 10)}/closed.json", limit=65536)
     assert json.loads(raw)["receipt"]["observedAt"] == isoTime(pinned)
+
+
+# --- /code-review round 2: reopened issues, stranded-reservation budget, recovered-close marker, resume reporting --------
+
+
+def crashedAfterMarker(tmp_path, issue=10, **kw):
+    """A run that posted its marker on *issue* and died before the close: no terminal receipt, an unresolved attempt."""
+    from tests.steward.issuehygiene.e_fakes import SimulatedCrash
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+
+    root, document, actions = build(tmp_path, **kw)
+    forge = PilotForge({row["number"]: liveOf(row) for row in document["issues"]}, crashAfter={("addComment", issue)})
+    return root, document, actions, forge, SimulatedCrash
+
+
+def test_a_resume_never_recloses_an_issue_a_person_reopened(tmp_path, capsys):
+    """Round 2 finding 1: crash after our close but before its receipt and ledger write, then a person reopens the issue
+    without commenting. It looks like a stranded attempt (open, our marker only); the close/reopen history refuses it."""
+    from tests.steward.issuehygiene.e_fakes import SimulatedCrash
+    from tests.steward.issuehygiene.test_b_closure import liveOf
+    from tests.steward.issuehygiene.test_pilot_gate_exact import PilotForge
+
+    class CrashAfterClose(PilotForge):
+        def closeIssue(self, number, stateReason, duplicateOf=None):
+            super().closeIssue(number, stateReason, duplicateOf)
+            raise SimulatedCrash(f"closeIssue #{number}")
+
+    root, document, actions = build(tmp_path)
+    forge = CrashAfterClose({row["number"]: liveOf(row) for row in document["issues"]})
+    with pytest.raises(SimulatedCrash):
+        run(root, actions[10], forge)
+    assert closes(forge) == [10] and ledgerEntries(root)[0]["closed"] is False
+    forge.reopen(10)
+    before = list(forge.writes())
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous" and "reopened" in str(raised.value)
+    capsys.readouterr()
+    assert recover(root, actions[10], forge) == EXIT_REFUSED
+    assert forge.writes() == before and forge.issues[10]["state"] == "open", "never closed again"
+    assert ledgerEntries(root)[0]["closed"] is False
+
+
+def test_a_resume_refuses_when_the_close_history_cannot_be_read(tmp_path, capsys):
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+
+    def unreadable(number):
+        raise RuntimeError("502 from GitHub")
+    forge.listStateEvents = unreadable
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous" and "could not be read" in str(raised.value)
+    from gaia_cli.steward.issuehygiene.executor import pilotReopenProblem
+    from datetime import datetime, timezone
+
+    class Bare:
+        pass
+    assert "cannot read" in pilotReopenProblem(Bare(), 10, datetime(2026, 1, 1, tzinfo=timezone.utc))
+
+
+def test_the_last_pair_of_a_three_pair_pilot_recovers_from_a_crash_after_its_marker(tmp_path, capsys):
+    """Round 2 finding 2: the stranded reservation of the pair being resumed is replaced, not counted on top of the earlier
+    closures; with cap 3 and two closures done, the third pair still resumes (run cap and hourly budget)."""
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path, issue=12, maxClosures=3, issues=(10, 11, 12))
+    assert run(root, actions[10], forge) == EXIT_OK
+    assert run(root, actions[11], forge) == EXIT_OK
+    with pytest.raises(crash):
+        run(root, actions[12], forge)
+    capsys.readouterr()
+    assert recover(root, actions[12], forge) == EXIT_OK, capsys.readouterr().err
+    assert closes(forge) == [10, 11, 12] and len(closingMarkers(forge, 12)) == 1
+    assert all(entry["closed"] for entry in ledgerEntries(root)) and len(ledgerEntries(root)) == 3
+
+
+def test_recovery_never_records_a_close_from_a_foreign_marker(tmp_path, capsys):
+    """Round 2 finding 3: closed by a person, with a marker that is not this attempt's own (foreign author, or another
+    closure decision), is never written to the permanent ledger as the pilot's closure."""
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    marker = closingMarkers(forge, 10)[0]
+    marker["author"] = "someone-else"
+    forge.issues[10]["state"] = "closed"                                     # a person closed it
+    with pytest.raises(ActionRefused) as raised:
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert raised.value.code == "pilot-ambiguous" and ledgerEntries(root)[0]["closed"] is False
+    marker["author"] = forge.login
+    marker["body"] = marker["body"].replace(f":{actions[10]['closureSha8']} -->", ":0badc0de -->")
+    with pytest.raises(ActionRefused):
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
+    assert ledgerEntries(root)[0]["closed"] is False
+    marker["body"] = marker["body"].replace(":0badc0de -->", f":{actions[10]['closureSha8']} -->")
+    assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)["resolution"] == "closed"   # our own: recorded
+
+
+def test_a_resume_that_finds_the_pair_done_is_refused_like_already_recorded(tmp_path, capsys, monkeypatch):
+    """Round 2 finding 5: one answer for 'already done' on the resume path: refused, exit 2, reason already-recorded."""
+    import scripts.steward_issue_close as closeScript
+
+    root, document, actions, forge, crash = crashedAfterMarker(tmp_path)
+    with pytest.raises(crash):
+        run(root, actions[10], forge)
+    monkeypatch.setattr(closeScript, "executeClosure",
+                        lambda plan, *a, **k: {"key": plan["key"], "issue": plan["issue"], "outcome": "resumed-done"})
+    capsys.readouterr()
+    assert recover(root, actions[10], forge) == EXIT_REFUSED
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["reason"] == "already-recorded"

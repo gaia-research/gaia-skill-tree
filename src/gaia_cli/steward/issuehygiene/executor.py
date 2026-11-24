@@ -89,7 +89,7 @@ __all__ = [
     "closedCountFor", "closedEntries", "closuresInUtcHour", "closuresWithinHour", "compactPlan",
     "enforcePilotReceiptPath", "gateClosure", "hourlyBudget", "loadActionFile", "loadEffectiveHygienePolicy",
     "loadHygienePolicyOrRefuse", "openReservations", "pilotClosureCount", "pilotForgeProblem", "pilotLedger",
-    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "recoverPilotPair", "receiptFor", "recordPilotReceipt", "recordedReceipt", "reserveClosure", "resumePilotReservation",
+    "pilotLiveProblem", "pilotEvidenceProblems", "pilotRecordPath", "pilotSpecDigest", "pilotReopenProblem", "recoverPilotPair", "receiptFor", "resumeHistoryProblem", "recordPilotReceipt", "recordedReceipt", "reserveClosure", "resumePilotReservation",
     "validateDecisionRecordFile",
     "resolvePilotDecision", "sameRepo", "storeFiles",
 ]
@@ -195,8 +195,16 @@ def parseClosedAt(text: str) -> datetime | None:
     return moment if moment.tzinfo is not None else moment.replace(tzinfo=timezone.utc)
 
 
-def countedMoments(root: Path) -> list[datetime]:
-    """Every closure this checkout has performed or reserved: closed receipts and open reservations, in any run."""
+def isReplacedReservation(entry: Mapping[str, Any], replaced: tuple[str, int, int] | None) -> bool:
+    """True for the one open pilot reservation a resume replaces: same (key, issue) and the same ledger attempt."""
+    return replaced is not None and (entry.get("key"), entry.get("issue"), entry.get("ledgerAttempt")) == replaced
+
+
+def countedMoments(root: Path, replaced: tuple[str, int, int] | None = None) -> list[datetime]:
+    """Every closure this checkout has performed or reserved: closed receipts and open reservations, in any run.
+
+    ``replaced`` names the one open reservation a pilot resume takes over ``(key, issue, ledgerAttempt)``: it is left out,
+    because the resume's own reservation replaces it rather than adding a second closure."""
     moments: list[datetime] = []
     for path in storeFiles(root):
         for entry in fileEntries(path):
@@ -205,27 +213,31 @@ def countedMoments(root: Path) -> list[datetime]:
                 if moment is not None:
                     moments.append(moment)
         for entry in openReservations(path):
+            if isReplacedReservation(entry, replaced):
+                continue
             moment = parseClosedAt(entry["reservedAt"]) if isinstance(entry.get("reservedAt"), str) else None
             if moment is not None:
                 moments.append(moment)
     return moments
 
 
-def closuresWithinHour(root: Path, now: datetime) -> int:
+def closuresWithinHour(root: Path, now: datetime, replaced: tuple[str, int, int] | None = None) -> int:
     """Closures (performed or reserved) in any run whose moment falls in the 60 minutes before ``now``."""
     start = now - timedelta(minutes=60)
-    return sum(1 for moment in countedMoments(root) if start <= moment <= now)
+    return sum(1 for moment in countedMoments(root, replaced) if start <= moment <= now)
 
 
-def closuresInUtcHour(root: Path, now: datetime) -> int:
+def closuresInUtcHour(root: Path, now: datetime, replaced: tuple[str, int, int] | None = None) -> int:
     hour = now.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
-    return sum(1 for moment in countedMoments(root) if hour <= moment.astimezone(timezone.utc) < hour + timedelta(hours=1))
+    return sum(1 for moment in countedMoments(root, replaced)
+               if hour <= moment.astimezone(timezone.utc) < hour + timedelta(hours=1))
 
 
-def hourlyBudget(root: Path, now: datetime, policy: HygienePolicy) -> int:
-    """Closures still allowed right now, across every run: the hard cap over 60 minutes and the policy cap per UTC hour."""
-    rolling = HARD_HOURLY_CAP - closuresWithinHour(root, now)
-    perHour = policy.maxClosuresPerRun - closuresInUtcHour(root, now)
+def hourlyBudget(root: Path, now: datetime, policy: HygienePolicy, replaced: tuple[str, int, int] | None = None) -> int:
+    """Closures still allowed right now, across every run: the hard cap over 60 minutes and the policy cap per UTC hour.
+    ``replaced``: see ``countedMoments``."""
+    rolling = HARD_HOURLY_CAP - closuresWithinHour(root, now, replaced)
+    perHour = policy.maxClosuresPerRun - closuresInUtcHour(root, now, replaced)
     return max(0, min(rolling, perHour))
 
 
@@ -244,12 +256,14 @@ def recordedReceipt(receipt: Path, key: str, issue: int) -> dict[str, Any] | Non
     return found
 
 
-def closedCountFor(receipt: Path, runId: str) -> int:
-    """Closures this run has performed or reserved in its receipts file (B8 M-3: reservations count for the run cap)."""
+def closedCountFor(receipt: Path, runId: str, replaced: tuple[str, int, int] | None = None) -> int:
+    """Closures this run has performed or reserved in its receipts file (B8 M-3: reservations count for the run cap).
+    ``replaced``: see ``countedMoments``."""
     if not receipt.is_file():
         return 0
     closed = sum(1 for entry in fileEntries(receipt) if entry.get("runId") == runId and entry.get("outcome") == "closed")
-    reserved = sum(1 for entry in openReservations(receipt) if entry.get("runId") == runId)
+    reserved = sum(1 for entry in openReservations(receipt)
+                   if entry.get("runId") == runId and not isReplacedReservation(entry, replaced))
     return closed + reserved
 
 
@@ -627,6 +641,51 @@ def reserveClosure(root: Path, receipt: Path, policy: HygienePolicy, now: dateti
         return entry.get("ledgerAttempt")
 
 
+# GitHub stamps events with its own clock and a reservation carries the reserving host's clock. A close or reopen within this
+# margin BEFORE the reservation still refuses a resume, so clock skew can only make the check stricter.
+RESUME_HISTORY_SKEW = timedelta(hours=1)
+
+
+def pilotReopenProblem(forge: Any, issue: int, since: datetime) -> str | None:
+    """Why a resume must not touch *issue*: it was closed or reopened at or after ``since - RESUME_HISTORY_SKEW``, or its
+    close/reopen history cannot be read. A reopened issue is never re-closed (a crash after our close but before its receipt,
+    then a person reopened it without commenting, looks exactly like a stranded attempt otherwise). None when clean."""
+
+    reader = getattr(forge, "listStateEvents", None)
+    if not callable(reader):
+        return f"the forge cannot read #{issue}'s close/reopen history, so a reopen since the reservation cannot be ruled out"
+    try:
+        events = reader(issue)
+    except Exception as exc:  # noqa: BLE001 - unknown history is never "no close"
+        return f"#{issue}'s close/reopen history could not be read: {exc}"
+    if not isinstance(events, list):
+        return f"#{issue}'s close/reopen history is unreadable"
+    threshold = since - RESUME_HISTORY_SKEW
+    for event in events:
+        if not isinstance(event, Mapping) or not isinstance(event.get("event"), str):
+            return f"#{issue}'s close/reopen history has an unreadable row"
+        if event["event"] not in ("closed", "reopened"):
+            continue
+        moment = parseClosedAt(event["createdAt"]) if isinstance(event.get("createdAt"), str) else None
+        if moment is None:
+            return f"#{issue}'s close/reopen history has an event with no readable time"
+        if moment >= threshold:
+            return (f"#{issue} was {event['event']} at {event['createdAt']}, after the attempt was reserved: a reopened issue "
+                    "is never closed again by the pilot; that is a founder decision")
+    return None
+
+
+def resumeHistoryProblem(root: Path, pilotDecision: str, key: str, issue: int, attempt: int, forge: Any) -> str | None:
+    """``pilotReopenProblem`` measured from the reservation time of *attempt* on the shared ledger."""
+
+    ledger = pilotLedger(root, pilotDecision)
+    record = ledger.reservation(ledger.tip(), key, issue, attempt)
+    since = parseClosedAt(record["reservedAt"]) if isinstance(record.get("reservedAt"), str) else None
+    if since is None:
+        return f"attempt {attempt} for {key} #{issue} has no readable reservation time"
+    return pilotReopenProblem(forge, issue, since)
+
+
 def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now: datetime, key: str, issue: int,
                            runId: str, repo: str, *, pilotDecision: str, attempt: int, closureSha8: str) -> int:
     """Re-enter an unresolved pilot attempt whose own closing marker is already on the issue, without a new slot.
@@ -637,10 +696,11 @@ def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now
     ``closureSha8``. The run cap and the hourly budget are checked again and a new ``reserved`` line is written, as for any
     closure, before the forge is touched. Returns *attempt*. Raises ActionRefused."""
 
+    replaced = (key, issue, attempt)       # the stranded reservation this resume takes over: a replacement, not an addition
     with budgetLock(repo):
-        if closedCountFor(receipt, runId) >= policy.maxClosuresPerRun:
+        if closedCountFor(receipt, runId, replaced) >= policy.maxClosuresPerRun:
             raise ActionRefused(f"maxClosuresPerRun ({policy.maxClosuresPerRun}) already reached for run {runId}", code="run-cap")
-        if hourlyBudget(root, now, policy) <= 0:
+        if hourlyBudget(root, now, policy, replaced) <= 0:
             raise ActionRefused("the closure budget for this hour is spent (policy cap, or the hard cap of 25 in 60 minutes)",
                                 code="hour-budget")
         owned = receipt.is_file() and any(
@@ -669,17 +729,20 @@ def resumePilotReservation(root: Path, receipt: Path, policy: HygienePolicy, now
 def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge: Any) -> dict[str, Any]:
     """Resolve an ambiguous (unresolved) pilot attempt from live GitHub evidence, without releasing the pair's slot.
 
-    * the issue is closed AND carries this key's closing marker  -> record ``closed`` (the closure did happen);
+    * the issue is closed AND every closing marker for the key is OUR marker (the closure decision the latest attempt
+      reserved, authored by the closer identity)                  -> record ``closed`` (the closure did happen);
     * the issue is open AND carries no marker for the key, AND the attempt was reserved at least ``RECOVER_MIN_AGE`` ago
                                                                   -> write ``abandoned`` (nothing was written; retry allowed);
     * an open, unmarked attempt younger than that                 -> refuse: it may be a live run on another host that is
                                                                      about to post its marker (R4); wait and recover again;
     * the issue is open AND every closing marker for the key is exactly the marker of the closure decision the latest
-      attempt reserved (``closureSha8``), authored by the closer identity -> ``resume``: nothing is written here; the
+      attempt reserved (``closureSha8``), authored by the closer identity, AND the issue was neither closed nor reopened
+      since the reservation (its event history must be readable)  -> ``resume``: nothing is written here; the
                                                                      caller may re-enter that same attempt through the full
                                                                      closure gate (``steward_issue_close.py --pilot-recover``
                                                                      does, in the checkout that reserved it);
-    * anything else (a foreign, older or unattributable marker, closed without one, unreadable) -> refuse: a founder decision.
+    * anything else (a foreign, older or unattributable marker, closed without our marker, closed or reopened since the
+      reservation, unreadable) -> refuse: a founder decision.
     """
 
     from gaia_cli.steward.clock import utcNow
@@ -704,8 +767,15 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
         comments = forge.listComments(issue)
     except Exception as exc:  # noqa: BLE001 - unknown evidence: nothing is resolved
         raise ActionRefused(f"the live issue #{issue} could not be read: {exc}", code="pilot-ambiguous") from exc
-    marked = any(f"{MARKER_PREFIX}{key}:" in (row.get("body") or "") for row in comments if isinstance(row, dict))
-    if live.get("state") == "closed" and marked:
+    rows = [row for row in comments if isinstance(row, dict) and f"{MARKER_PREFIX}{key}:" in (row.get("body") or "")]
+    marked = bool(rows)
+    sha8 = ledger.reservation(tip, key, issue, latest).get("closureSha8")
+    closer = closerIdentity(forge) if marked else None
+    # Our marker, and only ours: exactly the closure decision the attempt reserved, written by the closer identity. A foreign,
+    # older or unattributable marker is never evidence that this attempt closed (or may close) anything.
+    ownOnly = marked and isinstance(sha8, str) and bool(closer) and all(
+        markerLine(key, sha8) in (row.get("body") or "") and row.get("author") == closer for row in rows)
+    if live.get("state") == "closed" and ownOnly:
         ledger.close(key, issue, {"outcome": "closed", "key": key, "issue": issue, "recoveredFrom": latest,
                                   "observedAt": isoTime(utcNow()), "after": {"state": "closed", "verified": True}})
         return {"resolution": "closed"}
@@ -721,13 +791,11 @@ def recoverPilotPair(root: Path, pilotDecision: str, key: str, issue: int, forge
         ledger.abandon(key, issue, latest, {"state": "open", "marker": False,
                                             "reservationAgeSeconds": int(age.total_seconds())})
         return {"resolution": "abandoned", "attempt": latest}
-    if live.get("state") == "open" and marked:
-        sha8 = ledger.reservation(tip, key, issue, latest).get("closureSha8")
-        closer = closerIdentity(forge)
-        rows = [row for row in comments if isinstance(row, dict) and f"{MARKER_PREFIX}{key}:" in (row.get("body") or "")]
-        if isinstance(sha8, str) and closer and all(
-                markerLine(key, sha8) in (row.get("body") or "") and row.get("author") == closer for row in rows):
-            return {"resolution": "resume", "attempt": latest, "closureSha8": sha8}
+    if live.get("state") == "open" and ownOnly:
+        reopened = resumeHistoryProblem(root, pilotDecision, key, issue, latest, forge)
+        if reopened is not None:
+            raise ActionRefused(reopened, code="pilot-ambiguous")
+        return {"resolution": "resume", "attempt": latest, "closureSha8": sha8}
     raise ActionRefused(f"#{issue} is {live.get('state')} with marker={marked}: the attempt cannot be resolved mechanically; "
                         "that is a founder decision", code="pilot-ambiguous")
 
@@ -783,9 +851,11 @@ def gateClosure(root: Path, action: Mapping[str, Any], receipt: Path, runId: str
     if (action["key"], action["issue"]) in recorded:
         raise AlreadyRecorded("this pair is already recorded as done in the receipts store or outcome store; "
                               "a reopened issue is a founder decision, never a second closure")
-    if closedCountFor(receipt, runId) >= policy.maxClosuresPerRun:
+    # A resume takes over its own stranded reservation: it replaces it in both counts instead of adding a closure.
+    replaced = (action["key"], action["issue"], resumeAttempt) if resumeAttempt is not None else None
+    if closedCountFor(receipt, runId, replaced) >= policy.maxClosuresPerRun:
         raise ActionRefused(f"maxClosuresPerRun ({policy.maxClosuresPerRun}) already reached for run {runId}", code="run-cap")
-    if hourlyBudget(root, now, policy) <= 0:
+    if hourlyBudget(root, now, policy, replaced) <= 0:
         raise ActionRefused("the closure budget for this hour is spent (policy cap, or the hard cap of 25 in 60 minutes)",
                             code="hour-budget")
 

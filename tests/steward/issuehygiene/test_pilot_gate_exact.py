@@ -53,9 +53,35 @@ def withEvidence(document: dict) -> dict:
 
 
 class PilotForge(Forge):
-    """The fake forge, stating the repository it targets (a pilot refuses a forge that does not)."""
+    """The fake forge, stating the repository it targets (a pilot refuses a forge that does not). It also keeps each
+    issue's close/reopen events, stamped with the Steward clock, as ``GhForge.listStateEvents`` returns them."""
 
     repo = REPO
+
+    def stateEvents(self) -> dict:
+        if not hasattr(self, "events"):
+            self.events = {}
+        return self.events
+
+    def closeIssue(self, number, stateReason, duplicateOf=None):
+        from gaia_cli.steward.clock import utcNow
+        from gaia_cli.steward.issuehygiene.closure import isoTime
+
+        super().closeIssue(number, stateReason, duplicateOf)
+        self.stateEvents().setdefault(number, []).append({"event": "closed", "createdAt": isoTime(utcNow()), "actor": self.login})
+
+    def reopen(self, number, actor="a-person"):
+        """A person reopens the issue (no comment)."""
+        from gaia_cli.steward.clock import utcNow
+        from gaia_cli.steward.issuehygiene.closure import isoTime
+
+        self.issues[number]["state"] = "open"
+        self.issues[number]["stateReason"] = "reopened"
+        self.stateEvents().setdefault(number, []).append({"event": "reopened", "createdAt": isoTime(utcNow()), "actor": actor})
+
+    def listStateEvents(self, number):
+        self.calls.append(("events", number))
+        return [dict(event) for event in self.stateEvents().get(number, [])]
 
 
 def remoteFor(tmp_path: Path) -> Path:
@@ -92,7 +118,7 @@ def remoteHasMain(tmp_path: Path) -> bool:
 
 
 def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int = 2, evidence: bool = True,
-          umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True):
+          umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True, issues=(10, 11)):
     rows = [umbrellaRow(20, "obra/superpowers", "v7.0.0", labels=umbrellaLabels),
             childRow(10, "obra/writing-skills", BLOB), childRow(11, "obra/second-skill", SECOND),
             childRow(12, "obra/third-skill", THIRD)]
@@ -108,7 +134,7 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
     manifest = reconcile(censusOfDocument(document, NOW), buildRegistryIndex(root), policyFor(), NOW)
     plans = {plan["issue"]: plan for plan in planClosures(manifest, policyFor())}
     spec = {"rules": ("A1-child-curated",), "repo": REPO, "receiptPath": RECEIPT, "maxClosures": maxClosures,
-            "pairs": tuple((plans[n]["key"], n) for n in (10, 11)), "refuseOpenApprovedUmbrella": True}
+            "pairs": tuple((plans[n]["key"], n) for n in issues), "refuseOpenApprovedUmbrella": True}
     PILOT_SPECS[PILOT] = spec
     if record is not None:
         target = root / "founder/steward/decisions" / f"{PILOT}.json"
