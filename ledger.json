@@ -1,5 +1,5 @@
 {
- "generation": 2157,
+ "generation": 2158,
  "lane": {
   "entries": [
    {
@@ -6574,14 +6574,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-44c874f494c7c70e52f0",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T02:17:51.470970Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6599,14 +6605,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-26a771d7695623c830c4",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T02:17:51.470970Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6624,14 +6636,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-d15efda4cbd14247bf7b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T02:17:51.470970Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6649,14 +6667,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-a3b7fb595f0d20de3669",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T02:17:51.470970Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6674,14 +6698,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-c5e21ac7adb84da03dd1",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T04:32:17.920118Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6699,14 +6729,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-e98295ab6092e4704322",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T04:32:17.920118Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6724,14 +6760,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-e2ddc348dd265b90330b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T04:32:17.920118Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 1,
@@ -6749,14 +6791,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-0a0c6ee51ad7a136c96b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T09:45:13.565938Z",
+      "from": "dispatched",
+      "reason": "verification escalated (building for more than 24h without a verified outcome)",
+      "to": "escalated"
      }
     ],
-    "lastTransitionAt": "2026-11-23T04:32:17.920118Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-24T09:45:13.565938Z",
+    "lastVerdict": "escalate",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "escalated"
    },
    {
     "attempts": 0,
@@ -6984,7 +7032,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T09:44:36.719224Z",
-   "expiresAt": "2026-11-24T10:15:06.759990Z",
+   "expiresAt": "2026-11-24T10:15:14.864860Z",
    "holder": "run-20261124T094436Z-9fd920f0"
   }
  },
@@ -175798,7 +175846,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T09:45:06.760559Z",
+ "updatedAt": "2026-11-24T09:45:14.879726Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -183654,6 +183702,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-44c874f494c7c70e52f0 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183663,8 +183717,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-23T03:33:31.737356Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87": {
@@ -183706,6 +183760,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-26a771d7695623c830c4 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183715,8 +183775,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-23T03:31:31.618528Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc": {
@@ -183758,6 +183818,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-d15efda4cbd14247bf7b (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183767,8 +183833,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-23T03:36:40.160605Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": {
@@ -183810,6 +183876,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-a3b7fb595f0d20de3669 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183819,8 +183891,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-23T03:31:19.615740Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f": {
@@ -183862,6 +183934,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-c5e21ac7adb84da03dd1 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183871,8 +183949,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:22:30.817325Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16": {
@@ -183914,6 +183992,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-e98295ab6092e4704322 (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183923,8 +184007,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:22:45.287709Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c": {
@@ -183966,6 +184050,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-e2ddc348dd265b90330b (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -183975,8 +184065,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:25:35.119938Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729": {
@@ -184018,6 +184108,12 @@
      "from": "queued",
      "reason": "dispatched as dispatch-0a0c6ee51ad7a136c96b (attempt 1)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T09:45:13.565938Z",
+     "from": "building",
+     "reason": "building for more than 24h without a verified outcome",
+     "to": "escalated"
     }
    ],
    "kind": "workflow_hygiene",
@@ -184027,8 +184123,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:34:34.123119Z",
+   "state": "escalated",
+   "updatedAt": "2026-11-24T09:45:13.565938Z",
    "verification": null
   }
  }
