@@ -207,8 +207,9 @@ changes it and makes `gaia dev docs --check` hard-fail until it is regenerated;
 trust number/grade drift there is warn-only, as is a new latest named
 `updatedAt` day (an `updatedAt`-only edit that moves it, such as a timeline
 event, still changes `generatedAt`, `sourceDigest` and `sourceRevision`, so
-`gaia dev docs` rewrites the file), and a named `updatedAt` later than today's
-UTC date fails `--check` (see [`retrieval/README.md`](retrieval/README.md)).
+`gaia dev docs` rewrites the file), and a named `updatedAt` later than the
+current date in every time zone (UTC+14) fails `--check` (see
+[`retrieval/README.md`](retrieval/README.md)).
 Only `gaia dev docs --check` gates the index; `gaia dev arbor check` does not
 read it.
 `gaia dev docs` replays `registry/arbor/{profiles,runtime,edges.json}` and the published

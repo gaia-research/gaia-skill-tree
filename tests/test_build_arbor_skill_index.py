@@ -9,7 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -253,14 +253,70 @@ def test_builder_makes_no_network_or_model_call(path):
 def test_future_dated_records_are_named_and_flagged(repo, capsys):
     future = sampleProjection()
     future["buckets"]["testing"][1]["updatedAt"] = "2999-01-01"
-    assert builder.futureDatedSkills(future, today=date(2026, 11, 22)) == ["a/two (updatedAt 2999-01-01)"]
-    assert builder.futureDatedSkills(sampleProjection(), today=date(2026, 11, 22)) == []
+    assert builder.futureDatedSkills(future, latestDay=date(2026, 11, 22)) == ["a/two (updatedAt 2999-01-01)"]
+    assert builder.futureDatedSkills(sampleProjection(), latestDay=date(2026, 11, 22)) == []
     (repo / "registry/named-skills.json").write_text(json.dumps(future), encoding="utf-8")
     assert builder.main(["build"]) == 0  # warns, still builds
     assert "a/two" in capsys.readouterr().err
     assert builder.main(["check"]) == 1  # a check fails and names the skill
     assert "a/two" in capsys.readouterr().err
 
+
+
+# The calendar day turns over first at UTC+14: 10:00Z is midnight there.
+BEFORE_TURNOVER = datetime(2026, 11, 24, 9, 59, 59, tzinfo=timezone.utc)
+AT_TURNOVER = datetime(2026, 11, 24, 10, 0, tzinfo=timezone.utc)
+
+
+def test_latest_calendar_day_is_the_furthest_ahead_time_zone():
+    assert builder.latestCalendarDay(BEFORE_TURNOVER) == date(2026, 11, 24)
+    assert builder.latestCalendarDay(AT_TURNOVER) == date(2026, 11, 25)
+    assert builder.latestCalendarDay(datetime(2026, 11, 24, 23, 59, tzinfo=timezone.utc)) == date(2026, 11, 25)
+    with pytest.raises(ValueError):
+        builder.latestCalendarDay(datetime(2026, 11, 24, 12))  # naive: ambiguous
+
+
+@pytest.mark.parametrize("clock, day, flagged", [
+    (AT_TURNOVER, "2026-11-25", False),       # UTC+14's date: a curator there wrote it today
+    (AT_TURNOVER, "2026-11-26", True),        # later than every time zone
+    (BEFORE_TURNOVER, "2026-11-24", False),
+    (BEFORE_TURNOVER, "2026-11-25", True),    # no time zone has reached it yet
+])
+def test_future_date_edges_follow_the_latest_time_zone(repo, capsys, monkeypatch, clock, day, flagged):
+    real = builder.latestCalendarDay
+    monkeypatch.setattr(builder, "latestCalendarDay", lambda now=None: real(clock))
+    projection = sampleProjection()
+    projection["buckets"]["testing"][1]["updatedAt"] = day
+    assert builder.futureDatedSkills(projection) == ([f"a/two (updatedAt {day})"] if flagged else [])
+    (repo / "registry/named-skills.json").write_text(json.dumps(projection), encoding="utf-8")
+    assert builder.main(["build"]) == 0
+    capsys.readouterr()
+    assert builder.main(["check"]) == (1 if flagged else 0)
+    assert ("future-dated" in capsys.readouterr().err) is flagged
+
+
+def test_a_curator_east_of_utc_is_not_flagged_for_their_own_local_date(monkeypatch):
+    # What `gaia dev calibrate` writes in UTC+13 just after local midnight.
+    clock = datetime(2026, 11, 24, 11, 30, tzinfo=timezone.utc)
+    local = (clock + timedelta(hours=13)).date().isoformat()
+    assert local == "2026-11-25" and clock.date().isoformat() == "2026-11-24"
+    real = builder.latestCalendarDay
+    monkeypatch.setattr(builder, "latestCalendarDay", lambda now=None: real(clock))
+    projection = sampleProjection()
+    projection["buckets"]["testing"][0]["updatedAt"] = local
+    assert builder.futureDatedSkills(projection) == []
+
+
+@pytest.mark.parametrize("bad", ["2026-13-01", "24/11/2026", "2026-11-1", None])
+def test_a_malformed_date_names_its_skill_before_the_future_check(repo, capsys, bad):
+    projection = sampleProjection()
+    projection["awaitingClassification"][0]["updatedAt"] = bad
+    with pytest.raises(ValueError, match="b/three"):
+        builder.futureDatedSkills(projection)
+    (repo / "registry/named-skills.json").write_text(json.dumps(projection), encoding="utf-8")
+    for mode in ("build", "check"):
+        assert builder.main([mode]) == 1
+        assert "b/three: expected a declared updatedAt" in capsys.readouterr().err
 
 BLOCK_NETWORK = '''
 import socket

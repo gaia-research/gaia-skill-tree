@@ -9,7 +9,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -52,6 +52,18 @@ def loadInputs(root: Path, projectionPath: Path) -> tuple[dict, dict]:
     return readObject(projectionPath), readObject(expansions)
 
 
+def declaredDay(skill: dict) -> date:
+    """Parse a record's declared `updatedAt` day, naming the skill when it is malformed."""
+    declared = skill.get("updatedAt")
+    try:
+        day = date.fromisoformat(declared)
+        if day.isoformat() != declared:
+            raise ValueError("Expected YYYY-MM-DD")
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{skill.get('id')}: expected a declared updatedAt (YYYY-MM-DD)") from exc
+    return day
+
+
 def normalizeProjection(projection: dict) -> dict:
     """Project consumed fields, semantic classification, and one UTC as-of day."""
     buckets = projection.get("buckets")
@@ -65,14 +77,7 @@ def normalizeProjection(projection: dict) -> dict:
     for skill in bucketed + awaiting:
         if not isinstance(skill, dict) or not isinstance(skill.get("id"), str):
             raise ValueError("Named projection has a skill without a string id")
-        declared = skill.get("updatedAt")
-        try:
-            day = date.fromisoformat(declared)
-            if day.isoformat() != declared:
-                raise ValueError("Expected YYYY-MM-DD")
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{skill['id']}: expected a declared updatedAt (YYYY-MM-DD)") from exc
-        dates.append(day)
+        dates.append(declaredDay(skill))
     if not dates:
         raise ValueError("Named projection contains no skills")
 
@@ -88,18 +93,36 @@ def normalizeProjection(projection: dict) -> dict:
     return normalized
 
 
-def futureDatedSkills(projection: dict, today: date | None = None) -> list[str]:
-    """Name every record whose updatedAt is later than today's UTC date.
+# The furthest-ahead civil time zone (UTC+14, the Line Islands). The CLI stamps
+# `updatedAt` with the curator's local date (`datetime.date.today()`), so an
+# honest record can be a day ahead of UTC but never later than the calendar day
+# there.
+LATEST_UTC_OFFSET = timedelta(hours=14)
 
-    One such record would make `generatedAt` claim a future day. This is a
-    validation only; it never changes the bytes.
+
+def latestCalendarDay(now: datetime | None = None) -> date:
+    """Return the calendar day in the furthest-ahead time zone at `now` (default: the clock)."""
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("latestCalendarDay needs an aware datetime")
+    return (now.astimezone(timezone.utc) + LATEST_UTC_OFFSET).date()
+
+
+def futureDatedSkills(projection: dict, latestDay: date | None = None) -> list[str]:
+    """Name every record whose updatedAt is later than any time zone's current date.
+
+    One such record would make `generatedAt` claim a future day. A date that is
+    already today somewhere (up to UTC+14) is not flagged, so a curator east of
+    UTC never gets a red check for a date their own CLI wrote. Every date is
+    validated first, so a malformed one names its skill. This is a validation
+    only; it never changes the bytes.
     """
-    today = today or datetime.now(timezone.utc).date()
+    latestDay = latestDay or latestCalendarDay()
     flagged = []
     for skill in allProjectionSkills(projection):
-        declared = skill.get("updatedAt")
-        if isinstance(declared, str) and date.fromisoformat(declared) > today:
-            flagged.append(f"{skill['id']} (updatedAt {declared})")
+        day = declaredDay(skill)
+        if day > latestDay:
+            flagged.append(f"{skill['id']} (updatedAt {day.isoformat()})")
     return sorted(flagged)
 
 
@@ -185,12 +208,13 @@ def execute(args: argparse.Namespace, scratch: Path) -> int:
         plan = expansionPlan(*loadInputs(ROOT, projectionPath))
         print(json.dumps({"input": label, **plan}, indent=2))
         return 0
+    # Full validation first, so a malformed record is reported with its skill id.
+    expected = expectedSkillIndexBytes(ROOT, projectionPath)
     flagged = futureDatedSkills(readObject(projectionPath))
     if flagged:
         print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
         if args.mode == "check":
             return 1
-    expected = expectedSkillIndexBytes(ROOT, projectionPath)
     destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)
     if destination.exists() and destination.read_bytes() == expected:
         print("Arbor skill index is current.")
