@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T18:43:40Z",
+  "generatedAt": "2026-11-24T00:08:50Z",
   "distribution": {
     "total": 353,
     "S": 3,
@@ -334,6 +334,21 @@
       "branch": "unique"
     },
     {
+      "id": "leonxlnx/cook",
+      "trustMagnitude": 142.65,
+      "grade": "A",
+      "level": "4★",
+      "storedStars": "4★",
+      "typeBreakdown": {
+        "repo-own": 1.2,
+        "github-stars-own": 56.45,
+        "self-attestation": 5.0,
+        "social-signal": 80.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
       "id": "cathrynlavery/diagram-design",
       "trustMagnitude": 132.67,
       "grade": "A",
@@ -552,21 +567,6 @@
       },
       "origin": true,
       "branch": "standard"
-    },
-    {
-      "id": "leonxlnx/cook",
-      "trustMagnitude": 126.75,
-      "grade": "A",
-      "level": "4★",
-      "storedStars": "4★",
-      "typeBreakdown": {
-        "repo-own": 1.2,
-        "github-stars-own": 56.45,
-        "self-attestation": 5.0,
-        "social-signal": 64.1
-      },
-      "origin": true,
-      "branch": "unique"
     },
     {
       "id": "t3dotgg/full-send",

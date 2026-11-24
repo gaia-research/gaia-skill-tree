@@ -596,6 +596,23 @@
       "genericSkillRef": "project-launch-video-production"
     },
     {
+      "id": "leonxlnx/cook",
+      "name": "cook",
+      "level": "4★",
+      "trustMagnitude": 142.65,
+      "overallTrustGrade": "A",
+      "fusionScore": 60.0,
+      "contributor": "leonxlnx",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/leonxlnx/cook.json"
+      },
+      "genericSkillRef": "reference-guided-visual-iteration"
+    },
+    {
       "id": "cathrynlavery/diagram-design",
       "name": "diagram-design",
       "level": "4★",
@@ -900,23 +917,6 @@
         "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
       },
       "genericSkillRef": "security-audit"
-    },
-    {
-      "id": "leonxlnx/cook",
-      "name": "cook",
-      "level": "4★",
-      "trustMagnitude": 126.75,
-      "overallTrustGrade": "A",
-      "fusionScore": 60.0,
-      "contributor": "leonxlnx",
-      "type": "fusion",
-      "branch": "unique",
-      "rankWord": "Unique",
-      "medallion": "◉",
-      "_links": {
-        "self": "/api/v1/skills/leonxlnx/cook.json"
-      },
-      "genericSkillRef": "reference-guided-visual-iteration"
     },
     {
       "id": "t3dotgg/full-send",
