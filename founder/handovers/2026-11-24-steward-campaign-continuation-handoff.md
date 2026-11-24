@@ -1,6 +1,6 @@
 # Gaia Steward Campaign Continuation — Consolidated Handoff (2026-11-24)
 
-- **PR:** Pending creation (will be updated immediately after `gh pr create` against `main`)
+- **PR:** #2524 (`https://github.com/gaia-research/gaia-skill-tree/pull/2524`, targeting `main`)
 - **Branch:** `dev/steward-continuation-2026-11-23`
 - **Base (`origin/main`):** `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`
 - **Handoff Document:** `founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`
