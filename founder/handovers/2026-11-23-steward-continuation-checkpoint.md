@@ -4,7 +4,7 @@
 - **Base (`main` merge of PR #2491):** `5e9e12d74976679d2b269b2e61d42402caa23862`
 - **Current code HEAD (before this handover commit):** `df2f8a2ba`
 - **Local campaign worktree (Termux host):** `/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22` (primary checkout `/data/data/com.termux/files/home/gaia-skill-tree` untouched)
-- **Status:** Paused cleanly mid-Wave 2A so any authorized agent can resume without losing work or ledger custody.
+- **Status:** Superseded by [`founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`](2026-11-24-steward-campaign-continuation-handoff.md). On 2026-11-24, all 8 Wave 2A builds completed and pushed, then transitioned to `state=escalated` on `origin/steward/ledger` after the 24h `STUCKBUILDINGSECONDS` timeout; `reverify` is gated by open founder decision [`founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json`](../steward/decisions/steward-wave2a-reverify-2026-11-24.json).
 
 ---
 
@@ -12,7 +12,7 @@
 
 - Always run worktree Python commands with `PYTHONPATH=<repo_root>/src` (site-packages editable install may point to the primary checkout rather than a worktree).
 - Always export `GAIA_STEWARD_LEDGER_MAX_BYTES=67108864` for `gaia steward full` ledger operations (`origin/steward/ledger` exceeds the default 8 MiB fetch cap).
-- Campaign-scoped roster and cap decisions (valid for `trigger == "manual"`, `integrationBranch == "dev/steward-continuation-2026-11-23"`, window `2026-11-22T00:00:00Z`–`2026-11-25T00:00:00Z`):
+- Campaign-scoped roster and cap decisions (valid for `trigger == "manual"`, `integrationBranch == "dev/steward-continuation-2026-11-23"`, window `2026-11-23T00:00:00Z`–`2026-11-26T00:00:00Z` as enforced in `src/gaia_cli/steward/fullrun.py`):
   - `--roster-decision steward-agy-hydrogen-roster-2026-11-23` (authorizes Gemini 4 Hydrogen `"gemini-4-hydrogen"` for builders in `src/gaia_cli/steward/fullrun.py`)
   - `--dispatch-cap-decision steward-class-b-cap-10-campaign-2026-11-23` (raises campaign `maxDispatchesPerRun` / `maxInFlight` from 8 to 10 while preserving any narrower policy limit `< 8`; `founder/steward/POLICY.yaml` remains unchanged at `8`/`8`)
 - AGY CLI worker invocation on Termux: use `agy --model gemini-4-hydrogen --effort high` (do **not** pass `--model gemini-4-hydrogen-high --effort high`, which AGY rejects).
@@ -43,11 +43,13 @@
 
 ---
 
-## 3. Exact In-Flight Wave 2A State & Next Pickup Steps
+## 3. Exact In-Flight Wave 2A State & Next Pickup Steps (Updated 2026-11-24)
 
-### A. Completed & Recorded Class B Builds (4 branches pushed to `origin`, ready for `_phaseVerify` & integration)
+> **2026-11-24 Update:** Both Wave 2A batches (`run-20261123T020733Z-02002a51` and `run-20261123T041231Z-5d4ed4e6`, all 8 branches) finished Gemini 4 Hydrogen builds, were pushed to `origin`, and were recorded on `origin/steward/ledger`. When `gaia steward full run --verify` ran on 2026-11-24 (`run-20261124T094436Z-9fd920f0`), `_expireStuck` transitioned all 8 items to `state=escalated` (`origin/steward/ledger` commit `fa59f2626`) because `STUCKBUILDINGSECONDS` (86400s / 24h) had elapsed since their 2026-11-23 `dispatchedAt`. Direct resume/verify cannot advance escalated items without founder authorization; see open decision record [`founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json`](../steward/decisions/steward-wave2a-reverify-2026-11-24.json) and the superseding closeout handoff [`founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`](2026-11-24-steward-campaign-continuation-handoff.md).
 
-From run `run-20261123T020733Z-02002a51` (which hit `blocked` solely because `pr-maintenance` `github-prs.json` census aged > `3600s` before resume; work items remain `state=building` with builds recorded on `origin/steward/ledger`):
+### A. Completed & Escalated Wave 2A Batch 1 Builds (4 branches pushed to `origin`, gated by open founder decision)
+
+From run `run-20261123T020733Z-02002a51` (builds recorded on `origin/steward/ledger`; transitioned to `state=escalated` on 2026-11-24 in `fa59f2626` due to 24h `STUCKBUILDINGSECONDS` expiry):
 
 | Debt ID | Workflow | Branch (pushed to `origin`) | Commit SHA | Local Artifacts (Termux host) |
 |---|---|---|---|---|
@@ -58,17 +60,17 @@ From run `run-20261123T020733Z-02002a51` (which hit `blocked` solely because `pr
 
 *(If resuming from another machine where ignored `.gaia/steward/full/run-20261123T020733Z-02002a51/` is absent, `git diff origin/dev/steward-continuation-2026-11-23...origin/steward/b/workflow-hygiene-<slug>` reproduces the exact diff; `workflowproof fetch` + `history` reproduces the timeout proof.)*
 
-### B. Active Second Wave 2A Run (`run-20261123T041231Z-5d4ed4e6`)
+### B. Completed & Escalated Wave 2A Batch 2 Builds (`run-20261123T041231Z-5d4ed4e6`)
 
-- Ledger shows `run-20261123T041231Z-5d4ed4e6` in `status: "active"`, `phase: "class_b"` (lease expires `2026-11-23T05:32:22.847091Z`).
-- It transitioned 4 additional `workflow_hygiene` items to `state=building` (up to campaign cap `10`; 8 total across these two batches, leaving headroom for 2 more within cap 10):
-  1. `debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f` -> `steward/b/workflow-hygiene-8b4275035138` (`build-8b4275035138.prompt.md`)
-  2. `debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16` -> `steward/b/workflow-hygiene-fa649542a473` (`build-fa649542a473.prompt.md`)
-  3. `debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c` -> `steward/b/workflow-hygiene-6105ab1d2b2d` (`build-6105ab1d2b2d.prompt.md`)
-  4. `debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729` -> `steward/b/workflow-hygiene-2f47e7c2fe26` (`build-2f47e7c2fe26.prompt.md`)
-- Note: PR census refreshed at `~04:12Z` (7 open PRs vs 6 earlier — inspect the 7th open PR during recon).
+- All 4 `agent.build` actions finished on 2026-11-24 via Gemini 4 Hydrogen, were pushed to `origin`, and were recorded on `origin/steward/ledger`, before `run-20261124T094436Z-9fd920f0` expired all 8 items to `state=escalated` (`fa59f2626`):
+  1. `debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f` -> `steward/b/workflow-hygiene-8b4275035138` (`3c0319b10`)
+  2. `debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16` -> `steward/b/workflow-hygiene-fa649542a473` (`9e4c3a791`)
+  3. `debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c` -> `steward/b/workflow-hygiene-6105ab1d2b2d` (`6a524711a`)
+  4. `debt:workflow_hygiene:github-workflows-release-yml:c7a986f4c74c4729` -> `steward/b/workflow-hygiene-2f47e7c2fe26` (`aba956e0c`)
 
-### C. Immediate Commands to Resume Wave 2A
+### C. Permitted Next Commands After Founder Decision Approval
+
+Once a founder approves [`founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json`](../steward/decisions/steward-wave2a-reverify-2026-11-24.json) (`status: "decided"`, `resolution: "approved"`):
 
 ```bash
 cd /data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22
@@ -79,14 +81,11 @@ export PYTHONPATH="$PWD/src"
 python3 scripts/steward_pr_census.py --root . --repo gaia-research/gaia-skill-tree
 python3 scripts/steward_issue_census.py --root . --repo gaia-research/gaia-skill-tree
 
-# 2. Check active run / emitted actions (or resume if paused after lease expiry/pause)
-python3 -m gaia_cli steward full status --json
-python3 -m gaia_cli steward full run --resume run-20261123T041231Z-5d4ed4e6 \
-  --roster-decision steward-agy-hydrogen-roster-2026-11-23 \
-  --dispatch-cap-decision steward-class-b-cap-10-campaign-2026-11-23 --json
+# 2. Reverify the 8 escalated Wave 2A items under the approved founder decision, then run Terra Shared verification & lead integration
+python3 -m gaia_cli steward reverify --decision steward-wave2a-reverify-2026-11-24
 ```
 
-Then for emitted `agent.build` actions (build sequentially / `<=2` concurrent with Gemini 4 Hydrogen in isolated worktrees), record `agent.build`, resume to reach `verify`, run Terra Shared (`pi-reviewer --agent reviewer-shared`) on every emitted `agent.verify` (from both the 4 already-built `020733Z` items and the `041231Z` items), record `agent.verify`, integrate verified branches into `dev/steward-continuation-2026-11-23`, and record `lead.integrate`. Clean up `/data/data/com.termux/files/home/.gaia-worktrees/wave2a/*` worktrees afterward.
+Then run Terra Shared (`pi-reviewer --agent-file /data/data/com.termux/files/home/pi-config/agents/reviewer-shared.md`) on every emitted `agent.verify` across all 8 Wave 2A items, record `agent.verify`, integrate verified branches into the integration branch, and record `lead.integrate`. Do not bypass `origin/steward/ledger` or rewrite authorization windows to avoid the open founder gate.
 
 ---
 
