@@ -16,6 +16,54 @@
     },
     {
       "applicable": true,
+      "behavioralSha256": "9b3c59cf333a189aca06175b4bfa722ccc73216fcc44ccd3f0dacfdee6dfcd94",
+      "contentSha256": "c68b79ef7288091afb96de3dd86b6138e99bd03f677700ad7e04735393df05f9",
+      "id": "favorchurch/count-checkin-by-church"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "61a655518d6e6b86928cb18a2f6b77232186ad381d19e8f0711156e01f7a40b8",
+      "contentSha256": "0fb057b163c34af37bc9440254a929615158beedecb4e34a15cdd4e3c36a646f",
+      "id": "favorchurch/export-attendees"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "35683449c69085a40d59d34df26fde53c9c0a17a7cc133a98e01bea23fa2f857",
+      "contentSha256": "aa4649bc584cc711e6cabfba4506cd001a1ed1a7db4fc4207b5fbfe8df2a9c85",
+      "id": "favorchurch/financial-assistance"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "25d90e44bb24d2aebdc7574b7142408bd01ddb2928ce78bd624f855ed92b3c5e",
+      "contentSha256": "5700a9797bee9ba43c2829027aeb70decccd99424820e85c721c2530176d9b37",
+      "id": "favorchurch/resend-conference-emails-carefully-with-smtp"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "4b4841f06a14213ea1122afdde7a1a2672b56ff485757684493ce0c625ac4f49",
+      "contentSha256": "f717038181deb01a20143c67a871892db5c0041208e896c7b6fb02fa09a2a484",
+      "id": "favorchurch/triage-conference"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "b4bec8a9554be6088dc0a08f762b54b80a6527f7a8052c86bc833c3879f9a5cd",
+      "contentSha256": "28380514302eba504778508f575bc56516302a12c1159ab1cde716e7d14483d1",
+      "id": "favorchurch/update-unique-churches"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "37a68e0afc99b866886e4903a782afda9014d51c3763545d993ae32396456614",
+      "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+      "id": "firecrawl/firecrawl-build-onboarding"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "0747f490923c43ce84f9f697a310445f8af6d0cfcf29ff88125db43a7f1ac4cf",
+      "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+      "id": "gaiabot/gaia-triage"
+    },
+    {
+      "applicable": true,
       "behavioralSha256": "c5b5c33b0dc968e142517b30e353784fa12707c813a70b419365646146614f70",
       "contentSha256": "3f338042745eb5b652fb334e7fef2cded5add21a27ced959558461e139d4fe6b",
       "id": "garrytan/careful"
@@ -46,6 +94,18 @@
     },
     {
       "applicable": true,
+      "behavioralSha256": "059be75ab722adcde758c761d747d714b7b58aaf578b065a3c4bb07469698578",
+      "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+      "id": "garrytan/gstack-upgrade"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "331d7319f9073f9e30c75250953a89a598adbb3f4b481fbaf0fc4de24ac7dc24",
+      "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+      "id": "garrytan/gstack"
+    },
+    {
+      "applicable": true,
       "behavioralSha256": "e4c1b0ca2b04b68bcfc155335c8dca38b7521df6e1bfe5f692f4e6426984c13c",
       "contentSha256": "924f2484f03bf1c2d53f3dcc2ab8b3f8f82ab8b837ab47dbb65509edef45351c",
       "id": "garrytan/guard"
@@ -67,6 +127,54 @@
       "behavioralSha256": "ccd5d7bde1313e889fcfb6818e3157d30f6fec3fbdb80d790f9be4954dc06a32",
       "contentSha256": "6e15d39020bdc2abfa38e513203be05e8583c59f14f82cf4fe14d0422cc13396",
       "id": "garrytan/qa"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "1562a63c0da2f18109105f28f50a25b1e6cbc495c8ea1e2ba3147431eae4704a",
+      "contentSha256": "a78b42e2e2e5a412514ddebd62540bdbdfa9de1f6714512b5058b026458b94c0",
+      "id": "garrytan/remote-mcp"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "952ec1081efcc9726719257abcbf69cb890c3cb861e3d0c0d8ea8baa5611a958",
+      "contentSha256": "834e21ede4a2f45205b23edb7f26080e599587f9710062250f62663d186ad765",
+      "id": "garrytan/ship"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "442b6af515e0ddeb7e68ef3055d475b330fb906d609c3d76ba76838ea7b88696",
+      "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+      "id": "gsd-build/gsd-ship"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "0127e6caf67522615921b5674e71db1e341cdb6ccf5021a052a4b27d047f96e7",
+      "contentSha256": "ace9912fd076e7ac8cf70c2364a9d8b51141fb21c67fcc83645790ed30f702c7",
+      "id": "heygen-com/hyperframes-cli"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "7b3db20d482c63de877c8b18f60bfd1ed1f22b5b3aacdeb341300a05c8ab285d",
+      "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+      "id": "hikari9/auto-office"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "cdd405aa54a134a779d6d7f8b2ae698365002502f0bd2f80a29dd5752ae8ad59",
+      "contentSha256": "8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58",
+      "id": "hikari9/office-submit"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "d31438ce7e8d700f7805dba468ef90e8d5a0320892a0d3d25d405e72a0ff3cc9",
+      "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+      "id": "huggingface/huggingface-llm-trainer"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "0e81891e1c8b72cf7e7d921af8f26abd4709310e9196c3b4e54c37b9ef0e03b3",
+      "contentSha256": "b78e1f6c6752f00d116466d4d61671f2129a312d04b8c0915f0acc1d408348a8",
+      "id": "huggingface/huggingface-vision-trainer"
     },
     {
       "applicable": true,
@@ -94,9 +202,39 @@
     },
     {
       "applicable": true,
+      "behavioralSha256": "cf4d0539536242400c484e8509051839aeeaa653f095a3aba43fee8155ab7453",
+      "contentSha256": "5d9458a91d7c92b1c053bc5df219c80045a098a877b2232b047305e14df64074",
+      "id": "mattpocock/to-spec"
+    },
+    {
+      "applicable": true,
       "behavioralSha256": "deac6f7b00ec4a669d5ed7086e15002b69308201761539a55890afaf8ebaa125",
       "contentSha256": "eb07fcf50aea873ffa809407798eedb586193f7636950d27a457bfc61b7fa7f8",
       "id": "mattpocock/wayfinder"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "c54a90182a461221091ffcb31bdd0be5176aac7e4d9e6d5620e9051f6df2766d",
+      "contentSha256": "744dae73b09293bb0a286897c392ceb1f86a2f6f2a1bb42ef6406a34f84f4e01",
+      "id": "mbtiongson1/gaia-bot-curate"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "f54fba4759cce1c99af5cf59f0eebe82c6a33042391d2d045ca8d7b09096bf40",
+      "contentSha256": "9cd6ffc3d2c291b265797771a30488ec1005492642d2a497e836e798543e63ae",
+      "id": "mbtiongson1/gaia-docs-sync"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "e469c8a64850d7d7989f67d1a860c7903ba505c575ed8a03c09e014712554055",
+      "contentSha256": "12c4fcd98751f321a9993c721c7a5a511f19d03a4b85c520a17e0eec48bb66f6",
+      "id": "mbtiongson1/gaia-preview"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "6f30326384f4dc20050ed8ee02dd599f31ff1dd626e4d842359e9de9b94dbc46",
+      "contentSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
+      "id": "mbtiongson1/gaia-triage"
     },
     {
       "applicable": true,

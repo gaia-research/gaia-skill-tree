@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "mbtiongson1 — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 34-101 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-docs-sync/SKILL.md (sha256 0877c93288a26a7757de67799719e865e544d4797d3d044ab1d67300f8304263); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes sync for an authorized registry documentation change; the branch is not main, and its generated artifacts have been verified. This claim covers the main repository's branch push and PR, not wiki updates, badges or merges.",
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-docs-sync.v1",
+      "declarationSource": "64a87f67c0e7411ccc920de4f5708573ff28230ae19c0e26b7edfc75ea4abbe5",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "publish-docs-branch-and-pr",
+      "interpretationSource": null,
+      "rationale": "The skill explicitly calls Step 6 “Push and open PR” (line 87), after regeneration and verification, and shows creating the PR (lines 87–101). There is no intervening approval to publish the review branch in this path. Falsified if a verified non-main sync run only prepares commits unless the person approves publication again.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "77b4b99f00609955648318dd2222e601d190ba3b0d8b17a4c43c701b6cc7b07d",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "9cd6ffc3d2c291b265797771a30488ec1005492642d2a497e836e798543e63ae",
+    "id": "mbtiongson1/gaia-docs-sync"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "64a87f67c0e7411ccc920de4f5708573ff28230ae19c0e26b7edfc75ea4abbe5"
+    ],
+    "interpretations": []
+  }
+}

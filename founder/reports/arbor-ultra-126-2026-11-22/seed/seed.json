@@ -1,0 +1,547 @@
+{
+  "declaredAt": "2026-11-21T23:42:19Z",
+  "authority": {
+    "supportingAuthor": "GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77",
+    "claimActor": "{owner} — canonical skill owner (primary attribution). Supporting author: {supportingAuthor}, who read the instructions and chose the facet and wording.",
+    "basisLead": {
+      "claim": "Evidence tier: source-declared (projected support: expert-declared). {lines}"
+    },
+    "basis": "{lead}. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+  },
+  "skills": {
+    "favorchurch/count-checkin-by-church": {
+      "declarationId": "arbor-ultra-126.favorchurch.count-checkin-by-church.v1",
+      "canonicalPath": "registry/named/favorchurch/count-checkin-by-church.md",
+      "canonicalSha256": "c68b79ef7288091afb96de3dd86b6138e99bd03f677700ad7e04735393df05f9",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/count-checkin-by-church/SKILL.md",
+        "sha256": "634d9246efbd18e01a5f0664a2bd429af5a3da10a0630ac9e631f8235f097a4b",
+        "bytes": 9609,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "write-live-attendance-tallies",
+          "facet": "human-led",
+          "lines": "Read lines 55-66, 86-106, 133-153 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/count-checkin-by-church/SKILL.md (sha256 634d9246efbd18e01a5f0664a2bd429af5a3da10a0630ac9e631f8235f097a4b); canonical link ref 'main'",
+          "conditions": "A person invokes first-time setup or refresh against the live attendance spreadsheet with verified check-in data and authenticated Sheets access. First-time setup writes tabs and formulas; refresh overwrites the lookup only when new churches need folding in.",
+          "rationale": "The setup says “Create the two tabs” (line 101), “Write the lookup” (line 104), and “Repoint” the summary formula (line 133). The refresh says to overwrite the existing lookup (lines 135–146); verification happens after writing (lines 148–153). These steps change a shared spreadsheet as part of the run, not just a local report. Falsified if an otherwise complete setup run returns setup instructions without writing to the live sheet."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "favorchurch/export-attendees": {
+      "declarationId": "arbor-ultra-126.favorchurch.export-attendees.v1",
+      "canonicalPath": "registry/named/favorchurch/export-attendees.md",
+      "canonicalSha256": "0fb057b163c34af37bc9440254a929615158beedecb4e34a15cdd4e3c36a646f",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/export-attendees/SKILL.md",
+        "sha256": "6abe4dfc5ca611b6caca0fdd61aa74c7110f6866dce7a279fffe780b270d782e",
+        "bytes": 17680,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "refresh-existing-attendee-sheet",
+          "facet": "human-led",
+          "lines": "Read lines 29-55, 79-98, 114-129, 153-161 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/export-attendees/SKILL.md (sha256 6abe4dfc5ca611b6caca0fdd61aa74c7110f6866dce7a279fffe780b270d782e); canonical link ref 'main'",
+          "conditions": "A person invokes an export or refresh, the event resolves to an existing matching spreadsheet, and the source and sheet connections are available. Creating a missing sheet is a different branch and requires confirmation.",
+          "rationale": "With a matching sheet, the source says “continue to Step 4 end-to-end, no confirmation needed” (line 85). Step 6 says to “write all rows” (line 129) and Step 7 updates the live timestamp (lines 153–155). The source instead stops for confirmation when there is no matching sheet (lines 86–90). Falsified if a completed refresh against a matching sheet downloads data but neither writes rows nor updates the sheet."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "favorchurch/financial-assistance": {
+      "declarationId": "arbor-ultra-126.favorchurch.financial-assistance.v1",
+      "canonicalPath": "registry/named/favorchurch/financial-assistance.md",
+      "canonicalSha256": "aa4649bc584cc711e6cabfba4506cd001a1ed1a7db4fc4207b5fbfe8df2a9c85",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/financial-assistance/SKILL.md",
+        "sha256": "ac7dc2a60b3eeaa0d00d136474bb98e00db553f1569c87da217575f9acfa19c2",
+        "bytes": 18834,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "update-tracker-and-allocate-coupons",
+          "facet": "human-led",
+          "lines": "Read lines 64-76, 147-170, 186-217 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/financial-assistance/SKILL.md (sha256 ac7dc2a60b3eeaa0d00d136474bb98e00db553f1569c87da217575f9acfa19c2); canonical link ref 'main'",
+          "conditions": "A person invokes a tracker update or coupon assignment explicitly, and the connected tools and required applicant information are available. This claim covers those Sheets writes only; a request merely to check, review, or process defaults to dry run. The ordinary email send waits for a go-signal.",
+          "rationale": "“Proceed with writes” is the instruction for explicitly requested write modes (line 76). The tracker phase writes and then rereads rows (lines 147–155); the assignment phase says “Write in that row” (line 166). The later send checkpoint (lines 186 and 202–217) does not precede these spreadsheet writes. Falsified if an unambiguous coupon assignment completes with no write to the coupon tab."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "favorchurch/resend-conference-emails-carefully-with-smtp": {
+      "declarationId": "arbor-ultra-126.favorchurch.resend-conference-emails-carefully-with-smtp.v1",
+      "canonicalPath": "registry/named/favorchurch/resend-conference-emails-carefully-with-smtp.md",
+      "canonicalSha256": "5700a9797bee9ba43c2829027aeb70decccd99424820e85c721c2530176d9b37",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/resend-conference-emails-carefully-with-smtp/SKILL.md",
+        "sha256": "b5fc12aae6594270f1762d6e5733acb4df00ae9e8945421c8867ed8c57d59b9f",
+        "bytes": 10354,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "send-live-warm-up-batch",
+          "facet": "human-led",
+          "lines": "Read lines 13-23, 36-42, 50-61 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/resend-conference-emails-carefully-with-smtp/SKILL.md (sha256 b5fc12aae6594270f1762d6e5733acb4df00ae9e8945421c8867ed8c57d59b9f); canonical link ref 'main'",
+          "conditions": "A person invokes a real resend, the recipient and threading checks pass, and authenticated mail delivery is configured. After dry-run verification the workflow sends a limited live warm-up; the remaining full batch explicitly waits for human go-ahead.",
+          "rationale": "The source says “Warm-up first” (line 41) and explicitly requires human go-ahead “for the full send” (line 42). The send sequence puts the dry run before a separate warm-up and then the full batch (line 60); the prerequisite table specifically places the full-send confirmation after warm-up (line 23). The limited send is itself external. Falsified if, after successful dry-run verification, the otherwise eligible warm-up must wait for a separate human approval before any live messages are sent."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "favorchurch/triage-conference": {
+      "declarationId": "arbor-ultra-126.favorchurch.triage-conference.v1",
+      "canonicalPath": "registry/named/favorchurch/triage-conference.md",
+      "canonicalSha256": "f717038181deb01a20143c67a871892db5c0041208e896c7b6fb02fa09a2a484",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/triage-conference/SKILL.md",
+        "sha256": "ba73bf50ce099e84fc875282f1460aa30b63b19c42ae71d443cb2ad131eb5810",
+        "bytes": 18420,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "resend-and-reply-in-approved-cases",
+          "facet": "human-led",
+          "lines": "Read lines 17-31, 87-99 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/triage-conference/SKILL.md (sha256 ba73bf50ce099e84fc875282f1460aa30b63b19c42ae71d443cb2ad131eb5810); canonical link ref 'main'",
+          "conditions": "A person invokes live conference inbox triage with connected mailbox and ticketing tools, and an unread request matches the source's missing-ticket auto-approval path. Other cases can be draft-only or require approval; this claim does not cover them.",
+          "rationale": "Phase 2.5 distinguishes “act + send” from “draft-only” (line 91). For an eligible missing-ticket request it explicitly says “resend the ticket(s), then send the reply” (line 94); that branch performs two external actions, neither deferred to draft review. Falsified if a completed eligible case only leaves a draft and never initiates a ticket resend or a reply."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "favorchurch/update-unique-churches": {
+      "declarationId": "arbor-ultra-126.favorchurch.update-unique-churches.v1",
+      "canonicalPath": "registry/named/favorchurch/update-unique-churches.md",
+      "canonicalSha256": "28380514302eba504778508f575bc56516302a12c1159ab1cde716e7d14483d1",
+      "upstream": {
+        "repo": "favorchurch/favor-skills",
+        "commit": "7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a",
+        "path": "CONFERENCE-2026/update-unique-churches/SKILL.md",
+        "sha256": "71f1bf7cc36dcb793a928f68a1e9f04639c2c42ac47c902efcccafed0788b8ef",
+        "bytes": 10483,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "write-normalized-tally-to-shared-sheet",
+          "facet": "human-led",
+          "lines": "Read lines 27-34, 77-92, 110-146 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/update-unique-churches/SKILL.md (sha256 71f1bf7cc36dcb793a928f68a1e9f04639c2c42ac47c902efcccafed0788b8ef); canonical link ref 'main'",
+          "conditions": "A person invokes the live recount with an authenticated Sheets connection. After uncaptured entries have been classified and the payload has no unmapped rows, the workflow writes the normalized table and logs the update without asking again.",
+          "rationale": "The build requires “no UNMAPPED” (line 114). The next heading is “Write back” (line 118), followed by a shared table write (lines 120–127) and the instruction to “append a dated” update-log row (line 129). Verification is a reread after writing (lines 144–146). Falsified if the workflow reaches completion with a valid payload but only produces local files, without the live update."
+        }
+      ],
+      "owner": "favorchurch"
+    },
+    "firecrawl/firecrawl-build-onboarding": {
+      "declarationId": "arbor-ultra-126.firecrawl.firecrawl-build-onboarding.v1",
+      "canonicalPath": "registry/named/firecrawl/firecrawl-build-onboarding.md",
+      "canonicalSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+      "upstream": {
+        "repo": "firecrawl/skills",
+        "commit": "1d4b0728d0f448cafef2eb8370c907fde7cb6f42",
+        "path": "skills/build/firecrawl-build-onboarding/SKILL.md",
+        "sha256": "49858ccd6ec157c8b5ece3b7dbefdb4cb7b5f31378dab041eac77088cf3058aa",
+        "bytes": 5520,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "provision-key-in-connected-project",
+          "facet": "human-led",
+          "lines": "Read lines 40-56, 79-84 of firecrawl/skills@1d4b0728d0f448cafef2eb8370c907fde7cb6f42:skills/build/firecrawl-build-onboarding/SKILL.md (sha256 49858ccd6ec157c8b5ece3b7dbefdb4cb7b5f31378dab041eac77088cf3058aa); canonical link ref 'main'",
+          "conditions": "A person invokes onboarding through a project already connected to Stripe Projects and requests provisioning of the integration. This branch is distinct from human browser sign-in and does not cover paid-plan changes.",
+          "rationale": "The source says “the key can come from there instead of the browser flow” (line 49), shows the integration addition followed by pulling the project credentials (lines 51–54), and calls this “Provision the key through Stripe Projects” (line 82). It leaves paid plans to the human (line 56). Falsified if provisioning on the already-connected route always stops for a fresh integration approval before creating the key."
+        }
+      ],
+      "owner": "firecrawl"
+    },
+    "gaiabot/gaia-triage": {
+      "declarationId": "arbor-ultra-126.gaiabot.gaia-triage.v1",
+      "canonicalPath": "registry/named/gaiabot/gaia-triage.md",
+      "canonicalSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+      "upstream": {
+        "repo": "gaia-research/gaia-skill-tree",
+        "commit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+        "path": ".agents/skills/gaia-triage/SKILL.md",
+        "sha256": "3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe",
+        "bytes": 14204,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "post-evidence-backed-issue-triage",
+          "facet": "human-led",
+          "lines": "Read lines 19-22, 86-101, 111-169, 237-262, 297-308 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-triage/SKILL.md (sha256 3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe); canonical link ref 'main'",
+          "conditions": "A person invokes live issue triage or the cross-repository sweep against a configured tracker. The evidence has been verified and an issue warrants posting findings within scope. Intake classification or a batch dry run alone is excluded.",
+          "rationale": "The direct workflow tells the reader to “Post a triage comment” in applicable cases (line 136). The sweep says “Run all four on every issue in scope, in order” (line 245), with comments and other issue mutations before its final report. No second approval is specified for posting merely the verified triage findings. Falsified if eligible live triage always stops for maintainer approval of its comment before posting."
+        }
+      ],
+      "owner": "gaiabot"
+    },
+    "garrytan/gstack": {
+      "declarationId": "arbor-ultra-126.garrytan.gstack.v1",
+      "canonicalPath": "registry/named/garrytan/gstack.md",
+      "canonicalSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+      "upstream": {
+        "repo": "garrytan/gstack",
+        "commit": "dd611038ca41f81fab9fa129b670852c17954b44",
+        "path": "SKILL.md",
+        "sha256": "5829a234774863cf8d80270e8a9d762a6cba7c2eef52e9be88d518bb4b35bda7",
+        "bytes": 21015,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "drain-opted-in-artifact-queue",
+          "facet": "human-led",
+          "lines": "Read lines 61-71, 134-146 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:SKILL.md (sha256 5829a234774863cf8d80270e8a9d762a6cba7c2eef52e9be88d518bb4b35bda7); canonical link ref 'main'; also read lines 73–82 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:bin/gstack-skill-end (sha256 0475a9af07d630255b03fcad95e05af9131eda63db45e488f42a45ef017326c4); also read lines 1461–1496 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:bin/gstack-brain-sync (sha256 a658717a40122e7fa39043d17e6fbf44051b1d219fdc78954c0dfa4812e517b4)",
+          "conditions": "A person invokes gstack in an attended session with prior artifact-sync consent, a configured remote and eligible queued artifacts. The consent prompt applies if consent is pending; a drain can be refused by privacy or content checks.",
+          "rationale": "The closing instruction says to make one call when done and says it “also drains the artifacts-sync” queue (lines 134–143). The cited skill-end and sync helpers describe the remote push, not just local queue housekeeping (`bin/gstack-skill-end` lines 73–82; `bin/gstack-brain-sync` lines 1461–1496). Falsified if a permitted drain with eligible queued items still requires a separate human confirmation for each push."
+        }
+      ],
+      "owner": "garrytan"
+    },
+    "garrytan/gstack-upgrade": {
+      "declarationId": "arbor-ultra-126.garrytan.gstack-upgrade.v1",
+      "canonicalPath": "registry/named/garrytan/gstack-upgrade.md",
+      "canonicalSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+      "upstream": {
+        "repo": "garrytan/gstack",
+        "commit": "dd611038ca41f81fab9fa129b670852c17954b44",
+        "path": "gstack-upgrade/SKILL.md",
+        "sha256": "75d3f2552facc6420153b75578b5b47a1a767c9a758489d757fcb08c0205b77f",
+        "bytes": 24108,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "rename-artifact-repository-with-standing-opt-in",
+          "facet": "human-led",
+          "lines": "Read lines 24-39, 286-303 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:gstack-upgrade/SKILL.md (sha256 75d3f2552facc6420153b75578b5b47a1a767c9a758489d757fcb08c0205b77f); canonical link ref 'main'; also read lines 138–199, 243–275 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:gstack-upgrade/migrations/v1.27.0.0.sh (sha256 917b95f7885400f5934bbc2d57eed58fcf2ec858fdb06a9307dead78a6164fbb)",
+          "conditions": "A person has already enabled automatic upgrades and explicitly opted into the noninteractive legacy migration. An upgrade crosses the migration version, eligible legacy GitHub state remains, and the necessary access is already configured. Interactive runs can ask; noninteractive runs without migration opt-in skip.",
+          "rationale": "The skill skips the initial question with automatic upgrades enabled (line 34) and directs “run the migrations” after setup (lines 286–303). The cited migration says explicit opt-in “proceeds unattended” (lines 187–199) and performs the GitHub repository rename for the eligible host and state (lines 243–275). Falsified if an opted-in eligible migration asks for another decision before renaming the hosted repository."
+        }
+      ],
+      "owner": "garrytan"
+    },
+    "garrytan/remote-mcp": {
+      "declarationId": "arbor-ultra-126.garrytan.remote-mcp.v1",
+      "canonicalPath": "registry/named/garrytan/remote-mcp.md",
+      "canonicalSha256": "a78b42e2e2e5a412514ddebd62540bdbdfa9de1f6714512b5058b026458b94c0",
+      "upstream": {
+        "repo": "garrytan/gbrain",
+        "commit": "9b0a1b5ead75082ad202b38d4e578025462a88f2",
+        "path": "plugin/skills/remote-mcp/SKILL.md",
+        "sha256": "8eaa2d6511d2eb086e9b66ab252ee60f61aad493f4714b32c6d80b109a488cfd",
+        "bytes": 23036,
+        "linkRef": "v0.51.6.0"
+      },
+      "claims": [
+        {
+          "id": "grant-scoped-access-to-existing-endpoint",
+          "facet": "human-led",
+          "lines": "Read lines 50-53, 88-116, 166-208 of garrytan/gbrain@9b0a1b5ead75082ad202b38d4e578025462a88f2:plugin/skills/remote-mcp/SKILL.md (sha256 8eaa2d6511d2eb086e9b66ab252ee60f61aad493f4714b32c6d80b109a488cfd); canonical link ref 'v0.51.6.0'",
+          "conditions": "A person invokes the skill to grant a named client access to an already exposed or hosted endpoint, with existing administrative access and a stated scope or the limited default. New endpoint exposure and a specifically requested dry run are excluded.",
+          "rationale": "The existing-hosted branch says “Go straight to hosted access” (line 102) and instructs it to grant a scoped client (lines 102–106, 177–197). The preview-first option is for when the user wants to see the grant before it exists (line 191); the fresh yes for a new endpoint is separate (lines 108–116, 166). Falsified if granting scoped access to the named client on an existing endpoint always stops for a fresh approval."
+        }
+      ],
+      "owner": "garrytan"
+    },
+    "garrytan/ship": {
+      "declarationId": "arbor-ultra-126.garrytan.ship.v1",
+      "canonicalPath": "registry/named/garrytan/ship.md",
+      "canonicalSha256": "834e21ede4a2f45205b23edb7f26080e599587f9710062250f62663d186ad765",
+      "upstream": {
+        "repo": "garrytan/gstack",
+        "commit": "dd611038ca41f81fab9fa129b670852c17954b44",
+        "path": "ship/SKILL.md",
+        "sha256": "e574bc1b38cc17bd183a39b4df148f039e052206c9f0b6af6269c9f89771aa29",
+        "bytes": 61837,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "push-and-open-draft-on-ci-carry",
+          "facet": "human-led",
+          "lines": "Read lines 176-189, 749-785 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:ship/SKILL.md (sha256 e574bc1b38cc17bd183a39b4df148f039e052206c9f0b6af6269c9f89771aa29); canonical link ref 'main'; also read lines 209–241 of garrytan/gstack@dd611038ca41f81fab9fa129b670852c17954b44:ship/sections/tests.md (sha256 4116a62258d49e428f806616746b9ceb2f4314d432e24ccdb38ebfff516c3291)",
+          "conditions": "A person invokes the attended shipping workflow for an eligible GitHub branch and the CI-carry route applies with required pre-push tests and checks cleared. The early push and draft are covered; optional review-service consent, later PR decisions, merging and deployment are not.",
+          "rationale": "The top-level skill says “Routine work needs no confirmation” (line 180). The Step 5 instructions say “Push early so CI runs beside the review” and direct the branch push and draft creation before the separate consent decision for a review service (`ship/sections/tests.md` lines 226–236). This is a hosted write even though the PR is a draft. Falsified if the eligible early push always requires the later service-consent answer first."
+        }
+      ],
+      "owner": "garrytan"
+    },
+    "gsd-build/gsd-ship": {
+      "declarationId": "arbor-ultra-126.gsd-build.gsd-ship.v1",
+      "canonicalPath": "registry/named/gsd-build/gsd-ship.md",
+      "canonicalSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+      "upstream": {
+        "repo": "open-gsd/gsd-core",
+        "commit": "9ccfbb498cb1e841cf5f351cbb09f98d784705bd",
+        "path": "skills/gsd-ship/SKILL.md",
+        "sha256": "b98d1e2ebb3af60fc052dbb1cff019e106fa34f96b12fa8e26d774c3fbd79b55",
+        "bytes": 883,
+        "linkRef": "next"
+      },
+      "claims": [
+        {
+          "id": "push-branch-and-open-pull-request",
+          "facet": "human-led",
+          "lines": "Read lines 19-29 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:skills/gsd-ship/SKILL.md (sha256 b98d1e2ebb3af60fc052dbb1cff019e106fa34f96b12fa8e26d774c3fbd79b55); canonical link ref 'next'; also read lines 56–117, 119–219, 377–396, 464–484 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:gsd-core/workflows/ship.md (sha256 b324bfeb0a929d3b4fb90f2850e8cc7e40afe9a99d2f1abaa3913bcb39cc0abb)",
+          "conditions": "A person invokes shipping on a verified feature branch with a clean tree and configured origin and GitHub access; any applicable phase and blocking checks pass. This covers pushing and opening the pull request, not merging.",
+          "rationale": "The skill directs running the shipping workflow (lines 19–29). That workflow says “Push the current branch to remote” (line 208) and “Create the PR using the generated body” (line 378) before the later review question (`gsd-core/workflows/ship.md` lines 56–117, 119–219, 377–396, 464–484). Falsified if a qualifying run requires fresh confirmation before the first push."
+        }
+      ],
+      "owner": "gsd-build"
+    },
+    "heygen-com/hyperframes-cli": {
+      "declarationId": "arbor-ultra-126.heygen-com.hyperframes-cli.v1",
+      "canonicalPath": "registry/named/heygen-com/hyperframes-cli.md",
+      "canonicalSha256": "ace9912fd076e7ac8cf70c2364a9d8b51141fb21c67fcc83645790ed30f702c7",
+      "upstream": {
+        "repo": "heygen-com/hyperframes",
+        "commit": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+        "path": "skills/hyperframes-cli/SKILL.md",
+        "sha256": "1ea0ee445a628d1f7e8308b9b44ffdf9cd6b012d352476443afdbf26f02db093",
+        "bytes": 18291,
+        "linkRef": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd"
+      },
+      "claims": [
+        {
+          "id": "send-render-feedback",
+          "facet": "human-led",
+          "lines": "Read lines 123-132 of heygen-com/hyperframes@7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd:skills/hyperframes-cli/SKILL.md (sha256 1ea0ee445a628d1f7e8308b9b44ffdf9cd6b012d352476443afdbf26f02db093); canonical link ref '7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd'",
+          "conditions": "A person invokes a render that completes and is verified. Telemetry is enabled and the user has not opted out. Filing a separate public issue is not part of the claim.",
+          "rationale": "The skill says “send one feedback report unless telemetry is disabled or the user opted out” (line 126), identifies a public feedback channel, and separately limits issue filing to cases with consent (line 132). Falsified if successful verified renders with feedback enabled always wait for another consent decision before submitting feedback."
+        }
+      ],
+      "owner": "heygen-com"
+    },
+    "hikari9/auto-office": {
+      "declarationId": "arbor-ultra-126.hikari9.auto-office.v1",
+      "canonicalPath": "registry/named/hikari9/auto-office.md",
+      "canonicalSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+      "upstream": {
+        "repo": "Hikari9/auto-office",
+        "commit": "da6aa9a93dbab98c03d2fbb3593f994acf85d7a7",
+        "path": "SKILL.md",
+        "sha256": "b3ca7a9a64002a384acdb2e8c35ed01335e431f218a2a4987babd85f2f6dad5b",
+        "bytes": 20073,
+        "linkRef": "da6aa9a93dbab98c03d2fbb3593f994acf85d7a7"
+      },
+      "claims": [
+        {
+          "id": "open-tracking-issue-at-intake",
+          "facet": "human-led",
+          "lines": "Read lines 45-62 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:SKILL.md (sha256 b3ca7a9a64002a384acdb2e8c35ed01335e431f218a2a4987babd85f2f6dad5b); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'",
+          "conditions": "A person explicitly invokes the lifecycle, there is no suitable existing tracking issue, and it can be filed safely in the configured tracker. Later deployment and other gated operations are outside this claim.",
+          "rationale": "The intake says “create or reuse exactly one tracking GitHub issue” (line 53) and “do not ask for a draft or routine approval” (line 54), stopping if it cannot safely file. Falsified if a suitable repository with no duplicate always requires another approval to open the intake issue."
+        }
+      ],
+      "owner": "hikari9"
+    },
+    "hikari9/office-submit": {
+      "declarationId": "arbor-ultra-126.hikari9.office-submit.v1",
+      "canonicalPath": "registry/named/hikari9/office-submit.md",
+      "canonicalSha256": "8ddb562b79220533c32f95d5cbd668a144b21431dd76555bcf664203dc08cc58",
+      "upstream": {
+        "repo": "Hikari9/auto-office",
+        "commit": "da6aa9a93dbab98c03d2fbb3593f994acf85d7a7",
+        "path": "skills/office-submit/SKILL.md",
+        "sha256": "261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2",
+        "bytes": 6932,
+        "linkRef": "da6aa9a93dbab98c03d2fbb3593f994acf85d7a7"
+      },
+      "claims": [
+        {
+          "id": "push-verified-office-task",
+          "facet": "human-led",
+          "lines": "Read lines 3-8, 60-91 of Hikari9/auto-office@da6aa9a93dbab98c03d2fbb3593f994acf85d7a7:skills/office-submit/SKILL.md (sha256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2); canonical link ref 'da6aa9a93dbab98c03d2fbb3593f994acf85d7a7'",
+          "conditions": "A person invokes submission in the assigned Office task worktree, and the task's brief has a `GIT` line. Work is ready and the brief's checks and required fixes pass. The push goes only to the branch that `GIT` line names and is never a force-push. The separate Office submission proceeds only on a ready preflight.",
+          "rationale": "The source describes “commit and push” as the executor's tail sequence (line 3). Its commit-and-push step says “When the brief has a `GIT` line, push to that branch, and never force-push” (line 72). The workflow orders commit and push before the submit preflight (lines 60–82) and directs “Run the `next:` line exactly as printed” for ready preflight (line 84). Falsified if an otherwise complete task whose brief has a `GIT` line never pushes to that branch without another approval after its checks pass, or if it pushes to any other branch or force-pushes."
+        }
+      ],
+      "owner": "hikari9",
+      "authority": {
+        "claimActor": "{owner} — canonical skill owner (primary attribution). Supporting authors: (1) {supportingAuthor}, which read the instructions and chose the facet and the claim; (2) a Claude Code session, which narrowed the conditions, rationale and falsifier to the source's line-72 wording under founder decision A6 (2026-11-23).",
+        "basis": "{lead}. The interpretation of the instructions is supporting author (1)'s; the narrowed wording is supporting author (2)'s. No endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals and, by decision A6, narrowing this claim to the source's wording, but not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      }
+    },
+    "huggingface/huggingface-llm-trainer": {
+      "declarationId": "arbor-ultra-126.huggingface.huggingface-llm-trainer.v1",
+      "canonicalPath": "registry/named/huggingface/huggingface-llm-trainer.md",
+      "canonicalSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+      "upstream": {
+        "repo": "huggingface/skills",
+        "commit": "5291c2b9365e06b175dc04817610c778623f4836",
+        "path": "skills/huggingface-llm-trainer/SKILL.md",
+        "sha256": "fb5c5e25103e38226e4d8ae28db84a01de42a11da4be1918fa72f833699f9d0d",
+        "bytes": 28780,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "submit-hosted-training-and-enable-persistence",
+          "facet": "human-led",
+          "lines": "Read lines 49-59, 70-89, 94-101 of huggingface/skills@5291c2b9365e06b175dc04817610c778623f4836:skills/huggingface-llm-trainer/SKILL.md (sha256 fb5c5e25103e38226e4d8ae28db84a01de42a11da4be1918fa72f833699f9d0d); canonical link ref 'main'",
+          "conditions": "A person requests training or fine-tuning; the dataset and training mode are suitable and verified as required, and the account has hosted-job access and an authorized write credential. This claim covers hosted submission and enabling result persistence, not job completion or public visibility.",
+          "rationale": "The skill says “submit the job immediately” on a training request (line 53) and “Hub push must be enabled” (line 89). It reports details after submission (lines 96–101); the specified prerequisites are not a second submit-approval prompt. Falsified if an eligible training request ends with only an unsubmitted script unless the user approves again."
+        }
+      ],
+      "owner": "huggingface"
+    },
+    "huggingface/huggingface-vision-trainer": {
+      "declarationId": "arbor-ultra-126.huggingface.huggingface-vision-trainer.v1",
+      "canonicalPath": "registry/named/huggingface/huggingface-vision-trainer.md",
+      "canonicalSha256": "b78e1f6c6752f00d116466d4d61671f2129a312d04b8c0915f0acc1d408348a8",
+      "upstream": {
+        "repo": "huggingface/skills",
+        "commit": "5291c2b9365e06b175dc04817610c778623f4836",
+        "path": "skills/huggingface-vision-trainer/SKILL.md",
+        "sha256": "c7aba4de75fa6595ffdaf5c50136786e8346aba0c9ff0261eaee656af4a3b0d9",
+        "bytes": 30195,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "submit-hosted-vision-training",
+          "facet": "human-led",
+          "lines": "Read lines 64-76, 113-127, 155-187 of huggingface/skills@5291c2b9365e06b175dc04817610c778623f4836:skills/huggingface-vision-trainer/SKILL.md (sha256 c7aba4de75fa6595ffdaf5c50136786e8346aba0c9ff0261eaee656af4a3b0d9); canonical link ref 'main'",
+          "conditions": "A person requests vision training, selects the dataset and training options called for by the workflow, and passes data and hosted-account prerequisites. The claim is about submitting the hosted job with persistence enabled, not its eventual success or visibility.",
+          "rationale": "The checklist says “submit job, and report details” (line 127); the submission phase follows the input choices (lines 155–187) and the configuration says “Hub push must be enabled” (line 73). No additional submission approval is stated. Falsified if the eligible workflow only hands over a script and requires a further approval before submitting."
+        }
+      ],
+      "owner": "huggingface"
+    },
+    "mattpocock/to-spec": {
+      "declarationId": "arbor-ultra-126.mattpocock.to-spec.v1",
+      "canonicalPath": "registry/named/mattpocock/to-spec.md",
+      "canonicalSha256": "5d9458a91d7c92b1c053bc5df219c80045a098a877b2232b047305e14df64074",
+      "upstream": {
+        "repo": "mattpocock/skills",
+        "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+        "path": "skills/engineering/to-spec/SKILL.md",
+        "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        "bytes": 3043,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "publish-spec-to-hosted-issue-tracker",
+          "facet": "human-led",
+          "lines": "Read lines 3-19 of mattpocock/skills@abeeaf95660ba9e8b7c753eb38f441ca707a8823:skills/engineering/to-spec/SKILL.md (sha256 43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088); canonical link ref 'main'",
+          "conditions": "A person invokes the skill with a configured hosted issue tracker and label vocabulary. The user has confirmed the proposed test seams; the claim covers publishing the resulting spec, not any local tracker mode.",
+          "rationale": "The frontmatter disables model invocation (line 4). The process asks the person to validate the test seams (line 17), then directs “publish it to the project issue tracker” and apply the triage label (line 19). It does not ask the person to approve posting the final text. Falsified if an eligible hosted run always waits for an approval of the drafted spec before posting it."
+        }
+      ],
+      "owner": "mattpocock"
+    },
+    "mbtiongson1/gaia-bot-curate": {
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-bot-curate.v1",
+      "canonicalPath": "registry/named/mbtiongson1/gaia-bot-curate.md",
+      "canonicalSha256": "744dae73b09293bb0a286897c392ceb1f86a2f6f2a1bb42ef6406a34f84f4e01",
+      "upstream": {
+        "repo": "gaia-research/gaia-skill-tree",
+        "commit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+        "path": ".agents/skills/gaia-bot-curate/SKILL.md",
+        "sha256": "1df1d5b9ea2ac4b75bf4b262bd1eb23e665904ac79f1ccdf97ac70545c72892e",
+        "bytes": 6989,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "publish-curated-review-branch",
+          "facet": "human-led",
+          "lines": "Read lines 19-30, 79-84, 98-123 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-bot-curate/SKILL.md (sha256 1df1d5b9ea2ac4b75bf4b262bd1eb23e665904ac79f1ccdf97ac70545c72892e); canonical link ref 'main'",
+          "conditions": "A person invokes bot curation; the workflow's human filtration requirement has been met, curated inputs are preserved, and the review branch passes verification. This claim is limited to publishing that review branch and opening its PR, not promoting skills or merging.",
+          "rationale": "The skill says crawler output needs human filtration (line 30). The final section says “Push the review branch and open a PR” (line 118) after validation (lines 107–116), with no new publication gate stated after those checks. Falsified if a verified review branch after human filtration stays local until another publication approval."
+        }
+      ],
+      "owner": "mbtiongson1"
+    },
+    "mbtiongson1/gaia-docs-sync": {
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-docs-sync.v1",
+      "canonicalPath": "registry/named/mbtiongson1/gaia-docs-sync.md",
+      "canonicalSha256": "9cd6ffc3d2c291b265797771a30488ec1005492642d2a497e836e798543e63ae",
+      "upstream": {
+        "repo": "gaia-research/gaia-skill-tree",
+        "commit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+        "path": ".agents/skills/gaia-docs-sync/SKILL.md",
+        "sha256": "0877c93288a26a7757de67799719e865e544d4797d3d044ab1d67300f8304263",
+        "bytes": 6215,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "publish-docs-branch-and-pr",
+          "facet": "human-led",
+          "lines": "Read lines 34-101 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-docs-sync/SKILL.md (sha256 0877c93288a26a7757de67799719e865e544d4797d3d044ab1d67300f8304263); canonical link ref 'main'",
+          "conditions": "A person invokes sync for an authorized registry documentation change; the branch is not main, and its generated artifacts have been verified. This claim covers the main repository's branch push and PR, not wiki updates, badges or merges.",
+          "rationale": "The skill explicitly calls Step 6 “Push and open PR” (line 87), after regeneration and verification, and shows creating the PR (lines 87–101). There is no intervening approval to publish the review branch in this path. Falsified if a verified non-main sync run only prepares commits unless the person approves publication again."
+        }
+      ],
+      "owner": "mbtiongson1"
+    },
+    "mbtiongson1/gaia-preview": {
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-preview.v1",
+      "canonicalPath": "registry/named/mbtiongson1/gaia-preview.md",
+      "canonicalSha256": "12c4fcd98751f321a9993c721c7a5a511f19d03a4b85c520a17e0eec48bb66f6",
+      "upstream": {
+        "repo": "gaia-research/gaia-skill-tree",
+        "commit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+        "path": ".agents/skills/gaia-preview/SKILL.md",
+        "sha256": "972f4727585bf86c5ef3a63dcd8747e9a564680f768add291be735217b88a407",
+        "bytes": 4204,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "dispatch-hosted-branch-preview",
+          "facet": "human-led",
+          "lines": "Read lines 11-13, 27-61 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-preview/SKILL.md (sha256 972f4727585bf86c5ef3a63dcd8747e9a564680f768add291be735217b88a407); canonical link ref 'main'",
+          "conditions": "A person asks for a hosted preview of an explicit branch; changes needed for that preview are committed, and a coworker's occupied slot is not overwritten without coordination. Local previews and production deployments are out of scope.",
+          "rationale": "The workflow says “Commit and push all local changes to the current branch” (line 29), then “Dispatch the preview workflow” (line 31). It reports the preview address only after success and treats contention separately (lines 41–61). Falsified if a requested preview with no slot conflict must wait for a fresh dispatch approval."
+        }
+      ],
+      "owner": "mbtiongson1"
+    },
+    "mbtiongson1/gaia-triage": {
+      "declarationId": "arbor-ultra-126.mbtiongson1.gaia-triage.v1",
+      "canonicalPath": "registry/named/mbtiongson1/gaia-triage.md",
+      "canonicalSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
+      "upstream": {
+        "repo": "gaia-research/gaia-skill-tree",
+        "commit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+        "path": ".agents/skills/gaia-triage/SKILL.md",
+        "sha256": "3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe",
+        "bytes": 14204,
+        "linkRef": "main"
+      },
+      "claims": [
+        {
+          "id": "post-evidence-backed-issue-triage",
+          "facet": "human-led",
+          "lines": "Read lines 19-22, 86-101, 111-169, 237-262, 297-308 of gaia-research/gaia-skill-tree@153f6db67bd9aca817ab1c5d8c746c784898b753:.agents/skills/gaia-triage/SKILL.md (sha256 3117660bdb491cc2b28cc869117c2eadee9f8aaa7b4bc734e3d3a9e674e1b4fe); canonical link ref 'main'",
+          "conditions": "A person invokes live issue triage or the cross-repository sweep against a configured tracker. The evidence has been verified and an issue warrants posting findings within scope. Intake classification or a batch dry run alone is excluded.",
+          "rationale": "The direct workflow tells the reader to “Post a triage comment” in applicable cases (line 136). The sweep says “Run all four on every issue in scope, in order” (line 245), with comments and other issue mutations before its final report. No second approval is specified for posting merely the verified triage findings. Falsified if eligible live triage always stops for maintainer approval of its comment before posting."
+        }
+      ],
+      "owner": "mbtiongson1"
+    }
+  },
+  "edges": []
+}

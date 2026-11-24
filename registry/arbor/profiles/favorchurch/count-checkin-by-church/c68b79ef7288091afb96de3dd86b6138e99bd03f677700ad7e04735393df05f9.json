@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "favorchurch — canonical skill owner (primary attribution). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 55-66, 86-106, 133-153 of favorchurch/favor-skills@7cd2a70da1a0e5ebb4a7085dbf785977f7788e1a:CONFERENCE-2026/count-checkin-by-church/SKILL.md (sha256 634d9246efbd18e01a5f0664a2bd429af5a3da10a0630ac9e631f8235f097a4b); canonical link ref 'main'. The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes first-time setup or refresh against the live attendance spreadsheet with verified check-in data and authenticated Sheets access. First-time setup writes tabs and formulas; refresh overwrites the lookup only when new churches need folding in.",
+      "declarationId": "arbor-ultra-126.favorchurch.count-checkin-by-church.v1",
+      "declarationSource": "d169f636f0930bf5bef505671ba92a0383472d5013c42006f3ae602e57697c65",
+      "declaredAt": "2026-11-21T23:42:19Z",
+      "facet": "human-led",
+      "id": "write-live-attendance-tallies",
+      "interpretationSource": null,
+      "rationale": "The setup says “Create the two tabs” (line 101), “Write the lookup” (line 104), and “Repoint” the summary formula (line 133). The refresh says to overwrite the existing lookup (lines 135–146); verification happens after writing (lines 148–153). These steps change a shared spreadsheet as part of the run, not just a local report. Falsified if an otherwise complete setup run returns setup instructions without writing to the live sheet.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "655e46b65d113b70dadca3bcd73662727911b20b78f0404f910c706512492063",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "c68b79ef7288091afb96de3dd86b6138e99bd03f677700ad7e04735393df05f9",
+    "id": "favorchurch/count-checkin-by-church"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "d169f636f0930bf5bef505671ba92a0383472d5013c42006f3ae602e57697c65"
+    ],
+    "interpretations": []
+  }
+}
