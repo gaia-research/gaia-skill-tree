@@ -8,7 +8,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Named Skills — Gaia Docs</title>
-  <meta name="description" content="What Named Skills are, how they differ from generic (starless) references, the lifecycle from scan to 4★ Verifier, and the PR flow for claiming origin.">
+  <meta name="description" content="What Named Skills are, how they differ from generic (starless) references, the lifecycle from scan to 4★ Verifier, and the PR flow for claiming a Named Skill.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -654,14 +654,14 @@
     <!-- Main -->
     <main class="main-content">
       <h1 class="page-title">Named Skills</h1>
-      <p class="page-lead">A Named Skill is a canonical skill attached to a real contributor. This page explains the distinction from generic references, the five-step lifecycle from scan to 4★ Verifier, and how to claim origin.</p>
+      <p class="page-lead">A Named Skill is a canonical skill attached to a real contributor. This page explains the distinction from generic references, the five-step lifecycle from scan to 4★ Verifier, and how to claim a Named Skill.</p>
 
       <!-- What is a Named Skill -->
       <section class="section" id="what-is">
         <h2 class="section-title">What is a Named Skill?</h2>
         <div class="section-body">
-          <p>A <strong>Named Skill</strong> is a canonical registry skill that has been claimed by a real contributor with at least Grade C (Bronze) evidence. At the moment of naming, the skill ranks up to <strong>2★ (Named)</strong> and the contributor is recorded as its author. Whether it holds its bucket's <strong>Origin</strong> depends on merit, not on being first.</p>
-          <p>Named Skills display in <strong style="color:#dc2626;">honor red</strong> in the CLI and the Atlas. Origin is not a permanent title. The build re-derives it from merit, so another implementation can take it by earning a higher level or Trust Magnitude.</p>
+          <p>A <strong>Named Skill</strong> is a canonical registry skill that has been claimed by a real contributor with at least Grade C (Bronze) evidence. At the moment of naming, the skill ranks up to <strong>2★ (Named)</strong> and the contributor is recorded as its Named Contributor. Whether it holds its bucket's <strong>Origin</strong> depends on merit, not on being first.</p>
+          <p>Named Skills display in <strong style="color:#dc2626;">honor red</strong> in the CLI and the Atlas. Current Origin is derived by the build from merit, so it can move when another implementation earns a higher level or Trust Magnitude. Tied top contenders all hold it. Earlier attribution stays only as historical source attribution (the frontmatter <code>origin</code> key); the build keeps no log of past holders.</p>
         </div>
 
         <div class="callout origin">
@@ -891,7 +891,7 @@ gaia dev verify skill-id <span class="flag">--index</span> 0   <span class="c">#
       <section class="section" id="claiming">
         <h2 class="section-title">Claiming a Named Skill</h2>
         <div class="section-body">
-          <p>Claiming attaches your GitHub identity to a canonical skill as its named author. Origin is not part of the claim; the build derives it from merit. Do not claim skills you did not originate.</p>
+          <p>Claiming attaches your GitHub identity to a canonical skill as its Named Contributor. Origin is not part of the claim; the build derives it from merit. Do not claim skills you did not originate.</p>
         </div>
 
         <h3>What you need</h3>
@@ -922,7 +922,7 @@ gaia dev add "Web Scrape" --named --contributor karpathy --generic-ref web-scrap
 <span class="c"># 4. Add evidence (Evidence Type + Trust Magnitude, not the deprecated --class)</span>
 gaia dev evidence karpathy/web-scrape \
   "https://github.com/karpathy/myagent/blob/main/skills/web-scrape/SKILL.md" \
-  --type repo-own --trust 20 --notes "Origin SKILL.md, first documented implementation"
+  --type repo-own --trust 20 --notes "Source SKILL.md, first documented implementation"
 
 <span class="c"># 5. Set level</span>
 gaia dev calibrate karpathy/web-scrape "2★"
@@ -933,7 +933,7 @@ gaia dev validate
 
 <span class="c"># 7. Commit and push</span>
 git add registry/named/karpathy/ registry/named-skills.json
-git commit -m "[named] karpathy/web-scrape — claim origin, Grade C (Bronze) evidence"
+git commit -m "[named] karpathy/web-scrape — claim Named Skill, Grade C (Bronze) evidence"
 git push -u origin review/meta/karpathy-web-scrape</pre>
         </div>
 
@@ -1015,7 +1015,7 @@ links:
             <tr><td>links.repo</td><td>Rename to <code>links.github</code></td></tr>
             <tr><td>links.docs</td><td>Rename to <code>links.github</code> (strip any <code>#fragment</code>)</td></tr>
             <tr><td>links.arxiv</td><td>Add <code>links.github</code> alongside — keep arxiv</td></tr>
-            <tr><td>origin: https://…</td><td>Move URL to <code>links.github</code>, then drop the key. <code>origin</code> is historical, not authoritative</td></tr>
+            <tr><td>origin: https://…</td><td>Set <code>links.github</code> to the URL with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. Leave the <code>origin</code> key in place as historical attribution; builds never rewrite it and it is not hand-edited</td></tr>
           </tbody>
         </table>
 

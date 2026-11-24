@@ -80,7 +80,7 @@ Add a new entry to [MEMORY.md](file:///Users/marcotiongson/Documents/gaia-skill-
 - Maintain: [Next maintenance task]
 
 ### Step 6: Branch & Open PR
-1. If the previous PR is not yet merged, merge `origin/main` into your existing branch (`git merge origin/main`; never rebase or force-push) and continue committing on it. If the merge conflicts, run `git merge --abort`, commit on the branch tip, and flag the conflict for the weekly editor. Otherwise, create a new branch: `git checkout -b docs/routines/<routine_number>`.
+1. If the previous PR is not yet merged, merge `origin/main` into your existing branch (`git merge origin/main`; never rebase or force-push) and continue committing on it. If the merge conflicts, resolve conflicts in `docs/en/**` by taking `origin/main`'s version (`git checkout --theirs -- <file>`), then re-apply only this routine's words-only change. In `MEMORY.md`, keep the entries from both sides. If the merge still cannot complete, run `git merge --abort`, make no commit, and flag the conflict in this routine's MEMORY.md entry and a PR comment. Otherwise, create a new branch: `git checkout -b docs/routines/<routine_number>`.
 2. Stage only files inside `docs/en/` (do not stage Class P artifacts or other generated files).
 3. Commit and push the changes:
    ```bash
