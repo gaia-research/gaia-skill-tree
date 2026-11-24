@@ -565,8 +565,8 @@
         <h2 class="section-title">Overview</h2>
         <div class="section-body">
           <p>
-            The core runtime mechanic is <code>summon</code>. It reads public Gaia Registry projections
-            to materialize a matching Named Skill into an ephemeral session directory on demand &mdash;
+            The core runtime mechanic is <code>summon</code>. It reads the configured source (public Gaia Skill Tree projections or a flat GitHub fleet)
+            to materialize the best-matching skill into an ephemeral session directory on demand &mdash;
             leaving zero ambient debt and writing nothing permanently to your repository.
           </p>
         </div>
@@ -596,7 +596,7 @@
         <div class="tool-grid">
           <div class="tool-card">
             <div class="tool-card-name">summon</div>
-            <div class="tool-card-desc">Materialize a matching Named Skill's full directory into an ephemeral session.</div>
+            <div class="tool-card-desc">Materialize the best-matching skill's full directory into an ephemeral session. The source is the configured Skill Tree or a flat GitHub fleet, not only Named Skills. Takes a required <code>query</code>; optional parameters include <code>surface</code> (<code>heaven</code>, <code>hell</code> or <code>any</code>; default <code>hell</code>), <code>preview</code> (rank without writing to disk) and <code>limit</code>.</div>
           </div>
         </div>
       </section>
@@ -625,8 +625,8 @@
         <h2 class="section-title">How it works</h2>
         <div class="section-body">
           <p>
-            The stdio server loads Gaia's public generic and Named Skill projections on demand.
-            A summon call resolves the request against those projections, validates the match,
+            The stdio server reads its configured source on demand: public Gaia Skill Tree projections or a flat GitHub fleet.
+            A summon call resolves the request against that source, validates the match,
             and materializes the whole skill directory in a session-scoped
             temporary location; a bounded payload cache may make later materializations warm.
           </p>
