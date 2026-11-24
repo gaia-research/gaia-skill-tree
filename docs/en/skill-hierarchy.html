@@ -775,7 +775,7 @@
             <tr>
               <td class="r2">2★</td>
               <td style="color:var(--text,#e2e8f0);">Named</td>
-              <td style="color:var(--muted,#64748b);font-size:0.85rem;">Skill has been claimed by a contributor with Bronze (Grade C) evidence or better. Origin Contributor name attached.</td>
+              <td style="color:var(--muted,#64748b);font-size:0.85rem;">Skill has been claimed by a contributor with Bronze (Grade C) evidence or better. The contributor's name is attached. Origin is derived from merit, not granted by claiming.</td>
             </tr>
             <tr>
               <td class="r3">3★</td>
@@ -897,14 +897,18 @@
           <p>
             A Named Skill is a canonical skill that has been claimed by a real contributor
             with Bronze (Grade C) evidence or better. At the moment of naming, the skill reaches 2★
-            Named rank. The contributor's name attaches permanently as the
-            <strong>Origin Contributor</strong> and renders in honor red across the registry.
+            Named rank. Claiming attaches the contributor's name to the skill. It does not grant Origin.
           </p>
           <p>
             Named Skills are the human layer of the registry — they answer not just
             <em>"does this capability exist?"</em> but <em>"who has demonstrated it, where,
             and how well?"</em> Multiple contributors can hold named implementations of the
-            same canonical skill; only the first is the Origin.
+            same canonical skill. Origin is built, not claimed. The highest published level
+            holds it, then the highest Trust Magnitude. Tied top contenders all hold Origin.
+            Raise your merit and Origin can move to you. Only current Origin is shown. Earlier attribution survives only as historical source
+            attribution in the legacy frontmatter <code>origin</code> boolean. The CLI sets that key to <code>false</code>
+            for new skills, so it carries no attribution for them. The build never uses it to assign current Origin
+            and keeps no log of past holders.
           </p>
         </div>
 
@@ -927,8 +931,8 @@
           <div class="named-step-num">3</div>
           <div class="named-step-body">
             A Verifier reviews the intake. If approved, the skill is added to
-            <code>registry/named-skills.json</code> at 2★ with your name as Origin
-            Contributor. You can also claim an existing unnamed canonical skill using
+            <code>registry/named-skills.json</code> at 2★ with your name attached
+            to it. Origin is derived from merit, not granted at intake. You can also claim an existing unnamed canonical skill using
             <code>gaia propose &lt;skillId&gt;</code>.
           </div>
 
@@ -987,7 +991,7 @@
               <span style="font-size:0.9rem;color:var(--text,#e2e8f0);">/web-search</span>
               <span class="r3" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">3★</span>
             </div>
-            <div style="font-size:0.78rem;color:var(--muted,#64748b);margin-top:0.4rem;">Holds its own stars. Name in honor red = Origin Contributor.</div>
+            <div style="font-size:0.78rem;color:var(--muted,#64748b);margin-top:0.4rem;">Holds its own stars. Name in honor red = the contributor who named it. Origin is derived from merit.</div>
           </div>
         </div>
       </section>
