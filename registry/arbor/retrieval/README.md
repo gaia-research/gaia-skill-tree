@@ -29,10 +29,14 @@ contract keeps them required and non-empty. The builder never invents a value:
 a record missing or emptying one of them stops the build with an error naming
 the skill id.
 
-**Future dates.** A record whose `updatedAt` is later than today's UTC date would
-make `generatedAt` claim a future day. It is flagged by name: `gaia dev docs
---check` and the standalone `check` fail, and `build` / `gaia dev docs` warn.
-The flag never changes the bytes.
+**Future dates.** A record whose `updatedAt` is later than the current date in
+every time zone would make `generatedAt` claim a future day. The CLI stamps
+`updatedAt` with the curator's local date, so the comparison is against the
+date in the furthest-ahead zone (UTC+14), not UTC: a curator east of UTC is
+never flagged for a date their own CLI wrote. Such a record is flagged by name:
+`gaia dev docs --check` and the standalone `check` fail, and `build` / `gaia dev
+docs` warn. Dates are validated first, so a malformed one is reported with its
+skill id. The flag never changes the bytes.
 
 **Drift gating.** `gaia dev docs --check` treats the index like the named mirror
 (`docs/graph/named/index.json`, `evaluateNamedIndexFreshness`). Routine drift is
@@ -96,4 +100,6 @@ exactly. Against the current Tree it changes three rows and nothing else:
 
 `expansions.json` now holds 399 skills and 2,827 phrases. `plan` reports corpus
 482, current 399, missing 83, stale 0, orphaned 0. The 83 skills with no
-expansion are backlog, tracked in #2517.
+expansion are out of this sprint by founder decision A4 = B (2026-11-23: "no its
+not, file backlog"). They are backlog, tracked in #2517; until then they stay
+indexed on their original fields only.
