@@ -1761,7 +1761,7 @@
             <ul class="cmd-desc">
               <li>Submits a proposal to claim an unclaimed canonical skill.</li>
               <li>Requires Grade C (Bronze) evidence or better to propose.</li>
-              <li>Attaches your name to the Named Skill on approval. Origin is derived from merit, not granted by the proposal.</li>
+              <li>Writes an intake batch, the Named Skill file (<code>registry/named/&lt;contributor&gt;/&lt;skill-name&gt;.md</code>) and a <code>propose</code> event in your skill-tree timeline locally, then opens a GitHub intake issue for review. Origin is derived from merit, not granted by the proposal.</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -1784,7 +1784,7 @@
                 </tr>
                 <tr>
                   <td>--no-pr</td>
-                  <td>Write the intake batch locally without opening the GitHub intake issue.</td>
+                  <td>Skip only the GitHub intake issue. The intake batch, Named Skill file and <code>propose</code> timeline event are still written locally.</td>
                   <td>false</td>
                 </tr>
               </tbody>

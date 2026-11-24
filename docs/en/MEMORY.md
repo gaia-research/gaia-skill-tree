@@ -100,7 +100,7 @@ commits behind `main`.
 ### What I did
 
 - Checked the Core Mechanic card against the live `skill-heaven` summon schema. The card said `summon` materializes a *Named Skill*. The source can be a Skill Tree or a flat GitHub fleet, so the card now says "best-matching skill" and names both sources.
-- Added the four documented parameters to the card: `query` (required), `surface` (`heaven`/`hell`/`any`, default `hell`), `preview`, `limit`. Uses the existing `tool-param` classes.
+- Added the four documented parameters to the card: `query` (required), `surface` (`heaven`/`hell`/`any`, default `hell`), `preview`, `limit`. Uses the existing `tool-param` classes. *[Corrected repair-2436: params block removed (Terra F3); facts moved into the card description.]*
 
 ### Design decisions
 
@@ -214,7 +214,7 @@ Shipped the week's dailies as one PR. Merged `origin/main` (v9.5.0); version chi
 
 ### What I did
 
-- Checked the walkthrough's `gaia dev add --named`, `--contributor`, `--generic-ref`, `--description`, `--extra-fields`, `gaia dev evidence --type/--trust/--notes` and `gaia dev calibrate` against the live argparse definitions. All flags exist. Calibrate level `2★` is in the allowed set.
+- Checked the walkthrough's `gaia dev add --named`, `--contributor`, `--generic-ref`, `--description`, `--extra-fields`, `gaia dev evidence --type/--trust/--notes` and `gaia dev calibrate` against the live argparse definitions. All flags exist. Calibrate level `2★` is in the allowed set. *[Corrected repair-2436: the flags exist, but the step 3 command still failed preflight. `preflightAddCommand` requires `title` or `catalogRef` for a `named` skill. Code-review round 3 added `--title` to the example and to "What you need".]*
 - Removed `"origin":true` from the `--extra-fields` JSON in step 3. `dev add` has no origin input in the walkthrough's path, and CLAUDE.md states Origin is derived by the build from merit and is never set by hand. Added a one-line note to the step 3 comment saying so.
 
 ### Design decisions

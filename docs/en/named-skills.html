@@ -661,7 +661,7 @@
         <h2 class="section-title">What is a Named Skill?</h2>
         <div class="section-body">
           <p>A <strong>Named Skill</strong> is a canonical registry skill that has been claimed by a real contributor with at least Grade C (Bronze) evidence. At the moment of naming, the skill ranks up to <strong>2★ (Named)</strong> and the contributor's name is attached to it. Whether it holds its bucket's <strong>Origin</strong> depends on merit, not on being first.</p>
-          <p>Named Skills display in <strong style="color:#dc2626;">honor red</strong> in the CLI and the Atlas. Current Origin is derived by the build from merit, so it can move when another implementation earns a higher level or Trust Magnitude. Tied top contenders all hold it. Earlier attribution stays only as historical source attribution (the frontmatter <code>origin</code> key); the build keeps no log of past holders.</p>
+          <p>Named Skills display in <strong style="color:#dc2626;">honor red</strong> in the CLI and the Atlas. Current Origin is derived by the build from merit, so it can move when another implementation earns a higher level or Trust Magnitude. Tied top contenders all hold it. Earlier attribution survives only as historical source attribution in the legacy frontmatter <code>origin</code> boolean. The CLI sets that key to <code>false</code> for new skills, so it carries no attribution for them. The build never uses it to assign current Origin and keeps no log of past holders.</p>
         </div>
 
         <div class="callout origin">
@@ -713,7 +713,7 @@
         <h2 class="section-title">Origin &amp; variants</h2>
         <div class="section-body">
           <p>Each generic reference can have multiple Named Skill implementations — this is the "bucket." The bucket's <strong>Origin</strong> is the implementation with the highest published level, then the highest Trust Magnitude. Tied top contenders all hold it. All others are <strong>variants</strong>.</p>
-          <p>Origin is derived by the build, not set by hand. The frontmatter <code>origin</code> key is historical, non-authoritative source attribution written by the CLI; never hand-edit it, and the build never reads it to assign Origin. To change who holds Origin, raise merit (evidence and level), then run <code>gaia dev docs</code>. The CLI and the UI both surface the role distinction.</p>
+          <p>Origin is derived by the build, not set by hand. The frontmatter <code>origin</code> key is a legacy boolean: historical, non-authoritative source attribution on older skills, initialized to <code>false</code> by the CLI for new ones. Never hand-edit it; the build never uses it to assign Origin. The ★ origin badge in the example below comes from the build, not from this key. To change who holds Origin, raise merit (evidence and level), then run <code>gaia dev docs</code>. The CLI and the UI both surface the role distinction.</p>
         </div>
 
         <div class="bucket-diagram">
@@ -744,7 +744,7 @@
 id: karpathy/web-scrape
 name: Web Scrape
 contributor: karpathy
-origin: false                  <span class="c"># historical, non-authoritative; written by the CLI</span>
+origin: false                  <span class="c"># legacy boolean the CLI initializes to false; not current Origin</span>
 genericSkillRef: web-scrape    <span class="c"># parent generic node</span>
 status: named
 level: <span class="str">"3★"</span>
@@ -897,7 +897,7 @@ gaia dev verify skill-id <span class="flag">--index</span> 0   <span class="c">#
 
         <h3>What you need</h3>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin:0.75rem 0 1.25rem;font-size:0.9rem;color:var(--muted,#64748b);">
-          <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#34d399;flex-shrink:0;">✓</span> A <code>SKILL.md</code> file in a public GitHub repository (minimum Grade C / Bronze evidence)</li>
+          <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#34d399;flex-shrink:0;">✓</span> A <code>SKILL.md</code> file in a public GitHub repository (minimum Grade C / Bronze evidence) and a lore title for it: a <code>named</code> skill needs <code>--title</code> (or <code>catalogRef</code> in <code>--extra-fields</code>)</li>
           <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#34d399;flex-shrink:0;">✓</span> A <code>links.github</code> URL using the <code>blob/branch/subpath</code> format — never <code>tree/</code></li>
           <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#34d399;flex-shrink:0;">✓</span> A <code>review/meta/</code> branch (schema changes require <code>schema/</code>)</li>
           <li style="display:flex;gap:0.6rem;align-items:flex-start;"><span style="color:#34d399;flex-shrink:0;">✓</span> <code>gaia dev validate</code> passing with no errors</li>
@@ -917,6 +917,7 @@ gaia dev add "Web Scrape" --type basic \
 
 <span class="c"># 3. Add the Named Skill (writes registry/named/karpathy/web-scrape.md — never hand-edit it, per the Programmatic-First Policy). Do not set origin here: the build derives Origin from merit.</span>
 gaia dev add "Web Scrape" --named --contributor karpathy --generic-ref web-scrape \
+  --title "The Deep Scraper" \
   --description "Firecrawl-backed deep scraper, first documented implementation" \
   --extra-fields <span class="str">'{"links":{"github":"https://github.com/karpathy/myagent/blob/main/skills/web-scrape/SKILL.md"}}'</span>
 

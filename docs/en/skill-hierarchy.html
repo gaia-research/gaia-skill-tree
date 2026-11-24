@@ -905,8 +905,10 @@
             and how well?"</em> Multiple contributors can hold named implementations of the
             same canonical skill. Origin is built, not claimed. The highest published level
             holds it, then the highest Trust Magnitude. Tied top contenders all hold Origin.
-            Raise your merit and Origin can move to you. Only current Origin is shown. Earlier attribution stays only as historical source
-            attribution (the frontmatter <code>origin</code> key); the build keeps no log of past holders.
+            Raise your merit and Origin can move to you. Only current Origin is shown. Earlier attribution survives only as historical source
+            attribution in the legacy frontmatter <code>origin</code> boolean. The CLI sets that key to <code>false</code>
+            for new skills, so it carries no attribution for them. The build never uses it to assign current Origin
+            and keeps no log of past holders.
           </p>
         </div>
 
