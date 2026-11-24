@@ -48,12 +48,17 @@ class FakeGitHub:
         self.comments = {}       # umbrella number -> child-reference comments
         self.dropComments = False
         self.updateComments = []  # (number, comment) for every body update
+        self.lagOnCreate = set()  # titles a fresh LIST misses once, right after their create (eventual consistency)
+        self.hidden = {}          # title -> intake snapshots still to miss it
 
     def snapshot(self, labels=issuer.IDEMPOTENCY_LABELS):
         self.snapshots += 1
         if self.failAfter is not None and self.snapshots > self.failAfter:
             raise issuer.IdempotencyLookupError("open issue list failed (scripted)")
-        out = {label: [dict(i) for i in self.issues if label in i["labels"]] for label in labels}
+        out = {label: [dict(i) for i in self.issues if label in i["labels"] and not self.hidden.get(i["title"])]
+               for label in labels}
+        if "intake" in labels:
+            self.hidden = {title: left - 1 for title, left in self.hidden.items() if left > 1}
         if "upstream:bootstrap" in labels:
             out[issuer.CLOSED_BOOTSTRAP_KEY] = []
         return out
@@ -70,6 +75,8 @@ class FakeGitHub:
                 return None
         self.next += 1
         self.issues.append({"number": self.next, "title": title, "labels": list(labels), "body": body})
+        if title in self.lagOnCreate:
+            self.hidden[title] = 1
         if title in self.timeoutAfterCreate:
             import subprocess
             raise subprocess.TimeoutExpired("gh issue create", 60)
@@ -669,7 +676,10 @@ def test_unverified_child_reference_comments_are_reported_not_assumed(env):
     env.gh.dropComments = True                                 # the issuer-style swallowed comment failure
     code, rep = env.run()
     # Every current child is checked, not only the repaired one: the writer's own reference for alpha was dropped too.
-    assert code == 0 and rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["alpha", "beta"]}
+    assert rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["alpha", "beta"]}
+    # Round 2: an unconfirmed reference is not completion; the journal entry stays pending for the next flush.
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-refs-unverified"
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
 
 
 # --- code-review round 1 (/code-review medium of 9ebfc47f..643da4df) ------------------------------------------------
@@ -823,3 +833,112 @@ def test_a_missing_umbrella_reports_every_added_component_as_missing(env):
     assert code == 3
     incomplete = rep["staging"]["incomplete"][0]
     assert incomplete["reason"] == "umbrella-missing-or-not-current" and incomplete["missing"] == ["alpha", "beta"]
+
+
+# --- code-review round 2 (/code-review medium of 643da4df..ec5c1c48) ------------------------------------------------
+
+
+def deadFor(slug, status):
+    return {"skillId": f"garrytan/{slug}", "url": f"https://github.com/garrytan/gbrain/blob/main/skills/{slug}/SKILL.md",
+            "rawUrl": f"https://raw.githubusercontent.com/garrytan/gbrain/main/skills/{slug}/SKILL.md", "status": status}
+
+
+def test_carried_liveness_in_another_order_is_not_a_change(env):
+    """Round 2 #1: settle_liveness returns kept + carried, so the same rows can come back reordered."""
+    flush_day(env, adds=("alpha",))
+    number = seedUmbrella(env, finding(adds=("alpha",)), linkLiveness=[deadFor("alpha", 403), deadFor("beta", 403)])
+    flaky = finding(adds=("alpha",), liveness=[deadFor("beta", 403)])
+    flaky["linkLivenessUnknown"] = ["garrytan/alpha"]          # alpha is carried AFTER beta: [beta, alpha]
+    env.state["findings"] = [flaky]
+    before = umbrellaOf(env)["body"]
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    assert env.gh.resets == [] and rep["staging"]["reconciledPayloads"] == []
+    assert umbrellaOf(env)["body"] == before and not any(n == number for n, _c in env.gh.updateComments)
+
+
+def test_a_reconciled_body_renders_liveness_in_one_canonical_order(env):
+    """Round 2 #1: a body the repair writes is deterministic, so the next run in another poll order writes nothing."""
+    flush_day(env, adds=("alpha",))
+    seedUmbrella(env, finding(adds=("alpha",)), releasedAt="2026-10-01T00:00:00Z")
+    env.state["findings"] = [finding(adds=("alpha",), liveness=[deadFor("beta", 403), deadFor("alpha", 403)])]
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["reconciledPayloads"] == ["garrytan/gbrain"]
+    written = issuer._payload_of_body(umbrellaOf(env)["body"])["linkLiveness"]
+    assert [r["skillId"] for r in written] == ["garrytan/alpha", "garrytan/beta"]
+    resets = len(env.gh.resets)
+    env.state["now"] = MON + dt.timedelta(days=8)             # a later flush, rows polled in the other order
+    env.state["findings"] = [finding(adds=("alpha",), liveness=[deadFor("alpha", 403), deadFor("beta", 403)])]
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["reconciledPayloads"] == [] and len(env.gh.resets) == resets
+
+
+def test_a_create_that_returned_its_number_counts_as_landed_when_the_list_lags(env):
+    """Round 2 #2: landed = landed or number."""
+    flush_day(env, adds=("alpha", "beta"))
+    env.gh.failChild["[intake] garrytan/beta"] = 1            # the writer's create is swallowed
+    env.gh.lagOnCreate.add("[intake] garrytan/beta")          # the repair's create works, the next LIST misses it once
+    code, rep = env.run()
+    assert code == 0, rep["staging"]["incomplete"]
+    assert rep["staging"]["repairedChildren"] == {"garrytan/gbrain": ["beta"]}
+    beta = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/beta")
+    assert [n for refs in env.gh.comments[umbrellaOf(env)["number"]] for n in refs].count(beta) == 1
+    assert env.gh.creates.count("[intake] garrytan/beta") == 2, "one swallowed + one repair; never repeated"
+
+
+@pytest.mark.parametrize("payloadEdit", [
+    {"envelopeVersion": 2},                                          # a repository envelope
+    {"payloadVersion": 2, "candidates": [], "skillId": "someone/else"},  # batch keys naming another suite
+])
+def test_an_envelope_or_conflicting_foreign_payload_stops_the_repair_not_skipped(env, payloadEdit):
+    """Round 2 #3: identity is checked BEFORE the foreign-payload skip, as the deployed writer checks it before its own
+    skip, so neither an envelope nor a batch-keyed payload of another suite is settled over."""
+    flush_day(env, adds=("alpha",))
+    real = env.spy.real
+
+    def writerThenConcurrentEdit(findings, apply, verbose=False):
+        out = real(findings, apply=apply, verbose=verbose)
+        issue = umbrellaOf(env)
+        issue["body"] = issuer._payload_block({**issuer._payload_of_body(issue["body"]), **payloadEdit})
+        return out
+    env.spy.real = writerThenConcurrentEdit
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["repairStopped"].startswith("unverified: identity conflict")
+    assert rep["staging"]["foreignPayloads"] == {} and env.gh.resets == [] and env.gh.updateComments == []
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+
+
+def test_unconfirmed_references_keep_the_journal_until_a_later_flush_confirms_them(env):
+    """Round 2 #4: refsUnverified blocks completion; once GitHub shows the reference the next flush settles."""
+    flush_day(env, adds=("alpha",))
+    env.gh.dropComments = True
+    code, rep = env.run()
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-refs-unverified"
+    assert "garrytan/gbrain" in json.loads(env.journal.read_text())["repos"]
+    env.gh.dropComments = False
+    env.state["now"] = MON + dt.timedelta(days=1)            # window-elapsed: the pending clock is over a week old
+    code, rep = env.run()
+    assert code == 0 and rep["staging"]["childRefsUnverified"] == {}
+    assert json.loads(env.journal.read_text())["repos"] == {}
+
+
+def test_a_lagging_comment_list_never_reposts_a_reference_and_an_unreadable_reread_keeps_the_list(env, monkeypatch):
+    """Round 2 #5: no duplicate 'Child intakes:' for a child the writer referenced seconds earlier; a None re-read keeps
+    the previous unreferenced list instead of marking every child unverified."""
+    from scripts.upstream_watcher import staged_fanout
+
+    flush_day(env, adds=("alpha", "beta"))
+    reads = []
+
+    def lagging(number):
+        reads.append(number)
+        if len(reads) > 1:
+            raise RuntimeError("comment list unavailable")
+        alpha = next(i["number"] for i in env.gh.issues if i["title"] == "[intake] garrytan/alpha")
+        return [{"body": f"Child intakes: #{alpha}"}]          # beta's reference has not shown up yet
+    monkeypatch.setattr(staged_fanout, "_listComments", lagging)
+    code, rep = env.run()
+    umbrella = umbrellaOf(env)["number"]
+    assert len(env.gh.comments[umbrella]) == 1, "only the writer's own comment; nothing reposted"
+    assert rep["staging"]["childRefsUnverified"] == {"garrytan/gbrain": ["beta"]}
+    assert code == 3 and rep["staging"]["incomplete"][0]["reason"] == "child-refs-unverified"
