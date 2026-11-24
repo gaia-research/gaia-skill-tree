@@ -53,9 +53,35 @@ def withEvidence(document: dict) -> dict:
 
 
 class PilotForge(Forge):
-    """The fake forge, stating the repository it targets (a pilot refuses a forge that does not)."""
+    """The fake forge, stating the repository it targets (a pilot refuses a forge that does not). It also keeps each
+    issue's close/reopen events, stamped with the Steward clock, as ``GhForge.listStateEvents`` returns them."""
 
     repo = REPO
+
+    def stateEvents(self) -> dict:
+        if not hasattr(self, "events"):
+            self.events = {}
+        return self.events
+
+    def closeIssue(self, number, stateReason, duplicateOf=None):
+        from gaia_cli.steward.clock import utcNow
+        from gaia_cli.steward.issuehygiene.closure import isoTime
+
+        super().closeIssue(number, stateReason, duplicateOf)
+        self.stateEvents().setdefault(number, []).append({"event": "closed", "createdAt": isoTime(utcNow()), "actor": self.login})
+
+    def reopen(self, number, actor="a-person"):
+        """A person reopens the issue (no comment)."""
+        from gaia_cli.steward.clock import utcNow
+        from gaia_cli.steward.issuehygiene.closure import isoTime
+
+        self.issues[number]["state"] = "open"
+        self.issues[number]["stateReason"] = "reopened"
+        self.stateEvents().setdefault(number, []).append({"event": "reopened", "createdAt": isoTime(utcNow()), "actor": actor})
+
+    def listStateEvents(self, number):
+        self.calls.append(("events", number))
+        return [dict(event) for event in self.stateEvents().get(number, [])]
 
 
 def remoteFor(tmp_path: Path) -> Path:
@@ -65,8 +91,34 @@ def remoteFor(tmp_path: Path) -> Path:
     return remote
 
 
+def publishMain(tmp_path: Path, source: Path, *relPaths: str | Path) -> str:
+    """Merge-to-main stand-in: commit these files, with their bytes in ``source``, on top of the shared remote's ``main`` and
+    fast-forward push it. A pilot's approval is the record on ``main`` (R6), so every approved fixture publishes it."""
+    import uuid
+
+    remote = remoteFor(tmp_path)
+    work = tmp_path / f"main-{uuid.uuid4().hex[:8]}"
+    subprocess.run(["git", "clone", "-q", str(remote), str(work)], check=True, capture_output=True)
+    for rel in relPaths:
+        target = work / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((source / rel).read_bytes())
+    identity = ["-c", "user.name=Founder", "-c", "user.email=founder@example.invalid", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "-C", str(work), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(work), *identity, "commit", "-q", "--allow-empty", "-m", "decide"], check=True)
+    subprocess.run(["git", "-C", str(work), "push", "-q", "origin", "HEAD:refs/heads/main"], check=True, capture_output=True)
+    head = subprocess.run(["git", "-C", str(work), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    shutil.rmtree(work)
+    return head
+
+
+def remoteHasMain(tmp_path: Path) -> bool:
+    return subprocess.run(["git", "-C", str(remoteFor(tmp_path)), "rev-parse", "--verify", "-q", "refs/heads/main"],
+                          capture_output=True).returncode == 0
+
+
 def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int = 2, evidence: bool = True,
-          umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True):
+          umbrellaLabels=("upstream:release",), name: str = "a", digest: bool = True, issues=(10, 11)):
     rows = [umbrellaRow(20, "obra/superpowers", "v7.0.0", labels=umbrellaLabels),
             childRow(10, "obra/writing-skills", BLOB), childRow(11, "obra/second-skill", SECOND),
             childRow(12, "obra/third-skill", THIRD)]
@@ -82,7 +134,7 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
     manifest = reconcile(censusOfDocument(document, NOW), buildRegistryIndex(root), policyFor(), NOW)
     plans = {plan["issue"]: plan for plan in planClosures(manifest, policyFor())}
     spec = {"rules": ("A1-child-curated",), "repo": REPO, "receiptPath": RECEIPT, "maxClosures": maxClosures,
-            "pairs": tuple((plans[n]["key"], n) for n in (10, 11)), "refuseOpenApprovedUmbrella": True}
+            "pairs": tuple((plans[n]["key"], n) for n in issues), "refuseOpenApprovedUmbrella": True}
     PILOT_SPECS[PILOT] = spec
     if record is not None:
         target = root / "founder/steward/decisions" / f"{PILOT}.json"
@@ -93,6 +145,8 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
             "decision": "d", "whyItMatters": "w", "recommended": "r", "alternative": "a",
             "evidence": ["e"] + ([f"pilot-spec-sha256: {pilotSpecDigest(PILOT)}"] if digest else []),
             "unblocks": "u", "links": ["l"]}), encoding="utf-8")
+        if not remoteHasMain(tmp_path):            # the first host's records are the founder-merged ones on main
+            publishMain(tmp_path, root, AUTHORITY_PATH, f"founder/steward/decisions/{PILOT}.json")
     digest = observedDigest(manifest)
     actions = {n: closureAction(plans[n], RECEIPT, digest, REPO) for n in (10, 11, 12)}
     return root, document, actions
@@ -102,6 +156,17 @@ def build(tmp_path: Path, *, record: str | None = "approved", maxClosures: int =
 def cleanSpec():
     yield
     PILOT_SPECS.pop(PILOT, None)
+
+
+@pytest.fixture(autouse=True)
+def localRemoteIsThePilotRepo(tmp_path, monkeypatch):
+    """The fixtures share a local bare remote instead of github.com. Only that exact path stands in for the pilot repository;
+    every other URL goes through the real binding check (R7), which refuses it."""
+    from gaia_cli.steward.issuehygiene import pilotledger
+
+    real = pilotledger.githubRepoOf
+    shared = str(tmp_path / "remote.git")
+    monkeypatch.setattr(pilotledger, "githubRepoOf", lambda url: REPO if url == shared else real(url))
 
 
 def live(document: dict, **labelsOf) -> Forge:
@@ -352,7 +417,8 @@ def test_two_hosts_racing_for_the_last_slot_cannot_both_have_it(tmp_path):
     def take(name, root, action):
         barrier.wait()
         try:
-            results[name] = pilotLedger(root, PILOT).reserve(action["key"], action["issue"], f"run-{name}", 1)
+            results[name] = pilotLedger(root, PILOT).reserve(action["key"], action["issue"], f"run-{name}", 1,
+                                                             recordSha256="0" * 64)
         except ActionRefused as exc:
             results[name] = exc.code
     threads = [threading.Thread(target=take, args=("a", rootA, actionsA[10])), threading.Thread(target=take, args=("b", rootB, actionsB[11]))]
@@ -456,6 +522,13 @@ def test_an_attempt_that_died_before_any_write_recovers_without_a_second_slot(tm
     assert run(root, actions[10], live(document)) == EXIT_REFUSED, "a retry is refused while the attempt is unresolved"
     assert "unresolved attempt" in capsys.readouterr().err
     fresh = live(document)
+    with pytest.raises(ActionRefused) as young:                    # R4: a fresh attempt may still be in flight elsewhere
+        recoverPilotPair(root, PILOT, actions[10]["key"], 10, fresh)
+    assert young.value.code == "pilot-attempt-in-flight"
+    from datetime import timedelta
+
+    from gaia_cli.steward.clock import setClock
+    setClock(lambda: NOW + timedelta(minutes=31))                  # the conftest fixture restores the clock afterwards
     assert recoverPilotPair(root, PILOT, actions[10]["key"], 10, fresh)["resolution"] == "abandoned"
     assert run(root, actions[10], fresh) == EXIT_OK, "the same pair retries without needing a second slot (cap is 1)"
     assert closes(fresh) == [10]
@@ -468,12 +541,12 @@ def test_an_attempt_that_closed_but_lost_its_ledger_write_is_adopted_not_repeate
 
     def lost(*a, **k):
         raise ActionRefused("ledger unreachable", code="pilot-ledger")
-    monkeypatch.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
     import gaia_cli.steward.issuehygiene.executor as executorModule
-    monkeypatch.setattr(executorModule, "recordPilotReceipt", lost)
-    assert run(root, actions[10], forge) == EXIT_OK
+    with monkeypatch.context() as patched:          # undo only these two, not the autouse remote binding
+        patched.setattr(closureModule, "recordPilotReceipt", lost, raising=False)
+        patched.setattr(executorModule, "recordPilotReceipt", lost)
+        assert run(root, actions[10], forge) == EXIT_OK
     assert "PILOT LEDGER WRITE FAILED" in capsys.readouterr().err and closes(forge) == [10]
-    monkeypatch.undo()
     path = root / "action.json"
     path.write_text(json.dumps(actions[10]), encoding="utf-8")
     assert closeMain(["--root", str(root), "--action", str(path), "--repo", REPO, "--pilot-decision", PILOT, "--pilot-recover"],
@@ -483,7 +556,9 @@ def test_an_attempt_that_closed_but_lost_its_ledger_write_is_adopted_not_repeate
     assert [v["closed"] for v in ledger.state(ledger.tip()).values()] == [True]
 
 
-def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_path, capsys):
+def test_an_interrupted_marker_attempt_is_resumable_but_never_released(tmp_path, capsys):
+    """Open with only this attempt's own marker: recovery reports ``resume`` and writes nothing itself; the slot is never
+    released (no ``abandoned``). The CLI resume and its refusals are in test_pilot_replay_hardening.py."""
     from tests.steward.issuehygiene.test_b5_closure_guard import SimulatedCrash
 
     root, document, actions = build(tmp_path)
@@ -491,17 +566,19 @@ def test_an_interrupted_marker_attempt_is_a_founder_decision_never_released(tmp_
     with pytest.raises(SimulatedCrash):
         run(root, actions[10], forge)
     capsys.readouterr()
-    with pytest.raises(ActionRefused) as raised:                  # open, and our marker is on it
-        recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)
-    assert raised.value.code == "pilot-ambiguous"
+    before = list(forge.writes())
+    resolved = recoverPilotPair(root, PILOT, actions[10]["key"], 10, forge)   # open, and our own marker is on it
+    assert resolved == {"resolution": "resume", "attempt": 1, "closureSha8": actions[10]["closureSha8"]}
+    assert forge.writes() == before
     ledger = pilotLedger(root, PILOT)
     assert any(v["attempts"] and not v["abandoned"] and not v["closed"] for v in ledger.state(ledger.tip()).values())
 
 
-def test_the_committed_record_is_open_and_names_the_committed_spec():
+def test_the_committed_record_is_approved_and_names_the_committed_spec():
     real = "steward-issue-hygiene-pilot-b-2026-11-23"
     record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{real}.json").read_text())
-    assert record["status"] == "open" and "resolution" not in record, "nothing is authorized until the founder decides it"
+    # Founder decision S3=A (2026-11-23): approved. It authorizes only once merged to main (R6), and only this spec.
+    assert record["status"] == "decided" and record["resolution"] == "approved"
     assert f"pilot-spec-sha256: {pilotSpecDigest(real)}" in record["evidence"], "the record and the spec have drifted apart"
     spec = PILOT_SPECS[real]
     assert spec["maxClosures"] == 3 and [issue for _key, issue in spec["pairs"]] == [1926, 1929, 1930]

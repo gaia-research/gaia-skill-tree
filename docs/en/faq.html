@@ -673,8 +673,9 @@
                 <li>
                   <strong><code>gaia propose &lt;skillId&gt;</code></strong> — claims one specific,
                   already-canonical skill under your name as a Named Skill (optionally targeting
-                  <code>--target contributor/skill-name</code>). Opens a naming PR rather than an
-                  intake issue.
+                  <code>--target contributor/skill-name</code>). It works locally first: it writes an intake batch, writes the Named Skill file
+                  (<code>registry/named/&lt;contributor&gt;/&lt;skill-name&gt;.md</code>) and logs a <code>propose</code> event in your skill-tree
+                  timeline. Then it opens a GitHub intake issue, like <code>gaia push</code>. <code>--no-pr</code> skips only the issue; the local writes still happen.
                 </li>
               </ul>
               <div class="callout callout-warn">
