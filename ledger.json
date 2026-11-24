@@ -1,5 +1,5 @@
 {
- "generation": 2214,
+ "generation": 2215,
  "lane": {
   "entries": [
    {
@@ -7125,13 +7125,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-11-24T22:29:36.088721Z",
-   "expiresAt": "2026-11-24T23:13:14.823527Z",
-   "holder": "run-20261124T184105Z-78d105c1"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -177732,7 +177726,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-11-24T18:56:10.275753Z",
+    "asOf": "2026-11-24T22:43:23.226218Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -178062,6 +178056,7 @@
        "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d",
        "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977",
        "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7",
+       "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
        "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f"
       ],
       "decision": "Bounded repair exhausted its attempt ceiling on this routine. Decide whether the authority envelope is wrong, whether the finding is a Class C question in disguise, or whether the routine should be retired. Another attempt under the same envelope is not one of the options — that is what the ceiling already ruled out.",
@@ -178072,6 +178067,7 @@
        "debt:workflow_hygiene:github-workflows-backfill-releases-yml:97f55a7daa70a92d - attempts: 2; reason: rejected on attempt 2 of a 2-attempt ceiling; the envelope is the likelier defect (independent …",
        "debt:workflow_hygiene:github-workflows-cf-pr-preview-yml:f7a1a1098f7b0977 - attempts: 2; reason: verification escalated (independent verification by pi-herdr-batch11-verifier-52236ab2419b (pi,…",
        "debt:workflow_hygiene:github-workflows-challenge-receipt-issuer-yml:9fb7fc06d4778db7 - attempts: 2; reason: verification escalated (independent verification by agy-hydrogen-verifier-7e42a9299170-a2 (gemi…",
+       "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87 - attempts: 2; reason: verification escalated (mechanical verification (steward-20261124T195115Z-249e8a6c8c715fd7))",
        "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f - attempts: 1; reason: verification escalated (building for more than 24h without a verified outcome)"
       ],
       "links": [
@@ -178080,7 +178076,7 @@
       "priority": 10,
       "recommended": "Bounded repair under `workflow-timeout-repair` reached its attempt ceiling. The envelope is the likelier defect, not the attempt — the ceiling has already ruled out trying again under the same terms. The three answers worth weighing are: widen the envelope in `POLICY.yaml`, accept that this finding is a Class C question in disguise and rule on it directly, or retire the routine.",
       "source": "escalated-lane",
-      "unblocks": "6 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
+      "unblocks": "7 open Class C debt item(s) under lane-escalation/workflow-timeout-repair.",
       "whyItMatters": "Bounded repair stopped: the attempt ceiling was reached or a verifier escalated. The envelope, not the attempt, is the likelier defect, and nothing retries until you rule."
      },
      {
@@ -178172,11 +178168,6 @@
       "subject": "browser-render"
      },
      {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87"
-     },
-     {
       "detail": "independent verification by pi:reviewer-shared (pi, effort high): rejected - All three pinned-history fetches exited 4: 24 newer completed runs were absent from the pins, so byte-identical independent recomputation could not occur agains",
       "kind": "failed_dispatch",
       "subject": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2"
@@ -178197,7 +178188,7 @@
       "subject": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c"
      },
      {
-      "detail": "last scheduled run was 544h ago (limit 48h).",
+      "detail": "last scheduled run was 547h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
      },
@@ -178211,7 +178202,7 @@
     "schemaVersion": "steward-desk-v1"
    },
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
-   "finishedAt": null,
+   "finishedAt": "2026-11-24T22:43:23.226218Z",
    "floor": {
     "branch": "dev/steward-continuation-2026-11-23",
     "ok": true,
@@ -178219,6 +178210,14 @@
    },
    "integrationBranch": "dev/steward-continuation-2026-11-23",
    "integrationHead": "3da9c3e2fd8310f4138810ec28c832cedb40ab6a",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 2,
+    "openIssues": 268,
+    "readyWritesDisabled": 47,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-11-24T18:41:05.147443Z",
@@ -178231,7 +178230,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": false,
     "agents": true,
@@ -178243,7 +178242,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -180504,7 +180503,7 @@
    "sequence": 67,
    "sourceHead": "151db59e75d17db46599d40fe7cdcdf4912007fd",
    "startedAt": "2026-11-24T18:41:05.147443Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-11-24T18:41:05.147443Z",
@@ -180567,6 +180566,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-11-24T22:43:23.226218Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -180580,7 +180585,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T22:43:14.824002Z",
+ "updatedAt": "2026-11-24T22:43:25.808849Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
