@@ -1,5 +1,5 @@
 {
- "generation": 2237,
+ "generation": 2238,
  "lane": {
   "entries": [
    {
@@ -7134,7 +7134,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T22:44:23.995356Z",
-   "expiresAt": "2026-11-24T23:44:08.985594Z",
+   "expiresAt": "2026-11-24T23:44:17.813106Z",
    "holder": "run-20261124T224423Z-08c1ec3a"
   }
  },
@@ -181165,7 +181165,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "class_b",
+   "phase": "verify",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -181178,11 +181178,9 @@
      "status": "ok"
     },
     "class_b": {
-     "dispatchId": "dispatch-44c874f494c7c70e52f0",
-     "dispatched": "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
-     "status": "awaiting-build",
-     "stepId": "build:e23dff29af5e:2",
-     "stopReason": "no queued Class B debt"
+     "dispatched": null,
+     "reason": "this run already dispatched 1 (maxDispatchesPerRun 10)",
+     "status": "ok"
     },
     "observe": {
      "authorityCounts": {
@@ -181952,6 +181950,12 @@
      "kind": "agent.build",
      "status": "done",
      "stepId": "build:e23dff29af5e:2"
+    },
+    {
+     "at": "2026-11-24T23:14:16.341353Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:class_b"
     }
    ],
    "thinkingEfforts": [
@@ -181965,7 +181969,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T23:14:08.991217Z",
+ "updatedAt": "2026-11-24T23:14:17.815158Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
