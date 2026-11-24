@@ -1,5 +1,5 @@
 {
- "generation": 2169,
+ "generation": 2170,
  "lane": {
   "entries": [
    {
@@ -6672,14 +6672,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T16:43:15.541881Z",
+      "from": "dispatched",
+      "reason": "rejected on attempt 1; returned to the queue (independent verification by pi:reviewer-shared (pi, effort high))",
+      "to": "queued"
      }
     ],
-    "lastTransitionAt": "2026-11-24T16:25:05.833513Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T16:43:15.541881Z",
+    "lastVerdict": "reject",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "queued"
    },
    {
     "attempts": 1,
@@ -171032,6 +171038,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "emittedAt": "2026-11-24T16:25:05.833513Z",
      "idempotencyKey": "verify:dispatch-d15efda4cbd14247bf7b:1:reverify:1",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "All 50 pinned runs are now absent from the latest 50 completed runs for .github/workflows/pr-author-identity.yml, so workflowproof fetch exited 4 and byte-identical recomputation could not be established. Candidate diff applies cleanly on HEAD and adds only timeout-minutes: 5; rebuild against a fresh sample.",
+      "verdict": "reject"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -171050,7 +171063,8 @@
       "ruling": "steward-wave2a-reverify-2026-11-24",
       "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-2c52f1cc3fc6-reverify-1-1.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T16:43:15.541802Z",
+     "status": "done",
      "stepId": "verify:2c52f1cc3fc6:1:reverify:1",
      "type": "agent.verify"
     },
@@ -171152,6 +171166,18 @@
      "model": "pi",
      "role": "verifier",
      "stepId": "verify:73073015adde:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T16:43:15.541881Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2c52f1cc3fc6:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -174506,11 +174532,11 @@
      "stepId": "verify:73073015adde:1:reverify:1"
     },
     {
-     "at": "2026-11-24T16:25:05.833513Z",
+     "at": "2026-11-24T16:43:15.541802Z",
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "idempotencyKey": "verify:dispatch-d15efda4cbd14247bf7b:1:reverify:1",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:2c52f1cc3fc6:1:reverify:1"
     },
     {
@@ -174529,7 +174555,7 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-24T15:56:24.533989Z"
+   "updatedAt": "2026-11-24T16:43:15.541802Z"
   },
   "run-20261123T041231Z-5d4ed4e6": {
    "actions": [
@@ -177325,7 +177351,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T16:41:58.500969Z",
+ "updatedAt": "2026-11-24T16:43:15.576321Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185357,22 +185383,28 @@
      "stepId": "build:2c52f1cc3fc6:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-24T16:43:15.541881Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2c52f1cc3fc6:1:reverify:1",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 1,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
+   "blockedReason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - All 50 pinned runs are now absent from the latest 50 completed runs for .github/workflows/pr-author-identity.yml, so workflowproof fetch exited 4 and byte-ident",
    "branch": "steward/b/workflow-hygiene-2c52f1cc3fc6",
-   "build": {
-    "agentId": "hydrogen-builder-2c52f1cc3fc6",
-    "attempt": 1,
-    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-2c52f1cc3fc6.diff",
-    "dispatchId": "dispatch-d15efda4cbd14247bf7b",
-    "noChange": false,
-    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T020733Z-02002a51/build-2c52f1cc3fc6.proof.json",
-    "recordedAt": "2026-11-23T03:36:40.160605Z",
-    "summary": "Add timeout-minutes: 5 to jobs.verify-author-identity in .github/workflows/pr-author-identity.yml from 45 sampled runs / 43 successful runs (p95=10.0s, max=10.0s; commit 648c23e98)."
-   },
+   "build": null,
+   "consumedRulings": [
+    "steward-wave2a-reverify-2026-11-24"
+   ],
    "createdAt": "2026-11-23T02:17:51.470970Z",
    "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
    "dispatchId": "dispatch-d15efda4cbd14247bf7b",
@@ -185395,6 +185427,12 @@
      "from": "escalated",
      "reason": "founder-approved reverification under steward-wave2a-reverify-2026-11-24 (ruling steward-wave2a-reverify-2026-11-24 by lead)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-24T16:43:15.541881Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - All 50 pinned runs are now absent from the latest 50 completed runs for .github/workflows/pr-author-identity.yml, so workflowproof fetch exited 4 and byte-ident",
+     "to": "blocked"
     }
    ],
    "kind": "workflow_hygiene",
@@ -185404,20 +185442,29 @@
      "note": "reverified under ruling steward-wave2a-reverify-2026-11-24 by lead: founder-approved reverification under steward-wave2a-reverify-2026-11-24"
     }
    ],
-   "priorVerifications": [],
+   "priorVerifications": [
+    {
+     "receipt": "steward-20261124T155430Z-627cd2a793e884c0",
+     "ruling": "steward-wave2a-reverify-2026-11-24",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-2c52f1cc3fc6-reverify-1-1.prompt.md"
+    }
+   ],
    "promptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/build-2c52f1cc3fc6.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T020733Z-02002a51",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-24T09:45:13.565938Z",
+   "state": "blocked",
+   "updatedAt": "2026-11-24T16:43:15.541881Z",
    "verification": {
-    "receipt": "steward-20261124T155430Z-627cd2a793e884c0",
+    "agentId": "pi:reviewer-shared",
+    "rationale": "All 50 pinned runs are now absent from the latest 50 completed runs for .github/workflows/pr-author-identity.yml, so workflowproof fetch exited 4 and byte-identical recomputation could not be established. Candidate diff applies cleanly on HEAD and adds only timeout-minutes: 5; rebuild against a fresh sample.",
+    "recordedAt": "2026-11-24T16:43:15.541881Z",
     "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-2c52f1cc3fc6-reverify-1-1.prompt.md"
+    "stage": "judged",
+    "verdict": "reject"
    }
   },
   "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": {
