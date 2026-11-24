@@ -734,18 +734,19 @@ def test_a_freshly_rendered_packet_grants_fetch_and_names_the_location() -> None
     assert ".gaia/steward/**" in packet.forbidden_paths
 
 
-def test_the_route_decision_stays_open_until_independent_acceptance() -> None:
-    """r2397 P1-2: R4 is standing authority, not acceptance; the record must not close itself."""
+def test_the_route_decision_records_independent_acceptance() -> None:
+    """R4 route decision moved to decided/approved only after cited independent Terra review."""
     from gaia_cli.steward.desk import _check_record, _records_to_desk
 
     name = "steward-workflow-timeout-history-fetch-2283"
     record = json.loads((REPO_ROOT / "founder/steward/decisions" / f"{name}.json").read_text(encoding="utf-8"))
     record["_source"] = f"founder/steward/decisions/{name}.json"
     assert _check_record(record) is None
-    assert record["status"] == "open" and "resolution" not in record
+    assert record["status"] == "decided" and record["resolution"] == "approved"
+    assert any("Independent acceptance" in item for item in record["evidence"])
     awaiting: list[Any] = []
     pending, invalid = _records_to_desk([record], awaiting)
-    assert [d.decision_id for d in pending] == [name] and awaiting == [] and invalid == []
+    assert pending == [] and awaiting == [] and invalid == []
 
 
 def test_the_route_decision_quotes_ruling_4_verbatim() -> None:
