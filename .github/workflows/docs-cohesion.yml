@@ -130,6 +130,11 @@ jobs:
         id: banned-synonyms
         run: |
           set +e
+          # docs/graph/arbor/skill-index.json is exempt by exact path (founder
+          # decision A2 on #2490): it is the generated Arbor retrieval index,
+          # and its `terms` are lower-cased tokens of skill descriptions, not
+          # copy. Every other file, including the rest of docs/graph/arbor/,
+          # is still scanned for banned synonyms.
           HITS=$(grep -RnE \
                '\b(legendary skill|Pure \/ Undeveloped|Unwired Basics|Atomic Basics|graph-isolated singularities|Highest Tier:\s*common|top-tier skill|mythic|Undeveloped\b)\b' \
                docs/ scripts/ src/gaia_cli/ \
@@ -139,7 +144,7 @@ jobs:
                --exclude-dir='archive' \
                --exclude-dir='samples' \
                --exclude-dir='lexicon' \
-               2>/dev/null || true)
+               2>/dev/null | grep -vE '^docs/graph/arbor/skill-index\.json:' || true)
 
           # Rarity axis is removed (issue #356) — fail on code-level
           # regressions (quoted/key/property forms only, so prose using the
@@ -147,12 +152,13 @@ jobs:
           # journals under docs/meta/ and docs/superpowers/ are historical
           # records and stay excluded, as does CONTEXT.md's own notice.
           # The ban covers the Yggdrasil taxonomy, not Arbor (CONTEXT.md
-          # § Rarity; founder decision A2 on #2490), so Arbor paths are not
-          # scanned: registry/arbor/ and docs/graph/arbor/. That includes the
-          # approved exemption for docs/graph/arbor/skill-index.json, a
-          # generated retrieval index whose `terms` are tokens of skill
-          # descriptions (one real skill description uses the English word).
-          # The filter matches path prefixes, not file names.
+          # § Rarity; founder decision A2 on #2490), so docs/graph/arbor/ is
+          # filtered out. That includes the approved exemption for
+          # docs/graph/arbor/skill-index.json, a generated retrieval index
+          # whose `terms` are tokens of skill descriptions (one real skill
+          # description uses the English word). The filter matches a path
+          # prefix, not file names. registry/arbor/ needs no filter: the only
+          # registry/ path this grep scans is registry/schema/.
           RARITY_HITS=$(grep -RnE \
                '"rarity"|rarityLabels|highestRarity|rs-legendary|\.rarity\b|rarity:' \
                docs/ scripts/ src/gaia_cli/ packages/ tests/ registry/schema/ \
@@ -160,7 +166,7 @@ jobs:
                --exclude-dir='meta' \
                --exclude-dir='superpowers' \
                --exclude-dir='node_modules' \
-               2>/dev/null | grep -vE '^(registry/arbor|docs/graph/arbor)/' || true)
+               2>/dev/null | grep -vE '^docs/graph/arbor/' || true)
           HITS=$(printf '%s\n%s' "$HITS" "$RARITY_HITS" | sed '/^$/d')
 
           if [ -n "$HITS" ]; then
