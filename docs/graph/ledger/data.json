@@ -1952,6 +1952,16 @@
         "contributor": "addy-osmani"
       }
     ],
+    "reference-guided-visual-iteration": [
+      {
+        "origin": true,
+        "level": "4★",
+        "status": "named",
+        "redacted": false,
+        "id": "leonxlnx/cook",
+        "contributor": "leonxlnx"
+      }
+    ],
     "registry-curation": [
       {
         "origin": true,
@@ -2774,11 +2784,11 @@
     ]
   },
   "version": "9.5.0",
-  "generatedAt": "2026-11-17T19:01:11Z",
+  "generatedAt": "2026-11-24T00:08:50Z",
   "summary": {
-    "total": 352,
+    "total": 353,
     "S": 3,
-    "A": 50,
+    "A": 51,
     "B": 55,
     "C": 237,
     "ungraded": 7,
@@ -3246,6 +3256,26 @@
       "typeBreakdown": {
         "github-stars-own": 108.54,
         "repo-own": 36.0
+      },
+      "origin": true,
+      "branch": "unique"
+    },
+    {
+      "skillId": "leonxlnx/cook",
+      "tm": 142.65,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 1.2,
+        "github-stars-own": 56.45,
+        "self-attestation": 5.0,
+        "social-signal": 80.0
       },
       "origin": true,
       "branch": "unique"

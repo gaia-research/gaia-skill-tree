@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "garrytan/cold-start",
+      "name": "cold-start",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 100.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/cold-start.json"
+      },
+      "genericSkillRef": "knowledge-harvest"
+    },
+    {
       "id": "garrytan/company-brainify",
       "name": "company-brainify",
       "level": "2★",
@@ -832,28 +849,11 @@
         "self": "/api/v1/skills/garrytan/ship.json"
       },
       "genericSkillRef": "finishing-a-development-branch"
-    },
-    {
-      "id": "garrytan/signal-detector",
-      "name": "signal-detector",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/signal-detector.json"
-      },
-      "genericSkillRef": "personal-knowledge-management"
     }
   ],
   "page": 4,
   "totalPages": 7,
-  "totalSkills": 347,
+  "totalSkills": 348,
   "_links": {
     "self": "/api/v1/skills/page-4.json",
     "prev": "/api/v1/skills/page-3.json",
