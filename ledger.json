@@ -1,5 +1,5 @@
 {
- "generation": 2178,
+ "generation": 2179,
  "lane": {
   "entries": [
    {
@@ -6789,14 +6789,20 @@
       "from": "escalated",
       "reason": "founder-ruled reverification under ruling steward-wave2a-reverify-2026-11-24 by lead",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-24T18:39:09.978328Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead; verified by pi:reviewer-shared)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-11-24T17:04:23.065571Z",
-    "lastVerdict": "pending",
+    "lastTransitionAt": "2026-11-24T18:39:09.978328Z",
+    "lastVerdict": "accept",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -174803,6 +174809,11 @@
      "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
      "emittedAt": "2026-11-24T17:08:58.719401Z",
      "idempotencyKey": "integrate:dispatch-e98295ab6092e4704322:1",
+     "outcome": {
+      "by": "lead",
+      "decision": "integrate",
+      "mergedSha": "3b407bf8a090699f285e71921218a10ecfd57f60"
+     },
      "params": {
       "attempt": 1,
       "base": "dev/steward-continuation-2026-11-23",
@@ -174810,7 +174821,8 @@
       "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
       "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261123T041231Z-5d4ed4e6/build-fa649542a473.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-24T18:39:09.978283Z",
+     "status": "done",
      "stepId": "integrate:fa649542a473:1",
      "type": "lead.integrate"
     },
@@ -174988,7 +175000,15 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-11-24T18:39:09.978328Z",
+     "by": "lead",
+     "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
    "error": "StateError: Steward scan lock exists at /data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/.scan.lock; another scan is active or a prior process crashed. Refusing to continue; remove the lock only after confirming no scan is running.",
    "finishedAt": "2026-11-24T09:40:41.578290Z",
@@ -176169,11 +176189,11 @@
      "stepId": "verify:fa649542a473:1:reverify:1"
     },
     {
-     "at": "2026-11-24T17:08:58.719401Z",
+     "at": "2026-11-24T18:39:09.978283Z",
      "debtId": "debt:workflow_hygiene:github-workflows-publish-pypi-yml:abd40c325dd53f16",
      "idempotencyKey": "integrate:dispatch-e98295ab6092e4704322:1",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:fa649542a473:1"
     },
     {
@@ -176229,7 +176249,7 @@
      "state": "building"
     }
    ],
-   "updatedAt": "2026-11-24T18:38:18.509648Z"
+   "updatedAt": "2026-11-24T18:39:09.978283Z"
   },
   "run-20261124T094436Z-9fd920f0": {
    "actions": [],
@@ -177610,7 +177630,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-24T18:38:18.554755Z",
+ "updatedAt": "2026-11-24T18:39:10.016785Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -185973,9 +185993,16 @@
      "from": "building",
      "reason": "independent verification by pi:reviewer-shared (pi, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-11-24T18:39:09.978328Z",
+     "from": "verified",
+     "reason": "integrated by lead",
+     "to": "landed"
     }
    ],
    "kind": "workflow_hygiene",
+   "mergedSha": "3b407bf8a090699f285e71921218a10ecfd57f60",
    "notes": [
     {
      "at": "2026-11-24T17:04:23.065571Z",
@@ -185996,8 +186023,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261123T041231Z-5d4ed4e6",
    "source": "ci-workflow",
-   "state": "verified",
-   "updatedAt": "2026-11-24T17:08:58.719401Z",
+   "state": "landed",
+   "updatedAt": "2026-11-24T18:39:09.978328Z",
    "verification": {
     "agentId": "pi:reviewer-shared",
     "rationale": "Integration HEAD publish job lacks a timeout; candidate adds only timeout-minutes: 5 and applies cleanly. Pinned history refetch was byte-identical and recomputation matched the 5-minute value; Steward coverage and all 46 focused CI sensor tests passed.",
