@@ -56,8 +56,8 @@ def _is_safe_url(url: str) -> bool:
     # Scheme allowlist: http, https, mailto, relative paths, anchor
     if cleaned.startswith("#"):
         return True
-    if cleaned.startswith("//"):
-        return False  # protocol-relative disallowed
+    if "\\" in cleaned or cleaned.startswith("//"):
+        return False  # protocol-relative // and backslash host smuggling disallowed
     if cleaned.startswith(("/", "./", "../")):
         return True
     scheme_match = re.match(r"^([A-Za-z][A-Za-z0-9+.-]*):", cleaned)

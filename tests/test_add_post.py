@@ -996,6 +996,16 @@ def test_inline_code_protects_markdown_links_and_html():
     assert "href=" in crafted_nul
     assert '<a href="<code>' not in crafted_nul
 
+    for slash_host in (
+        r"\\evil.example/path",
+        r"/\evil.example/path",
+        r"\/evil.example/path",
+        "//evil.example/path",
+    ):
+        assert module._is_safe_url(slash_host) is False
+        assert module._safe_url(slash_host) == "#"
+        assert f'<a href="#">x</a>' == module._inline(f"[x]({slash_host})")
+
 
 def test_sanitized_figure_blocks_reject_xss():
     module = _load_add_post()
