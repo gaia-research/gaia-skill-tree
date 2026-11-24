@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -186,6 +187,57 @@ def test_index_step_flags_future_dated_records(tmp_path, arborRepo, capsys):
         buildDocs.build_arbor_skill_index(check=True)
     assert buildDocs.build_arbor_skill_index(check=False) is True  # write mode warns
     assert "tester/skill" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("hour, day, flagged", [
+    (10, "2026-11-25", False),  # 10:00Z is already 2026-11-25 at UTC+14
+    (10, "2026-11-26", True),
+    (9, "2026-11-25", True),    # 09:00Z: no time zone has reached 2026-11-25 yet
+])
+def test_index_check_accepts_any_time_zones_current_date(tmp_path, arborRepo, monkeypatch, hour, day, flagged):
+    import buildArborSkillIndex as builder
+
+    real = builder.latestCalendarDay
+    clock = datetime(2026, 11, 24, hour, tzinfo=timezone.utc)
+    monkeypatch.setattr(builder, "latestCalendarDay", lambda now=None: real(clock))
+    buildDocs = arborRepo
+    named = tmp_path / "registry" / "named-skills.json"
+    projection = json.loads(named.read_text(encoding="utf-8"))
+    projection["awaitingClassification"][0]["updatedAt"] = day
+    named.write_text(json.dumps(projection), encoding="utf-8")
+    assert buildDocs.build_arbor_skill_index(check=False) is True
+    if flagged:
+        with pytest.raises(RuntimeError, match="future-dated"):
+            buildDocs.build_arbor_skill_index(check=True)
+    else:
+        assert buildDocs.build_arbor_skill_index(check=True) is False
+
+
+def test_index_write_is_atomic_and_leaves_no_staging_files(tmp_path, arborRepo, monkeypatch):
+    buildDocs = arborRepo
+    replaced = []
+    realReplace = os.replace
+
+    def recordReplace(source, destination):
+        replaced.append((Path(source).name, Path(destination)))
+        realReplace(source, destination)
+
+    monkeypatch.setattr(buildDocs.os, "replace", recordReplace)
+    assert buildDocs.build_arbor_skill_index(check=False) is True
+    destination = publishedIndex(tmp_path)
+    assert replaced == [("skill-index.json", destination)]
+    assert sorted(path.name for path in destination.parent.iterdir()) == ["skill-index.json"]
+
+
+def test_a_directory_at_the_index_path_is_reported_as_such(tmp_path, arborRepo, capsys):
+    buildDocs = arborRepo
+    publishedIndex(tmp_path).mkdir(parents=True)
+    assert buildDocs.build_arbor_skill_index(check=True) is True
+    out = capsys.readouterr().out
+    assert "not a regular file" in out and "(missing)" not in out
+    with pytest.raises(RuntimeError, match="not a regular file"):
+        buildDocs.build_arbor_skill_index(check=False)
+    assert publishedIndex(tmp_path).is_dir()
 
 
 def stubEveryStep(buildDocs, monkeypatch):

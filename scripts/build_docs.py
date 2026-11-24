@@ -1493,6 +1493,12 @@ def build_arbor_skill_index(check: bool) -> bool:
     destination = managedChild(directory, ARTIFACT)
     if destination.is_symlink():
         raise RuntimeError(f"skill index destination cannot be a symlink: docs/graph/arbor/{ARTIFACT}")
+    if destination.exists() and not destination.is_file():
+        # A directory (or other non-file) at this path is not a missing index.
+        if check:
+            print(f"diff docs/graph/arbor/{ARTIFACT} (not a regular file)")
+            return True
+        raise RuntimeError(f"skill index destination is not a regular file: docs/graph/arbor/{ARTIFACT}")
     actual = destination.read_bytes() if destination.is_file() else None
     if actual == expected:
         return False
@@ -1520,7 +1526,11 @@ def build_arbor_skill_index(check: bool) -> bool:
         )
         return False
     directory.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(expected)
+    # Write beside the destination, then rename: a reader never sees a partial index.
+    with tempfile.TemporaryDirectory(prefix=".skill-index-", dir=directory) as temp:
+        staged = Path(temp) / ARTIFACT
+        staged.write_bytes(expected)
+        os.replace(staged, destination)
     return True
 
 
