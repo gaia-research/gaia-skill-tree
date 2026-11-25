@@ -1,5 +1,5 @@
 {
- "generation": 2301,
+ "generation": 2302,
  "lane": {
   "entries": [
    {
@@ -7152,7 +7152,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-25T01:08:22.726810Z",
-   "expiresAt": "2026-11-25T01:38:32.409147Z",
+   "expiresAt": "2026-11-25T01:38:45.593228Z",
    "holder": "run-20261125T010822Z-0f335ab2"
   }
  },
@@ -186580,7 +186580,7 @@
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
    "finishedAt": null,
    "integrationBranch": "dev/steward-continuation-2026-11-23",
-   "integrationHead": null,
+   "integrationHead": "3da9c3e2fd8310f4138810ec28c832cedb40ab6a",
    "leases": [
     {
      "acquiredAt": "2026-11-25T01:08:22.726810Z",
@@ -186603,15 +186603,22 @@
     "push": false,
     "routine": null
    },
-   "phase": "reconcile",
-   "phases": {},
+   "phase": "observe",
+   "phases": {
+    "reconcile": {
+     "integrationBranch": "dev/steward-continuation-2026-11-23",
+     "integrationHead": "3da9c3e2fd8310f4138810ec28c832cedb40ab6a",
+     "sourceHead": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a",
+     "unresolvedWork": 0
+    }
+   },
    "proofArtifacts": [],
    "pullRequests": [],
    "receipts": [],
    "rosterDecision": "steward-agy-hydrogen-roster-2026-11-23",
    "runId": "run-20261125T010822Z-0f335ab2",
    "sequence": 70,
-   "sourceHead": null,
+   "sourceHead": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a",
    "startedAt": "2026-11-25T01:08:22.726810Z",
    "status": "active",
    "steps": [
@@ -186620,6 +186627,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:recover"
+    },
+    {
+     "at": "2026-11-25T01:08:44.321019Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:reconcile"
     }
    ],
    "thinkingEfforts": [],
@@ -186630,7 +186643,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T01:08:32.409664Z",
+ "updatedAt": "2026-11-25T01:08:45.594435Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
