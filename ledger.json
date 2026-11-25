@@ -1,5 +1,5 @@
 {
- "generation": 2290,
+ "generation": 2291,
  "lane": {
   "entries": [
    {
@@ -7152,7 +7152,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T23:52:29.113952Z",
-   "expiresAt": "2026-11-25T01:23:20.553481Z",
+   "expiresAt": "2026-11-25T01:23:30.080689Z",
    "holder": "run-20261124T235229Z-56605787"
   }
  },
@@ -184216,7 +184216,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "verify",
+   "phase": "reobserve",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -184944,15 +184944,8 @@
     "verify": {
      "deferred": [],
      "expired": [],
-     "results": [
-      {
-       "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
-       "receipt": "steward-20261125T003203Z-6cdbf9f418caa5d1",
-       "result": "awaiting-verifier",
-       "verdict": "pending"
-      }
-     ],
-     "status": "awaiting-verifier"
+     "results": [],
+     "status": "ok"
     }
    },
    "proofArtifacts": [
@@ -185036,6 +185029,12 @@
      "kind": "lead.integrate",
      "status": "done",
      "stepId": "integrate:2c52f1cc3fc6:2"
+    },
+    {
+     "at": "2026-11-25T00:53:28.822170Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:verify"
     }
    ],
    "thinkingEfforts": [
@@ -185049,7 +185048,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T00:53:20.558458Z",
+ "updatedAt": "2026-11-25T00:53:30.082202Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
