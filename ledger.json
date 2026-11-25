@@ -1,5 +1,5 @@
 {
- "generation": 2263,
+ "generation": 2264,
  "lane": {
   "entries": [
    {
@@ -7140,7 +7140,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-24T23:52:29.113952Z",
-   "expiresAt": "2026-11-25T00:37:31.340056Z",
+   "expiresAt": "2026-11-25T00:43:50.652003Z",
    "holder": "run-20261124T235229Z-56605787"
   }
  },
@@ -183595,7 +183595,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "triage",
+   "phase": "class_a",
    "phases": {
     "observe": {
      "authorityCounts": {
@@ -184285,6 +184285,25 @@
      "integrationHead": "3da9c3e2fd8310f4138810ec28c832cedb40ab6a",
      "sourceHead": "151db59e75d17db46599d40fe7cdcdf4912007fd",
      "unresolvedWork": 0
+    },
+    "triage": {
+     "carried": 0,
+     "classA": [],
+     "classB": [
+      "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc"
+     ],
+     "classC": [],
+     "counts": {
+      "A": 0,
+      "B": 1,
+      "B-report-only": 0,
+      "C": 0
+     },
+     "filtered": 256,
+     "held": [],
+     "issueClosure": [],
+     "reportOnly": [],
+     "skippedActive": []
     }
    },
    "proofArtifacts": [],
@@ -184319,6 +184338,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:observe"
+    },
+    {
+     "at": "2026-11-25T00:13:49.286957Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:triage"
     }
    ],
    "thinkingEfforts": [],
@@ -184329,7 +184354,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T00:07:31.340569Z",
+ "updatedAt": "2026-11-25T00:13:50.653378Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
