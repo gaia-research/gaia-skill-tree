@@ -95,6 +95,16 @@ def read_repository_live(gh):
     return live
 
 
+def _safe_authority_repo(identifier, authority):
+    """Return authority repository for *identifier*, or None if the skill has no release authority."""
+    try:
+        return envelope.authority_repository(identifier, authority)
+    except PayloadError as exc:
+        if "no release authority" in str(exc):
+            return None
+        raise
+
+
 def inspect_history(repo, live, gh, authority, policy, historical_loader):
     """Validate every claimed OPEN target and closed repository history before writes."""
     found = canonical_umbrellas(live["issues"], repo)
@@ -116,7 +126,7 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
             # the current release source is now a DIFFERENT repository. This
             # blocks a new parallel umbrella for the old named identity too.
             if any(isinstance(identifier, str) and identifier in authority
-                   and envelope.authority_repository(identifier, authority) == repo for identifier in identities):
+                   and _safe_authority_repo(identifier, authority) == repo for identifier in identities):
                 matching[issue["number"]] = issue
             continue
         if "upstream:bootstrap" not in labels:
@@ -128,7 +138,7 @@ def inspect_history(repo, live, gh, authority, policy, historical_loader):
             # A title can claim a target but cannot prove its payload. Unknown or
             # malformed claimed payloads below remain unknown, not benign holds.
             for identifier in authority:
-                if identifier.lower() == parsed_title[0] and envelope.authority_repository(identifier, authority) == repo:
+                if identifier.lower() == parsed_title[0] and _safe_authority_repo(identifier, authority) == repo:
                     claimed = True
         payload = batch.parse_payload(issue.get("body"))
         if isinstance(payload, dict):

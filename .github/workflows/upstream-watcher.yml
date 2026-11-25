@@ -91,7 +91,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Fetch pinned historical authority commit
-        if: ${{ github.event_name != 'schedule' }}
         run: |
           set -euo pipefail
           COMMIT=$(python3 -c 'import json; print(json.load(open("scripts/upstream_watcher/legacy_plan_policy.json"))["historicalAuthorityCommit"])')
@@ -101,7 +100,7 @@ jobs:
           git cat-file -e "${COMMIT}^{commit}"
 
       # Staged batching (#2283) remains dispatch-only planning until its separate rollout.
-      # The scheduled legacy writer never reads or saves the staging cache.
+      # The scheduled repo-envelope path runs unstaged (staging off) and never reads or saves the staging cache.
       # The journal is required state, not a convenience: a cache miss or eviction FAILS CLOSED (every suite held,
       # nothing written, job red) until a human re-dispatches with staging_bootstrap=true. Nothing resets silently.
       - name: Restore staging journal
@@ -146,7 +145,9 @@ jobs:
             exit 1
           fi
           MODE=fanout
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            MODE=batch
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="${INPUT_CHILD_MODE:-fanout}"
           fi
           if [[ "$MODE" != fanout && "$MODE" != batch ]]; then
@@ -164,14 +165,14 @@ jobs:
           fi
           if [ "$STAGING" = weekly ]; then
             if [ "$EVENT_NAME" = "schedule" ]; then
-              echo "::error::Scheduled weekly staging requires a separate rollout; the legacy schedule requires staging off."
+              echo "::error::Scheduled weekly staging requires a separate rollout; the schedule requires staging off."
               exit 1
             elif [ "$MODE" != batch ]; then
               echo "::error::staging=weekly requires child_mode=batch; fanout cannot be staged."
               exit 1
             fi
           fi
-          if { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && { [ "$MODE" = batch ] || [ -n "$INPUT_ESCALATE" ]; } && [ "${APPLY[0]}" = --apply ] && [ "${V2_ENABLED:-}" != true ]; then
             echo "::error::Staged issue writes require STEWARD_ISSUE_HYGIENE_V2=true and founder rollout approval."
             exit 1
           fi
@@ -182,7 +183,7 @@ jobs:
           fi
           ARGS=(--child-mode "$MODE" "${APPLY[@]}" --report generated-output/upstream-watcher-report.json)
           if [ "$EVENT_NAME" = schedule ]; then
-            ARGS+=(--scheduled-legacy-fanout)
+            ARGS+=(--scheduled-repo-envelope)
           fi
           if [ "$STAGING" = weekly ]; then
             ARGS+=(--staging weekly --staging-journal generated-output/staging-journal.json)
@@ -196,8 +197,7 @@ jobs:
           if [ -n "$INPUT_SKILL_ID" ]; then
             ARGS+=(--skill "$INPUT_SKILL_ID")
           fi
-          # Exit 3 before the writer (unknown poll) means zero issue writes. A later legacy writer
-          # failure can leave partial effects. The report is still uploaded below.
+          # Exit 3 before writes (unknown poll or repository-plan) means zero issue writes. The report is still uploaded below.
           python scripts/upstream_watcher/watcher.py "${ARGS[@]}"
 
       - name: Save staging journal
