@@ -285,6 +285,8 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
 
     monkeypatch.setattr(subprocess, "run", transport)
     monkeypatch.setattr(watcher, "LiveGh", LiveGh)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
 
     report1_path = tmp_path / "r1.json"
     code1 = watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope", "--report", str(report1_path)])
@@ -377,6 +379,8 @@ def test_namedrift_and_404_liveness_preserved_and_410_unavailable_nonblocking(mo
 
     gh = FakeGh()
     monkeypatch.setattr(watcher, "LiveGh", lambda: gh)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     report_path = tmp_path / "r.json"
     code = watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope", "--report", str(report_path)])
     assert code == 0
@@ -400,6 +404,8 @@ def test_unexpected_poll_error_exits_3_zero_writes(monkeypatch, tmp_path):
     monkeypatch.setattr(watcher, "_poll_suite", lambda *a: (_ for _ in ()).throw(RuntimeError("unexpected parser crash")))
     gh = FakeGh()
     monkeypatch.setattr(watcher, "LiveGh", lambda: gh)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     report_path = tmp_path / "err.json"
     code = watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope", "--report", str(report_path)])
     assert code == 3 and gh.writes == []
@@ -474,12 +480,33 @@ def test_ambiguous_or_conflicting_identities_fail_closed_exit_3_zero_writes():
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--reset-records", "owner/a"],
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--escalate", "owner/a:row"],
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--challenge-only"],
+    ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--challenge-watch"],
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--scheduled-legacy-fanout"],
 ])
 def test_scheduled_repo_envelope_rejects_invalid_cli_combinations(monkeypatch, bad_args):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
     monkeypatch.setenv("STEWARD_ISSUE_HYGIENE_V2", "true")
     monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
     assert watcher.main(bad_args) == 1
+
+
+@pytest.mark.parametrize("event_name", [None, "workflow_dispatch"])
+def test_scheduled_repo_envelope_requires_schedule_event(monkeypatch, event_name):
+    if event_name is None:
+        monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    else:
+        monkeypatch.setenv("GITHUB_EVENT_NAME", event_name)
+    monkeypatch.delenv("GAIA_CHALLENGE_WATCH_ENABLED", raising=False)
+    monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
+    assert watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope"]) == 1
+
+
+def test_scheduled_repo_envelope_rejects_challenge_watch_env_gate(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("GAIA_CHALLENGE_WATCH_ENABLED", "true")
+    monkeypatch.setattr(watcher, "_build_registry_map", lambda: (_ for _ in ()).throw(AssertionError("should not poll")))
+    assert watcher.main(["--child-mode", "batch", "--apply", "--scheduled-repo-envelope"]) == 1
 
 
 def test_workflow_step_contracts_for_schedule_and_manual_dispatch(tmp_path):

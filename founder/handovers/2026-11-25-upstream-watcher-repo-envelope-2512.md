@@ -8,7 +8,7 @@
 ## Summary of Changes
 
 1. **`scripts/upstream_watcher/watcher.py`**
-   - Added `--scheduled-repo-envelope` flag, strictly gated before polling to require `--apply`, `--child-mode batch`, inactive staging (`--staging off`), and absence of `--reset-records`, `--escalate`, `--challenge-only`, and `--scheduled-legacy-fanout` (any invalid combination exits `1` with zero writes).
+   - Added `--scheduled-repo-envelope` flag, strictly gated before polling to require `GITHUB_EVENT_NAME == "schedule"`, `--apply`, `--child-mode batch`, inactive staging (`--staging off`), and absence of `--reset-records`, `--escalate`, `challenge_watch_enabled` (`--challenge-watch`, `--challenge-only`, or `GAIA_CHALLENGE_WATCH_ENABLED`), and `--scheduled-legacy-fanout` (any invalid combination exits `1` with zero writes).
    - Routes `--scheduled-repo-envelope` to `repository_batch.run_repository_batch(full_findings, LiveGh(), apply=True, authority=registry_map, mode="batch", staging=stagingConfig, reset_records=False, plan_only=False)`.
    - Preserves all existing plan-only fences (`plan_only=True`, `exit 4` on manual `workflow_dispatch` envelope `--apply`, `exit 3` on `--escalate` and unknown evidence).
 
