@@ -1,5 +1,5 @@
 {
- "generation": 2315,
+ "generation": 2316,
  "lane": {
   "entries": [
    {
@@ -7158,7 +7158,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-25T06:15:38.272173Z",
-   "expiresAt": "2026-11-25T07:17:20.944825Z",
+   "expiresAt": "2026-11-25T07:17:30.583762Z",
    "holder": "run-20261125T010822Z-0f335ab2"
   }
  },
@@ -186656,6 +186656,13 @@
      "landings": [],
      "status": "ok"
     },
+    "class_b": {
+     "dispatchId": "dispatch-a3b7fb595f0d20de3669",
+     "dispatched": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "status": "awaiting-build",
+     "stepId": "build:cec3dbdfa8d9:2",
+     "stopReason": "no queued Class B debt"
+    },
     "observe": {
      "authorityCounts": {
       "A": 1,
@@ -187431,7 +187438,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T06:47:20.961026Z",
+ "updatedAt": "2026-11-25T06:47:30.585547Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
