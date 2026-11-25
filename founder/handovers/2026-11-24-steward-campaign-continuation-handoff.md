@@ -5,8 +5,8 @@
 - **Base (`origin/main`):** `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`
 - **Handoff Document:** `founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`
 - **Worktree (Termux host):** `/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22`
-- **Campaign Phase:** Phase 0–2 complete through Wave 2D; consolidated PR ready for founder review (`READY FOR REVIEW`)
-- **Status:** **READY FOR REVIEW**
+- **Campaign Phase:** Wave 2A post-approval reverify & Attempt 2 execution (paused at `verify:cec3dbdfa8d9:2` on Terra Shared quota availability); Wave 2B–2D completed
+- **Status:** **BLOCKED** (`Codex error: The usage limit has been reached` on `openai-codex/gpt-6.1-terra:high` via `reviewer-shared.md`; no silent fallback performed)
 
 ---
 
@@ -103,3 +103,35 @@
 1. **Wave 2A Reverify Gate ([`founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json`](../steward/decisions/steward-wave2a-reverify-2026-11-24.json), `status: "open"`):** Approve `gaia steward reverify` for the 8 already-built, 24h-expired Wave 2A workflow-timeout branches so Terra Shared verification and `lead.integrate` can complete without rebuilding.
 2. **Credential Dispositions (`SecretScanSensor`):** `52` `credential_leak` findings (`39` in `docs/agents/security/2283-dispositions.json` + `13` newer) await governed disposition files/executions under founder authority.
 3. **Held / Blocked Rank Governance & Upstream 404 Cases:** Any exceptional disposition for blocked `1★` demotions (3 WHY dossiers, 2 empty pools), held `50.0 -> 49.9` Trust Magnitude stamps, preflight-refused candidates, `gaiabot/repo-docs-before-pr`, or open upstream-404 child `#1996` (`heygen-com/hyperframes-studio`).
+
+---
+
+## 6. Continuation Update (2026-11-25) — Wave 2A Reverify, Attempt 2 Execution & Availability Pause
+
+- **Decision recorded (`c5e20590a`):** Founder approval for `steward-wave2a-reverify-2026-11-24` recorded in `founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json` (`status: "decided"`, `resolution: "approved"`).
+- **Shared ledger (`origin/steward/ledger`):** At commit `3811dd3f8f313d690ec9cd8bfda7cf5004062d4d`. Open run `run-20261125T010822Z-0f335ab2` is `awaiting-action` at `phase: verify` with `verify:cec3dbdfa8d9:2` preserved as `pending` (`leases.run` held until `2026-11-25T08:21:59Z`).
+
+### Wave 2A Outcome Table (All 8 Authorized Targets)
+
+| Target Workflow | Debt ID (`debt:workflow_hygiene:...`) | Attempt 1 Reverify | Attempt 2 Execution (`2026-11-24..25`) | Final Ledger / Branch State |
+|---|---|---|---|---|
+| `.github/workflows/publish-pypi.yml` | `github-workflows-publish-pypi-yml:abd40c325dd53f16` | Terra Shared `accept` (`proofValid: true`) | Not needed | **Closed (`accept`)**, merged at `3b407bf8a090699f285e71921218a10ecfd57f60` (`integrate:fa649542a473:1`) |
+| `.github/workflows/release.yml` | `github-workflows-release-yml:c7a986f4c74c4729` | Terra Shared `accept` (`proofValid: true`) | Not needed | **Closed (`accept`)**, merged at `151db59e75d17db46599d40fe7cdcdf4912007fd` (`integrate:2f47e7c2fe26:1`) |
+| `.github/workflows/pr-author-identity.yml` | `github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc` | Terra Shared `reject` (50 newer runs) | `run-20261124T235229Z-56605787`: Hydrogen `12194e257` (`5` min), Terra Shared `accept` | **Closed (`accept`)**, merged at `f3fdba074fe548e17d17ae7df3ce98be5afa6d1a` (`integrate:2c52f1cc3fc6:2`) |
+| `.github/workflows/pr-guards.yml` | `github-workflows-pr-guards-yml:faa60e755df62f9f` | `mechanical-reject` (Wave 2C `#2405` modified baseline on `HEAD`) | Held per `fullrun.py:1621` (no ledger mutation) | **Escalated (`attempt=1`, `escalate`)**; Wave 2C HTML sink guards intact |
+| `.github/workflows/og-png-regen.yml` | `github-workflows-og-png-regen-yml:6a4f58e5855fcb87` | Terra Shared `reject` (newer run `45331103992`) | `run-20261124T184105Z-78d105c1`: Hydrogen `a67626338` (`5` min); mechanical `escalate` (`attributionFailed` after device-sleep PR census TTL expiry) | **Escalated (`attempt=2`, `escalate`)**; unmerged (`steward/b/workflow-hygiene-73073015adde` preserved locally) |
+| `.github/workflows/meta-guard.yml` | `github-workflows-meta-guard-yml:e4d2cbafd65aa5a2` | Terra Shared `reject` (24 newer runs) | `run-20261124T224423Z-08c1ec3a`: Hydrogen `fd8f21048` (`apex-gate: 30`, `meta-guard: 5`, `system-wide-cap: 5`); Terra Shared `escalate` (`apex-gate` has no history & uses mutable tags `checkout@v4` / `setup-python@v5`) | **Escalated (`attempt=2`, `escalate`)**; unmerged |
+| `.github/workflows/pr-first-time-contributor.yml` | `github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b` | Terra Shared `reject` (10 newer runs) | `run-20261125T010822Z-0f335ab2`: Hydrogen `18230e60589c894d2768c502cad47f297dee4278` (`advisory: 5`); mechanical verification passed | **Pending (`verify:cec3dbdfa8d9:2`)** — blocked on Terra Shared quota |
+| `.github/workflows/python-package.yml` | `github-workflows-python-package-yml:a679ed0ef81e803c` | Terra Shared `reject` (2 newer runs; recorded `verify:6105ab1d2b2d:1:reverify:1`) | Queued (`attempt=1`, cooldown expired) | **Queued (`attempt=1`, `reject`)** — paused pending Terra Shared availability |
+
+### Availability Blocker & Unblock Options
+- **Exact failure:** Canonical independent reviewer `pi-reviewer --agent-file .../reviewer-shared.md` (`openai-codex/gpt-6.1-terra:high`) exited `1` during `verify:cec3dbdfa8d9:2` with `Codex error: The usage limit has been reached`.
+- **Policy adherence:** Per campaign instructions, no silent fallback to an unauthorized reviewer model was performed, no verification receipt was fabricated, `verify:cec3dbdfa8d9:2` and `steward/b/workflow-hygiene-cec3dbdfa8d9` (`18230e60589c894d2768c502cad47f297dee4278`) remain preserved intact, and Gemini 4 Carbon invocations remain `0`.
+- **Unblock options for founder:**
+  1. Resume once `openai-codex` Terra Shared (`gpt-6.1-terra:high`) quota resets (`verify:cec3dbdfa8d9:2`, `python-package.yml` Attempt 2, and final delta Terra review over `3da9c3e2f..HEAD`), **or**
+  2. Explicitly authorize an alternate independent verifier model/agent for the remaining Wave 2A verification and final branch delta review.
+
+### Post-Wave-2A Validation & Read-Only Checks (`2026-11-25`)
+- `python3 -m gaia_cli steward founder` (read-only): exited `2` on pre-existing unsupported Class C debt `debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b`.
+- `scripts/build_docs.py --check` (`Documentation is up to date.`), `scripts/validate.py` (`All validation checks passed.`), `scripts/verify_lockstep.py` (`Success: all version manifests are in lockstep.`), `scripts/check_steward_coverage.py --check` (`ok`), `scripts/sync_agent_skill_mirror.py --check` (`in sync`), `scripts/check_rank_vocabulary.py` (`0 hard violations`, `326` allowlisted hits), `scripts/check_html_sinks.py --selftest` (`PASS (17 cases)`), `scripts/check_html_sinks.py --check-baseline-growth --base-ref origin/main` (`PASS (carried baseline debt: 31 sink(s))`), and `pytest` (`748 passed in 309.45s`).
+- Final Terra Shared branch delta review (`3da9c3e2fd8310f4138810ec28c832cedb40ab6a..HEAD`) is **blocked** on the same `openai-codex/gpt-6.1-terra:high` usage-limit boundary.
