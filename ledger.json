@@ -1,5 +1,5 @@
 {
- "generation": 2327,
+ "generation": 2328,
  "lane": {
   "entries": [
    {
@@ -7158,7 +7158,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-25T07:50:38.024887Z",
-   "expiresAt": "2026-11-25T08:21:05.630115Z",
+   "expiresAt": "2026-11-25T08:21:59.535650Z",
    "holder": "run-20261125T010822Z-0f335ab2"
   }
  },
@@ -186663,7 +186663,7 @@
    "decisions": [],
    "deferred": [],
    "desk": {
-    "asOf": "2026-11-25T06:47:39.159685Z",
+    "asOf": "2026-11-25T07:51:57.966282Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -187117,7 +187117,7 @@
       "subject": "debt:workflow_hygiene:github-workflows-python-package-yml:a679ed0ef81e803c"
      },
      {
-      "detail": "last scheduled run was 556h ago (limit 48h).",
+      "detail": "last scheduled run was 557h ago (limit 48h).",
       "kind": "stale_schedule",
       "subject": "scheduled run"
      },
@@ -187151,7 +187151,7 @@
     "gemini-4-hydrogen"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "perform 1 pending action(s) (agent.verify), record each with `gaia steward full record run-20261125T010822Z-0f335ab2 <stepId> --input FILE`, then `gaia steward full run --resume run-20261125T010822Z-0f335ab2`",
    "options": {
     "afk": false,
     "agents": true,
@@ -187926,7 +187926,7 @@
    "sequence": 70,
    "sourceHead": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a",
    "startedAt": "2026-11-25T01:08:22.726810Z",
-   "status": "active",
+   "status": "awaiting-action",
    "steps": [
     {
      "at": "2026-11-25T01:08:22.726810Z",
@@ -187992,7 +187992,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T07:51:05.630603Z",
+ "updatedAt": "2026-11-25T07:51:59.536124Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
