@@ -1,5 +1,5 @@
 {
- "generation": 2314,
+ "generation": 2315,
  "lane": {
   "entries": [
    {
@@ -6724,7 +6724,7 @@
     "state": "closed"
    },
    {
-    "attempts": 1,
+    "attempts": 2,
     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
     "firstQueuedAt": "2026-11-07T09:28:17.139193Z",
     "history": [
@@ -6757,14 +6757,20 @@
       "from": "dispatched",
       "reason": "rejected on attempt 1; returned to the queue (independent verification by pi:reviewer-shared (pi, effort high))",
       "to": "queued"
+     },
+     {
+      "at": "2026-11-25T06:22:37.795284Z",
+      "from": "queued",
+      "reason": "handed out as dispatch-a3b7fb595f0d20de3669",
+      "to": "dispatched"
      }
     ],
-    "lastTransitionAt": "2026-11-24T16:43:52.038021Z",
-    "lastVerdict": "reject",
+    "lastTransitionAt": "2026-11-25T06:22:37.795284Z",
+    "lastVerdict": null,
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "queued"
+    "state": "dispatched"
    },
    {
     "attempts": 1,
@@ -7152,7 +7158,7 @@
  "leases": {
   "run": {
    "acquiredAt": "2026-11-25T06:15:38.272173Z",
-   "expiresAt": "2026-11-25T06:52:29.473752Z",
+   "expiresAt": "2026-11-25T07:17:20.944825Z",
    "holder": "run-20261125T010822Z-0f335ab2"
   }
  },
@@ -186570,7 +186576,37 @@
    "updatedAt": "2026-11-25T00:52:09.613806Z"
   },
   "run-20261125T010822Z-0f335ab2": {
-   "actions": [],
+   "actions": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "emittedAt": "2026-11-25T06:22:37.795284Z",
+     "idempotencyKey": "dispatch-a3b7fb595f0d20de3669:2",
+     "params": {
+      "allowedModels": [
+       "haiku",
+       "sonnet",
+       "copilot",
+       "codex",
+       "pi",
+       "gemini-4-hydrogen"
+      ],
+      "attempt": 2,
+      "base": "dev/steward-continuation-2026-11-23",
+      "branch": "steward/b/workflow-hygiene-cec3dbdfa8d9",
+      "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+      "dispatchId": "dispatch-a3b7fb595f0d20de3669",
+      "effortRequired": true,
+      "outputs": {
+       "diffPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.diff",
+       "proofPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.proof.json"
+      },
+      "promptPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.prompt.md"
+     },
+     "status": "pending",
+     "stepId": "build:cec3dbdfa8d9:2",
+     "type": "agent.build"
+    }
+   ],
    "actor": "cli",
    "agentAssignments": [],
    "branches": [],
@@ -187377,6 +187413,14 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:class_a"
+    },
+    {
+     "at": "2026-11-25T06:22:37.795284Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "idempotencyKey": "dispatch-a3b7fb595f0d20de3669:2",
+     "kind": "agent.build",
+     "status": "awaiting",
+     "stepId": "build:cec3dbdfa8d9:2"
     }
    ],
    "thinkingEfforts": [],
@@ -187387,7 +187431,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T06:22:29.479183Z",
+ "updatedAt": "2026-11-25T06:47:20.961026Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -195696,10 +195740,9 @@
      "tokensOut": null
     }
    ],
-   "attempt": 1,
+   "attempt": 2,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
-   "blockedReason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - The required workflowproof fetch exited 4 because 10 newer completed runs were absent from the pinned sample, so byte-identical recomputation could not occur. C",
    "branch": "steward/b/workflow-hygiene-cec3dbdfa8d9",
    "build": null,
    "consumedRulings": [
@@ -195708,7 +195751,7 @@
    "createdAt": "2026-11-23T02:17:51.470970Z",
    "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
    "dispatchId": "dispatch-a3b7fb595f0d20de3669",
-   "dispatchedAt": "2026-11-23T02:17:51.470970Z",
+   "dispatchedAt": "2026-11-25T06:22:37.795284Z",
    "history": [
     {
      "at": "2026-11-23T02:17:51.470970Z",
@@ -195733,6 +195776,12 @@
      "from": "building",
      "reason": "independent verification by pi:reviewer-shared (pi, effort high): rejected - The required workflowproof fetch exited 4 because 10 newer completed runs were absent from the pinned sample, so byte-identical recomputation could not occur. C",
      "to": "blocked"
+    },
+    {
+     "at": "2026-11-25T06:22:37.795284Z",
+     "from": "blocked",
+     "reason": "dispatched as dispatch-a3b7fb595f0d20de3669 (attempt 2)",
+     "to": "building"
     }
    ],
    "kind": "workflow_hygiene",
@@ -195751,21 +195800,14 @@
      "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-cec3dbdfa8d9-reverify-1-1.prompt.md"
     }
    ],
-   "promptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/build-cec3dbdfa8d9.prompt.md",
+   "promptPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.prompt.md",
    "pullRequest": null,
    "routine": "ci-architecture-steward",
-   "runId": "run-20261123T020733Z-02002a51",
+   "runId": "run-20261125T010822Z-0f335ab2",
    "source": "ci-workflow",
-   "state": "blocked",
-   "updatedAt": "2026-11-24T16:43:52.038021Z",
-   "verification": {
-    "agentId": "pi:reviewer-shared",
-    "rationale": "The required workflowproof fetch exited 4 because 10 newer completed runs were absent from the pinned sample, so byte-identical recomputation could not occur. Candidate applies cleanly on HEAD c5e20590a and changes only the job-level timeout; rebuild against a fresh sample.",
-    "recordedAt": "2026-11-24T16:43:52.038021Z",
-    "ruling": "steward-wave2a-reverify-2026-11-24",
-    "stage": "judged",
-    "verdict": "reject"
-   }
+   "state": "building",
+   "updatedAt": "2026-11-25T06:22:37.795284Z",
+   "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f": {
    "adoptedBy": "run-20261124T094436Z-9fd920f0",
