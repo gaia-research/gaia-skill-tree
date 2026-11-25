@@ -1,5 +1,5 @@
 {
- "generation": 2317,
+ "generation": 2318,
  "lane": {
   "entries": [
    {
@@ -186581,6 +186581,15 @@
      "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
      "emittedAt": "2026-11-25T06:22:37.795284Z",
      "idempotencyKey": "dispatch-a3b7fb595f0d20de3669:2",
+     "outcome": {
+      "agentId": "agy:gemini-4-hydrogen:task-1328",
+      "diffPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.diff",
+      "effort": "high",
+      "model": "gemini-4-hydrogen",
+      "noChange": false,
+      "proofPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.proof.json",
+      "summary": "Attempt 2: added timeout-minutes to jobs.advisory in .github/workflows/pr-first-time-contributor.yml on branch steward/b/workflow-hygiene-cec3dbdfa8d9 (commit 18230e605) with fresh latest-50 workflowproof fetch and passing coverage/CI sensor checks."
+     },
      "params": {
       "allowedModels": [
        "haiku",
@@ -186602,13 +186611,27 @@
       },
       "promptPath": ".gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-25T06:56:12.645946Z",
+     "status": "done",
      "stepId": "build:cec3dbdfa8d9:2",
      "type": "agent.build"
     }
    ],
    "actor": "cli",
-   "agentAssignments": [],
+   "agentAssignments": [
+    {
+     "agentId": "agy:gemini-4-hydrogen:task-1328",
+     "at": "2026-11-25T06:56:12.645974Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "builder",
+     "stepId": "build:cec3dbdfa8d9:2",
+     "tokensIn": null,
+     "tokensOut": null
+    }
+   ],
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
@@ -187098,8 +187121,10 @@
     }
    ],
    "mode": "full",
-   "modelIds": [],
-   "mutated": false,
+   "modelIds": [
+    "gemini-4-hydrogen"
+   ],
+   "mutated": true,
    "nextAction": "perform 1 pending action(s) (agent.build), record each with `gaia steward full record run-20261125T010822Z-0f335ab2 <stepId> --input FILE`, then `gaia steward full run --resume run-20261125T010822Z-0f335ab2`",
    "options": {
     "afk": false,
@@ -187844,7 +187869,14 @@
      "skippedActive": []
     }
    },
-   "proofArtifacts": [],
+   "proofArtifacts": [
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
+     "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.diff",
+     "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.proof.json",
+     "stepId": "build:cec3dbdfa8d9:2"
+    }
+   ],
    "pullRequests": [],
    "receipts": [
     {
@@ -187890,23 +187922,26 @@
      "stepId": "phase:class_a"
     },
     {
-     "at": "2026-11-25T06:22:37.795284Z",
+     "at": "2026-11-25T06:56:12.645946Z",
      "debtId": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b",
      "idempotencyKey": "dispatch-a3b7fb595f0d20de3669:2",
      "kind": "agent.build",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "build:cec3dbdfa8d9:2"
     }
    ],
-   "thinkingEfforts": [],
+   "thinkingEfforts": [
+    "high"
+   ],
    "tokensIn": 0,
    "tokensOut": 0,
    "trigger": "manual",
-   "unresolvedWork": []
+   "unresolvedWork": [],
+   "updatedAt": "2026-11-25T06:56:12.645946Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T06:47:40.485522Z",
+ "updatedAt": "2026-11-25T06:56:12.649042Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -196213,13 +196248,33 @@
      "stepId": "verify:cec3dbdfa8d9:1:reverify:1",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "agy:gemini-4-hydrogen:task-1328",
+     "at": "2026-11-25T06:56:12.645974Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "gemini-4-hydrogen",
+     "role": "builder",
+     "stepId": "build:cec3dbdfa8d9:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
    "authority": "B",
    "baseBranch": "dev/steward-continuation-2026-11-23",
    "branch": "steward/b/workflow-hygiene-cec3dbdfa8d9",
-   "build": null,
+   "build": {
+    "agentId": "agy:gemini-4-hydrogen:task-1328",
+    "attempt": 2,
+    "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.diff",
+    "dispatchId": "dispatch-a3b7fb595f0d20de3669",
+    "noChange": false,
+    "proofPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261125T010822Z-0f335ab2/build-cec3dbdfa8d9.proof.json",
+    "recordedAt": "2026-11-25T06:56:12.645974Z",
+    "summary": "Attempt 2: added timeout-minutes to jobs.advisory in .github/workflows/pr-first-time-contributor.yml on branch steward/b/workflow-hygiene-cec3dbdfa8d9 (commit 18230e605) with fresh latest-50 workflowproof fetch and passing coverage/CI sensor checks."
+   },
    "consumedRulings": [
     "steward-wave2a-reverify-2026-11-24"
    ],
@@ -196281,7 +196336,7 @@
    "runId": "run-20261125T010822Z-0f335ab2",
    "source": "ci-workflow",
    "state": "building",
-   "updatedAt": "2026-11-25T06:22:37.795284Z",
+   "updatedAt": "2026-11-25T06:56:12.645974Z",
    "verification": null
   },
   "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f": {
