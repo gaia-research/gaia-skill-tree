@@ -41,3 +41,15 @@
 - The `approval.workflow_payload` selector contract is unit-tested but not yet reachable through the deployed approval workflow. Wiring that consumer touches `upstream-approve.yml` / approval routes adjacent to the Steward's issue-hygiene work and was intentionally left out of scope.
 - Founder choice before merge: (a) merge as-is, accepting that envelope umbrellas need an envelope-aware approval route as follow-up (tracked #2512), or (b) hold this PR until that route is authored under Steward custody.
 - Challenge watch (Terra pass 2 finding, deliberately not changed): the repo-pinned workflow tests forbid `GAIA_CHALLENGE_WATCH_ENABLED` in the watcher step env (the env gate would make `watcher.py` push the ledger itself), so the CLI guard only sees `--challenge-watch`/`--challenge-only`/an env var set outside the workflow. The separate, variable-gated `challenge-watch` job (`needs: watcher`) is unchanged and may still run after a successful scheduled envelope write, exactly as it could after the previous legacy write; it does not write issues. Founder may choose to add an explicit variable-aware exclusion in a follow-up.
+
+## Cloud takeover — hosted CI repair (2026-11-25, Claude Code cloud session)
+
+Took over from the Antigravity handoff above. Antigravity is decommissioned; nothing here depends on its local session or environment.
+
+- **Hosted CI on the inherited head `a9222e7d`:** `Ruff Multi-Tier Lint Gate` **failed** with 1 new ratchet violation: `F401 're' imported but unused` at `tests/upstream_watcher/test_scheduled_repo_envelope_2512.py:13`. Every other check passed.
+- **Fix (`4668b06e`):** removed the unused import. The change touches tests only.
+- **Local verification:** with `ruff==0.17.4` and `GITHUB_BASE_REF=main`, `scripts/check_ruff.py` reports 0 blocking violations and 0 new ratchet violations (PASSED). `test_scheduled_repo_envelope_2512.py`: 19 passed.
+- **Hosted CI on the current head:** see the PR checks. The cloud takeover report (gaia-research #341) records the final result.
+- **Merge hold (founder directive 4): stays BLOCKED.** The known limitation above has not changed: the downstream approval consumer (`upstream-approve.yml`) cannot select per-named envelope findings. No change was made to `upstream-approve.yml`, approval routes, `registry/`, `founder/steward/`, `origin/steward/ledger` or Steward #2524. That consumer route needs separate founder authorization and Steward custody, then independent verification, before this PR can merge.
+- **Independent review: BLOCKED.** Terra pass 3 (on `a9222e7d`) hit the Codex usage limit. The new commit has had no review. Following founder directive 3, no substitute reviewer was used. **Next step:** re-run Terra against the current PR head once quota resets, or the founder authorizes a named alternate reviewer.
+- **Gates kept:** no merge, no auto-merge, no production writes, no bypass.
