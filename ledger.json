@@ -1,5 +1,5 @@
 {
- "generation": 2285,
+ "generation": 2286,
  "lane": {
   "entries": [
    {
@@ -6708,14 +6708,20 @@
       "from": "queued",
       "reason": "handed out as dispatch-d15efda4cbd14247bf7b",
       "to": "dispatched"
+     },
+     {
+      "at": "2026-11-25T00:52:09.613839Z",
+      "from": "dispatched",
+      "reason": "accepted by independent verification (integration integrate by lead; verified by pi:reviewer-shared)",
+      "to": "closed"
      }
     ],
-    "lastTransitionAt": "2026-11-25T00:15:07.754766Z",
-    "lastVerdict": null,
+    "lastTransitionAt": "2026-11-25T00:52:09.613839Z",
+    "lastVerdict": "accept",
     "priority": 0.756,
     "rule": "workflow-timeout-repair",
     "schemaVersion": "steward-lane-entry-v1",
-    "state": "dispatched"
+    "state": "closed"
    },
    {
     "attempts": 1,
@@ -183645,6 +183651,11 @@
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "emittedAt": "2026-11-25T00:51:56.727760Z",
      "idempotencyKey": "integrate:dispatch-d15efda4cbd14247bf7b:2",
+     "outcome": {
+      "by": "lead",
+      "decision": "integrate",
+      "mergedSha": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a"
+     },
      "params": {
       "attempt": 2,
       "base": "dev/steward-continuation-2026-11-23",
@@ -183652,7 +183663,8 @@
       "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
       "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261124T235229Z-56605787/build-2c52f1cc3fc6.diff"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-25T00:52:09.613806Z",
+     "status": "done",
      "stepId": "integrate:2c52f1cc3fc6:2",
      "type": "lead.integrate"
     }
@@ -183687,7 +183699,15 @@
    "branches": [],
    "ciResults": [],
    "costUsd": 0.0,
-   "decisions": [],
+   "decisions": [
+    {
+     "at": "2026-11-25T00:52:09.613839Z",
+     "by": "lead",
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "decision": "integrate",
+     "type": "integrate"
+    }
+   ],
    "deferred": [],
    "desk": {
     "asOf": "2026-11-25T00:48:39.017883Z",
@@ -185010,11 +185030,11 @@
      "stepId": "verify:2c52f1cc3fc6:2"
     },
     {
-     "at": "2026-11-25T00:51:56.727760Z",
+     "at": "2026-11-25T00:52:09.613806Z",
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "idempotencyKey": "integrate:dispatch-d15efda4cbd14247bf7b:2",
      "kind": "lead.integrate",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "integrate:2c52f1cc3fc6:2"
     }
    ],
@@ -185025,11 +185045,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-25T00:51:56.727650Z"
+   "updatedAt": "2026-11-25T00:52:09.613806Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T00:51:56.736546Z",
+ "updatedAt": "2026-11-25T00:52:09.646830Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -193253,9 +193273,16 @@
      "from": "building",
      "reason": "independent verification by pi:reviewer-shared (pi, effort high)",
      "to": "verified"
+    },
+    {
+     "at": "2026-11-25T00:52:09.613839Z",
+     "from": "verified",
+     "reason": "integrated by lead",
+     "to": "landed"
     }
    ],
    "kind": "workflow_hygiene",
+   "mergedSha": "f3fdba074fe548e17d17ae7df3ce98be5afa6d1a",
    "notes": [
     {
      "at": "2026-11-24T16:25:05.833513Z",
@@ -193282,8 +193309,8 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261124T235229Z-56605787",
    "source": "ci-workflow",
-   "state": "verified",
-   "updatedAt": "2026-11-25T00:51:56.727760Z",
+   "state": "landed",
+   "updatedAt": "2026-11-25T00:52:09.613839Z",
    "verification": {
     "agentId": "pi:reviewer-shared",
     "rationale": "The baseline job lacks a timeout; the supplied candidate adds only a job-level timeout of 5 minutes. The pinned history refetch was byte-identical, and recomputation matched the reported selection and 5-minute value. The timeout is consistent with the job's semantics and sampled durations.",
