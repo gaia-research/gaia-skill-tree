@@ -1,5 +1,5 @@
 {
- "generation": 2298,
+ "generation": 2299,
  "lane": {
   "entries": [
    {
@@ -7149,13 +7149,7 @@
   },
   "schemaVersion": "steward-lane-v1"
  },
- "leases": {
-  "run": {
-   "acquiredAt": "2026-11-24T23:52:29.113952Z",
-   "expiresAt": "2026-11-25T01:31:44.323841Z",
-   "holder": "run-20261124T235229Z-56605787"
-  }
- },
+ "leases": {},
  "runs": {
   "run-20261021T162622Z-2b8067d3": {
    "abandonedAt": "2026-10-21T17:04:53.527758Z",
@@ -183710,7 +183704,7 @@
    ],
    "deferred": [],
    "desk": {
-    "asOf": "2026-11-25T00:48:39.017883Z",
+    "asOf": "2026-11-25T01:02:13.620232Z",
     "decisions": [
      {
       "alternative": "If the match is a documented test fixture or placeholder, record that ruling so the finding is classified as intentional instead of rotated.",
@@ -184154,11 +184148,6 @@
       "subject": "browser-render"
      },
      {
-      "detail": "2 of 2 attempts used under workflow-timeout-repair while still dispatched; the next rejection escalates it to you.",
-      "kind": "exhausted_attempts",
-      "subject": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc"
-     },
-     {
       "detail": "independent verification by pi:reviewer-shared (pi, effort high): rejected - The required workflowproof fetch exited 4 because 10 newer completed runs were absent from the pinned sample, so byte-identical recomputation could not occur. C",
       "kind": "failed_dispatch",
       "subject": "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b"
@@ -184183,7 +184172,7 @@
     "schemaVersion": "steward-desk-v1"
    },
    "dispatchCapDecision": "steward-class-b-cap-10-campaign-2026-11-23",
-   "finishedAt": null,
+   "finishedAt": "2026-11-25T01:02:13.620232Z",
    "floor": {
     "branch": "dev/steward-continuation-2026-11-23",
     "ok": true,
@@ -184191,6 +184180,14 @@
    },
    "integrationBranch": "dev/steward-continuation-2026-11-23",
    "integrationHead": "3da9c3e2fd8310f4138810ec28c832cedb40ab6a",
+   "issueBacklog": {
+    "botOpen": 2,
+    "closedThisRun": 0,
+    "closedTotal": 2,
+    "openIssues": 268,
+    "readyWritesDisabled": 47,
+    "upstreamChildOpen": 71
+   },
    "leases": [
     {
      "acquiredAt": "2026-11-24T23:52:29.113952Z",
@@ -184204,7 +184201,7 @@
     "pi"
    ],
    "mutated": true,
-   "nextAction": "",
+   "nextAction": "nothing further for this run",
    "options": {
     "afk": false,
     "agents": true,
@@ -184216,7 +184213,7 @@
     "push": false,
     "routine": null
    },
-   "phase": "report",
+   "phase": "done",
    "phases": {
     "class_a": {
      "issueClosures": {
@@ -186470,7 +186467,7 @@
    "sequence": 69,
    "sourceHead": "151db59e75d17db46599d40fe7cdcdf4912007fd",
    "startedAt": "2026-11-24T23:52:29.113952Z",
-   "status": "active",
+   "status": "completed",
    "steps": [
     {
      "at": "2026-11-24T23:52:29.113952Z",
@@ -186549,6 +186546,12 @@
      "kind": "phase",
      "status": "done",
      "stepId": "phase:retro"
+    },
+    {
+     "at": "2026-11-25T01:02:13.620232Z",
+     "kind": "phase",
+     "status": "done",
+     "stepId": "phase:report"
     }
    ],
    "thinkingEfforts": [
@@ -186562,7 +186565,7 @@
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T01:01:44.324404Z",
+ "updatedAt": "2026-11-25T01:07:16.592245Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
