@@ -1,3 +1,35 @@
+## 2026-11-25 — Routine 081
+
+**Branch:** `docs/routines/072` (new; PR #2436 `docs/routines/071` merged 2026-11-24, no routine PR was open)
+**Task chosen:** CONTINUE from "Planned next (Routine 081)": ROTATE to `contributing.html`, words only.
+
+### What I did
+
+- Replaced "rank change" with "star change" in two places (PR checklist, Transparency Gate). The stars axis is never called "rank" alone (DOCS.md Vocabulary). The `rank_up` event name is unchanged because it is a code identifier.
+- Replaced "compose" with "fuse" in the PR-title example. Fusion never uses "compose" in user-facing copy.
+
+### Design decisions
+
+- Words only, inside existing blocks. No markup, class or CSS change. Copy-only, so the frontend human gate does not apply.
+- Left alone: `gaia dev merge` command examples and the `[merge]` PR-title tag (a verb name, not the concept), and the `[extra]` label in the same example, which is a legacy Yggdrasil I tier name. Changing the label is a judgment call for the weekly editor.
+
+### Issues informed
+
+- None filed. This is copy cleanup, not a defect.
+
+### Files
+
+- `docs/en/contributing.html`
+- `docs/en/DOCS.md` (Page Map row 5)
+- `docs/en/MEMORY.md` (this entry)
+
+### Planned next (Routine 082)
+
+- ROTATE to `faq.html` (Page Map row 10). Check for "rank" or "level" used for stars and for legacy `[extra]`/`Hardened` tier names. Words only.
+- Flag for the weekly editor: the `[extra]` and `[merge]` sample labels in `contributing.html` PR-title examples.
+
+---
+
 ## 2026-11-23 — Reconciliation repair (PR #2436, not a routine)
 
 **Branch:** `docs/routines/071` (open PR #2436, ready for review, not merged). Merged `origin/main`
