@@ -1,5 +1,5 @@
 {
- "generation": 2284,
+ "generation": 2285,
  "lane": {
   "entries": [
    {
@@ -183612,6 +183612,13 @@
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "emittedAt": "2026-11-25T00:48:20.648213Z",
      "idempotencyKey": "verify:dispatch-d15efda4cbd14247bf7b:2",
+     "outcome": {
+      "agentId": "pi:reviewer-shared",
+      "effort": "high",
+      "model": "pi",
+      "rationale": "The baseline job lacks a timeout; the supplied candidate adds only a job-level timeout of 5 minutes. The pinned history refetch was byte-identical, and recomputation matched the reported selection and 5-minute value. The timeout is consistent with the job's semantics and sampled durations.",
+      "verdict": "accept"
+     },
      "params": {
       "allowedModels": [
        "sonnet",
@@ -183629,9 +183636,25 @@
       ],
       "verifierPromptPath": ".gaia/steward/full/run-20261124T235229Z-56605787/verify-2c52f1cc3fc6.prompt.md"
      },
-     "status": "pending",
+     "recordedAt": "2026-11-25T00:51:56.727650Z",
+     "status": "done",
      "stepId": "verify:2c52f1cc3fc6:2",
      "type": "agent.verify"
+    },
+    {
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "emittedAt": "2026-11-25T00:51:56.727760Z",
+     "idempotencyKey": "integrate:dispatch-d15efda4cbd14247bf7b:2",
+     "params": {
+      "attempt": 2,
+      "base": "dev/steward-continuation-2026-11-23",
+      "branch": "steward/b/workflow-hygiene-2c52f1cc3fc6",
+      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+      "diffPath": "/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22/.gaia/steward/full/run-20261124T235229Z-56605787/build-2c52f1cc3fc6.diff"
+     },
+     "status": "pending",
+     "stepId": "integrate:2c52f1cc3fc6:2",
+     "type": "lead.integrate"
     }
    ],
    "actor": "cli",
@@ -183645,6 +183668,18 @@
      "model": "gemini-4-hydrogen",
      "role": "builder",
      "stepId": "build:2c52f1cc3fc6:2",
+     "tokensIn": null,
+     "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-25T00:51:56.727760Z",
+     "costUsd": null,
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2c52f1cc3fc6:2",
      "tokensIn": null,
      "tokensOut": null
     }
@@ -184145,7 +184180,8 @@
    ],
    "mode": "full",
    "modelIds": [
-    "gemini-4-hydrogen"
+    "gemini-4-hydrogen",
+    "pi"
    ],
    "mutated": true,
    "nextAction": "perform 1 pending action(s) (agent.verify), record each with `gaia steward full record run-20261124T235229Z-56605787 <stepId> --input FILE`, then `gaia steward full run --resume run-20261124T235229Z-56605787`",
@@ -184966,12 +185002,20 @@
      "stepId": "phase:class_b"
     },
     {
-     "at": "2026-11-25T00:48:20.648213Z",
+     "at": "2026-11-25T00:51:56.727650Z",
      "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
      "idempotencyKey": "verify:dispatch-d15efda4cbd14247bf7b:2",
      "kind": "agent.verify",
-     "status": "awaiting",
+     "status": "done",
      "stepId": "verify:2c52f1cc3fc6:2"
+    },
+    {
+     "at": "2026-11-25T00:51:56.727760Z",
+     "debtId": "debt:workflow_hygiene:github-workflows-pr-author-identity-yml:b1cbdd7f6a55aecc",
+     "idempotencyKey": "integrate:dispatch-d15efda4cbd14247bf7b:2",
+     "kind": "lead.integrate",
+     "status": "awaiting",
+     "stepId": "integrate:2c52f1cc3fc6:2"
     }
    ],
    "thinkingEfforts": [
@@ -184981,11 +185025,11 @@
    "tokensOut": 0,
    "trigger": "manual",
    "unresolvedWork": [],
-   "updatedAt": "2026-11-25T00:25:16.302257Z"
+   "updatedAt": "2026-11-25T00:51:56.727650Z"
   }
  },
  "schemaVersion": "steward-ledger-v1",
- "updatedAt": "2026-11-25T00:48:40.303829Z",
+ "updatedAt": "2026-11-25T00:51:56.736546Z",
  "work": {
   "debt:trust_calibration_drift:addy-osmani-api-and-interface-design:af4136cd30e0e811": {
    "adoptedBy": "run-20261028T024707Z-af472d28",
@@ -193139,6 +193183,17 @@
      "stepId": "build:2c52f1cc3fc6:2",
      "tokensIn": null,
      "tokensOut": null
+    },
+    {
+     "agentId": "pi:reviewer-shared",
+     "at": "2026-11-25T00:51:56.727760Z",
+     "costUsd": null,
+     "effort": "high",
+     "model": "pi",
+     "role": "verifier",
+     "stepId": "verify:2c52f1cc3fc6:2",
+     "tokensIn": null,
+     "tokensOut": null
     }
    ],
    "attempt": 2,
@@ -193192,6 +193247,12 @@
      "from": "blocked",
      "reason": "dispatched as dispatch-d15efda4cbd14247bf7b (attempt 2)",
      "to": "building"
+    },
+    {
+     "at": "2026-11-25T00:51:56.727760Z",
+     "from": "building",
+     "reason": "independent verification by pi:reviewer-shared (pi, effort high)",
+     "to": "verified"
     }
    ],
    "kind": "workflow_hygiene",
@@ -193208,6 +193269,12 @@
      "stage": "awaiting-verifier",
      "verdict": "pending",
      "verifierPromptPath": ".gaia/steward/full/run-20261123T020733Z-02002a51/verify-2c52f1cc3fc6-reverify-1-1.prompt.md"
+    },
+    {
+     "receipt": "steward-20261125T003203Z-6cdbf9f418caa5d1",
+     "stage": "awaiting-verifier",
+     "verdict": "pending",
+     "verifierPromptPath": ".gaia/steward/full/run-20261124T235229Z-56605787/verify-2c52f1cc3fc6.prompt.md"
     }
    ],
    "promptPath": ".gaia/steward/full/run-20261124T235229Z-56605787/build-2c52f1cc3fc6.prompt.md",
@@ -193215,13 +193282,14 @@
    "routine": "ci-architecture-steward",
    "runId": "run-20261124T235229Z-56605787",
    "source": "ci-workflow",
-   "state": "building",
-   "updatedAt": "2026-11-25T00:25:16.302287Z",
+   "state": "verified",
+   "updatedAt": "2026-11-25T00:51:56.727760Z",
    "verification": {
-    "receipt": "steward-20261125T003203Z-6cdbf9f418caa5d1",
-    "stage": "awaiting-verifier",
-    "verdict": "pending",
-    "verifierPromptPath": ".gaia/steward/full/run-20261124T235229Z-56605787/verify-2c52f1cc3fc6.prompt.md"
+    "agentId": "pi:reviewer-shared",
+    "rationale": "The baseline job lacks a timeout; the supplied candidate adds only a job-level timeout of 5 minutes. The pinned history refetch was byte-identical, and recomputation matched the reported selection and 5-minute value. The timeout is consistent with the job's semantics and sampled durations.",
+    "recordedAt": "2026-11-25T00:51:56.727760Z",
+    "stage": "judged",
+    "verdict": "accept"
    }
   },
   "debt:workflow_hygiene:github-workflows-pr-first-time-contributor-yml:9358fea113f55a0b": {
