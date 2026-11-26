@@ -475,10 +475,9 @@
       items: [
         {
           kind: 'link',
-          label: 'The Gaia ecosystem ↗',
-          desc: 'Gaia Research and the wider house',
-          href: 'https://research.gaiaskilltree.com/about',
-          external: true,
+          label: 'The Observatory',
+          desc: 'One house, three rooms',
+          href: root + 'observatory/',
         },
         {
           kind: 'link',
@@ -523,7 +522,7 @@
     { label: 'Skill Tree (outline)', href: root + 'index.html?tree=1' },
     { label: 'API reference', href: root + 'api/' },
     { label: 'About', href: root + 'about.html' },
-    { label: 'The Gaia ecosystem ↗', href: 'https://research.gaiaskilltree.com/about', external: true },
+    { label: 'The Observatory', href: root + 'observatory/' },
     { label: 'Star on GitHub ↗', href: 'https://github.com/gaia-research/gaia-skill-tree', external: true },
   ];
 

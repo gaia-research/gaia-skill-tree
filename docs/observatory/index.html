@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>window.GAIA_VERSION = "9.5.1";</script>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Observatory | Gaia Skill Tree</title>
+  <meta name="description" content="Explore the three rooms of the Gaia ecosystem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/observatory.css?v=9.5.1">
+</head>
+<body>
+  <nav id="site-nav"></nav>
+  <script src="../js/mounts.js?v=9.5.1"></script>
+  <script src="../js/site-nav.js?v=9.5.1"></script>
+  <main class="observatory">
+    <header class="obs-heading"><p>The Observatory</p><h1>One house, three rooms.</h1><p>Choose an aperture to explore the Gaia ecosystem.</p></header>
+    <div class="obs-stage">
+      <div class="obs-dome" aria-label="Observatory dome plan">
+        <svg viewBox="0 0 600 600" role="group" aria-label="Choose an aperture">
+          <g class="obs-rotor">
+            <circle class="obs-ring" cx="300" cy="300" r="282"/><circle class="obs-ring" cx="300" cy="300" r="270"/><circle class="obs-ring obs-dash" cx="300" cy="300" r="190"/><circle class="obs-ring" cx="300" cy="300" r="110"/>
+            <g class="obs-aperture tree" role="button" tabindex="0" aria-label="Face Gaia Skill Tree" data-room="tree" transform="rotate(0 300 300)"><rect x="282" y="34" width="36" height="150" rx="18"/></g>
+            <g class="obs-aperture research" role="button" tabindex="0" aria-label="Face Gaia Research" data-room="research" transform="rotate(120 300 300)"><rect x="282" y="34" width="36" height="150" rx="18"/></g>
+            <g class="obs-aperture heaven" role="button" tabindex="0" aria-label="Face Gaia Skill Heaven" data-room="heaven" transform="rotate(240 300 300)"><rect x="282" y="34" width="36" height="150" rx="18"/></g>
+          </g>
+          <path class="obs-pointer" d="M300 556 292 572 308 572Z"/>
+        </svg>
+        <picture class="obs-keystone" aria-hidden="true"><img id="obs-seal" src="../assets/skill-tree-redesign/st-redesign-a5-keystone-ygg-flat.svg" alt="" width="160" height="160"></picture>
+      </div>
+      <section class="obs-room" data-room="tree" aria-labelledby="room-title">
+        <p class="obs-room-label">The Observatory · <span id="room-host">gaiaskilltree.com</span></p>
+        <div class="obs-window"><img id="room-poster" alt="" hidden></div>
+        <h2 id="room-title">Gaia Skill Tree</h2>
+        <p id="room-description">The record. Skills, evidence and the people behind each claim.</p>
+        <p id="room-detail">Yggdrasil reads standing; Arbor reads behavior. Both are part of this record.</p>
+        <a id="room-link" href="../">Visit Gaia Skill Tree →</a>
+      </section>
+    </div>
+    <div class="obs-selectors" role="group" aria-label="Choose a room">
+      <button type="button" data-room="tree" aria-pressed="true"><span>gaiaskilltree.com</span><strong>Gaia Skill Tree</strong><small>The record. Skills, evidence, standing.</small></button>
+      <button type="button" data-room="research" aria-pressed="false"><span>research.gaiaskilltree.com</span><strong>Gaia Research</strong><small>The laboratory. Benchmarks and methods.</small></button>
+      <button type="button" data-room="heaven" aria-pressed="false"><span>Skill Heaven</span><strong>Gaia Skill Heaven</strong><small>The runtime. Summon a skill when needed.</small></button>
+    </div>
+    <div class="obs-controls">
+      <p>Each room keeps its own light. Only links cross between rooms.</p>
+      <fieldset><legend>Character presence</legend><label><input type="radio" name="presence" value="quiet" checked> Quiet</label><label><input type="radio" name="presence" value="off"> Off</label></fieldset>
+      <fieldset><legend>Ambient light</legend><label><input type="radio" name="light" value="on" checked> On</label><label><input type="radio" name="light" value="dim"> Dim</label></fieldset>
+    </div>
+    <noscript><p>Explore all three rooms: <a href="../">Gaia Skill Tree</a>, <a href="https://research.gaiaskilltree.com/">Gaia Research</a>, and <a href="https://gaia-research.github.io/gaia-skill-heaven/">Gaia Skill Heaven</a>.</p></noscript>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
+  <script src="../js/observatory.js?v=9.5.1"></script>
+</body>
+</html>
