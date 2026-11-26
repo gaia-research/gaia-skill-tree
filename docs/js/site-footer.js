@@ -36,9 +36,11 @@
   }
   const r = depth === 0 ? '' : '../'.repeat(depth);
 
+  const footerScriptSrc = (document.currentScript && document.currentScript.src) || '';
+
   el.innerHTML = `
     <footer class="footer-v2">
-      <div class="footer-roots" style="--footer-tree:url('${r}assets/world-tree/yggdrasil-backdrop-941.webp')" aria-hidden="true"></div>
+      <div class="footer-roots" aria-hidden="true"></div>
 
       <div class="footer-inner">
 
@@ -128,4 +130,17 @@
       </div>
     </footer>
   `;
+
+  const rootsEl = el.querySelector('.footer-roots');
+  if (rootsEl) {
+    let footerTreeUrl;
+    try {
+      footerTreeUrl = footerScriptSrc
+        ? new URL('../assets/world-tree/yggdrasil-backdrop-941.webp', footerScriptSrc).href
+        : new URL(r + 'assets/world-tree/yggdrasil-backdrop-941.webp', window.location.href).href;
+    } catch (_) {
+      footerTreeUrl = r + 'assets/world-tree/yggdrasil-backdrop-941.webp';
+    }
+    rootsEl.style.setProperty('--footer-tree', 'url("' + footerTreeUrl + '")');
+  }
 })();
