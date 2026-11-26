@@ -15,6 +15,23 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-11-26, November 2026 Closeout — Phase I PAUSED by founder)
+
+### TLDR
+- November closeout opened: umbrella #2527, wiring issue #2528, integration branch `dev/november-2026-cosmetics` (from `main` `5eafdeb71`). Campaign record and pause checkpoint: `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` (PR #2529, open as living record). Proof of work: `founder/reports/november-closeout-2026-11/`.
+- Founder rulings 2026-11-26 recorded verbatim in CAMPAIGN.md: website built now, one founder-gated dev PR; **the dev preview is the stamp**; image generation via Pi/Agy on founder-attested routes (codex = gpt-image-2.6, agy = Nano Banana 2); Rive is Opus-only and on hold; Blender stays in closeout until Phase II lands.
+- Art A1/A1-Hell/A2/A5 exist on gaia-research #338 (Terra PASS, candidate). A3 on gaia-research #343: Terra FAIL, beams 180° off the prototype slits (brief error); deterministic rotate fix pending.
+- #2530 (#2485 skill drift) merged into cosmetics. P1-WEB draft #2532 at `c6399b8ad`; P1-DOCS at `f400bdaa5`; E-COND at `9d90b4acd`.
+- **Blockers:** Pi `antigravity` provider disabled for ToS (worker-hydrogen/neon unusable); Agy CLI quota until ~21:30 PST. Founder asked to choose the P1-WEB executor seat.
+
+### Lessons
+- Asset handoffs that deliver into another repo must be scouted there (the Lead missed gaia-research #338 at bootstrap).
+- Agy reports `idle`/`done` while background tasks run; check the pane footer before acting.
+- A hard model-route gate fired correctly before generation; image models cannot be preflighted (founder) — record the attestation instead.
+
+### Quick handoff
+Read CAMPAIGN.md §PAUSED first. Nothing is dispatched; four idle Herdr agents in workspace `w3F`.
+
 ## State Snapshot (2026-11-16, Upstream Backlog — third metadata diagnostic shows REST/GraphQL PR visibility discrepancy)
 
 ### TLDR

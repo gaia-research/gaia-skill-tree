@@ -18,6 +18,28 @@ Three phases, in order:
 
 Trust outranks throughput.
 
+## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.")
+
+Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`, `nov-agy-art` sit idle in workspace `w3F` (tabs t2, t3, t5, t7); none holds uncommitted lane work.
+
+| Lane | Last pushed SHA | PR | State at pause | Resume step |
+|---|---|---|---|---|
+| C0 campaign record | this commit | #2529 (open, living record) | current | — |
+| P1-SKILL #2485 | `ddc67eaee` | #2530 **merged** → cosmetics `cc3af2b2d` | done | closes on cosmetics → main |
+| P1-WEB #2528 | `c6399b8ad` (`design/nov26-web`) | #2532 draft | shell + search + imported A1/A2/A5 done; homepage partial (`b90cdb61f` WIP) | **needs founder seat decision** (Pi Antigravity provider disabled for ToS). Then: finish Home, remaining inventory, evidence matrix, Terra review, preview. Resume point in `lanes/P1-WEB.md` on that branch. |
+| P1-DOCS #2484 | `f400bdaa5` (`docs/website-design-intent`) | none yet | Waves 1–4 reviewed by Neon; Wave 5 drafts preserved unreviewed (ARBOR-WEATHER 81 lines, below the 120 floor) | after Agy reset: Neon reviews Wave 5, writes MOTION-AND-ACCESS, ASSET-REGISTER, DESIGN.md section, gates, PR, Terra |
+| E-COND #2194 | `9d90b4acd` (`infra/gaia-monthly-closeout-2194`) | none yet | first pass `82e8c47b9`; Terra CHANGES REQUESTED (8); fix pass preserved unreviewed | after Agy reset: verify fix pass against the 8 findings, tests, independent Terra re-review, PR |
+| P1-ART A3 #2482 | gaia-research `76d640b` | gaia-research #343 (+ handoff PR #2531, stale BLOCKED text) | Terra FAIL: beam angles 180° off the prototype slits | rotate master + derivative 180°, re-hash, ledger update, Terra re-verify; refresh #2531 |
+| P1-MOTION Blender #2463 | — | — | not started | after P1-WEB, same seat decision |
+| P1-RIVE #2483 | — | — | on hold (Opus-only, founder) | founder frees an Opus agent |
+| Phase II / III | — | — | not started | after Phase I integration is accepted |
+
+Capacity at pause: Agy CLI (Neon and Hydrogen) at "Individual quota reached", reset ~21:30 PST 2026-11-26. Pi `antigravity` provider: account disabled for ToS (appeal is the founder's). Codex (Pi lead Sol, `reviewer` Terra): ~61% used per Pi statusline.
+
+Open founder decisions: (1) P1-WEB executor seat — Lead recommends the Pi lead (Sol) implementing directly on Codex; alternatives: Hydrogen via the Agy CLI, or pause until the appeal; (2) whether the Agy CLI account is the one under the ToS action; (3) where the A3 master lives (committed 9 MB PNG in gaia-research vs Drive, as #338 did); (4) canonical gaia-research image skill still lists Nano Banana 2 as unauthorized.
+
+To resume: `/gaia-orchestrator`, read this section, `git fetch`, check each lane's SHA above against its remote, then re-prompt the idle Herdr agent for the lane with its brief plus the resume step. Re-arm the lane monitor.
+
 ## Branches
 
 | Branch | Role | Base | Lands in |
