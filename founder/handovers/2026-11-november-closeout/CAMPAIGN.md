@@ -79,11 +79,11 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics (PR #2529, kept open as the living record) | `~/nov-wt/campaign` | open |
 | P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`) | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
 | P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
-| P1-SKILL drift | #2485 | Agy solo B (herdr `nov-agy-skill`; Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | `~/nov-wt/skill` | dispatched |
+| P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
 | P1-RIVE R1–R3 | #2483 | — | — | — | follow-up by founder ruling 2026-11-26 |
 | P1-3D Blender canon | #2463 | — | — | — | follow-up by founder ruling 2026-11-26 |
-| E-COND conductor | #2194 | Agy team B (Neon + one Hydrogen High), after P1-SKILL frees the seat | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | queued (brief `lanes/E-COND.brief.md`) |
+| E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | dispatched |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
 
@@ -99,7 +99,7 @@ Lane handoffs go to `lanes/<lane>.md` in this folder (the team writes them; the 
 
 1. `/gaia-orchestrator`, then read this file top to bottom.
 2. `git fetch && git worktree list` and `gh pr list --base dev/november-2026-cosmetics`.
-3. `herdr agent list` — live lanes are named `nov-pi-web`, `nov-agy-docs`, `nov-agy-skill`.
+3. `herdr agent list` — live lanes are named `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`.
 4. Reconcile each lane's `lanes/<lane>.md` against its PR head before acting.
 
 ## Founder decisions requested
