@@ -595,6 +595,10 @@
       if (hidden) node.setAttribute('aria-hidden', 'true');
       else node.removeAttribute('aria-hidden');
     }
+
+    if (isSearchOpen()) {
+      renderSearchResults(searchInput ? searchInput.value : '');
+    }
   }
 
   function triggerSweep(world) {
@@ -1096,6 +1100,7 @@
       type: 'search',
       className: 'gaia-search-input',
       placeholder: 'Search named skills, contributors, or capabilities…',
+      'aria-label': 'Search skills, contributors, and capabilities',
       autocomplete: 'off',
       role: 'combobox',
       'aria-autocomplete': 'list',
@@ -1114,6 +1119,7 @@
       id: 'navSearchResults',
       className: 'gaia-search-results',
       role: 'listbox',
+      'aria-label': 'Search results',
     });
 
     var box = createEl('div', { className: 'gaia-search-box' }, [
@@ -1148,6 +1154,25 @@
       if (e.target === searchDialog) closeSearch(true);
     });
 
+    searchDialog.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !isSearchOpen()) return;
+      var focusables = Array.prototype.slice.call(
+        searchDialog.querySelectorAll('input:not([disabled]), button:not([disabled]), a[href]')
+      ).filter(function (node) {
+        return node.offsetParent !== null;
+      });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !searchDialog.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
     searchInput.addEventListener('input', function () {
       activeSearchIndex = -1;
       renderSearchResults(searchInput.value);
@@ -1178,38 +1203,49 @@
     return searchDialog;
   }
 
-  function buildSearchCorpus(namedJson, gaiaJson) {
+  function formatSearchTag(item) {
+    if (item.kind === 'skill') {
+      return currentWorld === WORLDS.ARBOR ? 'capability' : (item.levelLabel || 'named');
+    }
+    if (item.kind === 'contributor') return 'contributor';
+    return 'starless';
+  }
+
+  function buildSearchCorpus(searchIndexArr, gaiaJson) {
     var items = [];
     var contributors = Object.create(null);
 
-    var buckets = (namedJson && namedJson.buckets) || {};
-    Object.keys(buckets).forEach(function (genericId) {
-      var list = buckets[genericId] || [];
-      for (var k = 0; k < list.length; k++) {
-        var s = list[k];
-        if (!s || !s.id) continue;
-        var owner = s.owner || s.contributor || s.id.split('/')[0] || '';
-        var title = s.title || s.name || s.id;
-        items.push({
-          kind: 'skill',
-          title: s.id,
-          sub: title + (genericId ? ' · /' + genericId : ''),
-          tag: currentWorld === WORLDS.ARBOR ? 'capability' : ((s.level !== undefined ? s.level + '★' : 'named')),
-          href: root + 'named/report.html?id=' + encodeURIComponent(s.id),
-          haystack: (s.id + ' ' + title + ' ' + genericId + ' ' + owner + ' ' + (s.description || '')).toLowerCase(),
-        });
-        if (owner) {
-          contributors[owner] = (contributors[owner] || 0) + 1;
-        }
+    if (!Array.isArray(searchIndexArr)) {
+      throw new Error('Invalid search-index payload');
+    }
+
+    for (var k = 0; k < searchIndexArr.length; k++) {
+      var s = searchIndexArr[k];
+      if (!s || !s.id) continue;
+      var owner = s.contributor || (s.id.indexOf('/') !== -1 ? s.id.split('/')[0] : '');
+      var title = s.name || s.id;
+      var levelLabel = typeof s.level === 'string' && s.level
+        ? s.level
+        : (typeof s.level === 'number' ? s.level + '★' : 'named');
+      var tokensStr = Array.isArray(s.tokens) ? s.tokens.join(' ') : '';
+      items.push({
+        kind: 'skill',
+        title: s.id,
+        sub: title,
+        levelLabel: levelLabel,
+        href: root + 'named/report.html?id=' + encodeURIComponent(s.id),
+        haystack: (s.id + ' ' + title + ' ' + owner + ' ' + tokensStr).toLowerCase(),
+      });
+      if (owner) {
+        contributors[owner] = (contributors[owner] || 0) + 1;
       }
-    });
+    }
 
     Object.keys(contributors).sort().forEach(function (handle) {
       items.push({
         kind: 'contributor',
         title: '@' + handle,
         sub: contributors[handle] + ' named implementation' + (contributors[handle] === 1 ? '' : 's'),
-        tag: 'contributor',
         href: root + 'u/' + encodeURIComponent(handle) + '/',
         haystack: ('@' + handle + ' ' + handle).toLowerCase(),
       });
@@ -1225,7 +1261,6 @@
           kind: 'generic',
           title: gName,
           sub: '/' + g.id + ' · ' + (g.type || 'basic'),
-          tag: 'starless',
           href: root + 'named/',
           haystack: (g.id + ' ' + gName + ' ' + (g.description || '')).toLowerCase(),
         });
@@ -1241,7 +1276,7 @@
     renderSearchResults(searchInput ? searchInput.value : '');
 
     var ver = window.GAIA_VERSION ? '?v=' + encodeURIComponent(window.GAIA_VERSION) : '';
-    var pNamed = fetch(root + 'graph/named/index.json' + ver).then(function (r) {
+    var pNamed = fetch(root + 'api/v1/search-index.json' + ver).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -1255,6 +1290,7 @@
       if (isSearchOpen()) renderSearchResults(searchInput.value);
     }).catch(function () {
       searchLoading = false;
+      searchIndexCache = null;
       searchError = true;
       if (isSearchOpen()) renderSearchResults(searchInput.value);
     });
@@ -1263,12 +1299,20 @@
   function updateSearchSelection() {
     if (!searchResultsList) return;
     var options = searchResultsList.querySelectorAll('.gaia-search-item');
+    var activeId = '';
     for (var k = 0; k < options.length; k++) {
       var selected = k === activeSearchIndex;
       options[k].setAttribute('aria-selected', selected ? 'true' : 'false');
-      if (selected && typeof options[k].scrollIntoView === 'function') {
-        options[k].scrollIntoView({ block: 'nearest' });
+      if (selected) {
+        activeId = options[k].id || '';
+        if (typeof options[k].scrollIntoView === 'function') {
+          options[k].scrollIntoView({ block: 'nearest' });
+        }
       }
+    }
+    if (searchInput) {
+      if (activeId) searchInput.setAttribute('aria-activedescendant', activeId);
+      else searchInput.removeAttribute('aria-activedescendant');
     }
   }
 
@@ -1278,22 +1322,29 @@
     currentSearchHits = [];
 
     if (searchLoading) {
+      if (searchInput) searchInput.removeAttribute('aria-activedescendant');
       searchResultsList.appendChild(createEl('li', {
         className: 'gaia-search-empty',
+        role: 'presentation',
         textContent: 'Loading live registry index…',
       }));
       return;
     }
 
     if (searchError) {
+      if (searchInput) searchInput.removeAttribute('aria-activedescendant');
       searchResultsList.appendChild(createEl('li', {
         className: 'gaia-search-empty',
-        textContent: 'Live search index unavailable here. Use Open Skills Explorer below.',
+        role: 'presentation',
+        textContent: 'Named search index is unavailable right now. Use Open Skills Explorer below.',
       }));
       return;
     }
 
-    if (!searchIndexCache) return;
+    if (!searchIndexCache) {
+      if (searchInput) searchInput.removeAttribute('aria-activedescendant');
+      return;
+    }
 
     var q = (rawQuery || '').trim().toLowerCase();
     var matches = [];
@@ -1306,16 +1357,21 @@
     }
 
     if (!matches.length) {
+      activeSearchIndex = -1;
+      if (searchInput) searchInput.removeAttribute('aria-activedescendant');
       searchResultsList.appendChild(createEl('li', {
         className: 'gaia-search-empty',
+        role: 'presentation',
         textContent: 'No matching skills or contributors found.',
       }));
       return;
     }
 
+    if (activeSearchIndex >= matches.length) activeSearchIndex = -1;
     currentSearchHits = matches;
     matches.forEach(function (item, idx) {
       var anchor = createEl('a', {
+        id: 'navSearchOpt-' + idx,
         href: item.href,
         className: 'gaia-search-item',
         role: 'option',
@@ -1325,17 +1381,39 @@
           createEl('span', { className: 'gaia-search-item-title', textContent: item.title }),
           createEl('span', { className: 'gaia-search-item-sub', textContent: item.sub }),
         ]),
-        createEl('span', { className: 'gaia-search-item-tag', textContent: item.tag }),
+        createEl('span', { className: 'gaia-search-item-tag', textContent: formatSearchTag(item) }),
       ]);
       anchor.addEventListener('click', function () {
         closeSearch(false);
       });
-      searchResultsList.appendChild(createEl('li', null, [anchor]));
+      searchResultsList.appendChild(createEl('li', { role: 'none' }, [anchor]));
     });
+    updateSearchSelection();
   }
 
   function isSearchOpen() {
     return Boolean(searchDialog && !searchDialog.hidden);
+  }
+
+  function hasOtherOpenDialog() {
+    if (document.body.classList.contains('hero-tree-explorer-open')) return true;
+    if (document.querySelector('dialog[open]')) return true;
+    var modals = document.querySelectorAll('[aria-modal="true"]');
+    for (var k = 0; k < modals.length; k++) {
+      var m = modals[k];
+      if (m === searchDialog || m === mobileDrawer) continue;
+      if (m.hidden || m.getAttribute('aria-hidden') === 'true') continue;
+      if (
+        (m.id === 'skillExplorer' || m.id === 'metaSidebar' || m.id === 'unnamedSkillPopup') &&
+        !m.classList.contains('open')
+      ) {
+        continue;
+      }
+      var style = window.getComputedStyle ? window.getComputedStyle(m) : null;
+      if (style && (style.display === 'none' || style.visibility === 'hidden')) continue;
+      return true;
+    }
+    return false;
   }
 
   function openSearch(triggerEl) {
@@ -1355,6 +1433,8 @@
     if (!isSearchOpen()) return;
     searchDialog.hidden = true;
     searchTrigger.setAttribute('aria-expanded', 'false');
+    activeSearchIndex = -1;
+    if (searchInput) searchInput.removeAttribute('aria-activedescendant');
     if (restoreFocus) {
       var target = lastSearchTrigger && typeof lastSearchTrigger.focus === 'function'
         ? lastSearchTrigger
@@ -1397,6 +1477,7 @@
 
     var isModK = (e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k';
     if (isModK) {
+      if (!isSearchOpen() && hasOtherOpenDialog()) return;
       e.preventDefault();
       if (isSearchOpen()) closeSearch(true);
       else openSearch(searchTrigger);
@@ -1411,8 +1492,7 @@
         ae.tagName === 'SELECT' ||
         ae.isContentEditable
       );
-      var in3D = document.body.classList.contains('hero-tree-explorer-open');
-      if (!inField && !in3D && !isSearchOpen()) {
+      if (!inField && !isSearchOpen() && !hasOtherOpenDialog()) {
         e.preventDefault();
         openSearch(searchTrigger);
       }
