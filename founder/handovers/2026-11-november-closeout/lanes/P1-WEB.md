@@ -4,7 +4,7 @@ Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · u
 
 **Status: IN PROGRESS — operator authorized `worker-terra` after Hydrogen's provider denial. Draft only; NOT READY FOR REVIEW OR MERGE.**
 
-Lane `design/nov26-web` → `dev/november-2026-cosmetics`. Draft [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) opened at exact code HEAD `ee47daeec6fd398e0dd02f80a82359c56815b82e`; latest pushed code HEAD `7ed5ab21bef4e11a8b41866953c0eb2acc1077ae`; resumed from docs-only blocker receipt `c6399b8ad49d1dcb7dd07c88fd59030c3156d1f7`. No preview or independent review yet. Verified starting HEAD/base: `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`; first pushed checkpoint: `93390fea12a5bfe359269731d901e44a37583c97`. The draft PR body has the six-point Entrypoints section, verified with `gh pr view design/nov26-web --json body --jq .body` (exit 0).
+Lane `design/nov26-web` → `dev/november-2026-cosmetics`. Draft [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) opened at exact code HEAD `ee47daeec6fd398e0dd02f80a82359c56815b82e`; latest pushed code HEAD `a978af1a6023adfb524446f6cce3a6310f736a6c`; resumed from docs-only blocker receipt `c6399b8ad49d1dcb7dd07c88fd59030c3156d1f7`. No preview or independent review yet. Verified starting HEAD/base: `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`; first pushed checkpoint: `93390fea12a5bfe359269731d901e44a37583c97`. The draft PR body has the six-point Entrypoints section, verified with `gh pr view design/nov26-web --json body --jq .body` (exit 0).
 
 ## Seat preflight
 
@@ -43,7 +43,7 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 | `Benchmarks`, `Home`, `Dossier`: Hell-Heaven | Benchmark placement, Arbor home and Arbor dossier | Label artwork placeholder/unratified; empty if no governed projection; no demo logos or benchmark claims | TBD / pending |
 | `Reports`: meta, weekly, trending | `/meta.html`, `/reports/`, `/trending/`, detail links | Existing meta entries; `api/v1/reports/` and `api/v1/trending/`; preserve date and missing-data semantics | TBD / pending |
 | `Main`, `Home`, `Atlas`, `Weather`: world lens and Arbor runtime weather | Global lens and Arbor Home, Explorer and Scene | Live Arbor projection; weather is local presentation only, not evidence, standing or benchmark status; reduced-motion branch | #2532 / shell lens and Home weather implemented; Explorer wiring in progress |
-| `Observatory`, `Home`: ecosystem | `/#ecosystem` and Observatory entrypoint | Existing ecosystem destinations and approved character posters; A5 per world uses verified WebP derivatives and flat SVG fallback; navbar keeps the canonical mark. A3 floor slot has a no-image fallback until separate P1-ART delivery. | TBD / pending |
+| `Observatory`, `Home`: ecosystem | `/#ecosystem` and Observatory entrypoint | Existing ecosystem destinations and approved character posters; A5 per world uses verified WebP derivatives and flat SVG fallback; navbar keeps the canonical mark. A3 corrected floor delivered and imported, alignment/slot wiring pending. | #2532 / dedicated route and fallback wired; A3 and final browser checks pending |
 | `Home`, `Docs`: install and contribute | `/#paths`, `/en/` | Existing documented install commands and contribution paths; no pretend success | TBD / pending |
 | `Docs`: guided start, Builder/Developer, articles | `/en/` and `/en/*.html` | Existing live articles and TOCs; actual links and mode persistence | TBD / pending |
 | `States`: badges | `/badges/`, including `?u=mattpocock&s=grill-me` | Existing badge index/assets and 2★ cutover; read-only regression check unless editing `docs/badges/` is flagged first | TBD / pending |
@@ -81,6 +81,14 @@ af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5
 8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa  st-redesign-a5-keystone-ygg-flat.svg
 ```
 
+### A3 Observatory floor (update 3)
+
+| Destination in `docs/assets/skill-tree-redesign/` | Source | SHA-256 |
+|---|---|---|
+| `st-redesign-a3-observatory-floor-1600x1600.webp` | [gaia-research PR #343](https://github.com/gaia-research/gaia-research/pull/343), `7198243ce078ca87f40b48fc8ced2bd7159b5913:assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp`; [Terra PASS](https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833) | `d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb` |
+
+Lead read source bytes from the pinned candidate, verified exact copy with `shasum -a 256` and `cmp` (exit 0), `wc -c` = 144,462 and `webpinfo` = 1600 × 1600, no error. No master imported. Corrected beams: Tree gold 180°, Research blue/magenta 300°, Heaven prism 60° clockwise from top, dark center radius 10%. The slot wiring must align with the rotating dome; founder acceptance of the dev preview remains the stamp.
+
 ### Approved static character fallbacks
 
 Lead copied and SHA-256 verified these WebP files byte-for-byte (exit 0). They are not yet mounted; load the original derivative only when the relevant Observatory presence is shown, especially the 668 kB Lucy image. No Rive app, MCP, runtime, or asset was touched.
@@ -92,7 +100,7 @@ Lead copied and SHA-256 verified these WebP files byte-for-byte (exit 0). They a
 
 ## Image requests
 
-- **A3 Observatory floor — assigned to P1-ART; external model-route blocker in [#2531](https://github.com/gaia-research/gaia-skill-tree/pull/2531); no bytes delivered.** Purpose: decorative depth under the Observatory SVG plan. Surface: Observatory in both Tree lenses. Delivery: exact 1600 × 1600 WebP derivative from the 3000 × 3000 master; never import the master. Acceptance: beams at 0°, 120°, 240° from the top, clear center for A5, readable under a 50% dark overlay. Provide a single optional background slot; ship without the image until delivered. No other image gap identified yet. Relay any new gap to the Lead with purpose, size, surface and acceptance; no image generation in this lane.
+- **A3 Observatory floor — delivered by P1-ART; see update 3 above.** The earlier #2531 route blocker is no longer an A3 blocker for P1-WEB. Mount the exact WebP behind the Observatory SVG plan with a single swap point and the 50% dark overlay; the corrected orientation in update 3 supersedes the initial beam description. No other image gap identified yet. Relay any new gap to the Lead with purpose, size, surface and acceptance; no image generation in this lane.
 
 ## Execution order
 
