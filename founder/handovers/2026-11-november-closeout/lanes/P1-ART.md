@@ -4,7 +4,7 @@
 - **Issue:** `gaia-research/gaia-skill-tree#2482`
 - **`gaia-research` asset PR:** #343 (https://github.com/gaia-research/gaia-research/pull/343) — ready, unmerged (`assets/skill-tree-redesign-a3-2482` -> `assets/skill-tree-redesign-2482`)
 - **`gaia-research` asset HEAD SHA:** `d314eecca4103367d381e7d185cfaa87e8fc0608` (rewritten onto `origin/assets/skill-tree-redesign-2482` `bbc1f0afabdb7d671f9527c35a854be4df099d26` per founder ruling 2026-11-27; zero `.png` objects in Git)
-- **`gaia-research` canonical skill PR:** #344 (https://github.com/gaia-research/gaia-research/pull/344) — ready, unmerged (`docs/image-production-webp-only-rule` -> `main`, HEAD `b6cfd612071bb832acb0edf6e1b2b8664cd9db44`)
+- **`gaia-research` canonical skill PR:** #344 (https://github.com/gaia-research/gaia-research/pull/344) — ready, unmerged (`docs/image-production-webp-only-rule` -> `main`, HEAD `19e62d0b7dd2960d65ea9842d5e196022980d4ad`)
 - **Skill Tree handoff PR (superseding merged #2531 at `a282f24d8`):** #2534 (https://github.com/gaia-research/gaia-skill-tree/pull/2534) — ready, unmerged (`docs/nov26-art-handoff-2` -> `dev/november-2026-cosmetics`; initial handoff commit `32c480b8a4a518e6c586eb85b025e400b0b8f672`, followed by this PR-link update)
 - **Status:** `READY FOR REVIEW`
 
@@ -22,8 +22,8 @@
    - Force-pushed via `--force-with-lease`; Terra re-checked and **PASS**ed `d314eecca4103367d381e7d185cfaa87e8fc0608` (posted at https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676).
 
 3. **Encoded WebP-only rule in canonical skill (`P1-ART.update-2.md` §3):**
-   - Opened `gaia-research` PR #344 (`docs/image-production-webp-only-rule` -> `main`, HEAD `b6cfd612071bb832acb0edf6e1b2b8664cd9db44`, ready and unmerged) updating `.agents/skills/gaia-image-production/SKILL.md` §"Canonical repo paths" with the WebP-only / workbench-and-backup master rule and quoting the 2026-11-27 founder ruling verbatim.
-   - Confirmed `gaia-research` `origin/main` has no `.claude/` or other skill mirror; ran `scripts/lexicon/check-lexicon.test.ts`, `scripts/lexicon/check-lexicon.ts`, and `scripts/check-fs-usage.mjs` (all passed).
+   - Opened `gaia-research` PR #344 (`docs/image-production-webp-only-rule` -> `main`, HEAD `19e62d0b7dd2960d65ea9842d5e196022980d4ad`, ready and unmerged) updating both `.agents/skills/gaia-image-production/SKILL.md` and `.pi/skills/gaia-image-production/SKILL.md` §"Canonical repo paths" (keeping `.pi`'s existing differences untouched) with the WebP-only / workbench-and-backup master rule and quoting the 2026-11-27 founder ruling verbatim.
+   - Ran `scripts/lexicon/check-lexicon.test.ts`, `scripts/lexicon/check-lexicon.ts`, and `scripts/check-fs-usage.mjs` after the update (all passed).
 
 ## Verification receipt
 
