@@ -80,9 +80,6 @@
   const NODE_RADII = {
     ultimate: 12.5, unique: 9.5, extra: 6.9, basic: 3.5,  // legacy type-keyed
     get: function (rank, branch) {
-      // Unique nodes render at a floor of rank 5 so the singularity reads large
-      // even before its star rank is joined. Gated on BRANCH (PR3b), not type.
-      if (branch === 'unique') rank = 5;
       // Accept an int effective rank directly, else parse a leading "N★" int.
       const n = (typeof rank === 'number' && Number.isFinite(rank))
         ? Math.max(0, Math.round(rank))
@@ -1698,28 +1695,6 @@
             ctx.stroke();
           }
         }
-        // (d) unique dark-constellation stems — single-side ghost spires the
-        // unique nodes stand on. Painted from the dark Unique palette, never the
-        // rank ramp (§2.2). Only visible once the explorer opens (treeAmount>0).
-        if (treeAmount > 0.02) {
-          const uniqueRgb = gTokens.tier.unique.rgb;
-          (armature.outsideAnchors || []).forEach(wp => {
-            const pb = _projectGhost(ghostPose[wp.key], ry, rx, treeMix);
-            if (!pb) return;
-            // stem drops from the anchor toward the ground line for a "standing
-            // stone" footing; use the collar y at the same x as a faint base.
-            const base = _projectGhost({ x: wp.x, y: armature.groundY, z: wp.z }, ry, rx, treeMix);
-            if (base) {
-              ctx.beginPath();
-              ctx.moveTo(base.sx, base.sy);
-              ctx.lineTo(pb.sx, pb.sy);
-              ctx.strokeStyle = `rgba(${uniqueRgb},${(0.18 * treeAmount).toFixed(2)})`;
-              ctx.lineWidth = 1.1 * state.scale;
-              ctx.stroke();
-            }
-          });
-        }
-
         // (e) structural-edge re-routing — draw each structural route as a curve
         // draping through its ghost waypoints instead of a straight arc. Keyed by
         // the same edgeKey('src','tgt') form the layout emits. Non-structural
@@ -1733,7 +1708,7 @@
           if (pts.length < 2) return;
           // endpoints are real nodes; color by the route target's rank so the
           // draped wood inherits the rank ramp (matches the node it feeds).
-          const tgtId = route[0] && route[0].kind === 'node' ? route[0].id : null;
+          const tgtId = key.split('\u0000')[1];
           const tgtSkill = tgtId ? skillById[tgtId] : null;
           const col = tgtSkill ? _displaySkillColor(tgtSkill) : { rgb: meshRgb };
           const fromVis = tgtId && state.nodeAlphas[tgtId] !== undefined ? state.nodeAlphas[tgtId] : 1.0;
@@ -1864,8 +1839,9 @@
         // each fork with `!skill.custom` keeps a custom node starless even in the
         // edge case where the CLI stamps `custom` onto a node carrying a rank.
         if (skill.branch === 'unique' && !skill.custom && specialMix > 0) {
-          if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: apexGoldRgb }, depthAlpha * vis * (1 - specialMix));
-          drawNodeUnique(pr.sx, pr.sy, nodeRadius, depthAlpha * vis * specialMix, state.t, p, skill.effectiveRank);
+          const closeMix = specialMix * Math.max(0, Math.min(1, (pr.scale - 1) * 2));
+          if (closeMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis * (1 - closeMix));
+          if (closeMix > 0) drawNodeUnique(pr.sx, pr.sy, nodeRadius, depthAlpha * vis * closeMix, state.t, p, skill.effectiveRank);
         } else if (eRank >= 6 && !skill.custom && specialMix > 0) {
           if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: apexGoldRgb }, depthAlpha * vis * (1 - specialMix));
           drawNodeVI(pr.sx, pr.sy, hotR, depthAlpha * vis * specialMix, state.t, p);
@@ -1879,6 +1855,16 @@
           drawNodeNamed(pr.sx, pr.sy, baseR * state.scale * pr.scale * pulse, depthAlpha * vis);
         } else {
           drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis);
+        }
+
+        if (state.treeLayout && skill.type === 'fusion') {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, nodeRadius * 0.55, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${col.rgb},${(depthAlpha * vis).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
         }
 
         const rankVal = parseInt(skill.level, 10) || 0;
@@ -1999,10 +1985,12 @@
         const pr = project(p);
         if (pr.scale <= 0) return;
         const pulse = 0.84 + 0.16 * Math.sin(state.t * 2.2 + p.phase);
-        const baseR = NODE_RADII.unique;
+        const baseR = NODE_RADII.get(state.treeLayout ? skill.effectiveRank : skill.level, skill.branch);
         const r = baseR * state.scale * pr.scale * pulse;
+        const closeMix = specialMix * Math.max(0, Math.min(1, (pr.scale - 1) * 2));
+        if (closeMix <= 0) return;
         ctx.save();
-        ctx.globalAlpha = specialMix;
+        ctx.globalAlpha = closeMix * (state.nodeAlphas[skill.id] !== undefined ? state.nodeAlphas[skill.id] : 1);
         ctx.beginPath(); ctx.arc(pr.sx, pr.sy, r * 1.05, 0, Math.PI * 2);
         ctx.fillStyle = '#000';
         ctx.fill();

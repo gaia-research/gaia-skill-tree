@@ -1129,6 +1129,33 @@
       }
     });
 
+    // Allocate fruit against real incoming prerequisites only. Process stable IDs
+    // and prefer the deepest eligible bough, with at most three fruit per bough.
+    var fruitLoads = {};
+    nodes.filter(function (node) { return semanticsById[node.id].isUnique; })
+      .sort(function (a, b) { return compareIds(a.id, b.id); })
+      .forEach(function (node, index) {
+        var id = node.id;
+        var candidates = indexes.parents[id].filter(function (parent) {
+          return !semanticsById[parent].isUnique && result.fieldPose[parent];
+        }).sort(function (a, b) {
+          return (depth[b] || 0) - (depth[a] || 0) || compareIds(a, b);
+        });
+        var parent = candidates.find(function (candidate) { return (fruitLoads[candidate] || 0) < 3; });
+        var slot = parent ? (fruitLoads[parent] || 0) : index;
+        if (parent) fruitLoads[parent] = slot + 1;
+        var base = parent ? result.fieldPose[parent] : result.fieldPose[id];
+        var angle = stableHash(id + ':fruit') / UINT32_MAX * TAU;
+        var distance = parent ? 14 + slot * 4 : 20 + index * 2;
+        var pose = { x: base.x + Math.cos(angle) * distance,
+          y: base.y + (parent ? 8 + slot * 5 : index * 2),
+          z: (base.z || 0) + Math.sin(angle) * distance,
+          w: 0, phase: base.phase, outside: true };
+        result.fieldPose[id] = pose;
+        result.heroPose[id] = Object.assign({}, pose, { z: 0 });
+        result.nodeMeta[id].fruitParent = parent || null;
+      });
+
     // One real edge per target carries the visual wood hierarchy. Every other
     // canonical prerequisite remains a rendered graft edge. This changes
     // emphasis only; result.edges remains the exact normalized DAG.
@@ -1136,7 +1163,8 @@
       var parents = indexes.parents[node.id];
       if (!parents.length) return;
       var targetMeta = result.nodeMeta[node.id];
-      var structuralParent = parents.slice().sort(function (a, b) {
+      var structuralParent = targetMeta && targetMeta.isUnique
+        ? targetMeta.fruitParent : parents.slice().sort(function (a, b) {
         var aMeta = result.nodeMeta[a];
         var bMeta = result.nodeMeta[b];
         var aSameGroup = aMeta && targetMeta && aMeta.boughGroup === targetMeta.boughGroup ? 0 : 1;
@@ -1148,7 +1176,7 @@
         if ((depth[a] || 0) !== (depth[b] || 0)) return (depth[b] || 0) - (depth[a] || 0);
         return compareIds(a, b);
       })[0];
-      result.structuralEdgeKeys.push(edgeKey(structuralParent, node.id));
+      if (structuralParent) result.structuralEdgeKeys.push(edgeKey(structuralParent, node.id));
     });
     result.structuralEdgeKeys.sort(compareIds);
 
@@ -1165,6 +1193,10 @@
       var target = split[1];
       var sMeta = result.nodeMeta[source] || {};
       var tMeta = result.nodeMeta[target] || {};
+      if (tMeta.isUnique) {
+        result.structuralRoutes[key] = [{ kind: 'node', id: source }, { kind: 'node', id: target }];
+        return;
+      }
       // waypoints are objects: real endpoints reference the node id; ghost stops
       // reference a ghostPose key. kind lets the renderer resolve coordinates.
       var route = [{ kind: 'node', id: target }];
