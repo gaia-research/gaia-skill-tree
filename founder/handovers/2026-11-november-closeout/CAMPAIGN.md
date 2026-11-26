@@ -79,6 +79,15 @@ Lead reading, applied:
 - **Image generation goes to Pi or Agy**, on a route the canonical gaia-research skill authorizes (GPT Image 2.6, or Nano Banana Pro via AGY with the resolved model confirmed). A3 is produced (lane P1-ART). A4 stays "reuse approved art": bespoke character cameos were not approved.
 - **Rive (R1–R3) and Blender (#2463) are back in the closeout**, with a deadline: they must land before the Phase II Meta integration lands. Whatever is unfinished then becomes a follow-up. Lane P1-MOTION, owned by the Pi lead. R3 still needs the owner's explicit go (its handoff requires it); R1 and R2 proceed.
 
+**2026-11-26, in session, after lane P1-ART stopped at its model-route gate (PR #2531):**
+
+> Ok normally we cannot "preflight" image models. Just take my word: using "codex" to generate is always gpt-image-2.6, and using "agy" currently goes to nano banana 2 (which is the pro 2 ish, do some quick research)
+
+Lead reading, applied:
+- **Image routes are founder-attested, not preflighted.** Codex image generation = `gpt-image-2.6`; AGY image generation = Nano Banana 2. Ledger `credit` cites this attestation instead of a resolved model id.
+- **Research (2026-11-26):** Nano Banana 2 is Gemini 3.1 Flash Image (Feb 2026), the fast, cheaper tier; Nano Banana Pro is Gemini 3 Pro Image. Third-party comparisons put Nano Banana 2 close to Pro for most work, weaker mainly on in-image text. A3 carries no text, so that gap does not bite.
+- **Conflict noted, founder overrides:** the canonical gaia-research `gaia-image-production` skill (registry updated 2026-11-23) lists Nano Banana 2 as *not* authorized. This in-session ruling authorizes the AGY route for this campaign. Updating the canonical skill text is the founder's call in gaia-research; this campaign does not edit it.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
