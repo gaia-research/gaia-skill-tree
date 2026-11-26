@@ -1146,7 +1146,10 @@
   function init() {
     var switchWorld = document.getElementById('heroesViewYggdrasil');
     if (switchWorld) switchWorld.addEventListener('click', function () {
-      if (window.GaiaTreeLens) window.GaiaTreeLens.setWorld('yggdrasil');
+      if (window.GaiaTreeLens && window.GaiaTreeLens.setWorld('yggdrasil')) {
+        var heading = document.querySelector('#heroesGallery .heroes-header__title');
+        if (heading) heading.focus();
+      }
     });
     initFirstLoadReveal();
     var container = document.getElementById('heroesStages');
