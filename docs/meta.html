@@ -132,7 +132,7 @@
   </div>
 
   <section class="process-hero">
-    <p class="process-kicker">Integrity, Evolution, and Governance</p>
+    <p class="process-kicker">Signals / The ledger, explained</p>
     <h1>Meta Reports</h1>
     <p class="process-lede">
       Dedicated assessments of Gaia Skill Tree's evolution. These reports document major shifts in nomenclature,
@@ -140,10 +140,21 @@
     </p>
     <div class="process-actions">
       <a class="btn btn-primary" href="#reports">View Reports</a>
+      <a class="btn btn-ghost" href="changelog/">Full changelog →</a>
+      <a class="btn btn-ghost" href="reports/">Weekly reports</a>
+      <a class="btn btn-ghost" href="trending/">Trending</a>
       <a class="btn btn-ghost" href="codex.html">Governance Codex →</a>
     </div>
   </section>
 
+  <style>
+    .meta-report-grid { display:block; }
+    .meta-report-card { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:.3rem 1.5rem; border:0; border-bottom:1px solid var(--border); border-radius:0; background:none; padding:1.5rem 0; }
+    .meta-report-card .meta-report-date { grid-column:1; grid-row:1 / 4; }
+    .meta-report-card .meta-report-title, .meta-report-card .meta-report-summary, .meta-report-card .meta-report-footer { grid-column:2; }
+    .meta-report-card .meta-report-title { font-family:var(--font-display); font-size:1.5rem; }
+    @media(max-width:700px) { .meta-report-card { display:block; } }
+  </style>
   <section class="process-section" id="reports">
     <h2>Major Registry Assessments</h2>
     <p class="section-sub">A living chronicle of how the graph matures and adapts to new evidence classes.</p>
