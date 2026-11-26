@@ -83,6 +83,14 @@
 
       processData(gaia, named);
       buildTypeFilterTabs();
+      if (gradeTabs && !gradeTabs.querySelector('[data-grade="ungraded"]')) {
+        const ungraded = document.createElement('button');
+        ungraded.type = 'button';
+        ungraded.className = 'ev-tab';
+        ungraded.dataset.grade = 'ungraded';
+        ungraded.textContent = 'Ungraded';
+        gradeTabs.appendChild(ungraded);
+      }
       setupEventListeners();
       render();
     } catch (err) {
