@@ -5,7 +5,7 @@
 - **`gaia-research` asset PR:** #343 (https://github.com/gaia-research/gaia-research/pull/343) — ready, unmerged (`assets/skill-tree-redesign-a3-2482` -> `assets/skill-tree-redesign-2482`)
 - **`gaia-research` asset HEAD SHA:** `d314eecca4103367d381e7d185cfaa87e8fc0608` (rewritten onto `origin/assets/skill-tree-redesign-2482` `bbc1f0afabdb7d671f9527c35a854be4df099d26` per founder ruling 2026-11-27; zero `.png` objects in Git)
 - **`gaia-research` canonical skill PR:** #344 (https://github.com/gaia-research/gaia-research/pull/344) — ready, unmerged (`docs/image-production-webp-only-rule` -> `main`, HEAD `b6cfd612071bb832acb0edf6e1b2b8664cd9db44`)
-- **Skill Tree handoff PR (superseded #2531 merged at `a282f24d8`):** pending creation on `docs/nov26-art-handoff-2` -> `dev/november-2026-cosmetics`
+- **Skill Tree handoff PR (superseding merged #2531 at `a282f24d8`):** #2534 (https://github.com/gaia-research/gaia-skill-tree/pull/2534) — ready, unmerged (`docs/nov26-art-handoff-2` -> `dev/november-2026-cosmetics`; initial handoff commit `32c480b8a4a518e6c586eb85b025e400b0b8f672`, followed by this PR-link update)
 - **Status:** `READY FOR REVIEW`
 
 ## Summary of deliverables
