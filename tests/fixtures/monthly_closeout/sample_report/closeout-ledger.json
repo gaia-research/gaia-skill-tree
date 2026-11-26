@@ -6,25 +6,28 @@
     "month": "2026-10",
     "tz": "UTC",
     "windowStartUtc": "2026-10-01T00:00:00Z",
-    "monthEndUtc": "2026-10-31T23:59:59Z",
-    "cutoffUtc": "2026-10-31T23:59:59Z",
-    "requestedCutoffUtc": "2026-10-31T23:59:59Z",
+    "monthEndUtc": "2026-11-01T00:00:00Z",
+    "cutoffUtc": "2026-11-01T00:00:00Z",
+    "requestedCutoffUtc": "2026-11-01T00:00:00Z",
     "runAtUtc": "2026-11-01T00:05:00Z",
     "cutoffStatus": "final",
     "cutoffOverrideApplied": false,
     "earlyCutoffOverride": false,
+    "actualWallClockUtc": "2026-11-26T23:40:20Z",
+    "clockOverrideApplied": true,
     "reconciledFromProvisional": false
   },
   "sourceSnapshot": {
     "sourceSha": "fixture-sample-2026-10",
     "headSha": null,
+    "headCommitAtUtc": null,
     "repoRoot": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "isGitRepo": false,
     "fixtureSnapshot": true,
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "e46495906e0939bebf24cfffac8492ce00b6b370",
+    "generatorRepoSha": "a052ddf19e2a1381ede59c101d4ca30211152181",
     "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309",
     "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",
@@ -253,6 +256,44 @@
     "monthProfile": "active-changes",
     "reconciliationComplete": true,
     "reconciliationErrors": [],
+    "baselineProvenance": {
+      "sourceSha": "fixture-baseline-2026-09",
+      "asOfUtc": "2026-10-01T00:00:00Z",
+      "month": "2026-09",
+      "digest": "f83142bb836de8b8be0d15b78e75cb787e5c03c00cd4c556c38dc8636c4f7d52"
+    },
+    "activitySources": {
+      "upstreamUpdates": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-upstream-updates-2026-10"
+      },
+      "challengerLeads": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-challenger-leads-2026-10"
+      },
+      "metaFindings": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-meta-findings-2026-10"
+      },
+      "intakeQueue": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-intake-queue-2026-10"
+      },
+      "issuesAndPrs": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-issues-prs-2026-10"
+      },
+      "stewardReceipts": {
+        "checked": true,
+        "checkedAtUtc": "2026-10-31T23:55:00Z",
+        "receipt": "fixture-activity-steward-receipts-2026-10"
+      }
+    },
     "inventoryDelta": {
       "baselineProvided": true,
       "genericsAdded": [],
@@ -417,7 +458,56 @@
       "holdsCount": 1,
       "contestedChallengerCount": 1,
       "approvedConsequenceCount": 1,
-      "preIngestGapTracked": 1353
+      "preIngestGapTracked": 1353,
+      "pipelineTelemetry": {
+        "queueThroughput": "not-observed",
+        "prLatencyHours": "not-observed",
+        "repeatedWorkCount": 1,
+        "failureHotspots": [
+          "human-gated-holds (1 held item(s))",
+          "contested-challengers (1 isolated without penalty)"
+        ],
+        "agentFanoutCount": "not-observed",
+        "tokensObserved": "not-observed",
+        "durationSeconds": "not-observed"
+      },
+      "prioritizedRecommendations": [
+        {
+          "priority": "P1",
+          "category": "safe-automation-refactor",
+          "action": "Collapse normalized trailing-slash and alias duplicates at intake",
+          "detail": "Detected 1 duplicate input(s) and 0 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.",
+          "humanGated": false
+        },
+        {
+          "priority": "P1",
+          "category": "policy-or-schema-gate",
+          "action": "Review and ratify or close held human-gated proposals",
+          "detail": "1 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.",
+          "humanGated": true
+        },
+        {
+          "priority": "P2",
+          "category": "policy-or-schema-gate",
+          "action": "Adjudicate contested challenger leads via ev-pipeline and gaia-audit",
+          "detail": "1 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.",
+          "humanGated": true
+        },
+        {
+          "priority": "P3",
+          "category": "safe-automation-refactor",
+          "action": "Reuse immutable inventory and snapshot digests across --resume runs",
+          "detail": "Cache verified content and inventory digests in checkpoint.json to avoid re-hashing unchanged canonical trees on post-cutoff finalization.",
+          "humanGated": false
+        },
+        {
+          "priority": "P3",
+          "category": "policy-or-schema-gate",
+          "action": "Address deferred Issue #1353 pre-ingest discovery coverage gap",
+          "detail": "Pre-ingest packets and seed provenance remain deferred under RFC3 \u00a73.7 / GAP9 pending explicit schema and governance adoption.",
+          "humanGated": true
+        }
+      ]
     },
     "currentSnapshot": {
       "generics": {

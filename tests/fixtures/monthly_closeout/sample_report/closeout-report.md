@@ -17,9 +17,11 @@ date: 2026-11-01
 | Month | `2026-10` |
 | Mode | `read-only` |
 | Window Start (UTC) | `2026-10-01T00:00:00Z` |
-| Month End (UTC) | `2026-10-31T23:59:59Z` |
-| Cutoff (UTC) | `2026-10-31T23:59:59Z` |
+| Month End (UTC) | `2026-11-01T00:00:00Z` |
+| Cutoff (UTC) | `2026-11-01T00:00:00Z` |
 | Run At (UTC) | `2026-11-01T00:05:00Z` |
+| Actual Wall-Clock (UTC) | `2026-11-26T23:40:20Z` |
+| Clock Override Applied | `True` |
 | Cutoff Status | `final` |
 | Month Profile | `active-changes` |
 | Snapshot Verified | `True` |
@@ -81,14 +83,36 @@ date: 2026-11-01
 | Missing Coverage Items | 0 |
 | Contested Challengers Held Without Penalty | 1 |
 | Human-Gated Holds | 1 |
+| Approved Consequences | 1 |
+
+### Pipeline Telemetry & Hotspots
+
+| Signal | Value |
+|---|---|
+| Queue Throughput | `not-observed` |
+| PR Latency (Hours) | `not-observed` |
+| Repeated Work Count | `1` |
+| Agent Fanout Count | `not-observed` |
+| Tokens Observed | `not-observed` |
+| Duration (Seconds) | `not-observed` |
+| Failure Hotspots | `human-gated-holds (1 held item(s))`, `contested-challengers (1 isolated without penalty)` |
+
+### Prioritized Optimization Recommendations
+
+- **[P1] `safe-automation-refactor`** (`humanGated=False`): **Collapse normalized trailing-slash and alias duplicates at intake** — Detected 1 duplicate input(s) and 0 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.
+- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 1 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
+- **[P2] `policy-or-schema-gate`** (`humanGated=True`): **Adjudicate contested challenger leads via ev-pipeline and gaia-audit** — 1 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.
+- **[P3] `safe-automation-refactor`** (`humanGated=False`): **Reuse immutable inventory and snapshot digests across --resume runs** — Cache verified content and inventory digests in checkpoint.json to avoid re-hashing unchanged canonical trees on post-cutoff finalization.
+- **[P3] `policy-or-schema-gate`** (`humanGated=True`): **Address deferred Issue #1353 pre-ingest discovery coverage gap** — Pre-ingest packets and seed provenance remain deferred under RFC3 §3.7 / GAP9 pending explicit schema and governance adoption.
 
 ## Commands, SHAs & Known Limits
 
 - Fixture Snapshot Identifier: `fixture-sample-2026-10` (non-production fixture; Snapshot Verified: `True`)
-- Generator Code SHA: `e46495906e0939bebf24cfffac8492ce00b6b370`
+- Generator Code SHA: `a052ddf19e2a1381ede59c101d4ca30211152181`
 - Inventory Digest: `483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10 --fixture`
-- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json`
+- Actual Wall-Clock (UTC): `2026-11-26T23:40:20Z` | Clock Override Applied: `True`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10 --fixture` (Result: `verdict=held`, `cutoffStatus=final`, `exit=0`)
+- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 
 ## References

@@ -218,9 +218,9 @@ def _extract_baseline_provenance(
         errors.append("baseline requires valid 'month' in YYYY-MM format")
     else:
         baseline_month = raw_month.strip()
-        if target_month and baseline_month > target_month:
+        if target_month and baseline_month >= target_month:
             errors.append(
-                f"baseline month {baseline_month!r} cannot post-date target month {target_month!r}"
+                f"baseline month {baseline_month!r} must strictly precede target month {target_month!r}"
             )
 
     if errors:

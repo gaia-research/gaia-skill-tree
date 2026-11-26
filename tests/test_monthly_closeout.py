@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,7 +23,11 @@ from scripts.monthly_closeout import (
     validate_closeout_ledger,
 )
 from scripts.monthly_closeout.cli import main as closeout_main
-from scripts.monthly_closeout.schema import parse_utc_timestamp
+from scripts.monthly_closeout.schema import (
+    ACTIVITY_CATEGORIES,
+    compute_snapshot_digest,
+    parse_utc_timestamp,
+)
 from scripts.quick_validate_skill import validate_skill
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +86,20 @@ def _complete_inputs(**extra: object) -> dict[str, object]:
             "captureKind": "live-browser",
             "receipt": "test-preview-desktop-mobile",
         },
+        "upstreamUpdates": [],
+        "challengerLeads": [],
+        "metaFindings": [],
+        "intakeQueue": [],
+        "issuesAndPrs": [],
+        "stewardReceipts": [],
+        "activitySources": {
+            category: {
+                "checked": True,
+                "checkedAtUtc": "2026-10-31T23:55:00Z",
+                "receipt": f"test-activity-{category}",
+            }
+            for category in ACTIVITY_CATEGORIES
+        },
     }
     payload.update(extra)
     return payload
@@ -88,7 +107,14 @@ def _complete_inputs(**extra: object) -> dict[str, object]:
 
 def _quiet_baseline(repo: Path) -> dict[str, object]:
     cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
-    return reconcile_monthly_changes(cov)["currentSnapshot"]
+    snap = reconcile_monthly_changes(cov)["currentSnapshot"]
+    return {
+        "month": "2026-09",
+        "asOfUtc": "2026-10-01T00:00:00Z",
+        "sourceSha": "fixture-baseline-2026-09",
+        "snapshotDigest": compute_snapshot_digest(snap),
+        **snap,
+    }
 
 
 def test_quiet_unchanged_month_requires_baseline_dispositions_sweep_and_preview(tmp_path: Path) -> None:
@@ -364,8 +390,8 @@ def test_authorized_approved_rank_correction(tmp_path: Path) -> None:
     rec = reconcile_monthly_changes(
         cov,
         baseline=_quiet_baseline(repo),
-        inputs={
-            "intakeQueue": [
+        inputs=_complete_inputs(
+            intakeQueue=[
                 {
                     "kind": "rank-correction",
                     "targetId": "alice/code-reviewer",
@@ -374,7 +400,7 @@ def test_authorized_approved_rank_correction(tmp_path: Path) -> None:
                     "approvalRef": "PR#2500",
                 }
             ]
-        },
+        ),
     )
     assert rec["reconciliationComplete"] is True
     assert len(rec["approvedConsequences"]) == 1
@@ -458,8 +484,8 @@ def test_early_cutoff_override_cannot_finalize_before_month_end(tmp_path: Path) 
         now_utc=parse_utc_timestamp("2026-10-03T12:00:00Z"),
         cutoff_override="2026-10-02T00:00:00Z",
     )
-    assert cutoff["monthEndUtc"] == "2026-10-31T23:59:59Z"
-    assert cutoff["cutoffUtc"] == "2026-10-31T23:59:59Z"
+    assert cutoff["monthEndUtc"] == "2026-11-01T00:00:00Z"
+    assert cutoff["cutoffUtc"] == "2026-11-01T00:00:00Z"
     assert cutoff["earlyCutoffOverride"] is True
     assert cutoff["cutoffStatus"] == "provisional"
 
@@ -657,8 +683,6 @@ def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -
             str(baseline_path),
             "--inputs",
             str(inputs_path),
-            "--now",
-            "2026-11-01T00:05:00Z",
         ]
     )
     assert rc_no_sha == 1
@@ -667,11 +691,16 @@ def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -
     assert no_sha_ledger["verdict"] == "fail"
 
     # Real git repository checks HEAD match and clean registry/ and docs/.
+    git_env = {
+        **os.environ,
+        "GIT_AUTHOR_DATE": "2026-10-31T23:00:00Z",
+        "GIT_COMMITTER_DATE": "2026-10-31T23:00:00Z",
+    }
     subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
-    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, env=git_env, check=True, capture_output=True)
     head_sha = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True
     ).stdout.strip()
@@ -691,8 +720,6 @@ def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -
             str(baseline_path),
             "--inputs",
             str(inputs_path),
-            "--now",
-            "2026-11-01T00:05:00Z",
             "--source-sha",
             "deadbeefdeadbeef",
         ]
@@ -718,8 +745,6 @@ def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -
             str(baseline_path),
             "--inputs",
             str(inputs_path),
-            "--now",
-            "2026-11-01T00:05:00Z",
             "--source-sha",
             head_sha[:10],
         ]
@@ -1271,7 +1296,9 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
         parity = check_source_projection_parity(
             SAMPLE_FIXTURE, cov, parse_utc_timestamp("2026-11-01T00:05:00Z")
         )
-        rec = reconcile_monthly_changes(cov, baseline=_quiet_baseline(SAMPLE_FIXTURE))
+        rec = reconcile_monthly_changes(
+            cov, baseline=_quiet_baseline(SAMPLE_FIXTURE), inputs=_complete_inputs()
+        )
         sample_ledger = {
             "schemaVersion": "monthly-closeout-v1",
             "month": "2026-10",
@@ -1280,8 +1307,8 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
                 "month": "2026-10",
                 "tz": "UTC",
                 "windowStartUtc": "2026-10-01T00:00:00Z",
-                "monthEndUtc": "2026-10-31T23:59:59Z",
-                "cutoffUtc": "2026-10-31T23:59:59Z",
+                "monthEndUtc": "2026-11-01T00:00:00Z",
+                "cutoffUtc": "2026-11-01T00:00:00Z",
                 "runAtUtc": "2026-11-01T00:05:00Z",
                 "cutoffStatus": "final",
             },
@@ -1837,8 +1864,8 @@ def test_terra_probe1_no_silent_drop_of_urlless_hold_or_conflicting_duplicate(tm
     conflict_rec = reconcile_monthly_changes(
         cov,
         baseline=_quiet_baseline(repo),
-        inputs={
-            "challengerLeads": [
+        inputs=_complete_inputs(
+            challengerLeads=[
                 {
                     "targetId": "bob/test-runner",
                     "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
@@ -1852,7 +1879,7 @@ def test_terra_probe1_no_silent_drop_of_urlless_hold_or_conflicting_duplicate(tm
                     "notes": "Conflicting lead.",
                 },
             ]
-        },
+        ),
     )
     assert conflict_rec["reconciliationComplete"] is False
     assert any("conflicting duplicate input" in e for e in conflict_rec["reconciliationErrors"])
@@ -2253,7 +2280,7 @@ def test_terra_probe6_same_url_evidence_and_content_digest_deltas(tmp_path: Path
     alice_path.write_text(orig_text.replace("stars: 320", "stars: 999"), encoding="utf-8")
 
     cov_ev = build_coverage_manifest(repo, dispositions=_complete_dispositions())
-    rec_ev = reconcile_monthly_changes(cov_ev, baseline=base_snap)
+    rec_ev = reconcile_monthly_changes(cov_ev, baseline=base_snap, inputs=_complete_inputs())
     assert rec_ev["monthProfile"] == "active-changes"
     assert len(rec_ev["inventoryDelta"]["evidenceDeltas"]) == 1
     assert rec_ev["inventoryDelta"]["evidenceDeltas"][0]["id"] == "alice/code-reviewer"
@@ -2268,7 +2295,7 @@ def test_terra_probe6_same_url_evidence_and_content_digest_deltas(tmp_path: Path
         encoding="utf-8",
     )
     cov_body = build_coverage_manifest(repo, dispositions=_complete_dispositions())
-    rec_body = reconcile_monthly_changes(cov_body, baseline=base_snap)
+    rec_body = reconcile_monthly_changes(cov_body, baseline=base_snap, inputs=_complete_inputs())
     assert rec_body["monthProfile"] == "active-changes"
     assert any(
         c["id"] == "alice/code-reviewer" and "content" in c["changedFields"]
@@ -2281,11 +2308,16 @@ def test_terra_probe7_simulated_preview_rejected_on_non_fixture_run(tmp_path: Pa
     baseline_path = tmp_path / "quiet_baseline.json"
     baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
 
+    git_env = {
+        **os.environ,
+        "GIT_AUTHOR_DATE": "2026-10-31T23:00:00Z",
+        "GIT_COMMITTER_DATE": "2026-10-31T23:00:00Z",
+    }
     subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
-    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, env=git_env, check=True, capture_output=True)
 
     # 7a. captureKind="fixture-simulated" on a real git (non-fixture) run fails closed.
     sim_inputs_path = tmp_path / "sim_inputs.json"
@@ -2316,8 +2348,6 @@ def test_terra_probe7_simulated_preview_rejected_on_non_fixture_run(tmp_path: Pa
             str(baseline_path),
             "--inputs",
             str(sim_inputs_path),
-            "--now",
-            "2026-11-01T00:05:00Z",
         ]
     )
     assert rc_sim == 1
@@ -2351,8 +2381,6 @@ def test_terra_probe7_simulated_preview_rejected_on_non_fixture_run(tmp_path: Pa
             str(baseline_path),
             "--inputs",
             str(live_inputs_path),
-            "--now",
-            "2026-11-01T00:05:00Z",
         ]
     )
     assert rc_live == 0
@@ -2583,7 +2611,7 @@ def test_terra_recheck_probe4_effective_cutoff_utc_enforced_on_checkpoint_and_pr
     inputs_path = tmp_path / "quiet_inputs.json"
     inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
 
-    # Seed provisional run where runAtUtc > monthEndUtc (2026-10-31T23:59:59Z) but < cutoffUtc (2026-11-05T00:00:00Z).
+    # Seed provisional run where runAtUtc > monthEndUtc (2026-11-01T00:00:00Z) but < cutoffUtc (2026-11-05T00:00:00Z).
     out_dir = tmp_path / "out_late_cutoff"
     rc_prov = closeout_main(
         [
@@ -2706,3 +2734,404 @@ def test_terra_recheck_probe5_malformed_coverage_counts_never_raise_type_error(
     tampered["coverage"][field] = bad_value
     errors = validate_closeout_ledger(tampered)
     assert any(f"coverage.{field}" in e for e in errors)
+
+
+@pytest.mark.parametrize(
+    ("case_name", "expected_substr"),
+    [
+        ("undated-baseline", "asOfUtc"),
+        ("same-month-baseline", "must strictly precede target month"),
+        ("missing-digest", "snapshotDigest"),
+        ("omitted-activity-category", "missing activity category 'stewardReceipts'"),
+        ("missing-activity-sources-receipt", "activitySources.issuesAndPrs.receipt"),
+        ("unchecked-activity-sources", "activitySources.upstreamUpdates.checked must be True"),
+    ],
+)
+def test_terra_finding1_baseline_provenance_and_activity_source_gates(
+    tmp_path: Path, case_name: str, expected_substr: str
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline = _quiet_baseline(repo)
+    inputs = _complete_inputs()
+
+    if case_name == "undated-baseline":
+        baseline.pop("asOfUtc", None)
+        baseline.pop("month", None)
+    elif case_name == "same-month-baseline":
+        baseline["month"] = "2026-10"
+        baseline["asOfUtc"] = "2026-10-15T00:00:00Z"
+    elif case_name == "missing-digest":
+        baseline.pop("snapshotDigest", None)
+        baseline.pop("inventoryDigest", None)
+    elif case_name == "omitted-activity-category":
+        inputs.pop("stewardReceipts", None)
+    elif case_name == "missing-activity-sources-receipt":
+        inputs["activitySources"]["issuesAndPrs"]["receipt"] = ""  # type: ignore[index]
+    elif case_name == "unchecked-activity-sources":
+        inputs["activitySources"]["upstreamUpdates"]["checked"] = False  # type: ignore[index]
+
+    baseline_path = tmp_path / "baseline.json"
+    baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
+    inputs_path = tmp_path / "inputs.json"
+    inputs_path.write_text(json.dumps(inputs), encoding="utf-8")
+
+    out_dir = tmp_path / f"out_{case_name}"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            f"fixture-{case_name}",
+            "--fixture",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["reconciliation"]["reconciliationComplete"] is False
+    assert ledger["reconciliation"]["monthProfile"] != "quiet-no-change"
+    assert any(expected_substr in e for e in ledger["reconciliation"]["reconciliationErrors"])
+
+
+def test_terra_finding2_non_fixture_clock_and_git_head_timestamp_gates(tmp_path: Path) -> None:
+    def _init_git_repo(dest: Path, commit_ts: str) -> str:
+        git_env = {
+            **os.environ,
+            "GIT_AUTHOR_DATE": commit_ts,
+            "GIT_COMMITTER_DATE": commit_ts,
+        }
+        subprocess.run(["git", "init"], cwd=dest, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=dest, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test User"], cwd=dest, check=True, capture_output=True)
+        subprocess.run(["git", "add", "."], cwd=dest, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "init"], cwd=dest, env=git_env, check=True, capture_output=True)
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=dest, check=True, capture_output=True, text=True
+        ).stdout.strip()
+
+    # 2a. Pre-cutoff commit succeeds on live UTC clock without --now, and rejects --now without --fixture.
+    repo_pre = tmp_path / "repo_pre"
+    shutil.copytree(SAMPLE_FIXTURE, repo_pre)
+    head_pre = _init_git_repo(repo_pre, "2026-10-31T23:00:00Z")
+    baseline_pre = tmp_path / "baseline_pre.json"
+    baseline_pre.write_text(json.dumps(_quiet_baseline(repo_pre)), encoding="utf-8")
+    inputs_pre = tmp_path / "inputs_pre.json"
+    inputs_pre.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    out_now_rejected = tmp_path / "out_now_rejected"
+    rc_now = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo_pre),
+            "--out-dir",
+            str(out_now_rejected),
+            "--baseline",
+            str(baseline_pre),
+            "--inputs",
+            str(inputs_pre),
+            "--now",
+            "2026-11-01T00:05:00Z",
+        ]
+    )
+    assert rc_now == 1
+    now_ledger = json.loads((out_now_rejected / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert now_ledger["verdict"] == "fail"
+    assert now_ledger["sourceSnapshot"]["snapshotVerified"] is False
+    assert any("--now clock override is only permitted with --fixture" in e for e in now_ledger["sourceSnapshot"]["snapshotErrors"])
+    assert now_ledger["cutoff"]["clockOverrideApplied"] is True
+    assert parse_utc_timestamp(now_ledger["cutoff"]["actualWallClockUtc"])
+
+    tampered_now = copy.deepcopy(now_ledger)
+    tampered_now["sourceSnapshot"]["snapshotVerified"] = True
+    tampered_now["sourceSnapshot"]["snapshotErrors"] = []
+    tampered_now["verdict"] = "pass"
+    assert any("clockOverrideApplied=True" in e for e in validate_closeout_ledger(tampered_now))
+
+    out_live_ok = tmp_path / "out_live_ok"
+    rc_live = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo_pre),
+            "--out-dir",
+            str(out_live_ok),
+            "--baseline",
+            str(baseline_pre),
+            "--inputs",
+            str(inputs_pre),
+        ]
+    )
+    assert rc_live == 0
+    live_ledger = json.loads((out_live_ok / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert live_ledger["verdict"] == "pass"
+    assert live_ledger["cutoff"]["cutoffStatus"] == "final"
+    assert live_ledger["cutoff"]["clockOverrideApplied"] is False
+    assert live_ledger["cutoff"]["actualWallClockUtc"] == live_ledger["cutoff"]["runAtUtc"]
+    assert live_ledger["sourceSnapshot"]["sourceSha"] == head_pre
+    assert live_ledger["sourceSnapshot"]["headCommitAtUtc"] == "2026-10-31T23:00:00Z"
+    assert live_ledger["sourceSnapshot"]["snapshotVerified"] is True
+    assert validate_closeout_ledger(live_ledger) == []
+
+    # 2b. Git HEAD commit timestamp >= cutoffUtc fails closed on final.
+    for idx, post_ts in enumerate(("2026-11-01T00:00:00Z", "2026-11-02T12:00:00Z")):
+        repo_post = tmp_path / f"repo_post_{idx}"
+        shutil.copytree(SAMPLE_FIXTURE, repo_post)
+        _init_git_repo(repo_post, post_ts)
+        baseline_post = tmp_path / f"baseline_post_{idx}.json"
+        baseline_post.write_text(json.dumps(_quiet_baseline(repo_post)), encoding="utf-8")
+        inputs_post = tmp_path / f"inputs_post_{idx}.json"
+        inputs_post.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+        out_post = tmp_path / f"out_post_{idx}"
+        rc_post = closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo_post),
+                "--out-dir",
+                str(out_post),
+                "--baseline",
+                str(baseline_post),
+                "--inputs",
+                str(inputs_post),
+            ]
+        )
+        assert rc_post == 1
+        post_ledger = json.loads((out_post / "closeout-ledger.json").read_text(encoding="utf-8"))
+        assert post_ledger["verdict"] == "fail"
+        assert post_ledger["sourceSnapshot"]["snapshotVerified"] is False
+        assert post_ledger["sourceSnapshot"]["headCommitAtUtc"] == post_ts
+        assert any("post-dates cutoffUtc" in e for e in post_ledger["sourceSnapshot"]["snapshotErrors"])
+
+        forged_post = copy.deepcopy(post_ledger)
+        forged_post["sourceSnapshot"]["snapshotVerified"] = True
+        forged_post["sourceSnapshot"]["snapshotErrors"] = []
+        forged_post["verdict"] = "pass"
+        assert any("post-dates cutoffUtc" in e for e in validate_closeout_ledger(forged_post))
+
+    # 2c. Production Step 4 commands in SKILL.md omit --now and --fixture.
+    skill_text = AGENTS_SKILL.read_text(encoding="utf-8")
+    step4_section = skill_text.split("4. **[Run - strict]", 1)[1].split("5. **[Run - strict]", 1)[0]
+    step4_blocks = re.findall(r"```bash\n(.*?)```", step4_section, flags=re.DOTALL)
+    assert len(step4_blocks) == 2
+    for block in step4_blocks:
+        assert "scripts.monthly_closeout run" in block
+        assert "--now" not in block
+        assert "--fixture" not in block
+
+
+def test_terra_finding3_validator_rejects_fabricated_parity_coverage_provenance_schema(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-finding3",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    base_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert validate_closeout_ledger(base_ledger) == []
+
+    bad_surfaces = copy.deepcopy(base_ledger)
+    bad_surfaces["parity"]["checkedSurfaces"] = ["made-up"]
+    assert any("missing required canonical surfaces" in e for e in validate_closeout_ledger(bad_surfaces))
+
+    for count_field in ("evidenceRowTotal", "suiteCount", "contributorCount"):
+        bad_cov = copy.deepcopy(base_ledger)
+        bad_cov["coverage"][count_field] += 1
+        assert any(f"coverage.{count_field}" in e for e in validate_closeout_ledger(bad_cov))
+
+    bad_no_base = copy.deepcopy(base_ledger)
+    bad_no_base["reconciliation"]["inventoryDelta"]["baselineProvided"] = False
+    assert any("baselineProvided is not True" in e for e in validate_closeout_ledger(bad_no_base))
+
+    bad_no_prov = copy.deepcopy(base_ledger)
+    del bad_no_prov["reconciliation"]["baselineProvenance"]
+    assert any("baselineProvenance" in e for e in validate_closeout_ledger(bad_no_prov))
+
+    bad_no_act = copy.deepcopy(base_ledger)
+    del bad_no_act["reconciliation"]["activitySources"]
+    assert any("activitySources" in e for e in validate_closeout_ledger(bad_no_act))
+
+    bad_schema = copy.deepcopy(base_ledger)
+    bad_schema["schemaVersion"] = "monthly-closeout-v999"
+    assert any("Invalid schemaVersion" in e for e in validate_closeout_ledger(bad_schema))
+
+
+def test_terra_finding4_exclusive_next_month_utc_boundary_semantics(tmp_path: Path) -> None:
+    c_sec = compute_cutoff_window("2026-10", parse_utc_timestamp("2026-10-31T23:59:59Z"))
+    assert c_sec["monthEndUtc"] == "2026-11-01T00:00:00Z"
+    assert c_sec["cutoffUtc"] == "2026-11-01T00:00:00Z"
+    assert c_sec["cutoffStatus"] == "provisional"
+
+    c_subsec = compute_cutoff_window("2026-10", parse_utc_timestamp("2026-10-31T23:59:59.5Z"))
+    assert c_subsec["cutoffStatus"] == "provisional"
+
+    c_exact = compute_cutoff_window("2026-10", parse_utc_timestamp("2026-11-01T00:00:00Z"))
+    assert c_exact["cutoffStatus"] == "final"
+
+    c_dec = compute_cutoff_window("2026-12", parse_utc_timestamp("2027-01-01T00:00:00Z"))
+    assert c_dec["monthEndUtc"] == "2027-01-01T00:00:00Z"
+    assert c_dec["cutoffUtc"] == "2027-01-01T00:00:00Z"
+    assert c_dec["cutoffStatus"] == "final"
+
+    # CLI run at 2026-10-31T23:59:59Z must remain provisional and reject forged final status.
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_boundary"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-10-31T23:59:59Z",
+                "--source-sha",
+                "fixture-boundary",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["cutoff"]["monthEndUtc"] == "2026-11-01T00:00:00Z"
+    assert ledger["cutoff"]["cutoffStatus"] == "provisional"
+
+    forged = copy.deepcopy(ledger)
+    forged["cutoff"]["cutoffStatus"] = "final"
+    forged["verdict"] = "pass"
+    assert any("cutoffStatus cannot be 'final'" in e for e in validate_closeout_ledger(forged))
+
+
+def test_terra_finding5_optimization_telemetry_recommendations_and_report(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_opt"
+    inputs_data = json.loads((repo / "inputs.json").read_text(encoding="utf-8"))
+    inputs_data["optimizationTelemetry"] = {
+        "queueThroughput": 14,
+        "tokensObserved": 42000,
+    }
+    inputs_path = tmp_path / "inputs_opt.json"
+    inputs_path.write_text(json.dumps(inputs_data), encoding="utf-8")
+
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(repo / "baseline.json"),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-finding5",
+            "--fixture",
+        ]
+    )
+    assert rc == 0
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert validate_closeout_ledger(ledger) == []
+
+    opt = ledger["reconciliation"]["optimizationMetrics"]
+    tel = opt["pipelineTelemetry"]
+    assert tel["queueThroughput"] == 14
+    assert tel["tokensObserved"] == 42000
+    assert tel["prLatencyHours"] == "not-observed"
+    assert tel["agentFanoutCount"] == "not-observed"
+    assert tel["durationSeconds"] == "not-observed"
+    assert tel["repeatedWorkCount"] >= 1
+    assert isinstance(tel["failureHotspots"], list) and tel["failureHotspots"]
+
+    recs = opt["prioritizedRecommendations"]
+    auto_recs = [r for r in recs if r["category"] == "safe-automation-refactor"]
+    gated_recs = [r for r in recs if r["category"] == "policy-or-schema-gate"]
+    assert auto_recs and all(r["humanGated"] is False for r in auto_recs)
+    assert gated_recs and all(r["humanGated"] is True for r in gated_recs)
+
+    # Validator rejects invalid category, invalid humanGated boolean/mismatch, and empty recs when signals exist.
+    bad_cat = copy.deepcopy(ledger)
+    bad_cat["reconciliation"]["optimizationMetrics"]["prioritizedRecommendations"][0]["category"] = "bogus"
+    assert any("invalid category" in e for e in validate_closeout_ledger(bad_cat))
+
+    bad_bool = copy.deepcopy(ledger)
+    bad_bool["reconciliation"]["optimizationMetrics"]["prioritizedRecommendations"][0]["humanGated"] = "yes"
+    assert any("humanGated must be a boolean" in e for e in validate_closeout_ledger(bad_bool))
+
+    bad_mismatch = copy.deepcopy(ledger)
+    for rec in bad_mismatch["reconciliation"]["optimizationMetrics"]["prioritizedRecommendations"]:
+        if rec["category"] == "safe-automation-refactor":
+            rec["humanGated"] = True
+            break
+    assert any("cannot set humanGated=True" in e for e in validate_closeout_ledger(bad_mismatch))
+
+    empty_recs = copy.deepcopy(ledger)
+    empty_recs["reconciliation"]["optimizationMetrics"]["prioritizedRecommendations"] = []
+    assert any("prioritizedRecommendations cannot be empty" in e for e in validate_closeout_ledger(empty_recs))
+
+    # Report renders telemetry, prioritized recommendations, and command exit results.
+    report_text = (out_dir / "closeout-report.md").read_text(encoding="utf-8")
+    assert "### Pipeline Telemetry & Hotspots" in report_text
+    assert "`not-observed`" in report_text
+    assert "### Prioritized Optimization Recommendations" in report_text
+    assert "`safe-automation-refactor`" in report_text
+    assert "`policy-or-schema-gate`" in report_text
+    assert "humanGated=False" in report_text
+    assert "humanGated=True" in report_text
+    assert "Result: `verdict=held`, `cutoffStatus=final`, `exit=0`" in report_text
+    assert "Result: `PASS (exit 0)`" in report_text
