@@ -29,8 +29,8 @@ Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-w
 | P1-WEB #2528 | `c6399b8ad` (`design/nov26-web`) | #2532 draft | shell + search + imported A1/A2/A5 done; homepage partial (`b90cdb61f` WIP) | **needs founder seat decision** (Pi Antigravity provider disabled for ToS). Then: finish Home, remaining inventory, evidence matrix, Terra review, preview. Resume point in `lanes/P1-WEB.md` on that branch. |
 | P1-DOCS #2484 | `f400bdaa5` (`docs/website-design-intent`) | none yet | Waves 1–4 reviewed by Neon; Wave 5 drafts preserved unreviewed (ARBOR-WEATHER 81 lines, below the 120 floor) | after Agy reset: Neon reviews Wave 5, writes MOTION-AND-ACCESS, ASSET-REGISTER, DESIGN.md section, gates, PR, Terra |
 | E-COND #2194 | `9d90b4acd` (`infra/gaia-monthly-closeout-2194`) | none yet | first pass `82e8c47b9`; Terra CHANGES REQUESTED (8); fix pass preserved unreviewed | after Agy reset: verify fix pass against the 8 findings, tests, independent Terra re-review, PR |
-| P1-ART A3 #2482 | gaia-research `76d640b` | gaia-research #343 (+ handoff PR #2531, stale BLOCKED text) | Terra FAIL: beam angles 180° off the prototype slits | **ready-for-review → handoff merged.** gaia-research #343 @ `7198243` (180° rotation, Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833; WebP SHA-256 `d5e2ff18…51bb`). Handoff PR #2531 merged → cosmetics `a282f24d8`. #343 stays open (cross-repo; stamp = founder preview acceptance). Forwarded to P1-WEB as `lanes/P1-WEB.update-3.md` |
-| P1-MOTION Blender #2463 | — | — | not started | after P1-WEB, same seat decision |
+| P1-ART A3 #2482 | gaia-research `76d640b` | gaia-research #343 (+ handoff PR #2531, stale BLOCKED text) | Terra FAIL: beam angles 180° off the prototype slits | **ready-for-review → handoff merged.** gaia-research #343 @ `7198243` (180° rotation, Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833; WebP SHA-256 `d5e2ff18…51bb`). Handoff PR #2531 merged → cosmetics `a282f24d8`. #343 stays open (cross-repo; stamp = founder preview acceptance). Forwarded to P1-WEB as `lanes/P1-WEB.update-3.md` — **reopened by founder ruling 2026-11-27 (PNG out of git): `lanes/P1-ART.update-2.md` queued for the next Agy slot; hold comment posted on #343** |
+| P1-MOTION Blender #2463 | — | — | not started | paused (Pi lane stopped by founder) |
 | P1-RIVE #2483 | — | — | on hold (Opus-only, founder) | founder frees an Opus agent |
 | Phase II / III | — | — | not started | after Phase I integration is accepted |
 
@@ -151,6 +151,17 @@ Lead reading, applied:
 - **Canonical skill text conflicts:** gaia-research `main` `.agents/skills/gaia-image-production/SKILL.md` (last changed `09595d7`) still says "Approved/generated masters: `assets/generated/`". A small gaia-research PR to encode this ruling is queued, ready and unmerged for the founder.
 - **Checked on the Skill Tree side:** `design/nov26-web` adds no PNG or JPEG.
 
+**2026-11-27 ~00:45 PST, in session:**
+
+> wow the whole pi team got depleted right away... keep only agy lanes active. I think they are aggressively spawning subagents without mindfully checking costs.
+
+Lead reading, applied:
+- **Pi lane stopped.** The Lead interrupted and quit `nov-pi-web` (and its local preview server). Its statusline at the stop: `Openai 5h ████████ 100% ↻ Fri 5:23 AM`; session cost went from $11.545 to $17.843 in about 15 minutes after the restart, with three parallel `worker-terra` subagents plus a research-worker dispatch.
+- **Work preserved:** `design/nov26-web` at `281088f3d`. The last unit, a changelog page plus links from meta/reports/trending, is committed **unreviewed** as WIP. Earlier commits since the resume run up to `0b5ce11fd` ("import the verified Observatory floor").
+- **P1-WEB and P1-MOTION paused** with no reassignment. The founder did not move them to Agy, and both Agy slots are taken.
+- **Agy lanes continue:** P1-DOCS and E-COND are active; P1-ART update 2 takes the next free slot. Their independent Terra reviews run through `pi --model openai-codex/gpt-6.1-terra`, i.e. the Codex pool, not the depleted `openai` pool. The Lead keeps them unless the founder says otherwise.
+- **Lesson for the next Pi lead brief:** cap parallel subagents and require a cost check before each fan-out.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
@@ -158,13 +169,13 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | Lane | Issue | Owner | Branch → base | Worktree | Status |
 |---|---|---|---|---|---|
 | C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics (PR #2529, kept open as the living record) | `~/nov-wt/campaign` | open |
-| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`, lead `openai/gpt-6.2-sol` xhigh since 2026-11-27) — draft PR #2532 at `0064c97b2` on resume | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
+| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`, lead `openai/gpt-6.2-sol` xhigh since 2026-11-27) — draft PR #2532 at `0064c97b2` on resume | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | **paused by founder 2026-11-27 ~00:45 PST** (Pi `openai` 5h quota depleted by parallel subagents). Branch head `281088f3d` (last unit unreviewed WIP) |
 | P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | **dispatched 2026-11-27 ~00:25 PST** (Agy slot 1): Neon reviews Wave 5 at `f400bdaa5`, writes MOTION-AND-ACCESS, ASSET-REGISTER (real asset states), DESIGN.md section, gates, PR, Terra |
 | P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
 | P1-RIVE R1–R3 | #2483 | Opus agent only (founder, 2026-11-26); none available | — | — | **on hold** (founder) |
-| P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | queued; same deadline; gold-canon status stays founder-owned |
-| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **ready-for-review → handoff merged.** gaia-research #343 @ `7198243` (180° rotation, Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833; WebP SHA-256 `d5e2ff18…51bb`). Handoff PR #2531 merged → cosmetics `a282f24d8`. #343 stays open (cross-repo; stamp = founder preview acceptance). Forwarded to P1-WEB as `lanes/P1-WEB.update-3.md` |
+| P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | paused (Pi lane stopped by founder) |
+| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **ready-for-review → handoff merged.** gaia-research #343 @ `7198243` (180° rotation, Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833; WebP SHA-256 `d5e2ff18…51bb`). Handoff PR #2531 merged → cosmetics `a282f24d8`. #343 stays open (cross-repo; stamp = founder preview acceptance). Forwarded to P1-WEB as `lanes/P1-WEB.update-3.md` — **reopened by founder ruling 2026-11-27 (PNG out of git): `lanes/P1-ART.update-2.md` queued for the next Agy slot; hold comment posted on #343** |
 | E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **dispatched 2026-11-27** (Agy slot freed by P1-ART): verify fix pass `9d90b4acd` against Terra's 8, tests, gates, sample report, independent Terra re-review, PR |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
@@ -179,6 +190,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial**, verbatim: "Antigravity denied this request … This service has been disabled in this account for violation of Terms of Service. Please submit an appeal to continue using this product." | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
 | 2026-11-26 ~17:36 | Agy CLI Hydrogen (`nov-agy-art`) | "Individual quota reached … Resets in 3h54m" | P1-ART paused after Terra's verdict. **Agy fully exhausted until ~21:30 PST.** |
 | 2026-11-26 ~18:00 | Pi lead (`openai-codex/gpt-6.2-sol`, `nov-pi-web`) | verbatim: "Codex error: The usage limit has been reached" after `worker-terra` finished "Wire Observatory and Hall art" (uncommitted `docs/heroes/*` diff left for the lead's review) | P1-WEB stopped at `0064c97b2`. Resumed 2026-11-27 on `openai/gpt-6.2-sol` per founder ruling |
+| 2026-11-27 ~00:45 | Pi lead `openai/gpt-6.2-sol` + `worker-terra` (`openai/gpt-6.1-terra`) | statusline `Openai 5h ████████ 100% ↻ Fri 5:23 AM` about 15 min after the restart | Founder stopped the Pi lane; Lead quit `nov-pi-web` |
 
 ## Handoff contract (every team, every handoff)
 
