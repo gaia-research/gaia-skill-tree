@@ -87,7 +87,7 @@ Per `docs/agents/design-entrypoints.md`, `docs/agents/fixed-nav-clearance.md`, a
 Per `docs/agents/deferred-surface-convention.md`:
 
 - Live `/#ecosystem` continues to hold the 3-card pointer until Observatory wiring lands.
-- Until **A5** receives its preview stamp, the keystone uses the SVG/CSS layered stand-in (or flat `diamond-seal.svg`); while **R2** (`milim.riv` `look_up`) and **R3** (`lucy.riv` `zero_idle`) remain **On hold** (Opus-only per 2026-11-26 ruling; `#2483`), character presence uses the approved static `milim.riv` poster / `lucy` v5 behind `Quiet` only if owner-approved, or defaults cleanly to `Off` without broken frames.
+- On production `main`, until **A5** (`st-redesign-a5-keystone-ygg` / `-arbor`, Terra PASS on `gaia-research` #338) receives its Phase I preview stamp, the keystone uses the flat `diamond-seal.svg` / CSS layered stand-in; on the controlled Phase I dev preview branch (`dev/november-2026-cosmetics`), eligible Terra-verified **A5** MAY stage in situ for founder preview inspection; while **R2** (`milim.riv` `look_up`) and **R3** (`lucy.riv` `zero_idle`) remain **On hold** (Opus-only per 2026-11-26 ruling; `#2483`), character presence uses the approved static `milim.riv` poster / `lucy` v5 behind `Quiet` only if owner-approved, or defaults cleanly to `Off` without broken frames.
 
 ## 10. Assets
 

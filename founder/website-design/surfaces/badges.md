@@ -30,7 +30,7 @@ Contributors visit `/badges/` to look up their handle, preview their earned `2�
 
 ## 3. Approved design
 
-**Scope limit (`Brief.dc.html` L94, `design-docs-agy.md` L84):** Redesign of the full `/badges/` generator bench is deferred until **A2** (`st-redesign-a2-hall-stage`) is delivered and stamped. This pass specifies **states only**:
+**Scope limit (`Brief.dc.html` L94, `design-docs-agy.md` L84):** Candidate **A2** (`st-redesign-a2-hall-stage`, `gaia-research` #338 Terra PASS) awaits Phase I preview stamp (production `main` keeps `haze.webp` until stamped; full `/badges/` restyle remains deferred to its own design pass). This pass specifies **states only**:
 
 1. **1★ cutover / redacted badge state (`States.dc.html` L84, L86):**
    - Renders the `1★` Awakened medallion (`aov4-c1-suite-awakened` / `/_blob/a683094ec451ed1421d6e3c772818798`, `64×64px`) muted at **`opacity: .35; filter: grayscale(1)`** beside `.h4` **`"1★ skills have no badge"`** and `.small` body copy: **`"Badges start at 2★. A 1★ skill's badge request shows this state instead of an image."`**

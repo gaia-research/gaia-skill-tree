@@ -91,7 +91,7 @@ Per `docs/agents/design-entrypoints.md` and `docs/agents/frontend-known-issues.m
 
 Per `docs/agents/deferred-surface-convention.md`:
 
-- **A2 stage backdrop (`#1326`, `#2482`):** Continues serving `aov4-astrolabe-substrate.webp` as the static backdrop until candidate **A2** (`st-redesign-a2-hall-stage`, Terra PASS on `gaia-research` #338) receives its Phase I preview stamp (stamped on Phase I preview acceptance, not Claude-stamped).
+- **A2 stage backdrop (`#1326`, `#2482`):** On production `main`, Hall of Heroes continues serving `aov4-astrolabe-substrate.webp` as the static backdrop until candidate **A2** (`st-redesign-a2-hall-stage`, Terra PASS on `gaia-research` #338) receives its Phase I preview stamp (stamped on Phase I preview acceptance, not Claude-stamped); on the controlled Phase I dev preview branch (`dev/november-2026-cosmetics`), eligible Terra-verified **A2** MAY stage in situ for founder preview inspection.
 - **`6★` tier omission:** `6★` sections remain absent from the DOM until a skill satisfies the `6★` Apex or Unique Impossible gate.
 
 ---
