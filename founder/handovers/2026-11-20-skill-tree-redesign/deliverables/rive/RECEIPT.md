@@ -3,22 +3,41 @@
 Issue #2483 · campaign #2527 · lane P1-RIVE · contract `../../rive-claude-local.md`.
 Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
-## R1 · Lens glyph morph — BLOCKED: rive mcp
+## R1 · Lens glyph morph — produced, awaiting Terra
 
-Not produced yet. The Rive MCP server answers (`session_info` returned
-`success: true`), but the editor has **no file open** (`openTabs: []`,
-`getCurrentFile` → `No file context available`). The MCP surface has no
-command to create or open a file, so `lens-glyph` cannot be started from
-this session.
+- **File:** `lens-glyph.riv`, SHA-256 `8c041a7d6618c74d3242901a33f791161a876e388f1c58f59b99dfc518bfca12` (17 KB runtime export).
+- **Source (master, outside git):** Rive editor file id `2756381` ("Untitled", founder account), built through the Rive MCP. No `.rev` backup in git.
+- **State machine** `lens` on artboard `lens-glyph-48`: states `ygg_idle`, `to_arbor`, `arbor_idle`, `to_ygg`. Entry goes to `ygg_idle` (`isArbor == false`) or straight to `arbor_idle` (`isArbor == true`); `to_*` exit at 100 % into the idle.
+- **Input:** view model `LensGlyph`, Boolean `isArbor`. Colour slots: `colorYgg`, `colorArbor` (colour properties bound to the two strokes). The default instance holds neutral black `#000000` for both slots; no accent colour is baked into the file. The page binds both slots to the accent tokens at runtime.
+- **Motion:** 600 ms (36 frames at 60 fps), cubic-bezier(0.16, 1, 0.3, 1) expo-out on every key. Strokes only: two stroke shapes (`ink-ygg`, round caps; `ink-arbor`, square caps and miter joins) morph the same vertices. `ink-arbor` cross-fades over `ink-ygg`, so each idle shows exactly one prototype stroke style. Mapping: trunk extends 12.5 → 3.5; the left upper and left lower curves fold into Arbor's left branch; the right upper curve becomes the right upper branch; the top sprout slides down into the right lower branch.
+- **Sizes:** geometry lives in 24-unit space inside the group `glyph`, scaled 200 % / 100 % / 75 %. The editor file has three artboards: `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`. **Known gap:** the MCP runtime export emitted only `lens-glyph-48`; the duplicated 24 and 18 artboards were not written into the `.riv`. The 18 and 24 posters are the 48 artboard rendered at those sizes; its geometry is identical, because the 24 and 18 artboards are scaled copies. The export also carries Rive's own `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards; they do not draw on `lens-glyph-48`.
 
-Founder step to unblock: in the Rive desktop app, create a new blank file
-named `lens-glyph` (File → New file) and leave its tab active, then tell the
-lane to resume.
+### Evidence
 
-Targets recorded for the resume (from `prototype/project/Main.dc.html`, viewBox 24):
+| File | SHA-256 |
+|---|---|
+| `lens-glyph-48-ygg_idle@2x.webp` | `cf0dcfb3cf94b2aaff65844c4c3fcb3e830c232e9435fd9fa53be393f8f56eeb` |
+| `lens-glyph-48-arbor_idle@2x.webp` | `a95a2faa0d816334935fd10451ac8904ef23f9d2fa3651732f509c9b280c8ea6` |
+| `lens-glyph-24-ygg_idle@2x.webp` | `9dd7b2bec6e01962f519b0a7341fe56659ead5d4525f0f54f087eb7ed688ad52` |
+| `lens-glyph-24-arbor_idle@2x.webp` | `5136d67c4f617aa507d6707d73d63a897868858c1a4ecf3c2478c4e2d5261922` |
+| `lens-glyph-18-ygg_idle@2x.webp` | `497d70a63c6cc8139035ed70eccef84143e55c023f98feacf798b2ec02dc0a81` |
+| `lens-glyph-18-arbor_idle@2x.webp` | `87d85c00bc83ab506a7453f1fdd1fafcd09ce28ff6c8f0271f0cd1606aa6c0a6` |
+| `lens-glyph-48@8x-to_arbor.webm` (50 KB, 0.75 s, VP9 + alpha) | `375cd275eb7c47e129969beeee6eda2fa3c25aef63a1f4d32d59c109e91bb3a2` |
+| `lens-glyph-48@8x-to_ygg.webm` (65 KB) | `51713ecb6b1e3a8d2021483c11de5ff50cb7119c8f16eb1278cdd3a444d31d1c` |
+| `lens-glyph-overlay-48@8x.webp` (prototype SVG = red, Rive = blue, overlap = black) | `20371b166a354f8a1ea1f4ce8ad56ebbd5dd7326ddac6db139d20c5db6435bff` |
+| `lens-glyph-18-mono-1x-nearest8x.webp` (18 px 1× render, black, nearest-neighbour ×8) | `6266b5be30d075e77496d48b560eb6cf507c1b99a1aeec4addc4e1378c2522b3` |
 
-- `.ln-ygg`: `M12 21v-8.5 M12 12.5C12 8.6 8.7 6.4 4.6 5.6 M12 12.5c0-4.1 3.1-6.6 7.4-7.6 M12 16.3c-2.1-1.5-4.6-1.9-6.8-1.4 M12 9.2c.2-2 1.1-4 2.6-5.6`; stroke 1.6, round caps.
-- `.ln-arbor`: `M12 21V3.5 M12 15.5L6.5 10V6.5 M12 11l4.6-4.6h2.4 M12 18.5l3.6-3.6v-2.4`; stroke 1.6, miter joins, square caps.
+Render method: `@rive-app/canvas-advanced` in Chrome, playing state machine `lens` (posters and recording frames). The prototype paths were drawn with Canvas `Path2D` at the same stroke width, caps and joins (`Main.dc.html` `.ln-ygg` / `.ln-arbor`).
+
+### Acceptance
+
+| Check | Result |
+|---|---|
+| Both idles overlay the prototype SVGs within 0.5 px at 48 px | **Pass.** At 8× (384 px) the 50 %-coverage masks differ by 37 px for `ygg_idle`, with a maximum distance to the SVG edge of 0.125 px at 48 px; `arbor_idle` differs by 0 px. The 48 px 1× alpha mean difference is 0.0025 (Ygg) and 0.0 (Arbor). |
+| Endpoints never overshoot | **Pass by construction.** Every key uses cubic-bezier(0.16, 1, 0.3, 1); both y control values are 1, so progress is monotone in [0, 1] and every vertex stays on the segment between its two idle positions. |
+| Legible in monochrome at 18 px | See `lens-glyph-18-mono-1x-nearest8x.webp`; left to Terra. |
+| State machine runs | `simulateStateMachine`: Entry → `ygg_idle` → (`isArbor`) `to_arbor` (36 frames) → `arbor_idle` → `to_ygg` (36 frames) → `ygg_idle`; Entry with `isArbor=true` → `arbor_idle`. Checked on the 48 and 18 artboards. |
+| Strokes only, no baked colour | Strokes only. Both stroke colours are data-bound; the default instance is neutral black. |
 
 ## R2 · Milim field-note idle — BLOCKED: no glance state (per contract, nothing drawn)
 
