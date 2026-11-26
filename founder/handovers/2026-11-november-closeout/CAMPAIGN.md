@@ -64,14 +64,14 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 
 | Lane | Issue | Owner | Branch → base | Worktree | Status |
 |---|---|---|---|---|---|
-| C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics | `~/nov-wt/campaign` | dispatched |
-| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
-| P1-DOCS design intent | #2484 | Agy team A (Neon + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
-| P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | `~/nov-wt/skill` | dispatched |
+| C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics (PR #2529, kept open as the living record) | `~/nov-wt/campaign` | open |
+| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`) | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
+| P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
+| P1-SKILL drift | #2485 | Agy solo B (herdr `nov-agy-skill`; Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | `~/nov-wt/skill` | dispatched |
 | P1-IMG A1–A5 | #2482 | — | — | — | **blocked** (LR-2) |
 | P1-RIVE R1–R3 | #2483 | — | — | — | **blocked** (LR-3) |
 | P1-3D Blender canon | #2463 | — | — | — | blocked with A1 (Blender part of A1; gold-canon status founder-owned) |
-| E-COND conductor | #2194 | Agy solo B, after P1-SKILL | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/skill` (reused) | queued |
+| E-COND conductor | #2194 | Agy team B (Neon + one Hydrogen High), after P1-SKILL frees the seat | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | queued (brief `lanes/E-COND.brief.md`) |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
 
