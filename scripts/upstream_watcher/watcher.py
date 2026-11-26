@@ -794,17 +794,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     report["unavailable"] = unavailable
     if args.scheduled_repo_envelope:
-        # A repository with a legacy umbrella is held wholesale (exit 0, no
-        # write) until a separately approved migration. Surface every held
-        # repository so new upstream releases there are never silently dropped.
-        for row in report.get("repositories", []):
-            if row.get("outcome") != "held" or row.get("action") in {"noop", "suppressed-processed"}:
-                continue
-            legacy = sorted({h.get("issue") for h in row.get("knownLegacyHolds", []) if h.get("issue")})
-            refs = ", ".join(f"#{n}" for n in legacy) or "none recorded"
-            print(f"::warning title=upstream-watcher held repository::{row.get('repository')} has a pending "
-                  f"'{row.get('action')}' that was not written (legacy umbrella(s): {refs}); "
-                  "it needs a separately approved legacy migration.")
+        warnHeldRepositories(report)
     # Bootstrap observations share the same verified-repository envelope and
     # exact per-named approval scope. Never run the old per-suite bootstrap writer.
     _write_report(report, args.report)
@@ -812,6 +802,32 @@ def main(argv: list[str] | None = None) -> int:
                                              "retainedCandidates", "unknownEvidence")},
                      ensure_ascii=False), file=sys.stderr)
     return code
+
+
+def workflowCommandData(text: str) -> str:
+    """Escape data for a GitHub workflow command (``%``, CR, LF)."""
+    return str(text).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def warnHeldRepositories(report: dict) -> None:
+    """Surface every held repository the scheduled envelope run reached.
+
+    A repository with a legacy umbrella is held wholesale (no write) until a
+    separately approved migration. The annotation names the upstream versions
+    found, so a new release reads differently from yesterday's. A run that
+    stops early with exit 3 reports only the repositories it reached.
+    """
+    for row in report.get("repositories", []):
+        if row.get("outcome") != "held" or row.get("action") in {"noop", "suppressed-processed"}:
+            continue
+        legacy = sorted({h.get("issue") for h in row.get("knownLegacyHolds", []) if h.get("issue")})
+        refs = ", ".join(f"#{n}" for n in legacy) or "none recorded"
+        versions = sorted({f"{f.get('skillId')}@{f.get('newVersion')}" for f in row.get("findings", [])
+                           if f.get("newVersion") and f.get("action") != "suppressed-processed"})
+        found = ", ".join(versions) or "no new version"
+        message = (f"{row.get('repository')} is held: legacy umbrella(s) {refs} pending migration; "
+                   f"upstream found {found}; nothing was written.")
+        print(f"::warning title=upstream-watcher held repository::{workflowCommandData(message)}")
 
 
 if __name__ == "__main__":
