@@ -10,7 +10,8 @@
     if (cls) el.className = cls;
     return el;
   };
-  const isPublic = doc => doc && !doc.classified && parseInt(doc.level, 10) >= 2;
+  // The index's `classified` means mapped to a capability; public standing is separate.
+  const isPublic = doc => doc && parseInt(doc.level, 10) >= 2;
   const label = doc => isPublic(doc) ? doc.id : 'Classified subject';
   const link = (text, href) => { const a = node('a', text); a.href = href; return a; };
   const dossierUrl = id => './report.html?lens=arbor&id=' + encodeURIComponent(id);

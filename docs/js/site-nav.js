@@ -124,7 +124,7 @@
   var MOUNTS = window.GAIA_MOUNTS || [
     'named', 'en', 'badges', 'u', 'samples', 'graph',
     'evidence', 'share', 'trust', 'api', 'codex', 'trending', 'heroes',
-    'reports', 'benchmarks',
+    'reports', 'benchmarks', 'observatory', 'changelog',
   ];
   var segs = window.location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
   var lastSeg = segs[segs.length - 1] || '';
@@ -1504,4 +1504,23 @@
       }
     }
   });
+
+  // These pages are generated; load their alternate Arbor view without rewriting HTML.
+  if (document.body.matches('.profile-page, .profile-directory-page') && document.currentScript) {
+    var peopleSource = new URL('arbor-people.js', document.currentScript.src);
+    peopleSource.search = new URL(document.currentScript.src).search;
+    var peopleStyles = new URL('../css/arbor-people.css', peopleSource);
+    peopleStyles.search = peopleSource.search;
+    var sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = peopleStyles.href;
+    document.head.appendChild(sheet);
+    var loadPeopleView = function () {
+      var script = document.createElement('script');
+      script.src = peopleSource.href;
+      document.head.appendChild(script);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadPeopleView, { once: true });
+    else loadPeopleView();
+  }
 })();
