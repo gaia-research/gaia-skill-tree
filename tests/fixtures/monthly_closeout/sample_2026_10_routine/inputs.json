@@ -36,6 +36,7 @@
     "receipt": "fixture-meta-sweep-13d-2026-10",
     "independentVerifications": [
       {
+        "findingId": "mf-alice-rank-up-2026-10",
         "targetId": "alice/code-reviewer",
         "verifier": "fixture-independent-audit",
         "outcome": "verified",
@@ -65,6 +66,7 @@
   ],
   "metaFindings": [
     {
+      "findingId": "mf-alice-rank-up-2026-10",
       "targetId": "alice/code-reviewer",
       "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
       "verified": true,

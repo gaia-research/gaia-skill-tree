@@ -7,7 +7,7 @@
     "cutoffStatus": "final",
     "verdict": "held",
     "sourceSha": "fixture-sample-2026-10",
-    "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89"
+    "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309"
   },
   "runs": [
     {
@@ -16,7 +16,7 @@
       "cutoffStatus": "final",
       "verdict": "held",
       "sourceSha": "fixture-sample-2026-10",
-      "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89"
+      "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309"
     }
   ]
 }

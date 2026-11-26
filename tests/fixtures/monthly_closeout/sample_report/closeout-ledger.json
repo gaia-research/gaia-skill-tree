@@ -24,8 +24,8 @@
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "215de2dbb5c90c18609e5ce865877cceca667cfe",
-    "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89",
+    "generatorRepoSha": "b41bf4a782abdb27a5b382c3d16ab91f1dfd7ccb",
+    "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309",
     "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",
     "baselineDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json",
@@ -47,6 +47,7 @@
       "receipt": "fixture-meta-sweep-13d-2026-10",
       "independentVerifications": [
         {
+          "findingId": "mf-alice-rank-up-2026-10",
           "targetId": "alice/code-reviewer",
           "verifier": "fixture-independent-audit",
           "outcome": "verified",
@@ -89,6 +90,8 @@
         "evidenceUrls": [
           "https://arxiv.org/abs/2401.00001"
         ],
+        "evidenceDigest": "6f7d54308464675f7329ea7c19d89e209565aae2f8fa0813bec87aad4c6d070a",
+        "contentDigest": "fbcc687e035285cf6c5b31a725b2a689897c9fa24a969e9201ba6d051616f7ad",
         "disposition": "reviewed-no-change",
         "dispositionProof": "fixture-disposition-code-review-2026-10",
         "reason": "Generic node structure and evidence verified unchanged."
@@ -106,6 +109,8 @@
         "evidenceUrls": [
           "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
         ],
+        "evidenceDigest": "c3f44c1dc720c0d83f96689545ab6557371c4b1483188563d0953a1a3f8c50b6",
+        "contentDigest": "7800ac8c10e3b24d790a46312e77d9769edf74e949c8a77a80a65a69e8aeb8e6",
         "disposition": "reviewed-no-change",
         "dispositionProof": "fixture-disposition-test-automation-2026-10",
         "reason": "Generic node structure and evidence verified unchanged."
@@ -126,6 +131,8 @@
         "evidenceUrls": [
           "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
         ],
+        "evidenceDigest": "61a1d22878649b9c88fb628767a6ba1456124b9295fe41dd9f88d7304935695d",
+        "contentDigest": "6966b73091de6c3a6edfed8ca7695347fde257e9364fc9c78360b143b7e75000",
         "disposition": "reviewed-no-change",
         "dispositionProof": "fixture-disposition-ci-quality-pipeline-2026-10",
         "reason": "Fusion prerequisites and evidence verified unchanged."
@@ -139,6 +146,9 @@
         "status": "named",
         "isSuite": false,
         "suiteComponents": [],
+        "links": {
+          "github": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md"
+        },
         "path": "registry/named/alice/code-reviewer.md",
         "evidenceCount": 2,
         "evidenceTypes": [
@@ -149,6 +159,8 @@
           "https://github.com/alice/code-reviewer",
           "https://github.com/alice/code-reviewer/stargazers"
         ],
+        "evidenceDigest": "7f531273798384fe60373f34f9f6861ff8dd70b98c62b655f98874a90a1267d7",
+        "contentDigest": "dc434ecd30e6e8d65fdeeca0ab8299342c2cde6e9a26c844a42bf4fe1398fe03",
         "disposition": "proposed-change",
         "dispositionProof": "fixture-disposition-alice-code-reviewer-2026-10",
         "reason": "Ratified rank-up 1\u2605 -> 2\u2605 Named reconciled against PR#2194-fixture-ratified."
@@ -162,6 +174,9 @@
         "status": "named",
         "isSuite": false,
         "suiteComponents": [],
+        "links": {
+          "github": "https://github.com/bob/test-runner/blob/main/fixture.skill.md"
+        },
         "path": "registry/named/bob/test-runner.md",
         "evidenceCount": 2,
         "evidenceTypes": [
@@ -172,6 +187,8 @@
           "https://github.com/bob/test-runner",
           "https://github.com/bob/test-runner/stargazers"
         ],
+        "evidenceDigest": "c12de78354b26390f0bdbe84c8342cbcb2c330249ef1881977a06f9f1d907ebe",
+        "contentDigest": "4fb4bf4b740420d574f6e72d43646ef6c2d4f89b74ceb7863a0d5ffc6e2e8c4e",
         "disposition": "reviewed-no-change",
         "dispositionProof": "fixture-disposition-bob-test-runner-2026-10",
         "reason": "Reviewed 3\u2605 Evolved evidence and contested challenger without canonical penalty."
@@ -188,6 +205,9 @@
           "alice/code-reviewer",
           "bob/test-runner"
         ],
+        "links": {
+          "github": "https://github.com/carol/quality-suite/blob/main/fixture.skill.md"
+        },
         "path": "registry/named/carol/quality-suite.md",
         "evidenceCount": 3,
         "evidenceTypes": [
@@ -200,6 +220,8 @@
           "https://github.com/carol/quality-suite/stargazers",
           "https://github.com/carol/quality-suite"
         ],
+        "evidenceDigest": "61e099fa710d99423197e95e22cb9d224ac56f5800c1b96e21d5cbabd877c0d0",
+        "contentDigest": "1e10587a8edbb82ef2550c6558fdc9e3b90347947d4968e59f52f5a663a97d5a",
         "disposition": "reviewed-no-change",
         "dispositionProof": "fixture-disposition-carol-quality-suite-2026-10",
         "reason": "Reviewed 4\u2605 Extra suite components and evidence rows."
@@ -210,7 +232,7 @@
     "duplicateEvidence": [],
     "errors": [],
     "coverageComplete": true,
-    "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89"
+    "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309"
   },
   "parity": {
     "passed": true,
@@ -243,7 +265,8 @@
           "id": "alice/code-reviewer",
           "changedFields": [
             "level",
-            "evidence"
+            "evidence",
+            "content"
           ]
         }
       ],
@@ -263,7 +286,9 @@
           "addedUrls": [
             "https://github.com/alice/code-reviewer/stargazers"
           ],
-          "removedUrls": []
+          "removedUrls": [],
+          "beforeDigest": "6a8f8ca96b88331f389f3508ad317ffc950c777e02a8dc6f5b8374e987cc7882",
+          "afterDigest": "7f531273798384fe60373f34f9f6861ff8dd70b98c62b655f98874a90a1267d7"
         }
       ]
     },
@@ -293,6 +318,7 @@
         "autoApplied": false
       },
       {
+        "findingId": "mf-alice-rank-up-2026-10",
         "targetId": "alice/code-reviewer",
         "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
         "verified": true,
@@ -402,7 +428,9 @@
           "evidenceCount": 1,
           "evidenceUrls": [
             "https://arxiv.org/abs/2401.00001"
-          ]
+          ],
+          "evidenceDigest": "6f7d54308464675f7329ea7c19d89e209565aae2f8fa0813bec87aad4c6d070a",
+          "contentDigest": "fbcc687e035285cf6c5b31a725b2a689897c9fa24a969e9201ba6d051616f7ad"
         },
         "test-automation": {
           "id": "test-automation",
@@ -411,7 +439,9 @@
           "evidenceCount": 1,
           "evidenceUrls": [
             "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
-          ]
+          ],
+          "evidenceDigest": "c3f44c1dc720c0d83f96689545ab6557371c4b1483188563d0953a1a3f8c50b6",
+          "contentDigest": "7800ac8c10e3b24d790a46312e77d9769edf74e949c8a77a80a65a69e8aeb8e6"
         },
         "ci-quality-pipeline": {
           "id": "ci-quality-pipeline",
@@ -423,7 +453,9 @@
           "evidenceCount": 1,
           "evidenceUrls": [
             "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
-          ]
+          ],
+          "evidenceDigest": "61a1d22878649b9c88fb628767a6ba1456124b9295fe41dd9f88d7304935695d",
+          "contentDigest": "6966b73091de6c3a6edfed8ca7695347fde257e9364fc9c78360b143b7e75000"
         }
       },
       "namedSkills": {
@@ -434,11 +466,16 @@
           "level": "2\u2605",
           "status": "named",
           "suiteComponents": [],
+          "links": {
+            "github": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md"
+          },
           "evidenceCount": 2,
           "evidenceUrls": [
             "https://github.com/alice/code-reviewer",
             "https://github.com/alice/code-reviewer/stargazers"
-          ]
+          ],
+          "evidenceDigest": "7f531273798384fe60373f34f9f6861ff8dd70b98c62b655f98874a90a1267d7",
+          "contentDigest": "dc434ecd30e6e8d65fdeeca0ab8299342c2cde6e9a26c844a42bf4fe1398fe03"
         },
         "bob/test-runner": {
           "id": "bob/test-runner",
@@ -447,11 +484,16 @@
           "level": "3\u2605",
           "status": "named",
           "suiteComponents": [],
+          "links": {
+            "github": "https://github.com/bob/test-runner/blob/main/fixture.skill.md"
+          },
           "evidenceCount": 2,
           "evidenceUrls": [
             "https://github.com/bob/test-runner",
             "https://github.com/bob/test-runner/stargazers"
-          ]
+          ],
+          "evidenceDigest": "c12de78354b26390f0bdbe84c8342cbcb2c330249ef1881977a06f9f1d907ebe",
+          "contentDigest": "4fb4bf4b740420d574f6e72d43646ef6c2d4f89b74ceb7863a0d5ffc6e2e8c4e"
         },
         "carol/quality-suite": {
           "id": "carol/quality-suite",
@@ -463,12 +505,17 @@
             "alice/code-reviewer",
             "bob/test-runner"
           ],
+          "links": {
+            "github": "https://github.com/carol/quality-suite/blob/main/fixture.skill.md"
+          },
           "evidenceCount": 3,
           "evidenceUrls": [
             "https://github.com/carol/quality-suite/blob/main/fixture.skill.md",
             "https://github.com/carol/quality-suite/stargazers",
             "https://github.com/carol/quality-suite"
-          ]
+          ],
+          "evidenceDigest": "61e099fa710d99423197e95e22cb9d224ac56f5800c1b96e21d5cbabd877c0d0",
+          "contentDigest": "1e10587a8edbb82ef2550c6558fdc9e3b90347947d4968e59f52f5a663a97d5a"
         }
       }
     }

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -11,20 +10,17 @@ from urllib.parse import urlsplit
 
 import yaml
 
-from .schema import CANONICAL_EVIDENCE_TYPES, EVIDENCE_TYPE_ALIASES, RECORD_DISPOSITIONS
+from .schema import (
+    CANONICAL_EVIDENCE_TYPES,
+    EVIDENCE_TYPE_ALIASES,
+    RECORD_DISPOSITIONS,
+    compute_content_digest,
+    compute_evidence_digest,
+    compute_inventory_digest,
+    normalize_url,
+)
 
 _STAR_LEVEL_RE = re.compile(r"^([0-6])★$")
-
-
-def normalize_url(url: str) -> str:
-    """Normalize an HTTPS URL for intra-skill duplicate detection."""
-    parsed = urlsplit(url.strip())
-    scheme = parsed.scheme.lower()
-    host = (parsed.hostname or "").lower()
-    port = f":{parsed.port}" if parsed.port else ""
-    path = parsed.path.rstrip("/") or "/"
-    query = f"?{parsed.query}" if parsed.query else ""
-    return f"{scheme}://{host}{port}{path}{query}"
 
 
 def _validate_https_url(
@@ -65,27 +61,28 @@ def _parse_star_count(level: Any) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def _parse_named_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
+def _parse_named_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str, str | None]:
     try:
         content = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        return None, f"unreadable file: {exc}"
+        return None, "", f"unreadable file: {exc}"
 
     if not content.startswith("---"):
-        return None, "missing opening YAML frontmatter delimiter '---'"
+        return None, content.strip(), "missing opening YAML frontmatter delimiter '---'"
 
     parts = content.split("---", 2)
     if len(parts) < 3:
-        return None, "missing closing YAML frontmatter delimiter '---'"
+        return None, content.strip(), "missing closing YAML frontmatter delimiter '---'"
 
+    body = parts[2].strip()
     try:
         data = yaml.safe_load(parts[1])
     except yaml.YAMLError as exc:
-        return None, f"malformed YAML frontmatter: {exc}"
+        return None, body, f"malformed YAML frontmatter: {exc}"
 
     if not isinstance(data, dict):
-        return None, "YAML frontmatter must be a mapping"
-    return data, None
+        return None, body, "YAML frontmatter must be a mapping"
+    return data, body, None
 
 
 def _validate_evidence_rows(
@@ -227,27 +224,8 @@ def _resolve_disposition(
     return disp, reason, proof_or_receipt, None
 
 
-def _compute_inventory_digest(records: list[dict[str, Any]]) -> str:
-    canonical = sorted(
-        (
-            {
-                "kind": rec["kind"],
-                "id": rec["id"],
-                "type": rec.get("type"),
-                "level": rec.get("level"),
-                "genericSkillRef": rec.get("genericSkillRef"),
-                "prerequisites": rec.get("prerequisites", []),
-                "suiteComponents": rec.get("suiteComponents", []),
-                "evidenceCount": rec.get("evidenceCount", 0),
-                "evidenceUrls": rec.get("evidenceUrls", []),
-                "disposition": rec.get("disposition"),
-            }
-            for rec in records
-        ),
-        key=lambda item: (item["kind"], item["id"]),
-    )
-    payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+def _build_error_record_digests(raw_payload: Any) -> tuple[str, str]:
+    return compute_evidence_digest(None), compute_content_digest(raw_payload)
 
 
 def build_coverage_manifest(
@@ -295,13 +273,15 @@ def build_coverage_manifest(
             generic_total += 1
             fallback_id = node_path.stem
             try:
-                node_data = json.loads(node_path.read_text(encoding="utf-8"))
+                raw_node_text = node_path.read_text(encoding="utf-8")
+                node_data = json.loads(raw_node_text)
             except (OSError, UnicodeError, json.JSONDecodeError) as exc:
                 reason = f"malformed or unreadable JSON: {exc}"
                 errors.append(f"generic {fallback_id} ({rel_path}): {reason}")
                 missing_coverage.append(
                     {"kind": "generic", "id": fallback_id, "path": rel_path, "reason": reason}
                 )
+                ev_digest, cont_digest = _build_error_record_digests({"path": rel_path, "error": reason})
                 records.append(
                     {
                         "kind": "generic",
@@ -312,6 +292,8 @@ def build_coverage_manifest(
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
+                        "evidenceDigest": ev_digest,
+                        "contentDigest": cont_digest,
                     }
                 )
                 generic_missing += 1
@@ -323,6 +305,7 @@ def build_coverage_manifest(
                 missing_coverage.append(
                     {"kind": "generic", "id": fallback_id, "path": rel_path, "reason": reason}
                 )
+                ev_digest, cont_digest = _build_error_record_digests(node_data)
                 records.append(
                     {
                         "kind": "generic",
@@ -333,6 +316,8 @@ def build_coverage_manifest(
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
+                        "evidenceDigest": ev_digest,
+                        "contentDigest": cont_digest,
                     }
                 )
                 generic_missing += 1
@@ -356,6 +341,8 @@ def build_coverage_manifest(
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
+                        "evidenceDigest": compute_evidence_digest(node_data.get("evidence")),
+                        "contentDigest": compute_content_digest(node_data),
                     }
                 )
                 generic_missing += 1
@@ -373,6 +360,8 @@ def build_coverage_manifest(
                 errors=errors,
             )
             evidence_row_total += row_count
+            ev_digest = compute_evidence_digest(node_data.get("evidence"))
+            cont_digest = compute_content_digest(node_data)
 
             disp, disp_reason, disp_proof, disp_err = _resolve_disposition(
                 node_id, "generic", rel_path, effective_dispositions
@@ -405,6 +394,8 @@ def build_coverage_manifest(
                     "evidenceCount": row_count,
                     "evidenceTypes": ev_types,
                     "evidenceUrls": ev_urls,
+                    "evidenceDigest": ev_digest,
+                    "contentDigest": cont_digest,
                     "disposition": disp,
                     "dispositionProof": disp_proof,
                     "reason": disp_reason,
@@ -418,13 +409,14 @@ def build_coverage_manifest(
             rel_path = named_path.relative_to(root).as_posix()
             named_total += 1
             fallback_id = f"{named_path.parent.name}/{named_path.stem}"
-            fm, fm_err = _parse_named_frontmatter(named_path)
+            fm, body, fm_err = _parse_named_frontmatter(named_path)
             if fm is None:
                 reason = fm_err or "invalid YAML frontmatter"
                 errors.append(f"named {fallback_id} ({rel_path}): {reason}")
                 missing_coverage.append(
                     {"kind": "named", "id": fallback_id, "path": rel_path, "reason": reason}
                 )
+                ev_digest, cont_digest = _build_error_record_digests({"path": rel_path, "body": body, "error": reason})
                 records.append(
                     {
                         "kind": "named",
@@ -435,6 +427,9 @@ def build_coverage_manifest(
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
+                        "evidenceDigest": ev_digest,
+                        "contentDigest": cont_digest,
+                        "links": {},
                     }
                 )
                 named_missing += 1
@@ -481,11 +476,14 @@ def build_coverage_manifest(
                 errors=errors,
             )
             evidence_row_total += row_count
+            ev_digest = compute_evidence_digest(fm.get("evidence"))
+            cont_digest = compute_content_digest({"frontmatter": fm, "body": body})
+            raw_links = fm.get("links")
+            links_obj = dict(raw_links) if isinstance(raw_links, dict) else {}
 
             stars = _parse_star_count(level)
             if stars is not None and stars >= 3 and not is_suite:
-                links = fm.get("links")
-                github_link = links.get("github") if isinstance(links, dict) else None
+                github_link = raw_links.get("github") if isinstance(raw_links, dict) else None
                 link_ok, _, link_err = _validate_https_url(
                     github_link, require_github_blob=True
                 )
@@ -518,6 +516,7 @@ def build_coverage_manifest(
                         "status": fm.get("status"),
                         "isSuite": is_suite,
                         "suiteComponents": list(suite_components) if is_suite else [],
+                        "links": links_obj,
                         "path": rel_path,
                         "disposition": "missing-coverage",
                         "dispositionProof": "",
@@ -525,6 +524,8 @@ def build_coverage_manifest(
                         "evidenceCount": row_count,
                         "evidenceTypes": ev_types,
                         "evidenceUrls": ev_urls,
+                        "evidenceDigest": ev_digest,
+                        "contentDigest": cont_digest,
                     }
                 )
                 named_missing += 1
@@ -558,10 +559,13 @@ def build_coverage_manifest(
                     "status": fm.get("status"),
                     "isSuite": is_suite,
                     "suiteComponents": list(suite_components) if is_suite else [],
+                    "links": links_obj,
                     "path": rel_path,
                     "evidenceCount": row_count,
                     "evidenceTypes": ev_types,
                     "evidenceUrls": ev_urls,
+                    "evidenceDigest": ev_digest,
+                    "contentDigest": cont_digest,
                     "disposition": disp,
                     "dispositionProof": disp_proof,
                     "reason": disp_reason,
@@ -597,5 +601,5 @@ def build_coverage_manifest(
         "duplicateEvidence": duplicate_evidence,
         "errors": errors,
         "coverageComplete": coverage_complete,
-        "inventoryDigest": _compute_inventory_digest(records),
+        "inventoryDigest": compute_inventory_digest(records),
     }

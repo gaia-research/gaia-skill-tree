@@ -53,8 +53,8 @@ These checks are **required every month (including quiet months)** regardless of
 | Required Surface | Canonical Skill | Fail-Closed Rule |
 |---|---|---|
 | Whole-corpus 13-dimension Meta sweep | `gaia-meta-sweep` | Require `metaSweep.dimensionsRun == 13` and non-empty `receipt`. If unavailable, record missing coverage in `closeout-ledger.json` and `closeout-report.md` and NEVER claim completion or `pass`. |
-| Traceable independent verification of material findings | `gaia-audit` | Record independent verification receipts under `metaSweep.independentVerifications` for material findings; never auto-apply unapproved canonical actions. |
-| Rendered desktop + mobile/focus preview + JSON parity | `gaia-preview` | Verify rendered desktop and mobile/focus captures (`publicSurfaceVerification.desktopCaptured: true`, `mobileCaptured: true`, non-empty `receipt`) alongside JSON parity. If any preview surface is unavailable, record exact limitation in `closeout-ledger.json` and `closeout-report.md` and NEVER claim completion or `pass`. |
+| Traceable independent verification of material findings | `gaia-audit` | Record independent verification receipts under `metaSweep.independentVerifications` bound 1-to-1 by `(findingId, targetId)` for every material finding; never auto-apply unapproved canonical actions. |
+| Rendered desktop + mobile/focus preview + JSON parity | `gaia-preview` | Verify rendered desktop and mobile/focus captures (`publicSurfaceVerification.desktopCaptured: true`, `mobileCaptured: true`, `captureKind: "live-browser"` on live runs, non-empty `receipt`) alongside JSON parity. If any preview surface is unavailable, record exact limitation in `closeout-ledger.json` and `closeout-report.md` and NEVER claim completion or `pass`. |
 
 ## Conditional Composition Table
 
@@ -79,7 +79,7 @@ Invoke additional canonical skills when monthly signals or explicit operator req
 
 Cost-amplifying scaffolding (`checkpoint.json` resume state, phased deterministic checks before report synthesis, per-record disposition receipts, and independent verification of ledger invariants) is retained because cheaper workers and long monthly reconciliations otherwise drop edge-case records or silently accept partial coverage.
 
-1. **[Run - strict] Pin clean source snapshot, month window, cutoff, and baseline:** Verify git HEAD (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, `--now` (UTC), and `--baseline` prior snapshot/ledger.
+1. **[Run - strict] Pin clean source snapshot, month window, cutoff, and baseline:** Verify git HEAD (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, `--now` (UTC), and `--baseline` prior snapshot/ledger. Production live runs require a clean Git repository root and `publicSurfaceVerification.captureKind: "live-browser"`; `--fixture` (with `--source-sha fixture-*` and optional `captureKind: "fixture-simulated"`) is reserved strictly for non-production fixture runs.
 2. **[Run - strict] Execute mandatory 13-dimension Meta sweep, independent finding verification, canonical consistency checks + isolated rehearsal, and desktop/mobile preview:** Every month (including quiet months), run `gaia-meta-sweep`, independently verify material findings via `gaia-audit`, run canonical consistency checks plus isolated publication rehearsal, and inspect rendered desktop and mobile/focus captures of `docs/` via `gaia-preview` alongside JSON parity (`docs/graph/ledger/data.json`, `docs/api/v1/leaderboard.json`, `docs/graph/named/index.json`). If any sweep, verification, or preview surface is unavailable, record the exact missing coverage/limitation and NEVER claim completion or `pass`.
 
 ```bash

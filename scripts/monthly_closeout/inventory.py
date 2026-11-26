@@ -4,8 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from .coverage import normalize_url
-from .schema import HUMAN_GATED_BOUNDARIES, ITEM_STAGES
+from .schema import (
+    HUMAN_GATED_BOUNDARIES,
+    ITEM_STAGES,
+    compute_finding_id,
+    compute_inventory_digest,
+    compute_snapshot_digest,
+    normalize_url,
+)
 
 _RANK_KINDS = frozenset({"rank-correction", "rank-delta", "rank-change"})
 _DICT_INPUT_KEYS = ("dispositions", "metaSweep", "publicSurfaceVerification")
@@ -32,6 +38,8 @@ def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict
                 "prerequisites": list(rec.get("prerequisites", [])),
                 "evidenceCount": rec.get("evidenceCount", 0),
                 "evidenceUrls": list(rec.get("evidenceUrls", [])),
+                "evidenceDigest": rec.get("evidenceDigest"),
+                "contentDigest": rec.get("contentDigest"),
             }
         elif rec.get("kind") == "named":
             named_skills[rec["id"]] = {
@@ -41,8 +49,11 @@ def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict
                 "level": rec.get("level"),
                 "status": rec.get("status"),
                 "suiteComponents": list(rec.get("suiteComponents", [])),
+                "links": dict(rec.get("links") or {}),
                 "evidenceCount": rec.get("evidenceCount", 0),
                 "evidenceUrls": list(rec.get("evidenceUrls", [])),
+                "evidenceDigest": rec.get("evidenceDigest"),
+                "contentDigest": rec.get("contentDigest"),
             }
     return {"generics": generics, "namedSkills": named_skills}
 
@@ -50,14 +61,20 @@ def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict
 def _validate_records_list(records: Any, label: str) -> str | None:
     if not isinstance(records, list):
         return f"{label} must be a list of record objects"
+    seen: set[tuple[str, str]] = set()
     for idx, rec in enumerate(records):
         if not isinstance(rec, dict):
             return f"{label}[{idx}] must be an object/dict"
-        if rec.get("kind") not in ("generic", "named"):
-            return f"{label}[{idx}] has invalid kind {rec.get('kind')!r}"
+        kind = rec.get("kind")
+        if kind not in ("generic", "named"):
+            return f"{label}[{idx}] has invalid kind {kind!r}"
         rec_id = rec.get("id")
         if not isinstance(rec_id, str) or not rec_id.strip():
             return f"{label}[{idx}] missing non-empty string 'id'"
+        key = (kind, rec_id.strip())
+        if key in seen:
+            return f"{label}[{idx}] duplicate record ({kind}, {rec_id.strip()!r})"
+        seen.add(key)
     return None
 
 
@@ -90,12 +107,42 @@ def _extract_baseline_snapshot(
         err = _validate_records_list(cov.get("records"), "baseline.coverage.records")
         if err:
             return None, False, [err], "invalid"
+        recomputed = compute_inventory_digest(cov["records"])
+        if "inventoryDigest" in cov:
+            claimed = cov.get("inventoryDigest")
+            if not isinstance(claimed, str) or claimed != recomputed:
+                return (
+                    None,
+                    False,
+                    [f"baseline.coverage.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"],
+                    "invalid",
+                )
+        snap_section = baseline.get("sourceSnapshot")
+        if isinstance(snap_section, dict) and "inventoryDigest" in snap_section:
+            snap_digest = snap_section.get("inventoryDigest")
+            if not isinstance(snap_digest, str) or snap_digest != recomputed:
+                return (
+                    None,
+                    False,
+                    [f"baseline.sourceSnapshot.inventoryDigest mismatch: expected {recomputed}, got {snap_digest!r}"],
+                    "invalid",
+                )
         return _snapshot_from_coverage(cov), True, [], "valid"
 
     if "records" in baseline:
         err = _validate_records_list(baseline.get("records"), "baseline.records")
         if err:
             return None, False, [err], "invalid"
+        if "inventoryDigest" in baseline:
+            claimed = baseline.get("inventoryDigest")
+            recomputed = compute_inventory_digest(baseline["records"])
+            if not isinstance(claimed, str) or claimed != recomputed:
+                return (
+                    None,
+                    False,
+                    [f"baseline.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"],
+                    "invalid",
+                )
         return _snapshot_from_coverage(baseline), True, [], "valid"
 
     if "generics" in baseline or "namedSkills" in baseline:
@@ -105,15 +152,22 @@ def _extract_baseline_snapshot(
         named_err = _validate_snapshot_mapping(baseline.get("namedSkills"), "namedSkills")
         if named_err:
             return None, False, [named_err], "invalid"
-        return (
-            {
-                "generics": dict(baseline["generics"]),
-                "namedSkills": dict(baseline["namedSkills"]),
-            },
-            True,
-            [],
-            "valid",
-        )
+        snap = {
+            "generics": dict(baseline["generics"]),
+            "namedSkills": dict(baseline["namedSkills"]),
+        }
+        if "snapshotDigest" in baseline or "inventoryDigest" in baseline:
+            digest_key = "snapshotDigest" if "snapshotDigest" in baseline else "inventoryDigest"
+            claimed = baseline.get(digest_key)
+            recomputed = compute_snapshot_digest(snap)
+            if not isinstance(claimed, str) or claimed != recomputed:
+                return (
+                    None,
+                    False,
+                    [f"baseline.{digest_key} mismatch: expected {recomputed}, got {claimed!r}"],
+                    "invalid",
+                )
+        return snap, True, [], "valid"
 
     return (
         None,
@@ -160,7 +214,11 @@ def _diff_inventory(
             diffs.append("prerequisites")
         cur_urls = set(cur.get("evidenceUrls", []))
         old_urls = set(old.get("evidenceUrls", []))
-        if cur_urls != old_urls or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0):
+        if (
+            cur_urls != old_urls
+            or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0)
+            or cur.get("evidenceDigest") != old.get("evidenceDigest")
+        ):
             diffs.append("evidence")
             evidence_deltas.append(
                 {
@@ -170,8 +228,12 @@ def _diff_inventory(
                     "afterCount": cur.get("evidenceCount", 0),
                     "addedUrls": sorted(cur_urls - old_urls),
                     "removedUrls": sorted(old_urls - cur_urls),
+                    "beforeDigest": old.get("evidenceDigest"),
+                    "afterDigest": cur.get("evidenceDigest"),
                 }
             )
+        if cur.get("contentDigest") != old.get("contentDigest"):
+            diffs.append("content")
         if diffs:
             generics_changed.append({"id": gid, "changedFields": diffs})
 
@@ -201,7 +263,11 @@ def _diff_inventory(
             )
         cur_urls = set(cur.get("evidenceUrls", []))
         old_urls = set(old.get("evidenceUrls", []))
-        if cur_urls != old_urls or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0):
+        if (
+            cur_urls != old_urls
+            or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0)
+            or cur.get("evidenceDigest") != old.get("evidenceDigest")
+        ):
             diffs.append("evidence")
             evidence_deltas.append(
                 {
@@ -211,8 +277,12 @@ def _diff_inventory(
                     "afterCount": cur.get("evidenceCount", 0),
                     "addedUrls": sorted(cur_urls - old_urls),
                     "removedUrls": sorted(old_urls - cur_urls),
+                    "beforeDigest": old.get("evidenceDigest"),
+                    "afterDigest": cur.get("evidenceDigest"),
                 }
             )
+        if cur.get("contentDigest") != old.get("contentDigest"):
+            diffs.append("content")
         if diffs:
             named_changed.append({"id": nid, "changedFields": diffs})
 
@@ -235,16 +305,21 @@ def _has_approval(item: dict[str, Any]) -> bool:
     return bool(approved_by and approval_ref)
 
 
+def is_material_finding(category: str, kind: str, item: dict[str, Any]) -> bool:
+    """Return True if an input or reconciled item is a material finding requiring independent verification."""
+    return category == "metaFindings" or kind == "meta-finding" or item.get("material") is True
+
+
 def _normalize_input_item(
     category: str,
     raw_item: dict[str, Any],
-) -> tuple[tuple[str, str, str], dict[str, Any]]:
+) -> tuple[tuple[str, str, str, str, bool, str], dict[str, Any]]:
     default_kind, default_stage = _INPUT_CATEGORY_DEFAULTS[category]
     kind = str(raw_item.get("kind") or default_kind).strip()
     target_id = str(raw_item.get("targetId") or raw_item.get("id") or "").strip()
     raw_url = str(raw_item.get("url") or raw_item.get("source") or "").strip()
-    norm_url = normalize_url(raw_url) if raw_url.startswith("https://") else raw_url.lower()
-    dedupe_key = (kind, target_id, norm_url)
+    norm_url = normalize_url(raw_url) if raw_url.lower().startswith("https://") else raw_url.lower()
+    notes = str(raw_item.get("notes") or "").strip()
 
     item = dict(raw_item)
     item["kind"] = kind
@@ -259,6 +334,22 @@ def _normalize_input_item(
         item["boundary"] = boundary
 
     approved = _has_approval(item)
+    is_material = is_material_finding(category, kind, item)
+    finding_id = ""
+    if is_material:
+        finding_id = compute_finding_id(
+            kind, target_id, norm_url, notes, raw_item.get("findingId")
+        )
+        item["findingId"] = finding_id
+
+    dedupe_key = (
+        kind,
+        target_id,
+        norm_url,
+        str(boundary or "").strip(),
+        bool(approved),
+        finding_id if is_material else ("" if norm_url else notes),
+    )
 
     if category == "challengerLeads" or kind == "challenger-lead":
         verified = item.get("verified") is True
@@ -314,7 +405,8 @@ def reconcile_monthly_changes(
     reconciliation_errors: list[str] = list(baseline_errors)
     reconciliation_complete = baseline_status == "valid"
 
-    seen_keys: set[tuple[str, str, str]] = set()
+    seen_keys: dict[tuple[str, str, str, str, bool, str], dict[str, Any]] = {}
+    seen_by_base_key: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     duplicate_input_count = 0
     deduped_items: list[dict[str, Any]] = []
     challenger_leads: list[dict[str, Any]] = []
@@ -386,10 +478,31 @@ def reconcile_monthly_changes(
                 reconciliation_complete = False
                 continue
             dedupe_key, normalized = _normalize_input_item(category, raw_entry)
+            base_key = (
+                normalized["kind"],
+                normalized["targetId"],
+                normalized["normalizedUrl"],
+            )
             if dedupe_key in seen_keys:
-                duplicate_input_count += 1
-                continue
-            seen_keys.add(dedupe_key)
+                prev = seen_keys[dedupe_key]
+                conflict_fields = (
+                    prev.get("disposition") != normalized.get("disposition")
+                    or prev.get("verified") != normalized.get("verified")
+                    or prev.get("stage") != normalized.get("stage")
+                    or prev.get("status") != normalized.get("status")
+                )
+                if conflict_fields:
+                    reconciliation_errors.append(
+                        f"conflicting duplicate input for ({base_key[0]}, {base_key[1]}, {base_key[2] or '<no-url>'})"
+                    )
+                    reconciliation_complete = False
+                else:
+                    duplicate_input_count += 1
+                    continue
+            else:
+                seen_keys[dedupe_key] = normalized
+
+            seen_by_base_key.setdefault(base_key, []).append(normalized)
             deduped_items.append(normalized)
 
             if normalized.get("disposition") == "contested-no-penalty":

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import calendar
+import hashlib
+import json
 import re
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urlsplit
 
 SCHEMA_VERSION = "monthly-closeout-v1"
 
@@ -56,6 +59,123 @@ _RFC3339_UTC_RE = re.compile(
     r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$"
 )
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def normalize_url(url: str) -> str:
+    """Normalize an HTTPS URL for intra-skill duplicate detection."""
+    parsed = urlsplit(url.strip())
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    port = f":{parsed.port}" if parsed.port else ""
+    path = parsed.path.rstrip("/") or "/"
+    query = f"?{parsed.query}" if parsed.query else ""
+    return f"{scheme}://{host}{port}{path}{query}"
+
+
+def compute_finding_id(
+    kind: str,
+    target_id: str,
+    normalized_url: str,
+    notes: str,
+    explicit_finding_id: Any = None,
+) -> str:
+    """Return explicit findingId or derive deterministic 12-hex finding ID."""
+    if isinstance(explicit_finding_id, str) and explicit_finding_id.strip():
+        return explicit_finding_id.strip()
+    digest = hashlib.sha256(
+        f"{normalized_url}|{notes}".encode("utf-8")
+    ).hexdigest()[:12]
+    return f"{kind}:{target_id}:{digest}"
+
+
+def _canonical_evidence_row(row: Any) -> dict[str, Any]:
+    if not isinstance(row, dict):
+        return {"_malformed": str(row)}
+    normalized: dict[str, Any] = {}
+    for key, val in row.items():
+        if key in ("type", "url", "source"):
+            continue
+        normalized[key] = val
+    raw_type = row.get("type")
+    if isinstance(raw_type, str):
+        normalized["type"] = EVIDENCE_TYPE_ALIASES.get(raw_type, raw_type)
+    else:
+        normalized["type"] = raw_type
+    raw_url = row.get("url") if "url" in row else row.get("source")
+    if isinstance(raw_url, str) and raw_url.strip():
+        cleaned = raw_url.strip()
+        normalized["url"] = (
+            normalize_url(cleaned)
+            if cleaned.lower().startswith("https://")
+            else cleaned.lower()
+        )
+    else:
+        normalized["url"] = raw_url
+    return normalized
+
+
+def compute_evidence_digest(raw_evidence: Any) -> str:
+    """Compute SHA-256 digest of canonical sorted normalized evidence rows."""
+    if raw_evidence is None:
+        canonical_rows: Any = []
+    elif not isinstance(raw_evidence, list):
+        canonical_rows = {"_invalid": str(raw_evidence)}
+    else:
+        norm_rows = [_canonical_evidence_row(row) for row in raw_evidence]
+        canonical_rows = sorted(
+            norm_rows,
+            key=lambda item: json.dumps(item, sort_keys=True, separators=(",", ":"), default=str),
+        )
+    payload = json.dumps(canonical_rows, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def compute_content_digest(payload: Any) -> str:
+    """Compute SHA-256 digest of canonical JSON content (node JSON or frontmatter+body)."""
+    serialized = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
+
+def compute_inventory_digest(records: list[dict[str, Any]]) -> str:
+    """Compute canonical SHA-256 digest over coverage records."""
+    canonical = sorted(
+        (
+            {
+                "kind": rec["kind"],
+                "id": rec["id"],
+                "type": rec.get("type"),
+                "level": rec.get("level"),
+                "genericSkillRef": rec.get("genericSkillRef"),
+                "prerequisites": rec.get("prerequisites", []),
+                "suiteComponents": rec.get("suiteComponents", []),
+                "evidenceCount": rec.get("evidenceCount", 0),
+                "evidenceUrls": rec.get("evidenceUrls", []),
+                "evidenceDigest": rec.get("evidenceDigest"),
+                "contentDigest": rec.get("contentDigest"),
+                "disposition": rec.get("disposition"),
+            }
+            for rec in records
+        ),
+        key=lambda item: (item["kind"], item["id"]),
+    )
+    payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def compute_snapshot_digest(snapshot: dict[str, Any]) -> str:
+    """Compute canonical SHA-256 digest over a generics/namedSkills snapshot dict."""
+    payload = json.dumps(
+        {
+            "generics": snapshot.get("generics", {}),
+            "namedSkills": snapshot.get("namedSkills", {}),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+        default=str,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def parse_utc_timestamp(value: str) -> datetime:

@@ -11,20 +11,27 @@ from pathlib import Path
 from typing import Any
 
 from .coverage import build_coverage_manifest
-from .inventory import reconcile_monthly_changes
+from .inventory import (
+    _INPUT_CATEGORY_DEFAULTS,
+    is_material_finding,
+    reconcile_monthly_changes,
+)
 from .parity import check_source_projection_parity
 from .report import (
     determine_verdict,
     render_markdown_report,
     validate_closeout_ledger,
     validate_independent_verifications,
+    validate_run_record,
     write_closeout_artifacts,
 )
 from .schema import (
-    CUTOFF_STATUSES,
+    HEX40_RE,
     MODES,
     SCHEMA_VERSION,
     compute_cutoff_window,
+    compute_finding_id,
+    normalize_url,
     parse_utc_timestamp,
 )
 
@@ -32,6 +39,9 @@ from .schema import (
 def _verify_source_snapshot(
     repo_root: Path,
     explicit_sha: str | None,
+    *,
+    is_fixture: bool = False,
+    generator_repo_sha: str | None = None,
 ) -> dict[str, Any]:
     """Verify source snapshot against git HEAD/cleanliness or explicit fixture SHA."""
     resolved_root = repo_root.resolve()
@@ -119,13 +129,33 @@ def _verify_source_snapshot(
         )
     else:
         source_sha = cleaned_explicit if cleaned_explicit else "unknown"
-        fixture_snapshot = source_sha.startswith("fixture-")
-        has_valid_sha = bool(cleaned_explicit and cleaned_explicit != "unknown")
-        if not has_valid_sha:
+        has_fixture_prefix = source_sha.startswith("fixture-")
+        has_gen_sha = isinstance(generator_repo_sha, str) and bool(
+            HEX40_RE.fullmatch(generator_repo_sha)
+        )
+        fixture_snapshot = bool(is_fixture) and has_fixture_prefix
+        if not is_fixture:
+            snapshot_errors.append(
+                "non-git repository requires --fixture (live runs must execute at a clean git repository root)"
+            )
+        if not cleaned_explicit or cleaned_explicit == "unknown":
             snapshot_errors.append(
                 "non-git repository requires explicit non-empty --source-sha (not 'unknown')"
             )
-        snapshot_verified = has_valid_sha
+        elif not has_fixture_prefix:
+            snapshot_errors.append(
+                f"non-git fixture snapshot requires --source-sha starting with 'fixture-' (got {source_sha!r})"
+            )
+        if not has_gen_sha:
+            snapshot_errors.append(
+                "non-git fixture snapshot requires valid 40-char hex generatorRepoSha"
+            )
+        snapshot_verified = (
+            bool(is_fixture)
+            and has_fixture_prefix
+            and has_gen_sha
+            and len(snapshot_errors) == 0
+        )
 
     try:
         repo_root_value = resolved_root.relative_to(Path.cwd().resolve()).as_posix() or "."
@@ -174,57 +204,65 @@ def _resolve_generator_repo_sha() -> str | None:
     return None
 
 
-def _collect_material_finding_targets(inputs: dict[str, Any] | None) -> list[str]:
-    """Collect deduplicated target IDs for all material findings in inputs."""
+def _collect_material_findings(inputs: dict[str, Any] | None) -> list[tuple[str, str]]:
+    """Collect deduplicated ``(findingId, targetId)`` pairs for all material findings in inputs."""
     if not isinstance(inputs, dict):
         return []
-    targets: list[str] = []
-    seen: set[str] = set()
+    findings: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
 
-    def _add(item: Any) -> None:
-        if not isinstance(item, dict):
-            return
-        raw_target = (
-            item.get("targetId")
-            if "targetId" in item and item.get("targetId") is not None
-            else item.get("id")
-        )
-        tid = (
-            raw_target.strip()
-            if isinstance(raw_target, str) and raw_target.strip()
-            else "<missing-targetId>"
-        )
-        if tid not in seen:
-            seen.add(tid)
-            targets.append(tid)
-
-    raw_mf = inputs.get("metaFindings")
-    if isinstance(raw_mf, list):
-        for item in raw_mf:
-            _add(item)
-
-    for category in ("intakeQueue", "upstreamUpdates"):
+    for category, (default_kind, _default_stage) in _INPUT_CATEGORY_DEFAULTS.items():
         raw_items = inputs.get(category)
-        if isinstance(raw_items, list):
-            for item in raw_items:
-                if isinstance(item, dict) and item.get("material") is True:
-                    _add(item)
+        if not isinstance(raw_items, list):
+            continue
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            kind = str(item.get("kind") or default_kind).strip()
+            if not is_material_finding(category, kind, item):
+                continue
+            raw_target = (
+                item.get("targetId")
+                if "targetId" in item and item.get("targetId") is not None
+                else item.get("id")
+            )
+            tid = (
+                raw_target.strip()
+                if isinstance(raw_target, str) and raw_target.strip()
+                else "<missing-targetId>"
+            )
+            raw_url = str(item.get("url") or item.get("source") or "").strip()
+            norm_url = (
+                normalize_url(raw_url)
+                if raw_url.lower().startswith("https://")
+                else raw_url.lower()
+            )
+            notes = str(item.get("notes") or "").strip()
+            fid = compute_finding_id(kind, tid, norm_url, notes, item.get("findingId"))
+            pair = (fid, tid)
+            if pair not in seen:
+                seen.add(pair)
+                findings.append(pair)
 
-    return targets
+    return findings
 
 
-def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
+def _evaluate_audit_coverage(
+    inputs: dict[str, Any] | None,
+    *,
+    is_fixture: bool = False,
+) -> dict[str, Any]:
     """Extract and validate 13-dimension Meta sweep and desktop/mobile preview receipts."""
     missing: list[str] = []
     meta_sweep = inputs.get("metaSweep") if isinstance(inputs, dict) else None
     public_surface = (
         inputs.get("publicSurfaceVerification") if isinstance(inputs, dict) else None
     )
-    material_targets = _collect_material_finding_targets(inputs)
+    material_findings = _collect_material_findings(inputs)
 
     dimensions_run = 0
     meta_sweep_complete = False
-    verified_targets: set[str] = set()
+    verified_pairs: dict[tuple[str, str], str] = {}
 
     if not isinstance(meta_sweep, dict):
         missing.append("metaSweep missing or not an object (13-dimension sweep required)")
@@ -247,23 +285,31 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
         if not receipt_ok:
             missing.append("metaSweep.receipt missing or empty")
 
-        iv_errors, verified_targets = validate_independent_verifications(
+        iv_errors, verified_pairs = validate_independent_verifications(
             meta_sweep.get("independentVerifications")
         )
         iv_ok = len(iv_errors) == 0
         missing.extend(iv_errors)
 
         verifications_ok = True
-        for tid in material_targets:
-            if tid == "<missing-targetId>" or tid not in verified_targets:
-                missing.append(f"unverified material finding: {tid}")
+        used_receipts: set[str] = set()
+        for fid, tid in material_findings:
+            if tid == "<missing-targetId>" or (fid, tid) not in verified_pairs:
+                missing.append(f"unverified material finding: {fid}")
                 verifications_ok = False
+                continue
+            receipt_val = verified_pairs[(fid, tid)]
+            if receipt_val in used_receipts:
+                missing.append(f"unverified material finding: {fid} (duplicate receipt)")
+                verifications_ok = False
+                continue
+            used_receipts.add(receipt_val)
 
         meta_sweep_complete = dims_ok and receipt_ok and iv_ok and verifications_ok
 
-    if not isinstance(meta_sweep, dict) and material_targets:
-        for tid in material_targets:
-            missing.append(f"unverified material finding: {tid}")
+    if not isinstance(meta_sweep, dict) and material_findings:
+        for fid, _tid in material_findings:
+            missing.append(f"unverified material finding: {fid}")
 
     desktop_captured = False
     mobile_captured = False
@@ -287,15 +333,26 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
             missing.append("publicSurfaceVerification.receipt missing or empty")
 
         raw_capture_kind = public_surface.get("captureKind")
-        capture_kind_ok = True
-        if raw_capture_kind is not None:
-            if not isinstance(raw_capture_kind, str) or not raw_capture_kind.strip():
+        capture_kind_ok = False
+        if not isinstance(raw_capture_kind, str) or not raw_capture_kind.strip():
+            missing.append(
+                "publicSurfaceVerification.captureKind must be a non-empty string"
+            )
+        else:
+            capture_kind = raw_capture_kind.strip()
+            if not is_fixture:
+                if capture_kind != "live-browser":
+                    missing.append(
+                        f"publicSurfaceVerification.captureKind must be 'live-browser' on non-fixture runs (got {capture_kind!r})"
+                    )
+                else:
+                    capture_kind_ok = True
+            elif capture_kind not in ("fixture-simulated", "live-browser"):
                 missing.append(
-                    "publicSurfaceVerification.captureKind must be a non-empty string when provided"
+                    f"publicSurfaceVerification.captureKind must be 'fixture-simulated' or 'live-browser' on fixture runs (got {capture_kind!r})"
                 )
-                capture_kind_ok = False
             else:
-                capture_kind = raw_capture_kind.strip()
+                capture_kind_ok = True
 
         public_surface_verified = (
             desktop_captured and mobile_captured and ps_receipt_ok and capture_kind_ok
@@ -325,9 +382,6 @@ def _load_optional_json(path_str: str | None) -> dict[str, Any] | None:
     if not isinstance(data, dict):
         raise ValueError(f"Expected JSON object in {path_str}")
     return data
-
-
-_VALID_VERDICTS = ("pass", "pass-provisional", "held", "fail")
 
 
 def _load_prior_checkpoint(
@@ -363,29 +417,13 @@ def _load_prior_checkpoint(
 
     prev_dt: datetime | None = None
     for idx, run in enumerate(runs):
-        if not isinstance(run, dict):
-            return [], f"checkpoint.runs[{idx}] must be an object"
-        if run.get("month") != expected_month:
-            return [], (
-                f"checkpoint.runs[{idx}] month mismatch: expected {expected_month!r}, "
-                f"got {run.get('month')!r}"
-            )
-        source_sha = run.get("sourceSha")
-        if not isinstance(source_sha, str) or not source_sha.strip() or source_sha.strip() == "unknown":
-            return [], f"checkpoint.runs[{idx}] requires non-empty sourceSha (not 'unknown')"
-        inv_digest = run.get("inventoryDigest")
-        if not isinstance(inv_digest, str) or not inv_digest.strip():
-            return [], f"checkpoint.runs[{idx}] requires non-empty inventoryDigest"
-        if run.get("verdict") not in _VALID_VERDICTS:
-            return [], f"checkpoint.runs[{idx}] has invalid verdict {run.get('verdict')!r}"
-        if run.get("cutoffStatus") not in CUTOFF_STATUSES:
-            return [], (
-                f"checkpoint.runs[{idx}] has invalid cutoffStatus {run.get('cutoffStatus')!r}"
-            )
-        try:
-            run_dt = parse_utc_timestamp(run.get("runAtUtc", ""))
-        except ValueError as exc:
-            return [], f"checkpoint.runs[{idx}] has invalid runAtUtc: {exc}"
+        run_errors: list[str] = []
+        run_dt = validate_run_record(
+            run, expected_month, idx, run_errors, prefix="checkpoint.runs"
+        )
+        if run_errors:
+            return [], run_errors[0]
+        assert run_dt is not None
         if prev_dt is not None and run_dt < prev_dt:
             return [], f"checkpoint.runs[{idx}] runAtUtc is not in chronological order"
         prev_dt = run_dt
@@ -439,14 +477,23 @@ def _cmd_run(args: argparse.Namespace) -> int:
         coverage, baseline=baseline, inputs=inputs
     )
 
-    source_snapshot = _verify_source_snapshot(repo_root, args.source_sha)
-    source_snapshot["generatorRepoSha"] = _resolve_generator_repo_sha()
+    generator_repo_sha = _resolve_generator_repo_sha()
+    source_snapshot = _verify_source_snapshot(
+        repo_root,
+        args.source_sha,
+        is_fixture=bool(args.fixture),
+        generator_repo_sha=generator_repo_sha,
+    )
+    source_snapshot["generatorRepoSha"] = generator_repo_sha
     source_snapshot["inventoryDigest"] = coverage["inventoryDigest"]
     source_snapshot["repoRootDisplay"] = _display_cli_path(args.repo_root)
     source_snapshot["outDirDisplay"] = _display_cli_path(args.out_dir)
     source_snapshot["baselineDisplay"] = _display_cli_path(args.baseline)
     source_snapshot["inputsDisplay"] = _display_cli_path(args.inputs)
-    audit_coverage = _evaluate_audit_coverage(inputs)
+    audit_coverage = _evaluate_audit_coverage(
+        inputs,
+        is_fixture=bool(source_snapshot.get("fixtureSnapshot")),
+    )
 
     prior_runs, checkpoint_error = _load_prior_checkpoint(
         out_dir, args.resume, cutoff["month"], now_utc=now_utc
@@ -598,6 +645,11 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--baseline", default=None, help="Optional prior ledger/snapshot JSON.")
     run_p.add_argument("--inputs", default=None, help="Optional reconciled inputs JSON.")
     run_p.add_argument("--source-sha", default=None, help="Optional source SHA override.")
+    run_p.add_argument(
+        "--fixture",
+        action="store_true",
+        help="Allow non-git fixture snapshot and simulated fixture preview capture.",
+    )
     run_p.add_argument(
         "--resume",
         action="store_true",

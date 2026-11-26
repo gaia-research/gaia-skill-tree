@@ -78,6 +78,7 @@ def _complete_inputs(**extra: object) -> dict[str, object]:
         "publicSurfaceVerification": {
             "desktopCaptured": True,
             "mobileCaptured": True,
+            "captureKind": "live-browser",
             "receipt": "test-preview-desktop-mobile",
         },
     }
@@ -115,6 +116,7 @@ def test_quiet_unchanged_month_requires_baseline_dispositions_sweep_and_preview(
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-quiet-sha",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -148,6 +150,7 @@ def test_quiet_unchanged_month_requires_baseline_dispositions_sweep_and_preview(
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-no-base",
+            "--fixture",
         ]
     )
     assert rc_no_base == 1
@@ -227,6 +230,7 @@ def test_missing_and_invalid_dispositions_fail_closed(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-no-disp",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -263,6 +267,7 @@ def test_malformed_inputs_category_fails_closed_never_quiet(tmp_path: Path) -> N
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-inputs",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -294,6 +299,7 @@ def test_routine_month_dedupe_and_stage_separation(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-routine-sha",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -334,6 +340,7 @@ def test_contested_challenger_no_penalty_and_no_false_pass(tmp_path: Path) -> No
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-challenger-sha",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -400,6 +407,7 @@ def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
             "2026-10-31T23:55:00Z",
             "--source-sha",
             "fixture-prov-sha",
+            "--fixture",
         ]
     )
     assert rc1 == 0
@@ -430,6 +438,7 @@ def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-final-sha",
+            "--fixture",
             "--resume",
         ]
     )
@@ -497,6 +506,7 @@ def test_early_cutoff_override_cannot_finalize_before_month_end(tmp_path: Path) 
             "2026-10-02T00:00:00Z",
             "--source-sha",
             "fixture-early-cutoff",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -540,6 +550,7 @@ def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> Non
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-corrupt-cp",
+            "--fixture",
             "--resume",
         ]
     )
@@ -578,6 +589,7 @@ def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> Non
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-wrong-month-cp",
+            "--fixture",
             "--resume",
         ]
     )
@@ -606,6 +618,7 @@ def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> Non
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-missing-cp",
+            "--fixture",
             "--resume",
         ]
     )
@@ -741,6 +754,7 @@ def test_missing_meta_sweep_or_preview_fails_closed(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-sweep",
+            "--fixture",
         ]
     )
     assert rc_sweep == 1
@@ -757,6 +771,7 @@ def test_missing_meta_sweep_or_preview_fails_closed(tmp_path: Path) -> None:
                 publicSurfaceVerification={
                     "desktopCaptured": True,
                     "mobileCaptured": False,
+                    "captureKind": "fixture-simulated",
                     "receipt": "desktop-only",
                 }
             )
@@ -781,6 +796,7 @@ def test_missing_meta_sweep_or_preview_fails_closed(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-preview",
+            "--fixture",
         ]
     )
     assert rc_preview == 1
@@ -817,6 +833,7 @@ def test_malformed_evidence_and_unreadable_frontmatter_fail_closed(tmp_path: Pat
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-evidence",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -869,6 +886,7 @@ def test_inconsistent_projection_surfaces_fail_closed(tmp_path: Path, mutation: 
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-parity",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -1060,6 +1078,7 @@ def test_human_gated_holds_and_no_auto_apply(tmp_path: Path) -> None:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-holds-sha",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -1107,6 +1126,7 @@ def test_ledger_validator_rejects_contradictory_and_false_pass_ledgers(tmp_path:
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-valid-sha",
+            "--fixture",
         ]
     )
     assert rc == 0
@@ -1331,6 +1351,7 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-unverified-mf",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -1338,7 +1359,10 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
     assert ledger["verdict"] == "fail"
     assert ledger["auditCoverage"]["metaSweepComplete"] is False
     assert ledger["auditCoverage"]["complete"] is False
-    assert "unverified material finding: alice/code-reviewer" in ledger["auditCoverage"]["missing"]
+    assert any(
+        "unverified material finding: meta-finding:alice/code-reviewer:" in m
+        for m in ledger["auditCoverage"]["missing"]
+    )
 
     # 1b. material=True in intakeQueue with malformed independentVerifications fails closed.
     inputs_mat_path = tmp_path / "unverified_material_intake.json"
@@ -1381,6 +1405,7 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-unverified-mat",
+            "--fixture",
         ]
     )
     assert rc_mat == 1
@@ -1396,6 +1421,7 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
             _complete_inputs(
                 metaFindings=[
                     {
+                        "findingId": "mf-alice-verified-1",
                         "targetId": "alice/code-reviewer",
                         "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
                         "notes": "Verified material finding.",
@@ -1406,6 +1432,7 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
                     "receipt": "sweep-receipt",
                     "independentVerifications": [
                         {
+                            "findingId": "mf-alice-verified-1",
                             "targetId": "alice/code-reviewer",
                             "outcome": "verified",
                             "receipt": "audit-receipt-1",
@@ -1434,6 +1461,7 @@ def test_probe1_material_findings_require_traceable_independent_verifications(tm
                 "2026-11-01T00:05:00Z",
                 "--source-sha",
                 "fixture-valid-mf",
+                "--fixture",
             ]
         )
         == 0
@@ -1469,6 +1497,7 @@ def test_probe2_disposition_proof_preserved_and_validated(tmp_path: Path) -> Non
                 "2026-11-01T00:05:00Z",
                 "--source-sha",
                 "fixture-proof-sha",
+                "--fixture",
             ]
         )
         == 0
@@ -1523,6 +1552,7 @@ def test_probe3_null_empty_unknown_reconciliation_inputs_fail_closed(
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-bad-reconcile",
+            "--fixture",
         ]
     )
     assert rc == 1
@@ -1559,6 +1589,7 @@ def test_probe4_contradictory_verdicts_and_deep_ledger_validation(tmp_path: Path
                 "2026-11-01T00:05:00Z",
                 "--source-sha",
                 "fixture-deep-val",
+                "--fixture",
             ]
         )
         == 0
@@ -1630,6 +1661,7 @@ def test_probe5_checkpoint_schema_chronology_and_baseline_digest_mismatch(tmp_pa
                 "2026-10-31T23:55:00Z",
                 "--source-sha",
                 "fixture-cp-prov",
+                "--fixture",
             ]
         )
         == 0
@@ -1685,6 +1717,7 @@ def test_probe5_checkpoint_schema_chronology_and_baseline_digest_mismatch(tmp_pa
                 "2026-11-01T00:05:00Z",
                 "--source-sha",
                 "fixture-cp-fail",
+                "--fixture",
                 "--resume",
             ]
         )
@@ -1728,6 +1761,7 @@ def test_probe5_checkpoint_schema_chronology_and_baseline_digest_mismatch(tmp_pa
             "2026-11-01T00:05:00Z",
             "--source-sha",
             "fixture-base-mismatch",
+            "--fixture",
             "--resume",
         ]
     )
@@ -1735,3 +1769,588 @@ def test_probe5_checkpoint_schema_chronology_and_baseline_digest_mismatch(tmp_pa
     mismatch_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
     assert mismatch_ledger["verdict"] == "fail"
     assert "baseline digest contradicts prior checkpoint run for same month" in mismatch_ledger["checkpointError"]
+
+
+def test_terra_probe1_no_silent_drop_of_urlless_hold_or_conflicting_duplicate(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    # 1a. Two URL-less issuesAndPrs items with same targetId where second has a human-gated boundary.
+    inputs_path = tmp_path / "urlless_hold.json"
+    inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                issuesAndPrs=[
+                    {
+                        "targetId": "release-2026-10",
+                        "notes": "Initial observation note.",
+                    },
+                    {
+                        "targetId": "release-2026-10",
+                        "boundary": "website-production-publish",
+                        "notes": "Requires founder publish approval.",
+                    },
+                ]
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_dir = tmp_path / "out_urlless"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-probe1-hold",
+            "--fixture",
+        ]
+    )
+    assert rc == 0
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "held"
+    assert ledger["reconciliation"]["duplicateInputCount"] == 0
+    assert len(ledger["reconciliation"]["reconciledItems"]) == 2
+    assert len(ledger["humanGatedHolds"]) == 1
+    assert ledger["humanGatedHolds"][0]["boundary"] == "website-production-publish"
+    assert ledger["humanGatedHolds"][0]["status"] == "held"
+
+    # 1b. Conflicting duplicate with same URL and differing verified/disposition fails closed.
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    conflict_rec = reconcile_monthly_changes(
+        cov,
+        baseline=_quiet_baseline(repo),
+        inputs={
+            "challengerLeads": [
+                {
+                    "targetId": "bob/test-runner",
+                    "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+                    "verified": False,
+                    "notes": "First lead.",
+                },
+                {
+                    "targetId": "bob/test-runner",
+                    "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md/",
+                    "verified": True,
+                    "notes": "Conflicting lead.",
+                },
+            ]
+        },
+    )
+    assert conflict_rec["reconciliationComplete"] is False
+    assert any("conflicting duplicate input" in e for e in conflict_rec["reconciliationErrors"])
+
+
+def test_terra_probe2_per_finding_independent_verification_binding(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    two_findings = [
+        {
+            "findingId": "mf-alice-1",
+            "targetId": "alice/code-reviewer",
+            "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+            "notes": "First distinct finding on alice.",
+        },
+        {
+            "findingId": "mf-alice-2",
+            "targetId": "alice/code-reviewer",
+            "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+            "notes": "Second distinct finding on alice.",
+        },
+    ]
+
+    # Only one verification receipt -> fails closed even though targetId matches.
+    one_receipt_path = tmp_path / "one_receipt.json"
+    one_receipt_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=two_findings,
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {
+                            "findingId": "mf-alice-1",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "receipt-1",
+                        }
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_one = tmp_path / "out_one_receipt"
+    rc_one = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_one),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(one_receipt_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-probe2-one",
+            "--fixture",
+        ]
+    )
+    assert rc_one == 1
+    one_ledger = json.loads((out_one / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert one_ledger["verdict"] == "fail"
+    assert one_ledger["auditCoverage"]["complete"] is False
+    assert "unverified material finding: mf-alice-2" in one_ledger["auditCoverage"]["missing"]
+
+    # Reusing the same receipt across two findings -> fails closed.
+    reused_path = tmp_path / "reused_receipt.json"
+    reused_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=two_findings,
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {
+                            "findingId": "mf-alice-1",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "shared-receipt",
+                        },
+                        {
+                            "findingId": "mf-alice-2",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "shared-receipt",
+                        },
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_reused = tmp_path / "out_reused"
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_reused),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(reused_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-probe2-reused",
+                "--fixture",
+            ]
+        )
+        == 1
+    )
+
+    # Distinct findingIds with distinct receipts -> passes!
+    both_path = tmp_path / "both_receipts.json"
+    both_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=two_findings,
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {
+                            "findingId": "mf-alice-1",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "receipt-1",
+                        },
+                        {
+                            "findingId": "mf-alice-2",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "receipt-2",
+                        },
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_both = tmp_path / "out_both"
+    rc_both = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_both),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(both_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-probe2-both",
+            "--fixture",
+        ]
+    )
+    assert rc_both == 0
+    both_ledger = json.loads((out_both / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert both_ledger["verdict"] == "pass"
+    assert both_ledger["auditCoverage"]["complete"] is True
+    finding_ids = {item.get("findingId") for item in both_ledger["reconciliation"]["reconciledItems"]}
+    assert {"mf-alice-1", "mf-alice-2"} <= finding_ids
+
+
+def test_terra_probe3_deep_ledger_validation_closes_all_five_mutations(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_held"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(repo / "baseline.json"),
+            "--inputs",
+            str(repo / "inputs.json"),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-probe3-held",
+            "--fixture",
+        ]
+    )
+    assert rc == 0
+    held_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert held_ledger["verdict"] == "held"
+    assert validate_closeout_ledger(held_ledger) == []
+
+    # Mutation 1: duplicate coverage record.
+    dup_cov = copy.deepcopy(held_ledger)
+    dup_cov["coverage"]["records"].append(copy.deepcopy(dup_cov["coverage"]["records"][0]))
+    dup_cov["coverage"]["genericTotal"] += 1
+    dup_cov["coverage"]["genericReviewed"] += 1
+    assert any("duplicate" in e for e in validate_closeout_ledger(dup_cov))
+
+    # Mutation 2: scalar in reconciledItems and missing reconciledItems.
+    scalar_rec = copy.deepcopy(held_ledger)
+    scalar_rec["reconciliation"]["reconciledItems"].append("bad-scalar")
+    assert any("reconciledItems" in e and "object/dict" in e for e in validate_closeout_ledger(scalar_rec))
+
+    missing_rec = copy.deepcopy(held_ledger)
+    del missing_rec["reconciliation"]["reconciledItems"]
+    assert any("reconciledItems" in e for e in validate_closeout_ledger(missing_rec))
+
+    # Mutation 3: missing sourceSnapshot.inventoryDigest.
+    no_snap_digest = copy.deepcopy(held_ledger)
+    del no_snap_digest["sourceSnapshot"]["inventoryDigest"]
+    assert any("sourceSnapshot.inventoryDigest" in e for e in validate_closeout_ledger(no_snap_digest))
+
+    # Mutation 4: fake non-Git sourceSha with snapshotVerified=True.
+    fake_sha = copy.deepcopy(held_ledger)
+    fake_sha["sourceSnapshot"]["isGitRepo"] = False
+    fake_sha["sourceSnapshot"]["fixtureSnapshot"] = False
+    fake_sha["sourceSnapshot"]["sourceSha"] = "invented-non-git-sha"
+    fake_sha["sourceSnapshot"]["snapshotVerified"] = True
+    assert any("fixtureSnapshot=True" in e or "fixture-" in e for e in validate_closeout_ledger(fake_sha))
+
+    # Mutation 5: held ledger changed to verdict="fail" when all gates passed.
+    false_fail = copy.deepcopy(held_ledger)
+    false_fail["verdict"] = "fail"
+    assert any("verdict 'fail' refused" in e for e in validate_closeout_ledger(false_fail))
+
+
+def test_terra_probe4_checkpoint_run_consistency_and_baseline_digest_binding(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_data = _quiet_baseline(repo)
+    baseline_path.write_text(json.dumps(baseline_data), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    out_dir = tmp_path / "out"
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-10-31T23:55:00Z",
+                "--source-sha",
+                "fixture-probe4-prov",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    cp_path = out_dir / "checkpoint.json"
+    cp = json.loads(cp_path.read_text(encoding="utf-8"))
+
+    # Checkpoint run with cutoffStatus="final" and verdict="pass-provisional" rejected by --resume.
+    bad_cp = copy.deepcopy(cp)
+    bad_cp["runs"][0]["cutoffStatus"] = "final"
+    bad_cp["runs"][0]["verdict"] = "pass-provisional"
+    bad_cp["latestRun"] = copy.deepcopy(bad_cp["runs"][0])
+    cp_path.write_text(json.dumps(bad_cp), encoding="utf-8")
+    rc_bad_cp = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-probe4-final",
+            "--fixture",
+            "--resume",
+        ]
+    )
+    assert rc_bad_cp == 1
+    bad_cp_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert bad_cp_ledger["verdict"] == "fail"
+    assert "checkpointError" in bad_cp_ledger
+
+    # Tampered baseline inventoryDigest / snapshotDigest rejected by content binding.
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    tampered_cov_base = {"records": cov["records"], "inventoryDigest": "f" * 64}
+    rec_cov_tamper = reconcile_monthly_changes(cov, baseline=tampered_cov_base)
+    assert rec_cov_tamper["reconciliationComplete"] is False
+    assert any("inventoryDigest mismatch" in e for e in rec_cov_tamper["reconciliationErrors"])
+
+    tampered_snap_base = copy.deepcopy(baseline_data)
+    tampered_snap_base["snapshotDigest"] = "e" * 64
+    rec_snap_tamper = reconcile_monthly_changes(cov, baseline=tampered_snap_base)
+    assert rec_snap_tamper["reconciliationComplete"] is False
+    assert any("snapshotDigest mismatch" in e for e in rec_snap_tamper["reconciliationErrors"])
+
+
+def test_terra_probe5_fixture_flag_and_non_git_snapshot_rejection(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    # 5a. Non-Git dir with --source-sha invented (with and without --fixture) fails closed.
+    for extra_flags in ([], ["--fixture"]):
+        out_dir = tmp_path / f"out_invented_{len(extra_flags)}"
+        rc = closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "invented",
+                *extra_flags,
+            ]
+        )
+        assert rc == 1
+        ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+        assert ledger["sourceSnapshot"]["snapshotVerified"] is False
+        assert ledger["verdict"] == "fail"
+
+    # 5b. Non-Git dir with --source-sha fixture-test WITHOUT --fixture also fails closed.
+    out_no_flag = tmp_path / "out_no_fixture_flag"
+    rc_no_flag = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_no_flag),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-test",
+        ]
+    )
+    assert rc_no_flag == 1
+    no_flag_ledger = json.loads((out_no_flag / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert no_flag_ledger["sourceSnapshot"]["snapshotVerified"] is False
+    assert no_flag_ledger["verdict"] == "fail"
+
+
+def test_terra_probe6_same_url_evidence_and_content_digest_deltas(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    base_snap = _quiet_baseline(repo)
+
+    # 6a. Same-URL / same-count evidence change (stars 320 -> 999) triggers evidence delta.
+    alice_path = repo / "registry" / "named" / "alice" / "code-reviewer.md"
+    orig_text = alice_path.read_text(encoding="utf-8")
+    alice_path.write_text(orig_text.replace("stars: 320", "stars: 999"), encoding="utf-8")
+
+    cov_ev = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    rec_ev = reconcile_monthly_changes(cov_ev, baseline=base_snap)
+    assert rec_ev["monthProfile"] == "active-changes"
+    assert len(rec_ev["inventoryDelta"]["evidenceDeltas"]) == 1
+    assert rec_ev["inventoryDelta"]["evidenceDeltas"][0]["id"] == "alice/code-reviewer"
+    assert any(
+        c["id"] == "alice/code-reviewer" and "evidence" in c["changedFields"]
+        for c in rec_ev["inventoryDelta"]["namedChanged"]
+    )
+
+    # 6b. Description/body change without evidence change triggers content delta (never quiet-no-change).
+    alice_path.write_text(
+        orig_text.replace("Alice Code Reviewer fixture skill.", "Updated fixture body text."),
+        encoding="utf-8",
+    )
+    cov_body = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    rec_body = reconcile_monthly_changes(cov_body, baseline=base_snap)
+    assert rec_body["monthProfile"] == "active-changes"
+    assert any(
+        c["id"] == "alice/code-reviewer" and "content" in c["changedFields"]
+        for c in rec_body["inventoryDelta"]["namedChanged"]
+    )
+
+
+def test_terra_probe7_simulated_preview_rejected_on_non_fixture_run(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+
+    # 7a. captureKind="fixture-simulated" on a real git (non-fixture) run fails closed.
+    sim_inputs_path = tmp_path / "sim_inputs.json"
+    sim_inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                publicSurfaceVerification={
+                    "desktopCaptured": True,
+                    "mobileCaptured": True,
+                    "captureKind": "fixture-simulated",
+                    "receipt": "sim-receipt",
+                }
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_sim = tmp_path / "out_sim_on_git"
+    rc_sim = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_sim),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(sim_inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+        ]
+    )
+    assert rc_sim == 1
+    sim_ledger = json.loads((out_sim / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert sim_ledger["verdict"] == "fail"
+    assert sim_ledger["auditCoverage"]["publicSurfaceVerified"] is False
+    assert sim_ledger["auditCoverage"]["complete"] is False
+
+    # Forging complete=True with fixture-simulated on non-fixture ledger is rejected by validator.
+    forged = copy.deepcopy(sim_ledger)
+    forged["auditCoverage"]["publicSurfaceVerified"] = True
+    forged["auditCoverage"]["complete"] = True
+    forged["auditCoverage"]["missing"] = []
+    forged["verdict"] = "pass"
+    assert any("captureKind must be 'live-browser'" in e for e in validate_closeout_ledger(forged))
+
+    # 7b. captureKind="live-browser" on the same clean git repo passes!
+    live_inputs_path = tmp_path / "live_inputs.json"
+    live_inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+    out_live = tmp_path / "out_live_on_git"
+    rc_live = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_live),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(live_inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+        ]
+    )
+    assert rc_live == 0
+    live_ledger = json.loads((out_live / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert live_ledger["verdict"] == "pass"
+    assert live_ledger["auditCoverage"]["publicSurfaceVerified"] is True
+    assert live_ledger["auditCoverage"]["complete"] is True

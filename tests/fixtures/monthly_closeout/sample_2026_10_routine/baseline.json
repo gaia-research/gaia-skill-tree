@@ -5,21 +5,36 @@
       "type": "basic",
       "prerequisites": [],
       "evidenceCount": 1,
-      "evidenceUrls": ["https://arxiv.org/abs/2401.00001"]
+      "evidenceUrls": [
+        "https://arxiv.org/abs/2401.00001"
+      ],
+      "evidenceDigest": "6f7d54308464675f7329ea7c19d89e209565aae2f8fa0813bec87aad4c6d070a",
+      "contentDigest": "fbcc687e035285cf6c5b31a725b2a689897c9fa24a969e9201ba6d051616f7ad"
     },
     "test-automation": {
       "id": "test-automation",
       "type": "basic",
       "prerequisites": [],
       "evidenceCount": 1,
-      "evidenceUrls": ["https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"]
+      "evidenceUrls": [
+        "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
+      ],
+      "evidenceDigest": "c3f44c1dc720c0d83f96689545ab6557371c4b1483188563d0953a1a3f8c50b6",
+      "contentDigest": "7800ac8c10e3b24d790a46312e77d9769edf74e949c8a77a80a65a69e8aeb8e6"
     },
     "ci-quality-pipeline": {
       "id": "ci-quality-pipeline",
       "type": "fusion",
-      "prerequisites": ["code-review", "test-automation"],
+      "prerequisites": [
+        "code-review",
+        "test-automation"
+      ],
       "evidenceCount": 1,
-      "evidenceUrls": ["https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"]
+      "evidenceUrls": [
+        "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
+      ],
+      "evidenceDigest": "61a1d22878649b9c88fb628767a6ba1456124b9295fe41dd9f88d7304935695d",
+      "contentDigest": "6966b73091de6c3a6edfed8ca7695347fde257e9364fc9c78360b143b7e75000"
     }
   },
   "namedSkills": {
@@ -30,8 +45,15 @@
       "level": "1★",
       "status": "named",
       "suiteComponents": [],
+      "links": {
+        "github": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md"
+      },
       "evidenceCount": 1,
-      "evidenceUrls": ["https://github.com/alice/code-reviewer"]
+      "evidenceUrls": [
+        "https://github.com/alice/code-reviewer"
+      ],
+      "evidenceDigest": "6a8f8ca96b88331f389f3508ad317ffc950c777e02a8dc6f5b8374e987cc7882",
+      "contentDigest": "5b778e0989b2459c528911e3af29017be77180acabc4bbdc7ad84dccc10fe605"
     },
     "bob/test-runner": {
       "id": "bob/test-runner",
@@ -40,11 +62,16 @@
       "level": "3★",
       "status": "named",
       "suiteComponents": [],
+      "links": {
+        "github": "https://github.com/bob/test-runner/blob/main/fixture.skill.md"
+      },
       "evidenceCount": 2,
       "evidenceUrls": [
         "https://github.com/bob/test-runner",
         "https://github.com/bob/test-runner/stargazers"
-      ]
+      ],
+      "evidenceDigest": "c12de78354b26390f0bdbe84c8342cbcb2c330249ef1881977a06f9f1d907ebe",
+      "contentDigest": "4fb4bf4b740420d574f6e72d43646ef6c2d4f89b74ceb7863a0d5ffc6e2e8c4e"
     },
     "carol/quality-suite": {
       "id": "carol/quality-suite",
@@ -52,13 +79,21 @@
       "genericSkillRef": "ci-quality-pipeline",
       "level": "4★",
       "status": "named",
-      "suiteComponents": ["alice/code-reviewer", "bob/test-runner"],
+      "suiteComponents": [
+        "alice/code-reviewer",
+        "bob/test-runner"
+      ],
+      "links": {
+        "github": "https://github.com/carol/quality-suite/blob/main/fixture.skill.md"
+      },
       "evidenceCount": 3,
       "evidenceUrls": [
         "https://github.com/carol/quality-suite/blob/main/fixture.skill.md",
         "https://github.com/carol/quality-suite/stargazers",
         "https://github.com/carol/quality-suite"
-      ]
+      ],
+      "evidenceDigest": "61e099fa710d99423197e95e22cb9d224ac56f5800c1b96e21d5cbabd877c0d0",
+      "contentDigest": "1e10587a8edbb82ef2550c6558fdc9e3b90347947d4968e59f52f5a663a97d5a"
     }
   }
 }
