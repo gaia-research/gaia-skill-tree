@@ -44,21 +44,80 @@ def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict
     return {"generics": generics, "namedSkills": named_skills}
 
 
+def _validate_records_list(records: Any, label: str) -> str | None:
+    if not isinstance(records, list):
+        return f"{label} must be a list of record objects"
+    for idx, rec in enumerate(records):
+        if not isinstance(rec, dict):
+            return f"{label}[{idx}] must be an object/dict"
+        if rec.get("kind") not in ("generic", "named"):
+            return f"{label}[{idx}] has invalid kind {rec.get('kind')!r}"
+        rec_id = rec.get("id")
+        if not isinstance(rec_id, str) or not rec_id.strip():
+            return f"{label}[{idx}] missing non-empty string 'id'"
+    return None
+
+
+def _validate_snapshot_mapping(mapping: Any, label: str) -> str | None:
+    if not isinstance(mapping, dict):
+        return f"baseline.{label} must be an object/dict"
+    for key, val in mapping.items():
+        if not isinstance(key, str) or not key.strip() or not isinstance(val, dict):
+            return f"baseline.{label}[{key!r}] must map a non-empty ID to an object/dict"
+    return None
+
+
 def _extract_baseline_snapshot(
-    baseline: dict[str, Any] | None,
-) -> dict[str, dict[str, dict[str, Any]]] | None:
+    baseline: Any,
+) -> tuple[dict[str, dict[str, dict[str, Any]]] | None, bool, list[str], str]:
+    """Validate and extract baseline snapshot.
+
+    Returns ``(snapshot, baseline_provided, errors, status)`` where status is
+    ``'missing'``, ``'invalid'``, or ``'valid'``.
+    """
     if baseline is None:
-        return None
-    if "coverage" in baseline and isinstance(baseline["coverage"], dict):
-        return _snapshot_from_coverage(baseline["coverage"])
-    if "records" in baseline and isinstance(baseline["records"], list):
-        return _snapshot_from_coverage(baseline)
+        return None, False, ["missing baseline snapshot"], "missing"
+    if not isinstance(baseline, dict):
+        return None, False, ["baseline must be a JSON object/dict"], "invalid"
+
+    if "coverage" in baseline:
+        cov = baseline["coverage"]
+        if not isinstance(cov, dict):
+            return None, False, ["baseline.coverage must be an object/dict"], "invalid"
+        err = _validate_records_list(cov.get("records"), "baseline.coverage.records")
+        if err:
+            return None, False, [err], "invalid"
+        return _snapshot_from_coverage(cov), True, [], "valid"
+
+    if "records" in baseline:
+        err = _validate_records_list(baseline.get("records"), "baseline.records")
+        if err:
+            return None, False, [err], "invalid"
+        return _snapshot_from_coverage(baseline), True, [], "valid"
+
     if "generics" in baseline or "namedSkills" in baseline:
-        return {
-            "generics": dict(baseline.get("generics") or {}),
-            "namedSkills": dict(baseline.get("namedSkills") or {}),
-        }
-    return {"generics": {}, "namedSkills": {}}
+        gen_err = _validate_snapshot_mapping(baseline.get("generics"), "generics")
+        if gen_err:
+            return None, False, [gen_err], "invalid"
+        named_err = _validate_snapshot_mapping(baseline.get("namedSkills"), "namedSkills")
+        if named_err:
+            return None, False, [named_err], "invalid"
+        return (
+            {
+                "generics": dict(baseline["generics"]),
+                "namedSkills": dict(baseline["namedSkills"]),
+            },
+            True,
+            [],
+            "valid",
+        )
+
+    return (
+        None,
+        False,
+        ["baseline lacks valid 'coverage', 'records', or 'generics'/'namedSkills' mappings"],
+        "invalid",
+    )
 
 
 def _diff_inventory(
@@ -239,13 +298,18 @@ def _normalize_input_item(
 
 def reconcile_monthly_changes(
     coverage_manifest: dict[str, Any],
-    baseline: dict[str, Any] | None = None,
-    inputs: dict[str, Any] | None = None,
+    baseline: Any = None,
+    inputs: Any = None,
 ) -> dict[str, Any]:
     """Reconcile monthly inventory changes, deduplicate inputs, and isolate human-gated holds."""
     current_snap = _snapshot_from_coverage(coverage_manifest)
-    baseline_snap = _extract_baseline_snapshot(baseline)
+    baseline_snap, baseline_provided, baseline_errors, baseline_status = (
+        _extract_baseline_snapshot(baseline)
+    )
     delta = _diff_inventory(current_snap, baseline_snap)
+
+    reconciliation_errors: list[str] = list(baseline_errors)
+    reconciliation_complete = baseline_status == "valid"
 
     seen_keys: set[tuple[str, str, str]] = set()
     duplicate_input_count = 0
@@ -254,13 +318,35 @@ def reconcile_monthly_changes(
     approved_consequences: list[dict[str, Any]] = []
     human_gated_holds: list[dict[str, Any]] = []
 
-    raw_inputs = inputs or {}
+    if inputs is not None and not isinstance(inputs, dict):
+        reconciliation_errors.append("inputs must be a JSON object/dict")
+        reconciliation_complete = False
+        raw_inputs: dict[str, Any] = {}
+    else:
+        raw_inputs = inputs or {}
+
+    for dict_key in ("dispositions", "metaSweep", "publicSurfaceVerification"):
+        if dict_key in raw_inputs and raw_inputs[dict_key] is not None:
+            if not isinstance(raw_inputs[dict_key], dict):
+                reconciliation_errors.append(f"inputs.{dict_key} must be an object/dict")
+                reconciliation_complete = False
+
     for category in _INPUT_CATEGORY_DEFAULTS:
-        entries = raw_inputs.get(category) or []
-        if not isinstance(entries, list):
+        if category not in raw_inputs or raw_inputs[category] is None:
             continue
-        for raw_entry in entries:
+        entries = raw_inputs[category]
+        if not isinstance(entries, list):
+            reconciliation_errors.append(
+                f"inputs.{category} must be a list of objects (got {type(entries).__name__})"
+            )
+            reconciliation_complete = False
+            continue
+        for idx, raw_entry in enumerate(entries):
             if not isinstance(raw_entry, dict):
+                reconciliation_errors.append(
+                    f"inputs.{category}[{idx}] must be an object/dict (got {type(raw_entry).__name__})"
+                )
+                reconciliation_complete = False
                 continue
             dedupe_key, normalized = _normalize_input_item(category, raw_entry)
             if dedupe_key in seen_keys:
@@ -289,14 +375,24 @@ def reconcile_monthly_changes(
             "evidenceDeltas",
         )
     )
-    is_quiet = (
-        not has_inventory_delta
+    if baseline_status == "missing":
+        month_profile = "unknown-no-baseline"
+    elif baseline_status == "invalid":
+        month_profile = "invalid-baseline"
+    elif (
+        baseline_provided is True
+        and reconciliation_complete is True
+        and not has_inventory_delta
         and len(deduped_items) == 0
         and len(challenger_leads) == 0
         and len(human_gated_holds) == 0
         and len(approved_consequences) == 0
-    )
-    month_profile = "quiet-no-change" if is_quiet else "active-changes"
+    ):
+        month_profile = "quiet-no-change"
+    elif not reconciliation_complete:
+        month_profile = "incomplete-reconciliation"
+    else:
+        month_profile = "active-changes"
 
     optimization_metrics = {
         "duplicateInputCount": duplicate_input_count,
@@ -311,6 +407,8 @@ def reconcile_monthly_changes(
 
     return {
         "monthProfile": month_profile,
+        "reconciliationComplete": reconciliation_complete,
+        "reconciliationErrors": reconciliation_errors,
         "inventoryDelta": delta,
         "reconciledItems": deduped_items,
         "challengerLeads": challenger_leads,

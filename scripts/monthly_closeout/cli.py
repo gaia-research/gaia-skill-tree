@@ -19,24 +19,199 @@ from .report import (
     validate_closeout_ledger,
     write_closeout_artifacts,
 )
-from .schema import MODES, SCHEMA_VERSION, compute_cutoff_window, parse_utc_timestamp
+from .schema import (
+    CUTOFF_STATUSES,
+    MODES,
+    SCHEMA_VERSION,
+    compute_cutoff_window,
+    parse_utc_timestamp,
+)
 
 
-def _resolve_source_sha(repo_root: Path, explicit_sha: str | None) -> str:
-    if explicit_sha and explicit_sha.strip():
-        return explicit_sha.strip()
+def _verify_source_snapshot(
+    repo_root: Path,
+    explicit_sha: str | None,
+) -> dict[str, Any]:
+    """Verify source snapshot against git HEAD/cleanliness or explicit fixture SHA."""
+    resolved_root = repo_root.resolve()
+    cleaned_explicit = explicit_sha.strip() if isinstance(explicit_sha, str) else ""
+    snapshot_errors: list[str] = []
+    dirty_canonical_paths: list[str] = []
+    head_sha: str | None = None
+    is_git_repo = False
+
     try:
-        res = subprocess.run(
-            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+        top_res = subprocess.run(
+            ["git", "-C", str(resolved_root), "rev-parse", "--show-toplevel"],
             capture_output=True,
             text=True,
             check=False,
         )
-        if res.returncode == 0 and res.stdout.strip():
-            return res.stdout.strip()
+        if top_res.returncode == 0 and top_res.stdout.strip():
+            top_path = Path(top_res.stdout.strip()).resolve()
+            is_git_repo = top_path == resolved_root
     except OSError:
-        pass
-    return "unknown"
+        is_git_repo = False
+
+    if is_git_repo:
+        head_res = subprocess.run(
+            ["git", "-C", str(resolved_root), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if head_res.returncode == 0 and head_res.stdout.strip():
+            head_sha = head_res.stdout.strip()
+        else:
+            snapshot_errors.append("failed to resolve git HEAD")
+
+        status_res = subprocess.run(
+            ["git", "-C", str(resolved_root), "status", "--porcelain", "--", "registry/", "docs/"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if status_res.returncode != 0:
+            snapshot_errors.append("failed to check git status for registry/ and docs/")
+        else:
+            dirty_canonical_paths = [
+                line[3:].strip()
+                for line in status_res.stdout.splitlines()
+                if line.strip()
+            ]
+            if dirty_canonical_paths:
+                snapshot_errors.append(
+                    "dirty canonical paths in registry/ or docs/: "
+                    + ", ".join(dirty_canonical_paths)
+                )
+
+        if cleaned_explicit:
+            exp_res = subprocess.run(
+                ["git", "-C", str(resolved_root), "rev-parse", "--verify", f"{cleaned_explicit}^{{commit}}"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if exp_res.returncode != 0 or not exp_res.stdout.strip():
+                snapshot_errors.append(
+                    f"explicit --source-sha {cleaned_explicit!r} could not be resolved in git repository"
+                )
+                source_sha = cleaned_explicit
+            else:
+                resolved_explicit = exp_res.stdout.strip()
+                if head_sha and resolved_explicit != head_sha:
+                    snapshot_errors.append(
+                        f"explicit --source-sha {cleaned_explicit!r} ({resolved_explicit}) "
+                        f"does not match git HEAD ({head_sha})"
+                    )
+                    source_sha = cleaned_explicit
+                else:
+                    source_sha = head_sha or resolved_explicit
+        else:
+            source_sha = head_sha or "unknown"
+
+        fixture_snapshot = False
+        snapshot_verified = (
+            bool(head_sha)
+            and len(dirty_canonical_paths) == 0
+            and len(snapshot_errors) == 0
+        )
+    else:
+        source_sha = cleaned_explicit if cleaned_explicit else "unknown"
+        fixture_snapshot = source_sha.startswith("fixture-")
+        has_valid_sha = bool(cleaned_explicit and cleaned_explicit != "unknown")
+        if not has_valid_sha:
+            snapshot_errors.append(
+                "non-git repository requires explicit non-empty --source-sha (not 'unknown')"
+            )
+        snapshot_verified = has_valid_sha
+
+    return {
+        "sourceSha": source_sha,
+        "headSha": head_sha,
+        "repoRoot": str(resolved_root),
+        "isGitRepo": is_git_repo,
+        "fixtureSnapshot": fixture_snapshot,
+        "dirtyCanonicalPaths": dirty_canonical_paths,
+        "snapshotVerified": snapshot_verified,
+        "snapshotErrors": snapshot_errors,
+    }
+
+
+def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
+    """Extract and validate 13-dimension Meta sweep and desktop/mobile preview receipts."""
+    missing: list[str] = []
+    meta_sweep = inputs.get("metaSweep") if isinstance(inputs, dict) else None
+    public_surface = (
+        inputs.get("publicSurfaceVerification") if isinstance(inputs, dict) else None
+    )
+
+    dimensions_run = 0
+    meta_sweep_complete = False
+    if not isinstance(meta_sweep, dict):
+        missing.append("metaSweep missing or not an object (13-dimension sweep required)")
+    else:
+        raw_dims = meta_sweep.get("dimensionsRun")
+        dims_ok = (
+            isinstance(raw_dims, int)
+            and not isinstance(raw_dims, bool)
+            and raw_dims == 13
+        )
+        if isinstance(raw_dims, int) and not isinstance(raw_dims, bool):
+            dimensions_run = raw_dims
+        if not dims_ok:
+            missing.append(
+                f"metaSweep.dimensionsRun must equal 13 (got {raw_dims!r})"
+            )
+
+        ms_receipt = meta_sweep.get("receipt")
+        receipt_ok = isinstance(ms_receipt, str) and bool(ms_receipt.strip())
+        if not receipt_ok:
+            missing.append("metaSweep.receipt missing or empty")
+
+        ind_ver = meta_sweep.get("independentVerifications")
+        iv_ok = ind_ver is None or isinstance(ind_ver, list)
+        if not iv_ok:
+            missing.append("metaSweep.independentVerifications must be a list")
+
+        meta_sweep_complete = dims_ok and receipt_ok and iv_ok
+
+    desktop_captured = False
+    mobile_captured = False
+    public_surface_verified = False
+    if not isinstance(public_surface, dict):
+        missing.append(
+            "publicSurfaceVerification missing or not an object (desktop and mobile captures required)"
+        )
+    else:
+        desktop_captured = public_surface.get("desktopCaptured") is True
+        mobile_captured = public_surface.get("mobileCaptured") is True
+        if not desktop_captured:
+            missing.append("publicSurfaceVerification.desktopCaptured must be True")
+        if not mobile_captured:
+            missing.append("publicSurfaceVerification.mobileCaptured must be True")
+
+        ps_receipt = public_surface.get("receipt")
+        ps_receipt_ok = isinstance(ps_receipt, str) and bool(ps_receipt.strip())
+        if not ps_receipt_ok:
+            missing.append("publicSurfaceVerification.receipt missing or empty")
+
+        public_surface_verified = desktop_captured and mobile_captured and ps_receipt_ok
+
+    complete = meta_sweep_complete and public_surface_verified and len(missing) == 0
+    return {
+        "metaSweepComplete": meta_sweep_complete,
+        "dimensionsRun": dimensions_run,
+        "publicSurfaceVerified": public_surface_verified,
+        "desktopCaptured": desktop_captured,
+        "mobileCaptured": mobile_captured,
+        "complete": complete,
+        "missing": missing,
+        "metaSweep": dict(meta_sweep) if isinstance(meta_sweep, dict) else {},
+        "publicSurfaceVerification": (
+            dict(public_surface) if isinstance(public_surface, dict) else {}
+        ),
+    }
 
 
 def _load_optional_json(path_str: str | None) -> dict[str, Any] | None:
@@ -48,22 +223,65 @@ def _load_optional_json(path_str: str | None) -> dict[str, Any] | None:
     return data
 
 
-def _load_prior_checkpoint(out_dir: Path, resume: bool) -> list[dict[str, Any]]:
+def _load_prior_checkpoint(
+    out_dir: Path,
+    resume: bool,
+    expected_month: str,
+) -> tuple[list[dict[str, Any]], str | None]:
     if not resume:
-        return []
+        return [], None
     cp_path = out_dir / "checkpoint.json"
-    if not cp_path.is_file():
-        return []
+    if not cp_path.exists():
+        return [], None
     try:
         cp_data = json.loads(cp_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError):
-        return []
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [], f"corrupted or unreadable checkpoint.json: {exc}"
     if not isinstance(cp_data, dict):
-        return []
+        return [], "checkpoint.json must contain a JSON object"
+    if cp_data.get("schemaVersion") != SCHEMA_VERSION:
+        return [], (
+            f"checkpoint schemaVersion mismatch: expected {SCHEMA_VERSION!r}, "
+            f"got {cp_data.get('schemaVersion')!r}"
+        )
+    if cp_data.get("month") != expected_month:
+        return [], (
+            f"checkpoint month mismatch: expected {expected_month!r}, "
+            f"got {cp_data.get('month')!r}"
+        )
     runs = cp_data.get("runs")
-    if isinstance(runs, list):
-        return [r for r in runs if isinstance(r, dict)]
-    return []
+    if not isinstance(runs, list) or len(runs) == 0:
+        return [], "checkpoint.runs must be a non-empty list"
+    for idx, run in enumerate(runs):
+        if not isinstance(run, dict):
+            return [], f"checkpoint.runs[{idx}] must be an object"
+        if run.get("cutoffStatus") not in CUTOFF_STATUSES:
+            return [], (
+                f"checkpoint.runs[{idx}] has invalid cutoffStatus {run.get('cutoffStatus')!r}"
+            )
+        try:
+            parse_utc_timestamp(run.get("runAtUtc", ""))
+        except ValueError as exc:
+            return [], f"checkpoint.runs[{idx}] has invalid runAtUtc: {exc}"
+        if "month" in run and run["month"] != expected_month:
+            return [], (
+                f"checkpoint.runs[{idx}] month mismatch: expected {expected_month!r}, "
+                f"got {run['month']!r}"
+            )
+    return runs, None
+
+
+def _extract_baseline_digest(baseline: dict[str, Any] | None) -> str | None:
+    if not isinstance(baseline, dict):
+        return None
+    cov = baseline.get("coverage")
+    if isinstance(cov, dict) and isinstance(cov.get("inventoryDigest"), str):
+        return cov["inventoryDigest"]
+    snap = baseline.get("sourceSnapshot")
+    if isinstance(snap, dict) and isinstance(snap.get("inventoryDigest"), str):
+        return snap["inventoryDigest"]
+    top = baseline.get("inventoryDigest")
+    return top if isinstance(top, str) and top else None
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
@@ -92,25 +310,53 @@ def _cmd_run(args: argparse.Namespace) -> int:
         coverage, baseline=baseline, inputs=inputs
     )
 
-    source_sha = _resolve_source_sha(repo_root, args.source_sha)
-    prior_runs = _load_prior_checkpoint(out_dir, args.resume)
-    reconciled_from_provisional = any(
-        r.get("cutoffStatus") == "provisional" for r in prior_runs
-    ) and cutoff["cutoffStatus"] == "final"
+    source_snapshot = _verify_source_snapshot(repo_root, args.source_sha)
+    source_snapshot["inventoryDigest"] = coverage["inventoryDigest"]
+    audit_coverage = _evaluate_audit_coverage(inputs)
+
+    prior_runs, checkpoint_error = _load_prior_checkpoint(
+        out_dir, args.resume, cutoff["month"]
+    )
+    run_dt = parse_utc_timestamp(cutoff["runAtUtc"])
+    month_end_dt = parse_utc_timestamp(cutoff["monthEndUtc"])
+    reconciled_from_provisional = (
+        checkpoint_error is None
+        and cutoff["cutoffStatus"] == "final"
+        and run_dt >= month_end_dt
+        and any(r.get("cutoffStatus") == "provisional" for r in prior_runs)
+    )
     cutoff["reconciledFromProvisional"] = reconciled_from_provisional
 
-    verdict = determine_verdict(cutoff, coverage, parity, reconciliation)
+    prior_inventory_digest = (
+        prior_runs[-1].get("inventoryDigest") if prior_runs else None
+    )
+    source_snapshot["priorInventoryDigest"] = prior_inventory_digest
+    if baseline is not None:
+        base_digest = _extract_baseline_digest(baseline)
+        source_snapshot["baselineMatchesPriorRun"] = (
+            base_digest == prior_inventory_digest
+            if (base_digest and prior_inventory_digest)
+            else None
+        )
+
+    verdict = determine_verdict(
+        cutoff,
+        coverage,
+        parity,
+        reconciliation,
+        source_snapshot,
+        audit_coverage,
+    )
+    if checkpoint_error is not None:
+        verdict = "fail"
 
     ledger: dict[str, Any] = {
         "schemaVersion": SCHEMA_VERSION,
         "month": cutoff["month"],
         "mode": args.mode,
         "cutoff": cutoff,
-        "sourceSnapshot": {
-            "sourceSha": source_sha,
-            "repoRoot": str(repo_root),
-            "inventoryDigest": coverage["inventoryDigest"],
-        },
+        "sourceSnapshot": source_snapshot,
+        "auditCoverage": audit_coverage,
         "coverage": coverage,
         "parity": parity,
         "reconciliation": reconciliation,
@@ -118,12 +364,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
         "verdict": verdict,
         "priorRuns": prior_runs,
     }
+    if checkpoint_error is not None:
+        ledger["checkpointError"] = checkpoint_error
 
     current_run_record = {
+        "month": cutoff["month"],
         "runAtUtc": cutoff["runAtUtc"],
         "cutoffStatus": cutoff["cutoffStatus"],
         "verdict": verdict,
-        "sourceSha": source_sha,
+        "sourceSha": source_snapshot["sourceSha"],
         "inventoryDigest": coverage["inventoryDigest"],
     }
     checkpoint: dict[str, Any] = {
@@ -134,7 +383,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
     }
 
     report_md = render_markdown_report(ledger)
-    paths = write_closeout_artifacts(out_dir, ledger, checkpoint, report_md)
+    paths = write_closeout_artifacts(
+        out_dir,
+        ledger,
+        checkpoint,
+        report_md,
+        write_checkpoint=(checkpoint_error is None),
+    )
     validation_errors = validate_closeout_ledger(ledger)
 
     print(
@@ -144,11 +399,19 @@ def _cmd_run(args: argparse.Namespace) -> int:
         f"ledger={paths['ledgerPath']}"
     )
 
-    if validation_errors or verdict == "fail":
+    if validation_errors or verdict == "fail" or checkpoint_error is not None:
+        if checkpoint_error is not None:
+            print(f"ERROR (checkpoint): {checkpoint_error}", file=sys.stderr)
         for err in validation_errors:
             print(f"ERROR (ledger): {err}", file=sys.stderr)
+        for err in source_snapshot.get("snapshotErrors", []):
+            print(f"ERROR (snapshot): {err}", file=sys.stderr)
+        for err in audit_coverage.get("missing", []):
+            print(f"ERROR (auditCoverage): {err}", file=sys.stderr)
         for err in coverage.get("errors", []):
             print(f"ERROR (coverage): {err}", file=sys.stderr)
+        for err in reconciliation.get("reconciliationErrors", []):
+            print(f"ERROR (reconciliation): {err}", file=sys.stderr)
         for mm in parity.get("mismatches", []):
             print(f"ERROR (parity): {mm.get('detail')}", file=sys.stderr)
         return 1

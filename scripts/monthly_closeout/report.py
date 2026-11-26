@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import calendar
 import json
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,12 +18,15 @@ from .schema import (
     parse_utc_timestamp,
 )
 
+_MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+
 _REQUIRED_LEDGER_KEYS = (
     "schemaVersion",
     "month",
     "mode",
     "cutoff",
     "sourceSnapshot",
+    "auditCoverage",
     "coverage",
     "parity",
     "reconciliation",
@@ -28,29 +34,49 @@ _REQUIRED_LEDGER_KEYS = (
     "verdict",
 )
 
+_VERDICTS = ("pass", "pass-provisional", "held", "fail")
+
+
+def _has_unapproved_challenger_or_hold_violation(reconciliation: dict[str, Any]) -> bool:
+    for item in reconciliation.get("reconciledItems", []):
+        if not isinstance(item, dict):
+            continue
+        is_contested = item.get("disposition") == "contested-no-penalty" or (
+            (item.get("kind") == "challenger-lead" or item.get("category") == "challengerLeads")
+            and not (item.get("approvedBy") and item.get("approvalRef") and item.get("verified") is True)
+        )
+        if is_contested and (
+            item.get("canonicalPenaltyApplied") is True or item.get("autoApplied") is True
+        ):
+            return True
+        if item.get("status") == "held" and item.get("autoApplied") is True:
+            return True
+    return False
+
 
 def determine_verdict(
     cutoff: dict[str, Any],
     coverage: dict[str, Any],
     parity: dict[str, Any],
     reconciliation: dict[str, Any],
+    source_snapshot: dict[str, Any] | None = None,
+    audit_coverage: dict[str, Any] | None = None,
 ) -> str:
     """Compute fail-closed closeout verdict."""
     if (
         coverage.get("coverageComplete") is not True
         or bool(coverage.get("missingCoverage"))
         or coverage.get("malformedEvidenceCount", 0) > 0
+        or bool(coverage.get("errors"))
         or parity.get("passed") is not True
+        or bool(parity.get("mismatches"))
+        or reconciliation.get("reconciliationComplete") is not True
+        or bool(reconciliation.get("reconciliationErrors"))
+        or (source_snapshot or {}).get("snapshotVerified") is not True
+        or (audit_coverage or {}).get("complete") is not True
+        or _has_unapproved_challenger_or_hold_violation(reconciliation)
     ):
         return "fail"
-
-    for item in reconciliation.get("reconciledItems", []):
-        if item.get("disposition") == "contested-no-penalty" and (
-            item.get("canonicalPenaltyApplied") is True or item.get("autoApplied") is True
-        ):
-            return "fail"
-        if item.get("status") == "held" and item.get("autoApplied") is True:
-            return "fail"
 
     if cutoff.get("cutoffStatus") == "provisional":
         return "pass-provisional"
@@ -134,6 +160,55 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
         if not isinstance(rec, dict) or rec.get("disposition") not in RECORD_DISPOSITIONS:
             errors.append(f"coverage.records[{idx}] has invalid disposition")
 
+    if not isinstance(coverage["coverageComplete"], bool):
+        errors.append("coverage.coverageComplete must be a boolean")
+    elif coverage["coverageComplete"] is True:
+        if missing_cov:
+            errors.append("coverage.coverageComplete cannot be True with non-empty missingCoverage")
+        if coverage.get("errors"):
+            errors.append("coverage.coverageComplete cannot be True with non-empty errors")
+        if named_missing > 0 or generic_missing > 0:
+            errors.append("coverage.coverageComplete cannot be True when namedMissing or genericMissing > 0")
+        if coverage.get("malformedEvidenceCount", 0) > 0:
+            errors.append("coverage.coverageComplete cannot be True when malformedEvidenceCount > 0")
+
+
+def _validate_snapshot_section(snapshot: Any, errors: list[str]) -> None:
+    if not isinstance(snapshot, dict):
+        errors.append("sourceSnapshot must be an object")
+        return
+    if not isinstance(snapshot.get("snapshotVerified"), bool):
+        errors.append("sourceSnapshot.snapshotVerified must be a boolean")
+    elif snapshot["snapshotVerified"] is True:
+        if snapshot.get("snapshotErrors"):
+            errors.append("sourceSnapshot.snapshotVerified cannot be True with snapshotErrors")
+        if snapshot.get("dirtyCanonicalPaths"):
+            errors.append("sourceSnapshot.snapshotVerified cannot be True with dirtyCanonicalPaths")
+
+
+def _validate_audit_coverage_section(audit_cov: Any, errors: list[str]) -> None:
+    if not isinstance(audit_cov, dict):
+        errors.append("auditCoverage must be an object")
+        return
+    for bool_key in ("metaSweepComplete", "publicSurfaceVerified", "desktopCaptured", "mobileCaptured", "complete"):
+        if not isinstance(audit_cov.get(bool_key), bool):
+            errors.append(f"auditCoverage.{bool_key} must be a boolean")
+    dims = audit_cov.get("dimensionsRun")
+    if not isinstance(dims, int) or isinstance(dims, bool):
+        errors.append("auditCoverage.dimensionsRun must be an integer")
+
+    if audit_cov.get("complete") is True:
+        if audit_cov.get("metaSweepComplete") is not True or dims != 13:
+            errors.append("auditCoverage.complete cannot be True without 13-dimension metaSweepComplete")
+        if (
+            audit_cov.get("publicSurfaceVerified") is not True
+            or audit_cov.get("desktopCaptured") is not True
+            or audit_cov.get("mobileCaptured") is not True
+        ):
+            errors.append("auditCoverage.complete cannot be True without desktop and mobile publicSurfaceVerified")
+        if audit_cov.get("missing"):
+            errors.append("auditCoverage.complete cannot be True with non-empty missing list")
+
 
 def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     """Validate structural, arithmetic, cutoff, and no-false-pass invariants."""
@@ -150,6 +225,10 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     if ledger["mode"] not in MODES:
         errors.append(f"Invalid mode {ledger['mode']!r}; expected one of {MODES}")
 
+    verdict = ledger["verdict"]
+    if verdict not in _VERDICTS:
+        errors.append(f"Invalid verdict {verdict!r}; expected one of {_VERDICTS}")
+
     cutoff = ledger["cutoff"]
     if not isinstance(cutoff, dict):
         errors.append("cutoff must be an object")
@@ -161,16 +240,41 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             parse_utc_timestamp(cutoff.get("windowStartUtc", ""))
             run_at = parse_utc_timestamp(cutoff.get("runAtUtc", ""))
             cutoff_at = parse_utc_timestamp(cutoff.get("cutoffUtc", ""))
-            if status == "final" and run_at < cutoff_at:
+
+            month_match = _MONTH_RE.fullmatch(str(ledger.get("month", "")))
+            if not month_match:
+                errors.append(f"Invalid ledger month {ledger.get('month')!r}")
+                month_end = cutoff_at
+            else:
+                yr = int(month_match.group(1))
+                mo = int(month_match.group(2))
+                last_day = calendar.monthrange(yr, mo)[1]
+                expected_month_end = datetime(yr, mo, last_day, 23, 59, 59, tzinfo=timezone.utc)
+                if "monthEndUtc" in cutoff:
+                    month_end = parse_utc_timestamp(cutoff.get("monthEndUtc", ""))
+                    if month_end != expected_month_end:
+                        errors.append(
+                            f"cutoff.monthEndUtc {cutoff.get('monthEndUtc')!r} does not match calendar end of {ledger['month']}"
+                        )
+                else:
+                    month_end = expected_month_end
+
+            if status == "final" and (run_at < month_end or run_at < cutoff_at):
                 errors.append(
-                    "cutoffStatus cannot be 'final' when runAtUtc < cutoffUtc"
+                    "cutoffStatus cannot be 'final' when runAtUtc < monthEndUtc or runAtUtc < cutoffUtc"
                 )
-            if status == "provisional" and run_at >= cutoff_at:
+            if status == "provisional" and run_at >= month_end and run_at >= cutoff_at:
                 errors.append(
-                    "cutoffStatus cannot be 'provisional' when runAtUtc >= cutoffUtc"
+                    "cutoffStatus cannot be 'provisional' when runAtUtc >= monthEndUtc and runAtUtc >= cutoffUtc"
                 )
         except ValueError as exc:
             errors.append(f"Invalid cutoff timestamp: {exc}")
+
+    snapshot = ledger["sourceSnapshot"]
+    _validate_snapshot_section(snapshot, errors)
+
+    audit_cov = ledger["auditCoverage"]
+    _validate_audit_coverage_section(audit_cov, errors)
 
     coverage = ledger["coverage"]
     if not isinstance(coverage, dict):
@@ -179,14 +283,57 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         _validate_coverage_section(coverage, errors)
 
     parity = ledger["parity"]
-    if not isinstance(parity, dict) or "passed" not in parity:
-        errors.append("parity must be an object with 'passed'")
+    if not isinstance(parity, dict) or not isinstance(parity.get("passed"), bool):
+        errors.append("parity must be an object with boolean 'passed'")
+    else:
+        if parity["passed"] is True:
+            if parity.get("mismatches"):
+                errors.append("parity.passed cannot be True with non-empty mismatches")
+            if not parity.get("checkedSurfaces"):
+                errors.append("parity.passed cannot be True with empty checkedSurfaces")
 
     reconciliation = ledger["reconciliation"]
     holds = ledger["humanGatedHolds"]
     if not isinstance(reconciliation, dict) or not isinstance(holds, list):
         errors.append("reconciliation must be an object and humanGatedHolds must be a list")
     else:
+        if not isinstance(reconciliation.get("reconciliationComplete"), bool):
+            errors.append("reconciliation.reconciliationComplete must be a boolean")
+        elif reconciliation["reconciliationComplete"] is True and reconciliation.get("reconciliationErrors"):
+            errors.append("reconciliation.reconciliationComplete cannot be True with reconciliationErrors")
+
+        if not isinstance(reconciliation.get("reconciliationErrors", []), list):
+            errors.append("reconciliation.reconciliationErrors must be a list")
+
+        if reconciliation.get("monthProfile") == "quiet-no-change":
+            inv_delta = reconciliation.get("inventoryDelta") or {}
+            has_delta = any(
+                bool(inv_delta.get(k))
+                for k in (
+                    "genericsAdded",
+                    "genericsRemoved",
+                    "genericsChanged",
+                    "namedAdded",
+                    "namedRemoved",
+                    "namedChanged",
+                    "rankChanges",
+                    "evidenceDeltas",
+                )
+            )
+            if (
+                reconciliation.get("reconciliationComplete") is not True
+                or inv_delta.get("baselineProvided") is not True
+                or has_delta
+                or bool(reconciliation.get("reconciledItems"))
+                or bool(reconciliation.get("humanGatedHolds"))
+                or bool(holds)
+                or bool(reconciliation.get("challengerLeads"))
+                or bool(reconciliation.get("approvedConsequences"))
+            ):
+                errors.append(
+                    "monthProfile 'quiet-no-change' requires baselineProvided=True, reconciliationComplete=True, zero deltas, zero items, zero holds, and zero challengers"
+                )
+
         for idx, hold in enumerate(holds):
             if not isinstance(hold, dict):
                 errors.append(f"humanGatedHolds[{idx}] must be an object")
@@ -227,21 +374,43 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
                         f"reconciledItems[{idx}] unapproved human-gated item cannot be autoApplied/completed"
                     )
 
-    verdict = ledger["verdict"]
     if verdict in ("pass", "pass-provisional", "held"):
+        if ledger.get("checkpointError"):
+            errors.append(f"verdict {verdict!r} refused: checkpointError present")
+        if isinstance(snapshot, dict) and snapshot.get("snapshotVerified") is not True:
+            errors.append(f"verdict {verdict!r} refused: snapshotVerified is not True")
+        if isinstance(audit_cov, dict) and audit_cov.get("complete") is not True:
+            errors.append(f"verdict {verdict!r} refused: auditCoverage.complete is not True")
         if isinstance(coverage, dict):
             if coverage.get("coverageComplete") is not True:
                 errors.append(f"verdict {verdict!r} refused: coverageComplete is not True")
             if coverage.get("missingCoverage"):
                 errors.append(f"verdict {verdict!r} refused: missingCoverage is non-empty")
+            if coverage.get("errors"):
+                errors.append(f"verdict {verdict!r} refused: coverage.errors is non-empty")
             if coverage.get("malformedEvidenceCount", 0) > 0:
                 errors.append(
                     f"verdict {verdict!r} refused: malformedEvidenceCount > 0"
                 )
-        if isinstance(parity, dict) and parity.get("passed") is not True:
-            errors.append(f"verdict {verdict!r} refused: parity.passed is not True")
-        if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") == "provisional" and verdict == "pass":
-            errors.append("verdict 'pass' refused for provisional cutoff; use 'pass-provisional'")
+        if isinstance(parity, dict):
+            if parity.get("passed") is not True:
+                errors.append(f"verdict {verdict!r} refused: parity.passed is not True")
+            if parity.get("mismatches"):
+                errors.append(f"verdict {verdict!r} refused: parity.mismatches is non-empty")
+        if isinstance(reconciliation, dict):
+            if reconciliation.get("reconciliationComplete") is not True:
+                errors.append(f"verdict {verdict!r} refused: reconciliationComplete is not True")
+            if reconciliation.get("reconciliationErrors"):
+                errors.append(f"verdict {verdict!r} refused: reconciliationErrors is non-empty")
+            if _has_unapproved_challenger_or_hold_violation(reconciliation):
+                errors.append(
+                    f"verdict {verdict!r} refused: contested challenger penalty or auto-applied hold detected"
+                )
+        if verdict == "pass":
+            if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") == "provisional":
+                errors.append("verdict 'pass' refused for provisional cutoff; use 'pass-provisional'")
+            if holds or (isinstance(reconciliation, dict) and reconciliation.get("humanGatedHolds")):
+                errors.append("verdict 'pass' refused when humanGatedHolds is non-empty; use 'held'")
 
     return errors
 
@@ -256,18 +425,22 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
     delta = reconciliation["inventoryDelta"]
     opt = reconciliation["optimizationMetrics"]
     snapshot = ledger["sourceSnapshot"]
+    audit_cov = ledger.get("auditCoverage") or {}
     holds = ledger["humanGatedHolds"]
     challengers = reconciliation.get("challengerLeads", [])
     approved = reconciliation.get("approvedConsequences", [])
     verdict = ledger["verdict"]
 
+    source_sha = str(snapshot.get("sourceSha", "unknown"))
+    is_fixture = bool(snapshot.get("fixtureSnapshot")) or source_sha.startswith("fixture-")
     is_provisional = cutoff["cutoffStatus"] == "provisional"
     date_str = cutoff["runAtUtc"][:10]
-    title = (
+    base_title = (
         f"Gaia Monthly Closeout Report: {month} (Provisional)"
         if is_provisional
         else f"Gaia Monthly Closeout Report: {month}"
     )
+    title = f"[NON-PRODUCTION FIXTURE SAMPLE] {base_title}" if is_fixture else base_title
     label = "Monthly Closeout (Provisional)" if is_provisional else "Monthly Closeout"
     summary = (
         f"Monthly closeout reconciliation for {month} covering "
@@ -275,6 +448,17 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
         f"{coverage['genericReviewed']}/{coverage['genericTotal']} generic nodes "
         f"with verdict {verdict}."
     )
+
+    fixture_prefix = "**NON-PRODUCTION FIXTURE SAMPLE** — " if is_fixture else ""
+    disp_counts: dict[str, int] = {d: 0 for d in RECORD_DISPOSITIONS}
+    for rec in coverage.get("records", []):
+        if isinstance(rec, dict):
+            d = rec.get("disposition")
+            if d in disp_counts:
+                disp_counts[d] += 1
+
+    meta_sweep = audit_cov.get("metaSweep") or {}
+    public_surface = audit_cov.get("publicSurfaceVerification") or {}
 
     lines: list[str] = [
         "---",
@@ -288,8 +472,8 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
         "## Abstract",
         "",
         (
-            f"This report records the {cutoff['cutoffStatus']} monthly closeout for `{month}` "
-            f"at source snapshot `{snapshot.get('sourceSha', 'unknown')}` in `{ledger['mode']}` mode. "
+            f"{fixture_prefix}This report records the {cutoff['cutoffStatus']} monthly closeout for `{month}` "
+            f"at source snapshot `{source_sha}` in `{ledger['mode']}` mode. "
             f"Coverage accounted for {coverage['namedReviewed']}/{coverage['namedTotal']} named skills "
             f"and {coverage['genericReviewed']}/{coverage['genericTotal']} generic nodes across "
             f"{coverage['contributorCount']} contributors, {coverage['suiteCount']} suites, and "
@@ -319,10 +503,12 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             f"| Month | `{month}` |",
             f"| Mode | `{ledger['mode']}` |",
             f"| Window Start (UTC) | `{cutoff['windowStartUtc']}` |",
+            f"| Month End (UTC) | `{cutoff.get('monthEndUtc', cutoff['cutoffUtc'])}` |",
             f"| Cutoff (UTC) | `{cutoff['cutoffUtc']}` |",
             f"| Run At (UTC) | `{cutoff['runAtUtc']}` |",
             f"| Cutoff Status | `{cutoff['cutoffStatus']}` |",
             f"| Month Profile | `{reconciliation['monthProfile']}` |",
+            f"| Snapshot Verified | `{snapshot.get('snapshotVerified')}` |",
             f"| Verdict | `{verdict}` |",
             "",
             "## Coverage Denominators & Missing Coverage",
@@ -342,8 +528,44 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
                 f"Duplicate Evidence: `{coverage['duplicateEvidenceCount']}`"
             ),
             "",
+            "## Audit & Public-Surface Coverage",
+            "",
+            (
+                f"- 13-Dimension Meta Sweep (`gaia-meta-sweep`): "
+                f"Complete=`{audit_cov.get('metaSweepComplete', False)}` | "
+                f"Dimensions Run=`{audit_cov.get('dimensionsRun', 0)}/13` | "
+                f"Receipt=`{meta_sweep.get('receipt', 'none')}` | "
+                f"Independent Verifications=`{len(meta_sweep.get('independentVerifications') or [])}`"
+            ),
+            (
+                f"- Per-Record Dispositions: "
+                f"`reviewed-no-change`={disp_counts['reviewed-no-change']}, "
+                f"`proposed-change`={disp_counts['proposed-change']}, "
+                f"`blocked`={disp_counts['blocked']}, "
+                f"`missing-coverage`={disp_counts['missing-coverage']}"
+            ),
+            (
+                f"- Desktop & Mobile Preview Verification (`gaia-preview`): "
+                f"Verified=`{audit_cov.get('publicSurfaceVerified', False)}` | "
+                f"Desktop=`{audit_cov.get('desktopCaptured', False)}` | "
+                f"Mobile=`{audit_cov.get('mobileCaptured', False)}` | "
+                f"Receipt=`{public_surface.get('receipt', 'none')}`"
+            ),
         ]
     )
+
+    if public_surface.get("previewUrl"):
+        lines.append(f"- Preview URL: `{public_surface['previewUrl']}`")
+    if public_surface.get("limitation"):
+        lines.append(f"- Preview Limitation: {public_surface['limitation']}")
+
+    audit_missing = audit_cov.get("missing") or []
+    if audit_missing:
+        lines.append("- Missing Audit/Preview Coverage:")
+        for item in audit_missing:
+            lines.append(f"  - {item}")
+
+    lines.append("")
 
     if coverage["missingCoverage"]:
         lines.append("### Missing Coverage Items")
@@ -356,7 +578,7 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
         [
             "## Differential Monthly Inventory & Reconciliation",
             "",
-            f"- Baseline Provided: `{delta['baselineProvided']}`",
+            f"- Baseline Provided: `{delta['baselineProvided']}` | Reconciliation Complete: `{reconciliation.get('reconciliationComplete')}`",
             f"- Generics Added / Removed / Changed: {len(delta['genericsAdded'])} / {len(delta['genericsRemoved'])} / {len(delta['genericsChanged'])}",
             f"- Named Skills Added / Removed / Changed: {len(delta['namedAdded'])} / {len(delta['namedRemoved'])} / {len(delta['namedChanged'])}",
             f"- Rank Changes: {len(delta['rankChanges'])} | Evidence Deltas: {len(delta['evidenceDeltas'])}",
@@ -423,8 +645,14 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             "",
             "## Commands, SHAs & Known Limits",
             "",
-            f"- Source SHA: `{snapshot.get('sourceSha', 'unknown')}`",
+            f"- Source SHA: `{source_sha}` (Snapshot Verified: `{snapshot.get('snapshotVerified')}`)",
             f"- Inventory Digest: `{coverage['inventoryDigest']}`",
+            (
+                f"- Reproduction Command: `python3 -m scripts.monthly_closeout run --month {month} "
+                f"--repo-root {snapshot.get('repoRoot', '.')} --out-dir <out-dir> "
+                f"--mode {ledger['mode']} --now {cutoff['runAtUtc']} --source-sha {source_sha}`"
+            ),
+            "- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger <out-dir>/closeout-ledger.json`",
             (
                 "- Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts "
                 "(`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) "
@@ -447,6 +675,8 @@ def write_closeout_artifacts(
     ledger: dict[str, Any],
     checkpoint: dict[str, Any],
     report_md: str,
+    *,
+    write_checkpoint: bool = True,
 ) -> dict[str, str]:
     """Write closeout-ledger.json, checkpoint.json, and closeout-report.md."""
     target_dir = Path(out_dir)
@@ -457,7 +687,8 @@ def write_closeout_artifacts(
     report_path = target_dir / "closeout-report.md"
 
     ledger_path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-    checkpoint_path.write_text(json.dumps(checkpoint, indent=2) + "\n", encoding="utf-8")
+    if write_checkpoint:
+        checkpoint_path.write_text(json.dumps(checkpoint, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(
         report_md if report_md.endswith("\n") else report_md + "\n",
         encoding="utf-8",

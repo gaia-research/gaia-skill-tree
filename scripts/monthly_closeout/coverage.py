@@ -170,17 +170,57 @@ def _validate_evidence_rows(
 def _resolve_disposition(
     skill_id: str,
     kind: str,
-    dispositions: dict[str, dict[str, Any]] | None,
-) -> tuple[str, str]:
-    if not dispositions:
-        return "reviewed-no-change", ""
-    entry = dispositions.get(f"{kind}:{skill_id}") or dispositions.get(skill_id)
+    rel_path: str,
+    dispositions: dict[str, Any] | None,
+) -> tuple[str, str, str | None]:
+    """Resolve and strictly validate a per-record audit disposition receipt.
+
+    Returns ``(disposition, reason, validation_error)``.
+    """
+    if dispositions is None:
+        return (
+            "missing-coverage",
+            "unreviewed: missing per-record audit disposition receipt",
+            None,
+        )
+
+    qualified_key = f"{kind}:{skill_id}"
+    if qualified_key in dispositions:
+        entry = dispositions[qualified_key]
+    elif skill_id in dispositions:
+        entry = dispositions[skill_id]
+    else:
+        return (
+            "missing-coverage",
+            "unreviewed: missing per-record audit disposition receipt",
+            None,
+        )
+
     if not isinstance(entry, dict):
-        return "reviewed-no-change", ""
-    disp = entry.get("disposition", "reviewed-no-change")
-    if disp not in RECORD_DISPOSITIONS:
-        disp = "reviewed-no-change"
-    return disp, str(entry.get("reason") or entry.get("notes") or "")
+        err = f"{kind} {skill_id} ({rel_path}): disposition entry must be an object/dict"
+        return "missing-coverage", err, err
+
+    disp = entry.get("disposition")
+    if not isinstance(disp, str) or disp not in RECORD_DISPOSITIONS:
+        err = f"{kind} {skill_id} ({rel_path}): invalid disposition {disp!r}"
+        return "missing-coverage", err, err
+
+    if disp != "missing-coverage":
+        proof = entry.get("proof")
+        receipt = entry.get("receipt")
+        has_proof = isinstance(proof, str) and bool(proof.strip())
+        has_receipt = isinstance(receipt, str) and bool(receipt.strip())
+        if not (has_proof or has_receipt):
+            err = (
+                f"{kind} {skill_id} ({rel_path}): disposition {disp!r} "
+                "requires a non-empty string 'proof' or 'receipt'"
+            )
+            return "missing-coverage", err, err
+
+    reason = str(entry.get("reason") or entry.get("notes") or "")
+    if disp == "missing-coverage" and not reason:
+        reason = "marked missing-coverage"
+    return disp, reason, None
 
 
 def _compute_inventory_digest(records: list[dict[str, Any]]) -> str:
@@ -208,7 +248,7 @@ def _compute_inventory_digest(records: list[dict[str, Any]]) -> str:
 
 def build_coverage_manifest(
     repo_root: Path,
-    dispositions: dict[str, dict[str, Any]] | None = None,
+    dispositions: Any = None,
 ) -> dict[str, Any]:
     """Enumerate all generic nodes and named skills and validate coverage fail-closed."""
     root = Path(repo_root)
@@ -220,6 +260,17 @@ def build_coverage_manifest(
     malformed_evidence: list[dict[str, Any]] = []
     duplicate_evidence: list[dict[str, Any]] = []
     errors: list[str] = []
+
+    dispositions_valid = True
+    effective_dispositions: dict[str, Any] | None
+    if dispositions is None:
+        effective_dispositions = None
+    elif not isinstance(dispositions, dict):
+        dispositions_valid = False
+        effective_dispositions = None
+        errors.append("dispositions must be an object/dict mapping skill IDs to disposition receipts")
+    else:
+        effective_dispositions = dispositions
 
     generic_ids: set[str] = set()
     generic_total = 0
@@ -316,7 +367,11 @@ def build_coverage_manifest(
             )
             evidence_row_total += row_count
 
-            disp, disp_reason = _resolve_disposition(node_id, "generic", dispositions)
+            disp, disp_reason, disp_err = _resolve_disposition(
+                node_id, "generic", rel_path, effective_dispositions
+            )
+            if disp_err:
+                errors.append(disp_err)
             prereqs = node_data.get("prerequisites")
             prereq_list = list(prereqs) if isinstance(prereqs, list) else []
 
@@ -327,7 +382,7 @@ def build_coverage_manifest(
                         "kind": "generic",
                         "id": node_id,
                         "path": rel_path,
-                        "reason": disp_reason or "marked missing-coverage",
+                        "reason": disp_reason or "unreviewed: missing per-record audit disposition receipt",
                     }
                 )
             else:
@@ -465,7 +520,11 @@ def build_coverage_manifest(
                 named_missing += 1
                 continue
 
-            disp, disp_reason = _resolve_disposition(resolved_id, "named", dispositions)
+            disp, disp_reason, disp_err = _resolve_disposition(
+                resolved_id, "named", rel_path, effective_dispositions
+            )
+            if disp_err:
+                errors.append(disp_err)
             if disp == "missing-coverage":
                 named_missing += 1
                 missing_coverage.append(
@@ -473,7 +532,7 @@ def build_coverage_manifest(
                         "kind": "named",
                         "id": resolved_id,
                         "path": rel_path,
-                        "reason": disp_reason or "marked missing-coverage",
+                        "reason": disp_reason or "unreviewed: missing per-record audit disposition receipt",
                     }
                 )
             else:
@@ -502,6 +561,9 @@ def build_coverage_manifest(
         named_missing == 0
         and generic_missing == 0
         and len(missing_coverage) == 0
+        and len(errors) == 0
+        and len(malformed_evidence) == 0
+        and dispositions_valid
         and nodes_dir.is_dir()
         and named_dir.is_dir()
     )

@@ -6,6 +6,7 @@ import copy
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from scripts.add_post import parse_frontmatter as parse_post_frontmatter
 from scripts.monthly_closeout import (
     build_coverage_manifest,
     check_source_projection_parity,
+    compute_cutoff_window,
     reconcile_monthly_changes,
     render_markdown_report,
     validate_closeout_ledger,
@@ -36,13 +38,65 @@ def _copy_fixture_repo(tmp_path: Path) -> Path:
     return dest
 
 
-def test_quiet_unchanged_month(tmp_path: Path) -> None:
+def _complete_dispositions() -> dict[str, dict[str, str]]:
+    return {
+        "generic:code-review": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-code-review",
+        },
+        "generic:test-automation": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-test-automation",
+        },
+        "generic:ci-quality-pipeline": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-ci-quality-pipeline",
+        },
+        "named:alice/code-reviewer": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-alice-code-reviewer",
+        },
+        "named:bob/test-runner": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-bob-test-runner",
+        },
+        "named:carol/quality-suite": {
+            "disposition": "reviewed-no-change",
+            "proof": "test-proof-carol-quality-suite",
+        },
+    }
+
+
+def _complete_inputs(**extra: object) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "dispositions": _complete_dispositions(),
+        "metaSweep": {
+            "dimensionsRun": 13,
+            "receipt": "test-meta-sweep-13d",
+            "independentVerifications": [],
+        },
+        "publicSurfaceVerification": {
+            "desktopCaptured": True,
+            "mobileCaptured": True,
+            "receipt": "test-preview-desktop-mobile",
+        },
+    }
+    payload.update(extra)
+    return payload
+
+
+def _quiet_baseline(repo: Path) -> dict[str, object]:
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    return reconcile_monthly_changes(cov)["currentSnapshot"]
+
+
+def test_quiet_unchanged_month_requires_baseline_dispositions_sweep_and_preview(tmp_path: Path) -> None:
     repo = _copy_fixture_repo(tmp_path)
     out_dir = tmp_path / "out"
-    cov = build_coverage_manifest(repo)
-    baseline_snap = reconcile_monthly_changes(cov)["currentSnapshot"]
     baseline_path = tmp_path / "quiet_baseline.json"
-    baseline_path.write_text(json.dumps(baseline_snap), encoding="utf-8")
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
 
     rc = closeout_main(
         [
@@ -55,22 +109,168 @@ def test_quiet_unchanged_month(tmp_path: Path) -> None:
             str(out_dir),
             "--baseline",
             str(baseline_path),
+            "--inputs",
+            str(inputs_path),
             "--now",
             "2026-11-01T00:05:00Z",
             "--source-sha",
-            "quiet-sha",
+            "fixture-quiet-sha",
         ]
     )
     assert rc == 0
     ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
     assert ledger["verdict"] == "pass"
     assert ledger["reconciliation"]["monthProfile"] == "quiet-no-change"
+    assert ledger["reconciliation"]["reconciliationComplete"] is True
+    assert ledger["auditCoverage"]["complete"] is True
     delta = ledger["reconciliation"]["inventoryDelta"]
+    assert delta["baselineProvided"] is True
     assert delta["genericsAdded"] == []
     assert delta["namedAdded"] == []
     assert delta["rankChanges"] == []
     assert delta["evidenceDeltas"] == []
     assert ledger["humanGatedHolds"] == []
+
+    # Missing baseline must NEVER return quiet-no-change and must fail closed.
+    no_base_dir = tmp_path / "no_base"
+    rc_no_base = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(no_base_dir),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-no-base",
+        ]
+    )
+    assert rc_no_base == 1
+    no_base_ledger = json.loads((no_base_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert no_base_ledger["verdict"] == "fail"
+    assert no_base_ledger["reconciliation"]["monthProfile"] == "unknown-no-baseline"
+    assert no_base_ledger["reconciliation"]["reconciliationComplete"] is False
+    assert "missing baseline snapshot" in no_base_ledger["reconciliation"]["reconciliationErrors"]
+
+
+def test_invalid_baseline_shape_fails_closed(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    bad_rec = reconcile_monthly_changes(cov, baseline={"foo": "bar"})
+    assert bad_rec["reconciliationComplete"] is False
+    assert bad_rec["monthProfile"] == "invalid-baseline"
+    assert bad_rec["reconciliationErrors"]
+
+    bad_rec2 = reconcile_monthly_changes(cov, baseline={"generics": {}, "namedSkills": "bad"})
+    assert bad_rec2["reconciliationComplete"] is False
+    assert bad_rec2["monthProfile"] == "invalid-baseline"
+
+
+def test_missing_and_invalid_dispositions_fail_closed(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+
+    # Absent dispositions must default every record to missing-coverage.
+    cov_none = build_coverage_manifest(repo)
+    assert cov_none["coverageComplete"] is False
+    assert cov_none["namedMissing"] == 3
+    assert cov_none["genericMissing"] == 3
+    assert len(cov_none["missingCoverage"]) == 6
+    assert all(r["disposition"] == "missing-coverage" for r in cov_none["records"])
+    assert all(
+        "unreviewed: missing per-record audit disposition receipt" in r["reason"]
+        for r in cov_none["records"]
+    )
+
+    # Non-dict dispositions fails closed with error.
+    cov_nondict = build_coverage_manifest(repo, dispositions=["bad"])
+    assert cov_nondict["coverageComplete"] is False
+    assert any("dispositions must be an object/dict" in e for e in cov_nondict["errors"])
+
+    # Invalid disposition or missing proof/receipt fails closed.
+    bad_disp = _complete_dispositions()
+    bad_disp["named:alice/code-reviewer"] = {"disposition": "reviewed-no-change", "proof": ""}
+    bad_disp["named:bob/test-runner"] = {"disposition": "bogus", "proof": "ok"}
+    bad_disp["generic:code-review"] = "not-a-dict"  # type: ignore[assignment]
+    cov_bad = build_coverage_manifest(repo, dispositions=bad_disp)
+    assert cov_bad["coverageComplete"] is False
+    assert cov_bad["namedMissing"] == 2
+    assert cov_bad["genericMissing"] == 1
+    assert len(cov_bad["errors"]) == 3
+
+    # CLI run without dispositions exits 1.
+    out_dir = tmp_path / "out_missing_disp"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "no_disp_inputs.json"
+    no_disp = _complete_inputs()
+    del no_disp["dispositions"]
+    inputs_path.write_text(json.dumps(no_disp), encoding="utf-8")
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-no-disp",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["coverage"]["coverageComplete"] is False
+
+
+def test_malformed_inputs_category_fails_closed_never_quiet(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "bad_inputs.json"
+    inputs_path.write_text(
+        json.dumps(_complete_inputs(challengerLeads={"not": "a-list"})),
+        encoding="utf-8",
+    )
+
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-inputs",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["reconciliation"]["reconciliationComplete"] is False
+    assert ledger["reconciliation"]["monthProfile"] != "quiet-no-change"
+    assert any("challengerLeads" in err for err in ledger["reconciliation"]["reconciliationErrors"])
 
 
 def test_routine_month_dedupe_and_stage_separation(tmp_path: Path) -> None:
@@ -93,11 +293,12 @@ def test_routine_month_dedupe_and_stage_separation(tmp_path: Path) -> None:
             "--now",
             "2026-11-01T00:05:00Z",
             "--source-sha",
-            "routine-sha",
+            "fixture-routine-sha",
         ]
     )
     assert rc == 0
     ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "held"
     rec = ledger["reconciliation"]
     assert rec["monthProfile"] == "active-changes"
     assert rec["duplicateInputCount"] == 1
@@ -125,10 +326,14 @@ def test_contested_challenger_no_penalty_and_no_false_pass(tmp_path: Path) -> No
             str(repo),
             "--out-dir",
             str(out_dir),
+            "--baseline",
+            str(repo / "baseline.json"),
             "--inputs",
             str(repo / "inputs.json"),
             "--now",
             "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-challenger-sha",
         ]
     )
     assert rc == 0
@@ -148,9 +353,10 @@ def test_contested_challenger_no_penalty_and_no_false_pass(tmp_path: Path) -> No
 
 def test_authorized_approved_rank_correction(tmp_path: Path) -> None:
     repo = _copy_fixture_repo(tmp_path)
-    cov = build_coverage_manifest(repo)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
     rec = reconcile_monthly_changes(
         cov,
+        baseline=_quiet_baseline(repo),
         inputs={
             "intakeQueue": [
                 {
@@ -163,6 +369,7 @@ def test_authorized_approved_rank_correction(tmp_path: Path) -> None:
             ]
         },
     )
+    assert rec["reconciliationComplete"] is True
     assert len(rec["approvedConsequences"]) == 1
     assert rec["approvedConsequences"][0]["stage"] == "approved-consequence"
     assert rec["humanGatedHolds"] == []
@@ -171,6 +378,10 @@ def test_authorized_approved_rank_correction(tmp_path: Path) -> None:
 def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
     repo = _copy_fixture_repo(tmp_path)
     out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
 
     rc1 = closeout_main(
         [
@@ -181,10 +392,14 @@ def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
             str(repo),
             "--out-dir",
             str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
             "--now",
             "2026-10-31T23:55:00Z",
             "--source-sha",
-            "prov-sha",
+            "fixture-prov-sha",
         ]
     )
     assert rc1 == 0
@@ -207,10 +422,14 @@ def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
             str(repo),
             "--out-dir",
             str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
             "--now",
             "2026-11-01T00:05:00Z",
             "--source-sha",
-            "final-sha",
+            "fixture-final-sha",
             "--resume",
         ]
     )
@@ -222,6 +441,313 @@ def test_provisional_to_final_cutoff_and_resume(tmp_path: Path) -> None:
     assert len(final_ledger["priorRuns"]) == 1
     checkpoint = json.loads((out_dir / "checkpoint.json").read_text(encoding="utf-8"))
     assert len(checkpoint["runs"]) == 2
+
+
+def test_early_cutoff_override_cannot_finalize_before_month_end(tmp_path: Path) -> None:
+    cutoff = compute_cutoff_window(
+        month="2026-10",
+        now_utc=parse_utc_timestamp("2026-10-03T12:00:00Z"),
+        cutoff_override="2026-10-02T00:00:00Z",
+    )
+    assert cutoff["monthEndUtc"] == "2026-10-31T23:59:59Z"
+    assert cutoff["cutoffUtc"] == "2026-10-31T23:59:59Z"
+    assert cutoff["earlyCutoffOverride"] is True
+    assert cutoff["cutoffStatus"] == "provisional"
+
+    with pytest.raises(ValueError, match="windowStartUtc"):
+        compute_cutoff_window(
+            month="2026-10",
+            now_utc=parse_utc_timestamp("2026-10-03T12:00:00Z"),
+            cutoff_override="2026-09-30T23:59:59Z",
+        )
+
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-10-03T12:00:00Z",
+            "--cutoff",
+            "2026-10-02T00:00:00Z",
+            "--source-sha",
+            "fixture-early-cutoff",
+        ]
+    )
+    assert rc == 0
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["cutoff"]["cutoffStatus"] == "provisional"
+    assert ledger["verdict"] == "pass-provisional"
+
+    tampered = copy.deepcopy(ledger)
+    tampered["cutoff"]["cutoffStatus"] = "final"
+    tampered["cutoff"]["cutoffUtc"] = "2026-10-02T00:00:00Z"
+    assert any("monthEndUtc" in e for e in validate_closeout_ledger(tampered))
+
+
+def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    # 1. Corrupted JSON checkpoint.
+    cp_path = out_dir / "checkpoint.json"
+    cp_path.write_text("{not valid json", encoding="utf-8")
+    rc_corrupt = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-corrupt-cp",
+            "--resume",
+        ]
+    )
+    assert rc_corrupt == 1
+    corrupt_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert corrupt_ledger["verdict"] == "fail"
+    assert "corrupted" in corrupt_ledger["checkpointError"]
+    # Corrupted checkpoint preserved for inspection.
+    assert cp_path.read_text(encoding="utf-8") == "{not valid json"
+
+    # 2. Wrong-month checkpoint.
+    cp_path.write_text(
+        json.dumps(
+            {
+                "schemaVersion": "monthly-closeout-v1",
+                "month": "2026-09",
+                "runs": [{"runAtUtc": "2026-09-30T23:55:00Z", "cutoffStatus": "provisional"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    rc_mismatch = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-wrong-month-cp",
+            "--resume",
+        ]
+    )
+    assert rc_mismatch == 1
+    mismatch_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert mismatch_ledger["verdict"] == "fail"
+    assert "month mismatch" in mismatch_ledger["checkpointError"]
+
+
+def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_no_sha"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    # Non-git directory without --source-sha must fail closed.
+    rc_no_sha = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+        ]
+    )
+    assert rc_no_sha == 1
+    no_sha_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert no_sha_ledger["sourceSnapshot"]["snapshotVerified"] is False
+    assert no_sha_ledger["verdict"] == "fail"
+
+    # Real git repository checks HEAD match and clean registry/ and docs/.
+    subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+    head_sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+    # Mismatched --source-sha fails closed.
+    out_bad_sha = tmp_path / "out_bad_sha"
+    rc_bad_sha = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_bad_sha),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "deadbeefdeadbeef",
+        ]
+    )
+    assert rc_bad_sha == 1
+    bad_sha_ledger = json.loads((out_bad_sha / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert bad_sha_ledger["sourceSnapshot"]["isGitRepo"] is True
+    assert bad_sha_ledger["sourceSnapshot"]["snapshotVerified"] is False
+    assert bad_sha_ledger["verdict"] == "fail"
+
+    # Prefix SHA match on clean git repo passes.
+    out_good_sha = tmp_path / "out_good_sha"
+    rc_good_sha = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_good_sha),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            head_sha[:10],
+        ]
+    )
+    assert rc_good_sha == 0
+    good_ledger = json.loads((out_good_sha / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert good_ledger["sourceSnapshot"]["snapshotVerified"] is True
+    assert good_ledger["sourceSnapshot"]["sourceSha"] == head_sha
+    assert good_ledger["verdict"] == "pass"
+
+
+def test_missing_meta_sweep_or_preview_fails_closed(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    # 1. Incomplete metaSweep (< 13 dimensions).
+    bad_sweep_inputs = tmp_path / "bad_sweep.json"
+    bad_sweep_inputs.write_text(
+        json.dumps(_complete_inputs(metaSweep={"dimensionsRun": 12, "receipt": "partial"})),
+        encoding="utf-8",
+    )
+    out_sweep = tmp_path / "out_sweep"
+    rc_sweep = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_sweep),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(bad_sweep_inputs),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-sweep",
+        ]
+    )
+    assert rc_sweep == 1
+    sweep_ledger = json.loads((out_sweep / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert sweep_ledger["verdict"] == "fail"
+    assert sweep_ledger["auditCoverage"]["metaSweepComplete"] is False
+    assert sweep_ledger["auditCoverage"]["complete"] is False
+
+    # 2. Missing mobile capture in publicSurfaceVerification.
+    bad_preview_inputs = tmp_path / "bad_preview.json"
+    bad_preview_inputs.write_text(
+        json.dumps(
+            _complete_inputs(
+                publicSurfaceVerification={
+                    "desktopCaptured": True,
+                    "mobileCaptured": False,
+                    "receipt": "desktop-only",
+                }
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_preview = tmp_path / "out_preview"
+    rc_preview = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_preview),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(bad_preview_inputs),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-preview",
+        ]
+    )
+    assert rc_preview == 1
+    preview_ledger = json.loads((out_preview / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert preview_ledger["verdict"] == "fail"
+    assert preview_ledger["auditCoverage"]["publicSurfaceVerified"] is False
+    assert preview_ledger["auditCoverage"]["complete"] is False
 
 
 def test_malformed_evidence_and_unreadable_frontmatter_fail_closed(tmp_path: Path) -> None:
@@ -249,14 +775,16 @@ def test_malformed_evidence_and_unreadable_frontmatter_fail_closed(tmp_path: Pat
             str(out_dir),
             "--now",
             "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-evidence",
         ]
     )
     assert rc == 1
     ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
     assert ledger["verdict"] == "fail"
     assert ledger["coverage"]["coverageComplete"] is False
-    assert ledger["coverage"]["namedMissing"] == 1
-    assert len(ledger["coverage"]["missingCoverage"]) == 1
+    assert ledger["coverage"]["namedMissing"] >= 1
+    assert len(ledger["coverage"]["missingCoverage"]) >= 1
     assert ledger["coverage"]["malformedEvidenceCount"] >= 1
 
 
@@ -282,7 +810,7 @@ def test_inconsistent_projection_surfaces_fail_closed(tmp_path: Path, mutation: 
     elif mutation == "missing_file":
         (repo / "docs" / "graph" / "named" / "index.json").unlink()
 
-    cov = build_coverage_manifest(repo)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
     parity = check_source_projection_parity(repo, cov, parse_utc_timestamp("2026-11-01T00:05:00Z"))
     assert parity["passed"] is False
     assert len(parity["mismatches"]) >= 1
@@ -299,6 +827,8 @@ def test_inconsistent_projection_surfaces_fail_closed(tmp_path: Path, mutation: 
             str(out_dir),
             "--now",
             "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-parity",
         ]
     )
     assert rc == 1
@@ -329,7 +859,7 @@ def test_ungraded_skill_effective_vs_stored_stars_parity(tmp_path: Path) -> None
     lb["distribution"]["ungraded"] += 1
     lb_path.write_text(json.dumps(lb), encoding="utf-8")
 
-    cov = build_coverage_manifest(repo)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
     run_utc = parse_utc_timestamp("2026-11-01T00:05:00Z")
     parity = check_source_projection_parity(repo, cov, run_utc)
     assert parity["passed"] is True, parity["mismatches"]
@@ -398,7 +928,7 @@ Alice Code Reviewer fixture skill.
         encoding="utf-8",
     )
 
-    cov = build_coverage_manifest(repo)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
     assert cov["malformedEvidenceCount"] == 0
     assert cov["errors"] == []
     assert cov["duplicateEvidenceCount"] == 1
@@ -435,18 +965,20 @@ Alice Code Reviewer fixture skill.
         encoding="utf-8",
     )
 
-    bad_cov = build_coverage_manifest(repo)
+    bad_cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
     assert bad_cov["malformedEvidenceCount"] == 3
     assert len(bad_cov["errors"]) == 3
 
 
 def test_human_gated_holds_and_no_auto_apply(tmp_path: Path) -> None:
     repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
     inputs_path = tmp_path / "holds_inputs.json"
     inputs_path.write_text(
         json.dumps(
-            {
-                "intakeQueue": [
+            _complete_inputs(
+                intakeQueue=[
                     {
                         "kind": "schema-proposal",
                         "targetId": "meta-schema-update",
@@ -465,7 +997,7 @@ def test_human_gated_holds_and_no_auto_apply(tmp_path: Path) -> None:
                         "boundary": "website-production-publish",
                     },
                 ]
-            }
+            )
         ),
         encoding="utf-8",
     )
@@ -480,10 +1012,14 @@ def test_human_gated_holds_and_no_auto_apply(tmp_path: Path) -> None:
             str(repo),
             "--out-dir",
             str(out_dir),
+            "--baseline",
+            str(baseline_path),
             "--inputs",
             str(inputs_path),
             "--now",
             "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-holds-sha",
         ]
     )
     assert rc == 0
@@ -507,9 +1043,13 @@ def test_human_gated_holds_and_no_auto_apply(tmp_path: Path) -> None:
     assert any("must have status 'held'" in e for e in validate_closeout_ledger(bad_status))
 
 
-def test_ledger_validator_rejects_denominator_and_missing_coverage_false_pass(tmp_path: Path) -> None:
+def test_ledger_validator_rejects_contradictory_and_false_pass_ledgers(tmp_path: Path) -> None:
     repo = _copy_fixture_repo(tmp_path)
     out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
     rc = closeout_main(
         [
             "run",
@@ -519,8 +1059,14 @@ def test_ledger_validator_rejects_denominator_and_missing_coverage_false_pass(tm
             str(repo),
             "--out-dir",
             str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
             "--now",
             "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-valid-sha",
         ]
     )
     assert rc == 0
@@ -538,6 +1084,33 @@ def test_ledger_validator_rejects_denominator_and_missing_coverage_false_pass(tm
     errors = validate_closeout_ledger(bad_missing)
     assert any("missingCoverage" in e for e in errors)
 
+    # Contradictory: verdict="pass" with non-empty humanGatedHolds.
+    bad_holds = copy.deepcopy(ledger)
+    bad_holds["humanGatedHolds"] = [
+        {
+            "targetId": "site-prod",
+            "boundary": "website-production-publish",
+            "status": "held",
+            "autoApplied": False,
+        }
+    ]
+    assert any("humanGatedHolds is non-empty" in e for e in validate_closeout_ledger(bad_holds))
+
+    # Contradictory: parity.passed=True with non-empty mismatches.
+    bad_parity = copy.deepcopy(ledger)
+    bad_parity["parity"]["mismatches"] = [{"surface": "x", "kind": "k", "detail": "d"}]
+    assert any("parity.passed cannot be True" in e for e in validate_closeout_ledger(bad_parity))
+
+    # Contradictory: auditCoverage.complete=False with verdict="pass".
+    bad_audit = copy.deepcopy(ledger)
+    bad_audit["auditCoverage"]["complete"] = False
+    assert any("auditCoverage.complete is not True" in e for e in validate_closeout_ledger(bad_audit))
+
+    # Contradictory: snapshotVerified=False with verdict="pass".
+    bad_snap = copy.deepcopy(ledger)
+    bad_snap["sourceSnapshot"]["snapshotVerified"] = False
+    assert any("snapshotVerified is not True" in e for e in validate_closeout_ledger(bad_snap))
+
 
 def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
     assert AGENTS_SKILL.is_file()
@@ -550,6 +1123,19 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
     skill_text = AGENTS_SKILL.read_text(encoding="utf-8")
     assert len(skill_text.splitlines()) < 400
     assert "playbookVersion:" not in skill_text
+
+    # Finding 1 & 7 assertions: mandatory 13-dimension sweep + desktop/mobile preview every month,
+    # and isolated --publication-rehearsal in the default read-only spine.
+    assert "gaia-meta-sweep" in skill_text
+    assert "gaia-audit" in skill_text
+    assert "gaia-preview" in skill_text
+    assert "required every month (including quiet months)" in skill_text
+    assert "when `docs/` or report HTML is touched" not in skill_text
+    assert "--publication-rehearsal /tmp/gaia-closeout-rehearsal --evaluation-at-utc" in skill_text
+    # Ensure mutating --check is NOT a runnable command in the default read-only spine.
+    spine_section = skill_text.split("## Load-Bearing Workflow Spine", 1)[1].split("## Governance Ownership", 1)[0]
+    assert "build_docs.py --publication-rehearsal" in spine_section
+    assert "python3 scripts/build_docs.py --check\n" not in spine_section
 
     # No model names or banned vocabulary in SKILL.md
     for forbidden in (
@@ -578,21 +1164,24 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
     # Verify sample report frontmatter parses with scripts/add_post.py if generated
     sample_report_md = SAMPLE_REPORT_DIR / "closeout-report.md"
     if sample_report_md.is_file():
-        fm, body = parse_post_frontmatter(sample_report_md.read_text(encoding="utf-8"))
+        report_text = sample_report_md.read_text(encoding="utf-8")
+        fm, body = parse_post_frontmatter(report_text)
         assert fm.get("title")
+        assert "NON-PRODUCTION FIXTURE SAMPLE" in str(fm["title"])
         assert fm.get("author") == "Gaia Research"
         assert fm.get("summary")
         assert fm.get("label")
         assert fm.get("date")
+        assert "## Audit & Public-Surface Coverage" in body
         assert "## Commands, SHAs & Known Limits" in body
+        assert "validate-ledger" in body
         assert "#1353" in body
     else:
-        # Also validate render_markdown_report directly against add_post.parse_frontmatter
-        cov = build_coverage_manifest(SAMPLE_FIXTURE)
+        cov = build_coverage_manifest(SAMPLE_FIXTURE, dispositions=_complete_dispositions())
         parity = check_source_projection_parity(
             SAMPLE_FIXTURE, cov, parse_utc_timestamp("2026-11-01T00:05:00Z")
         )
-        rec = reconcile_monthly_changes(cov)
+        rec = reconcile_monthly_changes(cov, baseline=_quiet_baseline(SAMPLE_FIXTURE))
         sample_ledger = {
             "schemaVersion": "monthly-closeout-v1",
             "month": "2026-10",
@@ -601,18 +1190,34 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
                 "month": "2026-10",
                 "tz": "UTC",
                 "windowStartUtc": "2026-10-01T00:00:00Z",
+                "monthEndUtc": "2026-10-31T23:59:59Z",
                 "cutoffUtc": "2026-10-31T23:59:59Z",
                 "runAtUtc": "2026-11-01T00:05:00Z",
                 "cutoffStatus": "final",
             },
-            "sourceSnapshot": {"sourceSha": "test", "inventoryDigest": cov["inventoryDigest"]},
+            "sourceSnapshot": {
+                "sourceSha": "fixture-test",
+                "fixtureSnapshot": True,
+                "snapshotVerified": True,
+                "inventoryDigest": cov["inventoryDigest"],
+            },
+            "auditCoverage": {
+                "metaSweepComplete": True,
+                "dimensionsRun": 13,
+                "publicSurfaceVerified": True,
+                "desktopCaptured": True,
+                "mobileCaptured": True,
+                "complete": True,
+                "missing": [],
+            },
             "coverage": cov,
             "parity": parity,
             "reconciliation": rec,
             "humanGatedHolds": [],
             "verdict": "pass",
         }
-        fm, _ = parse_post_frontmatter(render_markdown_report(sample_ledger))
+        fm, body = parse_post_frontmatter(render_markdown_report(sample_ledger))
         assert fm.get("title") and fm.get("author") == "Gaia Research"
+        assert "## Audit & Public-Surface Coverage" in body
 
     assert sys.version_info >= (3, 11)

@@ -105,20 +105,31 @@ def compute_cutoff_window(
     last_day = calendar.monthrange(year, month_num)[1]
 
     window_start = datetime(year, month_num, 1, 0, 0, 0, tzinfo=timezone.utc)
+    month_end = datetime(
+        year, month_num, last_day, 23, 59, 59, tzinfo=timezone.utc
+    )
     if cutoff_override is not None:
         cutoff_dt = parse_utc_timestamp(cutoff_override)
+        if cutoff_dt < window_start:
+            raise ValueError(
+                f"cutoff {cutoff_override!r} cannot precede windowStartUtc "
+                f"{format_utc_timestamp(window_start)}"
+            )
     else:
-        cutoff_dt = datetime(
-            year, month_num, last_day, 23, 59, 59, tzinfo=timezone.utc
-        )
+        cutoff_dt = month_end
 
-    cutoff_status = "provisional" if run_dt < cutoff_dt else "final"
+    early_cutoff_override = cutoff_dt < month_end
+    effective_cutoff = max(cutoff_dt, month_end)
+    cutoff_status = "provisional" if run_dt < effective_cutoff else "final"
     return {
         "month": f"{year:04d}-{month_num:02d}",
         "tz": "UTC",
         "windowStartUtc": format_utc_timestamp(window_start),
-        "cutoffUtc": format_utc_timestamp(cutoff_dt),
+        "monthEndUtc": format_utc_timestamp(month_end),
+        "cutoffUtc": format_utc_timestamp(effective_cutoff),
+        "requestedCutoffUtc": format_utc_timestamp(cutoff_dt),
         "runAtUtc": format_utc_timestamp(run_dt),
         "cutoffStatus": cutoff_status,
         "cutoffOverrideApplied": cutoff_override is not None,
+        "earlyCutoffOverride": early_cutoff_override,
     }

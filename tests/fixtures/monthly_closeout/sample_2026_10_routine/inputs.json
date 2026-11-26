@@ -1,4 +1,55 @@
 {
+  "dispositions": {
+    "generic:code-review": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-code-review-2026-10",
+      "notes": "Generic node structure and evidence verified unchanged."
+    },
+    "generic:test-automation": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-test-automation-2026-10",
+      "notes": "Generic node structure and evidence verified unchanged."
+    },
+    "generic:ci-quality-pipeline": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-ci-quality-pipeline-2026-10",
+      "notes": "Fusion prerequisites and evidence verified unchanged."
+    },
+    "named:alice/code-reviewer": {
+      "disposition": "proposed-change",
+      "proof": "fixture-disposition-alice-code-reviewer-2026-10",
+      "notes": "Ratified rank-up 1★ -> 2★ Named reconciled against PR#2194-fixture-ratified."
+    },
+    "named:bob/test-runner": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-bob-test-runner-2026-10",
+      "notes": "Reviewed 3★ Evolved evidence and contested challenger without canonical penalty."
+    },
+    "named:carol/quality-suite": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-carol-quality-suite-2026-10",
+      "notes": "Reviewed 4★ Extra suite components and evidence rows."
+    }
+  },
+  "metaSweep": {
+    "dimensionsRun": 13,
+    "receipt": "fixture-meta-sweep-13d-2026-10",
+    "independentVerifications": [
+      {
+        "targetId": "alice/code-reviewer",
+        "verifier": "fixture-independent-audit",
+        "outcome": "verified",
+        "receipt": "fixture-audit-alice-code-reviewer-2026-10"
+      }
+    ]
+  },
+  "publicSurfaceVerification": {
+    "desktopCaptured": true,
+    "mobileCaptured": true,
+    "previewUrl": "http://127.0.0.1:4173/docs/ (fixture rehearsal)",
+    "limitation": "Fixture sample verifies static projection JSON parity without live browser rendering.",
+    "receipt": "fixture-preview-desktop-mobile-2026-10"
+  },
   "upstreamUpdates": [
     {
       "targetId": "bob/test-runner",
