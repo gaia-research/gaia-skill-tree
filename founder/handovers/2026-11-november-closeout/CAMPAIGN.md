@@ -140,6 +140,17 @@ Lead reading, applied:
 - **Rive stays on hold.** "Everyone" is read as the campaign roster, which has no Opus Rive seat; the Lead seat is not that agent. Rive starts when the founder names the Opus agent.
 - **P1-MOTION (Blender)** stays with the Pi lead, after P1-WEB reaches READY FOR REVIEW.
 
+**2026-11-27 ~00:35 PST, in session, after a side-agent note that the A3 9 MB PNG master was committed twice on gaia-research #343:**
+
+> /gaia-image-production requires webp for png assets. All should go through here to minimize repo size. PNG should go to workbenches locally, backed up frequently either to google drive rclone or unraid.
+
+Lead reading, applied:
+- **Only WebP enters git.** PNG masters live in the gitignored local workbench (`assets/workbench/`) and are backed up to Google Drive (rclone) or Unraid, with SHA-256 recorded in the ledger notes (the #338 pattern). This holds in both repos and for every lane.
+- **#343 is rewritten before it merges** so no commit on it carries a PNG (both the original and the rotated 9 MB masters leave the branch history). The WebP bytes and the master bytes do not change, only where the master lives; Terra gets a short re-check of the new head.
+- **Backup route at the time of the ruling:** the rclone `Gdrive:` remote's token is expired (`invalid_grant`; `rclone config reconnect Gdrive:` is interactive, the founder's to run). Agy's Unraid gate identity is Tier 0 (read-only). Until one route is open the master stays in the local workbench, with its hash recorded.
+- **Canonical skill text conflicts:** gaia-research `main` `.agents/skills/gaia-image-production/SKILL.md` (last changed `09595d7`) still says "Approved/generated masters: `assets/generated/`". A small gaia-research PR to encode this ruling is queued, ready and unmerged for the founder.
+- **Checked on the Skill Tree side:** `design/nov26-web` adds no PNG or JPEG.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
