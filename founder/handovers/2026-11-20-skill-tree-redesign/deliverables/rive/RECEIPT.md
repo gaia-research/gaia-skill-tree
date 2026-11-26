@@ -3,7 +3,7 @@
 Issue #2483 · campaign #2527 · lane P1-RIVE · contract `../../rive-claude-local.md`.
 Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
-## R1 · Lens glyph morph — produced, awaiting Terra
+## R1 · Lens glyph morph — produced; Terra run 1 FAIL; BLOCKED on the 24/18 export
 
 - **File:** `lens-glyph.riv`, SHA-256 `8c041a7d6618c74d3242901a33f791161a876e388f1c58f59b99dfc518bfca12` (17 KB runtime export).
 - **Source (master, outside git):** Rive editor file id `2756381` ("Untitled", founder account), built through the Rive MCP. No `.rev` backup in git.
@@ -11,6 +11,10 @@ Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 - **Input:** view model `LensGlyph`, Boolean `isArbor`. Colour slots: `colorYgg`, `colorArbor` (colour properties bound to the two strokes). The default instance holds neutral black `#000000` for both slots; no accent colour is baked into the file. The page binds both slots to the accent tokens at runtime.
 - **Motion:** 600 ms (36 frames at 60 fps), cubic-bezier(0.16, 1, 0.3, 1) expo-out on every key. Strokes only: two stroke shapes (`ink-ygg`, round caps; `ink-arbor`, square caps and miter joins) morph the same vertices. `ink-arbor` cross-fades over `ink-ygg`, so each idle shows exactly one prototype stroke style. Mapping: trunk extends 12.5 → 3.5; the left upper and left lower curves fold into Arbor's left branch; the right upper curve becomes the right upper branch; the top sprout slides down into the right lower branch.
 - **Sizes:** geometry lives in 24-unit space inside the group `glyph`, scaled 200 % / 100 % / 75 %. The editor file has three artboards: `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`. **Known gap:** the MCP runtime export emitted only `lens-glyph-48`; the duplicated 24 and 18 artboards were not written into the `.riv`. The 18 and 24 posters are the 48 artboard rendered at those sizes; its geometry is identical, because the 24 and 18 artboards are scaled copies. The export also carries Rive's own `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards; they do not draw on `lens-glyph-48`.
+
+### Terra run 1 — FAIL ([TERRA-R1-run1.md](TERRA-R1-run1.md))
+
+Blocking findings: (1) the 18 and 24 artboards are missing from the `.riv`; (2) machine types, keys and bindings could not be verified from the string table alone. Not self-accepted. Fix attempt: a freshly created artboard is not exported either (the export hash did not change), so the Rive MCP runtime export writes only the first artboard plus Rive's watermark artboards. **BLOCKED:** the founder must export from the editor menu (Export → For Runtime, file id `2756381`), or say whether the account plan limits the export. If the menu export carries all three artboards, a fresh Terra run follows. For finding (2), the next run will get the runtime-render harness (canvas-advanced) so it can play the file itself.
 
 ### Evidence
 
@@ -39,7 +43,9 @@ Render method: `@rive-app/canvas-advanced` in Chrome, playing state machine `len
 | State machine runs | `simulateStateMachine`: Entry → `ygg_idle` → (`isArbor`) `to_arbor` (36 frames) → `arbor_idle` → `to_ygg` (36 frames) → `ygg_idle`; Entry with `isArbor=true` → `arbor_idle`. Checked on the 48 and 18 artboards. |
 | Strokes only, no baked colour | Strokes only. Both stroke colours are data-bound; the default instance is neutral black. |
 
-## R2 · Milim field-note idle — BLOCKED: no glance state (per contract, nothing drawn)
+## R2 · Milim field-note idle — BLOCKED: no glance state (per contract, nothing drawn); master check BLOCKED on Rive login
+
+Recheck (Lead, 2026-11-27): the local exports `~/milim-rive-scratch/milim-webp.riv` (SHA-256 prefix `308fabbd4c75280c`) and `milim-5aea2675a1.riv` both contain only the `HeadLook` / `lookX` / `lookY` / `look-x` / `look-y` gaze controls; neither has a `look_up`, glance or other one-shot glance state. `rive update` → 1.11.0; `rive whoami` → `Not logged in`, so the Milim master in the founder's Rive account was not checked. **Founder step:** run `~/.rive/bin/rive login`. The final R2 verdict waits on that check.
 
 - File inspected (not copied): `~/gaia-research/public/milim/milim-5aea2675a1.riv`
   - SHA-256 `5aea2675a11985a8edd16cc0b370f72940392c07b302cac80b58f46f181f8c29`
@@ -65,9 +71,9 @@ Fallback poster stays the approved `milim-c7d02c8547.webp`.
 Acceptance: not applicable until a glance source exists (face test at 96 px,
 no added effects or text — nothing was added).
 
-## R3 · Lucy at rest — NOT STARTED
+## R3 · Lucy at rest — NOT STARTED (go received; held)
 
-Requires the owner's explicit go, forwarded by the Lead. None received.
+Founder ruling recorded in CAMPAIGN.md @ fe5fa35e7: go on the contract's terms, after R1. It is held for two reasons. R1 is still blocked. The Lucy master is in the founder's Rive account, behind the same `rive login`. The local candidate `~/lucy/viewer/candidates/lucy-zero-ae101fd478.riv` exists. The Lead also asked for cost restraint (Claude weekly quota near 94 %).
 
 ## Stamps
 
