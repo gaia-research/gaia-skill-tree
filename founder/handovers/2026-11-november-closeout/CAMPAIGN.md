@@ -172,6 +172,15 @@ Lead reading, applied:
 - **Pi resumes P1-WEB at high thinking** (the founder's setting; was xhigh). The Lead's restraint guidance to the Pi lead: at most one subagent at a time, no parallel fan-out; read the two finished subagent results before dispatching anything new; check `/subagents` and the statusline before each dispatch; implement small units directly; the `reviewer` seat only at PR checkpoints; checkpoint to the Lead when the `openai` 5h window passes 60% and stop cleanly at 85%. P1-MOTION still follows P1-WEB.
 - **E-COND resumes** on the reset Agy Neon quota from the recorded resume step.
 
+**2026-11-27 ~07:55 PST, in session:**
+
+> I've continued Opus myself with Rive. Also I'm Lucy's owner and files are in rive. Tip: I believe rive has a cli or a web version that doesn't require the file to be open? Not sure but you can coordinate with Opus agent so that it can detect previous already made files like Milim and Lucy rive masters.
+
+Lead reading, applied:
+- **R3's owner gate is met.** The founder is Lucy's owner; the Lead reads this message as the go for R3 on the contract's terms (reuse only: the existing Lucy Rive master, `zero_idle`, no new art, eyes closed, no eye flare). Founder may veto.
+- **The Milim and Lucy Rive masters are in the founder's Rive account.** The Rive agent looks for them there (desktop app file browser, or a Rive CLI or web route if one exists and needs no new login or credential) before concluding from the exported `.riv` alone. R2's "no glance state" finding is rechecked against the master; if the master has a glance, it is reused, still with no new art.
+- The founder opened a file in the Rive app and R1 is in progress.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
