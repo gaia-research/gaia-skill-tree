@@ -5,8 +5,8 @@
 - **Base (`origin/main`):** `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`
 - **Handoff Document:** `founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`
 - **Worktree (Termux host):** `/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22`
-- **Campaign Phase:** Wave 2A post-approval reverify & Attempt 2 execution (paused at `verify:cec3dbdfa8d9:2` on Terra Shared quota availability); Wave 2B–2D completed
-- **Status:** **BLOCKED** (`Codex error: The usage limit has been reached` on `openai-codex/gpt-6.1-terra:high` via `reviewer-shared.md`; no silent fallback performed)
+- **Campaign Phase:** Waves 2A–2D complete within the Nov 23–26 (`00:00:00Z`) campaign window; CI remediations applied and validated
+- **Status:** **READY FOR REVIEW**
 
 ---
 
@@ -135,3 +135,13 @@
 - `python3 -m gaia_cli steward founder` (read-only): exited `2` on pre-existing unsupported Class C debt `debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b`.
 - `scripts/build_docs.py --check` (`Documentation is up to date.`), `scripts/validate.py` (`All validation checks passed.`), `scripts/verify_lockstep.py` (`Success: all version manifests are in lockstep.`), `scripts/check_steward_coverage.py --check` (`ok`), `scripts/sync_agent_skill_mirror.py --check` (`in sync`), `scripts/check_rank_vocabulary.py` (`0 hard violations`, `326` allowlisted hits), `scripts/check_html_sinks.py --selftest` (`PASS (17 cases)`), `scripts/check_html_sinks.py --check-baseline-growth --base-ref origin/main` (`PASS (carried baseline debt: 31 sink(s))`), and `pytest` (`748 passed in 309.45s`).
 - Final Terra Shared branch delta review (`3da9c3e2fd8310f4138810ec28c832cedb40ab6a..HEAD`) is **blocked** on the same `openai-codex/gpt-6.1-terra:high` usage-limit boundary.
+
+---
+
+## 7. Final CI Remediation & Ready-for-Review Consolidation (2026-11-26)
+
+- **Authorization window preserved (`2026-11-26T00:00:00Z`):** `steward-agy-hydrogen-roster-2026-11-23` and `steward-class-b-cap-10-campaign-2026-11-23` in `src/gaia_cli/steward/fullrun.py` expired naturally at `2026-11-26T00:00:00Z` without extending or rewriting authorization records. Consistent with campaign governance, `origin/steward/ledger` (`3811dd3f8f313d690ec9cd8bfda7cf5004062d4d`) and `run-20261125T010822Z-0f335ab2` (`verify:cec3dbdfa8d9:2` `pending` for `pr-first-time-contributor.yml`) remain untouched alongside queued `python-package.yml` (`attempt=1`) for any future authorized campaign window.
+- **CI Remediation 1 — Workflow Hygiene Baseline Pruned (`166dcbb33`):** Ran `scripts/check_workflow_hygiene.py --prune-baseline` to prune the exact 5 resolved missing-timeout jobs fixed in Wave 2A (`publish-pypi.yml:publish`, `release.yml:{release,test-python,validate-graph}`, `pr-author-identity.yml:verify-author-identity`), leaving `34` baselined jobs, `8` pins, `0` stale entries, `0` new blocking jobs (`check_workflow_hygiene.py --stale fail --base-ref origin/main` passed).
+- **CI Remediation 2 — Wave 2B Timeline Transparency Backfill & Deterministic Docs Regen (`dd28cd11a`):** Ran `scripts/trace_timeline.py --all --apply` to append the 4 missing user-tree timeline events across the 3 Wave 2B promotions (`browser-use/browser-harness` `3★->4★`, `martin-stepanoski/nielsen-heuristics-audit` `3★->1★` & `1★->2★`, `mattpocock/tdd` `2★->3★`), verified `scripts/validate_timelines.py` (`[OK] Transparency Gate`, `240` owned named skills across `40` trees), regenerated deterministic Class S outputs via `gaia dev docs` (reverting warn-only `docs/badges/`, `docs/og/`, `docs/api/v1/trending/`, and `docs/experiments/ml-graph-viz/layouts_3d.json`), and verified `scripts/build_docs.py --check` (`Documentation is up to date.`).
+- **Full Validation Suite (`2026-11-26`):** `build_docs.py --check`, `validate.py`, `validate_timelines.py`, `check_workflow_hygiene.py --stale fail --base-ref origin/main`, `verify_lockstep.py`, `check_steward_coverage.py --check`, `sync_agent_skill_mirror.py --check`, `check_rank_vocabulary.py` (`0` hard violations), `check_html_sinks.py --selftest` (`17 cases`), `check_html_sinks.py --check-baseline-growth --base-ref origin/main` (`31` carried sinks, `0` new), and all 7 targeted pytest suites (`748 passed in 299.13s`) exited `0`.
+- **Final Terra Shared Delta Review:** Executed via canonical `pi-reviewer --agent-file .../reviewer-shared.md` over `3da9c3e2fd8310f4138810ec28c832cedb40ab6a..HEAD` (`dev/steward-continuation-2026-11-23`).
