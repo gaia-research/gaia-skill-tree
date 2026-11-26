@@ -234,7 +234,7 @@ def test_six_ruflo_siblings_reconcile_2x_idempotent_and_single_approval_isolated
 
 
 # 3) Legacy holds (#1833, #2203, #2226) untouched alongside native repo creation via watcher CLI
-def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(monkeypatch, tmp_path):
+def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(monkeypatch, tmp_path, capsys):
     named = tmp_path / "named"
     named.mkdir()
     suites = {
@@ -297,6 +297,15 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
     assert by_repo["ruvnet/ruflo"]["outcome"] == "held"
     assert by_repo["t3dotgg/tstack"]["outcome"] == "created"
     assert len(r1["knownLegacyHolds"]) == 3
+    # Held repositories are surfaced, never silently dropped.
+    warnings = [ln for ln in capsys.readouterr().out.splitlines()
+                if ln.startswith("::warning title=upstream-watcher held repository::")]
+    assert len(warnings) == 2
+    gstack_warning = next(w for w in warnings if "garrytan/gstack" in w)
+    ruflo_warning = next(w for w in warnings if "ruvnet/ruflo" in w)
+    assert "#2203" in gstack_warning and "#2226" in gstack_warning
+    assert "#1833" in ruflo_warning
+    assert not any("t3dotgg/tstack" in w for w in warnings)
     for num, before in legacy_before.items():
         after = next(r for r in runner.issues if r["number"] == num)
         assert after == before
@@ -481,6 +490,7 @@ def test_ambiguous_or_conflicting_identities_fail_closed_exit_3_zero_writes():
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--challenge-only"],
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--challenge-watch"],
     ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--scheduled-legacy-fanout"],
+    ["--scheduled-repo-envelope", "--child-mode", "batch", "--apply", "--skill", "garrytan/gstack"],
 ])
 def test_scheduled_repo_envelope_rejects_invalid_cli_combinations(monkeypatch, bad_args):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
