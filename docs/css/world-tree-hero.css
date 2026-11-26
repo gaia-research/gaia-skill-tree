@@ -23,10 +23,14 @@
   max-width: none;
   min-height: 100svh;
   margin: 0;
-  padding: 8rem clamp(1.5rem, 5vw, 5.5rem) 5rem;
+  padding: 6.5rem clamp(1rem, 4cqi, 3rem) 4rem;
   overflow: clip;
   text-align: left;
-  background: var(--bg);
+  background: var(--ground, var(--bg));
+}
+
+#hero.hero-tree-shell[hidden] {
+  display: none !important;
 }
 
 #hero.hero-tree-shell::before {
@@ -46,7 +50,13 @@
   z-index: 3;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--bg) 0%, rgba(3, 7, 18, .94) 31%, rgba(3, 7, 18, .22) 58%, transparent 78%);
+  background: linear-gradient(
+    90deg,
+    var(--ground, var(--bg)) 0%,
+    color-mix(in oklch, var(--ground, var(--bg)) 88%, transparent) 31%,
+    color-mix(in oklch, var(--ground, var(--bg)) 22%, transparent) 58%,
+    transparent 78%
+  );
 }
 
 .hero-tree-raster {
@@ -139,14 +149,14 @@
   grid-template-areas:
     "copy vista"
     "ledger ledger";
-  grid-template-columns: minmax(19rem, .76fr) minmax(25rem, 1.24fr);
+  grid-template-columns: minmax(19rem, .86fr) minmax(22rem, 1.14fr);
   grid-template-rows: minmax(0, 1fr) auto;
   column-gap: var(--hero-content-gap);
   row-gap: var(--hero-ledger-gap);
   align-items: stretch;
-  width: min(100%, 92rem);
-  height: calc(100svh - 13rem);
-  min-height: calc(100svh - 13rem);
+  width: min(100%, 1320px);
+  height: calc(100svh - 10.5rem);
+  min-height: calc(100svh - 10.5rem);
   max-width: none;
   margin: 0 auto;
   pointer-events: none;
@@ -156,7 +166,7 @@
   position: relative;
   grid-area: copy;
   align-self: center;
-  width: min(100%, 39rem);
+  width: min(100%, 36rem);
   pointer-events: auto;
 }
 
@@ -174,14 +184,14 @@
 }
 
 #hero.hero-tree-shell h1.hero-title {
-  max-width: 8ch;
+  max-width: 9ch;
   margin: 0;
-  color: var(--text);
+  color: var(--ink, var(--text));
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 7.4vw, 6rem);
+  font-size: clamp(3rem, 1.4rem + 4.8vw, 5.25rem);
   font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: .78;
+  letter-spacing: -.015em;
+  line-height: .96;
   text-wrap: balance;
 }
 
@@ -196,7 +206,7 @@
 }
 
 #hero.hero-tree-shell h1.hero-title > span:last-child {
-  margin-top: .16em;
+  margin-top: .08em;
   color: var(--apex-gold);
 }
 
@@ -296,21 +306,102 @@
 
 #hero.hero-tree-shell .hero-sub {
   max-width: 34rem;
-  margin: 1.25rem 0 0;
-  /* Was var(--muted) (#64748b, ~4.2:1 on --bg) which failed AA and worsened
-     over tree filaments. The --rank-0 slate token clears 4.5:1 while staying
-     clearly secondary to the headline. */
-  color: var(--rank-0);
-  font-size: clamp(1rem, 1.3vw, 1.16rem);
-  line-height: 1.65;
+  margin: 1.1rem 0 0;
+  color: var(--ink-2, var(--rank-0));
+  font-size: clamp(1.04rem, .96rem + .35vw, 1.22rem);
+  line-height: 1.55;
+}
+
+.hero-search-cta {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  max-width: 32.5rem;
+  min-height: 52px;
+  margin-top: 1.35rem;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line-2, var(--border));
+  background: color-mix(in oklch, var(--panel, var(--surface)) 90%, transparent);
+  color: var(--ink-2, var(--text));
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: .96rem;
+  text-align: left;
+  transition: border-color .2s var(--hero-tree-ease), color .2s var(--hero-tree-ease);
+}
+
+.hero-search-cta:hover,
+.hero-search-cta:focus-visible {
+  border-color: var(--accent, var(--apex-gold));
+  color: var(--ink, var(--text));
+  outline: none;
+}
+
+.hero-search-cta:focus-visible {
+  outline: 2px solid var(--sel, var(--text));
+  outline-offset: 2px;
+}
+
+.hero-search-cta svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.hero-search-cta .home-kbd {
+  margin-left: auto;
 }
 
 .hero-tree-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .7rem;
-  max-width: 35rem;
-  margin-top: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  max-width: 32.5rem;
+  margin-top: 1.1rem;
+}
+
+.hero-tree-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1.4rem;
+}
+
+.hero-tree-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  min-height: 36px;
+  color: var(--accent-ink, var(--apex-gold));
+  font-family: var(--font-body);
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.hero-tree-inline-link:hover,
+.hero-tree-inline-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-tree-inline-link:focus-visible {
+  outline: 2px solid var(--sel, var(--text));
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.hero-tree-inline-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform .25s var(--hero-tree-ease);
+}
+
+.hero-tree-inline-link:hover svg {
+  transform: translateX(3px);
 }
 
 .hero-tree-action {
@@ -335,14 +426,13 @@
 }
 
 .hero-tree-action--primary {
-  grid-column: 1 / -1;
-  justify-self: start;
-  width: min(34rem, calc(100% + clamp(3rem, 6vw, 7rem)));
-  min-height: 5.25rem;
+  width: 100%;
+  min-height: 0;
   padding: .75rem .9rem;
-  color: var(--bg);
-  background: var(--text);
-  border-color: var(--text);
+  color: var(--ink, var(--text));
+  background: color-mix(in oklch, var(--ground-2, var(--surface)) 92%, transparent);
+  border: 1px solid var(--line, var(--border));
+  border-radius: 8px;
   box-shadow: none;
 }
 
@@ -370,7 +460,7 @@
 .hero-tree-action--primary .hero-tree-action-glyph {
   align-self: start;
   padding-top: .25rem;
-  color: var(--bg);
+  color: var(--accent-ink, var(--apex-gold));
 }
 
 .hero-tree-install-copy {
@@ -383,39 +473,50 @@
 
 .hero-tree-action--primary .hero-tree-install-copy > strong {
   align-self: center;
-  font-size: clamp(1rem, 1.2vw, 1.16rem);
-  line-height: 1.05;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3, var(--muted));
+  line-height: 1.2;
 }
 
 .hero-tree-install-platforms {
   display: inline-flex;
-  gap: .25rem;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--line, var(--border));
+  border-radius: 7px;
+  background: var(--ground, var(--bg));
 }
 
 .hero-tree-install-platform {
-  min-height: 1.6rem;
-  padding: .2rem .45rem;
-  color: var(--bg);
+  min-height: 30px;
+  padding: 0 .65rem;
+  color: var(--ink-3, var(--muted));
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--bg) 28%, transparent);
-  border-radius: .22rem;
+  border: 0;
+  border-radius: 5px;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: .54rem;
+  font-family: var(--font-body);
+  font-size: .78rem;
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: 0;
   line-height: 1;
 }
 
+.hero-tree-install-platform:hover {
+  color: var(--ink, var(--text));
+}
+
 .hero-tree-install-platform.is-active {
-  color: var(--text);
-  background: var(--bg);
-  border-color: var(--bg);
+  color: var(--ink, var(--text));
+  background: var(--panel-2, var(--surface));
 }
 
 .hero-tree-install-platform:focus-visible,
 .hero-tree-install-copy-button:focus-visible {
-  outline: 2px solid var(--bg);
+  outline: 2px solid var(--sel, var(--text));
   outline-offset: 2px;
 }
 
@@ -427,45 +528,49 @@
   gap: .35rem;
   width: 100%;
   min-width: 0;
-  min-height: 2.35rem;
-  padding: .48rem .32rem .48rem .58rem;
-  color: var(--bg);
-  background: color-mix(in srgb, var(--bg) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--bg) 26%, transparent);
-  border-radius: .24rem;
+  min-height: 2.45rem;
+  padding: .4rem .4rem .4rem .7rem;
+  color: var(--ink, var(--text));
+  background: var(--ground, var(--bg));
+  border: 1px solid var(--line, var(--border));
+  border-radius: 6px;
 }
 
 .hero-tree-install-command code {
-  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
   color: currentColor;
   font-family: var(--font-mono);
-  font-size: clamp(.56rem, .72vw, .7rem);
+  font-size: .8rem;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.35;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .hero-tree-install-copy-button {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  min-height: 2rem;
-  padding: 0;
-  color: var(--bg);
-  background: transparent;
-  border: 0;
-  border-radius: .2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-width: 2.25rem;
+  min-height: 2.15rem;
+  padding: 0 .65rem;
+  color: var(--ink-2, var(--text));
+  background: var(--panel, var(--surface));
+  border: 1px solid var(--line-2, var(--border));
+  border-radius: 5px;
   cursor: pointer;
 }
 
 .hero-tree-install-copy-button:hover {
-  background: color-mix(in srgb, var(--bg) 10%, transparent);
+  color: var(--ink, var(--text));
+  border-color: var(--accent, var(--apex-gold));
 }
 
 .hero-tree-install-copy-button.copied {
-  color: var(--bg);
+  color: var(--accent-ink, var(--apex-gold));
+  border-color: var(--accent, var(--apex-gold));
 }
 
 .hero-tree-action strong,
@@ -505,9 +610,10 @@
 
 .hero-tree-action--primary:hover,
 .hero-tree-action--primary:focus-visible {
-  color: var(--bg);
-  background: var(--text);
-  border-color: var(--text);
+  color: var(--ink, var(--text));
+  background: color-mix(in oklch, var(--ground-2, var(--surface)) 96%, transparent);
+  border-color: var(--line-2, var(--border));
+  transform: none;
 }
 
 .hero-tree-action:focus-visible,
@@ -520,12 +626,12 @@
 #hero.hero-tree-shell .hero-tree-utilities {
   position: absolute;
   z-index: 8;
-  top: 4.2rem;
+  top: calc(var(--gaia-nav-height, 60px) + 1rem);
   right: clamp(1rem, 3vw, 3rem);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: .35rem;
+  gap: .4rem;
   margin: 0;
   pointer-events: auto;
 }
@@ -534,33 +640,34 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
+  gap: .5rem;
   min-height: 2.75rem;
-  padding: .65rem .85rem;
-  color: rgba(226, 232, 240, .78);
+  padding: .6rem .95rem;
+  color: var(--accent-ink, var(--apex-gold));
   text-decoration: none;
-  background: rgba(3, 7, 18, .76);
-  border: 1px solid rgba(var(--apex-gold-rgb), .24);
-  border-radius: .3rem;
+  background: color-mix(in oklch, var(--ground, var(--bg)) 78%, transparent);
+  border: 1px solid var(--accent-line, rgba(var(--apex-gold-rgb), .32));
+  border-radius: 8px;
   box-shadow: none;
   backdrop-filter: none;
-  font-size: .66rem;
-  letter-spacing: .1em;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .04em;
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
 #hero.hero-tree-shell .hero-tree-explore {
-  color: var(--apex-gold);
-  border-color: rgba(var(--apex-gold-rgb), .55);
-  background: rgba(var(--apex-gold-rgb), .055);
+  color: var(--accent-ink, var(--apex-gold));
+  border-color: var(--accent-line, rgba(var(--apex-gold-rgb), .48));
+  background: color-mix(in oklch, var(--ground, var(--bg)) 78%, transparent);
 }
 
 #hero.hero-tree-shell .field-trigger:hover,
 #hero.hero-tree-shell .field-trigger:focus-visible,
 #hero.hero-tree-shell .field-trigger[aria-pressed="true"] {
-  color: var(--text);
-  border-color: var(--apex-gold);
-  background: rgba(var(--apex-gold-rgb), .11);
+  color: var(--ink, var(--text));
+  border-color: var(--accent, var(--apex-gold));
+  background: var(--accent-wash, rgba(var(--apex-gold-rgb), .12));
 }
 
 #hero.hero-tree-shell .ledger-strip {
@@ -568,16 +675,19 @@
   z-index: 5;
   grid-area: ledger;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: clamp(.65rem, 1.5vw, 1.4rem);
+  justify-content: flex-start;
+  gap: .5rem 1.75rem;
   width: 100%;
   margin: 0;
-  padding: .85rem 1.25rem;
-  color: var(--muted);
-  background: rgba(3, 7, 18, .56);
-  border-top: 1px solid rgba(var(--apex-gold-rgb), .19);
-  font-size: .64rem;
+  padding: 1rem 0 0;
+  color: var(--ink-3, var(--muted));
+  background: transparent;
+  border-top: 1px solid var(--line, var(--border));
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .03em;
   backdrop-filter: none;
 }
 
@@ -585,16 +695,16 @@
 #hero.hero-tree-shell .ls-updated {
   display: inline-flex;
   align-items: baseline;
-  gap: .38rem;
+  gap: .4rem;
 }
 
 #hero.hero-tree-shell .ls-num {
-  color: var(--text);
-  font-size: .88rem;
+  color: var(--ink, var(--text));
+  font-size: .82rem;
 }
 
 #hero.hero-tree-shell .ls-num-honor {
-  color: var(--honor-red);
+  color: var(--ink, var(--text));
 }
 
 #hero.hero-tree-shell .ls-num-apex {
@@ -1055,20 +1165,23 @@ body:has(#hero.hero-graph-fullscreen) {
     opacity: 0;
   }
 
-  /* Top utility strip: "Explore in 3D" on the right, the automated latest-report
-     notification (hero-audit-btn) promoted to the left as its peer. */
+  /* Top utility strip: "Explore in 3D" remains clearly visible and tappable
+     at 390px, positioned safely below the 60px fixed header. */
   #hero.hero-tree-shell .hero-tree-utilities {
-    top: 4.2rem;
-    right: .75rem;
+    top: calc(var(--gaia-nav-height, 60px) + .65rem);
+    right: .85rem;
     left: auto;
+    flex-direction: row;
+    align-items: center;
     gap: .4rem;
   }
 
-  #hero.hero-tree-shell .field-trigger {
-    min-height: 2.75rem;
-    padding-inline: .7rem;
-    font-size: .61rem;
-    letter-spacing: .07em;
+  #hero.hero-tree-shell .field-trigger,
+  #hero.hero-tree-shell .hero-audit-btn {
+    min-height: 44px;
+    padding-inline: .75rem;
+    font-size: .72rem;
+    letter-spacing: .04em;
   }
 
   #hero.hero-tree-shell .hero-content {
@@ -1102,10 +1215,10 @@ body:has(#hero.hero-graph-fullscreen) {
     inset: -1.5rem -0.5rem -2.25rem;
     background: radial-gradient(
       ellipse 88% 82% at 42% 46%,
-      rgba(3, 7, 18, .82) 0%,
-      rgba(3, 7, 18, .72) 34%,
-      rgba(3, 7, 18, .42) 62%,
-      rgba(3, 7, 18, 0) 100%
+      color-mix(in oklch, var(--ground, var(--bg)) 86%, transparent) 0%,
+      color-mix(in oklch, var(--ground, var(--bg)) 76%, transparent) 34%,
+      color-mix(in oklch, var(--ground, var(--bg)) 45%, transparent) 62%,
+      transparent 100%
     );
     pointer-events: none;
   }
@@ -1117,8 +1230,8 @@ body:has(#hero.hero-graph-fullscreen) {
 
   #hero.hero-tree-shell h1.hero-title {
     max-width: 9ch;
-    font-size: clamp(3.35rem, 17.5vw, 5.25rem);
-    line-height: .81;
+    font-size: clamp(2.85rem, 13.5vw, 4.25rem);
+    line-height: .92;
   }
 
   .hero-sakura-branch {
@@ -1139,14 +1252,22 @@ body:has(#hero.hero-graph-fullscreen) {
   }
 
   #hero.hero-tree-shell .hero-sub {
-    margin-top: .95rem;
-    font-size: .96rem;
+    margin-top: .85rem;
+    font-size: 1rem;
+  }
+
+  .hero-search-cta {
+    min-height: 48px;
+    font-size: .88rem;
+  }
+
+  .hero-search-cta .home-kbd {
+    display: none;
   }
 
   .hero-tree-actions {
-    grid-template-columns: 1fr;
-    gap: .55rem;
-    margin-top: 1.25rem;
+    gap: .65rem;
+    margin-top: .95rem;
   }
 
   .hero-tree-action,
@@ -1158,7 +1279,7 @@ body:has(#hero.hero-graph-fullscreen) {
   .hero-tree-action--primary {
     width: 100%;
     min-height: auto;
-    padding: .9rem;
+    padding: .75rem;
   }
 
   .hero-tree-install-copy {
@@ -1167,26 +1288,26 @@ body:has(#hero.hero-graph-fullscreen) {
 
   #hero.hero-tree-shell .ledger-strip {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .65rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .45rem 1.25rem;
     width: 100%;
     margin-top: 1.4rem;
-    padding: .85rem .4rem;
+    padding: .9rem 0 .25rem;
   }
 
   #hero.hero-tree-shell .ls-stat,
   #hero.hero-tree-shell .ls-updated {
-    flex-direction: column;
-    align-items: center;
-    gap: .2rem;
-    text-align: center;
+    flex-direction: row;
+    align-items: baseline;
+    gap: .35rem;
+    text-align: left;
   }
 
   #hero.hero-tree-shell .ls-updated {
-    grid-column: 1 / -1;
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   #hero.hero-tree-shell .ls-sep {
