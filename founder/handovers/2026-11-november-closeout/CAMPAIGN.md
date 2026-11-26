@@ -70,6 +70,15 @@ Lead reading, applied:
 - **LR-3 resolved.** Rive (R1–R3) and the Blender canon (#2463) are founder-designated follow-ups, outside this sprint. Their slots ship the approved fallbacks.
 - The Lead missed #338 at bootstrap because it searched only this repo. Lesson: an asset handoff that delivers into another repo must be scouted there.
 
+**2026-11-26, in session, answering the stamp and A3/A4 questions:**
+
+> The dev preview is the stamp. For the art, utilize the pi team or agy team for any image generation, then show me the final web preview later. For rive and blender, we can technically do it in the closeout but only until we land the meta update phase.
+
+Lead reading, applied:
+- **Stamp = founder acceptance of the dev preview.** No separate per-asset stamp. When the founder accepts the Phase I preview, every asset it shows is stamped; the Lead then records that acceptance in the gaia-research ledger (`candidate` → `approved`, stamp note citing the acceptance). A veto at the preview deprecates the vetoed asset.
+- **Image generation goes to Pi or Agy**, on a route the canonical gaia-research skill authorizes (GPT Image 2.6, or Nano Banana Pro via AGY with the resolved model confirmed). A3 is produced (lane P1-ART). A4 stays "reuse approved art": bespoke character cameos were not approved.
+- **Rive (R1–R3) and Blender (#2463) are back in the closeout**, with a deadline: they must land before the Phase II Meta integration lands. Whatever is unfinished then becomes a follow-up. Lane P1-MOTION, owned by the Pi lead. R3 still needs the owner's explicit go (its handoff requires it); R1 and R2 proceed.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
@@ -81,8 +90,9 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
 | P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
-| P1-RIVE R1–R3 | #2483 | — | — | — | follow-up by founder ruling 2026-11-26 |
-| P1-3D Blender canon | #2463 | — | — | — | follow-up by founder ruling 2026-11-26 |
+| P1-MOTION Rive R1–R2 (+R3 on owner go) | #2483 | Pi lead (second lane) | `design/nov26-rive` → cosmetics, or meta if later | Pi's choice | queued; deadline = before Phase II lands |
+| P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | queued; same deadline; gold-canon status stays founder-owned |
+| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | dispatched |
 | E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | dispatched |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
