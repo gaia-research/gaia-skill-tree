@@ -104,7 +104,7 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | Lane | Issue | Owner | Branch → base | Worktree | Status |
 |---|---|---|---|---|---|
 | C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics (PR #2529, kept open as the living record) | `~/nov-wt/campaign` | open |
-| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`) | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
+| P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`) — **BLOCKED: provider account denial; draft PR #2532 at `c6399b8ad`** | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
 | P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | **paused: Agy Neon quota** (2026-11-26 17:3x PST, resets ~21:32 PST). Waves 1–4 pushed at `0c5772a94`; Wave 5 Hydrogen worker was still running; remaining: MOTION-AND-ACCESS, ASSET-REGISTER, DESIGN.md section, gates, PR, Terra |
 | P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
@@ -122,6 +122,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | When (PST) | Provider / seat | Event | Effect |
 |---|---|---|---|
 | 2026-11-26 ~17:33 | Agy Orchestrator Neon (both sessions) | "Individual quota reached … Resets in 3h58m" | P1-DOCS and E-COND paused; Hydrogen sessions still running; Pi unaffected |
+| 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial**, verbatim: "Antigravity denied this request … This service has been disabled in this account for violation of Terms of Service. Please submit an appeal to continue using this product." | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
 
 ## Handoff contract (every team, every handoff)
 
