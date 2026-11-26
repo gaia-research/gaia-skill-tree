@@ -110,7 +110,7 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
 | P1-RIVE R1–R3 | #2483 | Opus agent only (founder, 2026-11-26); none available | — | — | **on hold** (founder) |
 | P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | queued; same deadline; gold-canon status stays founder-owned |
-| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | dispatched |
+| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **Terra FAIL on gaia-research #343 @ `76d640b`**: beams sit at 0°/120°/240° per the brief, but `Observatory.dc.html` puts the matching slits at 180° (gold), 300° (blue/magenta), 60° (prism) — the brief's angles are wrong by 180°. All other checks pass. Fix: rotate master and derivative 180° (deterministic), re-hash, re-verify. Paused on Agy quota. |
 | E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **paused: Agy Neon quota** (same reset). `82e8c47b9` = first pass (15/15 tests, gates pass); Terra CHANGES REQUESTED (8 findings); Hydrogen fix pass preserved unreviewed by the Lead at `9d90b4acd` |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
@@ -123,6 +123,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 |---|---|---|---|
 | 2026-11-26 ~17:33 | Agy Orchestrator Neon (both sessions) | "Individual quota reached … Resets in 3h58m" | P1-DOCS and E-COND paused; Hydrogen sessions still running; Pi unaffected |
 | 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial**, verbatim: "Antigravity denied this request … This service has been disabled in this account for violation of Terms of Service. Please submit an appeal to continue using this product." | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
+| 2026-11-26 ~17:36 | Agy CLI Hydrogen (`nov-agy-art`) | "Individual quota reached … Resets in 3h54m" | P1-ART paused after Terra's verdict. **Agy fully exhausted until ~21:30 PST.** |
 
 ## Handoff contract (every team, every handoff)
 
