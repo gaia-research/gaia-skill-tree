@@ -2,7 +2,7 @@
 
 Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
 
-**Status: IN PROGRESS — inventory pushed; shared shell in implementation; NOT READY FOR REVIEW.**
+**Status: IN PROGRESS — shared shell implemented, integration verification pending; NOT READY FOR REVIEW.**
 
 Lane `design/nov26-web` → `dev/november-2026-cosmetics`. Verified starting HEAD/base: `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`; first pushed checkpoint: `93390fea12a5bfe359269731d901e44a37583c97`. No PR, preview, or independent review yet. The matrix tracks one planned lane PR; nothing in it is a claim of rendered behavior.
 
@@ -24,7 +24,7 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 
 | Prototype board / coverage row | Live route or entrypoint | Live source or authority | Implementing PR / status |
 |---|---|---|---|
-| `Main`, `NavCompare`: connected site, navigation and footer | Global `site-nav.js`, `site-footer.js`, `mounts.js` | Actual route registry, `api/v1/search-index.json`, existing repository count source; four destinations, grouped More, search, lens, repo star icon | TBD / pending |
+| `Main`, `NavCompare`: connected site, navigation and footer | Global `site-nav.js`, `site-footer.js`, `mounts.js` | Actual route registry, `graph/named/index.json` and `graph/gaia.json` for quick search; five destinations after round three, grouped More, lens, repo star link | TBD / shell implemented; footer and end-to-end check pending |
 | `Home`: homepage | `/` (Yggdrasil IV default; Arbor I lens) | `graph/gaia.json`, `graph/named/index.json`, Hall plates, `api/v1/leaderboard.json`, existing posts/reports, Arbor runtime index and edges; A1/A1 Hell decorative, live canvas semantic | TBD / pending |
 | `Home`: Ascension Overdrive | `/#ascension` | Existing locked panel and approved existing art; collapse does not change the gate | TBD / pending |
 | `Skills`: Ledger, Specimens, By capability, Flow | `/named/` | `graph/named/index.json`; real `graph/gaia.json` topology and rank zones in Yggdrasil; runtime/skill index in Arbor, no stars or rank colour | TBD / pending |
@@ -40,7 +40,7 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 | `Benchmarks`: reading and receipts | `/benchmarks/`, existing per-benchmark routes | `api/v1/benchmarks/` and registered methodology; no scores or receipts inferred | TBD / pending |
 | `Benchmarks`, `Home`, `Dossier`: Hell-Heaven | Benchmark placement, Arbor home and Arbor dossier | Label artwork placeholder/unratified; empty if no governed projection; no demo logos or benchmark claims | TBD / pending |
 | `Reports`: meta, weekly, trending | `/meta.html`, `/reports/`, `/trending/`, detail links | Existing meta entries; `api/v1/reports/` and `api/v1/trending/`; preserve date and missing-data semantics | TBD / pending |
-| `Main`, `Home`, `Atlas`, `Weather`: world lens and Arbor runtime weather | Global lens and Arbor Home, Explorer and Scene | Live Arbor projection; weather is local presentation only, not evidence, standing or benchmark status; reduced-motion branch | TBD / pending |
+| `Main`, `Home`, `Atlas`, `Weather`: world lens and Arbor runtime weather | Global lens and Arbor Home, Explorer and Scene | Live Arbor projection; weather is local presentation only, not evidence, standing or benchmark status; reduced-motion branch | TBD / shell lens implemented; weather and route changes pending |
 | `Observatory`, `Home`: ecosystem | `/#ecosystem` and Observatory entrypoint | Existing ecosystem destinations and approved character posters; A5 per world uses verified WebP derivatives and flat SVG fallback; navbar keeps the canonical mark. A3 floor slot has a no-image fallback until separate P1-ART delivery. | TBD / pending |
 | `Home`, `Docs`: install and contribute | `/#paths`, `/en/` | Existing documented install commands and contribution paths; no pretend success | TBD / pending |
 | `Docs`: guided start, Builder/Developer, articles | `/en/` and `/en/*.html` | Existing live articles and TOCs; actual links and mode persistence | TBD / pending |
@@ -85,7 +85,7 @@ af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5
 
 ## Execution order
 
-1. Shared shell and lens: four destinations, grouped More, working global search, input and URL/focus continuity; expose the world state to route consumers. Work in progress.
+1. Shared shell and lens: five primary destinations, grouped More, global search, input and URL/focus continuity; implement the world state contract. Code checkpointed; browser and build checks pending. Route consumer API: `window.GaiaTreeLens.getWorld()` returns `ygg` or `arbor`; `<html data-world>` is the style hook. On changes use `window.GaiaTreeLens.onChange(fn)` (returns unsubscribe) or `window` event `gaia:world-change`. Shareable query `lens=arbor` or `lens=yggdrasil` preserves the other search parameters and hash.
 2. Home composition, Tree Explorer and scene: live 2D/3D using the existing renderer; live Arbor adapter, the A1 slot, weather and layout checks; homepage leaderboard, unchanged locked Overdrive, Observatory threshold and A5.
 3. Skills/dossier/contributors/Hall/share: reuse live loaders and guard existing deep links and all five Explorer sections. Wire A2, and leave badges under existing rules. Verify that Arbor counterpart surfaces never proxy prestige.
 4. Trust and editorial routes: Evidence/Trust Ledger/challenges, benchmarks with placeholder Hell-Heaven, leaderboard, changelog, About/reports/trending, Docs and utility surfaces. Update entrypoints, mounts and cache-bust page list as applicable.
@@ -100,5 +100,5 @@ af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5
 - Browser baseline, not acceptance: Ego Chromium and local static server captured `/`, `/named/`, `/trust/leaderboard/`, `/about.html` at 1440 and 390 before shell source changes. No horizontal overflow in these samples. Baseline console includes 404s for the incorrect `/css/assets/world-tree/yggdrasil-backdrop-941.webp` path and browser favicon; verify the redesign does not rely on either broken request. Before captures are local scratch, not part of the final WebP matrix.
 - Data schema reconnaissance: existing Arbor runtime index has 45 subjects (44 applicable), three expert-declared edges and zero evaluated pairs; `api/v1/challenges/index.json` reports `sourceStatus: unavailable` with zero active subjects. The review archive is separate; no current challenges or coverage may be inferred. These checks are snapshot-specific and must not become constants.
 - P1-DOCS fetched `2ca01c7d176d7b75d45d20b5182ca6a21e0b7a72`. Its original "no wiring yet", A1 pending and bundled snapshot fallback are precedents, not active instructions: campaign and update 1 authorize wiring and exact #338 bytes, and production must not fall back to prototype data. Main + round three add Leaderboard to the earlier four primary links. Trust Ledger stays under Yggdrasil only. Fruit links must honor the binding prerequisite rule over the prototype/docs' cluster-based fallback.
-- Shell worker mapped all current consumers but hit the turn budget before editing; no quota or route error was reported. Resumed the same seat/session directly into editing, run `1d0baf9b-975a-410d-b0ec-8753280dada3`.
+- Shell worker mapped current consumers but hit the discovery turn budget; resumed the same Hydrogen/high seat in run `1d0baf9b-975a-410d-b0ec-8753280dada3` and completed `site-nav.js`, `styles.css` integration and `shell-lens.css`. Worker reported `node --check`, nav mounts, hex-color guard, taxonomy authority, and 3 fixed-nav CSS tests passed; no new `site-nav.js` HTML-sink warnings. No production route layouts changed in this unit.
 - Next: finish and verify shared shell/lens, then the remaining production route families; verify four desktop/mobile/world render combinations, keyboard/focus and reduced motion; record exact review SHA, Terra verdict and final branch preview URL here. Do not merge.
