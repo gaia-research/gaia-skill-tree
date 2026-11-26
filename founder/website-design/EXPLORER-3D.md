@@ -15,9 +15,9 @@ Built from `prototype/project/Explorer3D.dc.html`, `prototype/project/Explorer3D
 
 - **17 Nov 2026 snapshot counts:** **317** generic capabilities (`D.counts.skills`), **501** prerequisite links (`D.counts.links`, split into `160` trunk-and-bough structural routes and `341` other prerequisite strands), **31** Uniques (`D.counts.unique`, seated on **24** boughs), and **42** Origin holders packed into an `8`-column avatar sprite sheet (`/_blob/759fe54d3c8d6fc4b0f4b817c52cd7f9`, `64 px` cells, `6` rows).
 - **Entrypoints (Yggdrasil only):**
-  - **Homepage (`Home.dc.html` L168, L696):** top-right `.tree-cta` (`Explore in 3D`, visible only when `isYgg === true`; enabled on phones as well as desktop).
-  - **Tree Explorer (`Atlas.dc.html` L63, L267):** header `.btn-solid` (`Explore in 3D`, rendered only when `has3d: !arb`).
-  - **Omitted in Arbor:** Arbor I omits `Explore in 3D` (`EXPERIENCE-MANIFESTS.md` §4B); depth in Arbor lives in the 5-plane `Scene.dc.html` workbench.
+  - **Homepage (`Home.dc.html` L168, L696; [`./surfaces/home.md`](./surfaces/home.md)):** top-right `.tree-cta` (`Explore in 3D`, visible only when `isYgg === true`; enabled on phones as well as desktop).
+  - **Tree Explorer (`Atlas.dc.html` L63, L267; [`./surfaces/tree-explorer.md`](./surfaces/tree-explorer.md)):** header `.btn-solid` (`Explore in 3D`, rendered only when `has3d: !arb`).
+  - **Omitted in Arbor:** Arbor I omits `Explore in 3D` ([`./EXPERIENCE-MANIFESTS.md`](./EXPERIENCE-MANIFESTS.md) §4B); depth in Arbor lives in the 5-plane `Scene.dc.html` workbench.
 - **Host container (`.x3`):** Runs either as a fullscreen modal dialog (`role="dialog"`, `aria-modal="true"`, `aria-label="Yggdrasil in 3D"`, locking `document.documentElement.style.overflow = 'hidden'` in `Main.dc.html` L217–219) or inline (`data-inline="true"`, `role="region"` for standalone board review).
 
 ---
@@ -38,7 +38,7 @@ Per the **20 Nov 2026** founder ruling (`DESIGN.md` § Website redesign: founder
 
 ## 3. Nodes & Rank Treatments
 
-- **Round nodes everywhere (`DESIGN.md` amendment, `Explorer3D.dc.html` L620–628):** Every node in the tree canvas is drawn round (`coreSprite`, `64 px` offscreen radial sphere). **Fusion nodes (`M.sc[i] === 1`) carry a fine inner ring** (`rgba(12,8,4,.42)`, `3.2 px` stroke at `0.62 * h` radius inside the `64 px` sprite) instead of a diamond. The text glyphs `○` (Basic), `◇` (Fusion), `◆` (Suite), and `◉` (Unique) stay in chips, Lens rows, search results, hover tips, and the inspector.
+- **Round nodes everywhere (`DESIGN.md` amendment, `Explorer3D.dc.html` L620–628, [`./DESIGN-SYSTEM.md`](./DESIGN-SYSTEM.md) §2.2):** Every node in the tree canvas is drawn round (`coreSprite`, `64 px` offscreen radial sphere). **Fusion nodes (`M.sc[i] === 1`) carry a fine inner ring** (`rgba(12,8,4,.42)`, `3.2 px` stroke at `0.62 * h` radius inside the `64 px` sprite) instead of a diamond. The text glyphs `○` (Basic), `◇` (Fusion), `◆` (Suite), and `◉` (Unique) stay in chips, Lens rows, search results, hover tips, and the inspector.
 - **Unawakened 0★ ring (`L1067`):** `0★` nodes without an Origin holder (`M.rk[i] === 0 && M.hd[i] < 0`) draw as a subtle hollow circle (`INK[0]`) rather than a filled orb.
 - **Sized by rank with NO Unique floor (`L475`):** `rw[i] = (rank === 0 ? 2.5 : 2.3 * Math.exp(0.25 * rank)) * 0.92`. There is no larger radius floor for Uniques: **4★ Uniques match other 4★ skills** (unlike live `docs/js/skill-graph.js` L1856, which floored Uniques to rank 5).
 - **Color by effective rank (`L435–436`):** 0–1★ slate (`148,163,184`), 2★ Named teal (`99,202,183`), 3★ Evolved violet (`167,139,250`), 4★ Suite Extra fuchsia (`232,121,249`), 5★ Suite Ultimate gold (`251,191,36`), 6★ Suite Apex gold (`251,191,36`), 4★ Unique amethyst (`124,58,237`), 5★ Unique Ultimate burnished copper (`--rank-5-unique` `#b26a3a`, `178,106,58`), 6★ Unique Impossible ember copper (`224,137,74`).
@@ -87,7 +87,7 @@ On the **17 Nov 2026** snapshot, there are **31 Uniques** (up from three in earl
 
 - **Keyboard shortcuts (`onKeyDown`, `Explorer3D.dc.html` L1546–1577):** `/` focuses search; `R` resets selection and frames whole tree; `F` flies close to selected skill (`Approach the event horizon` for Uniques); `L` cycles labels (`Labels off` → `Ranked labels` → `All labels`); `Space` toggles slow turn (`0.055 rad/s` after `2600 ms` idle); `+`/`=` and `-` nudge closer/back; `` ` `` toggles the debug frame meter.
 - **`Esc` cascade (`L1555–1563`):** Clears active search query (or blurs input) → clears skill/person selection → closes Lens bottom sheet on `< 760 px` → closes 3D dialog (`Leave 3D`).
-- **Focus trap (`L1550–1554`):** In fullscreen modal mode (`!inline`), `Tab` / `Shift+Tab` wraps focus across visible `button, input, a[href], canvas[tabindex]` elements inside `.x3`.
+- **Focus trap (`L1550–1554`):** In fullscreen modal mode (`!inline`), `Tab` / `Shift+Tab` wraps focus across visible `button, input, a[href], canvas[tabindex]` elements inside `.x3` (shared accessibility rules in [`./MOTION-AND-ACCESS.md`](./MOTION-AND-ACCESS.md)).
 
 ### HUD Panels, Search, Inspector & Phone
 
@@ -99,7 +99,7 @@ On the **17 Nov 2026** snapshot, there are **31 Uniques** (up from three in earl
   - *Links:* `Trunk and boughs` (`160`), `Other prerequisites` (`341`) on the 17 Nov 2026 snapshot.
   - Every row shows its count (`n`), previews on hover/focus (`hoverPreview`), toggles filter state on click (`aria-pressed`), disables zero-count rows (`aria-disabled="true"`), and resets via `Clear filters`.
 - **Inspector (`.x3-insp`, `L302–374`, `L1450–1487`):**
-  - *Skill view:* rank chip, skill name, `/id`, Origin holder card (`.x3-person`, `55 px` wreathed box over `40 px` sprite avatar — naming co-holders when Origin is shared, as on **21 skills** in the 17 Nov 2026 snapshot — or dashed `.x3-vacant` seat when unclaimed/`< 2★`), `.x3-bh` bough callout for Uniques, summary, facts (`Structure`, `Where`, `Named skills`, `Lineage`), action buttons (`Fly to it` / `Approach the event horizon`, `Open dossier`, `Add to collection`), copyable install command (`gaia install <named>` or `gaia push`), and clickable `Needs` / `Unlocks` lists (up to 12 sorted by rank).
+  - *Skill view:* rank chip, skill name, `/id`, Origin holder card (`.x3-person`, `55 px` wreathed box over `40 px` sprite avatar — using the reused gold wreath in [`./DESIGN-SYSTEM.md`](./DESIGN-SYSTEM.md) §7 / [`./ASSET-REGISTER.md`](./ASSET-REGISTER.md) and naming co-holders when Origin is shared, as on **21 skills** in the 17 Nov 2026 snapshot — or dashed `.x3-vacant` seat when unclaimed/`< 2★`), `.x3-bh` bough callout for Uniques, summary, facts (`Structure`, `Where`, `Named skills`, `Lineage`), action buttons (`Fly to it` / `Approach the event horizon`, `Open dossier`, `Add to collection`), copyable install command (`gaia install <named>` or `gaia push`), and clickable `Needs` / `Unlocks` lists (up to 12 sorted by rank).
   - *Person view (`@person` or clicking Origin holder):* `Origin holder` chip, `90 px` wreathed box over `66 px` sprite avatar, `@handle`, count of Origin skills, lit tree nodes, clickable skill list, and `Frame all of them`.
 - **Collection tray (`.x3-coll`, `L406–420`):** Appears bottom-left only once a `2★+` named skill is added (`coll.length > 0`). Lists added skills with per-item `Remove`, `Empty`, and `Copy install commands` (copies all `gaia install` lines at once).
 - **Off-screen chevron (`drawSelection`, `L1385–1393`):** When the selected node lies off-screen or behind the camera (`cs.z[i] <= 0`), an edge chevron clamped inside the viewport margin points toward it alongside its label.
