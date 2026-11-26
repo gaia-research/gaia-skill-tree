@@ -28,13 +28,13 @@
 .arbor-home-details li { margin-block: 1rem; overflow-wrap: anywhere; }
 .arbor-context { border-top: 1px solid oklch(0.5 0.02 155); }
 html[data-world="arbor"] #hero h1 { display: none; }
-html[data-world="arbor"] #hero[data-tree-state="hero2d"], html[data-world="arbor"] .hero-ledger-flash, html[data-world="arbor"] #hall-of-heroes, html[data-world="arbor"] #trust-preview, html[data-world="arbor"] #ascension, html[data-world="arbor"] #meta-reports, html[data-world="arbor"] #review-showcase, html[data-world="arbor"] #evidence-cycle, html[data-world="arbor"] #ecosystem, html[data-world="arbor"] #paths .paths-wrap, html[data-world="arbor"] #paths .rite-entry-tree { display: none; }
+html[data-world="arbor"] #hero.hero-tree-shell, html[data-world="arbor"] .hero-ledger-flash, html[data-world="arbor"] #hall-of-heroes, html[data-world="arbor"] #trust-preview, html[data-world="arbor"] #ascension, html[data-world="arbor"] #meta-reports, html[data-world="arbor"] #review-showcase, html[data-world="arbor"] #evidence-cycle, html[data-world="arbor"] #ecosystem, html[data-world="arbor"] #paths .paths-wrap, html[data-world="arbor"] #paths .rite-entry-tree { display: none; }
 .home-observatory { max-width: 1320px; margin: auto; padding: 4rem 3rem; border-top: 1px solid var(--line); color: var(--ink); }
 .home-observatory h2 { font-family: var(--d-family); }
 .home-observatory p { max-width: 65ch; }
 .home-observatory a { display: inline-block; margin: 1rem 1.5rem 0 0; color: var(--accent-ink); }
 @media (max-width: 860px) {
-  .arbor-home-inner { min-height: 0; padding: 5rem 1rem 0; }
+  .arbor-home-inner { min-height: 0; padding: calc(var(--gaia-nav-height, 60px) + 2rem) 1rem 0; }
   .arbor-home-copy { width: 100%; }
   .arbor-scene { position: relative; inset: auto; height: 420px; margin-top: 2rem; }
   .arbor-home-details { padding: 2rem 1rem; }
