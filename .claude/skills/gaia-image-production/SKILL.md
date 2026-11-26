@@ -1,6 +1,6 @@
 ---
 name: gaia-image-production
-description: Gaia Skill Tree image-generation and deterministic export harness for Ascension Overdrive v3. Use when generating, iterating, refining, cropping, color-grading, making transparent cutouts, compressing, upscaling, or validating production image assets. Always use image gen 2 / gpt-image-2 and never nano-banana.
+description: Gaia Skill Tree image-generation and deterministic export harness for Ascension Overdrive v3. Use when generating, iterating, refining, cropping, color-grading, making transparent cutouts, compressing, upscaling, or validating production image assets. Defer model selection to the canonical gaia-research gaia-image-production skill.
 ---
 
 # Gaia Image Production Harness
@@ -17,13 +17,23 @@ toolchain documented below.
 
 ## Hard rules
 
-- Always use image gen 2 / `gpt-image-2` for generative work.
-- Never use `nano-banana`, `nano-banana-2`, or a cheap/fast image model for Gaia
-  production assets.
+- **Model selection defers to the canonical skill:** read
+  [gaia-research `gaia-image-production`](https://github.com/gaia-research/gaia-research/blob/main/.agents/skills/gaia-image-production/SKILL.md)
+  (`origin/main:.agents/skills/gaia-image-production/SKILL.md`, § "Authorized
+  image-generation providers") before any new generation; **the canonical
+  copy in `gaia-research` wins on any difference.**
+  - Current rule (updated 2026-11-23 in `gaia-research` `SKILL.md` living
+    authorization registry, superseding the 2026-11-05 `gaia-research`
+    `CLAUDE.md` rule): only **GPT Image 2.6** (`gpt-image-2.6`, preferred
+    production choice) and **Nano Banana Pro** (via AGY only, with the resolved
+    model identifier confirmed before generation) are authorized; do not
+    silently fall back to `nano-banana-2`, `nano-banana` v1, `gpt-image-2`, or
+    other models.
 - Preserve every supplied or generated master outside Git. Never overwrite an
   incoming master.
-- Only production WebP raster derivatives enter this repository. Keep PNG,
-  PSD, AI, Figma, and other raster masters in the local master archive.
+- Only production WebP raster derivatives enter `docs/assets/` in this
+  repository. Keep PNG, PSD, AI, Figma, and other raster masters in the local
+  master archive.
 - SVG and motion formats enter Git only where the commissions document
   explicitly requires them, notably Asset H's primary SVG and Asset E's loops.
 - Do not regenerate an accepted composition when deterministic editing,
@@ -110,10 +120,11 @@ Before generation or editing, record:
 
 ### 4. Generate only what the brief requires
 
-Use image gen 2 for missing compositions or targeted visual refinement. Use the
-selected image as the reference for chained iteration. Ask for only the desired
-change, retain versioned masters, and keep quiet space or silhouettes required
-by the scene. Do not ask the model to rasterize UI copy.
+Use an authorized model from the canonical `gaia-research` skill for missing
+compositions or targeted visual refinement. Use the selected image as the
+reference for chained iteration. Ask for only the desired change, retain
+versioned masters, and keep quiet space or silhouettes required by the scene.
+Do not ask the model to rasterize UI copy.
 
 For concept exploration, vary one meaningful axis per branch, such as geometry,
 silhouette, negative-space distribution, or material register. Select one
