@@ -25,6 +25,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/trust-route-lens.css?v=9.5.1">
   <!-- Scripts -->
   <script src="../js/icons.js?v=9.5.1"></script>
   <script src="../js/atlas-helpers.js?v=9.5.1"></script>
@@ -755,6 +756,12 @@
   <section class="ev-hero">
     <p class="ev-hero-kicker">Registry Integrity</p>
     <h1 class="ev-hero-title">Evidence Library</h1>
+    <nav class="trust-route-nav" aria-label="Trust and evidence">
+      <a href="../evidence/" aria-current="page">Evidence</a>
+      <a href="../codex/trust-methodology.html">Methodology</a>
+      <a href="../trust/challenges/">Challenges</a>
+      <a class="trust-ygg-link" href="../trust/ledger/">Trust Ledger</a>
+    </nav>
     <p class="ev-hero-lede">Every claim in the registry is backed by evidence you can inspect. Browse all <strong
         id="evTotalCount">—</strong> sources below.</p>
 
@@ -771,7 +778,7 @@
   <!-- CONTROLS -->
   <section class="ev-controls ev-controls--sticky" id="evControls">
     <div class="ev-search-wrap">
-      <input type="search" id="evSearch" class="ev-search" placeholder="Search evidence, skills, sources…">
+      <input type="search" id="evSearch" aria-label="Search evidence" class="ev-search" placeholder="Search evidence, skills, sources…">
     </div>
     <div class="ev-filter-row">
       <div class="ev-filter-group">
@@ -792,7 +799,7 @@
         </div>
       </div>
       <div class="ev-sort-wrap">
-        <select id="evSort" class="ev-sort">
+        <select id="evSort" class="ev-sort" aria-label="Sort evidence">
           <option value="grade-desc">Grade (high → low)</option>
           <option value="date-desc">Date (newest)</option>
           <option value="skill-az">Skill (A–Z)</option>

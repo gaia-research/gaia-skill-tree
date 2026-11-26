@@ -1,0 +1,10 @@
+[data-lens="arbor"] .trust-ygg-content,
+[data-lens="arbor"] .trust-ygg-link,
+html:not([data-lens="arbor"]) .trust-arbor-notice { display: none !important; }
+.trust-arbor-notice { max-width: 70rem; margin: 0 auto; padding: 5rem 1.5rem 3rem; }
+.trust-arbor-notice p { max-width: 65ch; }
+.trust-arbor-notice button, .trust-route-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem; }
+.trust-arbor-notice button { cursor: pointer; color: var(--text); background: var(--surface); border: 1px solid var(--border); font: inherit; }
+.trust-route-nav { display: flex; flex-wrap: wrap; gap: .25rem; margin: 1rem 0; }
+.trust-route-nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+@media (min-width: 768px) { .trust-arbor-notice { padding-top: 8rem; } }

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="leaderboard.css?v=9.5.1">
+  <link rel="stylesheet" href="../../css/trust-route-lens.css?v=9.5.1">
   <link rel="stylesheet" href="../../css/challenge-surfaces.css?v=9.5.1">
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -37,7 +38,12 @@
   <script src="../../js/mounts.js?v=9.5.1"></script>
   <script src="../../js/site-nav.js?v=9.5.1"></script>
 
-  <div class="lb-shell">
+  <main class="trust-arbor-notice">
+    <h1>Trust Leaderboard is available in Yggdrasil</h1>
+    <p>Arbor is a behavioral tree and does not have trust standings. Switch to Yggdrasil to view the leaderboard.</p>
+    <button type="button" data-switch-yggdrasil>Switch to Yggdrasil</button>
+  </main>
+  <div class="lb-shell trust-ygg-content">
     <nav class="lb-toc" aria-label="Page sections">
       <a href="#lbHero" data-toc="lbHero"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#sparkle"/></svg><span class="lb-toc-label">Trust Leaderboard</span></a>
       <a href="#lbSuites" data-toc="lbSuites"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#view-tile"/></svg><span class="lb-toc-label">Suites</span></a>
@@ -50,7 +56,7 @@
     <!-- HERO HEADER -->
     <header class="lb-hero" id="lbHero">
       <a class="lb-breadcrumb" href="../../codex/trust-methodology.html">← Trust Methodology</a>
-      <h1 class="lb-title">Trust Leaderboard</h1>
+      <h1 class="lb-title" tabindex="-1" data-trust-heading>Trust Leaderboard</h1>
       <p class="lb-subtitle">Evidence-backed skill rankings across the registry</p>
       <div class="lb-dist" id="lbDist" aria-label="Grade distribution"></div>
     </header>
@@ -223,5 +229,6 @@
   <script src="../../js/trust-lifecycle.js?v=9.5.1"></script>
   <script src="../../js/challenge-surfaces.js?v=9.5.1"></script>
   <script src="leaderboard.js?v=9.5.1"></script>
+  <script src="../../js/trust-route-lens.js?v=9.5.1"></script>
 </body>
 </html>

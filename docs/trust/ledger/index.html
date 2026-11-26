@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="ledger.css?v=9.5.1">
+  <link rel="stylesheet" href="../../css/trust-route-lens.css?v=9.5.1">
   <link rel="stylesheet" href="../../css/challenge-surfaces.css?v=9.5.1">
   <script src="../../js/icons.js?v=9.5.1"></script>
 <script type="application/ld+json" data-injector="gaia-json-ld">
@@ -41,7 +42,12 @@
   <script src="../../js/site-nav.js?v=9.5.1"></script>
   <script src="../../js/ui.js?v=9.5.1"></script>
 
-  <main class="ledger-main">
+  <main class="trust-arbor-notice">
+    <h1>Trust Ledger is available in Yggdrasil</h1>
+    <p>Arbor is a behavioral tree and does not have trust standings. Switch to Yggdrasil to view the ledger.</p>
+    <button type="button" data-switch-yggdrasil>Switch to Yggdrasil</button>
+  </main>
+  <main class="ledger-main trust-ygg-content">
 
     <!-- ─── BACK ─── -->
     <div class="tm-back-row">
@@ -54,7 +60,7 @@
     <!-- ─── HERO ─── -->
     <section class="process-hero lb-hero">
       <p class="process-kicker">Trust &amp; Evidence</p>
-      <h1>Trust Ledger</h1>
+      <h1 tabindex="-1" data-trust-heading>Trust Ledger</h1>
       <p class="process-lede">
         Every named skill ranked by evidence-backed Trust Magnitude.
         Sortable on every column, filterable by grade, searchable by skill ID.
@@ -142,5 +148,6 @@
   <script src="../../js/trust-lifecycle.js?v=9.5.1"></script>
   <script src="../../js/challenge-surfaces.js?v=9.5.1"></script>
   <script src="ledger.js?v=9.5.1"></script>
+  <script src="../../js/trust-route-lens.js?v=9.5.1"></script>
 </body>
 </html>
