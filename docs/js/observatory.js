@@ -4,13 +4,13 @@
   // One asset swap point for both worlds, including the flat fallback.
   var seals = { ygg: 'st-redesign-a5-keystone-ygg', arbor: 'st-redesign-a5-keystone-arbor' };
   var rooms = {
-    tree: { angle: 0, host: 'gaiaskilltree.com', name: 'Gaia Skill Tree', description: 'The record. Skills, evidence and the people behind each claim.', detail: 'Yggdrasil reads standing; Arbor reads behavior. Both are part of this record.', href: '../' },
-    research: { angle: 120, host: 'research.gaiaskilltree.com', name: 'Gaia Research', description: 'The laboratory. Benchmarks, census and the methods behind Gaia’s numbers.', detail: 'Results are measured, version-pinned and dated before they enter the record through review.', href: 'https://research.gaiaskilltree.com/', poster: 'milim-poster.webp', alt: 'Milim, the Gaia Research mascot' },
-    heaven: { angle: 240, host: 'Skill Heaven', name: 'Gaia Skill Heaven', description: 'The runtime. Summon a skill into a session when needed.', detail: 'Skill Heaven brings together Skill Zero and Skill Hell.', href: 'https://gaia-research.github.io/gaia-skill-heaven/', poster: 'lucy-v5-zero.webp', alt: 'Lucy, the Skill Heaven persona' }
+    tree: { angle: 180, host: 'gaiaskilltree.com', name: 'Gaia Skill Tree', description: 'The record. Skills, evidence and the people behind each claim.', detail: 'Yggdrasil reads standing; Arbor reads behavior. Both are part of this record.', href: '../' },
+    research: { angle: 300, host: 'research.gaiaskilltree.com', name: 'Gaia Research', description: 'The laboratory. Benchmarks, census and the methods behind Gaia’s numbers.', detail: 'Results are measured, version-pinned and dated before they enter the record through review.', href: 'https://research.gaiaskilltree.com/', poster: 'milim-poster.webp', alt: 'Milim, the Gaia Research mascot' },
+    heaven: { angle: 60, host: 'Skill Heaven', name: 'Gaia Skill Heaven', description: 'The runtime. Summon a skill into a session when needed.', detail: 'Skill Heaven brings together Skill Zero and Skill Hell.', href: 'https://gaia-research.github.io/gaia-skill-heaven/', poster: 'lucy-v5-zero.webp', alt: 'Lucy, the Skill Heaven persona' }
   };
   var root = document.querySelector('.observatory');
   var room = document.querySelector('.obs-room');
-  var rotor = document.querySelector('.obs-rotor');
+  var dome = document.querySelector('.obs-dome');
   var poster = document.getElementById('room-poster');
   var seal = document.getElementById('obs-seal');
   var current = 'tree', rotation = 0;
@@ -39,7 +39,7 @@
     current = key;
     var target = 180 - data.angle;
     rotation += ((target - rotation) % 360 + 540) % 360 - 180;
-    rotor.style.transform = 'rotate(' + rotation + 'deg)';
+    dome.style.setProperty('--obs-rotation', rotation + 'deg');
     room.dataset.room = key;
     document.getElementById('room-host').textContent = data.host;
     document.getElementById('room-title').textContent = data.name;
