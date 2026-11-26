@@ -18,7 +18,7 @@ Three phases, in order:
 
 Trust outranks throughput.
 
-## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.")
+## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.") — **P1-WEB since resumed by the founder; Agy lanes remain paused**
 
 Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`, `nov-agy-art` sit idle in workspace `w3F` (tabs t2, t3, t5, t7); none holds uncommitted lane work.
 
@@ -118,6 +118,17 @@ Lead reading, applied:
 - **All Rive work (R1, R2, R3) is Opus-only and on hold** until the founder frees an Opus agent. The Pi lead does not touch Rive. Slots keep their approved fallbacks (R1 static SVG lens glyphs; R2 Milim poster; R3 Lucy v5 Zero WebP).
 - This Lead seat is not that Opus agent: the mission forbids spending the Lead Opus on implementation.
 - **Blender (#2463) stays with the Pi lead** under P1-MOTION, with the same deadline (before Phase II lands).
+
+**2026-11-26, in session, during the pause:**
+
+> I've resumed the pi lane with worker-terra. Also moving forward, pi lane Sol Xhigh lead should use "openai" not "openai-codex" . Reviewers keep openai-codex. I'll let you know the new rosters later. All agy lanes pause.
+
+Lead reading, applied:
+- **P1-WEB resumed by the founder** with Pi `worker-terra` (`openai-codex/gpt-6.1-terra`, high) as executor. This answers the executor-seat decision; Pi `worker-hydrogen`/`worker-neon` stay out of use.
+- **Pi lead provider: `openai/gpt-6.2-sol`, xhigh, from the next Pi lead (re)start.** The session the founder resumed is still `openai-codex/gpt-6.2-sol`; the Lead does not restart it mid-run.
+- **Reviewers stay on `openai-codex`** (`reviewer` = `openai-codex/gpt-6.1-terra:high`).
+- **All Agy lanes paused** (P1-DOCS, E-COND, P1-ART), regardless of quota reset, until the founder issues the new rosters.
+- Roster table above is superseded where it conflicts; the founder will issue new rosters.
 
 ## Lane ledger
 
