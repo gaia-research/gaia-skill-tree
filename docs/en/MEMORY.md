@@ -1,3 +1,40 @@
+## 2026-11-26 — Routine 082
+
+**Branch:** `docs/routines/072` (continued; PR #2525 is open as a draft, so no new PR was opened). The branch number is stale relative to the routine number. I kept the branch name to stay on the open PR.
+**Task chosen:** CONTINUE from "Planned next (Routine 082)": ROTATE to `faq.html`, words only.
+
+### What I did
+
+- Retitled the FAQ question "What's the difference between Basic, Extra, Unique, and Ultimate skills?" to "What's the difference between Basic and Fusion skills, and between the Unique and Suite branches?". The old title framed the retired Yggdrasil I four-tier taxonomy. The existing answer already teaches Type and Branch, so only the heading changed.
+- In the self-promote answer, "stars and rank" became "stars and rank names". The stars axis is never called "rank" alone (DOCS.md Vocabulary).
+- Checked the remaining FAQ hits: "Extra" appears only in a sentence that explains it was replaced. The `pill-extra` CSS class is a code identifier. `gaia dev merge` is a real CLI verb in command examples. The "rank names for each star level" question is correct as written.
+
+### Design decisions
+
+- Words only. No markup, class, or layout change, so no entrypoint or nav change applies.
+- No hex added. Stylesheet links unchanged.
+
+### Behavior change
+
+- None to documented CLI behavior. This is copy only.
+
+### Issues informed
+
+- None filed or commented.
+
+### Files
+
+- `docs/en/faq.html` (2 text edits)
+- `docs/en/DOCS.md` (Page Map row 10)
+- `docs/en/MEMORY.md` (this entry)
+
+### Planned next (Routine 083)
+
+- ROTATE to `share-bundles.html` (Page Map row 11). Check the install prompt wording against `share.py` and the "stars"/"rank" vocabulary. Words only.
+- Flag for the weekly editor: the `[extra]` and `[merge]` sample labels in `contributing.html` PR-title examples. The branch-number mismatch (`docs/routines/072` at routine 082) also needs a decision: rename or keep.
+
+---
+
 ## 2026-11-25 — Routine 081
 
 **Branch:** `docs/routines/072` (new; PR #2436 `docs/routines/071` merged 2026-11-24, no routine PR was open)
