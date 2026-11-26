@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="css/alpha-rail.css?v=9.5.1">
   <!-- Homepage-only World Tree composition and 2D ↔ 3D explorer shell. -->
   <link rel="stylesheet" href="css/world-tree-hero.css?v=9.5.1">
+  <link rel="stylesheet" href="css/arbor-home.css">
 
   <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
   <script src="js/icons.js?v=9.5.1"></script>
@@ -312,6 +313,37 @@
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
+
+  <!-- Arbor is a separate live instrument; the existing hero remains intact for Yggdrasil. -->
+  <section class="arbor-home" id="arbor-home" aria-labelledby="arbor-home-title" hidden>
+    <div class="arbor-home-inner">
+      <div class="arbor-home-copy">
+        <p>Arbor I / Runtime relationships</p>
+        <h1 id="arbor-home-title">Explore how skills relate.</h1>
+        <p>Inspect declared relationships between skills. An absent relationship has not necessarily been evaluated.</p>
+        <a href="named/">Browse skills</a>
+        <p>Positions are a deterministic presentation layout, not observations.</p>
+        <div class="arbor-weather" role="group" aria-label="Scene weather, visual only">
+          <button type="button" data-weather="clear" aria-pressed="true">Clear</button>
+          <button type="button" data-weather="heaven" aria-pressed="false">Heaven</button>
+          <button type="button" data-weather="hell" aria-pressed="false">Hell</button>
+          <button type="button" data-weather="ultra" aria-pressed="false">Ultra</button>
+        </div>
+        <p>Weather changes the presentation only.</p>
+      </div>
+      <div class="arbor-scene" data-arbor-scene data-weather="clear">
+        <picture class="arbor-scene-plate" aria-hidden="true"><source media="(max-width: 860px)" srcset="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-900x1200.webp"><img src="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-1600x1200.webp" alt=""></picture>
+        <svg class="arbor-scene-map" viewBox="0 0 800 520" role="group" aria-label="Arbor subjects and declared relationships"></svg>
+      </div>
+    </div>
+    <div class="arbor-home-details">
+      <label for="arbor-subject">Select a runtime subject</label>
+      <select id="arbor-subject" disabled><option>Loading subjects…</option></select>
+      <p id="arbor-status" role="status">Loading Arbor data…</p>
+      <div id="arbor-relations" aria-live="polite"></div>
+    </div>
+    <div class="arbor-home-details arbor-context"><h2>Relationships and coverage</h2><p>Only declared relationships are shown. Unlisted pairs are not evidence of independence or conflict.</p><a href="evidence/">Explore the Evidence Library</a> · <a href="benchmarks/">View benchmarks</a></div>
+  </section>
 
   <!-- ─── HERO ─── -->
   <section id="hero" class="hero-tree-shell" data-tree-state="hero2d" aria-labelledby="heroTreeTitle">
@@ -1379,6 +1411,8 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
 
   <!-- ─── SCRIPTS ─── -->
   <!-- icons.js already loaded in <head> so gaiaIcon() is available before any of these. -->
+  <script src="js/arbor-scene.js" defer></script>
+  <script src="js/arbor-home.js" defer></script>
   <script src="js/atlas-helpers.js?v=9.5.1" defer></script>
   <script src="js/world-tree-layout.js?v=9.5.1" defer></script>
   <script src="js/skill-graph.js?v=9.5.1" defer></script>
