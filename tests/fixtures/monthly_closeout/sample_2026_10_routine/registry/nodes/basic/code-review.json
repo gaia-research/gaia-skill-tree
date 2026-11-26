@@ -1,0 +1,17 @@
+{
+  "id": "code-review",
+  "name": "Code Review",
+  "type": "basic",
+  "description": "Structured peer review of source code changes for correctness and maintainability.",
+  "prerequisites": [],
+  "evidence": [
+    {
+      "type": "arxiv",
+      "source": "https://arxiv.org/abs/2401.00001",
+      "citations": 120,
+      "evaluator": "maintainer",
+      "date": "2026-09-15",
+      "notes": "Empirical code review effectiveness study."
+    }
+  ]
+}

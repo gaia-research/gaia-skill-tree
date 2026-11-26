@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "monthly-closeout-v1",
+  "month": "2026-10",
+  "latestRun": {
+    "runAtUtc": "2026-11-01T00:05:00Z",
+    "cutoffStatus": "final",
+    "verdict": "held",
+    "sourceSha": "fixture-sample-2026-10",
+    "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+  },
+  "runs": [
+    {
+      "runAtUtc": "2026-11-01T00:05:00Z",
+      "cutoffStatus": "final",
+      "verdict": "held",
+      "sourceSha": "fixture-sample-2026-10",
+      "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+    }
+  ]
+}

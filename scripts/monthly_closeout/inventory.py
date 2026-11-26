@@ -1,0 +1,322 @@
+"""Differential inventory and Yggdrasil IV reconciliation for monthly closeout."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .coverage import normalize_url
+from .schema import HUMAN_GATED_BOUNDARIES, ITEM_STAGES
+
+_RANK_KINDS = frozenset({"rank-correction", "rank-delta", "rank-change"})
+_INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
+    "upstreamUpdates": ("upstream-update", "observation"),
+    "challengerLeads": ("challenger-lead", "candidate-lead"),
+    "metaFindings": ("meta-finding", "verified-finding"),
+    "intakeQueue": ("intake-item", "candidate-lead"),
+    "issuesAndPrs": ("issue-or-pr", "observation"),
+    "stewardReceipts": ("steward-receipt", "observation"),
+}
+
+
+def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict[str, dict[str, Any]]]:
+    generics: dict[str, dict[str, Any]] = {}
+    named_skills: dict[str, dict[str, Any]] = {}
+    for rec in coverage_manifest.get("records", []):
+        if rec.get("kind") == "generic":
+            generics[rec["id"]] = {
+                "id": rec["id"],
+                "type": rec.get("type"),
+                "prerequisites": list(rec.get("prerequisites", [])),
+                "evidenceCount": rec.get("evidenceCount", 0),
+                "evidenceUrls": list(rec.get("evidenceUrls", [])),
+            }
+        elif rec.get("kind") == "named":
+            named_skills[rec["id"]] = {
+                "id": rec["id"],
+                "contributor": rec.get("contributor"),
+                "genericSkillRef": rec.get("genericSkillRef"),
+                "level": rec.get("level"),
+                "status": rec.get("status"),
+                "suiteComponents": list(rec.get("suiteComponents", [])),
+                "evidenceCount": rec.get("evidenceCount", 0),
+                "evidenceUrls": list(rec.get("evidenceUrls", [])),
+            }
+    return {"generics": generics, "namedSkills": named_skills}
+
+
+def _extract_baseline_snapshot(
+    baseline: dict[str, Any] | None,
+) -> dict[str, dict[str, dict[str, Any]]] | None:
+    if baseline is None:
+        return None
+    if "coverage" in baseline and isinstance(baseline["coverage"], dict):
+        return _snapshot_from_coverage(baseline["coverage"])
+    if "records" in baseline and isinstance(baseline["records"], list):
+        return _snapshot_from_coverage(baseline)
+    if "generics" in baseline or "namedSkills" in baseline:
+        return {
+            "generics": dict(baseline.get("generics") or {}),
+            "namedSkills": dict(baseline.get("namedSkills") or {}),
+        }
+    return {"generics": {}, "namedSkills": {}}
+
+
+def _diff_inventory(
+    current: dict[str, dict[str, dict[str, Any]]],
+    baseline_snap: dict[str, dict[str, dict[str, Any]]] | None,
+) -> dict[str, Any]:
+    if baseline_snap is None:
+        return {
+            "baselineProvided": False,
+            "genericsAdded": [],
+            "genericsRemoved": [],
+            "genericsChanged": [],
+            "namedAdded": [],
+            "namedRemoved": [],
+            "namedChanged": [],
+            "rankChanges": [],
+            "evidenceDeltas": [],
+        }
+
+    cur_gen = current["generics"]
+    base_gen = baseline_snap["generics"]
+    cur_named = current["namedSkills"]
+    base_named = baseline_snap["namedSkills"]
+
+    generics_added = sorted(set(cur_gen) - set(base_gen))
+    generics_removed = sorted(set(base_gen) - set(cur_gen))
+    generics_changed: list[dict[str, Any]] = []
+    evidence_deltas: list[dict[str, Any]] = []
+
+    for gid in sorted(set(cur_gen) & set(base_gen)):
+        cur = cur_gen[gid]
+        old = base_gen[gid]
+        diffs: list[str] = []
+        if cur.get("type") != old.get("type"):
+            diffs.append("type")
+        if cur.get("prerequisites", []) != old.get("prerequisites", []):
+            diffs.append("prerequisites")
+        cur_urls = set(cur.get("evidenceUrls", []))
+        old_urls = set(old.get("evidenceUrls", []))
+        if cur_urls != old_urls or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0):
+            diffs.append("evidence")
+            evidence_deltas.append(
+                {
+                    "kind": "generic",
+                    "id": gid,
+                    "beforeCount": old.get("evidenceCount", 0),
+                    "afterCount": cur.get("evidenceCount", 0),
+                    "addedUrls": sorted(cur_urls - old_urls),
+                    "removedUrls": sorted(old_urls - cur_urls),
+                }
+            )
+        if diffs:
+            generics_changed.append({"id": gid, "changedFields": diffs})
+
+    named_added = sorted(set(cur_named) - set(base_named))
+    named_removed = sorted(set(base_named) - set(cur_named))
+    named_changed: list[dict[str, Any]] = []
+    rank_changes: list[dict[str, Any]] = []
+
+    for nid in sorted(set(cur_named) & set(base_named)):
+        cur = cur_named[nid]
+        old = base_named[nid]
+        diffs = []
+        if cur.get("genericSkillRef") != old.get("genericSkillRef"):
+            diffs.append("genericSkillRef")
+        if cur.get("status") != old.get("status"):
+            diffs.append("status")
+        if cur.get("suiteComponents", []) != old.get("suiteComponents", []):
+            diffs.append("suiteComponents")
+        if cur.get("level") != old.get("level"):
+            diffs.append("level")
+            rank_changes.append(
+                {
+                    "id": nid,
+                    "fromLevel": old.get("level"),
+                    "toLevel": cur.get("level"),
+                }
+            )
+        cur_urls = set(cur.get("evidenceUrls", []))
+        old_urls = set(old.get("evidenceUrls", []))
+        if cur_urls != old_urls or cur.get("evidenceCount", 0) != old.get("evidenceCount", 0):
+            diffs.append("evidence")
+            evidence_deltas.append(
+                {
+                    "kind": "named",
+                    "id": nid,
+                    "beforeCount": old.get("evidenceCount", 0),
+                    "afterCount": cur.get("evidenceCount", 0),
+                    "addedUrls": sorted(cur_urls - old_urls),
+                    "removedUrls": sorted(old_urls - cur_urls),
+                }
+            )
+        if diffs:
+            named_changed.append({"id": nid, "changedFields": diffs})
+
+    return {
+        "baselineProvided": True,
+        "genericsAdded": generics_added,
+        "genericsRemoved": generics_removed,
+        "genericsChanged": generics_changed,
+        "namedAdded": named_added,
+        "namedRemoved": named_removed,
+        "namedChanged": named_changed,
+        "rankChanges": rank_changes,
+        "evidenceDeltas": evidence_deltas,
+    }
+
+
+def _has_approval(item: dict[str, Any]) -> bool:
+    approved_by = str(item.get("approvedBy") or "").strip()
+    approval_ref = str(item.get("approvalRef") or "").strip()
+    return bool(approved_by and approval_ref)
+
+
+def _normalize_input_item(
+    category: str,
+    raw_item: dict[str, Any],
+) -> tuple[tuple[str, str, str], dict[str, Any]]:
+    default_kind, default_stage = _INPUT_CATEGORY_DEFAULTS[category]
+    kind = str(raw_item.get("kind") or default_kind).strip()
+    target_id = str(raw_item.get("targetId") or raw_item.get("id") or "").strip()
+    raw_url = str(raw_item.get("url") or raw_item.get("source") or "").strip()
+    norm_url = normalize_url(raw_url) if raw_url.startswith("https://") else raw_url.lower()
+    dedupe_key = (kind, target_id, norm_url)
+
+    item = dict(raw_item)
+    item["kind"] = kind
+    item["targetId"] = target_id
+    item["url"] = raw_url
+    item["normalizedUrl"] = norm_url
+    item["category"] = category
+
+    boundary = item.get("boundary")
+    if kind in _RANK_KINDS and not boundary:
+        boundary = "canonical-rank-mutation"
+        item["boundary"] = boundary
+
+    approved = _has_approval(item)
+
+    if category == "challengerLeads" or kind == "challenger-lead":
+        verified = item.get("verified") is True
+        if not (approved and verified):
+            item["stage"] = "candidate-lead"
+            item["disposition"] = "contested-no-penalty"
+            item["canonicalPenaltyApplied"] = False
+            item["autoApplied"] = False
+            return dedupe_key, item
+
+    if boundary in HUMAN_GATED_BOUNDARIES or kind in _RANK_KINDS:
+        if approved:
+            item["stage"] = "approved-consequence"
+            item["status"] = "approved"
+            item["autoApplied"] = False
+            item["canonicalPenaltyApplied"] = False
+        else:
+            item["stage"] = "proposed-canonical-action"
+            item["boundary"] = boundary or "canonical-rank-mutation"
+            item["status"] = "held"
+            item["autoApplied"] = False
+            item["canonicalPenaltyApplied"] = False
+        return dedupe_key, item
+
+    requested_stage = item.get("stage")
+    if requested_stage in ITEM_STAGES:
+        if requested_stage in ("approved-consequence", "published-change") and not approved:
+            item["stage"] = "proposed-canonical-action"
+        else:
+            item["stage"] = requested_stage
+    elif category == "metaFindings":
+        item["stage"] = "verified-finding" if item.get("verified", True) else default_stage
+    else:
+        item["stage"] = default_stage
+
+    item["canonicalPenaltyApplied"] = False
+    item["autoApplied"] = False
+    return dedupe_key, item
+
+
+def reconcile_monthly_changes(
+    coverage_manifest: dict[str, Any],
+    baseline: dict[str, Any] | None = None,
+    inputs: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Reconcile monthly inventory changes, deduplicate inputs, and isolate human-gated holds."""
+    current_snap = _snapshot_from_coverage(coverage_manifest)
+    baseline_snap = _extract_baseline_snapshot(baseline)
+    delta = _diff_inventory(current_snap, baseline_snap)
+
+    seen_keys: set[tuple[str, str, str]] = set()
+    duplicate_input_count = 0
+    deduped_items: list[dict[str, Any]] = []
+    challenger_leads: list[dict[str, Any]] = []
+    approved_consequences: list[dict[str, Any]] = []
+    human_gated_holds: list[dict[str, Any]] = []
+
+    raw_inputs = inputs or {}
+    for category in _INPUT_CATEGORY_DEFAULTS:
+        entries = raw_inputs.get(category) or []
+        if not isinstance(entries, list):
+            continue
+        for raw_entry in entries:
+            if not isinstance(raw_entry, dict):
+                continue
+            dedupe_key, normalized = _normalize_input_item(category, raw_entry)
+            if dedupe_key in seen_keys:
+                duplicate_input_count += 1
+                continue
+            seen_keys.add(dedupe_key)
+            deduped_items.append(normalized)
+
+            if normalized.get("disposition") == "contested-no-penalty":
+                challenger_leads.append(normalized)
+            elif normalized.get("status") == "held":
+                human_gated_holds.append(normalized)
+            elif normalized.get("stage") == "approved-consequence":
+                approved_consequences.append(normalized)
+
+    has_inventory_delta = any(
+        delta[key]
+        for key in (
+            "genericsAdded",
+            "genericsRemoved",
+            "genericsChanged",
+            "namedAdded",
+            "namedRemoved",
+            "namedChanged",
+            "rankChanges",
+            "evidenceDeltas",
+        )
+    )
+    is_quiet = (
+        not has_inventory_delta
+        and len(deduped_items) == 0
+        and len(challenger_leads) == 0
+        and len(human_gated_holds) == 0
+        and len(approved_consequences) == 0
+    )
+    month_profile = "quiet-no-change" if is_quiet else "active-changes"
+
+    optimization_metrics = {
+        "duplicateInputCount": duplicate_input_count,
+        "duplicateEvidenceCount": coverage_manifest.get("duplicateEvidenceCount", 0),
+        "malformedEvidenceCount": coverage_manifest.get("malformedEvidenceCount", 0),
+        "missingCoverageCount": len(coverage_manifest.get("missingCoverage", [])),
+        "holdsCount": len(human_gated_holds),
+        "contestedChallengerCount": len(challenger_leads),
+        "approvedConsequenceCount": len(approved_consequences),
+        "preIngestGapTracked": 1353,
+    }
+
+    return {
+        "monthProfile": month_profile,
+        "inventoryDelta": delta,
+        "reconciledItems": deduped_items,
+        "challengerLeads": challenger_leads,
+        "approvedConsequences": approved_consequences,
+        "humanGatedHolds": human_gated_holds,
+        "duplicateInputCount": duplicate_input_count,
+        "optimizationMetrics": optimization_metrics,
+        "currentSnapshot": current_snap,
+    }

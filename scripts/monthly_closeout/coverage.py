@@ -1,0 +1,528 @@
+"""Full-tree coverage enumeration and fail-closed validation for monthly closeout."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
+
+import yaml
+
+from .schema import CANONICAL_EVIDENCE_TYPES, EVIDENCE_TYPE_ALIASES, RECORD_DISPOSITIONS
+
+_STAR_LEVEL_RE = re.compile(r"^([0-6])★$")
+
+
+def normalize_url(url: str) -> str:
+    """Normalize an HTTPS URL for intra-skill duplicate detection."""
+    parsed = urlsplit(url.strip())
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    port = f":{parsed.port}" if parsed.port else ""
+    path = parsed.path.rstrip("/") or "/"
+    query = f"?{parsed.query}" if parsed.query else ""
+    return f"{scheme}://{host}{port}{path}{query}"
+
+
+def _validate_https_url(
+    raw_url: Any,
+    *,
+    require_github_blob: bool = False,
+) -> tuple[bool, str, str]:
+    """Validate an HTTPS URL without credentials and without forbidden GitHub tree/ paths."""
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        return False, "", "URL must be a non-empty string"
+
+    cleaned = raw_url.strip()
+    parsed = urlsplit(cleaned)
+    if parsed.scheme.lower() != "https":
+        return False, "", f"URL must use https:// (got {parsed.scheme or 'none'!r})"
+    if not parsed.netloc:
+        return False, "", "URL must include a host"
+    if parsed.username is not None or parsed.password is not None:
+        return False, "", "URL must not embed credentials"
+
+    host = (parsed.hostname or "").lower()
+    if host in ("github.com", "www.github.com"):
+        segments = [seg for seg in parsed.path.split("/") if seg]
+        if len(segments) >= 3 and segments[2] == "tree":
+            return False, "", "GitHub tree/ URL is forbidden; use a blob/ or canonical URL"
+        if require_github_blob and (len(segments) < 4 or segments[2] != "blob"):
+            return False, "", "3★+ non-suite links.github must use a GitHub blob/ URL"
+    elif require_github_blob:
+        return False, "", "3★+ non-suite links.github must be a GitHub blob/ URL"
+
+    return True, normalize_url(cleaned), ""
+
+
+def _parse_star_count(level: Any) -> int | None:
+    if not isinstance(level, str):
+        return None
+    match = _STAR_LEVEL_RE.fullmatch(level.strip())
+    return int(match.group(1)) if match else None
+
+
+def _parse_named_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return None, f"unreadable file: {exc}"
+
+    if not content.startswith("---"):
+        return None, "missing opening YAML frontmatter delimiter '---'"
+
+    parts = content.split("---", 2)
+    if len(parts) < 3:
+        return None, "missing closing YAML frontmatter delimiter '---'"
+
+    try:
+        data = yaml.safe_load(parts[1])
+    except yaml.YAMLError as exc:
+        return None, f"malformed YAML frontmatter: {exc}"
+
+    if not isinstance(data, dict):
+        return None, "YAML frontmatter must be a mapping"
+    return data, None
+
+
+def _validate_evidence_rows(
+    *,
+    skill_id: str,
+    kind: str,
+    rel_path: str,
+    raw_evidence: Any,
+    malformed_evidence: list[dict[str, Any]],
+    duplicate_evidence: list[dict[str, Any]],
+    errors: list[str],
+) -> tuple[int, list[str], list[str]]:
+    """Validate all evidence rows on one skill, returning count, types, and normalized URLs."""
+    if raw_evidence is None:
+        return 0, [], []
+    if not isinstance(raw_evidence, list):
+        msg = f"{kind} {skill_id} ({rel_path}): evidence must be a list"
+        errors.append(msg)
+        malformed_evidence.append(
+            {"kind": kind, "id": skill_id, "path": rel_path, "index": None, "reason": "evidence is not a list"}
+        )
+        return 0, [], []
+
+    seen: set[tuple[str, str]] = set()
+    ev_types: list[str] = []
+    ev_urls: list[str] = []
+
+    for idx, row in enumerate(raw_evidence):
+        if not isinstance(row, dict):
+            reason = f"evidence[{idx}] must be an object/dict"
+            errors.append(f"{kind} {skill_id} ({rel_path}): {reason}")
+            malformed_evidence.append(
+                {"kind": kind, "id": skill_id, "path": rel_path, "index": idx, "reason": reason}
+            )
+            continue
+
+        raw_type = row.get("type")
+        ev_type = (
+            EVIDENCE_TYPE_ALIASES.get(raw_type, raw_type)
+            if isinstance(raw_type, str)
+            else raw_type
+        )
+        if not isinstance(ev_type, str) or ev_type not in CANONICAL_EVIDENCE_TYPES:
+            reason = f"evidence[{idx}] has non-canonical type {raw_type!r}"
+            errors.append(f"{kind} {skill_id} ({rel_path}): {reason}")
+            malformed_evidence.append(
+                {"kind": kind, "id": skill_id, "path": rel_path, "index": idx, "reason": reason}
+            )
+            continue
+
+        raw_url = row.get("url") if "url" in row else row.get("source")
+        url_ok, norm_url, url_err = _validate_https_url(raw_url, require_github_blob=False)
+        if not url_ok:
+            reason = f"evidence[{idx}] ({ev_type}) invalid URL: {url_err}"
+            errors.append(f"{kind} {skill_id} ({rel_path}): {reason}")
+            malformed_evidence.append(
+                {"kind": kind, "id": skill_id, "path": rel_path, "index": idx, "reason": reason}
+            )
+            continue
+
+        dedupe_key = (ev_type, norm_url)
+        if dedupe_key in seen:
+            duplicate_evidence.append(
+                {
+                    "kind": kind,
+                    "id": skill_id,
+                    "path": rel_path,
+                    "index": idx,
+                    "type": ev_type,
+                    "url": norm_url,
+                }
+            )
+        else:
+            seen.add(dedupe_key)
+
+        ev_types.append(ev_type)
+        ev_urls.append(norm_url)
+
+    return len(raw_evidence), ev_types, ev_urls
+
+
+def _resolve_disposition(
+    skill_id: str,
+    kind: str,
+    dispositions: dict[str, dict[str, Any]] | None,
+) -> tuple[str, str]:
+    if not dispositions:
+        return "reviewed-no-change", ""
+    entry = dispositions.get(f"{kind}:{skill_id}") or dispositions.get(skill_id)
+    if not isinstance(entry, dict):
+        return "reviewed-no-change", ""
+    disp = entry.get("disposition", "reviewed-no-change")
+    if disp not in RECORD_DISPOSITIONS:
+        disp = "reviewed-no-change"
+    return disp, str(entry.get("reason") or entry.get("notes") or "")
+
+
+def _compute_inventory_digest(records: list[dict[str, Any]]) -> str:
+    canonical = sorted(
+        (
+            {
+                "kind": rec["kind"],
+                "id": rec["id"],
+                "type": rec.get("type"),
+                "level": rec.get("level"),
+                "genericSkillRef": rec.get("genericSkillRef"),
+                "prerequisites": rec.get("prerequisites", []),
+                "suiteComponents": rec.get("suiteComponents", []),
+                "evidenceCount": rec.get("evidenceCount", 0),
+                "evidenceUrls": rec.get("evidenceUrls", []),
+                "disposition": rec.get("disposition"),
+            }
+            for rec in records
+        ),
+        key=lambda item: (item["kind"], item["id"]),
+    )
+    payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def build_coverage_manifest(
+    repo_root: Path,
+    dispositions: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Enumerate all generic nodes and named skills and validate coverage fail-closed."""
+    root = Path(repo_root)
+    nodes_dir = root / "registry" / "nodes"
+    named_dir = root / "registry" / "named"
+
+    records: list[dict[str, Any]] = []
+    missing_coverage: list[dict[str, Any]] = []
+    malformed_evidence: list[dict[str, Any]] = []
+    duplicate_evidence: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    generic_ids: set[str] = set()
+    generic_total = 0
+    generic_reviewed = 0
+    generic_missing = 0
+    named_total = 0
+    named_reviewed = 0
+    named_missing = 0
+    suite_count = 0
+    evidence_row_total = 0
+    contributors: set[str] = set()
+
+    if not nodes_dir.is_dir():
+        errors.append(f"Missing generic nodes directory: {nodes_dir}")
+    else:
+        for node_path in sorted(nodes_dir.rglob("*.json")):
+            rel_path = node_path.relative_to(root).as_posix()
+            generic_total += 1
+            fallback_id = node_path.stem
+            try:
+                node_data = json.loads(node_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                reason = f"malformed or unreadable JSON: {exc}"
+                errors.append(f"generic {fallback_id} ({rel_path}): {reason}")
+                missing_coverage.append(
+                    {"kind": "generic", "id": fallback_id, "path": rel_path, "reason": reason}
+                )
+                records.append(
+                    {
+                        "kind": "generic",
+                        "id": fallback_id,
+                        "path": rel_path,
+                        "disposition": "missing-coverage",
+                        "reason": reason,
+                        "evidenceCount": 0,
+                        "evidenceUrls": [],
+                    }
+                )
+                generic_missing += 1
+                continue
+
+            if not isinstance(node_data, dict):
+                reason = "generic node JSON must be an object"
+                errors.append(f"generic {fallback_id} ({rel_path}): {reason}")
+                missing_coverage.append(
+                    {"kind": "generic", "id": fallback_id, "path": rel_path, "reason": reason}
+                )
+                records.append(
+                    {
+                        "kind": "generic",
+                        "id": fallback_id,
+                        "path": rel_path,
+                        "disposition": "missing-coverage",
+                        "reason": reason,
+                        "evidenceCount": 0,
+                        "evidenceUrls": [],
+                    }
+                )
+                generic_missing += 1
+                continue
+
+            node_id = node_data.get("id")
+            node_type = node_data.get("type")
+            if not isinstance(node_id, str) or not node_id.strip():
+                reason = "missing required 'id' field"
+                errors.append(f"generic {fallback_id} ({rel_path}): {reason}")
+                missing_coverage.append(
+                    {"kind": "generic", "id": fallback_id, "path": rel_path, "reason": reason}
+                )
+                records.append(
+                    {
+                        "kind": "generic",
+                        "id": fallback_id,
+                        "path": rel_path,
+                        "disposition": "missing-coverage",
+                        "reason": reason,
+                        "evidenceCount": 0,
+                        "evidenceUrls": [],
+                    }
+                )
+                generic_missing += 1
+                continue
+
+            node_id = node_id.strip()
+            generic_ids.add(node_id)
+            row_count, ev_types, ev_urls = _validate_evidence_rows(
+                skill_id=node_id,
+                kind="generic",
+                rel_path=rel_path,
+                raw_evidence=node_data.get("evidence"),
+                malformed_evidence=malformed_evidence,
+                duplicate_evidence=duplicate_evidence,
+                errors=errors,
+            )
+            evidence_row_total += row_count
+
+            disp, disp_reason = _resolve_disposition(node_id, "generic", dispositions)
+            prereqs = node_data.get("prerequisites")
+            prereq_list = list(prereqs) if isinstance(prereqs, list) else []
+
+            if disp == "missing-coverage":
+                generic_missing += 1
+                missing_coverage.append(
+                    {
+                        "kind": "generic",
+                        "id": node_id,
+                        "path": rel_path,
+                        "reason": disp_reason or "marked missing-coverage",
+                    }
+                )
+            else:
+                generic_reviewed += 1
+
+            records.append(
+                {
+                    "kind": "generic",
+                    "id": node_id,
+                    "type": node_type,
+                    "path": rel_path,
+                    "prerequisites": prereq_list,
+                    "evidenceCount": row_count,
+                    "evidenceTypes": ev_types,
+                    "evidenceUrls": ev_urls,
+                    "disposition": disp,
+                    "reason": disp_reason,
+                }
+            )
+
+    if not named_dir.is_dir():
+        errors.append(f"Missing named skills directory: {named_dir}")
+    else:
+        for named_path in sorted(named_dir.glob("*/*.md")):
+            rel_path = named_path.relative_to(root).as_posix()
+            named_total += 1
+            fallback_id = f"{named_path.parent.name}/{named_path.stem}"
+            fm, fm_err = _parse_named_frontmatter(named_path)
+            if fm is None:
+                reason = fm_err or "invalid YAML frontmatter"
+                errors.append(f"named {fallback_id} ({rel_path}): {reason}")
+                missing_coverage.append(
+                    {"kind": "named", "id": fallback_id, "path": rel_path, "reason": reason}
+                )
+                records.append(
+                    {
+                        "kind": "named",
+                        "id": fallback_id,
+                        "path": rel_path,
+                        "disposition": "missing-coverage",
+                        "reason": reason,
+                        "evidenceCount": 0,
+                        "evidenceUrls": [],
+                    }
+                )
+                named_missing += 1
+                continue
+
+            skill_id = fm.get("id")
+            level = fm.get("level")
+            generic_ref = fm.get("genericSkillRef")
+            missing_reasons: list[str] = []
+            if not isinstance(skill_id, str) or not skill_id.strip():
+                missing_reasons.append("missing required 'id'")
+                resolved_id = fallback_id
+            else:
+                resolved_id = skill_id.strip()
+
+            if not isinstance(level, str) or _parse_star_count(level) is None:
+                missing_reasons.append(f"missing or invalid 'level' ({level!r})")
+
+            if not isinstance(generic_ref, str) or not generic_ref.strip():
+                missing_reasons.append("missing required 'genericSkillRef'")
+            elif generic_ref.strip() not in generic_ids:
+                missing_reasons.append(f"unresolved genericSkillRef {generic_ref!r}")
+
+            contributor = fm.get("contributor")
+            contrib_str = (
+                contributor.strip()
+                if isinstance(contributor, str) and contributor.strip()
+                else named_path.parent.name
+            )
+            contributors.add(contrib_str)
+
+            suite_components = fm.get("suiteComponents")
+            is_suite = isinstance(suite_components, list) and len(suite_components) > 0
+            if is_suite:
+                suite_count += 1
+
+            row_count, ev_types, ev_urls = _validate_evidence_rows(
+                skill_id=resolved_id,
+                kind="named",
+                rel_path=rel_path,
+                raw_evidence=fm.get("evidence"),
+                malformed_evidence=malformed_evidence,
+                duplicate_evidence=duplicate_evidence,
+                errors=errors,
+            )
+            evidence_row_total += row_count
+
+            stars = _parse_star_count(level)
+            if stars is not None and stars >= 3 and not is_suite:
+                links = fm.get("links")
+                github_link = links.get("github") if isinstance(links, dict) else None
+                link_ok, _, link_err = _validate_https_url(
+                    github_link, require_github_blob=True
+                )
+                if not link_ok:
+                    reason = f"3★+ non-suite links.github invalid: {link_err}"
+                    errors.append(f"named {resolved_id} ({rel_path}): {reason}")
+                    malformed_evidence.append(
+                        {
+                            "kind": "named",
+                            "id": resolved_id,
+                            "path": rel_path,
+                            "index": "links.github",
+                            "reason": reason,
+                        }
+                    )
+
+            if missing_reasons:
+                reason = "; ".join(missing_reasons)
+                errors.append(f"named {resolved_id} ({rel_path}): {reason}")
+                missing_coverage.append(
+                    {"kind": "named", "id": resolved_id, "path": rel_path, "reason": reason}
+                )
+                records.append(
+                    {
+                        "kind": "named",
+                        "id": resolved_id,
+                        "contributor": contrib_str,
+                        "genericSkillRef": generic_ref,
+                        "level": level,
+                        "status": fm.get("status"),
+                        "isSuite": is_suite,
+                        "suiteComponents": list(suite_components) if is_suite else [],
+                        "path": rel_path,
+                        "disposition": "missing-coverage",
+                        "reason": reason,
+                        "evidenceCount": row_count,
+                        "evidenceTypes": ev_types,
+                        "evidenceUrls": ev_urls,
+                    }
+                )
+                named_missing += 1
+                continue
+
+            disp, disp_reason = _resolve_disposition(resolved_id, "named", dispositions)
+            if disp == "missing-coverage":
+                named_missing += 1
+                missing_coverage.append(
+                    {
+                        "kind": "named",
+                        "id": resolved_id,
+                        "path": rel_path,
+                        "reason": disp_reason or "marked missing-coverage",
+                    }
+                )
+            else:
+                named_reviewed += 1
+
+            records.append(
+                {
+                    "kind": "named",
+                    "id": resolved_id,
+                    "contributor": contrib_str,
+                    "genericSkillRef": str(generic_ref).strip(),
+                    "level": str(level).strip(),
+                    "status": fm.get("status"),
+                    "isSuite": is_suite,
+                    "suiteComponents": list(suite_components) if is_suite else [],
+                    "path": rel_path,
+                    "evidenceCount": row_count,
+                    "evidenceTypes": ev_types,
+                    "evidenceUrls": ev_urls,
+                    "disposition": disp,
+                    "reason": disp_reason,
+                }
+            )
+
+    coverage_complete = (
+        named_missing == 0
+        and generic_missing == 0
+        and len(missing_coverage) == 0
+        and nodes_dir.is_dir()
+        and named_dir.is_dir()
+    )
+
+    return {
+        "namedTotal": named_total,
+        "namedReviewed": named_reviewed,
+        "namedMissing": named_missing,
+        "genericTotal": generic_total,
+        "genericReviewed": generic_reviewed,
+        "genericMissing": generic_missing,
+        "suiteCount": suite_count,
+        "contributorCount": len(contributors),
+        "evidenceRowTotal": evidence_row_total,
+        "malformedEvidenceCount": len(malformed_evidence),
+        "duplicateEvidenceCount": len(duplicate_evidence),
+        "records": records,
+        "missingCoverage": missing_coverage,
+        "malformedEvidence": malformed_evidence,
+        "duplicateEvidence": duplicate_evidence,
+        "errors": errors,
+        "coverageComplete": coverage_complete,
+        "inventoryDigest": _compute_inventory_digest(records),
+    }

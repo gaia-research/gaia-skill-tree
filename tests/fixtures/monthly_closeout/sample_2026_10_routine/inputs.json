@@ -1,0 +1,48 @@
+{
+  "upstreamUpdates": [
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0",
+      "notes": "Upstream v1.4.0 release observed."
+    },
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0/",
+      "notes": "Duplicate trailing-slash upstream entry for dedupe verification."
+    }
+  ],
+  "metaFindings": [
+    {
+      "targetId": "alice/code-reviewer",
+      "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+      "verified": true,
+      "notes": "Verified Rank up eligibility to 2★ Named."
+    }
+  ],
+  "challengerLeads": [
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+      "verified": false,
+      "notes": "Unverified external benchmark claim; held without canonical penalty."
+    }
+  ],
+  "intakeQueue": [
+    {
+      "kind": "rank-correction",
+      "targetId": "alice/code-reviewer",
+      "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+      "fromLevel": "1★",
+      "toLevel": "2★",
+      "approvedBy": "mbtiongson1",
+      "approvalRef": "PR#2194-fixture-ratified"
+    },
+    {
+      "kind": "publish-request",
+      "targetId": "monthly-closeout-2026-10",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+      "boundary": "website-production-publish",
+      "notes": "Production site publish awaits founder approval."
+    }
+  ]
+}

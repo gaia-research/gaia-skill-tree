@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "monthly-closeout-v1",
+  "month": "2026-10",
+  "mode": "read-only",
+  "cutoff": {
+    "month": "2026-10",
+    "tz": "UTC",
+    "windowStartUtc": "2026-10-01T00:00:00Z",
+    "cutoffUtc": "2026-10-31T23:59:59Z",
+    "runAtUtc": "2026-11-01T00:05:00Z",
+    "cutoffStatus": "final",
+    "cutoffOverrideApplied": false,
+    "reconciledFromProvisional": false
+  },
+  "sourceSnapshot": {
+    "sourceSha": "fixture-sample-2026-10",
+    "repoRoot": "/Users/marcotiongson/nov-wt/cond/tests/fixtures/monthly_closeout/sample_2026_10_routine",
+    "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+  },
+  "coverage": {
+    "namedTotal": 3,
+    "namedReviewed": 3,
+    "namedMissing": 0,
+    "genericTotal": 3,
+    "genericReviewed": 3,
+    "genericMissing": 0,
+    "suiteCount": 1,
+    "contributorCount": 3,
+    "evidenceRowTotal": 10,
+    "malformedEvidenceCount": 0,
+    "duplicateEvidenceCount": 0,
+    "records": [
+      {
+        "kind": "generic",
+        "id": "code-review",
+        "type": "basic",
+        "path": "registry/nodes/basic/code-review.json",
+        "prerequisites": [],
+        "evidenceCount": 1,
+        "evidenceTypes": [
+          "arxiv"
+        ],
+        "evidenceUrls": [
+          "https://arxiv.org/abs/2401.00001"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      },
+      {
+        "kind": "generic",
+        "id": "test-automation",
+        "type": "basic",
+        "path": "registry/nodes/basic/test-automation.json",
+        "prerequisites": [],
+        "evidenceCount": 1,
+        "evidenceTypes": [
+          "peer-review"
+        ],
+        "evidenceUrls": [
+          "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      },
+      {
+        "kind": "generic",
+        "id": "ci-quality-pipeline",
+        "type": "fusion",
+        "path": "registry/nodes/fusion/ci-quality-pipeline.json",
+        "prerequisites": [
+          "code-review",
+          "test-automation"
+        ],
+        "evidenceCount": 1,
+        "evidenceTypes": [
+          "benchmark-result"
+        ],
+        "evidenceUrls": [
+          "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      },
+      {
+        "kind": "named",
+        "id": "alice/code-reviewer",
+        "contributor": "alice",
+        "genericSkillRef": "code-review",
+        "level": "2\u2605",
+        "status": "named",
+        "isSuite": false,
+        "suiteComponents": [],
+        "path": "registry/named/alice/code-reviewer.md",
+        "evidenceCount": 2,
+        "evidenceTypes": [
+          "repo-own",
+          "github-stars-own"
+        ],
+        "evidenceUrls": [
+          "https://github.com/alice/code-reviewer",
+          "https://github.com/alice/code-reviewer/stargazers"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      },
+      {
+        "kind": "named",
+        "id": "bob/test-runner",
+        "contributor": "bob",
+        "genericSkillRef": "test-automation",
+        "level": "3\u2605",
+        "status": "named",
+        "isSuite": false,
+        "suiteComponents": [],
+        "path": "registry/named/bob/test-runner.md",
+        "evidenceCount": 2,
+        "evidenceTypes": [
+          "repo-own",
+          "github-stars-own"
+        ],
+        "evidenceUrls": [
+          "https://github.com/bob/test-runner",
+          "https://github.com/bob/test-runner/stargazers"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      },
+      {
+        "kind": "named",
+        "id": "carol/quality-suite",
+        "contributor": "carol",
+        "genericSkillRef": "ci-quality-pipeline",
+        "level": "4\u2605",
+        "status": "named",
+        "isSuite": true,
+        "suiteComponents": [
+          "alice/code-reviewer",
+          "bob/test-runner"
+        ],
+        "path": "registry/named/carol/quality-suite.md",
+        "evidenceCount": 3,
+        "evidenceTypes": [
+          "fusion-recipe",
+          "github-stars-own",
+          "repo-own"
+        ],
+        "evidenceUrls": [
+          "https://github.com/carol/quality-suite/blob/main/fixture.skill.md",
+          "https://github.com/carol/quality-suite/stargazers",
+          "https://github.com/carol/quality-suite"
+        ],
+        "disposition": "reviewed-no-change",
+        "reason": ""
+      }
+    ],
+    "missingCoverage": [],
+    "malformedEvidence": [],
+    "duplicateEvidence": [],
+    "errors": [],
+    "coverageComplete": true,
+    "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+  },
+  "parity": {
+    "passed": true,
+    "mismatches": [],
+    "checkedSurfaces": [
+      "docs/graph/ledger/data.json",
+      "docs/api/v1/leaderboard.json",
+      "docs/graph/named/index.json"
+    ],
+    "summary": {
+      "mismatchCount": 0,
+      "leaderboardRowsChecked": 3,
+      "ledgerRowsChecked": 3,
+      "originStandingsEntriesChecked": 3
+    }
+  },
+  "reconciliation": {
+    "monthProfile": "active-changes",
+    "inventoryDelta": {
+      "baselineProvided": true,
+      "genericsAdded": [],
+      "genericsRemoved": [],
+      "genericsChanged": [],
+      "namedAdded": [],
+      "namedRemoved": [],
+      "namedChanged": [
+        {
+          "id": "alice/code-reviewer",
+          "changedFields": [
+            "level",
+            "evidence"
+          ]
+        }
+      ],
+      "rankChanges": [
+        {
+          "id": "alice/code-reviewer",
+          "fromLevel": "1\u2605",
+          "toLevel": "2\u2605"
+        }
+      ],
+      "evidenceDeltas": [
+        {
+          "kind": "named",
+          "id": "alice/code-reviewer",
+          "beforeCount": 1,
+          "afterCount": 2,
+          "addedUrls": [
+            "https://github.com/alice/code-reviewer/stargazers"
+          ],
+          "removedUrls": []
+        }
+      ]
+    },
+    "reconciledItems": [
+      {
+        "targetId": "bob/test-runner",
+        "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0",
+        "notes": "Upstream v1.4.0 release observed.",
+        "kind": "upstream-update",
+        "normalizedUrl": "https://github.com/bob/test-runner/releases/tag/v1.4.0",
+        "category": "upstreamUpdates",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "targetId": "bob/test-runner",
+        "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+        "verified": false,
+        "notes": "Unverified external benchmark claim; held without canonical penalty.",
+        "kind": "challenger-lead",
+        "normalizedUrl": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+        "category": "challengerLeads",
+        "stage": "candidate-lead",
+        "disposition": "contested-no-penalty",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "targetId": "alice/code-reviewer",
+        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "verified": true,
+        "notes": "Verified Rank up eligibility to 2\u2605 Named.",
+        "kind": "meta-finding",
+        "normalizedUrl": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "category": "metaFindings",
+        "stage": "verified-finding",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "kind": "rank-correction",
+        "targetId": "alice/code-reviewer",
+        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "fromLevel": "1\u2605",
+        "toLevel": "2\u2605",
+        "approvedBy": "mbtiongson1",
+        "approvalRef": "PR#2194-fixture-ratified",
+        "normalizedUrl": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "category": "intakeQueue",
+        "boundary": "canonical-rank-mutation",
+        "stage": "approved-consequence",
+        "status": "approved",
+        "autoApplied": false,
+        "canonicalPenaltyApplied": false
+      },
+      {
+        "kind": "publish-request",
+        "targetId": "monthly-closeout-2026-10",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+        "boundary": "website-production-publish",
+        "notes": "Production site publish awaits founder approval.",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+        "category": "intakeQueue",
+        "stage": "proposed-canonical-action",
+        "status": "held",
+        "autoApplied": false,
+        "canonicalPenaltyApplied": false
+      }
+    ],
+    "challengerLeads": [
+      {
+        "targetId": "bob/test-runner",
+        "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+        "verified": false,
+        "notes": "Unverified external benchmark claim; held without canonical penalty.",
+        "kind": "challenger-lead",
+        "normalizedUrl": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+        "category": "challengerLeads",
+        "stage": "candidate-lead",
+        "disposition": "contested-no-penalty",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      }
+    ],
+    "approvedConsequences": [
+      {
+        "kind": "rank-correction",
+        "targetId": "alice/code-reviewer",
+        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "fromLevel": "1\u2605",
+        "toLevel": "2\u2605",
+        "approvedBy": "mbtiongson1",
+        "approvalRef": "PR#2194-fixture-ratified",
+        "normalizedUrl": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "category": "intakeQueue",
+        "boundary": "canonical-rank-mutation",
+        "stage": "approved-consequence",
+        "status": "approved",
+        "autoApplied": false,
+        "canonicalPenaltyApplied": false
+      }
+    ],
+    "humanGatedHolds": [
+      {
+        "kind": "publish-request",
+        "targetId": "monthly-closeout-2026-10",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+        "boundary": "website-production-publish",
+        "notes": "Production site publish awaits founder approval.",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+        "category": "intakeQueue",
+        "stage": "proposed-canonical-action",
+        "status": "held",
+        "autoApplied": false,
+        "canonicalPenaltyApplied": false
+      }
+    ],
+    "duplicateInputCount": 1,
+    "optimizationMetrics": {
+      "duplicateInputCount": 1,
+      "duplicateEvidenceCount": 0,
+      "malformedEvidenceCount": 0,
+      "missingCoverageCount": 0,
+      "holdsCount": 1,
+      "contestedChallengerCount": 1,
+      "approvedConsequenceCount": 1,
+      "preIngestGapTracked": 1353
+    },
+    "currentSnapshot": {
+      "generics": {
+        "code-review": {
+          "id": "code-review",
+          "type": "basic",
+          "prerequisites": [],
+          "evidenceCount": 1,
+          "evidenceUrls": [
+            "https://arxiv.org/abs/2401.00001"
+          ]
+        },
+        "test-automation": {
+          "id": "test-automation",
+          "type": "basic",
+          "prerequisites": [],
+          "evidenceCount": 1,
+          "evidenceUrls": [
+            "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
+          ]
+        },
+        "ci-quality-pipeline": {
+          "id": "ci-quality-pipeline",
+          "type": "fusion",
+          "prerequisites": [
+            "code-review",
+            "test-automation"
+          ],
+          "evidenceCount": 1,
+          "evidenceUrls": [
+            "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
+          ]
+        }
+      },
+      "namedSkills": {
+        "alice/code-reviewer": {
+          "id": "alice/code-reviewer",
+          "contributor": "alice",
+          "genericSkillRef": "code-review",
+          "level": "2\u2605",
+          "status": "named",
+          "suiteComponents": [],
+          "evidenceCount": 2,
+          "evidenceUrls": [
+            "https://github.com/alice/code-reviewer",
+            "https://github.com/alice/code-reviewer/stargazers"
+          ]
+        },
+        "bob/test-runner": {
+          "id": "bob/test-runner",
+          "contributor": "bob",
+          "genericSkillRef": "test-automation",
+          "level": "3\u2605",
+          "status": "named",
+          "suiteComponents": [],
+          "evidenceCount": 2,
+          "evidenceUrls": [
+            "https://github.com/bob/test-runner",
+            "https://github.com/bob/test-runner/stargazers"
+          ]
+        },
+        "carol/quality-suite": {
+          "id": "carol/quality-suite",
+          "contributor": "carol",
+          "genericSkillRef": "ci-quality-pipeline",
+          "level": "4\u2605",
+          "status": "named",
+          "suiteComponents": [
+            "alice/code-reviewer",
+            "bob/test-runner"
+          ],
+          "evidenceCount": 3,
+          "evidenceUrls": [
+            "https://github.com/carol/quality-suite/blob/main/fixture.skill.md",
+            "https://github.com/carol/quality-suite/stargazers",
+            "https://github.com/carol/quality-suite"
+          ]
+        }
+      }
+    }
+  },
+  "humanGatedHolds": [
+    {
+      "kind": "publish-request",
+      "targetId": "monthly-closeout-2026-10",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+      "boundary": "website-production-publish",
+      "notes": "Production site publish awaits founder approval.",
+      "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+      "category": "intakeQueue",
+      "stage": "proposed-canonical-action",
+      "status": "held",
+      "autoApplied": false,
+      "canonicalPenaltyApplied": false
+    }
+  ],
+  "verdict": "held",
+  "priorRuns": []
+}

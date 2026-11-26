@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-10-31",
+  "originStandings": {
+    "code-review": [
+      {
+        "id": "alice/code-reviewer",
+        "contributor": "alice",
+        "level": "2★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ],
+    "test-automation": [
+      {
+        "id": "bob/test-runner",
+        "contributor": "bob",
+        "level": "3★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ],
+    "ci-quality-pipeline": [
+      {
+        "id": "carol/quality-suite",
+        "contributor": "carol",
+        "level": "4★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ]
+  },
+  "buckets": {},
+  "awaitingClassification": [],
+  "byContributor": {}
+}
