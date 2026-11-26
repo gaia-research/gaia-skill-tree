@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="css/alpha-rail.css?v=9.5.1">
   <!-- Homepage-only World Tree composition and 2D ↔ 3D explorer shell. -->
   <link rel="stylesheet" href="css/world-tree-hero.css?v=9.5.1">
-  <link rel="stylesheet" href="css/arbor-home.css">
+  <link rel="stylesheet" href="css/arbor-home.css?v=9.5.1">
 
   <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
   <script src="js/icons.js?v=9.5.1"></script>
@@ -329,7 +329,7 @@
           <button type="button" data-weather="hell" aria-pressed="false">Hell</button>
           <button type="button" data-weather="ultra" aria-pressed="false">Ultra</button>
         </div>
-        <p>Weather changes the presentation only.</p>
+        <p>Weather changes the instrument's presentation only. It does not assign a Hell-Heaven placement.</p>
       </div>
       <div class="arbor-scene" data-arbor-scene data-weather="clear">
         <picture class="arbor-scene-plate" aria-hidden="true"><source media="(max-width: 860px)" srcset="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-900x1200.webp"><img src="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-1600x1200.webp" alt=""></picture>
@@ -342,7 +342,7 @@
       <p id="arbor-status" role="status">Loading Arbor data…</p>
       <div id="arbor-relations" aria-live="polite"></div>
     </div>
-    <div class="arbor-home-details arbor-context"><h2>Relationships and coverage</h2><p>Only declared relationships are shown. Unlisted pairs are not evidence of independence or conflict.</p><a href="evidence/">Explore the Evidence Library</a> · <a href="benchmarks/">View benchmarks</a></div>
+    <div class="arbor-home-details arbor-context"><h2>Declared relations</h2><p>Angular traces connect declared, applicable relationships. Each is a claim with conditions and a support level, not a measured outcome. Unlisted pairs are not evidence of independence or conflict. Select a subject to read its relationships and behavioral identity pin.</p><h2>Runtime weather</h2><p>Clear, Heaven, Hell and Ultra change only the instrument's atmosphere. The underlying subjects and declarations stay the same.</p><h2>Hell-Heaven placement</h2><p>No accepted placement is shown for these subjects. A declaration alone does not issue a benchmark stamp.</p><a href="evidence/">Explore the Evidence Library</a> · <a href="benchmarks/">View benchmarks</a></div>
   </section>
 
   <!-- ─── HERO ─── -->
@@ -530,22 +530,6 @@
     </div>
   </section>
 
-  <template id="hall-of-heroes-legacy-template" data-archive-note="Homepage Hall of Heroes design before the mini-gallery treatment. IDs inside this archived copy are renamed to avoid duplicate-id checks.">
-    <section id="hall-of-heroes-legacy" class="reveal hoh-section" data-section="hoh">
-      <h2>Hall of Heroes</h2>
-      <p class="section-sub">The highest-ranked named implementations in the registry, by level.</p>
-      <div class="hoh-track-wrap">
-        <div class="hoh-track" id="hohPlatesLegacy">
-          Populated by page-ia.js
-        </div>
-      </div>
-      <div class="hoh-footer">
-        <a href="heroes/" class="btn btn-ghost" style="border-color:var(--apex-gold);color:var(--apex-gold);">View Hall of Heroes →</a>
-        <a href="named/" class="btn btn-ghost" id="browseAllBtnLegacy">Browse all named skills →</a>
-        <a href="u/" class="btn btn-ghost">Browse all named contributors →</a>
-      </div>
-    </section>
-  </template>
 
   <div class="section-divider"></div>
 
@@ -1313,6 +1297,12 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
     </div>
   </section>
 
+  <section class="home-observatory" aria-labelledby="home-observatory-title">
+    <h2 id="home-observatory-title">The Observatory</h2>
+    <p>Follow the evidence and the public reports behind the registry. The separate Observatory is forthcoming.</p>
+    <a href="benchmarks/">Explore benchmarks →</a> <a href="reports/">Read weekly reports →</a>
+  </section>
+
   <div class="section-divider"></div>
 
   <!-- ─── FOOTER ─── -->
@@ -1411,8 +1401,8 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
 
   <!-- ─── SCRIPTS ─── -->
   <!-- icons.js already loaded in <head> so gaiaIcon() is available before any of these. -->
-  <script src="js/arbor-scene.js" defer></script>
-  <script src="js/arbor-home.js" defer></script>
+  <script src="js/arbor-scene.js?v=9.5.1" defer></script>
+  <script src="js/arbor-home.js?v=9.5.1" defer></script>
   <script src="js/atlas-helpers.js?v=9.5.1" defer></script>
   <script src="js/world-tree-layout.js?v=9.5.1" defer></script>
   <script src="js/skill-graph.js?v=9.5.1" defer></script>

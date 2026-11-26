@@ -20,17 +20,18 @@
     edges.forEach(edge => {
       const from = positions.get(edge.pair?.from?.id), to = positions.get(edge.pair?.to?.id);
       if (!from || !to) return;
-      const line = svg('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y, class: 'arbor-edge', 'data-relation': edge.relation });
+      const mid = (from.x + to.x) / 2;
+      const line = svg('path', { d: `M ${from.x} ${from.y} H ${mid} V ${to.y} H ${to.x}`, fill: 'none', class: 'arbor-edge', 'data-relation': edge.relation });
       const title = svg('title', {});
-      title.textContent = `${edge.pair.from.id} ${edge.relation} ${edge.pair.to.id} (${edge.support})`;
+      title.textContent = `${edge.relation}, ${edge.support}`;
       line.append(title);
       map.append(line);
     });
     const nodes = new Map();
     ordered.forEach(subject => {
       const p = positions.get(subject.id);
-      const node = svg('rect', { x: p.x - 7, y: p.y - 7, width: 14, height: 14, class: 'arbor-node', tabindex: '0', role: 'button', 'aria-label': `Select ${subject.id}` });
-      const title = svg('title', {}); title.textContent = subject.id; node.append(title);
+      const node = svg('circle', { cx: p.x, cy: p.y, r: 7, class: 'arbor-node', tabindex: '0', role: 'button', 'aria-label': `Select ${subject.label}` });
+      const title = svg('title', {}); title.textContent = subject.label; node.append(title);
       node.addEventListener('click', () => onSelect(subject.id));
       node.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(subject.id); } });
       map.append(node); nodes.set(subject.id, node);
