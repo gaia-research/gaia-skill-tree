@@ -105,17 +105,23 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 |---|---|---|---|---|---|
 | C0 campaign record | #2527 | Lead | `docs/november-closeout-campaign` → cosmetics (PR #2529, kept open as the living record) | `~/nov-wt/campaign` | open |
 | P1-WEB wiring | #2528 (+#2464, #2481) | Pi team (herdr `nov-pi-web`) | `design/nov26-web-*` (stacked as the Pi lead chooses) → cosmetics | `~/nov-wt/web` | dispatched |
-| P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
+| P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | **paused: Agy Neon quota** (2026-11-26 17:3x PST, resets ~21:32 PST). Waves 1–4 pushed at `0c5772a94`; Wave 5 Hydrogen worker was still running; remaining: MOTION-AND-ACCESS, ASSET-REGISTER, DESIGN.md section, gates, PR, Terra |
 | P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
 | P1-RIVE R1–R3 | #2483 | Opus agent only (founder, 2026-11-26); none available | — | — | **on hold** (founder) |
 | P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | queued; same deadline; gold-canon status stays founder-owned |
 | P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | dispatched |
-| E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | dispatched |
+| E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **paused: Agy Neon quota** (same reset). `82e8c47b9` = first pass (15/15 tests, gates pass); Terra CHANGES REQUESTED (8 findings); Hydrogen fix pass preserved unreviewed by the Lead at `9d90b4acd` |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
 
 PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase II lane takes over its execution, Class C decisions or watcher work.
+
+## Quota log
+
+| When (PST) | Provider / seat | Event | Effect |
+|---|---|---|---|
+| 2026-11-26 ~17:33 | Agy Orchestrator Neon (both sessions) | "Individual quota reached … Resets in 3h58m" | P1-DOCS and E-COND paused; Hydrogen sessions still running; Pi unaffected |
 
 ## Handoff contract (every team, every handoff)
 
