@@ -76,10 +76,6 @@
       "job": "regen"
     },
     {
-      "workflow": ".github/workflows/pr-author-identity.yml",
-      "job": "verify-author-identity"
-    },
-    {
       "workflow": ".github/workflows/pr-first-time-contributor.yml",
       "job": "advisory"
     },
@@ -88,24 +84,8 @@
       "job": "guards"
     },
     {
-      "workflow": ".github/workflows/publish-pypi.yml",
-      "job": "publish"
-    },
-    {
       "workflow": ".github/workflows/python-package.yml",
       "job": "package"
-    },
-    {
-      "workflow": ".github/workflows/release.yml",
-      "job": "release"
-    },
-    {
-      "workflow": ".github/workflows/release.yml",
-      "job": "test-python"
-    },
-    {
-      "workflow": ".github/workflows/release.yml",
-      "job": "validate-graph"
     },
     {
       "workflow": ".github/workflows/sdk-tests.yml",
