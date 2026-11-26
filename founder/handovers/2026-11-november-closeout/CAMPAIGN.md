@@ -18,7 +18,7 @@ Three phases, in order:
 
 Trust outranks throughput.
 
-## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.") — **P1-WEB since resumed by the founder; Agy lanes remain paused**
+## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.") — **RESUMED 2026-11-27 ~00:25 PST: full roster, two Agy lanes (see Founder rulings)**
 
 Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`, `nov-agy-art` sit idle in workspace `w3F` (tabs t2, t3, t5, t7); none holds uncommitted lane work.
 
@@ -130,6 +130,16 @@ Lead reading, applied:
 - **All Agy lanes paused** (P1-DOCS, E-COND, P1-ART), regardless of quota reset, until the founder issues the new rosters.
 - Roster table above is superseded where it conflicts; the founder will issue new rosters.
 
+**2026-11-27 ~00:20 PST (16:20 UTC 2026-11-26), in session:**
+
+> Everyone is available. Concurrency of agy lanes: 2. Continue.
+
+Lead reading, applied:
+- **The campaign roster is restored in full.** Pi lead `openai/gpt-6.2-sol` xhigh (the provider ruling above takes effect now: the founder-resumed session had stopped on `Codex error: The usage limit has been reached`, a clean checkpoint, so the Lead restarted it with `--continue` on the new provider). Pi seats: `scout-luna`, `worker-hydrogen`, `worker-neon`, `worker-terra`, `planner-sol-shared`, `advisor-astra`, `reviewer`. Reviewers stay on `openai-codex`. Each seat is preflighted before use; if the Pi `antigravity` provider still returns the account denial, those two seats stay unavailable (no relogin, no substitution).
+- **Agy: two lanes at once.** P1-ART (A3 180° fix, short) and P1-DOCS start now; E-COND takes the first slot that frees. Each Agy team still owns one lane at a time.
+- **Rive stays on hold.** "Everyone" is read as the campaign roster, which has no Opus Rive seat; the Lead seat is not that agent. Rive starts when the founder names the Opus agent.
+- **P1-MOTION (Blender)** stays with the Pi lead, after P1-WEB reaches READY FOR REVIEW.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
@@ -157,6 +167,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | 2026-11-26 ~17:33 | Agy Orchestrator Neon (both sessions) | "Individual quota reached … Resets in 3h58m" | P1-DOCS and E-COND paused; Hydrogen sessions still running; Pi unaffected |
 | 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial**, verbatim: "Antigravity denied this request … This service has been disabled in this account for violation of Terms of Service. Please submit an appeal to continue using this product." | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
 | 2026-11-26 ~17:36 | Agy CLI Hydrogen (`nov-agy-art`) | "Individual quota reached … Resets in 3h54m" | P1-ART paused after Terra's verdict. **Agy fully exhausted until ~21:30 PST.** |
+| 2026-11-26 ~18:00 | Pi lead (`openai-codex/gpt-6.2-sol`, `nov-pi-web`) | verbatim: "Codex error: The usage limit has been reached" after `worker-terra` finished "Wire Observatory and Hall art" (uncommitted `docs/heroes/*` diff left for the lead's review) | P1-WEB stopped at `0064c97b2`. Resumed 2026-11-27 on `openai/gpt-6.2-sol` per founder ruling |
 
 ## Handoff contract (every team, every handoff)
 
