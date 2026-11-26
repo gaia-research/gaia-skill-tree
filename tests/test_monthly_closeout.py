@@ -3440,3 +3440,46 @@ def test_hydrogen_finding_c_substantive_report_details_and_none_safety(tmp_path:
     minimal_md = render_markdown_report(minimal_ledger)
     assert "`mf-x` (`t-x`)" in minimal_md
     assert "`t-app` (`rank-correction`)" in minimal_md
+
+
+def test_terra_forged_window_start_utc_cannot_bypass_provenance_or_reconciliation(
+    tmp_path: Path,
+) -> None:
+    # 1. Sample ledger with forged windowStartUtc, target-month baseline asOfUtc, and
+    #    end-of-month activitySources checkedAtUtc must fail both windowStartUtc and asOfUtc checks.
+    sample_ledger = json.loads(
+        (SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8")
+    )
+    forged_ledger = copy.deepcopy(sample_ledger)
+    forged_ledger["cutoff"]["windowStartUtc"] = "2026-10-31T23:59:59Z"
+    forged_ledger["reconciliation"]["baselineProvenance"]["asOfUtc"] = "2026-10-31T23:59:59Z"
+    for entry in forged_ledger["reconciliation"]["activitySources"].values():
+        entry["checkedAtUtc"] = "2026-11-01T00:00:00Z"
+
+    errors = validate_closeout_ledger(forged_ledger)
+    assert any("cutoff.windowStartUtc" in e for e in errors)
+    assert any("reconciliation.baselineProvenance.asOfUtc" in e for e in errors)
+
+    # 2. reconcile_monthly_changes with forged cutoff["windowStartUtc"] and target-month
+    #    baseline asOfUtc still fails closed and never produces quiet-no-change.
+    repo = _copy_fixture_repo(tmp_path)
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    forged_base = _quiet_baseline(repo)
+    forged_base["asOfUtc"] = "2026-10-31T23:59:59Z"
+
+    forged_cutoff = compute_cutoff_window("2026-10", parse_utc_timestamp("2026-11-01T00:05:00Z"))
+    forged_cutoff["windowStartUtc"] = "2026-10-31T23:59:59Z"
+
+    forged_inputs = _complete_inputs()
+    for entry in forged_inputs["activitySources"].values():  # type: ignore[union-attr]
+        entry["checkedAtUtc"] = "2026-11-01T00:00:00Z"
+
+    rec = reconcile_monthly_changes(
+        cov,
+        baseline=forged_base,
+        inputs=forged_inputs,
+        cutoff=forged_cutoff,
+    )
+    assert rec["reconciliationComplete"] is False
+    assert rec["monthProfile"] != "quiet-no-change"
+    assert any("baseline asOfUtc" in e for e in rec["reconciliationErrors"])

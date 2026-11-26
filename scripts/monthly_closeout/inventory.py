@@ -863,20 +863,19 @@ def reconcile_monthly_changes(
     """Reconcile monthly inventory changes, deduplicate inputs, and isolate human-gated holds."""
     target_month = str(cutoff.get("month")) if isinstance(cutoff, dict) and cutoff.get("month") else None
     window_start_dt: datetime | None = None
-    if isinstance(cutoff, dict) and isinstance(cutoff.get("windowStartUtc"), str):
+    month_match = _MONTH_RE.fullmatch(target_month.strip()) if target_month else None
+    if month_match:
+        window_start_dt = datetime(
+            int(month_match.group(1)),
+            int(month_match.group(2)),
+            1,
+            0,
+            0,
+            0,
+            tzinfo=timezone.utc,
+        )
+    elif not target_month and isinstance(cutoff, dict) and isinstance(cutoff.get("windowStartUtc"), str):
         window_start_dt = parse_utc_timestamp(cutoff["windowStartUtc"])
-    elif target_month:
-        month_match = _MONTH_RE.fullmatch(target_month.strip())
-        if month_match:
-            window_start_dt = datetime(
-                int(month_match.group(1)),
-                int(month_match.group(2)),
-                1,
-                0,
-                0,
-                0,
-                tzinfo=timezone.utc,
-            )
     month_end_dt = (
         parse_utc_timestamp(cutoff["monthEndUtc"])
         if isinstance(cutoff, dict) and isinstance(cutoff.get("monthEndUtc"), str)

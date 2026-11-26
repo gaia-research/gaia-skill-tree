@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -1001,7 +1001,20 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         errors.append(f"Invalid verdict {verdict!r}; expected one of {_VERDICTS}")
 
     cutoff = ledger["cutoff"]
-    window_start: datetime | None = None
+    month_match = _MONTH_RE.fullmatch(str(ledger.get("month", "")))
+    canonical_window_start: datetime | None = (
+        datetime(
+            int(month_match.group(1)),
+            int(month_match.group(2)),
+            1,
+            0,
+            0,
+            0,
+            tzinfo=timezone.utc,
+        )
+        if month_match
+        else None
+    )
     run_at: datetime | None = None
     if not isinstance(cutoff, dict):
         errors.append("cutoff must be an object")
@@ -1028,13 +1041,17 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             run_at = parse_utc_timestamp(cutoff.get("runAtUtc", ""))
             cutoff_at = parse_utc_timestamp(cutoff.get("cutoffUtc", ""))
 
-            month_match = _MONTH_RE.fullmatch(str(ledger.get("month", "")))
             if not month_match:
                 errors.append(f"Invalid ledger month {ledger.get('month')!r}")
                 month_end = cutoff_at
             else:
                 yr = int(month_match.group(1))
                 mo = int(month_match.group(2))
+                expected_window_start = datetime(yr, mo, 1, 0, 0, 0, tzinfo=timezone.utc)
+                if window_start != expected_window_start:
+                    errors.append(
+                        f"cutoff.windowStartUtc {cutoff.get('windowStartUtc')!r} does not match canonical month start of {ledger['month']}"
+                    )
                 expected_month_end = compute_month_end_utc(yr, mo)
                 if "monthEndUtc" in cutoff:
                     month_end = parse_utc_timestamp(cutoff.get("monthEndUtc", ""))
@@ -1088,7 +1105,7 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             reconciliation,
             errors,
             target_month=ledger.get("month"),
-            window_start=window_start,
+            window_start=canonical_window_start,
             run_at=run_at,
         )
 
