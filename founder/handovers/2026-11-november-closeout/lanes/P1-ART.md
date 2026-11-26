@@ -3,7 +3,8 @@
 - **Umbrella:** `gaia-research/gaia-skill-tree#2527`
 - **Issue:** `gaia-research/gaia-skill-tree#2482`
 - **Skill Tree branch:** `docs/nov26-art-handoff` -> `dev/november-2026-cosmetics`
-- **Skill Tree PR:** pending creation (to be populated after `gh pr create`)
+- **Skill Tree PR:** #2531 (https://github.com/gaia-research/gaia-skill-tree/pull/2531) — ready, unmerged
+- **Initial handoff commit SHA:** `3df795f26e310b4c712426b5d157c72a1dc0edd2` (followed by this commit recording PR #2531)
 - **`gaia-research` branch:** `assets/skill-tree-redesign-a3-2482` (base `assets/skill-tree-redesign-2482` / PR #338 head `bbc1f0afabdb7d671f9527c35a854be4df099d26`) — untouched (0 commits added; no `gaia-research` PR opened)
 - **Status:** `BLOCKED: model route`
 
