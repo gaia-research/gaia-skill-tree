@@ -75,7 +75,7 @@ All prototype counts come from the **17 Nov 2026** registry snapshot (`prototype
 
 Per `founder/GAIA_MULTI_TREE_WEB_ENDGAME_2026-11-14.md` §3 and `../EXPERIENCE-MANIFESTS.md` §4, switching the header Lens replaces the full narrative program rather than recoloring Yggdrasil:
 
-- **Omitted in Arbor:** Hall of Heroes pedestals, compact Leaderboard, How a skill is reviewed (assay), Ascension Overdrive (`/#ascension`), Evidence alloy/tiles at homepage prominence, and Meta reports. None is reskinned into green prestige because Arbor does not rank capabilities, holds no star ladder, and refuses to fabricate behavioral leaderboards or benchmark stamps while observed pairs and Hell-Heaven stamps equal `0`.
+- **Omitted in Arbor:** Hall of Heroes pedestals, compact Leaderboard, How a skill is reviewed (assay), Ascension Overdrive (`/#ascension`), Evidence alloy/tiles at homepage prominence, and Meta reports. None is reskinned into green prestige because Arbor does not rank capabilities, holds no star ladder, and refuses to fabricate behavioral leaderboards or benchmark stamps while no served Arbor pair-count or Hell-Heaven stamp projection contract exists yet in production (rendered as `0` observed pairs and `0` stamps in the `17 Nov 2026` prototype fixture, and as explicit unmeasured/`not issued` states in production until those contracts ship).
 - **Identity preserved:** Toggling the Lens preserves the selected skill (`mattpocock/grill-me` / `interview-me` by default), sweeps the page between warm obsidian / antique gold / `EB Garamond` and washed charcoal / Arbor green / condensed `Bricolage Grotesque` (`75%`), and resets local Arbor runtime weather to `Clear` when leaving Arbor (`Home.dc.html` L639).
 
 ## 6. Phone

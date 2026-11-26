@@ -9,7 +9,7 @@
 
 ## 1. Purpose
 
-Visitors come to **Benchmarks and stamps** to understand how benchmark runs are fingerprinted as immutable receipts, which external benchmark sources are registered, and how one receipt feeds two separate Trees without ever merging their scores. They leave knowing what Yggdrasil reads (Trust Magnitude credibility), what Arbor reads (the Hell-Heaven Index and 5-state stamp ladder), and why zero Hell-Heaven stamps are issued today.
+Visitors come to **Benchmarks and stamps** to understand how benchmark runs are fingerprinted as immutable receipts, which external benchmark sources are registered, and how one receipt feeds two separate Trees without ever merging their scores. They leave knowing what Yggdrasil reads (Trust Magnitude credibility), what Arbor reads (the Hell-Heaven Index and 5-state stamp ladder), and why Hell-Heaven stamps remain unmeasured/not issued while the upstream pair-count and stamp projection contracts are unshipped (shown as `0` in the `17 Nov 2026` prototype fixture).
 
 ---
 
@@ -119,7 +119,7 @@ Per `docs/agents/design-entrypoints.md` and `docs/agents/fixed-nav-clearance.md`
 Per `docs/agents/deferred-surface-convention.md`:
 
 - **Specimen & placeholder disclosures:** Receipt fields carry `.proto-tag` (`Specimen layout · field names only, no published values`), and the stamp sheet carries `.proto-tag` (`Placeholder marks · the stamp artwork is not ratified; only the placement is`).
-- **Deferred contracts (`Brief.dc.html` L87–88, L110, `#2462`, `#2464`, `#1508`):** `gsb-submission · v1` receipt ingestion, governed Hell-Heaven interpretation, issued stamp records (`0` on 17 Nov 2026), and Arbor pair evaluations (`0`) remain deferred upstream contracts. Any interim shipping page must keep `.wip-banner` (`role="note"`) pointing to `#2462`/`#1508` until receipts and stamps materialize.
+- **Deferred contracts (`Brief.dc.html` L87–88, L110, `#2462`, `#2464`, `#1508`):** `gsb-submission · v1` receipt ingestion, governed Hell-Heaven interpretation, issued stamp records and Arbor pair evaluations (both shown as `0` on the `17 Nov 2026` prototype fixture, with no served pair-count or stamp projection contract shipped yet in production) remain deferred upstream contracts. Any interim shipping page must keep `.wip-banner` (`role="note"`) pointing to `#2462`/`#1508` until receipts and stamps materialize.
 
 ---
 
