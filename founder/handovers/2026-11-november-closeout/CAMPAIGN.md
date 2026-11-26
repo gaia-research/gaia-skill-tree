@@ -124,7 +124,7 @@ Lead reading, applied:
 > I've resumed the pi lane with worker-terra. Also moving forward, pi lane Sol Xhigh lead should use "openai" not "openai-codex" . Reviewers keep openai-codex. I'll let you know the new rosters later. All agy lanes pause.
 
 Lead reading, applied:
-- **P1-WEB resumed by the founder** with Pi `worker-terra` (`openai-codex/gpt-6.1-terra`, high) as executor. This answers the executor-seat decision; Pi `worker-hydrogen`/`worker-neon` stay out of use.
+- **P1-WEB resumed by the founder** with Pi `worker-terra` (agent default `openai-codex/gpt-6.1-terra:medium`; the per-dispatch effort is whatever the Pi lead set) as executor. This answers the executor-seat decision; Pi `worker-hydrogen`/`worker-neon` stay out of use.
 - **Pi lead provider: `openai/gpt-6.2-sol`, xhigh, from the next Pi lead (re)start.** The session the founder resumed is still `openai-codex/gpt-6.2-sol`; the Lead does not restart it mid-run.
 - **Reviewers stay on `openai-codex`** (`reviewer` = `openai-codex/gpt-6.1-terra:high`).
 - **All Agy lanes paused** (P1-DOCS, E-COND, P1-ART), regardless of quota reset, until the founder issues the new rosters.
