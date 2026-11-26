@@ -185,7 +185,7 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
 | P1-RIVE R1–R3 | #2483 | Opus agent (founder authorized 2026-11-27; herdr `nov-rive`, Claude Code `claude-opus-5-5` medium, Rive MCP via session `--mcp-config`) | `design/skill-tree-redesign-rive` → cosmetics | `~/nov-wt/rive` | **dispatched 2026-11-27 ~07:45 PST** (R1 produce, R2 reuse-or-report, R3 not started pending owner go). Brief `lanes/P1-RIVE.brief.md` |
 | P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | paused (Pi lane stopped by founder) |
-| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **ready-for-review → handoff merged.** gaia-research #343 rewritten PNG-free @ `d314eec` (Lead verified: 0 `.png` objects on the branch, WebP `d5e2ff18…` unchanged, master `ee1127fe…` in gitignored `assets/workbench/masters/`; Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676). Backup **pending** (rclone `invalid_grant`). Canonical skill PR gaia-research #344 @ `19e62d0` (`.agents` + `.pi` copies, to `main`, founder-gated). Handoff PR #2534 merged → cosmetics `55a95ef92`. Agy slot now free |
+| P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **ready-for-review → handoff merged.** gaia-research #343 rewritten PNG-free @ `d314eec` (Lead verified: 0 `.png` objects on the branch, WebP `d5e2ff18…` unchanged, master `ee1127fe…` in gitignored `assets/workbench/masters/`; Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676). Backup **pending** (rclone `invalid_grant`). Canonical skill PR gaia-research #344 @ `19e62d0` (`.agents` + `.pi` copies, to `main`, founder-gated). Handoff PR #2534 merged → cosmetics `55a95ef92`. Agy slot now free. Session closed and archived 2026-11-27 |
 | E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **resumed 2026-11-27 ~07:40 PST** after the Agy Neon reset (paused 01:10–07:40 on "Individual quota reached"). Terra rounds since resume: 8 → fixed (`215de2dbb`, `b41bf4a78`, `e46495906`, `83a22013c`); latest Terra on `83a22013c`: CHANGES REQUESTED, 5 findings. Hydrogen pass on those 5 cut off; Lead preserved it **unreviewed** at `a052ddf19`. Resume: Neon verifies `a052ddf19` against the 5, tests, gates, fresh Terra |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
@@ -202,6 +202,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | 2026-11-26 ~18:00 | Pi lead (`openai-codex/gpt-6.2-sol`, `nov-pi-web`) | verbatim: "Codex error: The usage limit has been reached" after `worker-terra` finished "Wire Observatory and Hall art" (uncommitted `docs/heroes/*` diff left for the lead's review) | P1-WEB stopped at `0064c97b2`. Resumed 2026-11-27 on `openai/gpt-6.2-sol` per founder ruling |
 | 2026-11-27 ~00:45 | Pi lead `openai/gpt-6.2-sol` + `worker-terra` (`openai/gpt-6.1-terra`) | statusline `Openai 5h ████████ 100% ↻ Fri 5:23 AM` about 15 min after the restart | Founder stopped the Pi lane; Lead quit `nov-pi-web` |
 | 2026-11-27 ~01:10 | Agy Orchestrator Neon (`nov-agy-cond`) | "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h1m41s." | E-COND paused; Hydrogen worker task-240 ended with it; WIP preserved `a052ddf19`. With Pi stopped by the founder, nothing is dispatchable (E-COND needs its Neon orchestrator; no seat swap) |
+| 2026-11-27 ~07:45 | Claude pool (Lead + `nov-rive` Opus) | Pi statusline reads `Claude:● 94% (7d)` as P1-RIVE starts | Not a stop. If the Claude pool runs out, the Lead and the Rive lane both stop; no substitution |
 
 ## Handoff contract (every team, every handoff)
 
@@ -209,11 +210,15 @@ PR number and URL · exact HEAD SHA · durable handoff path under this folder ·
 
 Lane handoffs go to `lanes/<lane>.md` in this folder (the team writes them; the Lead reviews).
 
+## Session archive
+
+Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026-11/sessions/`, outside git: one folder per session (`<lane>__<harness>__<session-id>`, holding the conversation DB, the brain folder and the pane scrollback) plus `MANIFEST.tsv` (lane, harness, model, session ID, final statusline tokens and cost). Agy `-p` workers are attributed to a lane by worktree path. Archived 2026-11-27: P1-DOCS (orchestrator + 23 workers), P1-ART (session + 2 workers), P1-SKILL.
+
 ## Resumption
 
 1. `/gaia-orchestrator`, then read this file top to bottom.
 2. `git fetch && git worktree list` and `gh pr list --base dev/november-2026-cosmetics`.
-3. `herdr agent list` — live lanes are named `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`.
+3. `herdr agent list` — live lanes: Pi lead in pane `w3F:p2` (tab `nov-web`), `nov-agy-cond`, `nov-rive`.
 4. Reconcile each lane's `lanes/<lane>.md` against its PR head before acting.
 
 ## Founder decisions requested
