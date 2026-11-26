@@ -7,13 +7,14 @@ from typing import Any
 from .schema import (
     HUMAN_GATED_BOUNDARIES,
     ITEM_STAGES,
+    RANK_KINDS,
     compute_finding_id,
     compute_inventory_digest,
     compute_snapshot_digest,
     normalize_url,
 )
 
-_RANK_KINDS = frozenset({"rank-correction", "rank-delta", "rank-change"})
+_RANK_KINDS = RANK_KINDS
 _DICT_INPUT_KEYS = ("dispositions", "metaSweep", "publicSurfaceVerification")
 _INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
     "upstreamUpdates": ("upstream-update", "observation"),
@@ -25,6 +26,73 @@ _INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
 }
 _ALLOWED_INPUT_KEYS = frozenset(_DICT_INPUT_KEYS) | frozenset(_INPUT_CATEGORY_DEFAULTS)
 _PROVENANCE_FIELDS = ("url", "source", "notes", "receipt", "approvalRef")
+_EXPLICIT_FID_SUBSTANTIVE_FIELDS = (
+    "kind",
+    "targetId",
+    "normalizedUrl",
+    "notes",
+    "boundary",
+    "approvedBy",
+    "approvalRef",
+    "disposition",
+    "verified",
+    "stage",
+    "status",
+    "material",
+)
+_DEDUPE_SUBSTANTIVE_FIELDS = (
+    "notes",
+    "approvedBy",
+    "approvalRef",
+    "boundary",
+    "fromLevel",
+    "toLevel",
+    "disposition",
+    "verified",
+    "stage",
+    "status",
+    "material",
+    "findingId",
+)
+_STRING_SUBSTANTIVE_FIELDS = frozenset(
+    {
+        "kind",
+        "targetId",
+        "normalizedUrl",
+        "notes",
+        "boundary",
+        "approvedBy",
+        "approvalRef",
+        "fromLevel",
+        "toLevel",
+        "disposition",
+        "stage",
+        "status",
+        "findingId",
+    }
+)
+
+
+def substantive_field_value(item: dict[str, Any], field: str) -> Any:
+    """Return a canonical value for substantive conflict comparisons."""
+    val = item.get(field)
+    if field in _STRING_SUBSTANTIVE_FIELDS:
+        if isinstance(val, str):
+            return val.strip()
+        return "" if val is None else val
+    return val
+
+
+def items_differ_substantively(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    fields: tuple[str, ...],
+) -> bool:
+    """Return True if two normalized items differ in any specified substantive field."""
+    return any(
+        substantive_field_value(left, field) != substantive_field_value(right, field)
+        for field in fields
+    )
 
 
 def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict[str, dict[str, Any]]]:
@@ -335,12 +403,20 @@ def _normalize_input_item(
 
     approved = _has_approval(item)
     is_material = is_material_finding(category, kind, item)
+    raw_explicit_fid = raw_item.get("findingId")
+    explicit_fid = (
+        raw_explicit_fid.strip()
+        if isinstance(raw_explicit_fid, str) and raw_explicit_fid.strip()
+        else ""
+    )
     finding_id = ""
     if is_material:
         finding_id = compute_finding_id(
-            kind, target_id, norm_url, notes, raw_item.get("findingId")
+            kind, target_id, norm_url, notes, raw_explicit_fid
         )
         item["findingId"] = finding_id
+    elif explicit_fid:
+        item["findingId"] = explicit_fid
 
     dedupe_key = (
         kind,
@@ -351,27 +427,31 @@ def _normalize_input_item(
         finding_id if is_material else ("" if norm_url else notes),
     )
 
-    if category == "challengerLeads" or kind == "challenger-lead":
-        verified = item.get("verified") is True
-        if not (approved and verified):
-            item["stage"] = "candidate-lead"
-            item["disposition"] = "contested-no-penalty"
-            item["canonicalPenaltyApplied"] = False
-            item["autoApplied"] = False
-            return dedupe_key, item
+    is_unapproved_challenger = (
+        (category == "challengerLeads" or kind == "challenger-lead")
+        and not (approved and item.get("verified") is True)
+    )
+    if is_unapproved_challenger:
+        item["stage"] = "candidate-lead"
+        item["disposition"] = "contested-no-penalty"
+        item["canonicalPenaltyApplied"] = False
+        item["autoApplied"] = False
 
     if boundary in HUMAN_GATED_BOUNDARIES or kind in _RANK_KINDS:
-        if approved:
+        if approved and not is_unapproved_challenger:
             item["stage"] = "approved-consequence"
             item["status"] = "approved"
-            item["autoApplied"] = False
-            item["canonicalPenaltyApplied"] = False
         else:
-            item["stage"] = "proposed-canonical-action"
-            item["boundary"] = boundary or "canonical-rank-mutation"
-            item["status"] = "held"
-            item["autoApplied"] = False
-            item["canonicalPenaltyApplied"] = False
+            if not is_unapproved_challenger:
+                item["stage"] = "proposed-canonical-action"
+            if not approved:
+                item["boundary"] = boundary or "canonical-rank-mutation"
+                item["status"] = "held"
+        item["autoApplied"] = False
+        item["canonicalPenaltyApplied"] = False
+        return dedupe_key, item
+
+    if is_unapproved_challenger:
         return dedupe_key, item
 
     requested_stage = item.get("stage")
@@ -406,6 +486,7 @@ def reconcile_monthly_changes(
     reconciliation_complete = baseline_status == "valid"
 
     seen_keys: dict[tuple[str, str, str, str, bool, str], dict[str, Any]] = {}
+    seen_explicit_finding_ids: dict[str, dict[str, Any]] = {}
     seen_by_base_key: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     duplicate_input_count = 0
     deduped_items: list[dict[str, Any]] = []
@@ -483,18 +564,39 @@ def reconcile_monthly_changes(
                 normalized["targetId"],
                 normalized["normalizedUrl"],
             )
+
+            raw_explicit_fid = raw_entry.get("findingId")
+            explicit_fid = (
+                raw_explicit_fid.strip()
+                if isinstance(raw_explicit_fid, str) and raw_explicit_fid.strip()
+                else ""
+            )
+            explicit_fid_conflict = False
+            if explicit_fid:
+                if explicit_fid in seen_explicit_finding_ids:
+                    if items_differ_substantively(
+                        seen_explicit_finding_ids[explicit_fid],
+                        normalized,
+                        _EXPLICIT_FID_SUBSTANTIVE_FIELDS,
+                    ):
+                        reconciliation_errors.append(
+                            f"conflicting reuse of explicit findingId '{explicit_fid}'"
+                        )
+                        reconciliation_complete = False
+                        explicit_fid_conflict = True
+                else:
+                    seen_explicit_finding_ids[explicit_fid] = normalized
+
             if dedupe_key in seen_keys:
                 prev = seen_keys[dedupe_key]
-                conflict_fields = (
-                    prev.get("disposition") != normalized.get("disposition")
-                    or prev.get("verified") != normalized.get("verified")
-                    or prev.get("stage") != normalized.get("stage")
-                    or prev.get("status") != normalized.get("status")
+                conflict_fields = items_differ_substantively(
+                    prev, normalized, _DEDUPE_SUBSTANTIVE_FIELDS
                 )
-                if conflict_fields:
-                    reconciliation_errors.append(
-                        f"conflicting duplicate input for ({base_key[0]}, {base_key[1]}, {base_key[2] or '<no-url>'})"
-                    )
+                if conflict_fields or explicit_fid_conflict:
+                    if conflict_fields:
+                        reconciliation_errors.append(
+                            f"conflicting duplicate input for ({base_key[0]}, {base_key[1]}, {base_key[2] or '<no-url>'})"
+                        )
                     reconciliation_complete = False
                 else:
                     duplicate_input_count += 1
@@ -507,7 +609,7 @@ def reconcile_monthly_changes(
 
             if normalized.get("disposition") == "contested-no-penalty":
                 challenger_leads.append(normalized)
-            elif normalized.get("status") == "held":
+            if normalized.get("status") == "held":
                 human_gated_holds.append(normalized)
             elif normalized.get("stage") == "approved-consequence":
                 approved_consequences.append(normalized)

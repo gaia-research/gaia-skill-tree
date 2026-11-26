@@ -16,12 +16,18 @@ from .schema import (
     HUMAN_GATED_BOUNDARIES,
     ITEM_STAGES,
     MODES,
+    RANK_KINDS,
     RECORD_DISPOSITIONS,
     compute_inventory_digest,
     parse_utc_timestamp,
 )
 
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+
+
+def _is_nonneg_int(val: Any) -> bool:
+    """Return True if val is a non-negative integer (excluding bool)."""
+    return isinstance(val, int) and not isinstance(val, bool) and val >= 0
 
 _REQUIRED_LEDGER_KEYS = (
     "schemaVersion",
@@ -132,11 +138,20 @@ def validate_run_record(
     if cutoff_status not in CUTOFF_STATUSES:
         errors.append(f"{prefix}[{idx}] has invalid cutoffStatus {cutoff_status!r}")
 
+    r_dt: datetime | None = None
     try:
         r_dt = parse_utc_timestamp(run.get("runAtUtc", ""))
     except ValueError as exc:
         errors.append(f"{prefix}[{idx}] has invalid runAtUtc: {exc}")
-        return None
+
+    cutoff_dt: datetime | None = None
+    if "cutoffUtc" not in run:
+        errors.append(f"{prefix}[{idx}] missing required 'cutoffUtc'")
+    else:
+        try:
+            cutoff_dt = parse_utc_timestamp(run.get("cutoffUtc", ""))
+        except ValueError as exc:
+            errors.append(f"{prefix}[{idx}] has invalid cutoffUtc: {exc}")
 
     month_match = _MONTH_RE.fullmatch(str(expected_month or ""))
     if month_match:
@@ -144,9 +159,30 @@ def validate_run_record(
         mo = int(month_match.group(2))
         last_day = calendar.monthrange(yr, mo)[1]
         month_end_dt = datetime(yr, mo, last_day, 23, 59, 59, tzinfo=timezone.utc)
-        if r_dt < month_end_dt and cutoff_status in CUTOFF_STATUSES and cutoff_status != "provisional":
+        if cutoff_dt is not None and cutoff_dt < month_end_dt:
             errors.append(
-                f"{prefix}[{idx}] cutoffStatus must be 'provisional' when runAtUtc < monthEndUtc"
+                f"{prefix}[{idx}] cutoffUtc cannot precede monthEndUtc"
+            )
+        if r_dt is not None:
+            effective_cutoff = (
+                max(cutoff_dt, month_end_dt) if cutoff_dt is not None else month_end_dt
+            )
+            if r_dt < effective_cutoff and cutoff_status in CUTOFF_STATUSES and cutoff_status != "provisional":
+                errors.append(
+                    f"{prefix}[{idx}] cutoffStatus must be 'provisional' when runAtUtc < effective cutoffUtc"
+                )
+            if r_dt >= effective_cutoff and cutoff_status in CUTOFF_STATUSES and cutoff_status != "final":
+                errors.append(
+                    f"{prefix}[{idx}] cutoffStatus must be 'final' when runAtUtc >= effective cutoffUtc"
+                )
+    elif r_dt is not None and cutoff_dt is not None:
+        if r_dt < cutoff_dt and cutoff_status in CUTOFF_STATUSES and cutoff_status != "provisional":
+            errors.append(
+                f"{prefix}[{idx}] cutoffStatus must be 'provisional' when runAtUtc < cutoffUtc"
+            )
+        if r_dt >= cutoff_dt and cutoff_status in CUTOFF_STATUSES and cutoff_status != "final":
+            errors.append(
+                f"{prefix}[{idx}] cutoffStatus must be 'final' when runAtUtc >= cutoffUtc"
             )
 
     if cutoff_status == "provisional" and verdict in _VERDICTS and verdict not in ("pass-provisional", "fail"):
@@ -179,14 +215,25 @@ def _has_unapproved_challenger_or_hold_violation(reconciliation: dict[str, Any])
     for item in reconciliation.get("reconciledItems", []):
         if not isinstance(item, dict):
             continue
+        has_approval = bool(
+            str(item.get("approvedBy") or "").strip()
+            and str(item.get("approvalRef") or "").strip()
+        )
         is_contested = item.get("disposition") == "contested-no-penalty" or (
             (item.get("kind") == "challenger-lead" or item.get("category") == "challengerLeads")
-            and not (item.get("approvedBy") and item.get("approvalRef") and item.get("verified") is True)
+            and not (has_approval and item.get("verified") is True)
         )
         if is_contested and (
             item.get("canonicalPenaltyApplied") is True or item.get("autoApplied") is True
         ):
             return True
+        is_gated = (
+            item.get("boundary") in HUMAN_GATED_BOUNDARIES
+            or item.get("kind") in RANK_KINDS
+        )
+        if is_gated and not has_approval:
+            if item.get("status") != "held" or item.get("autoApplied") is not False:
+                return True
         if item.get("status") == "held" and item.get("autoApplied") is True:
             return True
     return False
@@ -201,10 +248,12 @@ def determine_verdict(
     audit_coverage: dict[str, Any] | None = None,
 ) -> str:
     """Compute fail-closed closeout verdict."""
+    mc = coverage.get("malformedEvidenceCount", 0)
+    malformed_bad = not _is_nonneg_int(mc) or mc > 0
     if (
         coverage.get("coverageComplete") is not True
         or bool(coverage.get("missingCoverage"))
-        or coverage.get("malformedEvidenceCount", 0) > 0
+        or malformed_bad
         or bool(coverage.get("errors"))
         or _has_missing_disposition_proof(coverage)
         or parity.get("passed") is not True
@@ -237,10 +286,35 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
         "records",
         "missingCoverage",
     )
+    missing_req = False
     for key in required_counts:
         if key not in coverage:
             errors.append(f"coverage missing required key {key!r}")
-    if errors:
+            missing_req = True
+    if missing_req:
+        return
+
+    count_keys = (
+        "namedTotal",
+        "namedReviewed",
+        "namedMissing",
+        "genericTotal",
+        "genericReviewed",
+        "genericMissing",
+        "malformedEvidenceCount",
+        "duplicateEvidenceCount",
+        "suiteCount",
+        "contributorCount",
+        "evidenceRowTotal",
+    )
+    invalid_count = False
+    for key in count_keys:
+        if key in coverage and not _is_nonneg_int(coverage[key]):
+            errors.append(
+                f"coverage.{key} must be a non-negative integer (got {coverage[key]!r})"
+            )
+            invalid_count = True
+    if invalid_count:
         return
 
     named_total = coverage["namedTotal"]
@@ -436,8 +510,8 @@ def _validate_audit_coverage_section(
         if not isinstance(audit_cov.get(bool_key), bool):
             errors.append(f"auditCoverage.{bool_key} must be a boolean")
     dims = audit_cov.get("dimensionsRun")
-    if not isinstance(dims, int) or isinstance(dims, bool):
-        errors.append("auditCoverage.dimensionsRun must be an integer")
+    if not _is_nonneg_int(dims):
+        errors.append("auditCoverage.dimensionsRun must be a non-negative integer")
 
     meta_sweep = audit_cov.get("metaSweep")
     if "metaSweep" in audit_cov and not isinstance(meta_sweep, dict):
@@ -745,6 +819,16 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             if hold.get("autoApplied") is True:
                 errors.append(f"humanGatedHolds[{idx}] cannot have autoApplied=True")
 
+        rec_holds = reconciliation.get("humanGatedHolds")
+        if not isinstance(rec_holds, list):
+            errors.append("reconciliation.humanGatedHolds must be a list")
+            rec_hold_dicts: list[dict[str, Any]] = []
+        else:
+            rec_hold_dicts = [h for h in rec_holds if isinstance(h, dict)]
+        dict_holds = [h for h in holds if isinstance(h, dict)]
+        top_hold_identities = {_hold_identity(h) for h in dict_holds}
+        rec_hold_identities = {_hold_identity(h) for h in rec_hold_dicts}
+
         reconciled_items = reconciliation.get("reconciledItems")
         if "reconciledItems" not in reconciliation or not isinstance(reconciled_items, list):
             errors.append("reconciliation.reconciledItems must be a list")
@@ -764,40 +848,57 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             stage = item.get("stage")
             if not isinstance(stage, str) or stage not in ITEM_STAGES:
                 errors.append(f"reconciledItems[{idx}] has invalid stage {stage!r}")
+            has_approval = bool(
+                str(item.get("approvedBy") or "").strip()
+                and str(item.get("approvalRef") or "").strip()
+            )
             is_unapproved_challenger = (
                 item.get("disposition") == "contested-no-penalty"
                 or (
                     (item.get("kind") == "challenger-lead" or item.get("category") == "challengerLeads")
-                    and not (item.get("approvedBy") and item.get("approvalRef") and item.get("verified") is True)
+                    and not (has_approval and item.get("verified") is True)
                 )
             )
             if is_unapproved_challenger and item.get("canonicalPenaltyApplied") is True:
                 errors.append(
                     f"reconciledItems[{idx}] unapproved challenger has canonicalPenaltyApplied=True"
                 )
-            if item.get("boundary") in HUMAN_GATED_BOUNDARIES and not (
-                item.get("approvedBy") and item.get("approvalRef")
-            ):
-                if item.get("autoApplied") is True or item.get("status") == "completed":
+            is_gated_boundary = (
+                item.get("boundary") in HUMAN_GATED_BOUNDARIES
+                or item.get("kind") in RANK_KINDS
+            )
+            if is_gated_boundary and not has_approval:
+                if item.get("status") != "held":
                     errors.append(
-                        f"reconciledItems[{idx}] unapproved human-gated item cannot be autoApplied/completed"
+                        f"reconciledItems[{idx}] unapproved human-gated item must have status 'held', got {item.get('status')!r}"
+                    )
+                if item.get("autoApplied") is not False:
+                    errors.append(
+                        f"reconciledItems[{idx}] unapproved human-gated item must have autoApplied=False"
+                    )
+                ident = _hold_identity(item)
+                if ident not in top_hold_identities or ident not in rec_hold_identities:
+                    errors.append(
+                        f"reconciledItems[{idx}] unapproved human-gated item missing from humanGatedHolds/reconciliation.humanGatedHolds"
                     )
             if item.get("status") == "held":
                 held_in_reconciled.append(item)
 
-        dict_holds = [h for h in holds if isinstance(h, dict)]
         if len(held_in_reconciled) != len(dict_holds) or [
             _hold_identity(h) for h in held_in_reconciled
         ] != [_hold_identity(h) for h in dict_holds]:
             errors.append(
                 "humanGatedHolds must match held items in reconciliation.reconciledItems"
             )
-        if holds != reconciliation.get("humanGatedHolds"):
+        if holds != rec_holds:
             errors.append(
                 "humanGatedHolds must match reconciliation.humanGatedHolds"
             )
 
     _validate_prior_runs_section(ledger, cutoff, run_at, errors)
+
+    coverage_malformed_raw = coverage.get("malformedEvidenceCount", 0) if isinstance(coverage, dict) else 0
+    coverage_malformed_bad = not _is_nonneg_int(coverage_malformed_raw) or coverage_malformed_raw > 0
 
     if verdict == "fail":
         has_actual_failure = (
@@ -810,7 +911,7 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
                     coverage.get("coverageComplete") is not True
                     or bool(coverage.get("missingCoverage"))
                     or bool(coverage.get("errors"))
-                    or coverage.get("malformedEvidenceCount", 0) > 0
+                    or coverage_malformed_bad
                     or _has_missing_disposition_proof(coverage)
                 )
             )
@@ -846,9 +947,9 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
                 errors.append(f"verdict {verdict!r} refused: missingCoverage is non-empty")
             if coverage.get("errors"):
                 errors.append(f"verdict {verdict!r} refused: coverage.errors is non-empty")
-            if coverage.get("malformedEvidenceCount", 0) > 0:
+            if coverage_malformed_bad:
                 errors.append(
-                    f"verdict {verdict!r} refused: malformedEvidenceCount > 0"
+                    f"verdict {verdict!r} refused: malformedEvidenceCount invalid or > 0"
                 )
         if isinstance(parity, dict):
             if parity.get("passed") is not True:

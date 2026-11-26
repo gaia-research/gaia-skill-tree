@@ -61,7 +61,7 @@
     {
       "targetId": "bob/test-runner",
       "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0/",
-      "notes": "Duplicate trailing-slash upstream entry for dedupe verification."
+      "notes": "Upstream v1.4.0 release observed."
     }
   ],
   "metaFindings": [

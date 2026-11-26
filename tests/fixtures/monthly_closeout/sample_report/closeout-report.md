@@ -85,7 +85,7 @@ date: 2026-11-01
 ## Commands, SHAs & Known Limits
 
 - Fixture Snapshot Identifier: `fixture-sample-2026-10` (non-production fixture; Snapshot Verified: `True`)
-- Generator Code SHA: `b41bf4a782abdb27a5b382c3d16ab91f1dfd7ccb`
+- Generator Code SHA: `e46495906e0939bebf24cfffac8492ce00b6b370`
 - Inventory Digest: `483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309`
 - Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10 --fixture`
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json`

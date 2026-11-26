@@ -567,7 +567,13 @@ def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> Non
             {
                 "schemaVersion": "monthly-closeout-v1",
                 "month": "2026-09",
-                "runs": [{"runAtUtc": "2026-09-30T23:55:00Z", "cutoffStatus": "provisional"}],
+                "runs": [
+                    {
+                        "runAtUtc": "2026-09-30T23:55:00Z",
+                        "cutoffUtc": "2026-09-30T23:59:59Z",
+                        "cutoffStatus": "provisional",
+                    }
+                ],
             }
         ),
         encoding="utf-8",
@@ -2354,3 +2360,349 @@ def test_terra_probe7_simulated_preview_rejected_on_non_fixture_run(tmp_path: Pa
     assert live_ledger["verdict"] == "pass"
     assert live_ledger["auditCoverage"]["publicSurfaceVerified"] is True
     assert live_ledger["auditCoverage"]["complete"] is True
+
+
+def test_terra_recheck_probe1_explicit_finding_id_reuse_conflict_fails_closed(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    inputs_path = tmp_path / "reused_fid_inputs.json"
+    inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=[
+                    {
+                        "findingId": "mf-shared-id",
+                        "targetId": "alice/code-reviewer",
+                        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                        "notes": "First distinct observation.",
+                    },
+                    {
+                        "findingId": "mf-shared-id",
+                        "targetId": "alice/code-reviewer",
+                        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                        "notes": "Conflicting second observation reusing explicit findingId.",
+                    },
+                ],
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {
+                            "findingId": "mf-shared-id",
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "receipt-1",
+                        }
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out_reused_fid"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-reused-fid",
+            "--fixture",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["reconciliation"]["reconciliationComplete"] is False
+    assert ledger["reconciliation"]["duplicateInputCount"] == 0
+    assert len(ledger["reconciliation"]["reconciledItems"]) == 2
+    assert any(
+        "conflicting reuse of explicit findingId 'mf-shared-id'" in e
+        for e in ledger["reconciliation"]["reconciliationErrors"]
+    )
+    assert ledger["auditCoverage"]["complete"] is False
+
+
+@pytest.mark.parametrize(
+    "second_override",
+    [
+        {"notes": "Different upstream release observation."},
+        {"approvedBy": "mbtiongson1", "approvalRef": "PR#2002"},
+    ],
+)
+def test_terra_recheck_probe2_non_material_conflicting_duplicates_fail_closed(
+    tmp_path: Path, second_override: dict[str, str]
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    first = {
+        "targetId": "bob/test-runner",
+        "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0",
+        "notes": "Upstream v1.4.0 release observed.",
+    }
+    second = {
+        "targetId": "bob/test-runner",
+        "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0/",
+        "notes": "Upstream v1.4.0 release observed.",
+    }
+    if "approvalRef" in second_override:
+        first["approvedBy"] = "mbtiongson1"
+        first["approvalRef"] = "PR#1001"
+    second.update(second_override)
+
+    inputs_path = tmp_path / "conflicting_upstream.json"
+    inputs_path.write_text(
+        json.dumps(_complete_inputs(upstreamUpdates=[first, second])),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out_conflict_upstream"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-conflict-upstream",
+            "--fixture",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["reconciliation"]["reconciliationComplete"] is False
+    assert ledger["reconciliation"]["duplicateInputCount"] == 0
+    assert len(ledger["reconciliation"]["reconciledItems"]) == 2
+    assert any(
+        "conflicting duplicate input" in e
+        for e in ledger["reconciliation"]["reconciliationErrors"]
+    )
+
+
+def test_terra_recheck_probe3_contested_challenger_with_gated_boundary_and_strict_hold_invariant(
+    tmp_path: Path,
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    inputs_path = tmp_path / "gated_challenger.json"
+    inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                challengerLeads=[
+                    {
+                        "targetId": "bob/test-runner",
+                        "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+                        "verified": False,
+                        "boundary": "canonical-rank-mutation",
+                        "notes": "Contested challenger proposing canonical rank mutation.",
+                    }
+                ]
+            )
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out_gated_challenger"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-gated-challenger",
+            "--fixture",
+        ]
+    )
+    assert rc == 0
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "held"
+    assert len(ledger["reconciliation"]["challengerLeads"]) == 1
+    assert ledger["reconciliation"]["challengerLeads"][0]["disposition"] == "contested-no-penalty"
+    assert ledger["reconciliation"]["challengerLeads"][0]["canonicalPenaltyApplied"] is False
+    assert ledger["reconciliation"]["challengerLeads"][0]["status"] == "held"
+    assert len(ledger["reconciliation"]["humanGatedHolds"]) == 1
+    assert len(ledger["humanGatedHolds"]) == 1
+    assert ledger["humanGatedHolds"][0]["boundary"] == "canonical-rank-mutation"
+    assert ledger["humanGatedHolds"][0]["status"] == "held"
+    assert validate_closeout_ledger(ledger) == []
+
+    # Mutating held item to status="pending", clearing hold lists, and setting verdict="pass" must fail.
+    tampered = copy.deepcopy(ledger)
+    tampered["reconciliation"]["reconciledItems"][0]["status"] = "pending"
+    tampered["reconciliation"]["humanGatedHolds"] = []
+    tampered["humanGatedHolds"] = []
+    tampered["verdict"] = "pass"
+    errors = validate_closeout_ledger(tampered)
+    assert any("must have status 'held'" in e for e in errors)
+    assert any("missing from humanGatedHolds" in e for e in errors)
+
+
+def test_terra_recheck_probe4_effective_cutoff_utc_enforced_on_checkpoint_and_prior_runs(
+    tmp_path: Path,
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    # Seed provisional run where runAtUtc > monthEndUtc (2026-10-31T23:59:59Z) but < cutoffUtc (2026-11-05T00:00:00Z).
+    out_dir = tmp_path / "out_late_cutoff"
+    rc_prov = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--cutoff",
+            "2026-11-05T00:00:00Z",
+            "--source-sha",
+            "fixture-late-cutoff-prov",
+            "--fixture",
+        ]
+    )
+    assert rc_prov == 0
+    cp_path = out_dir / "checkpoint.json"
+    cp = json.loads(cp_path.read_text(encoding="utf-8"))
+    assert cp["latestRun"]["cutoffUtc"] == "2026-11-05T00:00:00Z"
+    assert cp["latestRun"]["cutoffStatus"] == "provisional"
+
+    # Mutate checkpoint run to claim cutoffStatus="final" before effective cutoffUtc -> rejected by --resume.
+    tampered_cp = copy.deepcopy(cp)
+    tampered_cp["runs"][0]["cutoffStatus"] = "final"
+    tampered_cp["runs"][0]["verdict"] = "pass"
+    tampered_cp["latestRun"] = copy.deepcopy(tampered_cp["runs"][0])
+    cp_path.write_text(json.dumps(tampered_cp), encoding="utf-8")
+
+    rc_resume = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-06T00:00:00Z",
+            "--cutoff",
+            "2026-11-05T00:00:00Z",
+            "--source-sha",
+            "fixture-late-cutoff-final",
+            "--fixture",
+            "--resume",
+        ]
+    )
+    assert rc_resume == 1
+    resumed_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert resumed_ledger["verdict"] == "fail"
+    assert "cutoffStatus must be 'provisional'" in resumed_ledger["checkpointError"]
+
+    # validate_closeout_ledger also rejects the same premature "final" record in priorRuns.
+    bad_prior_ledger = copy.deepcopy(resumed_ledger)
+    bad_prior_ledger.pop("checkpointError", None)
+    bad_prior_ledger["verdict"] = "pass"
+    bad_prior_ledger["priorRuns"] = [copy.deepcopy(tampered_cp["runs"][0])]
+    assert any(
+        "cutoffStatus must be 'provisional'" in e
+        for e in validate_closeout_ledger(bad_prior_ledger)
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("namedReviewed", None),
+        ("namedMissing", "bad"),
+        ("malformedEvidenceCount", True),
+        ("namedTotal", -1),
+    ],
+)
+def test_terra_recheck_probe5_malformed_coverage_counts_never_raise_type_error(
+    tmp_path: Path, field: str, bad_value: object
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_bad_counts"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-bad-counts",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    base_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    tampered = copy.deepcopy(base_ledger)
+    tampered["coverage"][field] = bad_value
+    errors = validate_closeout_ledger(tampered)
+    assert any(f"coverage.{field}" in e for e in errors)

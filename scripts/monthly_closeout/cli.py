@@ -12,8 +12,11 @@ from typing import Any
 
 from .coverage import build_coverage_manifest
 from .inventory import (
+    _EXPLICIT_FID_SUBSTANTIVE_FIELDS,
     _INPUT_CATEGORY_DEFAULTS,
+    _normalize_input_item,
     is_material_finding,
+    items_differ_substantively,
     reconcile_monthly_changes,
 )
 from .parity import check_source_projection_parity
@@ -204,12 +207,16 @@ def _resolve_generator_repo_sha() -> str | None:
     return None
 
 
-def _collect_material_findings(inputs: dict[str, Any] | None) -> list[tuple[str, str]]:
+def _collect_material_findings(
+    inputs: dict[str, Any] | None,
+    conflict_errors: list[str] | None = None,
+) -> list[tuple[str, str]]:
     """Collect deduplicated ``(findingId, targetId)`` pairs for all material findings in inputs."""
     if not isinstance(inputs, dict):
         return []
     findings: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
+    seen_explicit_fids: dict[str, dict[str, Any]] = {}
 
     for category, (default_kind, _default_stage) in _INPUT_CATEGORY_DEFAULTS.items():
         raw_items = inputs.get(category)
@@ -218,6 +225,27 @@ def _collect_material_findings(inputs: dict[str, Any] | None) -> list[tuple[str,
         for item in raw_items:
             if not isinstance(item, dict):
                 continue
+            _, norm_item = _normalize_input_item(category, item)
+            raw_explicit_fid = item.get("findingId")
+            explicit_fid = (
+                raw_explicit_fid.strip()
+                if isinstance(raw_explicit_fid, str) and raw_explicit_fid.strip()
+                else ""
+            )
+            if explicit_fid:
+                if explicit_fid in seen_explicit_fids:
+                    if items_differ_substantively(
+                        seen_explicit_fids[explicit_fid],
+                        norm_item,
+                        _EXPLICIT_FID_SUBSTANTIVE_FIELDS,
+                    ):
+                        if conflict_errors is not None:
+                            conflict_errors.append(
+                                f"conflicting reuse of explicit findingId '{explicit_fid}'"
+                            )
+                else:
+                    seen_explicit_fids[explicit_fid] = norm_item
+
             kind = str(item.get("kind") or default_kind).strip()
             if not is_material_finding(category, kind, item):
                 continue
@@ -258,7 +286,10 @@ def _evaluate_audit_coverage(
     public_surface = (
         inputs.get("publicSurfaceVerification") if isinstance(inputs, dict) else None
     )
-    material_findings = _collect_material_findings(inputs)
+    mf_conflicts: list[str] = []
+    material_findings = _collect_material_findings(inputs, conflict_errors=mf_conflicts)
+    if mf_conflicts:
+        missing.extend(mf_conflicts)
 
     dimensions_run = 0
     meta_sweep_complete = False
@@ -291,7 +322,7 @@ def _evaluate_audit_coverage(
         iv_ok = len(iv_errors) == 0
         missing.extend(iv_errors)
 
-        verifications_ok = True
+        verifications_ok = len(mf_conflicts) == 0
         used_receipts: set[str] = set()
         for fid, tid in material_findings:
             if tid == "<missing-targetId>" or (fid, tid) not in verified_pairs:
@@ -500,10 +531,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
     run_dt = parse_utc_timestamp(cutoff["runAtUtc"])
     month_end_dt = parse_utc_timestamp(cutoff["monthEndUtc"])
+    effective_cutoff_dt = parse_utc_timestamp(cutoff["cutoffUtc"])
     reconciled_from_provisional = (
         checkpoint_error is None
         and cutoff["cutoffStatus"] == "final"
         and run_dt >= month_end_dt
+        and run_dt >= effective_cutoff_dt
         and any(
             r.get("cutoffStatus") == "provisional" and r.get("verdict") == "pass-provisional"
             for r in prior_runs
@@ -561,6 +594,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     current_run_record = {
         "month": cutoff["month"],
         "runAtUtc": cutoff["runAtUtc"],
+        "cutoffUtc": cutoff["cutoffUtc"],
         "cutoffStatus": cutoff["cutoffStatus"],
         "verdict": verdict,
         "sourceSha": source_snapshot["sourceSha"],

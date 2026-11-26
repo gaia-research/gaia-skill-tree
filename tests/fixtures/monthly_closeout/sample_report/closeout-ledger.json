@@ -24,7 +24,7 @@
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "b41bf4a782abdb27a5b382c3d16ab91f1dfd7ccb",
+    "generatorRepoSha": "e46495906e0939bebf24cfffac8492ce00b6b370",
     "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309",
     "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",

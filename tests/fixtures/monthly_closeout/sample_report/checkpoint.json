@@ -4,6 +4,7 @@
   "latestRun": {
     "month": "2026-10",
     "runAtUtc": "2026-11-01T00:05:00Z",
+    "cutoffUtc": "2026-10-31T23:59:59Z",
     "cutoffStatus": "final",
     "verdict": "held",
     "sourceSha": "fixture-sample-2026-10",
@@ -13,6 +14,7 @@
     {
       "month": "2026-10",
       "runAtUtc": "2026-11-01T00:05:00Z",
+      "cutoffUtc": "2026-10-31T23:59:59Z",
       "cutoffStatus": "final",
       "verdict": "held",
       "sourceSha": "fixture-sample-2026-10",

@@ -39,6 +39,7 @@ HUMAN_GATED_BOUNDARIES = (
     "release-promotion",
     "final-merge",
 )
+RANK_KINDS = frozenset({"rank-correction", "rank-delta", "rank-change"})
 CANONICAL_EVIDENCE_TYPES = (
     "repo-own",
     "github-stars-own",
