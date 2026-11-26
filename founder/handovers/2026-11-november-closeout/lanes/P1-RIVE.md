@@ -3,7 +3,7 @@
 Status: **BLOCKED: rive mcp** (R1). R2 reported blocked by contract (no glance state). R3 not started.
 
 - Branch `design/skill-tree-redesign-rive` → base `dev/november-2026-cosmetics`
-- PR: see below (draft until R1 lands)
+- PR: #2535 https://github.com/gaia-research/gaia-skill-tree/pull/2535 (draft until R1 lands)
 - Receipt: `founder/handovers/2026-11-20-skill-tree-redesign/deliverables/rive/RECEIPT.md`
 
 ## Blocker
