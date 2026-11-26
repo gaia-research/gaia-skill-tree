@@ -305,7 +305,8 @@ def test_legacy_holds_1833_2203_2226_untouched_alongside_native_repo_creation(mo
     ruflo_warning = next(w for w in warnings if "ruvnet/ruflo" in w)
     assert "#2203" in gstack_warning and "#2226" in gstack_warning
     assert "#1833" in ruflo_warning
-    assert "v1.92.0.0" in gstack_warning and "v3.68.0" in ruflo_warning
+    assert "@v1.92.0.0," in gstack_warning or "@v1.92.0.0;" in gstack_warning
+    assert "@v3.68.0," in ruflo_warning or "@v3.68.0;" in ruflo_warning
     assert not any("t3dotgg/tstack" in w for w in warnings)
     for num, before in legacy_before.items():
         after = next(r for r in runner.issues if r["number"] == num)
@@ -488,7 +489,6 @@ def test_ambiguous_or_conflicting_identities_fail_closed_exit_3_zero_writes():
     assert code == 3 and bad_runner.writes == []
 
 
-
 def test_held_repository_warning_escapes_and_skips_noop(capsys):
     watcher.warnHeldRepositories({"repositories": [
         {"repository": "owner/a%b\nx", "outcome": "held", "action": "create",
@@ -500,7 +500,18 @@ def test_held_repository_warning_escapes_and_skips_noop(capsys):
     lines = capsys.readouterr().out.splitlines()
     assert len(lines) == 1
     assert lines[0].startswith("::warning title=upstream-watcher held repository::owner/a%25b%0Ax is held")
-    assert "#9" in lines[0] and "owner/a@v2" in lines[0]
+    assert "#9" in lines[0] and "owner/a@v2;" in lines[0]
+
+
+def test_held_repository_warning_omits_noop_member_versions(capsys):
+    watcher.warnHeldRepositories({"repositories": [
+        {"repository": "owner/r", "outcome": "held", "action": "create", "knownLegacyHolds": [],
+         "findings": [{"skillId": "owner/old", "newVersion": "v1", "action": "noop"},
+                      {"skillId": "owner/new", "newVersion": "v2", "action": "update"}]},
+    ]})
+    out = capsys.readouterr().out
+    assert "owner/new@v2" in out and "owner/old@v1" not in out
+
 
 # 7) CLI bounds & workflow Bash step contracts
 @pytest.mark.parametrize("bad_args", [
