@@ -20,7 +20,7 @@ date: 2026-11-01
 | Month End (UTC) | `2026-11-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-11-01T00:00:00Z` |
 | Run At (UTC) | `2026-11-01T00:05:00Z` |
-| Actual Wall-Clock (UTC) | `2026-11-26T23:40:20Z` |
+| Actual Wall-Clock (UTC) | `2026-11-26T23:48:03Z` |
 | Clock Override Applied | `True` |
 | Cutoff Status | `final` |
 | Month Profile | `active-changes` |
@@ -46,14 +46,37 @@ date: 2026-11-01
 - Preview URL: `http://127.0.0.1:4173/docs/ (fixture rehearsal)`
 - Preview Limitation: Simulated desktop/mobile capture flags for fixture testing; static JSON parity verified, no live browser rendering occurred.
 
+### Independent Finding Verifications
+
+- `mf-alice-rank-up-2026-10` (`alice/code-reviewer`): verifier=`fixture-independent-audit`, status=`verified`, receipt=`fixture-audit-alice-code-reviewer-2026-10`
+
 ## Differential Monthly Inventory & Reconciliation
 
 - Baseline Provided: `True` | Reconciliation Complete: `True`
+- Baseline Provenance: month=`2026-09`, sourceSha=`fixture-baseline-2026-09`, asOfUtc=`2026-10-01T00:00:00Z`, digest=`f83142bb836de8b8be0d15b78e75cb787e5c03c00cd4c556c38dc8636c4f7d52`
 - Generics Added / Removed / Changed: 0 / 0 / 0
 - Named Skills Added / Removed / Changed: 0 / 0 / 1
 - Rank Changes: 1 | Evidence Deltas: 1
 - Reconciled Input Items: 5 (Deduplicated Inputs Dropped: 1)
 - Approved Consequences: 1
+
+### Inventory Changes
+
+- Named Skill Changed: `alice/code-reviewer` (fields: `level`, `evidence`, `content`)
+- Rank Change: `alice/code-reviewer`: `1★` -> `2★`
+- Evidence Delta (`named:alice/code-reviewer`): count `1` -> `2`, addedUrls=[`https://github.com/alice/code-reviewer/stargazers`], removedUrls=[none]
+
+### Reconciled Monthly Items
+
+- `bob/test-runner` (`upstream-update`) | stage=`observation` | disposition=`none` | url=`https://github.com/bob/test-runner/releases/tag/v1.4.0` | notes=Upstream v1.4.0 release observed.
+- `bob/test-runner` (`challenger-lead`) | stage=`candidate-lead` | disposition=`contested-no-penalty` | url=`https://github.com/challenger/alt-runner/blob/main/fixture.skill.md` | notes=Unverified external benchmark claim; held without canonical penalty.
+- `alice/code-reviewer` (`meta-finding`) | findingId=`mf-alice-rank-up-2026-10` | stage=`verified-finding` | disposition=`none` | url=`https://github.com/alice/code-reviewer/blob/main/fixture.skill.md` | notes=Verified Rank up eligibility to 2★ Named.
+- `alice/code-reviewer` (`rank-correction`) | stage=`approved-consequence` | disposition=`approved` | url=`https://github.com/alice/code-reviewer/blob/main/fixture.skill.md`
+- `monthly-closeout-2026-10` (`publish-request`) | stage=`proposed-canonical-action` | disposition=`held` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2194` | notes=Production site publish awaits founder approval.
+
+### Approved Consequences
+
+- `alice/code-reviewer` (`rank-correction` (1★ -> 2★)) | stage=`approved-consequence` | approvedBy=`mbtiongson1` | approvalRef=`PR#2194-fixture-ratified` | notes=none
 
 ## Public-Surface & Projection Parity
 
@@ -108,9 +131,9 @@ date: 2026-11-01
 ## Commands, SHAs & Known Limits
 
 - Fixture Snapshot Identifier: `fixture-sample-2026-10` (non-production fixture; Snapshot Verified: `True`)
-- Generator Code SHA: `a052ddf19e2a1381ede59c101d4ca30211152181`
+- Generator Code SHA: `a1a0e5edf163c6664f615f9f8e8b4a0d78bf2acd`
 - Inventory Digest: `483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309`
-- Actual Wall-Clock (UTC): `2026-11-26T23:40:20Z` | Clock Override Applied: `True`
+- Actual Wall-Clock (UTC): `2026-11-26T23:48:03Z` | Clock Override Applied: `True`
 - Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10 --fixture` (Result: `verdict=held`, `cutoffStatus=final`, `exit=0`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.

@@ -95,7 +95,7 @@ def _complete_inputs(**extra: object) -> dict[str, object]:
         "activitySources": {
             category: {
                 "checked": True,
-                "checkedAtUtc": "2026-10-31T23:55:00Z",
+                "checkedAtUtc": "2026-10-01T00:05:00Z",
                 "receipt": f"test-activity-{category}",
             }
             for category in ACTIVITY_CATEGORIES
@@ -1310,6 +1310,8 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
                 "monthEndUtc": "2026-11-01T00:00:00Z",
                 "cutoffUtc": "2026-11-01T00:00:00Z",
                 "runAtUtc": "2026-11-01T00:05:00Z",
+                "actualWallClockUtc": "2026-11-01T00:05:00Z",
+                "clockOverrideApplied": True,
                 "cutoffStatus": "final",
             },
             "sourceSnapshot": {
@@ -3135,3 +3137,306 @@ def test_terra_finding5_optimization_telemetry_recommendations_and_report(tmp_pa
     assert "humanGated=True" in report_text
     assert "Result: `verdict=held`, `cutoffStatus=final`, `exit=0`" in report_text
     assert "Result: `PASS (exit 0)`" in report_text
+
+
+def test_hydrogen_finding_a_temporal_binding_for_baseline_and_activity_sources(
+    tmp_path: Path,
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    inputs_ok = _complete_inputs()
+
+    # 1. Baseline with month="2026-09" but asOfUtc inside target month (2026-10-31T23:59:59Z)
+    # must fail closed and never classify as quiet-no-change.
+    late_baseline = _quiet_baseline(repo)
+    late_baseline["month"] = "2026-09"
+    late_baseline["asOfUtc"] = "2026-10-31T23:59:59Z"
+    late_base_path = tmp_path / "late_baseline.json"
+    late_base_path.write_text(json.dumps(late_baseline), encoding="utf-8")
+    inputs_path = tmp_path / "inputs_ok.json"
+    inputs_path.write_text(json.dumps(inputs_ok), encoding="utf-8")
+
+    out_late = tmp_path / "out_late_base"
+    rc_late = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_late),
+            "--baseline",
+            str(late_base_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-late-base",
+            "--fixture",
+        ]
+    )
+    assert rc_late == 1
+    late_ledger = json.loads((out_late / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert late_ledger["verdict"] == "fail"
+    assert late_ledger["reconciliation"]["reconciliationComplete"] is False
+    assert late_ledger["reconciliation"]["monthProfile"] != "quiet-no-change"
+    assert any("windowStartUtc" in e for e in late_ledger["reconciliation"]["reconciliationErrors"])
+
+    # 2. Prior ledger fallback prefers headCommitAtUtc -> monthEndUtc over runAtUtc.
+    cov = build_coverage_manifest(repo, dispositions=_complete_dispositions())
+    cutoff_oct = compute_cutoff_window("2026-10", parse_utc_timestamp("2026-11-01T00:05:00Z"))
+    prior_ledger_base = {
+        "month": "2026-09",
+        "sourceSnapshot": {
+            "sourceSha": "a" * 40,
+            "headCommitAtUtc": "2026-09-30T23:50:00Z",
+            "inventoryDigest": cov["inventoryDigest"],
+        },
+        "cutoff": {
+            "monthEndUtc": "2026-10-01T00:00:00Z",
+            "runAtUtc": "2026-10-05T00:00:00Z",
+        },
+        "coverage": {"records": cov["records"], "inventoryDigest": cov["inventoryDigest"]},
+    }
+    rec_head = reconcile_monthly_changes(
+        cov, baseline=prior_ledger_base, inputs=inputs_ok, cutoff=cutoff_oct
+    )
+    assert rec_head["reconciliationComplete"] is True
+    assert rec_head["baselineProvenance"]["asOfUtc"] == "2026-09-30T23:50:00Z"
+
+    prior_ledger_month_end = copy.deepcopy(prior_ledger_base)
+    prior_ledger_month_end["sourceSnapshot"]["headCommitAtUtc"] = None
+    rec_mend = reconcile_monthly_changes(
+        cov, baseline=prior_ledger_month_end, inputs=inputs_ok, cutoff=cutoff_oct
+    )
+    assert rec_mend["reconciliationComplete"] is True
+    assert rec_mend["baselineProvenance"]["asOfUtc"] == "2026-10-01T00:00:00Z"
+
+    # 3. Future and pre-window activitySources.*.checkedAtUtc fail closed.
+    valid_base_path = tmp_path / "valid_base.json"
+    valid_base_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    for label, bad_ts, expected_err in (
+        ("future", "2099-01-01T00:00:00Z", "cannot be in the future"),
+        ("prewindow", "2026-09-15T00:00:00Z", "precedes target windowStartUtc"),
+    ):
+        bad_inputs = _complete_inputs()
+        bad_inputs["activitySources"]["upstreamUpdates"]["checkedAtUtc"] = bad_ts  # type: ignore[index]
+        bad_in_path = tmp_path / f"inputs_{label}.json"
+        bad_in_path.write_text(json.dumps(bad_inputs), encoding="utf-8")
+        out_bad = tmp_path / f"out_{label}"
+        rc_bad = closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_bad),
+                "--baseline",
+                str(valid_base_path),
+                "--inputs",
+                str(bad_in_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                f"fixture-{label}",
+                "--fixture",
+            ]
+        )
+        assert rc_bad == 1
+        bad_ledger = json.loads((out_bad / "closeout-ledger.json").read_text(encoding="utf-8"))
+        assert bad_ledger["verdict"] == "fail"
+        assert bad_ledger["reconciliation"]["reconciliationComplete"] is False
+        assert any(expected_err in e for e in bad_ledger["reconciliation"]["reconciliationErrors"])
+
+
+def test_hydrogen_finding_b_standalone_validator_invariants(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-finding-b",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    base_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert validate_closeout_ledger(base_ledger) == []
+
+    # 1. Extra unsupported parity surface & duplicate surface rejected.
+    extra_surface = copy.deepcopy(base_ledger)
+    extra_surface["parity"]["checkedSurfaces"].append("fictional.json")
+    assert any("unsupported surfaces" in e for e in validate_closeout_ledger(extra_surface))
+
+    dup_surface = copy.deepcopy(base_ledger)
+    dup_surface["parity"]["checkedSurfaces"].append(dup_surface["parity"]["checkedSurfaces"][0])
+    assert any("duplicate surfaces" in e for e in validate_closeout_ledger(dup_surface))
+
+    # 2. Missing cutoff.actualWallClockUtc or cutoff.clockOverrideApplied rejected.
+    no_wall = copy.deepcopy(base_ledger)
+    del no_wall["cutoff"]["actualWallClockUtc"]
+    assert any("actualWallClockUtc" in e for e in validate_closeout_ledger(no_wall))
+
+    no_override_flag = copy.deepcopy(base_ledger)
+    del no_override_flag["cutoff"]["clockOverrideApplied"]
+    assert any("clockOverrideApplied" in e for e in validate_closeout_ledger(no_override_flag))
+
+    # 3. baselineProvenance future/target month and late asOfUtc rejected.
+    bad_prov_month = copy.deepcopy(base_ledger)
+    bad_prov_month["reconciliation"]["baselineProvenance"]["month"] = "2099-12"
+    assert any("must strictly precede target month" in e for e in validate_closeout_ledger(bad_prov_month))
+
+    bad_prov_same_month = copy.deepcopy(base_ledger)
+    bad_prov_same_month["reconciliation"]["baselineProvenance"]["month"] = "2026-10"
+    assert any("must strictly precede target month" in e for e in validate_closeout_ledger(bad_prov_same_month))
+
+    bad_prov_future = copy.deepcopy(base_ledger)
+    bad_prov_future["reconciliation"]["baselineProvenance"]["asOfUtc"] = "2099-12-31T00:00:00Z"
+    assert any("baselineProvenance.asOfUtc" in e for e in validate_closeout_ledger(bad_prov_future))
+
+    bad_prov_in_month = copy.deepcopy(base_ledger)
+    bad_prov_in_month["reconciliation"]["baselineProvenance"]["asOfUtc"] = "2026-10-15T00:00:00Z"
+    assert any("post-dates cutoff.windowStartUtc" in e for e in validate_closeout_ledger(bad_prov_in_month))
+
+    # 4. Future/pre-window activitySources.*.checkedAtUtc and unexpected key rejected.
+    bad_act_future = copy.deepcopy(base_ledger)
+    bad_act_future["reconciliation"]["activitySources"]["upstreamUpdates"]["checkedAtUtc"] = "2099-01-01T00:00:00Z"
+    assert any("post-dates cutoff.runAtUtc" in e for e in validate_closeout_ledger(bad_act_future))
+
+    bad_act_early = copy.deepcopy(base_ledger)
+    bad_act_early["reconciliation"]["activitySources"]["upstreamUpdates"]["checkedAtUtc"] = "2026-09-15T00:00:00Z"
+    assert any("precedes cutoff.windowStartUtc" in e for e in validate_closeout_ledger(bad_act_early))
+
+    bad_act_extra = copy.deepcopy(base_ledger)
+    bad_act_extra["reconciliation"]["activitySources"]["fictionalSource"] = {
+        "checked": True,
+        "checkedAtUtc": "2026-10-05T00:00:00Z",
+        "receipt": "fake",
+    }
+    assert any("unexpected category" in e for e in validate_closeout_ledger(bad_act_extra))
+
+
+def test_hydrogen_finding_c_substantive_report_details_and_none_safety(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out_routine"
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(repo / "baseline.json"),
+                "--inputs",
+                str(repo / "inputs.json"),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-finding-c",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    report_text = (out_dir / "closeout-report.md").read_text(encoding="utf-8")
+    assert "### Independent Finding Verifications" in report_text
+    assert "mf-alice-rank-up-2026-10" in report_text
+    assert "fixture-independent-audit" in report_text
+    assert "fixture-audit-alice-code-reviewer-2026-10" in report_text
+
+    assert "- Baseline Provenance: month=`2026-09`, sourceSha=`fixture-baseline-2026-09`, asOfUtc=`2026-10-01T00:00:00Z`" in report_text
+    assert "### Inventory Changes" in report_text
+    assert "`alice/code-reviewer`: `1★` -> `2★`" in report_text
+    assert "https://github.com/alice/code-reviewer/stargazers" in report_text
+
+    assert "### Reconciled Monthly Items" in report_text
+    assert "`bob/test-runner` (`upstream-update`)" in report_text
+    assert "stage=`candidate-lead`" in report_text
+    assert "disposition=`contested-no-penalty`" in report_text
+    assert "findingId=`mf-alice-rank-up-2026-10`" in report_text
+
+    assert "### Approved Consequences" in report_text
+    assert "approvedBy=`mbtiongson1`" in report_text
+    assert "approvalRef=`PR#2194-fixture-ratified`" in report_text
+
+    # Quiet month renders '- None.' cleanly under Inventory Changes / Reconciled / Approved.
+    quiet_dir = tmp_path / "out_quiet"
+    q_base = tmp_path / "q_base.json"
+    q_base.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    q_in = tmp_path / "q_in.json"
+    q_in.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(quiet_dir),
+                "--baseline",
+                str(q_base),
+                "--inputs",
+                str(q_in),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-quiet-c",
+                "--fixture",
+            ]
+        )
+        == 0
+    )
+    quiet_md = (quiet_dir / "closeout-report.md").read_text(encoding="utf-8")
+    assert "### Inventory Changes\n\n- None." in quiet_md
+    assert "### Reconciled Monthly Items\n\n- None." in quiet_md
+    assert "### Approved Consequences\n\n- None." in quiet_md
+
+    # Optional/missing subkeys handled gracefully without raising.
+    minimal_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    minimal_ledger["auditCoverage"]["metaSweep"]["independentVerifications"] = [
+        {"findingId": "mf-x", "targetId": "t-x", "outcome": None, "receipt": "r-x"}
+    ]
+    minimal_ledger["reconciliation"]["reconciledItems"] = [
+        {"targetId": "t-min", "kind": "upstream-update", "stage": "observation"}
+    ]
+    minimal_ledger["approvedConsequences"] = [
+        {
+            "targetId": "t-app",
+            "kind": "rank-correction",
+            "stage": "approved-consequence",
+            "approvedBy": "mbtiongson1",
+            "approvalRef": "PR#999",
+        }
+    ]
+    minimal_md = render_markdown_report(minimal_ledger)
+    assert "`mf-x` (`t-x`)" in minimal_md
+    assert "`t-app` (`rank-correction`)" in minimal_md

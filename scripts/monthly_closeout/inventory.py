@@ -172,6 +172,7 @@ def _extract_baseline_provenance(
     baseline: dict[str, Any],
     *,
     target_month: str | None = None,
+    window_start_dt: datetime | None = None,
     month_end_dt: datetime | None = None,
     now_dt: datetime | None = None,
 ) -> tuple[dict[str, str] | None, list[str]]:
@@ -190,6 +191,10 @@ def _extract_baseline_provenance(
     raw_as_of = baseline.get("asOfUtc")
     if raw_as_of is None:
         raw_as_of = baseline.get("snapshotAtUtc")
+    if raw_as_of is None and isinstance(baseline.get("sourceSnapshot"), dict):
+        raw_as_of = baseline["sourceSnapshot"].get("headCommitAtUtc")
+    if raw_as_of is None and isinstance(baseline.get("cutoff"), dict):
+        raw_as_of = baseline["cutoff"].get("monthEndUtc")
     if raw_as_of is None and isinstance(baseline.get("cutoff"), dict):
         raw_as_of = baseline["cutoff"].get("runAtUtc")
     as_of_utc = ""
@@ -202,6 +207,10 @@ def _extract_baseline_provenance(
             errors.append(f"baseline asOfUtc invalid: {exc}")
         else:
             as_of_utc = format_utc_timestamp(as_of_dt)
+            if window_start_dt is not None and as_of_dt > window_start_dt:
+                errors.append(
+                    f"baseline asOfUtc ({as_of_utc}) post-dates target windowStartUtc ({format_utc_timestamp(window_start_dt)})"
+                )
             if month_end_dt is not None and as_of_dt > month_end_dt:
                 errors.append(
                     f"baseline asOfUtc ({as_of_utc}) post-dates monthEndUtc ({format_utc_timestamp(month_end_dt)})"
@@ -236,6 +245,7 @@ def _extract_baseline_snapshot(
     baseline: Any,
     *,
     target_month: str | None = None,
+    window_start_dt: datetime | None = None,
     month_end_dt: datetime | None = None,
     now_dt: datetime | None = None,
 ) -> tuple[
@@ -258,6 +268,7 @@ def _extract_baseline_snapshot(
     prov, prov_errors = _extract_baseline_provenance(
         baseline,
         target_month=target_month,
+        window_start_dt=window_start_dt,
         month_end_dt=month_end_dt,
         now_dt=now_dt,
     )
@@ -583,6 +594,9 @@ def _normalize_input_item(
 def _validate_activity_sources(
     raw_inputs: dict[str, Any],
     reconciliation_errors: list[str],
+    *,
+    window_start_dt: datetime | None = None,
+    now_dt: datetime | None = None,
 ) -> tuple[dict[str, dict[str, Any]], bool]:
     """Validate explicit activity category lists and per-source check receipts."""
     ok = True
@@ -607,6 +621,7 @@ def _validate_activity_sources(
             )
             ok = False
 
+    effective_now = now_dt or datetime.now(timezone.utc)
     for category in ACTIVITY_CATEGORIES:
         src_entry = raw_sources.get(category)
         if not isinstance(src_entry, dict):
@@ -624,6 +639,7 @@ def _validate_activity_sources(
 
         raw_checked_at = src_entry.get("checkedAtUtc")
         checked_at_utc = ""
+        checked_time_ok = False
         if not isinstance(raw_checked_at, str) or not raw_checked_at.strip():
             reconciliation_errors.append(
                 f"inputs.activitySources.{category}.checkedAtUtc missing or empty"
@@ -631,12 +647,29 @@ def _validate_activity_sources(
             ok = False
         else:
             try:
-                checked_at_utc = format_utc_timestamp(parse_utc_timestamp(raw_checked_at))
+                checked_dt = parse_utc_timestamp(raw_checked_at)
             except ValueError as exc:
                 reconciliation_errors.append(
                     f"inputs.activitySources.{category}.checkedAtUtc invalid: {exc}"
                 )
                 ok = False
+            else:
+                checked_at_utc = format_utc_timestamp(checked_dt)
+                checked_time_ok = True
+                if window_start_dt is not None and checked_dt < window_start_dt:
+                    reconciliation_errors.append(
+                        f"inputs.activitySources.{category}.checkedAtUtc ({checked_at_utc}) "
+                        f"precedes target windowStartUtc ({format_utc_timestamp(window_start_dt)})"
+                    )
+                    ok = False
+                    checked_time_ok = False
+                if checked_dt > effective_now:
+                    reconciliation_errors.append(
+                        f"inputs.activitySources.{category}.checkedAtUtc ({checked_at_utc}) "
+                        f"cannot be in the future relative to {format_utc_timestamp(effective_now)}"
+                    )
+                    ok = False
+                    checked_time_ok = False
 
         raw_receipt = src_entry.get("receipt")
         receipt_ok = isinstance(raw_receipt, str) and bool(raw_receipt.strip())
@@ -646,7 +679,7 @@ def _validate_activity_sources(
             )
             ok = False
 
-        if checked_ok and checked_at_utc and receipt_ok:
+        if checked_ok and checked_time_ok and checked_at_utc and receipt_ok:
             validated_sources[category] = {
                 "checked": True,
                 "checkedAtUtc": checked_at_utc,
@@ -829,6 +862,21 @@ def reconcile_monthly_changes(
 ) -> dict[str, Any]:
     """Reconcile monthly inventory changes, deduplicate inputs, and isolate human-gated holds."""
     target_month = str(cutoff.get("month")) if isinstance(cutoff, dict) and cutoff.get("month") else None
+    window_start_dt: datetime | None = None
+    if isinstance(cutoff, dict) and isinstance(cutoff.get("windowStartUtc"), str):
+        window_start_dt = parse_utc_timestamp(cutoff["windowStartUtc"])
+    elif target_month:
+        month_match = _MONTH_RE.fullmatch(target_month.strip())
+        if month_match:
+            window_start_dt = datetime(
+                int(month_match.group(1)),
+                int(month_match.group(2)),
+                1,
+                0,
+                0,
+                0,
+                tzinfo=timezone.utc,
+            )
     month_end_dt = (
         parse_utc_timestamp(cutoff["monthEndUtc"])
         if isinstance(cutoff, dict) and isinstance(cutoff.get("monthEndUtc"), str)
@@ -845,6 +893,7 @@ def reconcile_monthly_changes(
         _extract_baseline_snapshot(
             baseline,
             target_month=target_month,
+            window_start_dt=window_start_dt,
             month_end_dt=month_end_dt,
             now_dt=now_dt,
         )
@@ -885,7 +934,10 @@ def reconcile_monthly_changes(
                 reconciliation_complete = False
 
     validated_activity_sources, activity_sources_ok = _validate_activity_sources(
-        raw_inputs, reconciliation_errors
+        raw_inputs,
+        reconciliation_errors,
+        window_start_dt=window_start_dt,
+        now_dt=now_dt,
     )
     if not activity_sources_ok:
         reconciliation_complete = False

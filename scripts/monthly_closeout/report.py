@@ -714,11 +714,21 @@ def _validate_parity_section(parity: Any, errors: list[str]) -> None:
     ):
         errors.append("parity.checkedSurfaces must be a non-empty list of strings")
     else:
-        missing_surfaces = sorted(_REQUIRED_PARITY_SURFACES_SET - {s.strip() for s in checked})
+        cleaned = [s.strip() for s in checked]
+        checked_set = set(cleaned)
+        if len(cleaned) != len(checked_set):
+            errors.append("parity.checkedSurfaces must not contain duplicate surfaces")
+        missing_surfaces = sorted(_REQUIRED_PARITY_SURFACES_SET - checked_set)
         if missing_surfaces:
             errors.append(
                 "parity.checkedSurfaces missing required canonical surfaces: "
                 + ", ".join(missing_surfaces)
+            )
+        extra_surfaces = sorted(checked_set - _REQUIRED_PARITY_SURFACES_SET)
+        if extra_surfaces:
+            errors.append(
+                "parity.checkedSurfaces contains unsupported surfaces: "
+                + ", ".join(extra_surfaces)
             )
 
     if parity["passed"] is True and isinstance(mismatches, list) and mismatches:
@@ -769,6 +779,10 @@ def _validate_prior_runs_section(
 def _validate_reconciliation_provenance_and_opt(
     reconciliation: dict[str, Any],
     errors: list[str],
+    *,
+    target_month: Any = None,
+    window_start: datetime | None = None,
+    run_at: datetime | None = None,
 ) -> None:
     """Validate baseline provenance, activity sources, and optimizationMetrics."""
     inv_delta = reconciliation.get("inventoryDelta")
@@ -796,13 +810,33 @@ def _validate_reconciliation_provenance_and_opt(
                 errors.append("reconciliation.baselineProvenance.asOfUtc is required")
             else:
                 try:
-                    parse_utc_timestamp(raw_as_of)
+                    as_of_dt = parse_utc_timestamp(raw_as_of)
                 except ValueError as exc:
                     errors.append(f"reconciliation.baselineProvenance.asOfUtc invalid: {exc}")
+                else:
+                    if window_start is not None and as_of_dt > window_start:
+                        errors.append(
+                            f"reconciliation.baselineProvenance.asOfUtc ({raw_as_of.strip()}) "
+                            "post-dates cutoff.windowStartUtc"
+                        )
+                    if run_at is not None and as_of_dt > run_at:
+                        errors.append(
+                            f"reconciliation.baselineProvenance.asOfUtc ({raw_as_of.strip()}) "
+                            "post-dates cutoff.runAtUtc"
+                        )
             p_month = prov.get("month")
             if not isinstance(p_month, str) or not _MONTH_RE.fullmatch(p_month.strip()):
                 errors.append(
                     "reconciliation.baselineProvenance.month must be a valid YYYY-MM string"
+                )
+            elif (
+                isinstance(target_month, str)
+                and _MONTH_RE.fullmatch(target_month.strip())
+                and p_month.strip() >= target_month.strip()
+            ):
+                errors.append(
+                    f"reconciliation.baselineProvenance.month ({p_month.strip()!r}) "
+                    f"must strictly precede target month {target_month.strip()!r}"
                 )
             p_digest = prov.get("digest")
             if not isinstance(p_digest, str) or not HEX64_RE.fullmatch(p_digest):
@@ -816,6 +850,10 @@ def _validate_reconciliation_provenance_and_opt(
                 "reconciliation.reconciliationComplete=True requires activitySources object"
             )
         else:
+            for extra_key in sorted(str(k) for k in act_sources if k not in ACTIVITY_CATEGORIES):
+                errors.append(
+                    f"reconciliation.activitySources contains unexpected category {extra_key!r}"
+                )
             for category in ACTIVITY_CATEGORIES:
                 src_entry = act_sources.get(category)
                 if not isinstance(src_entry, dict):
@@ -834,11 +872,22 @@ def _validate_reconciliation_provenance_and_opt(
                     )
                 else:
                     try:
-                        parse_utc_timestamp(raw_checked_at)
+                        checked_dt = parse_utc_timestamp(raw_checked_at)
                     except ValueError as exc:
                         errors.append(
                             f"reconciliation.activitySources.{category}.checkedAtUtc invalid: {exc}"
                         )
+                    else:
+                        if window_start is not None and checked_dt < window_start:
+                            errors.append(
+                                f"reconciliation.activitySources.{category}.checkedAtUtc "
+                                f"({raw_checked_at.strip()}) precedes cutoff.windowStartUtc"
+                            )
+                        if run_at is not None and checked_dt > run_at:
+                            errors.append(
+                                f"reconciliation.activitySources.{category}.checkedAtUtc "
+                                f"({raw_checked_at.strip()}) post-dates cutoff.runAtUtc"
+                            )
                 src_receipt = src_entry.get("receipt")
                 if not isinstance(src_receipt, str) or not src_receipt.strip():
                     errors.append(
@@ -952,6 +1001,7 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         errors.append(f"Invalid verdict {verdict!r}; expected one of {_VERDICTS}")
 
     cutoff = ledger["cutoff"]
+    window_start: datetime | None = None
     run_at: datetime | None = None
     if not isinstance(cutoff, dict):
         errors.append("cutoff must be an object")
@@ -959,17 +1009,22 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         status = cutoff.get("cutoffStatus")
         if status not in CUTOFF_STATUSES:
             errors.append(f"Invalid cutoffStatus {status!r}")
-        if "clockOverrideApplied" in cutoff and not isinstance(
+        if "clockOverrideApplied" not in cutoff or not isinstance(
             cutoff.get("clockOverrideApplied"), bool
         ):
-            errors.append("cutoff.clockOverrideApplied must be a boolean")
-        if "actualWallClockUtc" in cutoff:
+            errors.append("cutoff.clockOverrideApplied is required and must be a boolean")
+        raw_wall = cutoff.get("actualWallClockUtc")
+        if not isinstance(raw_wall, str) or not raw_wall.strip():
+            errors.append(
+                "cutoff.actualWallClockUtc is required and must be a non-empty RFC3339 UTC timestamp"
+            )
+        else:
             try:
-                parse_utc_timestamp(cutoff.get("actualWallClockUtc", ""))
+                parse_utc_timestamp(raw_wall)
             except ValueError as exc:
                 errors.append(f"Invalid cutoff.actualWallClockUtc: {exc}")
         try:
-            parse_utc_timestamp(cutoff.get("windowStartUtc", ""))
+            window_start = parse_utc_timestamp(cutoff.get("windowStartUtc", ""))
             run_at = parse_utc_timestamp(cutoff.get("runAtUtc", ""))
             cutoff_at = parse_utc_timestamp(cutoff.get("cutoffUtc", ""))
 
@@ -1029,7 +1084,13 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         if not isinstance(reconciliation.get("reconciliationErrors", []), list):
             errors.append("reconciliation.reconciliationErrors must be a list")
 
-        _validate_reconciliation_provenance_and_opt(reconciliation, errors)
+        _validate_reconciliation_provenance_and_opt(
+            reconciliation,
+            errors,
+            target_month=ledger.get("month"),
+            window_start=window_start,
+            run_at=run_at,
+        )
 
         if reconciliation.get("monthProfile") == "quiet-no-change":
             inv_delta = reconciliation.get("inventoryDelta") or {}
@@ -1240,6 +1301,137 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _render_inventory_change_lines(delta: dict[str, Any]) -> list[str]:
+    """Render concrete inventory diff lines or '- None.' when unchanged."""
+    lines: list[str] = ["### Inventory Changes", ""]
+    generics_added = delta.get("genericsAdded") or []
+    generics_removed = delta.get("genericsRemoved") or []
+    generics_changed = delta.get("genericsChanged") or []
+    named_added = delta.get("namedAdded") or []
+    named_removed = delta.get("namedRemoved") or []
+    named_changed = delta.get("namedChanged") or []
+    rank_changes = delta.get("rankChanges") or []
+    evidence_deltas = delta.get("evidenceDeltas") or []
+
+    change_lines: list[str] = []
+    for gid in generics_added:
+        change_lines.append(f"- Generic Added: `{gid}`")
+    for gid in generics_removed:
+        change_lines.append(f"- Generic Removed: `{gid}`")
+    for entry in generics_changed:
+        if isinstance(entry, dict):
+            fields = ", ".join(f"`{f}`" for f in (entry.get("changedFields") or [])) or "none"
+            change_lines.append(f"- Generic Changed: `{entry.get('id') or 'unknown'}` (fields: {fields})")
+        else:
+            change_lines.append(f"- Generic Changed: {entry}")
+    for nid in named_added:
+        change_lines.append(f"- Named Skill Added: `{nid}`")
+    for nid in named_removed:
+        change_lines.append(f"- Named Skill Removed: `{nid}`")
+    for entry in named_changed:
+        if isinstance(entry, dict):
+            fields = ", ".join(f"`{f}`" for f in (entry.get("changedFields") or [])) or "none"
+            change_lines.append(f"- Named Skill Changed: `{entry.get('id') or 'unknown'}` (fields: {fields})")
+        else:
+            change_lines.append(f"- Named Skill Changed: {entry}")
+    for rc in rank_changes:
+        if isinstance(rc, dict):
+            from_lvl = rc.get("fromLevel") or "unknown"
+            to_lvl = rc.get("toLevel") or "unknown"
+            change_lines.append(
+                f"- Rank Change: `{rc.get('id') or 'unknown'}`: `{from_lvl}` -> `{to_lvl}`"
+            )
+        else:
+            change_lines.append(f"- Rank Change: {rc}")
+    for ed in evidence_deltas:
+        if isinstance(ed, dict):
+            ekind = ed.get("kind") or "skill"
+            eid = ed.get("id") or "unknown"
+            before_cnt = ed.get("beforeCount")
+            after_cnt = ed.get("afterCount")
+            added_urls = ed.get("addedUrls") or []
+            removed_urls = ed.get("removedUrls") or []
+            added_str = ", ".join(f"`{u}`" for u in added_urls) if added_urls else "none"
+            removed_str = ", ".join(f"`{u}`" for u in removed_urls) if removed_urls else "none"
+            detail = (
+                f"- Evidence Delta (`{ekind}:{eid}`): count `{before_cnt}` -> `{after_cnt}`, "
+                f"addedUrls=[{added_str}], removedUrls=[{removed_str}]"
+            )
+            if ed.get("notes"):
+                detail += f", notes={ed['notes']}"
+            change_lines.append(detail)
+        else:
+            change_lines.append(f"- Evidence Delta: {ed}")
+
+    if not change_lines:
+        lines.append("- None.")
+    else:
+        lines.extend(change_lines)
+    lines.append("")
+    return lines
+
+
+def _render_reconciled_item_lines(items: list[Any]) -> list[str]:
+    """Render concrete reconciled monthly activity items."""
+    lines: list[str] = ["### Reconciled Monthly Items", ""]
+    if not items:
+        lines.append("- None.")
+        lines.append("")
+        return lines
+    for item in items:
+        if not isinstance(item, dict):
+            lines.append(f"- {item}")
+            continue
+        target_id = item.get("targetId") or item.get("id") or "unknown"
+        kind = item.get("kind") or "unknown"
+        stage = item.get("stage") or "unknown"
+        disposition = item.get("disposition") or item.get("status") or "none"
+        parts = [f"`{target_id}` (`{kind}`)"]
+        if item.get("findingId"):
+            parts.append(f"findingId=`{item['findingId']}`")
+        parts.append(f"stage=`{stage}`")
+        parts.append(f"disposition=`{disposition}`")
+        url_val = item.get("url") or item.get("normalizedUrl")
+        if url_val:
+            parts.append(f"url=`{url_val}`")
+        note_val = item.get("notes") or item.get("summary")
+        if note_val:
+            parts.append(f"notes={note_val}")
+        lines.append("- " + " | ".join(parts))
+    lines.append("")
+    return lines
+
+
+def _render_approved_consequence_lines(approved: list[Any]) -> list[str]:
+    """Render approved monthly consequences with human approval provenance."""
+    lines: list[str] = ["### Approved Consequences", ""]
+    if not approved:
+        lines.append("- None.")
+        lines.append("")
+        return lines
+    for item in approved:
+        if not isinstance(item, dict):
+            lines.append(f"- {item}")
+            continue
+        target_id = item.get("targetId") or item.get("id") or "unknown"
+        kind = item.get("kind") or "unknown"
+        stage = item.get("stage") or "unknown"
+        approved_by = item.get("approvedBy") or "unknown"
+        approval_ref = item.get("approvalRef") or "none"
+        notes = item.get("notes") or item.get("summary") or "none"
+        transition = (
+            f" ({item['fromLevel']} -> {item['toLevel']})"
+            if item.get("fromLevel") and item.get("toLevel")
+            else ""
+        )
+        lines.append(
+            f"- `{target_id}` (`{kind}`{transition}) | stage=`{stage}` | "
+            f"approvedBy=`{approved_by}` | approvalRef=`{approval_ref}` | notes={notes}"
+        )
+    lines.append("")
+    return lines
+
+
 def render_markdown_report(
     ledger: dict[str, Any],
     *,
@@ -1257,7 +1449,8 @@ def render_markdown_report(
     audit_cov = ledger.get("auditCoverage") or {}
     holds = ledger["humanGatedHolds"]
     challengers = reconciliation.get("challengerLeads", [])
-    approved = reconciliation.get("approvedConsequences", [])
+    approved = ledger.get("approvedConsequences") or reconciliation.get("approvedConsequences") or []
+    reconciled_items = reconciliation.get("reconciledItems") or []
     verdict = ledger["verdict"]
 
     source_sha = str(snapshot.get("sourceSha", "unknown"))
@@ -1415,6 +1608,22 @@ def render_markdown_report(
         for item in audit_missing:
             lines.append(f"  - {item}")
 
+    ind_vers = meta_sweep.get("independentVerifications") if isinstance(meta_sweep, dict) else None
+    if isinstance(ind_vers, list) and ind_vers:
+        lines.extend(["", "### Independent Finding Verifications", ""])
+        for iv in ind_vers:
+            if not isinstance(iv, dict):
+                lines.append(f"- {iv}")
+                continue
+            fid = iv.get("findingId") or "unknown"
+            tid = iv.get("targetId") or "unknown"
+            verifier = iv.get("verifier") or "unspecified"
+            iv_status = iv.get("status") or iv.get("outcome") or "unknown"
+            receipt = iv.get("receipt") or "none"
+            lines.append(
+                f"- `{fid}` (`{tid}`): verifier=`{verifier}`, status=`{iv_status}`, receipt=`{receipt}`"
+            )
+
     lines.append("")
 
     if coverage["missingCoverage"]:
@@ -1428,13 +1637,37 @@ def render_markdown_report(
         [
             "## Differential Monthly Inventory & Reconciliation",
             "",
-            f"- Baseline Provided: `{delta['baselineProvided']}` | Reconciliation Complete: `{reconciliation.get('reconciliationComplete')}`",
-            f"- Generics Added / Removed / Changed: {len(delta['genericsAdded'])} / {len(delta['genericsRemoved'])} / {len(delta['genericsChanged'])}",
-            f"- Named Skills Added / Removed / Changed: {len(delta['namedAdded'])} / {len(delta['namedRemoved'])} / {len(delta['namedChanged'])}",
-            f"- Rank Changes: {len(delta['rankChanges'])} | Evidence Deltas: {len(delta['evidenceDeltas'])}",
-            f"- Reconciled Input Items: {len(reconciliation['reconciledItems'])} (Deduplicated Inputs Dropped: {reconciliation['duplicateInputCount']})",
+            f"- Baseline Provided: `{delta.get('baselineProvided', False)}` | Reconciliation Complete: `{reconciliation.get('reconciliationComplete')}`",
+        ]
+    )
+    base_prov = reconciliation.get("baselineProvenance")
+    if isinstance(base_prov, dict) and base_prov:
+        p_month = base_prov.get("month") or "unknown"
+        p_sha = base_prov.get("sourceSha") or "unknown"
+        p_as_of = base_prov.get("asOfUtc") or "unknown"
+        prov_line = (
+            f"- Baseline Provenance: month=`{p_month}`, sourceSha=`{p_sha}`, "
+            f"asOfUtc=`{p_as_of}`"
+        )
+        if base_prov.get("digest"):
+            prov_line += f", digest=`{base_prov['digest']}`"
+        lines.append(prov_line)
+
+    lines.extend(
+        [
+            f"- Generics Added / Removed / Changed: {len(delta.get('genericsAdded') or [])} / {len(delta.get('genericsRemoved') or [])} / {len(delta.get('genericsChanged') or [])}",
+            f"- Named Skills Added / Removed / Changed: {len(delta.get('namedAdded') or [])} / {len(delta.get('namedRemoved') or [])} / {len(delta.get('namedChanged') or [])}",
+            f"- Rank Changes: {len(delta.get('rankChanges') or [])} | Evidence Deltas: {len(delta.get('evidenceDeltas') or [])}",
+            f"- Reconciled Input Items: {len(reconciled_items)} (Deduplicated Inputs Dropped: {reconciliation.get('duplicateInputCount', 0)})",
             f"- Approved Consequences: {len(approved)}",
             "",
+        ]
+    )
+    lines.extend(_render_inventory_change_lines(delta))
+    lines.extend(_render_reconciled_item_lines(reconciled_items))
+    lines.extend(_render_approved_consequence_lines(approved))
+    lines.extend(
+        [
             "## Public-Surface & Projection Parity",
             "",
             f"- Parity Passed: `{parity['passed']}` | Mismatches: `{len(parity['mismatches'])}`",

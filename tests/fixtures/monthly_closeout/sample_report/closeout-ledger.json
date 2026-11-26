@@ -13,7 +13,7 @@
     "cutoffStatus": "final",
     "cutoffOverrideApplied": false,
     "earlyCutoffOverride": false,
-    "actualWallClockUtc": "2026-11-26T23:40:20Z",
+    "actualWallClockUtc": "2026-11-26T23:48:03Z",
     "clockOverrideApplied": true,
     "reconciledFromProvisional": false
   },
@@ -27,7 +27,7 @@
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "a052ddf19e2a1381ede59c101d4ca30211152181",
+    "generatorRepoSha": "a1a0e5edf163c6664f615f9f8e8b4a0d78bf2acd",
     "inventoryDigest": "483297020cd53b8967a937903abc1c821cbd5ae44c8566e7faafbc5d9cf81309",
     "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",
