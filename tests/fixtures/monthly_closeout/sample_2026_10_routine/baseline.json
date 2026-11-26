@@ -1,4 +1,8 @@
 {
+  "month": "2026-09",
+  "asOfUtc": "2026-10-01T00:00:00Z",
+  "sourceSha": "fixture-baseline-2026-09",
+  "snapshotDigest": "f83142bb836de8b8be0d15b78e75cb787e5c03c00cd4c556c38dc8636c4f7d52",
   "generics": {
     "code-review": {
       "id": "code-review",

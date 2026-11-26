@@ -41,7 +41,7 @@ A closeout run is complete only when:
 
 ## Invocation and Cutoff Freeze Semantics
 
-- Default timezone is `UTC`. Month window starts at `YYYY-MM-01T00:00:00Z` and ends at the last calendar second `monthEndUtc = YYYY-MM-DDT23:59:59Z`.
+- Default timezone is `UTC`. Month window starts at `YYYY-MM-01T00:00:00Z` and ends at the exclusive next-month UTC boundary `monthEndUtc = <next-month>-01T00:00:00Z` (e.g., `2026-10` -> `2026-11-01T00:00:00Z`).
 - **Hard calendar boundary:** `effectiveCutoffUtc = max(cutoffOverride, monthEndUtc)`. An early `--cutoff` override sets `earlyCutoffOverride: true` and CANNOT seal `cutoffStatus: "final"` before `monthEndUtc`.
 - **Pre-cutoff runs (`runAtUtc < effectiveCutoffUtc`):** `cutoffStatus` MUST be `provisional`, `verdict` cannot be `pass`, and `closeout-report.md` renders an explicit `PROVISIONAL RUN` banner.
 - **Post-cutoff reconciliation (`--resume`):** Re-run with `--resume` against the existing `--out-dir` after `monthEndUtc` (`runAtUtc >= effectiveCutoffUtc`) to validate prior `checkpoint.json` state for the same month and seal `cutoffStatus: "final"`.
@@ -79,7 +79,7 @@ Invoke additional canonical skills when monthly signals or explicit operator req
 
 Cost-amplifying scaffolding (`checkpoint.json` resume state, phased deterministic checks before report synthesis, per-record disposition receipts, and independent verification of ledger invariants) is retained because cheaper workers and long monthly reconciliations otherwise drop edge-case records or silently accept partial coverage.
 
-1. **[Run - strict] Pin clean source snapshot, month window, cutoff, and baseline:** Verify git HEAD (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, `--now` (UTC), and `--baseline` prior snapshot/ledger. Production live runs require a clean Git repository root and `publicSurfaceVerification.captureKind: "live-browser"`; `--fixture` (with `--source-sha fixture-*` and optional `captureKind: "fixture-simulated"`) is reserved strictly for non-production fixture runs.
+1. **[Run - strict] Pin clean source snapshot, month window, cutoff, and baseline:** Verify git HEAD (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, live UTC wall clock, and `--baseline` prior snapshot/ledger (with explicit `sourceSha`, `asOfUtc`, `month`, and verified digest). Production live runs require a clean Git repository root, `publicSurfaceVerification.captureKind: "live-browser"`, and (for `final` closeouts) `headCommitAtUtc < cutoffUtc`; `--now` clock overrides and `--fixture` (with `--source-sha fixture-*` and optional `captureKind: "fixture-simulated"`) are restricted strictly to non-production fixture runs.
 2. **[Run - strict] Execute mandatory 13-dimension Meta sweep, independent finding verification, canonical consistency checks + isolated rehearsal, and desktop/mobile preview:** Every month (including quiet months), run `gaia-meta-sweep`, independently verify material findings via `gaia-audit`, run canonical consistency checks plus isolated publication rehearsal, and inspect rendered desktop and mobile/focus captures of `docs/` via `gaia-preview` alongside JSON parity (`docs/graph/ledger/data.json`, `docs/api/v1/leaderboard.json`, `docs/graph/named/index.json`). If any sweep, verification, or preview surface is unavailable, record the exact missing coverage/limitation and NEVER claim completion or `pass`.
 
 ```bash
@@ -91,7 +91,7 @@ python3 scripts/check_calibration_drift.py
 
    Note: `python3 scripts/build_docs.py --check` mutates Class P/S artifacts before comparing and is NOT read-only; it is reserved strictly for explicitly authorized `cleanup` / regeneration runs and CI parity.
 
-3. **[Judgment - advisory] Reconcile monthly items across the six stages and populate `--inputs` JSON:** Classify every delta and input item strictly into `observation` -> `candidate-lead` -> `verified-finding` -> `proposed-canonical-action` -> `approved-consequence` -> `published-change`. Populate `--inputs` JSON with verified per-record `dispositions` (each carrying non-empty `proof`/`receipt`), `metaSweep` (13 dimensions + `receipt` + `independentVerifications` for every material finding), `publicSurfaceVerification` (desktop + mobile captures + `receipt`), and categorized items (`upstreamUpdates`, `challengerLeads`, `metaFindings`, `intakeQueue`, `issuesAndPrs`, `stewardReceipts`). Only items carrying both non-empty `approvedBy` and `approvalRef` may enter `approved-consequence`; all unapproved canonical/public actions route to `humanGatedHolds` with `status: "held"`.
+3. **[Judgment - advisory] Reconcile monthly items across the six stages and populate `--inputs` JSON:** Classify every delta and input item strictly into `observation` -> `candidate-lead` -> `verified-finding` -> `proposed-canonical-action` -> `approved-consequence` -> `published-change`. Populate `--inputs` JSON with verified per-record `dispositions` (each carrying non-empty `proof`/`receipt`), `metaSweep` (13 dimensions + `receipt` + `independentVerifications` for every material finding), `publicSurfaceVerification` (desktop + mobile captures + `receipt`), all six explicit category lists (`upstreamUpdates`, `challengerLeads`, `metaFindings`, `intakeQueue`, `issuesAndPrs`, `stewardReceipts`), and `activitySources` per-category receipts (`checked: true`, `checkedAtUtc`, `receipt`). Only items carrying both non-empty `approvedBy` and `approvalRef` may enter `approved-consequence`; all unapproved canonical/public actions route to `humanGatedHolds` with `status: "held"`.
 4. **[Run - strict] Generate terminal `closeout-ledger.json`, `checkpoint.json`, and `closeout-report.md`:**
 
 ```bash
@@ -101,11 +101,10 @@ python3 -m scripts.monthly_closeout run \
   --out-dir generated-output/monthly-closeout/2026-10 \
   --mode read-only \
   --baseline <prior-baseline.json> \
-  --inputs <reconciled-inputs.json> \
-  --now 2026-11-01T00:05:00Z
+  --inputs <reconciled-inputs.json>
 ```
 
-   For post-cutoff finalization after an earlier provisional run, add `--resume`:
+   Production runs use live UTC wall clock (`--now` is restricted to `--fixture` runs, and `final` git snapshots require `headCommitAtUtc < cutoffUtc`). For post-cutoff finalization after an earlier provisional run, add `--resume`:
 
 ```bash
 python3 -m scripts.monthly_closeout run \
@@ -125,7 +124,7 @@ python3 -m scripts.monthly_closeout validate-ledger \
   --ledger generated-output/monthly-closeout/2026-10/closeout-ledger.json
 ```
 
-6. **[Judgment - advisory] Audit `optimizationMetrics` and prepare draft post:** Review `optimizationMetrics` (duplicate inputs collapsed, duplicate intra-skill evidence, malformed evidence/links, missing coverage, held boundaries). Only emit `gaia-post` / `scripts/add_post.py` output in `publish-draft` mode or after explicit `website-production-publish` approval.
+6. **[Judgment - advisory] Audit `optimizationMetrics` and prepare draft post:** Review `optimizationMetrics` including failure hotspots, repeated work/rechecks, stale or unknown source coverage, queue/PR throughput and latency, projection drift, observable fanout/tokens/time, and prioritized evidence-backed recommendations distinguishing safe automation/refactors (`safe-automation-refactor`, `humanGated: false`) from gated policy/schema redesigns (`policy-or-schema-gate`, `humanGated: true`) without automating human gates. Only emit `gaia-post` / `scripts/add_post.py` output in `publish-draft` mode or after explicit `website-production-publish` approval.
 
 ## Governance Ownership and Known Coverage Limits
 

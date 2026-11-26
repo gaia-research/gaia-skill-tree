@@ -2,20 +2,33 @@
 
 from __future__ import annotations
 
+import re
+from datetime import datetime, timezone
 from typing import Any
 
 from .schema import (
+    ACTIVITY_CATEGORIES,
+    HEX64_RE,
     HUMAN_GATED_BOUNDARIES,
     ITEM_STAGES,
     RANK_KINDS,
     compute_finding_id,
     compute_inventory_digest,
     compute_snapshot_digest,
+    format_utc_timestamp,
     normalize_url,
+    parse_utc_timestamp,
 )
 
+_MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 _RANK_KINDS = RANK_KINDS
-_DICT_INPUT_KEYS = ("dispositions", "metaSweep", "publicSurfaceVerification")
+_DICT_INPUT_KEYS = (
+    "dispositions",
+    "metaSweep",
+    "publicSurfaceVerification",
+    "activitySources",
+    "optimizationTelemetry",
+)
 _INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
     "upstreamUpdates": ("upstream-update", "observation"),
     "challengerLeads": ("challenger-lead", "candidate-lead"),
@@ -155,94 +168,191 @@ def _validate_snapshot_mapping(mapping: Any, label: str) -> str | None:
     return None
 
 
+def _extract_baseline_provenance(
+    baseline: dict[str, Any],
+    *,
+    target_month: str | None = None,
+    month_end_dt: datetime | None = None,
+    now_dt: datetime | None = None,
+) -> tuple[dict[str, str] | None, list[str]]:
+    """Validate and extract temporal provenance from a baseline snapshot."""
+    errors: list[str] = []
+
+    raw_sha = baseline.get("sourceSha")
+    if raw_sha is None and isinstance(baseline.get("sourceSnapshot"), dict):
+        raw_sha = baseline["sourceSnapshot"].get("sourceSha")
+    source_sha = ""
+    if not isinstance(raw_sha, str) or not raw_sha.strip() or raw_sha.strip() == "unknown":
+        errors.append("baseline requires non-empty sourceSha (not 'unknown')")
+    else:
+        source_sha = raw_sha.strip()
+
+    raw_as_of = baseline.get("asOfUtc")
+    if raw_as_of is None:
+        raw_as_of = baseline.get("snapshotAtUtc")
+    if raw_as_of is None and isinstance(baseline.get("cutoff"), dict):
+        raw_as_of = baseline["cutoff"].get("runAtUtc")
+    as_of_utc = ""
+    if not isinstance(raw_as_of, str) or not raw_as_of.strip():
+        errors.append("baseline requires strict RFC3339 UTC timestamp 'asOfUtc' or 'snapshotAtUtc'")
+    else:
+        try:
+            as_of_dt = parse_utc_timestamp(raw_as_of)
+        except ValueError as exc:
+            errors.append(f"baseline asOfUtc invalid: {exc}")
+        else:
+            as_of_utc = format_utc_timestamp(as_of_dt)
+            if month_end_dt is not None and as_of_dt > month_end_dt:
+                errors.append(
+                    f"baseline asOfUtc ({as_of_utc}) post-dates monthEndUtc ({format_utc_timestamp(month_end_dt)})"
+                )
+            effective_now = now_dt or datetime.now(timezone.utc)
+            if as_of_dt > effective_now:
+                errors.append(
+                    f"baseline asOfUtc ({as_of_utc}) cannot be in the future relative to {format_utc_timestamp(effective_now)}"
+                )
+
+    raw_month = baseline.get("month")
+    baseline_month = ""
+    if not isinstance(raw_month, str) or not _MONTH_RE.fullmatch(raw_month.strip()):
+        errors.append("baseline requires valid 'month' in YYYY-MM format")
+    else:
+        baseline_month = raw_month.strip()
+        if target_month and baseline_month > target_month:
+            errors.append(
+                f"baseline month {baseline_month!r} cannot post-date target month {target_month!r}"
+            )
+
+    if errors:
+        return None, errors
+    return {
+        "sourceSha": source_sha,
+        "asOfUtc": as_of_utc,
+        "month": baseline_month,
+    }, []
+
+
 def _extract_baseline_snapshot(
     baseline: Any,
-) -> tuple[dict[str, dict[str, dict[str, Any]]] | None, bool, list[str], str]:
-    """Validate and extract baseline snapshot.
+    *,
+    target_month: str | None = None,
+    month_end_dt: datetime | None = None,
+    now_dt: datetime | None = None,
+) -> tuple[
+    dict[str, dict[str, dict[str, Any]]] | None,
+    bool,
+    list[str],
+    str,
+    dict[str, str] | None,
+]:
+    """Validate and extract baseline snapshot and temporal provenance.
 
-    Returns ``(snapshot, baseline_provided, errors, status)`` where status is
-    ``'missing'``, ``'invalid'``, or ``'valid'``.
+    Returns ``(snapshot, baseline_provided, errors, status, provenance)`` where
+    status is ``'missing'``, ``'invalid'``, or ``'valid'``.
     """
     if baseline is None:
-        return None, False, ["missing baseline snapshot"], "missing"
+        return None, False, ["missing baseline snapshot"], "missing", None
     if not isinstance(baseline, dict):
-        return None, False, ["baseline must be a JSON object/dict"], "invalid"
+        return None, False, ["baseline must be a JSON object/dict"], "invalid", None
+
+    prov, prov_errors = _extract_baseline_provenance(
+        baseline,
+        target_month=target_month,
+        month_end_dt=month_end_dt,
+        now_dt=now_dt,
+    )
+
+    struct_errors: list[str] = []
+    snap: dict[str, dict[str, dict[str, Any]]] | None = None
+    verified_digest = ""
 
     if "coverage" in baseline:
         cov = baseline["coverage"]
         if not isinstance(cov, dict):
-            return None, False, ["baseline.coverage must be an object/dict"], "invalid"
-        err = _validate_records_list(cov.get("records"), "baseline.coverage.records")
-        if err:
-            return None, False, [err], "invalid"
-        recomputed = compute_inventory_digest(cov["records"])
-        if "inventoryDigest" in cov:
-            claimed = cov.get("inventoryDigest")
-            if not isinstance(claimed, str) or claimed != recomputed:
-                return (
-                    None,
-                    False,
-                    [f"baseline.coverage.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"],
-                    "invalid",
-                )
-        snap_section = baseline.get("sourceSnapshot")
-        if isinstance(snap_section, dict) and "inventoryDigest" in snap_section:
-            snap_digest = snap_section.get("inventoryDigest")
-            if not isinstance(snap_digest, str) or snap_digest != recomputed:
-                return (
-                    None,
-                    False,
-                    [f"baseline.sourceSnapshot.inventoryDigest mismatch: expected {recomputed}, got {snap_digest!r}"],
-                    "invalid",
-                )
-        return _snapshot_from_coverage(cov), True, [], "valid"
+            struct_errors.append("baseline.coverage must be an object/dict")
+        else:
+            err = _validate_records_list(cov.get("records"), "baseline.coverage.records")
+            if err:
+                struct_errors.append(err)
+            else:
+                recomputed = compute_inventory_digest(cov["records"])
+                claimed = cov.get("inventoryDigest") if "inventoryDigest" in cov else baseline.get("inventoryDigest")
+                if not isinstance(claimed, str) or not HEX64_RE.fullmatch(claimed):
+                    struct_errors.append("baseline.coverage requires valid 64-char hex inventoryDigest")
+                elif claimed != recomputed:
+                    struct_errors.append(
+                        f"baseline.coverage.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"
+                    )
+                snap_section = baseline.get("sourceSnapshot")
+                if isinstance(snap_section, dict) and "inventoryDigest" in snap_section:
+                    snap_digest = snap_section.get("inventoryDigest")
+                    if not isinstance(snap_digest, str) or snap_digest != recomputed:
+                        struct_errors.append(
+                            f"baseline.sourceSnapshot.inventoryDigest mismatch: expected {recomputed}, got {snap_digest!r}"
+                        )
+                if not struct_errors:
+                    snap = _snapshot_from_coverage(cov)
+                    verified_digest = recomputed
 
-    if "records" in baseline:
+    elif "records" in baseline:
         err = _validate_records_list(baseline.get("records"), "baseline.records")
         if err:
-            return None, False, [err], "invalid"
-        if "inventoryDigest" in baseline:
-            claimed = baseline.get("inventoryDigest")
+            struct_errors.append(err)
+        else:
             recomputed = compute_inventory_digest(baseline["records"])
-            if not isinstance(claimed, str) or claimed != recomputed:
-                return (
-                    None,
-                    False,
-                    [f"baseline.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"],
-                    "invalid",
+            claimed = baseline.get("inventoryDigest")
+            if not isinstance(claimed, str) or not HEX64_RE.fullmatch(claimed):
+                struct_errors.append("baseline.records requires valid 64-char hex inventoryDigest")
+            elif claimed != recomputed:
+                struct_errors.append(
+                    f"baseline.inventoryDigest mismatch: expected {recomputed}, got {claimed!r}"
                 )
-        return _snapshot_from_coverage(baseline), True, [], "valid"
+            if not struct_errors:
+                snap = _snapshot_from_coverage(baseline)
+                verified_digest = recomputed
 
-    if "generics" in baseline or "namedSkills" in baseline:
+    elif "generics" in baseline or "namedSkills" in baseline:
         gen_err = _validate_snapshot_mapping(baseline.get("generics"), "generics")
         if gen_err:
-            return None, False, [gen_err], "invalid"
+            struct_errors.append(gen_err)
         named_err = _validate_snapshot_mapping(baseline.get("namedSkills"), "namedSkills")
         if named_err:
-            return None, False, [named_err], "invalid"
-        snap = {
-            "generics": dict(baseline["generics"]),
-            "namedSkills": dict(baseline["namedSkills"]),
-        }
-        if "snapshotDigest" in baseline or "inventoryDigest" in baseline:
-            digest_key = "snapshotDigest" if "snapshotDigest" in baseline else "inventoryDigest"
-            claimed = baseline.get(digest_key)
-            recomputed = compute_snapshot_digest(snap)
-            if not isinstance(claimed, str) or claimed != recomputed:
-                return (
-                    None,
-                    False,
-                    [f"baseline.{digest_key} mismatch: expected {recomputed}, got {claimed!r}"],
-                    "invalid",
-                )
-        return snap, True, [], "valid"
+            struct_errors.append(named_err)
+        if not struct_errors:
+            candidate_snap = {
+                "generics": dict(baseline["generics"]),
+                "namedSkills": dict(baseline["namedSkills"]),
+            }
+            recomputed = compute_snapshot_digest(candidate_snap)
+            has_digest_key = "snapshotDigest" in baseline or "inventoryDigest" in baseline
+            if not has_digest_key:
+                struct_errors.append("baseline requires 'snapshotDigest' or 'inventoryDigest'")
+            for digest_key in ("snapshotDigest", "inventoryDigest"):
+                if digest_key in baseline:
+                    claimed = baseline.get(digest_key)
+                    if not isinstance(claimed, str) or not HEX64_RE.fullmatch(claimed):
+                        struct_errors.append(
+                            f"baseline.{digest_key} must be a valid 64-char hex digest"
+                        )
+                    elif claimed != recomputed:
+                        struct_errors.append(
+                            f"baseline.{digest_key} mismatch: expected {recomputed}, got {claimed!r}"
+                        )
+            if not struct_errors:
+                snap = candidate_snap
+                verified_digest = recomputed
 
-    return (
-        None,
-        False,
-        ["baseline lacks valid 'coverage', 'records', or 'generics'/'namedSkills' mappings"],
-        "invalid",
-    )
+    else:
+        struct_errors.append(
+            "baseline lacks valid 'coverage', 'records', or 'generics'/'namedSkills' mappings"
+        )
+
+    all_errors = [*struct_errors, *prov_errors]
+    if all_errors or snap is None or prov is None:
+        return None, False, all_errors, "invalid", None
+
+    provenance = {**prov, "digest": verified_digest}
+    return snap, True, [], "valid", provenance
 
 
 def _diff_inventory(
@@ -470,15 +580,274 @@ def _normalize_input_item(
     return dedupe_key, item
 
 
+def _validate_activity_sources(
+    raw_inputs: dict[str, Any],
+    reconciliation_errors: list[str],
+) -> tuple[dict[str, dict[str, Any]], bool]:
+    """Validate explicit activity category lists and per-source check receipts."""
+    ok = True
+    for category in ACTIVITY_CATEGORIES:
+        if category not in raw_inputs:
+            reconciliation_errors.append(f"missing activity category '{category}'")
+            ok = False
+
+    validated_sources: dict[str, dict[str, Any]] = {}
+    if "activitySources" not in raw_inputs:
+        reconciliation_errors.append("missing required inputs.activitySources coverage receipts")
+        return validated_sources, False
+
+    raw_sources = raw_inputs.get("activitySources")
+    if not isinstance(raw_sources, dict):
+        return validated_sources, False
+
+    for extra_key in raw_sources:
+        if extra_key not in ACTIVITY_CATEGORIES:
+            reconciliation_errors.append(
+                f"unknown inputs.activitySources category {extra_key!r}"
+            )
+            ok = False
+
+    for category in ACTIVITY_CATEGORIES:
+        src_entry = raw_sources.get(category)
+        if not isinstance(src_entry, dict):
+            reconciliation_errors.append(
+                f"inputs.activitySources.{category} missing or not an object/dict"
+            )
+            ok = False
+            continue
+        checked_ok = src_entry.get("checked") is True
+        if not checked_ok:
+            reconciliation_errors.append(
+                f"inputs.activitySources.{category}.checked must be True"
+            )
+            ok = False
+
+        raw_checked_at = src_entry.get("checkedAtUtc")
+        checked_at_utc = ""
+        if not isinstance(raw_checked_at, str) or not raw_checked_at.strip():
+            reconciliation_errors.append(
+                f"inputs.activitySources.{category}.checkedAtUtc missing or empty"
+            )
+            ok = False
+        else:
+            try:
+                checked_at_utc = format_utc_timestamp(parse_utc_timestamp(raw_checked_at))
+            except ValueError as exc:
+                reconciliation_errors.append(
+                    f"inputs.activitySources.{category}.checkedAtUtc invalid: {exc}"
+                )
+                ok = False
+
+        raw_receipt = src_entry.get("receipt")
+        receipt_ok = isinstance(raw_receipt, str) and bool(raw_receipt.strip())
+        if not receipt_ok:
+            reconciliation_errors.append(
+                f"inputs.activitySources.{category}.receipt missing or empty"
+            )
+            ok = False
+
+        if checked_ok and checked_at_utc and receipt_ok:
+            validated_sources[category] = {
+                "checked": True,
+                "checkedAtUtc": checked_at_utc,
+                "receipt": raw_receipt.strip(),
+            }
+
+    return validated_sources, ok
+
+
+def _build_optimization_metrics(
+    *,
+    duplicate_input_count: int,
+    coverage_manifest: dict[str, Any],
+    human_gated_holds: list[dict[str, Any]],
+    challenger_leads: list[dict[str, Any]],
+    approved_consequences: list[dict[str, Any]],
+    reconciliation_errors: list[str],
+    raw_inputs: dict[str, Any],
+    parity: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Build full optimization audit counts, telemetry, and prioritized recommendations."""
+    dup_ev = int(coverage_manifest.get("duplicateEvidenceCount", 0) or 0)
+    malformed_ev = int(coverage_manifest.get("malformedEvidenceCount", 0) or 0)
+    missing_cov = len(coverage_manifest.get("missingCoverage", []))
+    holds_count = len(human_gated_holds)
+    challengers_count = len(challenger_leads)
+    approved_count = len(approved_consequences)
+
+    raw_tel = (
+        raw_inputs.get("optimizationTelemetry")
+        if isinstance(raw_inputs.get("optimizationTelemetry"), dict)
+        else {}
+    )
+
+    hotspots: list[str] = []
+    if malformed_ev > 0:
+        hotspots.append(f"malformed-evidence ({malformed_ev} item(s))")
+    if missing_cov > 0:
+        hotspots.append(f"missing-coverage ({missing_cov} record(s))")
+    if parity is not None and (parity.get("passed") is not True or parity.get("mismatches")):
+        hotspots.append(f"projection-parity ({len(parity.get('mismatches', []))} mismatch(es))")
+    if holds_count > 0:
+        hotspots.append(f"human-gated-holds ({holds_count} held item(s))")
+    if challengers_count > 0:
+        hotspots.append(f"contested-challengers ({challengers_count} isolated without penalty)")
+    if reconciliation_errors:
+        hotspots.append(f"reconciliation-errors ({len(reconciliation_errors)} error(s))")
+    supplied_hotspots = raw_tel.get("failureHotspots")
+    if isinstance(supplied_hotspots, list):
+        for entry in supplied_hotspots:
+            if isinstance(entry, str) and entry.strip() and entry.strip() not in hotspots:
+                hotspots.append(entry.strip())
+
+    def _tel_val(key: str) -> Any:
+        val = raw_tel.get(key)
+        return val if val is not None else "not-observed"
+
+    pipeline_telemetry = {
+        "queueThroughput": _tel_val("queueThroughput"),
+        "prLatencyHours": _tel_val("prLatencyHours"),
+        "repeatedWorkCount": duplicate_input_count + dup_ev,
+        "failureHotspots": hotspots,
+        "agentFanoutCount": _tel_val("agentFanoutCount"),
+        "tokensObserved": _tel_val("tokensObserved"),
+        "durationSeconds": _tel_val("durationSeconds"),
+    }
+
+    recommendations: list[dict[str, Any]] = []
+    if malformed_ev > 0:
+        recommendations.append(
+            {
+                "priority": "P0",
+                "category": "safe-automation-refactor",
+                "action": "Enforce pre-closeout evidence URL and canonical type linting",
+                "detail": (
+                    f"Detected {malformed_ev} malformed evidence/link item(s); reject tree/ URLs "
+                    "and non-canonical types during pre-commit validation."
+                ),
+                "humanGated": False,
+            }
+        )
+    if missing_cov > 0 or reconciliation_errors:
+        recommendations.append(
+            {
+                "priority": "P0",
+                "category": "safe-automation-refactor",
+                "action": "Backfill missing per-record disposition receipts and activity source proofs",
+                "detail": (
+                    f"Detected {missing_cov} missing-coverage record(s) and "
+                    f"{len(reconciliation_errors)} reconciliation error(s) blocking fail-closed certification."
+                ),
+                "humanGated": False,
+            }
+        )
+    if duplicate_input_count > 0 or dup_ev > 0:
+        recommendations.append(
+            {
+                "priority": "P1",
+                "category": "safe-automation-refactor",
+                "action": "Collapse normalized trailing-slash and alias duplicates at intake",
+                "detail": (
+                    f"Detected {duplicate_input_count} duplicate input(s) and {dup_ev} intra-skill "
+                    "duplicate evidence row(s); canonicalize URLs and evidence aliases earlier."
+                ),
+                "humanGated": False,
+            }
+        )
+    if holds_count > 0:
+        recommendations.append(
+            {
+                "priority": "P1",
+                "category": "policy-or-schema-gate",
+                "action": "Review and ratify or close held human-gated proposals",
+                "detail": (
+                    f"{holds_count} proposal(s) remain held at human-gated boundaries; require explicit "
+                    "maintainer/founder approval and never automate boundary sign-off."
+                ),
+                "humanGated": True,
+            }
+        )
+    if challengers_count > 0:
+        recommendations.append(
+            {
+                "priority": "P2",
+                "category": "policy-or-schema-gate",
+                "action": "Adjudicate contested challenger leads via ev-pipeline and gaia-audit",
+                "detail": (
+                    f"{challengers_count} challenger lead(s) remain isolated at contested-no-penalty "
+                    "pending verified benchmark/evidence review."
+                ),
+                "humanGated": True,
+            }
+        )
+    recommendations.append(
+        {
+            "priority": "P3",
+            "category": "safe-automation-refactor",
+            "action": "Reuse immutable inventory and snapshot digests across --resume runs",
+            "detail": (
+                "Cache verified content and inventory digests in checkpoint.json to avoid "
+                "re-hashing unchanged canonical trees on post-cutoff finalization."
+            ),
+            "humanGated": False,
+        }
+    )
+    recommendations.append(
+        {
+            "priority": "P3",
+            "category": "policy-or-schema-gate",
+            "action": "Address deferred Issue #1353 pre-ingest discovery coverage gap",
+            "detail": (
+                "Pre-ingest packets and seed provenance remain deferred under RFC3 §3.7 / GAP9 "
+                "pending explicit schema and governance adoption."
+            ),
+            "humanGated": True,
+        }
+    )
+
+    return {
+        "duplicateInputCount": duplicate_input_count,
+        "duplicateEvidenceCount": dup_ev,
+        "malformedEvidenceCount": malformed_ev,
+        "missingCoverageCount": missing_cov,
+        "holdsCount": holds_count,
+        "contestedChallengerCount": challengers_count,
+        "approvedConsequenceCount": approved_count,
+        "preIngestGapTracked": 1353,
+        "pipelineTelemetry": pipeline_telemetry,
+        "prioritizedRecommendations": recommendations,
+    }
+
+
 def reconcile_monthly_changes(
     coverage_manifest: dict[str, Any],
     baseline: Any = None,
     inputs: Any = None,
+    *,
+    cutoff: dict[str, Any] | None = None,
+    parity: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Reconcile monthly inventory changes, deduplicate inputs, and isolate human-gated holds."""
+    target_month = str(cutoff.get("month")) if isinstance(cutoff, dict) and cutoff.get("month") else None
+    month_end_dt = (
+        parse_utc_timestamp(cutoff["monthEndUtc"])
+        if isinstance(cutoff, dict) and isinstance(cutoff.get("monthEndUtc"), str)
+        else None
+    )
+    now_dt = (
+        parse_utc_timestamp(cutoff["runAtUtc"])
+        if isinstance(cutoff, dict) and isinstance(cutoff.get("runAtUtc"), str)
+        else None
+    )
+
     current_snap = _snapshot_from_coverage(coverage_manifest)
-    baseline_snap, baseline_provided, baseline_errors, baseline_status = (
-        _extract_baseline_snapshot(baseline)
+    baseline_snap, baseline_provided, baseline_errors, baseline_status, baseline_provenance = (
+        _extract_baseline_snapshot(
+            baseline,
+            target_month=target_month,
+            month_end_dt=month_end_dt,
+            now_dt=now_dt,
+        )
     )
     delta = _diff_inventory(current_snap, baseline_snap)
 
@@ -514,6 +883,12 @@ def reconcile_monthly_changes(
             elif not isinstance(raw_inputs[dict_key], dict):
                 reconciliation_errors.append(f"inputs.{dict_key} must be an object/dict")
                 reconciliation_complete = False
+
+    validated_activity_sources, activity_sources_ok = _validate_activity_sources(
+        raw_inputs, reconciliation_errors
+    )
+    if not activity_sources_ok:
+        reconciliation_complete = False
 
     for category in _INPUT_CATEGORY_DEFAULTS:
         if category not in raw_inputs:
@@ -646,21 +1021,23 @@ def reconcile_monthly_changes(
     else:
         month_profile = "active-changes"
 
-    optimization_metrics = {
-        "duplicateInputCount": duplicate_input_count,
-        "duplicateEvidenceCount": coverage_manifest.get("duplicateEvidenceCount", 0),
-        "malformedEvidenceCount": coverage_manifest.get("malformedEvidenceCount", 0),
-        "missingCoverageCount": len(coverage_manifest.get("missingCoverage", [])),
-        "holdsCount": len(human_gated_holds),
-        "contestedChallengerCount": len(challenger_leads),
-        "approvedConsequenceCount": len(approved_consequences),
-        "preIngestGapTracked": 1353,
-    }
+    optimization_metrics = _build_optimization_metrics(
+        duplicate_input_count=duplicate_input_count,
+        coverage_manifest=coverage_manifest,
+        human_gated_holds=human_gated_holds,
+        challenger_leads=challenger_leads,
+        approved_consequences=approved_consequences,
+        reconciliation_errors=reconciliation_errors,
+        raw_inputs=raw_inputs,
+        parity=parity,
+    )
 
     return {
         "monthProfile": month_profile,
         "reconciliationComplete": reconciliation_complete,
         "reconciliationErrors": reconciliation_errors,
+        "baselineProvenance": baseline_provenance,
+        "activitySources": validated_activity_sources,
         "inventoryDelta": delta,
         "reconciledItems": deduped_items,
         "challengerLeads": challenger_leads,

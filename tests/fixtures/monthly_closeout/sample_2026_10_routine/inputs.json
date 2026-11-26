@@ -98,5 +98,39 @@
       "boundary": "website-production-publish",
       "notes": "Production site publish awaits founder approval."
     }
-  ]
+  ],
+  "issuesAndPrs": [],
+  "stewardReceipts": [],
+  "activitySources": {
+    "upstreamUpdates": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-upstream-updates-2026-10"
+    },
+    "challengerLeads": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-challenger-leads-2026-10"
+    },
+    "metaFindings": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-meta-findings-2026-10"
+    },
+    "intakeQueue": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-intake-queue-2026-10"
+    },
+    "issuesAndPrs": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-issues-prs-2026-10"
+    },
+    "stewardReceipts": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-steward-receipts-2026-10"
+    }
+  }
 }

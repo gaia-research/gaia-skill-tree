@@ -34,6 +34,7 @@ from .schema import (
     SCHEMA_VERSION,
     compute_cutoff_window,
     compute_finding_id,
+    format_utc_timestamp,
     normalize_url,
     parse_utc_timestamp,
 )
@@ -45,13 +46,17 @@ def _verify_source_snapshot(
     *,
     is_fixture: bool = False,
     generator_repo_sha: str | None = None,
+    cutoff: dict[str, Any] | None = None,
+    clock_override_applied: bool = False,
 ) -> dict[str, Any]:
-    """Verify source snapshot against git HEAD/cleanliness or explicit fixture SHA."""
+    """Verify source snapshot against git HEAD/cleanliness/timestamp or explicit fixture SHA."""
     resolved_root = repo_root.resolve()
     cleaned_explicit = explicit_sha.strip() if isinstance(explicit_sha, str) else ""
     snapshot_errors: list[str] = []
     dirty_canonical_paths: list[str] = []
     head_sha: str | None = None
+    head_commit_at_utc: str | None = None
+    head_commit_dt: datetime | None = None
     is_git_repo = False
 
     try:
@@ -67,6 +72,9 @@ def _verify_source_snapshot(
     except OSError:
         is_git_repo = False
 
+    if clock_override_applied and not is_fixture:
+        snapshot_errors.append("--now clock override is only permitted with --fixture")
+
     if is_git_repo:
         head_res = subprocess.run(
             ["git", "-C", str(resolved_root), "rev-parse", "HEAD"],
@@ -78,6 +86,36 @@ def _verify_source_snapshot(
             head_sha = head_res.stdout.strip()
         else:
             snapshot_errors.append("failed to resolve git HEAD")
+
+        date_res = subprocess.run(
+            ["git", "-C", str(resolved_root), "show", "-s", "--format=%cI", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if date_res.returncode == 0 and date_res.stdout.strip():
+            try:
+                parsed_commit_dt = datetime.fromisoformat(date_res.stdout.strip())
+                if parsed_commit_dt.tzinfo is None:
+                    raise ValueError("commit timestamp lacks timezone offset")
+                head_commit_dt = parsed_commit_dt.astimezone(timezone.utc)
+                head_commit_at_utc = format_utc_timestamp(head_commit_dt)
+            except ValueError as exc:
+                snapshot_errors.append(f"failed to parse git HEAD commit timestamp: {exc}")
+        else:
+            snapshot_errors.append("failed to resolve git HEAD commit timestamp")
+
+        if head_commit_dt is not None and isinstance(cutoff, dict):
+            effective_cutoff_dt = parse_utc_timestamp(cutoff["cutoffUtc"])
+            run_dt = parse_utc_timestamp(cutoff["runAtUtc"])
+            if cutoff.get("cutoffStatus") == "final" and head_commit_dt >= effective_cutoff_dt:
+                snapshot_errors.append(
+                    "HEAD commit timestamp post-dates cutoffUtc; cannot certify as frozen month-end snapshot"
+                )
+            if head_commit_dt > run_dt:
+                snapshot_errors.append(
+                    "HEAD commit timestamp post-dates runAtUtc"
+                )
 
         status_res = subprocess.run(
             ["git", "-C", str(resolved_root), "status", "--porcelain", "--", "registry/", "docs/"],
@@ -127,6 +165,7 @@ def _verify_source_snapshot(
         fixture_snapshot = False
         snapshot_verified = (
             bool(head_sha)
+            and bool(head_commit_at_utc)
             and len(dirty_canonical_paths) == 0
             and len(snapshot_errors) == 0
         )
@@ -168,6 +207,7 @@ def _verify_source_snapshot(
     return {
         "sourceSha": source_sha,
         "headSha": head_sha,
+        "headCommitAtUtc": head_commit_at_utc,
         "repoRoot": repo_root_value,
         "isGitRepo": is_git_repo,
         "fixtureSnapshot": fixture_snapshot,
@@ -486,10 +526,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     repo_root = Path(args.repo_root).resolve()
     out_dir = Path(args.out_dir)
 
+    actual_now = datetime.now(timezone.utc)
+    clock_override_applied = args.now is not None
     now_utc = (
         parse_utc_timestamp(args.now)
-        if args.now
-        else datetime.now(timezone.utc)
+        if clock_override_applied
+        else actual_now
     )
     cutoff = compute_cutoff_window(
         month=args.month,
@@ -497,6 +539,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         tz=args.tz,
         cutoff_override=args.cutoff,
     )
+    cutoff["actualWallClockUtc"] = format_utc_timestamp(actual_now)
+    cutoff["clockOverrideApplied"] = clock_override_applied
 
     baseline = _load_optional_json(args.baseline)
     inputs = _load_optional_json(args.inputs)
@@ -505,7 +549,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     coverage = build_coverage_manifest(repo_root, dispositions=dispositions)
     parity = check_source_projection_parity(repo_root, coverage, now_utc)
     reconciliation = reconcile_monthly_changes(
-        coverage, baseline=baseline, inputs=inputs
+        coverage, baseline=baseline, inputs=inputs, cutoff=cutoff, parity=parity
     )
 
     generator_repo_sha = _resolve_generator_repo_sha()
@@ -514,6 +558,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         args.source_sha,
         is_fixture=bool(args.fixture),
         generator_repo_sha=generator_repo_sha,
+        cutoff=cutoff,
+        clock_override_applied=clock_override_applied,
     )
     source_snapshot["generatorRepoSha"] = generator_repo_sha
     source_snapshot["inventoryDigest"] = coverage["inventoryDigest"]
@@ -607,7 +653,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         "runs": [*prior_runs, current_run_record],
     }
 
-    report_md = render_markdown_report(ledger)
+    validation_errors = validate_closeout_ledger(ledger)
+    report_md = render_markdown_report(ledger, validation_errors=validation_errors)
     paths = write_closeout_artifacts(
         out_dir,
         ledger,
@@ -615,7 +662,6 @@ def _cmd_run(args: argparse.Namespace) -> int:
         report_md,
         write_checkpoint=(checkpoint_error is None),
     )
-    validation_errors = validate_closeout_ledger(ledger)
 
     print(
         f"monthly-closeout: month={cutoff['month']} status={cutoff['cutoffStatus']} "

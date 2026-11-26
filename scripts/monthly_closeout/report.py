@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import calendar
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from .schema import (
+    ACTIVITY_CATEGORIES,
     CUTOFF_STATUSES,
     HEX40_RE,
     HEX64_RE,
@@ -17,12 +17,26 @@ from .schema import (
     ITEM_STAGES,
     MODES,
     RANK_KINDS,
+    RECOMMENDATION_CATEGORIES,
     RECORD_DISPOSITIONS,
+    REQUIRED_PARITY_SURFACES,
+    SCHEMA_VERSION,
     compute_inventory_digest,
+    compute_month_end_utc,
     parse_utc_timestamp,
 )
 
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+_REQUIRED_PARITY_SURFACES_SET = frozenset(REQUIRED_PARITY_SURFACES)
+_REQUIRED_TELEMETRY_KEYS = (
+    "queueThroughput",
+    "prLatencyHours",
+    "repeatedWorkCount",
+    "failureHotspots",
+    "agentFanoutCount",
+    "tokensObserved",
+    "durationSeconds",
+)
 
 
 def _is_nonneg_int(val: Any) -> bool:
@@ -157,8 +171,7 @@ def validate_run_record(
     if month_match:
         yr = int(month_match.group(1))
         mo = int(month_match.group(2))
-        last_day = calendar.monthrange(yr, mo)[1]
-        month_end_dt = datetime(yr, mo, last_day, 23, 59, 59, tzinfo=timezone.utc)
+        month_end_dt = compute_month_end_utc(yr, mo)
         if cutoff_dt is not None and cutoff_dt < month_end_dt:
             errors.append(
                 f"{prefix}[{idx}] cutoffUtc cannot precede monthEndUtc"
@@ -281,6 +294,9 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
         "genericTotal",
         "genericReviewed",
         "genericMissing",
+        "suiteCount",
+        "contributorCount",
+        "evidenceRowTotal",
         "malformedEvidenceCount",
         "coverageComplete",
         "records",
@@ -401,6 +417,11 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
         if rec.get("disposition") not in RECORD_DISPOSITIONS:
             errors.append(f"coverage.records[{idx}] has invalid disposition")
             continue
+        if not _is_nonneg_int(rec.get("evidenceCount")):
+            errors.append(
+                f"coverage.records[{idx}] ({rec.get('kind')}:{rec.get('id')}) "
+                "requires non-negative integer 'evidenceCount'"
+            )
         if rec.get("disposition") != "missing-coverage":
             proof = rec.get("dispositionProof")
             if not isinstance(proof, str) or not proof.strip():
@@ -408,6 +429,34 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
                     f"coverage.records[{idx}] ({rec.get('kind')}:{rec.get('id')}) "
                     "with non-missing disposition requires non-empty 'dispositionProof'"
                 )
+
+    if all(isinstance(r, dict) and _is_nonneg_int(r.get("evidenceCount")) for r in records):
+        expected_ev_total = sum(r["evidenceCount"] for r in records)
+        if coverage["evidenceRowTotal"] != expected_ev_total:
+            errors.append(
+                f"coverage.evidenceRowTotal ({coverage['evidenceRowTotal']}) != "
+                f"sum of record evidenceCount ({expected_ev_total})"
+            )
+
+    expected_suite_count = sum(1 for r in named_records if r.get("isSuite") is True)
+    if coverage["suiteCount"] != expected_suite_count:
+        errors.append(
+            f"coverage.suiteCount ({coverage['suiteCount']}) != "
+            f"derived suite count ({expected_suite_count})"
+        )
+
+    expected_contrib_count = len(
+        {
+            r["contributor"].strip()
+            for r in named_records
+            if isinstance(r.get("contributor"), str) and r["contributor"].strip()
+        }
+    )
+    if coverage["contributorCount"] != expected_contrib_count:
+        errors.append(
+            f"coverage.contributorCount ({coverage['contributorCount']}) != "
+            f"derived contributor count ({expected_contrib_count})"
+        )
 
     inv_digest = coverage.get("inventoryDigest")
     if not isinstance(inv_digest, str) or not HEX64_RE.fullmatch(inv_digest):
@@ -440,6 +489,7 @@ def _validate_snapshot_section(
     snapshot: Any,
     coverage: Any,
     errors: list[str],
+    cutoff: Any = None,
 ) -> None:
     if not isinstance(snapshot, dict):
         errors.append("sourceSnapshot must be an object")
@@ -467,6 +517,8 @@ def _validate_snapshot_section(
             errors.append("sourceSnapshot.snapshotVerified cannot be True with snapshotErrors")
         if snapshot.get("dirtyCanonicalPaths"):
             errors.append("sourceSnapshot.snapshotVerified cannot be True with dirtyCanonicalPaths")
+        if isinstance(cutoff, dict) and cutoff.get("clockOverrideApplied") is True and snapshot.get("fixtureSnapshot") is not True:
+            errors.append("cutoff.clockOverrideApplied=True is only permitted on fixture snapshots")
         if is_git_repo is True:
             head_sha = snapshot.get("headSha")
             if not isinstance(head_sha, str) or not HEX40_RE.fullmatch(head_sha):
@@ -481,6 +533,36 @@ def _validate_snapshot_section(
                 errors.append(
                     "sourceSnapshot.snapshotVerified with isGitRepo=True cannot set fixtureSnapshot=True"
                 )
+            raw_commit_ts = snapshot.get("headCommitAtUtc")
+            if not isinstance(raw_commit_ts, str) or not raw_commit_ts.strip():
+                errors.append(
+                    "sourceSnapshot.snapshotVerified with isGitRepo=True requires headCommitAtUtc"
+                )
+            else:
+                try:
+                    head_commit_dt = parse_utc_timestamp(raw_commit_ts)
+                except ValueError as exc:
+                    errors.append(f"sourceSnapshot.headCommitAtUtc invalid: {exc}")
+                else:
+                    if isinstance(cutoff, dict):
+                        try:
+                            cutoff_dt = parse_utc_timestamp(cutoff.get("cutoffUtc", ""))
+                            run_dt = parse_utc_timestamp(cutoff.get("runAtUtc", ""))
+                        except ValueError:
+                            cutoff_dt = None
+                            run_dt = None
+                        if (
+                            cutoff_dt is not None
+                            and cutoff.get("cutoffStatus") == "final"
+                            and head_commit_dt >= cutoff_dt
+                        ):
+                            errors.append(
+                                "sourceSnapshot.headCommitAtUtc post-dates cutoffUtc on a final snapshot"
+                            )
+                        if run_dt is not None and head_commit_dt > run_dt:
+                            errors.append(
+                                "sourceSnapshot.headCommitAtUtc post-dates cutoff.runAtUtc"
+                            )
         elif is_git_repo is False:
             if snapshot.get("fixtureSnapshot") is not True:
                 errors.append(
@@ -631,6 +713,13 @@ def _validate_parity_section(parity: Any, errors: list[str]) -> None:
         or any(not isinstance(s, str) or not s.strip() for s in checked)
     ):
         errors.append("parity.checkedSurfaces must be a non-empty list of strings")
+    else:
+        missing_surfaces = sorted(_REQUIRED_PARITY_SURFACES_SET - {s.strip() for s in checked})
+        if missing_surfaces:
+            errors.append(
+                "parity.checkedSurfaces missing required canonical surfaces: "
+                + ", ".join(missing_surfaces)
+            )
 
     if parity["passed"] is True and isinstance(mismatches, list) and mismatches:
         errors.append("parity.passed cannot be True with non-empty mismatches")
@@ -677,6 +766,158 @@ def _validate_prior_runs_section(
             )
 
 
+def _validate_reconciliation_provenance_and_opt(
+    reconciliation: dict[str, Any],
+    errors: list[str],
+) -> None:
+    """Validate baseline provenance, activity sources, and optimizationMetrics."""
+    inv_delta = reconciliation.get("inventoryDelta")
+    if not isinstance(inv_delta, dict) or not isinstance(inv_delta.get("baselineProvided"), bool):
+        errors.append("reconciliation.inventoryDelta.baselineProvided must be a boolean")
+
+    if reconciliation.get("reconciliationComplete") is True:
+        if not isinstance(inv_delta, dict) or inv_delta.get("baselineProvided") is not True:
+            errors.append(
+                "reconciliation.reconciliationComplete cannot be True when baselineProvided is not True"
+            )
+        prov = reconciliation.get("baselineProvenance")
+        if not isinstance(prov, dict):
+            errors.append(
+                "reconciliation.reconciliationComplete=True requires baselineProvenance object"
+            )
+        else:
+            p_sha = prov.get("sourceSha")
+            if not isinstance(p_sha, str) or not p_sha.strip() or p_sha.strip() == "unknown":
+                errors.append(
+                    "reconciliation.baselineProvenance.sourceSha must be a non-empty string (not 'unknown')"
+                )
+            raw_as_of = prov.get("asOfUtc")
+            if not isinstance(raw_as_of, str) or not raw_as_of.strip():
+                errors.append("reconciliation.baselineProvenance.asOfUtc is required")
+            else:
+                try:
+                    parse_utc_timestamp(raw_as_of)
+                except ValueError as exc:
+                    errors.append(f"reconciliation.baselineProvenance.asOfUtc invalid: {exc}")
+            p_month = prov.get("month")
+            if not isinstance(p_month, str) or not _MONTH_RE.fullmatch(p_month.strip()):
+                errors.append(
+                    "reconciliation.baselineProvenance.month must be a valid YYYY-MM string"
+                )
+            p_digest = prov.get("digest")
+            if not isinstance(p_digest, str) or not HEX64_RE.fullmatch(p_digest):
+                errors.append(
+                    "reconciliation.baselineProvenance.digest must be a 64-char hex string"
+                )
+
+        act_sources = reconciliation.get("activitySources")
+        if not isinstance(act_sources, dict):
+            errors.append(
+                "reconciliation.reconciliationComplete=True requires activitySources object"
+            )
+        else:
+            for category in ACTIVITY_CATEGORIES:
+                src_entry = act_sources.get(category)
+                if not isinstance(src_entry, dict):
+                    errors.append(
+                        f"reconciliation.activitySources.{category} missing or not an object"
+                    )
+                    continue
+                if src_entry.get("checked") is not True:
+                    errors.append(
+                        f"reconciliation.activitySources.{category}.checked must be True"
+                    )
+                raw_checked_at = src_entry.get("checkedAtUtc")
+                if not isinstance(raw_checked_at, str) or not raw_checked_at.strip():
+                    errors.append(
+                        f"reconciliation.activitySources.{category}.checkedAtUtc is required"
+                    )
+                else:
+                    try:
+                        parse_utc_timestamp(raw_checked_at)
+                    except ValueError as exc:
+                        errors.append(
+                            f"reconciliation.activitySources.{category}.checkedAtUtc invalid: {exc}"
+                        )
+                src_receipt = src_entry.get("receipt")
+                if not isinstance(src_receipt, str) or not src_receipt.strip():
+                    errors.append(
+                        f"reconciliation.activitySources.{category}.receipt must be a non-empty string"
+                    )
+
+    opt = reconciliation.get("optimizationMetrics")
+    if not isinstance(opt, dict):
+        errors.append("reconciliation.optimizationMetrics must be an object")
+        return
+
+    tel = opt.get("pipelineTelemetry")
+    if not isinstance(tel, dict):
+        errors.append("reconciliation.optimizationMetrics.pipelineTelemetry must be an object")
+    else:
+        for tel_key in _REQUIRED_TELEMETRY_KEYS:
+            if tel_key not in tel:
+                errors.append(
+                    f"reconciliation.optimizationMetrics.pipelineTelemetry missing key {tel_key!r}"
+                )
+        if "failureHotspots" in tel and not isinstance(tel.get("failureHotspots"), list):
+            errors.append(
+                "reconciliation.optimizationMetrics.pipelineTelemetry.failureHotspots must be a list"
+            )
+
+    recs = opt.get("prioritizedRecommendations")
+    if not isinstance(recs, list):
+        errors.append(
+            "reconciliation.optimizationMetrics.prioritizedRecommendations must be a list"
+        )
+    else:
+        for idx, rec in enumerate(recs):
+            if not isinstance(rec, dict):
+                errors.append(
+                    f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}] must be an object"
+                )
+                continue
+            for field in ("priority", "action", "detail"):
+                val = rec.get(field)
+                if not isinstance(val, str) or not val.strip():
+                    errors.append(
+                        f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}] requires non-empty string {field!r}"
+                    )
+            cat = rec.get("category")
+            if cat not in RECOMMENDATION_CATEGORIES:
+                errors.append(
+                    f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}] has invalid category {cat!r}"
+                )
+            hg = rec.get("humanGated")
+            if not isinstance(hg, bool):
+                errors.append(
+                    f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}].humanGated must be a boolean"
+                )
+            elif cat == "safe-automation-refactor" and hg is not False:
+                errors.append(
+                    f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}] safe-automation-refactor cannot set humanGated=True"
+                )
+            elif cat == "policy-or-schema-gate" and hg is not True:
+                errors.append(
+                    f"reconciliation.optimizationMetrics.prioritizedRecommendations[{idx}] policy-or-schema-gate must set humanGated=True"
+                )
+
+        has_signals = any(
+            _is_nonneg_int(opt.get(k)) and opt[k] > 0
+            for k in (
+                "duplicateInputCount",
+                "duplicateEvidenceCount",
+                "malformedEvidenceCount",
+                "missingCoverageCount",
+                "holdsCount",
+                "contestedChallengerCount",
+            )
+        ) or bool(reconciliation.get("reconciledItems"))
+        if has_signals and len(recs) == 0:
+            errors.append(
+                "reconciliation.optimizationMetrics.prioritizedRecommendations cannot be empty when findings, duplicates, or holds exist"
+            )
+
+
 def _hold_identity(item: dict[str, Any]) -> tuple[Any, Any, Any, Any]:
     return (
         item.get("kind"),
@@ -698,6 +939,11 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     if errors:
         return errors
 
+    if ledger["schemaVersion"] != SCHEMA_VERSION:
+        errors.append(
+            f"Invalid schemaVersion {ledger['schemaVersion']!r}; expected {SCHEMA_VERSION!r}"
+        )
+
     if ledger["mode"] not in MODES:
         errors.append(f"Invalid mode {ledger['mode']!r}; expected one of {MODES}")
 
@@ -713,6 +959,15 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         status = cutoff.get("cutoffStatus")
         if status not in CUTOFF_STATUSES:
             errors.append(f"Invalid cutoffStatus {status!r}")
+        if "clockOverrideApplied" in cutoff and not isinstance(
+            cutoff.get("clockOverrideApplied"), bool
+        ):
+            errors.append("cutoff.clockOverrideApplied must be a boolean")
+        if "actualWallClockUtc" in cutoff:
+            try:
+                parse_utc_timestamp(cutoff.get("actualWallClockUtc", ""))
+            except ValueError as exc:
+                errors.append(f"Invalid cutoff.actualWallClockUtc: {exc}")
         try:
             parse_utc_timestamp(cutoff.get("windowStartUtc", ""))
             run_at = parse_utc_timestamp(cutoff.get("runAtUtc", ""))
@@ -725,13 +980,12 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
             else:
                 yr = int(month_match.group(1))
                 mo = int(month_match.group(2))
-                last_day = calendar.monthrange(yr, mo)[1]
-                expected_month_end = datetime(yr, mo, last_day, 23, 59, 59, tzinfo=timezone.utc)
+                expected_month_end = compute_month_end_utc(yr, mo)
                 if "monthEndUtc" in cutoff:
                     month_end = parse_utc_timestamp(cutoff.get("monthEndUtc", ""))
                     if month_end != expected_month_end:
                         errors.append(
-                            f"cutoff.monthEndUtc {cutoff.get('monthEndUtc')!r} does not match calendar end of {ledger['month']}"
+                            f"cutoff.monthEndUtc {cutoff.get('monthEndUtc')!r} does not match exclusive next-month UTC boundary of {ledger['month']}"
                         )
                 else:
                     month_end = expected_month_end
@@ -754,7 +1008,7 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     else:
         _validate_coverage_section(coverage, errors)
 
-    _validate_snapshot_section(snapshot, coverage, errors)
+    _validate_snapshot_section(snapshot, coverage, errors, cutoff=cutoff)
 
     reconciliation = ledger["reconciliation"]
     audit_cov = ledger["auditCoverage"]
@@ -774,6 +1028,8 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
 
         if not isinstance(reconciliation.get("reconciliationErrors", []), list):
             errors.append("reconciliation.reconciliationErrors must be a list")
+
+        _validate_reconciliation_provenance_and_opt(reconciliation, errors)
 
         if reconciliation.get("monthProfile") == "quiet-no-change":
             inv_delta = reconciliation.get("inventoryDelta") or {}
@@ -984,7 +1240,11 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     return errors
 
 
-def render_markdown_report(ledger: dict[str, Any]) -> str:
+def render_markdown_report(
+    ledger: dict[str, Any],
+    *,
+    validation_errors: list[str] | None = None,
+) -> str:
     """Render an academic-template-compatible Markdown closeout report."""
     month = ledger["month"]
     cutoff = ledger["cutoff"]
@@ -1099,6 +1359,8 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             f"| Month End (UTC) | `{cutoff.get('monthEndUtc', cutoff['cutoffUtc'])}` |",
             f"| Cutoff (UTC) | `{cutoff['cutoffUtc']}` |",
             f"| Run At (UTC) | `{cutoff['runAtUtc']}` |",
+            f"| Actual Wall-Clock (UTC) | `{cutoff.get('actualWallClockUtc', cutoff['runAtUtc'])}` |",
+            f"| Clock Override Applied | `{cutoff.get('clockOverrideApplied', False)}` |",
             f"| Cutoff Status | `{cutoff['cutoffStatus']}` |",
             f"| Month Profile | `{reconciliation['monthProfile']}` |",
             f"| Snapshot Verified | `{snapshot.get('snapshotVerified')}` |",
@@ -1235,12 +1497,27 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
         repro_parts.append(f"--baseline {snapshot['baselineDisplay']}")
     if snapshot.get("inputsDisplay"):
         repro_parts.append(f"--inputs {snapshot['inputsDisplay']}")
-    repro_parts.append(f"--now {cutoff['runAtUtc']}")
+    if is_fixture:
+        repro_parts.append(f"--now {cutoff['runAtUtc']}")
     repro_parts.append(f"--source-sha {source_sha}")
     if is_fixture:
         repro_parts.append("--fixture")
     repro_cmd = " ".join(repro_parts)
     ledger_display = f"{out_dir_display.rstrip('/')}/closeout-ledger.json"
+
+    effective_val_errors = (
+        validation_errors if validation_errors is not None else validate_closeout_ledger(ledger)
+    )
+    run_exit_code = (
+        1
+        if (effective_val_errors or verdict == "fail" or ledger.get("checkpointError"))
+        else 0
+    )
+    validate_status = (
+        "PASS (exit 0)"
+        if len(effective_val_errors) == 0
+        else f"FAIL (exit 1; {len(effective_val_errors)} error(s))"
+    )
 
     generator_sha = snapshot.get("generatorRepoSha") or "unavailable"
     if is_fixture:
@@ -1252,6 +1529,10 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
         snapshot_line = (
             f"- Source SHA: `{source_sha}` (Snapshot Verified: `{snapshot.get('snapshotVerified')}`)"
         )
+
+    tel = opt.get("pipelineTelemetry") or {}
+    hotspots = tel.get("failureHotspots") or []
+    recs = opt.get("prioritizedRecommendations") or []
 
     lines.extend(
         [
@@ -1265,14 +1546,51 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             f"| Missing Coverage Items | {opt['missingCoverageCount']} |",
             f"| Contested Challengers Held Without Penalty | {opt['contestedChallengerCount']} |",
             f"| Human-Gated Holds | {opt['holdsCount']} |",
+            f"| Approved Consequences | {opt.get('approvedConsequenceCount', len(approved))} |",
+            "",
+            "### Pipeline Telemetry & Hotspots",
+            "",
+            "| Signal | Value |",
+            "|---|---|",
+            f"| Queue Throughput | `{tel.get('queueThroughput', 'not-observed')}` |",
+            f"| PR Latency (Hours) | `{tel.get('prLatencyHours', 'not-observed')}` |",
+            f"| Repeated Work Count | `{tel.get('repeatedWorkCount', opt['duplicateInputCount'] + opt['duplicateEvidenceCount'])}` |",
+            f"| Agent Fanout Count | `{tel.get('agentFanoutCount', 'not-observed')}` |",
+            f"| Tokens Observed | `{tel.get('tokensObserved', 'not-observed')}` |",
+            f"| Duration (Seconds) | `{tel.get('durationSeconds', 'not-observed')}` |",
+            f"| Failure Hotspots | {', '.join(f'`{h}`' for h in hotspots) if hotspots else '`none`'} |",
+            "",
+            "### Prioritized Optimization Recommendations",
+            "",
+        ]
+    )
+
+    if recs:
+        for rec in recs:
+            lines.append(
+                f"- **[{rec.get('priority', 'P2')}] `{rec.get('category', 'safe-automation-refactor')}`** "
+                f"(`humanGated={rec.get('humanGated')}`): **{rec.get('action', '')}** — {rec.get('detail', '')}"
+            )
+    else:
+        lines.append("- None.")
+
+    lines.extend(
+        [
             "",
             "## Commands, SHAs & Known Limits",
             "",
             snapshot_line,
+        ]
+    )
+    if snapshot.get("headCommitAtUtc"):
+        lines.append(f"- Head Commit Timestamp (UTC): `{snapshot['headCommitAtUtc']}`")
+    lines.extend(
+        [
             f"- Generator Code SHA: `{generator_sha}`",
             f"- Inventory Digest: `{coverage['inventoryDigest']}`",
-            f"- Reproduction Command: `{repro_cmd}`",
-            f"- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger {ledger_display}`",
+            f"- Actual Wall-Clock (UTC): `{cutoff.get('actualWallClockUtc', cutoff['runAtUtc'])}` | Clock Override Applied: `{cutoff.get('clockOverrideApplied', False)}`",
+            f"- Reproduction Command: `{repro_cmd}` (Result: `verdict={verdict}`, `cutoffStatus={cutoff['cutoffStatus']}`, `exit={run_exit_code}`)",
+            f"- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger {ledger_display}` (Result: `{validate_status}`)",
             (
                 "- Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts "
                 "(`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) "

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import calendar
 import hashlib
 import json
 import re
@@ -62,6 +61,23 @@ _RFC3339_UTC_RE = re.compile(
 _MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+ACTIVITY_CATEGORIES = (
+    "upstreamUpdates",
+    "challengerLeads",
+    "metaFindings",
+    "intakeQueue",
+    "issuesAndPrs",
+    "stewardReceipts",
+)
+REQUIRED_PARITY_SURFACES = (
+    "docs/graph/ledger/data.json",
+    "docs/api/v1/leaderboard.json",
+    "docs/graph/named/index.json",
+)
+RECOMMENDATION_CATEGORIES = (
+    "safe-automation-refactor",
+    "policy-or-schema-gate",
+)
 
 
 def normalize_url(url: str) -> str:
@@ -203,6 +219,13 @@ def format_utc_timestamp(dt: datetime) -> str:
     return utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def compute_month_end_utc(year: int, month_num: int) -> datetime:
+    """Return the exclusive next-month UTC boundary (``YYYY-MM-01T00:00:00Z`` of next month)."""
+    if month_num == 12:
+        return datetime(year + 1, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    return datetime(year, month_num + 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+
+
 def compute_cutoff_window(
     month: str,
     now_utc: datetime,
@@ -223,12 +246,9 @@ def compute_cutoff_window(
     run_dt = now_utc.astimezone(timezone.utc)
     year = int(match.group(1))
     month_num = int(match.group(2))
-    last_day = calendar.monthrange(year, month_num)[1]
 
     window_start = datetime(year, month_num, 1, 0, 0, 0, tzinfo=timezone.utc)
-    month_end = datetime(
-        year, month_num, last_day, 23, 59, 59, tzinfo=timezone.utc
-    )
+    month_end = compute_month_end_utc(year, month_num)
     if cutoff_override is not None:
         cutoff_dt = parse_utc_timestamp(cutoff_override)
         if cutoff_dt < window_start:
