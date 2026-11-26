@@ -24,6 +24,10 @@
     if (!hero || !btn) return;
 
     function openWorldTree() {
+      if (window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+        if (window.GaiaArborHome) window.GaiaArborHome.open();
+        return;
+      }
       if (window.gaiaWorldTree && typeof window.gaiaWorldTree.open === 'function') {
         window.gaiaWorldTree.open();
         return;
@@ -35,6 +39,12 @@
 
     btn.addEventListener('click', function () {
       openWorldTree();
+    });
+
+    if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(function () {
+      if (window.GaiaTreeLens.getWorld() === 'arbor' && window.gaiaWorldTree) {
+        window.gaiaWorldTree.close();
+      }
     });
 
     // The supplied gold-tree plate and the live canvas are two layers of one

@@ -2835,6 +2835,10 @@
   }
 
   function openExplorer(id) {
+    if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+      window.GaiaArborHome.select(id);
+      return;
+    }
     var explorerEl = document.getElementById('skillExplorer');
     var isNamedPage = !!(document.body && document.body.classList.contains('named-explorer-page'));
     if (!explorerEl || !isNamedPage) {
@@ -3156,12 +3160,17 @@
     });
 
     function routeHash() {
+      if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+        closeExplorer();
+        return;
+      }
       var decodedHash = decodeURIComponent(location.hash);
       var m = decodedHash.match(/^#explorer\/(.+)$/);
       if (m && m[1].trim()) { openExplorer(m[1].trim()); }
       else { closeExplorer(); }
     }
     window.addEventListener('hashchange', routeHash);
+    if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(routeHash);
     routeHash();
 
     // Focus trap and accessibility for skillExplorer
@@ -3301,6 +3310,10 @@
   ].join('\n');
 
   function openTreeDialog() {
+    if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+      window.GaiaArborHome.open();
+      return;
+    }
     treeDialog.style.cssText = '';
     treeDialogTitle.textContent = 'Gaia Skill Tree';
     window._treeDownloadName = 'gaia-skill-tree.md';
@@ -3611,6 +3624,9 @@
 
   treeNavBtn.addEventListener('click', openTreeDialog);
   treeCloseBtn.addEventListener('click', closeTreeDialog);
+  if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(function () {
+    if (window.GaiaArborHome && window.GaiaTreeLens.getWorld() === 'arbor' && treeDialog.hasAttribute('open')) closeTreeDialog();
+  });
 
   // Landing here via a nav redirect (mobile drawer link, or the desktop
   // "Skill Tree" button on a non-homepage page — see site-nav.js) carries
