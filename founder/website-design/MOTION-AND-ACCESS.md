@@ -1,9 +1,9 @@
 # Motion and Accessibility Specification
 
-**Issue:** [#2484](https://github.com/gaia-research/gaia-skill-tree/issues/2484) (umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), epic [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481))  
-**Branch:** `docs/website-design-intent`  
-**Status:** Design-intent specification for the approved **20 Nov 2026** redesign prototype (`founder/handovers/2026-11-20-skill-tree-redesign/prototype/`). **Describes and aligns; does not decide. No production wiring is authorized here.**  
-**Data snapshot:** **17 Nov 2026** (`prototype/README.md`).
+- **Issue:** [#2484](https://github.com/gaia-research/gaia-skill-tree/issues/2484) (umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), epic [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481))
+- **Branch:** `docs/website-design-intent`
+- **Status:** Design-intent specification for the approved **20 Nov 2026** redesign prototype (`founder/handovers/2026-11-20-skill-tree-redesign/prototype/`). **Describes and aligns; does not decide. No production wiring is authorized here.**
+- **Data snapshot:** **17 Nov 2026** (`prototype/README.md`).
 
 > **Internal naming note:** `Atlas.dc.html`, `atlas.css`, and `.atlas` are internal prototype file and CSS identifiers only. Never use `"Atlas"` or `"Living Atlas"` as a product or page name in visitor-facing copy; the public explorer is **Tree Explorer** (`Explore`).
 

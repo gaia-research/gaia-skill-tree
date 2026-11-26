@@ -31,7 +31,7 @@ Visitors come to **Tree Explorer** to inspect the capability graph spatially and
 
 ## 3. Approved design
 
-Composed inside the shared `.atlas` shell (`../DESIGN-SYSTEM.md`) below the `64px` sticky `.nav` header (`Main.dc.html` L35–73, meeting `docs/agents/fixed-nav-clearance.md` via top clearance of the persistent header above `.ax-top` `padding-block: 2rem 1.25rem`):
+Composed inside the shared `.atlas` shell (`../DESIGN-SYSTEM.md`) below the `64px` `.nav` header (`Main.dc.html` L35–73). **Prototype-to-canon discrepancy (`docs/agents/fixed-nav-clearance.md`):** Relying on nested `.ax-top` `padding-block: 2rem 1.25rem` behind a sticky header without guaranteed top clearance on the outermost body-child container violates `docs/agents/fixed-nav-clearance.md` (which forbids `padding-top: 0` on the outermost body-child container and clearance only on a nested child, and requires `5rem` mobile / `6rem` thin-strip or `8rem` full-shell desktop clearance directly on that outermost container). **Production requirement:** Production wiring under the `position: fixed` site nav must apply `5rem` mobile / `8rem` desktop full-shell top clearance directly on the outermost body-child container:
 
 1. **Header bar (`.ax-top`, shared shell + Tree-owned controls):**
    - Left: `.plate` register (`Plate II · Tree Explorer · 317 capabilities · 436 named` in Yggdrasil; `Instrument · Arbor I · prototype topology` in Arbor, 17 Nov 2026 snapshot) above `.h1` (`Tree Explorer` / `The Arbor instrument`).
@@ -128,6 +128,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 12. Acceptance
 
+- **Fixed-nav clearance & live data (`1440 px` & `390 px`):** Outermost body-child container enforces `docs/agents/fixed-nav-clearance.md` (`>= 5rem` mobile, `>= 8rem` desktop full-shell, no `padding-top: 0` violation, zero fixed-nav overlap); graph and projection views read live `docs/graph/gaia.json`, `docs/graph/named/index.json`, and `docs/graph/arbor/*` JSON sources with explicit empty-filter, unmeasured (`.unknown` `no accepted record` / `not measured`, never `0` or hatched), and unavailable-source fallback states (treating `17 Nov 2026` counts strictly as prototype fixture baselines).
 - **1440 px · Yggdrasil:** 3-column `.ax` workbench renders search rail (`4★`/`5★` pool), organic DAG `Scene`, rank-coloured legend, `Far`/`Mid`/`Near` `.seg`, `Explore in 3D` trigger (`../EXPLORER-3D.md`), TM log `.meter` (`48.2%`/`62.9%`/`74.3%`/`88.8%` notches), and starless `.starless` italic muted generic inspector.
 - **1440 px · Arbor:** 5-plane `45°` circuit tree renders with `.wip` interim disclosure (`#1736`), behavioral legend (non-colour edge glyphs), `.wx` weather (`Clear`/`Heaven`/`Hell`/`Ultra` + `.wxfx` transition), and inspector showing pinned status, `.unknown` lenses, declared relations, and zero stars/medallions/`Explore in 3D`.
 - **390 px (both Trees):** `.ax-rail` hides below `1100 px`; `.ax` stacks cleanly at `<= 760 px` with `460px` canvas, static legend, and bottom inspector; zero horizontal overflow.
