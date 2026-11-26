@@ -8,6 +8,7 @@ from .coverage import normalize_url
 from .schema import HUMAN_GATED_BOUNDARIES, ITEM_STAGES
 
 _RANK_KINDS = frozenset({"rank-correction", "rank-delta", "rank-change"})
+_DICT_INPUT_KEYS = ("dispositions", "metaSweep", "publicSurfaceVerification")
 _INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
     "upstreamUpdates": ("upstream-update", "observation"),
     "challengerLeads": ("challenger-lead", "candidate-lead"),
@@ -16,6 +17,8 @@ _INPUT_CATEGORY_DEFAULTS: dict[str, tuple[str, str]] = {
     "issuesAndPrs": ("issue-or-pr", "observation"),
     "stewardReceipts": ("steward-receipt", "observation"),
 }
+_ALLOWED_INPUT_KEYS = frozenset(_DICT_INPUT_KEYS) | frozenset(_INPUT_CATEGORY_DEFAULTS)
+_PROVENANCE_FIELDS = ("url", "source", "notes", "receipt", "approvalRef")
 
 
 def _snapshot_from_coverage(coverage_manifest: dict[str, Any]) -> dict[str, dict[str, dict[str, Any]]]:
@@ -325,16 +328,28 @@ def reconcile_monthly_changes(
     else:
         raw_inputs = inputs or {}
 
-    for dict_key in ("dispositions", "metaSweep", "publicSurfaceVerification"):
-        if dict_key in raw_inputs and raw_inputs[dict_key] is not None:
-            if not isinstance(raw_inputs[dict_key], dict):
+    for key in raw_inputs:
+        if key not in _ALLOWED_INPUT_KEYS:
+            reconciliation_errors.append(f"unknown inputs key {key!r}")
+            reconciliation_complete = False
+
+    for dict_key in _DICT_INPUT_KEYS:
+        if dict_key in raw_inputs:
+            if raw_inputs[dict_key] is None:
+                reconciliation_errors.append(f"inputs.{dict_key} cannot be null")
+                reconciliation_complete = False
+            elif not isinstance(raw_inputs[dict_key], dict):
                 reconciliation_errors.append(f"inputs.{dict_key} must be an object/dict")
                 reconciliation_complete = False
 
     for category in _INPUT_CATEGORY_DEFAULTS:
-        if category not in raw_inputs or raw_inputs[category] is None:
+        if category not in raw_inputs:
             continue
         entries = raw_inputs[category]
+        if entries is None:
+            reconciliation_errors.append(f"inputs.{category} cannot be null")
+            reconciliation_complete = False
+            continue
         if not isinstance(entries, list):
             reconciliation_errors.append(
                 f"inputs.{category} must be a list of objects (got {type(entries).__name__})"
@@ -345,6 +360,28 @@ def reconcile_monthly_changes(
             if not isinstance(raw_entry, dict):
                 reconciliation_errors.append(
                     f"inputs.{category}[{idx}] must be an object/dict (got {type(raw_entry).__name__})"
+                )
+                reconciliation_complete = False
+                continue
+            raw_target = (
+                raw_entry.get("targetId")
+                if "targetId" in raw_entry and raw_entry.get("targetId") is not None
+                else raw_entry.get("id")
+            )
+            if not isinstance(raw_target, str) or not raw_target.strip():
+                reconciliation_errors.append(
+                    f"inputs.{category}[{idx}] requires non-empty string 'targetId' or 'id'"
+                )
+                reconciliation_complete = False
+                continue
+            has_provenance = any(
+                isinstance(raw_entry.get(field), str) and bool(raw_entry[field].strip())
+                for field in _PROVENANCE_FIELDS
+            )
+            if not has_provenance:
+                reconciliation_errors.append(
+                    f"inputs.{category}[{idx}] ({raw_target.strip()}) requires at least one "
+                    "non-empty provenance field ('url', 'source', 'notes', 'receipt', or 'approvalRef')"
                 )
                 reconciliation_complete = False
                 continue

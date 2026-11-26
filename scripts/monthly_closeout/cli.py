@@ -17,6 +17,7 @@ from .report import (
     determine_verdict,
     render_markdown_report,
     validate_closeout_ledger,
+    validate_independent_verifications,
     write_closeout_artifacts,
 )
 from .schema import (
@@ -156,6 +157,62 @@ def _display_cli_path(raw: str | None) -> str | None:
         return raw
 
 
+def _resolve_generator_repo_sha() -> str | None:
+    """Resolve git HEAD SHA of the repository containing scripts.monthly_closeout."""
+    generator_root = Path(__file__).resolve().parents[2]
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(generator_root), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    except OSError:
+        return None
+    return None
+
+
+def _collect_material_finding_targets(inputs: dict[str, Any] | None) -> list[str]:
+    """Collect deduplicated target IDs for all material findings in inputs."""
+    if not isinstance(inputs, dict):
+        return []
+    targets: list[str] = []
+    seen: set[str] = set()
+
+    def _add(item: Any) -> None:
+        if not isinstance(item, dict):
+            return
+        raw_target = (
+            item.get("targetId")
+            if "targetId" in item and item.get("targetId") is not None
+            else item.get("id")
+        )
+        tid = (
+            raw_target.strip()
+            if isinstance(raw_target, str) and raw_target.strip()
+            else "<missing-targetId>"
+        )
+        if tid not in seen:
+            seen.add(tid)
+            targets.append(tid)
+
+    raw_mf = inputs.get("metaFindings")
+    if isinstance(raw_mf, list):
+        for item in raw_mf:
+            _add(item)
+
+    for category in ("intakeQueue", "upstreamUpdates"):
+        raw_items = inputs.get(category)
+        if isinstance(raw_items, list):
+            for item in raw_items:
+                if isinstance(item, dict) and item.get("material") is True:
+                    _add(item)
+
+    return targets
+
+
 def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
     """Extract and validate 13-dimension Meta sweep and desktop/mobile preview receipts."""
     missing: list[str] = []
@@ -163,9 +220,12 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
     public_surface = (
         inputs.get("publicSurfaceVerification") if isinstance(inputs, dict) else None
     )
+    material_targets = _collect_material_finding_targets(inputs)
 
     dimensions_run = 0
     meta_sweep_complete = False
+    verified_targets: set[str] = set()
+
     if not isinstance(meta_sweep, dict):
         missing.append("metaSweep missing or not an object (13-dimension sweep required)")
     else:
@@ -187,16 +247,28 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
         if not receipt_ok:
             missing.append("metaSweep.receipt missing or empty")
 
-        ind_ver = meta_sweep.get("independentVerifications")
-        iv_ok = ind_ver is None or isinstance(ind_ver, list)
-        if not iv_ok:
-            missing.append("metaSweep.independentVerifications must be a list")
+        iv_errors, verified_targets = validate_independent_verifications(
+            meta_sweep.get("independentVerifications")
+        )
+        iv_ok = len(iv_errors) == 0
+        missing.extend(iv_errors)
 
-        meta_sweep_complete = dims_ok and receipt_ok and iv_ok
+        verifications_ok = True
+        for tid in material_targets:
+            if tid == "<missing-targetId>" or tid not in verified_targets:
+                missing.append(f"unverified material finding: {tid}")
+                verifications_ok = False
+
+        meta_sweep_complete = dims_ok and receipt_ok and iv_ok and verifications_ok
+
+    if not isinstance(meta_sweep, dict) and material_targets:
+        for tid in material_targets:
+            missing.append(f"unverified material finding: {tid}")
 
     desktop_captured = False
     mobile_captured = False
     public_surface_verified = False
+    capture_kind: str | None = None
     if not isinstance(public_surface, dict):
         missing.append(
             "publicSurfaceVerification missing or not an object (desktop and mobile captures required)"
@@ -214,7 +286,20 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
         if not ps_receipt_ok:
             missing.append("publicSurfaceVerification.receipt missing or empty")
 
-        public_surface_verified = desktop_captured and mobile_captured and ps_receipt_ok
+        raw_capture_kind = public_surface.get("captureKind")
+        capture_kind_ok = True
+        if raw_capture_kind is not None:
+            if not isinstance(raw_capture_kind, str) or not raw_capture_kind.strip():
+                missing.append(
+                    "publicSurfaceVerification.captureKind must be a non-empty string when provided"
+                )
+                capture_kind_ok = False
+            else:
+                capture_kind = raw_capture_kind.strip()
+
+        public_surface_verified = (
+            desktop_captured and mobile_captured and ps_receipt_ok and capture_kind_ok
+        )
 
     complete = meta_sweep_complete and public_surface_verified and len(missing) == 0
     return {
@@ -223,6 +308,7 @@ def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
         "publicSurfaceVerified": public_surface_verified,
         "desktopCaptured": desktop_captured,
         "mobileCaptured": mobile_captured,
+        "captureKind": capture_kind,
         "complete": complete,
         "missing": missing,
         "metaSweep": dict(meta_sweep) if isinstance(meta_sweep, dict) else {},
@@ -241,10 +327,14 @@ def _load_optional_json(path_str: str | None) -> dict[str, Any] | None:
     return data
 
 
+_VALID_VERDICTS = ("pass", "pass-provisional", "held", "fail")
+
+
 def _load_prior_checkpoint(
     out_dir: Path,
     resume: bool,
     expected_month: str,
+    now_utc: datetime | None = None,
 ) -> tuple[list[dict[str, Any]], str | None]:
     if not resume:
         return [], None
@@ -270,22 +360,43 @@ def _load_prior_checkpoint(
     runs = cp_data.get("runs")
     if not isinstance(runs, list) or len(runs) == 0:
         return [], "checkpoint.runs must be a non-empty list"
+
+    prev_dt: datetime | None = None
     for idx, run in enumerate(runs):
         if not isinstance(run, dict):
             return [], f"checkpoint.runs[{idx}] must be an object"
+        if run.get("month") != expected_month:
+            return [], (
+                f"checkpoint.runs[{idx}] month mismatch: expected {expected_month!r}, "
+                f"got {run.get('month')!r}"
+            )
+        source_sha = run.get("sourceSha")
+        if not isinstance(source_sha, str) or not source_sha.strip() or source_sha.strip() == "unknown":
+            return [], f"checkpoint.runs[{idx}] requires non-empty sourceSha (not 'unknown')"
+        inv_digest = run.get("inventoryDigest")
+        if not isinstance(inv_digest, str) or not inv_digest.strip():
+            return [], f"checkpoint.runs[{idx}] requires non-empty inventoryDigest"
+        if run.get("verdict") not in _VALID_VERDICTS:
+            return [], f"checkpoint.runs[{idx}] has invalid verdict {run.get('verdict')!r}"
         if run.get("cutoffStatus") not in CUTOFF_STATUSES:
             return [], (
                 f"checkpoint.runs[{idx}] has invalid cutoffStatus {run.get('cutoffStatus')!r}"
             )
         try:
-            parse_utc_timestamp(run.get("runAtUtc", ""))
+            run_dt = parse_utc_timestamp(run.get("runAtUtc", ""))
         except ValueError as exc:
             return [], f"checkpoint.runs[{idx}] has invalid runAtUtc: {exc}"
-        if "month" in run and run["month"] != expected_month:
-            return [], (
-                f"checkpoint.runs[{idx}] month mismatch: expected {expected_month!r}, "
-                f"got {run['month']!r}"
-            )
+        if prev_dt is not None and run_dt < prev_dt:
+            return [], f"checkpoint.runs[{idx}] runAtUtc is not in chronological order"
+        prev_dt = run_dt
+
+    if now_utc is not None and prev_dt is not None and prev_dt > now_utc:
+        return [], "checkpoint.runs[-1] runAtUtc cannot be in the future relative to --now"
+
+    latest_run = cp_data.get("latestRun")
+    if not isinstance(latest_run, dict) or latest_run != runs[-1]:
+        return [], "checkpoint.latestRun must be an object equal to checkpoint.runs[-1]"
+
     return runs, None
 
 
@@ -329,6 +440,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
 
     source_snapshot = _verify_source_snapshot(repo_root, args.source_sha)
+    source_snapshot["generatorRepoSha"] = _resolve_generator_repo_sha()
     source_snapshot["inventoryDigest"] = coverage["inventoryDigest"]
     source_snapshot["repoRootDisplay"] = _display_cli_path(args.repo_root)
     source_snapshot["outDirDisplay"] = _display_cli_path(args.out_dir)
@@ -337,7 +449,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     audit_coverage = _evaluate_audit_coverage(inputs)
 
     prior_runs, checkpoint_error = _load_prior_checkpoint(
-        out_dir, args.resume, cutoff["month"]
+        out_dir, args.resume, cutoff["month"], now_utc=now_utc
     )
     run_dt = parse_utc_timestamp(cutoff["runAtUtc"])
     month_end_dt = parse_utc_timestamp(cutoff["monthEndUtc"])
@@ -345,7 +457,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
         checkpoint_error is None
         and cutoff["cutoffStatus"] == "final"
         and run_dt >= month_end_dt
-        and any(r.get("cutoffStatus") == "provisional" for r in prior_runs)
+        and any(
+            r.get("cutoffStatus") == "provisional" and r.get("verdict") == "pass-provisional"
+            for r in prior_runs
+        )
     )
     cutoff["reconciledFromProvisional"] = reconciled_from_provisional
 
@@ -360,6 +475,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
             if (base_digest and prior_inventory_digest)
             else None
         )
+        if (
+            checkpoint_error is None
+            and prior_inventory_digest
+            and baseline.get("month") == cutoff["month"]
+            and base_digest != prior_inventory_digest
+        ):
+            checkpoint_error = "baseline digest contradicts prior checkpoint run for same month"
 
     verdict = determine_verdict(
         cutoff,

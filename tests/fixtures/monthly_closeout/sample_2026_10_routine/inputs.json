@@ -46,8 +46,9 @@
   "publicSurfaceVerification": {
     "desktopCaptured": true,
     "mobileCaptured": true,
+    "captureKind": "fixture-simulated",
     "previewUrl": "http://127.0.0.1:4173/docs/ (fixture rehearsal)",
-    "limitation": "Fixture sample verifies static projection JSON parity without live browser rendering.",
+    "limitation": "Simulated desktop/mobile capture flags for fixture testing; static JSON parity verified, no live browser rendering occurred.",
     "receipt": "fixture-preview-desktop-mobile-2026-10"
   },
   "upstreamUpdates": [

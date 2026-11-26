@@ -79,8 +79,20 @@ Invoke additional canonical skills when monthly signals or explicit operator req
 
 Cost-amplifying scaffolding (`checkpoint.json` resume state, phased deterministic checks before report synthesis, per-record disposition receipts, and independent verification of ledger invariants) is retained because cheaper workers and long monthly reconciliations otherwise drop edge-case records or silently accept partial coverage.
 
-1. **[Run - strict] Snapshot cutoff, baseline, and inputs:** Pin source SHA (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, `--now` (UTC), `--baseline` prior snapshot/ledger, and `--inputs` JSON containing per-record `dispositions` (each with `proof`/`receipt`), `metaSweep` (13 dimensions + receipt), and `publicSurfaceVerification` (desktop + mobile captures + receipt).
-2. **[Run - strict] Execute deterministic closeout ledger:**
+1. **[Run - strict] Pin clean source snapshot, month window, cutoff, and baseline:** Verify git HEAD (`git rev-parse HEAD`) with clean `registry/` and `docs/`, target `--month`, `--now` (UTC), and `--baseline` prior snapshot/ledger.
+2. **[Run - strict] Execute mandatory 13-dimension Meta sweep, independent finding verification, canonical consistency checks + isolated rehearsal, and desktop/mobile preview:** Every month (including quiet months), run `gaia-meta-sweep`, independently verify material findings via `gaia-audit`, run canonical consistency checks plus isolated publication rehearsal, and inspect rendered desktop and mobile/focus captures of `docs/` via `gaia-preview` alongside JSON parity (`docs/graph/ledger/data.json`, `docs/api/v1/leaderboard.json`, `docs/graph/named/index.json`). If any sweep, verification, or preview surface is unavailable, record the exact missing coverage/limitation and NEVER claim completion or `pass`.
+
+```bash
+python3 scripts/check_trust_magnitude_consistency.py
+python3 scripts/validate_timelines.py
+python3 scripts/build_docs.py --publication-rehearsal /tmp/gaia-closeout-rehearsal --evaluation-at-utc <UTC>
+python3 scripts/check_calibration_drift.py
+```
+
+   Note: `python3 scripts/build_docs.py --check` mutates Class P/S artifacts before comparing and is NOT read-only; it is reserved strictly for explicitly authorized `cleanup` / regeneration runs and CI parity.
+
+3. **[Judgment - advisory] Reconcile monthly items across the six stages and populate `--inputs` JSON:** Classify every delta and input item strictly into `observation` -> `candidate-lead` -> `verified-finding` -> `proposed-canonical-action` -> `approved-consequence` -> `published-change`. Populate `--inputs` JSON with verified per-record `dispositions` (each carrying non-empty `proof`/`receipt`), `metaSweep` (13 dimensions + `receipt` + `independentVerifications` for every material finding), `publicSurfaceVerification` (desktop + mobile captures + `receipt`), and categorized items (`upstreamUpdates`, `challengerLeads`, `metaFindings`, `intakeQueue`, `issuesAndPrs`, `stewardReceipts`). Only items carrying both non-empty `approvedBy` and `approvalRef` may enter `approved-consequence`; all unapproved canonical/public actions route to `humanGatedHolds` with `status: "held"`.
+4. **[Run - strict] Generate terminal `closeout-ledger.json`, `checkpoint.json`, and `closeout-report.md`:**
 
 ```bash
 python3 -m scripts.monthly_closeout run \
@@ -106,27 +118,14 @@ python3 -m scripts.monthly_closeout run \
   --resume
 ```
 
-3. **[Run - strict] Run canonical repository consistency checks and isolated rehearsal:**
-
-```bash
-python3 scripts/check_trust_magnitude_consistency.py
-python3 scripts/validate_timelines.py
-python3 scripts/build_docs.py --publication-rehearsal /tmp/gaia-closeout-rehearsal --evaluation-at-utc <UTC>
-python3 scripts/check_calibration_drift.py
-```
-
-   Note: `python3 scripts/build_docs.py --check` mutates Class P/S artifacts before comparing and is NOT read-only; it is reserved strictly for explicitly authorized `cleanup` / regeneration runs and CI parity.
-
-4. **[Run - strict] Validate ledger invariants:**
+5. **[Run - strict] Validate terminal ledger invariants:**
 
 ```bash
 python3 -m scripts.monthly_closeout validate-ledger \
   --ledger generated-output/monthly-closeout/2026-10/closeout-ledger.json
 ```
 
-5. **[Run - strict] Execute mandatory 13-dimension sweep, independent finding verification, and desktop/mobile preview:** Every month (including quiet months), run `gaia-meta-sweep`, independently verify material findings via `gaia-audit`, and inspect rendered desktop and mobile/focus captures of `docs/` via `gaia-preview` alongside JSON parity (`docs/graph/ledger/data.json`, `docs/api/v1/leaderboard.json`, `docs/graph/named/index.json`). If any sweep, verification, or preview surface is unavailable, record the exact missing coverage/limitation in `closeout-ledger.json` and `closeout-report.md` and NEVER claim completion or `pass`.
-6. **[Judgment - advisory] Reconcile monthly items across the six stages:** Classify every delta and input item strictly into `observation` -> `candidate-lead` -> `verified-finding` -> `proposed-canonical-action` -> `approved-consequence` -> `published-change`. Only items carrying both non-empty `approvedBy` and `approvalRef` may enter `approved-consequence`; all unapproved canonical/public actions route to `humanGatedHolds` with `status: "held"`.
-7. **[Judgment - advisory] Audit system optimization & publish draft:** Review `optimizationMetrics` (duplicate inputs collapsed, duplicate intra-skill evidence, malformed evidence/links, missing coverage, held boundaries). Only emit `gaia-post` / `scripts/add_post.py` output in `publish-draft` mode or after explicit `website-production-publish` approval.
+6. **[Judgment - advisory] Audit `optimizationMetrics` and prepare draft post:** Review `optimizationMetrics` (duplicate inputs collapsed, duplicate intra-skill evidence, malformed evidence/links, missing coverage, held boundaries). Only emit `gaia-post` / `scripts/add_post.py` output in `publish-draft` mode or after explicit `website-production-publish` approval.
 
 ## Governance Ownership and Known Coverage Limits
 

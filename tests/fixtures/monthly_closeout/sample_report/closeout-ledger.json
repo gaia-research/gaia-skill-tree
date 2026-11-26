@@ -24,6 +24,7 @@
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
+    "generatorRepoSha": "215de2dbb5c90c18609e5ce865877cceca667cfe",
     "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89",
     "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
     "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",
@@ -38,6 +39,7 @@
     "publicSurfaceVerified": true,
     "desktopCaptured": true,
     "mobileCaptured": true,
+    "captureKind": "fixture-simulated",
     "complete": true,
     "missing": [],
     "metaSweep": {
@@ -55,8 +57,9 @@
     "publicSurfaceVerification": {
       "desktopCaptured": true,
       "mobileCaptured": true,
+      "captureKind": "fixture-simulated",
       "previewUrl": "http://127.0.0.1:4173/docs/ (fixture rehearsal)",
-      "limitation": "Fixture sample verifies static projection JSON parity without live browser rendering.",
+      "limitation": "Simulated desktop/mobile capture flags for fixture testing; static JSON parity verified, no live browser rendering occurred.",
       "receipt": "fixture-preview-desktop-mobile-2026-10"
     }
   },
@@ -87,6 +90,7 @@
           "https://arxiv.org/abs/2401.00001"
         ],
         "disposition": "reviewed-no-change",
+        "dispositionProof": "fixture-disposition-code-review-2026-10",
         "reason": "Generic node structure and evidence verified unchanged."
       },
       {
@@ -103,6 +107,7 @@
           "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
         ],
         "disposition": "reviewed-no-change",
+        "dispositionProof": "fixture-disposition-test-automation-2026-10",
         "reason": "Generic node structure and evidence verified unchanged."
       },
       {
@@ -122,6 +127,7 @@
           "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
         ],
         "disposition": "reviewed-no-change",
+        "dispositionProof": "fixture-disposition-ci-quality-pipeline-2026-10",
         "reason": "Fusion prerequisites and evidence verified unchanged."
       },
       {
@@ -144,6 +150,7 @@
           "https://github.com/alice/code-reviewer/stargazers"
         ],
         "disposition": "proposed-change",
+        "dispositionProof": "fixture-disposition-alice-code-reviewer-2026-10",
         "reason": "Ratified rank-up 1\u2605 -> 2\u2605 Named reconciled against PR#2194-fixture-ratified."
       },
       {
@@ -166,6 +173,7 @@
           "https://github.com/bob/test-runner/stargazers"
         ],
         "disposition": "reviewed-no-change",
+        "dispositionProof": "fixture-disposition-bob-test-runner-2026-10",
         "reason": "Reviewed 3\u2605 Evolved evidence and contested challenger without canonical penalty."
       },
       {
@@ -193,6 +201,7 @@
           "https://github.com/carol/quality-suite"
         ],
         "disposition": "reviewed-no-change",
+        "dispositionProof": "fixture-disposition-carol-quality-suite-2026-10",
         "reason": "Reviewed 4\u2605 Extra suite components and evidence rows."
       }
     ],

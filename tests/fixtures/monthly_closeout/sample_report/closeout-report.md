@@ -39,9 +39,10 @@ date: 2026-11-01
 
 - 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`fixture-meta-sweep-13d-2026-10` | Independent Verifications=`1`
 - Per-Record Dispositions: `reviewed-no-change`=5, `proposed-change`=1, `blocked`=0, `missing-coverage`=0
-- Desktop & Mobile Preview Verification (`gaia-preview`): Verified=`True` | Desktop=`True` | Mobile=`True` | Receipt=`fixture-preview-desktop-mobile-2026-10`
+- Preview Mode: fixture-simulated (static JSON parity verified; no live browser capture)
+- Simulated Fixture Preview Flags (`gaia-preview` stub): Verified=`True` | DesktopFlag=`True` | MobileFlag=`True` | Receipt=`fixture-preview-desktop-mobile-2026-10`
 - Preview URL: `http://127.0.0.1:4173/docs/ (fixture rehearsal)`
-- Preview Limitation: Fixture sample verifies static projection JSON parity without live browser rendering.
+- Preview Limitation: Simulated desktop/mobile capture flags for fixture testing; static JSON parity verified, no live browser rendering occurred.
 
 ## Differential Monthly Inventory & Reconciliation
 
@@ -83,7 +84,8 @@ date: 2026-11-01
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `fixture-sample-2026-10` (Snapshot Verified: `True`)
+- Fixture Snapshot Identifier: `fixture-sample-2026-10` (non-production fixture; Snapshot Verified: `True`)
+- Generator Code SHA: `215de2dbb5c90c18609e5ce865877cceca667cfe`
 - Inventory Digest: `f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89`
 - Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10`
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json`

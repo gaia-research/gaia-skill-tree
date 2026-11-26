@@ -1177,6 +1177,17 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
     assert "build_docs.py --publication-rehearsal" in spine_section
     assert "python3 scripts/build_docs.py --check\n" not in spine_section
 
+    # Finding 6: evidence-producing steps precede ledger generation and validation in the spine.
+    pos_meta_sweep = spine_section.index("gaia-meta-sweep")
+    pos_rehearsal = spine_section.index("--publication-rehearsal")
+    pos_preview = spine_section.index("gaia-preview")
+    pos_run = spine_section.index("scripts.monthly_closeout run")
+    pos_validate = spine_section.index("validate-ledger")
+    assert pos_meta_sweep < pos_run
+    assert pos_rehearsal < pos_run
+    assert pos_preview < pos_run
+    assert pos_run < pos_validate
+
     # No model names or banned vocabulary in SKILL.md
     for forbidden in (
         "GPT-",
@@ -1220,6 +1231,15 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
         assert "--baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json" in body
         assert "--inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json" in body
         assert "/Users/" not in (SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8")
+        # Finding 7: honest fixture-simulated preview disclosure and Generator Code SHA.
+        assert "Preview Mode: fixture-simulated (static JSON parity verified; no live browser capture)" in body
+        assert "Fixture Snapshot Identifier: `fixture-sample-2026-10`" in body
+        assert "Generator Code SHA:" in body
+        assert "Inventory Digest:" in body
+        sample_ledger_data = json.loads((SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8"))
+        assert sample_ledger_data["sourceSnapshot"].get("generatorRepoSha")
+        assert sample_ledger_data["auditCoverage"].get("captureKind") == "fixture-simulated"
+        assert validate_closeout_ledger(sample_ledger_data) == []
     else:
         cov = build_coverage_manifest(SAMPLE_FIXTURE, dispositions=_complete_dispositions())
         parity = check_source_projection_parity(
@@ -1265,3 +1285,453 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
         assert "## Audit & Public-Surface Coverage" in body
 
     assert sys.version_info >= (3, 11)
+
+
+def test_probe1_material_findings_require_traceable_independent_verifications(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    # 1a. metaFindings non-empty with empty independentVerifications fails closed.
+    inputs_path = tmp_path / "unverified_mf.json"
+    inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=[
+                    {
+                        "targetId": "alice/code-reviewer",
+                        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                        "notes": "Material finding without independent verification.",
+                    }
+                ],
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_dir = tmp_path / "out_unverified_mf"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-unverified-mf",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["auditCoverage"]["metaSweepComplete"] is False
+    assert ledger["auditCoverage"]["complete"] is False
+    assert "unverified material finding: alice/code-reviewer" in ledger["auditCoverage"]["missing"]
+
+    # 1b. material=True in intakeQueue with malformed independentVerifications fails closed.
+    inputs_mat_path = tmp_path / "unverified_material_intake.json"
+    inputs_mat_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                intakeQueue=[
+                    {
+                        "targetId": "bob/test-runner",
+                        "url": "https://github.com/bob/test-runner/blob/main/fixture.skill.md",
+                        "material": True,
+                    }
+                ],
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {"targetId": "bob/test-runner", "outcome": "verified", "receipt": ""}
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    out_mat = tmp_path / "out_unverified_mat"
+    rc_mat = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_mat),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_mat_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-unverified-mat",
+        ]
+    )
+    assert rc_mat == 1
+    mat_ledger = json.loads((out_mat / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert mat_ledger["verdict"] == "fail"
+    assert mat_ledger["auditCoverage"]["complete"] is False
+
+    # 1c. Tampered passing ledger with unverified meta-finding is rejected by validate_closeout_ledger.
+    valid_dir = tmp_path / "out_valid_mf"
+    valid_inputs_path = tmp_path / "valid_mf.json"
+    valid_inputs_path.write_text(
+        json.dumps(
+            _complete_inputs(
+                metaFindings=[
+                    {
+                        "targetId": "alice/code-reviewer",
+                        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                        "notes": "Verified material finding.",
+                    }
+                ],
+                metaSweep={
+                    "dimensionsRun": 13,
+                    "receipt": "sweep-receipt",
+                    "independentVerifications": [
+                        {
+                            "targetId": "alice/code-reviewer",
+                            "outcome": "verified",
+                            "receipt": "audit-receipt-1",
+                        }
+                    ],
+                },
+            )
+        ),
+        encoding="utf-8",
+    )
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(valid_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(valid_inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-valid-mf",
+            ]
+        )
+        == 0
+    )
+    tampered = json.loads((valid_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    tampered["auditCoverage"]["metaSweep"]["independentVerifications"] = []
+    assert any("unverified material finding" in e for e in validate_closeout_ledger(tampered))
+
+
+def test_probe2_disposition_proof_preserved_and_validated(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-proof-sha",
+            ]
+        )
+        == 0
+    )
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert all(
+        isinstance(rec.get("dispositionProof"), str) and rec["dispositionProof"].strip()
+        for rec in ledger["coverage"]["records"]
+    )
+
+    tampered = copy.deepcopy(ledger)
+    tampered["coverage"]["records"][0]["dispositionProof"] = ""
+    errors = validate_closeout_ledger(tampered)
+    assert any("dispositionProof" in e for e in errors)
+
+
+@pytest.mark.parametrize(
+    "bad_inputs",
+    [
+        {"issuesAndPrs": None},
+        {"metaSweep": None},
+        {"upstreamUpdates": [{}]},
+        {"metaFindings": [{"targetId": "alice/code-reviewer"}]},
+        {"unknownCategory": []},
+    ],
+)
+def test_probe3_null_empty_unknown_reconciliation_inputs_fail_closed(
+    tmp_path: Path, bad_inputs: dict[str, object]
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_payload = _complete_inputs(**bad_inputs)
+    inputs_path = tmp_path / "bad_inputs.json"
+    inputs_path.write_text(json.dumps(inputs_payload), encoding="utf-8")
+
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-bad-reconcile",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["reconciliation"]["reconciliationComplete"] is False
+    assert ledger["reconciliation"]["monthProfile"] != "quiet-no-change"
+    assert ledger["reconciliation"]["reconciliationErrors"]
+
+
+def test_probe4_contradictory_verdicts_and_deep_ledger_validation(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    out_dir = tmp_path / "out"
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-deep-val",
+            ]
+        )
+        == 0
+    )
+    base_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+
+    # 1. pass-provisional on final cutoff refused.
+    bad_prov = copy.deepcopy(base_ledger)
+    bad_prov["verdict"] = "pass-provisional"
+    assert any("pass-provisional" in e for e in validate_closeout_ledger(bad_prov))
+
+    # 2. held with empty holds refused.
+    bad_held = copy.deepcopy(base_ledger)
+    bad_held["verdict"] = "held"
+    assert any("humanGatedHolds" in e for e in validate_closeout_ledger(bad_held))
+
+    # 3. empty metaSweep / publicSurfaceVerification with verdict="pass" refused.
+    bad_ms = copy.deepcopy(base_ledger)
+    bad_ms["auditCoverage"]["metaSweep"] = {}
+    assert any("metaSweep" in e for e in validate_closeout_ledger(bad_ms))
+
+    bad_ps = copy.deepcopy(base_ledger)
+    bad_ps["auditCoverage"]["publicSurfaceVerification"] = {}
+    assert any("publicSurfaceVerification" in e for e in validate_closeout_ledger(bad_ps))
+
+    # 4. sourceSnapshot={"snapshotVerified": true} (no sourceSha) refused.
+    bad_snap = copy.deepcopy(base_ledger)
+    bad_snap["sourceSnapshot"] = {"snapshotVerified": True}
+    assert any("sourceSha" in e for e in validate_closeout_ledger(bad_snap))
+
+    # 5. parity passed=False with empty mismatches or empty checkedSurfaces refused.
+    bad_parity = copy.deepcopy(base_ledger)
+    bad_parity["parity"] = {"passed": False, "mismatches": [], "checkedSurfaces": []}
+    parity_errs = validate_closeout_ledger(bad_parity)
+    assert any("checkedSurfaces" in e for e in parity_errs)
+    assert any("empty mismatches" in e for e in parity_errs)
+
+    # 6. reconciledFromProvisional=True without provisional priorRuns refused.
+    bad_rec_prov = copy.deepcopy(base_ledger)
+    bad_rec_prov["cutoff"]["reconciledFromProvisional"] = True
+    bad_rec_prov["priorRuns"] = []
+    assert any("reconciledFromProvisional" in e for e in validate_closeout_ledger(bad_rec_prov))
+
+
+def test_probe5_checkpoint_schema_chronology_and_baseline_digest_mismatch(tmp_path: Path) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+    inputs_path = tmp_path / "quiet_inputs.json"
+    inputs_path.write_text(json.dumps(_complete_inputs()), encoding="utf-8")
+
+    # Seed valid provisional checkpoint first.
+    out_dir = tmp_path / "out"
+    assert (
+        closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-10-31T23:55:00Z",
+                "--source-sha",
+                "fixture-cp-prov",
+            ]
+        )
+        == 0
+    )
+    cp_path = out_dir / "checkpoint.json"
+    valid_cp = json.loads(cp_path.read_text(encoding="utf-8"))
+
+    # 1. Missing sourceSha / inventoryDigest / verdict / latestRun or non-chronological runAtUtc fails --resume.
+    mutations: list[tuple[str, dict[str, object]]] = []
+
+    no_sha = copy.deepcopy(valid_cp)
+    del no_sha["runs"][0]["sourceSha"]
+    no_sha["latestRun"] = copy.deepcopy(no_sha["runs"][-1])
+    mutations.append(("sourceSha", no_sha))
+
+    no_digest = copy.deepcopy(valid_cp)
+    no_digest["runs"][0]["inventoryDigest"] = ""
+    no_digest["latestRun"] = copy.deepcopy(no_digest["runs"][-1])
+    mutations.append(("inventoryDigest", no_digest))
+
+    bad_verdict = copy.deepcopy(valid_cp)
+    bad_verdict["runs"][0]["verdict"] = "bogus"
+    bad_verdict["latestRun"] = copy.deepcopy(bad_verdict["runs"][-1])
+    mutations.append(("verdict", bad_verdict))
+
+    bad_latest = copy.deepcopy(valid_cp)
+    bad_latest["latestRun"] = {"month": "2026-10"}
+    mutations.append(("latestRun", bad_latest))
+
+    non_chrono = copy.deepcopy(valid_cp)
+    second = copy.deepcopy(non_chrono["runs"][0])
+    second["runAtUtc"] = "2026-10-31T23:00:00Z"
+    non_chrono["runs"].append(second)
+    non_chrono["latestRun"] = copy.deepcopy(second)
+    mutations.append(("chronological", non_chrono))
+
+    for expected_substr, cp_payload in mutations:
+        cp_path.write_text(json.dumps(cp_payload), encoding="utf-8")
+        rc = closeout_main(
+            [
+                "run",
+                "--month",
+                "2026-10",
+                "--repo-root",
+                str(repo),
+                "--out-dir",
+                str(out_dir),
+                "--baseline",
+                str(baseline_path),
+                "--inputs",
+                str(inputs_path),
+                "--now",
+                "2026-11-01T00:05:00Z",
+                "--source-sha",
+                "fixture-cp-fail",
+                "--resume",
+            ]
+        )
+        assert rc == 1
+        fail_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+        assert fail_ledger["verdict"] == "fail"
+        assert expected_substr in fail_ledger["checkpointError"]
+
+    # 2. Same-month baseline digest mismatch fails --resume closed.
+    cp_path.write_text(json.dumps(valid_cp), encoding="utf-8")
+    same_month_baseline = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    # Restore valid provisional ledger shape with a contradicting inventoryDigest.
+    same_month_baseline["month"] = "2026-10"
+    same_month_baseline["coverage"] = {
+        "inventoryDigest": "0" * 64,
+        "records": [
+            {"kind": "generic", "id": gid, **gdata}
+            for gid, gdata in _quiet_baseline(repo)["generics"].items()  # type: ignore[union-attr]
+        ]
+        + [
+            {"kind": "named", "id": nid, **ndata}
+            for nid, ndata in _quiet_baseline(repo)["namedSkills"].items()  # type: ignore[union-attr]
+        ],
+    }
+    bad_base_path = tmp_path / "mismatch_baseline.json"
+    bad_base_path.write_text(json.dumps(same_month_baseline), encoding="utf-8")
+    rc_mismatch = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(bad_base_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-base-mismatch",
+            "--resume",
+        ]
+    )
+    assert rc_mismatch == 1
+    mismatch_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert mismatch_ledger["verdict"] == "fail"
+    assert "baseline digest contradicts prior checkpoint run for same month" in mismatch_ledger["checkpointError"]

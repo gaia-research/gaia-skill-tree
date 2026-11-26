@@ -172,15 +172,16 @@ def _resolve_disposition(
     kind: str,
     rel_path: str,
     dispositions: dict[str, Any] | None,
-) -> tuple[str, str, str | None]:
+) -> tuple[str, str, str, str | None]:
     """Resolve and strictly validate a per-record audit disposition receipt.
 
-    Returns ``(disposition, reason, validation_error)``.
+    Returns ``(disposition, reason, proof_or_receipt, validation_error)``.
     """
     if dispositions is None:
         return (
             "missing-coverage",
             "unreviewed: missing per-record audit disposition receipt",
+            "",
             None,
         )
 
@@ -193,18 +194,20 @@ def _resolve_disposition(
         return (
             "missing-coverage",
             "unreviewed: missing per-record audit disposition receipt",
+            "",
             None,
         )
 
     if not isinstance(entry, dict):
         err = f"{kind} {skill_id} ({rel_path}): disposition entry must be an object/dict"
-        return "missing-coverage", err, err
+        return "missing-coverage", err, "", err
 
     disp = entry.get("disposition")
     if not isinstance(disp, str) or disp not in RECORD_DISPOSITIONS:
         err = f"{kind} {skill_id} ({rel_path}): invalid disposition {disp!r}"
-        return "missing-coverage", err, err
+        return "missing-coverage", err, "", err
 
+    proof_or_receipt = ""
     if disp != "missing-coverage":
         proof = entry.get("proof")
         receipt = entry.get("receipt")
@@ -215,12 +218,13 @@ def _resolve_disposition(
                 f"{kind} {skill_id} ({rel_path}): disposition {disp!r} "
                 "requires a non-empty string 'proof' or 'receipt'"
             )
-            return "missing-coverage", err, err
+            return "missing-coverage", err, "", err
+        proof_or_receipt = proof.strip() if has_proof else receipt.strip()
 
     reason = str(entry.get("reason") or entry.get("notes") or "")
     if disp == "missing-coverage" and not reason:
         reason = "marked missing-coverage"
-    return disp, reason, None
+    return disp, reason, proof_or_receipt, None
 
 
 def _compute_inventory_digest(records: list[dict[str, Any]]) -> str:
@@ -304,6 +308,7 @@ def build_coverage_manifest(
                         "id": fallback_id,
                         "path": rel_path,
                         "disposition": "missing-coverage",
+                        "dispositionProof": "",
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
@@ -324,6 +329,7 @@ def build_coverage_manifest(
                         "id": fallback_id,
                         "path": rel_path,
                         "disposition": "missing-coverage",
+                        "dispositionProof": "",
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
@@ -346,6 +352,7 @@ def build_coverage_manifest(
                         "id": fallback_id,
                         "path": rel_path,
                         "disposition": "missing-coverage",
+                        "dispositionProof": "",
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
@@ -367,7 +374,7 @@ def build_coverage_manifest(
             )
             evidence_row_total += row_count
 
-            disp, disp_reason, disp_err = _resolve_disposition(
+            disp, disp_reason, disp_proof, disp_err = _resolve_disposition(
                 node_id, "generic", rel_path, effective_dispositions
             )
             if disp_err:
@@ -399,6 +406,7 @@ def build_coverage_manifest(
                     "evidenceTypes": ev_types,
                     "evidenceUrls": ev_urls,
                     "disposition": disp,
+                    "dispositionProof": disp_proof,
                     "reason": disp_reason,
                 }
             )
@@ -423,6 +431,7 @@ def build_coverage_manifest(
                         "id": fallback_id,
                         "path": rel_path,
                         "disposition": "missing-coverage",
+                        "dispositionProof": "",
                         "reason": reason,
                         "evidenceCount": 0,
                         "evidenceUrls": [],
@@ -511,6 +520,7 @@ def build_coverage_manifest(
                         "suiteComponents": list(suite_components) if is_suite else [],
                         "path": rel_path,
                         "disposition": "missing-coverage",
+                        "dispositionProof": "",
                         "reason": reason,
                         "evidenceCount": row_count,
                         "evidenceTypes": ev_types,
@@ -520,7 +530,7 @@ def build_coverage_manifest(
                 named_missing += 1
                 continue
 
-            disp, disp_reason, disp_err = _resolve_disposition(
+            disp, disp_reason, disp_proof, disp_err = _resolve_disposition(
                 resolved_id, "named", rel_path, effective_dispositions
             )
             if disp_err:
@@ -553,6 +563,7 @@ def build_coverage_manifest(
                     "evidenceTypes": ev_types,
                     "evidenceUrls": ev_urls,
                     "disposition": disp,
+                    "dispositionProof": disp_proof,
                     "reason": disp_reason,
                 }
             )

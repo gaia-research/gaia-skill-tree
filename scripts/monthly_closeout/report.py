@@ -37,6 +37,59 @@ _REQUIRED_LEDGER_KEYS = (
 _VERDICTS = ("pass", "pass-provisional", "held", "fail")
 
 
+def validate_independent_verifications(ind_ver: Any) -> tuple[list[str], set[str]]:
+    """Validate ``metaSweep.independentVerifications`` entries and collect verified targets."""
+    errors: list[str] = []
+    verified_targets: set[str] = set()
+    if not isinstance(ind_ver, list):
+        return ["metaSweep.independentVerifications must be a list"], verified_targets
+
+    for idx, entry in enumerate(ind_ver):
+        if not isinstance(entry, dict):
+            errors.append(
+                f"metaSweep.independentVerifications[{idx}] must be an object/dict"
+            )
+            continue
+        target_id = entry.get("targetId")
+        outcome = entry.get("outcome")
+        receipt = entry.get("receipt")
+
+        target_ok = isinstance(target_id, str) and bool(target_id.strip())
+        outcome_ok = isinstance(outcome, str) and bool(outcome.strip())
+        receipt_ok = isinstance(receipt, str) and bool(receipt.strip())
+
+        if not target_ok:
+            errors.append(
+                f"metaSweep.independentVerifications[{idx}] requires non-empty string 'targetId'"
+            )
+        if not outcome_ok:
+            errors.append(
+                f"metaSweep.independentVerifications[{idx}] requires non-empty string 'outcome'"
+            )
+        if not receipt_ok:
+            errors.append(
+                f"metaSweep.independentVerifications[{idx}] requires non-empty string 'receipt'"
+            )
+        if target_ok and outcome_ok and receipt_ok:
+            verified_targets.add(target_id.strip())
+
+    return errors, verified_targets
+
+
+def _has_missing_disposition_proof(coverage: dict[str, Any]) -> bool:
+    records = coverage.get("records")
+    if not isinstance(records, list):
+        return False
+    for rec in records:
+        if not isinstance(rec, dict):
+            return True
+        if rec.get("disposition") != "missing-coverage":
+            proof = rec.get("dispositionProof")
+            if not isinstance(proof, str) or not proof.strip():
+                return True
+    return False
+
+
 def _has_unapproved_challenger_or_hold_violation(reconciliation: dict[str, Any]) -> bool:
     for item in reconciliation.get("reconciledItems", []):
         if not isinstance(item, dict):
@@ -68,6 +121,7 @@ def determine_verdict(
         or bool(coverage.get("missingCoverage"))
         or coverage.get("malformedEvidenceCount", 0) > 0
         or bool(coverage.get("errors"))
+        or _has_missing_disposition_proof(coverage)
         or parity.get("passed") is not True
         or bool(parity.get("mismatches"))
         or reconciliation.get("reconciliationComplete") is not True
@@ -159,6 +213,14 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
     for idx, rec in enumerate(records):
         if not isinstance(rec, dict) or rec.get("disposition") not in RECORD_DISPOSITIONS:
             errors.append(f"coverage.records[{idx}] has invalid disposition")
+            continue
+        if rec.get("disposition") != "missing-coverage":
+            proof = rec.get("dispositionProof")
+            if not isinstance(proof, str) or not proof.strip():
+                errors.append(
+                    f"coverage.records[{idx}] ({rec.get('kind')}:{rec.get('id')}) "
+                    "with non-missing disposition requires non-empty 'dispositionProof'"
+                )
 
     if not isinstance(coverage["coverageComplete"], bool):
         errors.append("coverage.coverageComplete must be a boolean")
@@ -171,12 +233,19 @@ def _validate_coverage_section(coverage: dict[str, Any], errors: list[str]) -> N
             errors.append("coverage.coverageComplete cannot be True when namedMissing or genericMissing > 0")
         if coverage.get("malformedEvidenceCount", 0) > 0:
             errors.append("coverage.coverageComplete cannot be True when malformedEvidenceCount > 0")
+        if _has_missing_disposition_proof(coverage):
+            errors.append(
+                "coverage.coverageComplete cannot be True when any non-missing record lacks dispositionProof"
+            )
 
 
 def _validate_snapshot_section(snapshot: Any, errors: list[str]) -> None:
     if not isinstance(snapshot, dict):
         errors.append("sourceSnapshot must be an object")
         return
+    source_sha = snapshot.get("sourceSha")
+    if not isinstance(source_sha, str) or not source_sha.strip() or source_sha.strip() == "unknown":
+        errors.append("sourceSnapshot.sourceSha must be a non-empty string (not 'unknown')")
     if not isinstance(snapshot.get("snapshotVerified"), bool):
         errors.append("sourceSnapshot.snapshotVerified must be a boolean")
     elif snapshot["snapshotVerified"] is True:
@@ -184,9 +253,17 @@ def _validate_snapshot_section(snapshot: Any, errors: list[str]) -> None:
             errors.append("sourceSnapshot.snapshotVerified cannot be True with snapshotErrors")
         if snapshot.get("dirtyCanonicalPaths"):
             errors.append("sourceSnapshot.snapshotVerified cannot be True with dirtyCanonicalPaths")
+        if snapshot.get("isGitRepo") is True:
+            head_sha = snapshot.get("headSha")
+            if not isinstance(head_sha, str) or not head_sha.strip():
+                errors.append("sourceSnapshot.snapshotVerified with isGitRepo=True requires non-empty headSha")
 
 
-def _validate_audit_coverage_section(audit_cov: Any, errors: list[str]) -> None:
+def _validate_audit_coverage_section(
+    audit_cov: Any,
+    errors: list[str],
+    reconciliation: Any = None,
+) -> None:
     if not isinstance(audit_cov, dict):
         errors.append("auditCoverage must be an object")
         return
@@ -196,6 +273,43 @@ def _validate_audit_coverage_section(audit_cov: Any, errors: list[str]) -> None:
     dims = audit_cov.get("dimensionsRun")
     if not isinstance(dims, int) or isinstance(dims, bool):
         errors.append("auditCoverage.dimensionsRun must be an integer")
+
+    meta_sweep = audit_cov.get("metaSweep")
+    if "metaSweep" in audit_cov and not isinstance(meta_sweep, dict):
+        errors.append("auditCoverage.metaSweep must be an object")
+    public_surface = audit_cov.get("publicSurfaceVerification")
+    if "publicSurfaceVerification" in audit_cov and not isinstance(public_surface, dict):
+        errors.append("auditCoverage.publicSurfaceVerification must be an object")
+
+    verified_targets: set[str] = set()
+    if audit_cov.get("metaSweepComplete") is True or audit_cov.get("complete") is True:
+        if not isinstance(meta_sweep, dict):
+            errors.append("auditCoverage.metaSweep must be a non-empty object when metaSweepComplete/complete is True")
+        else:
+            ms_dims = meta_sweep.get("dimensionsRun")
+            if not isinstance(ms_dims, int) or isinstance(ms_dims, bool) or ms_dims != 13:
+                errors.append("auditCoverage.metaSweep.dimensionsRun must equal 13")
+            ms_receipt = meta_sweep.get("receipt")
+            if not isinstance(ms_receipt, str) or not ms_receipt.strip():
+                errors.append("auditCoverage.metaSweep.receipt must be a non-empty string")
+            iv_errors, verified_targets = validate_independent_verifications(
+                meta_sweep.get("independentVerifications")
+            )
+            errors.extend(f"auditCoverage.{e}" for e in iv_errors)
+
+    if audit_cov.get("publicSurfaceVerified") is True or audit_cov.get("complete") is True:
+        if not isinstance(public_surface, dict):
+            errors.append(
+                "auditCoverage.publicSurfaceVerification must be a non-empty object when publicSurfaceVerified/complete is True"
+            )
+        else:
+            if public_surface.get("desktopCaptured") is not True:
+                errors.append("auditCoverage.publicSurfaceVerification.desktopCaptured must be True")
+            if public_surface.get("mobileCaptured") is not True:
+                errors.append("auditCoverage.publicSurfaceVerification.mobileCaptured must be True")
+            ps_receipt = public_surface.get("receipt")
+            if not isinstance(ps_receipt, str) or not ps_receipt.strip():
+                errors.append("auditCoverage.publicSurfaceVerification.receipt must be a non-empty string")
 
     if audit_cov.get("complete") is True:
         if audit_cov.get("metaSweepComplete") is not True or dims != 13:
@@ -208,6 +322,114 @@ def _validate_audit_coverage_section(audit_cov: Any, errors: list[str]) -> None:
             errors.append("auditCoverage.complete cannot be True without desktop and mobile publicSurfaceVerified")
         if audit_cov.get("missing"):
             errors.append("auditCoverage.complete cannot be True with non-empty missing list")
+        if isinstance(reconciliation, dict):
+            for idx, item in enumerate(reconciliation.get("reconciledItems", [])):
+                if not isinstance(item, dict):
+                    continue
+                is_material = (
+                    item.get("kind") == "meta-finding"
+                    or item.get("category") == "metaFindings"
+                    or item.get("material") is True
+                )
+                if not is_material:
+                    continue
+                tid = str(item.get("targetId") or item.get("id") or "").strip()
+                if not tid or tid not in verified_targets:
+                    errors.append(
+                        f"auditCoverage.complete cannot be True with unverified material finding "
+                        f"reconciledItems[{idx}] ({tid or '<missing-targetId>'})"
+                    )
+
+
+def _validate_parity_section(parity: Any, errors: list[str]) -> None:
+    if not isinstance(parity, dict) or not isinstance(parity.get("passed"), bool):
+        errors.append("parity must be an object with boolean 'passed'")
+        return
+
+    mismatches = parity.get("mismatches")
+    if not isinstance(mismatches, list):
+        errors.append("parity.mismatches must be a list")
+    else:
+        for idx, mm in enumerate(mismatches):
+            if not isinstance(mm, dict):
+                errors.append(f"parity.mismatches[{idx}] must be an object/dict")
+                continue
+            for field in ("surface", "kind", "detail"):
+                val = mm.get(field)
+                if not isinstance(val, str) or not val.strip():
+                    errors.append(
+                        f"parity.mismatches[{idx}] requires non-empty string {field!r}"
+                    )
+
+    checked = parity.get("checkedSurfaces")
+    if (
+        not isinstance(checked, list)
+        or len(checked) == 0
+        or any(not isinstance(s, str) or not s.strip() for s in checked)
+    ):
+        errors.append("parity.checkedSurfaces must be a non-empty list of strings")
+
+    if parity["passed"] is True and isinstance(mismatches, list) and mismatches:
+        errors.append("parity.passed cannot be True with non-empty mismatches")
+    if parity["passed"] is False and isinstance(mismatches, list) and not mismatches:
+        errors.append("parity.passed cannot be False with empty mismatches")
+
+
+def _validate_prior_runs_section(
+    ledger: dict[str, Any],
+    cutoff: Any,
+    run_at: datetime | None,
+    errors: list[str],
+) -> None:
+    prior_runs = ledger.get("priorRuns", [])
+    if not isinstance(prior_runs, list):
+        errors.append("priorRuns must be a list")
+        return
+
+    expected_month = ledger.get("month")
+    prev_dt: datetime | None = None
+    has_provisional_pass = False
+
+    for idx, run in enumerate(prior_runs):
+        if not isinstance(run, dict):
+            errors.append(f"priorRuns[{idx}] must be an object/dict")
+            continue
+        if run.get("month") != expected_month:
+            errors.append(
+                f"priorRuns[{idx}] month mismatch: expected {expected_month!r}, got {run.get('month')!r}"
+            )
+        r_sha = run.get("sourceSha")
+        if not isinstance(r_sha, str) or not r_sha.strip() or r_sha.strip() == "unknown":
+            errors.append(f"priorRuns[{idx}] requires non-empty sourceSha (not 'unknown')")
+        r_digest = run.get("inventoryDigest")
+        if not isinstance(r_digest, str) or not r_digest.strip():
+            errors.append(f"priorRuns[{idx}] requires non-empty inventoryDigest")
+        if run.get("verdict") not in _VERDICTS:
+            errors.append(f"priorRuns[{idx}] has invalid verdict {run.get('verdict')!r}")
+        if run.get("cutoffStatus") not in CUTOFF_STATUSES:
+            errors.append(f"priorRuns[{idx}] has invalid cutoffStatus {run.get('cutoffStatus')!r}")
+        try:
+            r_dt = parse_utc_timestamp(run.get("runAtUtc", ""))
+            if prev_dt is not None and r_dt < prev_dt:
+                errors.append(f"priorRuns[{idx}] runAtUtc is out of chronological order")
+            if run_at is not None and r_dt > run_at:
+                errors.append(f"priorRuns[{idx}] runAtUtc exceeds ledger cutoff.runAtUtc")
+            prev_dt = r_dt
+        except ValueError as exc:
+            errors.append(f"priorRuns[{idx}] has invalid runAtUtc: {exc}")
+
+        if (
+            run.get("month") == expected_month
+            and run.get("cutoffStatus") == "provisional"
+            and run.get("verdict") == "pass-provisional"
+        ):
+            has_provisional_pass = True
+
+    if isinstance(cutoff, dict) and cutoff.get("reconciledFromProvisional") is True:
+        if not has_provisional_pass:
+            errors.append(
+                "cutoff.reconciledFromProvisional=True requires a 'pass-provisional' entry in priorRuns for the same month"
+            )
 
 
 def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
@@ -230,6 +452,7 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         errors.append(f"Invalid verdict {verdict!r}; expected one of {_VERDICTS}")
 
     cutoff = ledger["cutoff"]
+    run_at: datetime | None = None
     if not isinstance(cutoff, dict):
         errors.append("cutoff must be an object")
     else:
@@ -273,8 +496,9 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
     snapshot = ledger["sourceSnapshot"]
     _validate_snapshot_section(snapshot, errors)
 
+    reconciliation = ledger["reconciliation"]
     audit_cov = ledger["auditCoverage"]
-    _validate_audit_coverage_section(audit_cov, errors)
+    _validate_audit_coverage_section(audit_cov, errors, reconciliation)
 
     coverage = ledger["coverage"]
     if not isinstance(coverage, dict):
@@ -283,16 +507,8 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
         _validate_coverage_section(coverage, errors)
 
     parity = ledger["parity"]
-    if not isinstance(parity, dict) or not isinstance(parity.get("passed"), bool):
-        errors.append("parity must be an object with boolean 'passed'")
-    else:
-        if parity["passed"] is True:
-            if parity.get("mismatches"):
-                errors.append("parity.passed cannot be True with non-empty mismatches")
-            if not parity.get("checkedSurfaces"):
-                errors.append("parity.passed cannot be True with empty checkedSurfaces")
+    _validate_parity_section(parity, errors)
 
-    reconciliation = ledger["reconciliation"]
     holds = ledger["humanGatedHolds"]
     if not isinstance(reconciliation, dict) or not isinstance(holds, list):
         errors.append("reconciliation must be an object and humanGatedHolds must be a list")
@@ -374,6 +590,8 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
                         f"reconciledItems[{idx}] unapproved human-gated item cannot be autoApplied/completed"
                     )
 
+    _validate_prior_runs_section(ledger, cutoff, run_at, errors)
+
     if verdict in ("pass", "pass-provisional", "held"):
         if ledger.get("checkpointError"):
             errors.append(f"verdict {verdict!r} refused: checkpointError present")
@@ -407,10 +625,20 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
                     f"verdict {verdict!r} refused: contested challenger penalty or auto-applied hold detected"
                 )
         if verdict == "pass":
-            if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") == "provisional":
-                errors.append("verdict 'pass' refused for provisional cutoff; use 'pass-provisional'")
+            if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") != "final":
+                errors.append("verdict 'pass' requires cutoffStatus == 'final'; use 'pass-provisional'")
             if holds or (isinstance(reconciliation, dict) and reconciliation.get("humanGatedHolds")):
                 errors.append("verdict 'pass' refused when humanGatedHolds is non-empty; use 'held'")
+        elif verdict == "pass-provisional":
+            if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") != "provisional":
+                errors.append("verdict 'pass-provisional' requires cutoffStatus == 'provisional'")
+        elif verdict == "held":
+            if isinstance(cutoff, dict) and cutoff.get("cutoffStatus") != "final":
+                errors.append("verdict 'held' requires cutoffStatus == 'final'")
+            if not holds:
+                errors.append("verdict 'held' requires non-empty humanGatedHolds")
+            elif isinstance(reconciliation, dict) and holds != reconciliation.get("humanGatedHolds"):
+                errors.append("verdict 'held' requires humanGatedHolds to match reconciliation.humanGatedHolds")
 
     return errors
 
@@ -459,6 +687,28 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
 
     meta_sweep = audit_cov.get("metaSweep") or {}
     public_surface = audit_cov.get("publicSurfaceVerification") or {}
+    capture_kind = audit_cov.get("captureKind") or public_surface.get("captureKind")
+    is_simulated_preview = capture_kind == "fixture-simulated" or is_fixture
+    if is_simulated_preview:
+        preview_mode_line = (
+            "- Preview Mode: fixture-simulated (static JSON parity verified; no live browser capture)"
+        )
+        preview_status_line = (
+            f"- Simulated Fixture Preview Flags (`gaia-preview` stub): "
+            f"Verified=`{audit_cov.get('publicSurfaceVerified', False)}` | "
+            f"DesktopFlag=`{audit_cov.get('desktopCaptured', False)}` | "
+            f"MobileFlag=`{audit_cov.get('mobileCaptured', False)}` | "
+            f"Receipt=`{public_surface.get('receipt', 'none')}`"
+        )
+    else:
+        preview_mode_line = f"- Preview Mode: `{capture_kind or 'live-browser'}`"
+        preview_status_line = (
+            f"- Desktop & Mobile Preview Verification (`gaia-preview`): "
+            f"Verified=`{audit_cov.get('publicSurfaceVerified', False)}` | "
+            f"Desktop=`{audit_cov.get('desktopCaptured', False)}` | "
+            f"Mobile=`{audit_cov.get('mobileCaptured', False)}` | "
+            f"Receipt=`{public_surface.get('receipt', 'none')}`"
+        )
 
     lines: list[str] = [
         "---",
@@ -544,13 +794,8 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
                 f"`blocked`={disp_counts['blocked']}, "
                 f"`missing-coverage`={disp_counts['missing-coverage']}"
             ),
-            (
-                f"- Desktop & Mobile Preview Verification (`gaia-preview`): "
-                f"Verified=`{audit_cov.get('publicSurfaceVerified', False)}` | "
-                f"Desktop=`{audit_cov.get('desktopCaptured', False)}` | "
-                f"Mobile=`{audit_cov.get('mobileCaptured', False)}` | "
-                f"Receipt=`{public_surface.get('receipt', 'none')}`"
-            ),
+            preview_mode_line,
+            preview_status_line,
         ]
     )
 
@@ -652,6 +897,17 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
     repro_cmd = " ".join(repro_parts)
     ledger_display = f"{out_dir_display.rstrip('/')}/closeout-ledger.json"
 
+    generator_sha = snapshot.get("generatorRepoSha") or "unavailable"
+    if is_fixture:
+        snapshot_line = (
+            f"- Fixture Snapshot Identifier: `{source_sha}` (non-production fixture; "
+            f"Snapshot Verified: `{snapshot.get('snapshotVerified')}`)"
+        )
+    else:
+        snapshot_line = (
+            f"- Source SHA: `{source_sha}` (Snapshot Verified: `{snapshot.get('snapshotVerified')}`)"
+        )
+
     lines.extend(
         [
             "## System Optimization Audit",
@@ -667,7 +923,8 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             "",
             "## Commands, SHAs & Known Limits",
             "",
-            f"- Source SHA: `{source_sha}` (Snapshot Verified: `{snapshot.get('snapshotVerified')}`)",
+            snapshot_line,
+            f"- Generator Code SHA: `{generator_sha}`",
             f"- Inventory Digest: `{coverage['inventoryDigest']}`",
             f"- Reproduction Command: `{repro_cmd}`",
             f"- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger {ledger_display}`",
