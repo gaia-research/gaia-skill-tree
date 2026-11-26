@@ -17,7 +17,10 @@
 - **2026-11-26 founder ruling update (`CAMPAIGN.md` L95–103):**
   > *"The dev preview is the stamp. For the art, utilize the pi team or agy team for any image generation, then show me the final web preview later. For rive and blender, we can technically do it in the closeout but only until we land the meta update phase."*
   - **Acceptance of the Phase I dev preview (`dev/november-2026-cosmetics → main`) is the stamp** — there is no separate per-asset stamp step.
-  - **Nothing is stamped yet.** Unstamped slots ship their approved fallbacks. Every candidate asset in `gaia-research` remains `status: "candidate"` until founder acceptance of the Phase I dev preview, which stamps **only the candidate assets actually shown and accepted in that preview** (`candidate` → `approved` in `gaia-research` `content/assets/asset-ledger.json`; waived or rejected assets stay on their approved fallbacks or return `deprecated`).
+  - **Nothing is stamped yet (`status: "candidate"` in `gaia-research` `content/assets/asset-ledger.json`).** Production `main` and the controlled Phase I dev preview branch (`dev/november-2026-cosmetics`) are explicitly separated:
+    - **Production (`main`):** Unstamped slots MUST ship their approved fallbacks; no unstamped `candidate` asset enters production `main` or receives `status: "approved"` before preview acceptance.
+    - **Controlled Phase I dev preview (`dev/november-2026-cosmetics`, non-production staging):** Eligible Terra-verified `candidate` WebP derivatives (not on hold) MAY be staged for founder inspection in situ; unverified, held, missing, or waived slots render their approved fallbacks even in the preview.
+    - **Preview stamp:** Founder acceptance of the Phase I dev preview stamps (`candidate` → `approved` in `gaia-research` `content/assets/asset-ledger.json`) **only** the Terra-verified candidates actually shown and accepted in that preview, authorizing their inclusion in `docs/assets/` when `dev/november-2026-cosmetics` merges to `main` (waived, unshown, or vetoed candidates remain on approved fallbacks or return `deprecated`).
   - **2026-11-26 Rive & Blender rulings (`CAMPAIGN.md` L115–120, L140–141):** All Rive work (**R1–R3**, [#2483](https://github.com/gaia-research/gaia-skill-tree/issues/2483)) is **Opus-only and on hold** until the founder frees an Opus agent; **R3** additionally retains its owner-approval gate. Blender canon (**#2463**) stays with the Pi lead under `P1-MOTION` (after `P1-WEB` reaches ready-for-review), with gold-canon ratification remaining founder-owned; both Rive and Blender share the closeout deadline before Phase II Meta lands (otherwise follow-up).
   - **Image route ruling (`CAMPAIGN.md` L106–111):** Image production routes to Codex (`gpt-image-2.6`) or Agy (`Nano Banana 2` / Gemini 3.1 Flash Image per in-session founder override for this campaign).
 
@@ -33,7 +36,7 @@
 
 ## 2. New Image Packets (A1–A5)
 
-Per `image-assets-codex-sol.md` L33 and `CAMPAIGN.md` L91, L101, L153, L156, masters and `content/assets/asset-ledger.json` live in `gaia-research`; no raster carries text, and only approved WebP derivatives enter `docs/assets/` after preview acceptance.
+Per `image-assets-codex-sol.md` L33 and `CAMPAIGN.md` L91, L101, L153, L156, masters and `content/assets/asset-ledger.json` live in `gaia-research`, and no raster carries text. Eligible Terra-verified `candidate` WebP derivatives (not on hold) MAY stage on the non-production `dev/november-2026-cosmetics` branch for controlled Phase I preview inspection (while unverified, held, missing, or waived slots render their approved fallbacks); production `main` and `status: "approved"` require preview acceptance, so only shown and accepted WebP derivatives enter `docs/assets/` on `main` when `dev/november-2026-cosmetics` merges.
 
 | id | role | surface | source | stamp state | fallback |
 |---|---|---|---|---|---|

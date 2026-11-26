@@ -1,7 +1,7 @@
 # Surface: Benchmarks and Stamps
 
 **Prototype board:** `founder/handovers/2026-11-20-skill-tree-redesign/prototype/project/Benchmarks.dc.html`
-**Live route today:** `/benchmarks/` (`docs/benchmarks/index.html`, `docs/api/v1/benchmarks/index.json`, `registry/benchmark-sources.json`)
+**Live route today:** `/benchmarks/` (`docs/benchmarks/index.html`, `docs/api/v1/benchmarks/index.json`, `docs/api/v1/benchmarks/{humaneval,alphaxiv-arxivqa,mmlu}.json`, generated from `registry/benchmark-sources.json`)
 **Related issues:** `#2462`, `#2464`, `#1508`
 **Data snapshot:** **17 Nov 2026** (`founder/handovers/2026-11-20-skill-tree-redesign/prototype/README.md`)
 
@@ -35,7 +35,7 @@ Composed inside `.atlas` (`Benchmarks.dc.html` L55–155, `../DESIGN-SYSTEM.md`)
 3. **One receipt, two readings (`.split2`, `L95–104`):**
    - Two `.reading` cards across a directional arrow: **Yggdrasil · Trust Magnitude** (*"How strongly should Gaia believe the claim?"* — scores a `benchmark-result` row into TM, counts as an independent S-gate witness, and can move a grade ceiling) vs. **Arbor · Hell-Heaven Index** (*"What behavioral effect was demonstrated?"* — derives a Hell-Heaven stamp under governance; never changes TM, and Trust never grants a stamp).
 4. **Registered sources (`.catalog`, `L106–115`):**
-   - Lists the `3` sources from `registry/benchmark-sources.json`; vendor claims stay out until registered and verified.
+   - Lists the `3` sources from the site-served benchmark catalog `docs/api/v1/benchmarks/index.json` and per-source `docs/api/v1/benchmarks/{humaneval,alphaxiv-arxivqa,mmlu}.json` (generated from non-site-served `registry/benchmark-sources.json`); vendor claims stay out until registered and verified.
 5. **From nothing to a stamp (`.ladder`, `L117–128`):**
 
 | Step | State | Description (`Benchmarks.dc.html` L121–125) |
@@ -60,7 +60,7 @@ Composed inside `.atlas` (`Benchmarks.dc.html` L55–155, `../DESIGN-SYSTEM.md`)
 
 ## 4. Data
 
-- **Registered benchmark sources (`registry/benchmark-sources.json`, `docs/api/v1/benchmarks/index.json`):**
+- **Registered benchmark sources (site-served `docs/api/v1/benchmarks/index.json` and per-source `docs/api/v1/benchmarks/{humaneval,alphaxiv-arxivqa,mmlu}.json`, generated from non-site-served `registry/benchmark-sources.json`):**
 
 | Source ID | Name | Status | Mode | TM Weight / Lane |
 |---|---|---|---|---|
@@ -68,8 +68,8 @@ Composed inside `.atlas` (`Benchmarks.dc.html` L55–155, `../DESIGN-SYSTEM.md`)
 | `alphaxiv-arxivqa@v1.0` | alphaXiv ArXivQA Retrieval | `reported` | `external` | Reported lane (`1.0×`) |
 | `mmlu@2024-03` | MMLU | `reported` | `mirrored` | Reported lane (`1.0×`) |
 
-- **Snapshot counters (**17 Nov 2026**):** `nBenchRows` reads `d.counts.types['benchmark-result']` from `/_blob/b5829cd5ed954bed364b2ca99692d4dd` (`prototype/tools/fixtures_v2.py` over `docs/graph/named/index.json`); Hell-Heaven stamps issued = `0`; Arbor pairs evaluated = `0` (`docs/graph/arbor/`).
-- **Missing / unmeasured states:** Unmeasured receipts and stamps never render as `0` trust or `safe`; the receipt card uses bracketed specimen field placeholders (`L78–83`) and state `1` renders `.unknown` (`no record`).
+- **Snapshot counters (**17 Nov 2026**):** `nBenchRows` reads `d.counts.types['benchmark-result']` from `/_blob/b5829cd5ed954bed364b2ca99692d4dd` (`prototype/tools/fixtures_v2.py` over `docs/graph/named/index.json`); Hell-Heaven stamps issued = `0`; Arbor pairs evaluated = `0` (`docs/graph/arbor/` currently ships `edges.json`, `skill-index.json`, and `runtime/` with **no served pair-count or Hell-Heaven stamp projection contract yet**).
+- **Missing / unmeasured / unavailable states:** Unmeasured receipts and stamps never render as `0` trust or `safe`; the receipt card uses bracketed specimen field placeholders (`L78–83`), state `1` renders `.unknown` (`no record`), and fetch failures or unshipped contracts render explicit unavailable-source fallbacks.
 
 ---
 
@@ -140,6 +140,6 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 12. Acceptance
 
-- **1440 px (both Trees):** Page reads current authoritative benchmark catalog (`registry/benchmark-sources.json`) and Arbor stamp/runtime projections (`docs/graph/arbor/`) with explicit empty, unmeasured (`Not measured` / `no record`), and unavailable-source fallback states, rendering `.bh` hero + live readout, `gsb-submission · v1` receipt anatomy with `40/30/20/10` pillars, `One receipt, two readings` split (Yggdrasil TM vs. Arbor Hell-Heaven Index, explicitly non-merging), registered sources and observed pair counts (treating the `3` sources — `humaneval@v1.0` `verified`, `alphaxiv-arxivqa@v1.0` `reported`, `mmlu@2024-03` `reported` — and `0` observed pairs strictly as `17 Nov 2026` prototype fixture baseline expectations), 5-state stamp ladder (`Not measured` active with `.unknown` `no record`), and 6 square stamp specimens explicitly tagged as unratified placeholder marks.
+- **1440 px (both Trees):** Page reads the site-served benchmark catalog `docs/api/v1/benchmarks/index.json` and per-source `docs/api/v1/benchmarks/{humaneval,alphaxiv-arxivqa,mmlu}.json` (generated from non-site-served `registry/benchmark-sources.json`) plus `docs/graph/arbor/` (`edges.json`, `skill-index.json`, and `runtime/` — explicitly noting **no served pair-count or Hell-Heaven stamp projection contract exists yet** in `docs/graph/arbor/`) with honest **loading**, **empty**, **unmeasured** (`Not measured` / `no record`), and **unavailable-source** fallback states, rendering `.bh` hero + live readout, `gsb-submission · v1` receipt anatomy with `40/30/20/10` pillars, `One receipt, two readings` split (Yggdrasil TM vs. Arbor Hell-Heaven Index, explicitly non-merging), registered sources and observed pair counts (treating the `3` fixture sources — `humaneval@v1.0` `verified`, `alphaxiv-arxivqa@v1.0` `reported`, `mmlu@2024-03` `reported` — and `0` observed pairs strictly as `17 Nov 2026` prototype fixture baseline expectations), 5-state stamp ladder (`Not measured` active with `.unknown` `no record`), and 6 square stamp specimens explicitly tagged as unratified placeholder marks.
 - **Cross-Tree invariant:** Switching `.lens` between Yggdrasil and Arbor preserves all content and never merges TM with Hell-Heaven or treats `0` pairs / `Not measured` as `safe`.
 - **390 px:** `.bh`, `.split`, `.split2` (arrow rotated `90deg`), and `.ladder` stack cleanly; `.pillars` wraps `2×2`; `.stampsheet` collapses `3` → `2` → `1` column at `<= 900px` / `<= 520px` with zero horizontal overflow; `prefers-reduced-motion: reduce` disables parallax/entrances.

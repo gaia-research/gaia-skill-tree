@@ -28,7 +28,7 @@ Visitors come to **Skills** to search, filter, and browse every contributor-name
 
 ## 3. Approved design
 
-Composed inside the shared `.atlas` shell (`../DESIGN-SYSTEM.md`) below the `64px` sticky `.nav` header (`Main.dc.html`, meeting `docs/agents/fixed-nav-clearance.md` via top clearance of the persistent header above `.sk-head`):
+Composed inside the shared `.atlas` shell (`../DESIGN-SYSTEM.md`). **Prototype-to-canon discrepancy (`docs/agents/fixed-nav-clearance.md`):** Relying on a `64px` sticky `.nav` header (`Main.dc.html`) with `padding-top: 0` on the outermost body-child container and top padding only on nested `.sk-head` violates `docs/agents/fixed-nav-clearance.md` (which forbids `padding-top: 0` on the outermost body-child container and nested-child-only clearance). **Production requirement:** Apply **`5rem` mobile / `8rem` desktop full-shell top clearance directly on the outermost body-child container** (zero `padding-top: 0` on the outermost container):
 
 1. **Page header (`.sk-head`, `7fr 5fr`):**
    - Left: `.plate` (`Plate III · Named implementations · 436 records` in Yggdrasil; `Arbor I · Subjects and capabilities · 436 records` in Arbor, 17 Nov 2026 snapshot), `.h1` (`Named skills` / `Skills, as Arbor reads them`), and `.lede`.

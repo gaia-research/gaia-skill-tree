@@ -93,7 +93,7 @@ Per `docs/agents/design-entrypoints.md` and `docs/agents/fixed-nav-clearance.md`
 
 - **Main nav & `More` (`Main.dc.html` L44, L96, L123):** `Leaderboard` is a primary navigation destination (Round 3 founder ruling) and appears under `More · Signals` and in the mobile `.sheet`.
 - **Homepage & footer:** Reached directly from the compact homepage section's `Full leaderboard` CTA (`Home.dc.html`) and footer `Signals`.
-- **`docs/js/mounts.js` & clearance:** Live `/trust/leaderboard/` resolves via `'trust'` in `window.GAIA_MOUNTS` (`docs/js/mounts.js` L11); if a dedicated `/leaderboard/` mount is introduced during wiring, add `'leaderboard'` to `mounts.js` (Guard D, `scripts/check_nav_mounts.py`), register its HTML in `build_html_cache_busting()` (`scripts/build_docs.py`), and apply the `5rem` / `8rem` top clearance ladder (or sticky header clearance in `.atlas`).
+- **`docs/js/mounts.js` & clearance:** Live `/trust/leaderboard/` resolves via `'trust'` in `window.GAIA_MOUNTS` (`docs/js/mounts.js` L11); if a dedicated `/leaderboard/` mount is introduced during wiring, add `'leaderboard'` to `mounts.js` (Guard D, `scripts/check_nav_mounts.py`) and register its HTML in `build_html_cache_busting()` (`scripts/build_docs.py`). **Prototype-to-canon discrepancy (`docs/agents/fixed-nav-clearance.md`):** Sticky header clearance or nested child padding with `padding-top: 0` on the outermost body-child container violates `docs/agents/fixed-nav-clearance.md`; production wiring must apply **`5rem` mobile / `8rem` desktop full-shell top clearance directly on the outermost body-child container** (zero `padding-top: 0` on the outermost container).
 
 ---
 
