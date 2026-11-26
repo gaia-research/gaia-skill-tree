@@ -79,6 +79,15 @@ af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5
 8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa  st-redesign-a5-keystone-ygg-flat.svg
 ```
 
+### Approved static character fallbacks
+
+Lead copied and SHA-256 verified these WebP files byte-for-byte (exit 0). They are not yet mounted; load the original derivative only when the relevant Observatory presence is shown, especially the 668 kB Lucy image. No Rive app, MCP, runtime, or asset was touched.
+
+| Destination beneath `docs/assets/skill-tree-redesign/` | Source | SHA-256 |
+|---|---|---|
+| `milim-poster.webp` | gaia-research `bbc1f0afabdb7d671f9527c35a854be4df099d26:public/milim/milim-c7d02c8547.webp` | `c7d02c8547609281bbcafeb8ab5fedb53039f887ca43e3071fb88b50fb4c03ed` |
+| `lucy-v5-zero.webp` | gaia-skill-heaven `6eb0507835f3295af8a7d2e2e8f4d03ceeddd60d:packages/site/src/assets/lucy/v5/delivery/lucy-zero.webp` | `89e88e3c0a694b21bd567963682184c1f8f2aadebd133c08855f8a87f9350871` |
+
 ## Image requests
 
 - **A3 Observatory floor — assigned to P1-ART; external model-route blocker in [#2531](https://github.com/gaia-research/gaia-skill-tree/pull/2531); no bytes delivered.** Purpose: decorative depth under the Observatory SVG plan. Surface: Observatory in both Tree lenses. Delivery: exact 1600 × 1600 WebP derivative from the 3000 × 3000 master; never import the master. Acceptance: beams at 0°, 120°, 240° from the top, clear center for A5, readable under a 50% dark overlay. Provide a single optional background slot; ship without the image until delivered. No other image gap identified yet. Relay any new gap to the Lead with purpose, size, surface and acceptance; no image generation in this lane.
