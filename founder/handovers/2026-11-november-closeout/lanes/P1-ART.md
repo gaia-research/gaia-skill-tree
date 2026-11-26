@@ -2,38 +2,47 @@
 
 - **Umbrella:** `gaia-research/gaia-skill-tree#2527`
 - **Issue:** `gaia-research/gaia-skill-tree#2482`
-- **`gaia-research` PR:** #343 (https://github.com/gaia-research/gaia-research/pull/343) — ready, unmerged (`assets/skill-tree-redesign-a3-2482` -> `assets/skill-tree-redesign-2482`)
-- **`gaia-research` HEAD SHA:** `7198243ce078ca87f40b48fc8ced2bd7159b5913`
-- **Skill Tree PR:** #2531 (https://github.com/gaia-research/gaia-skill-tree/pull/2531) — ready, unmerged (`docs/nov26-art-handoff` -> `dev/november-2026-cosmetics`)
+- **`gaia-research` asset PR:** #343 (https://github.com/gaia-research/gaia-research/pull/343) — ready, unmerged (`assets/skill-tree-redesign-a3-2482` -> `assets/skill-tree-redesign-2482`)
+- **`gaia-research` asset HEAD SHA:** `d314eecca4103367d381e7d185cfaa87e8fc0608` (rewritten onto `origin/assets/skill-tree-redesign-2482` `bbc1f0afabdb7d671f9527c35a854be4df099d26` per founder ruling 2026-11-27; zero `.png` objects in Git)
+- **`gaia-research` canonical skill PR:** #344 (https://github.com/gaia-research/gaia-research/pull/344) — ready, unmerged (`docs/image-production-webp-only-rule` -> `main`, HEAD `19e62d0b7dd2960d65ea9842d5e196022980d4ad`)
+- **Skill Tree handoff PR (superseding merged #2531 at `a282f24d8`):** #2534 (https://github.com/gaia-research/gaia-skill-tree/pull/2534) — ready, unmerged (`docs/nov26-art-handoff-2` -> `dev/november-2026-cosmetics`; initial handoff commit `32c480b8a4a518e6c586eb85b025e400b0b8f672`, followed by this PR-link update)
 - **Status:** `READY FOR REVIEW`
 
 ## Summary of deliverables
 
-Produced `st-redesign-a3-observatory-floor` (`status: "candidate"`) in `gaia-research` PR #343 per `image-assets-codex-sol.md` §A3, `Observatory.dc.html`, `P1-ART.brief.md`, and `P1-ART.update-1.md`:
+1. **Moved A3 PNG master out of Git & checked backup (`P1-ART.update-2.md` §1):**
+   - Copied the 180°-rotated `3000 × 3000` master (`9,078,549` B, SHA-256 `ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a`) to gitignored `assets/workbench/masters/skill-tree-redesign/st-redesign-a3-observatory-floor.png` and verified SHA-256.
+   - Tested `rclone lsf Gdrive:` without running `rclone config reconnect`; failed with `invalid_grant: maybe token expired?`. Did not use any Unraid identity beyond Tier 0 gate. Recorded `backup: pending (rclone token expired)`.
 
-- **Model route & credit:** `Hydrogen (AGY image-generator), Nano Banana 2 per founder attestation 2026-11-26 (no model preflight available)` (initial `BLOCKED: model route` stop resolved by founder ruling in `CAMPAIGN.md` §Founder rulings and `P1-ART.update-1.md`).
-- **Master PNG (`3000 × 3000`, opaque RGB, `9,078,549` B):** `assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor.png` — SHA-256 `ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a` (kept at its current `assets/generated/` path pending founder disposition).
-- **Derivative WebP (`1600 × 1600`, opaque RGB, `144,462` B):** `assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp` — SHA-256 `d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb`.
-- **Alignment fix (`76d640b` -> `7198243`):** Terra's first review failed because `76d640b` matched the brief's `0°/120°/240°` text whereas `Observatory.dc.html` places its unrotated matching-color slits at `180°` (warm gold, `tree`), `300°` (sky blue with magenta edge, `res`), and `60°` (split prismatic violet/blue/cyan/rose, `hvn`). Both the `3000×3000` master PNG and `1600×1600` WebP derivative were rotated `180°` deterministically with zero new image generation and re-synced into `content/assets/asset-ledger.json`.
-- **Contact sheet (gitignored workbench):** `assets/workbench/contact-sheets/a3-candidates.png` (`1300 × 14840`, 156 candidate rows, SHA-256 `a5db7122e2a57818b2d94394529eeb3f4374afc0fffbc731cc875268e571d43c`).
+2. **Rebuilt `gaia-research` PR #343 PNG-free (`P1-ART.update-2.md` §2):**
+   - Rebuilt `assets/skill-tree-redesign-a3-2482` from `origin/assets/skill-tree-redesign-2482` (`bbc1f0a`) as one commit (`d314eecca4103367d381e7d185cfaa87e8fc0608`, authored by `mbtiongson1 <marco.tngsn@gmail.com>`, no AI trailers) containing only:
+     - `assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp` (`1600 × 1600`, `144,462` B, SHA-256 `d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb`, unchanged bytes).
+     - `content/assets/asset-ledger.json` entry `st-redesign-a3-observatory-floor` (`status: "candidate"`, founder-attested `credit`, #338 pattern keeping master `path`/`sha256`/`bytes`/`dimensions`, and `notes` recording the local workbench path, master SHA-256, `backup: pending (rclone token expired)`, and the 180° rotation correcting brief angles to `Observatory.dc.html` slits at `180°` gold, `300°` sky-blue/magenta, `60°` prismatic).
+   - **PNG-free proof:** `git rev-list --objects origin/assets/skill-tree-redesign-2482..HEAD | grep -i '\.png'` outputs nothing.
+   - Force-pushed via `--force-with-lease`; Terra re-checked and **PASS**ed `d314eecca4103367d381e7d185cfaa87e8fc0608` (posted at https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676).
+
+3. **Encoded WebP-only rule in canonical skill (`P1-ART.update-2.md` §3):**
+   - Opened `gaia-research` PR #344 (`docs/image-production-webp-only-rule` -> `main`, HEAD `19e62d0b7dd2960d65ea9842d5e196022980d4ad`, ready and unmerged) updating both `.agents/skills/gaia-image-production/SKILL.md` and `.pi/skills/gaia-image-production/SKILL.md` §"Canonical repo paths" (keeping `.pi`'s existing differences untouched) with the WebP-only / workbench-and-backup master rule and quoting the 2026-11-27 founder ruling verbatim.
+   - Ran `scripts/lexicon/check-lexicon.test.ts`, `scripts/lexicon/check-lexicon.ts`, and `scripts/check-fs-usage.mjs` after the update (all passed).
 
 ## Verification receipt
 
 | Check | Command / Action | Exit | Checked by | Result |
 | --- | --- | --- | --- | --- |
-| Rotated centroid & center check | Python Pillow/NumPy check on rotated master & WebP | `0` | Agy (`nov-agy-art`) | Master offsets: `+0.0303°` (`180°` gold), `+0.0152°` (`300°` blue/magenta), `+0.0602°` (`60°` prism); WebP offsets: `+0.0545°`, `+0.0229°`, `+0.0285°` |
-| Responsive export | `npx -y --package=tsx --package=sharp --package=@img/sharp-wasm32 tsx scripts/assets/export-responsive.ts --input ...png --out ...1600x1600 --width 1600 --height 1600 --fit cover --position centre --formats webp --quality 86 --force` | `0` | Agy (`nov-agy-art`) | Wrote `1600×1600` opaque WebP (`144,462` B) |
-| Contact sheet | `npx -y --package=tsx --package=sharp --package=@img/sharp-wasm32 tsx scripts/assets/generate-contact-sheet.ts --status candidate --out assets/workbench/contact-sheets/a3-candidates.png --force` | `0` | Agy (`nov-agy-art`) | Generated `1300×14840` sheet (`156` candidates) |
-| Ledger sync | `npx -y --package=tsx --package=sharp --package=@img/sharp-wasm32 tsx scripts/assets/sync-asset-ledger.ts` (preserving the 5 pre-existing PR #338 rows) | `0` | Agy (`nov-agy-art`) | Updated `st-redesign-a3-observatory-floor` (`status: "candidate"`, founder-attested credit & 180° rotation note) |
-| Strict ledger check (unmodified) | `npx -y --package=tsx --package=sharp --package=@img/sharp-wasm32 tsx scripts/assets/check-asset-ledger.ts --strict` | `1` | Agy + Terra | `5` errors (`st-redesign-a1-arbor-plate`, `st-redesign-a5-keystone-ygg`, `st-redesign-a5-keystone-arbor`, `st-redesign-a1-arbor-plate-hell`, `st-redesign-a2-hall-stage` pre-existing missing masters from PR #338), `147` pre-existing warnings; **0 errors/warnings on A3** |
-| Strict ledger check (excluding 5 `#338` base rows) | `validateLedger(filtered, true)` + SHA/byte/dimension drift check via `tsx -e` | `0` | Agy (`nov-agy-art`) | `Filtered assets checked: 176 Errors: 0` — proves `#338` base entries are the sole cause of `--strict` exit `1` |
-| Independent review (initial `76d640b`) | `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p ...` | `0` | Terra (`openai-codex/gpt-6.1-terra`, high) | **FAIL** solely on 180° SVG aperture discrepancy (`0°/120°/240°` vs `Observatory.dc.html` `180°/300°/60°`) |
-| Independent review (`7198243`) | `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p ...` | `0` | Terra (`openai-codex/gpt-6.1-terra`, high) | **PASS** — verified both SHA-256s, angles within `0.09°` (`180.052°/300.013°/59.979°` PNG; `180.083°/300.016°/59.942°` WebP), dark center (`2.35`/`2.65` mean luma), 50% overlay legibility, and ledger metadata. Posted at https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833 |
+| Master workbench copy & hash | `sha256sum assets/workbench/masters/skill-tree-redesign/st-redesign-a3-observatory-floor.png` | `0` | Agy (`nov-agy-art`) | `ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a` (`9,078,549` B) |
+| Remote backup probe | `rclone lsf Gdrive:` | `1` | Agy (`nov-agy-art`) | `invalid_grant` (token expired) -> `backup: pending (rclone token expired)` |
+| PNG-free branch proof | `git rev-list --objects origin/assets/skill-tree-redesign-2482..HEAD \| grep -i '\.png'` | `1` (empty match) | Agy + Terra | Zero `.png` objects on branch `d314eec` |
+| WebP integrity | `sha256sum ...-1600x1600.webp` | `0` | Agy + Terra | `d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb` (`144,462` B, `1600×1600`, unchanged) |
+| Ledger sync (`gr-art`) | `tsx scripts/assets/sync-asset-ledger.ts` (dry run then restored external rows) | `0` | Agy (`nov-agy-art`) | Confirmed sync sees 190 disk files and flags all 6 external-master entries identically (`#338` ×5 + A3 ×1) |
+| Strict ledger check (`gr-art`) | `tsx scripts/assets/check-asset-ledger.ts --strict` | `1` | Agy + Terra | `6` errors (the 5 `#338` entries + `st-redesign-a3-observatory-floor` missing-master paths, same external-master pattern) + `147` warnings; 0 other errors |
+| Repo checks (`gr-skill`, PR #344) | `npx --yes tsx scripts/lexicon/check-lexicon.test.ts && npx --yes tsx scripts/lexicon/check-lexicon.ts && node scripts/check-fs-usage.mjs` | `0` | Agy (`nov-agy-art`) | `51 passed, 0 failed`; `lexicon clean — 81 terms, 57 files scanned, 0 new findings`; no illegal `fs` usage in `app/` |
+| Independent review (`7198243` full visual/angle) | `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p ...` | `0` | Terra (`openai-codex/gpt-6.1-terra`, high) | **PASS** — angles within `0.09°` of `Observatory.dc.html` (`180°`/`300°`/`60°`), dark center, 50% overlay legibility ([comment](https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833)) |
+| Independent re-check (`d314eec` PNG-free) | `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p ...` | `0` | Terra (`openai-codex/gpt-6.1-terra`, high) | **PASS** — zero `.png` objects, WebP hash/ledger/workbench master hash all match ([comment](https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676)) |
 
 ## Seats used
 
 | Agent / Seat | Provider / Model | Effort | Outcome |
 | --- | --- | --- | --- |
-| Agy solo executor (`nov-agy-art`) | Google / Gemini 4 Hydrogen | High | Executed model-route preflight, deterministic A3 synthesis + 180° alignment fix, ledger sync/checks, PR #343, and this handoff (PR #2531) |
-| `image-generator` subagent (`3131a847...` / `28001adc...`) | AGY built-in `image-generator` (Nano Banana 2, founder-attested) | — | Preflight check + single `1:1` base observatory floor generation (`a3-v01.jpg`) |
-| Pi independent reviewer (Terra) | `openai-codex/gpt-6.1-terra` | High | Initial `FAIL` on `76d640b` (caught 180° brief vs `Observatory.dc.html` mismatch); **PASS** on `7198243` |
+| Agy solo executor (`nov-agy-art`) | Google / Gemini 4 Hydrogen | High | Moved master to workbench, checked rclone, rewrote PR #343 PNG-free, opened skill PR #344, updated handoff |
+| `image-generator` subagent | AGY built-in `image-generator` (Nano Banana 2, founder-attested) | — | Single `1:1` base stone floor generation in prior step (no new generation in this pass) |
+| Pi independent reviewer (Terra) | `openai-codex/gpt-6.1-terra` | High | **PASS** on rotated visual/angle contract (`7198243`) and **PASS** on PNG-free rewrite (`d314eec`) |
