@@ -53,3 +53,29 @@ Took over from the Antigravity handoff above. Antigravity is decommissioned; not
 - **Merge hold (founder directive 4): stays BLOCKED.** The known limitation above has not changed: the downstream approval consumer (`upstream-approve.yml`) cannot select per-named envelope findings. No change was made to `upstream-approve.yml`, approval routes, `registry/`, `founder/steward/`, `origin/steward/ledger` or Steward #2524. That consumer route needs separate founder authorization and Steward custody, then independent verification, before this PR can merge.
 - **Independent review: BLOCKED.** Terra pass 3 (on `a9222e7d`) hit the Codex usage limit. The new commit has had no review. Following founder directive 3, no substitute reviewer was used. **Next step:** re-run Terra against the current PR head once quota resets, or the founder authorizes a named alternate reviewer.
 - **Gates kept:** no merge, no auto-merge, no production writes, no bypass.
+
+## Independent review (2026-11-26): `/code-review medium` in the Claude cloud session
+
+On 2026-11-26 the founder authorized `/code-review medium` as the independent reviewer in place of Terra, which is quota-blocked and not available in the cloud. The reviews ran as forked reviewer contexts, each reviewing the diff only.
+
+| Pass | Scope | Findings | Resolution |
+|---|---|---|---|
+| 1 | full PR @ `16a958e5` | 2 important: **(a)** scheduled envelope umbrellas cannot be approved by `upstream-approve.yml`; **(b)** legacy-held repositories silently stop getting release updates. Plus 7 nits | (b) in `27e16e82`; nits in-lane; **(a) not fixed, see below** |
+| 2 | `16a958e5..27e16e82` | 1 important: held warnings incomplete on an exit-3 run (docs now say so). Plus nits: version-bearing text, escaping, docs | `c70a96b6` |
+| 3 | `27e16e82..c70a96b6` | nits only: report written before warnings, noop members, docs, PEP 8 | `c2435f21` |
+
+What changed in-lane:
+- Each held repository is reported as a `::warning title=upstream-watcher held repository::` annotation. It names the legacy umbrellas and the new upstream versions, and is escaped and best-effort, written after the report.
+- `--scheduled-repo-envelope` refuses `--skill`.
+- The docs now state that gstack/ruflo reconciliation does not run live while they are held, and that an exit 3 can follow earlier writes.
+
+The workflow input description and exit-3 comment are byte-pinned by `test_permission_ab_workflow.py`, so the caveat lives in the docs instead.
+
+**Merge blocker (founder directive 4, unchanged):** Finding (a) is the known approval-consumer gap. Fixing it means changing `upstream-approve.yml` and the approval routes, which sit next to Steward's area and need separate authorization. This PR stays unmerged until that consumer exists and has been independently verified. Nothing was touched in `upstream-approve.yml`, `registry/`, `founder/steward/`, `origin/steward/ledger` or Steward #2524.
+
+**Local verification at `c2435f21`:**
+- 1200 passed / 2 skipped across `tests/upstream_watcher/`, the workflow input-safety test and the repository-envelope workflow test.
+- `test_permission_ab_workflow.py` needs two historical commits fetched in a shallow clone.
+- Ruff multi-tier gate: passed.
+
+**Status:** BLOCKED on the approval consumer. Do not merge without founder approval.
