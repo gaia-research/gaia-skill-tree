@@ -1,18 +1,22 @@
 <!doctype html>
 <html lang="en" data-icon-base="../assets/icons.svg">
 <head>
+  <script>window.GAIA_VERSION = "9.5.1";</script>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog | Gaia Skill Tree</title>
 <meta name="description" content="The recorded history of changes to Gaia skills.">
 <link rel="canonical" href="https://gaiaskilltree.com/changelog/">
-<link rel="stylesheet" href="../css/styles.css?v=9.5.1"><link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="../css/styles.css?v=9.5.1"><link rel="stylesheet" href="editorial.css?v=9.5.1">
 </head>
 <body>
 <nav id="site-nav"></nav><script src="../js/mounts.js?v=9.5.1"></script><script src="../js/site-nav.js?v=9.5.1"></script>
 <main class="editorial-shell">
-<header class="editorial-head"><p class="eyebrow">Registry / The ledger</p><h1>Changelog</h1><p>Every recorded skill timeline change, newest first. Promotions and demotions, evidence, fusions and trust changes, drawn from the registry. Sources: <a href="../graph/gaia.json">generic graph</a> and <a href="../graph/named/index.json">named index</a>.</p><nav aria-label="Editorial pages"><a href="../meta.html">Meta reports</a><a href="../reports/">Weekly reports</a><a href="../trending/">Trending</a></nav><p id="stats" class="eyebrow"></p></header>
-<section aria-label="Changelog controls" class="controls"><div class="control-row"><label>Search <input id="search" type="search" placeholder="Skill or contributor"></label><label>Month <select id="month"><option value="">All months</option></select></label><button id="copy" type="button">Copy as Markdown</button><button id="download" type="button">Download .md</button></div><div id="families" class="families" role="group" aria-label="Filter by kind of change"></div></section>
+<header class="editorial-head"><p class="eyebrow">Registry / The ledger</p><h1>Changelog</h1><p>Every recorded skill timeline change, newest first. Promotions and demotions, evidence, fusions and trust changes, drawn from the registry. Sources: <a href="../graph/gaia.json">generic graph</a> and the named index. Named identities are shown only on recorded changes between public standings; some historical events remain classified.</p><nav aria-label="Editorial pages"><a href="../meta.html">Meta reports</a><a href="../reports/">Weekly reports</a><a href="../trending/">Trending</a></nav><p id="stats" class="eyebrow"></p></header>
+<section aria-label="Changelog controls" class="controls"><div class="control-row"><label>Search <input id="search" type="search" placeholder="Skill or contributor"></label><label>Month <select id="month"><option value="">All months</option></select></label><button id="copy" type="button" disabled>Copy as Markdown</button><button id="download" type="button" disabled>Download .md</button></div><div id="families" class="families" role="group" aria-label="Filter by kind of change"></div></section>
 <p id="status" role="status" aria-live="polite">Loading registry timelines…</p><div id="chronicle"></div><button id="more" type="button" hidden>Show more</button>
 </main>
-<div id="site-footer-mount"></div><script src="../js/site-footer.js?v=9.5.1"></script><script src="changelog.js"></script>
+<div id="site-footer-mount"></div><script src="../js/site-footer.js?v=9.5.1"></script><script src="changelog.js?v=9.5.1"></script>
 </body></html>

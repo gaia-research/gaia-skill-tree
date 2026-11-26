@@ -743,6 +743,7 @@ def build_html_cache_busting(check: bool) -> bool:
         "trending/index.html",
         "heroes/index.html",
         "observatory/index.html",
+        "changelog/index.html",
         "benchmarks/index.html",
         "benchmarks/humaneval/index.html",
         "benchmarks/mmlu/index.html",

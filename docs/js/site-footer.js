@@ -64,7 +64,7 @@
             <a href="${r}index.html">Home</a>
             <a href="${r}index.html?field=1">Skill Graph</a>
             <a href="${r}starless.html">Starless</a>
-            <a href="${r}meta.html">Meta Changelog</a>
+            <a href="${r}changelog/">Meta Changelog</a>
           </div>
           <div class="footer-rail-group">
             <span class="footer-rail-heading">Discover</span>

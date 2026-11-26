@@ -5,16 +5,24 @@
   let events = [], reports = [], family = 'all', limit = 120, loaded = false;
   const fmt = (date, opts) => new Intl.DateTimeFormat('en', {...opts, timeZone:'UTC'}).format(date);
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
-  function classify(t) {
-    const action = String(t.action || '').toLowerCase();
-    if (/origin status set to true/i.test(t.details || '')) return 'origin';
+  const rank = value => {
+    const match = /^([0-6])\s*★?$/.exec(String(value ?? '').trim());
+    return match ? Number(match[1]) : null;
+  };
+  function rankChange(t) {
+    if (!['rank_up', 'demote', 'ascend'].includes(t.action)) return null;
+    const before = rank(t.previousValue), after = rank(t.newValue);
+    if (before !== null && after !== null) return [before, after];
+    // Older calibration events predate the structured fields. Accept only the emitted formats.
+    const legacy = /^(?:Calibrated level|Level updated) from ([0-6])★ to ([0-6])★(?:\.|$| per )/i.exec(t.details || '');
+    return legacy ? [Number(legacy[1]), Number(legacy[2])] : null;
+  }
+  function classify(t, change) {
+    const action = String(t.action || '');
+    if (/^origin status (?:set to true|removed)\b/i.test(t.details || '')) return 'origin';
+    if (change && change[0] !== change[1]) return change[0] < change[1] ? 'promoted' : 'demoted';
     if (action === 'demote') return 'demoted';
-    if (action === 'rank_up' || action === 'ascend') {
-      const a = String(t.previousValue ?? '').match(/\d+/), b = String(t.newValue ?? '').match(/\d+/);
-      const arrow = String(t.details || '').match(/(\d+)\s*★\s*(?:→|->|to)\s*(\d+)\s*★/i);
-      if (a && b && +b[0] < +a[0] || arrow && +arrow[2] < +arrow[1]) return 'demoted';
-      return 'promoted';
-    }
+    if (action === 'rank_up' || action === 'ascend') return 'promoted';
     if (action === 'name') return 'named';
     if (action === 'evidence' || action.startsWith('evidence_')) return 'evidence';
     if (['propose','add','push','register'].includes(action)) return 'added';
@@ -24,12 +32,25 @@
     return 'other';
   }
   function addSkill(skill, named) {
-    (skill.timeline || []).forEach(t => {
-      const raw = t.timestamp || t.date || '', parsed = Date.parse(raw), date = Number.isFinite(parsed) ? new Date(parsed) : null;
-      const created = Date.parse(skill.createdAt || '');
-      const redacted = named && (!(parseInt(skill.level, 10) > 1) || !date || (Number.isFinite(created) && parsed < created));
-      // Suppress details as well as identifiers for pre-named and demoted skills: historical text can contain the handle.
-      events.push({id:skill.id, skill:redacted ? 'Classified skill' : (skill.name || skill.id), kind:named ? 'Named skill' : 'Generic skill', contributor:redacted ? '' : (t.contributor || ''), details:redacted ? 'Details withheld for a pre-named or demoted skill.' : String(t.details || '').replace(/\s*\(gaia dev [^)]*\)/g, '').replace(/(?:\/Users\/|\/home\/)[^\s)]+/g, '[local path]'), action:String(t.action || 'change'), family:classify(t), date, raw, redacted});
+    if (!Array.isArray(skill.timeline)) return;
+    skill.timeline.forEach(t => {
+      const parsed = Date.parse(t.timestamp || t.date || '');
+      const date = Number.isFinite(parsed) ? new Date(parsed) : null;
+      const change = rankChange(t), family = classify(t, change);
+      // A currently public name is not evidence it was public at the time of this event.
+      // Only display a named identity on a recorded public-to-public transition.
+      const publicName = named && date && rank(skill.level) >= 2 &&
+        change && change.every(value => value >= 2) &&
+        /^[\w-]+\/[\w.-]+$/.test(skill.id);
+      events.push({
+        key: skill.id, // in-memory dedup/statistics only; never search, render or export this key
+        skill: named && !publicName ? 'Classified skill' : String(skill.name || skill.id),
+        dossier: publicName ? '../named/report.html?id=' + encodeURIComponent(skill.id) : '',
+        kind: named ? (publicName ? 'Named skill' : 'Classified') : 'Generic skill',
+        contributor: publicName ? skill.id.split('/')[0] : '',
+        family, date,
+        summary: named && !publicName ? 'Identity withheld: public standing at this event is not established.' : '',
+      });
     });
   }
   async function json(path) { const r = await fetch(path); if (!r.ok) throw new Error(path); return r.json(); }
@@ -42,15 +63,21 @@
         if (!date || !title || !link) return null;
         const d = new Date(date.textContent.trim());
         if (!Number.isFinite(d.getTime())) return null;
-        return {day:d.toISOString().slice(0,10), title:title.textContent.trim(), href:new URL(link.getAttribute('href'), new URL('../meta.html', location.href)).href};
+        const href = new URL(link.getAttribute('href'), new URL('../meta.html', location.href));
+        const archive = new URL('../meta/reports/', location.href);
+        if (href.origin !== archive.origin || !href.pathname.startsWith(archive.pathname)) return null;
+        return {day:d.toISOString().slice(0,10), title:title.textContent.trim(), href:href.href};
       }).filter(Boolean);
     } catch (_) { /* Reports are optional; the ledger remains available. */ }
   }
   function filtered(ignoreFamily = false) {
     const q = $('search').value.trim().toLowerCase(), month = $('month').value;
-    return events.filter(e => (!month || (e.date ? e.date.toISOString().slice(0,7) : 'undated') === month) && (ignoreFamily || family === 'all' || e.family === family) && (!q || [e.skill,e.contributor,e.details,e.action].some(x => x.toLowerCase().includes(q))));
+    return events.filter(e => (!month || (e.date ? e.date.toISOString().slice(0,7) : 'undated') === month) && (ignoreFamily || family === 'all' || e.family === family) && (!q || [e.skill,e.contributor,labels[e.family]].some(x => x.toLowerCase().includes(q))));
   }
-  function markdown(rows) { return '# Gaia changelog\n\n' + rows.map(e => `- ${e.date ? e.date.toISOString() : 'Date unavailable'} · ${e.action.replace(/_/g,' ')} · ${e.skill}${e.contributor ? ' · @'+e.contributor : ''} — ${e.details}`).join('\n') + '\n'; }
+  const markdownText = value => value.replace(/\s+/g, ' ').replace(/[\\`*_[\]<>]/g, '\\$&');
+  function markdown(rows) {
+    return '# Gaia changelog\n\n' + rows.map(e => `- ${e.date ? e.date.toISOString() : 'Date unavailable'} · ${labels[e.family]} · ${markdownText(e.skill)}${e.contributor ? ' · @' + markdownText(e.contributor) : ''}`).join('\n') + '\n';
+  }
   function render() {
     if (!loaded) return;
     const base = filtered(true), rows = filtered();
@@ -65,14 +92,30 @@
         reports.filter(r => r.day === day).forEach(r => { const p=el('p',null,'report-marker'), a=el('a',r.title); a.href=r.href; p.append('Meta report · ',a); root.append(p); }); lastDay=day;
       }
       const row=el('article',null,'event'), kind=el('span',labels[e.family],'event-kind'), main=el('div',null,'event-main');
-      main.append(el('strong',e.skill),el('small',' · '+e.kind+' · '+e.action.replace(/_/g,' ')),el('p',e.details));
+      if (e.dossier) {
+        const link = el('a', e.skill, 'event-dossier');
+        const url = new URL(e.dossier, location.href);
+        url.searchParams.set('lens', document.documentElement.dataset.world === 'arbor' ? 'arbor' : 'yggdrasil');
+        link.href = url.href;
+        main.append(link);
+      } else main.append(el('strong', e.skill));
+      main.append(el('small', ' · ' + e.kind));
+      if (e.summary) main.append(el('p', e.summary));
       if (e.date) { const time=el('time',e.date.toISOString()); time.dateTime=e.date.toISOString(); main.append(time); }
-      row.append(kind,main,el('span',e.redacted ? '@[anonymous]' : (e.contributor ? '@'+e.contributor : ''),'event-who')); root.append(row);
+      row.append(kind,main,el('span',e.kind === 'Classified' ? '@[anonymous]' : (e.contributor ? '@'+e.contributor : ''),'event-who')); root.append(row);
     });
     $('status').textContent = rows.length ? `Showing ${Math.min(limit,rows.length).toLocaleString()} of ${rows.length.toLocaleString()} events.` : 'No changes match. Try another search, month or filter.';
     $('more').hidden = rows.length <= limit;
   }
-  $('search').addEventListener('input',()=>{limit=120;render();}); $('month').addEventListener('change',()=>{limit=120;render();}); $('more').addEventListener('click',()=>{limit+=120;render();});
+  $('search').addEventListener('input',()=>{limit=120;render();}); $('month').addEventListener('change',()=>{limit=120;render();});
+  $('more').addEventListener('click', () => {
+    const oldLimit = limit;
+    limit += 120;
+    render();
+    const firstNew = $('chronicle').querySelectorAll('.event')[oldLimit];
+    if (firstNew) { firstNew.tabIndex = -1; firstNew.focus(); }
+  });
+  window.addEventListener('gaia:world-change', render);
   $('copy').addEventListener('click',async()=>{try {await navigator.clipboard.writeText(markdown(filtered())); $('status').textContent='Markdown copied.';} catch (_) {$('status').textContent='Copy unavailable. Use Download .md instead.';}});
   $('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([markdown(filtered())],{type:'text/markdown;charset=utf-8'})); const a=el('a'); a.href=url; a.download='gaia-meta-changelog.md'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);});
   Promise.all([json('../graph/gaia.json'),json('../graph/named/index.json'),loadReports()]).then(([graph,named])=>{
@@ -82,7 +125,9 @@
     events.sort((a,b)=>(b.date ? b.date.getTime() : -Infinity)-(a.date ? a.date.getTime() : -Infinity));
     const months = new Map(); events.forEach(e=>{const k=e.date ? e.date.toISOString().slice(0,7) : 'undated'; months.set(k,(months.get(k)||0)+1);});
     months.forEach((count,k)=>{const option=el('option',`${k === 'undated' ? 'Date unavailable' : fmt(new Date(k+'-01T00:00:00Z'),{month:'long',year:'numeric'})} (${count})`);option.value=k;$('month').append(option);});
-    $('stats').textContent=`${events.length.toLocaleString()} events · ${new Set(events.map(e=>e.id)).size.toLocaleString()} skills touched`;
-    loaded=true; render();
+    $('stats').textContent=`${events.length.toLocaleString()} events · ${new Set(events.map(e=>e.key)).size.toLocaleString()} skills touched`;
+    loaded=true;
+    $('copy').disabled = $('download').disabled = false;
+    render();
   }).catch(()=>{$('status').textContent='Registry timelines are unavailable. Please try again later.';});
 })();

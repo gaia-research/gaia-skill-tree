@@ -1233,7 +1233,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
             <p class="pmq-summary">What changed in the registry between v8.7 and v8.12: two new skills admitted (trailhq/graft at 4★), four skills disentangled from an unrelated purge and restored — Matt Pocock's trio to 3★ and rico-favor/implement-with-discernment to 1★ — six suites synchronized to upstream releases, 48 rank recalibrations, and the Four-Tier Audit Taxonomy that now governs how skills are evaluated.</p>
           </a>
           <!-- gaia-posts-end -->
-      <button type="button" class="pmq-changelog-btn" id="metaChangelogBtnPath">Open Meta Changelog →</button>
+      <a class="pmq-changelog-btn" href="changelog/">Open Meta Changelog →</a>
     </div>
     <div class="meta-reports-cta">
       <a href="meta.html" class="btn btn-unique">
@@ -1330,47 +1330,6 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
         <div id="se-install" class="se-flow-section"></div>
         <div id="se-docs" class="se-flow-section"></div>
         <div id="se-changelog" class="se-flow-section"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ─── META REPORT SIDEBAR (CHANGELOG) ─── -->
-  <div id="metaSidebarBackdrop" class="meta-sidebar-backdrop"></div>
-  <div id="metaSidebar" class="meta-sidebar" role="dialog" aria-modal="true" aria-label="Meta Changelog" tabindex="-1">
-    <div class="meta-sidebar-header">
-      <span class="meta-sidebar-title">Meta Changelog</span>
-      <div class="meta-sidebar-actions">
-        <button id="metaCopyBtn" class="meta-btn-icon" title="Copy entire changelog in Markdown format" aria-label="Copy changelog"><svg class="ico" width="15" height="15" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button>
-        <button id="metaDownloadBtn" class="meta-btn-icon" title="Download changelog as gaia-meta-changelog.md" aria-label="Download changelog"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></button>
-        <button id="metaCloseBtn" class="meta-btn-icon meta-btn-close" title="Minimize Meta Changelog" aria-label="Minimize"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></button>
-      </div>
-    </div>
-    <div class="meta-sidebar-body">
-      <p class="meta-sidebar-intro">A living chronicle of registry evolution: every rank-up, name claim, fusion, and evidence review recorded.</p>
-      <div class="mr-controls">
-        <div class="mr-filter-tabs" id="mrFilterTabs" role="tablist" aria-label="Meta changelog filter">
-          <button class="mr-tab active" type="button" data-action="all" role="tab" aria-selected="true">All</button>
-          <button class="mr-tab" type="button" data-action="promoted" role="tab" aria-selected="false">Promoted</button>
-          <button class="mr-tab" type="button" data-action="named" role="tab" aria-selected="false">Named</button>
-          <button class="mr-tab" type="button" data-action="evidence" role="tab" aria-selected="false">Evidence</button>
-          <button class="mr-tab" type="button" data-action="added" role="tab" aria-selected="false">Added</button>
-          <button class="mr-tab" type="button" data-action="fused" role="tab" aria-selected="false">Fused</button>
-          <button class="mr-tab" type="button" data-action="demoted" role="tab" aria-selected="false">Demoted</button>
-        </div>
-      </div>
-      <div class="mr-timeline" id="mrTimeline">
-        <div class="mr-loading">Synthesizing changelog…</div>
-      </div>
-
-      <!-- ─── PAGINATION CONTROLS ─── -->
-      <div class="mr-pagination" id="mrPagination" style="display:none">
-        <button id="mrPrevPage" class="meta-btn-icon mr-pagination-prev" title="Previous Page" aria-label="Previous Page">
-          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
-        </button>
-        <span id="mrPageNum" class="mr-page-num">Page 1 of 1</span>
-        <button id="mrNextPage" class="meta-btn-icon mr-pagination-next" title="Next Page" aria-label="Next Page">
-          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
-        </button>
       </div>
     </div>
   </div>

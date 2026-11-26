@@ -452,6 +452,12 @@
         },
         {
           kind: 'link',
+          label: 'Changelog',
+          desc: 'Recorded registry changes',
+          href: root + 'changelog/',
+        },
+        {
+          kind: 'link',
           label: 'Weekly reports',
           desc: 'Weekly registry digests',
           href: root + 'reports/',
@@ -515,6 +521,7 @@
     { label: 'Starless index', href: root + 'starless.html' },
     { label: 'Docs', href: root + 'en/', matchPrefix: true },
     { label: 'Meta reports', href: root + 'meta.html' },
+    { label: 'Changelog', href: root + 'changelog/' },
     { label: 'Weekly reports', href: root + 'reports/' },
     { label: 'Trending', href: root + 'trending/' },
     { label: 'GitHub badges', href: root + 'badges/' },
