@@ -462,6 +462,16 @@ def test_early_cutoff_override_cannot_finalize_before_month_end(tmp_path: Path) 
         )
 
     repo = _copy_fixture_repo(tmp_path)
+    for rel_path, ts in (
+        ("docs/graph/ledger/data.json", "2026-10-03T11:00:00Z"),
+        ("docs/api/v1/leaderboard.json", "2026-10-03T11:00:00Z"),
+        ("docs/graph/named/index.json", "2026-10-03"),
+    ):
+        surface_path = repo / rel_path
+        surface_data = json.loads(surface_path.read_text(encoding="utf-8"))
+        surface_data["generatedAt"] = ts
+        surface_path.write_text(json.dumps(surface_data), encoding="utf-8")
+
     out_dir = tmp_path / "out"
     baseline_path = tmp_path / "quiet_baseline.json"
     baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
@@ -492,6 +502,7 @@ def test_early_cutoff_override_cannot_finalize_before_month_end(tmp_path: Path) 
     assert rc == 0
     ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
     assert ledger["cutoff"]["cutoffStatus"] == "provisional"
+    assert ledger["cutoff"]["earlyCutoffOverride"] is True
     assert ledger["verdict"] == "pass-provisional"
 
     tampered = copy.deepcopy(ledger)
@@ -574,6 +585,35 @@ def test_corrupted_or_wrong_month_checkpoint_fails_closed(tmp_path: Path) -> Non
     mismatch_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
     assert mismatch_ledger["verdict"] == "fail"
     assert "month mismatch" in mismatch_ledger["checkpointError"]
+
+    # 3. Missing checkpoint when --resume is passed on an empty --out-dir.
+    empty_out = tmp_path / "empty_out"
+    empty_out.mkdir(parents=True, exist_ok=True)
+    rc_missing = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(empty_out),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            "fixture-missing-cp",
+            "--resume",
+        ]
+    )
+    assert rc_missing == 1
+    missing_ledger = json.loads((empty_out / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert missing_ledger["verdict"] == "fail"
+    assert "checkpoint.json not found" in missing_ledger["checkpointError"]
+    assert not (empty_out / "checkpoint.json").exists()
 
 
 def test_git_snapshot_verification_and_non_git_sha_requirement(tmp_path: Path) -> None:
@@ -1176,6 +1216,10 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
         assert "## Commands, SHAs & Known Limits" in body
         assert "validate-ledger" in body
         assert "#1353" in body
+        assert "/Users/" not in report_text
+        assert "--baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json" in body
+        assert "--inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json" in body
+        assert "/Users/" not in (SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8")
     else:
         cov = build_coverage_manifest(SAMPLE_FIXTURE, dispositions=_complete_dispositions())
         parity = check_source_projection_parity(

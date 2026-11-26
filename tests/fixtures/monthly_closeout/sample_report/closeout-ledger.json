@@ -6,16 +6,59 @@
     "month": "2026-10",
     "tz": "UTC",
     "windowStartUtc": "2026-10-01T00:00:00Z",
+    "monthEndUtc": "2026-10-31T23:59:59Z",
     "cutoffUtc": "2026-10-31T23:59:59Z",
+    "requestedCutoffUtc": "2026-10-31T23:59:59Z",
     "runAtUtc": "2026-11-01T00:05:00Z",
     "cutoffStatus": "final",
     "cutoffOverrideApplied": false,
+    "earlyCutoffOverride": false,
     "reconciledFromProvisional": false
   },
   "sourceSnapshot": {
     "sourceSha": "fixture-sample-2026-10",
-    "repoRoot": "/Users/marcotiongson/nov-wt/cond/tests/fixtures/monthly_closeout/sample_2026_10_routine",
-    "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+    "headSha": null,
+    "repoRoot": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
+    "isGitRepo": false,
+    "fixtureSnapshot": true,
+    "dirtyCanonicalPaths": [],
+    "snapshotVerified": true,
+    "snapshotErrors": [],
+    "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89",
+    "repoRootDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine",
+    "outDirDisplay": "tests/fixtures/monthly_closeout/sample_report",
+    "baselineDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json",
+    "inputsDisplay": "tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json",
+    "priorInventoryDigest": null,
+    "baselineMatchesPriorRun": null
+  },
+  "auditCoverage": {
+    "metaSweepComplete": true,
+    "dimensionsRun": 13,
+    "publicSurfaceVerified": true,
+    "desktopCaptured": true,
+    "mobileCaptured": true,
+    "complete": true,
+    "missing": [],
+    "metaSweep": {
+      "dimensionsRun": 13,
+      "receipt": "fixture-meta-sweep-13d-2026-10",
+      "independentVerifications": [
+        {
+          "targetId": "alice/code-reviewer",
+          "verifier": "fixture-independent-audit",
+          "outcome": "verified",
+          "receipt": "fixture-audit-alice-code-reviewer-2026-10"
+        }
+      ]
+    },
+    "publicSurfaceVerification": {
+      "desktopCaptured": true,
+      "mobileCaptured": true,
+      "previewUrl": "http://127.0.0.1:4173/docs/ (fixture rehearsal)",
+      "limitation": "Fixture sample verifies static projection JSON parity without live browser rendering.",
+      "receipt": "fixture-preview-desktop-mobile-2026-10"
+    }
   },
   "coverage": {
     "namedTotal": 3,
@@ -44,7 +87,7 @@
           "https://arxiv.org/abs/2401.00001"
         ],
         "disposition": "reviewed-no-change",
-        "reason": ""
+        "reason": "Generic node structure and evidence verified unchanged."
       },
       {
         "kind": "generic",
@@ -60,7 +103,7 @@
           "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md"
         ],
         "disposition": "reviewed-no-change",
-        "reason": ""
+        "reason": "Generic node structure and evidence verified unchanged."
       },
       {
         "kind": "generic",
@@ -79,7 +122,7 @@
           "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json"
         ],
         "disposition": "reviewed-no-change",
-        "reason": ""
+        "reason": "Fusion prerequisites and evidence verified unchanged."
       },
       {
         "kind": "named",
@@ -100,8 +143,8 @@
           "https://github.com/alice/code-reviewer",
           "https://github.com/alice/code-reviewer/stargazers"
         ],
-        "disposition": "reviewed-no-change",
-        "reason": ""
+        "disposition": "proposed-change",
+        "reason": "Ratified rank-up 1\u2605 -> 2\u2605 Named reconciled against PR#2194-fixture-ratified."
       },
       {
         "kind": "named",
@@ -123,7 +166,7 @@
           "https://github.com/bob/test-runner/stargazers"
         ],
         "disposition": "reviewed-no-change",
-        "reason": ""
+        "reason": "Reviewed 3\u2605 Evolved evidence and contested challenger without canonical penalty."
       },
       {
         "kind": "named",
@@ -150,7 +193,7 @@
           "https://github.com/carol/quality-suite"
         ],
         "disposition": "reviewed-no-change",
-        "reason": ""
+        "reason": "Reviewed 4\u2605 Extra suite components and evidence rows."
       }
     ],
     "missingCoverage": [],
@@ -158,7 +201,7 @@
     "duplicateEvidence": [],
     "errors": [],
     "coverageComplete": true,
-    "inventoryDigest": "ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9"
+    "inventoryDigest": "f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89"
   },
   "parity": {
     "passed": true,
@@ -177,6 +220,8 @@
   },
   "reconciliation": {
     "monthProfile": "active-changes",
+    "reconciliationComplete": true,
+    "reconciliationErrors": [],
     "inventoryDelta": {
       "baselineProvided": true,
       "genericsAdded": [],

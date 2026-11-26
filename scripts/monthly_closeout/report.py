@@ -630,6 +630,28 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             )
         lines.append("")
 
+    repo_root_display = (
+        snapshot.get("repoRootDisplay")
+        or snapshot.get("repoRoot")
+        or "."
+    )
+    out_dir_display = snapshot.get("outDirDisplay") or "<out-dir>"
+    repro_parts = [
+        "python3 -m scripts.monthly_closeout run",
+        f"--month {month}",
+        f"--repo-root {repo_root_display}",
+        f"--out-dir {out_dir_display}",
+        f"--mode {ledger['mode']}",
+    ]
+    if snapshot.get("baselineDisplay"):
+        repro_parts.append(f"--baseline {snapshot['baselineDisplay']}")
+    if snapshot.get("inputsDisplay"):
+        repro_parts.append(f"--inputs {snapshot['inputsDisplay']}")
+    repro_parts.append(f"--now {cutoff['runAtUtc']}")
+    repro_parts.append(f"--source-sha {source_sha}")
+    repro_cmd = " ".join(repro_parts)
+    ledger_display = f"{out_dir_display.rstrip('/')}/closeout-ledger.json"
+
     lines.extend(
         [
             "## System Optimization Audit",
@@ -647,12 +669,8 @@ def render_markdown_report(ledger: dict[str, Any]) -> str:
             "",
             f"- Source SHA: `{source_sha}` (Snapshot Verified: `{snapshot.get('snapshotVerified')}`)",
             f"- Inventory Digest: `{coverage['inventoryDigest']}`",
-            (
-                f"- Reproduction Command: `python3 -m scripts.monthly_closeout run --month {month} "
-                f"--repo-root {snapshot.get('repoRoot', '.')} --out-dir <out-dir> "
-                f"--mode {ledger['mode']} --now {cutoff['runAtUtc']} --source-sha {source_sha}`"
-            ),
-            "- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger <out-dir>/closeout-ledger.json`",
+            f"- Reproduction Command: `{repro_cmd}`",
+            f"- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger {ledger_display}`",
             (
                 "- Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts "
                 "(`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) "

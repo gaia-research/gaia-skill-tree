@@ -126,16 +126,34 @@ def _verify_source_snapshot(
             )
         snapshot_verified = has_valid_sha
 
+    try:
+        repo_root_value = resolved_root.relative_to(Path.cwd().resolve()).as_posix() or "."
+    except ValueError:
+        repo_root_value = str(resolved_root)
+
     return {
         "sourceSha": source_sha,
         "headSha": head_sha,
-        "repoRoot": str(resolved_root),
+        "repoRoot": repo_root_value,
         "isGitRepo": is_git_repo,
         "fixtureSnapshot": fixture_snapshot,
         "dirtyCanonicalPaths": dirty_canonical_paths,
         "snapshotVerified": snapshot_verified,
         "snapshotErrors": snapshot_errors,
     }
+
+
+def _display_cli_path(raw: str | None) -> str | None:
+    """Return a clean display path without leaking cwd machine prefixes."""
+    if not raw:
+        return raw
+    candidate = Path(raw)
+    if not candidate.is_absolute():
+        return raw
+    try:
+        return candidate.resolve().relative_to(Path.cwd().resolve()).as_posix() or "."
+    except ValueError:
+        return raw
 
 
 def _evaluate_audit_coverage(inputs: dict[str, Any] | None) -> dict[str, Any]:
@@ -232,7 +250,7 @@ def _load_prior_checkpoint(
         return [], None
     cp_path = out_dir / "checkpoint.json"
     if not cp_path.exists():
-        return [], None
+        return [], f"cannot --resume: checkpoint.json not found in {out_dir}"
     try:
         cp_data = json.loads(cp_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -312,6 +330,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
     source_snapshot = _verify_source_snapshot(repo_root, args.source_sha)
     source_snapshot["inventoryDigest"] = coverage["inventoryDigest"]
+    source_snapshot["repoRootDisplay"] = _display_cli_path(args.repo_root)
+    source_snapshot["outDirDisplay"] = _display_cli_path(args.out_dir)
+    source_snapshot["baselineDisplay"] = _display_cli_path(args.baseline)
+    source_snapshot["inputsDisplay"] = _display_cli_path(args.inputs)
     audit_coverage = _evaluate_audit_coverage(inputs)
 
     prior_runs, checkpoint_error = _load_prior_checkpoint(

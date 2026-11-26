@@ -1,5 +1,5 @@
 ---
-title: "Gaia Monthly Closeout Report: 2026-10"
+title: "[NON-PRODUCTION FIXTURE SAMPLE] Gaia Monthly Closeout Report: 2026-10"
 author: "Gaia Research"
 summary: "Monthly closeout reconciliation for 2026-10 covering 3/3 named skills and 3/3 generic nodes with verdict held."
 label: "Monthly Closeout"
@@ -8,7 +8,7 @@ date: 2026-11-01
 
 ## Abstract
 
-This report records the final monthly closeout for `2026-10` at source snapshot `fixture-sample-2026-10` in `read-only` mode. Coverage accounted for 3/3 named skills and 3/3 generic nodes across 3 contributors, 1 suites, and 10 evidence rows; overall verdict is `held`.
+**NON-PRODUCTION FIXTURE SAMPLE** — This report records the final monthly closeout for `2026-10` at source snapshot `fixture-sample-2026-10` in `read-only` mode. Coverage accounted for 3/3 named skills and 3/3 generic nodes across 3 contributors, 1 suites, and 10 evidence rows; overall verdict is `held`.
 
 ## Status & Cutoff
 
@@ -17,10 +17,12 @@ This report records the final monthly closeout for `2026-10` at source snapshot 
 | Month | `2026-10` |
 | Mode | `read-only` |
 | Window Start (UTC) | `2026-10-01T00:00:00Z` |
+| Month End (UTC) | `2026-10-31T23:59:59Z` |
 | Cutoff (UTC) | `2026-10-31T23:59:59Z` |
 | Run At (UTC) | `2026-11-01T00:05:00Z` |
 | Cutoff Status | `final` |
 | Month Profile | `active-changes` |
+| Snapshot Verified | `True` |
 | Verdict | `held` |
 
 ## Coverage Denominators & Missing Coverage
@@ -33,9 +35,17 @@ This report records the final monthly closeout for `2026-10` at source snapshot 
 - Suites: **1** | Contributors: **3** | Evidence Rows: **10**
 - Coverage Complete: `True` | Malformed Evidence: `0` | Duplicate Evidence: `0`
 
+## Audit & Public-Surface Coverage
+
+- 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`fixture-meta-sweep-13d-2026-10` | Independent Verifications=`1`
+- Per-Record Dispositions: `reviewed-no-change`=5, `proposed-change`=1, `blocked`=0, `missing-coverage`=0
+- Desktop & Mobile Preview Verification (`gaia-preview`): Verified=`True` | Desktop=`True` | Mobile=`True` | Receipt=`fixture-preview-desktop-mobile-2026-10`
+- Preview URL: `http://127.0.0.1:4173/docs/ (fixture rehearsal)`
+- Preview Limitation: Fixture sample verifies static projection JSON parity without live browser rendering.
+
 ## Differential Monthly Inventory & Reconciliation
 
-- Baseline Provided: `True`
+- Baseline Provided: `True` | Reconciliation Complete: `True`
 - Generics Added / Removed / Changed: 0 / 0 / 0
 - Named Skills Added / Removed / Changed: 0 / 0 / 1
 - Rank Changes: 1 | Evidence Deltas: 1
@@ -73,8 +83,10 @@ This report records the final monthly closeout for `2026-10` at source snapshot 
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `fixture-sample-2026-10`
-- Inventory Digest: `ac0f191bf8549840e44171f927943c6e091bd660fde21d3dbcdbf29efd480be9`
+- Source SHA: `fixture-sample-2026-10` (Snapshot Verified: `True`)
+- Inventory Digest: `f4daff7326d57c316cad2439b85f0225f34700c1ff5a605342ac177665ec7e89`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-10 --repo-root tests/fixtures/monthly_closeout/sample_2026_10_routine --out-dir tests/fixtures/monthly_closeout/sample_report --mode read-only --baseline tests/fixtures/monthly_closeout/sample_2026_10_routine/baseline.json --inputs tests/fixtures/monthly_closeout/sample_2026_10_routine/inputs.json --now 2026-11-01T00:05:00Z --source-sha fixture-sample-2026-10`
+- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger tests/fixtures/monthly_closeout/sample_report/closeout-ledger.json`
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 
 ## References
