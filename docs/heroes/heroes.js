@@ -1144,6 +1144,10 @@
 
   // ── Main init ─────────────────────────────────────────────────
   function init() {
+    var switchWorld = document.getElementById('heroesViewYggdrasil');
+    if (switchWorld) switchWorld.addEventListener('click', function () {
+      if (window.GaiaTreeLens) window.GaiaTreeLens.setWorld('yggdrasil');
+    });
     initFirstLoadReveal();
     var container = document.getElementById('heroesStages');
     if (!container) return;
