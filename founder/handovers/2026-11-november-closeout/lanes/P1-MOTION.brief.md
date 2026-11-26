@@ -1,4 +1,6 @@
-# Lane P1-MOTION — Rive R1–R3 and the Blender canon (#2483, #2463)
+# Lane P1-MOTION — the Blender canon (#2463)
+
+> **Update 2026-11-26 (founder):** Rive is Opus-only and on hold. **Do not touch Rive.** The Rive section below is withdrawn from this lane and kept only for reference. This lane is Blender only.
 
 Read `_COMMON.md` in this folder first.
 

@@ -88,6 +88,15 @@ Lead reading, applied:
 - **Research (2026-11-26):** Nano Banana 2 is Gemini 3.1 Flash Image (Feb 2026), the fast, cheaper tier; Nano Banana Pro is Gemini 3 Pro Image. Third-party comparisons put Nano Banana 2 close to Pro for most work, weaker mainly on in-image text. A3 carries no text, so that gap does not bite.
 - **Conflict noted, founder overrides:** the canonical gaia-research `gaia-image-production` skill (registry updated 2026-11-23) lists Nano Banana 2 as *not* authorized. This in-session ruling authorizes the AGY route for this campaign. Updating the canonical skill text is the founder's call in gaia-research; this campaign does not edit it.
 
+**2026-11-26, in session, after the Lead described R3 (Lucy at rest):**
+
+> Ok. Rive will only be touched by an opus agent. Right now I don't have any spare, so this has to wait. Thanks
+
+Lead reading, applied:
+- **All Rive work (R1, R2, R3) is Opus-only and on hold** until the founder frees an Opus agent. The Pi lead does not touch Rive. Slots keep their approved fallbacks (R1 static SVG lens glyphs; R2 Milim poster; R3 Lucy v5 Zero WebP).
+- This Lead seat is not that Opus agent: the mission forbids spending the Lead Opus on implementation.
+- **Blender (#2463) stays with the Pi lead** under P1-MOTION, with the same deadline (before Phase II lands).
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
@@ -99,7 +108,7 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | P1-DOCS design intent | #2484 | Agy team A (herdr `nov-agy-docs`; Neon orchestrator medium + Hydrogen high) | `docs/website-design-intent` → cosmetics | `~/nov-wt/docs` | dispatched |
 | P1-SKILL drift | #2485 | Agy solo B (Hydrogen high) | `infra/image-production-skill-sync-2485` → cosmetics | removed | **merged** PR #2530 head `ddc67eaee`, Terra PASS, merge `cc3af2b2d` (issue closes when cosmetics reaches `main`) |
 | P1-IMG A1–A5 | #2482 | Codex Sol (delivered 20 Nov) | gaia-research PR #338 | — | delivered, Terra PASS; **stamp pending** (LR-4); A3/A4 not produced |
-| P1-MOTION Rive R1–R2 (+R3 on owner go) | #2483 | Pi lead (second lane) | `design/nov26-rive` → cosmetics, or meta if later | Pi's choice | queued; deadline = before Phase II lands |
+| P1-RIVE R1–R3 | #2483 | Opus agent only (founder, 2026-11-26); none available | — | — | **on hold** (founder) |
 | P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | queued; same deadline; gold-canon status stays founder-owned |
 | P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | dispatched |
 | E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | dispatched |
