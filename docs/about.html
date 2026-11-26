@@ -205,7 +205,12 @@
       .ab-frontis-seal { width: 24px; height: 24px; }
       .ab-frontis-portrait { width: 100%; max-width: 180px; }
       .ab-frontis-meta {
-        display: none;
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        max-width: 24rem;
+        column-gap: .9rem;
+        overflow-wrap: anywhere;
       }
       .ab-frontis-body {
         text-align: center;
@@ -969,13 +974,30 @@
       <p>
         This page is the founder&rsquo;s story. Looking for what the Skill Tree, Research,
         and Skill Heaven (housing Skill Zero and Skill Hell) each are and how they relate?
-        <a href="https://research.gaiaskilltree.com/about" target="_blank" rel="noopener">Read the ecosystem explainer <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://research.gaiaskilltree.com/about" target="_blank" rel="noopener">Read the ecosystem explainer <span aria-hidden="true">&#8599;</span></a> ·
+        <a href="observatory/">Visit the Observatory</a>
       </p>
       <style>
         .ab-eco-note{max-width:52rem;margin:0 auto;padding:0 clamp(1.5rem,4vw,2.5rem)}
         .ab-eco-note p{border-left:2px solid rgba(var(--research-blue-rgb),.55);padding:.65rem 0 .65rem 1rem;margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
         .ab-eco-note a{color:var(--research-blue);font-family:var(--font-research);font-weight:700;text-decoration:none}
         .ab-eco-note a:hover{text-decoration:underline}
+        :root[data-world="arbor"] .about-page > main {
+          --bg: var(--ground);
+          --text: var(--ink);
+          --muted: var(--ink-2);
+          --border: var(--line);
+          background: var(--ground);
+          color: var(--ink);
+        }
+        :root[data-world="arbor"] :is(.ab-frontis-name, .ab-section-h, .ab-contribute-h, .ab-tally-num, .ab-tl-role) {
+          font-family: var(--d-family);
+          font-weight: var(--d-weight);
+          font-stretch: var(--d-stretch);
+        }
+        :root[data-world="arbor"] :is(.ab-frontis-role, .ab-frontis-statement, .ab-record-prose p) {
+          font-family: var(--font-body);
+        }
       </style>
     </aside>
 
