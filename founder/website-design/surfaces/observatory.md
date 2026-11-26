@@ -87,7 +87,7 @@ Per `docs/agents/design-entrypoints.md`, `docs/agents/fixed-nav-clearance.md`, a
 Per `docs/agents/deferred-surface-convention.md`:
 
 - Live `/#ecosystem` continues to hold the 3-card pointer until Observatory wiring lands.
-- Until **A5** is stamped, the keystone uses the SVG/CSS layered stand-in (or flat `diamond-seal.svg`); until **R2** (`milim.riv` `look_up`) is confirmed and **R3** (`lucy.riv` `zero_idle`) receives owner approval, character presence relies on approved static fallback or defaults cleanly to `Off` without broken frames.
+- Until **A5** receives its preview stamp, the keystone uses the SVG/CSS layered stand-in (or flat `diamond-seal.svg`); while **R2** (`milim.riv` `look_up`) and **R3** (`lucy.riv` `zero_idle`) remain **On hold** (Opus-only per 2026-11-26 ruling; `#2483`), character presence uses the approved static `milim.riv` poster / `lucy` v5 behind `Quiet` only if owner-approved, or defaults cleanly to `Off` without broken frames.
 
 ## 10. Assets
 
@@ -95,10 +95,10 @@ Per `Handoff.dc.html`, `image-assets-codex-sol.md`, `rive-claude-local.md`, `Bri
 
 | Asset ID / Blob | Role in Observatory | Format & Constraints | Status | Fallback |
 |---|---|---|---|---|
-| **A5** (`st-redesign-a5-keystone-ygg`, `-arbor`) | Central `90–160 px` dome keystone (`#2482`) | Transparent `2×` WebP at `160`, `96`, `56 px` per world + 2-tone SVG; strictly `docs/assets/marks/diamond-seal.svg` (**NO extra inner square**; Arbor uses no gold) | **Pending** delivery/stamp | Flat `diamond-seal.svg` / CSS bevel stand-in |
-| **A3** (`st-redesign-a3-observatory-floor`) | Optional stone floor & 3 room beams behind dome SVG | `3000×3000` master, `1600×1600` WebP; beams at `0°`, `120°`, `240°`; clear center | **Optional — pending founder decision** | Dark `--ground` + subtle SVG `#floorglow` |
-| **A4 / R2** (`milim.riv`, blob `addaa4effaafea78fe4b3a07bbc383bb`) | Research room `96 px` figure (`idle` → `look_up` → `idle`, `#2483`) | Prototype uses poster of approved `milim.riv` (`gaia-research/public/milim`); all Milim ledger assets still `candidate` | **Pending** `look_up` state check | Static `milim.riv` poster WebP / `Off` |
-| **A4 / R3** (`lucy.riv`, blob `d8f31bcadb5931e0f57b0f6a21876e73`) | Skill Heaven `96 px` figure (`zero_idle`, eyes closed, no eye flare, `#2483`) | Prototype uses `lucy` v5 Zero delivery behind `Quiet` only; nothing on file approves Lucy on Skill Tree | **Blocked — requires owner approval before starting** | Omit figure / `Off` (`Quiet` only if approved) |
+| **A5** (`st-redesign-a5-keystone-ygg`, `-arbor`) | Central `90–160 px` dome keystone (`#2482`) | Transparent `2×` WebP at `160`, `96`, `56 px` per world + 2-tone SVG; strictly `docs/assets/marks/diamond-seal.svg` (**NO extra inner square**; Arbor uses no gold) | **Candidate** (Terra PASS, `gaia-research` #338; preview stamp pending) | Flat `diamond-seal.svg` / CSS bevel stand-in |
+| **A3** (`st-redesign-a3-observatory-floor`) | Optional stone floor & 3 room beams behind dome SVG | `3000×3000` master, `1600×1600` WebP; 3 beams aligned to Observatory slits (`180°`, `300°`, `60°` CSS clockwise-from-top, equivalent to `0°`, `120°`, `240°` measured from bottom `6 o'clock` viewer pointer); clear center | **Candidate** (Terra PASS, `gaia-research` #343 @ `7198243`; preview stamp or waive pending) | Dark `--ground` + subtle SVG `#floorglow` |
+| **A4 / R2** (`milim.riv`, blob `addaa4effaafea78fe4b3a07bbc383bb`) | Research room `96 px` figure (`idle` → `look_up` → `idle`, `#2483`) | Prototype uses poster of approved `milim.riv` (`gaia-research/public/milim`); Rive `#2483` is Opus-only on hold per 2026-11-26 ruling | **On hold** (Opus-only per 2026-11-26 ruling; fallback static `milim.riv` poster ships) | Static `milim.riv` poster WebP / `Off` |
+| **A4 / R3** (`lucy.riv`, blob `d8f31bcadb5931e0f57b0f6a21876e73`) | Skill Heaven `96 px` figure (`zero_idle`, eyes closed, no eye flare, `#2483`) | Prototype uses `lucy` v5 Zero delivery behind `Quiet` only; Rive `#2483` is Opus-only on hold per 2026-11-26 ruling and nothing on file approves Lucy on Skill Tree | **On hold / Blocked** (Opus-only per 2026-11-26 ruling; requires owner approval) | Omit figure / `Off` (static `lucy` v5 behind `Quiet` only if owner-approved) |
 | `6a2d8698de517f2560e94464141478fb` | Skill Tree `.window` backdrop | `docs/assets/world-tree/yggdrasil-backdrop-941.webp` | Approved & unchanged | Gold radial `.light` |
 
 **Character governance (`Handoff.dc.html` L89–94, `image-assets-codex-sol.md` L196–212, `rive-claude-local.md` L15–18):**
@@ -107,10 +107,9 @@ Per `Handoff.dc.html`, `image-assets-codex-sol.md`, `rive-claude-local.md`, `Bri
 
 ## 11. Open questions
 
-1. **Optional A3 (`st-redesign-a3-observatory-floor`):** Whether to commission the observatory floor render behind the dome SVG (`image-assets-codex-sol.md` L162, `design-docs-agy.md` L155).
-2. **R2 glance state (`milim.riv`):** Whether the approved `milim.riv` in `gaia-research` already contains `look_up`; if not, R2 is blocked without separate approval (`rive-claude-local.md` L68).
-3. **R3 owner approval (`lucy.riv`):** Nothing on file approves Lucy on Skill Tree; explicit owner approval is required before starting R3 (`Brief.dc.html` L198, `rive-claude-local.md` L81).
-4. **28 px navigation use of A5 keystone:** Whether rendered Diamond Seal **A5** will later replace the `28 px` header seal in `Main.dc.html` (deferred and not requested in A5; `Brief.dc.html` L188, `image-assets-codex-sol.md` L221).
+1. **A3 preview accept or waive (`st-redesign-a3-observatory-floor`):** Already built at `gaia-research` PR `#343` @ `7198243` with Terra PASS; awaiting founder preview stamp or explicit waive (`image-assets-codex-sol.md` L162, `design-docs-agy.md` L155).
+2. **R2 / R3 Rive hold & owner approval (`#2483`):** Both **R2** (`milim.riv` `look_up`) and **R3** (`lucy.riv` `zero_idle`) are **On hold** (Opus-only per 2026-11-26 ruling); fallback static `milim.riv` poster / `lucy` v5 ships behind `Quiet` **only if owner-approved** (`Brief.dc.html` L198, `rive-claude-local.md` L68, L81).
+3. **28 px navigation use of A5 keystone:** Whether rendered Diamond Seal **A5** (`Candidate`, Terra PASS, `gaia-research` #338) will later replace the `28 px` header seal in `Main.dc.html` (deferred and not requested in A5; `Brief.dc.html` L188, `image-assets-codex-sol.md` L221).
 
 ## 12. Acceptance
 

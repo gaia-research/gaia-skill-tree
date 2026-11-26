@@ -102,7 +102,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 | Asset ID / Path | Role on `/badges/` | Source / Format | Stamp state | Fallback |
 |---|---|---|---|---|
-| **A2** (`st-redesign-a2-hall-stage`) | Planned `/badges/` page backdrop (`#1326`, `#2482`, `Handoff.dc.html` L64) | `2560×1440` & `900×1200` WebP (`image-assets-codex-sol.md` L128) | **Pending** delivery/stamp | `docs/assets/ascension-overdrive/haze.webp` (live) |
+| **A2** (`st-redesign-a2-hall-stage`) | Planned `/badges/` page backdrop (`#1326`, `#2482`, `Handoff.dc.html` L64) | `2560×1440` & `900×1200` WebP (`image-assets-codex-sol.md` L128) | **Candidate** (Terra PASS, `gaia-research` #338; preview stamp pending) | `docs/assets/ascension-overdrive/haze.webp` (live) |
 | `a683094ec451ed1421d6e3c772818798` | `1★` cutover grayscale specimen (`64×64px`, `States.dc.html` L84) | `docs/assets/ascension-overdrive/aov4-c1-suite-awakened-badge.webp` | Approved & unchanged | `"1★ skills have no badge"` text |
 | `42c70ced95d3d825de36f2ef46d51ca5` | Prototype badge SVG map (`Share.dc.html` L157, `BLOBS.md`) | `prototype/tools/hall_data.py` from `docs/api/v1` + `docs/badges/` | Approved snapshot | `"Badge preview unavailable offline"` |
 | `docs/badges/{powered-by-gaia,not-found,samples/*}.svg` | Static generic, validating, and rank-ladder badges | `scripts/generateBadges.py` | Approved & generated | — |
@@ -111,7 +111,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 11. Open questions
 
-1. **A2 delivery & full `/badges/` redesign (`#1326`, `#2482`):** Full `.atlas` restyle of `docs/badges/index.html` awaits stamped **A2** stage art (`Handoff.dc.html` L64) and its own design pass.
+1. **A2 preview stamp & full `/badges/` redesign (`#1326`, `#2482`):** Candidate **A2** stage art (`Terra PASS`, `gaia-research` #338) awaits Phase I preview stamp (`Handoff.dc.html` L64); full `.atlas` restyle of `docs/badges/index.html` awaits stamped A2 and its own design pass.
 2. **`HONESTY_MODE` & `Share.dc.html` URL reconciliation:** Aligning `Share.dc.html` L287 direct `/badges/_assets/` URLs with `docs/badges/index.html` `HONESTY_MODE` (`true` today) and future Worker `?repo=` / OAuth `#494` states.
 3. **1★ cutover preview on `/badges/?u=`:** Whether `/badges/` displays the `States.dc.html` L84 grayscale `c1` cutover panel directly when a `?u=<prenamed-handle>` lookup finds only `<= 1★` registry entries.
 

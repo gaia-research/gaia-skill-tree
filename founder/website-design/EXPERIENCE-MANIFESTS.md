@@ -90,7 +90,7 @@ experienceVersion: 1
 defaultWorld: false
 
 scene:
-  canonRef: st-redesign-a1-arbor-plate       # Blender canon & plate A1 pending delivery/stamp (#2482, #2463)
+  canonRef: st-redesign-a1-arbor-plate       # plate A1 candidate (Terra PASS, PR #338; preview stamp pending); Blender canon #2463 in P1-MOTION
   geometryAnchorsRef: arbor-anchors-v1       # 5 depth planes, 45° circuit-trace grammar (ARBOR-DESIGN.md §4)
   explorer3d: false                          # Explore in 3D button omitted in Arbor; depth lives in Tree Explorer Scene
   weatherControls: [none, heaven, hell, ultra] # Layer 3 runtime weather scoped to instrument

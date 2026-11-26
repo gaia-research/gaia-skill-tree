@@ -108,7 +108,7 @@ Asset references align with `Handoff.dc.html`, `image-assets-codex-sol.md`, `riv
 
 | Asset ID / Path | Role | Details | Stamp state | Fallback |
 |---|---|---|---|---|
-| **R1** (`lens-glyph.riv`) | Morph `.ln-ygg` ↔ `.ln-arbor` | `18`, `24`, `48 px` artboards; `600 ms` expo-out; 2 token-bound color slots (`#2483`) | **Pending** delivery/stamp | Static SVGs (`Main.dc.html` L61, L65) |
+| **R1** (`lens-glyph.riv`) | Morph `.ln-ygg` ↔ `.ln-arbor` | `18`, `24`, `48 px` artboards; `600 ms` expo-out; 2 token-bound color slots (`#2483`) | **On hold** (Opus-only per 2026-11-26 ruling; fallback static SVGs ship) | Static SVGs (`Main.dc.html` L61, L65) |
 | `docs/assets/marks/diamond-seal.svg` (`icons.svg#seal-diamond`) | Canonical `26–28 px` header seal | Single diamond + EB Garamond SemiBold `G` (prototype's extra inner square is not requested) | Approved & unchanged | Inline SVG (`site-nav.js` L43) |
 | `docs/assets/world-tree/yggdrasil-backdrop-941.webp` | Live `.footer-roots` backdrop | Used in `docs/js/site-footer.js` L41 (omitted in prototype `.foot`) | Approved & unchanged | Solid `--ground` footer |
 
@@ -116,13 +116,13 @@ Asset references align with `Handoff.dc.html`, `image-assets-codex-sol.md`, `riv
 
 1. **28 px nav use of A5 keystone:** `image-assets-codex-sol.md` L220–221 and `design-docs-agy.md` L158 ask whether rendered 3D Diamond Seal **A5** (`st-redesign-a5-keystone-{ygg,arbor}`) stays scoped to The Observatory dome (`90–160 px`) or also replaces the 28 px nav seal later; deferred and not requested in A5.
 2. **Deep-link routing (`?tree=arbor` vs `/tree/yggdrasil` & `/tree/arbor`):** `NavCompare.dc.html` L97 notes `?tree=arbor` as the interim deep link until `/tree/arbor` or subdomain routing (`GAIA_MULTI_TREE_WEB_ENDGAME_2026-11-14.md` §1) is ratified (`#2464`).
-3. **R1 Rive delivery & stamp:** `lens-glyph.riv` awaits implementation, Terra verification, and Claude stamp (`#2483`).
+3. **R1 Rive on hold (`#2483`):** `lens-glyph.riv` is **On hold** (Opus-only per 2026-11-26 ruling); static SVGs (`Main.dc.html` L61, L65) ship as the approved fallback.
 4. **Live shell items omitted from prototype header/footer:** Wiring must reconcile live `site-nav.js`'s `.nav-era-stamp` (`IV`) and `/en/*` `.nav-breadcrumb`, plus `site-footer.js`'s 6-heading `.footer-rail`, `#copyAgentFooterBtn` (`Copy Page`), and `.footer-roots` backdrop with the prototype's 5-column `.foot-grid`.
 
 ## 12. Acceptance
 
 A later wiring PR touching `site-nav.js`, `site-footer.js`, or `mounts.js` passes when verified at `1440 px` and `390 px` in both worlds:
 
-1. **Desktop (`1440 px`):** Header shows Diamond Seal + wordmark, 5 uniform links (`Explore`, `Skills`, `Leaderboard`, `Evidence`, `Docs`) + `More`, Search `⌘K`, outline GitHub star icon (no `#fbbf24` gold pill), and `.lens` (`Yggdrasil · Standing` / `Arbor · Behavior`). Opening `More` shows 4 columns (`Registry`, `Proof`, `Signals`, `Gaia`); `Trust Ledger` (`352 records` at 17 Nov 2026 snapshot) renders in Yggdrasil and hides in Arbor.
+1. **Desktop (`1440 px`):** Header shows Diamond Seal + wordmark, 5 uniform links (`Explore`, `Skills`, `Leaderboard`, `Evidence`, `Docs`) + `More`, Search `⌘K`, outline GitHub star icon (no `#fbbf24` gold pill), and `.lens` (`Yggdrasil · Standing` / `Arbor · Behavior`). Opening `More` shows 4 columns (`Registry`, `Proof`, `Signals`, `Gaia`); `Trust Ledger` validates the live record count from `docs/graph/ledger/data.json` (`352` strictly as the `17 Nov 2026` prototype fixture baseline) with an explicit unavailable/empty fallback state, rendering in Yggdrasil and hiding in Arbor.
 2. **Phone (`390 px`):** `.brand-word`, `.nav-search`, `.nav-gh`, and `.lens-sub` collapse cleanly; `.lens` remains accessible in the header; `.nav-menu` (`44×44px`) opens `.sheet` (`role="dialog"`) with `52px` destination buttons; footer columns stack without overflow.
 3. **Lens continuity, clearance & guards:** Switching `.lens` announces the active Tree via `aria-live="polite"`, preserves selected Skill ID, and sweeps cleanly (`150 ms`/instant under reduced motion); all body-child containers clear the header on the `5rem`/`6rem`/`8rem` ladder; `python scripts/check_nav_mounts.py`, `python scripts/check_html_sinks.py`, and `npx -y tsx scripts/lexicon/check-lexicon.ts` exit 0.

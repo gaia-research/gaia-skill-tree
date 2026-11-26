@@ -112,7 +112,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 10. Assets
 
-- **`A1` (`st-redesign-a1-arbor-plate`, `Handoff.dc.html` L47–58):** Arbor 3D Blender canon, still render (Clear and Hell variants), and glTF trace geometry for production Arbor Tree Explorer / hero use. Pending generation and Claude stamp (`ASSET-REGISTER.md`, planned `#2484` deliverable).
+- **`A1` (`st-redesign-a1-arbor-plate`, `Handoff.dc.html` L47–58):** Arbor still render (Clear and Hell variants) delivered as candidate on `gaia-research` PR `#338` with Terra PASS (preview stamp pending); Blender canon & glTF trace geometry (`#2463`) queued in `P1-MOTION` after `P1-WEB` (`ASSET-REGISTER.md`, planned `#2484` deliverable).
 - **Reused approved art:** `docs/assets/world-tree/yggdrasil-backdrop-941.webp` (`/_blob/6a2d8698de517f2560e94464141478fb`) is loaded by `Scene.dc.html` in `hero` mode only; `explore` mode renders the live interactive canvas directly.
 
 ---

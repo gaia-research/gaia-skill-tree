@@ -91,7 +91,7 @@ Per `docs/agents/design-entrypoints.md` and `docs/agents/frontend-known-issues.m
 
 Per `docs/agents/deferred-surface-convention.md`:
 
-- **A2 stage backdrop (`#1326`, `#2482`):** Continues serving `aov4-astrolabe-substrate.webp` as the static backdrop until **A2** (`st-redesign-a2-hall-stage`) is delivered, Terra-verified, and Claude-stamped.
+- **A2 stage backdrop (`#1326`, `#2482`):** Continues serving `aov4-astrolabe-substrate.webp` as the static backdrop until candidate **A2** (`st-redesign-a2-hall-stage`, Terra PASS on `gaia-research` #338) receives its Phase I preview stamp (stamped on Phase I preview acceptance, not Claude-stamped).
 - **`6★` tier omission:** `6★` sections remain absent from the DOM until a skill satisfies the `6★` Apex or Unique Impossible gate.
 
 ---
@@ -100,7 +100,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 | Asset ID / Blob | Role on `/heroes/` | Source / Format | Stamp state | Fallback |
 |---|---|---|---|---|
-| **A2** (`st-redesign-a2-hall-stage`) | Single static ceremonial vitrine stage backdrop (`#1326`, `#2482`) | `3840×2160` master; `2560×1440` (`< 180 KB`) & `900×1200` WebP (`image-assets-codex-sol.md` L124–158) | **Pending** delivery/stamp | `aov4-astrolabe-substrate.webp` |
+| **A2** (`st-redesign-a2-hall-stage`) | Single static ceremonial vitrine stage backdrop (`#1326`, `#2482`) | `3840×2160` master; `2560×1440` (`< 180 KB`) & `900×1200` WebP (`image-assets-codex-sol.md` L124–158) | **Candidate** (Terra PASS, `gaia-research` #338; preview stamp pending — stamped on Phase I preview acceptance, not Claude-stamped) | `aov4-astrolabe-substrate.webp` |
 | `344138fe2966bd3daea583bc3b98afa2` | Current static astrolabe backdrop (`.hh-astro`, `1100px`) | `docs/assets/ascension-overdrive/aov4-astrolabe-substrate.webp` | Approved & unchanged | `.hh` radial gradients on `--ground` |
 | `0d2eb07f0432c1cefb75dd02485bfb39` | Shared gold Origin wreath (`136.6%` centered via `atlas.css` L169–171) | `docs/assets/origin-wreath-gold.svg` (cached once) | Approved & unchanged | `Origin of <capability>` text |
 | `7ecf86e4…`, `067317f2…`, `670ae5fd…`, `7601aada…`, `5a4f089a…`, `25a22d93…` | `240px` badge-tier AOV4 medallions (`c4`–`c6`, `d4`–`d6`) | `docs/assets/ascension-overdrive/` (`BLOBS.md`) | Approved & unchanged | `.rk` rank chip |
@@ -109,7 +109,7 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 11. Open questions
 
-1. **A2 delivery & stamp (`#2482`, `#1326`):** Pending generation in `gaia-research`, Terra ΔE/gold-intensity verification, and Claude stamp.
+1. **A2 preview stamp (`#2482`, `#1326`):** Candidate delivered with Terra PASS on `gaia-research` #338; preview stamp pending — stamped on Phase I preview acceptance, not Claude-stamped.
 2. **Wreath CSS override cleanup:** Reconciling `.av-wreath` local `-14%`/`128%` CSS (`Heroes.dc.html` L102) with `atlas.css` L169–171 `136.6%` framing (`../DESIGN-SYSTEM.md` §7).
 3. **Challenge marks on Hall stages:** Whether answered material-challenge wreath pins (`DESIGN.md` § Challenge) will surface on Hall plates once `gaia-challenge-projection/v1` ships.
 
@@ -117,6 +117,6 @@ Per `docs/agents/deferred-surface-convention.md`:
 
 ## 12. Acceptance
 
-- **1440 px & 390 px (Yggdrasil):** Renders `48` `4★+` plates (`17 Nov 2026`) across 4 tier sections (`5★ Unique`, `5★ Suite`, `4★ Unique`, `4★ Suite`), leading with `240px` avatars, `136.6%` centered Origin wreaths, badge-tier AOV4 medallions, separate Fusion Score readouts (`CONTEXT.md` ruling), sticky `.rail` (`scrollTop` tracking) on desktop, and `.mbar` on `390px`.
+- **1440 px & 390 px (Yggdrasil):** Renders all `4★+` plates from current authoritative `docs/api/v1/leaderboard.json` and `docs/graph/named/index.json` (`48` strictly as the `17 Nov 2026` prototype fixture baseline) across 4 tier sections (`5★ Unique`, `5★ Suite`, `4★ Unique`, `4★ Suite`), plus explicit empty/filter/unavailable fallback states, leading with `240px` avatars, `136.6%` centered Origin wreaths, badge-tier AOV4 medallions, separate Fusion Score readouts (`CONTEXT.md` ruling), sticky `.rail` (`scrollTop` tracking) on desktop, and `.mbar` on `390px`.
 - **Arbor lens visit:** Retains Yggdrasil standing presentation with `.lensnote` banner and `Switch to Yggdrasil` CTA; never reskins into green prestige.
 - **Performance & guards:** Verifies `content-visibility: auto` (`contain-intrinsic-size: auto 600px`/`820px`), single `IntersectionObserver`, `?s=480`/`?s=64` avatars with 1st-stage preload only, shared wreath SVG, reduced-motion immediate `[data-seen]`, and `check_nav_mounts.py` / `check-lexicon.ts` exit `0`.
