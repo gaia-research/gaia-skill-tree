@@ -162,6 +162,16 @@ Lead reading, applied:
 - **Agy lanes continue:** P1-DOCS and E-COND are active; P1-ART update 2 takes the next free slot. Their independent Terra reviews run through `pi --model openai-codex/gpt-6.1-terra`, i.e. the Codex pool, not the depleted `openai` pool. The Lead keeps them unless the founder says otherwise.
 - **Lesson for the next Pi lead brief:** cap parallel subagents and require a cost check before each fan-out.
 
+**2026-11-27 ~07:30 PST (23:30 UTC 2026-11-26), in session:**
+
+> Hello. Continue. This time, I'm authorizing the Opus agent for Rive. I've compacted all current sessions. When you are done with a session, clsoe it out and archive the log for cost analysis later. Suggest restraint to pi team so that they don't overshoot budget too much, I left it at high reasoning instead of xhigh.
+
+Lead reading, applied:
+- **Rive (P1-RIVE, #2483) starts.** One Opus agent: a Claude Code session on `claude-opus-5-5` at medium effort (the 20 Nov contract's lead seat), Herdr tab `nov-rive`. It fills both contract roles itself; there is no Sonnet seat (Rive is Opus-only, founder 2026-11-26) and it spawns no other-model subagents. The 20 Nov contract (`rive-claude-local.md`) stands, with two changes: the branch is based on `dev/november-2026-cosmetics` (as LR-5), and Terra runs as `pi --model openai-codex/gpt-6.1-terra`. R3 (Lucy) is not started until the owner gives an explicit go. Nothing is wired; R1 enters the lens control only after it is stamped (LR-1, LR-4). Brief: `lanes/P1-RIVE.brief.md`.
+- **Close-out and archive.** When a lane's session has nothing left to do, the Lead quits it, closes its Herdr tab and copies (does not move) its logs to `~/gaia-archive/november-closeout-2026-11/sessions/`, outside git, with a manifest of session ID, model and final statusline tokens and cost. Originals stay where the cost tools read them. No transcript enters the repo. First closed: `nov-agy-docs` (P1-DOCS merged) and `nov-agy-art` (P1-ART done; its remaining items are founder actions).
+- **Pi resumes P1-WEB at high thinking** (the founder's setting; was xhigh). The Lead's restraint guidance to the Pi lead: at most one subagent at a time, no parallel fan-out; read the two finished subagent results before dispatching anything new; check `/subagents` and the statusline before each dispatch; implement small units directly; the `reviewer` seat only at PR checkpoints; checkpoint to the Lead when the `openai` 5h window passes 60% and stop cleanly at 85%. P1-MOTION still follows P1-WEB.
+- **E-COND resumes** on the reset Agy Neon quota from the recorded resume step.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
