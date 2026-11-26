@@ -2,17 +2,17 @@
 
 Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
 
-**Status: IN PROGRESS — seat preflight and surface inventory; NOT READY FOR REVIEW.**
+**Status: IN PROGRESS — inventory pushed; shared shell in implementation; NOT READY FOR REVIEW.**
 
-Lane `design/nov26-web` → `dev/november-2026-cosmetics`. Verified starting HEAD/base: `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`. The initial checkpoint commit is the commit containing this file. No PR, preview, or independent review yet. All inventory rows are pending for a single planned lane PR unless noted as a reference; these are route/data mappings for implementation, not claims about rendered behavior.
+Lane `design/nov26-web` → `dev/november-2026-cosmetics`. Verified starting HEAD/base: `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`; first pushed checkpoint: `93390fea12a5bfe359269731d901e44a37583c97`. No PR, preview, or independent review yet. The matrix tracks one planned lane PR; nothing in it is a claim of rendered behavior.
 
 ## Seat preflight
 
 | Seat | Route and effort | Access and outcome |
 |---|---|---|
-| Pi lead | `openai-codex/gpt-6.2-sol`, xhigh assigned | Lane owner. Provider/model confirmed via session environment; environment effort field empty. Authored initial inventory. |
-| `worker-hydrogen` | `antigravity/gemini-4-hydrogen`, high | Pi general/RW, isolated worktree, `read,bash,edit,write`. Dry-run passed. One-turn identity probe started; no build dispatched. |
-| `reviewer` | `openai-codex/gpt-6.1-terra`, high | Pi review/RO, shared read-only, `read,grep,find,ls`. Dry-run passed. One-turn identity probe started; no review dispatched. |
+| Pi lead | `openai-codex/gpt-6.2-sol`, xhigh | Lane owner. Confirmed provider/model/effort from the Pi session routing events. Authored inventory. |
+| `worker-hydrogen` | `antigravity/gemini-4-hydrogen`, high | Pi general/RW, `read,bash,edit,write`. Dry-run and live identity probe passed (session `01a2171a-3fb3-7082-9cc7-9fae0817daee`); verified actual route and effort from session events. Shared worktree re-preflight passed; sole code writer on shell run `e0cbdd36-b7d2-4440-b809-280c5d569843`. |
+| `reviewer` | `openai-codex/gpt-6.1-terra`, high | Pi review/RO, shared read-only, `read,grep,find,ls`. Dry-run and live identity probe passed (session `01a2171a-3f9f-7583-bf99-e030803cbc73`); verified actual route and effort from session events. Independent review not yet dispatched. |
 | `scout-luna` | `openai/gpt-6-luna`, minimal requested | Pi explore/RO. Dry-run resolved minimal to low. No dispatch or substitution; lead owns inventory. |
 | Other authorized seats | — | Not used. |
 
@@ -25,14 +25,14 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 | Prototype board / coverage row | Live route or entrypoint | Live source or authority | Implementing PR / status |
 |---|---|---|---|
 | `Main`, `NavCompare`: connected site, navigation and footer | Global `site-nav.js`, `site-footer.js`, `mounts.js` | Actual route registry, `api/v1/search-index.json`, existing repository count source; four destinations, grouped More, search, lens, repo star icon | TBD / pending |
-| `Home`: homepage | `/` (Yggdrasil IV default; Arbor I lens) | `graph/gaia.json`, `graph/named/index.json`, Hall plates, `api/v1/leaderboard.json`, existing posts/reports, Arbor runtime index and edges | TBD / pending |
+| `Home`: homepage | `/` (Yggdrasil IV default; Arbor I lens) | `graph/gaia.json`, `graph/named/index.json`, Hall plates, `api/v1/leaderboard.json`, existing posts/reports, Arbor runtime index and edges; A1/A1 Hell decorative, live canvas semantic | TBD / pending |
 | `Home`: Ascension Overdrive | `/#ascension` | Existing locked panel and approved existing art; collapse does not change the gate | TBD / pending |
 | `Skills`: Ledger, Specimens, By capability, Flow | `/named/` | `graph/named/index.json`; real `graph/gaia.json` topology and rank zones in Yggdrasil; runtime/skill index in Arbor, no stars or rank colour | TBD / pending |
 | `Dossier`: skill detail | `/named/report.html`, existing Explorer deep links | Named skill projection and evidence/timeline, `api/v1/skills/`, Arbor runtime profiles and declared edges; real install links | TBD / pending |
-| `Atlas`, `Scene`: Tree Explorer and mini scenes | `/?tree=1`, `/?field=1` compatibility, `/graph/`, dossier | `graph/gaia.json` plus world-tree layout; Arbor runtime profiles and `graph/arbor/edges.json`; do not infer edges | TBD / pending |
+| `Atlas`, `Scene`: Tree Explorer and mini scenes | `/?tree=1`, `/?field=1` compatibility, `/graph/`, dossier | `graph/gaia.json` plus world-tree layout; Arbor runtime profiles and `graph/arbor/edges.json`; A1/A1 Hell on Arbor explorer; do not infer edges | TBD / pending |
 | `Explorer3D`, `Explorer3DHero`, `Mobile`: Explore in 3D | Home hero and Tree Explorer controls | Live layout positions/colours, live DAG and named Origin; hero shape as review alternative; curved wood, round nodes, Fusion inner ring, Unique fruit only on a real prerequisite where supported | TBD / pending |
 | `Contributors`: profile, spotlight, directory | `/u/<handle>/`, `/u/`, Home spotlight | `api/v1/contributors/`, named index and existing profiles; absent historical TM not invented | TBD / pending |
-| `Heroes`: Hall of Heroes | `/heroes/`, Home pedestals | Existing Hall plate/projection source, named Origin, medallions and avatars; A2 fallback #1326 | TBD / pending |
+| `Heroes`: Hall of Heroes | `/heroes/`, Home pedestals | Existing Hall plate/projection source, named Origin, medallions and avatars; A2 replaces #1326 placeholder | TBD / pending |
 | `Share`: plaque modal | Hall stages, Home pedestals, Skills specimens, dossier | Current named skill/holder, canonical URLs, actual badge policy at 2★ and above | TBD / pending |
 | `Evidence`: Evidence Library | `/evidence/` | Existing evidence data and `api/v1/evidence-types.json`; real alloy breakdown and row provenance in both worlds | TBD / pending |
 | `Evidence`: Trust Ledger and methodology | Evidence sibling tab under Yggdrasil only; preserve `/trust/ledger/`, `/codex.html`, `/codex/trust-methodology.html` | `graph/ledger/data.json`, existing canonical methodology and evidence types | TBD / pending |
@@ -41,7 +41,7 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 | `Benchmarks`, `Home`, `Dossier`: Hell-Heaven | Benchmark placement, Arbor home and Arbor dossier | Label artwork placeholder/unratified; empty if no governed projection; no demo logos or benchmark claims | TBD / pending |
 | `Reports`: meta, weekly, trending | `/meta.html`, `/reports/`, `/trending/`, detail links | Existing meta entries; `api/v1/reports/` and `api/v1/trending/`; preserve date and missing-data semantics | TBD / pending |
 | `Main`, `Home`, `Atlas`, `Weather`: world lens and Arbor runtime weather | Global lens and Arbor Home, Explorer and Scene | Live Arbor projection; weather is local presentation only, not evidence, standing or benchmark status; reduced-motion branch | TBD / pending |
-| `Observatory`, `Home`: ecosystem | `/#ecosystem` and Observatory entrypoint | Existing ecosystem destinations and approved character assets only; A5 canonical Diamond Seal SVG | TBD / pending |
+| `Observatory`, `Home`: ecosystem | `/#ecosystem` and Observatory entrypoint | Existing ecosystem destinations and approved character posters; approved-to-wire candidate A5 per world uses verified WebP derivatives and flat SVG fallback; navbar keeps the canonical mark | TBD / pending |
 | `Home`, `Docs`: install and contribute | `/#paths`, `/en/` | Existing documented install commands and contribution paths; no pretend success | TBD / pending |
 | `Docs`: guided start, Builder/Developer, articles | `/en/` and `/en/*.html` | Existing live articles and TOCs; actual links and mode persistence | TBD / pending |
 | `States`: badges | `/badges/`, including `?u=mattpocock&s=grill-me` | Existing badge index/assets and 2★ cutover; read-only regression check unless editing `docs/badges/` is flagged first | TBD / pending |
@@ -52,7 +52,40 @@ Crosswalk: prototype `README.md` file list and every row of `project/Brief.dc.ht
 | `States`: loading, empty, error, 404, dated fallback, unknown, deferred | Cross-route; missing-route handling | Real availability, empty results, fetch failures and dated sources; bridge disclosure per tracked issue | TBD / pending |
 | `System`: three layers of visual authority | Cross-route tokens and components | `DESIGN.md`, `founder/ARBOR-DESIGN.md`, multi-tree endgame; canonical evidence metals, Origin wreath, medallions and Honor Red | TBD / pending |
 | `Mobile`: 390px compositions | Cross-route, including menu, Home, Explorer, Skills, dossier | Same data and routes as desktop; keyboard, touch and reduced-motion evidence | TBD / pending |
-| `Brief`, `Handoff`: coverage and asset instructions | No public route; controls implementation above | 20 Nov decisions and campaign LR-1–LR-4. A1 live canvas, A2 existing placeholder, A5 canonical SVG, R1 static lens glyphs. No unstamped A/R assets or private prototype runtime. | Reference, not a public surface |
+| `Brief`, `Handoff`: coverage and asset instructions | No public route; controls implementation above | 20 Nov decisions, campaign rulings and `P1-WEB.update-1.md`. A1/A2/A5 exception below; R1 static lens glyphs, no Rive, Blender, or private prototype runtime. | Reference, not a public surface |
+
+## Asset update and byte receipt
+
+The founder's 26 Nov ruling and `P1-WEB.update-1.md` authorize wiring A1, A1 Hell, A2, and both A5 worlds from [gaia-research PR #338](https://github.com/gaia-research/gaia-research/pull/338), pinned to `bbc1f0afabdb7d671f9527c35a854be4df099d26`. All five designs have a Terra PASS but remain **candidate, stamp pending**; the founder retains veto at the integration PR. No new art generation or stamp mutation. A3/A4 retain existing fallbacks; R1–R3 and Blender are founder-deferred follow-ups.
+
+A1 and Hell: 35% opacity inside the Arbor scene, live canvas handles data, 900 × 1200 portrait art at stacked widths. Enforce [A1 copy-clearance](https://github.com/gaia-research/gaia-research/blob/bbc1f0afabdb7d671f9527c35a854be4df099d26/assets/generated/skill-tree-redesign/A1-COPY-CONTRAST.md): independent copy region and at least 1rem desktop gap before the scene edge; stack at 860px and below. Test intermediate 861–1200px explicitly. Asset use is pending; give each asset one swap point.
+
+Lead ran `git -C ~/gaia-research fetch origin pull/338/head:pr338` (exit 0), verified the exact source head, copied only the 12 WebP derivatives and 2 fallback SVGs, and compared the SHA-256 of each `git show <head>:<source>` stream to its destination in `docs/assets/skill-tree-redesign/` (14/14 matches, exit 0). `file` identified all 14 as intended; 360 KiB on disk. Matching SHA-256 for source and destination:
+
+```text
+bd075de2d3d1444c002bf07930135b6632c4cd1f1beaaf7fdd5ee84897340721  st-redesign-a1-arbor-plate-hell-1600x1200.webp
+d415c162af4d36a247f004ad1dd1c0b71e8ef5f6facc4816767b38ed70230094  st-redesign-a1-arbor-plate-hell-900x1200.webp
+db59836ad31403aa830134a2dc7624757821b53cca6ba05011a8116860afa280  st-redesign-a1-arbor-plate-1600x1200.webp
+f83f942147894e9d773124e26849dea210b6626954d3b2c36ac1262ea7aaa592  st-redesign-a1-arbor-plate-900x1200.webp
+a44ab026fc3fee00807b882af5b118904be45689fc05eef01465b0b21c2d404f  st-redesign-a2-hall-stage-2560x1440.webp
+979f4308b1941d7474064858bd51fad07af155fcc2ebe4d000f952effbdc6716  st-redesign-a2-hall-stage-900x1200.webp
+4d20b67846489c2389105b9f41c9183d9cdb0cd36ff222c6606870dc13e037f4  st-redesign-a5-keystone-arbor-112.webp
+758e12884b5d9a882469b7833fa3a1c370bf3bd12401f30ddfb095340d96f82f  st-redesign-a5-keystone-arbor-192.webp
+91ddaac08dd67b7aa7436b647e816f1784c7d04ba02a10880de25217a9c06d63  st-redesign-a5-keystone-arbor-320.webp
+0213fe9eaa5bc8bbc7c0de0f5f8e5b271f3c835c1b9eda31137d2084af7c7bf1  st-redesign-a5-keystone-arbor-flat.svg
+e2da03adcd10dc4a0d4e82d76d92127e49b8e3baf38ef368a7853f44718b1e58  st-redesign-a5-keystone-ygg-112.webp
+a72785f89fa9590292504e8eb1e0330c9208f6a2b8ce1808f1bb21ba9e5c9a32  st-redesign-a5-keystone-ygg-192.webp
+af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5-keystone-ygg-320.webp
+8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa  st-redesign-a5-keystone-ygg-flat.svg
+```
+
+## Execution order
+
+1. Shared shell and lens: four destinations, grouped More, working global search, input and URL/focus continuity; expose the world state to route consumers. Work in progress.
+2. Home composition, Tree Explorer and scene: live 2D/3D using the existing renderer; live Arbor adapter, the A1 slot, weather and layout checks; homepage leaderboard, unchanged locked Overdrive, Observatory threshold and A5.
+3. Skills/dossier/contributors/Hall/share: reuse live loaders and guard existing deep links and all five Explorer sections. Wire A2, and leave badges under existing rules. Verify that Arbor counterpart surfaces never proxy prestige.
+4. Trust and editorial routes: Evidence/Trust Ledger/challenges, benchmarks with placeholder Hell-Heaven, leaderboard, changelog, About/reports/trending, Docs and utility surfaces. Update entrypoints, mounts and cache-bust page list as applicable.
+5. Browser and guard receipts on the actual branch, Terra independent review and re-review, final branch preview, then lane PR ready/unmerged. Current `design/*` branch-scope workflow does not list tests, the cache-bust script or report WebP as allowed paths even though the lane brief does; no bypass added. Report any resulting lane-PR check separately from the aggregate `dev/*` gate.
 
 ## Initial verification receipt
 
