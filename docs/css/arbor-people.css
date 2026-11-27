@@ -8,7 +8,7 @@
   padding: 5rem 1.25rem 4rem;
   color: var(--ink);
 }
-:root[data-world=arbor] .profile-page > .profile-grid-container,
+:root[data-world=arbor] .profile-page > :is(.profile-grid-container, #sidebarBackdrop, #mobileFilterToggle),
 :root[data-world=arbor] .profile-directory-page > :is(.profile-back-row, .profile-hero, .profile-section) { display: none; }
 .arbor-people h1 { font-family: var(--d-family); font-size: clamp(2.4rem, 7vw, 4.4rem); margin: 1rem 0; }
 .arbor-people a { color: var(--accent-ink); text-underline-offset: .2em; }
