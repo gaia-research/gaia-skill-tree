@@ -715,6 +715,15 @@
 
       .ev-filter-group {
         justify-content: space-between;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .ev-type-tabs,
+      .ev-grade-tabs {
+        flex-wrap: wrap;
+        min-width: 0;
+        max-width: 100%;
       }
     }
   </style>
@@ -762,6 +771,9 @@
       <a href="../trust/challenges/">Challenges</a>
       <a class="trust-ygg-link" href="../trust/ledger/">Trust Ledger</a>
     </nav>
+    <aside class="trust-arbor-note" role="note" aria-label="Arbor lens note">
+      <p>You are viewing through the Arbor lens. Evidence grades (Platinum, Gold, Silver, Bronze) belong to Yggdrasil standing and keep their meaning here; Arbor adds no grades of its own. The Trust Ledger is read under the Yggdrasil lens.</p>
+    </aside>
     <p class="ev-hero-lede">Every claim in the registry is backed by evidence you can inspect. Browse all <strong
         id="evTotalCount">—</strong> sources below.</p>
 

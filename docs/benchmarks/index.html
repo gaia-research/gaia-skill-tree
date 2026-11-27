@@ -88,6 +88,15 @@
 
     /* ── External benchmarks: the loud row ─────────────────── */
     .bench-block { margin-bottom: 6rem; }
+    .bench-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .bench-reading { padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
+    .bench-reading h3 { margin: .25rem 0 .5rem; font-size: 1.1rem; }
+    .bench-reading p { margin: 0; }
+    .bench-reading .bench-reading-tree { font-family: var(--font-mono); font-size: .75rem; opacity: .7; margin-bottom: .25rem; }
+    .bench-ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .bench-ladder li { counter-increment: step; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: .88rem; }
+    .bench-ladder li::before { content: counter(step); display: block; font-family: var(--font-mono); font-size: .72rem; opacity: .6; }
+    .bench-ladder strong { display: block; font-size: 1rem; }
     .bench-block h2 {
       font-family: var(--font-display);
       font-weight: 500;
@@ -456,6 +465,30 @@
     <section class="bench-block" aria-labelledby="hell-heaven-heading">
       <h2 id="hell-heaven-heading">Hell-Heaven stamps</h2>
       <p class="block-sub">Unissued placeholder: the stamp placement is approved, but the artwork is not ratified. No Hell-Heaven stamps have been issued.</p>
+    </section>
+
+    <section class="bench-block" aria-labelledby="readings-heading">
+      <h2 id="readings-heading">One result, two readings</h2>
+      <p class="block-sub">A benchmark result is an observation. Each Tree reads it for a different question, and the two readings never merge into one score.</p>
+      <div class="bench-readings">
+        <div class="bench-reading">
+          <p class="bench-reading-tree">Yggdrasil &middot; Trust Magnitude</p>
+          <h3>How strongly should Gaia believe the claim?</h3>
+          <p>A benchmark-result row scores into Trust Magnitude at its lane multiplier and can count toward the evidence diversity a grade needs.</p>
+        </div>
+        <div class="bench-reading">
+          <p class="bench-reading-tree">Arbor &middot; Hell-Heaven</p>
+          <h3>What behavioral effect was demonstrated?</h3>
+          <p>A governed reading of a result may one day derive a Hell-Heaven stamp. It never changes Trust Magnitude, and Trust never grants a stamp.</p>
+        </div>
+      </div>
+      <ol class="bench-ladder" aria-label="From nothing to a stamp">
+        <li><strong>Not measured</strong> Shown as unknown, never zero and never safe.</li>
+        <li><strong>Declared</strong> A sourced hypothesis with conditions. Never a stamp.</li>
+        <li><strong>Observed</strong> A result exists for the subject and pair.</li>
+        <li><strong>Interpreted</strong> A governed reading of the result is accepted.</li>
+        <li><strong>Stamp issued</strong> The derived label appears on the Arbor dossier. None has been issued.</li>
+      </ol>
     </section>
 
     <!-- ─── GAIA SKILL BENCH: the direction ─── -->

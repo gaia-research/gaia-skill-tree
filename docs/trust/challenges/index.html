@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../../css/challenge-surfaces.css?v=9.5.1">
+  <link rel="stylesheet" href="../../css/trust-route-lens.css?v=9.5.1">
   <script src="../../js/icons.js?v=9.5.1"></script>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -48,15 +49,38 @@
       </p>
     </header>
 
+    <nav class="trust-route-nav" aria-label="Trust and evidence">
+      <a href="../../evidence/">Evidence</a>
+      <a href="../../codex/trust-methodology.html">Methodology</a>
+      <a href="./" aria-current="page">Challenges</a>
+      <a class="trust-ygg-link" href="../ledger/">Trust Ledger</a>
+    </nav>
+    <aside class="trust-arbor-note" role="note" aria-label="Arbor lens note">
+      <p>You are viewing through the Arbor lens. A challenge keeps one meaning in every Tree, but the standing it is measured against (Trust Magnitude, grade, Origin) is Yggdrasil standing; Arbor has none, so no challenge here changes anything in Arbor.</p>
+    </aside>
+
     <section class="cs-block" id="csAdmitted" aria-labelledby="csAdmittedTitle">
       <div class="cs-block__head lc-anchor">
         <h2 class="cs-block__title" id="csAdmittedTitle">Admitted challenges</h2>
         <span id="csAdmittedTip"></span>
       </div>
+      <p class="trust-source-line" id="csSourceLine" role="status"></p>
       <div id="csAdmittedList" aria-live="polite">
         <p class="cs-empty" data-state="loading">Loading the challenge projection&hellip;</p>
       </div>
       <noscript><p class="cs-empty">This page needs JavaScript to read the public challenge files at <a class="cs-link" href="../../api/v1/challenges/index.json">/api/v1/challenges/index.json</a>.</p></noscript>
+    </section>
+
+    <section class="cs-block" id="csKey" aria-labelledby="csKeyTitle">
+      <div class="cs-block__head">
+        <h2 class="cs-block__title" id="csKeyTitle">How a challenge reads</h2>
+      </div>
+      <p class="cs-block__lede">
+        A verified technical challenge is struck like an assay. Severity is geometry, never colour alone,
+        and answered marks stay on the record. These are the states a challenge can take; this key is
+        a legend, not a record, and none of these marks is a challenge on file.
+      </p>
+      <ul class="trust-challenge-key" id="csKeyList"></ul>
     </section>
 
     <section class="cs-block" id="csHeld" aria-labelledby="csHeldTitle">
