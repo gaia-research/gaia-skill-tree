@@ -280,6 +280,16 @@ Receipt, applied:
 - Tower: manifest `backups/cleanup-logs/20261128-steward-recovery-key/manifest.tsv` (path, 32 bytes, mtime 00:23:09, deleted 00:26:27 +0800, reason), then only `recovery.key` deleted; confirmed absent through the user share and on the cache and every array disk.
 - Not yet done: execution on a destination host (the ledger's absolute paths are Termux paths) and any runner mutation. Branch fixes start next; Wave 2A waits for current recorded authority.
 
+**2026-11-28 ~01:20 PST, in session (answers to the Lead's two questions):**
+
+> Q: Steward PR #2524 (fixes done at e7f3f6aa5, CI running) still targets main. Where should it land before the Neon Agy Phase II team takes over? — **A: "Into Phase II branch (Recommended)"** — option text: "Retarget #2524 to dev/november-2026-meta; the Lead merges it there once CI is read and the final SHA is reviewed. Phase II then builds on it, so the two data streams never conflict, and it reaches main only with the founder-gated meta→main PR."
+>
+> Q: Wave 2A of the Steward run has 1 build awaiting independent verification and 1 queued build; the old roster and dispatch cap expired Nov 26. … What should the Phase II team do with Wave 2A? — **A: "Authorize Phase II roster"** — option text: "Authorize the Neon Medium + Hydrogen + Terra roster to finish only the pending verify step and the queued build, cap 2 dispatches, on the original Termux host (you run it, or say how)."
+
+Lead reading, applied:
+- **#2524 → `dev/november-2026-meta`.** CI at `e7f3f6aa5` is all green (Python Package included). A final capped Terra review at that exact SHA runs before the merge; the Lead then retargets and merges (merge commit). It reaches `main` only with the meta → `main` PR.
+- **Wave 2A authority (new, recorded):** roster Agy Neon orchestrator medium + Hydrogen executors + Pi Terra (independent verifier). Scope: only `verify:cec3dbdfa8d9:2` in `run-20261125T010822Z-0f335ab2` (`pr-first-time-contributor`, attempt-2 head `18230e605`) and the queued `python-package` build. Cap: **2 dispatches** in total. Host: the original Termux host. No new run, no counter reset, no replay of the two pilot closures or the three integrated builds; the three escalated builds stay with governance. **Open: the route to the Termux host** — the founder runs it, or says how the team reaches it. Until then the runner stays untouched.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
