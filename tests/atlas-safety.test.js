@@ -124,6 +124,7 @@ test('the Skill Heaven entrance names a skill only when the registry holds it as
   const open = markup(A.heaven(registry.byId['public/skill']));
   assert.ok(open.includes('/summon public/skill'), 'a public skill gets its own summon line');
   assert.ok(open.includes('claude plugin install skill-heaven@gaia-skill-heaven'));
+  assert.ok(open.includes('search') && open.includes('does not promise one exact skill'), 'the summon line is labelled as a search');
   assert.ok(open.includes('https://gaia-research.github.io/gaia-skill-heaven/') && open.includes('rel="noopener"'));
   for (const id of ['hidden/one', 'both/listed']) {
     const closed = markup(A.heaven(registry.byId[id]));

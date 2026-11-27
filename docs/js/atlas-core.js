@@ -490,7 +490,8 @@
   /**
    * The way into Skill Heaven, the runtime that consumes Arbor. One component for every Arbor
    * surface. With a public named skill it says how to use that skill there (install the plugin
-   * once, summon the skill by id); without one it is the same two steps for any skill. A skill
+   * once, summon with the skill's id as the search text); without one it is the same two steps
+   * for any skill. /summon is a search by intent, so the copy never promises an exact-id install. A skill
    * that is withheld or below two stars is never named: the general form is drawn instead.
    * options.slim draws one line with the link, for places that only have room for a note.
    */
@@ -511,8 +512,9 @@
       <p class="small">${named ? 'Skill Heaven is the runtime that consumes Arbor. It brings this skill into one session and installs nothing.' : 'Skill Heaven is the runtime that consumes Arbor. It brings one skill into one session, when the task needs it, and installs nothing.'}</p>
       <ol class="hvn-steps">
         <li><span class="hud">1 · Install the plugin, once</span><div class="code">${copyButton('Copy the plugin install command')}<span class="ln">${HEAVEN_INSTALL}</span></div></li>
-        <li><span class="hud">${named ? '2 · Summon this skill' : '2 · Summon a skill by its id'}</span><div class="code">${copyButton('Copy the summon command')}<span class="ln">/summon ${named ? skill.id : html`<span class="c-cmt">contributor/skill</span>`}</span></div></li>
+        <li><span class="hud">${named ? '2 · Summon in Skill Heaven: search for this skill' : '2 · Summon in Skill Heaven: search for a skill'}</span><div class="code">${copyButton('Copy the summon command')}<span class="ln">/summon ${named ? skill.id : html`<span class="c-cmt">contributor/skill</span>`}</span></div></li>
       </ol>
+      <p class="fine">/summon reads its text as a search and brings the best match into the session. It does not install anything, and it does not promise one exact skill.</p>
     </aside>`;
   }
 
