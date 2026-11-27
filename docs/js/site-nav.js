@@ -27,6 +27,16 @@
 (function () {
   'use strict';
 
+  // The weekly archive is generator-owned, so load its editorial enhancement
+  // from the shared shell rather than editing the generated archive template.
+  if (/\/(?:meta\.html|reports\/?(?:index\.html)?|trending\/?(?:index\.html)?)$/.test(location.pathname)) {
+    var shellScript = document.currentScript;
+    var editorialScript = document.createElement('script');
+    editorialScript.src = new URL('editorial-reports.js' + (new URL(shellScript.src).search), shellScript.src).href;
+    editorialScript.defer = true;
+    document.head.appendChild(editorialScript);
+  }
+
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var STORAGE_KEY = 'gaia:tree-lens';
   var EVENT_NAME = 'gaia:world-change';

@@ -79,9 +79,9 @@
 
     <!-- Window toggle tabs -->
     <div class="trending-tabs-row">
-      <div class="trending-tabs" role="tablist" aria-label="Time window">
-        <button class="trending-tab active" data-window="7d" role="tab" aria-selected="true">7 Days</button>
-        <button class="trending-tab" data-window="30d" role="tab" aria-selected="false">30 Days</button>
+      <div class="trending-tabs" role="group" aria-label="Time window">
+        <button type="button" class="trending-tab active" data-window="7d" aria-pressed="true">7 Days</button>
+        <button type="button" class="trending-tab" data-window="30d" aria-pressed="false">30 Days</button>
       </div>
       <a class="trending-rss-btn" href="../api/v1/trending/feed.xml" title="Subscribe to Gaia Trending RSS feed" aria-label="RSS feed">
         <svg class="ico" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
