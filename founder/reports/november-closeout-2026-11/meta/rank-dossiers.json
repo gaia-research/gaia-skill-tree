@@ -932,9 +932,9 @@
       },
       {
         "gate": "product generalization and maker attribution",
-        "result": "fail",
+        "result": "unresolved",
         "citation": "GOVERNANCE.md §4.2; META.md §2.1a",
-        "reason": "The linked source identifies K-Dense as skill author and describes a Lightning workflow; the inherited Lightning repository establishes the upstream product, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated."
+        "reason": "The linked source identifies K-Dense as skill author and describes a Lightning workflow; the inherited Lightning repository establishes the upstream product, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated. These observations and the prior adjudication provide provenance, not proof of a current attribution defect. Review remains unresolved; no 2★ usage or link gate or approval is implied."
       },
       {
         "gate": "rank history",
@@ -1016,9 +1016,9 @@
       },
       {
         "gate": "product generalization and maker attribution",
-        "result": "fail",
+        "result": "unresolved",
         "citation": "GOVERNANCE.md §4.2; META.md §2.1a",
-        "reason": "The linked source identifies K-Dense as skill author and describes a Qiskit workflow; the inherited paper establishes capability context, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated."
+        "reason": "The linked source identifies K-Dense as skill author and describes a Qiskit workflow; the inherited paper establishes capability context, not maker credit in the wrapper. The 2026-09-04 adjudication removed unearned monorepo stars and reduced 4★ to 1★; the historical award does not restore rank. GOVERNANCE §4.2 Tier 4 retains product-coupled wrappers at baseline pending generalization and maker attribution; no inference of attribution from nondetection. The registry body is 51 characters and own evidence is self-attestation; source content is substantive but maker attribution/generalization has not been adjudicated. These observations and the prior adjudication provide provenance, not proof of a current attribution defect. Review remains unresolved; no 2★ usage or link gate or approval is implied."
       },
       {
         "gate": "rank history",
@@ -1448,9 +1448,9 @@
     "currentGates": [
       {
         "gate": "status and rank floor",
-        "result": "fail",
-        "citation": "META.md §1.1; GOVERNANCE.md §2.1",
-        "reason": "Named record at 1★ is below the 2★ named floor."
+        "result": "pass",
+        "citation": "META.md §§1.1, 4.1; GOVERNANCE.md §2.1",
+        "reason": "META §4.1 allows retained named status at 1★."
       },
       {
         "gate": "implementation link",
@@ -1621,9 +1621,9 @@
       },
       {
         "gate": "hypothetical 4★ Unique bucket Origin",
-        "result": "fail",
+        "result": "unresolved",
         "citation": "META.md §4.1; src/gaia_cli/promotion.py::checkUniqueBranchGate",
-        "reason": "Awakened records are not named contenders under META §4.1; status/title and an independently evaluated hypothetical named contender are required. No Origin is asserted from generic TM."
+        "reason": "Current Awakened status and the naming gate do not decide hypothetical merit as a named 4★ candidate. Runtime and specification differ, so actual contender eligibility is not asserted; no Origin is asserted from generic TM."
       },
       {
         "gate": "rank history",
@@ -1710,9 +1710,9 @@
       },
       {
         "gate": "evidence provenance",
-        "result": "fail",
+        "result": "unresolved",
         "citation": "META.md §2.1a; GOVERNANCE.md §3",
-        "reason": "Own repo and social rows exist, but HTTP 200 alone does not verify attribution or actual usage; provenance review remains open."
+        "reason": "Own repo and social rows exist, but HTTP 200 alone does not verify attribution or actual usage; provenance review remains open as review debt. Live use is not a 2★ gate."
       },
       {
         "gate": "rank history",
