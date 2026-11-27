@@ -22,7 +22,7 @@ def test_merge_uses_merge_commit_not_squash():
 
 def test_wait_loop_ignores_its_own_pending_check():
     doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    wait = steps()["Wait for checks and update body"]
+    wait = steps()["Wait for checks"]
     assert wait["env"]["SELF_CHECK"] == doc["jobs"]["auto-merge"]["name"]
     assert "select(.name != $self)" in wait["run"]
 
@@ -95,3 +95,16 @@ def test_bot_intake_proposals_still_get_routing_labels():
     assert "is_intake" not in job["if"]
     assert '--add-label "intake"' in job["steps"][0]["run"]
     assert doc["jobs"]["classify"]["env"]["GH_REPO"] == "${{ github.repository }}"
+
+
+def test_body_is_only_edited_after_the_final_authorization():
+    merge = steps()["Merge PR"]["run"]
+    assert "[skip-gen]" not in steps()["Wait for checks"]["run"]
+    assert merge.index("pr_merge_authorization.py") < merge.index("gh pr edit") < merge.index("gh pr merge")
+
+
+def test_non_member_events_never_start_a_merging_run():
+    doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    cond = doc["jobs"]["auto-merge"]["if"]
+    assert "github.event.comment.author_association" in cond
+    assert "github.event.review.author_association" in cond

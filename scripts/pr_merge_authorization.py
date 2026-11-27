@@ -245,6 +245,12 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
         if not isinstance(when, str) or not isinstance(state, str):
             continue
         onHead = review.get("commit_id") == headSha
+        body = review.get("body")
+        # "/merge-revoke" as the first line of any review (including a
+        # comment-only review) withdraws, like the issue-comment form.
+        if isinstance(body, str) and REVOKECOMMAND.match(firstLine(body)):
+            events.append((when, who, "revoke"))
+            continue
         if state == "APPROVED":
             kind = "grant" if onHead else "stale"
         elif state == "CHANGES_REQUESTED":
@@ -274,16 +280,18 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
         if REVOKECOMMAND.match(line):
             events.append((when, who, "revoke"))
             continue
+        # Any edited comment by an approver is treated as a withdrawal at its
+        # creation time: an edit could have erased a revocation (it keeps the
+        # approver's login and created_at). Deleted comments cannot be seen;
+        # see the handoff.
+        if comment.get("updated_at") != when:
+            events.append((when, who, "revoke"))
+            notes.append(f"an edited comment by {who} is treated as a withdrawal")
+            continue
         match = AUTHORIZECOMMAND.match(line)
         if not match:
             continue
-        # A comment keeps its author and created_at when someone else with
-        # write access (or an app/workflow token) edits it, so an edited
-        # comment is not the approver's grant. Neither is one posted through
-        # a GitHub App on the approver's behalf.
-        if comment.get("updated_at") != when:
-            notes.append(f"ignored an edited /merge-authorize comment attributed to {who}")
-            continue
+        # Not a grant if posted through a GitHub App on the approver's behalf.
         if comment.get("performed_via_github_app") is not None:
             notes.append(f"ignored a /merge-authorize comment posted through an app for {who}")
             continue

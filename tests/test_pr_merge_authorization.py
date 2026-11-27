@@ -190,6 +190,19 @@ def test_edited_authorize_comment_is_not_a_grant():
     assert any("edited" in n for n in decision.notes)
 
 
+def test_editing_away_a_revocation_does_not_revive_the_grant():
+    # Round 4: an edited revoke ("nevermind") must still withdraw.
+    snap = snapshot()
+    snap["comments"].append(comment(APPROVER, "nevermind", "2026-11-27T11:00:00Z", updated_at="2026-11-27T11:30:00Z"))
+    assert not evaluate(snap, POLICY).authorized
+
+
+def test_revoke_in_a_review_body_withdraws():
+    # Round 4: a comment-only review whose first line is /merge-revoke.
+    snap = snapshot(reviews=[{**review(APPROVER, "COMMENTED", HEAD, "2026-11-27T11:00:00Z"), "body": "/merge-revoke\nfound a bug"}])
+    assert not evaluate(snap, POLICY).authorized
+
+
 def test_app_posted_authorize_comment_is_not_a_grant():
     snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z",
                                       performed_via_github_app={"slug": "fixture-app"})])

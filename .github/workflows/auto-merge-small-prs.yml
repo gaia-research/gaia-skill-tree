@@ -40,7 +40,7 @@ concurrency:
     auto-merge-${{ github.event.pull_request.number || github.event.issue.number }}${{
     (github.event_name == 'issue_comment' && !((startsWith(github.event.comment.body, '/merge-authorize') || startsWith(github.event.comment.body, '/merge-revoke')) && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)))
     && format('-comment-{0}', github.event.comment.id)
-    || (github.event_name == 'pull_request_review' && github.event.review.state == 'commented')
+    || (github.event_name == 'pull_request_review' && (github.event.review.state == 'commented' || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)))
     && format('-review-{0}', github.event.review.id)
     || '' }}
   cancel-in-progress: true
@@ -55,12 +55,14 @@ jobs:
     runs-on: ubuntu-latest
     # Comments only matter on pull requests, and only an authorize command can
     # newly enable a merge (revocations take effect at the next evaluation).
-    # Comment-only reviews cannot change the decision, so they never start a
-    # second merging run.
+    # Comment-only reviews and events from non-members never start a merging
+    # run (the gate would read the same grants; extra runs only race).
     if: >-
       (github.event_name == 'pull_request') ||
-      (github.event_name == 'pull_request_review' && github.event.review.state != 'commented') ||
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge-authorize'))
+      (github.event_name == 'pull_request_review' && github.event.review.state != 'commented' &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge-authorize') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     steps:
       # Trusted code only: the gate and policy come from the default branch.
       - name: Checkout default branch gate
@@ -111,7 +113,7 @@ jobs:
           # Keep the snapshot function for the pre-merge re-evaluation.
           declare -f snapshot > "$RUNNER_TEMP/snapshot.sh"
 
-      - name: Wait for checks and update body
+      - name: Wait for checks
         if: steps.check.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -166,12 +168,6 @@ jobs:
             exit 1
           fi
 
-          # Update PR body with [skip-gen] marker
-          BODY=$(gh pr view "$PR_NUMBER" --json body -q .body)
-          if ! echo "$BODY" | grep -q "\[skip-gen\]"; then
-            NEW_BODY="$(printf '%s\n\n[skip-gen]' "$BODY")"
-            gh pr edit "$PR_NUMBER" --body "$NEW_BODY"
-          fi
 
       - name: Merge PR
         if: steps.check.outputs.eligible == 'true'
@@ -190,8 +186,17 @@ jobs:
           if ! DECISION=$(python3 scripts/pr_merge_authorization.py \
                 --api-dir "$RUNNER_TEMP/api-2" --policy .github/merge-authorization.json \
                 --expect-head "$AUTHORIZED_SHA"); then
-            echo "::warning::Authorization no longer holds for PR #$PR_NUMBER; not merging: $DECISION"
-            exit 0
+            echo "::error::Authorization no longer holds for PR #$PR_NUMBER; not merged: $DECISION"
+            echo "Not merged: authorization no longer holds (see log)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          # Update PR body with [skip-gen] marker, only once the merge is
+          # authorized on the fresh snapshot.
+          BODY=$(gh pr view "$PR_NUMBER" --json body -q .body)
+          if ! echo "$BODY" | grep -q "\[skip-gen\]"; then
+            NEW_BODY="$(printf '%s\n\n[skip-gen]' "$BODY")"
+            gh pr edit "$PR_NUMBER" --body "$NEW_BODY"
           fi
 
           # Drafts are never promoted here: the gate refuses them outright.
