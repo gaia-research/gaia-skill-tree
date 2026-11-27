@@ -2,7 +2,7 @@
   "schemaVersion": "gaia-nov26-meta-holds/v1",
   "lane": "P2-META",
   "month": "2026-11",
-  "generatedAtUtc": "2026-11-27T21:10:16Z",
+  "generatedAtUtc": "2026-11-27T21:40:29Z",
   "sourceBranch": "docs/nov26-meta-appraisal",
   "totalHolds": 84,
   "groups": [
@@ -3642,7 +3642,8 @@
   "activeHoldsCount": 70,
   "resolvedByPr2524Count": 12,
   "pr2524MergeSha": "ab18be4d4",
-  "sourceCommit": "49f07ec08",
+  "sourceCommit": "fda5d2723",
   "pr2545MergeSha": "49f07ec08",
-  "resolvedByPr2545Count": 2
+  "resolvedByPr2545Count": 2,
+  "pr2546MergeSha": "fda5d2723"
 }

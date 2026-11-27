@@ -3,22 +3,22 @@
   "month": "2026-11",
   "latestRun": {
     "month": "2026-11",
-    "runAtUtc": "2026-11-27T21:15:53Z",
+    "runAtUtc": "2026-11-27T21:40:29Z",
     "cutoffUtc": "2026-12-01T00:00:00Z",
     "cutoffStatus": "provisional",
     "verdict": "fail",
-    "sourceSha": "cdce566062663eba578ce549140ad7328932a12a",
-    "inventoryDigest": "24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6"
+    "sourceSha": "7ad50245dfc7b20a402a8d1c0ea5221c55d86f02",
+    "inventoryDigest": "5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248"
   },
   "runs": [
     {
       "month": "2026-11",
-      "runAtUtc": "2026-11-27T21:15:53Z",
+      "runAtUtc": "2026-11-27T21:40:29Z",
       "cutoffUtc": "2026-12-01T00:00:00Z",
       "cutoffStatus": "provisional",
       "verdict": "fail",
-      "sourceSha": "cdce566062663eba578ce549140ad7328932a12a",
-      "inventoryDigest": "24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6"
+      "sourceSha": "7ad50245dfc7b20a402a8d1c0ea5221c55d86f02",
+      "inventoryDigest": "5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248"
     }
   ]
 }

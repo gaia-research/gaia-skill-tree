@@ -9,26 +9,26 @@
     "monthEndUtc": "2026-12-01T00:00:00Z",
     "cutoffUtc": "2026-12-01T00:00:00Z",
     "requestedCutoffUtc": "2026-12-01T00:00:00Z",
-    "runAtUtc": "2026-11-27T21:15:53Z",
+    "runAtUtc": "2026-11-27T21:40:29Z",
     "cutoffStatus": "provisional",
     "cutoffOverrideApplied": false,
     "earlyCutoffOverride": false,
-    "actualWallClockUtc": "2026-11-27T21:15:53Z",
+    "actualWallClockUtc": "2026-11-27T21:40:29Z",
     "clockOverrideApplied": false,
     "reconciledFromProvisional": false
   },
   "sourceSnapshot": {
-    "sourceSha": "cdce566062663eba578ce549140ad7328932a12a",
-    "headSha": "cdce566062663eba578ce549140ad7328932a12a",
-    "headCommitAtUtc": "2026-11-27T21:13:43Z",
+    "sourceSha": "7ad50245dfc7b20a402a8d1c0ea5221c55d86f02",
+    "headSha": "7ad50245dfc7b20a402a8d1c0ea5221c55d86f02",
+    "headCommitAtUtc": "2026-11-27T21:34:17Z",
     "repoRoot": ".",
     "isGitRepo": true,
     "fixtureSnapshot": false,
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "cdce566062663eba578ce549140ad7328932a12a",
-    "inventoryDigest": "24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6",
+    "generatorRepoSha": "7ad50245dfc7b20a402a8d1c0ea5221c55d86f02",
+    "inventoryDigest": "5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248",
     "repoRootDisplay": ".",
     "outDirDisplay": "founder/reports/november-closeout-2026-11/meta",
     "baselineDisplay": "founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json",
@@ -820,8 +820,8 @@
     "genericMissing": 0,
     "suiteCount": 25,
     "contributorCount": 78,
-    "evidenceRowTotal": 1051,
-    "malformedEvidenceCount": 3,
+    "evidenceRowTotal": 1048,
+    "malformedEvidenceCount": 0,
     "duplicateEvidenceCount": 7,
     "records": [
       {
@@ -2359,14 +2359,14 @@
         "type": "basic",
         "path": "registry/nodes/basic/performance-tuning.json",
         "prerequisites": [],
-        "evidenceCount": 1,
+        "evidenceCount": 0,
         "evidenceTypes": [],
         "evidenceUrls": [],
-        "evidenceDigest": "a9cdeb57740aa11dac1fd2a9402fd3da05b7a5bdf6cf0acb927d70b4f1b06ae2",
-        "contentDigest": "bc0d926e60d9544cd62960a11270a3e8e1ac11c020acf4dfd76c95d340ccd017",
-        "disposition": "proposed-change",
-        "dispositionProof": "p2-meta-2026-11:generic:performance-tuning:post-49f07ec08-github-stars-check",
-        "reason": "Contains 1 legacy type='github-stars' row (0.00 TM on generic layer under repo-own or removal; all 5 generic + 3 named dependents \u03940.00 TM/grade). Queued for Lead decision on follow-up review/meta PR."
+        "evidenceDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentDigest": "4f093e47a3ace8f269fa4920248b256af4ae0adac9340fdceb6223f882848b21",
+        "disposition": "reviewed-no-change",
+        "dispositionProof": "p2-meta-2026-11:generic:performance-tuning:pr2546-fda5d2723",
+        "reason": "Legacy type='github-stars' row 0 removed via CLI --index 0 in PR #2546 (fda5d2723) with verified 0.00 TM/grade/level delta across generic node, 5 inheriting generics, and 3 named dependents."
       },
       {
         "kind": "generic",
@@ -3654,14 +3654,14 @@
           "adaptive-pattern-learning",
           "memory-manage"
         ],
-        "evidenceCount": 2,
+        "evidenceCount": 0,
         "evidenceTypes": [],
         "evidenceUrls": [],
-        "evidenceDigest": "4d6f5c59a6d3e3a814b500578f2280d15cff13a25bf9663aeae5c27fa8c9c821",
-        "contentDigest": "c45bb323d7914c7f4e83c850044d716760ca3fedacbcc1ac5d96cdc91f8c290a",
-        "disposition": "proposed-change",
-        "dispositionProof": "p2-meta-2026-11:generic:agent-memory-learning:post-49f07ec08-github-stars-check",
-        "reason": "Contains 2 duplicate legacy type='github-stars' rows (0.00 TM on generic layer under repo-own or removal; all 2 generic + 2 named dependents \u03940.00 TM/grade). Queued for Lead decision on follow-up review/meta PR."
+        "evidenceDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "contentDigest": "15f698406a318d75a01dc4bc42782bc657394cba588bce18f366d82312aff4ed",
+        "disposition": "reviewed-no-change",
+        "dispositionProof": "p2-meta-2026-11:generic:agent-memory-learning:pr2546-fda5d2723",
+        "reason": "Two duplicate legacy type='github-stars' rows removed via CLI --index 1 and --index 0 in PR #2546 (fda5d2723) with verified 0.00 TM/grade/level delta across generic node, 2 inheriting generics, and 2 named dependents."
       },
       {
         "kind": "generic",
@@ -20334,29 +20334,7 @@
       }
     ],
     "missingCoverage": [],
-    "malformedEvidence": [
-      {
-        "kind": "generic",
-        "id": "performance-tuning",
-        "path": "registry/nodes/basic/performance-tuning.json",
-        "index": 0,
-        "reason": "evidence[0] has non-canonical type 'github-stars'"
-      },
-      {
-        "kind": "generic",
-        "id": "agent-memory-learning",
-        "path": "registry/nodes/fusion/agent-memory-learning.json",
-        "index": 0,
-        "reason": "evidence[0] has non-canonical type 'github-stars'"
-      },
-      {
-        "kind": "generic",
-        "id": "agent-memory-learning",
-        "path": "registry/nodes/fusion/agent-memory-learning.json",
-        "index": 1,
-        "reason": "evidence[1] has non-canonical type 'github-stars'"
-      }
-    ],
+    "malformedEvidence": [],
     "duplicateEvidence": [
       {
         "kind": "generic",
@@ -20415,13 +20393,9 @@
         "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt"
       }
     ],
-    "errors": [
-      "generic performance-tuning (registry/nodes/basic/performance-tuning.json): evidence[0] has non-canonical type 'github-stars'",
-      "generic agent-memory-learning (registry/nodes/fusion/agent-memory-learning.json): evidence[0] has non-canonical type 'github-stars'",
-      "generic agent-memory-learning (registry/nodes/fusion/agent-memory-learning.json): evidence[1] has non-canonical type 'github-stars'"
-    ],
-    "coverageComplete": false,
-    "inventoryDigest": "24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6"
+    "errors": [],
+    "coverageComplete": true,
+    "inventoryDigest": "5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248"
   },
   "parity": {
     "passed": true,
@@ -20451,32 +20425,32 @@
     "activitySources": {
       "upstreamUpdates": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#upstreamBacklog2026_11"
       },
       "challengerLeads": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
       },
       "metaFindings": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json"
       },
       "intakeQueue": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#issue2261_verifiedUpstreamAuthorL4Defaults"
       },
       "issuesAndPrs": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
       },
       "stewardReceipts": {
         "checked": true,
-        "checkedAtUtc": "2026-11-27T21:10:55Z",
+        "checkedAtUtc": "2026-11-27T21:40:29Z",
         "receipt": "p2-1-evidence-audit-steward-receipts-2026-11"
       }
     },
@@ -20493,6 +20467,13 @@
       ],
       "genericsRemoved": [],
       "genericsChanged": [
+        {
+          "id": "agent-memory-learning",
+          "changedFields": [
+            "evidence",
+            "content"
+          ]
+        },
         {
           "id": "code-explain",
           "changedFields": [
@@ -20551,6 +20532,13 @@
         },
         {
           "id": "optical-character-recognition",
+          "changedFields": [
+            "evidence",
+            "content"
+          ]
+        },
+        {
+          "id": "performance-tuning",
           "changedFields": [
             "evidence",
             "content"
@@ -22207,6 +22195,16 @@
       "evidenceDeltas": [
         {
           "kind": "generic",
+          "id": "agent-memory-learning",
+          "beforeCount": 2,
+          "afterCount": 0,
+          "addedUrls": [],
+          "removedUrls": [],
+          "beforeDigest": "4d6f5c59a6d3e3a814b500578f2280d15cff13a25bf9663aeae5c27fa8c9c821",
+          "afterDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "kind": "generic",
           "id": "code-explain",
           "beforeCount": 2,
           "afterCount": 2,
@@ -22294,6 +22292,16 @@
           "removedUrls": [],
           "beforeDigest": "032ea8c23e20c485b6fe435a3ba9cfa18c0107f69daa7471aa4a7a32dd7b18b6",
           "afterDigest": "207e6913908ef7f4694d4a78c3d0ce8ad932387866f76e63ba85e26bcb9dd0a1"
+        },
+        {
+          "kind": "generic",
+          "id": "performance-tuning",
+          "beforeCount": 1,
+          "afterCount": 0,
+          "addedUrls": [],
+          "removedUrls": [],
+          "beforeDigest": "a9cdeb57740aa11dac1fd2a9402fd3da05b7a5bdf6cf0acb927d70b4f1b06ae2",
+          "afterDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
         },
         {
           "kind": "generic",
@@ -25222,6 +25230,18 @@
       },
       {
         "kind": "open-pr",
+        "targetId": "PR#2546",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2546",
+        "notes": "Merged into dev/november-2026-meta at fda5d2723: removed the 3 remaining legacy type='github-stars' generic rows via rm-evidence --index (performance-tuning, agent-memory-learning) with 0.00 TM/grade/level delta across all 14 affected records, about.html tally 254->251, Terra PASS.",
+        "receipt": "gh-pr-2546-2026-11",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/pull/2546",
+        "category": "issuesAndPrs",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "kind": "open-pr",
         "targetId": "PR#2545",
         "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2545",
         "notes": "Merged into dev/november-2026-meta at 49f07ec08: 41 zero-delta CLI evidence/note/link fixes across 40 registry files, 10 --supersede --apply timeline repairs, 81 deterministic Class S artifacts, Terra PASS.",
@@ -26220,6 +26240,18 @@
         "targetId": "phase2-3-pr2545-merged",
         "notes": "PR #2545 merged at 49f07ec08: 41 zero-delta registry fixes (malformedEvidenceCount dropped 24 -> 3), 10 timeline supersessions; remaining 3 legacy type='github-stars' generic rows (performance-tuning, agent-memory-learning) verified 0.00 TM delta across dependents and queued for Lead decision.",
         "receipt": "p2-3-pr2545-49f07ec08-2026-11",
+        "kind": "steward-receipt",
+        "url": "",
+        "normalizedUrl": "",
+        "category": "stewardReceipts",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "targetId": "phase2-3-pr2546-merged",
+        "notes": "PR #2546 merged at fda5d2723: removed 3 legacy type='github-stars' generic evidence rows via CLI --index (malformedEvidenceCount reduced from 3 to 0; 0.00 TM/grade/level delta across all 14 affected records).",
+        "receipt": "p2-3-pr2546-fda5d2723-2026-11",
         "kind": "steward-receipt",
         "url": "",
         "normalizedUrl": "",
@@ -27246,7 +27278,7 @@
     "optimizationMetrics": {
       "duplicateInputCount": 0,
       "duplicateEvidenceCount": 7,
-      "malformedEvidenceCount": 3,
+      "malformedEvidenceCount": 0,
       "missingCoverageCount": 0,
       "holdsCount": 70,
       "contestedChallengerCount": 2,
@@ -27257,7 +27289,6 @@
         "prLatencyHours": "not-observed",
         "repeatedWorkCount": 7,
         "failureHotspots": [
-          "malformed-evidence (3 item(s))",
           "human-gated-holds (70 held item(s))",
           "contested-challengers (2 isolated without penalty)"
         ],
@@ -27266,13 +27297,6 @@
         "durationSeconds": "not-observed"
       },
       "prioritizedRecommendations": [
-        {
-          "priority": "P0",
-          "category": "safe-automation-refactor",
-          "action": "Enforce pre-closeout evidence URL and canonical type linting",
-          "detail": "Detected 3 malformed evidence/link item(s); reject tree/ URLs and non-canonical types during pre-commit validation.",
-          "humanGated": false
-        },
         {
           "priority": "P1",
           "category": "safe-automation-refactor",
@@ -28221,10 +28245,10 @@
           "id": "performance-tuning",
           "type": "basic",
           "prerequisites": [],
-          "evidenceCount": 1,
+          "evidenceCount": 0,
           "evidenceUrls": [],
-          "evidenceDigest": "a9cdeb57740aa11dac1fd2a9402fd3da05b7a5bdf6cf0acb927d70b4f1b06ae2",
-          "contentDigest": "bc0d926e60d9544cd62960a11270a3e8e1ac11c020acf4dfd76c95d340ccd017"
+          "evidenceDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "contentDigest": "4f093e47a3ace8f269fa4920248b256af4ae0adac9340fdceb6223f882848b21"
         },
         "plain-language-restatement": {
           "id": "plain-language-restatement",
@@ -28988,10 +29012,10 @@
             "adaptive-pattern-learning",
             "memory-manage"
           ],
-          "evidenceCount": 2,
+          "evidenceCount": 0,
           "evidenceUrls": [],
-          "evidenceDigest": "4d6f5c59a6d3e3a814b500578f2280d15cff13a25bf9663aeae5c27fa8c9c821",
-          "contentDigest": "c45bb323d7914c7f4e83c850044d716760ca3fedacbcc1ac5d96cdc91f8c290a"
+          "evidenceDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "contentDigest": "15f698406a318d75a01dc4bc42782bc657394cba588bce18f366d82312aff4ed"
         },
         "agent-memory-platform": {
           "id": "agent-memory-platform",

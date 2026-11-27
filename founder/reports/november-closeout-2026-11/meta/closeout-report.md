@@ -8,11 +8,11 @@ date: 2026-11-27
 
 ## Abstract
 
-This report records the provisional monthly closeout for `2026-11` at source snapshot `cdce566062663eba578ce549140ad7328932a12a` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1051 evidence rows; overall verdict is `fail`.
+This report records the provisional monthly closeout for `2026-11` at source snapshot `7ad50245dfc7b20a402a8d1c0ea5221c55d86f02` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1048 evidence rows; overall verdict is `fail`.
 
 ## Status & Cutoff
 
-> **PROVISIONAL RUN**: Executed at `2026-11-27T21:15:53Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+> **PROVISIONAL RUN**: Executed at `2026-11-27T21:40:29Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
 
 | Field | Value |
 |---|---|
@@ -21,8 +21,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Window Start (UTC) | `2026-11-01T00:00:00Z` |
 | Month End (UTC) | `2026-12-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-12-01T00:00:00Z` |
-| Run At (UTC) | `2026-11-27T21:15:53Z` |
-| Actual Wall-Clock (UTC) | `2026-11-27T21:15:53Z` |
+| Run At (UTC) | `2026-11-27T21:40:29Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T21:40:29Z` |
 | Clock Override Applied | `False` |
 | Cutoff Status | `provisional` |
 | Month Profile | `active-changes` |
@@ -36,13 +36,13 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Named Skills | 483 | 0 | 483 |
 | Generic Nodes | 318 | 0 | 318 |
 
-- Suites: **25** | Contributors: **78** | Evidence Rows: **1051**
-- Coverage Complete: `False` | Malformed Evidence: `3` | Duplicate Evidence: `7`
+- Suites: **25** | Contributors: **78** | Evidence Rows: **1048**
+- Coverage Complete: `True` | Malformed Evidence: `0` | Duplicate Evidence: `7`
 
 ## Audit & Public-Surface Coverage
 
 - 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z (receipts: founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json)` | Independent Verifications=`107`
-- Per-Record Dispositions: `reviewed-no-change`=753, `proposed-change`=48, `blocked`=0, `missing-coverage`=0
+- Per-Record Dispositions: `reviewed-no-change`=755, `proposed-change`=46, `blocked`=0, `missing-coverage`=0
 - Preview Mode: `live-browser`
 - Desktop & Mobile Preview Verification (`gaia-preview`): Verified=`False` | Desktop=`False` | Mobile=`False` | Receipt=`none`
 - Preview Limitation: Desktop and mobile live-browser captures not executed in P2-META read-only lane: (a) macOS host is missing Linux /proc/self/maps required by build_docs.py --publication-rehearsal; (b) dev/november-2026-cosmetics is unstamped and preview deploys are scheduled by the Lead on the shared Cloudflare slot.
@@ -165,10 +165,10 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 
 - Baseline Provided: `True` | Reconciliation Complete: `True`
 - Baseline Provenance: month=`2026-10`, sourceSha=`525f3c93730a3f726a0cc0d50860ac51e011f8b4`, asOfUtc=`2026-11-01T00:00:00Z`, digest=`0f1d9a3527d8c3461d6f08bd2934767a67582a19428b8c9b20a113cf4075e5c6`
-- Generics Added / Removed / Changed: 7 / 0 / 14
+- Generics Added / Removed / Changed: 7 / 0 / 16
 - Named Skills Added / Removed / Changed: 11 / 1 / 194
-- Rank Changes: 67 | Evidence Deltas: 40
-- Reconciled Input Items: 264 (Deduplicated Inputs Dropped: 0)
+- Rank Changes: 67 | Evidence Deltas: 42
+- Reconciled Input Items: 266 (Deduplicated Inputs Dropped: 0)
 - Approved Consequences: 0
 
 ### Inventory Changes
@@ -180,6 +180,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Generic Added: `pull-request-authoring`
 - Generic Added: `reference-guided-visual-iteration`
 - Generic Added: `stale-pr-reconciliation`
+- Generic Changed: `agent-memory-learning` (fields: `evidence`, `content`)
 - Generic Changed: `code-explain` (fields: `evidence`, `content`)
 - Generic Changed: `few-shot-learning` (fields: `evidence`, `content`)
 - Generic Changed: `fine-tune` (fields: `evidence`, `content`)
@@ -189,6 +190,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Generic Changed: `mcp-server-creation` (fields: `evidence`, `content`)
 - Generic Changed: `ontology-alignment` (fields: `evidence`, `content`)
 - Generic Changed: `optical-character-recognition` (fields: `evidence`, `content`)
+- Generic Changed: `performance-tuning` (fields: `evidence`, `content`)
 - Generic Changed: `real-time-voice-assistant` (fields: `evidence`, `content`)
 - Generic Changed: `sentiment-analysis` (fields: `evidence`, `content`)
 - Generic Changed: `text-to-speech` (fields: `evidence`, `content`)
@@ -467,6 +469,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Rank Change: `panniantong/agent-reach`: `3★` -> `4★`
 - Rank Change: `theqtcompanyrnd/qt-qml-review`: `2★` -> `3★`
 - Rank Change: `zhaoxuya520/reverse-skill`: `2★` -> `4★`
+- Evidence Delta (`generic:agent-memory-learning`): count `2` -> `0`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:code-explain`): count `2` -> `2`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:few-shot-learning`): count `1` -> `1`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:fine-tune`): count `3` -> `3`, addedUrls=[none], removedUrls=[none]
@@ -476,6 +479,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Evidence Delta (`generic:mcp-server-creation`): count `3` -> `3`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:ontology-alignment`): count `3` -> `3`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:optical-character-recognition`): count `2` -> `2`, addedUrls=[none], removedUrls=[none]
+- Evidence Delta (`generic:performance-tuning`): count `1` -> `0`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:real-time-voice-assistant`): count `3` -> `3`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:sentiment-analysis`): count `9` -> `9`, addedUrls=[none], removedUrls=[none]
 - Evidence Delta (`generic:text-to-speech`): count `1` -> `1`, addedUrls=[none], removedUrls=[none]
@@ -690,6 +694,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `Wave 2B held rank governance & exceptional cases` (`steward-wave2b-held-ranks`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-082: Maintain holds pending individual WHY dossiers, lost-link reconciliation, and explicit founder rulings | Steward rank governance ruling (steward-rank-governance-2026-11-23) forbids automatic 1★ demotions without individual WHY dossiers and preserves freeze, L4, preflight, and non-skill rulings.
 - `Issue #1996 (heygen-com/hyperframes-studio)` (`steward-upstream-404-1996`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-083: Hold #1996 pending upstream SKILL.md restoration or explicit founder issue-closure ruling | Umbrella #1823 closed COMPLETED 2026-10-27 with skip-child-gate (#1994, #1995 closed COMPLETED), while #1996 remains OPEN because upstream SKILL.md returns HTTP 404 and issue-write controls are off.
 - `ruvnet/dual-mode` (`timeline-ambiguous-placeholder`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-084: Keep all 3 timeline placeholders unchanged unless Founder explicitly confirms occurrence equivalence (or tool adds per-pair targeting) | Pairs 1 (+48.6d Yggdrasil II vs Yggdrasil III) and 2 (-29.7d inverted chronology: Jul 20 placeholder vs Jun 20 G7 registry event already on tree) reflect distinct/ambiguous occurrences, whereas Pair 3 (Sep 02 -> Sep 09) is a match; `trace_timeline.py --supersede` removes all 3 placeholders at once, so Lead held `ruvnet/dual-mode` out of PR #2545 unless equivalence is confirmed.
+- `PR#2546` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2546` | notes=Merged into dev/november-2026-meta at fda5d2723: removed the 3 remaining legacy type='github-stars' generic rows via rm-evidence --index (performance-tuning, agent-memory-learning) with 0.00 TM/grade/level delta across all 14 affected records, about.html tally 254->251, Terra PASS.
 - `PR#2545` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2545` | notes=Merged into dev/november-2026-meta at 49f07ec08: 41 zero-delta CLI evidence/note/link fixes across 40 registry files, 10 --supersede --apply timeline repairs, 81 deterministic Class S artifacts, Terra PASS.
 - `PR#2542` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2542` | notes=docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527) (base=dev/november-2026-meta, head=docs/nov26-meta-appraisal)
 - `PR#2537` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2537` | notes=November 2026 closeout — Phase I (cosmetics) aggregate (base=main, head=dev/november-2026-cosmetics)
@@ -774,6 +779,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `phase2-1-tolerated-calibration-drift` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=Tolerated calibration drift: 21 items, 0 frozen skipped.
 - `phase2-1-timeline-continuity` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=Timeline continuity: 40 user trees, 483 named skills checked.
 - `phase2-3-pr2545-merged` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=PR #2545 merged at 49f07ec08: 41 zero-delta registry fixes (malformedEvidenceCount dropped 24 -> 3), 10 timeline supersessions; remaining 3 legacy type='github-stars' generic rows (performance-tuning, agent-memory-learning) verified 0.00 TM delta across dependents and queued for Lead decision.
+- `phase2-3-pr2546-merged` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=PR #2546 merged at fda5d2723: removed 3 legacy type='github-stars' generic evidence rows via CLI --index (malformedEvidenceCount reduced from 3 to 0; 0.00 TM/grade/level delta across all 14 affected records).
 
 ### Approved Consequences
 
@@ -873,7 +879,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 |---|---|
 | Duplicate Inputs Collapsed | 0 |
 | Duplicate Intra-Skill Evidence | 7 |
-| Malformed Evidence / Links | 3 |
+| Malformed Evidence / Links | 0 |
 | Missing Coverage Items | 0 |
 | Contested Challengers Held Without Penalty | 2 |
 | Human-Gated Holds | 70 |
@@ -889,11 +895,10 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Agent Fanout Count | `not-observed` |
 | Tokens Observed | `not-observed` |
 | Duration (Seconds) | `not-observed` |
-| Failure Hotspots | `malformed-evidence (3 item(s))`, `human-gated-holds (70 held item(s))`, `contested-challengers (2 isolated without penalty)` |
+| Failure Hotspots | `human-gated-holds (70 held item(s))`, `contested-challengers (2 isolated without penalty)` |
 
 ### Prioritized Optimization Recommendations
 
-- **[P0] `safe-automation-refactor`** (`humanGated=False`): **Enforce pre-closeout evidence URL and canonical type linting** — Detected 3 malformed evidence/link item(s); reject tree/ URLs and non-canonical types during pre-commit validation.
 - **[P1] `safe-automation-refactor`** (`humanGated=False`): **Collapse normalized trailing-slash and alias duplicates at intake** — Detected 0 duplicate input(s) and 7 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.
 - **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 70 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
 - **[P2] `policy-or-schema-gate`** (`humanGated=True`): **Adjudicate contested challenger leads via ev-pipeline and gaia-audit** — 2 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.
@@ -902,12 +907,12 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `cdce566062663eba578ce549140ad7328932a12a` (Snapshot Verified: `True`)
-- Head Commit Timestamp (UTC): `2026-11-27T21:13:43Z`
-- Generator Code SHA: `cdce566062663eba578ce549140ad7328932a12a`
-- Inventory Digest: `24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6`
-- Actual Wall-Clock (UTC): `2026-11-27T21:15:53Z` | Clock Override Applied: `False`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha cdce566062663eba578ce549140ad7328932a12a` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Source SHA: `7ad50245dfc7b20a402a8d1c0ea5221c55d86f02` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T21:34:17Z`
+- Generator Code SHA: `7ad50245dfc7b20a402a8d1c0ea5221c55d86f02`
+- Inventory Digest: `5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248`
+- Actual Wall-Clock (UTC): `2026-11-27T21:40:29Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha 7ad50245dfc7b20a402a8d1c0ea5221c55d86f02` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 
