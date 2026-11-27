@@ -14456,3 +14456,41 @@ body[data-overall-grade="S"] .report-card {
   .lc-bout__toggle::after { transition: none; }
   .lc-tipbox { transform: none; clip-path: none; }
 }
+
+/* ============================================================================
+   Older primitives in the stamped register (founder review, 2026-11-27).
+   Pages without a board of their own (codex, methodology, privacy, api,
+   starless, benchmark boards, weekly reports) keep their structure and take
+   the system's forms: flat buttons, accent-ink kickers, no glow, no gradient
+   fills. Colour comes from the world tokens through the role names above.
+   ========================================================================== */
+.btn-primary {
+  background: var(--ink);
+  color: var(--ground);
+  box-shadow: none;
+}
+.btn-primary:hover {
+  box-shadow: none;
+  transform: none;
+  background: var(--sel);
+}
+.btn-ghost {
+  border-color: var(--line-2);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.process-kicker {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--accent-ink);
+}
+.step-num {
+  background: none;
+  border: 1px solid var(--line-2);
+  color: var(--accent-ink);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
