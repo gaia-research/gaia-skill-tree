@@ -56,15 +56,6 @@
       "grade": "B"
     },
     {
-      "source": "https://browser-use.com/posts/online-mind2web-benchmark",
-      "evaluator": "mbtiongson1",
-      "date": "2026-06-19",
-      "type": "benchmark-result",
-      "class": "A",
-      "notes": "BU Bench V1 (100 verified tasks from WebArena/Mind2Web): 78-97% task success rate using bu-ultra/max. 80% using Claude Fable 5 (Mid-2026).",
-      "trustNumber": 85.0
-    },
-    {
       "source": "https://www.youtube.com/watch?v=XQn6yGq6oN8",
       "evaluator": "mbtiongson1",
       "date": "2026-06-19",
@@ -228,6 +219,18 @@
       "action": "rank_up",
       "contributor": "mbtiongson1",
       "details": "Calibrated level from 3★ to 4★"
+    },
+    {
+      "timestamp": "2026-11-27T20:48:22Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://browser-use.com/posts/online-mind2web-benchmark"
+    },
+    {
+      "timestamp": "2026-11-27T20:48:34Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 118.59 -> 118.59, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
     }
   ],
   "links": {

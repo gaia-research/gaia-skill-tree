@@ -40,12 +40,6 @@
   "evidence": [
     {
       "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
-      "evaluator": "unknown",
-      "date": "2026-06-19",
-      "class": "B"
-    },
-    {
-      "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
       "evaluator": "mbtiongson1",
       "date": "2026-06-20",
       "type": "repo-own",
@@ -174,6 +168,18 @@
       "action": "rank_up",
       "contributor": "mbtiongson1",
       "details": "Calibrated level from 2★ to 3★"
+    },
+    {
+      "timestamp": "2026-11-27T20:44:29Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "timestamp": "2026-11-27T20:44:40Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
     }
   ],
   "links": {
