@@ -396,6 +396,45 @@ def build_docs_index(check: bool) -> bool:
     return changed
 
 
+def build_atlas_pages(check: bool) -> bool:
+    """Render the redesigned pages to real HTML from the current generated data.
+
+    The page templates are the browser views themselves (docs/js/atlas-*.js);
+    scripts/atlas/prerender.mjs runs them under Node and writes the markup into
+    each page between its ``gaia:atlas`` markers, so a build ships complete pages
+    and the browser only hydrates them. Runs last, after every data file it
+    reads has been written.
+
+    Node is the one requirement. Where it is absent the step is skipped with a
+    warning rather than failing the build: the committed pages still carry the
+    last render and the browser refreshes them from the live JSON.
+    """
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    script = ROOT / "scripts" / "atlas" / "prerender.mjs"
+    if not node:
+        print(
+            "::warning::atlas-pages skipped: Node.js not found. Install Node and "
+            "re-run `gaia dev docs` to refresh the prerendered pages.",
+            file=sys.stderr,
+        )
+        return False
+    cmd = [node, str(script)] + (["--check"] if check else [])
+    res = subprocess.run(
+        cmd, cwd=ROOT, capture_output=True, text=True, check=False,
+        encoding="utf-8", errors="replace",
+    )
+    if res.stdout.strip():
+        print(res.stdout.strip())
+    if res.returncode == 2:
+        raise RuntimeError(res.stderr.strip() or "atlas prerender failed")
+    if check:
+        return res.returncode == 1
+    return "0 updated" not in res.stdout
+
+
 def build_about_stats(check: bool) -> bool:
     path = ROOT / "docs" / "about.html"
     if not path.exists():
@@ -416,12 +455,15 @@ def build_about_stats(check: bool) -> bool:
         for e in entries
         if e.get("origin") is True
     )
-    # Match the public contributors directory: every handle represented by
-    # classified or awaiting-classification entries is included. The API
-    # intentionally projects only non-redacted skills and has a narrower set.
+    # One definition wherever a visitor reads "contributors": the people the
+    # /u/ directory lists, i.e. those who hold at least one named skill (two
+    # stars or more). A contributor whose skills are all awaiting a name is
+    # not counted until one is named, the same rule the pages apply.
     contributors = len({
-        handle for handle, entries in named.get("byContributor", {}).items()
-        if entries
+        entry.get("contributor")
+        for entries in buckets.values()
+        for entry in entries
+        if entry.get("contributor") and levelNum(entry.get("level")) >= 2
     })
     evidence_entries = sum(len(s.get("evidence", [])) for s in skills)
 
@@ -742,6 +784,8 @@ def build_html_cache_busting(check: bool) -> bool:
         "api/index.html",  # pre-registered for Issue #850 (docs page not yet created)
         "trending/index.html",
         "heroes/index.html",
+        "graph/index.html",
+        "404.html",
         "observatory/index.html",
         "changelog/index.html",
         "benchmarks/index.html",
@@ -2401,6 +2445,9 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
+    # Last: the redesigned pages are rendered from the data written above.
+    atlas_pages_changed = _run_step("atlas-pages", build_atlas_pages, args.check)
+
     changed = (
         assembly_changed
         or readme_changed
@@ -2429,6 +2476,7 @@ def main(argv: list[str] | None = None) -> int:
         or tree_changed
         or gexf_changed
         or sync_assets_changed
+        or atlas_pages_changed
         # okf_bundle_changed: intentionally omitted — see warn-only block above.
     )
     # Name which hard-fail step(s) actually drifted (#1789) — `changed` above is
@@ -2462,6 +2510,7 @@ def main(argv: list[str] | None = None) -> int:
             ("tree-md", tree_changed),
             ("gexf", gexf_changed),
             ("docs-graph-assets", sync_assets_changed),
+            ("atlas-pages", atlas_pages_changed),
         )
         if is_stale
     ]

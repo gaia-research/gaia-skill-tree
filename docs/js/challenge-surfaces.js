@@ -509,10 +509,10 @@
 
   function consequenceLine(c) {
     if (c.kind === 'approved-decision') {
-      return 'Approved decision: ' + c.stars + ' of 6 stars, Trust Magnitude ' + (Math.round(c.tm * 100) / 100) + '.';
+      return 'Approved decision: ' + c.stars + '★, Trust Magnitude ' + (Math.round(c.tm * 100) / 100) + '.';
     }
     if (c.kind === 'current-baseline') {
-      return 'Published baseline: ' + c.stars + ' of 6 stars, Trust Magnitude ' + (Math.round(c.tm * 100) / 100) + '. No decision is asserted.';
+      return 'Published baseline: ' + c.stars + '★, Trust Magnitude ' + (Math.round(c.tm * 100) / 100) + '. No decision is asserted.';
     }
     return 'The canonical standing source is unavailable, so no rank or Trust Magnitude is shown.';
   }

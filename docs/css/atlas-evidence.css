@@ -1,0 +1,116 @@
+/* Evidence and trust: Library, Trust Ledger, Methodology, Challenges. Ported from the prototype board Evidence.dc.html. */
+.atlas .ev-head { padding-block: clamp(3rem, 6vw, 5rem) 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.atlas .alloy { display: flex; height: 26px; border-radius: 2px; overflow: hidden; gap: 2px; }
+.atlas .alloy > div { height: 100%; }
+.atlas .metal-key { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) {
+  .atlas .metal-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.atlas .lib { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); padding-block: 2rem 5rem; }
+@media (max-width: 900px) {
+  .atlas .lib { grid-template-columns: minmax(0, 1fr); }
+}
+.atlas .types { display: flex; flex-direction: column; gap: .3rem; }
+.atlas .types button { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; gap: .5rem; align-items: center; padding: .45rem .5rem; margin-inline: -.5rem; border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left; min-height: 40px; }
+.atlas .types button:hover { background: var(--accent-wash); }
+.atlas .types button[aria-pressed="true"] { background: var(--panel-2); }
+.atlas .types .bar { grid-column: 1 / -1; height: 3px; background: var(--ground-2); }
+.atlas .types .bar i { display: block; height: 100%; background: var(--line-2); }
+.atlas .row-ev { display: grid; grid-template-columns: 5.2rem minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 2.6fr); gap: 1.25rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.atlas .row-ev .src { font-family: var(--f-hud); font-size: .75rem; color: var(--ink-2); overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .atlas .row-ev { grid-template-columns: 5.2rem minmax(0, 1fr); }
+  .atlas .row-ev .c4 { grid-column: 1 / -1; }
+}
+.atlas .sumgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; }
+.atlas .sumgrid > div { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.atlas .sumgrid > div + div { border-left: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .atlas .sumgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atlas .sumgrid > div:nth-child(4) { border-left: 0; }
+  .atlas .sumgrid > div:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+.atlas .codex { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); padding-block: 2.5rem 5rem; }
+@media (max-width: 900px) {
+  .atlas .codex { grid-template-columns: minmax(0, 1fr); }
+  .atlas .codex .toc { display: none; }
+}
+.atlas .toc { position: sticky; top: 140px; align-self: start; display: flex; flex-direction: column; gap: .2rem; border-left: 1px solid var(--line); padding-left: 1rem; }
+.atlas .toc a { font-size: .875rem; color: var(--ink-2); text-decoration: none; padding: .3rem 0; }
+.atlas .toc a:hover { color: var(--ink); }
+.atlas .article { max-width: 72ch; display: flex; flex-direction: column; gap: 1.25rem; }
+.atlas .article h2 { margin-top: 1.5rem; }
+.atlas .formula { font-family: var(--f-hud); font-size: .8125rem; line-height: 1.8; background: var(--ground-2); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; overflow-x: auto; }
+.atlas .formula .ln { display: block; white-space: pre; }
+.atlas .formula .c { color: var(--ink-3); }
+.atlas .floors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.atlas .floors > div { border: 1px solid var(--line); border-radius: 8px; padding: .9rem; display: flex; flex-direction: column; gap: .5rem; }
+@media (max-width: 600px) {
+  .atlas .floors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.atlas .marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) {
+  .atlas .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.atlas .mark-card { border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+.atlas .mark-card svg { width: 56px; height: 56px; }
+@keyframes heat { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.atlas .heat { animation: heat 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .atlas .heat { animation: none; }
+}
+
+/* ── Production additions ──────────────────────────────────────────────
+   Inline styles from the board as classes; links where the board used buttons. */
+.atlas .lib-top { padding-top: 2.25rem; }
+.atlas .metal-pick { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: inherit; align-items: flex-start; }
+.atlas .metal-pick .metal { align-self: flex-start; }
+.atlas .metal-pick[aria-pressed="true"] .metal { outline: 2px solid var(--sel); outline-offset: 2px; }
+.atlas .metal-n { font-size: 1.4rem; color: var(--ink); }
+.atlas .type-n { text-align: right; }
+.atlas .lib-bar { justify-content: space-between; }
+.atlas .lib-search { min-width: 220px; position: relative; }
+.atlas .lib-count { padding-block: .5rem; }
+.atlas .lib-empty { padding: 2rem 0; }
+.atlas .ev-skill { font-size: 1rem; text-decoration: none; overflow-wrap: anywhere; }
+.atlas a.ev-skill:hover { text-decoration: underline; text-underline-offset: 3px; }
+.atlas .ev-type { align-self: start; }
+.atlas .ev-metal { min-width: 0; }
+.atlas a.src { text-decoration: none; }
+.atlas a.src:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.atlas .ledger-wrap, .atlas .challenges-wrap { padding-block: 2.5rem 5rem; }
+.atlas .sum-metal { align-self: flex-start; }
+.atlas .sum-n { font-size: 1.5rem; color: var(--ink); }
+.atlas .led-n { color: var(--ink-3); }
+.atlas .led-branch { color: var(--ink-2); }
+.atlas .led-meter { max-width: 240px; }
+.atlas .led-tm { color: var(--ink); }
+.atlas .led-grade { min-width: 2.4rem; }
+.atlas .ledger .sk-name { text-decoration: none; overflow-wrap: anywhere; }
+.atlas .ledger a.sk-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.atlas .led-mark { margin-left: .6rem; }
+.atlas .toc { top: calc(var(--gaia-nav-height, 64px) + 76px); }
+.atlas .toc-h { padding-bottom: .4rem; }
+.atlas .article h2.first { margin-top: 0; }
+.atlas .floor-metal { align-self: flex-start; }
+.atlas .floor-n { color: var(--ink); }
+.atlas .ch-status { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; justify-content: space-between; flex-wrap: wrap; }
+.atlas .ch-line { color: var(--ink); }
+/* The admitted and held lists are drawn by the shared challenge components; their surface
+   tokens are restated here so they sit on the atlas ground in both worlds. */
+.atlas #csAdmittedList, .atlas #csHeldList { --bg: var(--ground); --surface: var(--panel); --border: var(--line); --text: var(--ink); --muted: var(--ink-3); }
+/* Phone: the ledger keeps every column that carries a fact and drops the bar, so a skill's
+   name stays whole and on screen (founder review, pass 1: names must not be lost to scroll). */
+@media (max-width: 640px) {
+  .atlas .ledger .led-meter { display: none; }
+  .atlas .ledger td, .atlas .ledger th { padding-inline: .35rem; }
+  .atlas .ledger .sk-name { overflow-wrap: break-word; word-break: normal; display: inline-block; min-width: 7.5rem; font-size: .95rem; }
+  .atlas .ledger .rk { white-space: nowrap; font-size: .625rem; padding-inline: .35rem; }
+  .atlas .ledger .led-n { color: var(--ink-3); }
+}
+@media (max-width: 640px) {
+  /* The name column stays put while the figures scroll beside it. */
+  .atlas .ledger td:nth-child(2), .atlas .ledger th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--ground); box-shadow: 1px 0 0 var(--line); }
+  .atlas .ledger .led-n, .atlas .ledger th:first-child { display: none; }
+}
+.atlas .ledger thead, .atlas .ledger thead tr, .atlas .ledger th { background-color: transparent; }

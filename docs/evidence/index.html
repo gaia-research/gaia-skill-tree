@@ -1,733 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-icon-base="../assets/icons.svg">
-
+<html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evidence Library — Gaia</title>
-  <meta name="description" content="Browse all 354 evidence sources backing the registry — by type, grade, or search.">
-  <meta name="keywords" content="evidence library, gaia trust model, arxiv, repo, github-stars, AI agent validation">
-  <!-- OG meta -->
+  <title>Evidence Library: every source, graded | Gaia Skill Tree</title>
+  <meta name="description" content="Every evidence row behind a named skill in the Gaia registry: its grade, its type, its source and the note the curator left. Filter by metal, by evidence type or by search.">
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="Evidence Library — Gaia">
   <meta property="og:description"
     content="Browse all 354 evidence sources backing the registry — by type, grade, or search.">
   <meta property="og:url" content="https://gaiaskilltree.com/evidence/">
-  <!-- Web fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/trust-route-lens.css?v=9.5.1">
-  <!-- Scripts -->
-  <script src="../js/icons.js?v=9.5.1"></script>
-  <script src="../js/atlas-helpers.js?v=9.5.1"></script>
-  <script src="../js/rank-badge.js?v=9.5.1"></script>
-  <script src="../js/tm-config.js?v=9.5.1"></script>
-  <script src="../js/skill-semantics.js?v=9.5.1"></script>
-  <script src="../js/plaque.js?v=9.5.1"></script>
 
-  <style>
-    /* ── Evidence Library Page Styles ── */
-    .ev-hero {
-      text-align: center;
-      padding: 7.5rem 1.5rem 2.5rem;
-      max-width: 820px;
-      margin: 0 auto;
-    }
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-evidence.css?v=9.5.1">
 
-    .ev-hero-kicker {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--rank-3);
-      margin: 0 0 .6rem;
-    }
-
-    .ev-hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      margin: 0 0 .85rem;
-    }
-
-    .ev-hero-lede {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 1rem;
-      margin: 0 0 2rem;
-    }
-
-    .ev-stats {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .ev-stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 2rem;
-      min-width: 160px;
-      flex: 1 1 180px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .ev-stat-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--rank-3);
-    }
-
-    .ev-stat-num {
-      font-size: 2.2rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      color: var(--text);
-      line-height: 1.1;
-      margin-bottom: 0.25rem;
-    }
-
-    .ev-stat-label {
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .ev-chart-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 2.5rem;
-      margin: 2rem auto;
-      max-width: 620px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem 2rem;
-      flex-wrap: wrap;
-    }
-
-    /* Labeled horizontal bar chart — one row per grade */
-    .ev-hbar-chart {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      width: 100%;
-    }
-
-    .ev-hbar-row {
-      display: grid;
-      grid-template-columns: 72px 1fr 64px;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .ev-hbar-row:hover .ev-hbar-fill {
-      filter: brightness(1.15);
-    }
-
-    .ev-hbar-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      text-align: right;
-    }
-
-    .ev-hbar-track {
-      height: 22px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 0;
-      overflow: hidden;
-    }
-
-    .ev-hbar-fill {
-      height: 100%;
-      min-width: 4px;
-      border-radius: 0;
-      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .ev-hbar-count {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .ev-hbar-pct {
-      font-weight: 400;
-      color: var(--muted);
-      font-size: 0.7rem;
-    }
-
-    .ev-chart-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-    }
-
-    .ev-legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .ev-legend-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-    }
-
-    .ev-controls {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      border-radius: 8px;
-    }
-
-    .ev-controls--sticky {
-      position: sticky;
-      top: 60px;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.85);
-      /* fallback dark bg */
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Mobile: filters block too much vertical space — let them scroll with content */
-    @media (max-width: 720px) {
-      .ev-controls--sticky {
-        position: static;
-        top: auto;
-        z-index: auto;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: var(--surface);
-      }
-    }
-
-    /* Detect if body has light background (if variables allow) and adjust sticky controls */
-    @media (prefers-color-scheme: light) {
-      .ev-controls--sticky {
-        background: rgba(255, 255, 255, 0.85);
-      }
-    }
-
-    .ev-search-wrap {
-      position: relative;
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-
-    .ev-search {
-      width: 100%;
-      padding: 0.75rem 1.2rem;
-      font-size: 0.95rem;
-      font-family: var(--font-body);
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color .15s, box-shadow .15s;
-    }
-
-    .ev-search:focus {
-      outline: none;
-      border-color: var(--rank-3);
-      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
-    }
-
-    .ev-filter-row {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .ev-filter-group {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .ev-filter-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .ev-type-tabs,
-    .ev-grade-tabs {
-      display: flex;
-      gap: 0.35rem;
-      background: var(--surface);
-      padding: 0.25rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .ev-tab {
-      padding: 0.3rem 0.65rem;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .ev-tab:hover {
-      color: var(--text);
-    }
-
-    .ev-tab.active {
-      color: var(--text);
-      background: rgba(167, 139, 250, 0.15);
-      /* rank-3-bg derivative */
-    }
-
-    .ev-sort-wrap select {
-      padding: 0.4rem 1rem;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-
-    .ev-sort-wrap select:focus {
-      border-color: var(--rank-3);
-    }
-
-    .ev-index {
-      max-width: 960px;
-      margin: 2rem auto 6rem;
-      padding: 0 1.5rem;
-    }
-
-    .ev-loading {
-      text-align: center;
-      font-family: var(--font-mono);
-      color: var(--muted);
-      padding: 4rem;
-    }
-
-    .ev-empty-state {
-      text-align: center;
-      font-family: var(--font-body);
-      color: var(--muted);
-      padding: 4rem;
-      font-size: 1.1rem;
-    }
-
-    .ev-group {
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-    }
-
-    .ev-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.25rem;
-      background: rgba(255, 255, 255, 0.01);
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.15s;
-    }
-
-    .ev-group-header:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .ev-group-title {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .ev-group-title-generic {
-      font-style: italic;
-      color: var(--muted);
-      font-family: var(--font-display);
-    }
-
-    .ev-group-title-named {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--honor-red);
-      font-weight: 500;
-    }
-
-    .ev-group-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .ev-group-toggle-icon {
-      transition: transform 0.2s;
-      color: var(--muted);
-    }
-
-    .ev-group.collapsed .ev-group-toggle-icon {
-      transform: rotate(-90deg);
-    }
-
-    .ev-group.collapsed .ev-group-body {
-      display: none;
-    }
-
-    .ev-group.collapsed {
-      border-bottom-color: var(--border);
-    }
-
-    .ev-group-body {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ev-row {
-      display: grid;
-      grid-template-columns: 40px 110px 1fr 60px 120px 90px;
-      gap: 1rem;
-      align-items: center;
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-
-    .ev-row:last-child {
-      border-bottom: 0;
-    }
-
-    /* Grade pill */
-    .ev-grade-col {
-      display: flex;
-      justify-content: center;
-    }
-
-    .ev-grade-pill {
-      width: 36px;
-      height: 18px;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: #0f172a;
-    }
-
-    /* Type pill — all 10 canonical types */
-    .ev-type-col {
-      display: flex;
-    }
-
-    .ev-type-pill {
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-weight: 600;
-      text-align: center;
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Legacy aliases (kept for safety) */
-    .ev-type-pill.type-repo {
-      background: rgba(56, 189, 248, .10);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, .2);
-    }
-
-    .ev-type-pill.type-github-stars {
-      background: rgba(245, 158, 11, .12);
-      color: #f59e0b;
-      border: 1px solid rgba(245, 158, 11, .25);
-    }
-
-    /* Canonical types */
-    .ev-type-pill.type-fusion-recipe {
-      background: rgba(245, 158, 11, .15);
-      color: #f59e0b;
-      border: 1px solid rgba(245, 158, 11, .3);
-    }
-
-    .ev-type-pill.type-github-stars-own {
-      background: rgba(245, 158, 11, .12);
-      color: #f59e0b;
-      border: 1px solid rgba(245, 158, 11, .25);
-    }
-
-    .ev-type-pill.type-proxy-containment {
-      background: rgba(124, 58, 237, .12);
-      color: #7c3aed;
-      border: 1px solid rgba(124, 58, 237, .25);
-    }
-
-    .ev-type-pill.type-verifier-attestation {
-      background: rgba(232, 121, 249, .12);
-      color: #e879f9;
-      border: 1px solid rgba(232, 121, 249, .25);
-    }
-
-    .ev-type-pill.type-benchmark-result {
-      background: rgba(192, 132, 252, .12);
-      color: #c084fc;
-      border: 1px solid rgba(192, 132, 252, .25);
-    }
-
-    .ev-type-pill.type-arxiv {
-      background: rgba(192, 132, 252, .12);
-      color: #c084fc;
-      border: 1px solid rgba(192, 132, 252, .25);
-    }
-
-    .ev-type-pill.type-peer-review {
-      background: rgba(56, 189, 248, .12);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, .25);
-    }
-
-    .ev-type-pill.type-repo-own {
-      background: rgba(56, 189, 248, .10);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, .2);
-    }
-
-    .ev-type-pill.type-self-attestation {
-      background: rgba(100, 116, 139, .12);
-      color: #94a3b8;
-      border: 1px solid rgba(100, 116, 139, .25);
-    }
-
-    .ev-type-pill.type-social-signal {
-      background: rgba(52, 211, 153, .12);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, .25);
-    }
-
-    /* Trust score column */
-    .ev-trust-col {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .ev-trust-score {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .ev-trust-score--empty {
-      color: var(--muted);
-      opacity: 0.5;
-    }
-
-    /* Link and meta */
-    .ev-source-col {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ev-source-link {
-      color: var(--text);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      transition: color 0.15s;
-      border-bottom: 1px dotted var(--border);
-    }
-
-    .ev-source-link:hover {
-      color: var(--rank-3);
-      border-bottom-color: var(--rank-3);
-    }
-
-    .ev-eval-col {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ev-eval-link {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .ev-eval-link:hover {
-      color: var(--text);
-    }
-
-    .ev-date-col {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-      white-space: nowrap;
-      text-align: right;
-    }
-
-    /* Metrics chips row */
-    .ev-metrics-row {
-      grid-column: 1 / -1;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 0.1rem 0 0.3rem;
-    }
-
-    .ev-metric-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 6px;
-    }
-
-    /* Notes row below */
-    .ev-notes-row {
-      grid-column: 1 / -1;
-      background: rgba(0, 0, 0, 0.12);
-      border-radius: 6px;
-      padding: 0.5rem 0.85rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-style: italic;
-      border-left: 2px solid var(--border);
-      margin: -0.2rem 0 0.3rem;
-    }
-
-    /* Responsive styles */
-    @media (max-width: 768px) {
-      .ev-row {
-        grid-template-columns: auto auto 1fr auto;
-        gap: 0.6rem;
-        align-items: start;
-        padding: 0.8rem 1rem;
-      }
-
-      .ev-grade-col {
-        grid-column: 1;
-        grid-row: 1;
-      }
-
-      .ev-type-col {
-        grid-column: 2;
-        grid-row: 1;
-      }
-
-      .ev-source-col {
-        grid-column: 3 / 5;
-        grid-row: 1;
-      }
-
-      .ev-trust-col {
-        grid-column: 4;
-        grid-row: 1;
-        display: none;
-      }
-
-      .ev-eval-col {
-        grid-column: 1 / 3;
-        grid-row: 2;
-      }
-
-      .ev-date-col {
-        grid-column: 3 / 5;
-        grid-row: 2;
-        text-align: left;
-      }
-
-      .ev-notes-row {
-        margin: 0;
-      }
-
-      .ev-chart-wrap {
-        flex-direction: column;
-        gap: 1.5rem;
-      }
-
-      .ev-controls {
-        padding: 0.75rem;
-      }
-
-      .ev-filter-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-      }
-
-      .ev-filter-group {
-        justify-content: space-between;
-        flex-wrap: wrap;
-        min-width: 0;
-      }
-
-      .ev-type-tabs,
-      .ev-grade-tabs {
-        flex-wrap: wrap;
-        min-width: 0;
-        max-width: 100%;
-      }
-    }
-  </style>
-  <script type="application/ld+json" data-injector="gaia-json-ld">
+<script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -739,101 +36,360 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TS7N9T92BM" data-ga4="G-TS7N9T92BM"></script>
   <script data-ga4="G-TS7N9T92BM">
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-
-<body class="evidence-page">
-  <!-- NAV -->
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
 
-  <!-- BACK -->
-  <div class="profile-back-row">
-    <a class="profile-back" href="../" aria-label="Back to Home" title="Back to Home">
-      <svg class="ico" width="14" height="14" aria-hidden="true">
-        <use href="../assets/icons.svg#arrow-back" />
-      </svg>
-      <span>Back to Home</span>
-    </a>
-  </div>
-
-  <!-- HERO -->
-  <section class="ev-hero">
-    <p class="ev-hero-kicker">Registry Integrity</p>
-    <h1 class="ev-hero-title">Evidence Library</h1>
-    <nav class="trust-route-nav" aria-label="Trust and evidence">
-      <a href="../evidence/" aria-current="page">Evidence</a>
-      <a href="../codex/trust-methodology.html">Methodology</a>
-      <a href="../trust/challenges/">Challenges</a>
-      <a class="trust-ygg-link" href="../trust/ledger/">Trust Ledger</a>
-    </nav>
-    <aside class="trust-arbor-note" role="note" aria-label="Arbor lens note">
-      <p>You are viewing through the Arbor lens. Evidence grades (Platinum, Gold, Silver, Bronze) belong to Yggdrasil standing and keep their meaning here; Arbor adds no grades of its own. The Trust Ledger is read under the Yggdrasil lens.</p>
-    </aside>
-    <p class="ev-hero-lede">Every claim in the registry is backed by evidence you can inspect. Browse all <strong
-        id="evTotalCount">—</strong> sources below.</p>
-
-    <!-- stat cards — populated by JS -->
-    <div class="ev-stats" id="evStats"></div>
-
-    <!-- inline SVG doughnut — no Chart.js dependency -->
-    <div class="ev-chart-wrap">
-      <div id="evChart"></div>
-      <div class="ev-chart-legend" id="evChartLegend"></div>
-    </div>
-  </section>
-
-  <!-- CONTROLS -->
-  <section class="ev-controls ev-controls--sticky" id="evControls">
-    <div class="ev-search-wrap">
-      <input type="search" id="evSearch" aria-label="Search evidence" class="ev-search" placeholder="Search evidence, skills, sources…">
-    </div>
-    <div class="ev-filter-row">
-      <div class="ev-filter-group">
-        <span class="ev-filter-label">Evidence Type</span>
-        <div class="ev-type-tabs" id="evTypeTabs" role="tablist">
-          <button class="ev-tab active" data-type="all">All</button>
-          <!-- Type tabs dynamically populated by evidence-library.js buildTypeFilterTabs() -->
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="evidence" data-root="../" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="wrap ev-head">
+        <div class="plate"><span class="pl-mark">The Codex</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>783 named-skill rows · 353 ledger records</span><i class="pl-rule"></i></div>
+        <h1 class="h1" id="evidence-title" tabindex="-1">Evidence and trust</h1>
+        <p class="lede">Every rank in the registry is backed by evidence you can open. The metal is the grade; the ledger is the sum; the Codex is the method.</p>
+        
+      </div>
+      <div class="wrap">
+        <nav class="tabs" aria-label="Evidence sections"><a href="../evidence/" aria-current="page">Evidence Library</a><a href="../trust/ledger/" aria-current="false">Trust Ledger</a><a href="../trust/" aria-current="false">Methodology</a><a href="../trust/challenges/" aria-current="false">Challenges</a></nav>
+      </div>
+      <div class="wrap">
+        <div class="stack gap-3 lib-top">
+          <div class="alloy" role="img" aria-label="Grade distribution: Platinum 1, Gold 161, Silver 291, Bronze 174, Ungraded 156"><div class="ingot" data-g="S" style="flex: 1 1 0; height: 100%"></div><div class="ingot" data-g="A" style="flex: 161 1 0; height: 100%"></div><div class="ingot" data-g="B" style="flex: 291 1 0; height: 100%"></div><div class="ingot" data-g="C" style="flex: 174 1 0; height: 100%"></div><div class="ingot" data-g="-" style="flex: 156 1 0; height: 100%"></div></div>
+          <div class="metal-key"><button class="stack gap-1 metal-pick" type="button" data-act="grade" data-grade="S" aria-pressed="false"><span class="metal" data-g="S">Platinum</span><span class="num metal-n">1</span><span class="fine">0.1%</span></button><button class="stack gap-1 metal-pick" type="button" data-act="grade" data-grade="A" aria-pressed="false"><span class="metal" data-g="A">Gold</span><span class="num metal-n">161</span><span class="fine">20.6%</span></button><button class="stack gap-1 metal-pick" type="button" data-act="grade" data-grade="B" aria-pressed="false"><span class="metal" data-g="B">Silver</span><span class="num metal-n">291</span><span class="fine">37.2%</span></button><button class="stack gap-1 metal-pick" type="button" data-act="grade" data-grade="C" aria-pressed="false"><span class="metal" data-g="C">Bronze</span><span class="num metal-n">174</span><span class="fine">22.2%</span></button><button class="stack gap-1 metal-pick" type="button" data-act="grade" data-grade="-" aria-pressed="false"><span class="metal" data-g="-">Ungraded</span><span class="num metal-n">156</span><span class="fine">19.9%</span></button></div>
+        </div>
+        <div class="lib">
+          <aside class="stack gap-3" aria-label="Evidence types">
+            <h2 class="h4">Evidence types</h2>
+            <div class="types"><button type="button" aria-pressed="false" data-act="type" data-type="github-stars-own"><span class="evt" data-t="github-stars-own">github-stars-own</span><span class="num small type-n">227</span><span class="bar"><i style="width: 100%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="repo-own"><span class="evt" data-t="repo-own">repo-own</span><span class="num small type-n">164</span><span class="bar"><i style="width: 72%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="repo"><span class="evt" data-t="repo">repo</span><span class="num small type-n">130</span><span class="bar"><i style="width: 57%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="social-signal"><span class="evt" data-t="social-signal">social-signal</span><span class="num small type-n">86</span><span class="bar"><i style="width: 38%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="peer-review"><span class="evt" data-t="peer-review">peer-review</span><span class="num small type-n">82</span><span class="bar"><i style="width: 36%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="self-attestation"><span class="evt" data-t="self-attestation">self-attestation</span><span class="num small type-n">57</span><span class="bar"><i style="width: 25%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="unspecified"><span class="evt" data-t="unspecified">unspecified</span><span class="num small type-n">21</span><span class="bar"><i style="width: 9%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="arxiv"><span class="evt" data-t="arxiv">arxiv</span><span class="num small type-n">8</span><span class="bar"><i style="width: 4%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="benchmark-result"><span class="evt" data-t="benchmark-result">benchmark-result</span><span class="num small type-n">4</span><span class="bar"><i style="width: 2%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="proxy-containment"><span class="evt" data-t="proxy-containment">proxy-containment</span><span class="num small type-n">3</span><span class="bar"><i style="width: 1%"></i></span></button><button type="button" aria-pressed="false" data-act="type" data-type="npm-downloads"><span class="evt" data-t="npm-downloads">npm-downloads</span><span class="num small type-n">1</span><span class="bar"><i style="width: 0%"></i></span></button></div>
+            <p class="fine">Counts cover all 783 named-skill evidence rows on the record, as of 24 Nov 2026.</p>
+          </aside>
+          <div class="stack gap-2">
+            <div class="row gap-2 wrapx lib-bar">
+              <label class="field grow lib-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span class="sr-only">Search evidence</span><input type="search" placeholder="Search sources, skills, notes" value="" data-input="q" autocomplete="off"></label>
+              
+            </div>
+            <span class="small lib-count" role="status">783 rows · first 60 shown</span>
+            <div role="list"><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fcouncil">/council</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=xq0eB8vxeqk" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=xq0eB8vxeqk"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=xq0eB8vxeqk</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo full UI hill-climbing demo of council (04:26-31:00) in &#39;Agents Sucked At UI (Until Today)&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fcouncil">/council</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=TWoS5Nmyoc8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=TWoS5Nmyoc8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=TWoS5Nmyoc8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo &#39;council 9.5&#39; verification clause demo (05:21-15:00+) in &#39;Stop Searching For the Perfect Model&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fcouncil">/council</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack analytical critique of council (04:33-05:06).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=t3dotgg%2Ffile-pr">/file-pr</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=t3dotgg%2Ffile-pr">/file-pr</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/file-pr/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/file-pr/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/file</span><span class="ev-prov-tail">-pr/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fmodernize">/modernize</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fmodernize">/modernize</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/modernize/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/modernize/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/modern</span><span class="ev-prov-tail">ize/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fmodernize">/modernize</a><span class="fine"><time datetime="2026-11-18">2026-11-18</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo walkthrough of modernize stale-PR reconciliation (24:07-25:30) in &#39;These 3 skills changed my life&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fbabysit-pr">/babysit-pr</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fbabysit-pr">/babysit-pr</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/babysit-pr/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/babysit-pr/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/babysit</span><span class="ev-prov-tail">-pr/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Fbabysit-pr">/babysit-pr</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack breakdown of babysit-pr CI monitoring (03:22-04:33, 07:09).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fcouncil">/council</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fcouncil">/council</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/council/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/council/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/coun</span><span class="ev-prov-tail">cil/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-send">/full-send</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-send">/full-send</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-send/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-send/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-s</span><span class="ev-prov-tail">end/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-send">/full-send</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo walkthrough of full-send autonomous PR delivery (12:19) in &#39;These 3 skills changed my life&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="C">Bronze</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-send">/full-send</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=SY_woOjzlW4" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=SY_woOjzlW4"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=SY_woOjzlW4</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Pre-push live T3 Code stream (2026-10-14, 10 days before GitHub repo creation) invoking &#39;full send&#39; by exact skill name (00:31:07, 00:51:38, 01:03:52).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-send">/full-send</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack comparison of full-send vs full-stop (04:01, 05:56, 07:05).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-stop">/full-stop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-stop">/full-stop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-stop/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-stop/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/full-s</span><span class="ev-prov-tail">top/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-stop">/full-stop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo walkthrough of full-stop merge-ready PR delivery (17:00) in &#39;These 3 skills changed my life&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="C">Bronze</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-stop">/full-stop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=SY_woOjzlW4" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=SY_woOjzlW4"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=SY_woOjzlW4</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Pre-push live T3 Code stream (2026-10-14, 10 days before GitHub repo creation) invoking &#39;full stop&#39; by exact skill name (00:33:29, 00:51:38, 01:03:52).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Ffull-stop">/full-stop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack live demo of full-stop (01:46-03:23).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=t3dotgg%2Fleaving-pr-comments">/leaving-pr-comments</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=t3dotgg%2Fleaving-pr-comments">/leaving-pr-comments</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/leaving-pr-comments/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/leaving-pr-comments/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/leaving-pr-comme</span><span class="ev-prov-tail">nts/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fsol-loop">/sol-loop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fsol-loop">/sol-loop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-l</span><span class="ev-prov-tail">oop/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fsol-loop">/sol-loop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo deep dive on sol-loop review loop (03:48) in &#39;These 3 skills changed my life&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="C">Bronze</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fsol-loop">/sol-loop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=SY_woOjzlW4" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=SY_woOjzlW4"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=SY_woOjzlW4</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Pre-push live T3 Code stream (2026-10-14, 10 days before GitHub repo creation) invoking &#39;sol loop&#39; by exact skill name (01:03:52).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=t3dotgg%2Fsol-loop">/sol-loop</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack breakdown of sol-loop (02:54, 04:06, 06:14).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftakeover">/takeover</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (capped with github-stars-own at 49.90 TM).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftakeover">/takeover</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/takeover/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/takeover/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/takeo</span><span class="ev-prov-tail">ver/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Shared suite baseline 4,033 stars on t3dotgg/tstack (capped at 49.90 TM under suiteRef).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftakeover">/takeover</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo substantive 1m24s walkthrough of takeover (22:45-24:09) in &#39;These 3 skills changed my life&#39;.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="C">Bronze</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="3" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftakeover">/takeover</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=SY_woOjzlW4" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=SY_woOjzlW4"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=SY_woOjzlW4</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Pre-push live T3 Code stream (2026-10-14, 10 days before GitHub repo creation) invoking &#39;takeover&#39; by exact skill name (00:31:07, 00:33:29).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftstack">/tstack</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3</span><span class="ev-prov-tail">dotgg/tstack</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Verified t3dotgg/tstack at 11e37a74d0a6868c121cd0910ab2b3bd9873b92a (6 commits, 1 contributor t3dotgg, MIT).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftstack">/tstack</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/README.md" target="_blank" rel="noopener noreferrer" title="https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/README.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b9</span><span class="ev-prov-tail">2a/README.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Live GitHub stargazer count 4,033 (2026-11-17) for 9-skill suite capstone README.md (no root SKILL.md exists).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftstack">/tstack</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=xq0eB8vxeqk" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=xq0eB8vxeqk"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=xq0eB8vxeqk</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo video (&#39;Agents Sucked At UI&#39;, 2026-11-03) showcasing tstack (&#39;T-Stack is now a thing&#39; at 06:46) and council workflow.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftstack">/tstack</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=5Bmp9cz1JN8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5Bmp9cz1JN8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=5Bmp9cz1JN8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>First-party Theo flagship overview (&#39;These 3 skills changed my life&#39;, 2026-10-26) introducing the t3dotgg/tstack suite.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="suite" href="../named/report.html?id=t3dotgg%2Ftstack">/tstack</a><span class="fine"><time datetime="2026-11-17">2026-11-17</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=GGrvSnpPTGo" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=GGrvSnpPTGo"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=GGrvSnpPTGo</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party Better Stack walkthrough (&#39;Claude Code Writes the Code... Theo&#39;s Skills Ship It&#39;, 2026-11-12) covering the t3dotgg/tstack suite.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="-">Ungraded</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=leonxlnx%2Fcook">/cook</a><span class="fine"><time datetime="2026-11-14">2026-11-14</time></span></span>
+                <span class="evt ev-type" data-t="repo-own">repo</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/Leonxlnx/cook" target="_blank" rel="noopener noreferrer" title="https://github.com/Leonxlnx/cook"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/L</span><span class="ev-prov-tail">eonxlnx/cook</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>MIT. Single commit b23cac6fd9439dfddcab61b14808e7bf72549b46 (2026-10-31) is the only commit on main; 1 API contributor; 0 releases; 0 open issues (GitHub API 2026-11-14). Commit carries a Co-Authored-By trailer for an AI assistant.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=leonxlnx%2Fcook">/cook</a><span class="fine"><time datetime="2026-11-14">2026-11-14</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/Leonxlnx/cook/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/Leonxlnx/cook/blob/main/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/Leonxlnx/cook/blob/m</span><span class="ev-prov-tail">ain/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>410 stars and 33 forks via GitHub API on 2026-11-14 (386/30 on 2026-11-13). Counts are repo-level. 28 of 33 forks were created 2026-11-12 to 11-14 and 31 of 33 show no push after creation. The stargazer timeline endpoint returns 404, so star velocity is unverified.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="C">Bronze</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=leonxlnx%2Fcook">/cook</a><span class="fine"><time datetime="2026-11-14">2026-11-14</time></span></span>
+                <span class="evt ev-type" data-t="self-attestation">self</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/Leonxlnx/cook" target="_blank" rel="noopener noreferrer" title="https://github.com/Leonxlnx/cook"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/L</span><span class="ev-prov-tail">eonxlnx/cook</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Author-published skill repository (README names the author as maintainer).</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=leonxlnx%2Fcook">/cook</a><span class="fine"><time datetime="2026-11-14">2026-11-14</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=gaQpXmJt-C8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=gaQpXmJt-C8"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=gaQpXmJt-C8</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party video by Mansel Scheffel (channel not affiliated with the author per description and links), uploaded 2026-11-12, 19,094 views at retrieval 2026-11-14 (yt-dlp). Video is about Cook; presenter describes his own run. Not evidence of cook&#39;s performance.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=leonxlnx%2Fcook">/cook</a><span class="fine"><time datetime="2026-11-14">2026-11-14</time></span></span>
+                <span class="evt ev-type" data-t="social-signal">social</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://www.youtube.com/watch?v=-bv2xKQzZio" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=-bv2xKQzZio"><span class="ev-prov-host">youtube.com</span><span class="ev-prov-path">/watch?v</span><span class="ev-prov-tail">=-bv2xKQzZio</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Third-party multi-tip video by AI LABS, uploaded 2026-11-12, 79,665 views at retrieval 2026-11-14 (yt-dlp). Cook is covered in the final segment (about 13:00 to end of a 15:21 video) and summarizes the author&#39;s published article. Not an independent evaluation of cook&#39;s results.</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=emilkowalski%2Fanimate">/animate</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animate/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animate/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/anim</span><span class="ev-prov-tail">ate/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=emilkowalski%2Fanimate-expo">/animate-expo</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animate-expo/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animate-expo/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animate-e</span><span class="ev-prov-tail">xpo/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=emilkowalski%2Fanimation-performance">/animation-performance</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animation-performance/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animation-performance/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/animation-performa</span><span class="ev-prov-tail">nce/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=emilkowalski%2Fapple-design">/apple-design</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-des</span><span class="ev-prov-tail">ign/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Farticle-enrichment">/article-enrichment</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/article-enrichment/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/article-enrichment/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/article-enrichm</span><span class="ev-prov-tail">ent/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fask-user">/ask-user</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/ask-user/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/ask-user/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/ask-u</span><span class="ev-prov-tail">ser/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fbrain-ingest-gate">/brain-ingest-gate</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-ingest-gate/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-ingest-gate/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/brain-ingest-g</span><span class="ev-prov-tail">ate/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fbrain-link-discipline">/brain-link-discipline</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-link-discipline/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-link-discipline/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/brain-link-discipl</span><span class="ev-prov-tail">ine/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fbrain-pdf">/brain-pdf</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-pdf/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-pdf/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/brain-</span><span class="ev-prov-tail">pdf/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fbrain-taxonomist">/brain-taxonomist</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-taxonomist/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/brain-taxonomist/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/brain-taxonom</span><span class="ev-prov-tail">ist/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="4" data-b="unique" href="../named/report.html?id=emilkowalski%2Fbreak-ui">/break-ui</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/break-ui/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/break-ui/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/break</span><span class="ev-prov-tail">-ui/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fbriefing">/briefing</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/briefing/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/briefing/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/brief</span><span class="ev-prov-tail">ing/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="B">Silver</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=aj-geddes%2Fcausal-inference">/causal-inference</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/aj-geddes/useful-ai-prompts/blob/main/skills/causal-inference/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/aj-geddes/useful-ai-prompts/blob/main/skills/causal-inference/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/aj-geddes/useful-ai-prompts/blob/main/skills/causal-infere</span><span class="ev-prov-tail">nce/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fchat-connectors">/chat-connectors</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/chat-connectors/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/chat-connectors/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/chat-connect</span><span class="ev-prov-tail">ors/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fcitation-fixer">/citation-fixer</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/citation-fixer/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/citation-fixer/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/citation-fi</span><span class="ev-prov-tail">xer/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div><div class="row-ev" role="listitem">
+                <span class="metal ev-metal" data-g="A">Gold</span>
+                <span class="stack gap-1"><a class="sk-name ev-skill" data-l="2" data-b="suite" href="../named/report.html?id=garrytan%2Fcold-start">/cold-start</a><span class="fine"><time datetime="2026-11-03">2026-11-03</time></span></span>
+                <span class="evt ev-type" data-t="github-stars-own">stars</span>
+                <span class="stack gap-1 c4"><a class="se-ev-link ev-prov-link" href="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/cold-start/SKILL.md" target="_blank" rel="noopener noreferrer" title="https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/cold-start/SKILL.md"><span class="ev-prov-host">github.com</span><span class="ev-prov-path">/garrytan/gbrain/blob/v0.60.474.0/skills/cold-st</span><span class="ev-prov-tail">art/SKILL.md</span></a><span class="fine ev-facts"><span class="se-ev-eval" title="Evaluator">by mbtiongson1</span><span>Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)</span></span></span>
+              </div></div>
+            
+            <div class="more"><button class="btn btn-ghost" type="button" data-act="more">Show 60 more</button></div>
+          </div>
         </div>
       </div>
-      <div class="ev-filter-group">
-        <span class="ev-filter-label">Evidence Grade</span>
-        <div class="ev-grade-tabs" id="evGradeTabs" role="tablist">
-          <button class="ev-tab active" data-grade="all">All</button>
-          <button class="ev-tab" data-grade="S">Platinum</button>
-          <button class="ev-tab" data-grade="A">Gold</button>
-          <button class="ev-tab" data-grade="B">Silver</button>
-          <button class="ev-tab" data-grade="C">Bronze</button>
-        </div>
-      </div>
-      <div class="ev-sort-wrap">
-        <select id="evSort" class="ev-sort" aria-label="Sort evidence">
-          <option value="grade-desc">Grade (high → low)</option>
-          <option value="date-desc">Date (newest)</option>
-          <option value="skill-az">Skill (A–Z)</option>
-        </select>
-      </div>
-    </div>
-  </section>
+<!-- gaia:atlas-end -->
+  </main>
 
-  <!-- INDEX -->
-  <section class="ev-index" id="evIndex">
-    <div class="ev-loading">Loading evidence library…</div>
-  </section>
-
-  <!-- FOOTER -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
 
-  <!-- PAGE SCRIPT -->
-  <script src="../js/trust-lifecycle.js?v=9.5.1"></script>
-  <script src="../js/evidence-provenance.js?v=9.5.1"></script>
-  <script src="../js/evidence-library.js?v=9.5.1"></script>
-  <script src="../js/ui.js?v=9.5.1"></script>
+  <script src="../js/evidence-provenance.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-evidence.js?v=9.5.1" defer></script>
 </body>
-
 </html>

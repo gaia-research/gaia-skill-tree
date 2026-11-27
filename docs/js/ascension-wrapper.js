@@ -5,7 +5,7 @@
   var section = document.getElementById('ascension');
   var controls = frame && frame.querySelector('.ascension-frame-controls');
   var button = controls && controls.querySelector('button');
-  var label = frame && frame.querySelector('.ascension-frame-tag');
+  var title = document.getElementById('aov-title');
   if (!frame || !section || !button || !('inert' in section)) return;
 
   function refreshLayout() {
@@ -34,14 +34,14 @@
     return true;
   }
 
-  if (label) label.tabIndex = -1;
+  if (title) title.tabIndex = -1;
   controls.hidden = false;
   if (!openHashTarget()) setExpanded(false);
   button.addEventListener('click', function () {
     var expanding = button.getAttribute('aria-expanded') !== 'true';
     setExpanded(expanding);
-    if (expanding && label) {
-      label.focus({ preventScroll: true });
+    if (expanding && title) {
+      title.focus({ preventScroll: true });
       window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + window.scrollY - 80), behavior: 'instant' });
     } else if (!expanding) {
       button.focus();

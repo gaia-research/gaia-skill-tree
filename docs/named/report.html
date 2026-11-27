@@ -1,627 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-icon-base="../assets/icons.svg">
-
+<html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Skill Trust Report — Gaia</title>
-  <meta name="description" content="Actionable trust report for a named skill in the registry — evidence inventory, overall grade, and the gap to the next level.">
+  <title>Skill dossier | Gaia Skill Tree</title>
+  <meta name="description" content="One dossier per named skill in the Gaia registry: its Trust Magnitude and the evidence behind it, every event on its timeline, and how Arbor reads it.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-share.css?v=9.5.1">
   <link rel="stylesheet" href="../css/challenge-surfaces.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/arbor-skills.css?v=9.5.1">
-  <script src="../js/icons.js?v=9.5.1"></script>
-  <script src="../js/atlas-helpers.js?v=9.5.1"></script>
-  <script src="../js/skill-semantics.js?v=9.5.1"></script>
-  <script src="../js/rank-badge.js?v=9.5.1"></script>
-  <script src="../js/evidence-provenance.js?v=9.5.1"></script>
+  <link rel="stylesheet" href="../css/atlas-dossier.css?v=9.5.1">
 
-  <style>
-    /* ── Report status tokens — semantic aliases over the shared palette.
-       Evidence-grade coloring (S/A/B/C) is owned globally by styles.css via
-       [data-grade] selectors, so no local grade tokens live here. These four
-       cover the pass / next-step / caution / fail states unique to this
-       report surface. All resolve to existing design tokens (rubric E7 —
-       token-only, no raw hex). ── */
-    :root {
-      --report-ok:        var(--cluster-2);         /* verified · rank-up · pass */
-      --report-ok-rgb:    16, 185, 129;
-      --report-next:      var(--apex-gold);         /* actionable next step */
-      --report-next-rgb:  var(--apex-gold-rgb);
-      --report-warn:      var(--tier-fusion);       /* stale · disputed */
-      --report-warn-rgb:  var(--tier-fusion-rgb);
-      --report-danger:    var(--honor-red);         /* fail · dead link · demote */
-      --report-danger-rgb: var(--honor-red-rgb);
-    }
-
-    /* E6 mobile-first: clearance + single-column stacked is the base; 2-col on wider */
-    .report-page {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      padding-bottom: 6rem;
-    }
-
-    .report-back-row {
-      display: flex;
-      align-items: center;
-      max-width: 900px;
-      margin: 0 auto;
-      /* E6+clearance: base 5rem clears ~58px fixed nav; desktop steps up */
-      padding: 5rem 1.5rem 0;
-    }
-    @media (min-width: 768px) {
-      .report-back-row { padding-top: 8rem; }
-    }
-
-    .report-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.03em;
-      transition: color 0.15s;
-    }
-    .report-back:hover { color: var(--text); }
-
-    .report-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-
-    /* ── Skill header ── */
-    .report-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2rem;
-    }
-
-    .report-header-orb {
-      width: 3.5rem;
-      height: 3.5rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-      border: 1px solid;
-    }
-
-    .report-header-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .report-skill-name {
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0 0 0.35rem;
-      font-family: var(--font-display);
-    }
-
-    .report-skill-title {
-      color: var(--honor-red);
-      font-size: 0.88rem;
-      font-family: var(--font-mono);
-      margin: 0 0 0.5rem;
-      letter-spacing: 0.04em;
-    }
-
-    .report-skill-contributor {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .report-contributor-name {
-      color: var(--honor-red);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .report-header-badges {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    /* ── Cards — E6 mobile-first: 1-col base, 2-col on wider screens ── */
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .report-header { flex-direction: column; }
-    .report-header-badges { justify-content: flex-start; }
-
-    @media (min-width: 681px) {
-      .report-grid { grid-template-columns: 1fr 1fr; }
-      .report-header { flex-direction: row; }
-      .report-header-badges { justify-content: flex-end; }
-    }
-
-    .report-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 1.35rem 1.5rem;
-    }
-
-    .report-card--full {
-      grid-column: 1 / -1;
-    }
-
-    .report-card-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-      font-family: var(--font-mono);
-    }
-
-    /* ── Overall Trust Grade ── */
-    .otg-display {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .otg-badge {
-      font-family: var(--font-mono);
-      font-size: 2.25rem;
-      font-weight: 700;
-      padding: 0.5rem 1.1rem;
-      border-radius: 0.35rem;
-      border: 1.5px solid;
-      line-height: 1;
-      letter-spacing: 0.04em;
-    }
-
-
-
-    .otg-meta { font-size: 0.85rem; }
-    .otg-label { font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem; }
-    .otg-sublabel { color: var(--muted); font-size: 0.8rem; }
-
-    /* ── Tenure ── */
-    .tenure-display {
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .tenure-rank-name {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .tenure-since {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 0.4rem;
-    }
-
-    .tenure-since time {
-      color: var(--text);
-    }
-
-    /* ── Evidence table ── */
-    .evidence-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
-    .evidence-table th {
-      text-align: left;
-      padding: 0 0.75rem 0.6rem 0;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .evidence-table td {
-      padding: 0.7rem 0.75rem 0.7rem 0;
-      vertical-align: top;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
-      color: var(--text);
-    }
-
-    .evidence-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Evidence grade inline chip */
-    .ev-grade {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.1rem 0.45rem;
-      border-radius: 0.25rem;
-      border: 1px solid;
-      letter-spacing: 0.04em;
-      vertical-align: middle;
-    }
-
-
-    /* Evidence type chip */
-    .ev-type {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 0.1rem 0.4rem;
-      border-radius: 0.25rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      vertical-align: middle;
-    }
-    .ev-type[data-type="repo"] { color: var(--tier-basic); border-color: var(--tier-basic-border); }
-    .ev-type[data-type="arxiv"] { color: var(--report-ok); border-color: rgba(var(--report-ok-rgb),.3); }
-    .ev-type[data-type="github-stars"] { color: var(--apex-gold); border-color: rgba(var(--apex-gold-rgb),.3); }
-
-    .ev-source-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 240px;
-    }
-    .ev-source-link:hover { color: var(--text); text-decoration: underline; }
-
-    /* Shared provenance cells (evidence-provenance.js): the source keeps the 240px
-       cap the old link had (host stays whole, path ellipsises); evaluator and date
-       stay on one line. */
-    .evidence-table .se-ev-link {
-      display: flex;
-      max-width: 240px;
-    }
-    .evidence-table .se-ev-eval,
-    .evidence-table .se-ev-date {
-      display: inline-block;
-      margin-left: 0;
-      white-space: nowrap;
-    }
-
-    .ev-trust-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .ev-notes {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.5;
-      max-width: 300px;
-    }
-
-    .ev-date {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .no-evidence {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-style: italic;
-      padding: 0.5rem 0;
-    }
-
-    /* ── Actionable gap ── */
-    .gap-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .gap-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 0.4rem;
-    }
-
-    .gap-row--green { border-color: rgba(var(--report-ok-rgb),.3); }
-    .gap-row--amber { border-color: rgba(var(--report-next-rgb),.3); }
-    .gap-row--red { border-color: rgba(var(--report-danger-rgb),.25); }
-
-    .gap-icon {
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-    .gap-icon--check { background: rgba(var(--report-ok-rgb),.15); color: var(--report-ok); }
-    .gap-icon--next  { background: rgba(var(--report-next-rgb),.15); color: var(--report-next); }
-    .gap-icon--lock  { background: rgba(148,163,184,.1); color: var(--muted); }
-
-    .gap-body { flex: 1; min-width: 0; }
-    .gap-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
-    .gap-desc  { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-
-    /* ── Suite gate ── */
-    .gate-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 0.3rem;
-      border: 1px solid;
-      margin-bottom: 0.85rem;
-    }
-    .gate-status--pass { color: var(--report-ok); background: rgba(var(--report-ok-rgb),.08); border-color: rgba(var(--report-ok-rgb),.3); }
-    .gate-status--fail { color: var(--report-danger); background: rgba(var(--report-danger-rgb),.07); border-color: rgba(var(--report-danger-rgb),.25); }
-
-    .gate-reason {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      line-height: 1.5;
-    }
-
-    .gate-reason strong { color: var(--text); }
-
-    /* ── Timeline ── */
-    .timeline-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .timeline-item {
-      display: flex;
-      gap: 0.85rem;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(30,41,59,.5);
-      font-size: 0.82rem;
-    }
-
-    .timeline-item:last-child { border-bottom: none; }
-
-    .tl-dot {
-      width: 1.4rem;
-      height: 1.4rem;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      flex-shrink: 0;
-      margin-top: 0.05rem;
-    }
-
-    .tl-dot--rank_up   { color: var(--report-ok); border-color: rgba(var(--report-ok-rgb),.4); }
-    .tl-dot--evidence  { color: var(--report-next); border-color: rgba(var(--report-next-rgb),.4); }
-    .tl-dot--demote    { color: var(--report-danger); border-color: rgba(var(--report-danger-rgb),.4); }
-
-    .tl-body { flex: 1; min-width: 0; }
-    .tl-action { font-weight: 600; color: var(--text); margin-bottom: 0.1rem; text-transform: capitalize; }
-    .tl-details { color: var(--muted); line-height: 1.45; font-size: 0.78rem; }
-    .tl-date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
-
-    /* ── Not found ── */
-    .report-not-found {
-      text-align: center;
-      padding: 5rem 1rem;
-    }
-
-    .report-not-found h2 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .report-not-found p { color: var(--muted); font-size: 0.9rem; }
-    .report-not-found a { color: var(--honor-red); text-decoration: none; }
-    .report-not-found a:hover { text-decoration: underline; }
-
-    /* ── Loading ── */
-    .report-loading {
-      text-align: center;
-      padding: 5rem 1rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* ── Tier orb colors (mirrors typeColors in gaia.json) ── */
-    /* ── Header orb — keyed on the emitted branch (rubric E1). Never on a
-       dead type enum. branchOf returns 'standard' | 'suite' | 'unique';
-       standard borrows the basic tier color, suite the fusion color. ── */
-    .report-header-orb[data-branch="standard"] { color: var(--tier-basic);  background: var(--tier-basic-bg);  border-color: var(--tier-basic-border); }
-    .report-header-orb[data-branch="suite"]    { color: var(--tier-fusion); background: var(--tier-fusion-bg); border-color: var(--tier-fusion-border); }
-    .report-header-orb[data-branch="unique"]   { color: var(--rank-4-unique); background: var(--rank-4-unique-bg); border-color: var(--rank-4-unique-border); }
-
-    /* ── Inherited evidence label ── */
-    .ev-inherited-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      padding: 0.05rem 0.35rem;
-      border-radius: 0.2rem;
-      background: rgba(148,163,184,.08);
-      border: 1px solid rgba(148,163,184,.2);
-      color: var(--muted);
-      vertical-align: middle;
-      margin-left: 0.3rem;
-    }
-
-    /* ── Stale / Dead-link flags ── */
-    .ev-flag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-family: var(--font-mono);
-      padding: 0.05rem 0.35rem;
-      border-radius: 0.2rem;
-      border: 1px solid;
-      vertical-align: middle;
-      margin-left: 0.25rem;
-    }
-    .ev-flag--stale  { color: var(--report-warn); border-color: rgba(var(--report-warn-rgb),.4); background: rgba(var(--report-warn-rgb),.07); }
-    .ev-flag--dead   { color: var(--report-danger); border-color: rgba(var(--report-danger-rgb),.4);  background: rgba(var(--report-danger-rgb),.07); }
-    .ev-flag--verified   { color: var(--report-ok); border-color: rgba(var(--report-ok-rgb),.4); background: rgba(var(--report-ok-rgb),.07); }
-    .ev-flag--disputed   { color: var(--report-warn); border-color: rgba(var(--report-warn-rgb),.4); background: rgba(var(--report-warn-rgb),.07); }
-
-    /* ── Links card ── */
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .links-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.6rem 0.85rem;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 0.3rem;
-    }
-    .links-row a {
-      color: var(--text);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .links-row a:hover { color: var(--tier-basic); }
-    .links-kind {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 0.15rem 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 0.2rem;
-      flex-shrink: 0;
-    }
-
-    /* ── Upgrade Path card ── */
-    .upgrade-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .upgrade-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .upgrade-row-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .upgrade-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .upgrade-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.3rem 0.6rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 0.3rem;
-      color: var(--text);
-      text-decoration: none;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .upgrade-chip:hover {
-      border-color: var(--tier-basic);
-      color: var(--tier-basic);
-    }
-    .upgrade-chip--current {
-      background: rgba(var(--apex-gold-rgb),0.08);
-      border-color: rgba(var(--apex-gold-rgb),0.4);
-      color: var(--apex-gold);
-      cursor: default;
-    }
-    .upgrade-chip--current:hover { color: var(--apex-gold); border-color: rgba(var(--apex-gold-rgb),0.4); }
-    .upgrade-empty {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-    /* Share + challenge line (P1-WEB unit 3). Tokens only. */
-    .report-share-btn {
-      display: inline-flex; align-items: center; gap: .4rem;
-      min-height: 2.75rem; padding: 0 .9rem;
-      font: inherit; font-size: .8rem; color: var(--text);
-      background: transparent; border: 1px solid var(--border); border-radius: .375rem;
-      cursor: pointer;
-    }
-    .report-share-btn:hover { border-color: var(--apex-gold); color: var(--apex-gold); }
-    .report-share-btn:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 2px; }
-    .report-share-note { font-size: .75rem; color: var(--muted); font-style: italic; }
-    .report-challenge-line {
-      margin: .75rem 0 0; padding: .6rem .9rem;
-      font-size: .82rem; line-height: 1.5; color: var(--muted);
-      border: 1px solid var(--border); border-radius: .375rem;
-    }
-    .report-challenge-line a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
-    .report-challenge-line a:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 2px; }
-    .report-challenge-line b { color: var(--text); font-weight: 600; }
-  </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -639,948 +38,288 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-
-<body class="report-page">
-
-  <!-- ─── NAV ─── -->
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
-  <script src="../js/ui.js?v=9.5.1"></script>
 
-  <main id="arbor-skills" class="arbor-skills" data-page="dossier" hidden></main>
-
-  <div class="report-back-row">
-    <a class="report-back" href="./index.html" aria-label="Back to Named Skills">
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#arrow-back"/></svg>
-      <span>Named Skills</span>
-    </a>
-  </div>
-
-  <div class="report-wrap">
-    <div id="reportRoot">
-      <div class="report-loading">Loading skill report…</div>
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="dossier" data-root="../" data-snapshot="2026-11-24">
+    <script>if (/[?&]id=/.test(window.location.search)) document.currentScript.parentNode.setAttribute('data-pending', '');</script>
+    <div class="wrap dossier-pending" aria-busy="true" aria-label="Loading the dossier">
+      <div class="row gap-3"><div class="sk sk-seal"></div><div class="stack gap-2 sk-lines"><div class="sk sk-40"></div><div class="sk sk-title"></div><div class="sk sk-55"></div><div class="sk sk-30"></div></div></div>
+      <div class="sk sk-meter"></div>
     </div>
-  </div>
-
-  <!-- ─── SHARE PLAQUE MODAL (shared structure with /heroes/ and the homepage) ─── -->
-  <div id="hohFullscreenModal" class="hoh-fs-modal" aria-hidden="true" tabindex="-1">
-    <div class="hoh-fs-parallax-bg" aria-hidden="true">
-      <img src="../assets/world-tree/yggdrasil-backdrop-941.webp" alt="">
-    </div>
-    <a class="hoh-fs-brand" href="../index.html" aria-label="Gaia Skill Tree home">
-      <svg class="hoh-fs-brand-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 32 4 L 60 32 L 32 60 L 4 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/><text x="32" y="34" font-family="EB Garamond, Georgia, serif" font-weight="600" font-size="28" fill="currentColor" text-anchor="middle" dominant-baseline="central">G</text></svg>
-      <span class="hoh-fs-brand-word">Gaia Skill Tree</span>
-    </a>
-    <div class="hoh-fs-header">
-      <button class="hoh-fs-btn hoh-fs-btn--close" data-fs-action="close" title="Close modal" aria-label="Close modal">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
-      </button>
-    </div>
-
-    <div class="hoh-fs-stage" id="hohFsStage">
-      <!-- Renders plaque.renderOg() dynamically -->
-    </div>
-
-    <!-- Compact confirm pill -->
-    <div class="hoh-fs-confirm" id="hohFsConfirm" role="group" aria-label="Confirm contributor">
-      <span class="hoh-fs-confirm-text">Are you <span id="hohFsHandleText">@handle</span>?</span>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--yes" data-fs-action="confirm-yes" aria-label="Yes, this is me">Yes</button>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--no" data-fs-action="confirm-no" aria-label="No, dismiss notification">No</button>
-    </div>
-
-    <!-- Share/download actions -->
-    <div class="hoh-fs-footer">
-      <div class="hoh-dl-wrap" id="hohDlWrap">
-        <button class="hoh-fs-btn" data-fs-action="download" title="Download OG Image Card" aria-label="Download OG Image Card" aria-expanded="false" aria-controls="hohDlPopover">
-          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>
-        </button>
-        <div class="hoh-dl-popover" id="hohDlPopover" role="dialog" aria-label="Choose download format" hidden>
-          <div class="hoh-dl-popover-hint">1200&times;630px &middot; For social media sharing</div>
-          <button class="hoh-dl-choice" data-dl-format="png" type="button">
-            <span class="hoh-dl-choice-fmt">PNG</span>
-            <span class="hoh-dl-choice-sub">Recommended</span>
-          </button>
-          <button class="hoh-dl-choice" data-dl-format="svg" type="button">
-            <span class="hoh-dl-choice-fmt">SVG</span>
-            <span class="hoh-dl-choice-sub">Vector / lossless</span>
-          </button>
+<!-- gaia:atlas-start -->
+<div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../named/">Skills</a><span aria-hidden="true">/</span><span class="crumb-here">Dossiers</span></nav>
+      <section class="blk dossier-index">
+        <div class="stack gap-3">
+          <div class="plate"><span class="pl-mark">Specimen</span><i class="pl-sep"></i><span>Skill dossiers</span><i class="pl-sep"></i><span>437 named skills</span><i class="pl-rule"></i></div>
+          <h1 class="h1" id="dossier-title" tabindex="-1">Skill dossiers</h1>
+          <p class="lede">One dossier per named skill: its Trust Magnitude and the evidence behind it, every event on its timeline, and how Arbor reads it. Choose one from the Hall below, or search <a class="link" href="../named/">all 437 named skills</a>.</p>
         </div>
-      </div>
-      <button class="hoh-fs-btn" data-fs-action="copy" title="Copy Link" aria-label="Copy Link">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#link"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="x" title="Share on X" aria-label="Share on X">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="instagram" title="Copy OG Link & Open Instagram" aria-label="Copy OG Link & Open Instagram">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#instagram"></use></svg>
-      </button>
+        <div class="rows" role="list"><a class="idx-row" role="listitem" href="../named/report.html?id=garrytan%2Fgstack">
+            <span class="sk-name" data-l="5" data-b="suite">/gstack</span>
+            <span class="handle small">@garrytan</span>
+            <span class="starless small">Founder Mode</span>
+            <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=safishamsi%2Fgraphify">
+            <span class="sk-name" data-l="5" data-b="unique">/graphify</span>
+            <span class="handle small">@safishamsi</span>
+            <span class="starless small">Knowledge Graph Construction</span>
+            <span class="rk" data-l="5" data-b="unique">Unique Ultimate · 5★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mattpocock%2Fskills">
+            <span class="sk-name" data-l="5" data-b="suite">/skills</span>
+            <span class="handle small">@mattpocock</span>
+            <span class="starless small">mattpocock-skills</span>
+            <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=nextlevelbuilder%2Fui-ux-pro-max">
+            <span class="sk-name" data-l="4" data-b="unique">/ui-ux-pro-max</span>
+            <span class="handle small">@nextlevelbuilder</span>
+            <span class="starless small">UX Audit</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=dietrichgebert%2Fponytail">
+            <span class="sk-name" data-l="4" data-b="unique">/ponytail</span>
+            <span class="handle small">@dietrichgebert</span>
+            <span class="starless small">implement-with-discernment</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=obra%2Fsuperpowers">
+            <span class="sk-name" data-l="4" data-b="suite">/superpowers</span>
+            <span class="handle small">@obra</span>
+            <span class="starless small">Superpowers</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mattpocock%2Fmisc">
+            <span class="sk-name" data-l="4" data-b="suite">/misc</span>
+            <span class="handle small">@mattpocock</span>
+            <span class="starless small">Matt Pocock Misc</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mvanhorn%2Flast30days">
+            <span class="sk-name" data-l="4" data-b="unique">/last30days</span>
+            <span class="handle small">@mvanhorn</span>
+            <span class="starless small">Autonomous Web Research</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=addy-osmani%2Fcode-simplification">
+            <span class="sk-name" data-l="4" data-b="unique">/code-simplification</span>
+            <span class="handle small">@addy-osmani</span>
+            <span class="starless small">Refactor Code</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=anthropics%2Fbrand-guidelines">
+            <span class="sk-name" data-l="4" data-b="unique">/brand-guidelines</span>
+            <span class="handle small">@anthropics</span>
+            <span class="starless small">Brand Guideline Application</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=addy-osmani%2Fagent-skills">
+            <span class="sk-name" data-l="4" data-b="suite">/agent-skills</span>
+            <span class="handle small">@addy-osmani</span>
+            <span class="starless small">Git Ship Done Pipeline</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=ruvnet%2Fruflo">
+            <span class="sk-name" data-l="4" data-b="suite">/ruflo</span>
+            <span class="handle small">@ruvnet</span>
+            <span class="starless small">Ruflo</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=leonxlnx%2Ftaste-skill">
+            <span class="sk-name" data-l="4" data-b="suite">/taste-skill</span>
+            <span class="handle small">@leonxlnx</span>
+            <span class="starless small">Design Generation</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=t3dotgg%2Ftstack">
+            <span class="sk-name" data-l="4" data-b="suite">/tstack</span>
+            <span class="handle small">@t3dotgg</span>
+            <span class="starless small">PR Lifecycle Orchestration</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=heygen-com%2Fhyperframes">
+            <span class="sk-name" data-l="4" data-b="suite">/hyperframes</span>
+            <span class="handle small">@heygen-com</span>
+            <span class="starless small">Video Composition</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=pbakaus%2Fimpeccable">
+            <span class="sk-name" data-l="4" data-b="unique">/impeccable</span>
+            <span class="handle small">@pbakaus</span>
+            <span class="starless small">Design Generation</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=gsd-build%2Fget-shit-done">
+            <span class="sk-name" data-l="4" data-b="suite">/get-shit-done</span>
+            <span class="handle small">@gsd-build</span>
+            <span class="starless small">Git Ship Done Pipeline</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=vercel-labs%2Fvercel-react-best-practices">
+            <span class="sk-name" data-l="4" data-b="unique">/vercel-react-best-practices</span>
+            <span class="handle small">@vercel-labs</span>
+            <span class="starless small">React Performance Optimization</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=wheresryan22%2Fanatomy">
+            <span class="sk-name" data-l="4" data-b="unique">/anatomy</span>
+            <span class="handle small">@wheresryan22</span>
+            <span class="starless small">Interactive Mechanism Illustration</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mksglu%2Fcontext-mode">
+            <span class="sk-name" data-l="4" data-b="unique">/context-mode</span>
+            <span class="handle small">@mksglu</span>
+            <span class="starless small">Context Safe Execution</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=trailhq%2Fgraft">
+            <span class="sk-name" data-l="4" data-b="unique">/graft</span>
+            <span class="handle small">@trailhq</span>
+            <span class="starless small">Codebase Graph Retrieval</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=latent-spaces%2Fbrag">
+            <span class="sk-name" data-l="4" data-b="unique">/brag</span>
+            <span class="handle small">@latent-spaces</span>
+            <span class="starless small">Project Launch Video Production</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=leonxlnx%2Fcook">
+            <span class="sk-name" data-l="4" data-b="unique">/cook</span>
+            <span class="handle small">@leonxlnx</span>
+            <span class="starless small">Reference-Guided Visual Iteration</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=cathrynlavery%2Fdiagram-design">
+            <span class="sk-name" data-l="4" data-b="unique">/diagram-design</span>
+            <span class="handle small">@cathrynlavery</span>
+            <span class="starless small">Architecture Diagram</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=nvidia%2Faccelerated-computing-cudf">
+            <span class="sk-name" data-l="4" data-b="unique">/accelerated-computing-cudf</span>
+            <span class="handle small">@nvidia</span>
+            <span class="starless small">GPU DataFrame Acceleration</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=ayghri%2Fi-have-adhd">
+            <span class="sk-name" data-l="4" data-b="unique">/i-have-adhd</span>
+            <span class="handle small">@ayghri</span>
+            <span class="starless small">Format Output</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=t3dotgg%2Fcouncil">
+            <span class="sk-name" data-l="4" data-b="unique">/council</span>
+            <span class="handle small">@t3dotgg</span>
+            <span class="starless small">Multi-Agent Debate</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fanimate">
+            <span class="sk-name" data-l="4" data-b="unique">/animate</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">timeline-animation</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fanimate-expo">
+            <span class="sk-name" data-l="4" data-b="unique">/animate-expo</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">timeline-animation</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fanimation-performance">
+            <span class="sk-name" data-l="4" data-b="unique">/animation-performance</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">Animation Performance</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fbreak-ui">
+            <span class="sk-name" data-l="4" data-b="unique">/break-ui</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">UI Red Teaming</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Ffind-animation-opportunities">
+            <span class="sk-name" data-l="4" data-b="unique">/find-animation-opportunities</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">UI Audit</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fimprove-animations">
+            <span class="sk-name" data-l="4" data-b="unique">/improve-animations</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">UI Audit</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fmobile-native">
+            <span class="sk-name" data-l="4" data-b="unique">/mobile-native</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">web-best-practices</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fprototype">
+            <span class="sk-name" data-l="4" data-b="unique">/prototype</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">Design Review</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Freview-animations">
+            <span class="sk-name" data-l="4" data-b="unique">/review-animations</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">UI Audit</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=emilkowalski%2Fwrite-swift">
+            <span class="sk-name" data-l="4" data-b="unique">/write-swift</span>
+            <span class="handle small">@emilkowalski</span>
+            <span class="starless small">Code Generation</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=anthropics%2Fcreating-financial-models">
+            <span class="sk-name" data-l="4" data-b="unique">/creating-financial-models</span>
+            <span class="handle small">@anthropics</span>
+            <span class="starless small">Financial Modeling</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=t3dotgg%2Ffull-send">
+            <span class="sk-name" data-l="4" data-b="unique">/full-send</span>
+            <span class="handle small">@t3dotgg</span>
+            <span class="starless small">Autonomous PR Delivery</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=t3dotgg%2Ffull-stop">
+            <span class="sk-name" data-l="4" data-b="unique">/full-stop</span>
+            <span class="handle small">@t3dotgg</span>
+            <span class="starless small">Merge-Ready PR Delivery</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=t3dotgg%2Fsol-loop">
+            <span class="sk-name" data-l="4" data-b="unique">/sol-loop</span>
+            <span class="handle small">@t3dotgg</span>
+            <span class="starless small">Receiving Code Review</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=garrytan%2Fgbrain">
+            <span class="sk-name" data-l="4" data-b="suite">/gbrain</span>
+            <span class="handle small">@garrytan</span>
+            <span class="starless small">GBrain</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=obra%2Fsubagent-driven-development">
+            <span class="sk-name" data-l="4" data-b="unique">/subagent-driven-development</span>
+            <span class="handle small">@obra</span>
+            <span class="starless small">Subagent-Driven Development</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=obra%2Fusing-git-worktrees">
+            <span class="sk-name" data-l="4" data-b="unique">/using-git-worktrees</span>
+            <span class="handle small">@obra</span>
+            <span class="starless small">Using Git Worktrees</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=obra%2Fbrainstorming">
+            <span class="sk-name" data-l="4" data-b="unique">/brainstorming</span>
+            <span class="handle small">@obra</span>
+            <span class="starless small">Brainstorming</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=obra%2Fwriting-plans">
+            <span class="sk-name" data-l="4" data-b="unique">/writing-plans</span>
+            <span class="handle small">@obra</span>
+            <span class="starless small">Writing Plans</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=firecrawl%2Ffirecrawl-build-scrape">
+            <span class="sk-name" data-l="4" data-b="unique">/firecrawl-build-scrape</span>
+            <span class="handle small">@firecrawl</span>
+            <span class="starless small">Web Scrape</span>
+            <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mattpocock%2Fengineering">
+            <span class="sk-name" data-l="4" data-b="suite">/engineering</span>
+            <span class="handle small">@mattpocock</span>
+            <span class="starless small">mattpocock-engineering</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a><a class="idx-row" role="listitem" href="../named/report.html?id=mattpocock%2Fproductivity">
+            <span class="sk-name" data-l="4" data-b="suite">/productivity</span>
+            <span class="handle small">@mattpocock</span>
+            <span class="starless small">mattpocock-productivity</span>
+            <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+          </a></div>
+      </section>
     </div>
+<!-- gaia:atlas-end -->
+  </main>
 
-    <div class="hoh-fs-overlay" id="hohFsOverlay" hidden>
-      <div class="hoh-fs-overlay-header">
-        <div class="hoh-fs-overlay-title">Add to your README.md!</div>
-        <div class="hoh-fs-overlay-controls">
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-minimize" aria-label="Minimize" title="Minimize">
-            <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-close" aria-label="Close panel" title="Close panel">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
-          </button>
-        </div>
-      </div>
-      <div class="hoh-fs-overlay-body">
-        <img id="hohFsBadgePreview" class="hoh-fs-badge-img" src="" alt="Gaia contributor badge">
-        <div class="hoh-fs-code-wrap">
-          <code id="hohFsCodeBlock" class="hoh-fs-code">[![Gaia](https://gaiaskilltree.com/badges/handle/handle.svg)](https://gaiaskilltree.com/u/handle/)</code>
-          <button id="hohFsCopyBtn" class="hoh-fs-copy-btn hoh-fs-copy-btn--icon" type="button" aria-label="Copy markdown" title="Copy markdown">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>
-          </button>
-        </div>
-      </div>
-      <p id="hohFsDisclaimer" class="hoh-fs-disclaimer">Are you <span class="hoh-fs-disclaimer-handle"></span>? This will only work on <span class="hoh-fs-disclaimer-handle"></span>&rsquo;s repo!</p>
-      <div>
-        <a id="hohFsBadgesLink" href="../badges/" class="hoh-fs-copy-btn" style="text-decoration:none;font-size:11px;">
-          <svg class="ico" width="12" height="12" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg> Get all your badges &rarr;
-        </a>
-      </div>
-    </div>
-
-    <!-- Minimized chip -->
-    <button type="button" class="hoh-fs-overlay-restore" id="hohFsOverlayRestore" data-fs-action="overlay-restore" aria-label="Show README panel" hidden>
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg>
-      <span>Add to README</span>
-    </button>
-
-    <!-- Fullscreen toggle -->
-    <button type="button" class="hoh-fs-fullscreen-btn" data-fs-action="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">
-      <svg class="ico hoh-fs-fullscreen-enter" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 6V2h4"/><path d="M14 6V2h-4"/>
-          <path d="M2 10v4h4"/><path d="M14 10v4h-4"/>
-        </g>
-      </svg>
-      <svg class="ico hoh-fs-fullscreen-exit" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2v4H2"/><path d="M10 2v4h4"/>
-          <path d="M6 14v-4H2"/><path d="M10 14v-4h4"/>
-        </g>
-      </svg>
-    </button>
-  </div>
-
-  <div id="hohFsToast" class="hoh-fs-toast" role="status" aria-live="polite">Permalink copied!</div>
-
-  <!-- ─── FOOTER ─── -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
-  <script src="../js/trust-lifecycle.js?v=9.5.1"></script>
-  <script src="../js/challenge-surfaces.js?v=9.5.1"></script>
-  <script src="../js/plaque.js?v=9.5.1"></script>
-  <script src="../js/hoh-modal.js?v=9.5.1"></script>
-
-  <script>
-  (function () {
-    'use strict';
-
-    /* ── constants ── */
-    var NAMED_INDEX_URL = '../graph/named/index.json';
-    var GRAPH_URL = '../graph/gaia.json';
-
-    /* Branch → header-orb glyph. Mirrors the tier symbol tokens in tokens.css
-       (basic '○', fusion '◆', unique '◉'). Keyed on the read-time branch,
-       never a stored type (rubric E1). */
-    var BRANCH_SYMBOL = { standard: '○', suite: '◆', unique: '◉' };
-
-    var GRADE_LABELS = { S: 'Platinum', A: 'Gold', B: 'Silver', C: 'Bronze' };
-
-    var GRADE_ORDER = ['S', 'A', 'B', 'C'];
-
-    /* ── Branch + rank vocabulary — delegated to the shared resolver
-       (docs/js/skill-semantics.js). NEVER branch off a stored type such as
-       'ultimate' / 'extra' / 'unique' (rubric E1); NEVER emit the two retired
-       4★/5★ rank words the resolver replaced (rubric E2). The resolver forks
-       rank words by branch at 4★+. ── */
-    function branchOf(skill) {
-      return (window.GaiaSemantics && window.GaiaSemantics.branchOf)
-        ? window.GaiaSemantics.branchOf(skill)
-        : ((skill && typeof skill.branch === 'string' && skill.branch) || 'standard');
-    }
-    function rankNameOf(skill) {
-      return (window.GaiaSemantics && window.GaiaSemantics.rankWord)
-        ? window.GaiaSemantics.rankWord(skill && skill.level, branchOf(skill))
-        : ((skill && skill.level) || '');
-    }
-
-    /* ── helpers ── */
-    function esc(v) {
-      return String(v == null ? '' : v)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function parseLevel(level) {
-      if (!level) return 0;
-      var n = parseInt(String(level).replace(/[^\d]/g, ''), 10);
-      return isNaN(n) ? 0 : Math.max(0, Math.min(6, n));
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return '—';
-      var d = iso.slice(0, 10);
-      try {
-        var parts = d.split('-');
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        return months[parseInt(parts[1],10)-1] + ' ' + parseInt(parts[2],10) + ', ' + parts[0];
-      } catch(e) { return d; }
-    }
-
-    function daysAgo(iso) {
-      if (!iso) return null;
-      try {
-        var ms = Date.now() - new Date(iso).getTime();
-        var days = Math.floor(ms / 86400000);
-        if (days < 1) return 'today';
-        if (days === 1) return '1 day ago';
-        if (days < 30) return days + ' days ago';
-        var months = Math.floor(days / 30);
-        if (months < 12) return months + (months === 1 ? ' month' : ' months') + ' ago';
-        var years = Math.floor(months / 12);
-        return years + (years === 1 ? ' year' : ' years') + ' ago';
-      } catch(e) { return null; }
-    }
-
-    /* ── URL param resolution ── */
-    function getSkillId() {
-      var params = new URLSearchParams(location.search);
-      var id = params.get('id') || '';
-      return id;
-    }
-
-    /* ── Find skill in index ── */
-    function findSkill(data, requestedId) {
-      var buckets = data.buckets || {};
-      // Normalize: catalogRef uses '-' not '/', id uses '/'
-      var normalizedDash = requestedId.replace('/', '-');
-      var normalizedSlash = requestedId.replace('-', '/'); // only first dash
-
-      for (var bKey in buckets) {
-        var skills = buckets[bKey] || [];
-        for (var i = 0; i < skills.length; i++) {
-          var s = skills[i];
-          if (s.id === requestedId) return s;
-          if (s.id === normalizedSlash) return s;
-          if (s.catalogRef === requestedId) return s;
-          if (s.catalogRef === normalizedDash) return s;
-        }
-      }
-      return null;
-    }
-
-    /* ── Build a flat lookup map from the index ── */
-    function buildSkillMap(data) {
-      var map = {};
-      var buckets = data.buckets || {};
-      for (var bKey in buckets) {
-        var skills = buckets[bKey] || [];
-        for (var i = 0; i < skills.length; i++) {
-          map[skills[i].id] = skills[i];
-        }
-      }
-      return map;
-    }
-
-    /* ── Compute tenure from timeline ── */
-    function computeTenure(skill) {
-      var level = skill.level || '';
-      var levelNum = parseLevel(level);
-      var timeline = Array.isArray(skill.timeline) ? skill.timeline : [];
-
-      // Find the most recent rank_up event
-      var rankUpEvents = timeline
-        .filter(function(t) { return t.action === 'rank_up' || t.action === 'ascend'; })
-        .sort(function(a, b) {
-          return new Date(b.timestamp || b.date || 0) - new Date(a.timestamp || a.date || 0);
-        });
-
-      var sinceIso = rankUpEvents.length > 0
-        ? (rankUpEvents[0].timestamp || rankUpEvents[0].date)
-        : (skill.createdAt || null);
-
-      return {
-        levelNum: levelNum,
-        rankName: rankNameOf(skill),
-        sinceIso: sinceIso,
-        sinceDisplay: fmtDate(sinceIso),
-        sinceAgo: daysAgo(sinceIso),
-      };
-    }
-
-    /* ── Compute actionable gap ── */
-    function computeGap(skill) {
-      var grade = (skill.overallTrustGrade || '').trim();
-      // Suite gate applies to suite-branch skills — READ from the emitted
-      // branch, never off a type enum (rubric E1). branchOf returns 'suite'
-      // for skills the authority resolved to the suite branch.
-      var isSuite = branchOf(skill) === 'suite';
-      var evidence = Array.isArray(skill.evidence) ? skill.evidence : [];
-      var gateStatus = skill.ultimateGateStatus || null;
-
-      var rows = [];
-
-      if (!grade) {
-        // Ungraded
-        rows.push({
-          kind: 'next',
-          title: 'No evidence on record',
-          desc: 'Add at least one evidence source with a trust number ≥ 40 to earn Bronze (C) grade. Use <code>gaia dev evidence</code> to record it.'
-        });
-        return rows;
-      }
-
-      var gradeIdx = GRADE_ORDER.indexOf(grade);
-
-      if (grade === 'S') {
-        rows.push({
-          kind: 'check',
-          title: 'Evidence ceiling reached (Platinum · S)',
-          desc: 'This skill holds the highest possible Evidence Grade. Further improvement comes from accumulating more S-graded sources or gaining stars through verified demonstration.'
-        });
-      } else {
-        var nextGrade = GRADE_ORDER[gradeIdx - 1]; // S > A > B > C → next is one higher
-        var thresholds = { A: 80, B: 60, C: 40 };
-        var nextThresholds = { A: 90, B: 80, C: 60 };
-        var nextLabel = GRADE_LABELS[nextGrade] || nextGrade;
-        var nextMin = nextThresholds[grade] || 80;
-
-        if (grade === 'A') {
-          rows.push({
-            kind: 'next',
-            title: 'To reach Platinum (S): editorial Verifier review required',
-            desc: 'S grade requires a trust number ≥ 90 on at least one evidence source, confirmed by a 4★+ Verifier. Mechanical backfill alone cannot reach S — it demands a real demonstration reviewed by a registry Verifier.'
-          });
-        } else {
-          rows.push({
-            kind: 'next',
-            title: 'To reach ' + nextLabel + ' (' + nextGrade + '): add a stronger evidence source',
-            desc: 'Add an evidence entry with a trust number ≥ ' + nextMin + ' to elevate the Overall Trust Grade from ' + (GRADE_LABELS[grade] || grade) + ' to ' + nextLabel + '. Use <code>gaia dev evidence &lt;skillId&gt; "url" --class ' + nextGrade + '</code>.'
-          });
-        }
-      }
-
-      // Suite gate gap (for suite-branch skills)
-      if (isSuite && gateStatus) {
-        if (gateStatus.passes) {
-          rows.push({
-            kind: 'check',
-            title: 'Suite gate: eligible for Platinum editorial review',
-            desc: 'All component pillar requirements are met. A 4★+ Verifier may award S grade after reviewing the suite\'s demonstrations end-to-end.'
-          });
-        } else {
-          rows.push({
-            kind: 'lock',
-            title: 'Suite gate not yet cleared',
-            desc: gateStatus.reason || 'Pillar requirements not met. Check the Suite Gate section below for details.'
-          });
-        }
-      }
-
-      // Stars gap vs evidence ceiling
-      var levelNum = parseLevel(skill.level);
-      if (levelNum < 3 && grade === 'B') {
-        rows.push({
-          kind: 'next',
-          title: 'Rank gap: evidence outpaces current stars',
-          desc: 'Silver (B) evidence supports higher rank than ' + (rankNameOf(skill) || skill.level) + '. Run <code>gaia scan</code> to generate promotion candidates, then <code>gaia promote</code> when eligible.'
-        });
-      } else if (levelNum < 4 && grade === 'A') {
-        rows.push({
-          kind: 'next',
-          title: 'Rank gap: Gold evidence supports advancement',
-          desc: 'Gold (A) grade evidence can support progression beyond ' + (rankNameOf(skill) || skill.level) + '. Run <code>gaia scan</code> to check promotion eligibility.'
-        });
-      }
-
-      return rows;
-    }
-
-    /* ── Render functions ── */
-
-    function renderGradeChip(grade, size) {
-      var g = grade || '—';
-      var cls = size === 'large' ? 'otg-badge' : 'ev-grade';
-      return '<span class="' + cls + '" data-grade="' + esc(g) + '">' + esc(g) + '</span>';
-    }
-
-    function renderTypeChip(type, label) {
-      var t = type || '—';
-      return '<span class="ev-type" data-type="' + esc(t) + '">' + esc(label || t) + '</span>';
-    }
-
-    function renderHeader(skill) {
-      var branch = branchOf(skill);
-      var sym = BRANCH_SYMBOL[branch] || '○';
-      var levelNum = parseLevel(skill.level);
-      var rankBadgeHtml = (typeof window.rankBadge === 'function')
-        ? window.rankBadge(levelNum, { variant: 'full', size: 'md' })
-        : '<span>' + esc(skill.level || '') + '</span>';
-
-      var branchWord = branch === 'unique' ? 'Unique' : (branch === 'suite' ? 'Suite' : 'Standard');
-      var tierBadge = '<span style="font-family:var(--font-mono);font-size:0.72rem;padding:.2rem .5rem;border-radius:.25rem;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);text-transform:capitalize;">' + esc(branchWord) + '</span>';
-
-      /* Share plaque: only from 2★ (Named). 1★ skills exist, 1★ plaques and
-         badges do not (src/gaia_cli/redaction.py is_redacted). */
-      var shareHtml = (levelNum >= 2 && skill.contributor)
-        ? '<button type="button" class="report-share-btn" id="reportShareBtn" aria-haspopup="dialog">' +
-            '<svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#link"/></svg>Share plaque</button>'
-        : '<span class="report-share-note">Sharing unlocks at 2★ (Named).</span>';
-
-      document.title = esc(skill.name) + ' — Trust Report · Gaia';
-      var titleEl = document.getElementById('pageTitle');
-      if (titleEl) titleEl.textContent = skill.name + ' — Trust Report · Gaia';
-
-      return '<div class="report-header">' +
-        '<div class="report-header-orb" data-branch="' + esc(branch) + '">' + esc(sym) + '</div>' +
-        '<div class="report-header-meta">' +
-          '<h1 class="report-skill-name">' + esc(skill.name) + '</h1>' +
-          (skill.title ? '<div class="report-skill-title">' + esc(skill.title) + '</div>' : '') +
-          '<div class="report-skill-contributor">' +
-            '<span>by</span>' +
-            '<span class="report-contributor-name">@' + esc(skill.contributor || '?') + '</span>' +
-            (skill.origin ? ' <span style="font-size:.7rem;color:var(--apex-gold);font-family:var(--font-mono);">★ origin</span>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div class="report-header-badges">' +
-          rankBadgeHtml +
-          tierBadge +
-          shareHtml +
-        '</div>' +
-      '</div>' +
-      '<p class="report-challenge-line" id="reportChallengeLine" role="status">Loading challenge record…</p>';
-    }
-
-    function renderTMCard(skill) {
-      var tm = skill.trustMagnitude;
-      var grade = skill.overallTrustGrade || null;
-      var apexStatus = skill.apexGateStatus || null;
-
-      var tmDisplay = (tm != null && tm > 0)
-        ? Number(tm).toFixed(1)
-        : '—';
-
-      var gradeAttr = grade ? ' data-grade="' + esc(grade) + '"' : '';
-      var gradeLabel = grade ? grade : '—';
-
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Trust Magnitude</div>' +
-        '<div class="tm-card-value">' +
-          '<span class="tm-card-number">' + esc(tmDisplay) + '</span>' +
-          '<span class="tm-badge"' + gradeAttr + '>' + esc(gradeLabel) + '</span>' +
-        '</div>';
-
-      // Apex gate checklist
-      if (apexStatus) {
-        var PREDICATE_LABELS = {
-          aGradedOriginsGte5:           'A-graded origins ≥ 5',
-          sourceTenureDaysGte180AorS:   'Source tenure ≥ 180 days (A or S)',
-          directNestedSuiteGte1:        'Direct nested suite ≥ 1',
-          depth2OnlyReachableGte1:      'Depth-2-only reachable ≥ 1',
-          overallGradeS:                'Overall grade S',
-          apexPromotionPrSigned:        'Apex promotion PR signed',
-          crossOrgVerifier:             'Cross-org verifier',
-          systemWideCap:                'System-wide cap',
-        };
-        var FLAGGED_OFF = ['crossOrgVerifier', 'systemWideCap'];
-
-        html += '<div class="report-card-label" style="margin-top:1rem;">Apex Gate Predicates</div>' +
-          '<ul class="apex-gate-checklist">';
-
-        var predicates = Object.keys(PREDICATE_LABELS);
-        for (var i = 0; i < predicates.length; i++) {
-          var key = predicates[i];
-          var val = apexStatus[key];
-          var label = PREDICATE_LABELS[key] || key;
-          var icon, iconClass, noteHtml;
-
-          if (val === null || val === undefined || FLAGGED_OFF.indexOf(key) !== -1) {
-            icon = '—';
-            iconClass = 'apex-off';
-            noteHtml = '<span class="apex-predicate-note">feature-flagged off (2026-Q4 review)</span>';
-          } else if (val === true) {
-            icon = '✓';
-            iconClass = 'apex-pass';
-            noteHtml = '';
-          } else {
-            icon = '✗';
-            iconClass = 'apex-fail';
-            noteHtml = '';
-          }
-
-          html += '<li>' +
-            '<span class="' + iconClass + '">' + icon + '</span>' +
-            '<span>' +
-              '<span class="apex-predicate-name">' + esc(label) + '</span>' +
-              noteHtml +
-            '</span>' +
-          '</li>';
-        }
-
-        html += '</ul>';
-      } else {
-        html += '<div class="tm-card-meta">Apex gate status not yet computed for this skill.</div>';
-      }
-
-      html += '</div>';
-      return html;
-    }
-
-    function renderOTGCard(skill) {
-      var grade = skill.overallTrustGrade || '—';
-      var label = GRADE_LABELS[grade] || 'Ungraded';
-      return '<div class="report-card">' +
-        '<div class="report-card-label">Overall Trust Grade</div>' +
-        '<div class="otg-display">' +
-          renderGradeChip(grade, 'large') +
-          '<div class="otg-meta">' +
-            '<div class="otg-label">' + esc(label) + '</div>' +
-            '<div class="otg-sublabel">Highest single Evidence Grade<br>in the effective pool</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }
-
-    function renderTenureCard(skill) {
-      var tenure = computeTenure(skill);
-      return '<div class="report-card">' +
-        '<div class="report-card-label">Rank &amp; Tenure</div>' +
-        '<div class="tenure-display">' +
-          '<div>Holds <span class="tenure-rank-name">the ' + esc(tenure.rankName) + ' rank</span>' +
-            '<span style="margin-left:.5rem;">' + (typeof window.rankBadge === 'function' ? window.rankBadge(tenure.levelNum, { variant: 'chip' }) : esc(skill.level || '')) + '</span>' +
-          '</div>' +
-          (tenure.sinceIso
-            ? '<div class="tenure-since">Since <time datetime="' + esc(tenure.sinceIso) + '">' + esc(tenure.sinceDisplay) + '</time>' +
-                (tenure.sinceAgo ? ' <span style="color:var(--muted);font-size:.78rem;">(' + esc(tenure.sinceAgo) + ')</span>' : '') +
-              '</div>'
-            : '<div class="tenure-since" style="font-style:italic;">No rank-up event on record</div>'
-          ) +
-        '</div>' +
-      '</div>';
-    }
-
-    function renderEvidenceCard(skill) {
-      var evidence = Array.isArray(skill.evidence) ? skill.evidence : [];
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Evidence Inventory</div>';
-
-      if (!evidence.length) {
-        html += '<div class="no-evidence">No evidence recorded for this skill.</div>';
-      } else {
-        html += '<div style="overflow-x:auto;"><table class="evidence-table">' +
-          '<thead><tr>' +
-            '<th>Grade</th>' +
-            '<th>Type</th>' +
-            '<th>Source</th>' +
-            '<th>Evaluator</th>' +
-            '<th style="min-width:4rem">Trust №</th>' +
-            '<th>Date</th>' +
-          '</tr></thead>' +
-          '<tbody>';
-
-        var shownEvidence = window.GaiaEvidenceProvenance ? window.GaiaEvidenceProvenance.markDuplicates(evidence) : evidence;
-        for (var i = 0; i < shownEvidence.length; i++) {
-          var ev = shownEvidence[i];
-          var grade = ev.grade || '—';
-          var type = ev.type || '';
-          // Source host, evaluator and date come from the shared renderer
-          // (evidence-provenance.js) exactly as the row records them.
-          var EP = window.GaiaEvidenceProvenance;
-          var provRow = ev;
-          var trustNum = ev.trustNumber != null ? Number(ev.trustNumber).toFixed(1) : '—';
-
-          // Stale / dead-link flags (future fields; graceful if absent)
-          var flags = '';
-          if (ev.stale) flags += '<span class="ev-flag ev-flag--stale">stale</span>';
-          if (ev.deadLink) flags += '<span class="ev-flag ev-flag--dead">dead link</span>';
-          if (ev.verified) flags += '<span class="ev-flag ev-flag--verified">verified</span>';
-          if (ev.disputed) flags += '<span class="ev-flag ev-flag--disputed">disputed</span>';
-
-          html += '<tr>' +
-            '<td>' + renderGradeChip(grade) + '</td>' +
-            '<td>' + renderTypeChip(type || 'none', EP ? EP.typeLabel(type) : (type || 'no type')) + '</td>' +
-            '<td>' +
-              (EP ? EP.renderSource(provRow) : '<span class="ev-source-link" style="cursor:default;">—</span>') +
-              flags +
-            '</td>' +
-            '<td>' + (EP ? EP.renderEvaluator(provRow) : '') + '</td>' +
-            '<td><span class="ev-trust-num">' + esc(trustNum) + '</span></td>' +
-            '<td>' + (EP ? EP.renderDate(provRow) + EP.renderDuplicate(provRow) : '') + '</td>' +
-          '</tr>';
-        }
-
-        html += '</tbody></table></div>';
-      }
-
-      html += '</div>';
-      return html;
-    }
-
-    function renderGapCard(skill) {
-      var gaps = computeGap(skill);
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Actionable Gap — what would raise this skill</div>' +
-        '<div class="gap-container">';
-
-      for (var i = 0; i < gaps.length; i++) {
-        var g = gaps[i];
-        var modClass = g.kind === 'check' ? 'gap-row--green' : (g.kind === 'next' ? 'gap-row--amber' : '');
-        var iconClass = 'gap-icon--' + g.kind;
-        var iconChar = g.kind === 'check' ? '✓' : (g.kind === 'next' ? '→' : '⊘');
-
-        html += '<div class="gap-row ' + modClass + '">' +
-          '<div class="gap-icon ' + iconClass + '">' + iconChar + '</div>' +
-          '<div class="gap-body">' +
-            '<div class="gap-title">' + esc(g.title) + '</div>' +
-            '<div class="gap-desc">' + g.desc + '</div>' +
-          '</div>' +
-        '</div>';
-      }
-
-      html += '</div></div>';
-      return html;
-    }
-
-    function renderGateCard(skill) {
-      // Suite gate renders only for suite-branch skills — derived at read-time
-      // (rubric E1), never off a 'ultimate' type enum.
-      if (branchOf(skill) !== 'suite') return '';
-      var gate = skill.ultimateGateStatus;
-      if (!gate) return '';
-
-      var components = Array.isArray(skill.suiteComponents) ? skill.suiteComponents : [];
-
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Suite Gate (' + esc(components.length) + ' components)</div>';
-
-      if (gate.passes) {
-        html += '<div class="gate-status gate-status--pass">✓ Gate passed</div>';
-      } else {
-        html += '<div class="gate-status gate-status--fail">✗ Gate not yet cleared</div>';
-        html += '<div class="gate-reason"><strong>Gap:</strong> ' + esc(gate.reason || 'Pillar requirements not met') + '</div>';
-      }
-
-      html += '<div style="font-size:.82rem;color:var(--muted);">' +
-        'Pillar rule: ≥ 3 components with graded evidence · ≥ 1 graded S · ≥ 2 graded A+ · no component below C.' +
-      '</div>';
-
-      if (components.length) {
-        html += '<div style="margin-top:1rem;font-size:.8rem;color:var(--muted);">' +
-          components.length + ' component' + (components.length !== 1 ? 's' : '') + ' in this suite.' +
-        '</div>';
-      }
-
-      html += '</div>';
-      return html;
-    }
-
-    function renderTimelineCard(skill) {
-      var tl = Array.isArray(skill.timeline) ? skill.timeline : [];
-      if (!tl.length) return '';
-
-      var ACTION_ICON = {
-        rank_up: '↑', ascend: '✦', name: '@', fuse: '⊕',
-        push: '+', evidence: '✓', demote: '↓', propose: '◆',
-        bond: '⊙', register: '◎', commit: '·',
-        verified: '✓', disputed: '⚠', evidence_added: '+', evidence_graded: '≋'
-      };
-
-      var DOT_CLASS = {
-        rank_up: 'tl-dot--rank_up', ascend: 'tl-dot--rank_up',
-        evidence_added: 'tl-dot--evidence', evidence_graded: 'tl-dot--evidence',
-        demote: 'tl-dot--demote',
-      };
-
-      var sorted = tl.slice().sort(function(a, b) {
-        return new Date(b.timestamp || b.date || 0) - new Date(a.timestamp || a.date || 0);
-      });
-
-      var maxItems = 8;
-      var shown = sorted.slice(0, maxItems);
-
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Timeline (' + tl.length + ' event' + (tl.length !== 1 ? 's' : '') + ')</div>' +
-        '<ul class="timeline-list">';
-
-      for (var i = 0; i < shown.length; i++) {
-        var t = shown[i];
-        var action = t.action || 'commit';
-        var iconChar = ACTION_ICON[action] || '·';
-        var dotClass = DOT_CLASS[action] || '';
-        var dateStr = (t.timestamp || t.date || '').slice(0, 10);
-        var label = action.replace(/_/g, ' ');
-
-        html += '<li class="timeline-item">' +
-          '<div class="tl-dot ' + dotClass + '">' + iconChar + '</div>' +
-          '<div class="tl-body">' +
-            '<div class="tl-action">' + esc(label) + '</div>' +
-            (t.details ? '<div class="tl-details">' + esc(t.details) + '</div>' : '') +
-          '</div>' +
-          '<span class="tl-date">' + esc(dateStr) + '</span>' +
-        '</li>';
-      }
-
-      if (tl.length > maxItems) {
-        html += '<li class="timeline-item" style="color:var(--muted);font-size:.8rem;border-bottom:none;padding-top:.5rem;">' +
-          '… and ' + (tl.length - maxItems) + ' earlier event' + (tl.length - maxItems !== 1 ? 's' : '') +
-        '</li>';
-      }
-
-      html += '</ul></div>';
-      return html;
-    }
-
-    function renderLinksCard(skill) {
-      var links = skill.links || {};
-      var rows = [];
-      // Known kinds first (predictable order), then any other custom keys.
-      var KNOWN_ORDER = ['github', 'npm', 'docs', 'homepage', 'arxiv'];
-      var seen = {};
-      KNOWN_ORDER.forEach(function(k) {
-        if (links[k]) { rows.push({ kind: k, url: links[k] }); seen[k] = true; }
-      });
-      Object.keys(links).forEach(function(k) {
-        if (!seen[k] && links[k]) rows.push({ kind: k, url: links[k] });
-      });
-
-      var html = '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Links</div>';
-
-      if (!rows.length) {
-        html += '<div class="upgrade-empty">No links registered for this skill.</div>';
-      } else {
-        html += '<div class="links-list">';
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          var label = r.url.replace(/^https?:\/\//, '');
-          html += '<div class="links-row">' +
-            '<span class="links-kind">' + esc(r.kind) + '</span>' +
-            '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>' +
-          '</div>';
-        }
-        html += '</div>';
-      }
-      html += '</div>';
-      return html;
-    }
-
-    function renderUpgradeCard(skill, skillMap) {
-      var ref = skill.genericSkillRef;
-      var generic = ref ? (skillMap[ref] || null) : null;
-      var prereqs = (generic && Array.isArray(generic.prerequisites)) ? generic.prerequisites : [];
-      var derivs  = (generic && Array.isArray(generic.derivatives))   ? generic.derivatives   : [];
-
-      function chipFor(id) {
-        var g = skillMap[id];
-        var name = (g && g.name) || id;
-        // Link to the generic ref's first-named report if any; falls back to
-        // the named explorer index when no named impl is on file.
-        var href = './index.html#' + encodeURIComponent(id);
-        return '<a class="upgrade-chip" href="' + esc(href) + '" title="' + esc(id) + '">' +
-          esc(name) +
-        '</a>';
-      }
-
-      function row(label, ids, emptyMsg) {
-        var inner;
-        if (!ids.length) {
-          inner = '<div class="upgrade-empty">' + esc(emptyMsg) + '</div>';
-        } else {
-          inner = '<div class="upgrade-chip-row">' +
-            ids.map(chipFor).join('') +
-          '</div>';
-        }
-        return '<div class="upgrade-row">' +
-          '<div class="upgrade-row-label">' + esc(label) + '</div>' +
-          inner +
-        '</div>';
-      }
-
-      var currentLabel = (generic && generic.name) || skill.name || skill.id;
-      var currentRow = '<div class="upgrade-row">' +
-        '<div class="upgrade-row-label">This skill</div>' +
-        '<div class="upgrade-chip-row">' +
-          '<span class="upgrade-chip upgrade-chip--current">' + esc(currentLabel) + '</span>' +
-        '</div>' +
-      '</div>';
-
-      return '<div class="report-card report-card--full">' +
-        '<div class="report-card-label">Upgrade Path</div>' +
-        '<div class="upgrade-rows">' +
-          row('Prerequisites', prereqs, 'No prerequisites — this is a foundational skill.') +
-          currentRow +
-          row('Unlocks', derivs, 'No derivatives recorded yet.') +
-        '</div>' +
-      '</div>';
-    }
-
-    function renderSkill(skill, skillMap) {
-      var html = renderHeader(skill) +
-        '<div class="report-grid">' +
-          renderOTGCard(skill) +
-          renderTenureCard(skill) +
-        '</div>' +
-        renderTMCard(skill) +
-        renderLinksCard(skill) +
-        renderUpgradeCard(skill, skillMap) +
-        renderEvidenceCard(skill) +
-        renderGapCard(skill) +
-        renderGateCard(skill) +
-        renderTimelineCard(skill);
-      return html;
-    }
-
-    function renderNotFound(id) {
-      return '<div class="report-not-found">' +
-        '<h2>Skill not found</h2>' +
-        '<p>No named skill found for <code>' + esc(id) + '</code>.</p>' +
-        '<p><a href="./index.html">← Browse all named skills</a></p>' +
-      '</div>';
-    }
-
-    function renderNoId() {
-      return '<div class="report-not-found">' +
-        '<h2>No skill specified</h2>' +
-        '<p>Add <code>?id=contributor/skill-name</code> to the URL to view a skill\'s trust report.</p>' +
-        '<p><a href="./index.html">← Browse all named skills</a></p>' +
-      '</div>';
-    }
-
-    /* ── Share plaque: opens the shared hoh-modal from the dossier ── */
-    function wireShare(skill) {
-      var btn = document.getElementById('reportShareBtn');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        if (typeof window.openHohFullscreenModal !== 'function') return;
-        var id = skill.id || '';
-        var handle = skill.contributor || id.split('/')[0];
-        var slug = id.split('/').pop();
-        window.openHohFullscreenModal({
-          id: id,
-          contributor: handle,
-          name: skill.name || slug,
-          level: skill.level || '',
-          type: skill.type || 'basic',
-          branch: branchOf(skill),
-          rankWord: rankNameOf(skill),
-          origin: !!skill.origin,
-          ogPath: 'og/' + handle + '/' + slug + '.svg',
-          description: skill.description || '',
-          tags: Array.isArray(skill.tags) ? skill.tags : []
-        });
-      });
-    }
-
-    /* ── Challenge line: real data from api/v1/challenges/{index,reviews}.json
-       through the shared fail-closed reader. Prototype `Dossier` empty
-       treatment when nothing is on file. Never a standing, never contested
-       unless an admitted, unresolved challenge says so. ── */
-    function renderChallengeLine(skill) {
-      var el = document.getElementById('reportChallengeLine');
-      if (!el) return;
-      var page = '../trust/challenges/';
-      function none(text) { el.innerHTML = '<b>Challenge record:</b> ' + text + ' <a href="' + page + '">All challenges</a>'; }
-      if (!window.GaiaChallenges || typeof window.GaiaChallenges.load !== 'function') {
-        none('unavailable here.');
-        return;
-      }
-      window.GaiaChallenges.load('../api/v1/', window.GAIA_VERSION).then(function (res) {
-        var id = skill.id;
-        var proj = res.projection || { status: 'unavailable', subjects: [] };
-        var subject = null;
-        (proj.subjects || []).forEach(function (s) { if (s.subjectId === id) subject = s; });
-        var reviews = ((res.reviews && res.reviews.reviews) || []).filter(function (r) { return r.subjectId === id; });
-        // Availability is reported on its own: an unavailable projection can
-        // neither confirm nor deny a challenge, whatever the review records say.
-        var verified = proj.status === 'verified';
-        var parts = [];
-        if (verified && subject) {
-          var open = subject.challenges.filter(function (c) { return !c.isResolved; }).length;
-          var done = subject.challenges.length - open;
-          if (open) parts.push('<b>Contested</b> by ' + open + ' open admitted challenge' + (open === 1 ? '' : 's') +
-            (subject.materialOriginContested ? ', including one that contests Origin' : ', Origin not affected') +
-            '. Trust Magnitude, stars and rank are unchanged until an approved decision.');
-          if (done) parts.push(done + ' resolved admitted challenge' + (done === 1 ? '' : 's') + '.');
-        }
-        if (verified && !subject) parts.push('No public challenge on file.');
-        if (!verified) {
-          parts.push('The challenge source is unavailable, so admitted challenges for this skill cannot be confirmed or ruled out.');
-        }
-        if (reviews.length) {
-          parts.push(reviews.length + ' admission review record' + (reviews.length === 1 ? '' : 's') +
-            ' on file (held or rejected at triage), no effect on standing.');
-        } else if (res.reviews && res.reviews.loadFailed) {
-          parts.push('Admission review records could not be loaded.');
-        }
-        var link = (verified && subject) || reviews.length
-          ? '<a href="' + page + '#subject-' + encodeURIComponent(id) + '">Open the record</a>'
-          : '<a href="' + page + '">All challenges</a>';
-        el.innerHTML = '<b>Challenge record:</b> ' + parts.join(' ') + ' ' + link;
-      }, function () { none('unavailable here.'); });
-    }
-
-    /* ── Main ── */
-    function main() {
-      var skillId = getSkillId();
-      var root = document.getElementById('reportRoot');
-
-      if (!skillId) {
-        root.innerHTML = renderNoId();
-        return;
-      }
-
-      Promise.all([
-        fetch(NAMED_INDEX_URL).then(function(r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status + ' (named index)');
-          return r.json();
-        }),
-        // Graph fetch is best-effort — Upgrade Path degrades to empty if it fails,
-        // every other card still renders.
-        fetch(GRAPH_URL).then(function(r) {
-          return r.ok ? r.json() : { skills: [] };
-        }).catch(function() { return { skills: [] }; }),
-      ]).then(function(results) {
-          var data = results[0];
-          var graph = results[1] || { skills: [] };
-          var skill = findSkill(data, skillId);
-          if (!skill) {
-            root.innerHTML = renderNotFound(skillId);
-            return;
-          }
-          // Build a generic-skill lookup keyed by id (gaia.json.skills[]).
-          var genericMap = {};
-          (graph.skills || []).forEach(function(s) { if (s && s.id) genericMap[s.id] = s; });
-          var grade = (skill.overallTrustGrade || '—').trim();
-          document.body.setAttribute('data-overall-grade', grade);
-          root.innerHTML = renderSkill(skill, genericMap);
-          wireShare(skill);
-          renderChallengeLine(skill);
-        })
-        .catch(function(err) {
-          root.innerHTML = '<div class="report-not-found"><h2>Failed to load data</h2><p>' + esc(String(err)) + '</p><p><a href="./index.html">← Back to Named Skills</a></p></div>';
-        });
-    }
-
-    // Wait for rank-badge helper to be ready (it's synchronous, but defer to
-    // ensure the DOM and scripts are settled).
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', main);
-    } else {
-      main();
-    }
-
-  }());
-  </script>
-
-  <script src="../js/arbor-scene.js?v=9.5.1"></script>
-  <script src="../js/arbor-skills.js?v=9.5.1"></script>
+  <script src="../js/skill-semantics.js?v=9.5.1" defer></script>
+  <script src="../js/trust-lifecycle.js?v=9.5.1" defer></script>
+  <script src="../js/challenge-surfaces.js?v=9.5.1" defer></script>
+  <script src="../js/evidence-provenance.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-share.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-scene.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-dossier.js?v=9.5.1" defer></script>
 </body>
 </html>

@@ -33,219 +33,27 @@
   <!-- Stage 1 — Web fonts (EB Garamond display, Bricolage body, JetBrains Mono fallback). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="css/ascension-overdrive-v4.css?v=9.5.1">
   <link rel="stylesheet" href="css/ascension-wrapper.css?v=9.5.1">
   <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
-  <!-- Universal AlphaRail (page-wide section + explorer index). -->
-  <link rel="stylesheet" href="css/alpha-rail.css?v=9.5.1">
-  <!-- Homepage-only World Tree composition and 2D ↔ 3D explorer shell. -->
-  <link rel="stylesheet" href="css/world-tree-hero.css?v=9.5.1">
-  <link rel="stylesheet" href="css/arbor-home.css?v=9.5.1">
+  <!-- The 3D World Tree explorer (opened from the hero and from Explore in the nav). -->
+  <!-- The redesign: design system, then this page's compositions. -->
+  <link rel="stylesheet" href="css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-share.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-explorer3d.css?v=9.5.1">
+  <link rel="stylesheet" href="css/challenge-surfaces.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-leaderboard.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-home.css?v=9.5.1">
 
-  <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
+  <!-- Icon sprite helper, loaded BEFORE other UI scripts. -->
   <script src="js/icons.js?v=9.5.1"></script>
-  <!-- Stage 2 — shared rank-badge primitive, loaded after icons. -->
   <script src="js/rank-badge.js?v=9.5.1"></script>
-  <!-- Stage 3 — plaque component family, loaded after rank-badge. -->
   <script src="js/tm-config.js?v=9.5.1"></script>
   <script src="js/skill-semantics.js?v=9.5.1"></script>
   <script src="js/plaque.js?v=9.5.1"></script>
-  <style>
-  /* Review Section & Side-by-Side Simulator styling */
-  .review-showcase-section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding:
-      clamp(4.25rem, 7vw, 6rem)
-      1.5rem
-      clamp(4.5rem, 7vw, 6.25rem);
-    text-align: center;
-  }
-
-  .review-showcase-section .section-sub {
-    max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 1.35rem;
-  }
-
-  .review-sim-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1rem, 2.4vw, 1.75rem);
-    margin-top: 1.25rem;
-    margin-bottom: 1.75rem;
-  }
-
-  @media (max-width: 860px) {
-    .review-sim-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .review-sim-wrapper {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    /* Defined 8px blur elevation — pairs with the 1px border to read as a
-       framed terminal panel, not a diffuse ghost card. Was 0 4px 24px. */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ── Hero ledger flash ─────────────────────────────────────────────
-     Thin above-the-fold entrypoint pair for /reports/ and /benchmarks/.
-     Sits between #hero and #hall-of-heroes so the two Sprint-D headline
-     artifacts are reachable in the first two viewports. Preserves the
-     canonical #evidence-cycle CTAs; this is an additional entrypoint,
-     not a move. Ledger typography (JetBrains Mono, subdued separator)
-     matches the in-hero .ledger-strip register. */
-  .hero-ledger-flash {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: 1.25rem 1.5rem 0;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-  }
-  .hlf-link {
-    color: var(--text);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4em;
-    padding: 0.25rem 0;
-    border-bottom: 1px solid transparent;
-    transition: border-color 160ms ease-out, color 160ms ease-out;
-  }
-  .hlf-link:hover,
-  .hlf-link:focus-visible {
-    color: var(--evidence-gold);
-    border-bottom-color: var(--evidence-gold);
-    outline: none;
-  }
-  .hlf-glyph {
-    color: var(--evidence-gold);
-    font-size: 0.9em;
-  }
-  .hlf-tail {
-    color: var(--muted);
-    transition: color 160ms ease-out, transform 160ms ease-out;
-  }
-  .hlf-link:hover .hlf-tail,
-  .hlf-link:focus-visible .hlf-tail {
-    color: var(--evidence-gold);
-    transform: translateX(2px);
-  }
-  .hlf-sep {
-    color: var(--border);
-    user-select: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hlf-link, .hlf-tail { transition: none; }
-    .hlf-link:hover .hlf-tail, .hlf-link:focus-visible .hlf-tail { transform: none; }
-  }
-
-  .review-sim-header {
-    background: rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid var(--border);
-    padding: 0.75rem 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .review-sim-dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .review-sim-dots .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-  .review-sim-dots .dot.red { background: var(--honor-red); }
-  .review-sim-dots .dot.yellow { background: var(--apex-gold); }
-  .review-sim-dots .dot.green { background: var(--rank-2); }
-
-  .review-sim-title {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .review-sim-body {
-    padding: 1.25rem;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    height: 320px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    color: var(--text);
-    scroll-behavior: smooth;
-  }
-
-  .review-sim-body .line { word-break: break-all; }
-  .review-sim-body .line.system { color: var(--muted); }
-  .review-sim-body .line.cmd { color: var(--tier-basic); font-weight: bold; }
-  .review-sim-body .line.check-run { color: var(--tier-basic); }
-  .review-sim-body .line.pass { color: var(--rank-2); }
-  .review-sim-body .line.fail { color: var(--honor-red); }
-  .review-sim-body .line.user { color: var(--apex-gold); }
-  .review-sim-body pre { margin: 0; line-height: 1.2; color: var(--rank-3); font-size: 0.76rem; }
-
-  .review-sim-controls {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1.25rem;
-  }
-
-  .review-sim-btn {
-    margin: 0;
-    font-size: 0.85rem;
-    padding: 0.5rem 1.5rem;
-    border-radius: 6px;
-    background: var(--tier-basic);
-    border: none;
-    color: var(--bg);
-    cursor: pointer;
-    font-family: var(--font-body, system-ui, sans-serif);
-    font-weight: 700;
-    transition: all 0.2s ease;
-    box-shadow: 0 0 10px rgba(var(--tier-basic-rgb), 0.2);
-  }
-
-  .review-sim-btn:hover:not(:disabled) {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-
-  .review-sim-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  .review-sim-cta-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 1.25rem;
-    gap: 1rem;
-  }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -308,591 +116,246 @@
   </script>
 </head>
 
-<body class="home-page">
+<body class="home-page atlas-home">
 
   <!-- ─── NAV ─── -->
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
 
-  <!-- Arbor is a separate live instrument; the existing hero remains intact for Yggdrasil. -->
-  <section class="arbor-home" id="arbor-home" aria-labelledby="arbor-home-title" hidden>
-    <div class="arbor-home-inner">
-      <div class="arbor-home-copy">
-        <p>Arbor I / Runtime relationships</p>
-        <h1 id="arbor-home-title">Explore how skills relate.</h1>
-        <p>Inspect declared relationships between skills. An absent relationship has not necessarily been evaluated.</p>
-        <a href="named/">Browse skills</a>
-        <p>Positions are a deterministic presentation layout, not observations.</p>
-        <div class="arbor-weather" role="group" aria-label="Scene weather, visual only">
-          <button type="button" data-weather="clear" aria-pressed="true">Clear</button>
-          <button type="button" data-weather="heaven" aria-pressed="false">Heaven</button>
-          <button type="button" data-weather="hell" aria-pressed="false">Hell</button>
-          <button type="button" data-weather="ultra" aria-pressed="false">Ultra</button>
-        </div>
-        <p>Weather changes the instrument's presentation only. It does not assign a Hell-Heaven placement.</p>
-      </div>
-      <div class="arbor-scene" data-arbor-scene data-weather="clear">
-        <picture class="arbor-scene-plate" aria-hidden="true"><source media="(max-width: 860px)" srcset="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-900x1200.webp"><img src="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-1600x1200.webp" alt=""></picture>
-        <svg class="arbor-scene-map" viewBox="0 0 800 520" role="group" aria-label="Arbor subjects and declared relationships"></svg>
-      </div>
-    </div>
-    <div class="arbor-home-details">
-      <label for="arbor-subject">Select a runtime subject</label>
-      <select id="arbor-subject" disabled><option>Loading subjects…</option></select>
-      <p id="arbor-status" role="status">Loading Arbor data…</p>
-      <div id="arbor-relations" aria-live="polite"></div>
-    </div>
-    <div class="arbor-home-details arbor-context"><h2>Declared relations</h2><p>Angular traces connect declared, applicable relationships. Each is a claim with conditions and a support level, not a measured outcome. Unlisted pairs are not evidence of independence or conflict. Select a subject to read its relationships and behavioral identity pin.</p><h2>Runtime weather</h2><p>Clear, Heaven, Hell and Ultra change only the instrument's atmosphere. The underlying subjects and declarations stay the same.</p><h2>Hell-Heaven placement</h2><p>No accepted placement is shown for these subjects. A declaration alone does not issue a benchmark stamp.</p><a href="evidence/">Explore the Evidence Library</a> · <a href="benchmarks/">View benchmarks</a></div>
-  </section>
-
-  <!-- ─── HERO ─── -->
-  <section id="hero" class="hero-tree-shell" data-tree-state="hero2d" aria-labelledby="heroTreeTitle">
-    <picture class="hero-tree-raster" aria-hidden="true">
-      <source
-        type="image/webp"
-        srcset="assets/world-tree/yggdrasil-backdrop-480.webp 480w, assets/world-tree/yggdrasil-backdrop-941.webp 941w"
-        sizes="(max-width: 700px) 200vw, 56vw">
-      <img
-        src="assets/world-tree/yggdrasil-backdrop-941.webp"
-        width="941"
-        height="1672"
-        alt=""
-        decoding="async"
-        fetchpriority="high">
-    </picture>
-    <canvas id="canvas3d" aria-label="Gaia Skill Tree, rendered as a golden Yggdrasil from the live skill graph"></canvas>
-    <div class="hero-tree-atmosphere" aria-hidden="true"></div>
-    <div class="hero-pills hero-tree-utilities" aria-label="Registry utilities">
-      <button class="field-trigger hero-tree-explore" type="button" id="hudToggleBtn" aria-pressed="false" aria-label="Explore the Gaia Skill Tree in 3D">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#view-tree"/></svg>
-        <span>Explore in 3D</span>
-      </button>
-      <!-- gaia-hero-post-start -->
-    <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="hero-audit-btn" target="_blank" aria-label="View Meta Report">
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
-      <span>Meta Report</span>
-      <span class="hero-audit-btn-arrow">↗</span>
-    </a>
-    <!-- gaia-hero-post-end -->
-    </div>
-    <div class="hero-content">
-      <div class="hero-tree-copy">
-        <p class="hero-tree-kicker">Evidence-backed agent capabilities</p>
-        <h1 class="hero-title" id="heroTreeTitle">
-          <span>Gaia</span>
-          <span class="hero-title-tree">Skill Tree
-            <svg class="hero-sakura-branch" viewBox="0 0 180 88" aria-hidden="true" focusable="false">
-              <defs>
-                <g id="heroSakuraBloom">
-                  <ellipse cx="0" cy="-4.4" rx="2.5" ry="4.1"/>
-                  <ellipse cx="0" cy="-4.4" rx="2.5" ry="4.1" transform="rotate(72)"/>
-                  <ellipse cx="0" cy="-4.4" rx="2.5" ry="4.1" transform="rotate(144)"/>
-                  <ellipse cx="0" cy="-4.4" rx="2.5" ry="4.1" transform="rotate(216)"/>
-                  <ellipse cx="0" cy="-4.4" rx="2.5" ry="4.1" transform="rotate(288)"/>
-                  <circle cx="0" cy="0" r="1.35"/>
-                </g>
-              </defs>
-              <path class="hero-sakura-stem" pathLength="1" d="M4 73C36 70 56 56 82 47c29-10 58-14 92-37"/>
-              <path class="hero-sakura-stem hero-sakura-stem--twig" pathLength="1" d="M69 51c8-16 18-28 31-38M112 37c14 7 26 13 43 13M137 28c7-10 14-17 25-22"/>
-              <use class="hero-sakura-bloom hero-sakura-bloom--1" href="#heroSakuraBloom" transform="translate(100 13) scale(.88)"/>
-              <use class="hero-sakura-bloom hero-sakura-bloom--2" href="#heroSakuraBloom" transform="translate(154 50) scale(.72)"/>
-              <use class="hero-sakura-bloom hero-sakura-bloom--3" href="#heroSakuraBloom" transform="translate(163 6) scale(.62)"/>
-              <circle class="hero-sakura-bud hero-sakura-bloom--4" cx="126" cy="34" r="2.25"/>
-              <circle class="hero-sakura-bud hero-sakura-bloom--5" cx="173" cy="10" r="1.8"/>
-            </svg>
-          </span>
-        </h1>
-        <p class="hero-sub">See what agents can do, who proved it first, and the evidence behind every claim.</p>
-        <div class="hero-tree-actions" aria-label="Choose a Gaia action">
-          <div class="hero-tree-action hero-tree-action--primary hero-tree-install" aria-label="Install Gaia">
-            <span class="hero-tree-action-glyph" aria-hidden="true">◆</span>
-            <span class="hero-tree-install-copy">
-              <strong>Install the Gaia CLI</strong>
-              <span class="hero-tree-install-platforms" role="group" aria-label="Choose an install command">
-                <button class="hero-tree-install-platform is-active" type="button" data-hero-install-platform="curl" aria-pressed="true" onclick="var command='curl -fsSL https://gaiaskilltree.com/install.sh | sh';var copy=document.querySelector('[data-hero-install-copy]');copy.dataset.heroInstallCopy=command;copy.setAttribute('aria-label','Copy the macOS and Linux install command');document.querySelector('[data-hero-install-output]').textContent=command;document.querySelectorAll('[data-hero-install-platform]').forEach(function(button){var active=button===this;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');},this)">curl</button>
-                <button class="hero-tree-install-platform" type="button" data-hero-install-platform="windows" aria-pressed="false" onclick="var command='iex (irm https://gaiaskilltree.com/install.ps1)';var copy=document.querySelector('[data-hero-install-copy]');copy.dataset.heroInstallCopy=command;copy.setAttribute('aria-label','Copy the Windows install command');document.querySelector('[data-hero-install-output]').textContent=command;document.querySelectorAll('[data-hero-install-platform]').forEach(function(button){var active=button===this;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');},this)">iex (Windows)</button>
-              </span>
-              <span class="hero-tree-install-command">
-                <code data-hero-install-output>curl -fsSL https://gaiaskilltree.com/install.sh | sh</code>
-                <button class="hero-tree-install-copy-button" type="button" data-hero-install-copy="curl -fsSL https://gaiaskilltree.com/install.sh | sh" aria-label="Copy the macOS and Linux install command" title="Copy install command">
-                  <svg class="ico" width="15" height="15" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg>
-                </button>
-              </span>
-            </span>
-          </div>
-          <a href="#paths" class="hero-tree-action">
-            <span class="hero-tree-action-glyph" aria-hidden="true">↑</span>
-            <span>
-              <strong>Submit a skill</strong>
-              <small>Send public repository evidence for review</small>
-            </span>
-          </a>
-          <a href="badges/" class="hero-tree-action">
-            <span class="hero-tree-action-glyph" aria-hidden="true">◇</span>
-            <span>
-              <strong>Get a README badge</strong>
-              <small>Carry your Named Skill and earned stars</small>
-            </span>
-          </a>
+  <!-- ─── HOME ───
+       Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current
+       generated data, using the page's own view (js/atlas-home.js); the browser
+       hydrates it in place. Do not edit between the gaia:atlas markers. -->
+  <main data-atlas-page="home" data-root="" data-snapshot="2026-11-24">
+    <div class="atlas" data-atlas-slot="top">
+<!-- gaia:atlas-start:top -->
+<section class="hero" data-w="ygg" aria-label="The World Tree">
+      <div class="hero-scene">
+        <div class="scene" data-scene data-keep style="height: 800px" data-focus="interview-me" data-subject="mattpocock/grill-me">
+          <img class="scene-backdrop" src="assets/world-tree/yggdrasil-backdrop-941.webp" alt="" aria-hidden="true" width="941" height="1672" style="right: 6%; top: -8%; height: 116%">
+          <canvas tabindex="0" role="img" aria-label="The Gaia capability graph, drawn as a tree: 318 generic capabilities, Basic capabilities as roots and Fusions as the crown."></canvas>
+          <div class="scene-tip" hidden></div>
         </div>
       </div>
-      <div class="ledger-strip" aria-label="Live registry totals">
-        <span class="ls-stat">
-          <span class="ls-num" id="ledgerSkills">—</span>
-          <span class="ls-label">skills</span>
-        </span>
-        <span class="ls-sep">/</span>
-        <span class="ls-stat">
-          <span class="ls-num ls-num-honor" id="ledgerNamed"><!-- gaia:homepage-named-start -->
-437
-<!-- gaia:homepage-named-end --></span>
-          <span class="ls-label">named</span>
-        </span>
-        <span class="ls-sep">/</span>
-        <span class="ls-stat">
-          <span class="ls-num ls-num-apex" id="ledgerUlts"><!-- gaia:homepage-ultimates-start -->
-3
-<!-- gaia:homepage-ultimates-end --></span>
-          <span class="ls-label">ultimates</span>
-        </span>
-        <span class="ls-sep">/</span>
-        <span class="ls-updated">
-          <span class="ls-label">updated</span>
-          <span id="ledgerDate"></span>
-        </span>
-      </div>
-    </div>
-    <div class="scroll-hint">
-      <span>scroll</span>
-      <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
-    </div>
-  </section>
-
-  <!-- ─── HERO LEDGER FLASH ─── -->
-  <!-- Above-the-fold entrypoint for Weekly Reports + Benchmarks. Two links,
-       one line, ledger typography. Additive to the canonical CTAs in
-       #evidence-cycle further down; this is the near-the-fold surface. -->
-  <aside class="hero-ledger-flash" aria-label="Latest evidence">
-    <!-- Re-enabled 2026-07-28 (issue #1130): blocking condition (EPIC #1002)
-         closed and both target surfaces render at reports/2026-28/ and
-         benchmarks/{humaneval,mmlu}/. -->
-    <a href="reports/" class="hlf-link">
-      <span class="hlf-glyph" aria-hidden="true">◇</span>
-      <span>Latest weekly report</span>
-      <span class="hlf-tail" aria-hidden="true">→</span>
-    </a>
-    <span class="hlf-sep" aria-hidden="true">/</span>
-    <a href="benchmarks/" class="hlf-link">
-      <span class="hlf-glyph" aria-hidden="true">▲</span>
-      <span>Benchmarks leaderboard</span>
-      <span class="hlf-tail" aria-hidden="true">→</span>
-    </a>
-  </aside>
-
-  <!-- ─── HALL OF HEROES ─── -->
-  <section id="hall-of-heroes" class="reveal hoh-section hoh-section--mini" data-section="hoh" aria-labelledby="hohTitle">
-    <div class="hoh-mini-shell">
-      <div class="hoh-mini-intro">
-        <div class="hoh-mini-mark" aria-hidden="true"><span>◆</span></div>
-        <p class="hoh-mini-kicker">Registry honors</p>
-        <aside class="hoh-mini-shift-banner" role="note" aria-label="Meta shift announcement">
-          <span class="hoh-mini-shift-pill">Yggdrasil IV New Meta</span>
-          <span class="hoh-mini-shift-text"><strong>Meta Shift:</strong> Trust is challenge-driven &amp; reversible; standing moves only by approved decision.</span>
-          <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="hoh-mini-shift-link">Read report &rarr;</a>
-        </aside>
-        <h2 id="hohTitle">Hall of Heroes</h2>
-        <p class="section-sub">The highest-ranked named implementations in the registry, kept on the public record.</p>
-        <div class="hoh-mini-ledger" aria-label="Hall of Heroes summary">
-          <span>Apex-first</span>
-          <span>Evidence-backed</span>
-          <span>Contributor-owned</span>
-        </div>
-        <div class="hoh-footer" aria-label="Hall of Heroes links">
-          <a href="heroes/" class="btn btn-ghost hoh-primary-link">View Hall of Heroes →</a>
-        </div>
-      </div>
-      <div class="hoh-mini-stage" aria-label="Featured contributors">
-        <div class="hoh-mini-stage-rail" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="hoh-track-wrap">
-          <div class="hoh-track" id="hohPlates">
-            Populated by page-ia.js
-          </div>
-        </div>
-        <div class="hoh-stage-browse" aria-label="Browse links">
-          <a href="named/" class="hoh-stage-browse-link" id="browseAllBtn">Skills →</a>
-          <a href="u/" class="hoh-stage-browse-link">Contributors →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <div class="section-divider"></div>
-
-  <!-- ─── TRUST LEADERBOARD PREVIEW ─── -->
-  <section id="trust-preview" class="trust-preview reveal" data-section="trust-preview">
-    <!-- Inline embed: mounts the leaderboard's Named-skills panel directly
-         into the home page. Same DOM, no iframe. Renderers no-op for any
-         IDs that aren't present (Suites/Starless/Registry/Ledger/TOC). -->
-    <div class="lb-embed-host">
-      <section class="lb-section" id="lbNamed">
-        <div class="lb-chart-panel">
-          <div class="lb-panel-header">
-            <div class="lb-typetabs" id="lbTypeTabs" role="tablist" aria-label="Filter by evidence type"></div>
-            <div class="lb-panel-filters" id="lbNamedControls">
-              <div class="lb-named-dist" id="lbNamedDist"></div>
-              <div class="lb-section-meta">
-                <span class="lb-model-counter">
-                  <strong id="lbShownCount">—</strong> of <span id="lbTotalCount">—</span> skills
-                </span>
-                <span class="lb-input-icon-wrap">
-                  <svg class="lb-btn-icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
-                  <input class="lb-skill-search" id="lbSkillSearch" type="search" placeholder="Search skills…" autocomplete="off">
-                </span>
-                <div class="lb-multiselect" id="lbContribMulti">
-                  <button class="lb-ms-trigger" id="lbMsTrigger" type="button">
-                    <svg class="lb-btn-icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>
-                    <span class="lb-ms-label" id="lbMsLabel">Add contributor…</span>
-                    <span class="lb-ms-arrow">▾</span>
-                  </button>
-                  <div class="lb-ms-dropdown" id="lbMsDropdown" hidden>
-                    <input class="lb-ms-search" id="lbMsSearch" type="search" placeholder="Search…" autocomplete="off">
-                    <div class="lb-ms-list" id="lbMsList"></div>
-                    <div class="lb-ms-footer">
-                      <button class="lb-ms-clear-all" id="lbMsClearAll" type="button">Clear all</button>
-                      <span class="lb-ms-selected-count" id="lbMsCount"></span>
-                    </div>
-                  </div>
-                </div>
-                <div class="lb-sort-wrap">
-                  <svg class="lb-btn-icon" aria-hidden="true"><use href="assets/icons.svg#sort-arrows"/></svg>
-                  <select class="lb-sort-select" id="lbSortSelect">
-                    <option value="tm">Sort: By TM</option>
-                    <option value="grade">Sort: By Grade</option>
-                    <option value="contributor">Sort: By Contributor</option>
-                  </select>
-                </div>
-                <button class="lb-group-toggle" id="lbGroupToggle" title="Toggle grouping of identical-grade skills"><svg class="lb-btn-icon" aria-hidden="true"><use href="assets/icons.svg#view-tile"/></svg> Grouped</button>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <a class="tree-cta fade" href="graph/" data-explore-3d><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6" fill="none" stroke="currentColor" stroke-width="1.2"></ellipse></svg>Explore in 3D</a>
+      <div class="hero-frame" data-wx="heaven" aria-hidden="true"></div>
+      
+      <div class="wrap hero-copy"><div class="hero-col">
+          <div class="plate enter"><span class="pl-mark">Plate I</span><i class="pl-sep"></i><span>The World Tree</span><i class="pl-sep"></i><span>Updated 24 Nov 2026</span><i class="pl-rule"></i></div>
+          <h1 class="display hero-title enter enter-1" id="home-title" tabindex="-1">Gaia<span class="gold-line">Skill Tree</span></h1>
+          <p class="lede enter enter-2">See what agents can do, who proved it first, and the evidence behind every claim.</p>
+          <a class="search-cta enter enter-3" href="named/" data-act="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Search 318 capabilities and 437 named skills</span><span class="kbd">⌘K</span></a>
+          <div class="install enter enter-4">
+            <div class="row gap-2">
+              <div class="seg" role="group" aria-label="Install command">
+                <button type="button" data-act="os" data-os="unix" aria-pressed="true">macOS / Linux</button>
+                <button type="button" data-act="os" data-os="win" aria-pressed="false">Windows</button>
               </div>
             </div>
+            <div class="install-row"><code>curl -fsSL https://gaiaskilltree.com/install.sh | sh</code><button class="copy" type="button" data-act="copyInstall" aria-label="Copy install command">Copy</button></div>
           </div>
-          <aside class="lb-meta-shift-banner" role="note" aria-label="Leaderboard meta shift notification">
-            <span class="lb-meta-shift-pill">Yggdrasil IV New Meta</span>
-            <span class="lb-meta-shift-text"><strong>Meta Shift:</strong> The leaderboard shows approved standing only; a skill is marked contested only after an admitted challenge.</span>
-            <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="lb-meta-shift-link">Read report &rarr;</a>
-          </aside>
-          <div class="lb-chart-wrap lb-chart-wrap--scrollable" id="lbNamedChart"></div>
-          <div class="lb-origin-tip" aria-label="About origin skills">
-            <img class="lb-origin-tip-icon" src="assets/origin-wreath-gold.svg" alt="" aria-hidden="true">
-            <span><strong>Origin skills</strong> — the current highest-merit implementation, selected automatically; tied top contenders share Origin. Marked with the golden avatar wreath inside the bar.</span>
+          <div class="row gap-3 wrapx enter enter-5">
+            <a class="link" href="graph/">Explore the tree <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+            <a class="link" href="en/contributing.html">Submit a skill <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
           </div>
-          <section class="lb-tm-accordion" id="lbTmAccordion" aria-label="Trust Magnitude methodology">
-            <button class="lb-tm-toggle" id="lbTmToggle" type="button" aria-expanded="false">
-              <svg class="lb-tm-info" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
-              <span class="lb-tm-label">Trust Magnitude methodology</span>
-              <svg class="lb-tm-plus" aria-hidden="true" viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </button>
-            <div class="lb-tm-body" id="lbTmBody" hidden></div>
-          </section>
-        </div>
-      </section>
-    </div>
-    <div class="trust-preview-cta">
-      <a class="trust-preview-cta-link" href="named/">
-        <span>Browse Named Skills</span>
-        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
-          <path d="M5 10 L15 10 M11 6 L15 10 L11 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a class="trust-preview-cta-link trust-preview-cta-link--ghost" href="trending/">
-        <span>Trending this week</span>
-        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
-          <path d="M5 10 L15 10 M11 6 L15 10 L11 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a class="trust-preview-cta-link trust-preview-cta-link--ghost" href="trust/leaderboard/">
-        <span>Trust Leaderboard</span>
-        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
-          <path d="M5 10 L15 10 M11 6 L15 10 L11 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-  </section>
-  <link rel="stylesheet" href="trust/leaderboard/leaderboard.css?v=9.5.1">
-  <!-- Tooltip — required for SVG bar hover (delegated handlers in leaderboard.js
-       short-circuit when this element is absent). position:fixed so it escapes
-       any overflow:hidden ancestor. -->
-  <div class="lb-tooltip" id="lbTooltip" hidden aria-hidden="true"></div>
-  <script>window.GAIA_LB_EMBED_HOST = true;</script>
-  <script src="trust/leaderboard/leaderboard.js?v=9.5.1"></script>
-
-  <div class="section-divider"></div>
-
-  <!-- ─── TREE DIALOG ─── -->
-  <a id="tree" tabindex="-1" aria-hidden="true"></a>
-  <dialog id="treeDialog" class="tree-dialog" aria-labelledby="treeDialogTitle">
-    <div class="tree-dialog-inner">
-      <div class="tree-dialog-header">
-        <div id="treeDialogTitle" class="tree-dialog-title">Gaia Skill Tree</div>
-        <div class="tree-dialog-actions">
-          <button type="button" class="tree-act-btn" id="treeCopyBtn">Copy</button>
-          <button type="button" class="tree-act-btn" id="treeDownloadBtn">Download</button>
-          <button type="button" class="tree-close-x" id="treeCloseBtn" aria-label="Close tree">✕</button>
-        </div>
-      </div>
-      <div class="tree-dialog-body">
-        <pre id="treeDialogPre">Loading…</pre>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ─── PATHS ─── -->
-  <section id="paths" class="reveal" data-section="paths">
-    <div class="rite-entry" id="install-cli" aria-labelledby="riteInstallTitle">
-      <div class="rite-entry-bg" aria-hidden="true">
-        <svg class="rite-entry-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/icons.svg#seal-diamond"/></svg>
-        <img class="rite-entry-tree" src="assets/world-tree/yggdrasil-backdrop-941.webp" alt="">
-      </div>
-      <div class="rite-entry-copy">
-        <span class="path-plate-num">Recommended</span>
-        <h2 id="riteInstallTitle">Install the CLI</h2>
-      </div>
-      <div class="rite-entry-terminal">
-        <div class="rite-platform" role="tablist" aria-label="Use these commands for">
-          <button type="button" class="os-tab active" data-os="unix" onclick="switchOsTab(this)" role="tab" aria-selected="true">macOS · Linux</button>
-          <button type="button" class="os-tab" data-os="win" onclick="switchOsTab(this)" role="tab" aria-selected="false">Windows</button>
-          <button type="button" class="os-tab" data-os="pipx" onclick="switchOsTab(this)" role="tab" aria-selected="false">pipx</button>
-        </div>
-        <div class="rite-install-command">
-          <div class="os-panel active" data-os="unix" role="tabpanel"><pre><span class="cmd">curl -fsSL</span> https://gaiaskilltree.com/install.sh | sh</pre></div>
-          <div class="os-panel" data-os="win" role="tabpanel"><pre><span class="cmd">iex (irm</span> https://gaiaskilltree.com/install.ps1)</pre></div>
-          <div class="os-panel" data-os="pipx" role="tabpanel"><pre><span class="cmd">pipx install</span> gaia-cli</pre></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="paths-wrap">
-
-      <!-- Path A — Initiate's Rite -->
-      <div class="path-a">
-        <div class="path-plate-num">Path A — DIY</div>
-        <h2>Submit Your Repo Skills</h2>
-        <p class="section-sub mt-sm">Run three commands yourself.</p>
-        <ol class="rite-steps">
-          <li class="rite-step">
-            <div class="rite-meta">
-              <span class="rite-numeral" aria-hidden="true">I.</span>
-              <div class="rite-desc">
-                <strong>Initialise</strong>
-                <p>Non-interactive defaults; add <code>--force</code> only when replacing existing config.</p>
-              </div>
-            </div>
-            <div class="rite-term">
-              <div class="os-panel active" data-os="unix" role="tabpanel"><pre><span class="cmd">gaia init --yes</span></pre></div>
-              <div class="os-panel" data-os="win" role="tabpanel"><pre><span class="cmd">py -m gaia_cli init --yes</span></pre></div>
-              <div class="os-panel" data-os="pipx" role="tabpanel"><pre><span class="cmd">gaia init --yes</span></pre></div>
-            </div>
-          </li>
-          <li class="rite-step">
-            <div class="rite-meta">
-              <span class="rite-numeral" aria-hidden="true">II.</span>
-              <div class="rite-desc">
-                <strong>Scan</strong>
-                <p>Detect demonstrated skills.</p>
-              </div>
-            </div>
-            <div class="rite-term">
-              <div class="os-panel active" data-os="unix" role="tabpanel"><pre><span class="cmd">gaia scan</span></pre></div>
-              <div class="os-panel" data-os="win" role="tabpanel"><pre><span class="cmd">py -m gaia_cli scan</span></pre></div>
-              <div class="os-panel" data-os="pipx" role="tabpanel"><pre><span class="cmd">gaia scan</span></pre></div>
-            </div>
-          </li>
-          <li class="rite-step" id="push-for-review">
-            <div class="rite-meta">
-              <span class="rite-numeral" aria-hidden="true">III.</span>
-              <div class="rite-desc">
-                <strong>Push</strong>
-                <p>Preview with <code>gaia push --dry-run</code>, then submit.</p>
-              </div>
-            </div>
-            <div class="rite-term">
-              <div class="os-panel active" data-os="unix" role="tabpanel"><pre><span class="cmd">gaia push</span></pre></div>
-              <div class="os-panel" data-os="win" role="tabpanel"><pre><span class="cmd">py -m gaia_cli push</span></pre></div>
-              <div class="os-panel" data-os="pipx" role="tabpanel"><pre><span class="cmd">gaia push</span></pre></div>
-            </div>
-          </li>
-        </ol>
-
-        <!-- Post-register: optional follow-ups that don't gate the contribution. -->
-        <details class="rite-steps-after">
-          <summary>Continue with Gaia <span class="rite-after-hint">Optional follow-ups</span></summary>
-          <ol class="rite-steps rite-steps--after" start="4">
-          <li class="rite-step">
-            <div class="rite-meta">
-              <span class="rite-numeral" aria-hidden="true">IV.</span>
-              <div class="rite-desc">
-                <strong>Bond your agent</strong>
-                <p>Give an MCP-compatible agent access to the Registry.</p>
-              </div>
-            </div>
-            <div class="rite-term">
-              <pre><span class="cmd">claude plugin install</span> <span class="str">skill-heaven@gaia-skill-heaven</span></pre>
-              <div class="qs-tip mt-sm"><span class="qs-tip-icon">💡</span><span>Skill Heaven bundles its own summon MCP server, so there is nothing to configure. Standalone <code>@gaia-research/mcp</code> was decommissioned on 2026-08-19. See <a href="/en/mcp-server.html" class="text-tier-basic">the MCP server guide</a> for details.</span></div>
-            </div>
-          </li>
-          <li class="rite-step">
-            <div class="rite-meta">
-              <span class="rite-numeral" aria-hidden="true">V.</span>
-              <div class="rite-desc">
-                <strong>Open the Terminal UI</strong>
-                <p>Browse Gaia without memorising commands.</p>
-              </div>
-            </div>
-            <div class="rite-term">
-              <div class="os-panel active" data-os="unix" role="tabpanel"><pre><span class="cmd">gaia</span></pre></div>
-              <div class="os-panel" data-os="win" role="tabpanel"><pre><span class="cmd">py -m gaia_cli</span></pre></div>
-              <div class="os-panel" data-os="pipx" role="tabpanel"><pre><span class="cmd">gaia</span></pre></div>
-              <div class="qs-tip mt-sm"><span class="qs-tip-icon">◇</span><span>The Terminal UI is experimental: keyboard-native, fuzzy searchable, and built for agent-driven work.</span></div>
-            </div>
-          </li>
-          </ol>
-        </details>
-      </div>
-
-      <!-- Path B — Delegate to an agent -->
-      <div class="path-b path-b--prompts" id="agent-path">
-        <div class="path-plate-num">Path B — Agent</div>
-        <h2>Prompt Your Agent</h2>
-        <p class="path-intro mt-sm">Your agent handles the mechanics and asks before submitting.</p>
-
-        <div class="agent-container">
-          <div class="agent-tabs" role="tablist" aria-label="Prompt options">
-            <button type="button" class="os-tab active" data-os="full-repo" onclick="switchOsTab(this)" role="tab" aria-selected="true">Full Repo</button>
-            <button type="button" class="os-tab" data-os="standalone" onclick="switchOsTab(this)" role="tab" aria-selected="false">Standalone Skills</button>
-          </div>
-
-          <div class="agent-repo-field" aria-label="Optional target repository">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
-            <input type="url" id="agentRepoInput" placeholder="https://github.com/owner/repo (optional)" autocomplete="off" spellcheck="false">
-          </div>
-
-          <div class="agent-panels">
-            <div class="os-panel active" data-os="full-repo" role="tabpanel">
-              <section class="agent-prompt" aria-labelledby="agentRepoTitle">
-                <pre id="agentRepoPrompt" class="agent-prompt-body">Work in my current repository and register it with Gaia. The Gaia CLI operates inside the target repository. If a target URL is provided and it is not already available locally, clone a temporary copy and work there.
-
-1. Read the current instructions at https://github.com/gaia-research/gaia-skill-tree. Install Gaia if missing; if it already exists, upgrade `gaia-cli` with its package manager before continuing. Print `gaia version` and report the install method used.
-2. Run `gaia init --yes` inside the target repository. If `.gaia/config.toml` already exists, inspect it first and ask before replacing it; only then use `gaia init --force --yes`.
-3. Run `gaia scan`. If scanning fails, stop and show the error rather than continuing with stale state.
-4. Run `gaia push --dry-run`. This must only print the proposed batch; do not open an issue or write an Intake submission.
-5. Summarise detected skills, proposed evidence, attribution, warnings, and exactly what the real push will submit.
-6. Ask: “Submit this Gaia Intake now? [Y/n]”
-7. Only after I confirm, run `gaia push --yes` and return the resulting Intake issue or pull-request URL. Never use `git commit` or `git push` on the target repository, and do not edit Registry data by hand.
-8. If a temporary clone was used, optionally ask if I want to delete it.</pre>
-              </section>
-            </div>
-
-            <div class="os-panel" data-os="standalone" role="tabpanel">
-              <div id="agentSkillFetcher" class="agent-skill-fetcher" hidden>
-                <div class="agent-skill-fetcher-header">
-                  <span class="agent-skill-fetcher-title">Found GitHub URL. Select skills to include?</span>
-                  <button type="button" id="fetchSkillsBtn" class="btn btn-ghost" style="padding:.2rem .6rem;font-size:.7rem;min-height:auto">Fetch SKILL.md files</button>
-                </div>
-                <div id="agentSkillTools" class="agent-skill-tools" hidden>
-                  <input type="text" id="agentSkillSearch" class="agent-skill-search" placeholder="Filter skills..." autocomplete="off">
-                  <div class="agent-skill-bulk">
-                    <button type="button" id="agentSkillSelectAll">All</button>
-                    <button type="button" id="agentSkillSelectNone">None</button>
-                  </div>
-                </div>
-                <div id="agentSkillCheckboxes" class="agent-skill-checkboxes"></div>
-              </div>
-              <section class="agent-prompt" aria-labelledby="agentStandaloneTitle">
-                <pre id="agentStandalonePrompt" class="agent-prompt-body">Prepare one standalone skill for Gaia Intake on my behalf. The Gaia CLI operates inside the target repository. If a target URL is provided and it is not already available locally, clone a temporary copy and work there.
-
-Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and follow `.github/ISSUE_TEMPLATE/new_skill_intake.yml` exactly.
-
-1. Determine my authenticated GitHub username with `gh api user --jq .login` and show it to me.
-2. Clarify the skill name, falsifiable capability, source repository, and any evidence I provide.
-3. Check the existing Registry for overlap before proposing a new kebab-case ID.
-4. Curate real, resolvable evidence. Include my supplied evidence, preserve its source, use GitHub `blob/` links rather than `tree/`, and never invent metrics or claims.
-5. Treat this as `self-made` and attribute the named submission to my authenticated GitHub username only if the sources confirm I am the Origin Contributor. If they indicate another origin, stop and explain the attribution conflict.
-6. Draft the complete Intake YAML, including `basic` or `fusion`, prerequisites, attribution, Grade B-or-better evidence, and the optional named block when valid. Validate it against the issue template; if Gaia is installed, also run `gaia push --from-file skills.yml --dry-run` and treat any failure as blocking.
-7. Before opening anything, summarise the proposed skill, attribution, evidence, exact issue title, and the validated YAML. Ask: “Open this skill Intake as @&lt;my-handle&gt;? [Y/n]”
-8. Only after I confirm, submit through the Skill Intake issue template—or run `gaia push --from-file skills.yml --yes`—and return the issue URL. Never use both routes, never commit or push to the target repository, and do not modify canonical Registry files directly.
-9. If a temporary clone was used, optionally ask if I want to delete it.</pre>
-              </section>
-            </div>
+        </div></div>
+      <div class="strip"><div class="wrap strip-in"><span><b>318</b>capabilities</span><span><b>437</b>named skills</span><span><b>53</b>contributors</span><span><b>3</b>Ultimate</span><span class="apex"><b>Apex</b>unclaimed</span><span>Ledger 24 Nov 2026</span></div></div>
+    </section>
+        <div class="fade" data-key="ygg"><section class="section" aria-labelledby="hall-h">
+      <div class="wrap hall">
+        <div class="stack gap-3">
+          <h2 class="h1" id="hall-h">Hall of Heroes</h2>
+          <p class="body">49 named skills stand in the Hall at four stars or more, each with the person who made it. 3 hold five and 46 hold four. The sixth rung, Apex, asks for six predicates at once, and no record has met them yet.</p>
+          <div class="row gap-3 wrapx">
+            <a class="btn btn-ghost" href="heroes/">Enter the Hall</a>
+            <a class="link" href="u/">All 53 contributors <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
           </div>
         </div>
-        <p class="agent-prompt-warning">
-          <svg class="ico" width="13" height="13" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
-          <span>Always review an agent's proposed plan before giving it permission to push.</span>
-        </p>
+        <div class="pedestals">
+          <div class="ped">
+        <a class="ped-open" href="named/report.html?id=garrytan%2Fgstack" aria-label="Open garrytan/gstack, Ultimate, five stars"></a>
+        <div class="ped-av">
+          <img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=264" alt="" width="132" height="132" loading="lazy" decoding="async">
+          <img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async">
+          <img class="md" src="assets/ascension-overdrive/aov4-c5-suite-ultimate-badge.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+        </div>
+        <div class="meta">
+          <span class="sk-name" data-l="5" data-b="suite">/gstack</span>
+          <a class="handle small" href="u/garrytan/">@garrytan</a>
+          <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+          <span class="row gap-1"><span class="metal" data-g="S">S · 356.11</span></span>
+        </div>
+        <button class="ped-share plaque__share-btn" type="button" data-skill-id="garrytan/gstack" aria-label="Share the /gstack plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+      </div><div class="ped">
+        <a class="ped-open" href="named/report.html?id=safishamsi%2Fgraphify" aria-label="Open safishamsi/graphify, Unique Ultimate, five stars"></a>
+        <div class="ped-av">
+          <img class="ph" src="https://avatars.githubusercontent.com/safishamsi?s=264" alt="" width="132" height="132" loading="lazy" decoding="async">
+          <img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async">
+          <img class="md" src="assets/ascension-overdrive/aov4-d5-unique-ultimate-badge.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+        </div>
+        <div class="meta">
+          <span class="sk-name" data-l="5" data-b="unique">/graphify</span>
+          <a class="handle small" href="u/safishamsi/">@safishamsi</a>
+          <span class="rk" data-l="5" data-b="unique">Unique Ultimate · 5★</span>
+          <span class="row gap-1"><span class="metal" data-g="S">S · 318.14</span></span>
+        </div>
+        <button class="ped-share plaque__share-btn" type="button" data-skill-id="safishamsi/graphify" aria-label="Share the /graphify plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+      </div><div class="ped">
+        <a class="ped-open" href="named/report.html?id=mattpocock%2Fskills" aria-label="Open mattpocock/skills, Ultimate, five stars"></a>
+        <div class="ped-av">
+          <img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=264" alt="" width="132" height="132" loading="lazy" decoding="async">
+          <img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async">
+          <img class="md" src="assets/ascension-overdrive/aov4-c5-suite-ultimate-badge.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+        </div>
+        <div class="meta">
+          <span class="sk-name" data-l="5" data-b="suite">/skills</span>
+          <a class="handle small" href="u/mattpocock/">@mattpocock</a>
+          <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+          <span class="row gap-1"><span class="metal" data-g="S">S · 280.39</span></span>
+        </div>
+        <button class="ped-share plaque__share-btn" type="button" data-skill-id="mattpocock/skills" aria-label="Share the /skills plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
       </div>
-
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section id="review-showcase" class="reveal review-showcase-section" data-section="review-showcase">
-    <h2>How Your Skills Get Reviewed</h2>
-    <p class="section-sub">Every contribution undergoes rigorous programmatic and contributor checks before merge, ensuring registry integrity. "Simulate Review" below replays a scripted sample run; the skill, issue number and verdicts are illustrative, not a real submission.</p>
-
-    <!-- Simulator Button Control -->
-    <div class="review-sim-controls">
-      <button class="review-sim-btn" id="startReviewSimBtn">Simulate Review</button>
-    </div>
-
-    <!-- Review CLI & GitHub Issue Simulator Layout -->
-    <div class="review-sim-layout">
-      <!-- Left side: Contributor CLI -->
-      <div class="review-sim-wrapper">
-        <div class="review-sim-header">
-          <div class="review-sim-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+          <div class="ped apex" aria-label="Apex, six stars, unclaimed">
+            <div class="ped-av"><img src="assets/ascension-overdrive/aov4-c6-suite-apex-badge.webp" alt="" width="132" height="132" loading="lazy"></div>
+            <div class="meta"><span class="sk-name apex-name">Apex · 6★</span><span class="fine">Unclaimed</span><span class="fine">Six predicates, all at once</span></div>
           </div>
-          <div class="review-sim-title">gaia-local-cli.sh</div>
-        </div>
-        <div class="review-sim-body" id="localSimConsole">
-          <div class="line system">> Local command-line terminal. Awaiting simulation trigger...</div>
         </div>
       </div>
-
-      <!-- Right side: Reviewer Gate -->
-      <div class="review-sim-wrapper">
-        <div class="review-sim-header">
-          <div class="review-sim-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+    </section><section class="section section-flush" aria-label="Leaderboard"><div class="wrap lbx cmp"><div class="lbx-head"><h2 class="h2">Leaderboard</h2><a class="btn btn-ghost" href="trust/leaderboard/">Full leaderboard <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+        <div class="ctl">
+          <div class="tabs" role="tablist" aria-label="Filter by evidence type"><button role="tab" type="button" aria-selected="true" data-act="lb:tab" data-tab="all">All</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="peer-review">Peer review</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="repo-own">Repo</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="github-stars-own">Stars</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="social-signal">Social</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="benchmark-result">Benchmark</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="arxiv">arXiv</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="verifier-attestation">Verifier</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="proxy-containment">Proxy</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="fusion-recipe">Fusion</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="self-attestation">Self</button></div>
+          <div class="ctl-row">
+            <span class="cnt" aria-live="polite"><b>346</b> of 346 skills</span>
+            <label class="field"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg><input type="search" placeholder="Search skills" aria-label="Search skills" value="" data-input="lb:q" autocomplete="off"></label>
+            
           </div>
-          <div class="review-sim-title">github-actions-reviewer.sh</div>
+          
+          <div class="leg" aria-label="Bar colour is star rank"><span class="r2"><i></i>2★ (241)</span><span class="r3"><i></i>3★ (56)</span><span class="r4"><i></i>4★ (11)</span><span class="u4"><i></i>Unique 4★ (35)</span><span class="r5"><i></i>5★ (2)</span><span class="u5"><i></i>Unique 5★ (1)</span></div>
         </div>
-        <div class="review-sim-body" id="remoteSimConsole">
-          <div class="line system">> Remote review gateway terminal. Awaiting simulation trigger...</div>
+        <div class="chart">
+          <div class="yax" style="height: 250px" aria-hidden="true"><b style="bottom: 0px">0</b><b style="bottom: 63px">100</b><b style="bottom: 125px">200</b><b style="bottom: 188px">300</b><b style="bottom: 250px">400</b></div>
+          <div class="scr" data-scroller>
+            <div class="plot" style="height: 250px">
+              <i class="gl" style="bottom: 0px"></i><i class="gl" style="bottom: 63px"></i><i class="gl" style="bottom: 125px"></i><i class="gl" style="bottom: 188px"></i><i class="gl" style="bottom: 250px"></i>
+              <a class="bar r5 " href="named/report.html?id=garrytan%2Fgstack" style="height: 223px" aria-label="garrytan/gstack, 5 stars, 356.1 Trust Magnitude, grade S, Origin" data-bar="0">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">gstack</span>
+        </a><a class="bar u5 " href="named/report.html?id=safishamsi%2Fgraphify" style="height: 199px" aria-label="safishamsi/graphify, 5 stars, 318.1 Trust Magnitude, grade S, Origin" data-bar="1">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/safishamsi?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">graphify</span>
+        </a><a class="bar r5 " href="named/report.html?id=mattpocock%2Fskills" style="height: 175px" aria-label="mattpocock/skills, 5 stars, 280.4 Trust Magnitude, grade S, Origin" data-bar="2">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">skills</span>
+        </a><a class="bar r3 " href="named/report.html?id=panniantong%2Fagent-reach" style="height: 163px" aria-label="panniantong/agent-reach, 3 stars, 260.8 Trust Magnitude, grade A, Origin" data-bar="3">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/panniantong?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">agent-reach</span>
+        </a><a class="bar u4 " href="named/report.html?id=nextlevelbuilder%2Fui-ux-pro-max" style="height: 142px" aria-label="nextlevelbuilder/ui-ux-pro-max, 4 stars, 227.5 Trust Magnitude, grade A, Origin" data-bar="4">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nextlevelbuilder?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ui-ux-pro-max</span>
+        </a><a class="bar u4 " href="named/report.html?id=dietrichgebert%2Fponytail" style="height: 141px" aria-label="dietrichgebert/ponytail, 4 stars, 225.4 Trust Magnitude, grade A, Origin" data-bar="5">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/dietrichgebert?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ponytail</span>
+        </a><a class="bar r4 " href="named/report.html?id=obra%2Fsuperpowers" style="height: 138px" aria-label="obra/superpowers, 4 stars, 221.5 Trust Magnitude, grade A, Origin" data-bar="6">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">superpowers</span>
+        </a><a class="bar r4 " href="named/report.html?id=mattpocock%2Fmisc" style="height: 138px" aria-label="mattpocock/misc, 4 stars, 220.9 Trust Magnitude, grade A, Origin" data-bar="7">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">misc</span>
+        </a><a class="bar u4 " href="named/report.html?id=mvanhorn%2Flast30days" style="height: 129px" aria-label="mvanhorn/last30days, 4 stars, 205.8 Trust Magnitude, grade A, Origin" data-bar="8">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mvanhorn?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">last30days</span>
+        </a><a class="bar u4 " href="named/report.html?id=addy-osmani%2Fcode-simplification" style="height: 119px" aria-label="addy-osmani/code-simplification, 4 stars, 189.9 Trust Magnitude, grade A, Origin" data-bar="9">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">code-simplification</span>
+        </a><a class="bar u4 " href="named/report.html?id=anthropics%2Fbrand-guidelines" style="height: 116px" aria-label="anthropics/brand-guidelines, 4 stars, 184.9 Trust Magnitude, grade A, Origin" data-bar="10">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">brand-guidelines</span>
+        </a><a class="bar r4 " href="named/report.html?id=addy-osmani%2Fagent-skills" style="height: 110px" aria-label="addy-osmani/agent-skills, 4 stars, 176.0 Trust Magnitude, grade A, Origin" data-bar="11">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">agent-skills</span>
+        </a><a class="bar r4 " href="named/report.html?id=ruvnet%2Fruflo" style="height: 110px" aria-label="ruvnet/ruflo, 4 stars, 175.3 Trust Magnitude, grade A, Origin" data-bar="12">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ruflo</span>
+        </a><a class="bar r4 " href="named/report.html?id=leonxlnx%2Ftaste-skill" style="height: 109px" aria-label="leonxlnx/taste-skill, 4 stars, 174.7 Trust Magnitude, grade A, Origin" data-bar="13">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">taste-skill</span>
+        </a><a class="bar r4 " href="named/report.html?id=t3dotgg%2Ftstack" style="height: 108px" aria-label="t3dotgg/tstack, 4 stars, 172.4 Trust Magnitude, grade A, Origin" data-bar="14">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">tstack</span>
+        </a><a class="bar r4 " href="named/report.html?id=heygen-com%2Fhyperframes" style="height: 107px" aria-label="heygen-com/hyperframes, 4 stars, 171.9 Trust Magnitude, grade A, Origin" data-bar="15">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/heygen-com?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">hyperframes</span>
+        </a><a class="bar u4 " href="named/report.html?id=pbakaus%2Fimpeccable" style="height: 107px" aria-label="pbakaus/impeccable, 4 stars, 171.3 Trust Magnitude, grade A" data-bar="16">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/pbakaus?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">impeccable</span>
+        </a><a class="bar r4 " href="named/report.html?id=gsd-build%2Fget-shit-done" style="height: 106px" aria-label="gsd-build/get-shit-done, 4 stars, 169.3 Trust Magnitude, grade A" data-bar="17">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gsd-build?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">get-shit-done</span>
+        </a><a class="bar u4 " href="named/report.html?id=vercel-labs%2Fvercel-react-best-practices" style="height: 102px" aria-label="vercel-labs/vercel-react-best-practices, 4 stars, 163.2 Trust Magnitude, grade A, Origin" data-bar="18">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/vercel-labs?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">vercel-react-best-practices</span>
+        </a><a class="bar u4 " href="named/report.html?id=wheresryan22%2Fanatomy" style="height: 98px" aria-label="wheresryan22/anatomy, 4 stars, 157.5 Trust Magnitude, grade A, Origin" data-bar="19">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/wheresryan22?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">anatomy</span>
+        </a><a class="bar u4 " href="named/report.html?id=mksglu%2Fcontext-mode" style="height: 97px" aria-label="mksglu/context-mode, 4 stars, 154.7 Trust Magnitude, grade A, Origin" data-bar="20">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mksglu?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">context-mode</span>
+        </a><a class="bar u4 " href="named/report.html?id=trailhq%2Fgraft" style="height: 91px" aria-label="trailhq/graft, 4 stars, 145.2 Trust Magnitude, grade A, Origin" data-bar="21">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/trailhq?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">graft</span>
+        </a><a class="bar u4 " href="named/report.html?id=latent-spaces%2Fbrag" style="height: 90px" aria-label="latent-spaces/brag, 4 stars, 144.5 Trust Magnitude, grade A, Origin" data-bar="22">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/latent-spaces?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">brag</span>
+        </a><a class="bar u4 " href="named/report.html?id=leonxlnx%2Fcook" style="height: 89px" aria-label="leonxlnx/cook, 4 stars, 142.7 Trust Magnitude, grade A, Origin" data-bar="23">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">cook</span>
+        </a><a class="bar u4 " href="named/report.html?id=cathrynlavery%2Fdiagram-design" style="height: 83px" aria-label="cathrynlavery/diagram-design, 4 stars, 132.7 Trust Magnitude, grade A, Origin" data-bar="24">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/cathrynlavery?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">diagram-design</span>
+        </a><a class="bar u4 " href="named/report.html?id=nvidia%2Faccelerated-computing-cudf" style="height: 82px" aria-label="nvidia/accelerated-computing-cudf, 4 stars, 131.1 Trust Magnitude, grade A, Origin" data-bar="25">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nvidia?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">accelerated-computing-cudf</span>
+        </a><a class="bar u4 " href="named/report.html?id=ayghri%2Fi-have-adhd" style="height: 81px" aria-label="ayghri/i-have-adhd, 4 stars, 130.2 Trust Magnitude, grade A, Origin" data-bar="26">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ayghri?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">i-have-adhd</span>
+        </a><a class="bar u4 " href="named/report.html?id=t3dotgg%2Fcouncil" style="height: 81px" aria-label="t3dotgg/council, 4 stars, 129.9 Trust Magnitude, grade A, Origin" data-bar="27">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">council</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fanimate" style="height: 81px" aria-label="emilkowalski/animate, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="28">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">animate</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fanimate-expo" style="height: 81px" aria-label="emilkowalski/animate-expo, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="29">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">animate-expo</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fanimation-performance" style="height: 81px" aria-label="emilkowalski/animation-performance, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="30">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">animation-performance</span>
+        </a><a class="bar r2 " href="named/report.html?id=emilkowalski%2Fapple-design" style="height: 81px" aria-label="emilkowalski/apple-design, 2 stars, 129.7 Trust Magnitude, grade A" data-bar="31">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">apple-design</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fbreak-ui" style="height: 81px" aria-label="emilkowalski/break-ui, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="32">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">break-ui</span>
+        </a><a class="bar r2 " href="named/report.html?id=emilkowalski%2Femil-design-eng" style="height: 81px" aria-label="emilkowalski/emil-design-eng, 2 stars, 129.7 Trust Magnitude, grade A" data-bar="33">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">emil-design-eng</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Ffind-animation-opportunities" style="height: 81px" aria-label="emilkowalski/find-animation-opportunities, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="34">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">find-animation-opportunities</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fimprove-animations" style="height: 81px" aria-label="emilkowalski/improve-animations, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="35">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">improve-animations</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fmobile-native" style="height: 81px" aria-label="emilkowalski/mobile-native, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="36">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">mobile-native</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fprototype" style="height: 81px" aria-label="emilkowalski/prototype, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="37">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">prototype</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Freview-animations" style="height: 81px" aria-label="emilkowalski/review-animations, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="38">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">review-animations</span>
+        </a><a class="bar u4 " href="named/report.html?id=emilkowalski%2Fwrite-swift" style="height: 81px" aria-label="emilkowalski/write-swift, 4 stars, 129.7 Trust Magnitude, grade A, Origin" data-bar="39">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">write-swift</span>
+        </a>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div class="otip"><img src="assets/origin-wreath-gold.svg" alt="" width="28" height="28" style="width:28px;height:28px;flex:none"><p class="fine"><b style="color:var(--ink-2)">Origin skills</b> are the current highest-merit implementation of a generic skill, chosen automatically. Tied top contenders share Origin. They carry the golden wreath on the avatar.</p></div>
+        
+      </div></section></div>
+        <section class="section section-flush" aria-labelledby="begin-h" id="begin">
+      <div class="wrap console">
+        <div class="stack gap-3">
+          <h2 class="h2" id="begin-h">Put your skills on the record</h2>
+          <p class="body">Scan your own repository, see which skills and fusions you already hold, then propose them to canon. Rank is assigned by review, never self-declared.</p>
+        </div>
+        <div class="console-box">
+          <div class="tabs" role="tablist" aria-label="Ways to begin"><button role="tab" type="button" id="begin-tab-install" aria-controls="begin-panel" aria-selected="true" data-act="tab" data-tab="install">Install the CLI</button><button role="tab" type="button" id="begin-tab-submit" aria-controls="begin-panel" aria-selected="false" data-act="tab" data-tab="submit">Submit a repo</button><button role="tab" type="button" id="begin-tab-prompt" aria-controls="begin-panel" aria-selected="false" data-act="tab" data-tab="prompt">Prompt your agent</button></div>
+          <div class="console-body" role="tabpanel" id="begin-panel" aria-labelledby="begin-tab-install"><div class="code" role="group" aria-label="Install commands"><button class="copy copy-block" type="button" data-copy aria-label="Copy the install commands">Copy</button><span class="ln c-cmt"># install, then read your own repo</span><span class="ln"><span class="c-cmd">curl</span> -fsSL https://gaiaskilltree.com/install.sh | sh</span><span class="ln"><span class="c-cmd">gaia</span> init</span><span class="ln"><span class="c-cmd">gaia</span> scan   <span class="c-cmt"># skills and fusions you already hold</span></span><span class="ln"><span class="c-cmd">gaia</span> tree   <span class="c-cmt"># renders your tree locally</span></span></div>
+        <p class="fine">Nothing leaves your machine until you run gaia push. <a class="link" href="en/getting-started.html">Getting started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a></p></div>
         </div>
       </div>
+    </section>
+        <section class="section section-flush" aria-labelledby="rev-h">
+      <div class="wrap">
+        <div class="section-head"><div>
+          <h2 class="h2" id="rev-h">How a skill is reviewed</h2>
+          <p class="body">Five stations, in order. Two of them are human gates. Every station leaves an event on the skill's timeline.</p>
+        </div></div>
+        <ol class="assay"><li class=""><span class="no">1</span><div class="stack gap-1"><h3 class="h4">Intake</h3><p class="small">gaia push opens a proposal. Nothing is ranked yet.</p></div></li><li class="human"><span class="no">2</span><div class="stack gap-1"><h3 class="h4">Topology review</h3><p class="small">A curator approves where the skill sits in the tree.</p></div></li><li class=""><span class="no">3</span><div class="stack gap-1"><h3 class="h4">Evidence pipeline</h3><p class="small">Stars, benchmarks, an adversarial audit and link checks.</p></div></li><li class=""><span class="no">4</span><div class="stack gap-1"><h3 class="h4">Ingest and appraise</h3><p class="small">Verified rows land; Trust Magnitude is computed.</p></div></li><li class="human"><span class="no">5</span><div class="stack gap-1"><h3 class="h4">Calibration</h3><p class="small">Canon sets the rank, within the grade&#39;s ceiling.</p></div></li></ol>
+      </div>
+    </section>
+<!-- gaia:atlas-end:top -->
     </div>
 
-    <div class="review-sim-cta-container">
-      <a href="codex.html" class="btn btn-ghost">Read Full Curation Codex →</a>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ─── ASCENSION CYCLE · OVERDRIVE v4 (Cosmic Y-Fork Edition, Issue #998) ─── -->
-  <div class="ascension-frame" aria-label="Ascension Overdrive locked section">
-    <span class="ascension-frame-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Ascension Overdrive · locked · live section, unchanged</span>
+  <!-- ─── ASCENSION CYCLE · OVERDRIVE v4 (the live section, unchanged). Yggdrasil only: Arbor shows no rank ladder. ─── -->
+  <div data-world-only="ygg">
+  <div class="ascension-frame">
     <div class="ascension-frame-window" id="ascension-window">
   <section id="ascension" class="aov" data-section="ascension" aria-labelledby="aov-title">
     <div class="aov-atmosphere" aria-hidden="true">
@@ -1147,172 +610,80 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
     </div>
     <div class="ascension-frame-controls" hidden><button type="button" aria-controls="ascension-window" aria-expanded="true">Collapse the section</button></div>
   </div>
+  </div>
 
-  <div class="section-divider"></div>
+    <div class="atlas" data-atlas-slot="bottom">
+<!-- gaia:atlas-start:bottom -->
+<section class="section" aria-labelledby="ev-h">
+      <div class="wrap stack gap-4">
+        <div class="section-head" style="margin-bottom: 0">
+          <div>
+            <h2 class="h2" id="ev-h">Evidence, graded like metal</h2>
+            <p class="body">Every evidence row carries a grade. The metal shows it at a glance, the same in every Tree: Platinum, Gold, Silver, Bronze, or ungraded.</p>
+          </div>
+          <a class="link" href="evidence/">Open the Evidence Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+        </div>
+        <div class="alloy" role="img" aria-label="Evidence grade distribution: Platinum 1, Gold 161, Silver 291, Bronze 174, Ungraded 156">
+          <div class="ingot" data-g="S" style="flex: 1 1 0"></div><div class="ingot" data-g="A" style="flex: 161 1 0"></div><div class="ingot" data-g="B" style="flex: 291 1 0"></div><div class="ingot" data-g="C" style="flex: 174 1 0"></div><div class="ingot" data-g="-" style="flex: 156 1 0"></div>
+        </div>
+        <div class="metals">
+          <div><span class="metal" data-g="S" style="align-self: flex-start">Platinum</span><span class="num metal-n">1</span><span class="fine">0.1% of 783 named-skill rows</span></div><div><span class="metal" data-g="A" style="align-self: flex-start">Gold</span><span class="num metal-n">161</span><span class="fine">20.6% of 783 named-skill rows</span></div><div><span class="metal" data-g="B" style="align-self: flex-start">Silver</span><span class="num metal-n">291</span><span class="fine">37.2% of 783 named-skill rows</span></div><div><span class="metal" data-g="C" style="align-self: flex-start">Bronze</span><span class="num metal-n">174</span><span class="fine">22.2% of 783 named-skill rows</span></div><div><span class="metal" data-g="-" style="align-self: flex-start">Ungraded</span><span class="num metal-n">156</span><span class="fine">19.9% of 783 named-skill rows</span></div>
+        </div>
+      </div>
+    </section><section class="section section-flush" aria-labelledby="rep-h">
+      <div class="wrap reports">
+        <div class="rep-feature">
+          <div class="stack gap-2">
+            <span class="hud">Meta Report · 31 Oct 2026</span>
+            <h2 class="h2 rep-title" id="rep-h">Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover</h2>
+          </div>
+          <div class="row gap-3 wrapx">
+            <a class="link" href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html">Read the report <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+            <a class="link" href="changelog/">Full changelog of skills <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+          </div>
+        </div>
+        <ul class="rep-list">
+          <li><span class="hud">25 Sep 2026</span><a class="rep-link" href="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html">Discovery Is Not Admission: What 95 Agent-Skill Candidates Taught Us</a></li><li><span class="hud">13 Sep 2026</span><a class="rep-link" href="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html">September Mid-Cycle Update: Frozen Ranks, Upstream Sync, and the Four-Tier Audit</a></li><li><span class="hud">10 Sep 2026</span><a class="rep-link" href="meta/reports/2026-09-10-september-9-rank-calibration.html">September 9 Rank Calibration</a></li><li><span class="hud">7 Sep 2026</span><a class="rep-link" href="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html">September 2026 Intake Wave: Evidence Before Promotion</a></li><li><span class="hud">5 Sep 2026</span><a class="rep-link" href="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html">Yggdrasil III Meta Shift: Structural Provenance, Logarithmic Adoption, and the Full S-Grade &amp; Leaderboard Recalibration</a></li>
+          <li><span class="hud">Archive</span><a class="link" href="meta.html">All 24 meta reports <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a></li>
+        </ul>
+      </div>
+    </section>
+        <section class="section-tight" aria-labelledby="obs-h" id="threshold">
+      <div class="wrap stack gap-3">
+        <div class="row gap-3 wrapx obs-head">
+          <h2 class="h3" id="obs-h">One house, three rooms</h2>
+          <a class="link" href="observatory/">Enter the Observatory <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+        </div>
+        <div class="threshold">
+          <div class="aperture"><i class="slit slit-tree"></i><span class="hud">gaiaskilltree.com</span><h3 class="h3 room">Gaia Skill Tree</h3><p class="small">The record. Skills, evidence, standing.</p></div>
+          <div class="aperture"><i class="slit slit-research"></i><span class="hud">research.gaiaskilltree.com</span><h3 class="h3 room">Gaia Research</h3><p class="small">The laboratory. Benchmarks and methods.</p></div>
+          <div class="aperture"><i class="slit slit-heaven"></i><span class="hud">Skill Heaven</span><h3 class="h3 room">Gaia Skill Heaven</h3><p class="small">The runtime. One skill, summoned when needed.</p></div>
+        </div>
+      </div>
+    </section>
+        <p class="wx-live" aria-live="polite" data-wx-live></p><div class="wxfx" data-wxfx data-keep aria-hidden="true"><i class="fx-sheet"></i><i class="fx-sheet2"></i><i class="fx-burst"></i><i class="fx-wedge"></i><i class="fx-wedge2"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-scan"></i><i class="fx-mark"></i><b class="fx-stamp">Ultra</b></div>
+<!-- gaia:atlas-end:bottom -->
+    </div>
+  </main>
 
-  <!-- ─── EVIDENCE GRADE ─── -->
-  <!-- Restored from pre-merge 6d1a1311:docs/index.html L729-771, recalibrated
-       to G7 Trust Magnitude thresholds (founder/handovers/G7_TRUST_TAXONOMY_RFC.md
-       §0, on dev/orchestrator-phase1-closeout). Per-row Evidence Grade and
-       skill-level Overall Trust Grade are both canonical at different layers;
-       this homepage section communicates the aggregate scale. Reuses
-       .grade-bar / .grade-segment from styles.css L10281+. -->
-  <section id="evidence-cycle" class="reveal evidence-cycle-section" data-section="evidence-cycle">
-    <h2>Evidence Grade</h2>
-    <p class="section-sub">A skill earns its Overall Trust Grade by the strength of the evidence behind it. Four tiers (Bronze, Silver, Gold, Platinum) mark the aggregate Trust Magnitude that a skill's evidence pool reaches.</p>
-    <div class="grade-bar">
-      <div class="grade-row">
-        <div class="grade-segment grade-plat"><span class="grade-label">Platinum (S) ≥ 250 trust</span></div>
+  <!-- ─── TREE DIALOG ─── -->
+  <a id="tree" tabindex="-1" aria-hidden="true"></a>
+  <dialog id="treeDialog" class="tree-dialog" aria-labelledby="treeDialogTitle">
+    <div class="tree-dialog-inner">
+      <div class="tree-dialog-header">
+        <div id="treeDialogTitle" class="tree-dialog-title">Gaia Skill Tree</div>
+        <div class="tree-dialog-actions">
+          <button type="button" class="tree-act-btn" id="treeCopyBtn">Copy</button>
+          <button type="button" class="tree-act-btn" id="treeDownloadBtn">Download</button>
+          <button type="button" class="tree-close-x" id="treeCloseBtn" aria-label="Close tree">✕</button>
+        </div>
       </div>
-      <div class="grade-row">
-        <div class="grade-segment grade-gold"><span class="grade-label">Gold (A) ≥ 100 trust</span></div>
-      </div>
-      <div class="grade-row">
-        <div class="grade-segment grade-silver"><span class="grade-label">Silver (B) ≥ 50 trust</span></div>
-      </div>
-      <div class="grade-row">
-        <div class="grade-segment grade-bronze"><span class="grade-label">Bronze (C) ≥ 20 trust</span></div>
-      </div>
-      <div class="grade-row">
-        <div class="grade-segment grade-ungraded"><span class="grade-label">Ungraded</span></div>
+      <div class="tree-dialog-body">
+        <pre id="treeDialogPre">Loading…</pre>
       </div>
     </div>
-    <p class="section-sub" style="max-width:680px;margin:1.5rem auto 0;font-size:14px;">Each piece of evidence (a repo, a benchmark, a peer-reviewed paper) earns its own per-row Evidence Grade. The numbers above are the aggregate Trust Magnitude thresholds the rows must combine to clear. See the methodology report for the full formula.</p>
-    <div style="margin-top:2.5rem;text-align:center;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="evidence/" class="btn btn-ghost"
-        style="text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:0.4rem;">
-        <svg class="ico" width="13" height="13" aria-hidden="true">
-          <use href="assets/icons.svg#seal-diamond"></use>
-        </svg>
-        Evidence Library →
-      </a>
-      <a href="trust/"
-        class="btn btn-ghost"
-        style="text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:0.4rem;">
-        <svg class="ico" width="13" height="13" aria-hidden="true">
-          <use href="assets/icons.svg#info"></use>
-        </svg>
-        Read Trust Methodology →
-      </a>
-      <a href="benchmarks/"
-        class="btn btn-ghost"
-        style="text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:0.4rem;">
-        <svg class="ico" width="13" height="13" aria-hidden="true">
-          <use href="assets/icons.svg#sort-arrows"></use>
-        </svg>
-        Benchmarks →
-      </a>
-      <a href="reports/"
-        class="btn btn-ghost"
-        style="text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:0.4rem;">
-        <svg class="ico" width="13" height="13" aria-hidden="true">
-          <use href="assets/icons.svg#info"></use>
-        </svg>
-        Weekly Reports →
-      </a>
-    </div>
-  </section>
+  </dialog>
 
-  <div class="section-divider"></div>
-
-  <!-- ─── META REPORTS ─── -->
-  <!-- Lifted out of #paths so the home page reads top-down as
-       hero → heroes → trust → paths → review → ascension → evidence → meta. The list itself is
-       unchanged; only its DOM parent moved. -->
-  <section id="meta-reports" class="reveal" data-section="meta">
-    <h2>Meta Reports</h2>
-    <p class="section-sub">Recent registry curation, schema migrations, and audit passes.</p>
-    <div class="path-meta-queue" id="meta-report-callout">
-      <!-- gaia-posts-start -->
-          <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="pmq-post">
-            <span class="pmq-label">Meta Report</span>
-            <h4 class="pmq-title">Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover <span class="meta-peek-arrow" style="float: right;">↗</span></h4>
-            <p class="pmq-summary">Yggdrasil IV makes trust challenge-driven and reversible. Four real challenges ran in October and none was admitted. Explore every rating that moved, every skill that changed, and the audit behind it.</p>
-          </a>
-          <a href="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" class="pmq-post">
-            <span class="pmq-label">Engineering note</span>
-            <h4 class="pmq-title">Discovery Is Not Admission: What 95 Agent-Skill Candidates Taught Us <span class="meta-peek-arrow" style="float: right;">↗</span></h4>
-            <p class="pmq-summary">Five upstream release streams produced 95 candidate skills. A reviewed integration accepted 38, mapped 40 to existing capabilities, omitted 17, and deferred none.</p>
-          </a>
-          <a href="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" class="pmq-post">
-            <span class="pmq-label">Registry Update</span>
-            <h4 class="pmq-title">September Mid-Cycle Update: Frozen Ranks, Upstream Sync, and the Four-Tier Audit <span class="meta-peek-arrow" style="float: right;">↗</span></h4>
-            <p class="pmq-summary">What changed in the registry between v8.7 and v8.12: two new skills admitted (trailhq/graft at 4★), four skills disentangled from an unrelated purge and restored — Matt Pocock's trio to 3★ and rico-favor/implement-with-discernment to 1★ — six suites synchronized to upstream releases, 48 rank recalibrations, and the Four-Tier Audit Taxonomy that now governs how skills are evaluated.</p>
-          </a>
-          <!-- gaia-posts-end -->
-      <a class="pmq-changelog-btn" href="changelog/">Open Meta Changelog →</a>
-    </div>
-    <div class="meta-reports-cta">
-      <a href="meta.html" class="btn btn-unique">
-        <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
-        Open All Reports →
-      </a>
-    </div>
-  </section>
-
-  <!-- ─── ECOSYSTEM POINTER ───────────────────────────────────────────────
-       A POINTER, not an explainer. The canonical ecosystem surface lives on
-       Gaia Research; this section names the three and links out, and must not
-       grow into a second telling of the same story.
-
-       Skill Heaven is the runtime umbrella that houses Skill Zero (clean
-       launcher) and Skill Hell (exploratory summon). -->
-  <section id="ecosystem" class="reveal eco-pointer" data-section="ecosystem" aria-labelledby="ecoTitle">
-    <h2 id="ecoTitle">Gaia is three names</h2>
-    <p class="section-sub">Research proves it, the registry records it, the launcher runs it. The Skill Tree is the record.</p>
-    <ul class="eco-row">
-      <li class="eco-name">
-        <span class="eco-state" style="color:var(--research-blue)">Room 01 · The laboratory</span>
-        <strong>Gaia Research</strong>
-        <p class="eco-desc">The open lab measuring cost, quality, and failure, publishing the HH Index and ledger.</p>
-        <a class="eco-link" href="https://research.gaiaskilltree.com" target="_blank" rel="noopener" style="color:var(--research-blue)">Read the method ↗</a>
-      </li>
-      <li class="eco-name eco-name--here">
-        <span class="eco-state" style="color:var(--apex-gold)">Room 02 · You are here</span>
-        <strong>Gaia Skill Tree</strong>
-        <p class="eco-desc">The permanent public record of verified capabilities, origins, stars, and progression trails.</p>
-        <a class="eco-link" href="#paths" style="color:var(--apex-gold)">Browse the registry ↓</a>
-      </li>
-      <li class="eco-name eco-name--heaven">
-        <span class="eco-state" style="color:#c084fc">Room 03 · The runtime umbrella</span>
-        <strong>Gaia Skill Heaven</strong>
-        <p class="eco-desc">Houses Skill Zero (clean launcher) and Skill Hell (exploratory summon) on one unified axis.</p>
-        <a class="eco-link" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noopener" style="color:#c084fc">Visit Skill Heaven ↗</a>
-      </li>
-    </ul>
-    <a class="btn btn-ghost eco-cta" href="observatory/">
-      Enter the Observatory
-      <span class="eco-cta-arrow" aria-hidden="true">↗</span>
-    </a>
-    <style>
-      .eco-pointer{max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,4vw,2.5rem);text-align:center}
-      .eco-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 1.75rem;padding:0}
-      .eco-name{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);padding:1.25rem 1.1rem;text-align:left;border-radius:2px}
-      .eco-name strong{display:block;margin:.35rem 0 .45rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:var(--text)}
-      .eco-desc{font-size:.85rem;line-height:1.45;color:var(--muted);margin:0 0 1rem;flex-grow:1}
-      .eco-link{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;font-weight:600}
-      .eco-link:hover{text-decoration:underline}
-      .eco-state{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-      .eco-name--here{border-color:rgba(var(--apex-gold-rgb),.5);background:rgba(var(--apex-gold-rgb),.03)}
-      .eco-name--heaven{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.03)}
-      .eco-cta{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-size:13px;color:var(--research-blue);font-family:var(--font-research);font-weight:700}
-      .eco-cta-arrow{font-size:.85em;opacity:.75;transition:transform .28s cubic-bezier(0.16,1,0.3,1)}
-      .eco-cta:hover .eco-cta-arrow{transform:translate(2px,-2px);opacity:1}
-      @media (max-width:800px){.eco-row{grid-template-columns:1fr}}
-    </style>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="home-observatory" aria-labelledby="home-observatory-title">
-    <h2 id="home-observatory-title">The Observatory</h2>
-    <p>Explore the three rooms of the Gaia ecosystem.</p>
-    <a href="observatory/">Enter the Observatory →</a>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ─── FOOTER ─── -->
   <div id="site-footer-mount"></div>
   <script src="js/site-footer.js?v=9.5.1"></script>
 
@@ -1361,266 +732,35 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
     </div>
   </div>
 
-  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-    <svg class="ico" width="20" height="20" aria-hidden="true"><use href="assets/icons.svg#arrow-up"/></svg>
-  </button>
-
   <!-- ─── SCRIPTS ─── -->
-  <!-- icons.js already loaded in <head> so gaiaIcon() is available before any of these. -->
-  <script src="js/arbor-scene.js?v=9.5.1" defer></script>
-  <script src="js/arbor-home.js?v=9.5.1" defer></script>
   <script src="js/atlas-helpers.js?v=9.5.1" defer></script>
   <script src="js/world-tree-layout.js?v=9.5.1" defer></script>
-  <script src="js/skill-graph.js?v=9.5.1" defer></script>
-  <script src="js/hud-toggle.js?v=9.5.1" defer></script>
-  <script src="js/scroll-reveal.js?v=9.5.1" defer></script>
-  <!-- Universal AlphaRail component + page-wide integration (section markers
-       above the explorer; dynamic type/letter/tier markers inside it). -->
-  <script src="js/alpha-rail.js?v=9.5.1" defer></script>
   <script src="js/evidence-provenance.js?v=9.5.1" defer></script>
   <script src="js/trust-lifecycle.js?v=9.5.1" defer></script>
+  <script src="js/challenge-surfaces.js?v=9.5.1" defer></script>
   <script src="js/skill-explorer.js?v=9.5.1" defer></script>
   <script src="js/ui.js?v=9.5.1" defer></script>
   <script src="js/page-ia.js?v=9.5.1" defer></script>
-  <script src="js/plaque-reveal.js?v=9.5.1" defer></script>
   <script src="js/ascension-overdrive-v4.js?v=9.5.1" defer></script>
   <script src="js/ascension-wrapper.js?v=9.5.1" defer></script>
+  <!-- The redesign: view layer, parts, then this page. -->
+  <script src="js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="js/atlas-share.js?v=9.5.1" defer></script>
+  <script src="js/atlas-explorer3d.js?v=9.5.1" defer></script>
+  <script src="js/atlas-scene.js?v=9.5.1" defer></script>
+  <script src="js/atlas-leaderboard.js?v=9.5.1" defer></script>
+  <script src="js/atlas-home.js?v=9.5.1" defer></script>
 
 
-  <!-- ── Share modal (single instance) — opened from plaque__share-btn ── -->
-  <div class="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title" id="shareModal">
-    <div class="share-modal__backdrop" data-share-close></div>
-    <div class="share-modal__panel" role="document">
-      <button class="share-modal__close" type="button" data-share-close aria-label="Close">×</button>
-      <h2 id="share-modal-title" class="share-modal__title">Share</h2>
-      <p class="share-modal__caption" data-share-caption></p>
-      <img class="share-modal__preview" data-share-preview alt="OG card preview">
-      <div class="share-modal__actions">
-        <a class="share-action share-action--download" data-share-action="download" download>
-          <svg class="ico" width="16" height="16"><use href="assets/icons.svg#download"></use></svg> Download
-        </a>
-        <button class="share-action share-action--copy" type="button" data-share-action="copy">
-          <svg class="ico" width="16" height="16"><use href="assets/icons.svg#copy"></use></svg> Copy link
-        </button>
-        <a class="share-action share-action--x" data-share-action="x" target="_blank" rel="noopener">
-          <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2.5 2.5 L13.5 13.5 M13.5 2.5 L2.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg> X
-        </a>
-        <button class="share-action share-action--instagram" type="button" data-share-action="instagram">
-          <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="12" height="12" rx="3.5" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="8" cy="8" r="2.8" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="11.4" cy="4.6" r="0.8" fill="currentColor"/>
-          </svg> Instagram
-        </button>
-      </div>
-      <div class="share-modal__toast" hidden role="status" data-share-toast></div>
-    </div>
-  </div>
-
-  <!-- ─── HALL OF HEROES FULLSCREEN OG VIEW ─── -->
-  <div id="hohFullscreenModal" class="hoh-fs-modal" aria-hidden="true" tabindex="-1">
-    <div class="hoh-fs-parallax-bg" aria-hidden="true">
-      <img src="assets/world-tree/yggdrasil-backdrop-941.webp" alt="">
-    </div>
-    <a class="hoh-fs-brand" href="index.html" aria-label="Gaia Skill Tree home">
-      <svg class="hoh-fs-brand-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 32 4 L 60 32 L 32 60 L 4 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/><text x="32" y="34" font-family="EB Garamond, Georgia, serif" font-weight="600" font-size="28" fill="currentColor" text-anchor="middle" dominant-baseline="central">G</text></svg>
-      <span class="hoh-fs-brand-word">Gaia Skill Tree</span>
-    </a>
-    <div class="hoh-fs-header">
-      <button class="hoh-fs-btn hoh-fs-btn--close" data-fs-action="close" title="Close modal" aria-label="Close modal">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#close-x"></use></svg>
-      </button>
-    </div>
-
-    <div class="hoh-fs-stage" id="hohFsStage">
-      <!-- Renders plaque.renderOg() dynamically here -->
-    </div>
-
-    <!-- Compact confirm pill — visible by default; clicking Yes reveals the README panel. -->
-    <div class="hoh-fs-confirm" id="hohFsConfirm" role="group" aria-label="Confirm contributor">
-      <span class="hoh-fs-confirm-text">Are you <span id="hohFsHandleText">@handle</span>?</span>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--yes" data-fs-action="confirm-yes" aria-label="Yes, this is me">Yes</button>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--no" data-fs-action="confirm-no" aria-label="No, dismiss notification">No</button>
-    </div>
-
-    <!-- Share/download actions — bottom right, out of the way of card text -->
-    <div class="hoh-fs-footer">
-      <div class="hoh-dl-wrap" id="hohDlWrap">
-        <button class="hoh-fs-btn" data-fs-action="download" title="Download OG Image Card" aria-label="Download OG Image Card" aria-expanded="false" aria-controls="hohDlPopover">
-          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>
-        </button>
-        <div class="hoh-dl-popover" id="hohDlPopover" role="dialog" aria-label="Choose download format" hidden>
-          <div class="hoh-dl-popover-hint">1200×630px &middot; For social media sharing</div>
-          <button class="hoh-dl-choice" data-dl-format="png" type="button">
-            <span class="hoh-dl-choice-fmt">PNG</span>
-            <span class="hoh-dl-choice-sub">Recommended</span>
-          </button>
-          <button class="hoh-dl-choice" data-dl-format="svg" type="button">
-            <span class="hoh-dl-choice-fmt">SVG</span>
-            <span class="hoh-dl-choice-sub">Vector / lossless</span>
-          </button>
-        </div>
-      </div>
-      <button class="hoh-fs-btn" data-fs-action="copy" title="Copy Link" aria-label="Copy Link">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="x" title="Share on X" aria-label="Share on X">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="instagram" title="Copy OG Link & Open Instagram" aria-label="Copy OG Link & Open Instagram">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg>
-      </button>
-    </div>
-
-    <div class="hoh-fs-overlay" id="hohFsOverlay" hidden>
-      <div class="hoh-fs-overlay-header">
-        <div class="hoh-fs-overlay-title">Add to your README.md!</div>
-        <div class="hoh-fs-overlay-controls">
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-minimize" aria-label="Minimize" title="Minimize">
-            <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-close" aria-label="Close panel" title="Close panel">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#close-x"></use></svg>
-          </button>
-        </div>
-      </div>
-      <div class="hoh-fs-overlay-body">
-        <img id="hohFsBadgePreview" class="hoh-fs-badge-img" src="" alt="Gaia contributor badge">
-        <div class="hoh-fs-code-wrap">
-          <code id="hohFsCodeBlock" class="hoh-fs-code">[![Gaia](https://gaiaskilltree.com/badges/handle/handle.svg)](https://gaiaskilltree.com/u/handle/)</code>
-          <button id="hohFsCopyBtn" class="hoh-fs-copy-btn hoh-fs-copy-btn--icon" type="button" aria-label="Copy markdown" title="Copy markdown">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg>
-          </button>
-        </div>
-      </div>
-      <p id="hohFsDisclaimer" class="hoh-fs-disclaimer">Are you <span class="hoh-fs-disclaimer-handle"></span>? This will only work on <span class="hoh-fs-disclaimer-handle"></span>&rsquo;s repo!</p>
-      <div>
-        <a id="hohFsBadgesLink" href="badges/" class="hoh-fs-copy-btn" style="text-decoration:none;font-size:11px;">
-          <svg class="ico" width="12" height="12" aria-hidden="true"><use href="assets/icons.svg#seal-diamond"></use></svg> Get all your badges →
-        </a>
-      </div>
-    </div>
-
-    <!-- Minimized chip — appears after the README panel is minimized so the user can re-open it. -->
-    <button type="button" class="hoh-fs-overlay-restore" id="hohFsOverlayRestore" data-fs-action="overlay-restore" aria-label="Show README panel" hidden>
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#seal-diamond"></use></svg>
-      <span>Add to README</span>
-    </button>
-
-    <!-- Fullscreen toggle — always pinned bottom-right. -->
-    <button type="button" class="hoh-fs-fullscreen-btn" data-fs-action="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">
-      <svg class="ico hoh-fs-fullscreen-enter" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 6V2h4"/><path d="M14 6V2h-4"/>
-          <path d="M2 10v4h4"/><path d="M14 10v4h-4"/>
-        </g>
-      </svg>
-      <svg class="ico hoh-fs-fullscreen-exit" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2v4H2"/><path d="M10 2v4h4"/>
-          <path d="M6 14v-4H2"/><path d="M10 14v-4h4"/>
-        </g>
-      </svg>
-    </button>
-  </div>
-
-  <div id="hohFsToast" class="hoh-fs-toast" role="status" aria-live="polite">Permalink copied!</div>
-
-  <script src="js/profile-share.js?v=9.5.1" defer></script>
-  <script src="js/hoh-modal.js?v=9.5.1" defer></script>
-
-  <!-- ─── REVIEW SHOWCASE SIMULATOR ─── -->
-  <script>
-  (function() {
-    const startBtn = document.getElementById("startReviewSimBtn");
-    const localConsole = document.getElementById("localSimConsole");
-    const remoteConsole = document.getElementById("remoteSimConsole");
-    let isRunning = false;
-
-    function addLocalLog(msg, type = "system") {
-      const line = document.createElement("div");
-      line.className = `line ${type}`;
-      line.innerHTML = msg;
-      localConsole.appendChild(line);
-      localConsole.scrollTop = localConsole.scrollHeight;
-    }
-
-    function addRemoteLog(msg, type = "system") {
-      const line = document.createElement("div");
-      line.className = `line ${type}`;
-      line.innerHTML = msg;
-      remoteConsole.appendChild(line);
-      remoteConsole.scrollTop = remoteConsole.scrollHeight;
-    }
-
-    if (startBtn && localConsole && remoteConsole) {
-      startBtn.addEventListener("click", () => {
-        if (isRunning) return;
-        isRunning = true;
-        startBtn.disabled = true;
-        startBtn.innerText = "Running...";
-        localConsole.innerHTML = "";
-        remoteConsole.innerHTML = "";
-
-        const timeline = [
-          // Step 1: gaia init
-          { delay: 300, action: () => addLocalLog("<span class='cmd'>$ gaia init</span>", "cmd") },
-          { delay: 500, action: () => addLocalLog("[System] Initializing Gaia workspace...", "system") },
-          { delay: 500, action: () => addLocalLog("[System] Created `.gaia/config.toml`.", "pass") },
-
-          // Step 2: gaia scan
-          { delay: 800, action: () => addLocalLog("<span class='cmd'>$ gaia scan</span>", "cmd") },
-          { delay: 600, action: () => addLocalLog("[System] Scanning workspace repositories for evidence...", "system") },
-          { delay: 600, action: () => addLocalLog("[System] Found capability: `openai/swarm` (awakened status)", "system") },
-          { delay: 600, action: () => addLocalLog("[System] Found evidence: repo-own (reproducible repo file)", "pass") },
-
-          // Step 4: gaia push (creates GitHub issue)
-          { delay: 1000, action: () => addLocalLog("<span class='cmd'>$ gaia push</span>", "cmd") },
-          { delay: 600, action: () => addLocalLog("[System] Reading registry-for-review/ folder...", "system") },
-          { delay: 600, action: () => addLocalLog("[System] Running schema validation...", "system") },
-          { delay: 600, action: () => addLocalLog("[Gate g1-g3] PASS! Local schema check verified, 0 cycles.", "pass") },
-          { delay: 800, action: () => addLocalLog("[System] Creating GitHub Intake Issue automatically...", "system") },
-          { delay: 800, action: () => addLocalLog("[System] Sample: Intake Issue #402 (illustrative, nothing was submitted)", "pass") },
-
-          // Step 5: Remote Reviewer Gate processes
-          { delay: 1000, action: () => addRemoteLog("[GitHub] Detected Intake Issue #402: \"Intake: Add openai/swarm\"", "system") },
-          { delay: 800, action: () => addRemoteLog("[System] Launching automated Reviewer Agent checks...", "system") },
-          { delay: 800, action: () => addRemoteLog("[Reviewer Agent] Verifying evidence URLs...", "check-run") },
-          { delay: 800, action: () => addRemoteLog("[Reviewer Agent] PASS! Verified repo-own source is a valid github blob URL.", "pass") },
-          { delay: 800, action: () => addRemoteLog("[Reviewer Agent] Checking for prerequisite duplicates...", "check-run") },
-          { delay: 800, action: () => addRemoteLog("[Reviewer Agent] PASS! Concept is novel and maps to generic Literature Search.", "pass") },
-          { delay: 800, action: () => addRemoteLog("[Reviewer Agent] Leaving review checklist comment on Issue #402.", "pass") },
-
-          // Step 6: Maintainer approval
-          { delay: 1200, action: () => addRemoteLog("[Maintainer] Performing manual check on Issue #402...", "user") },
-          { delay: 800, action: () => addRemoteLog("[Maintainer] Decision: APPROVED (openai/swarm renames to `openai/swarm-agent` at 3★)", "user") },
-          { delay: 800, action: () => addRemoteLog("[System] Merging PR, promoting status to `named`, and locking version...", "pass") },
-          { delay: 600, action: () => {
-            addRemoteLog("[System] Curation complete! Skill is now part of the canonical atlas.", "pass");
-            startBtn.disabled = false;
-            isRunning = false;
-            startBtn.innerText = "Simulate Review";
-          }}
-        ];
-
-        let currentFrame = 0;
-        function runNext() {
-          if (currentFrame >= timeline.length) return;
-          const frame = timeline[currentFrame];
-          setTimeout(() => {
-            frame.action();
-            currentFrame++;
-            runNext();
-          }, frame.delay);
-        }
-
-        runNext();
-      });
-    }
-  })();
-  </script>
+  <!-- Build-maintained registry counts (scripts/build_docs.py build_docs_index). Inert. -->
+  <template id="gaia-build-stats">
+<!-- gaia:homepage-named-start -->
+437
+<!-- gaia:homepage-named-end -->
+<!-- gaia:homepage-ultimates-start -->
+3
+<!-- gaia:homepage-ultimates-end -->
+  </template>
 
   <!-- Scarf telemetry pixel -->
   <img referrerpolicy="no-referrer-when-downgrade"

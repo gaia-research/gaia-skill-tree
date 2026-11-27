@@ -26,12 +26,15 @@
        --tier-* canonical forms) are sourced from
        registry/gaia.json.meta.typeColors via tokens.css above.
        Do not re-declare them here — single source of truth. */
-  --bg: #030712;
-  --surface: #0f172a;
-  --border: #1e293b;
-  --text: #e2e8f0;
-  --muted: #64748b;
-  --code-bg: #0f172a;
+  /* The page palette follows the current world (shell-lens.css): these older role names are
+     kept so every page that still uses them stands on the same ground and ink as the rest
+     of the site (founder review, 2026-11-27: no page keeps the navy styling). */
+  --bg: var(--ground);
+  --surface: var(--panel);
+  --border: var(--line);
+  --text: var(--ink);
+  --muted: var(--ink-3);
+  --code-bg: var(--ground-2);
   /* Hunter's Atlas brand-voice role tokens (Phase 1) */
   --honor-red: #ef4444;
   --honor-red-rgb: 239, 68, 68;
@@ -501,10 +504,9 @@ nav.docs-nav .nav-logo > span {
 }
 
 /* ============================================================================
-   docs/en pages — the legacy in-page <nav class="docs-nav"> element is
-   now redundant: site-nav.js renders breadcrumbs inline next to the Gaia
-   logo. Hide the old element entirely; the body padding clears the fixed
-   site-nav.
+   Pages with the fixed site-nav clear it themselves (see
+   docs/agents/fixed-nav-clearance.md); a legacy in-page <nav class="docs-nav">
+   stays hidden wherever one is still present.
    ========================================================================== */
 body:has(> nav#site-nav) {
   padding-top: 0;
@@ -514,67 +516,16 @@ body:has(> nav#site-nav) nav.docs-nav {
 }
 
 /* ============================================================================
-   Site-nav left cluster — logo + (optional) breadcrumb sit together.
+   Site-nav left cluster.
    ========================================================================== */
 .nav-left {
   display: flex;
   align-items: center;
   gap: .9rem;
-  min-width: 0;            /* allow breadcrumb to truncate, not push the layout */
-}
-
-/* Breadcrumb: inline strip directly after .nav-logo. Only emitted on /en/*. */
-.nav-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-width: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: .82rem;
-  letter-spacing: .02em;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.nav-breadcrumb-sep {
-  color: var(--muted);
-  opacity: .55;
-}
-
-.nav-breadcrumb-link {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color .15s;
-}
-.nav-breadcrumb-link:hover,
-.nav-breadcrumb-link:focus-visible {
-  color: var(--text);
-  outline: none;
-}
-.nav-breadcrumb-link[aria-current="page"] {
-  color: var(--tier-basic);
-}
-
-.nav-breadcrumb-current {
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
   min-width: 0;
 }
 
 @media (max-width: 700px) {
-  .nav-breadcrumb {
-    font-size: .72rem;
-    gap: .35rem;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .nav-breadcrumb-current {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
   .nav-left {
     flex: 1 1 0;
     min-width: 0;
@@ -14504,4 +14455,42 @@ body[data-overall-grade="S"] .report-card {
   .lc-bout__toggle::before,
   .lc-bout__toggle::after { transition: none; }
   .lc-tipbox { transform: none; clip-path: none; }
+}
+
+/* ============================================================================
+   Older primitives in the stamped register (founder review, 2026-11-27).
+   Pages without a board of their own (codex, methodology, privacy, api,
+   starless, benchmark boards, weekly reports) keep their structure and take
+   the system's forms: flat buttons, accent-ink kickers, no glow, no gradient
+   fills. Colour comes from the world tokens through the role names above.
+   ========================================================================== */
+.btn-primary {
+  background: var(--ink);
+  color: var(--ground);
+  box-shadow: none;
+}
+.btn-primary:hover {
+  box-shadow: none;
+  transform: none;
+  background: var(--sel);
+}
+.btn-ghost {
+  border-color: var(--line-2);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.process-kicker {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--accent-ink);
+}
+.step-num {
+  background: none;
+  border: 1px solid var(--line-2);
+  color: var(--accent-ink);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
 }

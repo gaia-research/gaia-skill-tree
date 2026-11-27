@@ -21,7 +21,7 @@
   /* Shell motion & elevation */
   --gaia-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gaia-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --gaia-nav-height: 60px;
+  --gaia-nav-height: 64px;
 
   /* Layer 2 — Default World: Yggdrasil IV (warm obsidian + antique gold) */
   --ground: oklch(0.165 0.008 75);
@@ -46,28 +46,91 @@
 
   /* Lens glyph accents (R1 static SVG fallback) */
   --lens-ygg-color: oklch(0.80 0.115 82);
-  --lens-arbor-color: oklch(0.745 0.15 148);
+  --lens-arbor-color: oklch(0.692 0.126 297);
 }
 
-/* Layer 2 — Arbor I World (washed charcoal + warm bone + Arbor green accent).
+/* A surface that records standing (the Hall of Heroes) reads as Yggdrasil under either
+   lens. .world-ygg restates the Yggdrasil world inside an Arbor page. Keep in step with
+   the :root block above. */
+:root[data-world="arbor"] .world-ygg {
+  --ground: oklch(0.165 0.008 75);
+  --ground-2: oklch(0.19 0.009 75);
+  --panel: oklch(0.215 0.011 75);
+  --panel-2: oklch(0.245 0.012 76);
+  --line: oklch(0.33 0.014 78);
+  --line-2: oklch(0.42 0.02 80);
+  --ink: oklch(0.93 0.012 85);
+  --ink-2: oklch(0.80 0.014 82);
+  --ink-3: oklch(0.68 0.016 80);
+  --accent: oklch(0.80 0.115 82);
+  --accent-ink: oklch(0.86 0.10 84);
+  --accent-wash: oklch(0.80 0.115 82 / 0.10);
+  --accent-line: oklch(0.80 0.115 82 / 0.32);
+  --signal: var(--accent);
+  --sel: oklch(0.96 0.03 90);
+  --d-family: var(--font-display);
+  --d-weight: 500;
+  --d-stretch: 100%;
+  --d-track: -0.012em;
+  color: var(--ink);
+}
+
+/* Arbor runtime palette — Heaven, Hell, Ultra (founder ruling 2026-11-27: the green
+   Arbor world is retired; Arbor's default state is Heaven). Values are the canonical
+   Skill Heaven ones (gaia-skill-heaven packages/site DESIGN.md and system.css), held
+   here as named tokens. The -rgb forms feed the canvas scene. */
+:root {
+  --heaven-void: oklch(0.220 0.004 308);
+  --heaven-panel: oklch(0.242 0.005 326);
+  --heaven-card: oklch(0.264 0.006 338);
+  --heaven-bone: oklch(0.941 0.007 81);
+  --heaven-bone-rgb: 238, 235, 230;
+  --heaven-dim: oklch(0.675 0.009 74);
+  --heaven-dim-rgb: 154, 150, 145;
+  --prism-violet: oklch(0.692 0.126 297);
+  --prism-violet-rgb: 165, 138, 224;
+  --prism-blue: oklch(0.672 0.108 261);
+  --prism-blue-rgb: 111, 150, 216;
+  --prism-cyan: oklch(0.762 0.097 213);
+  --prism-cyan-rgb: 95, 194, 214;
+  --prism-mint: oklch(0.780 0.098 170);
+  --prism-mint-rgb: 113, 204, 174;
+  --prism-rose: oklch(0.758 0.113 339);
+  --prism-rose-rgb: 224, 148, 200;
+  --prism-magenta: oklch(0.691 0.133 344);
+  --hell-paper: oklch(0.944 0.007 81);
+  --hell-paper-rgb: 239, 236, 231;
+  --hell-ink: oklch(0.202 0.004 308);
+  --hell-ink-rgb: 23, 22, 24;
+  --hell-amber: oklch(0.713 0.120 82);
+  --hell-amber-rgb: 200, 154, 63;
+  --ultra-gold: oklch(0.781 0.114 85);
+  --ultra-gold-rgb: 217, 178, 92;
+  --ultra-edge: oklch(0.535 0.203 28);
+  --ultra-edge-rgb: 200, 30, 30;
+}
+
+/* Layer 2 — Arbor I World, at rest in Heaven: washed charcoal, bone ink, and the
+   prism as split light (rules, rings, borders), never as a fill. Violet is the
+   interactive hue, blue is structure, cyan is highlight.
    Theme is strictly ambient: never recolors --rank-*, --evidence-*, --honor-red,
    --apex-gold, --challenge*, medallions, or Origin wreath. */
 :root[data-world="arbor"] {
-  --ground: oklch(0.225 0.004 145);
-  --ground-2: oklch(0.25 0.005 145);
-  --panel: oklch(0.27 0.006 145);
-  --panel-2: oklch(0.30 0.007 145);
-  --line: oklch(0.40 0.008 145);
-  --line-2: oklch(0.50 0.01 145);
-  --ink: oklch(0.935 0.010 85);
-  --ink-2: oklch(0.82 0.010 110);
-  --ink-3: oklch(0.71 0.012 140);
-  --accent: oklch(0.745 0.15 148);
-  --accent-ink: oklch(0.84 0.13 148);
-  --accent-wash: oklch(0.745 0.15 148 / 0.10);
-  --accent-line: oklch(0.745 0.15 148 / 0.34);
-  --signal: oklch(0.86 0.12 148);
-  --sel: oklch(0.97 0.02 120);
+  --ground: var(--heaven-void);
+  --ground-2: var(--heaven-panel);
+  --panel: var(--heaven-card);
+  --panel-2: oklch(0.292 0.007 338);
+  --line: oklch(0.941 0.007 81 / 0.13);
+  --line-2: oklch(0.941 0.007 81 / 0.24);
+  --ink: var(--heaven-bone);
+  --ink-2: oklch(0.83 0.008 78);
+  --ink-3: var(--heaven-dim);
+  --accent: var(--prism-violet);
+  --accent-ink: oklch(0.80 0.10 297);
+  --accent-wash: oklch(0.692 0.126 297 / 0.10);
+  --accent-line: oklch(0.692 0.126 297 / 0.36);
+  --signal: var(--prism-cyan);
+  --sel: oklch(0.97 0.012 250);
   --d-family: var(--font-body);
   --d-weight: 600;
   --d-stretch: 75%;
@@ -82,13 +145,88 @@
   --code-bg: var(--ground-2);
 }
 
-/* Arbor footer ambient adaptation (suppresses Yggdrasil backdrop image cleanly) */
-:root[data-world="arbor"] footer.footer-v2 {
-  background: linear-gradient(180deg, transparent 0%, var(--ground-2) 100%);
+/* ==========================================================================
+   Shared Site Footer (footer.foot, rendered by site-footer.js)
+   Five plain columns and one closing bar, the same in both worlds.
+   ========================================================================== */
+footer.foot {
+  text-align: left;
+  font-size: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 0 2.5rem;
+  background: var(--ground);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  transition: background-color 0.55s var(--gaia-ease), border-color 0.55s var(--gaia-ease);
 }
-:root[data-world="arbor"] footer.footer-v2 .footer-roots {
-  opacity: 0;
+footer.foot::before { content: none; }
+footer.foot .foot-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  box-sizing: border-box;
 }
+footer.foot .foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 2rem;
+}
+footer.foot h4 {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 0.9rem;
+}
+footer.foot ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+footer.foot li { font-size: 0.875rem; line-height: 1.4; }
+footer.foot li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+footer.foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot a:focus-visible, footer.foot button:focus-visible { outline: 2px solid var(--sel); outline-offset: 3px; border-radius: 2px; }
+footer.foot .foot-handle { color: var(--honor-red); font-weight: 600; }
+footer.foot .foot-bar {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+footer.foot .foot-fine { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-3); }
+footer.foot .foot-fine a { color: var(--ink-2); text-decoration: none; }
+footer.foot .foot-fine a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot .foot-copy {
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+footer.foot .foot-copy:hover { color: var(--ink); border-color: var(--accent); }
 
 /* ==========================================================================
    Shared Site Header (#site-nav)
@@ -96,7 +234,9 @@
    all routes. Replaces rainbow per-link hues & gold CTA pill.
    ========================================================================== */
 
-#site-nav {
+/* nav#site-nav (not #site-nav) so these win over the legacy header rule that
+   follows this import in styles.css. */
+nav#site-nav {
   height: var(--gaia-nav-height);
   padding: 0 clamp(1rem, 3vw, 2rem);
   background: color-mix(in oklch, var(--ground) 92%, transparent);
@@ -434,6 +574,20 @@
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+  /* R1 lens glyph: the stamped SVG drawn from tokens, settling over 600 ms expo-out when its
+     lens is chosen (the Rive file is paused; its motion spec is kept). */
+  opacity: 0.62;
+  transform: scale(0.86) rotate(-8deg);
+  transition: opacity 0.6s var(--gaia-ease), transform 0.6s var(--gaia-ease);
+}
+
+.nav-lens-btn[aria-pressed="true"] svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-lens-btn svg { transition: none; }
 }
 
 .nav-lens-btn .ln-ygg {
@@ -623,8 +777,11 @@
   position: fixed;
   top: var(--gaia-nav-height);
   right: 0;
-  bottom: 0;
   left: 0;
+  /* The nav's backdrop-filter makes the nav this sheet's containing block, so "bottom: 0"
+     would end at the nav's own edge. Size the sheet from the viewport instead. */
+  height: calc(100vh - var(--gaia-nav-height));
+  height: calc(100dvh - var(--gaia-nav-height));
   z-index: 196;
   background: var(--ground);
   border-top: 1px solid var(--line);
@@ -940,14 +1097,17 @@
   animation: gaia-lens-sweep-move 1.05s var(--gaia-ease-io) both;
 }
 
+/* Toward Arbor the sweep is split light: five thin rules, not a wash. */
 .gaia-lens-sweep[data-to="arbor"] .gaia-lens-sweep-band {
+  width: 22%;
   background: linear-gradient(
     90deg,
-    transparent,
-    oklch(0.745 0.15 148 / 0.18) 45%,
-    oklch(0.98 0.02 140 / 0.22) 50%,
-    oklch(0.745 0.15 148 / 0.18) 55%,
-    transparent
+    transparent 0 30%,
+    oklch(0.692 0.126 297 / 0.5) 30% 31.2%, transparent 31.2% 38%,
+    oklch(0.672 0.108 261 / 0.5) 38% 39.2%, transparent 39.2% 46%,
+    oklch(0.762 0.097 213 / 0.55) 46% 47.2%, transparent 47.2% 54%,
+    oklch(0.780 0.098 170 / 0.5) 54% 55.2%, transparent 55.2% 62%,
+    oklch(0.758 0.113 339 / 0.45) 62% 63.2%, transparent 63.2%
   );
 }
 
@@ -1015,7 +1175,6 @@
     gap: 0.55rem;
   }
   #site-nav .nav-wordmark,
-  #site-nav .nav-breadcrumb,
   #site-nav .nav-gh {
     display: none;
   }

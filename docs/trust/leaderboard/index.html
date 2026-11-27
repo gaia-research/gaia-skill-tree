@@ -7,15 +7,19 @@
   <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trust Leaderboard — Gaia</title>
-  <meta name="description" content="249 skills ranked by Trust Magnitude — the evidence-backed AI skill index.">
+  <title>Leaderboard: every graded skill by Trust Magnitude | Gaia Skill Tree</title>
+  <meta name="description" content="Every graded named skill in the Gaia registry as one bar: height is Trust Magnitude, colour is star rank, and the golden wreath marks Origin.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="../../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="leaderboard.css?v=9.5.1">
-  <link rel="stylesheet" href="../../css/trust-route-lens.css?v=9.5.1">
+
+  <link rel="stylesheet" href="../../css/atlas.css?v=9.5.1">
   <link rel="stylesheet" href="../../css/challenge-surfaces.css?v=9.5.1">
+  <link rel="stylesheet" href="../../css/atlas-leaderboard.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -33,202 +37,695 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body class="lb-dark-page">
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../../js/mounts.js?v=9.5.1"></script>
   <script src="../../js/site-nav.js?v=9.5.1"></script>
 
-  <main class="trust-arbor-notice">
-    <h1>Trust Leaderboard is available in Yggdrasil</h1>
-    <p>Arbor is a behavioral tree and does not have trust standings. Switch to Yggdrasil to view the leaderboard.</p>
-    <button type="button" data-switch-yggdrasil>Switch to Yggdrasil</button>
-  </main>
-  <div class="lb-shell trust-ygg-content">
-    <nav class="lb-toc" aria-label="Page sections">
-      <a href="#lbHero" data-toc="lbHero"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#sparkle"/></svg><span class="lb-toc-label">Trust Leaderboard</span></a>
-      <a href="#lbSuites" data-toc="lbSuites"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#view-tile"/></svg><span class="lb-toc-label">Suites</span></a>
-      <a href="#lbNamed" data-toc="lbNamed"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#tier-glyph-unique"/></svg><span class="lb-toc-label">Named Skills</span></a>
-      <a href="#lbLedgerInline" data-toc="lbLedgerInline"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#view-list"/></svg><span class="lb-toc-label">Trust Ledger</span></a>
-      <a href="#lbGeneric" data-toc="lbGeneric"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#view-tree"/></svg><span class="lb-toc-label">Starless</span></a>
-      <a href="#lbRegistry" data-toc="lbRegistry"><svg class="lb-toc-icon" aria-hidden="true"><use href="../../assets/icons.svg#user"/></svg><span class="lb-toc-label">In Registry</span></a>
-    </nav>
-  <main class="lb-page">
-    <!-- HERO HEADER -->
-    <header class="lb-hero" id="lbHero">
-      <a class="lb-breadcrumb" href="../../codex/trust-methodology.html">← Trust Methodology</a>
-      <h1 class="lb-title" tabindex="-1" data-trust-heading>Trust Leaderboard</h1>
-      <p class="lb-subtitle">Evidence-backed skill rankings across the registry</p>
-      <div class="lb-dist" id="lbDist" aria-label="Grade distribution"></div>
-    </header>
-
-    <!-- SUITES — skills with suiteComponents -->
-    <section class="lb-section" id="lbSuites">
-      <div class="lb-section-head">
-        <h2 class="lb-section-title">⬡ Suites</h2>
-        <span class="lb-section-count" id="lbSuiteCount"></span>
-      </div>
-      <div class="lb-chart-panel">
-        <div class="lb-panel-header">
-          <p class="lb-panel-note">Skills with component bundles — install one, get many.</p>
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="leaderboard" data-root="../../" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="wrap lbx "><div class="stack gap-2">
+            <div class="plate"><span class="pl-mark">Standing</span><i class="pl-sep"></i><span>Trust Magnitude, by named skill</span><i class="pl-sep"></i><span>346 graded skills</span><i class="pl-rule"></i></div>
+            <h1 class="h1" id="lbx-title" tabindex="-1">Leaderboard</h1>
+            <p class="lede">Every graded named skill, one bar each. Height is Trust Magnitude, colour is the skill's current star rank, and the golden wreath marks Origin.</p>
+          </div>
+        <div class="ctl">
+          <div class="tabs" role="tablist" aria-label="Filter by evidence type"><button role="tab" type="button" aria-selected="true" data-act="lb:tab" data-tab="all">All</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="peer-review">Peer review</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="repo-own">Repo</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="github-stars-own">Stars</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="social-signal">Social</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="benchmark-result">Benchmark</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="arxiv">arXiv</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="verifier-attestation">Verifier</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="proxy-containment">Proxy</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="fusion-recipe">Fusion</button><button role="tab" type="button" aria-selected="false" data-act="lb:tab" data-tab="self-attestation">Self</button></div>
+          <div class="ctl-row">
+            <span class="cnt" aria-live="polite"><b>346</b> of 346 skills, 233 grouped</span>
+            <label class="field"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg><input type="search" placeholder="Search skills" aria-label="Search skills" value="" data-input="lb:q" autocomplete="off"></label>
+            <div class="ms">
+            <button class="ms-t" type="button" aria-expanded="false" aria-haspopup="listbox" data-act="lb:toggleMs"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 17c.8-3.2 3.3-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/></svg><span>Add contributor</span><span aria-hidden="true">▾</span></button>
+            
+          </div>
+          <select class="sel" aria-label="Sort" data-change="lb:sort" value="tm">
+            <option value="tm" selected>Sort: Trust Magnitude</option>
+            <option value="grade" >Sort: Grade</option>
+            <option value="contributor" >Sort: Contributor</option>
+          </select>
+          <button class="chip" type="button" aria-pressed="true" data-act="lb:toggleGroup" title="Group skills with the same contributor, grade and Trust Magnitude" style="min-height:44px">Grouped</button>
+          </div>
+          <div class="dist" role="group" aria-label="Filter by Overall Trust Grade"><button class="gchip" type="button" aria-pressed="true" data-act="lb:grade" data-grade="all"><i style="height: 22px"></i><span>All</span><span class="gc">346</span></button><button class="gchip" type="button" aria-pressed="false" data-act="lb:grade" data-grade="S"><i style="height: 4px"></i><span>S</span><span class="gc">3</span></button><button class="gchip" type="button" aria-pressed="false" data-act="lb:grade" data-grade="A"><i style="height: 5px"></i><span>A</span><span class="gc">51</span></button><button class="gchip" type="button" aria-pressed="false" data-act="lb:grade" data-grade="B"><i style="height: 5px"></i><span>B</span><span class="gc">55</span></button><button class="gchip" type="button" aria-pressed="false" data-act="lb:grade" data-grade="C"><i style="height: 22px"></i><span>C</span><span class="gc">237</span></button></div>
+          <div class="leg" aria-label="Bar colour is star rank"><span class="r2"><i></i>2★ (241)</span><span class="r3"><i></i>3★ (56)</span><span class="r4"><i></i>4★ (11)</span><span class="u4"><i></i>Unique 4★ (35)</span><span class="r5"><i></i>5★ (2)</span><span class="u5"><i></i>Unique 5★ (1)</span></div>
         </div>
-        <div class="lb-chart-wrap lb-chart-wrap--scrollable" id="lbSuiteChart"></div>
-      </div>
-    </section>
-
-    <!-- ULTIMATES — STACKED VERTICAL BAR CHART -->
-    <section class="lb-section" id="lbUltimates" style="display:none">
-      <div class="lb-section-head">
-        <h2 class="lb-section-title">◆ Ultimates</h2>
-        <span class="lb-section-count" id="lbUltimateCount"></span>
-      </div>
-      <div class="lb-chart-wrap" id="lbUltimateChart"></div>
-    </section>
-
-    <!-- NAMED SKILLS — VERTICAL BAR CHART WITH FILTERS -->
-    <section class="lb-section" id="lbNamed">
-      <div class="lb-section-head">
-        <h2 class="lb-section-title">◇ Named Skills</h2>
-        <span class="lb-section-count" id="lbNamedCount"></span>
-      </div>
-      <!-- Chart panel: tabs + filters live INSIDE the panel -->
-      <div class="lb-chart-panel">
-        <div class="lb-panel-header">
-          <div class="lb-typetabs" id="lbTypeTabs" role="tablist" aria-label="Filter by evidence type"></div>
-          <div class="lb-panel-filters" id="lbNamedControls">
-            <div class="lb-named-dist" id="lbNamedDist">
-              <!-- populated by JS from distribution data -->
-            </div>
-            <div class="lb-section-meta">
-              <span class="lb-model-counter">
-                <strong id="lbShownCount">—</strong> of <span id="lbTotalCount">—</span> skills
-              </span>
-              <span class="lb-input-icon-wrap">
-                <svg class="lb-btn-icon" aria-hidden="true"><use href="../../assets/icons.svg#search"/></svg>
-                <input class="lb-skill-search" id="lbSkillSearch" type="search" placeholder="Search skills…" autocomplete="off">
-              </span>
-              <div class="lb-multiselect" id="lbContribMulti">
-                <button class="lb-ms-trigger" id="lbMsTrigger" type="button">
-                  <svg class="lb-btn-icon" aria-hidden="true"><use href="../../assets/icons.svg#user"/></svg>
-                  <span class="lb-ms-label" id="lbMsLabel">Add contributor…</span>
-                  <span class="lb-ms-arrow">▾</span>
-                </button>
-                <div class="lb-ms-dropdown" id="lbMsDropdown" hidden>
-                  <input class="lb-ms-search" id="lbMsSearch" type="search" placeholder="Search…" autocomplete="off">
-                  <div class="lb-ms-list" id="lbMsList"></div>
-                  <div class="lb-ms-footer">
-                    <button class="lb-ms-clear-all" id="lbMsClearAll" type="button">Clear all</button>
-                    <span class="lb-ms-selected-count" id="lbMsCount"></span>
-                  </div>
-                </div>
-              </div>
-              <div class="lb-sort-wrap">
-                <svg class="lb-btn-icon" aria-hidden="true"><use href="../../assets/icons.svg#sort-arrows"/></svg>
-                <select class="lb-sort-select" id="lbSortSelect">
-                  <option value="tm">Sort: By TM</option>
-                  <option value="grade">Sort: By Grade</option>
-                  <option value="contributor">Sort: By Contributor</option>
-                </select>
-              </div>
-              <button class="lb-group-toggle" id="lbGroupToggle" title="Toggle grouping of identical-grade skills"><svg class="lb-btn-icon" aria-hidden="true"><use href="../../assets/icons.svg#view-tile"/></svg> Grouped</button>
+        <div class="chart">
+          <div class="yax" style="height: 340px" aria-hidden="true"><b style="bottom: 0px">0</b><b style="bottom: 85px">100</b><b style="bottom: 170px">200</b><b style="bottom: 255px">300</b><b style="bottom: 340px">400</b></div>
+          <div class="scr" data-scroller>
+            <div class="plot" style="height: 340px">
+              <i class="gl" style="bottom: 0px"></i><i class="gl" style="bottom: 85px"></i><i class="gl" style="bottom: 170px"></i><i class="gl" style="bottom: 255px"></i><i class="gl" style="bottom: 340px"></i>
+              <a class="bar r5 " href="../../named/report.html?id=garrytan%2Fgstack" style="height: 303px" aria-label="garrytan/gstack, 5 stars, 356.1 Trust Magnitude, grade S, Origin" data-bar="0">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">gstack</span>
+        </a><a class="bar u5 " href="../../named/report.html?id=safishamsi%2Fgraphify" style="height: 270px" aria-label="safishamsi/graphify, 5 stars, 318.1 Trust Magnitude, grade S, Origin" data-bar="1">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/safishamsi?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">graphify</span>
+        </a><a class="bar r5 " href="../../named/report.html?id=mattpocock%2Fskills" style="height: 238px" aria-label="mattpocock/skills, 5 stars, 280.4 Trust Magnitude, grade S, Origin" data-bar="2">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">skills</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=panniantong%2Fagent-reach" style="height: 222px" aria-label="panniantong/agent-reach, 3 stars, 260.8 Trust Magnitude, grade A, Origin" data-bar="3">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/panniantong?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">agent-reach</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=nextlevelbuilder%2Fui-ux-pro-max" style="height: 193px" aria-label="nextlevelbuilder/ui-ux-pro-max, 4 stars, 227.5 Trust Magnitude, grade A, Origin" data-bar="4">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nextlevelbuilder?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ui-ux-pro-max</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=dietrichgebert%2Fponytail" style="height: 192px" aria-label="dietrichgebert/ponytail, 4 stars, 225.4 Trust Magnitude, grade A, Origin" data-bar="5">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/dietrichgebert?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ponytail</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=obra%2Fsuperpowers" style="height: 188px" aria-label="obra/superpowers, 4 stars, 221.5 Trust Magnitude, grade A, Origin" data-bar="6">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">superpowers</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=mattpocock%2Fmisc" style="height: 188px" aria-label="mattpocock/misc, 4 stars, 220.9 Trust Magnitude, grade A, Origin" data-bar="7">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">misc</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=mvanhorn%2Flast30days" style="height: 175px" aria-label="mvanhorn/last30days, 4 stars, 205.8 Trust Magnitude, grade A, Origin" data-bar="8">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mvanhorn?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">last30days</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=addy-osmani%2Fcode-simplification" style="height: 161px" aria-label="addy-osmani/code-simplification, 4 stars, 189.9 Trust Magnitude, grade A, Origin" data-bar="9">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">code-simplification</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=anthropics%2Fbrand-guidelines" style="height: 157px" aria-label="anthropics/brand-guidelines, 4 stars, 184.9 Trust Magnitude, grade A, Origin" data-bar="10">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">brand-guidelines</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=addy-osmani%2Fagent-skills" style="height: 150px" aria-label="addy-osmani/agent-skills, 4 stars, 176.0 Trust Magnitude, grade A, Origin" data-bar="11">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">agent-skills</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=ruvnet%2Fruflo" style="height: 149px" aria-label="ruvnet/ruflo, 4 stars, 175.3 Trust Magnitude, grade A, Origin" data-bar="12">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">ruflo</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=leonxlnx%2Ftaste-skill" style="height: 148px" aria-label="leonxlnx/taste-skill, 4 stars, 174.7 Trust Magnitude, grade A, Origin" data-bar="13">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">taste-skill</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=t3dotgg%2Ftstack" style="height: 147px" aria-label="t3dotgg/tstack, 4 stars, 172.4 Trust Magnitude, grade A, Origin" data-bar="14">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">tstack</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=heygen-com%2Fhyperframes" style="height: 146px" aria-label="heygen-com/hyperframes, 4 stars, 171.9 Trust Magnitude, grade A, Origin" data-bar="15">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/heygen-com?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">hyperframes</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=pbakaus%2Fimpeccable" style="height: 146px" aria-label="pbakaus/impeccable, 4 stars, 171.3 Trust Magnitude, grade A" data-bar="16">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/pbakaus?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">impeccable</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=gsd-build%2Fget-shit-done" style="height: 144px" aria-label="gsd-build/get-shit-done, 4 stars, 169.3 Trust Magnitude, grade A" data-bar="17">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gsd-build?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">get-shit-done</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=vercel-labs%2Fvercel-react-best-practices" style="height: 139px" aria-label="vercel-labs/vercel-react-best-practices, 4 stars, 163.2 Trust Magnitude, grade A, Origin" data-bar="18">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/vercel-labs?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">vercel-react-best-practices</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=wheresryan22%2Fanatomy" style="height: 134px" aria-label="wheresryan22/anatomy, 4 stars, 157.5 Trust Magnitude, grade A, Origin" data-bar="19">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/wheresryan22?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">anatomy</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=mksglu%2Fcontext-mode" style="height: 132px" aria-label="mksglu/context-mode, 4 stars, 154.7 Trust Magnitude, grade A, Origin" data-bar="20">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mksglu?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">context-mode</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=trailhq%2Fgraft" style="height: 123px" aria-label="trailhq/graft, 4 stars, 145.2 Trust Magnitude, grade A, Origin" data-bar="21">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/trailhq?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">graft</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=latent-spaces%2Fbrag" style="height: 123px" aria-label="latent-spaces/brag, 4 stars, 144.5 Trust Magnitude, grade A, Origin" data-bar="22">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/latent-spaces?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">brag</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=leonxlnx%2Fcook" style="height: 121px" aria-label="leonxlnx/cook, 4 stars, 142.7 Trust Magnitude, grade A, Origin" data-bar="23">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">cook</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=cathrynlavery%2Fdiagram-design" style="height: 113px" aria-label="cathrynlavery/diagram-design, 4 stars, 132.7 Trust Magnitude, grade A, Origin" data-bar="24">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/cathrynlavery?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">diagram-design</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=nvidia%2Faccelerated-computing-cudf" style="height: 111px" aria-label="nvidia/accelerated-computing-cudf, 4 stars, 131.1 Trust Magnitude, grade A, Origin" data-bar="25">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nvidia?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">accelerated-computing-cudf</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=ayghri%2Fi-have-adhd" style="height: 111px" aria-label="ayghri/i-have-adhd, 4 stars, 130.2 Trust Magnitude, grade A, Origin" data-bar="26">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ayghri?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">i-have-adhd</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=t3dotgg%2Fcouncil" style="height: 110px" aria-label="t3dotgg/council, 4 stars, 129.9 Trust Magnitude, grade A, Origin" data-bar="27">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">council</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=emilkowalski%2Fanimate" style="height: 110px" aria-label="emilkowalski/animate, 4 stars, 129.7 Trust Magnitude, grade A, Origin, grouped with 11 more" data-bar="28">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">animate x12</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=anthropics%2Fcreating-financial-models" style="height: 109px" aria-label="anthropics/creating-financial-models, 4 stars, 127.8 Trust Magnitude, grade A, Origin" data-bar="29">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">creating-financial-models</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=zhaoxuya520%2Freverse-skill" style="height: 108px" aria-label="zhaoxuya520/reverse-skill, 2 stars, 127.4 Trust Magnitude, grade A, Origin" data-bar="30">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/zhaoxuya520?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">reverse-skill</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=t3dotgg%2Ffull-send" style="height: 105px" aria-label="t3dotgg/full-send, 4 stars, 124.0 Trust Magnitude, grade A, Origin, grouped with 2 more" data-bar="31">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">full-send x3</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=garrytan%2Fgbrain" style="height: 104px" aria-label="garrytan/gbrain, 4 stars, 121.9 Trust Magnitude, grade A, Origin" data-bar="32">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">gbrain</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=browser-use%2Fbrowser-harness" style="height: 101px" aria-label="browser-use/browser-harness, 3 stars, 118.6 Trust Magnitude, grade A, Origin" data-bar="33">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/browser-use?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">browser-harness</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=obra%2Fsubagent-driven-development" style="height: 100px" aria-label="obra/subagent-driven-development, 4 stars, 117.7 Trust Magnitude, grade A, Origin, grouped with 1 more" data-bar="34">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">subagent-driven-development x2</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=obra%2Fbrainstorming" style="height: 94px" aria-label="obra/brainstorming, 4 stars, 110.2 Trust Magnitude, grade A, Origin, grouped with 1 more" data-bar="35">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">brainstorming x2</span>
+        </a><a class="bar u4 " href="../../named/report.html?id=firecrawl%2Ffirecrawl-build-scrape" style="height: 93px" aria-label="firecrawl/firecrawl-build-scrape, 4 stars, 109.9 Trust Magnitude, grade A, Origin" data-bar="36">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">firecrawl-build-scrape</span>
+        </a><a class="bar r4 " href="../../named/report.html?id=mattpocock%2Fengineering" style="height: 87px" aria-label="mattpocock/engineering, 4 stars, 102.4 Trust Magnitude, grade A, Origin, grouped with 1 more" data-bar="37">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">engineering x2</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=obra%2Fverification-before-completion" style="height: 83px" aria-label="obra/verification-before-completion, 3 stars, 97.8 Trust Magnitude, grade B, Origin" data-bar="38">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">verification-before-completion</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=obra%2Fexecuting-plans" style="height: 81px" aria-label="obra/executing-plans, 3 stars, 95.2 Trust Magnitude, grade B, Origin" data-bar="39">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">executing-plans</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=mattpocock%2Fdiagnose" style="height: 81px" aria-label="mattpocock/diagnose, 3 stars, 94.9 Trust Magnitude, grade B, Origin, grouped with 4 more" data-bar="40">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">diagnose x5</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=ruvnet%2Fhive-mind" style="height: 81px" aria-label="ruvnet/hive-mind, 3 stars, 94.9 Trust Magnitude, grade B, Origin" data-bar="41">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">hive-mind</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=addy-osmani%2Fincremental-implementation" style="height: 81px" aria-label="addy-osmani/incremental-implementation, 3 stars, 94.9 Trust Magnitude, grade B, grouped with 1 more" data-bar="42">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">incremental-implementation x2</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=t3dotgg%2Ftakeover" style="height: 79px" aria-label="t3dotgg/takeover, 3 stars, 92.9 Trust Magnitude, grade B, Origin" data-bar="43">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">takeover</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=nateherkai%2Fscroll-craft" style="height: 79px" aria-label="nateherkai/scroll-craft, 3 stars, 92.4 Trust Magnitude, grade B, Origin" data-bar="44">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nateherkai?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">scroll-craft</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=leonxlnx%2Funlazy" style="height: 78px" aria-label="leonxlnx/unlazy, 3 stars, 91.5 Trust Magnitude, grade B, Origin" data-bar="45">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">unlazy</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=hikari9%2Fauto-office" style="height: 76px" aria-label="hikari9/auto-office, 3 stars, 89.0 Trust Magnitude, grade B, Origin" data-bar="46">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/hikari9?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">auto-office</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=garrytan%2Fbrowse" style="height: 75px" aria-label="garrytan/browse, 3 stars, 88.5 Trust Magnitude, grade B" data-bar="47">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm">browse</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=ruvnet%2Freasoningbank" style="height: 75px" aria-label="ruvnet/reasoningbank, 3 stars, 88.5 Trust Magnitude, grade B, Origin" data-bar="48">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm">reasoningbank</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=t3dotgg%2Fmodernize" style="height: 71px" aria-label="t3dotgg/modernize, 3 stars, 83.8 Trust Magnitude, grade B, Origin" data-bar="49">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">modernize</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=firecrawl%2Ffirecrawl-build-search" style="height: 71px" aria-label="firecrawl/firecrawl-build-search, 3 stars, 83.5 Trust Magnitude, grade B, Origin" data-bar="50">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">firecrawl-build-search</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=t3dotgg%2Fbabysit-pr" style="height: 69px" aria-label="t3dotgg/babysit-pr, 3 stars, 81.0 Trust Magnitude, grade B, Origin" data-bar="51">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">babysit-pr</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=garrytan%2Fretro" style="height: 69px" aria-label="garrytan/retro, 3 stars, 81.0 Trust Magnitude, grade B, Origin" data-bar="52">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">retro</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=ruvnet%2Fagentdb" style="height: 69px" aria-label="ruvnet/agentdb, 3 stars, 81.0 Trust Magnitude, grade B, Origin" data-bar="53">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">agentdb</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=addy-osmani%2Fspec-driven-development" style="height: 68px" aria-label="addy-osmani/spec-driven-development, 3 stars, 79.9 Trust Magnitude, grade B, Origin" data-bar="54">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">spec-driven-development</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=firecrawl%2Ffirecrawl-skills" style="height: 62px" aria-label="firecrawl/firecrawl-skills, 3 stars, 72.9 Trust Magnitude, grade B, Origin" data-bar="55">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">firecrawl-skills</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=garrytan%2Fcareful" style="height: 56px" aria-label="garrytan/careful, 3 stars, 66.0 Trust Magnitude, grade B, Origin, grouped with 2 more" data-bar="56">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">careful x3</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=obra%2Fsystematic-debugging" style="height: 55px" aria-label="obra/systematic-debugging, 3 stars, 65.2 Trust Magnitude, grade B, Origin" data-bar="57">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">systematic-debugging</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=mattpocock%2Fgrill-me" style="height: 54px" aria-label="mattpocock/grill-me, 3 stars, 63.7 Trust Magnitude, grade B, Origin, grouped with 3 more" data-bar="58">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">grill-me x4</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=oso95%2Fscroll-world" style="height: 52px" aria-label="oso95/scroll-world, 3 stars, 61.0 Trust Magnitude, grade B, Origin" data-bar="59">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/oso95?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">scroll-world</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=theqtcompanyrnd%2Fqt-qml-review" style="height: 51px" aria-label="theqtcompanyrnd/qt-qml-review, 3 stars, 59.7 Trust Magnitude, grade B" data-bar="60">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/theqtcompanyrnd?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">qt-qml-review</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=google-deepmind%2Fworkflow-skill-creator" style="height: 51px" aria-label="google-deepmind/workflow-skill-creator, 3 stars, 59.6 Trust Magnitude, grade B, Origin" data-bar="61">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/google-deepmind?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">workflow-skill-creator</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=obra%2Ftest-driven-development" style="height: 50px" aria-label="obra/test-driven-development, 3 stars, 58.9 Trust Magnitude, grade B, Origin" data-bar="62">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">test-driven-development</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=mattpocock%2Fsetup-matt-pocock-skills" style="height: 48px" aria-label="mattpocock/setup-matt-pocock-skills, 3 stars, 56.2 Trust Magnitude, grade B, Origin, grouped with 1 more" data-bar="63">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">setup-matt-pocock-skills x2</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=garrytan%2Fdb-repair" style="height: 47px" aria-label="garrytan/db-repair, 3 stars, 54.9 Trust Magnitude, grade B, Origin, grouped with 1 more" data-bar="64">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">db-repair x2</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=gsd-build%2Fgsd-verify-work" style="height: 45px" aria-label="gsd-build/gsd-verify-work, 3 stars, 52.6 Trust Magnitude, grade B" data-bar="65">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gsd-build?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">gsd-verify-work</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=garrytan%2Finvestigate" style="height: 43px" aria-label="garrytan/investigate, 3 stars, 50.0 Trust Magnitude, grade B" data-bar="66">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">investigate</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=heygen-com%2Fembedded-captions" style="height: 43px" aria-label="heygen-com/embedded-captions, 3 stars, 50.0 Trust Magnitude, grade B, Origin, grouped with 11 more" data-bar="67">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/heygen-com?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">embedded-captions x12</span>
+        </a><a class="bar r3 " href="../../named/report.html?id=leonxlnx%2Foutput-skill" style="height: 43px" aria-label="leonxlnx/output-skill, 3 stars, 50.0 Trust Magnitude, grade B" data-bar="68">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">output-skill</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=mattpocock%2Ftdd" style="height: 43px" aria-label="mattpocock/tdd, 2 stars, 50.0 Trust Magnitude, grade B" data-bar="69">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">tdd</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=addy-osmani%2Fapi-and-interface-design" style="height: 42px" aria-label="addy-osmani/api-and-interface-design, 2 stars, 49.9 Trust Magnitude, grade C, Origin, grouped with 18 more" data-bar="70">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">api-and-interface-design x19</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=firecrawl%2Ffirecrawl-build-interact" style="height: 42px" aria-label="firecrawl/firecrawl-build-interact, 2 stars, 49.9 Trust Magnitude, grade C, grouped with 2 more" data-bar="71">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">firecrawl-build-interact x3</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=garrytan%2Facademic-verify" style="height: 42px" aria-label="garrytan/academic-verify, 2 stars, 49.9 Trust Magnitude, grade C, Origin, grouped with 81 more" data-bar="72">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">academic-verify x82</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=gsd-build%2Fgsd-discuss-phase" style="height: 42px" aria-label="gsd-build/gsd-discuss-phase, 2 stars, 49.9 Trust Magnitude, grade C, grouped with 3 more" data-bar="73">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gsd-build?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">gsd-discuss-phase x4</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=heygen-com%2Ffigma" style="height: 42px" aria-label="heygen-com/figma, 2 stars, 49.9 Trust Magnitude, grade C, Origin, grouped with 5 more" data-bar="74">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/heygen-com?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">figma x6</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=leonxlnx%2Fbrandkit" style="height: 42px" aria-label="leonxlnx/brandkit, 2 stars, 49.9 Trust Magnitude, grade C, grouped with 9 more" data-bar="75">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">brandkit x10</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=obra%2Fdispatching-parallel-agents" style="height: 42px" aria-label="obra/dispatching-parallel-agents, 2 stars, 49.9 Trust Magnitude, grade C, Origin, grouped with 1 more" data-bar="76">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">dispatching-parallel-agents x2</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=t3dotgg%2Ffile-pr" style="height: 42px" aria-label="t3dotgg/file-pr, 2 stars, 49.9 Trust Magnitude, grade C, Origin, grouped with 1 more" data-bar="77">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">file-pr x2</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=aj-geddes%2Fcausal-inference" style="height: 41px" aria-label="aj-geddes/causal-inference, 2 stars, 48.6 Trust Magnitude, grade C, Origin" data-bar="78">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/aj-geddes?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">causal-inference</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=addy-osmani%2Ftest-driven-development" style="height: 38px" aria-label="addy-osmani/test-driven-development, 2 stars, 45.0 Trust Magnitude, grade C" data-bar="79">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">test-driven-development</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=mattpocock%2Fimprove-codebase-architecture" style="height: 38px" aria-label="mattpocock/improve-codebase-architecture, 2 stars, 45.0 Trust Magnitude, grade C, grouped with 1 more" data-bar="80">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">improve-codebase-architecture x2</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=mattpocock%2Fteach" style="height: 38px" aria-label="mattpocock/teach, 2 stars, 44.5 Trust Magnitude, grade C" data-bar="81">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">teach</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=anthropics%2Fcanvas-design" style="height: 37px" aria-label="anthropics/canvas-design, 2 stars, 43.5 Trust Magnitude, grade C, Origin" data-bar="82">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">canvas-design</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=gaia-research%2Ffuse" style="height: 35px" aria-label="gaia-research/fuse, 2 stars, 41.6 Trust Magnitude, grade C, Origin" data-bar="83">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gaia-research?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">fuse</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=mattpocock%2Fprototype" style="height: 35px" aria-label="mattpocock/prototype, 2 stars, 41.2 Trust Magnitude, grade C, Origin, grouped with 12 more" data-bar="84">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">prototype x13</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=gaia-research%2Fci-churn" style="height: 35px" aria-label="gaia-research/ci-churn, 2 stars, 41.0 Trust Magnitude, grade C, Origin" data-bar="85">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gaia-research?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">ci-churn</span>
+        </a><a class="bar r2 " href="../../named/report.html?id=firecrawl%2Ffirecrawl-build" style="height: 34px" aria-label="firecrawl/firecrawl-build, 2 stars, 39.9 Trust Magnitude, grade C, Origin" data-bar="86">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">firecrawl-build</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=ruvnet%2Fverification-quality" style="height: 33px" aria-label="ruvnet/verification-quality, 2 stars, 38.7 Trust Magnitude, grade C" data-bar="87">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">verification-quality</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=disler%2Fagent-fusion" style="height: 32px" aria-label="disler/agent-fusion, 2 stars, 37.5 Trust Magnitude, grade C, Origin" data-bar="88">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/disler?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">agent-fusion</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=bradautomates%2Fwatch" style="height: 32px" aria-label="bradautomates/watch, 2 stars, 37.5 Trust Magnitude, grade C, Origin" data-bar="89">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/bradautomates?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">watch</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=yylo-dev%2Fledger-tasks-yylo" style="height: 31px" aria-label="yylo-dev/ledger-tasks-yylo, 2 stars, 36.6 Trust Magnitude, grade C" data-bar="90">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/yylo-dev?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">ledger-tasks-yylo</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=disler%2Fauto-review" style="height: 31px" aria-label="disler/auto-review, 2 stars, 36.3 Trust Magnitude, grade C, Origin, grouped with 2 more" data-bar="91">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/disler?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">auto-review x3</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=Manavarya09%2Fdesign-extract" style="height: 31px" aria-label="Manavarya09/design-extract, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="92">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/Manavarya09?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">design-extract</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=anthropic%2Fpptx" style="height: 31px" aria-label="anthropic/pptx, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="93">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropic?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">pptx</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=balukosuri%2Fautoresearch-universal" style="height: 31px" aria-label="balukosuri/autoresearch-universal, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="94">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/balukosuri?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">autoresearch-universal</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=citrolabs%2Fego-browser" style="height: 31px" aria-label="citrolabs/ego-browser, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="95">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/citrolabs?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">ego-browser</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=garrytan%2Fbenchmark-models" style="height: 31px" aria-label="garrytan/benchmark-models, 2 stars, 36.0 Trust Magnitude, grade C, grouped with 24 more" data-bar="96">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">benchmark-models x25</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=mbtiongson1%2Fgaia-audit" style="height: 31px" aria-label="mbtiongson1/gaia-audit, 2 stars, 36.0 Trust Magnitude, grade C, Origin, grouped with 4 more" data-bar="97">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mbtiongson1?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">gaia-audit x5</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=nexu-io%2Fopen-design" style="height: 31px" aria-label="nexu-io/open-design, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="98">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nexu-io?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">open-design</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=nousresearch%2Ffeed-monitoring" style="height: 31px" aria-label="nousresearch/feed-monitoring, 2 stars, 36.0 Trust Magnitude, grade C, Origin" data-bar="99">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nousresearch?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">feed-monitoring</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=obra%2Ffinishing-a-development-branch" style="height: 31px" aria-label="obra/finishing-a-development-branch, 2 stars, 36.0 Trust Magnitude, grade C, grouped with 2 more" data-bar="100">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">finishing-a-development-branch x3</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=ruvnet%2Fagentdb-advanced" style="height: 31px" aria-label="ruvnet/agentdb-advanced, 2 stars, 36.0 Trust Magnitude, grade C, Origin, grouped with 24 more" data-bar="101">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">agentdb-advanced x25</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=santifer%2Fcareer-ops" style="height: 31px" aria-label="santifer/career-ops, 2 stars, 36.0 Trust Magnitude, grade C, Origin" data-bar="102">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/santifer?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">career-ops</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=spring-ai%2Freadme-generate" style="height: 31px" aria-label="spring-ai/readme-generate, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="103">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/spring-ai?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">readme-generate</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=vercel%2Ffind-skills" style="height: 31px" aria-label="vercel/find-skills, 2 stars, 36.0 Trust Magnitude, grade C" data-bar="104">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/vercel?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">find-skills</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=dralgorhythm%2Fcompliance" style="height: 29px" aria-label="dralgorhythm/compliance, 2 stars, 34.4 Trust Magnitude, grade C, Origin" data-bar="105">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/dralgorhythm?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">compliance</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=omer-metin%2Fsynthetic-data" style="height: 28px" aria-label="omer-metin/synthetic-data, 2 stars, 33.1 Trust Magnitude, grade C, Origin" data-bar="106">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/omer-metin?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">synthetic-data</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=arcmira%2Ffind-quotes" style="height: 26px" aria-label="arcmira/find-quotes, 2 stars, 30.8 Trust Magnitude, grade C, Origin" data-bar="107">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/arcmira?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">find-quotes</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=anthropic%2Fskill-creator" style="height: 26px" aria-label="anthropic/skill-creator, 2 stars, 30.0 Trust Magnitude, grade C" data-bar="108">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropic?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">skill-creator</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=upsonic%2Funittest-generator" style="height: 26px" aria-label="upsonic/unittest-generator, 2 stars, 30.0 Trust Magnitude, grade C, Origin" data-bar="109">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/upsonic?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">unittest-generator</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=hikari9%2Foffice-submit" style="height: 21px" aria-label="hikari9/office-submit, 2 stars, 24.3 Trust Magnitude, grade C" data-bar="110">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/hikari9?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">office-submit</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=aplaceforallmystuff%2Flog-to-daily" style="height: 19px" aria-label="aplaceforallmystuff/log-to-daily, 2 stars, 22.7 Trust Magnitude, grade C, Origin" data-bar="111">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/aplaceforallmystuff?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><span class="nm out">log-to-daily</span>
+        </a><a class="bar r2 sm" href="../../named/report.html?id=mattpocock%2Fcode-review" style="height: 18px" aria-label="mattpocock/code-review, 2 stars, 20.8 Trust Magnitude, grade C, grouped with 5 more" data-bar="112">
+          <span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=48" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="nm out">code-review x6</span>
+        </a>
             </div>
           </div>
+          
         </div>
-        <div class="lb-chart-wrap lb-chart-wrap--scrollable" id="lbNamedChart"></div>
-        <div class="lb-origin-tip" aria-label="About origin skills">
-          <img class="lb-origin-tip-icon" src="../../assets/origin-wreath-gold.svg" alt="" aria-hidden="true">
-          <span><strong>Origin skills</strong> — the current highest-merit implementation, selected automatically; tied top contenders share Origin. Marked with the golden avatar wreath inside the bar.</span>
-        </div>
-        <section class="lb-tm-accordion" id="lbTmAccordion" aria-label="Trust Magnitude methodology">
-          <button class="lb-tm-toggle" id="lbTmToggle" type="button" aria-expanded="false">
-            <svg class="lb-tm-info" aria-hidden="true"><use href="../../assets/icons.svg#info"/></svg>
-            <span class="lb-tm-label">Trust Magnitude methodology</span>
-            <svg class="lb-tm-plus" aria-hidden="true" viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-          <div class="lb-tm-body" id="lbTmBody" hidden></div>
-        </section>
-      </div>
-      <div class="lb-show-more" id="lbShowMore">
-        <button class="lb-show-more-btn" id="lbShowMoreBtn" type="button">Show more</button>
-      </div>
-      <!-- Inline ledger table -->
-      <div class="lb-ledger-inline" id="lbLedgerInline">
-        <div class="lb-ledger-head">
-          <h3 class="lb-ledger-title">Trust Ledger</h3>
-          <span class="lb-section-count" id="lbLedgerCount"></span>
-        </div>
-        <div class="lb-ledger-wrap" id="lbLedgerWrap">
-          <table class="lb-ledger-table" id="lbLedgerTable">
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-id">Skill ID</th>
-                <th class="col-tm" title="Trust Magnitude">TM</th>
-                <th class="col-grade">Grade</th>
-                <th class="col-stars">Stars</th>
-              </tr>
-            </thead>
-            <tbody id="lbLedgerBody">
-              <tr><td colspan="5" style="padding:1rem;color:var(--muted)">Loading…</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <button class="lb-ledger-toggle" id="lbLedgerToggle" type="button">Show full table ▾</button>
-      </div>
-    </section>
-
-    <!-- GENERIC SKILLS — BAR CHART -->
-    <section class="lb-section" id="lbGeneric">
-      <div class="lb-section-head">
-        <h2 class="lb-section-title lb-section-title--muted">◎ Starless</h2>
-        <span class="lb-section-count" id="lbGenericCount"></span>
-      </div>
-      <div class="lb-chart-panel">
-        <div class="lb-panel-header">
-          <p class="lb-panel-note">Generic skill nodes · each bar = one capability, segments = named implementations</p>
-        </div>
-        <div class="lb-chart-wrap lb-chart-wrap--scrollable" id="lbGenericChart"></div>
-      </div>
-    </section>
-
-    <!-- IN REGISTRY — COMPACT LIST -->
-    <section class="lb-section lb-section--registry" id="lbRegistry">
-      <div class="lb-section-head">
-        <h2 class="lb-section-title lb-section-title--muted">In Registry</h2>
-        <span class="lb-section-count" id="lbRegCount"></span>
-      </div>
-      <p class="lb-section-note">Unverified — awaiting evidence. Push evidence to promote.</p>
-      <div class="lb-registry-grid" id="lbRegistryGrid"></div>
-      <button class="lb-registry-expand" id="lbRegExpand" type="button">Show all contributors</button>
-    </section>
-
-    <!-- CTA — registry intake panel -->
-    <section class="lb-cta" aria-label="Registry intake">
-      <div class="lb-cta-inner">
-        <div class="lb-cta-copy">
-          <h3 class="lb-cta-title">Is your AI skill missing?</h3>
-          <p class="lb-cta-body">Submit evidence. Named skills with verified Trust Magnitude appear on this board.</p>
-        </div>
-        <div class="lb-cta-action">
-          <pre class="lb-cta-code" aria-label="CLI command"><code><span class="cmd">gaia</span> push</code></pre>
-          <div class="lb-cta-links" role="group" aria-label="Intake links">
-            <a class="lb-cta-link" href="https://github.com/gaia-research/gaia-skill-tree/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing Guide</a>
-            <a class="lb-cta-link" href="https://github.com/gaia-research/gaia-skill-tree/issues/new?template=new_skill_intake.yml" target="_blank" rel="noopener">Open intake issue</a>
+        
+        <div class="otip"><img src="../../assets/origin-wreath-gold.svg" alt="" width="28" height="28" style="width:28px;height:28px;flex:none"><p class="fine"><b style="color:var(--ink-2)">Origin skills</b> are the current highest-merit implementation of a generic skill, chosen automatically. Tied top contenders share Origin. They carry the golden wreath on the avatar.</p></div>
+        <div class="stack gap-2" style="margin-top:1.5rem">
+          <h2 class="h3">Ranked list</h2>
+          <div class="tbl" role="table" aria-label="Ranked skills">
+            <div class="tr th" role="row"><span role="columnheader">#</span><span role="columnheader">Skill</span><span role="columnheader" class="hc">Contributor</span><span role="columnheader">Stars</span><span role="columnheader">Grade</span><span role="columnheader" class="hc">Origin</span><span role="columnheader" style="text-align:end">TM</span></div>
+            <div class="tr trl r5" role="row">
+            <span class="num" role="cell">1</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=garrytan%2Fgstack">gstack</a></span>
+            <span class="c hc" role="cell">garrytan</span>
+            <span class="stz" role="cell"><i></i>5★</span>
+            <span class="num" role="cell">S</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">356.1</span>
+          </div><div class="tr trl u5" role="row">
+            <span class="num" role="cell">2</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/safishamsi?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=safishamsi%2Fgraphify">graphify</a></span>
+            <span class="c hc" role="cell">safishamsi</span>
+            <span class="stz" role="cell"><i></i>5★</span>
+            <span class="num" role="cell">S</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">318.1</span>
+          </div><div class="tr trl r5" role="row">
+            <span class="num" role="cell">3</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mattpocock%2Fskills">skills</a></span>
+            <span class="c hc" role="cell">mattpocock</span>
+            <span class="stz" role="cell"><i></i>5★</span>
+            <span class="num" role="cell">S</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">280.4</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">4</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/panniantong?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=panniantong%2Fagent-reach">agent-reach</a></span>
+            <span class="c hc" role="cell">panniantong</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">260.8</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">5</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nextlevelbuilder?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=nextlevelbuilder%2Fui-ux-pro-max">ui-ux-pro-max</a></span>
+            <span class="c hc" role="cell">nextlevelbuilder</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">227.5</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">6</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/dietrichgebert?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=dietrichgebert%2Fponytail">ponytail</a></span>
+            <span class="c hc" role="cell">dietrichgebert</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">225.4</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">7</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=obra%2Fsuperpowers">superpowers</a></span>
+            <span class="c hc" role="cell">obra</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">221.5</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">8</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mattpocock%2Fmisc">misc</a></span>
+            <span class="c hc" role="cell">mattpocock</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">220.9</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">9</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mvanhorn?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mvanhorn%2Flast30days">last30days</a></span>
+            <span class="c hc" role="cell">mvanhorn</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">205.8</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">10</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=addy-osmani%2Fcode-simplification">code-simplification</a></span>
+            <span class="c hc" role="cell">addy-osmani</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">189.9</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">11</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=anthropics%2Fbrand-guidelines">brand-guidelines</a></span>
+            <span class="c hc" role="cell">anthropics</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">184.9</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">12</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=addy-osmani%2Fagent-skills">agent-skills</a></span>
+            <span class="c hc" role="cell">addy-osmani</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">176.0</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">13</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=ruvnet%2Fruflo">ruflo</a></span>
+            <span class="c hc" role="cell">ruvnet</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">175.3</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">14</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=leonxlnx%2Ftaste-skill">taste-skill</a></span>
+            <span class="c hc" role="cell">leonxlnx</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">174.7</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">15</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=t3dotgg%2Ftstack">tstack</a></span>
+            <span class="c hc" role="cell">t3dotgg</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">172.4</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">16</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/heygen-com?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=heygen-com%2Fhyperframes">hyperframes</a></span>
+            <span class="c hc" role="cell">heygen-com</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">171.9</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">17</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/pbakaus?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=pbakaus%2Fimpeccable">impeccable</a></span>
+            <span class="c hc" role="cell">pbakaus</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell"></span>
+            <span class="num" role="cell" style="text-align:end">171.3</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">18</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/gsd-build?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=gsd-build%2Fget-shit-done">get-shit-done</a></span>
+            <span class="c hc" role="cell">gsd-build</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell"></span>
+            <span class="num" role="cell" style="text-align:end">169.3</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">19</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/vercel-labs?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=vercel-labs%2Fvercel-react-best-practices">vercel-react-best-practices</a></span>
+            <span class="c hc" role="cell">vercel-labs</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">163.2</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">20</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/wheresryan22?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=wheresryan22%2Fanatomy">anatomy</a></span>
+            <span class="c hc" role="cell">wheresryan22</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">157.5</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">21</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mksglu?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mksglu%2Fcontext-mode">context-mode</a></span>
+            <span class="c hc" role="cell">mksglu</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">154.7</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">22</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/trailhq?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=trailhq%2Fgraft">graft</a></span>
+            <span class="c hc" role="cell">trailhq</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">145.2</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">23</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/latent-spaces?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=latent-spaces%2Fbrag">brag</a></span>
+            <span class="c hc" role="cell">latent-spaces</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">144.5</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">24</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=leonxlnx%2Fcook">cook</a></span>
+            <span class="c hc" role="cell">leonxlnx</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">142.7</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">25</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/cathrynlavery?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=cathrynlavery%2Fdiagram-design">diagram-design</a></span>
+            <span class="c hc" role="cell">cathrynlavery</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">132.7</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">26</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nvidia?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=nvidia%2Faccelerated-computing-cudf">accelerated-computing-cudf</a></span>
+            <span class="c hc" role="cell">nvidia</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">131.1</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">27</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ayghri?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=ayghri%2Fi-have-adhd">i-have-adhd</a></span>
+            <span class="c hc" role="cell">ayghri</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">130.2</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">28</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=t3dotgg%2Fcouncil">council</a></span>
+            <span class="c hc" role="cell">t3dotgg</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">129.9</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">29</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/emilkowalski?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=emilkowalski%2Fanimate">animate x12</a></span>
+            <span class="c hc" role="cell">emilkowalski</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">129.7</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">30</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/anthropics?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=anthropics%2Fcreating-financial-models">creating-financial-models</a></span>
+            <span class="c hc" role="cell">anthropics</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">127.8</span>
+          </div><div class="tr trl r2" role="row">
+            <span class="num" role="cell">31</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/zhaoxuya520?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=zhaoxuya520%2Freverse-skill">reverse-skill</a></span>
+            <span class="c hc" role="cell">zhaoxuya520</span>
+            <span class="stz" role="cell"><i></i>2★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">127.4</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">32</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=t3dotgg%2Ffull-send">full-send x3</a></span>
+            <span class="c hc" role="cell">t3dotgg</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">124.0</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">33</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=garrytan%2Fgbrain">gbrain</a></span>
+            <span class="c hc" role="cell">garrytan</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">121.9</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">34</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/browser-use?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=browser-use%2Fbrowser-harness">browser-harness</a></span>
+            <span class="c hc" role="cell">browser-use</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">118.6</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">35</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=obra%2Fsubagent-driven-development">subagent-driven-development x2</a></span>
+            <span class="c hc" role="cell">obra</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">117.7</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">36</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=obra%2Fbrainstorming">brainstorming x2</a></span>
+            <span class="c hc" role="cell">obra</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">110.2</span>
+          </div><div class="tr trl u4" role="row">
+            <span class="num" role="cell">37</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/firecrawl?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=firecrawl%2Ffirecrawl-build-scrape">firecrawl-build-scrape</a></span>
+            <span class="c hc" role="cell">firecrawl</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">109.9</span>
+          </div><div class="tr trl r4" role="row">
+            <span class="num" role="cell">38</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mattpocock%2Fengineering">engineering x2</a></span>
+            <span class="c hc" role="cell">mattpocock</span>
+            <span class="stz" role="cell"><i></i>4★</span>
+            <span class="num" role="cell">A</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">102.4</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">39</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=obra%2Fverification-before-completion">verification-before-completion</a></span>
+            <span class="c hc" role="cell">obra</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">97.8</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">40</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/obra?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=obra%2Fexecuting-plans">executing-plans</a></span>
+            <span class="c hc" role="cell">obra</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">95.2</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">41</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/mattpocock?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=mattpocock%2Fdiagnose">diagnose x5</a></span>
+            <span class="c hc" role="cell">mattpocock</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">94.9</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">42</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=ruvnet%2Fhive-mind">hive-mind</a></span>
+            <span class="c hc" role="cell">ruvnet</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">94.9</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">43</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/addy-osmani?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=addy-osmani%2Fincremental-implementation">incremental-implementation x2</a></span>
+            <span class="c hc" role="cell">addy-osmani</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell"></span>
+            <span class="num" role="cell" style="text-align:end">94.9</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">44</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=t3dotgg%2Ftakeover">takeover</a></span>
+            <span class="c hc" role="cell">t3dotgg</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">92.9</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">45</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/nateherkai?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=nateherkai%2Fscroll-craft">scroll-craft</a></span>
+            <span class="c hc" role="cell">nateherkai</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">92.4</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">46</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/leonxlnx?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=leonxlnx%2Funlazy">unlazy</a></span>
+            <span class="c hc" role="cell">leonxlnx</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">91.5</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">47</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/hikari9?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=hikari9%2Fauto-office">auto-office</a></span>
+            <span class="c hc" role="cell">hikari9</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">89.0</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">48</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/garrytan?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=garrytan%2Fbrowse">browse</a></span>
+            <span class="c hc" role="cell">garrytan</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell"></span>
+            <span class="num" role="cell" style="text-align:end">88.5</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">49</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/ruvnet?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=ruvnet%2Freasoningbank">reasoningbank</a></span>
+            <span class="c hc" role="cell">ruvnet</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">88.5</span>
+          </div><div class="tr trl r3" role="row">
+            <span class="num" role="cell">50</span>
+            <span class="who" role="cell"><span class="av"><img class="ph" src="https://avatars.githubusercontent.com/t3dotgg?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><img class="wr" src="../../assets/origin-wreath-gold.svg" alt="" loading="lazy" decoding="async"></span><a class="c trl-link" href="../../named/report.html?id=t3dotgg%2Fmodernize">modernize</a></span>
+            <span class="c hc" role="cell">t3dotgg</span>
+            <span class="stz" role="cell"><i></i>3★</span>
+            <span class="num" role="cell">B</span>
+            <span class="hc ori" role="cell">Origin</span>
+            <span class="num" role="cell" style="text-align:end">83.8</span>
           </div>
+          </div>
+          <div class="fx"><button class="btn btn-ghost" type="button" data-act="lb:more">Show 50 more</button></div>
         </div>
       </div>
-    </section>
+<!-- gaia:atlas-end -->
   </main>
-  </div>
 
-  <!-- TOOLTIP (position: fixed, escapes overflow) -->
-  <div class="lb-tooltip" id="lbTooltip" hidden aria-hidden="true"></div>
-
-  <footer id="site-footer"></footer>
+  <div id="site-footer-mount"></div>
   <script src="../../js/site-footer.js?v=9.5.1"></script>
-  <script src="../../js/skill-semantics.js?v=9.5.1"></script>
-  <script src="../../js/trust-lifecycle.js?v=9.5.1"></script>
-  <script src="../../js/challenge-surfaces.js?v=9.5.1"></script>
-  <script src="leaderboard.js?v=9.5.1"></script>
-  <script src="../../js/trust-route-lens.js?v=9.5.1"></script>
+  <script src="../../js/skill-semantics.js?v=9.5.1" defer></script>
+  <script src="../../js/trust-lifecycle.js?v=9.5.1" defer></script>
+  <script src="../../js/challenge-surfaces.js?v=9.5.1" defer></script>
+  <script src="../../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../../js/atlas-leaderboard.js?v=9.5.1" defer></script>
 </body>
 </html>

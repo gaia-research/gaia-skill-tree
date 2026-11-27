@@ -1002,7 +1002,7 @@
     if (typeof stars !== 'number') return '';
     var rb = (typeof globalThis !== 'undefined' && typeof globalThis.rankBadge === 'function') ? globalThis.rankBadge : null;
     if (rb) {
-      var opts = {variant: 'stars', size: 'sm', ariaLabel: stars + ' of 6 stars'};
+      var opts = {variant: 'stars', size: 'sm', ariaLabel: stars + (stars === 1 ? ' star' : ' stars')};
       if (branch) opts.branch = branch;
       return '<span class="lc-stars" aria-hidden="true">' + rb(stars, opts) + '</span>';
     }
@@ -1062,7 +1062,7 @@
     h.push('<div class="lc-plate" data-challenge="' + panelState + '" role="group" aria-label="Standing">');
 
     var meterLabel = hasNumbers
-      ? 'Trust Magnitude ' + formatTm(vm.consequence.tm) + ', ' + vm.consequence.stars + ' of 6 stars, ' + KIND_WORDS[kind] +
+      ? 'Trust Magnitude ' + formatTm(vm.consequence.tm) + ', ' + vm.consequence.stars + (vm.consequence.stars === 1 ? ' star, ' : ' stars, ') + KIND_WORDS[kind] +
         (recal ? ', recalibration pending' : '')
       : 'Trust standing unavailable';
     var meterLines = [];

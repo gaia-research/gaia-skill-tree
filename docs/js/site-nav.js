@@ -167,14 +167,9 @@
     return normalizedCurrent === target;
   }
 
+  // Explore is the Tree Explorer page (/graph/).
   function isExploreActive() {
-    if (root !== '') return false;
-    try {
-      var p = new URLSearchParams(window.location.search);
-      return p.get('field') === '1' || p.get('hud') === '1';
-    } catch (_) {
-      return false;
-    }
+    return isActivePath(root + 'graph/', true);
   }
 
   // ── DOM & SVG helpers (zero innerHTML interpolation) ───────────────────
@@ -344,10 +339,9 @@
   // ── Route inventories (verified existing routes only; no dead routes) ───
   var PRIMARY_LINKS = [
     {
-      kind: 'explore',
-      id: 'navGraphBtn',
+      kind: 'link',
       label: 'Explore',
-      href: root + 'index.html?field=1',
+      href: root + 'graph/',
       active: isExploreActive(),
     },
     {
@@ -366,7 +360,8 @@
       kind: 'link',
       label: 'Evidence',
       href: root + 'evidence/',
-      active: isActivePath(root + 'evidence/'),
+      // Evidence, the Trust Ledger, the methodology summary and Challenges are one section.
+      active: isActivePath(root + 'evidence/') || isActivePath(root + 'trust/') || isActivePath(root + 'trust/ledger/') || isActivePath(root + 'trust/challenges/'),
     },
     {
       kind: 'link',
@@ -519,7 +514,7 @@
 
   var MOBILE_ITEMS = [
     { label: 'Home', href: root + 'index.html' },
-    { label: 'Explore the tree', href: root + 'index.html?field=1', active: isExploreActive() },
+    { label: 'Explore the tree', href: root + 'graph/', active: isExploreActive() },
     { label: 'Skills', href: root + 'named/' },
     { label: 'Leaderboard', href: root + 'trust/leaderboard/' },
     { label: 'Evidence and trust', href: root + 'evidence/' },
@@ -542,53 +537,6 @@
     { label: 'The Observatory', href: root + 'observatory/' },
     { label: 'Star on GitHub ↗', href: 'https://github.com/gaia-research/gaia-skill-tree', external: true },
   ];
-
-  // ── docs/en breadcrumb ─────────────────────────────────────────────────
-  var DOCS_PAGE_LABELS = {
-    'index.html': null,
-    'getting-started.html': 'Getting Started',
-    'cli-reference.html': 'CLI Reference',
-    'contributing.html': 'Contributing',
-    'evidence-classes.html': 'Evidence Classes',
-    'faq.html': 'FAQ',
-    'fusion.html': 'Fusion',
-    'mcp-server.html': 'MCP Server',
-    'named-skills.html': 'Named Skills',
-    'share-bundles.html': 'Share Bundles',
-    'skill-hierarchy.html': 'Skill Hierarchy',
-    'timeline-audit.html': 'Timeline Audit',
-    'manual-curation-pipeline.html': 'Manual Curation Pipeline',
-  };
-
-  function buildBreadcrumb() {
-    if (dir.indexOf('en') === -1) return null;
-    var isHtml = /\.html?$/i.test(lastSeg);
-    var filename = isHtml ? lastSeg : 'index.html';
-    var label = DOCS_PAGE_LABELS[filename];
-    var docsRoot = root + 'en/';
-
-    var bc = createEl('div', {
-      className: 'nav-breadcrumb',
-      role: 'navigation',
-      'aria-label': 'Breadcrumb',
-    });
-    bc.appendChild(createEl('span', { className: 'nav-breadcrumb-sep', 'aria-hidden': 'true', textContent: '/' }));
-    bc.appendChild(createEl('a', {
-      href: docsRoot,
-      className: 'nav-breadcrumb-link',
-      'aria-current': filename === 'index.html' ? 'page' : undefined,
-      textContent: 'Docs',
-    }));
-    if (label) {
-      bc.appendChild(createEl('span', { className: 'nav-breadcrumb-sep', 'aria-hidden': 'true', textContent: '/' }));
-      bc.appendChild(createEl('span', {
-        className: 'nav-breadcrumb-current',
-        'aria-current': 'page',
-        textContent: label,
-      }));
-    }
-    return bc;
-  }
 
   // ── Tree Lens state & event bus ────────────────────────────────────────
   var yggBtn = null;
@@ -731,7 +679,7 @@
 
   var navInner = createEl('div', { className: 'nav-in' });
 
-  // Left: Brand + optional /en/* breadcrumb
+  // Left: Brand
   var navLeft = createEl('div', { className: 'nav-left' });
   var brandLink = createEl('a', {
     href: root + 'index.html',
@@ -742,25 +690,13 @@
     createEl('span', { className: 'nav-wordmark', textContent: 'Gaia Skill Tree' }),
   ]);
   navLeft.appendChild(brandLink);
-  var breadcrumb = buildBreadcrumb();
-  if (breadcrumb) navLeft.appendChild(breadcrumb);
   navInner.appendChild(navLeft);
 
   // Primary navigation list
   var navList = createEl('ul', { className: 'nav-primary' });
   PRIMARY_LINKS.forEach(function (item) {
     var li = createEl('li');
-    if (item.kind === 'explore') {
-      var exploreBtn = createEl('button', {
-        type: 'button',
-        id: item.id,
-        className: 'nav-link nav-graph-trigger',
-        'data-graph-trigger': '',
-        'aria-current': item.active ? 'page' : undefined,
-        textContent: item.label,
-      });
-      li.appendChild(exploreBtn);
-    } else {
+    {
       li.appendChild(createEl('a', {
         href: item.href,
         className: 'nav-link',
@@ -981,14 +917,7 @@
     setWorld(LENSES.ARBOR, { source: 'user' });
   });
 
-  // ── Existing consumer wiring: Explore & Skill Tree outline ─────────────
-  var graphBtn = el.querySelector('[data-graph-trigger]');
-  if (graphBtn && root !== '') {
-    graphBtn.addEventListener('click', function () {
-      window.location.href = root + 'index.html?field=1';
-    });
-  }
-
+  // ── Skill Tree outline ────────────────────────────────────────────────
   var treeBtn = el.querySelector('#treeNavBtn');
   if (treeBtn) {
     treeBtn.addEventListener('click', function (e) {

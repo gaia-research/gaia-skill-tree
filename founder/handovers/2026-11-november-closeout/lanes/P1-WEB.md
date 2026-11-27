@@ -1,5 +1,173 @@
 # P1-WEB — November 2026 website closeout
 
+## Update 4: port the stamped design into production (ready for review)
+
+Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november-2026-cosmetics` @ `cd6a2809e`. Seat: one Claude Code session, `claude-fable-5-2`, medium effort, Herdr tab `nov-atlas`; no subagents. Status: **IN PROGRESS** (shell and Home landed; the other boards follow). PR not yet opened.
+
+### How the port is built
+
+- `docs/css/atlas.css` is the prototype's `atlas.css`, scoped to `.atlas`, with every hex mapped to a token. Layer 1 stays in `tokens.css`/`styles.css`; layer 2 stays in `shell-lens.css`.
+- One set of page templates serves the build and the browser. A page's view lives in `docs/js/atlas-<page>.js`. `scripts/atlas/prerender.mjs` (run by `scripts/build_docs.py`, step `atlas-pages`) renders each `<main data-atlas-page>` to real HTML from the current generated data, between `gaia:atlas` markers. The browser (`docs/js/atlas-core.js`) hydrates that HTML in place, then follows the lens and re-reads the live JSON. A page reads, links and indexes without JavaScript (Lead instruction, 2026-11-27).
+- Board code is ported, not redrawn: `atlas-scene.js` is `Scene.dc.html`'s renderer fed by `docs/graph/gaia.json` and `docs/graph/arbor/**`; `atlas-leaderboard.js` is `Leaderboard.dc.html` fed by `docs/api/v1/leaderboard.json`; `atlas-home.js` is `Home.dc.html`.
+- No figure ships as static text. Dates on built pages use the newest named-skill `updatedAt`, not a file's `generatedAt`, so a rebuild on a later day does not restamp every page.
+
+### Units
+
+| Unit | Board(s) | Route | State | Commit |
+|---|---|---|---|---|
+| 1 | `atlas.css`, `Main` (shell, footer), `Home`, `Scene`, `Leaderboard` (compact) | `/` | Landed, both worlds, 1440 and 390 | `0bf548db4`, `f8657eb33` |
+| 2 | `Leaderboard` | `/trust/leaderboard/` | Landed; Yggdrasil IV contested marks kept | `7cddff153` |
+| 3 | `Skills` (Ledger, Specimens, By capability, Flow) | `/named/` | Landed, whole record, both lenses | `52a5a6327` |
+| 4 | `Dossier` | `/named/report.html?id=` | Landed, both lenses; the build emits a dossier index (query route) | `27a3b5f29` |
+| 5 | `Heroes` | `/heroes/` | Landed; stays Yggdrasil under the Arbor lens | `34133952b` |
+| 6 | `Evidence` (Library, Trust Ledger, Methodology, Challenges) | `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Landed; each tab is a route | `2089f8d5f` |
+| 7 | `Contributors` (Profile, Spotlight, Directory) | `/u/`, `/u/<handle>/` (79 generated pages) | Landed; `generateProfilePages.py` emits the shell and prerenders it | `6e1cea2d2` |
+| 8 | `Benchmarks` | `/benchmarks/` | Landed | `94576963f` |
+| 9 | `Changelog` | `/changelog/` | Landed; the live anonymity rule is kept (see ledger) | `98c8f6be6` |
+| 10 | `Reports` (Meta, Weekly, Trending) | `/meta.html`, `/reports/`, `/trending/` | Landed; the weekly generator's archive template emits the shell | `371a51709` |
+| 11 | `Observatory` | `/observatory/` | Landed | `3af180bc4` |
+| 12 | `About` | `/about.html` | Landed; live tally | `cee5548a0` |
+| 13 | `Docs` (landing and article) | `/en/` and its twelve articles | Landed; articles moved into the board's three-column layout | `06a018407`, `daf36b8c7` |
+| 14 | `States` | 404, failed-load notice, dossier loading skeleton | Landed; the build stamps `data-snapshot` on each page | `0758cf680` |
+| 15 | `Share` | share view on Home, Heroes, Skills, dossier | Landed; replaces the legacy modal | `1afde50f5` |
+| 16 | `Explorer3D` | full-screen "Explore in 3D" (Yggdrasil) | Landed; field built in the browser from the live registry | `c41a2816b` |
+| 17 | `Atlas` (Tree Explorer) | `/graph/` | Landed, both worlds; Explore in the nav and footer points here | `70c9fe6db`, `e6ecb5c57` |
+| 18 | No board: badges, codex, methodology, privacy, api, starless, share, benchmark boards, weekly reports | their existing routes | Adopt the system through the palette bridge and the older-primitive rules; structure unchanged | `db48b808d`, `16845ab01` |
+| 19 | No board: meta reports (30 pages and the generator template) | `/meta/reports/*` | The paper stands inside the site shell | `677eed967` |
+| 20 | OG share cards | `scripts/generateOgCards.py` | Generator emits the Share board's card; generated `docs/og/*` not committed (warn-only drift) | `5fee7782b` |
+
+`Weather`, `Mobile`, `System`, `NavCompare`, `Brief`, `Handoff` are specimen and review boards, not pages: their content is in the shell, the tokens and the pages above. `Explorer3DHero` is the review alternative of `Explorer3D`; the shipped explorer is the stamped default (live layout, Uniques as fruit).
+
+### Founder review, pass 1 (2026-11-27, on the interim preview at `0758cf680`)
+
+Source: `lanes/P1-WEB.founder-pass-1.md`. Every item is closed in this lane.
+
+| # | Item | What was done | Commit |
+|---|---|---|---|
+| 1 | Leaderboard names vanish on horizontal scroll | Every bar carries its name: inside a bar that can hold it, above one that cannot. The Trust Ledger table on a phone keeps names whole and holds the name column in place. | `2a7c9fc30`, ledger fix after `e6ecb5c57` |
+| 2 | Ascension Overdrive still has the artifacts | The prototype's lock tag and frame lines are removed; the live section is unchanged. No Overdrive board exists: the Home board shows a capture of the live section. | after `2a7c9fc30` |
+| 3 | Share plaque is the old one | Share board ported. | `1afde50f5` |
+| 4 | Copy buttons missing | One page-wide copy button for every code and prompt block (Home console, About terminal, docs articles). | `40406eec8` |
+| 5 | Badges page old | Colour values in the page's own style block moved to world tokens. No data, asset, markup or script change. **Human-gated: flagged in the PR.** | `16845ab01` |
+| 6 | Codex / methodology old | Palette bridge plus flat buttons, HUD kickers, no gradient fills or glow. | `db48b808d`, `16845ab01` |
+| 7 | 3D DAG old | `Explorer3D` and `Atlas` boards ported; the old explorer is no longer on Home. | `c41a2816b`, `70c9fe6db` |
+| 8 | Dragging the tree downward stops the page | The scene canvas is `touch-action: pan-y`: a vertical drag scrolls the page, a sideways drag turns the tree. | after `2a7c9fc30` |
+| 9 | Hamburger does not open | The nav's backdrop-filter made the nav the sheet's containing block; the sheet is sized from the viewport. | `40406eec8` |
+| 10 | About numbering | The HUD face draws V close to U, so IV, V, VI read as IU, U, UI: roman numerals are set in the display face. | `40406eec8` |
+| 11 | "rank N of 6", rank colour | About shows the rank name and star glyphs in the rank's colour. "N of 6" is gone site-wide (sentences use the glyph, labels say "N stars"). | `40406eec8`, `d5cc9b98a` |
+
+Lead copy note: the Home plate reads "Updated <date>" (the data's generation date once live), not "Snapshot" (`1afde50f5`).
+
+### Decision ledger (update 4)
+
+| Subject | Decision | Reason |
+|---|---|---|
+| Build renders the pages with Node | `atlas-pages` runs `node scripts/atlas/prerender.mjs`. Where Node is missing the step warns and is skipped; it does not fail the build. | The page templates are JavaScript so that one copy serves build and browser. A second Python copy of every board would drift. `ubuntu-latest` and the frontend test job already have Node. **For the Lead to confirm**: whether the docs build may require Node outright. |
+| Arbor palette (founder ruling 2026-11-27, `ARBOR-PALETTE.update.md`) | Green Arbor world retired. Arbor at rest is Heaven: washed charcoal ground, bone ink, violet interactive, blue structure, cyan highlight; the prism appears only as split light (rules, rings, traces, the lens sweep). Tokens are named in `shell-lens.css` (`--heaven-*`, `--prism-*`, `--hell-*`, `--ultra-*`, with `-rgb` forms for the canvas). | Canonical values from `gaia-skill-heaven@39b6489`. Yggdrasil and the shell constants are untouched. |
+| Hell surface hue conflict (`DESIGN.md` rose vs `system.css` amber) | Amber (`--hell-amber`) is the Hell UI hue; the Hell text accent is a darkened amber so it holds 4.5:1 on paper. | Lead instruction: follow `system.css`; flagged, not resolved. |
+| Red inside the Hell instrument | Kept as the board draws it (trunk filament, terminal halos, impact marks). Red was removed only from UI I control: the Hell weather card and the `--signal` token, which is now rust. | Founder: "hell is correct". The band rule "no UI red applied by hand" conflicts with the stamped scene; **for the Lead to rule** if the scene's red should also go. |
+| Weather control | Heaven, Hell, Ultra. The prototype's "Clear" state is gone. | Heaven is now the resting state, so "Clear" would be the retired green world. |
+| Arbor subjects | The live projection has 44 applicable subjects; the board's layout had 22 ringed terminals. The extra subjects take secondary terminals, dealt one branch at a time. A subject whose skill is at one star or below keeps its place but shows "Classified subject", no pin and no link. | Live data outgrew the snapshot; redaction law (`src/gaia_cli/redaction.py`). |
+| Leaderboard rows | Only graded rows at two stars or more are drawn. Avatars are GitHub avatar images, not the prototype's sprite. | The API also lists five ungraded one-star rows whose holders are withheld. |
+| Hell-Heaven stamp count | Shown as 0 with six specimen placements. | No governed stamp projection exists yet (already ledgered as BRIDGE above). |
+| Locked Ascension Overdrive | The live section sits in its existing locked frame between the two Home slots, unchanged, Yggdrasil only. | The board shows a capture of it; production keeps the real section. |
+| 3D explorer | The live explorer (`skill-graph.js`) keeps its own stage, out of view until opened from the hero, the nav or `?field=1`. | Bridge until the `Explorer3D` and `Atlas` boards are ported in this lane. |
+| Fixed-nav clearance | Redesigned pages clear the nav by exactly its height on `main[data-atlas-page]`; each section supplies its own breathing room. Nav height is 64px (the board's). | The board's hero sits directly under the nav. This is one rule on the outermost container, not an invented per-page value. |
+| Evidence tabs are routes | The board's four tabs are four pages that share the head and tab row. `/trust/` is now the abridged Methodology tab (it used to redirect to the Codex page, which it links to). | Each tab needs an address and its own built HTML. |
+| Dossier route | `/named/report.html?id=` stays a query route: the build emits an index of dossiers and the browser draws the record. | A static page per skill would be a new generated artifact class (about 350 pages). **For the Lead**: say if that class is wanted. |
+| Hall backdrop | The Hall uses the approved astrolabe substrate, as its board does, not the A2 candidate stage. | Brief: unstamped A1 to A5 slots keep their approved fallbacks. |
+| Evidence of unnamed skills | Rows of a skill at one star or below are counted, and listed without holder, source or notes. | Any of the three can name the holder. |
+| Old explorer deep links | `/named/#explorer/<id>` now opens the dossier page. | The Skills board links to the dossier; the overlay is no longer on that page. |
+| Tests that pinned old markup | `test_page_script_coload.py` and `test_evidence_ui_redesign.py` now state their rules against the new pages (ten evidence types styled from tokens, type filters from data, plaque ordering only where plaque.js loads). | The rules still hold; the markup they named is gone. |
+| Footer | Rebuilt to the board's five columns and closing bar; the "Copy page" control is kept. | Shared by every page through `site-footer.js`. |
+| Changelog detail | The page keeps the live anonymity rule: no event details and no actors; identity only on a public-to-public rank change. The board shows details and actors. | The rule is the live site's and protects holders of unnamed skills; a board cannot repeal it. **For the founder if the board's fuller display is wanted.** |
+| About copy | "CI keeps the three version manifests in lockstep", not the board's "pre-commit hook / four manifests". | Factual correction: the hook is a stub and there are three manifests. |
+| Docs articles | The twelve written pages keep their own content components; they take the board's article layout, world tokens and one shared scroll marker. The nav breadcrumb is retired. | The docs list beside the article says where the reader is; the breadcrumb was clipped by the new nav. |
+| Evidence provenance | Dossier and Evidence Library rows go through `evidence-provenance.js` (source host and path, evaluator, date, duplicate mark; absences named). | Every evidence surface must use the one renderer; the port had dropped the evaluator and the duplicate mark. Caught by `test_evidence_provenance_node.py`, which the lane's test glob had not been running. |
+| Palette bridge | `--bg`, `--surface`, `--border`, `--text`, `--muted` resolve to the world tokens for every page. | Founder pass 1: no page keeps the old styling. One change moves every page without a board. |
+| **Known limit: badges and codex keep their old layouts** | `/badges/`, `/codex.html` and `/codex/trust-methodology.html` have no board. Under the palette bridge they take the system's ground, ink, buttons and kickers, and their page structure (centred hero, section order, component shapes) is the old one. | No stamped design exists for them to be built from, and inventing one is a design decision for the founder. Read this as a known limit of the port, not a missed page. Badges are also human-gated: only colour values in the page's own style block changed. |
+| Contributor count | One definition wherever a visitor reads "contributors": the people the `/u/` directory lists, holders of at least one named skill (53 today). Home, the directory, About's tally and the build's own About tally (`build_docs.py`) all use it, from the generated data. | About counted every handle, including those whose skills are all awaiting a name (78), and disagreed with Home and the directory (Lead pass on the preview, 2026-11-28). |
+| Meta reports | The paper (white sheet, its typography) stays; the page around it is the site shell. | A report is a document. Paper on the world's ground is also the Hell register. |
+| 3D explorer field | Built in the browser from `gaia.json` and the named index through `world-tree-layout.js`; no exported field file. Avatars are loaded per holder into a sheet. The design round's shape and Unique switches are not shipped. | "Updating as Gaia updates": the prototype's field was a one-off export made by the same layout module. |
+| 3D explorer host | A small template runtime (`Lite`, in `atlas-explorer3d.js`) hosts the board's component and markup as written. | The board is 1,100 lines of renderer bound to a template; hosting it keeps the stamped code instead of rewriting it. |
+| Explore | The nav's Explore is the Tree Explorer page (`/graph/`), as in the prototype. `?field=1` on Home still opens the tree. The old explorer (`skill-graph.js`) is no longer loaded by Home. | The board separates the Tree Explorer page from the full-screen 3D view. |
+| Tree Explorer on narrow screens | The skill rail moves below the stage; the board hides it. | Hiding it removed the only skill list from a phone. |
+| OG cards | The generator writes the Share board's card with the skill's medallion in the crest. | A build cannot fetch a portrait; the browser share view shows the portrait. |
+| Rive deliverables (Rive paused, Lead note 2026-11-27) | R3: Lucy's 24 s rest loop plays in the Observatory's Skill Heaven room where motion is welcome; the built page and reduced motion show her poster. R1: the nav lens glyph stays the stamped SVG drawn from tokens and takes the Rive spec's motion in CSS (600 ms expo-out). The `to_arbor` / `to_ygg` WebM transitions are not used. | The posters and transitions bake in the retired green for Arbor; the overlay proves the SVG geometry is the Rive geometry. |
+| Terra code review (update 4) | **No result.** Two runs (`pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p`), the second narrowed to five files, each passed the 10-minute cap with no output and were stopped. No finding exists to accept or reject. | Not self-accepted as a pass. In its place the lane owner checked every trusted-markup call site in the new views (constants, or the provenance module's escaped output) and the redaction paths of the share view, the 3D field and the Tree Explorer. **For the Lead: re-run Terra when the machine is free, or accept CI plus this check.** |
+| Local full Python suite | Not obtained: three runs aborted on timeouts in tests outside this lane (`tests/steward/prmaintenance`, `tests/cli/test_dev_evidence_benchmark.py`, then plain compute in `origin.py`) on a saturated machine. | Read the full suite from CI on PR #2543. Locally: every `tests/*.js` file passes, and the Python groups for SEO, page script loading, cache-busting, evidence provenance, OG, profiles, posts, badges and colour tokens pass. |
+| Legacy modules still under test | `leaderboard.js`, `heroes.js`, `changelog.js`, `named-skills.js`, `evidence-library.js`, `skill-graph.js`, `skill-explorer.js` are loaded by no ported page but are still read by tests (and the `samples/` pages). Left in place. | Removing them means retiring or rewriting those tests, which is a decision about coverage, not a cleanup. **For the Lead.** |
+| Arbor canon package (`docs/assets/canon/arbor/`, merged from the Blender lane) | **Not wired in this PR.** | Binding needs the projection's per-domain order, which the contract leaves to #1736; the anchors file is marked `candidate`; and it replaces the stamped Arbor scene's drawing. Stated to the Lead in the checkpoint as the next unit. |
+
+### Review ledger: Lead's Terra run on `docs/js/atlas-*.js` at `ed020246c` (FAIL)
+
+Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terra-0020.md`. Each finding decided; fixes in `31cba1d96`, rules stated in `tests/atlas-safety.test.js` and `tests/atlas-pages.test.js`.
+
+| Finding | Decision | What was done, and why |
+|---|---|---|
+| B1 `atlas-home.js:266`, `atlas-core.js:40`: a report url from `posts.json` passes `A.url()` with no scheme check | Fixed | `A.url` keeps site paths and http(s) and refuses every other scheme, protocol-relative and backslash forms (control characters stripped first). Fixed in the one function every data-built link uses. |
+| B2 `atlas-changelog.js:93`: an `awaitingClassification` record with a 2★+ level and a rank-change event shows its name and contributor | Fixed | Awaiting records are flagged and never named, whatever level or history they carry. |
+| B3 `atlas-evidence.js:53`, `atlas-leaderboard.js:34`: rows trusted from the projection without a registry join | Fixed in the client, and one generator fact recorded for the Lead | Both views now draw a row only when the registry's current record is public (not redacted, two stars or more); built pages are unchanged (346 graded rows). **Generator check, as asked:** `generateLeaderboardData.py` applies `is_redacted` to the stored level and then publishes the FD-7 grade-clamped level, so `docs/graph/ledger/data.json` and `docs/api/v1/leaderboard.json` carry five rows at 1★ with their skill ids (`currentStars: 1★`, `storedStars` higher). The pages never drew them (they filter on the published level, and now on the registry too). Whether the public JSON should list those ids is a publication rule of the Yggdrasil IV clamp and a data change, so it is **not changed in this lane: for the Lead and founder.** |
+| B4 `atlas-share.js:388`: `GaiaAtlasShare.open()` skips the redaction and two-star checks | Fixed | `open()` checks the record itself; the click path relies on it. |
+| N1 `atlas-core.js:591`, `atlas-leaderboard.js:37`: a record without an id throws | Fixed | The registry skips records without a string id; the leaderboard skips rows without an `owner/slug` id. |
+| N2 `atlas-tree.js:40` and the same read in dossier, skills, home and scene: an edge without both endpoints throws | Fixed | `A.edgeEnds(edge)` returns both ids or null; all five readers use it. |
+
+**Narrow re-review of the fix diff (`b9a7d3c5b..31cba1d96`, `docs/js`, 234 lines):** asked of Terra from this lane with a five-minute brief and the ten-minute cap. It ended at the cap with warnings only and no final message, as did this lane's two earlier runs. **No re-review verdict exists.** The fixes are not self-accepted as reviewed: the Lead's Terra runs do return, so the re-review is the Lead's to run (the diff is small; the brief was: for each of the six findings say closed or not closed with a bypass input, then list any new defect).
+
+**Lead's Terra re-review of `31cba1d96` (FAIL):** full text `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terra-r2-0106.md`. B1, B2, N1, N2 confirmed fixed. Two High, both redaction, both fixed in `3cfef6db2`:
+
+| Finding | Decision | What was done |
+|---|---|---|
+| `atlas-share.js:385`: `open()` trusts the caller's level and redacted fields | Fixed | `open()` takes only the id, resolves it against the current registry (`GaiaAtlasShare.resolve`) and draws that record, or nothing when the skill is unknown, withheld or below two stars. |
+| `atlas-core.js:568`, `atlas-evidence.js:57`, `atlas-leaderboard.js:39`: an id in a public bucket and in `awaitingClassification` is treated as public | Fixed in the shared registry | Awaiting-classification membership overrides the bucket: the record is marked redacted and reads as unnamed, so every view inherits it. No id is in both lists today; built pages are unchanged. |
+| Safety tests mostly checked source patterns | Replaced | `tests/atlas-safety.test.js` builds a small registry fixture and asserts behaviour: a forged five-star object for a withheld id resolves to nothing, and an id in both lists is absent from the rendered leaderboard and Trust Ledger. |
+
+Next re-review is the Lead's.
+
+### Visual stamps (lane owner looked at the rendered page)
+
+| Route | World | Width | Verdict | Changed after looking |
+|---|---|---|---|---|
+| `/` | Yggdrasil | 1440 | Matches the Home board: plate strip, title, search, install, live scene aligned to the raster, Hall pedestals, compact Leaderboard, console, assay line, locked Overdrive, metals, reports, threshold, footer. | Page did not hydrate (start hook ran before the page script): fixed. Nav was navy (legacy rule won): fixed. Share control wrapped and lost its icon: fixed. Console and threshold sections were pulled out of the grid by legacy `#paths`/`#ecosystem` rules: ids renamed. Legacy scroll-to-top button removed. Old rainbow footer replaced. |
+| `/` | Arbor, Heaven | 1440 | Matches the board's Arbor composition in the new palette; the instrument reads as split light on charcoal. | The "two lenses" section was missing (wrong reading of the index's `classified` flag): fixed. |
+| `/` | Arbor, Hell | 1440 | Paper and ink inversion inside the frame, as stamped. | The instrument was drawing ink on the dark ground: the scene now carries its own weather ground. |
+| `/` | Yggdrasil | 390 | Stacked hero, two-column pedestals, scrolling chart, no horizontal overflow. | "Explore in 3D" sat on the ledger strip: moved onto the scene's lower edge. |
+| `/` | Arbor | 390 | Readout, actions and weather control stack cleanly. | None. |
+| `/?field=1` path (hero button) | Yggdrasil | 1440 | The live 3D explorer opens full screen from the new hero. | Host was hidden while open: visibility now follows the explorer's own state. |
+
+| `/trust/leaderboard/` | Yggdrasil 1440 and 390, Arbor 1440 | 1440, 390 | Matches the board: tabs, controls, grade chips, bars with portraits and wreaths, ranked list; Arbor shows the switch note. | Phone-width ranked list dropped TM onto its own line (a board slip): five-column grid. |
+| `/named/` | Yggdrasil Ledger, Specimens, Flow at 1440; Arbor By capability at 1440; Ledger and empty state at 390 | 1440, 390 | Matches the board in all four views. | Flow zones were laid out by a legacy `.flow` rule: overridden. Sticky toolbar ghosted rows through it: blurred, and unpinned at phone width. Ungraded skills showed the raw word "ungraded" in the metal chip: normalised. |
+| `/named/report.html?id=mattpocock/grill-me`, `garrytan/gstack`, unknown id | Yggdrasil and Arbor | 1440, 390 | Matches the board: specimen, assay, evidence, journey, mini scene; Arbor lenses and relations. | Index rows were centred: left-aligned. |
+| `/heroes/` | Yggdrasil 1440, Arbor 1440 and 390 | 1440, 390 | Matches the board: intro, rail, tier headings, stages; phone bar. | Substrate plate showed its square frame: masked to fade out. Under Arbor the Hall took Arbor tokens: `.world-ygg`. |
+| `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Yggdrasil 1440; Arbor 390 (library) and 1440 (ledger gate) | 1440, 390 | Matches the board's four tabs. | Table header carried a legacy background: reset. "Evidence" in the nav now stays current across the four routes. |
+
+| `/u/`, `/u/mattpocock/` | Yggdrasil 1440 and 390, Arbor 1440 | 1440, 390 | Matches the Contributors board; Arbor profile shows no stars. | None after the unit's own fixes. |
+| `/benchmarks/`, `/changelog/`, `/meta.html`, `/reports/`, `/trending/`, `/observatory/`, `/about.html` | Yggdrasil 1440 and 390, Arbor 1440 (benchmarks, changelog, observatory, about) | 1440, 390 | Match their boards. | About: ranks as name and stars in rank colour; numerals in the display face; terminal copy button. |
+| `/en/`, `/en/getting-started.html`, `/en/cli-reference.html`, `/en/faq.html`, `/en/mcp-server.html`, `/en/named-skills.html`, `/en/evidence-classes.html`, `/en/skill-hierarchy.html`, `/en/fusion.html` | Yggdrasil and Arbor | 1440, 390 | Landing matches the Docs board; articles read as the board's article layout. | Missing nav clearance, duplicate inline contents box, FAQ questions and comparison rows breaking around inline code, oversized section gaps, a contents-rail overlap: all fixed. |
+| `/404.html`, failed-load notice, dossier skeleton | Yggdrasil 1440, Arbor 390 | 1440, 390 | Match the States board. | 404 block aligned to the page wrap. |
+| Share view (Heroes, dossier) | Yggdrasil | 1440, 390 | Matches the Share board: card, confirm, README panel, download menu. PNG (1.1 MB) and SVG (63 KB) downloads produced. | Bar was a `footer` and took legacy styles; slug clipped at the left; README code did not wrap. |
+| Explore in 3D (Home button, `?field=1`) | Yggdrasil | 1440, 390 | Matches the Explorer3D board: lens, search, selection and inspector, fruit Uniques; opens and leaves cleanly. | Lens rows were laid out by a page rule of the same class name: the explorer got its own host scope. |
+| `/graph/` | Yggdrasil and Arbor | 1440, 390 | Matches the Atlas board in both worlds. | Phone layout kept two columns: fixed; rail kept below the stage. |
+| `/badges/?u=mattpocock&s=grill-me`, `/codex.html`, `/codex/trust-methodology.html`, `/privacy.html`, `/api/`, `/share/`, `/starless.html`, `/benchmarks/humaneval/`, `/benchmarks/methodology/`, `/reports/2026-48/` | Yggdrasil 1440; badges, codex, methodology also at 390 and Arbor | 1440, 390 | On the world's ground and ink, flat buttons, no navy. Badges still render. | Codex gradient discs and glowing button removed. |
+| `/meta/reports/2026-10-31-…`, `2026-05-25-…`, `2026-08-10-…` | Yggdrasil and Arbor | 1440, 390 | Paper inside the shell; nav dropdown and phone menu work. | Nav was not fixed without `styles.css`: stated in `paper-shell.css`. |
+| Whole-site pass after the list: 24 routes at 1440 and 390 in Yggdrasil, 12 at 1440 in Arbor (contact sheets) | both | 1440, 390 | Stamped. | Found Home throwing on mount after a refactor (fixed, `e6ecb5c57`) and the Trust Ledger table breaking names at 390 (fixed). |
+
+| `/observatory/` Skill Heaven room | Yggdrasil | 1440 | Lucy's rest loop plays (video ready, not paused). | None. |
+| Deployed preview, `/` with the phone menu open | Yggdrasil | 390 | The menu opens fully on the deployed build; 0 console errors. | None. |
+
+Console: 0 errors and 0 warnings on every route above in the worlds and widths listed, at the commit that last touched it.
+
+### Receipts (update 4; build and guard lines measured at `b5ac9bc12`, tests re-run at `3cfef6db2`)
+
+- **PR:** [#2543](https://github.com/gaia-research/gaia-skill-tree/pull/2543), `design/nov26-atlas` into `dev/november-2026-cosmetics`, ready, unmerged.
+- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `3cfef6db2` (Actions run 46039687604): the contributor count and both rounds of review fixes are in it. Earlier runs: 46030874594 (`b5ac9bc12`), 46033020156 (`b9a7d3c5b`), 46033837181 (`31cba1d96`).
+- **Build:** `python scripts/build_docs.py --check` exit 0, "Documentation is up to date". Its diff lines are all warn-only classes: badges, trending and 348 OG cards (expected: the generator now writes the Share board's card and generated OG files are not committed). The files the check rewrote were restored.
+- **Prerender:** `node scripts/atlas/prerender.mjs --check` exit 0, 97 pages.
+- **Guards:** `check_hex_colors.py` OK, `check_nav_mounts.py` OK, `check_rank_vocabulary.py` OK (pre-existing allowlisted hits only).
+- **Tests:** every `tests/*.js` file passes at `3cfef6db2`, including `tests/atlas-safety.test.js`; `prerender.mjs --check` exit 0 there. Python: see the ledger row on the full suite.
+
+---
+
 Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
 
 **Status: READY FOR REVIEW (founder visual acceptance). [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` → `dev/november-2026-cosmetics`), unmerged. Units 1–8b landed; Terra findings fixed or ledgered below; fresh preview at the head named in Verification receipts. Branch-scope red is accepted for cosmetics integration.**

@@ -46,7 +46,7 @@ test('real producer scoped challenge preserves baseline and avoids Origin contes
   assert.match(html, /data-chip="open-scoped"[^>]*>.*?Scoped challenge/);
   assert.match(html, /<details class="lc-bout__details">/);
   assert.match(html, /data-event="verified-publication"/);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, published baseline"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, published baseline"/);
   assert.match(html, /<span class="lc-meter" data-kind="current-baseline"/);
   assert.match(html, /<span class="lc-num">72<\/span>/);
 });
@@ -144,11 +144,14 @@ test('mount clears invalid inputs and renders accessible native section', () => 
 
 test('native Explorer entrypoint and sections remain wired', () => {
   const explorer = fs.readFileSync(path.join(__dirname, '../docs/js/skill-explorer.js'), 'utf8');
-  const named = fs.readFileSync(path.join(__dirname, '../docs/named/index.html'), 'utf8');
+  // The Explorer opens from Home; a skill's own page is the dossier. Both carry the lifecycle module.
+  const home = fs.readFileSync(path.join(__dirname, '../docs/index.html'), 'utf8');
+  const dossier = fs.readFileSync(path.join(__dirname, '../docs/named/report.html'), 'utf8');
   assert.match(explorer, /_safeRender\('Trust Lifecycle', 'se-tm'/);
   assert.match(explorer, /renderLifecycleSection\('se-tm', ns\)/);
   for (const section of ['Install', 'Docs', 'Upgrade', 'Timeline']) assert.ok(explorer.includes("_safeRender('" + section + "'"));
-  for (const file of ['named-skills.js', 'trust-lifecycle.js', 'skill-explorer.js']) assert.ok(named.includes(file));
+  for (const file of ['trust-lifecycle.js', 'skill-explorer.js']) assert.ok(home.includes(file));
+  assert.ok(dossier.includes('trust-lifecycle.js'));
 });
 
 // ── Defect 1: baseline/decision must agree with the Explorer hero TM ────────
@@ -319,7 +322,7 @@ test('approved decision renders numeric standing, incumbent and empty challenge 
   assert.equal(vm.origin.status, 'held');
   assert.equal(vm.activeChallengesCount, 0);
   const html = lifecycle.renderTrustLifecycleHtml(vm);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, approved decision"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, approved decision"/);
   assert.match(html, /<span class="lc-meter" data-kind="approved-decision"/);
   assert.match(html, /@author/);
   assert.match(html, /data-lc-state="clear"/);
@@ -369,7 +372,7 @@ test('technical resolution renders Class B proof distinct from pending recalibra
   assert.notEqual(vm.standing.recalibrationPending, null);
   assert.match(vm.standing.recalibrationPending.reason, /recalibration pending/);
   const html = lifecycle.renderTrustLifecycleHtml(vm);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, approved decision, recalibration pending"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, approved decision, recalibration pending"/);
   assert.match(html, /<span class="lc-meter" data-kind="approved-decision" data-recal=""/);
   assert.match(html, /Technical resolution recorded; trust recalibration pending\./);
   assert.match(html, /Resolution proof/);
@@ -767,9 +770,19 @@ test('challenge hue is distinct from the Unique copper ladder and meets contrast
   const tokens = read('../docs/css/tokens.css');
   const css = read('../docs/css/styles.css');
   const hex = name => {
-    const m = (name === '--bg' ? css : tokens).match(new RegExp('\\n  ' + name + ': (#[0-9a-fA-F]{6});'));
+    const m = tokens.match(new RegExp('\\n  ' + name + ': (#[0-9a-fA-F]{6});'));
     assert.ok(m, name);
     return [1, 3, 5].map(i => parseInt(m[1].slice(i, i + 2), 16));
+  };
+  // The page ground is the Yggdrasil world's --ground (shell-lens.css), which --bg resolves to.
+  const ground = () => {
+    assert.match(css, /\n  --bg: var\(--ground\);/);
+    const m = read('../docs/css/shell-lens.css').match(/\n  --ground: oklch\(([\d.]+) ([\d.]+) ([\d.]+)\);/);
+    assert.ok(m, '--ground');
+    const [L, C, H] = m.slice(1).map(Number), a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), mm = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+    const linear = [4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * mm + 1.7076147010 * s];
+    return linear.map(v => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055))));
   };
   const hue = ([r, g, b]) => {
     const [R, G, B] = [r, g, b].map(v => v / 255), max = Math.max(R, G, B), min = Math.min(R, G, B), d = max - min;
@@ -787,6 +800,6 @@ test('challenge hue is distinct from the Unique copper ladder and meets contrast
     const diff = Math.abs(hue(challenge) - hue(hex(unique)));
     assert.ok(Math.min(diff, 360 - diff) >= 40, unique + ' hue too close: ' + diff);
   }
-  assert.ok(contrast(challenge, hex('--bg')) >= 4.5);
+  assert.ok(contrast(challenge, ground()) >= 4.5);
   assert.ok(contrast(hex('--challenge-deep'), hex('--challenge-steel')) >= 3);
 });
