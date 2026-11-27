@@ -641,7 +641,10 @@ def build_plate(skill: dict) -> str:
     rows.append(f'<text x="{TEXT_X}" y="{y + 30}" font-family="{CARD_MONO}" font-size="22" fill="{CARD_INK}">{html.escape(trust)}</text>')
     if is_origin and generic:
         rows.append(f'<text x="{TEXT_X + 290}" y="{y}" font-family="{CARD_MONO}" font-size="15" letter-spacing="1" fill="{CARD_INK_3}">ORIGIN OF</text>')
-        rows.append(f'<text x="{TEXT_X + 290}" y="{y + 30}" font-family="{CARD_MONO}" font-size="22" fill="{CARD_INK}">{html.escape(generic)}</text>')
+        # The value is set in a monospace face whose width differs by renderer and machine. Size
+        # it for a true monospace advance (0.6 em) so it stays inside the card's right margin.
+        generic_size = max(14, min(22, int((1130 - (TEXT_X + 290)) / (max(1, len(generic)) * 0.62))))
+        rows.append(f'<text x="{TEXT_X + 290}" y="{y + 30}" font-family="{CARD_MONO}" font-size="{generic_size}" fill="{CARD_INK}">{html.escape(generic)}</text>')
     body = "\n  ".join(rows)
 
     return f"""<?xml version="1.0" encoding="UTF-8"?>

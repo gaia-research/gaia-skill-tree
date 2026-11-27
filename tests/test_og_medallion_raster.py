@@ -64,3 +64,16 @@ def test_origin_card_renders_to_png_through_cairosvg(tmp_path):
     with PIL_Image.open(target) as image:
         assert image.size == (generateOgCards.OG_W, generateOgCards.OG_H)
     assert generateOgCards.try_render_png(generateOgCards.build_og_svg(_origin_skill()), tmp_path / "again.png")
+
+
+def test_origin_value_fits_inside_the_card_in_a_true_monospace_face():
+    # librsvg (the PNG regeneration workflow) sets this value in a real monospace font, about
+    # 0.6 em per character. A long capability name must still end before the right margin.
+    import re as _re
+    skill = dict(_origin_skill(), genericSkillRef="founder-mode-orchestration")
+    svg = generateOgCards.build_og_svg(skill)
+    match = _re.search(r'<text x="(\d+)" y="\d+" font-family="[^"]*" font-size="([\d.]+)" fill="[^"]*">Founder Mode Orchestration</text>', svg)
+    assert match, "the Origin value is drawn"
+    start, size = float(match.group(1)), float(match.group(2))
+    assert start + len("Founder Mode Orchestration") * size * 0.6 <= 1130
+    assert size >= 14, "still legible"
