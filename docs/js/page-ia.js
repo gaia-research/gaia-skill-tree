@@ -1,7 +1,10 @@
 (function () {
   var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';
-  var GRAPH_URL = 'graph/gaia.json' + version;
-  var NAMED_URL = 'graph/named/index.json' + version;
+  // Derive the site prefix from this shared script's own mount (including /badges/).
+  var scriptSrc = document.currentScript && document.currentScript.getAttribute('src');
+  var prefix = (scriptSrc && scriptSrc.match(/^(.*)js\/page-ia\.js(?:\?.*)?$/) || [])[1] || '';
+  var GRAPH_URL = prefix + 'graph/gaia.json' + version;
+  var NAMED_URL = prefix + 'graph/named/index.json' + version;
 
   // ── SHARED JSON FETCH CACHE ────────────────────────────────────
   // graph/gaia.json is ~733 KB and graph/named/index.json is ~1.29 MB.
