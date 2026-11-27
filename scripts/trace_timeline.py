@@ -150,47 +150,98 @@ def _levelEvents(skill_id: str, timeline: list) -> list[dict]:
 
 
 def _chainHolds(events: list[dict], current: str) -> bool:
-    """True when each event starts where the previous one ended and the run
-    finishes at ``current``. The first event (e.g. register) is unconstrained."""
+    """True when every event after the first states a previousValue equal to the
+    previous event's newValue and the run finishes at ``current``. A missing
+    previousValue is a gap, never a pass. The first event (e.g. register) is
+    unconstrained."""
     for prior, nxt in zip(events, events[1:]):
         start = _norm(nxt.get("previousValue"))
-        if start and start != _norm(prior.get("newValue")):
+        if not start or start != _norm(prior.get("newValue")):
             return False
     return bool(events) and _norm(events[-1].get("newValue")) == current
 
 
+def _evKey(ev: dict) -> tuple:
+    return (str(ev.get("timestamp", "")), ev.get("action"))
+
+
 def supersededSynth(skill_id: str, timeline: list, current: str) -> list[dict]:
-    """Tree events that are synthesized reconciliations now explained by the
-    registry node.
+    """Tree events that are synthesized reconciliations proven redundant by ONE
+    specific registry-node event in the same chronological slot.
 
     A reconciliation placeholder (see ``_SYNTH_DETAILS``) stands in for a
     transition the registry did not yet document. A skill may legitimately
-    repeat a transition, so a matching previousValue->newValue pair elsewhere
-    in the registry timeline is not proof that a placeholder is redundant.
-    Instead the placeholders are judged in chronological context: they are
-    removed only when the *documented* record alone (every non-placeholder
-    level event on the tree, plus every registry-node level event) forms an
-    unbroken chain that ends at the current registry level. If that record
-    still has a gap or ends elsewhere, the placeholders are standing in for
-    real undocumented history and ALL are kept. Within that rule only
-    placeholders whose exact pair the registry documents are candidates, and
-    no other event is ever removed.
+    repeat a transition, so a matching pair elsewhere in the registry timeline
+    proves nothing. A placeholder P is removed only when ALL hold:
+
+      * exactly one registry-node event D has P's identical prev->new pair AND
+        lies strictly between the nearest non-placeholder level events before
+        and after P (neighbours are tree or registry-node events other than D;
+        a neighbour sharing P's timestamp, or no preceding neighbour, keeps P);
+      * the links relied on are explicit and unbroken: preceding neighbour's
+        newValue == D.previousValue, and D.newValue == the following neighbour's
+        previousValue (or the current registry level when nothing follows);
+      * D is claimed by no other placeholder (one-to-one);
+      * the resulting timeline, as a whole, is an unbroken chain with every
+        previousValue present that ends at the current registry level.
+
+    Anything ambiguous keeps the placeholder. No other event is ever removed.
     """
-    documentedEvents = md_level_events(skill_id)
-    documentedPairs = {(ev["previousValue"], ev["newValue"]) for ev in documentedEvents}
-    candidates = [e for e in timeline
-                  if e.get("skillId") == skill_id
-                  and _SYNTH_DETAILS.match(str(e.get("details") or ""))
-                  and (_norm(e.get("previousValue")), _norm(e.get("newValue"))) in documentedPairs]
-    if not candidates:
+    placeholders = [e for e in _levelEvents(skill_id, timeline)
+                    if _SYNTH_DETAILS.match(str(e.get("details") or ""))]
+    if not placeholders:
         return []
-    dropIds = {id(e) for e in candidates}
-    kept = [e for e in _levelEvents(skill_id, timeline) if id(e) not in dropIds]
-    have = {(e.get("timestamp"), e.get("action")) for e in kept}
-    combined = sorted(kept + [ev for ev in documentedEvents
-                              if (ev["timestamp"], ev["action"]) not in have],
+    documented = md_level_events(skill_id)
+    dropIds = {id(e) for e in placeholders}
+    pool: dict[tuple, dict] = {}
+    for e in [x for x in _levelEvents(skill_id, timeline) if id(x) not in dropIds] + documented:
+        pool.setdefault(_evKey(e), e)
+
+    claims: dict[int, tuple] = {}
+    for ph in placeholders:
+        pts = str(ph.get("timestamp", ""))
+        pair = (_norm(ph.get("previousValue")), _norm(ph.get("newValue")))
+        if not pair[0] or not pair[1]:
+            continue
+        cands = []
+        for d in documented:
+            if (d["previousValue"], d["newValue"]) != pair:
+                continue
+            others = [e for k, e in pool.items() if k != _evKey(d)]
+            if any(str(e.get("timestamp", "")) == pts for e in others):
+                continue
+            before = [e for e in others if str(e.get("timestamp", "")) < pts]
+            after = [e for e in others if str(e.get("timestamp", "")) > pts]
+            if not before:
+                continue
+            a = max(before, key=lambda e: str(e.get("timestamp", "")))
+            b = min(after, key=lambda e: str(e.get("timestamp", ""))) if after else None
+            if not str(a.get("timestamp", "")) < d["timestamp"]:
+                continue
+            if b is not None and not d["timestamp"] < str(b.get("timestamp", "")):
+                continue
+            if not _norm(a.get("newValue")) or _norm(a.get("newValue")) != d["previousValue"]:
+                continue
+            if b is not None:
+                if not _norm(b.get("previousValue")) or _norm(b.get("previousValue")) != d["newValue"]:
+                    continue
+            elif d["newValue"] != current:
+                continue
+            cands.append(d)
+        if len(cands) == 1:
+            claims[id(ph)] = _evKey(cands[0])
+
+    used = list(claims.values())
+    accepted = [ph for ph in placeholders
+                if id(ph) in claims and used.count(claims[id(ph)]) == 1]
+    if not accepted:
+        return []
+    acceptedIds = {id(e) for e in accepted}
+    retained = [e for e in _levelEvents(skill_id, timeline) if id(e) not in acceptedIds]
+    haveKeys = {_evKey(e) for e in retained}
+    combined = sorted(retained + [d for d in documented if _evKey(d) not in haveKeys],
                       key=lambda e: str(e.get("timestamp", "")))
-    return candidates if _chainHolds(combined, current) else []
+    return accepted if _chainHolds(combined, current) else []
 
 
 def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
@@ -207,8 +258,6 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
 
     tree = json.loads(tree_path.read_text(encoding="utf-8"))
     timeline = tree.setdefault("timeline", [])
-    have = {(e.get("skillId"), e.get("timestamp"), e.get("action")) for e in timeline}
-
     # Placeholders the registry node now explains are removed before anything
     # else is derived, so the rest of the run sees the corrected chain.
     superseded = supersededSynth(skill_id, timeline, current)
@@ -219,6 +268,9 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
     dropIds = {id(e) for e in superseded}
     if dropIds:
         timeline = [e for e in timeline if id(e) not in dropIds]
+    # Dedup against what is RETAINED: a superseded placeholder sharing
+    # timestamp+action with its registry event must not suppress that event.
+    have = {(e.get("skillId"), e.get("timestamp"), e.get("action")) for e in timeline}
 
     # Level events already on the tree (e.g. the register event) → starting point.
     tree_evs = _levelEvents(skill_id, timeline)

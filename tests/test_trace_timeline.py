@@ -185,3 +185,89 @@ def test_older_missing_event_does_not_hide_later_existing_event(tmp_path, monkey
         ("2026-11-24T10:30:38Z", "1★", "2★")]
     assert not any("Reconciled" in str(e.get("details")) for e in events)
     assert tt.drifting_skills() == []
+
+
+def test_full_undocumented_repeated_cycle_keeps_both_placeholders(tmp_path, monkeypatch):
+    """Documented chain: 3★ -> 1★ -> 3★. A later, real 3★->1★->3★ cycle is
+    recorded only by two placeholders. Both pairs match earlier documented
+    events and the documented chain ends at the current 3★, but neither
+    placeholder sits in its documented event's slot, so both are kept."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-06-01T00:00:00Z", "demote", "3★", "1★", "Calibrated level from 3★ to 1★"),
+        _ev("2026-07-01T00:00:00Z", "rank_up", "1★", "3★", "Calibrated level from 1★ to 3★"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+        _ev("2026-09-04T00:00:02Z", "rank_up", "1★", "3★",
+            "Reconciled to current registry level 3★ "
+            "(registry-side recalibration; no source event recorded)."),
+    ]
+    mdEvents = [
+        ("2026-06-01T00:00:00Z", "demote", "Calibrated level from 3★ to 1★"),
+        ("2026-07-01T00:00:00Z", "rank_up", "Calibrated level from 1★ to 3★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="3★", mdEvents=mdEvents)
+    before = treePath.read_text(encoding="utf-8")
+    assert tt.supersededSynth(SKILL, timeline, "3★") == []
+    changed, _ = tt.reconcile(SKILL, apply=True)
+    assert changed == 0
+    assert treePath.read_text(encoding="utf-8") == before
+
+
+def test_same_timestamp_placeholder_does_not_suppress_registry_backfill(tmp_path, monkeypatch):
+    """A placeholder sharing timestamp+action with its registry event is
+    superseded AND the registry event is backfilled in its place."""
+    ts = "2026-09-09T20:31:08Z"
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "2★", "Registered"),
+        _ev("2026-06-20T06:31:30Z", "rank_up", "2★", "3★", "Level updated"),
+        _ev(ts, "demote", "3★", "1★", PLACEHOLDER),
+        _ev("2026-11-24T10:30:38Z", "rank_up", "1★", "2★", "Calibrated level from 1★ to 2★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline)
+    changed, _ = tt.reconcile(SKILL, apply=True)
+    assert changed == 2  # one placeholder removed, one registry event added
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
+    at = [e for e in events if e["timestamp"] == ts]
+    assert [(e["action"], e["details"]) for e in at] == [
+        ("demote", "Calibrated level from 3★ to 1★")]
+    for prior, cur in zip(events, events[1:]):
+        assert prior["newValue"] == cur["previousValue"]
+    assert tt.drifting_skills() == []
+
+
+def test_two_placeholders_claiming_one_event_are_both_kept(tmp_path, monkeypatch):
+    """pexp13 shape: more placeholders than documented events. One-to-one
+    pairing cannot prove them redundant, so none is removed."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "2★", "Registered"),
+        _ev("2026-06-20T06:31:35Z", "rank_up", "2★", "4★", "Level updated"),
+        _ev("2026-07-30T22:36:49Z", "rank_up", "1★", "4★", "Calibrated level from 1★ to 4★"),
+        _ev("2026-07-31T00:00:01Z", "demote", "4★", "1★",
+            "Reconciled to current registry level 1★ "
+            "(registry-side recalibration; no source event recorded)."),
+        _ev("2026-08-01T02:48:27Z", "demote", "4★", "1★", "Calibrated level from 4★ to 1★"),
+        _ev("2026-08-01T02:48:29Z", "demote", "4★", "1★",
+            "Reconciled to current registry level 1★ "
+            "(registry-side recalibration; no source event recorded)."),
+    ]
+    mdEvents = [
+        ("2026-07-30T22:36:49Z", "rank_up", "Calibrated level from 1★ to 4★"),
+        ("2026-08-01T02:48:27Z", "demote", "Calibrated level from 4★ to 1★"),
+    ]
+    _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
+    assert tt.supersededSynth(SKILL, timeline, "1★") == []
+
+
+def test_missing_previous_value_on_relied_neighbour_keeps_placeholder(tmp_path, monkeypatch):
+    timeline = _stepanoskiShape()
+    timeline[4]["previousValue"] = None  # the following neighbour states no start level
+    _setup(tmp_path, monkeypatch, timeline)
+    assert tt.supersededSynth(SKILL, timeline, "2★") == []
+
+
+def test_chain_guard_rejects_missing_previous_value():
+    events = [{"newValue": "2★"}, {"newValue": "3★"}]
+    assert tt._chainHolds(events, "3★") is False
+    events[1]["previousValue"] = "2★"
+    assert tt._chainHolds(events, "3★") is True
