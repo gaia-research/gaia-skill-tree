@@ -272,15 +272,24 @@ def checkGlb(doc: dict, data: bytes) -> list[str]:
         return failures
     nodes = gltf.get("nodes", [])
     indexByName: dict[str, int] = {}
+    nameCounts: dict[str, int] = {}
     for index, entry in enumerate(nodes):
         if isinstance(entry, dict) and "name" in entry:
             indexByName.setdefault(entry["name"], index)
+            nameCounts[entry["name"]] = nameCounts.get(entry["name"], 0) + 1
     hasParent = {
         child
         for entry in nodes
         if isinstance(entry, dict)
         for child in entry.get("children", [])
     }
+    referenced = {a["node"] for a in doc["anchors"]} | {e["node"] for e in doc["supportGeometry"]}
+    for name in sorted(referenced):
+        if nameCounts.get(name, 0) > 1:
+            failures.append(
+                f"rule 10 node '{name}': name occurs {nameCounts[name]} times in the GLB; "
+                "referenced node names must be unique"
+            )
     for anchor in doc["anchors"]:
         index = indexByName.get(anchor["node"])
         if index is None:
@@ -290,6 +299,12 @@ def checkGlb(doc: dict, data: bytes) -> list[str]:
             failures.append(
                 f"rule 10 {anchor['id']}: node '{anchor['node']}' has a parent; anchor nodes "
                 "must be root-level"
+            )
+            continue
+        if "matrix" in nodes[index]:
+            failures.append(
+                f"rule 10 {anchor['id']}: node '{anchor['node']}' carries a matrix; anchor "
+                "nodes must use translation, not matrix"
             )
             continue
         translation = nodes[index].get("translation", [0, 0, 0])

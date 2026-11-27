@@ -288,6 +288,26 @@ def test_rule10_anchor_node_with_parent():
     assert any("rule 10 plane-0/terminal-00" in f and "has a parent" in f for f in failures)
 
 
+def test_rule10_anchor_node_with_matrix():
+    nodes = validNodes()
+    nodes[0]["matrix"] = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1]
+    failures = csa.checkGlb(validDoc(), buildGlb(nodes))
+    assert any(
+        "rule 10 plane-0/terminal-00" in f and "use translation, not matrix" in f
+        for f in failures
+    )
+
+
+def test_rule10_duplicate_referenced_node_name():
+    nodes = validNodes()
+    nodes.append({"name": "anchor.plane-0.terminal-01", "translation": [0.5, 1, 0]})
+    nodes.append({"name": "unreferenced-dup"})
+    nodes.append({"name": "unreferenced-dup"})
+    failures = csa.checkGlb(validDoc(), buildGlb(nodes))
+    assert any("anchor.plane-0.terminal-01" in f and "2 times" in f for f in failures)
+    assert not any("unreferenced-dup" in f for f in failures)
+
+
 def test_rule10_byte_length_and_hash_mismatch():
     doc = validDoc()
     glb = buildGlb(validNodes(doc))
