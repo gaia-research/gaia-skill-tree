@@ -23,6 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/arbor-skills.css?v=9.5.1">
   <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
   <script src="../js/icons.js?v=9.5.1"></script>
   <script src="../js/atlas-helpers.js?v=9.5.1"></script>
@@ -56,6 +57,8 @@
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
+
+  <main id="arbor-skills" class="arbor-skills" data-page="skills" hidden></main>
 
   <!-- ─── BACK ─── -->
   <div class="profile-back-row">
@@ -104,13 +107,17 @@
         </div>
         <!-- Stage 4 — view-toggle SVGs sourced from the shared sprite. -->
         <div class="ns-view-btns" id="nsViewBtns" role="group" aria-label="View mode">
-          <button class="ns-view-btn active" data-view="tile" title="Tile view" aria-pressed="true">
+          <button class="ns-view-btn active" data-view="tile" title="Specimens view" aria-pressed="true">
             <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#view-tile"/></svg>
-            Tile
+            Specimens
           </button>
-          <button class="ns-view-btn" data-view="list" title="List view" aria-pressed="false">
+          <button class="ns-view-btn" data-view="list" title="Ledger view" aria-pressed="false">
             <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#view-list"/></svg>
-            List
+            Ledger
+          </button>
+          <button class="ns-view-btn" data-view="cap" title="By capability view" aria-label="By capability view" aria-pressed="false">
+            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#view-tree"/></svg>
+            By capability
           </button>
           <button class="ns-view-btn" data-view="flow" title="Flow / flowchart view" aria-label="Flow view" aria-pressed="false">
             <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#view-tree"/></svg>
@@ -219,6 +226,7 @@
   <script src="../js/named-skills.js?v=9.5.1"></script>
   <script src="../js/evidence-provenance.js?v=9.5.1"></script>
   <script src="../js/trust-lifecycle.js?v=9.5.1"></script>
+  <script src="../js/arbor-skills.js?v=9.5.1"></script>
   <script src="../js/skill-explorer.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
   <script src="../js/plaque-reveal.js?v=9.5.1" defer></script>

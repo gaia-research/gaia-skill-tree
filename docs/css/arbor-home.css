@@ -1,0 +1,43 @@
+/* Arbor's instrument is separate from the Yggdrasil graph and prestige surfaces. */
+.arbor-home[hidden] { display: none; }
+.arbor-home { background: var(--ground); color: var(--ink); }
+.arbor-home-inner { max-width: 1320px; margin: auto; min-height: 720px; position: relative; padding: 8rem 3rem 5rem; box-sizing: border-box; }
+.arbor-home-copy { position: relative; z-index: 1; width: calc((100% - 6rem) * .45 - 1rem); max-width: 34rem; }
+.arbor-home-copy h1 { font-family: var(--font-body); font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -.025em; }
+.arbor-home-copy p { max-width: 48ch; line-height: 1.6; }
+.arbor-home a { color: var(--accent-ink); }
+.arbor-scene { position: absolute; top: 8rem; bottom: 5rem; left: calc(3rem + (100% - 6rem) * .45); right: 3rem; overflow: hidden; background: var(--ground-2); border: 1px solid var(--line-2); }
+.arbor-scene-plate, .arbor-scene-plate img, .arbor-scene-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arbor-scene-plate img { object-fit: cover; opacity: .35; }
+.arbor-scene-map { z-index: 1; }
+.arbor-node { fill: oklch(0.88 0.02 95); stroke: oklch(0.22 0.02 155); stroke-width: 2; cursor: pointer; }
+.arbor-node:focus, .arbor-node.is-selected { stroke: oklch(0.87 0.16 150); stroke-width: 5; outline: none; }
+.arbor-edge { stroke: oklch(0.9 0.02 95); stroke-width: 3; }
+.arbor-edge[data-relation="duplicates"] { stroke-dasharray: 4 5; }
+.arbor-edge[data-relation="recovers"] { stroke-dasharray: 12 5; }
+.arbor-scene[data-weather="hell"] { background: oklch(0.9 0.01 90); }
+.arbor-scene[data-weather="hell"] .arbor-edge { stroke: oklch(0.25 0.01 150); }
+.arbor-scene[data-weather="heaven"] { background: oklch(0.25 0.035 210); }
+.arbor-scene[data-weather="ultra"] { background: oklch(0.27 0.045 85); }
+.arbor-weather { display: flex; flex-wrap: wrap; gap: .5rem; }
+.arbor-weather button, .arbor-home select { min-height: 44px; padding: .5rem .8rem; color: inherit; background: oklch(0.25 0.015 155); border: 1px solid oklch(0.6 0.02 155); }
+.arbor-weather button[aria-pressed="true"] { outline: 2px solid oklch(0.87 0.1 150); }
+.arbor-home-details { max-width: 1320px; margin: auto; padding: 2rem 3rem; box-sizing: border-box; line-height: 1.6; }
+.arbor-home-details label { display: block; margin-bottom: .5rem; }
+.arbor-home-details select { max-width: 100%; }
+.arbor-home-details li { margin-block: 1rem; overflow-wrap: anywhere; }
+.arbor-context { border-top: 1px solid oklch(0.5 0.02 155); }
+html[data-world="arbor"] #hero h1 { display: none; }
+html[data-world="arbor"] #hero.hero-tree-shell, html[data-world="arbor"] .hero-ledger-flash, html[data-world="arbor"] #hall-of-heroes, html[data-world="arbor"] #trust-preview, html[data-world="arbor"] #ascension, html[data-world="arbor"] #meta-reports, html[data-world="arbor"] #review-showcase, html[data-world="arbor"] #evidence-cycle, html[data-world="arbor"] #ecosystem, html[data-world="arbor"] #paths .rite-entry-tree { display: none; }
+.home-observatory { max-width: 1320px; margin: auto; padding: 4rem 3rem; border-top: 1px solid var(--line); color: var(--ink); }
+.home-observatory h2 { font-family: var(--d-family); }
+.home-observatory p { max-width: 65ch; }
+.home-observatory a { display: inline-block; margin: 1rem 1.5rem 0 0; color: var(--accent-ink); }
+@media (max-width: 860px) {
+  .arbor-home-inner { min-height: 0; padding: calc(var(--gaia-nav-height, 60px) + 2rem) 1rem 0; }
+  .arbor-home-copy { width: 100%; }
+  .arbor-scene { position: relative; inset: auto; height: 420px; margin-top: 2rem; }
+  .arbor-home-details { padding: 2rem 1rem; }
+}
+@media (min-width: 768px) and (max-width: 860px) { .arbor-home-inner { padding-top: 8rem; } }
+@media (prefers-reduced-motion: reduce) { .arbor-home *, .arbor-home *::before, .arbor-home *::after { animation: none !important; transition: none !important; } }

@@ -742,6 +742,8 @@ def build_html_cache_busting(check: bool) -> bool:
         "api/index.html",  # pre-registered for Issue #850 (docs page not yet created)
         "trending/index.html",
         "heroes/index.html",
+        "observatory/index.html",
+        "changelog/index.html",
         "benchmarks/index.html",
         "benchmarks/humaneval/index.html",
         "benchmarks/mmlu/index.html",

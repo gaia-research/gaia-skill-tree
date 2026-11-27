@@ -80,9 +80,6 @@
   const NODE_RADII = {
     ultimate: 12.5, unique: 9.5, extra: 6.9, basic: 3.5,  // legacy type-keyed
     get: function (rank, branch) {
-      // Unique nodes render at a floor of rank 5 so the singularity reads large
-      // even before its star rank is joined. Gated on BRANCH (PR3b), not type.
-      if (branch === 'unique') rank = 5;
       // Accept an int effective rank directly, else parse a leading "N★" int.
       const n = (typeof rank === 'number' && Number.isFinite(rank))
         ? Math.max(0, Math.round(rank))
@@ -184,7 +181,15 @@
     };
     return _tokenCache;
   }
-  function invalidateCanvasTokens() { _tokenCache = null; }
+  // Per-frame token reads (Unique ladder hues, cluster hues) go through this memo
+  // so a frame never calls getComputedStyle; it is dropped with the token cache.
+  const _varMemo = new Map();
+  function _readVarMemo(name) {
+    let value = _varMemo.get(name);
+    if (value === undefined) { value = _readVar(name); _varMemo.set(name, value); }
+    return value;
+  }
+  function invalidateCanvasTokens() { _tokenCache = null; _varMemo.clear(); }
   if (typeof window !== 'undefined') window.invalidateCanvasTokens = invalidateCanvasTokens;
 
   // canvasFont(role, sizePx) — single source for every `ctx.font = …`
@@ -244,60 +249,6 @@
     PALETTE = _paletteFromTokens();
     RANK_META = _rankMetaFromTokens(meta.levelLabels || null);
   }
-
-  const FALLBACK_SKILLS = [
-    { id: 'tokenize', type: 'basic', name: 'Tokenize', prerequisites: [] },
-    { id: 'retrieve', type: 'basic', name: 'Retrieve', prerequisites: [] },
-    { id: 'embed-text', type: 'basic', name: 'Embed Text', prerequisites: [] },
-    { id: 'score-relevance', type: 'basic', name: 'Score Relevance', prerequisites: [] },
-    { id: 'web-search', type: 'basic', name: 'Web Search', prerequisites: [] },
-    { id: 'summarize', type: 'basic', name: 'Summarize', prerequisites: [] },
-    { id: 'cite-sources', type: 'basic', name: 'Cite Sources', prerequisites: [] },
-    { id: 'code-generation', type: 'basic', name: 'Code Generation', prerequisites: [] },
-    { id: 'execute-bash', type: 'basic', name: 'Execute Bash', prerequisites: [] },
-    { id: 'tool-select', type: 'basic', name: 'Tool Select', prerequisites: [] },
-    { id: 'chunk-document', type: 'basic', name: 'Chunk Document', prerequisites: [] },
-    { id: 'rank', type: 'basic', name: 'Rank', prerequisites: [] },
-    { id: 'rag-pipeline', type: 'extra', name: 'RAG Pipeline', prerequisites: ['retrieve', 'chunk-document', 'embed-text', 'score-relevance', 'tokenize', 'rank'] },
-    { id: 'research', type: 'extra', name: 'Research', prerequisites: ['web-search', 'summarize', 'cite-sources'] },
-    { id: 'error-interpretation', type: 'basic', name: 'Error Interpretation', prerequisites: [] },
-    { id: 'autonomous-debug', type: 'extra', name: 'Autonomous Debug', prerequisites: ['code-generation', 'execute-bash', 'error-interpretation'] },
-    { id: 'ghostwrite', type: 'extra', name: 'Ghostwrite', prerequisites: ['research', 'write-report', 'audience-model'] },
-    { id: 'knowledge-harvest', type: 'extra', name: 'Knowledge Harvest', prerequisites: ['web-scrape', 'embed-text', 'extract-entities'] },
-    { id: 'autonomous-research-agent', type: 'ultimate', name: 'Autonomous Research Agent', prerequisites: ['research', 'ghostwrite', 'knowledge-harvest'] },
-  ];
-  const FALLBACK_NAMED_MAP = {
-    'automated-testing': '0xdarkmatter/pytest-patterns',
-    'test-driven-development': 'addy-osmani/test-driven-development',
-    'document-editing': 'anthropic/pptx',
-    'tool-creation': 'anthropic/skill-creator',
-    'autonomous-debug': 'devin-ai/autonomous-swe',
-    'write-report': 'glincker/readme-generator',
-    'browser-automation': 'gooseworks/notte-browser',
-    'autonomous-research-agent': 'karpathy/autoresearch',
-    'framework-upgrade': 'laravel/upgrade-laravel-v13',
-    'ux-audit': 'martin-stepanoski/nielsen-heuristics-audit',
-    'multi-agent-orchestration-v': 'ruvnet/flow-nexus-swarm',
-    'generate-test': 'upsonic/unittest-generator',
-    'skill-discovery': 'vercel/find-skills',
-    'rag-pipeline': 'yonatangross/orchestkit-rag',
-  };
-  const FALLBACK_TITLE_MAP = {
-    'automated-testing': 'The Quality Guardian',
-    'test-driven-development': 'The Red-Green Oath',
-    'document-editing': 'The Slide Artisan',
-    'tool-creation': "The Skill Forger's Art",
-    'autonomous-debug': "The Codebreaker's Will",
-    'write-report': 'The Document Weaver',
-    'browser-automation': 'The Digital Navigator',
-    'autonomous-research-agent': "The Scholar's Compass",
-    'framework-upgrade': "The Versionist's Trial",
-    'ux-audit': 'The Ten Laws of Sight',
-    'multi-agent-orchestration-v': "The Grand Conductor's Blueprint",
-    'generate-test': 'The Test Weaver',
-    'skill-discovery': 'The Registry Scout',
-    'rag-pipeline': 'The Knowledge Architect',
-  };
 
   function normalizeSkills(graph) {
     const TYPE_ALIASES = { atomic: 'basic', composite: 'extra', legendary: 'ultimate' };
@@ -406,11 +357,26 @@
     return `${parseInt(raw.slice(0, 2), 16)},${parseInt(raw.slice(2, 4), 16)},${parseInt(raw.slice(4, 6), 16)}`;
   }
 
+  // MediaQueryList objects stay live, so build each once instead of per frame.
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const narrowQuery = window.matchMedia ? window.matchMedia('(max-width:700px)') : null;
+
+  // Called once per node and per edge every frame with a handful of distinct
+  // (from, to, amount) triples, so results are memoised. The cache is cleared
+  // when it grows (the view morph sweeps `amount` through many values).
+  const mixRgbCache = new Map();
   function mixRgb(from, to, amount) {
+    const key = from + '|' + to + '|' + amount;
+    const hit = mixRgbCache.get(key);
+    if (hit !== undefined) return hit;
     const a = String(from || '').split(',').map(Number);
     const b = String(to || '').split(',').map(Number);
-    if (a.length !== 3 || b.length !== 3 || a.some(Number.isNaN) || b.some(Number.isNaN)) return to || from;
-    return [0, 1, 2].map(index => Math.round(lerp(a[index], b[index], amount))).join(',');
+    const mixed = (a.length !== 3 || b.length !== 3 || a.some(Number.isNaN) || b.some(Number.isNaN))
+      ? (to || from)
+      : [0, 1, 2].map(index => Math.round(lerp(a[index], b[index], amount))).join(',');
+    if (mixRgbCache.size > 512) mixRgbCache.clear();
+    mixRgbCache.set(key, mixed);
+    return mixed;
   }
 
   // §6 color-by-rank ramp. Maps an effective star rank (0-6 int) to a rank-token
@@ -657,6 +623,7 @@
     };
 
     function resize() {
+      wake();
       const parent = canvas.parentElement;
       const rect = canvas.getBoundingClientRect();
       state.width = Math.max(1, Math.round(rect.width || parent.clientWidth));
@@ -729,6 +696,7 @@
     }
 
     function setTreeLayout(layout) {
+      wake();
       const heroPose = _normalizePoseMap(layout && layout.heroPose);
       const fieldPose = _normalizePoseMap(layout && layout.fieldPose);
       const requiredIds = state.skills.map(skill => skill.id);
@@ -736,6 +704,7 @@
       const unavailable = !layout || layout.available === false || layout.status === 'unavailable' || !complete;
       if (unavailable) {
         state.treeLayout = null;
+        state.heroCenterCache = null;
         state.structuralRouteKeys = null;
         state.heroPose = {};
         state.fieldPose = {};
@@ -749,6 +718,7 @@
       }
 
       state.treeLayout = layout;
+      state.heroCenterCache = null;
       // §8 perf: the structural-route key lookup set is derived once here from
       // the frozen layout, not rebuilt every draw() frame.
       state.structuralRouteKeys = layout.structuralRoutes
@@ -794,6 +764,7 @@
     }
 
     function setSkills(skills, treeLayout) {
+      wake();
       state.skills = skills;
       if (treeLayout) setTreeLayout(treeLayout);
       else if (!state.treeLayout) state.positions = buildPositions(skills, state.scale, state.layoutMode);
@@ -849,9 +820,8 @@
       if (!state.treeLayout || !state.treeBounds) return null;
       const mix = easeWorldTree(state.viewMix);
       const bounds = state.treeBounds;
-      const mobileTree = window.matchMedia('(max-width:700px)').matches;
-      const heroCenterValue = parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'));
-      const heroCenterRatio = Number.isFinite(heroCenterValue) ? heroCenterValue : (mobileTree ? 0.5 : 0.72);
+      const mobileTree = Boolean(narrowQuery && narrowQuery.matches);
+      const heroCenterRatio = heroCenterRatioNow();
       const heroHeightFactor = mobileTree ? 0.84 : 0.71;
       const heroFit = Math.max(0.05, Math.min(
         state.width * (mobileTree ? 0.90 : 0.60) / bounds.width,
@@ -937,12 +907,28 @@
       return _projectGhost(ghostPose[stop.key], ry, rx, treeMix);
     }
 
+    // Reuse the ordinary node's radial glow; the crisp core and specular
+    // remain vector-drawn. Key by the same rounded stops as the original.
+    const glowSprites = new Map();
     function drawNode(sx, sy, r, color, alpha) {
-      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 3.9);
-      grad.addColorStop(0, `rgba(${color.rgb},${Math.min(alpha * 0.68, 1).toFixed(2)})`);
-      grad.addColorStop(0.42, `rgba(${color.rgb},${Math.min(alpha * 0.24, 1).toFixed(2)})`);
-      grad.addColorStop(1, `rgba(${color.rgb},0)`);
-      ctx.beginPath(); ctx.arc(sx, sy, r * 3.9, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+      const a = Math.min(alpha * 0.68, 1).toFixed(2);
+      const b = Math.min(alpha * 0.24, 1).toFixed(2);
+      const key = color.rgb + ':' + a + ':' + b;
+      let sprite = glowSprites.get(key);
+      if (!sprite) {
+        sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 128;
+        const sc = sprite.getContext('2d');
+        const grad = sc.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, `rgba(${color.rgb},${a})`);
+        grad.addColorStop(0.42, `rgba(${color.rgb},${b})`);
+        grad.addColorStop(1, `rgba(${color.rgb},0)`);
+        sc.fillStyle = grad; sc.fillRect(0, 0, 128, 128);
+        if (glowSprites.size >= 256) glowSprites.delete(glowSprites.keys().next().value);
+        glowSprites.set(key, sprite);
+      }
+      const radius = r * 3.9;
+      ctx.drawImage(sprite, sx - radius, sy - radius, radius * 2, radius * 2);
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color.rgb},${Math.min(alpha * 1.18, 1).toFixed(2)})`; ctx.fill();
       ctx.beginPath(); ctx.arc(sx - r * 0.28, sy - r * 0.28, r * 0.32, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.65).toFixed(2)})`; ctx.fill();
     }
@@ -1223,8 +1209,8 @@
       const tok = getCanvasTokens();
       // Rank-specific hue: read the ladder token, fall back to the 4★ violet.
       function _uniqueRgbFor(n) {
-        if (n >= 6) return _rgbOnly(_readVar('--rank-6-unique-rgb')) || tok.tier.unique.rgb;
-        if (n >= 5) return _rgbOnly(_readVar('--rank-5-unique-rgb')) || tok.tier.unique.rgb;
+        if (n >= 6) return _rgbOnly(_readVarMemo('--rank-6-unique-rgb')) || tok.tier.unique.rgb;
+        if (n >= 5) return _rgbOnly(_readVarMemo('--rank-5-unique-rgb')) || tok.tier.unique.rgb;
         return tok.tier.unique.rgb;
       }
       const uniqueRgb = _uniqueRgbFor(rk);
@@ -1318,7 +1304,7 @@
       // in the 6★ ink tone. Kept minimal (single stroked rim, no per-pixel work)
       // since no 6★ Unique exists yet; it just needs to render when one is earned.
       if (rk >= 6) {
-        const ink = _readVar('--rank-6-unique-ink');
+        const ink = _readVarMemo('--rank-6-unique-ink');
         ctx.save();
         ctx.globalCompositeOperation = 'difference';
         ctx.beginPath(); ctx.arc(sx, sy, r * 0.92, 0, Math.PI * 2);
@@ -1344,7 +1330,7 @@
 
     function _canonicalSkillColor(skill) {
       if (state.colorMode === 'cluster' && skill.cluster !== undefined) {
-        const hex = _readVar('--cluster-' + (Number(skill.cluster) % 8));
+        const hex = _readVarMemo('--cluster-' + (Number(skill.cluster) % 8));
         const rgb = rgbFromHex(hex);
         if (rgb) return { rgb, hex };
       }
@@ -1387,7 +1373,7 @@
       return { rgb: mixRgb(gold, explorerRgb, amount), hex: canonical.hex };
     }
     // Phase 5: check reduced-motion once per draw frame (cached per graph instance)
-    const _reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const _reducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
     function _updateViewMorph(now) {
       if (state.viewStartedAt === null) return;
@@ -1403,11 +1389,26 @@
       if (typeof done === 'function') done(state.viewPhase);
     }
 
+    // `--hero-tree-center-x` is read from computed style, which forces a style
+    // flush; reading it every frame while the hero writes parallax vars made each
+    // frame pay for it. Resolve once per layout change (resize / viewport query).
+    function heroCenterRatioNow() {
+      if (state.heroCenterCache === null || state.heroCenterCache === undefined) {
+        const value = state.treeLayout
+          ? parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'))
+          : NaN;
+        state.heroCenterCache = Number.isFinite(value) ? value : (narrowQuery && narrowQuery.matches ? 0.5 : 0.72);
+      }
+      return state.heroCenterCache;
+    }
+    window.addEventListener('resize', () => { state.heroCenterCache = null; });
+    if (narrowQuery && narrowQuery.addEventListener) narrowQuery.addEventListener('change', () => { state.heroCenterCache = null; });
+
     function draw(frameNow) {
       if (!state.running) return;
       const now = Number.isFinite(frameNow) ? frameNow : performance.now();
       const mobileIdleTree = state.treeLayout
-        && window.matchMedia('(max-width:700px)').matches
+        && narrowQuery && narrowQuery.matches
         && state.viewStartedAt === null
         && !state.dragging
         && !state.hoveredId
@@ -1569,7 +1570,8 @@
         }
         if (state.redPillActive && !state.namedMap[skill.id]) targetVis = Math.min(targetVis, 0.07);
         if (state.nodeAlphas[skill.id] === undefined) state.nodeAlphas[skill.id] = targetVis;
-        state.nodeAlphas[skill.id] += (targetVis - state.nodeAlphas[skill.id]) * 0.15;
+        if (rmFreeze) state.nodeAlphas[skill.id] = targetVis;
+        else state.nodeAlphas[skill.id] += (targetVis - state.nodeAlphas[skill.id]) * 0.15;
       });
       state.stars.forEach(star => {
         const treeStars = Boolean(state.treeLayout);
@@ -1632,12 +1634,7 @@
       }
       edges.sort((a, b) => a.avgZ - b.avgZ);
       const treeAmount = state.treeLayout ? easeWorldTree(state.viewMix) : 1;
-      const heroCenterValue = state.treeLayout
-        ? parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'))
-        : NaN;
-      const heroCenterRatio = Number.isFinite(heroCenterValue)
-        ? heroCenterValue
-        : (window.matchMedia('(max-width:700px)').matches ? 0.5 : 0.72);
+      const heroCenterRatio = heroCenterRatioNow();
       const axisX = lerp(state.width * heroCenterRatio, state.width * 0.5, treeAmount);
       const nodeMeta = state.treeLayout && state.treeLayout.nodeMeta ? state.treeLayout.nodeMeta : {};
 
@@ -1653,12 +1650,16 @@
         // fading to a neutral muted mesh as the explorer takes over so the rank
         // ramp owns the color channel. treeAmount: 0 hero -> 1 explorer.
         const meshRgb = mixRgb(gTokens.apexGoldRgb, gTokens.mutedRgb, treeAmount);
-        const meshAlpha = lerp(0.22, 0.10, treeAmount);
+        // The armature is decoration: a straight synthetic skeleton that is not in
+        // the data. In the explorer every visible line must be a real prerequisite
+        // edge, so the skeleton fades out completely as the explorer takes over.
+        const meshAlpha = lerp(0.22, 0, treeAmount);
+        const drawSkeleton = treeAmount < 0.995;
 
         // (a) trunk spine — connect consecutive spine waypoints into one column.
         ctx.lineCap = 'round';
         const spine = armature.spine || [];
-        if (spine.length > 1) {
+        if (drawSkeleton && spine.length > 1) {
           ctx.beginPath();
           let started = false;
           spine.forEach(wp => {
@@ -1673,7 +1674,7 @@
         }
         // (b) boughs + roots — each anchor drapes back to its parent waypoint.
         const limbs = (armature.boughAnchors || []).concat(armature.rootAnchors || []);
-        limbs.forEach(wp => {
+        if (drawSkeleton) limbs.forEach(wp => {
           const parent = wp.parentKey ? ghostPose[wp.parentKey] : null;
           const pa = _projectGhost(parent, ry, rx, treeMix);
           const pb = _projectGhost(ghostPose[wp.key], ry, rx, treeMix);
@@ -1686,7 +1687,7 @@
           ctx.stroke();
         });
         // (c) reserved taproot stub below the collar (faint — no 6★ today).
-        if (armature.taproot && armature.collarKey) {
+        if (drawSkeleton && armature.taproot && armature.collarKey) {
           const pa = _projectGhost(ghostPose[armature.collarKey], ry, rx, treeMix);
           const pb = _projectGhost(ghostPose[armature.taprootKey], ry, rx, treeMix);
           if (pa && pb) {
@@ -1698,28 +1699,6 @@
             ctx.stroke();
           }
         }
-        // (d) unique dark-constellation stems — single-side ghost spires the
-        // unique nodes stand on. Painted from the dark Unique palette, never the
-        // rank ramp (§2.2). Only visible once the explorer opens (treeAmount>0).
-        if (treeAmount > 0.02) {
-          const uniqueRgb = gTokens.tier.unique.rgb;
-          (armature.outsideAnchors || []).forEach(wp => {
-            const pb = _projectGhost(ghostPose[wp.key], ry, rx, treeMix);
-            if (!pb) return;
-            // stem drops from the anchor toward the ground line for a "standing
-            // stone" footing; use the collar y at the same x as a faint base.
-            const base = _projectGhost({ x: wp.x, y: armature.groundY, z: wp.z }, ry, rx, treeMix);
-            if (base) {
-              ctx.beginPath();
-              ctx.moveTo(base.sx, base.sy);
-              ctx.lineTo(pb.sx, pb.sy);
-              ctx.strokeStyle = `rgba(${uniqueRgb},${(0.18 * treeAmount).toFixed(2)})`;
-              ctx.lineWidth = 1.1 * state.scale;
-              ctx.stroke();
-            }
-          });
-        }
-
         // (e) structural-edge re-routing — draw each structural route as a curve
         // draping through its ghost waypoints instead of a straight arc. Keyed by
         // the same edgeKey('src','tgt') form the layout emits. Non-structural
@@ -1733,7 +1712,7 @@
           if (pts.length < 2) return;
           // endpoints are real nodes; color by the route target's rank so the
           // draped wood inherits the rank ramp (matches the node it feeds).
-          const tgtId = route[0] && route[0].kind === 'node' ? route[0].id : null;
+          const tgtId = key.split('\u0000')[1];
           const tgtSkill = tgtId ? skillById[tgtId] : null;
           const col = tgtSkill ? _displaySkillColor(tgtSkill) : { rgb: meshRgb };
           const fromVis = tgtId && state.nodeAlphas[tgtId] !== undefined ? state.nodeAlphas[tgtId] : 1.0;
@@ -1864,8 +1843,9 @@
         // each fork with `!skill.custom` keeps a custom node starless even in the
         // edge case where the CLI stamps `custom` onto a node carrying a rank.
         if (skill.branch === 'unique' && !skill.custom && specialMix > 0) {
-          if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: apexGoldRgb }, depthAlpha * vis * (1 - specialMix));
-          drawNodeUnique(pr.sx, pr.sy, nodeRadius, depthAlpha * vis * specialMix, state.t, p, skill.effectiveRank);
+          const closeMix = specialMix * Math.max(0, Math.min(1, (pr.scale - 1) * 2));
+          if (closeMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis * (1 - closeMix));
+          if (closeMix > 0) drawNodeUnique(pr.sx, pr.sy, nodeRadius, depthAlpha * vis * closeMix, state.t, p, skill.effectiveRank);
         } else if (eRank >= 6 && !skill.custom && specialMix > 0) {
           if (specialMix < 1) drawNode(pr.sx, pr.sy, nodeRadius, { rgb: apexGoldRgb }, depthAlpha * vis * (1 - specialMix));
           drawNodeVI(pr.sx, pr.sy, hotR, depthAlpha * vis * specialMix, state.t, p);
@@ -1879,6 +1859,16 @@
           drawNodeNamed(pr.sx, pr.sy, baseR * state.scale * pr.scale * pulse, depthAlpha * vis);
         } else {
           drawNode(pr.sx, pr.sy, nodeRadius, col, depthAlpha * vis);
+        }
+
+        if (state.treeLayout && skill.type === 'fusion') {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, nodeRadius * 0.55, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${col.rgb},${(depthAlpha * vis).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
         }
 
         const rankVal = parseInt(skill.level, 10) || 0;
@@ -1999,10 +1989,12 @@
         const pr = project(p);
         if (pr.scale <= 0) return;
         const pulse = 0.84 + 0.16 * Math.sin(state.t * 2.2 + p.phase);
-        const baseR = NODE_RADII.unique;
+        const baseR = NODE_RADII.get(state.treeLayout ? skill.effectiveRank : skill.level, skill.branch);
         const r = baseR * state.scale * pr.scale * pulse;
+        const closeMix = specialMix * Math.max(0, Math.min(1, (pr.scale - 1) * 2));
+        if (closeMix <= 0) return;
         ctx.save();
-        ctx.globalAlpha = specialMix;
+        ctx.globalAlpha = closeMix * (state.nodeAlphas[skill.id] !== undefined ? state.nodeAlphas[skill.id] : 1);
         ctx.beginPath(); ctx.arc(pr.sx, pr.sy, r * 1.05, 0, Math.PI * 2);
         ctx.fillStyle = '#000';
         ctx.fill();
@@ -2222,7 +2214,10 @@
           state.neighborCardsEl.style.display = 'none';
         }
       }
-      state.frame = requestAnimationFrame(draw);
+      // Reduced motion has no idle animation. Input and data mutations wake
+      // one fresh frame; an active morph still receives its final frame.
+      state.frame = (!_reducedMotion() || state.viewStartedAt !== null)
+        ? requestAnimationFrame(draw) : null;
     }
 
     // ── VISIBILITY-GATED RENDER LOOP ────────────────────────────
@@ -2252,6 +2247,20 @@
         if (state.frame) cancelAnimationFrame(state.frame);
         state.frame = null;
       }
+    }
+
+    function wake() {
+      if (state.running && state.frame === null) state.frame = requestAnimationFrame(draw);
+    }
+    // Capture even controls that stop propagation; the queued frame runs after
+    // their selection, zoom and other state updates.
+    ['mousemove', 'mouseleave', 'mousedown', 'mouseup', 'wheel', 'touchstart',
+      'touchmove', 'touchend', 'keydown', 'input', 'change', 'click', 'resize'].forEach(function (type) {
+      window.addEventListener(type, wake, { passive: true, capture: true });
+    });
+    if (window.matchMedia) {
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.addEventListener) motion.addEventListener('change', wake);
     }
 
     function start() {
@@ -3023,11 +3032,16 @@
       if (!_lastRect) _lastRect = canvas.getBoundingClientRect();
       const mx = clientX - _lastRect.left;
       const my = clientY - _lastRect.top;
-      let closest = null, closestDist = 24;
-      Object.entries(state.projectedNodes).forEach(([id, pr]) => {
-        const d = Math.hypot(pr.sx - mx, pr.sy - my);
-        if (d < closestDist) { closestDist = d; closest = id; }
-      });
+      // Runs on every pointer move: no per-event array allocation, and squared
+      // distances (24px radius) instead of Math.hypot.
+      let closest = null, closestSq = 24 * 24;
+      const projected = state.projectedNodes;
+      for (const id in projected) {
+        const pr = projected[id];
+        const dx = pr.sx - mx, dy = pr.sy - my;
+        const d = dx * dx + dy * dy;
+        if (d < closestSq) { closestSq = d; closest = id; }
+      }
       return closest;
     }
     pointerTarget.addEventListener('mousemove', event => {
@@ -3274,20 +3288,24 @@
       state.searchDatalist.innerHTML = opts.map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
     }
     function setNamedMap(map) {
+      wake();
       state.namedMap = map || {};
       _refreshSearchDatalist();
     }
     function setTitleMap(map) {
+      wake();
       state.titleMap = map || {};
       _refreshSearchDatalist();
     }
-    function setOriginMap(map) { state.originMap = map || {}; }
+    function setOriginMap(map) {
+      wake(); state.originMap = map || {}; }
 
     // ── RUNTIME MODE SWITCHING ──────────────────────────────────
     // setInteractive(on) — promote the ambient hero graph into a
     // fully interactive exploration canvas (or demote it back).
     // This avoids creating a second graph instance.
     function setInteractive(on) {
+      wake();
       _opts.draggable = on;
       _opts.zoomable = on;
       _opts.hoverable = on;
@@ -3325,6 +3343,7 @@
       }
     }
     function setLabelMode(mode) {
+      wake();
       state.labelMode = mode;
       if (mode !== 'none') state._lastLabelMode = mode;
       if (state.labelsToggleEl) {
@@ -3338,10 +3357,12 @@
     function setStatusEl(el) { state.statusEl = el; setSkills(state.skills); }
 
     function setMeta(meta) {
+      wake();
       state.meta = meta;
     }
 
     function setLayoutMode(mode) {
+      wake();
       if (state.treeLayout) {
         state.layoutMode = 'yggdrasil';
         return;
@@ -3350,17 +3371,21 @@
       state.positions = buildPositions(state.skills, state.scale, mode);
     }
     function setAutoRotate(on) {
+      wake();
       state.autoRotate = on;
     }
     function setColorMode(mode) {
+      wake();
       state.colorMode = mode;
     }
 
     function setDragMode(mode) {
+      wake();
       state.dragMode = mode;
     }
 
     function randomZoom() {
+      wake();
       if (!state.skills.length) return;
       const picked = state.skills[Math.floor(Math.random() * state.skills.length)];
       state.paused = true;
@@ -3389,6 +3414,7 @@
     }
 
     function setPaused(on) {
+      wake();
       state.paused = on;
     }
     function isPaused() {
@@ -3396,6 +3422,7 @@
     }
 
     function setViewMode(mode, viewOptions) {
+      wake();
       const target = mode === 'explorer3d' ? 1 : 0;
       const opts = viewOptions || {};
       if (target === 1 && state.viewMix < 0.001) {
@@ -3480,7 +3507,7 @@
   // Null guard: skill-graph.js is loaded on the homepage only; if #hero is
   // absent (e.g. on a standalone page that inadvertently loads this bundle)
   // abort silently rather than throwing and aborting the entire IIFE, which
-  // would fall through to FALLBACK_SKILLS per known-issues invariant.
+  // must not render an unrelated fallback or leave misleading controls active.
   if (!hero) return;
   const trigger = document.querySelector('[data-graph-trigger]');
   const isMobile = window.matchMedia('(max-width:700px)').matches;
@@ -3536,7 +3563,12 @@
   let _graphFullscreen = false;
   let _graphClosing = false;
   let _pendingOpen = false;
+  let _fieldUnavailable = false;
   let _heroOriginRect = null;
+
+  const _fieldMessage = document.createElement('div');
+  _fieldMessage.setAttribute('role', 'status');
+  (hero.querySelector('.hero-tree-copy') || hero).appendChild(_fieldMessage);
 
   // Build status bar for fullscreen mode
   const _graphStatusBar = document.createElement('div');
@@ -3623,9 +3655,11 @@
     if (typeof loadNamedIndex === 'function') loadNamedIndex();
     if (_graphFullscreen && !_graphClosing) return true;
     if (!heroGraph.getViewState().available) {
-      _pendingOpen = true;
-      hero.dataset.treeState = 'loading';
-      if (_graphStatusBar) _graphStatusBar.textContent = 'Preparing the Gaia World Tree…';
+      _pendingOpen = !_fieldUnavailable;
+      hero.dataset.treeState = _fieldUnavailable ? 'hero2d' : 'loading';
+      _fieldMessage.textContent = _fieldUnavailable
+        ? 'The live field is unavailable. Reload the page or browse Skills.'
+        : 'Preparing the Gaia World Tree…';
       return false;
     }
     _pendingOpen = false;
@@ -3729,7 +3763,7 @@
   // Close button inside the fullscreen chrome.
   // All three buttons are embedded in _graphCloseOverlay.innerHTML above, so
   // querySelector will always find them — but defensive null-checks prevent a
-  // silent IIFE abort (and FALLBACK_SKILLS fallthrough) if the DOM is ever
+  // silent IIFE abort if the DOM is ever
   // mutated externally or the script loads on an unexpected host page.
   const _closeBtn = _graphCloseOverlay.querySelector('[data-graph-fullscreen-close]');
   if (_closeBtn) _closeBtn.addEventListener('click', closeGraphFullscreen);
@@ -3815,17 +3849,13 @@
   }
   _refreshCanvasAria();
 
-  // Probe the graph directory first so we get a clear diagnostic if the
-  // static-asset host isn't serving JSON files from graph/.
-  const _pingOk = fetch(prefix + 'graph/ping.json', { cache: 'no-store' })
-    .then(r => r.ok && r.json()).then(d => !!(d && d.ok)).catch(() => false);
-
   // No `cache: 'reload'` here — that bypassed the HTTP cache and forced a
   // full re-download of gaia.json on every visit, repeat visits included.
   // Freshness is already handled by the site-wide ?v= cache-bust convention.
   // The shared cache also collapses this into one request with page-ia.js.
   window.GAIA_JSON_CACHE.fetchJson(GRAPH_JSON_URL)
     .then(graph => {
+      if (!Array.isArray(graph?.skills) || !graph.skills.length) throw new Error('Missing registry graph');
       _initMetaGraph(graph.meta);
       if (heroGraph) heroGraph.setMeta(graph.meta);
       // §4 runtime effective-rank join — attach `effectiveRank` (parsed from the
@@ -3861,15 +3891,14 @@
       _ariaEdgesCount = skills.reduce((acc, s) => acc + (Array.isArray(s.prerequisites) ? s.prerequisites.length : 0), 0);
       _ariaApexCount = skills.reduce((acc, s) => acc + (s.level === '6★' ? 1 : 0), 0);
       _refreshCanvasAria();
-      if (_pendingOpen && heroGraph.getViewState().available) openGraphFullscreen();
+      _fieldUnavailable = !heroGraph.getViewState().available;
+      _fieldMessage.textContent = '';
+      if (_pendingOpen) openGraphFullscreen();
     })
     .catch(error => {
-      console.warn('Using embedded fallback skill graph:', error);
-      _pingOk.then(ping => {
-        const status = document.querySelector('[data-graph-status]');
-        const pingMsg = ping ? 'graph/ dir reachable' : 'graph/ dir UNREACHABLE';
-        if (status) status.textContent = `Fallback graph active (${pingMsg}). Fetch error: ${error && error.message ? error.message : String(error)}`;
-      });
+      console.warn('Live skill graph unavailable:', error);
+      _fieldUnavailable = true;
+      if (_pendingOpen) openGraphFullscreen();
     });
 
   let _namedIndexLoaded = false;

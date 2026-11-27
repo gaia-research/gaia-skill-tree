@@ -13,10 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
 <link rel="stylesheet" href="css/styles.css?v=9.5.1">
 <link rel="stylesheet" href="css/alpha-rail.css?v=9.5.1">
 <!-- plaque.css supplies the slate .plaque__redacted-handle styling for ≤1★ chips. -->
 <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
+<link rel="stylesheet" href="css/utility-routes.css?v=9.5.1">
 <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
 <script src="js/icons.js?v=9.5.1"></script>
 <!-- Stage 2 — shared rank-badge primitive. -->
@@ -143,7 +145,7 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body class="process-page">
+<body class="process-page utility-route">
 
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
@@ -164,7 +166,7 @@
     <p class="process-lede">
       Generic taxonomy nodes that carry no stars of their own. Stars live on the
       <strong>named implementations</strong> beside each one: the concrete, contributed
-      skills, listed highest rank first.
+      skills, <span data-world-only="ygg">listed highest rank first</span><span data-world-only="arbor">listed alphabetically</span>.
     </p>
   </section>
 
@@ -267,11 +269,15 @@
         return m ? parseInt(m[1], 10) : 0;
       }
       // Ultimate-first: highest rank leads, name breaks ties.
-      function byRankDesc(a, b) { return starOf(b) - starOf(a) || byName(a, b); }
+      // Arbor shows no rank, so its order is alphabetical.
+      function byRankDesc(a, b) { return isArbor() ? byName(a, b) : starOf(b) - starOf(a) || byName(a, b); }
 
       function firstLetter(skill) {
         var c = nameOf(skill).charAt(0).toUpperCase();
         return /[A-Z]/.test(c) ? c : "#";
+      }
+      function isArbor() {
+        return document.documentElement.getAttribute("data-world") === "arbor";
       }
       function txt(v) { return document.createTextNode(v == null ? "" : String(v)); }
 
@@ -296,7 +302,7 @@
         var el = document.createElement(url ? "a" : "span");
         el.className = "sl-chip";
         if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
-        el.title = nameOf(child) + (child.level ? "  ·  " + child.level : "");
+        el.title = nameOf(child) + (child.level && !isArbor() ? "  ·  " + child.level : "");
 
         var at = document.createElement("span");
         if (redacted) {
@@ -311,7 +317,7 @@
         sep.className = "slash"; sep.appendChild(txt("/"));
         var slug = document.createElement("span");
         slug.className = "slug"; slug.appendChild(txt(parts.slug));
-        if (star >= 2 && star <= 6) slug.style.color = "var(--rank-" + star + ")";
+        if (!isArbor() && star >= 2 && star <= 6) slug.style.color = "var(--rank-" + star + ")";
 
         el.appendChild(at); el.appendChild(sep); el.appendChild(slug);
         return el;
@@ -457,20 +463,33 @@
               return r.json();
             });
       }
-      Promise.all([
-        loadJson("graph/gaia.json" + _v),
-        loadJson("graph/named/index.json" + _v)
-      ]).then(function (res) {
-        allSkills = (res[0] && res[0].skills) || [];
-        buckets   = (res[1] && res[1].buckets) || {};
-        render();
-      }).catch(function () {
-        ledgerEl.innerHTML = "";
-        var li = document.createElement("li");
-        li.className = "sl-msg";
-        li.appendChild(txt("Could not load the starless taxonomy. Please try again."));
-        ledgerEl.appendChild(li);
-      });
+      function load() {
+        Promise.all([
+          loadJson("graph/gaia.json" + _v),
+          loadJson("graph/named/index.json" + _v)
+        ]).then(function (res) {
+          allSkills = (res[0] && res[0].skills) || [];
+          buckets   = (res[1] && res[1].buckets) || {};
+          render();
+        }).catch(function () {
+          ledgerEl.innerHTML = "";
+          statsEl.textContent = "";
+          var li = document.createElement("li");
+          li.className = "sl-msg";
+          li.setAttribute("role", "alert");
+          li.appendChild(txt("The starless taxonomy could not be loaded, so nothing is shown rather than a guess. "));
+          var retry = document.createElement("button");
+          retry.type = "button"; retry.className = "sl-btn"; retry.appendChild(txt("Try again"));
+          retry.addEventListener("click", function () {
+            ledgerEl.innerHTML = ""; var l = document.createElement("li"); l.className = "sl-msg";
+            l.appendChild(txt("Loading the taxonomy\u2026")); ledgerEl.appendChild(l); load();
+          });
+          li.appendChild(retry);
+          ledgerEl.appendChild(li);
+        });
+      }
+      window.addEventListener("gaia:world-change", function () { if (allSkills.length) render(); });
+      load();
     })();
   </script>
 

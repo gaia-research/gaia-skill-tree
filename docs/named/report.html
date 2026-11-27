@@ -16,6 +16,8 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/challenge-surfaces.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/arbor-skills.css?v=9.5.1">
   <script src="../js/icons.js?v=9.5.1"></script>
   <script src="../js/atlas-helpers.js?v=9.5.1"></script>
   <script src="../js/skill-semantics.js?v=9.5.1"></script>
@@ -57,8 +59,8 @@
       /* E6+clearance: base 5rem clears ~58px fixed nav; desktop steps up */
       padding: 5rem 1.5rem 0;
     }
-    @media (min-width: 681px) {
-      .report-back-row { padding-top: 6rem; }
+    @media (min-width: 768px) {
+      .report-back-row { padding-top: 8rem; }
     }
 
     .report-back {
@@ -600,6 +602,25 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
+    /* Share + challenge line (P1-WEB unit 3). Tokens only. */
+    .report-share-btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      min-height: 2.75rem; padding: 0 .9rem;
+      font: inherit; font-size: .8rem; color: var(--text);
+      background: transparent; border: 1px solid var(--border); border-radius: .375rem;
+      cursor: pointer;
+    }
+    .report-share-btn:hover { border-color: var(--apex-gold); color: var(--apex-gold); }
+    .report-share-btn:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 2px; }
+    .report-share-note { font-size: .75rem; color: var(--muted); font-style: italic; }
+    .report-challenge-line {
+      margin: .75rem 0 0; padding: .6rem .9rem;
+      font-size: .82rem; line-height: 1.5; color: var(--muted);
+      border: 1px solid var(--border); border-radius: .375rem;
+    }
+    .report-challenge-line a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .report-challenge-line a:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 2px; }
+    .report-challenge-line b { color: var(--text); font-weight: 600; }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -627,6 +648,8 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
+  <main id="arbor-skills" class="arbor-skills" data-page="dossier" hidden></main>
+
   <div class="report-back-row">
     <a class="report-back" href="./index.html" aria-label="Back to Named Skills">
       <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#arrow-back"/></svg>
@@ -640,9 +663,122 @@
     </div>
   </div>
 
+  <!-- ─── SHARE PLAQUE MODAL (shared structure with /heroes/ and the homepage) ─── -->
+  <div id="hohFullscreenModal" class="hoh-fs-modal" aria-hidden="true" tabindex="-1">
+    <div class="hoh-fs-parallax-bg" aria-hidden="true">
+      <img src="../assets/world-tree/yggdrasil-backdrop-941.webp" alt="">
+    </div>
+    <a class="hoh-fs-brand" href="../index.html" aria-label="Gaia Skill Tree home">
+      <svg class="hoh-fs-brand-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 32 4 L 60 32 L 32 60 L 4 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/><text x="32" y="34" font-family="EB Garamond, Georgia, serif" font-weight="600" font-size="28" fill="currentColor" text-anchor="middle" dominant-baseline="central">G</text></svg>
+      <span class="hoh-fs-brand-word">Gaia Skill Tree</span>
+    </a>
+    <div class="hoh-fs-header">
+      <button class="hoh-fs-btn hoh-fs-btn--close" data-fs-action="close" title="Close modal" aria-label="Close modal">
+        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="hoh-fs-stage" id="hohFsStage">
+      <!-- Renders plaque.renderOg() dynamically -->
+    </div>
+
+    <!-- Compact confirm pill -->
+    <div class="hoh-fs-confirm" id="hohFsConfirm" role="group" aria-label="Confirm contributor">
+      <span class="hoh-fs-confirm-text">Are you <span id="hohFsHandleText">@handle</span>?</span>
+      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--yes" data-fs-action="confirm-yes" aria-label="Yes, this is me">Yes</button>
+      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--no" data-fs-action="confirm-no" aria-label="No, dismiss notification">No</button>
+    </div>
+
+    <!-- Share/download actions -->
+    <div class="hoh-fs-footer">
+      <div class="hoh-dl-wrap" id="hohDlWrap">
+        <button class="hoh-fs-btn" data-fs-action="download" title="Download OG Image Card" aria-label="Download OG Image Card" aria-expanded="false" aria-controls="hohDlPopover">
+          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>
+        </button>
+        <div class="hoh-dl-popover" id="hohDlPopover" role="dialog" aria-label="Choose download format" hidden>
+          <div class="hoh-dl-popover-hint">1200&times;630px &middot; For social media sharing</div>
+          <button class="hoh-dl-choice" data-dl-format="png" type="button">
+            <span class="hoh-dl-choice-fmt">PNG</span>
+            <span class="hoh-dl-choice-sub">Recommended</span>
+          </button>
+          <button class="hoh-dl-choice" data-dl-format="svg" type="button">
+            <span class="hoh-dl-choice-fmt">SVG</span>
+            <span class="hoh-dl-choice-sub">Vector / lossless</span>
+          </button>
+        </div>
+      </div>
+      <button class="hoh-fs-btn" data-fs-action="copy" title="Copy Link" aria-label="Copy Link">
+        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#link"></use></svg>
+      </button>
+      <button class="hoh-fs-btn" data-fs-action="x" title="Share on X" aria-label="Share on X">
+        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
+      </button>
+      <button class="hoh-fs-btn" data-fs-action="instagram" title="Copy OG Link & Open Instagram" aria-label="Copy OG Link & Open Instagram">
+        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#instagram"></use></svg>
+      </button>
+    </div>
+
+    <div class="hoh-fs-overlay" id="hohFsOverlay" hidden>
+      <div class="hoh-fs-overlay-header">
+        <div class="hoh-fs-overlay-title">Add to your README.md!</div>
+        <div class="hoh-fs-overlay-controls">
+          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-minimize" aria-label="Minimize" title="Minimize">
+            <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-close" aria-label="Close panel" title="Close panel">
+            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hoh-fs-overlay-body">
+        <img id="hohFsBadgePreview" class="hoh-fs-badge-img" src="" alt="Gaia contributor badge">
+        <div class="hoh-fs-code-wrap">
+          <code id="hohFsCodeBlock" class="hoh-fs-code">[![Gaia](https://gaiaskilltree.com/badges/handle/handle.svg)](https://gaiaskilltree.com/u/handle/)</code>
+          <button id="hohFsCopyBtn" class="hoh-fs-copy-btn hoh-fs-copy-btn--icon" type="button" aria-label="Copy markdown" title="Copy markdown">
+            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>
+          </button>
+        </div>
+      </div>
+      <p id="hohFsDisclaimer" class="hoh-fs-disclaimer">Are you <span class="hoh-fs-disclaimer-handle"></span>? This will only work on <span class="hoh-fs-disclaimer-handle"></span>&rsquo;s repo!</p>
+      <div>
+        <a id="hohFsBadgesLink" href="../badges/" class="hoh-fs-copy-btn" style="text-decoration:none;font-size:11px;">
+          <svg class="ico" width="12" height="12" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg> Get all your badges &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Minimized chip -->
+    <button type="button" class="hoh-fs-overlay-restore" id="hohFsOverlayRestore" data-fs-action="overlay-restore" aria-label="Show README panel" hidden>
+      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg>
+      <span>Add to README</span>
+    </button>
+
+    <!-- Fullscreen toggle -->
+    <button type="button" class="hoh-fs-fullscreen-btn" data-fs-action="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+      <svg class="ico hoh-fs-fullscreen-enter" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 6V2h4"/><path d="M14 6V2h-4"/>
+          <path d="M2 10v4h4"/><path d="M14 10v4h-4"/>
+        </g>
+      </svg>
+      <svg class="ico hoh-fs-fullscreen-exit" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2v4H2"/><path d="M10 2v4h4"/>
+          <path d="M6 14v-4H2"/><path d="M10 14v-4h4"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <div id="hohFsToast" class="hoh-fs-toast" role="status" aria-live="polite">Permalink copied!</div>
+
   <!-- ─── FOOTER ─── -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
+  <script src="../js/trust-lifecycle.js?v=9.5.1"></script>
+  <script src="../js/challenge-surfaces.js?v=9.5.1"></script>
+  <script src="../js/plaque.js?v=9.5.1"></script>
+  <script src="../js/hoh-modal.js?v=9.5.1"></script>
 
   <script>
   (function () {
@@ -892,6 +1028,13 @@
       var branchWord = branch === 'unique' ? 'Unique' : (branch === 'suite' ? 'Suite' : 'Standard');
       var tierBadge = '<span style="font-family:var(--font-mono);font-size:0.72rem;padding:.2rem .5rem;border-radius:.25rem;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);text-transform:capitalize;">' + esc(branchWord) + '</span>';
 
+      /* Share plaque: only from 2★ (Named). 1★ skills exist, 1★ plaques and
+         badges do not (src/gaia_cli/redaction.py is_redacted). */
+      var shareHtml = (levelNum >= 2 && skill.contributor)
+        ? '<button type="button" class="report-share-btn" id="reportShareBtn" aria-haspopup="dialog">' +
+            '<svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#link"/></svg>Share plaque</button>'
+        : '<span class="report-share-note">Sharing unlocks at 2★ (Named).</span>';
+
       document.title = esc(skill.name) + ' — Trust Report · Gaia';
       var titleEl = document.getElementById('pageTitle');
       if (titleEl) titleEl.textContent = skill.name + ' — Trust Report · Gaia';
@@ -910,8 +1053,10 @@
         '<div class="report-header-badges">' +
           rankBadgeHtml +
           tierBadge +
+          shareHtml +
         '</div>' +
-      '</div>';
+      '</div>' +
+      '<p class="report-challenge-line" id="reportChallengeLine" role="status">Loading challenge record…</p>';
     }
 
     function renderTMCard(skill) {
@@ -1309,6 +1454,79 @@
       '</div>';
     }
 
+    /* ── Share plaque: opens the shared hoh-modal from the dossier ── */
+    function wireShare(skill) {
+      var btn = document.getElementById('reportShareBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (typeof window.openHohFullscreenModal !== 'function') return;
+        var id = skill.id || '';
+        var handle = skill.contributor || id.split('/')[0];
+        var slug = id.split('/').pop();
+        window.openHohFullscreenModal({
+          id: id,
+          contributor: handle,
+          name: skill.name || slug,
+          level: skill.level || '',
+          type: skill.type || 'basic',
+          branch: branchOf(skill),
+          rankWord: rankNameOf(skill),
+          origin: !!skill.origin,
+          ogPath: 'og/' + handle + '/' + slug + '.svg',
+          description: skill.description || '',
+          tags: Array.isArray(skill.tags) ? skill.tags : []
+        });
+      });
+    }
+
+    /* ── Challenge line: real data from api/v1/challenges/{index,reviews}.json
+       through the shared fail-closed reader. Prototype `Dossier` empty
+       treatment when nothing is on file. Never a standing, never contested
+       unless an admitted, unresolved challenge says so. ── */
+    function renderChallengeLine(skill) {
+      var el = document.getElementById('reportChallengeLine');
+      if (!el) return;
+      var page = '../trust/challenges/';
+      function none(text) { el.innerHTML = '<b>Challenge record:</b> ' + text + ' <a href="' + page + '">All challenges</a>'; }
+      if (!window.GaiaChallenges || typeof window.GaiaChallenges.load !== 'function') {
+        none('unavailable here.');
+        return;
+      }
+      window.GaiaChallenges.load('../api/v1/', window.GAIA_VERSION).then(function (res) {
+        var id = skill.id;
+        var proj = res.projection || { status: 'unavailable', subjects: [] };
+        var subject = null;
+        (proj.subjects || []).forEach(function (s) { if (s.subjectId === id) subject = s; });
+        var reviews = ((res.reviews && res.reviews.reviews) || []).filter(function (r) { return r.subjectId === id; });
+        // Availability is reported on its own: an unavailable projection can
+        // neither confirm nor deny a challenge, whatever the review records say.
+        var verified = proj.status === 'verified';
+        var parts = [];
+        if (verified && subject) {
+          var open = subject.challenges.filter(function (c) { return !c.isResolved; }).length;
+          var done = subject.challenges.length - open;
+          if (open) parts.push('<b>Contested</b> by ' + open + ' open admitted challenge' + (open === 1 ? '' : 's') +
+            (subject.materialOriginContested ? ', including one that contests Origin' : ', Origin not affected') +
+            '. Trust Magnitude, stars and rank are unchanged until an approved decision.');
+          if (done) parts.push(done + ' resolved admitted challenge' + (done === 1 ? '' : 's') + '.');
+        }
+        if (verified && !subject) parts.push('No public challenge on file.');
+        if (!verified) {
+          parts.push('The challenge source is unavailable, so admitted challenges for this skill cannot be confirmed or ruled out.');
+        }
+        if (reviews.length) {
+          parts.push(reviews.length + ' admission review record' + (reviews.length === 1 ? '' : 's') +
+            ' on file (held or rejected at triage), no effect on standing.');
+        } else if (res.reviews && res.reviews.loadFailed) {
+          parts.push('Admission review records could not be loaded.');
+        }
+        var link = (verified && subject) || reviews.length
+          ? '<a href="' + page + '#subject-' + encodeURIComponent(id) + '">Open the record</a>'
+          : '<a href="' + page + '">All challenges</a>';
+        el.innerHTML = '<b>Challenge record:</b> ' + parts.join(' ') + ' ' + link;
+      }, function () { none('unavailable here.'); });
+    }
+
     /* ── Main ── */
     function main() {
       var skillId = getSkillId();
@@ -1343,6 +1561,8 @@
           var grade = (skill.overallTrustGrade || '—').trim();
           document.body.setAttribute('data-overall-grade', grade);
           root.innerHTML = renderSkill(skill, genericMap);
+          wireShare(skill);
+          renderChallengeLine(skill);
         })
         .catch(function(err) {
           root.innerHTML = '<div class="report-not-found"><h2>Failed to load data</h2><p>' + esc(String(err)) + '</p><p><a href="./index.html">← Back to Named Skills</a></p></div>';
@@ -1360,5 +1580,7 @@
   }());
   </script>
 
+  <script src="../js/arbor-scene.js?v=9.5.1"></script>
+  <script src="../js/arbor-skills.js?v=9.5.1"></script>
 </body>
 </html>

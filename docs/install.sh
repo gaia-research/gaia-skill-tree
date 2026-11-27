@@ -4,13 +4,13 @@
 set -e
 
 PACKAGE="gaia-cli"
-MIN_PYTHON=38  # 3.8
+MIN_PYTHON=310  # 3.10 (pyproject requires-python >=3.10)
 
 # ── Python check ──────────────────────────────────────────────────────────────
 PYTHON=""
 for candidate in python3 python; do
   if command -v "$candidate" >/dev/null 2>&1; then
-    ver=$("$candidate" -c "import sys; print(sys.version_info.major*10+sys.version_info.minor)" 2>/dev/null || true)
+    ver=$("$candidate" -c "import sys; print(sys.version_info.major*100+sys.version_info.minor)" 2>/dev/null || true)
     if [ -n "$ver" ] && [ "$ver" -ge "$MIN_PYTHON" ]; then
       PYTHON="$candidate"
       break
@@ -19,7 +19,7 @@ for candidate in python3 python; do
 done
 
 if [ -z "$PYTHON" ]; then
-  echo "Error: Python 3.8+ is required."
+  echo "Error: Python 3.10+ is required."
   echo "Install Python from https://python.org then re-run this script."
   exit 1
 fi

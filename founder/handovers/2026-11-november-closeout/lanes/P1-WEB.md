@@ -1,0 +1,175 @@
+# P1-WEB — November 2026 website closeout
+
+Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
+
+**Status: READY FOR REVIEW (founder visual acceptance). [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` → `dev/november-2026-cosmetics`), unmerged. Units 1–8b landed; Terra findings fixed or ledgered below; fresh preview at the head named in Verification receipts. Branch-scope red is accepted for cosmetics integration.**
+
+## Ownership
+
+The Pi team was retired on 2026-11-27 (~16:55). Since then the lane is run by the Lead (Claude Opus 5.5), which plans and reviews, with in-harness Sonnet 5.5 subagents doing the implementation, one unit each. Earlier Pi-era receipts that are still true are kept below; the Pi seat routes are no longer in use.
+
+## Seats
+
+| Seat | Route and effort | Role / outcome |
+|---|---|---|
+| Lead | Claude Opus 5.5 | Lane owner: unit planning, merges into `design/nov26-web`, review, decision ledger. |
+| Unit 1 (trust sweep) | Sonnet 5.5 subagent, medium | Evidence, Challenges, Benchmarks. |
+| Unit 2 (utility routes) | Sonnet 5.5 subagent, medium | 404, API, Privacy, Share, Starless. |
+| Unit 3 (share plaque, dossier challenge line) | Sonnet 5.5 subagent, medium | Hall share, dossier challenge line, honest no-badge state. |
+| Unit 4 (reports editorial) | Sonnet 5.5 subagent, medium | Meta, Weekly, Trending list treatment. |
+| Unit 5 (explorer, 3D, skills regression) | Sonnet 5.5 subagent, high | Explorer, 3D frame loop, Specimens share, `/graph/` forward; 5b added Skills By capability (Yggdrasil). |
+| Unit 6 (home, install paths, shell) | Sonnet 5.5 subagent, medium | Home install/contribute paths in Arbor, simulator label, Arbor primary button. |
+| Unit 6b (installer Python floor) | Sonnet 5.5 subagent, low | `docs/install.sh`, `docs/install.ps1` minimum Python 3.10. |
+| Unit 7 (final QA, handoff) | Sonnet 5.5 subagent, medium | This document, QA pass, report co-loads, Arbor By capability. |
+| Reviewer (Terra) | `openai-codex/gpt-6.1-terra`, high | Independent reviews to date: FAIL `174b5b83` at `73927887e`; scoped PASS `64d8aec3` at `86c7fbc59`; scoped PASS `14452b96` on the Trending fix `245cbaaf4`. Full-lane review of the final HEAD is still to run. |
+
+## Surface inventory
+
+Status vocabulary: DONE (implemented and browser-checked in both worlds), BRIDGE (ships a disclosed interim state), N/A. Merge commits are on `design/nov26-web`; plain hashes are lane commits on the same branch. Data paths relative to `docs/`.
+
+| Prototype board / coverage row | Live route or entrypoint | Status | Implemented by |
+|---|---|---|---|
+| `Main`, `NavCompare`: shell, navigation, footer | `site-nav.js`, `site-footer.js`, `mounts.js` | DONE | `ee47daeec`, `822ca87cf`, `e5436a2e4` (Changelog/Observatory entrypoints) |
+| `Home` | `/` (Yggdrasil default, Arbor lens) | DONE | `0a25c05fb`, `927cd2046`, `271ec2a38`; unit 6 `3b26192b7` (install and contribute paths shown in Arbor, simulator relabelled, primary button fix) |
+| `Home`: Ascension Overdrive | `/#ascension` | DONE (locked frame only; gate unchanged) | `38d331d1e`, `7cf4c7f37` |
+| `Skills`: Ledger, Specimens, By capability, Flow | `/named/` | DONE: Yggdrasil all four views; Arbor index with By capability | `a978af1a6`, `466f4826b`, unit 5 `7c6936bc1`, unit 5b `f14319075` (Yggdrasil By capability), unit 7 (Arbor By capability, `arbor-skills.js`) |
+| `Dossier` | `/named/report.html` | DONE | `466f4826b`, `4f61706e6`, unit 3 `9dbf1faae` (challenge line), unit 7 (report co-loads for it) |
+| `Atlas`, `Scene` | `/?tree=1`, `/?field=1`, `/graph/` | DONE | `0a25c05fb`, unit 5 `7c6936bc1` (`/graph/` forwards to the explorer) |
+| `Explorer3D`, `Mobile` | Home hero, Tree Explorer | DONE | `0064c97b2`, `d3b30011e`, unit 5 `7c6936bc1` |
+| `Contributors` | `/u/<handle>/`, `/u/`, Home spotlight | DONE | `66071ca77`, `25f3e1027` |
+| `Heroes`: Hall | `/heroes/`, Home pedestals | DONE | `7ed5ab21b`, `88d41af54`, unit 3 `9dbf1faae` (share control) |
+| `Share`: plaque modal | Hall, Home, Skills specimens, dossier | DONE | unit 3 `9dbf1faae`; unit 5 `7c6936bc1`; unit 5b `f14319075` (specimen share in `renderTile`) |
+| `Evidence`: Library | `/evidence/` | DONE | unit 1 `21f43a368` |
+| `Evidence`: Ledger, methodology | `/trust/ledger/`, `/codex/trust-methodology.html` | DONE (Yggdrasil-only; Arbor shows an availability notice) | `f82e6acc9`, unit 1 |
+| `Evidence`, `Dossier`: challenges | `/trust/challenges/` | DONE | unit 1 `21f43a368`, unit 3 `9dbf1faae` |
+| `Benchmarks` | `/benchmarks/`, per-benchmark routes | DONE | unit 1 `21f43a368` |
+| `Benchmarks`, `Home`, `Dossier`: Hell-Heaven | Benchmarks, Arbor home, Arbor dossier | BRIDGE: placement disclosed in-page as unissued; no governed projection exists. No `.wip-banner` or tracking issue was created (see Decision ledger candidates) | unit 1 `21f43a368` |
+| `Reports`: meta, weekly, trending | `/meta.html`, `/reports/`, `/trending/` | DONE | `ed2c45ce2`, `245cbaaf4` (no standings in Arbor), unit 4 `456243646` |
+| World lens and Arbor weather | global lens, Arbor home/explorer/scene | DONE | `ee47daeec`, `0a25c05fb`, `245cbaaf4` |
+| `Observatory`, ecosystem | `/observatory/`, `/#ecosystem` | DONE | `58143e11f`, `ac88007c5`, `0976761a0` |
+| `Home`, `Docs`: install and contribute | `/#paths`, `/en/` | DONE | `e9af0ec2f`, unit 6 `3b26192b7`, unit 6b `0be0299cb` (installers require Python 3.10, matching `pyproject.toml`) |
+| `Docs`: guided start, Builder/Developer | `/en/`, `/en/*.html` | DONE | `e9af0ec2f` |
+| `States`: badges | `/badges/`, `?u=mattpocock&s=grill-me` | DONE (read-only regression; `docs/badges/` has no diff against the base) | none; verified in unit 7 |
+| `Leaderboard` | `/trust/leaderboard/`, compact on `/` | DONE (Yggdrasil-only; Arbor shows an availability notice) | `f82e6acc9` |
+| `Changelog` | `/changelog/` | DONE | `e5436a2e4` |
+| `About` | `/about.html` | DONE | `bfeddd027` |
+| Privacy, API, starless, share templates | `/privacy.html`, `/api/`, `/starless.html`, `/share/` | DONE | unit 2 `32d6d5f69` |
+| `States`: loading, empty, error, 404 | `/404.html`, cross-route | DONE (static `404.html`); Worker routing of unknown URLs is outside lane scope | `bfeddd027`, `340248c58`, unit 2 |
+| `System`: metals, wreath, medallions, Honor Red | cross-route | DONE: audited in unit 7; findings F1-F3 below | unit 7 |
+| `Mobile`: 390px | cross-route | DONE: 390px load of every route in both worlds, no horizontal overflow | unit 7 |
+| `Brief`, `Handoff` | no public route | N/A | |
+
+## Asset update and byte receipt
+
+The founder's 26 Nov ruling and `P1-WEB.update-1.md` authorize wiring A1, A1 Hell, A2, and both A5 worlds from [gaia-research PR #338](https://github.com/gaia-research/gaia-research/pull/338), pinned to `bbc1f0afabdb7d671f9527c35a854be4df099d26`. All five have a Terra PASS and remain **candidate**. Per `P1-WEB.update-2.md`, **founder acceptance of the dev preview is the stamp**; there is no separate lane stamp or ledger mutation. Keep one swap point per asset. A4 reuses approved art only. P1-MOTION is a separate Pi lane for Blender (#2463) only, due before Phase II lands; P1-WEB ships the supported live renderer and does not wait for it. P1-MOTION is not yet dispatched: P1-WEB is the active priority. The later 26 Nov founder ruling makes Rive Opus-only and on hold. Pi will not open Rive, use its MCP, or edit/wire any Rive asset. Use the approved static SVG lens glyphs, Milim poster, and Lucy v5 Zero WebP.
+
+A1 and Hell: 35% opacity inside the Arbor scene, live canvas handles data, 900 × 1200 portrait art at stacked widths. Enforce [A1 copy-clearance](https://github.com/gaia-research/gaia-research/blob/bbc1f0afabdb7d671f9527c35a854be4df099d26/assets/generated/skill-tree-redesign/A1-COPY-CONTRAST.md): independent copy region and at least 1rem desktop gap before the scene edge; stack at 860px and below. Test intermediate 861–1200px explicitly. Asset use is pending; give each asset one swap point.
+
+Lead ran `git -C ~/gaia-research fetch origin pull/338/head:pr338` (exit 0), verified the exact source head, copied only the 12 WebP derivatives and 2 fallback SVGs, and compared the SHA-256 of each `git show <head>:<source>` stream to its destination in `docs/assets/skill-tree-redesign/` (14/14 matches, exit 0). `file` identified all 14 as intended; 360 KiB on disk. Matching SHA-256 for source and destination:
+
+```text
+bd075de2d3d1444c002bf07930135b6632c4cd1f1beaaf7fdd5ee84897340721  st-redesign-a1-arbor-plate-hell-1600x1200.webp
+d415c162af4d36a247f004ad1dd1c0b71e8ef5f6facc4816767b38ed70230094  st-redesign-a1-arbor-plate-hell-900x1200.webp
+db59836ad31403aa830134a2dc7624757821b53cca6ba05011a8116860afa280  st-redesign-a1-arbor-plate-1600x1200.webp
+f83f942147894e9d773124e26849dea210b6626954d3b2c36ac1262ea7aaa592  st-redesign-a1-arbor-plate-900x1200.webp
+a44ab026fc3fee00807b882af5b118904be45689fc05eef01465b0b21c2d404f  st-redesign-a2-hall-stage-2560x1440.webp
+979f4308b1941d7474064858bd51fad07af155fcc2ebe4d000f952effbdc6716  st-redesign-a2-hall-stage-900x1200.webp
+4d20b67846489c2389105b9f41c9183d9cdb0cd36ff222c6606870dc13e037f4  st-redesign-a5-keystone-arbor-112.webp
+758e12884b5d9a882469b7833fa3a1c370bf3bd12401f30ddfb095340d96f82f  st-redesign-a5-keystone-arbor-192.webp
+91ddaac08dd67b7aa7436b647e816f1784c7d04ba02a10880de25217a9c06d63  st-redesign-a5-keystone-arbor-320.webp
+0213fe9eaa5bc8bbc7c0de0f5f8e5b271f3c835c1b9eda31137d2084af7c7bf1  st-redesign-a5-keystone-arbor-flat.svg
+e2da03adcd10dc4a0d4e82d76d92127e49b8e3baf38ef368a7853f44718b1e58  st-redesign-a5-keystone-ygg-112.webp
+a72785f89fa9590292504e8eb1e0330c9208f6a2b8ce1808f1bb21ba9e5c9a32  st-redesign-a5-keystone-ygg-192.webp
+af710c005602da9a98a4c2a6782c7c8cb940b87e58df34efa8b3ca48468633e2  st-redesign-a5-keystone-ygg-320.webp
+8df6d12236f25fd4c294cce4cc823de9cad1aa994e25c63e0066a0825c3382aa  st-redesign-a5-keystone-ygg-flat.svg
+```
+
+### A3 Observatory floor (update 3)
+
+| Destination in `docs/assets/skill-tree-redesign/` | Source | SHA-256 |
+|---|---|---|
+| `st-redesign-a3-observatory-floor-1600x1600.webp` | [gaia-research PR #343](https://github.com/gaia-research/gaia-research/pull/343), `7198243ce078ca87f40b48fc8ced2bd7159b5913:assets/generated/skill-tree-redesign/st-redesign-a3-observatory-floor/st-redesign-a3-observatory-floor-1600x1600.webp`; [Terra PASS](https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7197711833) | `d5e2ff18103876d282dec3862286ba97faf9ded9d94f3c830c6d85d9425951bb` |
+
+Lead read source bytes from the pinned candidate, verified exact copy with `shasum -a 256` and `cmp` (exit 0), `wc -c` = 144,462 and `webpinfo` = 1600 × 1600, no error. No master imported. Corrected beams: Tree gold 180°, Research blue/magenta 300°, Heaven prism 60° clockwise from top, dark center radius 10%. The floor and apertures share their rotation in `ac88007c5`; founder acceptance of the dev preview remains the stamp.
+
+### Approved static character fallbacks
+
+Lead copied and SHA-256 verified these WebP files byte-for-byte (exit 0). Mounted on selection in Observatory; no poster fetch from the default Tree room. Load the original derivative only when the relevant presence is shown, especially the 668 kB Lucy image. No Rive app, MCP, runtime, or asset was touched.
+
+| Destination beneath `docs/assets/skill-tree-redesign/` | Source | SHA-256 |
+|---|---|---|
+| `milim-poster.webp` | gaia-research `bbc1f0afabdb7d671f9527c35a854be4df099d26:public/milim/milim-c7d02c8547.webp` | `c7d02c8547609281bbcafeb8ab5fedb53039f887ca43e3071fb88b50fb4c03ed` |
+| `lucy-v5-zero.webp` | gaia-skill-heaven `6eb0507835f3295af8a7d2e2e8f4d03ceeddd60d:packages/site/src/assets/lucy/v5/delivery/lucy-zero.webp` | `89e88e3c0a694b21bd567963682184c1f8f2aadebd133c08855f8a87f9350871` |
+
+## Entrypoints (design-entrypoints checklist)
+
+Units 1-7 added no new user-facing page or section, so no new nav, footer, `window.GAIA_MOUNTS` or `build_html_cache_busting()` entry was needed.
+
+| Entrypoint | Status |
+|---|---|
+| Main nav | Unchanged by units 1-7 (five destinations plus More, set up earlier in the lane at `ee47daeec`). |
+| Footer | Unchanged by units 1-7. |
+| Homepage | Touched by unit 6 (`docs/index.html`: Arbor install paths, simulator label). |
+| `window.GAIA_MOUNTS` | Unchanged by units 1-7; `scripts/check_nav_mounts.py` passes. |
+| Cross-links | Unit 3 added Share entry points (Hall, Specimens) and the dossier challenge line; unit 7 added the By capability view inside the existing Skills page. No orphan route. |
+| Cache-bust | Unit 7 added `challenge-surfaces.css` and `trust-lifecycle.js` to `docs/named/report.html` using the same `?v=9.5.1` stamp the page already carries; `python scripts/build_docs.py --check` exits 0, so the stamps are consistent. |
+
+## Founder-gated items
+
+This lane changes what a visitor sees, so none of it merges on green CI. The founder decides on the dev preview:
+
+- Arbor home install paths (Path A and Path B) are now shown in the Arbor world (unit 6).
+- "Simulate Review" is labelled a scripted sample: the section copy now says it replays a scripted sample run, and the log lines read "Sample: Intake Issue #402 (illustrative, nothing was submitted)" and `.gaia/config.toml` (unit 6). This is a copy change to a public page.
+- Dossier challenge line and the honest no-badge state (unit 3); Share entry points on Hall and Specimens (units 3, 5b).
+- Reports list treatment unified across Meta, Weekly and Trending (unit 4).
+- Evidence, Challenges and Benchmarks trust sweep, including the Arbor lens note on Evidence (unit 1).
+- Skills By capability in the Arbor world (unit 7): groups subjects by their generic capability using the Arbor skill index, with no stars or rank colour; subjects whose identity is withheld form one "Classified subjects" group, listed last.
+- Installers now require Python 3.10 (unit 6b): not visual, but user-facing behaviour.
+- The five candidate assets below stay candidates; founder acceptance of the preview is the stamp.
+
+## QA findings (unit 7; all open except F4)
+
+Evidence: headless Chrome at 1440 and 390 px, one browser at a time, `?lens=yggdrasil` and `?lens=arbor` set explicitly (the lens persists in `localStorage['gaia:tree-lens']`, so an unset lens inherits the previous page).
+
+- **F1 (design law, INV-2).** In the Arbor world, visible rank chips and star glyphs remain on `/evidence/` (rank chips on rows; repo-star counts such as "★ 100.2k" are data), `/reports/2026-48/` (rank changes), `/about.html` (rank chips) and `/codex/trust-methodology.html` (methodology prose about 4-6 star levels). `/named/`, `/heroes/`, Hall, Home and the Arbor Skills index show none. The Evidence page carries an Arbor lens note that grades keep their meaning there; the rank chips are a separate matter for the Lead and founder.
+- **F2.** `/badges/` is lens-agnostic and shows its star seals in the Arbor world (142 glyphs); `docs/badges/` is out of this lane.
+- **F3 (data).** Registry description text contains star wording (for example "6 star apex") and surfaces in Arbor lists. It is data and was not edited.
+- **F4 (fixed in unit 7).** `docs/samples/index.html` had an invalid `rx="0 0 5 5"` on one `<rect>` that logged a console error in both worlds; the attribute was already ignored, so the render is unchanged.
+- **F5.** `/trust/` redirects with a meta refresh that drops the query string, so the methodology page opens in whichever lens was persisted.
+- **F6.** The Explorer Back control and Escape call `history.back()` after closing; in a tab opened directly on a deep link this leaves the site rather than returning to the list. Focus restoration code exists (`lastActiveElement`) but was only observable in a tab with prior history.
+- **F7.** After the world switch on Home, focus stays on the page body (the Hall and Trust switches move it to the heading). A heuristic keyboard probe found no focus change on a few links (the Docs nav link on `/en/`, two Home hero links, two Hall links in Arbor); these have `:focus-visible` rules in places and may be false negatives of the probe, so confirm by eye.
+- The local static server returns 404 for `/favicon.ico`; not checked against production.
+
+## Decision ledger
+
+Founder ruling 2026-11-27 ~17:00 PST (`CAMPAIGN.md`): after a Terra review the lead decides per finding and records it here. Reviews are kept outside git in `~/gaia-archive/november-closeout-2026-11/reviews/`.
+
+| Review | Finding | Decision | Reason |
+|---|---|---|---|
+| Terra `9c3a6ab1e` (FAIL) | 1 P1 shell-command injection in `/share/` install command | Fixed, unit 8 (`f845f8317`) | strict id charset, URL allowlist, entries rebuilt from validated fields, shell-quoted; `tests/share-bundle-security.test.js` |
+| Terra `9c3a6ab1e` | 2 P1 attribute injection in specimen share (`plaque.js`) | Fixed, unit 8 | data attribute + delegated listener; `jsStr` hex-escapes; same class removed from `named-skills.js` (found by the fixer, not Terra); tests for both |
+| Terra `9c3a6ab1e` | 3 P2 dossier claims "no challenge" when the projection is unavailable | Fixed, unit 8 | availability reported separately; `tests/report-challenge-line.test.js` |
+| Terra `9c3a6ab1e` | 4 P2 malformed nested `skillMeta` passes and crashes render | Fixed, unit 8 | nested validation before success; render errors become an error state |
+| Terra narrow `f845f8317` (FAIL; confirms 1–4 fixed) | P1 GitHub URL `../` traversal reaches the copied command | Fixed, unit 8b (`b35903e34`); **no further Terra round** (Lead judgment) | segment charset rejects `.`/`..`/encoded/backslash/empty; parsed URL must equal raw; regression tests; 58 JS tests pass. The CLI side (path confinement in `gaia install`) is fixed in its own `cli/` PR to cosmetics |
+| Unit 7 QA F1 | Arbor rank chips/stars on Evidence, About, report detail, methodology | Fixed, unit 7b (`9c3a6ab1e`) | Arbor-scoped rules; preview check: 0 non-GitHub ★ on Evidence/About; methodology repo-star counts tagged "GitHub stars" in unit 8 |
+| Unit 7b note | Rank colours (`--rank-*`) remain on the methodology page in Arbor | Accepted | the same tokens carry evidence-grade meaning, which must keep its meaning in both worlds |
+| Unit 7 QA F2 | `/badges/` shows star seals in Arbor | Accepted, out of lane | `docs/badges/` changes only via human-reviewed `infra/badge-*` PRs; badges are a Yggdrasil artefact |
+| Unit 7 QA F3 | Registry description text with star wording shows in Arbor lists | Accepted | it is registry data; lanes do not edit data |
+| Unit 7 QA F5–F7 | `/trust/` lens loss; Explorer Back leaving the site; focus after lens switch | Fixed, units 7b and 8 | preview browser check PASS for F5, F6 navigation and F7; Explorer focus-return fixed in unit 8 |
+| Unit 7 note | Hell-Heaven placement marked BRIDGE without a `.wip-banner` | Not a bridge | the 20 Nov decision table approves a Hell-Heaven **placeholder**; the page states the placement is unissued, which is the approved state |
+| Unit 7 QA F6 detail | Explorer "Upgrade Path" section is labelled "Progression Path" | Accepted | existing copy, unchanged by this lane |
+
+## Known follow-ups (out of lane scope)
+
+- Unknown-URL routing in the Cloudflare Worker (`wrangler.toml` / Worker code) is outside this lane; `404.html` exists and renders, but the Worker does not route misses to it.
+- A governed Hell-Heaven projection and its label artwork do not exist yet; the benchmark and dossier surfaces disclose that.
+
+
+## Verification receipts
+
+**Final (Lead, 2026-11-27):** preview https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `4deb66887` (Actions run 45985345244, success). `node --test tests/*.test.js` 58 pass / 0 fail at `b35903e34`. Unit 7 at `4c4a40d29`: `build_docs.py --check` exit 0, nav-mounts, hex, rank-vocabulary guards exit 0, 124 docs pytest pass. Preview browser check at `9c3a6ab1e`: Explorer five sections PASS, deep-link Back/Escape stay on `/named/`, lens-switch focus PASS, `/trust/` keeps `?lens=`, Arbor Evidence/About 0 non-GitHub ★, badges render; Explorer focus-return fixed after (unit 8). Terra: FAIL at `9c3a6ab1e` (4 findings, fixed), narrow FAIL at `f845f8317` (1 finding, fixed in 8b); see Decision ledger.
+
+
+Unit 7, at the final HEAD of `design/nov26-web-qa` (see the unit report for the SHA): `python scripts/build_docs.py --check` exit 0 (it rewrites tracked artifacts when run; they were restored with `git checkout`; warn-only drift in badges and trending is expected); `check_nav_mounts.py`, `check_hex_colors.py`, `check_rank_vocabulary.py` pass; `tests/test_page_script_coload.py` passes (7 tests) after the report co-loads; 124 docs-related pytest tests pass; `node --test tests/*.test.js` 31 pass, 0 fail. Browser sweep: 100 page loads (25 routes, two worlds, two widths), zero console errors after F4, no horizontal overflow. Reduced motion (`prefers-reduced-motion: reduce`): zero running infinite animations and zero changing canvases on Home (both worlds), tree and field views, Observatory (both worlds); the lens switch runs only zero-duration transitions. Keyboard: tab order is nav first, then page content, on Home, Skills, Dossier, Evidence, Leaderboard, Hall and Docs; the Hall share modal traps focus and returns it to the opener on Escape; the Explorer dialog traps focus.
+
+Earlier receipts that are still true: the Gaia preview at [gaia-skill-tree.marco-tngsn.workers.dev](https://gaia-skill-tree.marco-tngsn.workers.dev/) deployed from this lane at an earlier checkpoint and is stale for units 1-7; redeploy before the founder looks. Rendered evidence is under [`founder/reports/november-closeout-2026-11/phase-1-website/`](../../../reports/november-closeout-2026-11/phase-1-website/) (WebP, named `<route>-<world>-<width>.webp`). The lane scope check still rejects lane-authorised tests, the cache-bust script and report WebPs under the `design/*` allowed paths; no bypass was applied and the red is accepted.

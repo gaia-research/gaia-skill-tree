@@ -1299,7 +1299,7 @@
           <tbody>
             <tr>
               <td><code>github-stars-own</code></td>
-              <td>TypeScript repo ~34 k ★</td>
+              <td><span title="GitHub stars" aria-label="TypeScript repo, about 34 thousand GitHub stars">TypeScript repo ~34 k ★</span></td>
               <td>log₂(34001) × 18 ≈ 272</td>
               <td>1.0</td>
               <td>1.0 (first)</td>
@@ -1308,7 +1308,7 @@
             </tr>
             <tr>
               <td><code>github-stars-own</code></td>
-              <td>total-typescript repo ~10 k ★</td>
+              <td><span title="GitHub stars" aria-label="total-typescript repo, about 10 thousand GitHub stars">total-typescript repo ~10 k ★</span></td>
               <td>log₂(10001) × 18 ≈ 241</td>
               <td>1.0</td>
               <td>—  (1 row max)</td>
@@ -1530,6 +1530,40 @@
   <script src="../js/atlas-helpers.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
   <script src="../js/page-ia.js?v=9.5.1"></script>
+  <script>
+    /* Arbor shows no stars: rank glyphs in this prose read as "R<n>" there.
+       Repo-star counts ("34 k ★") are GitHub data and are left alone. */
+    (function () {
+      var RANK = /(\d)★/g;
+      var originals = new WeakMap();
+      function walk(arbor) {
+        var main = document.querySelector('main') || document.body;
+        var it = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, null);
+        var node;
+        while ((node = it.nextNode())) {
+          var p = node.parentNode && node.parentNode.nodeName;
+          if (p === 'SCRIPT' || p === 'STYLE') continue;
+          if (arbor) {
+            if (RANK.test(node.nodeValue)) {
+              RANK.lastIndex = 0;
+              if (!originals.has(node)) originals.set(node, node.nodeValue);
+              node.nodeValue = node.nodeValue.replace(RANK, 'R$1');
+            }
+            RANK.lastIndex = 0;
+          } else if (originals.has(node)) {
+            node.nodeValue = originals.get(node);
+            originals.delete(node);
+          }
+        }
+      }
+      function sync() { walk(document.documentElement.getAttribute('data-world') === 'arbor'); }
+      sync();
+      var queued = false;
+      function later() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; sync(); }); }
+      new MutationObserver(later).observe(document.querySelector('main'), { childList: true, subtree: true });
+      new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-world'] });
+    }());
+  </script>
 
 </body>
 </html>

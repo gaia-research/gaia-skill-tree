@@ -31,11 +31,12 @@
     var ns = {
       id: skillId,
       contributor: handle,
-      name: slug,
+      name: btn.getAttribute('data-share-name') || slug,
       level: level,
       type: skillType,
       branch: btn.getAttribute('data-share-branch') || '',
-      origin: true,
+      rankWord: btn.getAttribute('data-share-rank-word') || '',
+      origin: btn.getAttribute('data-share-origin') === 'true',
       ogPath: 'og/' + handle + '/' + slug + '.svg',
       description: '',
       tags: []

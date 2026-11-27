@@ -37,11 +37,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="css/ascension-overdrive-v4.css?v=9.5.1">
+  <link rel="stylesheet" href="css/ascension-wrapper.css?v=9.5.1">
   <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
   <!-- Universal AlphaRail (page-wide section + explorer index). -->
   <link rel="stylesheet" href="css/alpha-rail.css?v=9.5.1">
   <!-- Homepage-only World Tree composition and 2D ↔ 3D explorer shell. -->
   <link rel="stylesheet" href="css/world-tree-hero.css?v=9.5.1">
+  <link rel="stylesheet" href="css/arbor-home.css?v=9.5.1">
 
   <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
   <script src="js/icons.js?v=9.5.1"></script>
@@ -313,6 +315,37 @@
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
 
+  <!-- Arbor is a separate live instrument; the existing hero remains intact for Yggdrasil. -->
+  <section class="arbor-home" id="arbor-home" aria-labelledby="arbor-home-title" hidden>
+    <div class="arbor-home-inner">
+      <div class="arbor-home-copy">
+        <p>Arbor I / Runtime relationships</p>
+        <h1 id="arbor-home-title">Explore how skills relate.</h1>
+        <p>Inspect declared relationships between skills. An absent relationship has not necessarily been evaluated.</p>
+        <a href="named/">Browse skills</a>
+        <p>Positions are a deterministic presentation layout, not observations.</p>
+        <div class="arbor-weather" role="group" aria-label="Scene weather, visual only">
+          <button type="button" data-weather="clear" aria-pressed="true">Clear</button>
+          <button type="button" data-weather="heaven" aria-pressed="false">Heaven</button>
+          <button type="button" data-weather="hell" aria-pressed="false">Hell</button>
+          <button type="button" data-weather="ultra" aria-pressed="false">Ultra</button>
+        </div>
+        <p>Weather changes the instrument's presentation only. It does not assign a Hell-Heaven placement.</p>
+      </div>
+      <div class="arbor-scene" data-arbor-scene data-weather="clear">
+        <picture class="arbor-scene-plate" aria-hidden="true"><source media="(max-width: 860px)" srcset="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-900x1200.webp"><img src="assets/skill-tree-redesign/st-redesign-a1-arbor-plate-1600x1200.webp" alt=""></picture>
+        <svg class="arbor-scene-map" viewBox="0 0 800 520" role="group" aria-label="Arbor subjects and declared relationships"></svg>
+      </div>
+    </div>
+    <div class="arbor-home-details">
+      <label for="arbor-subject">Select a runtime subject</label>
+      <select id="arbor-subject" disabled><option>Loading subjects…</option></select>
+      <p id="arbor-status" role="status">Loading Arbor data…</p>
+      <div id="arbor-relations" aria-live="polite"></div>
+    </div>
+    <div class="arbor-home-details arbor-context"><h2>Declared relations</h2><p>Angular traces connect declared, applicable relationships. Each is a claim with conditions and a support level, not a measured outcome. Unlisted pairs are not evidence of independence or conflict. Select a subject to read its relationships and behavioral identity pin.</p><h2>Runtime weather</h2><p>Clear, Heaven, Hell and Ultra change only the instrument's atmosphere. The underlying subjects and declarations stay the same.</p><h2>Hell-Heaven placement</h2><p>No accepted placement is shown for these subjects. A declaration alone does not issue a benchmark stamp.</p><a href="evidence/">Explore the Evidence Library</a> · <a href="benchmarks/">View benchmarks</a></div>
+  </section>
+
   <!-- ─── HERO ─── -->
   <section id="hero" class="hero-tree-shell" data-tree-state="hero2d" aria-labelledby="heroTreeTitle">
     <picture class="hero-tree-raster" aria-hidden="true">
@@ -498,22 +531,6 @@
     </div>
   </section>
 
-  <template id="hall-of-heroes-legacy-template" data-archive-note="Homepage Hall of Heroes design before the mini-gallery treatment. IDs inside this archived copy are renamed to avoid duplicate-id checks.">
-    <section id="hall-of-heroes-legacy" class="reveal hoh-section" data-section="hoh">
-      <h2>Hall of Heroes</h2>
-      <p class="section-sub">The highest-ranked named implementations in the registry, by level.</p>
-      <div class="hoh-track-wrap">
-        <div class="hoh-track" id="hohPlatesLegacy">
-          Populated by page-ia.js
-        </div>
-      </div>
-      <div class="hoh-footer">
-        <a href="heroes/" class="btn btn-ghost" style="border-color:var(--apex-gold);color:var(--apex-gold);">View Hall of Heroes →</a>
-        <a href="named/" class="btn btn-ghost" id="browseAllBtnLegacy">Browse all named skills →</a>
-        <a href="u/" class="btn btn-ghost">Browse all named contributors →</a>
-      </div>
-    </section>
-  </template>
 
   <div class="section-divider"></div>
 
@@ -633,60 +650,6 @@
       </div>
     </div>
   </dialog>
-
-  <!-- ─── ECOSYSTEM POINTER ───────────────────────────────────────────────
-       A POINTER, not an explainer. The canonical ecosystem surface lives on
-       Gaia Research; this section names the three and links out, and must not
-       grow into a second telling of the same story.
-
-       Skill Heaven is the runtime umbrella that houses Skill Zero (clean
-       launcher) and Skill Hell (exploratory summon). -->
-  <section id="ecosystem" class="reveal eco-pointer" data-section="ecosystem" aria-labelledby="ecoTitle">
-    <h2 id="ecoTitle">Gaia is three names</h2>
-    <p class="section-sub">Research proves it, the registry records it, the launcher runs it. The Skill Tree is the record.</p>
-    <ul class="eco-row">
-      <li class="eco-name">
-        <span class="eco-state" style="color:var(--research-blue)">Room 01 · The laboratory</span>
-        <strong>Gaia Research</strong>
-        <p class="eco-desc">The open lab measuring cost, quality, and failure, publishing the HH Index and ledger.</p>
-        <a class="eco-link" href="https://research.gaiaskilltree.com" target="_blank" rel="noopener" style="color:var(--research-blue)">Read the method ↗</a>
-      </li>
-      <li class="eco-name eco-name--here">
-        <span class="eco-state" style="color:var(--apex-gold)">Room 02 · You are here</span>
-        <strong>Gaia Skill Tree</strong>
-        <p class="eco-desc">The permanent public record of verified capabilities, origins, stars, and progression trails.</p>
-        <a class="eco-link" href="#paths" style="color:var(--apex-gold)">Browse the registry ↓</a>
-      </li>
-      <li class="eco-name eco-name--heaven">
-        <span class="eco-state" style="color:#c084fc">Room 03 · The runtime umbrella</span>
-        <strong>Gaia Skill Heaven</strong>
-        <p class="eco-desc">Houses Skill Zero (clean launcher) and Skill Hell (exploratory summon) on one unified axis.</p>
-        <a class="eco-link" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noopener" style="color:#c084fc">Visit Skill Heaven ↗</a>
-      </li>
-    </ul>
-    <a class="btn btn-ghost eco-cta" href="https://research.gaiaskilltree.com/about" target="_blank" rel="noopener">
-      Read the ecosystem explainer
-      <span class="eco-cta-arrow" aria-hidden="true">↗</span>
-    </a>
-    <style>
-      .eco-pointer{max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,4vw,2.5rem);text-align:center}
-      .eco-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 1.75rem;padding:0}
-      .eco-name{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);padding:1.25rem 1.1rem;text-align:left;border-radius:2px}
-      .eco-name strong{display:block;margin:.35rem 0 .45rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:var(--text)}
-      .eco-desc{font-size:.85rem;line-height:1.45;color:var(--muted);margin:0 0 1rem;flex-grow:1}
-      .eco-link{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;font-weight:600}
-      .eco-link:hover{text-decoration:underline}
-      .eco-state{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-      .eco-name--here{border-color:rgba(var(--apex-gold-rgb),.5);background:rgba(var(--apex-gold-rgb),.03)}
-      .eco-name--heaven{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.03)}
-      .eco-cta{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-size:13px;color:var(--research-blue);font-family:var(--font-research);font-weight:700}
-      .eco-cta-arrow{font-size:.85em;opacity:.75;transition:transform .28s cubic-bezier(0.16,1,0.3,1)}
-      .eco-cta:hover .eco-cta-arrow{transform:translate(2px,-2px);opacity:1}
-      @media (max-width:800px){.eco-row{grid-template-columns:1fr}}
-    </style>
-  </section>
-
-  <div class="section-divider"></div>
 
   <!-- ─── PATHS ─── -->
   <section id="paths" class="reveal" data-section="paths">
@@ -880,7 +843,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
 
   <section id="review-showcase" class="reveal review-showcase-section" data-section="review-showcase">
     <h2>How Your Skills Get Reviewed</h2>
-    <p class="section-sub">Every contribution undergoes rigorous programmatic and contributor checks before merge, ensuring registry integrity. Click "Simulate Review" below to see it in action.</p>
+    <p class="section-sub">Every contribution undergoes rigorous programmatic and contributor checks before merge, ensuring registry integrity. "Simulate Review" below replays a scripted sample run; the skill, issue number and verdicts are illustrative, not a real submission.</p>
 
     <!-- Simulator Button Control -->
     <div class="review-sim-controls">
@@ -928,6 +891,9 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
   <div class="section-divider"></div>
 
   <!-- ─── ASCENSION CYCLE · OVERDRIVE v4 (Cosmic Y-Fork Edition, Issue #998) ─── -->
+  <div class="ascension-frame" aria-label="Ascension Overdrive locked section">
+    <span class="ascension-frame-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Ascension Overdrive · locked · live section, unchanged</span>
+    <div class="ascension-frame-window" id="ascension-window">
   <section id="ascension" class="aov" data-section="ascension" aria-labelledby="aov-title">
     <div class="aov-atmosphere" aria-hidden="true">
       <picture class="aov-substrate" data-aov-parallax="0.15">
@@ -1178,6 +1144,9 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
       </div>
     </div>
   </section>
+    </div>
+    <div class="ascension-frame-controls" hidden><button type="button" aria-controls="ascension-window" aria-expanded="true">Collapse the section</button></div>
+  </div>
 
   <div class="section-divider"></div>
 
@@ -1271,7 +1240,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
             <p class="pmq-summary">What changed in the registry between v8.7 and v8.12: two new skills admitted (trailhq/graft at 4★), four skills disentangled from an unrelated purge and restored — Matt Pocock's trio to 3★ and rico-favor/implement-with-discernment to 1★ — six suites synchronized to upstream releases, 48 rank recalibrations, and the Four-Tier Audit Taxonomy that now governs how skills are evaluated.</p>
           </a>
           <!-- gaia-posts-end -->
-      <button type="button" class="pmq-changelog-btn" id="metaChangelogBtnPath">Open Meta Changelog →</button>
+      <a class="pmq-changelog-btn" href="changelog/">Open Meta Changelog →</a>
     </div>
     <div class="meta-reports-cta">
       <a href="meta.html" class="btn btn-unique">
@@ -1279,6 +1248,66 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
         Open All Reports →
       </a>
     </div>
+  </section>
+
+  <!-- ─── ECOSYSTEM POINTER ───────────────────────────────────────────────
+       A POINTER, not an explainer. The canonical ecosystem surface lives on
+       Gaia Research; this section names the three and links out, and must not
+       grow into a second telling of the same story.
+
+       Skill Heaven is the runtime umbrella that houses Skill Zero (clean
+       launcher) and Skill Hell (exploratory summon). -->
+  <section id="ecosystem" class="reveal eco-pointer" data-section="ecosystem" aria-labelledby="ecoTitle">
+    <h2 id="ecoTitle">Gaia is three names</h2>
+    <p class="section-sub">Research proves it, the registry records it, the launcher runs it. The Skill Tree is the record.</p>
+    <ul class="eco-row">
+      <li class="eco-name">
+        <span class="eco-state" style="color:var(--research-blue)">Room 01 · The laboratory</span>
+        <strong>Gaia Research</strong>
+        <p class="eco-desc">The open lab measuring cost, quality, and failure, publishing the HH Index and ledger.</p>
+        <a class="eco-link" href="https://research.gaiaskilltree.com" target="_blank" rel="noopener" style="color:var(--research-blue)">Read the method ↗</a>
+      </li>
+      <li class="eco-name eco-name--here">
+        <span class="eco-state" style="color:var(--apex-gold)">Room 02 · You are here</span>
+        <strong>Gaia Skill Tree</strong>
+        <p class="eco-desc">The permanent public record of verified capabilities, origins, stars, and progression trails.</p>
+        <a class="eco-link" href="#paths" style="color:var(--apex-gold)">Browse the registry ↓</a>
+      </li>
+      <li class="eco-name eco-name--heaven">
+        <span class="eco-state" style="color:#c084fc">Room 03 · The runtime umbrella</span>
+        <strong>Gaia Skill Heaven</strong>
+        <p class="eco-desc">Houses Skill Zero (clean launcher) and Skill Hell (exploratory summon) on one unified axis.</p>
+        <a class="eco-link" href="https://gaia-research.github.io/gaia-skill-heaven/" target="_blank" rel="noopener" style="color:#c084fc">Visit Skill Heaven ↗</a>
+      </li>
+    </ul>
+    <a class="btn btn-ghost eco-cta" href="observatory/">
+      Enter the Observatory
+      <span class="eco-cta-arrow" aria-hidden="true">↗</span>
+    </a>
+    <style>
+      .eco-pointer{max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,4vw,2.5rem);text-align:center}
+      .eco-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 1.75rem;padding:0}
+      .eco-name{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);padding:1.25rem 1.1rem;text-align:left;border-radius:2px}
+      .eco-name strong{display:block;margin:.35rem 0 .45rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:var(--text)}
+      .eco-desc{font-size:.85rem;line-height:1.45;color:var(--muted);margin:0 0 1rem;flex-grow:1}
+      .eco-link{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;font-weight:600}
+      .eco-link:hover{text-decoration:underline}
+      .eco-state{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+      .eco-name--here{border-color:rgba(var(--apex-gold-rgb),.5);background:rgba(var(--apex-gold-rgb),.03)}
+      .eco-name--heaven{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.03)}
+      .eco-cta{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-size:13px;color:var(--research-blue);font-family:var(--font-research);font-weight:700}
+      .eco-cta-arrow{font-size:.85em;opacity:.75;transition:transform .28s cubic-bezier(0.16,1,0.3,1)}
+      .eco-cta:hover .eco-cta-arrow{transform:translate(2px,-2px);opacity:1}
+      @media (max-width:800px){.eco-row{grid-template-columns:1fr}}
+    </style>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="home-observatory" aria-labelledby="home-observatory-title">
+    <h2 id="home-observatory-title">The Observatory</h2>
+    <p>Explore the three rooms of the Gaia ecosystem.</p>
+    <a href="observatory/">Enter the Observatory →</a>
   </section>
 
   <div class="section-divider"></div>
@@ -1312,47 +1341,6 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
     </div>
   </div>
 
-  <!-- ─── META REPORT SIDEBAR (CHANGELOG) ─── -->
-  <div id="metaSidebarBackdrop" class="meta-sidebar-backdrop"></div>
-  <div id="metaSidebar" class="meta-sidebar" role="dialog" aria-modal="true" aria-label="Meta Changelog" tabindex="-1">
-    <div class="meta-sidebar-header">
-      <span class="meta-sidebar-title">Meta Changelog</span>
-      <div class="meta-sidebar-actions">
-        <button id="metaCopyBtn" class="meta-btn-icon" title="Copy entire changelog in Markdown format" aria-label="Copy changelog"><svg class="ico" width="15" height="15" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button>
-        <button id="metaDownloadBtn" class="meta-btn-icon" title="Download changelog as gaia-meta-changelog.md" aria-label="Download changelog"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></button>
-        <button id="metaCloseBtn" class="meta-btn-icon meta-btn-close" title="Minimize Meta Changelog" aria-label="Minimize"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></button>
-      </div>
-    </div>
-    <div class="meta-sidebar-body">
-      <p class="meta-sidebar-intro">A living chronicle of registry evolution: every rank-up, name claim, fusion, and evidence review recorded.</p>
-      <div class="mr-controls">
-        <div class="mr-filter-tabs" id="mrFilterTabs" role="tablist" aria-label="Meta changelog filter">
-          <button class="mr-tab active" type="button" data-action="all" role="tab" aria-selected="true">All</button>
-          <button class="mr-tab" type="button" data-action="promoted" role="tab" aria-selected="false">Promoted</button>
-          <button class="mr-tab" type="button" data-action="named" role="tab" aria-selected="false">Named</button>
-          <button class="mr-tab" type="button" data-action="evidence" role="tab" aria-selected="false">Evidence</button>
-          <button class="mr-tab" type="button" data-action="added" role="tab" aria-selected="false">Added</button>
-          <button class="mr-tab" type="button" data-action="fused" role="tab" aria-selected="false">Fused</button>
-          <button class="mr-tab" type="button" data-action="demoted" role="tab" aria-selected="false">Demoted</button>
-        </div>
-      </div>
-      <div class="mr-timeline" id="mrTimeline">
-        <div class="mr-loading">Synthesizing changelog…</div>
-      </div>
-
-      <!-- ─── PAGINATION CONTROLS ─── -->
-      <div class="mr-pagination" id="mrPagination" style="display:none">
-        <button id="mrPrevPage" class="meta-btn-icon mr-pagination-prev" title="Previous Page" aria-label="Previous Page">
-          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
-        </button>
-        <span id="mrPageNum" class="mr-page-num">Page 1 of 1</span>
-        <button id="mrNextPage" class="meta-btn-icon mr-pagination-next" title="Next Page" aria-label="Next Page">
-          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ── UNNAMED SKILL POPUP ── -->
   <div id="unnamedSkillPopup" class="usp-backdrop" role="dialog" aria-modal="true" aria-labelledby="uspName">
     <div class="usp-card">
@@ -1379,6 +1367,8 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
 
   <!-- ─── SCRIPTS ─── -->
   <!-- icons.js already loaded in <head> so gaiaIcon() is available before any of these. -->
+  <script src="js/arbor-scene.js?v=9.5.1" defer></script>
+  <script src="js/arbor-home.js?v=9.5.1" defer></script>
   <script src="js/atlas-helpers.js?v=9.5.1" defer></script>
   <script src="js/world-tree-layout.js?v=9.5.1" defer></script>
   <script src="js/skill-graph.js?v=9.5.1" defer></script>
@@ -1394,6 +1384,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
   <script src="js/page-ia.js?v=9.5.1" defer></script>
   <script src="js/plaque-reveal.js?v=9.5.1" defer></script>
   <script src="js/ascension-overdrive-v4.js?v=9.5.1" defer></script>
+  <script src="js/ascension-wrapper.js?v=9.5.1" defer></script>
 
 
   <!-- ── Share modal (single instance) — opened from plaque__share-btn ── -->
@@ -1577,7 +1568,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
           // Step 1: gaia init
           { delay: 300, action: () => addLocalLog("<span class='cmd'>$ gaia init</span>", "cmd") },
           { delay: 500, action: () => addLocalLog("[System] Initializing Gaia workspace...", "system") },
-          { delay: 500, action: () => addLocalLog("[System] Created `.gaia/config.json` and registry templates.", "pass") },
+          { delay: 500, action: () => addLocalLog("[System] Created `.gaia/config.toml`.", "pass") },
 
           // Step 2: gaia scan
           { delay: 800, action: () => addLocalLog("<span class='cmd'>$ gaia scan</span>", "cmd") },
@@ -1591,7 +1582,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
           { delay: 600, action: () => addLocalLog("[System] Running schema validation...", "system") },
           { delay: 600, action: () => addLocalLog("[Gate g1-g3] PASS! Local schema check verified, 0 cycles.", "pass") },
           { delay: 800, action: () => addLocalLog("[System] Creating GitHub Intake Issue automatically...", "system") },
-          { delay: 800, action: () => addLocalLog("[System] Created GitHub Intake Issue #402!", "pass") },
+          { delay: 800, action: () => addLocalLog("[System] Sample: Intake Issue #402 (illustrative, nothing was submitted)", "pass") },
 
           // Step 5: Remote Reviewer Gate processes
           { delay: 1000, action: () => addRemoteLog("[GitHub] Detected Intake Issue #402: \"Intake: Add openai/swarm\"", "system") },

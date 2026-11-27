@@ -36,9 +36,11 @@
   }
   const r = depth === 0 ? '' : '../'.repeat(depth);
 
+  const footerScriptSrc = (document.currentScript && document.currentScript.src) || '';
+
   el.innerHTML = `
     <footer class="footer-v2">
-      <div class="footer-roots" style="--footer-tree:url('${r}assets/world-tree/yggdrasil-backdrop-941.webp')" aria-hidden="true"></div>
+      <div class="footer-roots" aria-hidden="true"></div>
 
       <div class="footer-inner">
 
@@ -62,7 +64,7 @@
             <a href="${r}index.html">Home</a>
             <a href="${r}index.html?field=1">Skill Graph</a>
             <a href="${r}starless.html">Starless</a>
-            <a href="${r}meta.html">Meta Changelog</a>
+            <a href="${r}changelog/">Meta Changelog</a>
           </div>
           <div class="footer-rail-group">
             <span class="footer-rail-heading">Discover</span>
@@ -93,7 +95,7 @@
           <div class="footer-rail-group">
             <span class="footer-rail-heading">About</span>
             <a href="${r}about.html">About Gaia</a>
-            <a href="https://research.gaiaskilltree.com/about" target="_blank" rel="noopener" class="footer-ext">The Gaia ecosystem</a>
+            <a href="${r}observatory/">The Observatory</a>
             <a href="https://github.com/mbtiongson1" target="_blank" rel="noopener" class="footer-link-honor">@mbtiongson1</a>
             <a href="${r}privacy.html">Privacy</a>
             <button id="copyAgentFooterBtn" type="button" class="footer-link-btn" aria-label="Copy page context for agents">Copy Page</button>
@@ -128,4 +130,17 @@
       </div>
     </footer>
   `;
+
+  const rootsEl = el.querySelector('.footer-roots');
+  if (rootsEl) {
+    let footerTreeUrl;
+    try {
+      footerTreeUrl = footerScriptSrc
+        ? new URL('../assets/world-tree/yggdrasil-backdrop-941.webp', footerScriptSrc).href
+        : new URL(r + 'assets/world-tree/yggdrasil-backdrop-941.webp', window.location.href).href;
+    } catch (_) {
+      footerTreeUrl = r + 'assets/world-tree/yggdrasil-backdrop-941.webp';
+    }
+    rootsEl.style.setProperty('--footer-tree', 'url("' + footerTreeUrl + '")');
+  }
 })();
