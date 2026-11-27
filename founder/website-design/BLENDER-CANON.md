@@ -208,11 +208,45 @@ Budgets come from a measured baseline of the real export plus a real-device fram
 
 Generic rules are sections 1 to 8. Sections 9 and 10 are the only Tree-specific text.
 
-**What exists.** Only Arbor has a Blender source: the A1 scene (`gaia-research` PR 338), authored in Blender 4.3.2 by script. It has an eight-trace trunk that turns only at 45 degrees; five separate depth-plane collections; branches ending in ring terminals; secondary traces carrying small circle, square and diamond pads; and root traces on the ground plane. It is one geometry. The Hell variant changes materials and adds a Hell-only trunk filament, terminal rings and base shards. The reference render is orthographic at 9 degrees yaw, fixed elevation, EEVEE with 24 samples, Standard view transform. A GLB of the default trace geometry exists at 247,616 bytes.
+**What exists.** Only Arbor has a Blender source: the A1 scene (`gaia-research` PR 338), authored in Blender 4.3.2 by script. It has an eight-trace trunk that turns only at 45 degrees; five separate depth-plane collections; branches ending in ring terminals; secondary traces carrying small circle, square and diamond pads; and root traces on the ground plane. It is one geometry. A1 shipped two looks: a green standard plate and a Hell plate that changes materials and adds a Hell-only trunk filament, terminal rings and base shards. The green look is retired (see Palette and states below); the Hell plate stands. The reference render is orthographic at 9 degrees yaw, fixed elevation, EEVEE with 24 samples, Standard view transform. A GLB of the default trace geometry exists at 247,616 bytes.
 
 **Candidate mapping.** Depth planes become attachment domains of kind `depth-plane`; the ground plane, if it carries root pads, becomes a `ground-plane` domain. Terminals and pads become anchors. The trunk and traces become support geometry.
 
 **Live data** (counted in this branch on 27 Nov 2026). `registry/arbor/profiles/` holds behavioural profiles for 44 subjects from 13 contributors, `registry/arbor/pins/` holds 45 pinned subjects, and `registry/arbor/edges.json` holds 3 declared edges with `pairsEvaluated: 0`. Site copies are under `docs/graph/arbor/`. The doctrine in `registry/arbor/README.md` makes every canonical skill, generic or named, an Arbor subject; this lane has not counted that total. The figure 483 is the number of documents in the named-skill retrieval index (`docs/graph/arbor/skill-index.json`), not a count of Arbor subjects. Anchor counts are unmeasured, so no comparison with any population is made here. The scene draws whatever the live Arbor projection holds, within capacity plus overflow (section 5), and subjects with no published placement are unplaced.
+
+**Palette and states.** Founder ruling, 27 Nov 2026: "Arbor was initially green. ... arbor uses heaven and hell colors (and ultra) ... This means hell is correct--standard (green) is wrong." So:
+
+- Arbor has three states: **Heaven** (the default), **Hell** and **Ultra**. The green world palette is retired and no Arbor package may ship it. Yggdrasil is unchanged. The Gaia shell constants (rank ladder, evidence metals, Origin, Honor Red, challenge) are unchanged, and Arbor still shows no stars and no rank colour.
+- A state is a material and lighting set on one geometry with one anchors file. Anchor positions are identical in every state. State-only support geometry (the Hell filament, rings and shards) is support geometry: it holds no anchor and is `semantic: false`.
+- **Heaven:** the full prismatic spectrum on deep charcoal ground, used as split light (rules, rings, edges, emission lines). It is never a gradient fill across a surface.
+- **Hell:** the inverted spectrum on paper. It reads warm because inversion makes it so; no red is applied by hand. The A1 Hell plate is the accepted reference for this state.
+- **Ultra:** Heaven lit with a gold highlight plus a red edge. It is not flat gold.
+- Rose appears in the spectrum band only, never as an accent on its own.
+
+The values come from `gaia-research/gaia-skill-heaven` at `39b6489` (`packages/site/DESIGN.md` and `packages/site/src/styles/system.css`), as read by the Lead and recorded in the campaign's `ARBOR-PALETTE.update.md`. This lane has not opened that repository itself. Blender materials take the linear values (sRGB transfer function removed, Rec. 709 primaries, six decimals); the web takes the same colours as named tokens, since no hex value may appear in `docs/**/*.{js,css}` outside the token file.
+
+| Role | Source value | Linear R, G, B |
+|---|---|---|
+| Ground: void | `#1b1a1c` | 0.010960, 0.010330, 0.011612 |
+| Ground: panel | `#211f21` | 0.015209, 0.013702, 0.015209 |
+| Ground: card | `#272426` | 0.020289, 0.017642, 0.019382 |
+| Ink: bone | `#eeebe6` | 0.854993, 0.830770, 0.791298 |
+| Ink: dim | `#9a9691` | 0.323143, 0.304987, 0.283149 |
+| Prism: violet | `#a58ae0` | 0.376262, 0.254152, 0.745404 |
+| Prism: blue (Heaven surface) | `#6f96d8` | 0.158961, 0.304987, 0.686685 |
+| Prism: cyan | `#5fc2d6` | 0.114435, 0.539479, 0.672443 |
+| Prism: mint | `#71ccae` | 0.165132, 0.603827, 0.423268 |
+| Prism: rose (band only) | `#e094c8` | 0.745404, 0.296138, 0.577580 |
+| Prism: magenta (edge) | `#d478b0` | 0.658375, 0.187821, 0.434154 |
+| Ultra: gold highlight | `#d9b25c` | 0.693872, 0.445201, 0.107023 |
+| Ultra: red edge | `#c81e1e` | 0.577580, 0.012983, 0.012983 |
+| Hell: amber surface | `#c89a3f` | 0.577580, 0.323143, 0.049707 |
+| Hell: paper | `#efece7` | 0.863157, 0.838799, 0.799103 |
+| Hell: ink | `#171618` | 0.008568, 0.008023, 0.009134 |
+
+One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN.md` lists the rose value while `system.css`, the stylesheet the site imports, sets amber. This contract follows `system.css` (amber) for the surface hue and the inverted-spectrum rule for the band. The Hell band's own hues (rust, umber, olive, amber, teal) have no source values in the reference, so none are stated here; they are read from the A1 Hell materials once the source file is available.
+
+No Heaven or Ultra render exists. Whether the A1 Hell materials match these values is unmeasured until the source files are on this machine.
 
 **Pending.** The source files are not on this machine yet. Anchor counts, positions, triangle counts and byte budgets are pending export measurement. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
 
@@ -260,7 +294,8 @@ These #2463 deliverables are not specified by this contract. Each is named so it
 - [ ] Source and GLB hashes are recorded; masters are outside git.
 - [ ] The receipt has every field in section 11, and posters derive from the gold frame.
 - [ ] The budget table (section 8) is filled from a real export.
-- [ ] No hex colour values, banned vocabulary or invented numbers in the package documents.
+- [ ] No hex colour values outside the palette table in section 9, and no banned vocabulary or invented numbers, in the package documents.
+- [ ] An Arbor package ships Heaven as its default state and carries no green world palette; every state shares one anchors file.
 
 **Separate later steps**, none of which this file performs:
 
@@ -271,6 +306,6 @@ These #2463 deliverables are not specified by this contract. Each is named so it
 ## 14. Open Questions for the Founder
 
 1. **Art repository location:** where does the separate repository live, under which organization and licence, and who may stamp?
-2. **Hell as a variant:** should Hell ship as a material variant of one GLB (smaller, shared anchors), or as a second GLB (Hell-only geometry such as the trunk filament, terminal rings and base shards stays separable)?
+2. **States in one file or three:** should Heaven, Hell and Ultra ship as material variants of one GLB (smaller, shared anchors), or as separate GLBs (state-only geometry such as the Hell trunk filament, terminal rings and base shards stays separable)? Either way they share one anchors file.
 3. **Domain binding:** which Arbor signal each depth plane carries is the projection's to define ([#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736)). Who ratifies it?
 4. **Reduced scene:** which support meshes may be dropped at rung 2 without changing the silhouette the gold frame approved?
