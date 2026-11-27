@@ -1,28 +1,85 @@
 # P1-RIVE handoff — Rive deliverables R1–R3 (#2483)
 
-**Status: BLOCKED** (two founder steps below). PR #2535 is a draft against `dev/november-2026-cosmetics` and is not merged.
+**Status: BLOCKED on one founder decision (R1 branding).** R2 is final. R3 is produced (Terra verdict below). PR #2535 is a draft against `dev/november-2026-cosmetics`; it is not merged.
 
 - PR: #2535 https://github.com/gaia-research/gaia-skill-tree/pull/2535
-- Branch: `design/skill-tree-redesign-rive`; HEAD is the commit that carries this file (see `git log -1`).
+- Branch: `design/skill-tree-redesign-rive`. HEAD is the commit that carries this file (see `git log -1`).
 - Receipt: `founder/handovers/2026-11-20-skill-tree-redesign/deliverables/rive/RECEIPT.md`
-- Terra: `founder/handovers/2026-11-20-skill-tree-redesign/deliverables/rive/TERRA-R1-run1.md`
+- Terra: `TERRA-R1-run1.md`, `TERRA-R1-run2.md` and `TERRA-R3-run1.md` in the same folder.
 
-## Founder steps
-1. **R1 export:** the Rive MCP runtime export writes only the first artboard (`lens-glyph-48`) plus Rive's watermark artboards. `lens-glyph-24`, `lens-glyph-18` and a freshly created probe artboard were all left out, and the export hash did not change. In the Rive desktop app, open file id 2756381 ("Untitled") and use Export → For Runtime, or say whether the account plan limits the export. After that: replace `lens-glyph.riv`, re-render, run a fresh Terra review.
-2. **Masters:** `~/.rive/bin/rive update` worked (1.11.0), but `rive whoami` reports `Not logged in`. I did not log in, as instructed. Run `~/.rive/bin/rive login` so the lane can check the Milim master (R2 final verdict) and pull the Lucy master (R3).
+## Founder note — Rive plan limits (no plan or billing change made)
+
+The workspace **Gaia Research (1661576)** is on a plan with the Rive splash screen. It is the only workspace on the account. Measured on 2026-11-27:
+
+1. **One artboard per editor export.** Editor *Export → For Runtime* (the app menu, and the MCP `export_file`, byte-identical `8c041a7d…`) writes only the first artboard. The cloud file 2756381 has all three (18/24/48).
+2. **Splash on every build.** Both the editor export and the CLI `rive --publish=local` build (which carries all three artboards, `6a44e222…`) contain Rive's `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards.
+   - The standard web runtime (`@rive-app/canvas` 2.55) plays a black Rive "R → RIVE" splash for about 1.5 s before the glyph appears: it shows at 0–700 ms and the glyph at 1500 ms on both builds.
+   - The low-level `canvas-advanced` renderer that made the posters draws the artboard directly and shows no splash. So the committed posters are clean, but the `.riv` files are not.
+   - The earlier Lucy and Milim runtime files (`lucy-zero-ae101fd478.riv`, `milim-5aea2675a1.riv`, the Skill Heaven `lucy-live` copy) carry no watermark artboards.
+
+There is no branding-free `.riv` route on this plan, and removing or suppressing the splash would get around Rive's licence terms, so the lane does not do it. **Founder decision needed:**
+
+- **(a)** Allow a plan or workspace that publishes without the splash; the lane then re-runs `rive --publish=local` (one command; the scene is unchanged).
+- **(b)** Accept the splash on the lens glyph.
+- **(c)** Ship R1 as a non-Rive asset instead (out of this lane's contract).
+
+The watermarked build is kept outside git: `~/Documents/gaia-rive-builds/lens-glyph-publish-6a44e222.riv`.
 
 ## Per deliverable
-- **R1:** built and committed (`lens-glyph.riv`, six WebP posters, two WebM recordings, overlay and mono proofs). Overlay ≤ 0.125 px at 48 px (Ygg), 0 px (Arbor). State machine `lens` checked by simulation. Gold and green defaults removed: both colour slots default to neutral black and are bound at runtime. Terra run 1: **FAIL**. Blocking findings: 18 and 24 artboards missing from the export; types and bindings not verifiable from strings alone. Not self-accepted.
-- **R2:** local Milim exports (`milim-webp.riv`, `milim-5aea2675a1.riv`) have gaze inputs (`lookX`/`lookY`, `HeadLook`) but no glance one-shot. Nothing drawn. The master check waits on login.
-- **R3:** the go was received (CAMPAIGN.md @ fe5fa35e7). Not started: it is sequenced after R1, the master is behind login, and the Lead asked for cost restraint.
+
+- **R1 (lens glyph):**
+  - The machine, geometry and proofs are done:
+    - overlay ≤ 0.125 px at 48 px (Ygg), 0 px (Arbor);
+    - mono legible at 18 px;
+    - no baked colour (black slots, bound at runtime);
+    - 600 ms expo-out.
+  - The real 18 and 24 artboards render pixel-identical to the committed posters and mono proof (max difference 0).
+  - **No `.riv` is in git** until the founder's branding decision.
+  - Terra run 1 FAIL; run 2: see the ledger.
+- **R2 (Milim glance):**
+  - The master `milim` (2612098) was checked read-only after login.
+  - It has no glance or `look_up` state, only the continuous `lookX`/`lookY` joystick.
+  - Final verdict: reported, nothing drawn.
+- **R3 (Lucy at rest):**
+  - Reuse of the `lucy-zero` master (2701927):
+    - the canonical scene hash `245e5e11…` matches the rig that built `lucy-zero-ae101fd478.riv`;
+    - all 10 images are byte-identical;
+    - machine `Lucy` → `zero-idle` only, with no inputs.
+  - The checks:
+    - eyes closed;
+    - no eye asset or eye flare;
+    - no negative scale;
+    - no watermark.
+  - Committed: a 96 px poster at 2× (also the reduced-motion static) and a 24 s WebM (868 KB).
+
+## Why the Lucy `.riv` is not in git
+
+The brief keeps masters outside git with their SHA-256. The `lucy-zero` runtime file is not a master, but R3 is pure reuse: it would be a byte-for-byte duplicate (1.2 MB) of a build that already exists at `~/lucy/rig/project-zero/build/lucy-zero.riv` (= `~/lucy/viewer/candidates/lucy-zero-ae101fd478.riv`, SHA-256 `ae101fd4781c35bc6878e83bf02ff28e16349ec7068a52e014ea50e624953d5b`). The consumer takes it from its existing delivery path, and the lane does not wire it. Here it would only be a reference, so it stays outside git with its SHA-256. It was briefly committed in `52c3aba5e` and removed in the next commit.
+
+## Decision ledger
+
+Founder ruling 2026-11-27 ~17:35: after a Terra review, the lead decides per finding whether to fix, fix and re-review, or accept with a stated tolerance. Critical correctness, canon or safety findings are fixed or escalated, never silently tolerated.
+
+| # | Finding | Decision | Reason |
+|---|---|---|---|
+| L1 | Terra R1 run 1 (1): 18/24 artboards missing from the `.riv` | **Fixed, re-reviewed (run 2)** | Root cause: the editor export writes only the first artboard on this plan. `rive --publish=local` from the pulled cloud file carries all three. |
+| L2 | Terra R1 run 1 (2): machine and bindings not verifiable from strings | **Fixed, re-reviewed (run 2)** | Run 2 got the typed scene (`rive inspect --json` of the pulled file) and the runtime harness. |
+| L3 | Lead: the `--publish` build shows Rive branding | **Escalated to founder** (founder note above); `.riv` withdrawn from git | Verified: a ~1.5 s splash in the standard web runtime. Every route on this plan, editor export included, carries it. Branding on a site asset is the founder's call; plan or billing is not the lane's to change. |
+| L4 | Lead: why the 1.2 MB `lucy-zero.riv` is in git | **Removed from git**; SHA-256 recorded | It is a byte-identical reuse of an existing build, needed only for reference. |
+
+<!-- TERRA-LEDGER -->
 
 ## Verification receipt
-- Rive MCP: `simulateStateMachine` traces (Entry → ygg_idle → to_arbor 36 f → arbor_idle → to_ygg 36 f → ygg_idle; Entry with isArbor=true → arbor_idle). `validate_structure` valid.
-- Runtime render: `@rive-app/canvas-advanced` in Chrome via a local harness (`/tmp/rive-r1/rt`, outside git). Overlay metric with numpy/scipy against Canvas `Path2D` renders of the prototype paths.
-- `shasum -a 256` of every deliverable, listed in the receipt. Terra re-hashed all 11 files: all match.
-- Terra run 1: `pi --model openai-codex/gpt-6.1-terra --thinking high -p …`, exit 0, verdict FAIL (see file).
+
+- `rive inspect --summary/--json` of the pulled cloud files `lens` (2756381), `milim` (2612098) and `lucy-zero` (2701927). They were pulled read-only to `/tmp/rive-m` and never pushed.
+- Runtime renders in Chrome via chrome-devtools:
+  - `@rive-app/canvas-advanced` for the posters, proofs and Lucy frames;
+  - `@rive-app/canvas` for the splash probe.
+- `shasum -a 256` of every deliverable, listed in the receipt.
+- Terra: `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p …`; one run each on R1 run 2 and R3.
 
 ## Seats used
-- Lead / implementer: Claude Code, `claude-opus-5-5`, medium effort. Built R1, ran the R2 recheck, wrote the handoff.
-- Verifier: Terra, `openai-codex/gpt-6.1-terra`, thinking high. One run on R1: FAIL.
+
+- Lead and implementer: Claude Code, `claude-opus-5-5`.
+- Verifier: Terra, `openai-codex/gpt-6.1-terra`, thinking high. Three runs in total: R1 run 1, R1 run 2, R3 run 1.
 - No subagents.

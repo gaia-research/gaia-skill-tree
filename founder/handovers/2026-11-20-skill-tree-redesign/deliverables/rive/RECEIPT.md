@@ -5,7 +5,7 @@ Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
 ## R1 · Lens glyph morph — produced; 18/24/48 artboards now in the .riv; Terra run 2 below
 
-- **File:** `lens-glyph.riv`, SHA-256 `6a44e222569c993632fb77c5af7073c6a314fa0d4c86ac4c5d26bb0425ff53ef` (34,191 bytes). It carries artboards `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`, each with its own `lens` machine, plus Rive's watermark artboards. It replaces the 17 KB `8c041a7d…` export, which held only `lens-glyph-48`.
+- **File (outside git, withdrawn for Rive branding — see the lane handoff founder note):** `~/Documents/gaia-rive-builds/lens-glyph-publish-6a44e222.riv`, SHA-256 `6a44e222569c993632fb77c5af7073c6a314fa0d4c86ac4c5d26bb0425ff53ef` (34,191 bytes). It carries artboards `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`, each with its own `lens` machine, plus Rive's watermark artboards. It replaces the 17 KB `8c041a7d…` export, which held only `lens-glyph-48`.
 - **How it was built:** `rive create --from-remote-file=2756381` into a scratch project, then `rive <dir> --publish=local` (CLI 1.11.0, unsigned, no scripts, watermarked per the workspace plan). The editor runtime export (MCP `export_file`, and the founder's app export, byte-identical) writes only the first artboard. The cloud file itself has all three.
 - **Source (master, outside git):** Rive editor file id `2756381` ("Untitled", founder account), built through the Rive MCP. No `.rev` backup in git.
 - **State machine** `lens` on artboard `lens-glyph-48`: states `ygg_idle`, `to_arbor`, `arbor_idle`, `to_ygg`. Entry goes to `ygg_idle` (`isArbor == false`) or straight to `arbor_idle` (`isArbor == true`); `to_*` exit at 100 % into the idle.
@@ -108,7 +108,7 @@ The go is the founder ruling in CAMPAIGN.md @ fe5fa35e7: reuse only, the existin
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `lucy-zero.riv` | 1,228,499 | `ae101fd4781c35bc6878e83bf02ff28e16349ec7068a52e014ea50e624953d5b` |
+| `lucy-zero.riv` — outside git, reuse of `~/lucy/rig/project-zero/build/lucy-zero.riv` (not duplicated into git) | 1,228,499 | `ae101fd4781c35bc6878e83bf02ff28e16349ec7068a52e014ea50e624953d5b` |
 | `lucy-zero-96@2x-poster.webp` (96 px tall at 2× = 133 × 192, lossless; also the reduced-motion static) | 30,442 | `da2b023066b3ff98544a9edb67c57fa00c6be2124a490b7d323c0e775213530c` |
 | `lucy-zero-384-zero_idle.webm` (266 × 384, 30 fps, 24 s full loop, VP9 + alpha) | 867,935 | `c33f24f56b7d78b74af55707db0340d61d5ff898770c24e7dcf458bd2170da41` |
 
