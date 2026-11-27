@@ -201,6 +201,14 @@ Lead reading, applied:
 - **RAM is low:** keep few sessions open; move bulky files to the Unraid server (organized, recorded) if space is needed.
 - **Security PR** joins the campaign under the Lead: merge to the integration branch at any point, or queue it for the end.
 
+**2026-11-27 ~17:35 PST, in session:**
+
+> I dont like the idea of having approvers as I'm the only maintainer. Now all leads have their own judgement after terra reviews if they proceed or not, just have them list the decision ledger if they do so. Especially important since terra can be quite meticulous. I've had an 18 round terra loop before that simply can be skipped with some good judgement and tolerance. Continue.
+
+Lead reading, applied:
+- **#2539 drops the approver model.** No approver list, no `/merge-authorize` grants. Unattended merge authority comes only from the base-branch policy the founder controls (a narrow path allowlist, required checks green, head SHA pinned); everything else waits for the founder's own merge. The Terra findings that still apply under that model (workflow self-modification, check→merge window, policy re-read, rename without source) are still fixed; grant/revoke findings fall away with the grant mechanism.
+- **Terra stays the independent reviewer, but it no longer forces a re-review loop.** After a Terra review, each lead (the Lead, the Rive lead, the Blender lead) decides per finding: fix, fix-and-re-review, or accept with tolerance. Each decision goes in a **decision ledger** in the lane handoff (finding, decision, reason, who decided). A critical correctness or security finding is fixed, or escalated to the founder; it is not tolerated silently. This replaces "findings are fixed and re-reviewed by a fresh Terra run; never self-accepted" in the lane briefs.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
