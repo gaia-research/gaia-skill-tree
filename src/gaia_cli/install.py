@@ -115,6 +115,16 @@ def _confine_to_root(root: str, path: str) -> bool:
         return False
 
 
+def _find_escaping_symlink(clone_root: str, skill_dir: str) -> str | None:
+    """Return the first symlink under skill_dir whose target leaves clone_root."""
+    for current, dirs, files in os.walk(skill_dir, followlinks=False):
+        for name in dirs + files:
+            entry = os.path.join(current, name)
+            if os.path.islink(entry) and not _confine_to_root(clone_root, entry):
+                return entry
+    return None
+
+
 def _parse_github_url(url: str) -> tuple[str, str, str]:
     """Parse a GitHub URL (raises ValueError on traversal-capable components)
 
@@ -423,6 +433,15 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         )
         return False
 
+    escaping = _find_escaping_symlink(global_cache, source_skill_path)
+    if escaping:
+        print(
+            f"Error: '{sid}' contains a symlink that resolves outside the cloned repository "
+            f"({os.path.relpath(escaping, source_skill_path)}); refusing to install.",
+            file=sys.stderr,
+        )
+        return False
+
     # For unindexed direct installations, inspect SKILL.md for declared name
     if isinstance(meta, dict) and meta.get("unindexed"):
         skill_md_path = os.path.join(source_skill_path, "SKILL.md")
@@ -464,7 +483,9 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
             file=sys.stderr,
         )
         if os.path.isdir(source_skill_path):
-            shutil.copytree(source_skill_path, local_skill_path)
+            # symlinks=True copies in-clone links as links (never their targets'
+            # contents); escaping links were already refused above.
+            shutil.copytree(source_skill_path, local_skill_path, symlinks=True)
         else:
             shutil.copy2(source_skill_path, local_skill_path)
 

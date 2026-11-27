@@ -1141,3 +1141,33 @@ class TestPathConfinement:
 
     def test_resolve_direct_reference_rejects_traversal(self):
         assert _resolve_direct_reference("https://github.com/o/r/tree/main/../x") == (None, None)
+
+    def _nested(self, tmp_path, monkeypatch, target_kind, fail_link):
+        outside = tmp_path / "secret.md"
+        outside.write_text("x")
+
+        def populate(clone):
+            os.makedirs(os.path.join(clone, "s", "sub"))
+            with open(os.path.join(clone, "s", "SKILL.md"), "w") as f:
+                f.write("ok")
+            with open(os.path.join(clone, "s", "real.txt"), "w") as f:
+                f.write("real")
+            if target_kind == "outside":
+                os.symlink(str(outside), os.path.join(clone, "s", "sub", "leak"))
+            else:
+                os.symlink(os.path.join(clone, "s", "real.txt"), os.path.join(clone, "s", "sub", "inner"))
+
+        if fail_link:
+            def boom(src, dst):
+                raise OSError("no links")
+            monkeypatch.setattr("gaia_cli.install.makeLink", boom)
+        return self._setup(tmp_path, monkeypatch, "https://github.com/o/r/tree/main/s", populate)
+
+    @pytest.mark.parametrize("fail_link", [False, True])
+    def test_nested_symlink_outside_clone_refused(self, tmp_path, monkeypatch, capsys, fail_link):
+        assert self._nested(tmp_path, monkeypatch, "outside", fail_link) is False
+        assert "symlink that resolves outside" in capsys.readouterr().err
+
+    @pytest.mark.parametrize("fail_link", [False, True])
+    def test_nested_symlink_inside_clone_allowed(self, tmp_path, monkeypatch, fail_link):
+        assert self._nested(tmp_path, monkeypatch, "inside", fail_link) is True
