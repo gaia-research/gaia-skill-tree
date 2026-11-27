@@ -2,7 +2,7 @@
 
 - **Umbrella:** `#2527`
 - **Deferred issues in scope:** `#2261`, `#2262`, `#2263`, `#2276`
-- **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. **Wave 2A (`verify:cec3dbdfa8d9:2` + queued `python-package`): hands off** per Lead instruction (Lead recommended to founder that runner steps are not run at all and become held decisions instead; waiting on Lead's word); private custody (`~/.gaia-private/steward-2524/recovery-20261128b/restored/`) is cited by filenames/SHA-256 only.
+- **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. **Wave 2A runner steps (`verify:cec3dbdfa8d9:2` + queued `python-package`): dropped by founder 2026-11-28**, 06:30 PST (campaign PR #2529, Founder rulings); previous authority withdrawn unused. No runner or Steward ledger writes; the three separate escalations `HOLD-078..080` stay held; private custody (`~/.gaia-private/steward-2524/recovery-20261128b/restored/`) is cited by filenames/SHA-256 only.
 - **Integration base:** `dev/november-2026-meta` @ `fda5d2723` (`fc3b32b55` + PR `#2524` `ab18be4d4` + PR `#2544` `cb5c81a7c` + PR `#2545` `49f07ec08` + PR `#2546` `fda5d2723`; `dev/november-2026-cosmetics` is NOT merged and will NOT be merged here)
 - **Feature branches & PRs:**
   - `docs/nov26-meta-appraisal` -> `dev/november-2026-meta` (**PR `#2542`**, open draft — living Phase II record until Phase II closes)
@@ -10,9 +10,19 @@
   - `review/meta/nov26-generic-github-stars` -> `dev/november-2026-meta` (**PR `#2546`**, **MERGED** @ `fda5d2723`, Terra `PASS`)
 - **HEAD SHA:** *(see git HEAD on `docs/nov26-meta-appraisal`)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `READY FOR REVIEW` — task 2 gap-check checkpoint only; Phase II remains provisional and PR #2542 remains draft.
+- **Status:** `READY FOR REVIEW` — task 3 packet correction submitted for independent review; Phase II remains provisional and PR #2542 remains draft.
 
 ---
+
+## Pi Holds Verification (update 2, task 3)
+
+- **Decision packet source:** `founder/reports/november-closeout-2026-11/meta/holds.json`; the historical §5 table is not current recommendation text. All 17 groups were checked against integration data `fda5d2723`. The same 84 IDs and memberships survive, 70 are held, 14 resolved rows are unchanged, and no row is auto-applied. Current options are individual dossier/research or defer only. Packet readiness does not mean readiness to execute a canonical change.
+- **Rank decision:** neither the five stored/published discrepancies (`HOLD-001..005`) nor the 13 promotion candidates establish a supported rank mutation. The rank verifier ran `inspectTrustMagnitude.py --skill <target> --json` for all 18 candidates (exit `0`); the Lead confirmed published level and effective TM on the bucket/awaiting rows. All five are 2★ stored, 1★ published, non-frozen, with one row each; the §4.1 publication clamp does not itself authorize stored demotion. The eight previously labelled ready each have one own self-attestation and a recorded 4★→1★ demotion for unearned monorepo stars, not an automatic restoration right. Dossiers must satisfy the distinct naming, usage, link, evidence and branch/Origin rules in `META.md` §§1.1, 2.1a, 2.4, 4.1 and `GOVERNANCE.md` §§2.1, 3. Retain suite ranks during linked-component review; keep Champion and Origin derived. Missing maker-credit, stub, or path observations do not by themselves establish demerit.
+- **Topology decision:** `HOLD-038..046`, `069..077` are design research only, with node/child/prerequisite pointers and nearest comparisons in the packet; paired proposals are linked, not separate migration authority. `META.md` §1.2 defines Basic/Fusion types, not a blanket brand prohibition; §6.2 calls for actual distinct composition, not co-clustering. Structure still needs L4 and `GOVERNANCE.md` §2. Current conductor inputs reframe VER-027..030 as identifier/child observations; earlier independent-findings files remain historical receipts.
+- **Live-source receipt (UTC Nov 27, 21:56–22:02):** bounded public raw GitHub GET derived from packet blob URLs (`curl -sSL --max-redirs 3 --connect-timeout 3 --max-time 9`, up to three concurrent). Rank: HOLD-001 404; HOLD-002..005, 007..016, 022 200; 017/021 no `links.github`, 017 evidence PHP 200 (not a verified install or usage claim). Liveness: HOLD-048..055 all 404 at current paths; HOLD-050 tagged file and HOLD-053 moved documentation 200; `gh api repos/trailhq/Graft` confirms repo rename, not implementation identity. `git show b91e933ba` corroborates removal of 051/052 locally. `gh issue view` confirmed #1823 closed and #1996/#2261/#2262/#2263/#2276 open; #1996 issue-linked SKILL.md returned 404. HTTP observations do not prove usage or justify freeze, closure, or degradation. Current gates and limits are row-local; no Steward execution or private custody changes.
+- **Founder rulings, 06:30 PST:** the two runner steps are recorded under `steward-wave2a-escalated-builds.runnerSteps` as **dropped by founder 2026-11-28**, unexecuted; all three escalated builds `HOLD-078..080` remain governance holds. The earlier runner authority is withdrawn unused. The founder also chose to retain the five 1★ rows in public ledger/leaderboard JSON (campaign B3); log that as an accepted limitation, not a redaction pass. No generators were changed. Source: campaign PR #2529, `CAMPAIGN.md` §Founder rulings, 2026-11-28 06:30 PST.
+- **Verification:** 70/70 intake notes synchronized to holds; no approval. The read-only conductor returned `1` as expected for missing browser captures (`provisional`, `fail`), validator returned `0`; 801/801 records, 1,048 evidence rows, 0 malformed, unchanged inventory digest, 0 parity mismatches, 0 approved consequences. Lead checked identical held roster and resolved rows against `ccc0d4074`, all UI options non-executing, canonical surfaces byte-unchanged, and `git diff --check` exit `0`.
+- **Seats used:** two `worker-terra` (`openai/gpt-6.1-terra`, medium) independent rank/topology passes, then bounded Terra implementation units for rank, structure, wording, and founder custody disposition. `worker-luna` (`openai/gpt-6-luna`, medium) synchronized conductor intake notes and outputs; two Luna attempts returned without changes before narrower dispatches. Never more than two agents at once. Independent PR-checkpoint Terra verdict pending.
 
 ## Pi Mission Gap Check (update 2, task 2)
 
@@ -150,7 +160,7 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 
 ## 5. Held-Items List (`humanGatedHolds` — `84` Total in `holds.json`: `70` Active `held`, `12` `resolved-by-pr2524`, `2` `resolved-by-pr2545`, `17` Groups)
 
-*Canonical post-`#2524` (`ab18be4d4`) + post-`#2545` (`49f07ec08`) state synced with `founder/reports/november-closeout-2026-11/meta/holds.json` (`84` rows across `17` groups: `70` active `held`, `12` `resolved-by-pr2524`, `2` `resolved-by-pr2545`, `0` auto-applied).*
+*Historical Agy handoff view before Pi task 3. IDs and statuses are preserved; for current recommendations, gating evidence and options use the task 3 checkpoint above and `founder/reports/november-closeout-2026-11/meta/holds.json`. This table is not a decision packet or approval list.*
 
 | ID | Target | Category | Current | Proposed | Evidence | Why Held | PR #2524 Overlap | Status |
 |---|---|---|---|---|---|---|---|---|
