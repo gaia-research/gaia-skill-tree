@@ -437,6 +437,31 @@
     return url('assets/origin-wreath-gold.svg');
   }
 
+  // ── Contested mark (Yggdrasil IV) ───────────────────────────────────────
+  // An admitted, unresolved challenge marks a skill as contested. The mark and its wording
+  // come from challenge-surfaces.js and trust-lifecycle.js; standing itself does not move.
+  // contested is GaiaChallenges.contestedIndex(projection); ids are the skills one drawn
+  // element stands for. Returns '' when there is nothing to mark or the modules are absent.
+  function contestMark(contested, ids, isOrigin, className, style) {
+    const C = typeof window !== 'undefined' && window.GaiaChallenges;
+    const T = typeof window !== 'undefined' && window.GaiaTrustLifecycle;
+    if (!C || !T || !contested) return '';
+    const entry = C.combineEntries(ids.map(function (id) { return contested[id]; }));
+    if (!entry) return '';
+    const label = C.contestLabel(entry, { isOrigin: isOrigin });
+    const mark = T.components.challengeMark('open', { severity: entry.originContested ? 'material' : 'scoped', size: 'sm', decorative: true });
+    return html`<a class="cs-rowmark ${className || ''}" style="${style || ''}" href="${C.pageHref(url(''), entry.subjectId)}" aria-label="${label}" title="${label}">${raw(mark)}<span class="cs-rowmark__word">Contested</span></a>`;
+  }
+
+  /** Browser only: read the challenge projection, resolve to the contested index (or null). */
+  function loadContested() {
+    if (!hasDom || !window.GaiaChallenges || typeof window.GaiaChallenges.load !== 'function') return Promise.resolve(null);
+    return window.GaiaChallenges.load(url('api/v1/'), window.GAIA_VERSION).then(function (result) {
+      const index = window.GaiaChallenges.contestedIndex(result.projection);
+      return { result: result, contested: Object.keys(index).length ? index : null };
+    }, function () { return null; });
+  }
+
   // ── Registry, shaped once ──────────────────────────────────────────────
   // A named skill at one star or below is not yet named: its holder is withheld
   // on every public surface (mirror of src/gaia_cli/redaction.py).
@@ -550,6 +575,8 @@
     avatar: avatar,
     wreath: wreath,
     isRedacted: isRedacted,
+    contestMark: contestMark,
+    loadContested: loadContested,
   });
 
   // Page scripts load after this file and register their views; hydrate once they have.

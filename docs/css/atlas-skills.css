@@ -81,7 +81,6 @@
 /* ── Production additions ──────────────────────────────────────────────
    Rows and cards are links to the dossier (the prototype used buttons); a skill whose
    holder is withheld is a plain row. Inline styles from the board are classes here. */
-.atlas .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .atlas .sk-aside { align-items: flex-start; }
 .atlas .sk-search { min-width: 240px; position: relative; }
 .atlas .sk-body { padding-bottom: 5rem; }

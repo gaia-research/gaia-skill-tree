@@ -1,15 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
-  <script>location.replace("../codex/trust-methodology.html" + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url=../codex/trust-methodology.html">
-  <title>Trust Methodology — redirecting…</title>
-  <link rel="canonical" href="https://gaiaskilltree.com/codex/trust-methodology.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust methodology, abridged | Gaia Skill Tree</title>
+  <meta name="description" content="How the Gaia registry scores evidence: the per-row score, Trust Magnitude, grades and their floors, the S diversity gate and the Apex gate.">
+  <link rel="canonical" href="https://gaiaskilltree.com/trust/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-evidence.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -27,7 +37,50 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
-  <p>This page has moved. <a href="../codex/trust-methodology.html">Go to Trust Methodology →</a></p>
+<body class="atlas-page">
+  <nav id="site-nav"></nav>
+  <script src="../js/mounts.js?v=9.5.1"></script>
+  <script src="../js/site-nav.js?v=9.5.1"></script>
+
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="method" data-root="../">
+<!-- gaia:atlas-start -->
+<div class="wrap ev-head">
+        <div class="plate"><span class="pl-mark">The Codex</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>783 named-skill rows · 353 ledger records</span><i class="pl-rule"></i></div>
+        <h1 class="h1" id="evidence-title" tabindex="-1">Evidence and trust</h1>
+        <p class="lede">Every rank in the registry is backed by evidence you can open. The metal is the grade; the ledger is the sum; the Codex is the method.</p>
+        
+      </div>
+      <div class="wrap">
+        <nav class="tabs" aria-label="Evidence sections"><a href="../evidence/" aria-current="false">Evidence Library</a><a href="../trust/ledger/" aria-current="false">Trust Ledger</a><a href="../trust/" aria-current="page">Methodology</a><a href="../trust/challenges/" aria-current="false">Challenges</a></nav>
+      </div>
+      <div class="wrap codex">
+        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
+        <article class="article">
+          <h2 class="h2 first" id="m1">Per-row score</h2>
+          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted.</p>
+          <div class="formula"><span class="ln">artifact_score(row) = base × cap × weight × freshness</span><span class="ln">                    × creator_mult × engagement × inherit_mult × plateau</span><span class="ln c">plateau: 1.0 for the best row of a type, then 0.5, 0.25 …</span></div>
+          <h2 class="h2" id="m2">Trust Magnitude</h2>
+          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
+          <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
+          <h2 class="h2" id="m3">Grades and floors</h2>
+          <p class="body">The overall grade sets a ceiling on stars. Grade C allows 2★, B allows 3★, A allows 4★ and S allows up to 6★.</p>
+          <div class="floors"><div><span class="metal floor-metal" data-g="C">C</span><span class="num floor-n">TM ≥ 20</span><span class="fine">up to 2★</span></div><div><span class="metal floor-metal" data-g="B">B</span><span class="num floor-n">TM ≥ 50</span><span class="fine">up to 3★</span></div><div><span class="metal floor-metal" data-g="A">A</span><span class="num floor-n">TM ≥ 100</span><span class="fine">up to 4★</span></div><div><span class="metal floor-metal" data-g="S">S</span><span class="num floor-n">TM ≥ 250</span><span class="fine">up to 6★, with the gate</span></div></div>
+          <h2 class="h2" id="m4">The S diversity gate</h2>
+          <p class="body">Magnitude alone cannot reach S. A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review. Fusion recipes are structural metadata and score nothing.</p>
+          <h2 class="h2" id="m5">The Apex gate</h2>
+          <p class="body">Apex, the sixth star, requires six predicates at once: five A-graded origins, one directly nested Suite, one depth-two-only origin, an overall grade of S, an A or S source held for 180 days, and a signed promotion pull request. No record meets all six today.</p>
+          <p class="fine">Abridged from the Codex page. <a class="link" href="../codex/trust-methodology.html">Read the full Trust Methodology</a>, which keeps the type table, a worked example and the closed gameability vectors.</p>
+        </article>
+      </div>
+<!-- gaia:atlas-end -->
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
+
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-evidence.js?v=9.5.1" defer></script>
 </body>
 </html>

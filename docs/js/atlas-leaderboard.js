@@ -86,17 +86,8 @@
       return order.map(function (key) { return { r: groups[key][0], n: groups[key].length, mem: groups[key] }; });
     }
 
-    // Yggdrasil IV: an admitted, unresolved challenge marks the skill as contested. The mark
-    // and its wording come from challenge-surfaces.js; standing itself does not move.
     function contestMark(state, v, extraClass, style) {
-      const C = typeof window !== 'undefined' && window.GaiaChallenges;
-      const T = typeof window !== 'undefined' && window.GaiaTrustLifecycle;
-      if (!C || !T || !state.contested) return '';
-      const entry = C.combineEntries(v.mem.map(function (row) { return state.contested[row.id]; }));
-      if (!entry) return '';
-      const label = C.contestLabel(entry, { isOrigin: v.r.o });
-      const mark = T.components.challengeMark('open', { severity: entry.originContested ? 'material' : 'scoped', size: 'sm', decorative: true });
-      return html`<a class="cs-rowmark ${extraClass}" style="${style || ''}" href="${C.pageHref(A.url(''), entry.subjectId)}" aria-label="${label}" title="${label}">${A.raw(mark)}<span class="cs-rowmark__word">Contested</span></a>`;
+      return A.contestMark(state.contested, v.mem.map(function (row) { return row.id; }), v.r.o, extraClass, style);
     }
 
     function render(state, api) {
@@ -252,12 +243,7 @@
     }
 
     function mounted(api) {
-      if (window.GaiaChallenges) {
-        window.GaiaChallenges.load(A.url('api/v1/'), window.GAIA_VERSION).then(function (result) {
-          const contested = window.GaiaChallenges.contestedIndex(result.projection);
-          if (Object.keys(contested).length) api.set({ contested: contested });
-        }).catch(function () { /* the projection is optional; standing is drawn without it */ });
-      }
+      A.loadContested().then(function (found) { if (found && found.contested) api.set({ contested: found.contested }); });
       // Tooltip: pointer and keyboard focus both raise it; scroll, leave and Escape drop it.
       const el = api.el;
       function showTip(event) {

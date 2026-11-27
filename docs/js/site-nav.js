@@ -366,7 +366,8 @@
       kind: 'link',
       label: 'Evidence',
       href: root + 'evidence/',
-      active: isActivePath(root + 'evidence/'),
+      // Evidence, the Trust Ledger, the methodology summary and Challenges are one section.
+      active: isActivePath(root + 'evidence/') || isActivePath(root + 'trust/') || isActivePath(root + 'trust/ledger/') || isActivePath(root + 'trust/challenges/'),
     },
     {
       kind: 'link',

@@ -15,7 +15,12 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 
 | Unit | Board(s) | Route | State | Commit |
 |---|---|---|---|---|
-| 1 | `atlas.css`, `Main` (shell, footer), `Home`, `Scene`, `Leaderboard` (compact) | `/` | Landed, both worlds, 1440 and 390 | `0bf548db4` and the commit after it |
+| 1 | `atlas.css`, `Main` (shell, footer), `Home`, `Scene`, `Leaderboard` (compact) | `/` | Landed, both worlds, 1440 and 390 | `0bf548db4`, `f8657eb33` |
+| 2 | `Leaderboard` | `/trust/leaderboard/` | Landed; Yggdrasil IV contested marks kept | `7cddff153` |
+| 3 | `Skills` (Ledger, Specimens, By capability, Flow) | `/named/` | Landed, whole record, both lenses | `52a5a6327` |
+| 4 | `Dossier` | `/named/report.html?id=` | Landed, both lenses; the build emits a dossier index (query route) | `27a3b5f29` |
+| 5 | `Heroes` | `/heroes/` | Landed; stays Yggdrasil under the Arbor lens | `34133952b` |
+| 6 | `Evidence` (Library, Trust Ledger, Methodology, Challenges) | `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Landed; each tab is a route | this commit |
 
 ### Decision ledger (update 4)
 
@@ -32,6 +37,12 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 | Locked Ascension Overdrive | The live section sits in its existing locked frame between the two Home slots, unchanged, Yggdrasil only. | The board shows a capture of it; production keeps the real section. |
 | 3D explorer | The live explorer (`skill-graph.js`) keeps its own stage, out of view until opened from the hero, the nav or `?field=1`. | Bridge until the `Explorer3D` and `Atlas` boards are ported in this lane. |
 | Fixed-nav clearance | Redesigned pages clear the nav by exactly its height on `main[data-atlas-page]`; each section supplies its own breathing room. Nav height is 64px (the board's). | The board's hero sits directly under the nav. This is one rule on the outermost container, not an invented per-page value. |
+| Evidence tabs are routes | The board's four tabs are four pages that share the head and tab row. `/trust/` is now the abridged Methodology tab (it used to redirect to the Codex page, which it links to). | Each tab needs an address and its own built HTML. |
+| Dossier route | `/named/report.html?id=` stays a query route: the build emits an index of dossiers and the browser draws the record. | A static page per skill would be a new generated artifact class (about 350 pages). **For the Lead**: say if that class is wanted. |
+| Hall backdrop | The Hall uses the approved astrolabe substrate, as its board does, not the A2 candidate stage. | Brief: unstamped A1 to A5 slots keep their approved fallbacks. |
+| Evidence of unnamed skills | Rows of a skill at one star or below are counted, and listed without holder, source or notes. | Any of the three can name the holder. |
+| Old explorer deep links | `/named/#explorer/<id>` now opens the dossier page. | The Skills board links to the dossier; the overlay is no longer on that page. |
+| Tests that pinned old markup | `test_page_script_coload.py` and `test_evidence_ui_redesign.py` now state their rules against the new pages (ten evidence types styled from tokens, type filters from data, plaque ordering only where plaque.js loads). | The rules still hold; the markup they named is gone. |
 | Footer | Rebuilt to the board's five columns and closing bar; the "Copy page" control is kept. | Shared by every page through `site-footer.js`. |
 
 ### Visual stamps (lane owner looked at the rendered page)
@@ -45,7 +56,13 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 | `/` | Arbor | 390 | Readout, actions and weather control stack cleanly. | None. |
 | `/?field=1` path (hero button) | Yggdrasil | 1440 | The live 3D explorer opens full screen from the new hero. | Host was hidden while open: visibility now follows the explorer's own state. |
 
-Console: 0 errors and 0 warnings on `/` in both worlds at both widths.
+| `/trust/leaderboard/` | Yggdrasil 1440 and 390, Arbor 1440 | 1440, 390 | Matches the board: tabs, controls, grade chips, bars with portraits and wreaths, ranked list; Arbor shows the switch note. | Phone-width ranked list dropped TM onto its own line (a board slip): five-column grid. |
+| `/named/` | Yggdrasil Ledger, Specimens, Flow at 1440; Arbor By capability at 1440; Ledger and empty state at 390 | 1440, 390 | Matches the board in all four views. | Flow zones were laid out by a legacy `.flow` rule: overridden. Sticky toolbar ghosted rows through it: blurred, and unpinned at phone width. Ungraded skills showed the raw word "ungraded" in the metal chip: normalised. |
+| `/named/report.html?id=mattpocock/grill-me`, `garrytan/gstack`, unknown id | Yggdrasil and Arbor | 1440, 390 | Matches the board: specimen, assay, evidence, journey, mini scene; Arbor lenses and relations. | Index rows were centred: left-aligned. |
+| `/heroes/` | Yggdrasil 1440, Arbor 1440 and 390 | 1440, 390 | Matches the board: intro, rail, tier headings, stages; phone bar. | Substrate plate showed its square frame: masked to fade out. Under Arbor the Hall took Arbor tokens: `.world-ygg`. |
+| `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Yggdrasil 1440; Arbor 390 (library) and 1440 (ledger gate) | 1440, 390 | Matches the board's four tabs. | Table header carried a legacy background: reset. "Evidence" in the nav now stays current across the four routes. |
+
+Console: 0 errors and 0 warnings on every route above in the worlds and widths listed.
 
 ---
 

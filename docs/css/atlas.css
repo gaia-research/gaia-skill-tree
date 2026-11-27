@@ -45,6 +45,7 @@ main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-heig
 .atlas pre { background: none; border: 0; border-radius: 0; padding: 0; color: inherit; font-size: inherit; word-break: normal; overflow-wrap: normal; white-space: pre; }
 .atlas code { word-break: normal; overflow-wrap: normal; }
 .atlas table { width: auto; }
+.atlas thead, .atlas th { background: none; }
 .atlas td, .atlas th { padding: 0; font-size: inherit; border-bottom: 0; color: inherit; letter-spacing: normal; font-weight: inherit; }
 .atlas [hidden] { display: none !important; }
 
@@ -232,6 +233,19 @@ main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-heig
 .atlas .tabs button:hover { color: var(--ink); }
 .atlas .tabs button[aria-selected="true"] { color: var(--ink); }
 .atlas .tabs button[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+/* Tabs that are links: each tab is its own route in production. */
+.atlas .tabs a { position: relative; display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-weight: 600; font-size: .9375rem; color: var(--ink-3); white-space: nowrap; }
+.atlas .tabs a:hover { color: var(--ink); }
+.atlas .tabs a[aria-current="page"] { color: var(--ink); }
+.atlas .tabs a[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.atlas .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.atlas .more { display: flex; justify-content: center; padding-top: 1rem; }
+/* A note or gate shown when a page is read through the other lens. */
+.atlas .lens-note { max-width: 70ch; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; }
+.atlas .lens-note .link { display: inline; min-height: 0; }
+.atlas .lens-gate { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.atlas .lens-gate p { max-width: 62ch; }
+
 /* ── Rank + identity primitives (shell constants: same in every Tree) ─ */
 .atlas .rk { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .04em; white-space: nowrap;
   padding: .22rem .5rem .22rem .45rem; border-radius: 3px; border: 1px solid currentColor; color: var(--rank-0); }
@@ -274,11 +288,20 @@ main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-heig
 .atlas .ingot[data-g="-"] { background: transparent; border: 1px solid var(--line-2); }
 .atlas .evt { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .03em; color: var(--ink-2); white-space: nowrap; }
 .atlas .evt::before { content: ''; width: 7px; height: 7px; border-radius: 1px; background: var(--evt-c, var(--rank-0)); }
-.atlas .evt[data-t="repo"], .atlas .evt[data-t="repo-own"], .atlas .evt[data-t="peer-review"] { --evt-c: var(--tier-basic); }
-.atlas .evt[data-t="github-stars-own"], .atlas .evt[data-t="github-stars"] { --evt-c: var(--tier-fusion); }
-.atlas .evt[data-t="arxiv"], .atlas .evt[data-t="benchmark-result"] { --evt-c: var(--ev-type-arxiv); }
+/* One colour per canonical evidence type, from the generated --ev-type-* tokens. */
+.atlas .evt[data-t="repo"] { --evt-c: var(--ev-type-repo); }
+.atlas .evt[data-t="repo-own"] { --evt-c: var(--ev-type-repo-own); }
+.atlas .evt[data-t="peer-review"] { --evt-c: var(--ev-type-peer-review); }
+.atlas .evt[data-t="github-stars"] { --evt-c: var(--ev-type-github-stars); }
+.atlas .evt[data-t="github-stars-own"] { --evt-c: var(--ev-type-github-stars-own); }
+.atlas .evt[data-t="fusion-recipe"] { --evt-c: var(--ev-type-fusion-recipe); }
+.atlas .evt[data-t="proxy-containment"] { --evt-c: var(--ev-type-proxy-containment); }
+.atlas .evt[data-t="verifier-attestation"] { --evt-c: var(--ev-type-verifier-attestation); }
+.atlas .evt[data-t="benchmark-result"] { --evt-c: var(--ev-type-benchmark-result); }
+.atlas .evt[data-t="arxiv"] { --evt-c: var(--ev-type-arxiv); }
+.atlas .evt[data-t="self-attestation"] { --evt-c: var(--ev-type-self-attestation); }
 .atlas .evt[data-t="social-signal"] { --evt-c: var(--ev-type-social-signal); }
-.atlas .evt[data-t="self-attestation"] { --evt-c: var(--rank-0); }
+
 /* Trust meter: log bar 0–500 with C/B/A/S floor notches */
 .atlas .meter { position: relative; height: 8px; background: var(--ground-2); border: 1px solid var(--line); border-radius: 1px; min-width: 120px; }
 .atlas .meter > i { position: absolute; inset: 0 auto 0 0; background: var(--challenge-steel); }
