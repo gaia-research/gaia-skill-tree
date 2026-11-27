@@ -209,6 +209,12 @@ Lead reading, applied:
 - **#2539 drops the approver model.** No approver list, no `/merge-authorize` grants. Unattended merge authority comes only from the base-branch policy the founder controls (a narrow path allowlist, required checks green, head SHA pinned); everything else waits for the founder's own merge. The Terra findings that still apply under that model (workflow self-modification, check→merge window, policy re-read, rename without source) are still fixed; grant/revoke findings fall away with the grant mechanism.
 - **Terra stays the independent reviewer, but it no longer forces a re-review loop.** After a Terra review, each lead (the Lead, the Rive lead, the Blender lead) decides per finding: fix, fix-and-re-review, or accept with tolerance. Each decision goes in a **decision ledger** in the lane handoff (finding, decision, reason, who decided). A critical correctness or security finding is fixed, or escalated to the founder; it is not tolerated silently. This replaces "findings are fixed and re-reviewed by a fresh Terra run; never self-accepted" in the lane briefs.
 
+**2026-11-27 ~18:10 PST, in session:**
+
+> For blender -- alphabetical is not the way to go for arbor, there is a more organic way of ordering skills--not sure how relevant this is for blender team. I'm not even sure what the blender plan means, please summarize for me. Also note that skill tree updates skills all the time.
+
+Lead reading, applied: P1-MOTION drops alphabetical ordering for Arbor anchors; placement follows Arbor's own organic ordering from its projection (behaviour profiles, interactions, declared edges), never ID order. Because skills change constantly, the art package defines attachment domains, capacity and growth rules, and the runtime assigns live skills to them; no per-skill position is baked into Blender output. Relayed to the Blender lead.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
