@@ -21,11 +21,6 @@
         },
         {
           "level": "1★",
-          "achievedAt": "2026-09-04T00:00:01Z",
-          "source": "demote"
-        },
-        {
-          "level": "1★",
           "achievedAt": "2026-09-09T20:31:08Z",
           "source": "demote"
         },
@@ -52,14 +47,6 @@
       "previousValue": "2★",
       "newValue": "3★",
       "details": "Level updated from 2★ to 3★ per G7 final rankings calibration.",
-      "skillId": "martin-stepanoski/nielsen-heuristics-audit"
-    },
-    {
-      "timestamp": "2026-09-04T00:00:01Z",
-      "action": "demote",
-      "previousValue": "3★",
-      "newValue": "1★",
-      "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
       "skillId": "martin-stepanoski/nielsen-heuristics-audit"
     },
     {

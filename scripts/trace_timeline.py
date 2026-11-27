@@ -47,6 +47,13 @@ TREES_DIR = REPO_ROOT / "skill-trees"
 
 _FROM_TO = re.compile(r"from\s*(\d+)\D*\s*to\s*(\d+)", re.I)
 
+# Exact details text of the placeholder this script synthesizes when the
+# registry node carries no event explaining a rank. Matching it exactly keeps
+# supersession from ever touching an event this script did not write.
+_SYNTH_DETAILS = re.compile(
+    r"^Reconciled to current registry level \d+★ "
+    r"\(registry-side recalibration; no source event recorded\)\.$")
+
 
 def _after(iso_ts: str) -> str:
     """Return an ISO-8601 timestamp one second after ``iso_ts`` (UTC 'Z')."""
@@ -135,6 +142,26 @@ def md_level_events(skill_id: str) -> list[dict]:
     return out
 
 
+def supersededSynth(skill_id: str, timeline: list) -> list[dict]:
+    """Tree events that are synthesized reconciliations now explained by the
+    registry node.
+
+    A reconciliation placeholder (see ``_SYNTH_DETAILS``) stands in for a
+    transition the registry did not yet document. Once the registry node's own
+    timeline documents that same transition (identical previousValue and
+    newValue on a level-change event), keeping both leaves two copies of one
+    transition, and the sourced one contradicts the placeholder's chronology.
+    Only such placeholders are returned; no other event is ever a candidate,
+    and a placeholder with no matching documented transition is kept.
+    """
+    documented = {(ev["previousValue"], ev["newValue"])
+                  for ev in md_level_events(skill_id)}
+    return [e for e in timeline
+            if e.get("skillId") == skill_id
+            and _SYNTH_DETAILS.match(str(e.get("details") or ""))
+            and (_norm(e.get("previousValue")), _norm(e.get("newValue"))) in documented]
+
+
 def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
     """Backfill one skill. Returns (events_added, log_lines)."""
     owner = skill_id.split("/", 1)[0]
@@ -150,6 +177,17 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
     tree = json.loads(tree_path.read_text(encoding="utf-8"))
     timeline = tree.setdefault("timeline", [])
     have = {(e.get("skillId"), e.get("timestamp"), e.get("action")) for e in timeline}
+
+    # Placeholders the registry node now explains are removed before anything
+    # else is derived, so the rest of the run sees the corrected chain.
+    superseded = supersededSynth(skill_id, timeline)
+    for ev in superseded:
+        log.append(f"  {ev.get('timestamp')}  {ev.get('action'):7} "
+                   f"{ev.get('previousValue')}→{ev.get('newValue')}"
+                   f"  (superseded: documented by registry node; removing)")
+    dropIds = {id(e) for e in superseded}
+    if dropIds:
+        timeline = [e for e in timeline if id(e) not in dropIds]
 
     # Level events already on the tree (e.g. the register event) → starting point.
     tree_evs = sorted((e for e in timeline
@@ -185,7 +223,8 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
                    f"{ev['previousValue']}→{ev['newValue']}"
                    f"{'  (reconciled)' if ev.get('_synth') else '  (from registry node)'}")
 
-    if apply and to_add:
+    if apply and (to_add or superseded):
+        tree["timeline"] = timeline
         for ev in to_add:
             timeline.append({k: v for k, v in ev.items() if k != "_synth"} | {"skillId": skill_id})
         timeline.sort(key=lambda e: str(e.get("timestamp", "")))
@@ -206,7 +245,7 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
         with guardCanonicalPath(tree_path):
             tree_path.write_text(json.dumps(tree, indent=2, ensure_ascii=False) + "\n",
                                  encoding="utf-8")
-    return len(to_add), log
+    return len(to_add) + len(superseded), log
 
 
 def drifting_skills() -> list[str]:
@@ -225,7 +264,8 @@ def drifting_skills() -> list[str]:
                           if e.get("skillId") == sid and e.get("newValue")),
                          key=lambda e: str(e.get("timestamp", "")))
             tl = _norm(evs[-1]["newValue"]) if evs else None
-            if _norm(entry.get("level")) != reg[sid] or tl != reg[sid]:
+            if (_norm(entry.get("level")) != reg[sid] or tl != reg[sid]
+                    or supersededSynth(sid, timeline)):
                 out.append(sid)
     return out
 
@@ -253,8 +293,8 @@ def main() -> int:
         for line in log:
             print(line)
         total += added
-    verb = "Appended" if args.apply else "Would append"
-    print(f"\n{verb} {total} missing timeline event(s) across {len(targets)} skill(s).")
+    verb = "Changed" if args.apply else "Would change"
+    print(f"\n{verb} {total} timeline event(s) (appended or superseded) across {len(targets)} skill(s).")
     if not args.apply and total:
         print("Re-run with --apply to write them, then `gaia docs build`.")
     return 0
