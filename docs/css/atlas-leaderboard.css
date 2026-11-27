@@ -104,3 +104,7 @@
 .atlas .lbx-rowmark { position: relative; z-index: 1; flex: none; margin-left: 0; }
 .atlas .lbx-barmark { position: absolute; z-index: 2; margin: 0; padding: .1rem .2rem; background: var(--ground); }
 .atlas .lbx-barmark .cs-rowmark__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Every bar carries its name (founder review, pass 1): inside when the bar is tall enough to
+   hold it, standing above the bar when it is not. */
+.atlas .bar .nm.out { top: auto; bottom: calc(100% + 6px); height: 112px; color: var(--ink-2); font-weight: 500; text-align: start; }
+.atlas .bar.sm .nm.out { bottom: calc(100% + 34px); }

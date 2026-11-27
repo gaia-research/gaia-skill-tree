@@ -127,7 +127,7 @@
         const label = row.name + (v.n > 1 ? ' x' + v.n : '');
         const aria = row.id + ', ' + row.lv + ' stars, ' + tm.toFixed(1) + ' Trust Magnitude, grade ' + row.g + (row.o ? ', Origin' : '') + (v.n > 1 ? ', grouped with ' + (v.n - 1) + ' more' : '');
         return html`<a class="bar ${rankCls(row)} ${height < 34 ? 'sm' : ''}" href="${A.href('dossier', { id: row.id })}" style="height: ${height}px" aria-label="${aria}" data-bar="${index}">
-          <span class="av">${avatarMarkup(row, 24)}</span>${height >= 120 ? html`<span class="nm">${label}</span>` : ''}
+          <span class="av">${avatarMarkup(row, 24)}</span><span class="nm${height >= 72 ? '' : ' out'}">${label}</span>
         </a>${contestMark(state, v, 'lbx-barmark', 'left: ' + (index * 41 + 20) + 'px; bottom: ' + Math.max(0, height - 12) + 'px')}`;
       });
 
