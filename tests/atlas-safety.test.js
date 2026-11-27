@@ -174,4 +174,12 @@ test('grouping uses the exact score shown, never a rounded one', async () => {
   assert.ok(all.includes('>/diagnose<') && all.includes('>/to-tickets<'), '94.92 and 94.82 keep their own bars');
   assert.ok(all.includes('>/same-a x2<'), 'an exact tie groups');
   assert.ok(all.includes('1 grouped'));
+  // The Repo tab shows each skill's repo score, so the grouping follows that score instead:
+  // diagnose and to-tickets tie there (10 each) and group; same-a (30) and same-b (31) split.
+  sandbox.GaiaAtlas.define('repoboard', { parts: { lb: ['leaderboard', {}] }, render: (state, api) => { state.lb.tab = 'repo-own'; return api.parts.lb.render(); } });
+  const repo = await sandbox.GaiaAtlas.renderStatic('repoboard', '');
+  assert.ok(repo.includes('role="tab" type="button" aria-selected="true" data-act="lb.tab" data-tab="repo-own"') || /aria-selected="true"[^>]*data-tab="repo-own"/.test(repo), 'the Repo tab is the active one');
+  assert.ok(repo.includes('>/same-a<') && repo.includes('>/same-b<'), '30 and 31 keep their own bars on Repo');
+  assert.ok(repo.includes('>/diagnose x2<') && !repo.includes('>/to-tickets<'), 'an exact tie on the Repo score groups');
+  assert.ok(repo.includes('1 grouped'));
 });
