@@ -24,6 +24,10 @@ html[data-world="arbor"] .report-page > .report-wrap { display: none !important;
 .arbor-meta { margin: .5rem 0 0; }
 .arbor-pin { font-family: var(--font-mono); font-size: .8rem; overflow-wrap: anywhere; }
 .arbor-relation { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.arbor-neighborhood { display: block; width: min(100%, 42rem); height: auto; background: var(--panel); border: 1px solid var(--line); margin: 1rem 0; }
+.arbor-neighborhood .arbor-edge { stroke: var(--accent); stroke-width: 2; }
+.arbor-neighborhood .arbor-node { fill: var(--ink-2); stroke: var(--panel); stroke-width: 2; cursor: pointer; }
+.arbor-neighborhood .arbor-node:is(.is-selected, :focus-visible) { fill: var(--accent); stroke: var(--ink); stroke-width: 4; }
 @media (min-width: 768px) {
   .arbor-skills { padding: 8rem 3rem 5rem; }
   .arbor-row { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; column-gap: 3rem; }

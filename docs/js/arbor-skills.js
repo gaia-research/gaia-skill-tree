@@ -109,6 +109,24 @@
     const relations = section(root, 'Declared relationships');
     const edges = data.edges.filter(e => e.pairApplicable && (e.pair?.from?.id === id || e.pair?.to?.id === id));
     if (!edges.length) relations.append(node('p', 'No declared relationships in this projection. Other pairs have not necessarily been evaluated.'));
+    if (edges.length && window.GaiaArborScene) {
+      const map = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      map.setAttribute('class', 'arbor-scene-map arbor-neighborhood');
+      map.setAttribute('viewBox', '0 0 800 520');
+      map.setAttribute('role', 'group');
+      map.setAttribute('aria-label', 'Declared neighborhood');
+      const feedback = node('p', 'The highlighted node is this skill.');
+      feedback.setAttribute('role', 'status');
+      relations.append(map, feedback);
+      const peers = [...new Set(edges.flatMap(edge => [edge.pair.from.id, edge.pair.to.id]))]
+        .map(peer => ({ id: peer, label: label(data.byId.get(peer)) }));
+      const scene = window.GaiaArborScene.mount(relations, peers, edges, peer => {
+        if (peer === id) feedback.textContent = 'This node is the current skill.';
+        else if (isPublic(data.byId.get(peer))) location.assign(dossierUrl(peer));
+        else feedback.textContent = 'This subject remains classified.';
+      });
+      scene.select(id);
+    }
     edges.forEach(edge => {
       const from = data.byId.get(edge.pair.from.id), to = data.byId.get(edge.pair.to.id);
       const item = node('div', null, 'arbor-relation');
