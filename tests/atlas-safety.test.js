@@ -183,3 +183,27 @@ test('grouping uses the exact score shown, never a rounded one', async () => {
   assert.ok(repo.includes('>/diagnose x2<') && !repo.includes('>/to-tickets<'), 'an exact tie on the Repo score groups');
   assert.ok(repo.includes('1 grouped'));
 });
+
+// ── Founder pass 3 ──────────────────────────────────────────────────────────
+test('the Trust Methodology page reads its numbers from the live scoring configuration', async () => {
+  const sandbox = fixture(['tm-config.js', 'evidence-provenance.js', 'atlas-core.js', 'atlas-evidence.js']);
+  const TM = sandbox.TM_CONFIG;
+  const page = await sandbox.GaiaAtlas.renderStatic('method', '');
+  for (const key of Object.keys(TM.TYPES)) assert.ok(page.includes('>' + key + '<'), key + ' has a row');
+  assert.ok(page.includes(TM.TYPES['github-stars-own'].formula.replace(/&/g, '&amp;')));
+  assert.ok(page.includes('TM ≥ ' + TM.OVERALL_GRADES[0].floor) && page.includes(String(TM.SUITE_COMPONENT_REPOSITORY_CAP)));
+  // Change the configuration and the page follows: nothing numeric is typed into the view.
+  TM.OVERALL_GRADES.forEach((g) => { if (g.grade === 'S') g.floor = 777; });
+  TM.TYPES.arxiv.weight = 3.25; TM.TYPES.arxiv.cap = 4321;
+  TM.YGGDRASIL_III.suiteRepositoryBaselineCap = 12.5;
+  const changed = await sandbox.GaiaAtlas.renderStatic('method', '');
+  assert.ok(changed.includes('TM ≥ 777') && !changed.includes('TM ≥ 250'));
+  assert.ok(changed.includes('×3.25') && changed.includes('>4321<') && changed.includes('>12.5<'));
+});
+
+test('the Skills filter offers six stars', async () => {
+  const sandbox = fixture(['atlas-core.js', 'atlas-skills.js'], Object.assign({}, FILES, { 'graph/arbor/runtime/index.json': { subjects: [] }, 'graph/arbor/edges.json': { edges: [] } }));
+  const page = await sandbox.GaiaAtlas.renderStatic('skills', '');
+  const text = typeof page === 'string' ? page : Object.values(page).join('');
+  assert.ok(/data-[a-z-]*="l6"/.test(text) && text.includes('6★'), 'a 6★ chip is drawn');
+});

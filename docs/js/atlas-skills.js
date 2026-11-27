@@ -22,7 +22,7 @@
   const LINK = raw('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>');
   const REDACTED = '████████';
   const VIEWS = [['ledger', 'Ledger'], ['plates', 'Specimens'], ['cap', 'By capability'], ['flow', 'Flow']];
-  const FACETS_YGG = [['l5', '5★'], ['l4', '4★'], ['l3', '3★'], ['l2', '2★ and below'], ['suite', '◆ Suite branch'], ['unique', '◉ Unique branch'], ['origin', 'Origin holders']];
+  const FACETS_YGG = [['l6', '6★'], ['l5', '5★'], ['l4', '4★'], ['l3', '3★'], ['l2', '2★ and below'], ['suite', '◆ Suite branch'], ['unique', '◉ Unique branch'], ['origin', 'Origin holders']];
   const FACETS_ARBOR = [['pinned', 'Pinned subjects'], ['rel', 'With declared relations'], ['fusion', '◇ Fusion capability'], ['basic', '○ Basic capability']];
 
   function glyph(s) {
@@ -96,8 +96,8 @@
       if ((f.fusion || f.basic) && !((f.fusion && s.gType === 'fusion') || (f.basic && s.gType === 'basic'))) return false;
       return true;
     }
-    const anyLevel = f.l5 || f.l4 || f.l3 || f.l2;
-    if (anyLevel && !((f.l5 && s.lv === 5) || (f.l4 && s.lv === 4) || (f.l3 && s.lv === 3) || (f.l2 && s.lv <= 2))) return false;
+    const anyLevel = f.l6 || f.l5 || f.l4 || f.l3 || f.l2;
+    if (anyLevel && !((f.l6 && s.lv >= 6) || (f.l5 && s.lv === 5) || (f.l4 && s.lv === 4) || (f.l3 && s.lv === 3) || (f.l2 && s.lv <= 2))) return false;
     if ((f.suite || f.unique) && !((f.suite && s.br === 'suite') || (f.unique && s.br === 'unique'))) return false;
     if (f.origin && !s.o) return false;
     return true;
@@ -307,7 +307,16 @@
     else countLabel = 'Showing ' + rows.length + ' of ' + state.total + ' named skills on the record';
 
     let body;
-    if (!rows.length) {
+    // Six stars exist as a rank (Apex on the Suite branch, Impossible on the Unique branch) and
+    // nobody holds one yet. Asking for them shows the empty seat; a 6★ record replaces it by itself.
+    const sixHeld = source.some(function (s) { return s.lv >= 6; });
+    if (!arbor && state.f.l6 && !sixHeld && !rows.length && !state.q.trim()) {
+      body = html`<div class="apex-seat" role="status" aria-label="Apex, six stars, unclaimed">
+        <div class="apex-seal"><img src="${A.medallion(6, 'suite')}" alt="" width="148" height="148" loading="lazy"></div>
+        <div class="stack gap-1"><span class="sk-name apex-name">Apex · 6★</span><span class="small">Unclaimed</span><span class="fine">Six predicates, all at once</span></div>
+        <p class="fine apex-note">Apex is the sixth star on the Suite branch; on the Unique branch it is called Impossible. No skill holds either today. <a class="link" href="${A.url('trust/')}#m5">Read the six predicates</a></p>
+      </div>`;
+    } else if (!rows.length) {
       body = html`<div class="empty"><h2 class="h3">Nothing on the record matches${state.q.trim() ? ' "' + state.q.trim() + '"' : ' these filters'}</h2><p class="small empty-note">Try a contributor handle or a capability name. Generic capabilities without a named implementation live in the <a class="link" href="${A.href('starless')}">Starless index</a>.</p><button class="btn btn-ghost" type="button" data-act="clear">Clear search and filters</button></div>`;
     } else if (view === 'plates') {
       body = html`<div class="plates">${rows.map(function (s) { return plateCard(s, arbor); })}</div>`;
