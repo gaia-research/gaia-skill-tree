@@ -524,6 +524,10 @@ class TestTMConfigJS:
         """named/index.html must load tm-config.js before plaque.js."""
         tm_idx = NAMED_HTML.find("tm-config.js")
         plaque_idx = NAMED_HTML.find("plaque.js")
+        if plaque_idx == -1:
+            # The redesigned Skills page draws its own rows and does not load plaque.js;
+            # the ordering rule only binds a page that does.
+            return
         assert tm_idx != -1, "tm-config.js not found in named/index.html"
         assert tm_idx < plaque_idx, "tm-config.js must be loaded before plaque.js"
 

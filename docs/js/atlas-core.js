@@ -474,7 +474,8 @@
             lv: level,
             br: entry.branch === 'unique' ? 'unique' : (entry.branch === 'suite' ? 'suite' : 'standard'),
             tm: typeof entry.trustMagnitude === 'number' ? entry.trustMagnitude : null,
-            gr: entry.overallTrustGrade || '-',
+            // Only the four metals are grades; anything else (including the word 'ungraded') is none.
+            gr: grades[entry.overallTrustGrade] !== undefined && entry.overallTrustGrade !== '-' ? entry.overallTrustGrade : '-',
             o: entry.origin === true,
             g: generic,
             gName: generics[generic] ? generics[generic].name : generic,

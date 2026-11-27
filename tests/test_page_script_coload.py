@@ -39,7 +39,9 @@ def explorerPages() -> list[Path]:
 def test_explorer_pages_are_discovered() -> None:
     names = {page.relative_to(DOCS).as_posix() for page in explorerPages()}
     # Guard against the scan silently matching nothing.
-    assert {"index.html", "named/index.html", "badges/index.html", "meta.html"} <= names
+    # named/index.html left this set with the redesign: Skills links to the dossier page
+    # (named/report.html) instead of opening the explorer overlay.
+    assert {"index.html", "badges/index.html", "meta.html"} <= names
     assert any(name.startswith("u/") for name in names)
 
 
