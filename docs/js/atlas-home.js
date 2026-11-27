@@ -386,13 +386,13 @@
     const tab = state.tab;
     let body;
     if (tab === 'submit') {
-      body = html`<div class="code" role="group" aria-label="Submit commands"><span class="ln"><span class="c-cmd">gaia</span> push   <span class="c-cmt"># proposes your structure to canon</span></span><span class="ln c-cmt"># curators review topology, then evidence</span><span class="ln c-cmt"># rank is assigned by canon, never self-declared</span></div>
+      body = html`<div class="code" role="group" aria-label="Submit commands">${A.copyButton('Copy the submit commands')}<span class="ln"><span class="c-cmd">gaia</span> push   <span class="c-cmt"># proposes your structure to canon</span></span><span class="ln c-cmt"># curators review topology, then evidence</span><span class="ln c-cmt"># rank is assigned by canon, never self-declared</span></div>
         <p class="fine">A pushed skill appears in both Trees once canon accepts it. Arbor pins it separately. <a class="link" href="${A.href('submit')}">How to submit ${ARROW}</a></p>`;
     } else if (tab === 'prompt') {
-      body = html`<div class="code code-wrap" role="group" aria-label="Agent prompt"><span class="ln">Read https://gaiaskilltree.com/llms.txt, then scan this repository with the Gaia CLI and tell me which skills I hold, which fusions I am one prerequisite away from, and what evidence would raise each skill's Trust Magnitude.</span></div>
+      body = html`<div class="code code-wrap" role="group" aria-label="Agent prompt">${A.copyButton('Copy the agent prompt')}<span class="ln">Read https://gaiaskilltree.com/llms.txt, then scan this repository with the Gaia CLI and tell me which skills I hold, which fusions I am one prerequisite away from, and what evidence would raise each skill's Trust Magnitude.</span></div>
         <p class="fine">Works with any agent that can run a shell and read a URL.</p>`;
     } else {
-      body = html`<div class="code" role="group" aria-label="Install commands"><span class="ln c-cmt"># install, then read your own repo</span><span class="ln"><span class="c-cmd">curl</span> -fsSL https://gaiaskilltree.com/install.sh | sh</span><span class="ln"><span class="c-cmd">gaia</span> init</span><span class="ln"><span class="c-cmd">gaia</span> scan   <span class="c-cmt"># skills and fusions you already hold</span></span><span class="ln"><span class="c-cmd">gaia</span> tree   <span class="c-cmt"># renders your tree locally</span></span></div>
+      body = html`<div class="code" role="group" aria-label="Install commands">${A.copyButton('Copy the install commands')}<span class="ln c-cmt"># install, then read your own repo</span><span class="ln"><span class="c-cmd">curl</span> -fsSL https://gaiaskilltree.com/install.sh | sh</span><span class="ln"><span class="c-cmd">gaia</span> init</span><span class="ln"><span class="c-cmd">gaia</span> scan   <span class="c-cmt"># skills and fusions you already hold</span></span><span class="ln"><span class="c-cmd">gaia</span> tree   <span class="c-cmt"># renders your tree locally</span></span></div>
         <p class="fine">Nothing leaves your machine until you run gaia push. <a class="link" href="${A.href('start')}">Getting started ${ARROW}</a></p>`;
     }
     const tabs = [['install', 'Install the CLI'], ['submit', 'Submit a repo'], ['prompt', 'Prompt your agent']];

@@ -465,6 +465,44 @@
     return url('assets/origin-wreath-gold.svg');
   }
 
+  // ── Copy ────────────────────────────────────────────────────────────────
+  /**
+   * The copy button for the code or prompt block it sits in (.code or pre). One page-wide
+   * handler serves every such button, so a block is copyable before and after hydration.
+   * What is copied is what a person would type: prompts ($) and comments are left out.
+   */
+  function copyButton(label) {
+    return html`<button class="copy copy-block" type="button" data-copy aria-label="${label || 'Copy'}">Copy</button>`;
+  }
+
+  function copyText(block) {
+    const lines = block.querySelectorAll('.ln');
+    const read = function (node) {
+      const clone = node.cloneNode(true);
+      Array.prototype.forEach.call(clone.querySelectorAll('.c, .c-cmt, .p, [data-copy]'), function (drop) { drop.remove(); });
+      return clone.textContent.replace(/\s+$/, '');
+    };
+    if (!lines.length) return read(block).trim();
+    return Array.prototype.map.call(lines, read).filter(function (line) { return line.trim(); }).join('\n');
+  }
+
+  if (hasDom) {
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest && event.target.closest('button[data-copy]');
+      if (!button) return;
+      const block = button.closest('.code, pre');
+      const text = button.getAttribute('data-copy') || (block ? copyText(block) : '');
+      if (!text) return;
+      const done = function (word) {
+        button.textContent = word;
+        window.setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Copy failed'); });
+      } catch (error) { done('Copy failed'); }
+    });
+  }
+
   // ── Contested mark (Yggdrasil IV) ───────────────────────────────────────
   // An admitted, unresolved challenge marks a skill as contested. The mark and its wording
   // come from challenge-surfaces.js and trust-lifecycle.js; standing itself does not move.
@@ -584,6 +622,7 @@
     html: html,
     raw: raw,
     esc: esc,
+    copyButton: copyButton,
     morph: morph,
     define: define,
     part: part,

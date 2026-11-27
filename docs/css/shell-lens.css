@@ -763,8 +763,11 @@ nav#site-nav {
   position: fixed;
   top: var(--gaia-nav-height);
   right: 0;
-  bottom: 0;
   left: 0;
+  /* The nav's backdrop-filter makes the nav this sheet's containing block, so "bottom: 0"
+     would end at the nav's own edge. Size the sheet from the viewport instead. */
+  height: calc(100vh - var(--gaia-nav-height));
+  height: calc(100dvh - var(--gaia-nav-height));
   z-index: 196;
   background: var(--ground);
   border-top: 1px solid var(--line);

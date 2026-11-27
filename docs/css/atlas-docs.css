@@ -108,3 +108,11 @@
 @media (max-width: 1100px) { .atlas .prose .toc-inline { display: block; } }
 .atlas .prose .section { padding-block: 0; }
 .atlas .otp a { min-height: 0; line-height: 1.35; overflow-wrap: anywhere; }
+/* Code blocks in the articles get their copy button from js/ui.js; here it takes the board's form. */
+.atlas .prose .pre-wrap { position: relative; }
+.atlas .prose .copy-btn { position: absolute; top: .5rem; right: .5rem; width: auto; height: auto; min-height: 32px; padding: 0 .65rem; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .04em; opacity: 1; display: inline-flex; align-items: center; transform: none; box-shadow: none; }
+.atlas .prose .copy-btn > * { display: none; }
+.atlas .prose .copy-btn::after { content: 'Copy'; }
+.atlas .prose .copy-btn.copied::after { content: 'Copied'; }
+.atlas .prose .copy-btn:hover { color: var(--ink); border-color: var(--accent); background: var(--panel); }
+.atlas .prose .pre-wrap pre { padding-right: 5rem; }

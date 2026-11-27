@@ -38,7 +38,9 @@
           const s = reg.byId[n.id];
           const shown = s && !s.redacted ? s : null;
           return Object.assign({}, n, {
-            rank: shown ? A.rankWord(shown.lv, shown.br) + ' · rank ' + shown.lv + ' of 6' : '',
+            rank: shown ? A.rankName(shown.lv, shown.br) : '',
+            lv: shown ? shown.lv : 0,
+            br: shown && shown.br === 'unique' ? 'unique' : 'suite',
             skill: shown ? (shown.title || '/' + shown.slug) : '',
             dossier: !!shown,
           });
@@ -73,7 +75,7 @@
       </aside>
 
       <section class="ab-sec" aria-labelledby="ab-record-h">
-        <div class="plate"><span class="pl-mark">II</span><i class="pl-sep"></i><span>On the Record Today</span><i class="pl-rule"></i></div>
+        <div class="plate"><span class="pl-mark pl-num">II</span><i class="pl-sep"></i><span>On the Record Today</span><i class="pl-rule"></i></div>
         <h2 class="ab-h" id="ab-record-h">A registry, not a marketplace.</h2>
         <dl class="ab-tally" aria-label="What is on the record today">
           <div class="tc"><dt>Generic refs</dt><dd>${t.generics}</dd></div>
@@ -90,14 +92,14 @@
       </section>
 
       <section class="ab-sec" aria-labelledby="ab-trust-h">
-        <div class="plate"><span class="pl-mark">III</span><i class="pl-sep"></i><span>What Makes It Last</span><i class="pl-rule"></i></div>
+        <div class="plate"><span class="pl-mark pl-num">III</span><i class="pl-sep"></i><span>What Makes It Last</span><i class="pl-rule"></i></div>
         <h2 class="ab-h" id="ab-trust-h">Built so the record outlives the repo.</h2>
         <p class="ab-lede ab-gap">Four guarantees the record makes to anyone reading it.</p>
         ${TRUST}
       </section>
 
       <section class="ab-sec" aria-labelledby="ab-names-h">
-        <div class="plate"><span class="pl-mark">IV</span><i class="pl-sep"></i><span>Why These Names</span><i class="pl-rule"></i></div>
+        <div class="plate"><span class="pl-mark pl-num">IV</span><i class="pl-sep"></i><span>Why These Names</span><i class="pl-rule"></i></div>
         <h2 class="ab-h" id="ab-names-h">The tools that taught Gaia what to keep.</h2>
         <p class="lede ab-gap">These developers don’t work on Gaia. Their public tools are part of why it exists. Gaia catalogued each one by evidence, handle attached — their words below, from their own sources.</p>
         <div class="ab-names">${state.names.map(function (n) {
@@ -106,7 +108,7 @@
               <img class="ab-av" src="${A.avatar(n.h, 112)}" alt="" width="56" height="56" loading="lazy" decoding="async">
               <div class="stack ab-who">
                 <a class="ab-handle" href="${A.href('profile', { handle: n.h })}">@${n.h}</a>
-                ${n.rank ? html`<span class="hud ab-rank">${n.rank}</span>` : ''}
+                ${n.rank ? html`<span class="hud ab-rank" data-l="${n.lv}" data-b="${n.br}">${n.rank}</span>` : ''}
                 ${n.dossier ? html`<a class="small ab-skill" href="${A.href('dossier', { id: n.id })}">${n.skill}</a>` : ''}
                 <a class="ab-src" href="${n.src}" rel="noopener">${n.srcLabel} ↗</a>
               </div>
@@ -119,7 +121,7 @@
       <section class="ab-sec" aria-labelledby="ab-cta-h">
         <div class="ab-contrib">
           <div>
-            <div class="plate"><span class="pl-mark">V</span><i class="pl-sep"></i><span>Put your work on the record</span><i class="pl-rule"></i></div>
+            <div class="plate"><span class="pl-mark pl-num">V</span><i class="pl-sep"></i><span>Put your work on the record</span><i class="pl-rule"></i></div>
             <h2 class="ab-cta-h" id="ab-cta-h">Bring a repo. Earn a <em>name</em>.</h2>
             <p class="lede">Build skills for agents? Point the CLI at your repo, scan, and push. If the evidence holds, you earn a named entry — your handle, in Honor Red.</p>
             <div class="row wrapx ab-actions">
@@ -130,13 +132,13 @@
           </div>
           <figure class="ab-shell" aria-label="Steps to contribute">
             <figcaption>~/your-repo</figcaption>
-            <div class="code"><span class="ln"><span class="c"># install, then point it at your repo</span></span><span class="ln"><span class="p">$</span> gaia init <span class="f">--user</span> &lt;your-handle&gt;</span><span class="ln"><span class="p">$</span> gaia scan</span><span class="ln"><span class="p">$</span> gaia appraise</span><span class="ln"><span class="p">$</span> gaia push   <span class="c"># opens a draft batch for review</span></span></div>
+            <div class="code">${A.copyButton('Copy the commands')}<span class="ln"><span class="c"># install, then point it at your repo</span></span><span class="ln"><span class="p">$</span> gaia init <span class="f">--user</span> &lt;your-handle&gt;</span><span class="ln"><span class="p">$</span> gaia scan</span><span class="ln"><span class="p">$</span> gaia appraise</span><span class="ln"><span class="p">$</span> gaia push   <span class="c"># opens a draft batch for review</span></span></div>
           </figure>
         </div>
       </section>
 
       <section class="ab-sec" aria-labelledby="ab-tl-h">
-        <div class="plate"><span class="pl-mark">VI</span><i class="pl-sep"></i><span>How I Got Here</span><i class="pl-rule"></i></div>
+        <div class="plate"><span class="pl-mark pl-num">VI</span><i class="pl-sep"></i><span>How I Got Here</span><i class="pl-rule"></i></div>
         <h2 class="ab-h" id="ab-tl-h">A decade across IT, EdTech, and AI.</h2>
         <p class="lede ab-gap">Mechanical engineer by training. Systems architect by trade. Currently reading for an M.Eng. in AI at UP Diliman, building Gaia in the open in between.</p>
         ${TIMELINE}

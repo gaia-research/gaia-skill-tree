@@ -101,9 +101,23 @@
 .atlas .ab-gap { margin-top: 1rem; }
 .atlas .ab-name:focus { outline: none; }
 .atlas .ab-who { gap: .25rem; min-width: 0; }
-.atlas .ab-rank { color: var(--apex-gold); }
+/* Rank reads as its name and star glyphs in the rank's own colour, as everywhere in Yggdrasil. */
+.atlas .ab-rank { color: var(--ink-3); }
+.atlas .ab-rank[data-l="1"] { color: var(--rank-1); }
+.atlas .ab-rank[data-l="2"] { color: var(--rank-2); }
+.atlas .ab-rank[data-l="3"] { color: var(--rank-3); }
+.atlas .ab-rank[data-l="4"] { color: var(--rank-4); }
+.atlas .ab-rank[data-l="5"] { color: var(--rank-5); }
+.atlas .ab-rank[data-l="6"] { color: var(--rank-6); }
+.atlas .ab-rank[data-l="4"][data-b="unique"] { color: var(--rank-4-unique-ink); }
+.atlas .ab-rank[data-l="5"][data-b="unique"] { color: var(--rank-5-unique-ink); }
+.atlas .ab-rank[data-l="6"][data-b="unique"] { color: var(--rank-6-unique); }
 :root[data-world="arbor"] .atlas .ab-rank { display: none; }
 .atlas .ab-skill { color: var(--ink); text-decoration: none; }
 .atlas .ab-skill:hover { text-decoration: underline; text-underline-offset: 3px; }
 .atlas .ab-actions { gap: .75rem; margin-top: 1.75rem; }
 .atlas .ab-reach { margin-top: 2.5rem; }
+/* Roman numerals are set in the display face: the HUD face draws V close to U, so IV, V and
+   VI misread as IU, U and UI (founder review, pass 1). */
+.atlas .plate .pl-num, .atlas .ab-trust .nu, .atlas .ab-meta .pl-num { font-family: var(--f-display); font-size: 1.05rem; letter-spacing: .06em; text-transform: none; line-height: 1; }
+.atlas .ab-trust .nu { font-style: italic; font-size: 1.2rem; }
