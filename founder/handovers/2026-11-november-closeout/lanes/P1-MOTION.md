@@ -6,15 +6,15 @@ Times are Philippine time (the machine's `PST`, UTC+8) unless marked UTC.
 
 ## Status
 
-**PLAN WRITTEN, 2026-11-27 17:00 (09:00 UTC). Export work BLOCKED on one founder action; contract work continues.**
+**2026-11-27 18:05 (10:05 UTC): deliverables 1 and 2 pushed; Terra round 1 returned FAIL with 13 findings, all being fixed (Decision ledger). Deliverables 3 to 5 are BLOCKED on one founder action (the Drive sources).**
 
 | Field | Value |
 |---|---|
 | PR | [#2540](https://github.com/gaia-research/gaia-skill-tree/pull/2540), draft, base `dev/november-2026-cosmetics` |
-| HEAD SHA | plan `5da4c5aba`; later milestones under Receipts |
-| Verification receipt | none yet (nothing to verify) |
-| Terra receipt | none yet |
-| State | `BLOCKED: drive sources` for deliverables 3 to 5. Deliverables 1 and 2 are in progress. |
+| HEAD SHA | see Receipts for the SHA each check ran against |
+| Verification receipt | see Receipts |
+| Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor. Fixes in progress; one scoped re-check follows |
+| State | `BLOCKED: drive sources` for deliverables 3 to 5. Deliverables 1 and 2: fixing round 1 findings. |
 
 **The blocker, precisely.** The A1 Blender sources exist only in the founder's Drive archive (gaia-research PR #338, "Editable sources"). No copy is on this machine (searched Spotlight and the worktrees, archive, Documents and Downloads for `*.blend`, `*.glb`, `*.gltf`: none). `rclone lsd Gdrive:` still fails with `invalid_grant` at 16:55. Per update 1, I do not work around it. Either of these unblocks the lane:
 
@@ -34,7 +34,7 @@ I verify each hash against #338 before opening anything. `hall-stage.blend` (A2)
 
 - **Only Arbor has a Blender source.** A1 was authored in Blender 4.3.2: an eight-trace trunk, five depth-plane collections, terminal pads, angled ground traces; one geometry with a Hell material variant plus Hell-only filament, rings and shards; a GLB of the default trace geometry.
 - **Yggdrasil has no Blender source.** The brief scopes this lane to "the web export and the graph-anchor contract, built from those sources". Authoring a Yggdrasil world would be new production, so it is a follow-up.
-- **Real Arbor projection today** (counted 2026-11-27): behavioural profiles for 44 subjects from 13 contributors, 45 pinned subjects, 3 declared edges with `pairsEvaluated: 0` (`registry/arbor/`). By doctrine every canonical skill is an Arbor subject (`registry/arbor/README.md`); the retrieval index lists 483. The scene will have fewer anchors than subjects, so the overflow rule carries real weight. *Correction: the first version of this plan said "13 behavioural profiles". That was the lead's miscount (13 is the number of contributor folders). Worker A caught the mismatch against `EXPERIENCE-MANIFESTS.md`.*
+- **Real Arbor projection today** (counted 2026-11-27): behavioural profiles for 44 subjects from 13 contributors, 45 pinned subjects, 3 declared edges with `pairsEvaluated: 0` (`registry/arbor/`). By doctrine every canonical skill is an Arbor subject (`registry/arbor/README.md`); the total has not been counted by this lane (the named-skill retrieval index holds 483 documents). Anchor counts are unmeasured; if the population bound to the scene exceeds its capacity, the overflow rule applies. *Correction: the first version of this plan said "13 behavioural profiles". That was the lead's miscount (13 is the number of contributor folders). Worker A caught the mismatch against `EXPERIENCE-MANIFESTS.md`.*
 - **Tools:** Blender 5.2.2 LTS answers on `127.0.0.1:9876` (read-only query returned in under a second; glTF exporter and ffmpeg present; idle RSS 45 MB). The `blender` MCP server's tools did **not** load into this session, so workers drive the same add-on socket with a small client script. `ffmpeg` and `cwebp` are installed. `gltf-transform` and `gltfpack` are not; nothing gets installed unless a measurement calls for compression.
 
 ## Deliverables before the Phase II deadline
@@ -79,8 +79,9 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Seat | Model | Effort | Task | Outcome |
 |---|---|---|---|---|
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
-| Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | dispatched 17:10 |
-| Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | dispatched 17:10 |
+| Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | done in one pass (about 102k tokens). Lead corrected three points (ledger L1 to L3). Committed `f13e08718` |
+| Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | done (about 89k tokens), then one resumed pass for two GLB hardening fixes (ledger L4). Committed `d6c78f86b`, `219d1c91a` |
+| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review, round 1 (deliverables 1 and 2) | FAIL with 13 findings at `219d1c91a`, exit 0, about 12 minutes. Preflight at 17:12 answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
 
 ## Decision ledger
 
@@ -90,8 +91,37 @@ Founder ruling 2026-11-27 ~17:35 (relayed by the Lead, recorded in `CAMPAIGN.md`
 |---|---|---|---|---|
 | L1 | Lead review of Worker A's draft | Live Arbor count wrong ("13 profiles"), inherited from the lead's own spec | fixed | Real counts are 44 profiled subjects, 45 pins, 3 edges; corrected in the contract, the spec and this plan |
 | L2 | Lead review of Worker A's draft | Decision D7 sent reduced motion to the poster, which disagrees with `MOTION-AND-ACCESS.md` §2 (still frame, repaint on input) | fixed | The existing document governs; reduced motion now keeps the rung |
+| L4 | Lead review of Worker B's validator | An anchor node stored as a `matrix` was read as sitting at the origin; a duplicated node name resolved silently to its first occurrence | fixed | Both could let a wrong GLB pass or fail misleadingly. Now rule 10 failures with tests (`219d1c91a`) |
+| T1-F1 | Terra round 1, critical | Contract asserted the scene "will hold fewer anchors" than subjects while anchor counts are unmeasured, and called the 483-document named-skill index a subject count | fix, re-check | The lead's own wording. A false certainty in a contract is a truthfulness defect |
+| T1-F2 | Terra round 1, critical | GLB check stopped after the JSON chunk: a truncated BIN chunk passed; asset version and scene membership unchecked | fix, re-check | A malformed GLB must not pass a check the contract leans on |
+| T1-F3 | Terra round 1, critical | `NaN` translation passed the position comparison | fix, re-check | Strict JSON parsing and finite-number guards |
+| T1-F4 | Terra round 1, critical | Append-only check let an anchor move by 0.0000005 inside one version | fix, re-check | The lead's spec had set a 1e-6 tolerance; that contradicts "never moved". Numbers are now canonical at six decimals and compared exactly |
+| T1-F5 | Terra round 1, major | `source.glb` hash and byte length were optional | fix | Both are now required and always compared with `--glb` |
+| T1-F6 | Terra round 1, major | Appending an anchor without raising `revision` passed | fix | The versioning rule is now enforced |
+| T1-F7 | Terra round 1, major | Malformed GLB JSON (`translation: "bad"`) raised `TypeError` | fix | Type guards; malformed input is a reported failure |
+| T1-F8 | Terra round 1, major | Contract claimed graph data "cannot enter through the art side"; the validator only checks keys in the anchors file | fix | Claim narrowed; GLB `extras` now scanned; whole-package inspection becomes an explicit acceptance step |
+| T1-F9 | Terra round 1, major | Camera scale or field of view not required by the schema | fix | Schema now ties `orthoScale` or `fovDegrees` to the projection |
+| T1-F10 | Terra round 1, major | The "+N" overflow marker sat on an anchor that also carried a node | fix (design change), re-check | Each domain now reserves one `overflow` anchor that never carries a node; capacity counts slotted anchors only |
+| T1-F11 | Terra round 1, major | Contract's validator paragraph overstated the guarantees | fix | Rewritten as the exact rule list after the code changes |
+| T1-F12 | Terra round 1, major | Generative grammar and compressed-asset strategy from #2463 neither specified nor named as follow-ups | fix | Contract gains a named follow-ups section; the plan already listed the grammar |
+| T1-F13 | Terra round 1, minor | Helper parameter named `tmp_path` in the tests | fix | Trivial rename |
+| T1-N1 | Terra round 1, not checked | "No Yggdrasil Blender source exists" cannot be proven from this checkout | fix | Reworded to what the lane knows: none in this repository or in gaia-research PR 338 |
 | L3 | Lead review of Worker A's draft | Status header said the contract moves no asset into `docs/assets/`, while this PR plans derivatives there | fixed | Reworded to "wires no asset into a page" |
 
 ## Receipts
 
 Appended per milestone: commands, exit codes, who checked what, Terra verdict.
+
+### Deliverables 1 and 2, at `219d1c91a` (2026-11-27 17:50)
+
+| Check | Command | Result | Run by |
+|---|---|---|---|
+| Validator tests | `python -m pytest tests/test_scene_anchors.py -q` | exit 0, `51 passed` | Worker B, then the lead again before the commit |
+| Lint gate | `python scripts/check_ruff.py --base origin/dev/november-2026-cosmetics` | exit 0, `PASSED: Ruff multi-tier gate passed`, 0 baseline additions | Worker B; the lead ran it at `d6c78f86b` |
+| Schema is valid 2020-12 | `jsonschema.Draft202012Validator.check_schema` | passed | Worker B |
+| Contract links, banned word, hex values | lead's link loop and greps on `BLENDER-CANON.md` | 0 broken links, no match | lead |
+| Validator against a real export | not run | no real GLB or anchors file exists yet (sources blocked) | n/a |
+
+Terra round 1 ran against this SHA and failed it (13 findings, Decision ledger rows T1-F1 to T1-N1). Re-check plan: after the fixes land, one scoped Terra re-check of the four critical findings and the overflow design change. No further rounds unless that re-check finds a critical defect.
+
+Not run: the full test suite and `build_docs.py --check` (RAM; CI runs them on the PR). The review contract and Terra's raw output are kept outside git in `~/gaia-archive/november-closeout-2026-11/reviews/P1-MOTION/`.
