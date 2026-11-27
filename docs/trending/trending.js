@@ -129,7 +129,9 @@
     if (result.generatedAt) {
       var freshness = document.createElement('p');
       freshness.className = 'trending-count-line';
-      freshness.textContent = 'Updated ' + result.generatedAt + ' · ' + window + ' window';
+      var when = new Date(result.generatedAt);
+      freshness.textContent = 'Rolling ' + window + ' window · updated ' + (isNaN(when) ? result.generatedAt :
+        when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
       trendingList.appendChild(freshness);
     }
 

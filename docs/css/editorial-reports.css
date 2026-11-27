@@ -25,6 +25,18 @@
 .editorial-meta .meta-report-grid > .meta-report-card:first-of-type .meta-report-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .editorial-trending .trending-cards, .editorial-trending .ascended-list, .editorial-trending .contested-list { gap: 0; }
 .editorial-trending .trending-card, .editorial-trending .ascended-card, .editorial-trending .contested-bucket { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 1.5rem 0; }
+/* One column and one row grammar across Meta, Weekly and Trending. */
+.editorial-meta .process-hero, .editorial-meta .process-section, .editorial-trending .trending-hero, .editorial-trending div.trending-standings { max-width: 58rem; margin-inline: auto; }
+.editorial-meta .process-hero, .editorial-meta .process-section, .editorial-trending .trending-hero { padding-inline: 0; }
+.editorial-trending .trending-hero .process-lede { margin-inline: 0; }
+.editorial-trending .trending-arbor a { color: var(--apex-gold); }
+.editorial-trending .trending-main { max-width: 62rem; padding-inline: 2rem; }
+.editorial-meta .process-actions a[href="reports/"], .editorial-meta .process-actions a[href="trending/"], .editorial-meta .process-actions a[href="changelog/"] { display: none; }
+.editorial-trending .trending-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.5rem; padding-inline: 0; }
+.editorial-trending .trending-rank { justify-self: start; }
+.editorial-trending .trending-count-line { margin: 0 0 .5rem; font: .8rem/1.5 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.editorial-trending section.trending-list-section, .editorial-trending section.trending-section { padding-inline: 0; }
+@media (max-width: 700px) { .editorial-trending .trending-card { grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; } }
 html[data-world="arbor"] .editorial-header h1, html[data-world="arbor"] .editorial-meta .meta-report-title, html[data-world="arbor"] .editorial-weekly .rr-title { font-family: var(--font-body); font-stretch: 75%; font-weight: 600; }
 @media (max-width: 700px) {
   .editorial-weekly .reports-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
