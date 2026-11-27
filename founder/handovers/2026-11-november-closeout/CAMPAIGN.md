@@ -233,6 +233,12 @@ Lead reading, applied: the canvas at `https://claude.ai/artifact/8LmXZkYNH2Hggis
 
 Lead reading, applied: Arbor's green standard palette is retired; Arbor's default is Heaven, with Hell (already correct) and Ultra. Canonical values read from `gaia-skill-heaven@39b6489` (`packages/site/DESIGN.md`, `src/styles/system.css`); one conflict there (Hell surface hue rose in DESIGN.md vs amber in system.css) is flagged to the founder. Instruction to both leads: `lanes/ARBOR-PALETTE.update.md`.
 
+**2026-11-27 evening PST, in session:**
+
+> Update: all visual reviews (non-code) does not need terra's go, it needs the claude lead's stamp of approval. Reason: claude taste is the reason I am using claude. Have them use their eyes.
+
+Lead reading, applied: Terra reviews code only. Visual work (renders, posters, recordings, page layout and fidelity to the stamped design) is approved by the lane's Claude lead looking at the actual images or rendered pages, with the stamp recorded in the handoff (what was looked at, verdict, what changed). The Lead looks too before calling a lane ready. The founder's preview remains the final stamp for anything reaching `main`.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
