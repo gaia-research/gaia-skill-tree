@@ -622,7 +622,7 @@
 
     // Metrics chips — same as se-ev-card
     const chips = [];
-    if (ev.stars)     chips.push('<span class="se-ev-metric">★ ' + formatK(ev.stars) + '</span>');
+    if (ev.stars)     chips.push('<span class="se-ev-metric" title="GitHub stars" aria-label="' + formatK(ev.stars) + ' GitHub stars">★ ' + formatK(ev.stars) + '</span>');
     if (ev.views)     chips.push('<span class="se-ev-metric">👁 ' + formatK(ev.views) + '</span>');
     if (ev.citations) chips.push('<span class="se-ev-metric">📄 ' + ev.citations + ' cit.</span>');
     if (ev.reviewers) chips.push('<span class="se-ev-metric">' + ev.reviewers + ' reviewers</span>');

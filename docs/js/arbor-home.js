@@ -121,5 +121,13 @@
     if (arbor) { load().then(selectFromHash); }
   }
   sync();
-  if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(sync);
+  // After a user-initiated world switch, move focus to the new world's main heading.
+  function focusHeading(detail) {
+    if (!detail || detail.source !== 'user') return;
+    const heading = document.getElementById(detail.world === 'arbor' ? 'arbor-home-title' : 'heroTreeTitle');
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(function (detail) { sync(); focusHeading(detail); });
 }());

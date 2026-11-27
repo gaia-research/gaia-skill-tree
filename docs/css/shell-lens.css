@@ -1063,3 +1063,29 @@
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Arbor shows no stars or rank colour on the remaining legacy routes
+   (Evidence, About, weekly report pages). Rank chips are hidden; report
+   rank changes read as a neutral word. Repo-star counts are GitHub data and
+   stay; the Evidence explorer labels them "GitHub stars".
+   ========================================================================== */
+:root[data-world="arbor"] :is(.evidence-page, .about-page) .rank-badge {
+  display: none;
+}
+:root[data-world="arbor"] .rt-level {
+  font-size: 0;
+}
+:root[data-world="arbor"] .rt-level::after {
+  content: "\2014";
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+:root[data-world="arbor"] .rt-rankchange {
+  font-size: 0;
+}
+:root[data-world="arbor"] .rt-rankchange::after {
+  content: "Rank changed";
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
