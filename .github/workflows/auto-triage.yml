@@ -75,6 +75,7 @@ jobs:
     needs: classify
     if: needs.classify.outputs.is_bot == 'true' && needs.classify.outputs.has_legendary == 'false'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pull-requests: write
     steps:
