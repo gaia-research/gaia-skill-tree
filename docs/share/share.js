@@ -141,7 +141,7 @@
       var symbol = TIER_SYMBOL[type] || '○';
       var levelStr = m.level || '?';
       var starNum = parseStars(levelStr);
-      var star = (starNum !== null && starNum > 0) ? ' ' + levelStr : '';
+      var star = (starNum !== null && starNum > 0 && !isArbor()) ? ' ' + levelStr : '';
       var label = symbol + ' ' + sid + star;
       var connector = isLast ? '└── ' : '├── ';
 
@@ -338,16 +338,35 @@
     }
     var block = manifest.map(function (e) { return installCommand(e); }).join('\n');
     btn.removeAttribute('disabled');
-    btn.addEventListener('click', function () {
+    btn.onclick = function () {
       copyText(block, btn, 'Copy all');
-    });
+    };
   }
 
   /* ── Main render ─────────────────────────────────────────── */
 
-  function renderBundle(bundle) {
+  function isArbor() {
+    return document.documentElement.getAttribute('data-world') === 'arbor';
+  }
+
+  var current = null;
+
+  function renderValidation(skipped, source) {
+    var el = document.getElementById('share-validation');
+    if (!el) return;
+    var msg = 'Structure check passed for ' + source + '. Sources are not fetched and levels are as the sharer reported them.';
+    if (skipped && skipped.length) {
+      msg += ' ' + skipped.length + ' install entr' + (skipped.length === 1 ? 'y was' : 'ies were') + ' skipped: ' + skipped.slice(0, 3).join('; ') + (skipped.length > 3 ? '; and more' : '') + '.';
+    }
+    el.textContent = msg;
+    el.removeAttribute('hidden');
+  }
+
+  function renderBundle(bundle, skipped, source) {
     hideLoading();
     showContent();
+    current = { bundle: bundle, skipped: skipped, source: source };
+    renderValidation(skipped, source || 'this bundle');
 
     var sharer   = bundle.sharer || (bundle.tree || {}).userId || 'unknown';
     var skillMeta = bundle.skillMeta || {};
@@ -363,13 +382,48 @@
 
   /* ── Bundle fetcher ──────────────────────────────────────── */
 
+  // Install ids reach a shell command the visitor will copy, so only the
+  // characters a registry id or a github URL can contain are accepted.
+  var SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/;
+  var SAFE_URL = /^https:\/\/[A-Za-z0-9._~:\/?#@!$&'()*+,;=%-]+$/;
+
+  // Structural check only. Returns { bundle, skipped: [reason...] } or throws
+  // an Error whose message says exactly what is wrong. It never claims the
+  // sources exist or that the levels are true.
   function validateBundle(data, ref) {
-    if (!data || typeof data !== 'object') {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
       throw new Error('Bundle at ' + ref + ' is not a JSON object.');
     }
     if (data.kind !== BUNDLE_KIND) {
       throw new Error('Not a Gaia share bundle (expected kind "' + BUNDLE_KIND + '").');
     }
+    if (String(data.bundleVersion) !== '1') {
+      throw new Error('Unsupported bundleVersion ' + JSON.stringify(data.bundleVersion) + ' (this page reads version "1").');
+    }
+    if (!Array.isArray(data.install)) {
+      throw new Error('The bundle has no install list (install must be an array).');
+    }
+    if (data.skillMeta != null && (typeof data.skillMeta !== 'object' || Array.isArray(data.skillMeta))) {
+      throw new Error('skillMeta must be an object keyed by skill id.');
+    }
+    var skipped = [];
+    var kept = [];
+    data.install.forEach(function (entry, i) {
+      var label = 'install[' + i + ']';
+      if (!entry || typeof entry !== 'object') { skipped.push(label + ' is not an object'); return; }
+      var id = entry.id;
+      var github = entry.github;
+      if (typeof id !== 'string' || !SAFE_ID.test(id)) {
+        if (typeof github === 'string' && SAFE_URL.test(github)) { kept.push(entry); return; }
+        skipped.push(label + ' has no usable id or https source URL');
+        return;
+      }
+      kept.push(entry);
+    });
+    if (data.install.length && !kept.length) {
+      throw new Error('None of the ' + data.install.length + ' install entries are usable: ' + skipped.slice(0, 3).join('; ') + '.');
+    }
+    return { bundle: Object.assign({}, data, { install: kept }), skipped: skipped };
   }
 
   function fetchBundle(url, onSuccess, onError) {
@@ -380,8 +434,8 @@
       if (xhr.status === 200) {
         try {
           var data = JSON.parse(xhr.responseText);
-          validateBundle(data, url);
-          onSuccess(data);
+          var res = validateBundle(data, url);
+          onSuccess(res.bundle, res.skipped);
         } catch (e) {
           onError('malformed', e.message, url);
         }
@@ -400,22 +454,79 @@
     xhr.send();
   }
 
+  /* ── Check a bundle you already hold (file or pasted JSON) ── */
+
+  function checkText(text, source) {
+    var out = document.getElementById('share-check-result');
+    function fail(msg) {
+      if (out) { out.textContent = msg; out.setAttribute('data-state', 'error'); out.removeAttribute('hidden'); }
+    }
+    if (!text || !text.trim()) { fail('Nothing to check: choose a file or paste the bundle JSON.'); return; }
+    var data;
+    try { data = JSON.parse(text); } catch (e) { fail('Not valid JSON: ' + e.message); return; }
+    var res;
+    try { res = validateBundle(data, source); } catch (e) { fail('Not accepted: ' + e.message); return; }
+    if (out) { out.setAttribute('hidden', ''); out.textContent = ''; }
+    renderBundle(res.bundle, res.skipped, source);
+    var chk = document.getElementById('share-check');
+    if (chk) chk.removeAttribute('open');
+    var rows = document.getElementById('share-actions');
+    if (rows && rows.scrollIntoView) rows.scrollIntoView({ block: 'nearest' });
+  }
+
+  function wireChecker() {
+    var file = document.getElementById('share-check-file');
+    var area = document.getElementById('share-check-text');
+    var btn = document.getElementById('share-check-btn');
+    if (file) {
+      file.addEventListener('change', function () {
+        var f = file.files && file.files[0];
+        if (!f) return;
+        if (f.size > 2 * 1024 * 1024) {
+          checkText('', f.name);
+          var out = document.getElementById('share-check-result');
+          if (out) out.textContent = 'Not accepted: ' + f.name + ' is larger than 2 MB, which no share bundle should be.';
+          return;
+        }
+        var r = new FileReader();
+        r.onload = function () { checkText(String(r.result), f.name); };
+        r.onerror = function () {
+          var out = document.getElementById('share-check-result');
+          if (out) { out.textContent = 'The file could not be read.'; out.setAttribute('data-state', 'error'); out.removeAttribute('hidden'); }
+        };
+        r.readAsText(f);
+      });
+    }
+    if (btn) btn.addEventListener('click', function () { checkText(area ? area.value : '', 'the pasted bundle'); });
+  }
+
   /* ── Entry point ─────────────────────────────────────────── */
+
+  window.addEventListener('gaia:world-change', function () {
+    if (current) renderBundle(current.bundle, current.skipped, current.source);
+  });
 
   function init() {
     // Dev override — allows local testing without a live URL.
     if (window.SHARE_BUNDLE_OVERRIDE) {
       try {
-        validateBundle(window.SHARE_BUNDLE_OVERRIDE, '(override)');
-        renderBundle(window.SHARE_BUNDLE_OVERRIDE);
+        var ov = validateBundle(window.SHARE_BUNDLE_OVERRIDE, '(override)');
+        renderBundle(ov.bundle, ov.skipped, 'the test bundle');
       } catch (e) {
         showError('Invalid bundle', 'The test bundle is malformed: ' + e.message, null);
       }
       return;
     }
 
+    wireChecker();
+
     var params = new URLSearchParams(window.location.search);
     var bundleUrl = params.get('b');
+
+    if (bundleUrl) {
+      var chk = document.getElementById('share-check');
+      if (chk) chk.removeAttribute('open');
+    }
 
     if (!bundleUrl) {
       hideLoading();
@@ -445,8 +556,8 @@
 
     fetchBundle(
       bundleUrl,
-      function (bundle) {
-        renderBundle(bundle);
+      function (bundle, skipped) {
+        renderBundle(bundle, skipped, 'the linked bundle');
       },
       function (kind, detail, url) {
         if (kind === 'notfound') {
