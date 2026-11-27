@@ -10,9 +10,14 @@
   - `review/meta/nov26-generic-github-stars` -> `dev/november-2026-meta` (**PR `#2546`**, **MERGED** @ `fda5d2723`, Terra `PASS`)
 - **HEAD SHA:** *(see git HEAD on `docs/nov26-meta-appraisal`)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `READY FOR REVIEW` — rank/badge packet and Origin/Champion receipt complete; Terra findings fixed and Lead-verified. Phase II remains provisional and PR #2542 draft. Idle until the Lead integrates website main into meta and dispatches preview.
+- **Status:** `READY FOR REVIEW` — rank/badge packet and Origin/Champion receipt complete; Terra findings fixed and Lead-verified; `HOLD-086` added as an unselected policy decision. Phase II remains provisional and PR #2542 draft. Idle until the Lead integrates website main into meta and dispatches preview.
 
 ---
+
+## Awakened-Origin Policy Hold (Lead checkpoint, 2026-11-28 07:08 PHT)
+
+- [#2550](https://github.com/gaia-research/gaia-skill-tree/issues/2550) and `meta/origin-champion-delta.json` support `HOLD-086` (`origin-awakened-contenders`, `decisionType: policy`). The Lead confirmed the `origin.py` / `META.md` §4.1 disagreement originated in `80150fff8`: 38 Awakened holder rows across 14 buckets with no named contender. Neither option displaces a named skill. The three requested options are present verbatim; no selection, recommendation, approval, code/policy edit, or regeneration of site data.
+- `worker-terra` (`openai/gpt-6.1-terra`, medium) added only the held packet item and conductor input/output. The Lead verified exact option labels, existing rows/groups unchanged, 86 total / 19 groups / 72 active, no approvals, and byte parity of canonical code/data with `fda5d2723`. Read-only conductor exit `1` (missing preview), `validate-ledger` exit `0`, `git diff --check` exit `0`. No new Terra review: the rank/badge checkpoint receipt below remains scoped to `e494e7845`. Await the Lead’s combined-site preview; no work remains in flight.
 
 ## Pi Rank/Badge and Standings Closeout (from Lead resumption, 2026-11-28 06:55 PHT)
 

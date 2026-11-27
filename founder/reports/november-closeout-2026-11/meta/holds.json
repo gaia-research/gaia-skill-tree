@@ -4,7 +4,7 @@
   "month": "2026-11",
   "generatedAtUtc": "2026-11-27T21:40:29Z",
   "sourceBranch": "docs/nov26-meta-appraisal",
-  "totalHolds": 85,
+  "totalHolds": 86,
   "groups": [
     {
       "group": "unbacked-star-demotion",
@@ -590,6 +590,22 @@
           "label": "defer",
           "effect": "Preserve current badge artifacts and hold; no regeneration, merge, or website production publish."
         }
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
+    },
+    {
+      "group": "origin-awakened-contenders",
+      "title": "Awakened Origin contenders policy conflict",
+      "decisionType": "policy",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": ["HOLD-086"],
+      "recommendation": {"action": "none", "reason": "Neither option displaces a named skill."},
+      "options": [
+        {"id": "A", "label": "Follow META §4.1: drop awakened from CONTENDER_STATUSES and regenerate (14 buckets lose a redacted Origin)", "effect": "Exclude awakened contenders; 14 buckets lose a redacted Origin."},
+        {"id": "B", "label": "Keep the code: amend META §4.1 so awakened records compete (published redacted)", "effect": "Permit awakened contenders under policy; their published Origins remain redacted."},
+        {"id": "defer", "label": "defer", "effect": "Leave the conflict held without changes."}
       ],
       "activeCount": 1,
       "resolvedCount": 0
@@ -3505,6 +3521,25 @@
       "overlapPr2524": false,
       "status": "held",
       "autoApplied": false
+    },
+    {
+      "id": "HOLD-086",
+      "group": "origin-awakened-contenders",
+      "decisionType": "policy",
+      "target": "src/gaia_cli/origin.py + META.md §4.1",
+      "current": "META §4.1 and the implementation conflict on awakened contenders; both originated in 80150fff8 (Lead confirmed). There are 38 awakened holder rows across 14 buckets, none with a named contender.",
+      "proposed": "Choose whether to follow META §4.1 and exclude awakened contenders or amend META §4.1 to match the code; defer remains available. Neither option displaces a named skill.",
+      "evidence": ["https://github.com/gaia-research/gaia-skill-tree/issues/2550", "founder/reports/november-closeout-2026-11/meta/origin-champion-delta.json"],
+      "whyHeld": "Resolving the conflict requires a policy decision; no choice, approval, or execution is authorized.",
+      "recommendation": {"action": "none", "reason": "Neither option displaces a named skill."},
+      "options": [
+        {"id": "A", "label": "Follow META §4.1: drop awakened from CONTENDER_STATUSES and regenerate (14 buckets lose a redacted Origin)", "effect": "Exclude awakened contenders; 14 buckets lose a redacted Origin."},
+        {"id": "B", "label": "Keep the code: amend META §4.1 so awakened records compete (published redacted)", "effect": "Permit awakened contenders under policy; their published Origins remain redacted."},
+        {"id": "defer", "label": "defer", "effect": "Leave the conflict held without changes."}
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
     }
   ],
   "overlapPr2524Summary": {
@@ -3527,7 +3562,7 @@
       "HOLD-058"
     ]
   },
-  "activeHoldsCount": 71,
+  "activeHoldsCount": 72,
   "resolvedByPr2524Count": 12,
   "pr2524MergeSha": "ab18be4d4",
   "sourceCommit": "fda5d2723",

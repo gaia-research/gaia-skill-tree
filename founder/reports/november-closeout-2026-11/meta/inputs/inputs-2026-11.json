@@ -6234,6 +6234,13 @@
       "boundary": "website-production-publish",
       "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
       "receipt": "hold-2026-11-HOLD-085"
+    },
+    {
+      "kind": "origin-awakened-contenders",
+      "targetId": "src/gaia_cli/origin.py + META.md §4.1",
+      "boundary": "policy-change",
+      "notes": "HOLD-086: Choose whether to follow META §4.1 and exclude awakened contenders or amend META §4.1 to match the code; defer remains available. Neither option displaces a named skill. | Resolving the conflict requires a policy decision; no choice, approval, or execution is authorized.",
+      "receipt": "hold-2026-11-HOLD-086"
     }
   ],
   "issuesAndPrs": [
