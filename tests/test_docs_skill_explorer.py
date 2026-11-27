@@ -146,9 +146,16 @@ def test_skill_explorer_share_entries_pass_branch_and_rank_word():
     assert "branch: data.branch || ''" in helper
     assert "rankWord: data.rankWord || ''" in helper
     assert js.count("window.openHohFullscreenModal({") == 1
-    # Specimens: 2★+ only (1★ badges do not exist); the control is not set on redacted levels.
-    assert "window.isRedacted && window.isRedacted(entry.level)" in js
-    assert "'.plaque--tile .plaque__share-btn'" in js
+    # Specimens: the share control lives in plaque.js renderTile (2★+ only; 1★
+    # badges do not exist), not in a MutationObserver attached from the Explorer.
+    assert "MutationObserver" not in js
+    assert "attachSpecimenShare" not in js
+    plaque = (ROOT / "docs" / "js" / "plaque.js").read_text(encoding="utf-8")
+    assert "levelNum(ns.level) < 2" in plaque
+    assert "_fieldTileShare(ns)" in plaque
+    assert plaque.count("window.openHohFullscreenModal({") == 1
+    assert "branch: entry.branch || ''" in plaque
+    assert "rankWord: entry.rankWord || ''" in plaque
 
 
 def test_skill_graph_frame_loop_avoids_per_frame_style_reads_and_allocations():

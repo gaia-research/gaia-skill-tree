@@ -3104,8 +3104,8 @@
       }
     };
 
-    // One share entry for every surface (Explorer topbar, Explorer plaque, Specimens
-    // tiles). Branch and rankWord come from the emitted named-index fields so the
+    // One share entry for every surface (Explorer topbar, Explorer plaque; Specimens tiles
+    // render their own control in plaque.js). Branch and rankWord come from the emitted named-index fields so the
     // modal renders the same plaque as the build-rendered OG card.
     function shareSkill(entry, fallback) {
       if (typeof window.openHohFullscreenModal !== 'function') return;
@@ -3158,60 +3158,6 @@
           ogPath: btn.getAttribute('data-og') || '',
         });
       });
-    }
-
-    // Specimens: every 2★+ tile carries a share control; below 2★ there is none
-    // (1★ badges do not exist, and the modal would refuse). plaque.js renders the
-    // tile, so the control is attached here after each grid render, and a capture
-    // listener keeps the click from also opening the Explorer through the tile.
-    var specimenGrid = document.getElementById('nsGrid');
-    if (specimenGrid) {
-      var shareIcon = function() {
-        var ns = 'http://www.w3.org/2000/svg';
-        var svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('class', 'ico');
-        svg.setAttribute('width', '14');
-        svg.setAttribute('height', '14');
-        svg.setAttribute('aria-hidden', 'true');
-        var use = document.createElementNS(ns, 'use');
-        var base = (typeof window.gaiaIconBase === 'function') ? window.gaiaIconBase() : '../assets/icons.svg';
-        use.setAttribute('href', base + '#share');
-        svg.appendChild(use);
-        return svg;
-      };
-      var attachSpecimenShare = function() {
-        specimenObserver.disconnect();
-        specimenGrid.querySelectorAll('.plaque--tile:not([data-share-ready])').forEach(function(tile) {
-          tile.setAttribute('data-share-ready', '1');
-          var skillId = tile.getAttribute('data-skill-id') || '';
-          var entry = namedEntry(skillId);
-          if (!entry || (window.isRedacted && window.isRedacted(entry.level))) return;
-          var wrap = document.createElement('div');
-          wrap.className = 'plaque__actions plaque__actions--specimen';
-          // Tuck into the corner so the glyph clears the rank chip beside the medallion.
-          wrap.style.top = '0.25rem';
-          wrap.style.right = '0.25rem';
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'plaque__share-btn';
-          btn.setAttribute('data-skill-id', skillId);
-          btn.setAttribute('aria-label', 'Share ' + (entry.name || skillId));
-          btn.appendChild(shareIcon());
-          wrap.appendChild(btn);
-          tile.appendChild(wrap);
-        });
-        specimenObserver.observe(specimenGrid, { childList: true });
-      };
-      var specimenObserver = new MutationObserver(attachSpecimenShare);
-      specimenGrid.addEventListener('click', function(e) {
-        var btn = e.target.closest('.plaque--tile .plaque__share-btn');
-        if (!btn) return;
-        e.stopPropagation();
-        e.preventDefault();
-        var skillId = btn.getAttribute('data-skill-id') || '';
-        shareSkill(namedEntry(skillId), { id: skillId });
-      }, true);
-      attachSpecimenShare();
     }
 
     // Unnamed popup close + copy

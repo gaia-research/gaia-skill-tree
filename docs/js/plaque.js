@@ -375,6 +375,42 @@
       '</button>';
   }
 
+  // Specimen share control — 2★+ tiles only (1★ badges do not exist, the modal
+  // would refuse). The inline handler stops the click before it reaches the
+  // tile's own open-Explorer handler.
+  function _fieldTileShare(ns) {
+    if (!ns || !ns.id || levelNum(ns.level) < 2) return '';
+    return '<div class="plaque__actions plaque__actions--specimen">' +
+      '<button type="button" class="plaque__share-btn" data-skill-id="' + esc(ns.id) + '" ' +
+      'aria-label="Share ' + esc(ns.name || ns.id) + '" ' +
+      'onclick="event.stopPropagation(); event.preventDefault(); window.plaque.share(\'' + jsStr(ns.id) + '\')">' +
+      icon('share', 14) +
+      '</button></div>';
+  }
+
+  // Opens the shared HOH fullscreen modal with the same payload skill-explorer's
+  // shareSkill() builds (branch + rankWord come from the emitted named index).
+  function shareById(skillId) {
+    if (typeof window.openHohFullscreenModal !== 'function' || !skillId) return;
+    var all = window._gaiaNamedAll || [];
+    var entry = all.find(function (s) { return s.id === skillId; }) || {};
+    var handle = entry.contributor || skillId.split('/')[0];
+    var slug = skillId.split('/').pop();
+    window.openHohFullscreenModal({
+      id: skillId,
+      contributor: handle,
+      name: entry.name || slug,
+      level: entry.level || '',
+      type: entry.type || 'basic',
+      branch: entry.branch || '',
+      rankWord: entry.rankWord || '',
+      origin: !!entry.origin,
+      ogPath: handle && slug ? 'og/' + handle + '/' + slug + '.svg' : '',
+      description: entry.description || '',
+      tags: Array.isArray(entry.tags) ? entry.tags : [],
+    });
+  }
+
   // ── Trust Grade notch field helper (I8) ─────────────────────────
   // ── Trust Grade notch field helper (I8) ─────────────────────────
   // Pixel-thin colored bar flush at the card bottom.
@@ -592,7 +628,8 @@
       contributorRow +
       _fieldDescription(ns) +
       _fieldTags(ns, 3) +
-      _fieldInstallRow(ns);
+      _fieldInstallRow(ns) +
+      _fieldTileShare(ns);
 
     return _shell('tile', ns, inner, opts);
   }
@@ -1098,6 +1135,7 @@
     renderDetail: renderDetail,
     renderSettled: renderSettled,
     renderOg: renderOg,
+    share: shareById,
     // Private helpers exposed for debugging only; do not depend on these
     // in call-site code — the public render methods are the contract.
     _fields: {

@@ -4753,3 +4753,40 @@ button.plaque__slug {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ── Specimen share control (renderTile, 2★+ only) ───────────────
+   Tucked into the tile corner so the glyph clears the rank chip. */
+.plaque--tile {
+  position: relative;
+}
+.plaque__actions--specimen {
+  top: 0.25rem;
+  right: 0.25rem;
+}
+.plaque__share-btn:focus-visible {
+  outline: 2px solid var(--tier-basic);
+  outline-offset: 2px;
+}
+
+/* ── By capability view — group header ────────────────────────── */
+.ns-group-cap {
+  flex-wrap: wrap;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.ns-group-cap-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.ns-group-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apex-gold);
+}
