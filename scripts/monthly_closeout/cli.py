@@ -29,9 +29,11 @@ from .report import (
     write_closeout_artifacts,
 )
 from .schema import (
+    ADVANCED_FINDING_STAGES,
     HEX40_RE,
     MODES,
     SCHEMA_VERSION,
+    VERIFICATION_REJECTED_OUTCOMES,
     compute_cutoff_window,
     compute_finding_id,
     format_utc_timestamp,
@@ -250,15 +252,14 @@ def _resolve_generator_repo_sha() -> str | None:
 def _collect_material_findings(
     inputs: dict[str, Any] | None,
     conflict_errors: list[str] | None = None,
-) -> list[tuple[str, str]]:
-    """Collect deduplicated ``(findingId, targetId)`` pairs for all material findings in inputs."""
+) -> list[tuple[str, str, str]]:
+    """Collect deduplicated ``(findingId, targetId, stage)`` tuples for all material findings in inputs."""
     if not isinstance(inputs, dict):
         return []
-    findings: list[tuple[str, str]] = []
-    seen: set[tuple[str, str]] = set()
+    findings_by_pair: dict[tuple[str, str], str] = {}
     seen_explicit_fids: dict[str, dict[str, Any]] = {}
 
-    for category, (default_kind, _default_stage) in _INPUT_CATEGORY_DEFAULTS.items():
+    for category, (default_kind, default_stage) in _INPUT_CATEGORY_DEFAULTS.items():
         raw_items = inputs.get(category)
         if not isinstance(raw_items, list):
             continue
@@ -307,12 +308,42 @@ def _collect_material_findings(
             )
             notes = str(item.get("notes") or "").strip()
             fid = compute_finding_id(kind, tid, norm_url, notes, item.get("findingId"))
+            fallback_stage = "verified-finding" if category == "metaFindings" else default_stage
+            stage = str(norm_item.get("stage") or fallback_stage).strip()
             pair = (fid, tid)
-            if pair not in seen:
-                seen.add(pair)
-                findings.append(pair)
+            if pair not in findings_by_pair or stage in ADVANCED_FINDING_STAGES:
+                findings_by_pair[pair] = stage
 
-    return findings
+    return [(fid, tid, stage) for (fid, tid), stage in findings_by_pair.items()]
+
+
+def _collect_explicit_finding_stages(
+    inputs: dict[str, Any] | None,
+) -> list[tuple[str, str, str]]:
+    """Collect ``(findingId, targetId, stage)`` for non-material items carrying an explicit findingId."""
+    if not isinstance(inputs, dict):
+        return []
+    explicit_items: list[tuple[str, str, str]] = []
+    for category, (default_kind, default_stage) in _INPUT_CATEGORY_DEFAULTS.items():
+        raw_items = inputs.get(category)
+        if not isinstance(raw_items, list):
+            continue
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            kind = str(item.get("kind") or default_kind).strip()
+            if is_material_finding(category, kind, item):
+                continue
+            raw_explicit_fid = item.get("findingId")
+            if not isinstance(raw_explicit_fid, str) or not raw_explicit_fid.strip():
+                continue
+            _, norm_item = _normalize_input_item(category, item)
+            tid = str(norm_item.get("targetId") or "").strip()
+            if not tid:
+                continue
+            stage = str(norm_item.get("stage") or default_stage).strip()
+            explicit_items.append((raw_explicit_fid.strip(), tid, stage))
+    return explicit_items
 
 
 def _evaluate_audit_coverage(
@@ -328,12 +359,13 @@ def _evaluate_audit_coverage(
     )
     mf_conflicts: list[str] = []
     material_findings = _collect_material_findings(inputs, conflict_errors=mf_conflicts)
+    explicit_finding_stages = _collect_explicit_finding_stages(inputs)
     if mf_conflicts:
         missing.extend(mf_conflicts)
 
     dimensions_run = 0
     meta_sweep_complete = False
-    verified_pairs: dict[tuple[str, str], str] = {}
+    completed_verifications: dict[tuple[str, str], dict[str, str]] = {}
 
     if not isinstance(meta_sweep, dict):
         missing.append("metaSweep missing or not an object (13-dimension sweep required)")
@@ -356,7 +388,7 @@ def _evaluate_audit_coverage(
         if not receipt_ok:
             missing.append("metaSweep.receipt missing or empty")
 
-        iv_errors, verified_pairs = validate_independent_verifications(
+        iv_errors, completed_verifications = validate_independent_verifications(
             meta_sweep.get("independentVerifications")
         )
         iv_ok = len(iv_errors) == 0
@@ -364,22 +396,38 @@ def _evaluate_audit_coverage(
 
         verifications_ok = len(mf_conflicts) == 0
         used_receipts: set[str] = set()
-        for fid, tid in material_findings:
-            if tid == "<missing-targetId>" or (fid, tid) not in verified_pairs:
+        for fid, tid, stage in material_findings:
+            if tid == "<missing-targetId>" or (fid, tid) not in completed_verifications:
                 missing.append(f"unverified material finding: {fid}")
                 verifications_ok = False
                 continue
-            receipt_val = verified_pairs[(fid, tid)]
+            ver = completed_verifications[(fid, tid)]
+            receipt_val = ver["receipt"]
+            outcome_val = ver["outcome"]
             if receipt_val in used_receipts:
                 missing.append(f"unverified material finding: {fid} (duplicate receipt)")
                 verifications_ok = False
                 continue
             used_receipts.add(receipt_val)
+            if outcome_val in VERIFICATION_REJECTED_OUTCOMES and stage in ADVANCED_FINDING_STAGES:
+                missing.append(
+                    f"rejected verification conflicts with stage {stage!r} for material finding: {fid}"
+                )
+                verifications_ok = False
+
+        for fid, tid, stage in explicit_finding_stages:
+            if (fid, tid) in completed_verifications:
+                outcome_val = completed_verifications[(fid, tid)]["outcome"]
+                if outcome_val in VERIFICATION_REJECTED_OUTCOMES and stage in ADVANCED_FINDING_STAGES:
+                    missing.append(
+                        f"rejected verification conflicts with stage {stage!r} for finding: {fid}"
+                    )
+                    verifications_ok = False
 
         meta_sweep_complete = dims_ok and receipt_ok and iv_ok and verifications_ok
 
     if not isinstance(meta_sweep, dict) and material_findings:
-        for fid, _tid in material_findings:
+        for fid, _tid, _stage in material_findings:
             missing.append(f"unverified material finding: {fid}")
 
     desktop_captured = False

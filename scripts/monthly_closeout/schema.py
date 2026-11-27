@@ -27,6 +27,19 @@ ITEM_STAGES = (
     "approved-consequence",
     "published-change",
 )
+VERIFICATION_PASS_OUTCOMES = frozenset({"verified", "confirmed", "passed"})
+VERIFICATION_REJECTED_OUTCOMES = frozenset({"rejected", "refuted", "failed", "false-positive"})
+VERIFICATION_COMPLETED_OUTCOMES = VERIFICATION_PASS_OUTCOMES | VERIFICATION_REJECTED_OUTCOMES
+VERIFICATION_PENDING_OUTCOMES = frozenset({"pending", "in-progress", "queued", "deferred"})
+VALID_VERIFICATION_OUTCOMES = VERIFICATION_COMPLETED_OUTCOMES | VERIFICATION_PENDING_OUTCOMES
+ADVANCED_FINDING_STAGES = frozenset(
+    {
+        "verified-finding",
+        "proposed-canonical-action",
+        "approved-consequence",
+        "published-change",
+    }
+)
 HUMAN_GATED_BOUNDARIES = (
     "canonical-rank-mutation",
     "canonical-tm-mutation",

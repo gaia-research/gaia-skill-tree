@@ -10,6 +10,7 @@ from typing import Any
 
 from .schema import (
     ACTIVITY_CATEGORIES,
+    ADVANCED_FINDING_STAGES,
     CUTOFF_STATUSES,
     HEX40_RE,
     HEX64_RE,
@@ -21,6 +22,10 @@ from .schema import (
     RECORD_DISPOSITIONS,
     REQUIRED_PARITY_SURFACES,
     SCHEMA_VERSION,
+    VALID_VERIFICATION_OUTCOMES,
+    VERIFICATION_COMPLETED_OUTCOMES,
+    VERIFICATION_PENDING_OUTCOMES,
+    VERIFICATION_REJECTED_OUTCOMES,
     compute_inventory_digest,
     compute_month_end_utc,
     parse_utc_timestamp,
@@ -62,13 +67,14 @@ _VERDICTS = ("pass", "pass-provisional", "held", "fail")
 
 def validate_independent_verifications(
     ind_ver: Any,
-) -> tuple[list[str], dict[tuple[str, str], str]]:
-    """Validate ``metaSweep.independentVerifications`` entries and map ``(findingId, targetId) -> receipt``."""
+) -> tuple[list[str], dict[tuple[str, str], dict[str, str]]]:
+    """Validate ``metaSweep.independentVerifications`` and map completed ``(findingId, targetId)`` outcomes."""
     errors: list[str] = []
-    verified_pairs: dict[tuple[str, str], str] = {}
+    completed_verifications: dict[tuple[str, str], dict[str, str]] = {}
+    seen_pairs: set[tuple[str, str]] = set()
     seen_receipts: dict[str, tuple[str, str]] = {}
     if not isinstance(ind_ver, list):
-        return ["metaSweep.independentVerifications must be a list"], verified_pairs
+        return ["metaSweep.independentVerifications must be a list"], completed_verifications
 
     for idx, entry in enumerate(ind_ver):
         if not isinstance(entry, dict):
@@ -102,10 +108,24 @@ def validate_independent_verifications(
             errors.append(
                 f"metaSweep.independentVerifications[{idx}] requires non-empty string 'receipt'"
             )
+
+        norm_outcome = outcome.strip().lower() if outcome_ok else ""
+        if outcome_ok:
+            if norm_outcome not in VALID_VERIFICATION_OUTCOMES:
+                errors.append(
+                    f"metaSweep.independentVerifications[{idx}] has invalid outcome {outcome.strip()!r}; "
+                    f"expected one of {sorted(VALID_VERIFICATION_OUTCOMES)}"
+                )
+            elif norm_outcome in VERIFICATION_PENDING_OUTCOMES:
+                fid_label = finding_id.strip() if finding_ok else "<missing-findingId>"
+                errors.append(
+                    f"metaSweep.independentVerifications[{idx}] ({fid_label}) has unresolved outcome {outcome.strip()!r}"
+                )
+
         if finding_ok and target_ok and outcome_ok and receipt_ok:
             pair = (finding_id.strip(), target_id.strip())
             receipt_str = receipt.strip()
-            if pair in verified_pairs:
+            if pair in seen_pairs:
                 errors.append(
                     f"metaSweep.independentVerifications[{idx}] duplicate verification for {pair!r}"
                 )
@@ -115,10 +135,15 @@ def validate_independent_verifications(
                     f"already bound to {seen_receipts[receipt_str]!r}"
                 )
             else:
-                verified_pairs[pair] = receipt_str
+                seen_pairs.add(pair)
                 seen_receipts[receipt_str] = pair
+                if norm_outcome in VERIFICATION_COMPLETED_OUTCOMES:
+                    completed_verifications[pair] = {
+                        "outcome": norm_outcome,
+                        "receipt": receipt_str,
+                    }
 
-    return errors, verified_pairs
+    return errors, completed_verifications
 
 
 def validate_run_record(
@@ -584,6 +609,7 @@ def _validate_audit_coverage_section(
     errors: list[str],
     reconciliation: Any = None,
     snapshot: Any = None,
+    approved_consequences: Any = None,
 ) -> None:
     if not isinstance(audit_cov, dict):
         errors.append("auditCoverage must be an object")
@@ -602,8 +628,9 @@ def _validate_audit_coverage_section(
     if "publicSurfaceVerification" in audit_cov and not isinstance(public_surface, dict):
         errors.append("auditCoverage.publicSurfaceVerification must be an object")
 
-    verified_pairs: dict[tuple[str, str], str] = {}
-    if audit_cov.get("metaSweepComplete") is True or audit_cov.get("complete") is True:
+    completed_verifications: dict[tuple[str, str], dict[str, str]] = {}
+    sweep_claimed = audit_cov.get("metaSweepComplete") is True or audit_cov.get("complete") is True
+    if sweep_claimed:
         if not isinstance(meta_sweep, dict):
             errors.append("auditCoverage.metaSweep must be a non-empty object when metaSweepComplete/complete is True")
         else:
@@ -613,7 +640,7 @@ def _validate_audit_coverage_section(
             ms_receipt = meta_sweep.get("receipt")
             if not isinstance(ms_receipt, str) or not ms_receipt.strip():
                 errors.append("auditCoverage.metaSweep.receipt must be a non-empty string")
-            iv_errors, verified_pairs = validate_independent_verifications(
+            iv_errors, completed_verifications = validate_independent_verifications(
                 meta_sweep.get("independentVerifications")
             )
             errors.extend(f"auditCoverage.{e}" for e in iv_errors)
@@ -654,6 +681,8 @@ def _validate_audit_coverage_section(
             errors.append("auditCoverage.complete cannot be True without desktop and mobile publicSurfaceVerified")
         if audit_cov.get("missing"):
             errors.append("auditCoverage.complete cannot be True with non-empty missing list")
+
+    if sweep_claimed:
         if isinstance(reconciliation, dict) and isinstance(reconciliation.get("reconciledItems"), list):
             used_pairs: set[tuple[str, str]] = set()
             used_receipts: set[str] = set()
@@ -665,25 +694,70 @@ def _validate_audit_coverage_section(
                     or item.get("category") == "metaFindings"
                     or item.get("material") is True
                 )
-                if not is_material:
-                    continue
                 fid = str(item.get("findingId") or "").strip()
                 tid = str(item.get("targetId") or item.get("id") or "").strip()
-                if not fid or not tid or (fid, tid) not in verified_pairs:
+                stage = item.get("stage")
+                if is_material:
+                    if not fid or not tid or (fid, tid) not in completed_verifications:
+                        errors.append(
+                            f"auditCoverage.complete cannot be True with unverified material finding "
+                            f"reconciledItems[{idx}] ({fid or tid or '<missing-findingId>'})"
+                        )
+                        continue
+                    ver = completed_verifications[(fid, tid)]
+                    receipt = ver["receipt"]
+                    outcome = ver["outcome"]
+                    if (fid, tid) in used_pairs or receipt in used_receipts:
+                        errors.append(
+                            f"auditCoverage.complete cannot reuse independent verification receipt "
+                            f"for reconciledItems[{idx}] ({fid})"
+                        )
+                        continue
+                    used_pairs.add((fid, tid))
+                    used_receipts.add(receipt)
+                    if outcome in VERIFICATION_REJECTED_OUTCOMES and stage in ADVANCED_FINDING_STAGES:
+                        errors.append(
+                            f"rejected independent verification conflicts with claimed stage {stage!r} "
+                            f"for reconciledItems[{idx}] ({fid})"
+                        )
+                elif fid and tid and (fid, tid) in completed_verifications:
+                    outcome = completed_verifications[(fid, tid)]["outcome"]
+                    if outcome in VERIFICATION_REJECTED_OUTCOMES and stage in ADVANCED_FINDING_STAGES:
+                        errors.append(
+                            f"rejected independent verification conflicts with claimed stage {stage!r} "
+                            f"for reconciledItems[{idx}] ({fid})"
+                        )
+
+        app_lists: list[tuple[str, Any]] = []
+        if isinstance(reconciliation, dict) and isinstance(reconciliation.get("approvedConsequences"), list):
+            app_lists.append(("reconciliation.approvedConsequences", reconciliation["approvedConsequences"]))
+        if isinstance(approved_consequences, list):
+            app_lists.append(("approvedConsequences", approved_consequences))
+        for label, app_items in app_lists:
+            for idx, item in enumerate(app_items):
+                if not isinstance(item, dict):
+                    continue
+                is_material = (
+                    item.get("kind") == "meta-finding"
+                    or item.get("category") == "metaFindings"
+                    or item.get("material") is True
+                )
+                fid = str(item.get("findingId") or "").strip()
+                tid = str(item.get("targetId") or item.get("id") or "").strip()
+                stage = item.get("stage") or "approved-consequence"
+                if is_material and (not fid or not tid or (fid, tid) not in completed_verifications):
                     errors.append(
                         f"auditCoverage.complete cannot be True with unverified material finding "
-                        f"reconciledItems[{idx}] ({fid or tid or '<missing-findingId>'})"
+                        f"{label}[{idx}] ({fid or tid or '<missing-findingId>'})"
                     )
                     continue
-                receipt = verified_pairs[(fid, tid)]
-                if (fid, tid) in used_pairs or receipt in used_receipts:
-                    errors.append(
-                        f"auditCoverage.complete cannot reuse independent verification receipt "
-                        f"for reconciledItems[{idx}] ({fid})"
-                    )
-                    continue
-                used_pairs.add((fid, tid))
-                used_receipts.add(receipt)
+                if fid and tid and (fid, tid) in completed_verifications:
+                    outcome = completed_verifications[(fid, tid)]["outcome"]
+                    if outcome in VERIFICATION_REJECTED_OUTCOMES:
+                        errors.append(
+                            f"rejected independent verification conflicts with claimed stage {stage!r} "
+                            f"for {label}[{idx}] ({fid})"
+                        )
 
 
 def _validate_parity_section(parity: Any, errors: list[str]) -> None:
@@ -1084,7 +1158,13 @@ def validate_closeout_ledger(ledger: dict[str, Any]) -> list[str]:
 
     reconciliation = ledger["reconciliation"]
     audit_cov = ledger["auditCoverage"]
-    _validate_audit_coverage_section(audit_cov, errors, reconciliation, snapshot)
+    _validate_audit_coverage_section(
+        audit_cov,
+        errors,
+        reconciliation,
+        snapshot,
+        ledger.get("approvedConsequences"),
+    )
 
     parity = ledger["parity"]
     _validate_parity_section(parity, errors)

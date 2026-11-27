@@ -22,7 +22,10 @@ from scripts.monthly_closeout import (
     render_markdown_report,
     validate_closeout_ledger,
 )
-from scripts.monthly_closeout.cli import main as closeout_main
+from scripts.monthly_closeout.cli import (
+    _evaluate_audit_coverage,
+    main as closeout_main,
+)
 from scripts.monthly_closeout.schema import (
     ACTIVITY_CATEGORIES,
     compute_snapshot_digest,
@@ -3483,3 +3486,270 @@ def test_terra_forged_window_start_utc_cannot_bypass_provenance_or_reconciliatio
     assert rec["reconciliationComplete"] is False
     assert rec["monthProfile"] != "quiet-no-change"
     assert any("baseline asOfUtc" in e for e in rec["reconciliationErrors"])
+
+
+@pytest.mark.parametrize("bad_outcome", ["pending", "in-progress", "queued", "deferred", "bogus"])
+def test_unresolved_or_invalid_verification_outcomes_fail_closed(
+    tmp_path: Path, bad_outcome: str
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    inputs_payload = _complete_inputs(
+        metaFindings=[
+            {
+                "findingId": "mf-alice-pending-1",
+                "targetId": "alice/code-reviewer",
+                "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                "notes": "Finding with unresolved or invalid outcome.",
+            }
+        ],
+        metaSweep={
+            "dimensionsRun": 13,
+            "receipt": "sweep-receipt",
+            "independentVerifications": [
+                {
+                    "findingId": "mf-alice-pending-1",
+                    "targetId": "alice/code-reviewer",
+                    "outcome": bad_outcome,
+                    "receipt": f"receipt-{bad_outcome}",
+                }
+            ],
+        },
+        publicSurfaceVerification={
+            "desktopCaptured": True,
+            "mobileCaptured": True,
+            "captureKind": "fixture-simulated",
+            "receipt": "fixture-preview-receipt",
+        },
+    )
+
+    cov_eval = _evaluate_audit_coverage(inputs_payload, is_fixture=True)
+    assert cov_eval["metaSweepComplete"] is False
+    assert cov_eval["complete"] is False
+    assert cov_eval["missing"]
+
+    inputs_path = tmp_path / f"inputs_{bad_outcome}.json"
+    inputs_path.write_text(json.dumps(inputs_payload), encoding="utf-8")
+    out_dir = tmp_path / f"out_{bad_outcome}"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            f"fixture-{bad_outcome}",
+            "--fixture",
+        ]
+    )
+    assert rc == 1
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "fail"
+    assert ledger["auditCoverage"]["metaSweepComplete"] is False
+    assert ledger["auditCoverage"]["complete"] is False
+    assert ledger["auditCoverage"]["missing"]
+    assert validate_closeout_ledger(ledger) == []
+
+    # Mutating the committed sample ledger to an unresolved/invalid outcome must fail validation.
+    sample_ledger = json.loads(
+        (SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8")
+    )
+    tampered = copy.deepcopy(sample_ledger)
+    tampered["auditCoverage"]["metaSweep"]["independentVerifications"][0]["outcome"] = bad_outcome
+    errors = validate_closeout_ledger(tampered)
+    assert errors
+    assert any(
+        "unresolved outcome" in e or "invalid outcome" in e or "unverified material finding" in e
+        for e in errors
+    )
+
+
+@pytest.mark.parametrize(
+    "advanced_stage",
+    ["verified-finding", "proposed-canonical-action", "approved-consequence"],
+)
+def test_rejected_verification_conflicts_with_advanced_stages(
+    tmp_path: Path, advanced_stage: str
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    finding_entry: dict[str, object] = {
+        "findingId": "mf-alice-rejected-1",
+        "targetId": "alice/code-reviewer",
+        "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+        "notes": "Claimed finding that independent verification rejected.",
+        "stage": advanced_stage,
+    }
+    if advanced_stage == "approved-consequence":
+        finding_entry["approvedBy"] = "mbtiongson1"
+        finding_entry["approvalRef"] = "PR#9999"
+
+    inputs_payload = _complete_inputs(
+        metaFindings=[finding_entry],
+        metaSweep={
+            "dimensionsRun": 13,
+            "receipt": "sweep-receipt",
+            "independentVerifications": [
+                {
+                    "findingId": "mf-alice-rejected-1",
+                    "targetId": "alice/code-reviewer",
+                    "outcome": "rejected",
+                    "receipt": "audit-rejected-1",
+                }
+            ],
+        },
+        publicSurfaceVerification={
+            "desktopCaptured": True,
+            "mobileCaptured": True,
+            "captureKind": "fixture-simulated",
+            "receipt": "fixture-preview-receipt",
+        },
+    )
+
+    cov_eval = _evaluate_audit_coverage(inputs_payload, is_fixture=True)
+    assert cov_eval["metaSweepComplete"] is False
+    assert cov_eval["complete"] is False
+    assert any("rejected verification conflicts with stage" in m for m in cov_eval["missing"])
+
+    inputs_path = tmp_path / f"inputs_rejected_{advanced_stage}.json"
+    inputs_path.write_text(json.dumps(inputs_payload), encoding="utf-8")
+    out_dir = tmp_path / f"out_rejected_{advanced_stage}"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            f"fixture-rejected-{advanced_stage}",
+            "--fixture",
+        ]
+    )
+    assert rc == 1
+    fail_ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert fail_ledger["verdict"] == "fail"
+    assert fail_ledger["auditCoverage"]["metaSweepComplete"] is False
+    assert fail_ledger["auditCoverage"]["complete"] is False
+    assert validate_closeout_ledger(fail_ledger) == []
+
+    # Standalone validator also rejects a completed ledger whose rejected verification
+    # contradicts an advanced stage in reconciledItems / approvedConsequences.
+    sample_ledger = json.loads(
+        (SAMPLE_REPORT_DIR / "closeout-ledger.json").read_text(encoding="utf-8")
+    )
+    tampered = copy.deepcopy(sample_ledger)
+    tampered["auditCoverage"]["metaSweep"]["independentVerifications"][0]["outcome"] = "rejected"
+    for item in tampered["reconciliation"]["reconciledItems"]:
+        if item.get("findingId") == "mf-alice-rank-up-2026-10":
+            item["stage"] = advanced_stage
+    if advanced_stage == "approved-consequence":
+        tampered["reconciliation"]["approvedConsequences"].append(
+            {
+                "findingId": "mf-alice-rank-up-2026-10",
+                "targetId": "alice/code-reviewer",
+                "kind": "meta-finding",
+                "stage": "approved-consequence",
+                "approvedBy": "mbtiongson1",
+                "approvalRef": "PR#9999",
+            }
+        )
+    errors = validate_closeout_ledger(tampered)
+    assert any("rejected independent verification conflicts with claimed stage" in e for e in errors)
+
+
+@pytest.mark.parametrize("safe_stage", ["observation", "candidate-lead"])
+def test_rejected_verification_at_non_advanced_stage_passes_negative_verification(
+    tmp_path: Path, safe_stage: str
+) -> None:
+    repo = _copy_fixture_repo(tmp_path)
+    baseline_path = tmp_path / "quiet_baseline.json"
+    baseline_path.write_text(json.dumps(_quiet_baseline(repo)), encoding="utf-8")
+
+    inputs_payload = _complete_inputs(
+        metaFindings=[
+            {
+                "findingId": "mf-alice-negative-1",
+                "targetId": "alice/code-reviewer",
+                "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+                "notes": "Refuted lead kept at non-advanced stage.",
+                "stage": safe_stage,
+            }
+        ],
+        metaSweep={
+            "dimensionsRun": 13,
+            "receipt": "sweep-receipt",
+            "independentVerifications": [
+                {
+                    "findingId": "mf-alice-negative-1",
+                    "targetId": "alice/code-reviewer",
+                    "outcome": "rejected",
+                    "receipt": "audit-negative-1",
+                }
+            ],
+        },
+        publicSurfaceVerification={
+            "desktopCaptured": True,
+            "mobileCaptured": True,
+            "captureKind": "fixture-simulated",
+            "receipt": "fixture-preview-receipt",
+        },
+    )
+
+    cov_eval = _evaluate_audit_coverage(inputs_payload, is_fixture=True)
+    assert cov_eval["metaSweepComplete"] is True
+    assert cov_eval["complete"] is True
+    assert cov_eval["missing"] == []
+
+    inputs_path = tmp_path / f"inputs_neg_{safe_stage}.json"
+    inputs_path.write_text(json.dumps(inputs_payload), encoding="utf-8")
+    out_dir = tmp_path / f"out_neg_{safe_stage}"
+    rc = closeout_main(
+        [
+            "run",
+            "--month",
+            "2026-10",
+            "--repo-root",
+            str(repo),
+            "--out-dir",
+            str(out_dir),
+            "--baseline",
+            str(baseline_path),
+            "--inputs",
+            str(inputs_path),
+            "--now",
+            "2026-11-01T00:05:00Z",
+            "--source-sha",
+            f"fixture-neg-{safe_stage}",
+            "--fixture",
+        ]
+    )
+    assert rc == 0
+    ledger = json.loads((out_dir / "closeout-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["verdict"] == "pass"
+    assert ledger["auditCoverage"]["metaSweepComplete"] is True
+    assert ledger["auditCoverage"]["complete"] is True
+    assert validate_closeout_ledger(ledger) == []
+    report_md = (out_dir / "closeout-report.md").read_text(encoding="utf-8")
+    assert "status=`rejected`" in report_md
