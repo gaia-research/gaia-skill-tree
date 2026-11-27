@@ -23,8 +23,8 @@
     ],
     "inputs": [
       "founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json",
-      "generated-output/monthly-closeout/2026-11/phase2-1-evidence-audit.json",
-      "generated-output/monthly-closeout/2026-11/prepass-nov26.json",
+      "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json",
+      "founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json",
       "docs/graph/named/index.json",
       "registry/named/**/*.md (483 files)",
       "registry/nodes/**/*.json (318 files)"
