@@ -99,3 +99,18 @@
 /* The admitted and held lists are drawn by the shared challenge components; their surface
    tokens are restated here so they sit on the atlas ground in both worlds. */
 .atlas #csAdmittedList, .atlas #csHeldList { --bg: var(--ground); --surface: var(--panel); --border: var(--line); --text: var(--ink); --muted: var(--ink-3); }
+/* Phone: the ledger keeps every column that carries a fact and drops the bar, so a skill's
+   name stays whole and on screen (founder review, pass 1: names must not be lost to scroll). */
+@media (max-width: 640px) {
+  .atlas .ledger .led-meter { display: none; }
+  .atlas .ledger td, .atlas .ledger th { padding-inline: .35rem; }
+  .atlas .ledger .sk-name { overflow-wrap: break-word; word-break: normal; display: inline-block; min-width: 7.5rem; font-size: .95rem; }
+  .atlas .ledger .rk { white-space: nowrap; font-size: .625rem; padding-inline: .35rem; }
+  .atlas .ledger .led-n { color: var(--ink-3); }
+}
+@media (max-width: 640px) {
+  /* The name column stays put while the figures scroll beside it. */
+  .atlas .ledger td:nth-child(2), .atlas .ledger th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--ground); box-shadow: 1px 0 0 var(--line); }
+  .atlas .ledger .led-n, .atlas .ledger th:first-child { display: none; }
+}
+.atlas .ledger thead, .atlas .ledger thead tr, .atlas .ledger th { background-color: transparent; }
