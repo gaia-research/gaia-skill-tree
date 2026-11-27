@@ -67,16 +67,46 @@
     return isNaN(n) ? null : Math.min(6, Math.max(0, n));
   }
 
-  // Produce the gaia install command for a manifest entry.
-  // If the entry has a github URL and no canonical id (no "/" prefix needed),
-  // fall back to the source URL so it installs even without a local registry.
+  // Install ids and source URLs reach a shell command the visitor will paste,
+  // so only the characters a registry id or a github blob URL can contain are
+  // accepted. Everything below treats the bundle as hostile.
+  var SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/;
+  var MAX_ID = 200;
+  var MAX_URL = 500;
+  var SAFE_URL_CHARS = /^https:\/\/github\.com\/[A-Za-z0-9._~%+@\/-]+$/;
+  var PLAIN_SHELL = /^[A-Za-z0-9._\/:@%+~-]+$/;
+
+  function isSafeId(id) {
+    return typeof id === 'string' && id.length <= MAX_ID && SAFE_ID.test(id) && id.indexOf('..') === -1;
+  }
+
+  // https://github.com/... only, parsed as a URL, no credentials or port, and
+  // no character a POSIX shell treats specially (& $ ; ` | ( ) ' " < > \ space
+  // * ? ! # { } and the like).
+  function isSafeGithubUrl(url) {
+    if (typeof url !== 'string' || url.length > MAX_URL || !SAFE_URL_CHARS.test(url)) return false;
+    var u;
+    try { u = new URL(url); } catch (e) { return false; }
+    return u.protocol === 'https:' && u.hostname === 'github.com' &&
+      !u.username && !u.password && !u.port && !u.search && !u.hash;
+  }
+
+  // POSIX single-quote quoting; a no-op for values that are already plain.
+  function shellQuote(value) {
+    var v = String(value);
+    if (PLAIN_SHELL.test(v)) return v;
+    return "'" + v.replace(/'/g, "'\\''") + "'";
+  }
+
+  // Produce the gaia install command for a manifest entry, or null when the
+  // entry carries neither a safe id nor a safe github URL. Re-validates so the
+  // copied command never contains anything the validators would have refused.
   function installCommand(entry) {
-    var id = entry.id || '';
+    if (!entry || typeof entry !== 'object') return null;
     // Named-skill ids contain "/" (e.g. "mattpocock/grill-me") — install by id.
-    // Canonical ids without "/" are also installable by id.
-    if (id) return 'gaia install ' + id;
-    if (entry.github) return 'gaia install ' + entry.github;
-    return 'gaia install ' + id;
+    if (isSafeId(entry.id)) return 'gaia install ' + shellQuote(entry.id);
+    if (isSafeGithubUrl(entry.github)) return 'gaia install ' + shellQuote(entry.github);
+    return null;
   }
 
   // Flash "Copied!" on a button for 1.4 s then restore the original label.
@@ -125,7 +155,7 @@
     if (!ids.length) return [];
 
     // Find roots: skills not referenced as a prereq of any other.
-    var allPrereqs = {};
+    var allPrereqs = Object.create(null);
     ids.forEach(function (sid) {
       (skillMeta[sid].prereqs || []).forEach(function (p) { allPrereqs[p] = true; });
     });
@@ -133,7 +163,7 @@
     if (!roots.length) roots = ids.slice().sort(); // cycle fallback
 
     var lines = [];
-    var seen = {};
+    var seen = Object.create(null);
 
     function render(sid, prefix, isLast) {
       var m = skillMeta[sid] || {};
@@ -239,6 +269,13 @@
       }
 
       var cmd = installCommand(entry);
+      var copyBtn = cmd
+        ? '<button class="btn-copy-install" type="button" ' +
+            'data-cmd="' + escapeHtml(cmd) + '" ' +
+            'aria-label="Copy install command for ' + escapeHtml(name) + '">' +
+            'Copy install' +
+          '</button>'
+        : '';
 
       return '<li class="share-skill-row">' +
         '<span class="share-skill-row__glyph" data-tier="' + escapeHtml(type) + '" aria-hidden="true">' +
@@ -251,11 +288,7 @@
             : '') +
         '</span>' +
         '<span class="share-skill-row__stars" aria-label="Stars">' + escapeHtml(starsDisplay) + '</span>' +
-        '<button class="btn-copy-install" type="button" ' +
-          'data-cmd="' + escapeHtml(cmd) + '" ' +
-          'aria-label="Copy install command for ' + escapeHtml(name) + '">' +
-          'Copy install' +
-        '</button>' +
+        copyBtn +
       '</li>';
     });
 
@@ -336,7 +369,9 @@
       if (btn) btn.setAttribute('disabled', '');
       return;
     }
-    var block = manifest.map(function (e) { return installCommand(e); }).join('\n');
+    if (!manifest.some(function (e) { return installCommand(e); })) { btn.setAttribute('disabled', ''); return; }
+    var block = manifest.map(function (e) { return installCommand(e); })
+      .filter(function (c) { return c; }).join('\n');
     btn.removeAttribute('disabled');
     btn.onclick = function () {
       copyText(block, btn, 'Copy all');
@@ -362,30 +397,41 @@
     el.removeAttribute('hidden');
   }
 
+  // Draws a validated bundle. Returns true on success. A rendering failure is
+  // shown as an error state, never thrown, and "Structure check passed" is
+  // only written after everything drew.
   function renderBundle(bundle, skipped, source) {
     hideLoading();
     showContent();
-    current = { bundle: bundle, skipped: skipped, source: source };
-    renderValidation(skipped, source || 'this bundle');
+    var validation = document.getElementById('share-validation');
+    if (validation) { validation.setAttribute('hidden', ''); validation.textContent = ''; }
+    try {
+      var sharer   = bundle.sharer || (bundle.tree || {}).userId || 'unknown';
+      var skillMeta = bundle.skillMeta || {};
+      var manifest  = bundle.install || [];
+      var generatedAt = bundle.generatedAt || null;
 
-    var sharer   = bundle.sharer || (bundle.tree || {}).userId || 'unknown';
-    var skillMeta = bundle.skillMeta || {};
-    var manifest  = bundle.install || [];
-    var generatedAt = bundle.generatedAt || null;
-
-    renderHero(sharer);
-    renderTree(skillMeta, sharer);
-    renderSkillRows(manifest);
-    wireCopyAll(manifest);
-    renderFooterNote(generatedAt);
+      renderHero(String(sharer));
+      renderTree(skillMeta, String(sharer));
+      renderSkillRows(manifest);
+      wireCopyAll(manifest);
+      renderFooterNote(generatedAt);
+      current = { bundle: bundle, skipped: skipped, source: source };
+      renderValidation(skipped, source || 'this bundle');
+      return true;
+    } catch (e) {
+      current = null;
+      showError(
+        'This bundle could not be displayed.',
+        'It passed the structure check but drawing it failed (' + (e && e.message ? e.message : 'unknown error') +
+          '). Ask the sharer to regenerate it with gaia share, or check the JSON for unusual nesting.',
+        null
+      );
+      return false;
+    }
   }
 
   /* ── Bundle fetcher ──────────────────────────────────────── */
-
-  // Install ids reach a shell command the visitor will copy, so only the
-  // characters a registry id or a github URL can contain are accepted.
-  var SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/;
-  var SAFE_URL = /^https:\/\/[A-Za-z0-9._~:\/?#@!$&'()*+,;=%-]+$/;
 
   // Structural check only. Returns { bundle, skipped: [reason...] } or throws
   // an Error whose message says exactly what is wrong. It never claims the
@@ -403,27 +449,86 @@
     if (!Array.isArray(data.install)) {
       throw new Error('The bundle has no install list (install must be an array).');
     }
-    if (data.skillMeta != null && (typeof data.skillMeta !== 'object' || Array.isArray(data.skillMeta))) {
-      throw new Error('skillMeta must be an object keyed by skill id.');
+    var skillMeta = validateSkillMeta(data.skillMeta);
+    if (data.sharer != null && typeof data.sharer !== 'string') {
+      throw new Error('sharer must be a string.');
     }
+    if (data.generatedAt != null && typeof data.generatedAt !== 'string') {
+      throw new Error('generatedAt must be a string.');
+    }
+    if (data.install.length > 5000) throw new Error('The install list has too many entries.');
     var skipped = [];
     var kept = [];
     data.install.forEach(function (entry, i) {
       var label = 'install[' + i + ']';
-      if (!entry || typeof entry !== 'object') { skipped.push(label + ' is not an object'); return; }
-      var id = entry.id;
-      var github = entry.github;
-      if (typeof id !== 'string' || !SAFE_ID.test(id)) {
-        if (typeof github === 'string' && SAFE_URL.test(github)) { kept.push(entry); return; }
-        skipped.push(label + ' has no usable id or https source URL');
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { skipped.push(label + ' is not an object'); return; }
+      var hasId = entry.id != null && entry.id !== '';
+      if (hasId && !isSafeId(entry.id)) {
+        // A present but unsafe id is never copied into a command, and the
+        // entry is not rescued by its source URL: the pair is inconsistent.
+        skipped.push(label + ' has an id with characters a skill id cannot contain');
         return;
       }
-      kept.push(entry);
+      var id = hasId ? entry.id : '';
+      var github = isSafeGithubUrl(entry.github) ? entry.github : '';
+      if (!id && !github) {
+        skipped.push(label + ' has no usable id or https://github.com source URL');
+        return;
+      }
+      // Normalise to the validated values actually used downstream; nothing
+      // else from the entry survives.
+      kept.push({
+        id: id,
+        github: github,
+        name: typeof entry.name === 'string' ? entry.name.slice(0, 200) : '',
+        level: (typeof entry.level === 'string' || typeof entry.level === 'number') ? String(entry.level).slice(0, 20) : '',
+        type: typeof entry.type === 'string' ? entry.type.slice(0, 40) : ''
+      });
     });
     if (data.install.length && !kept.length) {
       throw new Error('None of the ' + data.install.length + ' install entries are usable: ' + skipped.slice(0, 3).join('; ') + '.');
     }
-    return { bundle: Object.assign({}, data, { install: kept }), skipped: skipped };
+    return { bundle: Object.assign({}, data, { skillMeta: skillMeta, install: kept }), skipped: skipped };
+  }
+
+  // Nested structure check for skillMeta. Returns a normalised copy (own keys
+  // only, validated fields only) or throws naming the offending entry.
+  function validateSkillMeta(meta) {
+    var out = Object.create(null);
+    if (meta == null) return out;
+    if (typeof meta !== 'object' || Array.isArray(meta)) {
+      throw new Error('skillMeta must be an object keyed by skill id.');
+    }
+    var keys = Object.keys(meta);
+    if (keys.length > 5000) throw new Error('skillMeta has too many entries.');
+    keys.forEach(function (sid) {
+      var label = 'skillMeta[' + JSON.stringify(sid.slice(0, 60)) + ']';
+      if (!isSafeId(sid)) throw new Error(label + ' is keyed by an id a skill id cannot contain.');
+      var m = meta[sid];
+      if (!m || typeof m !== 'object' || Array.isArray(m)) throw new Error(label + ' must be an object.');
+      ['name', 'type'].forEach(function (f) {
+        if (m[f] != null && typeof m[f] !== 'string') throw new Error(label + '.' + f + ' must be a string.');
+      });
+      if (m.level != null && typeof m.level !== 'string' && typeof m.level !== 'number') {
+        throw new Error(label + '.level must be a string or number.');
+      }
+      var prereqs = [];
+      if (m.prereqs != null) {
+        if (!Array.isArray(m.prereqs)) throw new Error(label + '.prereqs must be an array of skill ids.');
+        if (m.prereqs.length > 200) throw new Error(label + '.prereqs has too many entries.');
+        m.prereqs.forEach(function (p, j) {
+          if (!isSafeId(p)) throw new Error(label + '.prereqs[' + j + '] is not a valid skill id.');
+          prereqs.push(p);
+        });
+      }
+      out[sid] = {
+        name: typeof m.name === 'string' ? m.name.slice(0, 200) : '',
+        type: typeof m.type === 'string' ? m.type.slice(0, 40) : '',
+        level: (m.level == null) ? '' : String(m.level).slice(0, 20),
+        prereqs: prereqs
+      };
+    });
+    return out;
   }
 
   function fetchBundle(url, onSuccess, onError) {
@@ -467,7 +572,10 @@
     var res;
     try { res = validateBundle(data, source); } catch (e) { fail('Not accepted: ' + e.message); return; }
     if (out) { out.setAttribute('hidden', ''); out.textContent = ''; }
-    renderBundle(res.bundle, res.skipped, source);
+    if (!renderBundle(res.bundle, res.skipped, source)) {
+      fail('Accepted by the structure check but could not be displayed. See the message below the form.');
+      return;
+    }
     var chk = document.getElementById('share-check');
     if (chk) chk.removeAttribute('open');
     var rows = document.getElementById('share-actions');
@@ -501,6 +609,16 @@
   }
 
   /* ── Entry point ─────────────────────────────────────────── */
+
+  // Test seam: lets node --test load the validators without a DOM.
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      validateBundle: validateBundle, installCommand: installCommand,
+      isSafeId: isSafeId, isSafeGithubUrl: isSafeGithubUrl, shellQuote: shellQuote,
+      renderTreeLines: renderTreeLines, renderBundle: renderBundle
+    };
+    return;
+  }
 
   window.addEventListener('gaia:world-change', function () {
     if (current) renderBundle(current.bundle, current.skipped, current.source);

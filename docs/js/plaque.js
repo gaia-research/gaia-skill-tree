@@ -40,8 +40,18 @@
       .replace(/"/g, '&quot;');
   }
 
+  // Escapes a value for a single-quoted JS string literal that sits inside a
+  // double-quoted HTML attribute (inline handlers). Every character that could
+  // close the string, the attribute, or the tag is written as a \xNN / \uNNNN
+  // escape, so the output contains no raw quote, angle bracket, ampersand,
+  // backtick or line break. Prefer data-* plus a delegated listener for new
+  // code; this is the fallback for the legacy inline handlers.
   function jsStr(s) {
-    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return String(s == null ? '' : s).replace(/[^A-Za-z0-9 _.\/@:+~%-]/g, function (ch) {
+      var code = ch.charCodeAt(0);
+      if (code < 256) return '\\x' + ('0' + code.toString(16)).slice(-2);
+      return '\\u' + ('000' + code.toString(16)).slice(-4);
+    });
   }
 
   function levelNum(level) {
@@ -376,14 +386,15 @@
   }
 
   // Specimen share control — 2★+ tiles only (1★ badges do not exist, the modal
-  // would refuse). The inline handler stops the click before it reaches the
-  // tile's own open-Explorer handler.
+  // would refuse). No inline handler: the id travels only as an escaped
+  // data-skill-id attribute and the capture-phase listener below stops the click
+  // before it reaches the tile's own open-Explorer handler.
   function _fieldTileShare(ns) {
     if (!ns || !ns.id || levelNum(ns.level) < 2) return '';
     return '<div class="plaque__actions plaque__actions--specimen">' +
       '<button type="button" class="plaque__share-btn" data-skill-id="' + esc(ns.id) + '" ' +
       'aria-label="Share ' + esc(ns.name || ns.id) + '" ' +
-      'onclick="event.stopPropagation(); event.preventDefault(); window.plaque.share(\'' + jsStr(ns.id) + '\')">' +
+      'data-specimen-share="true">' +
       icon('share', 14) +
       '</button></div>';
   }
@@ -1152,6 +1163,20 @@
   };
 
   window.plaque = plaque;
+
+  // Delegated specimen-share handler. Capture phase on document so it runs
+  // before the tile's own onclick (opens the Explorer) and before the other
+  // .plaque__share-btn delegates, which would otherwise handle it a second time.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      var btn = target && target.closest && target.closest('.plaque__share-btn[data-specimen-share]');
+      if (!btn) return;
+      e.stopPropagation();
+      e.preventDefault();
+      shareById(btn.getAttribute('data-skill-id') || '');
+    }, true);
+  }
 
   // Phase 8d — export shared helpers to window if they are missing (e.g. on
   // the Named Skills Explorer where atlas-helpers.js is not loaded).
