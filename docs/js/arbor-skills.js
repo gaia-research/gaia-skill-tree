@@ -85,9 +85,9 @@
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(doc);
       });
-      [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([key, docs]) => {
-        const group = node('section', null, 'arbor-capability');
-        const head = node('h2', key); head.className = 'arbor-capability-name';
+      [...groups.entries()].sort((a, b) => (a[0] === 'Classified subjects') - (b[0] === 'Classified subjects') || b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([key, docs]) => {
+        const group = node('div', null, 'arbor-capability'); group.setAttribute('role', 'group');
+        const head = node('h2', key); head.className = 'arbor-capability-name'; group.setAttribute('aria-label', key);
         group.append(head, node('p', docs.length + (docs.length === 1 ? ' subject' : ' subjects'), 'arbor-meta'));
         docs.forEach(doc => group.append(rowFor(doc)));
         list.append(group);
