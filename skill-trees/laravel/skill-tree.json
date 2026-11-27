@@ -16,7 +16,7 @@
         },
         {
           "level": "1★",
-          "achievedAt": "2026-09-04T00:00:01Z",
+          "achievedAt": "2026-09-09T20:31:07Z",
           "source": "demote"
         }
       ]
@@ -32,11 +32,11 @@
       "newValue": "2★"
     },
     {
-      "timestamp": "2026-09-04T00:00:01Z",
+      "timestamp": "2026-09-09T20:31:07Z",
       "action": "demote",
       "previousValue": "2★",
       "newValue": "1★",
-      "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+      "details": "Calibrated level from 2★ to 1★",
       "skillId": "laravel/upgrade-laravel-v13"
     }
   ],

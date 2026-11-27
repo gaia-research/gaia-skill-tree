@@ -1356,7 +1356,7 @@
         },
         {
           "level": "3★",
-          "achievedAt": "2026-10-30T00:00:01Z",
+          "achievedAt": "2026-11-06T22:41:33Z",
           "source": "demote"
         }
       ]
@@ -3012,11 +3012,11 @@
       "skillId": "google-deepmind/workflow-skill-creator"
     },
     {
-      "timestamp": "2026-10-30T00:00:01Z",
+      "timestamp": "2026-11-06T22:41:33Z",
       "action": "demote",
       "previousValue": "4★",
       "newValue": "3★",
-      "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
+      "details": "Calibrated level from 4★ to 3★",
       "skillId": "google-deepmind/workflow-skill-creator"
     }
   ],
