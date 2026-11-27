@@ -242,60 +242,6 @@
     RANK_META = _rankMetaFromTokens(meta.levelLabels || null);
   }
 
-  const FALLBACK_SKILLS = [
-    { id: 'tokenize', type: 'basic', name: 'Tokenize', prerequisites: [] },
-    { id: 'retrieve', type: 'basic', name: 'Retrieve', prerequisites: [] },
-    { id: 'embed-text', type: 'basic', name: 'Embed Text', prerequisites: [] },
-    { id: 'score-relevance', type: 'basic', name: 'Score Relevance', prerequisites: [] },
-    { id: 'web-search', type: 'basic', name: 'Web Search', prerequisites: [] },
-    { id: 'summarize', type: 'basic', name: 'Summarize', prerequisites: [] },
-    { id: 'cite-sources', type: 'basic', name: 'Cite Sources', prerequisites: [] },
-    { id: 'code-generation', type: 'basic', name: 'Code Generation', prerequisites: [] },
-    { id: 'execute-bash', type: 'basic', name: 'Execute Bash', prerequisites: [] },
-    { id: 'tool-select', type: 'basic', name: 'Tool Select', prerequisites: [] },
-    { id: 'chunk-document', type: 'basic', name: 'Chunk Document', prerequisites: [] },
-    { id: 'rank', type: 'basic', name: 'Rank', prerequisites: [] },
-    { id: 'rag-pipeline', type: 'extra', name: 'RAG Pipeline', prerequisites: ['retrieve', 'chunk-document', 'embed-text', 'score-relevance', 'tokenize', 'rank'] },
-    { id: 'research', type: 'extra', name: 'Research', prerequisites: ['web-search', 'summarize', 'cite-sources'] },
-    { id: 'error-interpretation', type: 'basic', name: 'Error Interpretation', prerequisites: [] },
-    { id: 'autonomous-debug', type: 'extra', name: 'Autonomous Debug', prerequisites: ['code-generation', 'execute-bash', 'error-interpretation'] },
-    { id: 'ghostwrite', type: 'extra', name: 'Ghostwrite', prerequisites: ['research', 'write-report', 'audience-model'] },
-    { id: 'knowledge-harvest', type: 'extra', name: 'Knowledge Harvest', prerequisites: ['web-scrape', 'embed-text', 'extract-entities'] },
-    { id: 'autonomous-research-agent', type: 'ultimate', name: 'Autonomous Research Agent', prerequisites: ['research', 'ghostwrite', 'knowledge-harvest'] },
-  ];
-  const FALLBACK_NAMED_MAP = {
-    'automated-testing': '0xdarkmatter/pytest-patterns',
-    'test-driven-development': 'addy-osmani/test-driven-development',
-    'document-editing': 'anthropic/pptx',
-    'tool-creation': 'anthropic/skill-creator',
-    'autonomous-debug': 'devin-ai/autonomous-swe',
-    'write-report': 'glincker/readme-generator',
-    'browser-automation': 'gooseworks/notte-browser',
-    'autonomous-research-agent': 'karpathy/autoresearch',
-    'framework-upgrade': 'laravel/upgrade-laravel-v13',
-    'ux-audit': 'martin-stepanoski/nielsen-heuristics-audit',
-    'multi-agent-orchestration-v': 'ruvnet/flow-nexus-swarm',
-    'generate-test': 'upsonic/unittest-generator',
-    'skill-discovery': 'vercel/find-skills',
-    'rag-pipeline': 'yonatangross/orchestkit-rag',
-  };
-  const FALLBACK_TITLE_MAP = {
-    'automated-testing': 'The Quality Guardian',
-    'test-driven-development': 'The Red-Green Oath',
-    'document-editing': 'The Slide Artisan',
-    'tool-creation': "The Skill Forger's Art",
-    'autonomous-debug': "The Codebreaker's Will",
-    'write-report': 'The Document Weaver',
-    'browser-automation': 'The Digital Navigator',
-    'autonomous-research-agent': "The Scholar's Compass",
-    'framework-upgrade': "The Versionist's Trial",
-    'ux-audit': 'The Ten Laws of Sight',
-    'multi-agent-orchestration-v': "The Grand Conductor's Blueprint",
-    'generate-test': 'The Test Weaver',
-    'skill-discovery': 'The Registry Scout',
-    'rag-pipeline': 'The Knowledge Architect',
-  };
-
   function normalizeSkills(graph) {
     const TYPE_ALIASES = { atomic: 'basic', composite: 'extra', legendary: 'ultimate' };
     const skills = (graph && graph.skills) ? graph.skills : [];
@@ -3468,7 +3414,7 @@
   // Null guard: skill-graph.js is loaded on the homepage only; if #hero is
   // absent (e.g. on a standalone page that inadvertently loads this bundle)
   // abort silently rather than throwing and aborting the entire IIFE, which
-  // would fall through to FALLBACK_SKILLS per known-issues invariant.
+  // must not render an unrelated fallback or leave misleading controls active.
   if (!hero) return;
   const trigger = document.querySelector('[data-graph-trigger]');
   const isMobile = window.matchMedia('(max-width:700px)').matches;
@@ -3524,7 +3470,12 @@
   let _graphFullscreen = false;
   let _graphClosing = false;
   let _pendingOpen = false;
+  let _fieldUnavailable = false;
   let _heroOriginRect = null;
+
+  const _fieldMessage = document.createElement('div');
+  _fieldMessage.setAttribute('role', 'status');
+  (hero.querySelector('.hero-tree-copy') || hero).appendChild(_fieldMessage);
 
   // Build status bar for fullscreen mode
   const _graphStatusBar = document.createElement('div');
@@ -3611,9 +3562,11 @@
     if (typeof loadNamedIndex === 'function') loadNamedIndex();
     if (_graphFullscreen && !_graphClosing) return true;
     if (!heroGraph.getViewState().available) {
-      _pendingOpen = true;
-      hero.dataset.treeState = 'loading';
-      if (_graphStatusBar) _graphStatusBar.textContent = 'Preparing the Gaia World Tree…';
+      _pendingOpen = !_fieldUnavailable;
+      hero.dataset.treeState = _fieldUnavailable ? 'hero2d' : 'loading';
+      _fieldMessage.textContent = _fieldUnavailable
+        ? 'The live field is unavailable. Reload the page or browse Skills.'
+        : 'Preparing the Gaia World Tree…';
       return false;
     }
     _pendingOpen = false;
@@ -3717,7 +3670,7 @@
   // Close button inside the fullscreen chrome.
   // All three buttons are embedded in _graphCloseOverlay.innerHTML above, so
   // querySelector will always find them — but defensive null-checks prevent a
-  // silent IIFE abort (and FALLBACK_SKILLS fallthrough) if the DOM is ever
+  // silent IIFE abort if the DOM is ever
   // mutated externally or the script loads on an unexpected host page.
   const _closeBtn = _graphCloseOverlay.querySelector('[data-graph-fullscreen-close]');
   if (_closeBtn) _closeBtn.addEventListener('click', closeGraphFullscreen);
@@ -3803,17 +3756,13 @@
   }
   _refreshCanvasAria();
 
-  // Probe the graph directory first so we get a clear diagnostic if the
-  // static-asset host isn't serving JSON files from graph/.
-  const _pingOk = fetch(prefix + 'graph/ping.json', { cache: 'no-store' })
-    .then(r => r.ok && r.json()).then(d => !!(d && d.ok)).catch(() => false);
-
   // No `cache: 'reload'` here — that bypassed the HTTP cache and forced a
   // full re-download of gaia.json on every visit, repeat visits included.
   // Freshness is already handled by the site-wide ?v= cache-bust convention.
   // The shared cache also collapses this into one request with page-ia.js.
   window.GAIA_JSON_CACHE.fetchJson(GRAPH_JSON_URL)
     .then(graph => {
+      if (!Array.isArray(graph?.skills) || !graph.skills.length) throw new Error('Missing registry graph');
       _initMetaGraph(graph.meta);
       if (heroGraph) heroGraph.setMeta(graph.meta);
       // §4 runtime effective-rank join — attach `effectiveRank` (parsed from the
@@ -3849,15 +3798,14 @@
       _ariaEdgesCount = skills.reduce((acc, s) => acc + (Array.isArray(s.prerequisites) ? s.prerequisites.length : 0), 0);
       _ariaApexCount = skills.reduce((acc, s) => acc + (s.level === '6★' ? 1 : 0), 0);
       _refreshCanvasAria();
-      if (_pendingOpen && heroGraph.getViewState().available) openGraphFullscreen();
+      _fieldUnavailable = !heroGraph.getViewState().available;
+      _fieldMessage.textContent = '';
+      if (_pendingOpen) openGraphFullscreen();
     })
     .catch(error => {
-      console.warn('Using embedded fallback skill graph:', error);
-      _pingOk.then(ping => {
-        const status = document.querySelector('[data-graph-status]');
-        const pingMsg = ping ? 'graph/ dir reachable' : 'graph/ dir UNREACHABLE';
-        if (status) status.textContent = `Fallback graph active (${pingMsg}). Fetch error: ${error && error.message ? error.message : String(error)}`;
-      });
+      console.warn('Live skill graph unavailable:', error);
+      _fieldUnavailable = true;
+      if (_pendingOpen) openGraphFullscreen();
     });
 
   let _namedIndexLoaded = false;
