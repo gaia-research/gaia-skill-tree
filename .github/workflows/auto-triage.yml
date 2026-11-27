@@ -72,82 +72,26 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  auto-merge:
+  # Bot proposals are no longer merged from a body-parsed "Evidence Score"
+  # (issue #2175): the PR body is contributor-controlled content, and this job
+  # runs under pull_request_target with a write token. Every bot proposal is
+  # routed for review; unattended landing goes only through the SHA-bound
+  # authorization gate in auto-merge-small-prs.yml (registry/** is a protected
+  # surface there, so these PRs need a human merge).
+  route-bot-proposal:
     needs: classify
     if: needs.classify.outputs.is_bot == 'true' && needs.classify.outputs.has_legendary == 'false' && needs.classify.outputs.is_intake != 'true'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
       pull-requests: write
     steps:
-      - name: Check evidence threshold
-        id: gate
-        env:
-          SCORE: ${{ needs.classify.outputs.evidence_score }}
-        run: |
-          if [ "${SCORE:-0}" -ge 60 ]; then
-            echo "pass=true" >> $GITHUB_OUTPUT
-          else
-            echo "pass=false" >> $GITHUB_OUTPUT
-            echo "Score $SCORE is below auto-merge threshold (60)"
-          fi
-
-      - name: Wait for checks
-        if: steps.gate.outputs.pass == 'true'
-        run: |
-          # Poll for checks to complete (max 10 min: 60 rounds * 10 seconds)
-          SUCCESS=false
-          for i in {1..60}; do
-            CHECKS_JSON=$(gh pr checks ${{ github.event.pull_request.number }} --json state || echo "[]")
-            TOTAL_COUNT=$(echo "$CHECKS_JSON" | jq '. | length')
-            
-            if [ "$TOTAL_COUNT" -eq 0 ]; then
-              echo "Waiting for checks to be registered... ($i/60)"
-              sleep 10
-              continue
-            fi
-            
-            PENDING_COUNT=$(echo "$CHECKS_JSON" | jq '[.[] | select(.state == "PENDING")] | length')
-            FAILED_COUNT=$(echo "$CHECKS_JSON" | jq '[.[] | select(.state == "FAILING" or .state == "CANCELLED")] | length')
-            
-            echo "Checks check: total=$TOTAL_COUNT, pending=$PENDING_COUNT, failed=$FAILED_COUNT ($i/60)"
-            
-            if [ "$PENDING_COUNT" -eq 0 ]; then
-              if [ "$FAILED_COUNT" -eq 0 ]; then
-                SUCCESS=true
-                echo "All checks completed successfully!"
-              else
-                echo "Some checks failed ($FAILED_COUNT failed). Aborting auto-merge."
-              fi
-              break
-            fi
-            
-            sleep 10
-          done
-
-          if [ "$SUCCESS" != "true" ]; then
-            echo "Checks failed or timed out. Aborting."
-            exit 1
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Auto-merge
-        if: steps.gate.outputs.pass == 'true'
-        run: |
-          gh pr merge ${{ github.event.pull_request.number }} \
-            --squash \
-            --delete-branch || echo "PR already merged or merge blocked by checks"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Label for review
-        if: steps.gate.outputs.pass == 'false'
         run: |
           gh label create "needs-review" --color "0e8a16" --force 2>/dev/null || true
           gh pr edit ${{ github.event.pull_request.number }} --add-label "needs-review"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
 
   route-review:
     needs: classify

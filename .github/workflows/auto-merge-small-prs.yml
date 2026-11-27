@@ -1,13 +1,33 @@
 name: Auto-merge small PRs
 
+# Unattended landing is AUTHORIZED, not inferred (issue #2175).
+#
+# Provenance (Jules/Codex body signatures, bot labels, the `auto-merge` label)
+# never authorizes a merge. The only grant is an approval by a login listed in
+# the default branch's .github/merge-authorization.json, bound to the PR's
+# current head SHA: an APPROVED review on that commit, or a comment
+# `/merge-authorize <head sha>`. `/merge-revoke`, a later CHANGES_REQUESTED or
+# DISMISSED review, or a new commit withdraws it. The policy ships with an empty
+# approver list, so nothing lands unattended until the founder adds a login.
+#
+# The gate (scripts/pr_merge_authorization.py) and the policy are read from the
+# DEFAULT branch, never from the pull request. Authorization is evaluated twice:
+# before waiting for checks and again on a fresh snapshot immediately before the
+# merge write, which is pinned with --match-head-commit. Drafts are never
+# promoted. Required checks and branch rulesets still apply at merge time; this
+# workflow is not the only barrier (a same-repo PR can edit workflow files).
+
 on:
   pull_request:
-    types: [opened, reopened, labeled, ready_for_review]
+    types: [opened, reopened, labeled, ready_for_review, synchronize]
+  pull_request_review:
+    types: [submitted, dismissed]
+  issue_comment:
+    types: [created]
 
 # Cancel any in-progress run for the same PR when a new one starts.
-# This prevents a queue of stale runs from piling up and spamming notifications.
 concurrency:
-  group: auto-merge-${{ github.event.pull_request.number }}
+  group: auto-merge-${{ github.event.pull_request.number || github.event.issue.number }}
   cancel-in-progress: true
 
 permissions:
@@ -18,69 +38,70 @@ jobs:
   auto-merge:
     name: Auto-merge if eligible
     runs-on: ubuntu-latest
+    # Comments only matter on pull requests, and only an authorize command can
+    # newly enable a merge (revocations take effect at the next evaluation).
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge-authorize'))
     steps:
-      # Only `git diff --name-only` is used: full history, no blobs, sparse tree.
-      - name: Checkout
+      # Trusted code only: the gate and policy come from the default branch.
+      - name: Checkout default branch gate
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          filter: blob:none
-          sparse-checkout: .github
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/pr_merge_authorization.py
+            .github/merge-authorization.json
+          sparse-checkout-cone-mode: false
 
-      - name: Check PR size and eligibility
+      - name: Check authorization
         id: check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.base_ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          BASE_REPO: ${{ github.repository }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: |
-          # Fork PRs get a read-only token and can never be merged from here.
-          if [ "$HEAD_REPO" != "$BASE_REPO" ]; then
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR comes from a fork ($HEAD_REPO)"
-            exit 0
-          fi
-
-          # Count changed files against base branch
-          CHANGED_FILES=$(git diff --name-only "origin/$BASE_REF...HEAD" | wc -l)
-          echo "changed_files=$CHANGED_FILES" >> $GITHUB_OUTPUT
-
-          # Auto-merge is safe if:
-          # 1. PR has 'auto-merge' label OR is a bot PR (Jules/Codex)
-          # 2. Fewer than 20 files changed
-          # 3. Doesn't modify critical files (.github, pyproject.toml, package.json)
-
-          # Fetch labels and body to check for eligibility
-          PR_DATA=$(gh pr view "$PR_NUMBER" --json labels,body)
-          HAS_LABEL=$(echo "$PR_DATA" | jq -r '.labels[].name' | grep -qx "auto-merge" && echo "true" || echo "false")
-          IS_BOT=$(echo "$PR_DATA" | jq -r '.body' | grep -E '(jules\.google\.com/task|chatgpt\.com/codex)' > /dev/null && echo "true" || echo "false")
-
-          if [ "$HAS_LABEL" != "true" ] && [ "$IS_BOT" != "true" ]; then
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR lacks 'auto-merge' label and bot signature"
-            exit 0
-          fi
-
-          if [ "$CHANGED_FILES" -lt 20 ]; then
-            CRITICAL_FILES=$(git diff --name-only "origin/$BASE_REF...HEAD" | grep -E '(^\.github/|^pyproject\.toml|package\.json|package-lock\.json)' || true)
-            if [ -z "$CRITICAL_FILES" ]; then
-              echo "eligible=true" >> $GITHUB_OUTPUT
+          set -o pipefail
+          snapshot() {
+            # Any read failure becomes null, and the gate refuses on null.
+            local pr files reviews comments rules base
+            pr=$(gh api "repos/$REPO/pulls/$PR_NUMBER") || pr=null
+            base=$(echo "$pr" | jq -r '.base.ref // empty')
+            files=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' | jq -R . | jq -s .) || files=null
+            reviews=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/reviews" | jq -s 'add // []') || reviews=null
+            comments=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" | jq -s 'add // []') || comments=null
+            if [ -n "$base" ]; then
+              rules=$(gh api --paginate "repos/$REPO/rules/branches/$base" | jq -s 'add // []') || rules=null
             else
-              echo "eligible=false" >> $GITHUB_OUTPUT
-              echo "Skipping auto-merge: PR modifies critical files"
+              rules=null
             fi
+            jq -n --argjson pr "$pr" --argjson files "$files" --argjson reviews "$reviews" \
+                  --argjson comments "$comments" --argjson rules "$rules" '{
+              pullRequest: (if $pr == null then null else {
+                state: $pr.state, isDraft: $pr.draft, headSha: $pr.head.sha,
+                headRepo: $pr.head.repo.full_name, baseRepo: $pr.base.repo.full_name,
+                baseRef: $pr.base.ref, changedFiles: $pr.changed_files } end),
+              files: $files, reviews: $reviews, comments: $comments, baseRules: $rules }'
+          }
+          snapshot > "$RUNNER_TEMP/snapshot-1.json"
+          if DECISION=$(python3 scripts/pr_merge_authorization.py \
+                --snapshot "$RUNNER_TEMP/snapshot-1.json" --policy .github/merge-authorization.json); then
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$(echo "$DECISION" | jq -r .headSha)" >> "$GITHUB_OUTPUT"
+            echo "Authorized: $DECISION"
           else
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR changes $CHANGED_FILES files (limit: 20)"
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "Not authorized for unattended landing: $DECISION"
           fi
+          # Keep the snapshot function for the pre-merge re-evaluation.
+          declare -f snapshot > "$RUNNER_TEMP/snapshot.sh"
 
       - name: Wait for checks and update body
         if: steps.check.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
           # This job's own check stays pending while it waits; never count it.
           SELF_CHECK: Auto-merge if eligible
         run: |
@@ -142,19 +163,27 @@ jobs:
         if: steps.check.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          AUTHORIZED_SHA: ${{ steps.check.outputs.head_sha }}
         run: |
-          # If it's a draft, mark as ready first
-          IS_DRAFT=$(gh pr view "$PR_NUMBER" --json isDraft -q .isDraft)
-          if [ "$IS_DRAFT" = "true" ]; then
-            gh pr ready "$PR_NUMBER"
+          set -o pipefail
+          # Re-evaluate authorization and the diff on a fresh snapshot right
+          # before the write: a new commit, a revocation, a draft toggle or a
+          # changed file list since the first evaluation refuses the merge.
+          source "$RUNNER_TEMP/snapshot.sh"
+          snapshot > "$RUNNER_TEMP/snapshot-2.json"
+          if ! DECISION=$(python3 scripts/pr_merge_authorization.py \
+                --snapshot "$RUNNER_TEMP/snapshot-2.json" --policy .github/merge-authorization.json \
+                --expect-head "$AUTHORIZED_SHA"); then
+            echo "::warning::Authorization no longer holds for PR #$PR_NUMBER; not merging: $DECISION"
+            exit 0
           fi
 
+          # Drafts are never promoted here: the gate refuses them outright.
           # Squash merges are disabled repo-wide (CLAUDE.md § Squash Merges), so
-          # this must be a merge commit. The repo deletes head branches on merge.
-          # A failure here (e.g. branch behind main under the strict ruleset) is
-          # reported, not swallowed.
-          if ! gh pr merge "$PR_NUMBER" --merge; then
+          # this must be a merge commit, pinned to the authorized head SHA.
+          if ! gh pr merge "$PR_NUMBER" --merge --match-head-commit "$AUTHORIZED_SHA"; then
             echo "::error::Merge blocked for PR #$PR_NUMBER — check that it is up to date with its base and that required checks passed."
             exit 1
           fi
