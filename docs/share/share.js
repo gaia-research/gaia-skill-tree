@@ -80,15 +80,27 @@
     return typeof id === 'string' && id.length <= MAX_ID && SAFE_ID.test(id) && id.indexOf('..') === -1;
   }
 
-  // https://github.com/... only, parsed as a URL, no credentials or port, and
-  // no character a POSIX shell treats specially (& $ ; ` | ( ) ' " < > \ space
-  // * ? ! # { } and the like).
+  // https://github.com/... only. The raw string is validated segment by segment
+  // (no ".", "..", empty, backslash or percent-encoded segment, which also
+  // rules out %2e / %252e traversal), must have the GitHub shape the CLI
+  // accepts, and must round-trip through URL unchanged so the string that is
+  // copied is exactly the string that was checked.
+  var SEGMENT = /^[A-Za-z0-9._-]+$/;
   function isSafeGithubUrl(url) {
     if (typeof url !== 'string' || url.length > MAX_URL || !SAFE_URL_CHARS.test(url)) return false;
+    var prefix = 'https://github.com/';
+    if (url.indexOf(prefix) !== 0) return false;
+    var segs = url.slice(prefix.length).split('/');
+    for (var i = 0; i < segs.length; i++) {
+      if (!SEGMENT.test(segs[i]) || segs[i] === '.' || segs[i] === '..') return false;
+    }
+    // /owner/repo, or /owner/repo/(tree|blob)/<branch>/<path...>
+    if (segs.length !== 2 && !(segs.length >= 5 && (segs[2] === 'tree' || segs[2] === 'blob'))) return false;
     var u;
     try { u = new URL(url); } catch (e) { return false; }
     return u.protocol === 'https:' && u.hostname === 'github.com' &&
-      !u.username && !u.password && !u.port && !u.search && !u.hash;
+      !u.username && !u.password && !u.port && !u.search && !u.hash &&
+      u.href === url && u.pathname === '/' + segs.join('/');
   }
 
   // POSIX single-quote quoting; a no-op for values that are already plain.
