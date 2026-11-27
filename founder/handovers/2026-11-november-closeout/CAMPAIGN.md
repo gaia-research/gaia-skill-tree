@@ -18,6 +18,22 @@ Three phases, in order:
 
 Trust outranks throughput.
 
+## RESUME HERE — state at 2026-11-28 ~06:20 PST (Lead checkpoint before compaction; founder away)
+
+**Live sessions (Herdr workspace `w3F`):** `nov-atlas` (pane `w3F:pE`, Fable 5.2 medium, worktree `~/nov-wt/atlas`) working on website **pass 3** (nine items, `lanes/P1-WEB.founder-pass-3.md`) on a fresh branch from cosmetics. `nov-pi-meta` (pane `w3F:pK`, Pi `openai/gpt-6.2-sol` high, worktree `~/nov-wt/meta`, branch `docs/nov26-meta-appraisal`) leading **Phase II** per `lanes/P2-META.update-2.md`: task 2 (mission gap check), then task 3 (verify holds, especially the five proposed 1★ demotions) → `holds.json` packet-ready. Monitor script `/tmp/nov-lane-monitor.sh` (`agents=(nov-atlas nov-pi-meta)`), re-arm on each 30-min expiry. Rive, Blender and Agy sessions are closed and archived.
+
+**Branches:** cosmetics `e71022dab` (website, pass 1 + pass 2 merged). Meta `fda5d2723` (conductor + #2524 Steward + #2544 timeline fix + #2545/#2546 curation). `main` `5eafdeb71`.
+
+**Next actions, in order:**
+1. **Website pass 3:** when Atlas checkpoints → capped Terra on its code diff (`pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p "…only your final message is captured…"`, 10-min cap; hung run at 0% CPU = kill) → Atlas fixes per its decision ledger → **Lead's own visual pass** (playwright in `/tmp/lead-look`, `pass2.mjs` pattern; check the methodology page math, Codex split, dossier zoom views and drag direction, 3D hover linking, random button, balanced 5★, author/slash labels, 6★ empty Apex, performance numbers) → merge the PR into cosmetics.
+2. **Land the website early (founder ruling 06:15):** small PR into cosmetics setting `.github/merge-authorization.json` `"unattendedPaths": []` (Lead's conservative choice, recorded) → update aggregate **#2537** body (cosmetics → `main`; every lane, receipts, Entrypoints) → mark ready → **main CI green** (fix whatever main-only checks find, on cosmetics) → Lead merges #2537 (merge commit). Cosmetics is auto-deleted. Then merge `main` into `dev/november-2026-meta` and tell the Pi lead. Confirm gaiaskilltree.com serves the new site, then comment on marketing-tasks #315 that it is live.
+3. **Phase II:** follow the Pi lead's checkpoints; merge its `review/meta/*` PRs into meta after Terra and the Lead's independent zero-delta check (generated index + leaderboard diff). When `holds.json` is packet-ready, build the **founder decision packet as local HTML** (never a claude.ai Artifact; founder rulings 2026-11-06/08), one card per group with recommendation and options, never pre-selected; record answers verbatim before acting.
+4. **Wave 2A:** untouched. The Lead recommended dropping the Termux runner steps (hold as decisions); the founder has not answered.
+5. **If Pi runs out:** fallback roster (founder 06:15): in-harness Opus/Sonnet/Haiku subagents, effort low/medium/high only (never xhigh); the Lead leads Phase II directly from the Pi lead's handoff.
+6. **After 2026-12-01T00:00:00Z** (08:00 PHT): conductor `--resume` to seal `final`; then Phase III (publication).
+
+**Open founder decisions:** Wave 2A runner steps; the five 1★ rows published in ledger/leaderboard JSON; Rive R1 branding (parked); Hell hue amber vs rose; E-COND size flag; gaia-research #344 location clause; all 70 Phase II holds (packet pending).
+
 ## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.") — **RESUMED 2026-11-27 ~00:25 PST: full roster, two Agy lanes (see Founder rulings)**
 
 Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-web`, `nov-agy-docs`, `nov-agy-cond`, `nov-agy-art` sit idle in workspace `w3F` (tabs t2, t3, t5, t7); none holds uncommitted lane work.
