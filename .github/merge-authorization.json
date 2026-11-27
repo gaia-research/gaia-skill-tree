@@ -1,0 +1,24 @@
+{
+  "$comment": "Unattended PR merge authorization (issue #2175). Read from the BASE branch only; a PR that edits this file touches .github/** and is never auto-merged. An empty authorizedApprovers list means nothing lands unattended. Adding a login is a founder decision. See scripts/pr_merge_authorization.py.",
+  "authorizedApprovers": [],
+  "allowedBaseBranches": ["main"],
+  "maxChangedFiles": 20,
+  "protectedPaths": [
+    ".github/**",
+    "registry/**",
+    "src/gaia_cli/data/registry/**",
+    "skill-trees/**",
+    "founder/**",
+    "docs/**",
+    "scripts/**",
+    "src/gaia_cli/**",
+    "pyproject.toml",
+    "**/package.json",
+    "**/package-lock.json",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "SECURITY.md",
+    "META.md",
+    "GOVERNANCE.md"
+  ]
+}
