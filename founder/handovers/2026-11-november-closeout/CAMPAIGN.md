@@ -294,7 +294,11 @@ Lead reading, applied:
 
 > Leaderboard -> skills should start with slash. 3D DAG - 4 star uniques make a bit quieter, and 5 star unique ultimate make more /overdrive with black hole distorting surroundings more and pronounced event horizon. For leaderboard in front page, group same-scored skills of the same author just like previous design. Other than that, magnificent job. Final third pass should be easy peasy.
 
-Lead reading, applied: four items, triaged in `lanes/P1-WEB.founder-pass-2.md`; everything else approved. Atlas takes them on a fresh branch from cosmetics. The founder's same-message question ("Why reach termux host if at all?") was answered with a recommendation to hold the two Wave 2A runner steps as decisions instead; no answer yet, so the earlier authority stands unused.
+Addendum, same pass, verbatim:
+
+> Hmm final nit -> I need to have easy entrance to skill heaven website almost everywhere in arbor so users can consume. Since skill heaven is the runtime that consumes arbor
+
+Lead reading, applied: five items (the addendum is item 5: a consistent Skill Heaven entrance on every Arbor surface, skill-specific where a skill is in view), triaged in `lanes/P1-WEB.founder-pass-2.md`; everything else approved. Atlas takes them on a fresh branch from cosmetics. The founder's same-message question ("Why reach termux host if at all?") was answered with a recommendation to hold the two Wave 2A runner steps as decisions instead; no answer yet, so the earlier authority stands unused.
 
 ## Lane ledger
 

@@ -16,3 +16,11 @@ On the preview deployed from `design/nov26-atlas` @ `3cfef6db2` (run 46039687604
 | 4 | Group same-scored skills of one author | Home's compact leaderboard | As the previous design did: skills by the same author with the same score collapse into one grouped row (the full leaderboard already has a "Grouped" mode; Home should group by default). |
 
 Everything else: approved by the founder ("magnificent job"). Pass 3 follows.
+
+## Addendum (same pass, founder, verbatim)
+
+> Hmm final nit -> I need to have easy entrance to skill heaven website almost everywhere in arbor so users can consume. Since skill heaven is the runtime that consumes arbor
+
+| # | Item | Surface | Reading |
+|---|---|---|---|
+| 5 | Easy entrance to the Skill Heaven website almost everywhere in Arbor | Every Arbor-world surface (Home in Arbor, Arbor instrument/profiles, dossiers and skill views under the Arbor lens, Tree Explorer in Arbor, Observatory's Arbor room) | Skill Heaven is the runtime that consumes Arbor, so each Arbor surface carries a clear, consistent way into it: `https://gaia-research.github.io/gaia-skill-heaven/` (live, HTTP 200; repo `gaia-research/gaia-skill-heaven`). Where a specific skill is in view, the entrance should say how to use that skill in Skill Heaven (e.g. the plugin install line `claude plugin install skill-heaven@gaia-skill-heaven` and summon by id) rather than only a generic link. Designed into the stamped system (one component, Heaven/Hell/Ultra tokens), not a banner. Entrypoints: list every surface touched in the PR body per `docs/agents/design-entrypoints.md`. |
