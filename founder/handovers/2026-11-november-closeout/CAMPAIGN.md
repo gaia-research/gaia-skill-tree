@@ -290,7 +290,7 @@ Lead reading, applied:
 - **#2524 → `dev/november-2026-meta`.** CI at `e7f3f6aa5` is all green (Python Package included). A final capped Terra review at that exact SHA runs before the merge; the Lead then retargets and merges (merge commit). It reaches `main` only with the meta → `main` PR.
 - **Wave 2A authority (new, recorded):** roster Agy Neon orchestrator medium + Hydrogen executors + Pi Terra (independent verifier). Scope: only `verify:cec3dbdfa8d9:2` in `run-20261125T010822Z-0f335ab2` (`pr-first-time-contributor`, attempt-2 head `18230e605`) and the queued `python-package` build. Cap: **2 dispatches** in total. Host: the original Termux host. No new run, no counter reset, no replay of the two pilot closures or the three integrated builds; the three escalated builds stay with governance. **Open: the route to the Termux host** — the founder runs it, or says how the team reaches it. Until then the runner stays untouched.
 
-**2026-11-28 ~05:15 PST, in session (website pass 2):**
+**2026-11-28 ~05:20 PST, in session (website pass 2):**
 
 > Leaderboard -> skills should start with slash. 3D DAG - 4 star uniques make a bit quieter, and 5 star unique ultimate make more /overdrive with black hole distorting surroundings more and pronounced event horizon. For leaderboard in front page, group same-scored skills of the same author just like previous design. Other than that, magnificent job. Final third pass should be easy peasy.
 
