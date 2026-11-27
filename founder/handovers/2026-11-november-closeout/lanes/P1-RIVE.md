@@ -72,6 +72,22 @@ Founder ruling 2026-11-27 ~17:35: after a Terra review, the lead decides per fin
 | L7 | Terra R3 run 1: **PASS**, six non-blocking notes. (1) Terra did not decompile the whole `.riv` scene. (2) The animation is `zero-idle`, not `zero_idle`. | **Accepted with tolerance** | (1) Assets are byte-identical and the master and rig scenes match canonically. The `.riv` is the rig's own build: same SHA-256 as `~/lucy/rig/project-zero/build/lucy-zero.riv`. (2) Reuse only, so no rename; consumers use `zero-idle`, as the handoff states. |
 | L8 | Process: both first Terra runs hung on the provider and were killed by the Lead | **Re-ran once each with a 10-minute cap**; both completed | Per the Lead's instruction; no further Terra loop. |
 
+## Visual stamp
+
+Founder ruling 2026-11-27 evening: visual work is approved by the Claude lead looking at the images, not by Terra. Stamped by the lane lead (`claude-opus-5-5`) on 2026-11-27. I opened every committed image with the Read tool as PNG copies (flattened, nearest-neighbour upscale), plus frame sheets decoded from the WebMs. The copies live in `/tmp/rive-view`, outside git.
+
+| What I looked at | Width / world | Verdict | Changed after looking |
+|---|---|---|---|
+| `lens-glyph-{18,24,48}-{ygg,arbor}_idle@2x.webp` | 36 / 48 / 96 px, viewed at 8× / 6× / 3× on white, gold Ygg and green Arbor bound at render | **Approved.** Both marks read clearly at all three sizes. The Ygg curves stay smooth; the Arbor branches stay crisp and square. At 18 px the edges soften but the silhouette holds. | Nothing |
+| `lens-glyph-overlay-48@8x.webp` | 384 px | **Approved.** The image is entirely black (overlap), with no red or blue, so the Rive marks match the stamped prototype. | Nothing |
+| Arbor junctions (8× crop of the overlay) | 384 px | **Faithful to the stamp; tolerated.** Small square-cap nubs stick out past the trunk where the straight diagonals end on it (`ink-arbor`, `cap="square"`). They appear in the prototype too (overlay all black), so they are design, not a Rive artefact. They are faintly visible at 48 px and invisible at 24 and 18 px. Removing them would change the stamped design; that is the founder's call at preview, not mine. | Nothing |
+| `lens-glyph-18-mono-1x-nearest8x.webp` | 18 px at 1× | **Approved with tolerance.** Ygg is legible. The Arbor trunk falls on a half pixel, so it renders grey, and the lower-right junction clumps into one dark cluster. It still reads as Arbor, which is the bar for 18 px mono. | Nothing |
+| `lens-glyph-48@8x-to_{arbor,ygg}.webm`, 6 frames each at 8 fps | 384 px | **Approved.** The expo-out front-loads the motion, so the shape settles quickly. The cross-fade shows one style at each end. Only the first frame, mid-fade, shows both strokes overlapping, and that is the intended morph. The end frames match the idle posters. | Nothing |
+| `lucy-zero-96@2x-poster.webp` | 133×192, viewed at 2× on dark `#202020` | **Approved.** Eyes closed, seated in seiza, sword across the lap, glow intact. Matches the canon "at rest" pose; no eye flare. | Nothing |
+| `lucy-zero-384-zero_idle.webm`, one frame every 3 s across the 24 s loop | 384 px tall | **Approved for dark worlds.** The idle is subtle (breathing and hair), with no pops across the loop. The glow is designed for a dark ground; on a light page it washes out. If R3 is ever placed on a light world, the consumer should use the dark backdrop. | Nothing |
+
+R2: nothing was rendered, so there is nothing to stamp. Earlier Terra reviews of visual items (R3 run 1, and the visual parts of R1) are kept as history. Under the new ruling, any further Terra run on this lane covers code or structure only. The founder's preview is still the final stamp before main.
+
 ## Verification receipt
 
 - `rive inspect --summary/--json` of the pulled cloud files `lens` (2756381), `milim` (2612098) and `lucy-zero` (2701927). They were pulled read-only to `/tmp/rive-m` and never pushed.
