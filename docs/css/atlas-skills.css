@@ -55,8 +55,8 @@
 .atlas .orb:hover .o, .atlas .orb:focus-visible .o, .atlas .orb.cur .o { transform: scale(1.2); box-shadow: 0 0 0 4px color-mix(in oklch, var(--oc) 32%, transparent); }
 .atlas .orb:focus-visible { outline: none; }
 .atlas .orb .lab { position: absolute; top: 100%; left: 50%; margin-top: -8px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-hud); font-size: .6875rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; opacity: 0; pointer-events: none; z-index: 5; }
-.atlas .orb[data-edge="l"] .lab { left: 0; transform: none; }
-.atlas .orb[data-edge="r"] .lab { left: auto; right: 0; transform: none; }
+.atlas .orb[data-live-edge="l"] .lab { left: 0; transform: none; }
+.atlas .orb[data-live-edge="r"] .lab { left: auto; right: 0; transform: none; }
 .atlas .orb:hover .lab, .atlas .orb:focus-visible .lab, .atlas .flow.focus .orb.rel .lab { opacity: 1; }
 .atlas .orb:hover, .atlas .orb:focus-visible, .atlas .orb.cur { z-index: 8; }
 .atlas .flow.focus .orb:not(.rel) { opacity: .28; }

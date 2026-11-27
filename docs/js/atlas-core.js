@@ -86,9 +86,11 @@
     for (let i = 0; i < next.length; i++) {
       if (from.getAttribute(next[i].name) !== next[i].value) from.setAttribute(next[i].name, next[i].value);
     }
+    // data-live-* attributes are set by scripts after render (a stage seen once, an orb near
+    // an edge). They belong to the running page, so a re-render leaves them alone.
     const prev = from.attributes;
     for (let i = prev.length - 1; i >= 0; i--) {
-      if (!to.hasAttribute(prev[i].name)) from.removeAttribute(prev[i].name);
+      if (!to.hasAttribute(prev[i].name) && prev[i].name.indexOf('data-live-') !== 0) from.removeAttribute(prev[i].name);
     }
     if (from.tagName === 'INPUT' || from.tagName === 'TEXTAREA' || from.tagName === 'SELECT') {
       const wanted = to.getAttribute('value');

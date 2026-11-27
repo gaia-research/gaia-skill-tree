@@ -438,9 +438,9 @@
       pos[i] = [o.left + o.width / 2 - box.left, o.top + o.height / 2 - box.top];
       colour[i] = b.getAttribute('data-oc');
       orbEls[i] = b;
-      if (pos[i][0] < 110) b.setAttribute('data-edge', 'l');
-      else if (pos[i][0] > box.width - 110) b.setAttribute('data-edge', 'r');
-      else b.removeAttribute('data-edge');
+      if (pos[i][0] < 110) b.setAttribute('data-live-edge', 'l');
+      else if (pos[i][0] > box.width - 110) b.setAttribute('data-live-edge', 'r');
+      else b.removeAttribute('data-live-edge');
     });
     const narrow = box.width < 640;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
