@@ -10,8 +10,8 @@ Times are Philippine time (the machine's `PST`, UTC+8) unless marked UTC.
 
 | Field | Value |
 |---|---|
-| PR | opened as a draft with this plan; number recorded below once it exists |
-| HEAD SHA | recorded at each milestone |
+| PR | [#2540](https://github.com/gaia-research/gaia-skill-tree/pull/2540), draft, base `dev/november-2026-cosmetics` |
+| HEAD SHA | plan `5da4c5aba`; later milestones under Receipts |
 | Verification receipt | none yet (nothing to verify) |
 | Terra receipt | none yet |
 | State | `BLOCKED: drive sources` for deliverables 3 to 5. Deliverables 1 and 2 are in progress. |
@@ -44,7 +44,7 @@ Everything is a **candidate**. Nothing is wired into the site (P1-WEB owns wirin
 | # | Deliverable | Where it lands | Needs the sources |
 |---|---|---|---|
 | 1 | **Art-to-web contract** for #2463: authority split; versioned handoff package layout; unit, axis and camera conventions; attachment domains, anchor IDs, capacity, bounded overflow and growth for new skills; edge-routing rules (edges come only from graph data, support geometry is marked non-semantic, Arbor may carry cycles); LOD ladder, phone and no-WebGL fallback; how budgets are measured; the gold-frame receipt format. Tree-generic rules are kept apart from Arbor-specific ones. | `founder/website-design/BLENDER-CANON.md`, next to `EXPLORER-3D.md` and `EXPERIENCE-MANIFESTS.md`, which both leave #2463 open | no (measured numbers are filled in after 3) |
-| 2 | **Anchor file format and validator**: a v0 JSON Schema for the anchors file, a validator, and tests. It checks unique and stable IDs, declared domains, capacity against the live Arbor projection, and that the art package carries no edge or rank data. | schema beside the derivatives; `scripts/motion/` and `tests/` | no |
+| 2 | **Anchor file format and validator**: a v0 JSON Schema for the anchors file, a validator, and tests. It checks unique and stable IDs, declared domains, capacity against the live Arbor projection, and that the art package carries no edge or rank data. | `scripts/motion/` (schema, validator) and `tests/`. The schema stays out of `docs/` so an unratified format is not published by the site. | no |
 | 3 | **Arbor web-export candidate**: the A1 scene opened in 5.2.2 and saved as a new file (the 4.3.2 master is never overwritten); exported GLB with anchor empties; `anchors.json` read from the scene's terminals and pads per depth plane; a measurement report (bytes raw, gzip and brotli; vertices, triangles, meshes, materials, textures). Compression is decided from the measurement and recorded either way. | `docs/assets/canon/arbor/` (declared derivative folder) | **yes** |
 | 4 | **Review media** so the founder can judge without a runtime: a parity poster (5.2.2 re-render beside the stamped-candidate A1 plate), an anchor-overlay poster, and one 20° orbit clip showing the depth planes. WebP posters, WebM under 2 MB. | same folder | **yes** |
 | 5 | **Hell variant** as a material and weather variant of the same geometry (no second mesh), if 3 and 4 are done and reviewed. | same folder | **yes** |
@@ -79,6 +79,8 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Seat | Model | Effort | Task | Outcome |
 |---|---|---|---|---|
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
+| Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | dispatched 17:10 |
+| Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | dispatched 17:10 |
 
 ## Receipts
 
