@@ -46,10 +46,71 @@ test('a record awaiting classification is never named in the changelog', () => {
   assert.ok(events.some((e) => e.kind === 'classified'));
 });
 
-test('the share view and the projections check the registry record themselves', () => {
-  const share = fs.readFileSync('docs/js/atlas-share.js', 'utf8');
-  assert.match(share, /function open\(skill, from\) \{[\s\S]{0,200}skill\.redacted \|\| !\(skill\.lv >= 2\)\) return;/);
-  for (const name of ['atlas-evidence.js', 'atlas-leaderboard.js']) {
-    assert.match(fs.readFileSync('docs/js/' + name, 'utf8'), /!current\.redacted && current\.lv >= 2/, name);
+// ── Redaction, on a tiny registry ───────────────────────────────────────────
+// public/skill is named. hidden/one is at one star. both/listed sits in a public bucket at
+// three stars AND in awaitingClassification: the withholding wins everywhere.
+const path = require('node:path');
+const NAMED = {
+  buckets: { one: [
+    { id: 'public/skill', contributor: 'public', level: '3★', genericSkillRef: 'one', overallTrustGrade: 'B', trustMagnitude: 60 },
+    { id: 'hidden/one', contributor: 'hidden', level: '1★', genericSkillRef: 'one' },
+    { id: 'both/listed', contributor: 'both', level: '3★', genericSkillRef: 'one', overallTrustGrade: 'B', trustMagnitude: 70 },
+  ] },
+  awaitingClassification: [{ id: 'both/listed', contributor: 'both', level: '3★' }],
+};
+const FILES = {
+  'graph/gaia.json': { skills: [{ id: 'one', name: 'One' }] },
+  'graph/named/index.json': NAMED,
+  'api/v1/leaderboard.json': { rows: ['public/skill', 'hidden/one', 'both/listed'].map((id) => ({ id, trustMagnitude: 60, grade: 'B', level: '3★', branch: 'standard', typeBreakdown: {} })) },
+  'graph/ledger/data.json': { rows: ['public/skill', 'hidden/one', 'both/listed'].map((id) => ({ skillId: id, tm: 60, grade: 'B', currentStars: '3★', branch: 'standard' })) },
+};
+
+function fixture(files) {
+  const sandbox = { console, URL, URLSearchParams, Promise, Math, JSON, Date, setTimeout };
+  sandbox.window = sandbox;
+  sandbox.fetch = (resource) => {
+    const clean = String(resource).split('?')[0].replace(/^(\.\.\/)+/, '');
+    const found = Object.prototype.hasOwnProperty.call(FILES, clean);
+    return Promise.resolve({ ok: found, status: found ? 200 : 404, json: () => Promise.resolve(found ? FILES[clean] : {}) });
+  };
+  const context = vm.createContext(sandbox);
+  for (const name of files) vm.runInContext(fs.readFileSync(path.join('docs/js', name), 'utf8'), context, { filename: name });
+  return sandbox;
+}
+
+test('the registry withholds a skill that is awaiting classification, even when a bucket lists it', async () => {
+  const reg = await fixture(['atlas-core.js']).GaiaAtlas.registry();
+  assert.equal(reg.byId['public/skill'].redacted, false);
+  assert.equal(reg.byId['both/listed'].redacted, true);
+  assert.ok(reg.byId['both/listed'].lv < 2, 'a level check alone also fails closed');
+  assert.equal(reg.counts.contributors, 1);
+  assert.ok(!reg.plates.some((s) => s.id === 'both/listed'));
+});
+
+test('the share view opens only for the registry\'s own public record', async () => {
+  const share = fixture(['atlas-core.js', 'atlas-share.js']).GaiaAtlasShare;
+  assert.equal((await share.resolve('public/skill')).id, 'public/skill');
+  // A caller cannot vouch for a record: a fabricated five-star object for a withheld id opens nothing.
+  for (const id of ['hidden/one', 'both/listed', 'nobody/nothing']) {
+    assert.equal(await share.resolve({ id, lv: 5, redacted: false, c: 'x', slug: 'y' }), null, id);
+    assert.equal(await share.resolve(id), null, id);
+  }
+  // What comes back is the registry's record, not the caller's object.
+  const forged = { id: 'public/skill', lv: 6, title: 'Forged' };
+  const real = await share.resolve(forged);
+  assert.equal(real.lv, 3);
+  assert.notEqual(real.title, 'Forged');
+  for (const bad of [null, undefined, {}, { id: 7 }, '']) assert.equal(await share.resolve(bad), null);
+});
+
+test('leaderboard and Trust Ledger rows follow the registry, not the projection', async () => {
+  const sandbox = fixture(['evidence-provenance.js', 'atlas-core.js', 'atlas-leaderboard.js', 'atlas-evidence.js']);
+  const A = sandbox.GaiaAtlas;
+  const board = await A.renderStatic('leaderboard', '');
+  const ledger = await A.renderStatic('ledger', '');
+  for (const [name, markup] of [['leaderboard', board], ['ledger', ledger]]) {
+    assert.ok(markup.includes('public/skill'), name + ' lists the public skill');
+    assert.ok(!markup.includes('both/listed') && !markup.includes('both%2Flisted') && !markup.includes('@both'), name + ' hides the skill awaiting classification');
+    assert.ok(!markup.includes('hidden/one'), name + ' hides the one-star skill');
   }
 });

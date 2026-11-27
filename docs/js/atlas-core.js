@@ -564,11 +564,20 @@
       const skills = [];
       const grades = { S: 0, A: 0, B: 0, C: 0, '-': 0 };
       let evidenceRows = 0;
+      // A skill listed as awaiting classification is withheld, even when a bucket also lists
+      // it at two stars or more: the withholding wins. Every view reads this one registry, so
+      // none of them can name it.
+      const awaiting = {};
+      (named.awaitingClassification || []).forEach(function (entry) {
+        if (entry && typeof entry.id === 'string') awaiting[entry.id] = true;
+      });
       Object.keys(named.buckets || {}).forEach(function (bucket) {
         (named.buckets[bucket] || []).forEach(function (entry) {
           // A record without an id cannot be addressed, linked or sorted: it is skipped.
           if (!entry || typeof entry.id !== 'string' || !entry.id) return;
-          const level = levelNum(entry.level);
+          const withheld = awaiting[entry.id] === true;
+          // A withheld record reads as unnamed to every check, whether it tests the level or the flag.
+          const level = withheld ? Math.min(levelNum(entry.level), 1) : levelNum(entry.level);
           const generic = entry.genericSkillRef || bucket;
           const parts = String(entry.id || '').split('/');
           (entry.evidence || []).forEach(function (row) {
@@ -591,7 +600,7 @@
             g: generic,
             gName: generics[generic] ? generics[generic].name : generic,
             type: entry.type || (generics[generic] && generics[generic].type) || '',
-            redacted: isRedacted(level),
+            redacted: withheld || isRedacted(level),
             updated: entry.updatedAt || '',
             entry: entry,
           });

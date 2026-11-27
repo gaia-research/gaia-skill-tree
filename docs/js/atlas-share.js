@@ -12,7 +12,24 @@
 (function () {
   'use strict';
   const A = window.GaiaAtlas;
-  if (!A || typeof document === 'undefined') return;
+  if (!A) return;
+
+  /**
+   * The public record a share view may draw for this id, or null. Only the id is taken from
+   * the caller: level, holder and every other field come from the current registry, so a
+   * fabricated or stale object cannot open a card for a withheld skill.
+   */
+  function resolve(target) {
+    const id = typeof target === 'string' ? target : (target && typeof target.id === 'string' ? target.id : '');
+    if (!id) return Promise.resolve(null);
+    return A.registry().then(function (registry) {
+      const current = registry.byId[id];
+      return current && !current.redacted && current.lv >= 2 ? current : null;
+    }).catch(function () { return null; });
+  }
+  window.GaiaAtlasShare = { resolve: resolve };
+  if (typeof document === 'undefined') return;
+
   const html = A.html;
   const SITE = 'https://gaiaskilltree.com/';
   const IDLE = 2200;
@@ -380,9 +397,15 @@
     if (action) action();
   }
 
-  function open(skill, from) {
-    // Only a public record has a share view, however open() is reached.
-    if (!skill || typeof skill.id !== 'string' || skill.redacted || !(skill.lv >= 2)) return;
+  /** Open the share view for a skill id. Nothing opens unless the registry holds a public record for it. */
+  function open(target, from) {
+    return resolve(target).then(function (skill) {
+      if (skill) show(skill, from);
+      return !!skill;
+    });
+  }
+
+  function show(skill, from) {
     if (host) close();
     plate = toPlate(skill);
     state = { confirm: plate.lv >= 2, readme: 'closed', dl: false, toast: '' };
@@ -425,14 +448,10 @@
     const button = event.target.closest && event.target.closest('.plaque__share-btn[data-skill-id]');
     if (!button) return;
     event.preventDefault();
-    const id = button.getAttribute('data-skill-id');
-    A.registry().then(function (registry) {
-      const skill = registry.byId[id];
-      if (skill) open(skill, button);
-    }).catch(function () { /* without the registry there is no card to draw */ });
+    open(button.getAttribute('data-skill-id'), button);
   });
 
   if (A.onWorld) A.onWorld(function () { close(); });
 
-  window.GaiaAtlasShare = { open: open, close: close };
+  window.GaiaAtlasShare = { open: open, close: close, resolve: resolve };
 }());
