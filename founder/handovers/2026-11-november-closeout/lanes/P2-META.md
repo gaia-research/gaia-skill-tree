@@ -3,13 +3,13 @@
 - **Umbrella:** `#2527`
 - **Deferred issues in scope:** `#2261`, `#2262`, `#2263`, `#2276`
 - **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. Wave 2A (`verify:cec3dbdfa8d9:2` + queued `python-package`) remains untouched until the Lead passes the Termux host route; private custody (`~/.gaia-private/steward-2524/recovery-20261128b/restored/`) is cited by filenames/SHA-256 only.
-- **Integration base:** `dev/november-2026-meta` @ `cb5c81a7c` (`fc3b32b55` + PR `#2524` `ab18be4d4` + PR `#2544` `cb5c81a7c` `trace_timeline.py` twin fix; `dev/november-2026-cosmetics` is NOT merged and will NOT be merged here)
+- **Integration base:** `dev/november-2026-meta` @ `49f07ec08` (`fc3b32b55` + PR `#2524` `ab18be4d4` + PR `#2544` `cb5c81a7c` `trace_timeline.py` twin fix + PR `#2545` `49f07ec08`; `dev/november-2026-cosmetics` is NOT merged and will NOT be merged here)
 - **Feature branches & PRs:**
   - `docs/nov26-meta-appraisal` -> `dev/november-2026-meta` (**PR `#2542`**, draft — appraisal, holds, closeout ledger, handoff)
-  - `review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta` (**PR `#2545`**, open @ `ddd87e644`, Terra `PASS`, unmerged for Lead)
+  - `review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta` (**PR `#2545`**, **MERGED** @ `49f07ec08`, Terra `PASS`)
 - **HEAD SHA:** *(updated at commit)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `PHASE 2.3 PR #2545 OPEN & TERRA PASS (UNMERGED FOR LEAD) — WAVE 2A WAITING ON TERMUX HOST ROUTE`
+- **Status:** `POST-PR2545 (49f07ec08) FOUNDER PACKET & PROVISIONAL LEDGER REFRESHED — WAVE 2A WAITING ON TERMUX HOST ROUTE`
 
 ### Lead Adjustments & Sequencing Hold (Binding)
 1. **Class P built locally (read-only tree preserved):** `GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src python3 -m gaia_cli.main dev docs` generated gitignored Class P files (`registry/gaia.json`, `registry/named-skills.json`), followed by `git checkout --` restoring all tracked `docs/`, `registry/`, `skill-trees/`, and `README.md` diffs.
@@ -88,9 +88,9 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 
 ---
 
-## 5. Held-Items List (`humanGatedHolds` — 77 Items, Zero Applied)
+## 5. Held-Items List (`humanGatedHolds` — `84` Total in `holds.json`: `70` Active `held`, `12` `resolved-by-pr2524`, `2` `resolved-by-pr2545`, `17` Groups)
 
-*All 77 items carry `status: "held"`, `autoApplied: false`. Items with `PR #2524 Overlap = Yes` (`17` rows: `16` direct + `1` indirect child-migration `HOLD-046`, covering all `13/13` PR `#2524` named skills) are held as pending `#2524` input.*
+*See `founder/reports/november-closeout-2026-11/meta/holds.json` for the canonical post-`#2524` (`ab18be4d4`) + post-`#2545` (`49f07ec08`) grouped Founder Decision Packet input (`84` rows across `17` groups; `HOLD-056` and `HOLD-057` resolved in PR `#2545`; `HOLD-084` added for `ruvnet/dual-mode`). The Phase 2.2 baseline `77`-row table below is preserved for traceability.*
 
 | ID | Target | Category | Current | Proposed | Evidence | Why Held | PR #2524 Overlap | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -289,9 +289,28 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
   - `steward-wave2c-credential-dispositions` (`HOLD-081`: `52` historical findings, `founder/steward/security-dispositions/` empty).
   - `steward-wave2b-held-ranks` (`HOLD-082`: Wave 2B held rank cases + `gaiabot/repo-docs-before-pr` non-skill ruling).
   - `steward-upstream-404-1996` (`HOLD-083`: Issue `#1996` `heygen-com/hyperframes-studio` upstream 404).
-- **Phase 2.3 Curation PR `#2545` (`review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta` @ `ddd87e644`, OPEN / UNMERGED for Lead):**
+- **Phase 2.3 Curation PR `#2545` (`review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta`, MERGED @ `49f07ec08`):**
   - **Commit 1 (`f3725068d`):** `41` zero-delta CLI-only evidence, note, and link fixes across `40` `registry/` files (`ADJ-152` `ruvnet/ruflo`, `ADJ-090` `knowledge-graph-build`, `21` `ADJ-179` untyped rows via `--index`, `2` unregistered benchmark removals `firecrawl/firecrawl-skills` & `browser-use/browser-harness` via `--index`, `15` `subjectiveWordingInNotes` cleanups, `yonatangross/rag-retrieval` moved `links.github` repoint). Before/after appraisal (`founder/reports/november-closeout-2026-11/meta/inputs/phase2-3-before-after.json`): `44/44` skills + dependents unchanged (`0` level/grade/TM changes, `0` frozen skills touched).
   - **Commit 2 (`9de5f26a4`):** `10` `--supersede --apply` timeline repairs (`garrytan/cso`, `google-deepmind/workflow-skill-creator` after PR `#2544` `cb5c81a7c` twin fix, `laravel/upgrade-laravel-v13`, `mattpocock/diagnose`, `mattpocock/to-tickets`, `obra/superpowers`, `pbakaus/impeccable`, `ruvnet/flow-nexus`, `ruvnet/github-suite`, `ruvnet/ruflo`); `ruvnet/dual-mode` kept untouched (`KEEP`).
   - **Commit 3 (`ddd87e644`):** `81` deterministic Class S artifacts only (`CLAUDE.md` §Curation PR; zero warn-only noise).
   - **Gates on `ddd87e644`:** `build_docs.py --check` **exit `0`** (`Documentation is up to date.`), `validate_timelines.py` **exit `0`**, `trace_timeline.py --all` **exit `0`** (only `ruvnet/dual-mode` remains), `check_trust_magnitude_consistency.py` **exit `0`**, `check_calibration_drift.py --base origin/dev/november-2026-meta` **exit `0`** (`New drift: 0`), `check_evidence_policy.py --check` **exit `0`**.
-  - **Independent Terra Review (`p2-meta-pr2545-r1.txt`):** **`PASS`** (`No findings.`), Decision Ledger posted on PR `#2545` (`issuecomment-7228061907`).
+  - **Independent Terra Review (`p2-meta-pr2545-r1.txt`):** **`PASS`** (`No findings.`), Decision Ledger posted on PR `#2545` (`issuecomment-7228061907`). Lead verified `437` named skills and `354` leaderboard rows unchanged and merged PR `#2545` at `49f07ec08`.
+
+### Post-`#2545` (`49f07ec08`) Founder Packet & Provisional Ledger Refresh
+- **Branch sync & Class P:** Merged `origin/dev/november-2026-meta` (`49f07ec08`) into `docs/nov26-meta-appraisal`, rebuilt gitignored Class P (`GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src python3 -m gaia_cli.main dev docs`), and restored all warn-only/Class S working-tree diffs (`git status -s` clean aside from pre-existing `.claude/` graft files).
+- **Post-`49f07ec08` deterministic gates:**
+  - `python3 scripts/check_trust_magnitude_consistency.py` -> **exit `0`** (`437` named skills, `414` cache-validity checks, `437` generated-index checks).
+  - `python3 scripts/validate_timelines.py` -> **exit `0`** (`240` owned named skills across `40` trees, `29` batched demotes across `483` named skills).
+  - `python3 scripts/check_calibration_drift.py --base origin/main` -> **exit `0`** (`New drift: 0`, `Tolerated (at base): 16`, `Resolved since base: 5`, `Frozen (skipped): 0`, `Unevaluated at head: 0`).
+  - `python3 scripts/check_evidence_policy.py --check` -> **exit `0`** (`0` violations).
+  - `python3 scripts/trace_timeline.py --all` -> **exit `0`** (`0` drifting skills; `3` placeholders across `1` skill `ruvnet/dual-mode`).
+  - `python3 scripts/build_docs.py --check` -> **exit `0`** (`Documentation is up to date.`).
+- **Audit of remaining 3 malformed `type: 'github-stars'` generic evidence rows (read-only; NO PR opened yet pending Lead ack):**
+  - `registry/nodes/basic/performance-tuning.json` row `[0]` (`type: 'github-stars'`, `https://github.com/ruvnet/ruflo`, `trustNumber: 50.0`) and `registry/nodes/fusion/agent-memory-learning.json` rows `[0]` and `[1]` (duplicate `type: 'github-stars'`, `https://github.com/ruvnet/ruflo`, `trustNumber: 50.0`).
+  - Verified against `src/gaia_cli/trustMagnitude.py`: `github-stars` is not in `TYPE_WEIGHTS` (`0.00` TM) and `EVIDENCE_TYPE_LAYER_CONTRACT['repo-own']` has `allowedLayers=['named'], inheritMultiplier=None`, so BOTH removal (`[]`) AND retyping to `repo-own` score **`0.00` TM (`ungraded`)** on both generic nodes and produce **`0.00` TM / grade / level delta** across all `7` inheriting generic nodes (`web-quality-audit`, `edge-optimization`, `web-best-practices`, `animation-performance`, `platform-modernization-sprint`, `reasoning-pattern-bank`, `agent-memory-platform`) and all `5` named dependents (`addy-osmani/performance-optimization` `2★ 49.90 C`, `ruvnet/performance-analysis` `1★ 0.00 ungraded`, `ruvnet/v3-performance-optimization` `1★ 0.00 ungraded`, `ruvnet/reasoningbank-agentdb` `1★ 0.00 ungraded`, `ruvnet/agentdb-learning` `1★ 0.00 ungraded`).
+  - No `review/meta` PR opened yet; awaiting Lead authorization on whether to clear `malformedEvidenceCount` (`3 -> 0`) via a tiny zero-delta CLI `--index` removal PR or keep held.
+- **Refreshed Founder Decision Packet input (`founder/reports/november-closeout-2026-11/meta/holds.json`):**
+  - Updated to **`84` total holds across `17` decision groups**: **`70` active `held`**, **`12` `resolved-by-pr2524`** (`ab18be4d4`), **`2` `resolved-by-pr2545`** (`HOLD-056` `browser-use/browser-harness`, `HOLD-057` `mattpocock/tdd` @ `49f07ec08`). Added **`HOLD-084`** (`ruvnet/dual-mode`) under new group `timeline-ambiguous-placeholder` (`keep_placeholders_unchanged` recommendation).
+  - Updated `pr2524-steward-custody-overlap` (`2` active: `HOLD-048` & `HOLD-058`; `14` resolved) and `HOLD-046` (`agent-reach`), added explicit `activeCount`/`resolvedCount` per group, and verified zero stale pre-`#2524` phrasing and zero `generated-output/` references.
+- **Refreshed provisional `gaia-monthly-closeout` conductor (`founder/reports/november-closeout-2026-11/meta/{closeout-ledger.json,checkpoint.json,closeout-report.md}`):**
+  - Updated `inputs-2026-11.json` for merged PR `#2524` & `#2545`, re-ran `scripts.monthly_closeout run` (`--mode read-only`), and validated cleanly (`validate-ledger` **exit `0` `VALID`**, `483/483` named, `318/318` generic, `1051` evidence rows, `malformedEvidenceCount: 3` down from `24`, `parity.passed: true` across `354` leaderboard rows / `354` ledger rows / `309` Origin entries, `cutoffStatus: provisional`, `verdict: fail` fail-closed on remaining `3` `github-stars` generic rows + uncaptured desktop/mobile live-browser previews). Zero `generated-output/` references.

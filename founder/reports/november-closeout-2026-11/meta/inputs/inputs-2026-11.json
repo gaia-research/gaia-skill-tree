@@ -191,9 +191,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:browser-use/browser-harness": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:browser-use/browser-harness:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:browser-use/browser-harness:pr2524+pr2545:phase2-3-before-after.json",
+      "notes": "Calibrated 3★ -> 4★ in PR #2524 (ab18be4d4); unregistered benchmark row 1 removed in PR #2545 (49f07ec08) with 0.00 TM/grade delta."
     },
     "named:browserbase/browse": {
       "disposition": "reviewed-no-change",
@@ -386,9 +386,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:firecrawl/firecrawl-skills": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:firecrawl/firecrawl-skills:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:firecrawl/firecrawl-skills:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:gaia-research/ci-churn": {
       "disposition": "reviewed-no-change",
@@ -406,9 +406,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:gaiabot/gaia-triage": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:gaiabot/gaia-triage:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:gaiabot/gaia-triage:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:garrytan/academic-verify": {
       "disposition": "reviewed-no-change",
@@ -1461,9 +1461,9 @@
       "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
     },
     "named:langgenius/backend-code-review": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:langgenius/backend-code-review:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:langgenius/backend-code-review:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:langgenius/component-refactoring": {
       "disposition": "reviewed-no-change",
@@ -1471,19 +1471,19 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:langgenius/e2e-cucumber-playwright": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:langgenius/e2e-cucumber-playwright:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:langgenius/e2e-cucumber-playwright:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:langgenius/frontend-code-review": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:langgenius/frontend-code-review:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "proposed-change",
+      "proof": "p2-meta-2026-11:named:langgenius/frontend-code-review:pr2524-ab18be4d4+HOLD-048",
+      "notes": "PR #2524 (ab18be4d4) cleared custody (TM stamp only); HOLD-048 remains held on verified HTTP 404 (freeze vs remove)."
     },
     "named:langgenius/frontend-testing": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:langgenius/frontend-testing:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:langgenius/frontend-testing:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:laravel/upgrade-laravel-v13": {
       "disposition": "proposed-change",
@@ -1571,14 +1571,14 @@
       "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
     },
     "named:martin-stepanoski/nielsen-heuristics-audit": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:martin-stepanoski/nielsen-heuristics-audit:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:martin-stepanoski/nielsen-heuristics-audit:pr2524-ab18be4d4",
+      "notes": "Calibrated 1★ -> 2★ in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:mattpocock/ask-matt": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/ask-matt:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/ask-matt:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/code-review": {
       "disposition": "reviewed-no-change",
@@ -1586,9 +1586,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/codebase-design": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/codebase-design:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/codebase-design:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/diagnose": {
       "disposition": "reviewed-no-change",
@@ -1596,14 +1596,14 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/diagnosing-bugs": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/diagnosing-bugs:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/diagnosing-bugs:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/domain-modeling": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/domain-modeling:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/domain-modeling:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/edit-article": {
       "disposition": "reviewed-no-change",
@@ -1616,9 +1616,9 @@
       "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
     },
     "named:mattpocock/git-guardrails-claude-code": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/git-guardrails-claude-code:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/git-guardrails-claude-code:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/grill-me": {
       "disposition": "reviewed-no-change",
@@ -1631,9 +1631,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/grilling": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/grilling:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/grilling:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/handoff": {
       "disposition": "reviewed-no-change",
@@ -1641,9 +1641,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/implement": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/implement:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/implement:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/improve-codebase-architecture": {
       "disposition": "reviewed-no-change",
@@ -1651,9 +1651,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/migrate-to-shoehorn": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/migrate-to-shoehorn:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/migrate-to-shoehorn:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/misc": {
       "disposition": "proposed-change",
@@ -1687,13 +1687,13 @@
     },
     "named:mattpocock/resolving-merge-conflicts": {
       "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/resolving-merge-conflicts:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "proof": "p2-meta-2026-11:named:mattpocock/resolving-merge-conflicts:pr2545+held",
+      "notes": "Zero-delta ADJ-179 cleanup landed in PR #2545 (49f07ec08); still held on separate structural HOLD (liveness 404)."
     },
     "named:mattpocock/scaffold-exercises": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/scaffold-exercises:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/scaffold-exercises:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/setup-matt-pocock-skills": {
       "disposition": "reviewed-no-change",
@@ -1701,9 +1701,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/setup-pre-commit": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/setup-pre-commit:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/setup-pre-commit:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/skills": {
       "disposition": "reviewed-no-change",
@@ -1711,14 +1711,14 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/tdd": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:mattpocock/tdd:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/tdd:pr2524+pr2545:phase2-3-before-after.json",
+      "notes": "Calibrated 2★ -> 3★ in PR #2524 (ab18be4d4); redundant untyped row 0 removed in PR #2545 (49f07ec08) with 0.00 TM/grade delta."
     },
     "named:mattpocock/teach": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/teach:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/teach:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/to-questionnaire": {
       "disposition": "reviewed-no-change",
@@ -1766,9 +1766,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:mattpocock/writing-for-agents": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:mattpocock/writing-for-agents:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:mattpocock/writing-for-agents:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:mattpocock/zoom-out": {
       "disposition": "reviewed-no-change",
@@ -1871,9 +1871,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:obra/brainstorming": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/brainstorming:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/brainstorming:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/dispatching-parallel-agents": {
       "disposition": "reviewed-no-change",
@@ -1881,9 +1881,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:obra/executing-plans": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/executing-plans:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/executing-plans:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/finishing-a-development-branch": {
       "disposition": "reviewed-no-change",
@@ -1901,9 +1901,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:obra/subagent-driven-development": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/subagent-driven-development:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/subagent-driven-development:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/superpowers": {
       "disposition": "reviewed-no-change",
@@ -1911,9 +1911,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:obra/systematic-debugging": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/systematic-debugging:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/systematic-debugging:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/test-driven-development": {
       "disposition": "reviewed-no-change",
@@ -1921,19 +1921,19 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:obra/using-git-worktrees": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/using-git-worktrees:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/using-git-worktrees:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/verification-before-completion": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/verification-before-completion:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/verification-before-completion:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/writing-plans": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:obra/writing-plans:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:obra/writing-plans:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:obra/writing-skills": {
       "disposition": "reviewed-no-change",
@@ -1951,14 +1951,14 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:panniantong/agent-reach": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:panniantong/agent-reach:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:panniantong/agent-reach:pr2524-ab18be4d4",
+      "notes": "Calibrated 3★ -> 4★ in PR #2524 (ab18be4d4); named record clean (parent generic migration tracked in HOLD-046)."
     },
     "named:pbakaus/impeccable": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:pbakaus/impeccable:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:pbakaus/impeccable:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:pexp13/sentiment-analysis": {
       "disposition": "proposed-change",
@@ -2081,9 +2081,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:ruvnet/dual-mode": {
-      "disposition": "reviewed-no-change",
-      "proof": "p2-meta-2026-11:named:ruvnet/dual-mode:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
+      "disposition": "proposed-change",
+      "proof": "p2-meta-2026-11:named:ruvnet/dual-mode:HOLD-084",
+      "notes": "Timeline placeholder ambiguity (HOLD-084): Jul 20 rank_up pairs with Jun 20 registry event; held out of PR #2545 per Lead guidance."
     },
     "named:ruvnet/dual-spawn": {
       "disposition": "reviewed-no-change",
@@ -2181,9 +2181,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:ruvnet/ruflo": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:ruvnet/ruflo:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:ruvnet/ruflo:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:ruvnet/skill-builder": {
       "disposition": "reviewed-no-change",
@@ -2281,19 +2281,19 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "named:sickn33/ai-dev-jobs-mcp": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:sickn33/ai-dev-jobs-mcp:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:sickn33/ai-dev-jobs-mcp:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:sickn33/mcp-builder": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:sickn33/mcp-builder:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:sickn33/mcp-builder:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:sickn33/n8n-mcp-tools-expert": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:sickn33/n8n-mcp-tools-expert:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:sickn33/n8n-mcp-tools-expert:pr2524-ab18be4d4",
+      "notes": "TM stamp refreshed in PR #2524 (ab18be4d4); custody cleared, zero remaining holds."
     },
     "named:spring-ai/readme-generate": {
       "disposition": "reviewed-no-change",
@@ -2396,9 +2396,9 @@
       "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
     },
     "named:yonatangross/rag-retrieval": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:named:yonatangross/rag-retrieval:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:named:yonatangross/rag-retrieval:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence/note/link fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "named:yylo-dev/ledger-tasks-yylo": {
       "disposition": "reviewed-no-change",
@@ -2411,9 +2411,9 @@
       "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
     },
     "named:zhaoxuya520/reverse-skill": {
-      "disposition": "blocked",
-      "proof": "p2-meta-2026-11:named:zhaoxuya520/reverse-skill:prepass+13d+ev-audit+iv",
-      "notes": "Held/blocked due to PR #2524 overlap custody boundary."
+      "disposition": "proposed-change",
+      "proof": "p2-meta-2026-11:named:zhaoxuya520/reverse-skill:pr2524-ab18be4d4+HOLD-058",
+      "notes": "PR #2524 (ab18be4d4) calibrated 2★ -> 4★; HOLD-058 remains held on 51-char placeholder body stub."
     },
     "generic:adaptive-pattern-learning": {
       "disposition": "reviewed-no-change",
@@ -2516,9 +2516,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:code-explain": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:code-explain:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:code-explain:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:code-generation": {
       "disposition": "reviewed-no-change",
@@ -2646,14 +2646,14 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:few-shot-learning": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:few-shot-learning:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:few-shot-learning:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:fine-tune": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:fine-tune:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:fine-tune:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:format-output": {
       "disposition": "reviewed-no-change",
@@ -2731,9 +2731,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:image-caption": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:image-caption:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:image-caption:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:image-generate": {
       "disposition": "reviewed-no-change",
@@ -2756,9 +2756,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:issue-triage": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:issue-triage:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:issue-triage:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:knowledge-enrichment": {
       "disposition": "reviewed-no-change",
@@ -2841,9 +2841,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:optical-character-recognition": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:optical-character-recognition:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:optical-character-recognition:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:parallel-execution": {
       "disposition": "reviewed-no-change",
@@ -2871,9 +2871,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:performance-tuning": {
-      "disposition": "reviewed-no-change",
-      "proof": "p2-meta-2026-11:generic:performance-tuning:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
+      "disposition": "proposed-change",
+      "proof": "p2-meta-2026-11:generic:performance-tuning:post-49f07ec08-github-stars-check",
+      "notes": "Contains 1 legacy type='github-stars' row (0.00 TM on generic layer under repo-own or removal; all 5 generic + 3 named dependents Δ0.00 TM/grade). Queued for Lead decision on follow-up review/meta PR."
     },
     "generic:plain-language-restatement": {
       "disposition": "reviewed-no-change",
@@ -3016,9 +3016,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:sentiment-analysis": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:sentiment-analysis:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:sentiment-analysis:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:sequential-agent-pipeline": {
       "disposition": "reviewed-no-change",
@@ -3096,14 +3096,14 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:text-to-speech": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:text-to-speech:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:text-to-speech:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:time-series-forecasting": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:time-series-forecasting:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:time-series-forecasting:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:timeline-animation": {
       "disposition": "reviewed-no-change",
@@ -3191,9 +3191,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:vision-qa": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:vision-qa:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:vision-qa:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:web-search": {
       "disposition": "reviewed-no-change",
@@ -3236,9 +3236,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:agent-memory-learning": {
-      "disposition": "reviewed-no-change",
-      "proof": "p2-meta-2026-11:generic:agent-memory-learning:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
+      "disposition": "proposed-change",
+      "proof": "p2-meta-2026-11:generic:agent-memory-learning:post-49f07ec08-github-stars-check",
+      "notes": "Contains 2 duplicate legacy type='github-stars' rows (0.00 TM on generic layer under repo-own or removal; all 2 generic + 2 named dependents Δ0.00 TM/grade). Queued for Lead decision on follow-up review/meta PR."
     },
     "generic:agent-memory-platform": {
       "disposition": "reviewed-no-change",
@@ -3546,9 +3546,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:knowledge-graph-build": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:knowledge-graph-build:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:knowledge-graph-build:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:knowledge-harvest": {
       "disposition": "reviewed-no-change",
@@ -3576,9 +3576,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:mcp-server-creation": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:mcp-server-creation:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:mcp-server-creation:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:memory-manage": {
       "disposition": "reviewed-no-change",
@@ -3641,9 +3641,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:ontology-alignment": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:ontology-alignment:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:ontology-alignment:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:personal-knowledge-management": {
       "disposition": "reviewed-no-change",
@@ -3726,9 +3726,9 @@
       "notes": "Reviewed in Phase 2.0 prepass, Phase 2.1 evidence audit, and 13D Meta sweep; no canonical change."
     },
     "generic:real-time-voice-assistant": {
-      "disposition": "proposed-change",
-      "proof": "p2-meta-2026-11:generic:real-time-voice-assistant:prepass+13d+ev-audit+iv",
-      "notes": "Reviewed in Phase 2.1/2.2; proposed change or human-gated hold recorded."
+      "disposition": "reviewed-no-change",
+      "proof": "p2-meta-2026-11:generic:real-time-voice-assistant:pr2545-49f07ec08:phase2-3-before-after.json",
+      "notes": "Zero-delta Phase 2.3 evidence note/type fix landed in PR #2545 (49f07ec08); verified 0.00 TM/grade/level delta and no remaining holds."
     },
     "generic:reasoning-pattern-bank": {
       "disposition": "reviewed-no-change",
@@ -4828,7 +4828,7 @@
       "targetId": "langgenius/frontend-code-review",
       "stage": "verified-finding",
       "verified": true,
-      "notes": "[liveness][P1] Confirmed HTTP 404 on main and verified via GitHub tree API that langgenius/dify@main no longer contains .agents/skills/frontend-code-review/SKILL.md (remaining .agents/skills are backend-code-review, e2e-cucumber-playwright, frontend-testing, how-to-write-component). Tagged overlapPr2524: true; held pending PR #2524.",
+      "notes": "[liveness][P1] Confirmed HTTP 404 on main and verified via GitHub tree API that langgenius/dify@main no longer contains .agents/skills/frontend-code-review/SKILL.md (remaining .agents/skills are backend-code-review, e2e-cucumber-playwright, frontend-testing, how-to-write-component). PR #2524 (ab18be4d4) cleared custody (TM stamp only); HTTP 404 remains held in HOLD-048.",
       "receipt": "meta-finding-VER-2026-11-005"
     },
     {
@@ -4914,10 +4914,12 @@
     {
       "findingId": "VER-2026-11-016",
       "targetId": "yonatangross/rag-retrieval",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[liveness][P1] Confirmed HTTP 404 at old path plugins/ork/skills/rag-retrieval/SKILL.md, and verified moved upstream path at https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md in yonatangross/orchestkit@main. Apply-eligible links.github repoint on 1★ awakened record (zero TM/level/grade change).",
-      "receipt": "meta-finding-VER-2026-11-016"
+      "notes": "[liveness][P1] Confirmed HTTP 404 at old path plugins/ork/skills/rag-retrieval/SKILL.md, and verified moved upstream path at https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md in yonatangross/orchestkit@main. Apply-eligible links.github repoint on 1★ awakened record (zero TM/level/grade change). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-016",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-017",
@@ -5130,338 +5132,422 @@
     {
       "findingId": "VER-2026-11-043",
       "targetId": "browser-use/browser-harness",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://browser-use.com/posts/online-mind2web-benchmark) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Held due to PR #2524 overlap.",
-      "receipt": "meta-finding-VER-2026-11-043"
+      "notes": "[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://browser-use.com/posts/online-mind2web-benchmark) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Held due to PR #2524 overlap. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-043",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-044",
       "targetId": "firecrawl/firecrawl-skills",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://github.com/firecrawl/firecrawl) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (3★) and TM (72.86) unchanged.",
-      "receipt": "meta-finding-VER-2026-11-044"
+      "notes": "[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://github.com/firecrawl/firecrawl) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (3★) and TM (72.86) unchanged. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-044",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-045",
       "targetId": "ruvnet/ruflo",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[benchmark-catalog-audit][P1] Upheld: row 3 (type=benchmark-result, url=https://github.com/ruvnet/ruflo) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (4★) and TM (175.34) unchanged.",
-      "receipt": "meta-finding-VER-2026-11-045"
+      "notes": "[benchmark-catalog-audit][P1] Upheld: row 3 (type=benchmark-result, url=https://github.com/ruvnet/ruflo) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (4★) and TM (175.34) unchanged. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-045",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-046",
       "targetId": "knowledge-graph-build",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[benchmark-catalog-audit][P1] Upheld: row 2 (type=benchmark-result, url=https://arxiv.org/abs/2408.03910) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (generic) and TM (0.0) unchanged.",
-      "receipt": "meta-finding-VER-2026-11-046"
+      "notes": "[benchmark-catalog-audit][P1] Upheld: row 2 (type=benchmark-result, url=https://arxiv.org/abs/2408.03910) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (generic) and TM (0.0) unchanged. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-046",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-047",
       "targetId": "pbakaus/impeccable",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['elite'] in named pbakaus/impeccable evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-047"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['elite'] in named pbakaus/impeccable evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-047",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-048",
       "targetId": "code-explain",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic code-explain evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-048"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic code-explain evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-048",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-049",
       "targetId": "few-shot-learning",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic few-shot-learning evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-049"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic few-shot-learning evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-049",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-050",
       "targetId": "fine-tune",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['state-of-the-art'] in generic fine-tune evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-050"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['state-of-the-art'] in generic fine-tune evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-050",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-051",
       "targetId": "image-caption",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic image-caption evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-051"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic image-caption evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-051",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-052",
       "targetId": "issue-triage",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic issue-triage evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-052"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic issue-triage evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-052",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-053",
       "targetId": "optical-character-recognition",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic optical-character-recognition evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-053"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic optical-character-recognition evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-053",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-054",
       "targetId": "sentiment-analysis",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-054"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-054",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-055",
       "targetId": "sentiment-analysis",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-055"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-055",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-056",
       "targetId": "text-to-speech",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic text-to-speech evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-056"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic text-to-speech evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-056",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-057",
       "targetId": "time-series-forecasting",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic time-series-forecasting evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-057"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic time-series-forecasting evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-057",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-058",
       "targetId": "vision-qa",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic vision-qa evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-058"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic vision-qa evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-058",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-059",
       "targetId": "mcp-server-creation",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic mcp-server-creation evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-059"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic mcp-server-creation evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-059",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-060",
       "targetId": "ontology-alignment",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['gold standard'] in generic ontology-alignment evidence[2].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-060"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['gold standard'] in generic ontology-alignment evidence[2].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-060",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-061",
       "targetId": "real-time-voice-assistant",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic real-time-voice-assistant evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
-      "receipt": "meta-finding-VER-2026-11-061"
+      "notes": "[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic real-time-voice-assistant evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-061",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-062",
       "targetId": "mattpocock/ask-matt",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-062"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-062",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-063",
       "targetId": "mattpocock/codebase-design",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-063"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-063",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-064",
       "targetId": "mattpocock/diagnosing-bugs",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-064"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-064",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-065",
       "targetId": "mattpocock/domain-modeling",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-065"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-065",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-066",
       "targetId": "mattpocock/git-guardrails-claude-code",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-066"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-066",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-067",
       "targetId": "mattpocock/grilling",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-067"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-067",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-068",
       "targetId": "mattpocock/implement",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-068"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-068",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-069",
       "targetId": "mattpocock/migrate-to-shoehorn",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-069"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-069",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-070",
       "targetId": "mattpocock/resolving-merge-conflicts",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-070"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-070",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-071",
       "targetId": "mattpocock/scaffold-exercises",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-071"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-071",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-072",
       "targetId": "mattpocock/setup-pre-commit",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-072"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-072",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-073",
       "targetId": "mattpocock/tdd",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (B). Held due to PR #2524 overlap.",
-      "receipt": "meta-finding-VER-2026-11-073"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (B). Held due to PR #2524 overlap. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-073",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-074",
       "targetId": "mattpocock/teach",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-074"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-074",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-075",
       "targetId": "mattpocock/writing-for-agents",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-075"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-075",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-076",
       "targetId": "obra/brainstorming",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-076"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-076",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-077",
       "targetId": "obra/executing-plans",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-077"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-077",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-078",
       "targetId": "obra/subagent-driven-development",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-078"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-078",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-079",
       "targetId": "obra/systematic-debugging",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[3] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-079"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[3] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-079",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-080",
       "targetId": "obra/using-git-worktrees",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-080"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-080",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-081",
       "targetId": "obra/verification-before-completion",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-081"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-081",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-082",
       "targetId": "obra/writing-plans",
-      "stage": "proposed-canonical-action",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[7] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
-      "receipt": "meta-finding-VER-2026-11-082"
+      "notes": "[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[7] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-082",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-083",
       "targetId": "hikari9/auto-office",
-      "stage": "observation",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only.",
-      "receipt": "meta-finding-VER-2026-11-083"
+      "notes": "[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-083",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-084",
       "targetId": "hikari9/office-submit",
-      "stage": "observation",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only.",
-      "receipt": "meta-finding-VER-2026-11-084"
+      "notes": "[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).",
+      "receipt": "meta-finding-VER-2026-11-084",
+      "approvedBy": "mbtiongson1 (Lead PR #2545 ack)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2545 (49f07ec08)"
     },
     {
       "findingId": "VER-2026-11-085",
@@ -5482,10 +5568,12 @@
     {
       "findingId": "VER-2026-11-087",
       "targetId": "browser-use/browser-harness",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=118.59, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
-      "receipt": "meta-finding-VER-2026-11-087"
+      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=118.59, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3. RESOLVED in Steward PR #2524 (ab18be4d4).",
+      "receipt": "meta-finding-VER-2026-11-087",
+      "approvedBy": "mbtiongson1 (Lead PR #2524 merge)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2524 (ab18be4d4)"
     },
     {
       "findingId": "VER-2026-11-088",
@@ -5602,26 +5690,32 @@
     {
       "findingId": "VER-2026-11-102",
       "targetId": "martin-stepanoski/nielsen-heuristics-audit",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=31.93, liveGrade=C. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
-      "receipt": "meta-finding-VER-2026-11-102"
+      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=31.93, liveGrade=C. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3. RESOLVED in Steward PR #2524 (ab18be4d4).",
+      "receipt": "meta-finding-VER-2026-11-102",
+      "approvedBy": "mbtiongson1 (Lead PR #2524 merge)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2524 (ab18be4d4)"
     },
     {
       "findingId": "VER-2026-11-103",
       "targetId": "mattpocock/tdd",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=2★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
-      "receipt": "meta-finding-VER-2026-11-103"
+      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=2★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3. RESOLVED in Steward PR #2524 (ab18be4d4).",
+      "receipt": "meta-finding-VER-2026-11-103",
+      "approvedBy": "mbtiongson1 (Lead PR #2524 merge)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2524 (ab18be4d4)"
     },
     {
       "findingId": "VER-2026-11-104",
       "targetId": "panniantong/agent-reach",
-      "stage": "verified-finding",
+      "stage": "published-change",
       "verified": true,
-      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=260.83, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
-      "receipt": "meta-finding-VER-2026-11-104"
+      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=260.83, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3. RESOLVED in Steward PR #2524 (ab18be4d4).",
+      "receipt": "meta-finding-VER-2026-11-104",
+      "approvedBy": "mbtiongson1 (Lead PR #2524 merge)",
+      "approvalRef": "https://github.com/gaia-research/gaia-skill-tree/pull/2524 (ab18be4d4)"
     },
     {
       "findingId": "VER-2026-11-105",
@@ -5644,7 +5738,7 @@
       "targetId": "zhaoxuya520/reverse-skill",
       "stage": "verified-finding",
       "verified": true,
-      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=127.37, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "notes": "[tolerated-calibration-drift][P2] Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=127.37, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3. Rank 2★ -> 4★ calibrated in PR #2524 (ab18be4d4); 51-char placeholder body remains held in HOLD-058.",
       "receipt": "meta-finding-VER-2026-11-107"
     }
   ],
@@ -6194,6 +6288,13 @@
   "issuesAndPrs": [
     {
       "kind": "open-pr",
+      "targetId": "PR#2545",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2545",
+      "notes": "Merged into dev/november-2026-meta at 49f07ec08: 41 zero-delta CLI evidence/note/link fixes across 40 registry files, 10 --supersede --apply timeline repairs, 81 deterministic Class S artifacts, Terra PASS.",
+      "receipt": "gh-pr-2545-2026-11"
+    },
+    {
+      "kind": "open-pr",
       "targetId": "PR#2542",
       "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2542",
       "notes": "docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527) (base=dev/november-2026-meta, head=docs/nov26-meta-appraisal)",
@@ -6231,7 +6332,7 @@
       "kind": "open-pr",
       "targetId": "PR#2524",
       "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2524",
-      "notes": "steward: campaign continuation through Wave 2D (#2405 sinks, Wave 2B Trust Magnitude, Wave 2A/C governance) (base=main, head=dev/steward-continuation-2026-11-23)",
+      "notes": "Merged into dev/november-2026-meta at ab18be4d4 (resolved 12/16 direct overlap holds; 2 evidence cleanups later resolved by PR #2545; HOLD-048 & HOLD-058 remain active).",
       "receipt": "gh-pr-2524-2026-11"
     },
     {
@@ -6761,37 +6862,42 @@
       "targetId": "phase2-1-timeline-continuity",
       "notes": "Timeline continuity: 40 user trees, 483 named skills checked.",
       "receipt": "p2-1-timeline-continuity-2026-11"
+    },
+    {
+      "targetId": "phase2-3-pr2545-merged",
+      "notes": "PR #2545 merged at 49f07ec08: 41 zero-delta registry fixes (malformedEvidenceCount dropped 24 -> 3), 10 timeline supersessions; remaining 3 legacy type='github-stars' generic rows (performance-tuning, agent-memory-learning) verified 0.00 TM delta across dependents and queued for Lead decision.",
+      "receipt": "p2-3-pr2545-49f07ec08-2026-11"
     }
   ],
   "activitySources": {
     "upstreamUpdates": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#upstreamBacklog2026_11"
     },
     "challengerLeads": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
     },
     "metaFindings": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json"
     },
     "intakeQueue": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#issue2261_verifiedUpstreamAuthorL4Defaults"
     },
     "issuesAndPrs": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
     },
     "stewardReceipts": {
       "checked": true,
-      "checkedAtUtc": "2026-11-27T16:10:00Z",
+      "checkedAtUtc": "2026-11-27T21:10:55Z",
       "receipt": "p2-1-evidence-audit-steward-receipts-2026-11"
     }
   }

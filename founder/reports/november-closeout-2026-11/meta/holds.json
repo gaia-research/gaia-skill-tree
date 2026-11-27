@@ -2,9 +2,9 @@
   "schemaVersion": "gaia-nov26-meta-holds/v1",
   "lane": "P2-META",
   "month": "2026-11",
-  "generatedAtUtc": "2026-11-27T16:17:13Z",
+  "generatedAtUtc": "2026-11-27T21:10:16Z",
   "sourceBranch": "docs/nov26-meta-appraisal",
-  "totalHolds": 83,
+  "totalHolds": 84,
   "groups": [
     {
       "group": "unbacked-star-demotion",
@@ -39,7 +39,9 @@
           "label": "Defer demotion and request independent evidence for all 5",
           "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
         }
-      ]
+      ],
+      "activeCount": 5,
+      "resolvedCount": 0
     },
     {
       "group": "tolerated-promotion-candidate-ready",
@@ -77,7 +79,9 @@
           "label": "Defer all 8 promotions to next closeout cycle",
           "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
         }
-      ]
+      ],
+      "activeCount": 8,
+      "resolvedCount": 0
     },
     {
       "group": "tolerated-promotion-candidate-gate-blocked",
@@ -112,7 +116,9 @@
           "label": "Defer all 5 gate-blocked candidates",
           "effect": "No calibration or status changes applied this cycle."
         }
-      ]
+      ],
+      "activeCount": 5,
+      "resolvedCount": 0
     },
     {
       "group": "product-attribution",
@@ -152,7 +158,9 @@
           "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
           "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
         }
-      ]
+      ],
+      "activeCount": 10,
+      "resolvedCount": 0
     },
     {
       "group": "star-bar-suite-exemption",
@@ -181,7 +189,9 @@
           "label": "Retain 4★ only; defer sweep/watcher tooling changes",
           "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
         }
-      ]
+      ],
+      "activeCount": 4,
+      "resolvedCount": 0
     },
     {
       "group": "brand-coupled-generic",
@@ -220,7 +230,9 @@
           "label": "Defer all 9 generic taxonomy renames",
           "effect": "Leaves existing generic node IDs unchanged this cycle."
         }
-      ]
+      ],
+      "activeCount": 9,
+      "resolvedCount": 0
     },
     {
       "group": "champion-cluster",
@@ -246,7 +258,9 @@
           "label": "Keep current derived Champion (garrytan/gbrain-upgrade) with no changes",
           "effect": "Leaves cluster unchanged; laravel/upgrade-laravel-v13 remains 1★ (installable: false)."
         }
-      ]
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
     },
     {
       "group": "liveness-404-structural",
@@ -283,11 +297,13 @@
           "label": "Defer all 7 liveness holds pending upstream author outreach",
           "effect": "Leaves all 7 unfrozen until next liveness sweep."
         }
-      ]
+      ],
+      "activeCount": 7,
+      "resolvedCount": 0
     },
     {
       "group": "pr2524-steward-custody-overlap",
-      "title": "PR #2524 Steward Continuation Custody Overlap (12 Resolved, 4 Held Post-Merge)",
+      "title": "PR #2524 Steward Continuation Custody Overlap (12 Resolved by #2524, 2 Resolved by #2545, 2 Active)",
       "decisionType": "custody-barrier-defer-to-pr2524",
       "sharedRulingEligible": true,
       "count": 16,
@@ -310,21 +326,23 @@
         "HOLD-065"
       ],
       "recommendation": {
-        "action": "close_12_resolved_and_process_4_remaining",
-        "reason": "PR #2524 merged at ab18be4d4, resolving 12/16 direct overlap holds (5 governed calibrations HOLD-006/018/019/020/023 and 7 non-frozen stamp refreshes HOLD-059..065). The remaining 4 direct holds (HOLD-048 404, HOLD-056/057 zero-delta evidence cleanup, HOLD-058 placeholder body) plus indirect HOLD-046 remain held with custody cleared."
+        "action": "decide_2_remaining_active_holds_only",
+        "reason": "14 of 16 direct overlap holds are closed (12 by PR #2524 ab18be4d4; 2 zero-delta evidence cleanups HOLD-056 & HOLD-057 by PR #2545 49f07ec08). Only 2 direct items remain active with custody cleared: HOLD-048 (langgenius/frontend-code-review HTTP 404) and HOLD-058 (zhaoxuya520/reverse-skill 51-char placeholder body); indirect child dependency HOLD-046 is tracked in brand-coupled-generic."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+          "id": "freeze_404_and_enrich_reverse_skill_body",
+          "label": "Freeze langgenius/frontend-code-review (HOLD-048) & enrich zhaoxuya520/reverse-skill body (HOLD-058)",
+          "effect": "Closes remaining 2 active holds in the former #2524 cluster while preserving PR #2524 4★ rank and PR #2545 evidence fixes."
         },
         {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "defer_remaining_2_active_holds",
+          "label": "Defer HOLD-048 and HOLD-058 to next closeout cycle (confirm 14 closed)",
+          "effect": "Keeps both remaining active items open with zero registry writes."
         }
-      ]
+      ],
+      "activeCount": 2,
+      "resolvedCount": 14
     },
     {
       "group": "deferred-policy-and-suite-governance",
@@ -352,7 +370,9 @@
           "label": "Keep #2261, #2263, and #2276 held for next closeout cycle",
           "effect": "Preserves current status quo (manual L4 ratify, 49.9 TM cap in code, no garrytan pruning)."
         }
-      ]
+      ],
+      "activeCount": 3,
+      "resolvedCount": 0
     },
     {
       "group": "structural-proposal-semantic-fusion",
@@ -386,7 +406,9 @@
           "label": "Defer all 4 semantic fusion proposals",
           "effect": "No new fusion generic nodes created this cycle."
         }
-      ]
+      ],
+      "activeCount": 4,
+      "resolvedCount": 0
     },
     {
       "group": "structural-proposal-new-generic",
@@ -421,7 +443,9 @@
           "label": "Defer all 5 new generic proposals",
           "effect": "Leaves existing generic nodes unchanged."
         }
-      ]
+      ],
+      "activeCount": 5,
+      "resolvedCount": 0
     },
     {
       "group": "steward-wave2a-escalated-builds",
@@ -449,7 +473,9 @@
           "label": "Keep all 3 escalated Wave 2A items held for next closeout cycle",
           "effect": "Preserves current workflow files and ledger state with zero patch application."
         }
-      ]
+      ],
+      "activeCount": 3,
+      "resolvedCount": 0
     },
     {
       "group": "steward-wave2c-credential-dispositions",
@@ -475,7 +501,9 @@
           "label": "Hold 52 historical credential findings pending security review",
           "effect": "Leaves founder/steward/security-dispositions/ empty; `gaia steward founder` continues to flag unsupported Class C debt."
         }
-      ]
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
     },
     {
       "group": "steward-wave2b-held-ranks",
@@ -501,7 +529,9 @@
           "label": "Commission WHY dossiers & lost-link reconciliation for the 5 1★ demotion candidates",
           "effect": "Prepares individual dossiers for cis2042/product-design-harness, jpoutrin/create-plugin, kishorkukreja/inventory-optimization, majiayu000/edge-model-compression, and yylo-dev/plan-ledger-tasks-yylo."
         }
-      ]
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
     },
     {
       "group": "steward-upstream-404-1996",
@@ -527,7 +557,37 @@
           "label": "Authorize closing #1996 as upstream-404 / not planned",
           "effect": "Closes #1996 under explicit founder issue-write authorization."
         }
-      ]
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
+    },
+    {
+      "group": "timeline-ambiguous-placeholder",
+      "title": "Ambiguous Timeline Supersession Candidate (ruvnet/dual-mode)",
+      "decisionType": "timeline-supersession-ambiguity",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": [
+        "HOLD-084"
+      ],
+      "recommendation": {
+        "action": "keep_placeholders_unchanged",
+        "reason": "ruvnet/dual-mode has 3 trace_timeline.py placeholders where `--supersede` acts skill-wide and would drop out-of-order/distinct-epoch pairs (Jul 20 vs Jun 20 `3★→4★`; Jul 16 vs Sep 02 `4★→3★`) alongside the Sep 02 -> Sep 09 match. Keep placeholders intact unless Founder explicitly confirms equivalence."
+      },
+      "options": [
+        {
+          "id": "keep_dual_mode_placeholders_unchanged",
+          "label": "Keep ruvnet/dual-mode placeholders unchanged (Recommended conservative posture)",
+          "effect": "Preserves existing `skill-trees/ruvnet/skill-tree.json` history and adds per-pair guard / chronological check to trace_timeline.py later."
+        },
+        {
+          "id": "authorize_dual_mode_supersede_apply",
+          "label": "Confirm occurrence equivalence and authorize `trace_timeline.py --supersede ruvnet/dual-mode --apply`",
+          "effect": "Removes all 3 placeholders and appends `2026-09-09T20:31:19Z` demote `3★→2★`."
+        }
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
     }
   ],
   "holds": [
@@ -738,21 +798,16 @@
         "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-006"
       ],
-      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "browser-use/browser-harness overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "browser-use/browser-harness updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-006 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -1194,21 +1249,16 @@
         "https://www.npmjs.com/package/@mastepanoski/claude-skills",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-018"
       ],
-      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "martin-stepanoski/nielsen-heuristics-audit overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "martin-stepanoski/nielsen-heuristics-audit updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-018 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -1231,21 +1281,16 @@
         "https://github.com/mattpocock/skills",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-019"
       ],
-      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "mattpocock/tdd overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "mattpocock/tdd updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-019 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -1273,21 +1318,16 @@
         "https://wavect.io/blog/agent-reach-open-source-review/",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-020"
       ],
-      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "panniantong/agent-reach overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "panniantong/agent-reach updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-020 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -1386,21 +1426,16 @@
         "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-023"
       ],
-      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "zhaoxuya520/reverse-skill overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "zhaoxuya520/reverse-skill updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-023 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2231,12 +2266,12 @@
       "group": "brand-coupled-generic",
       "target": "agent-reach",
       "current": "Generic node 'agent-reach' (basic)",
-      "proposed": "Create vendor-neutral capability 'multi-platform-social-retrieval' (META §1); split generic creation from migrating child panniantong/agent-reach until PR #2524 lands",
+      "proposed": "Create vendor-neutral capability 'multi-platform-social-retrieval' (META §1) and migrate child panniantong/agent-reach (4★, calibrated in PR #2524 ab18be4d4)",
       "evidence": [
         "registry/nodes/basic/agent-reach.json: brand/contributor token 'agent-reach (skill-specific)' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/agent-reach.json",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046",
-        "registry/named/panniantong/agent-reach.md (PR #2524 overlap dependent)"
+        "registry/named/panniantong/agent-reach.md (calibrated 4★ in PR #2524 ab18be4d4)"
       ],
       "whyHeld": "PR #2524 (ab18be4d4) cleared the custody barrier by calibrating child panniantong/agent-reach 3★ -> 4★ (2026-11-24T10:29:23Z), but genericSkillRef remains 'agent-reach' and registry/nodes/basic/agent-reach.json is still brand-coupled; generic taxonomy rename/supersession requires L4/Founder approval.",
       "recommendation": {
@@ -2312,28 +2347,33 @@
       "group": "pr2524-steward-custody-overlap",
       "target": "langgenius/frontend-code-review",
       "current": "1★ awakened (stamp refreshed 2026-11-24T10:28:39Z, TM 0.0 ungraded), links.github 404 (removed from langgenius/dify@main)",
-      "proposed": "Hold for PR #2524 resolution (freeze vs remove)",
+      "proposed": "Freeze via `gaia dev freeze` or remove awakened dead-link record (langgenius/dify@main HTTP 404)",
       "evidence": [
         "registry/named/langgenius/frontend-code-review.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/langgenius/frontend-code-review.md",
         "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-048"
       ],
-      "whyHeld": "PR #2524 (ab18be4d4) only refreshed the TM stamp (hash 19b2b0358e953a9af5dc11a7d3c17310cb6aa4cb3112e57888bcf515a8226d00, 2026-11-24T10:28:39Z) and did NOT fix links.github HTTP 404; freeze-vs-remove decision still requires Founder/Steward governance.",
+      "whyHeld": "PR #2524 (ab18be4d4) cleared the custody barrier (refreshed TM stamp only; HTTP 404 on links.github remains). Freeze vs remove requires Founder/L4 governance.",
       "recommendation": {
         "action": "freeze_or_remove_dead_link_skill",
-        "reason": "PR #2524 custody cleared (ab18be4d4); links.github remains HTTP 404. Decide freeze vs remove."
+        "reason": "PR #2524 custody cleared (ab18be4d4); links.github remains HTTP 404 on langgenius/dify@main. Decide freeze vs remove."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+          "id": "freeze_langgenius_frontend_code_review",
+          "label": "Freeze langgenius/frontend-code-review via `gaia dev freeze`",
+          "effect": "Locks record at 1★ awakened per Yggdrasil IV historical link preservation."
         },
         {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "reject_or_remove_awakened_404",
+          "label": "Remove/reject awakened HTTP 404 candidate from canonical registry",
+          "effect": "Drops unlinked awakened stub pending upstream restoration."
+        },
+        {
+          "id": "defer_for_upstream_check",
+          "label": "Defer freeze/remove ruling to next closeout cycle",
+          "effect": "Leaves record active at 1★ awakened with HTTP 404 noted."
         }
       ],
       "overlapPr2524": true,
@@ -2616,8 +2656,8 @@
       "id": "HOLD-056",
       "group": "pr2524-steward-custody-overlap",
       "target": "browser-use/browser-harness",
-      "current": "4★ named (calibrated 3★ -> 4★ in PR #2524), evidence[1] unregistered benchmark-result (BU Bench V1, 0.0 TM)",
-      "proposed": "Audit/retype unregistered benchmark-result row 1 after PR #2524 lands",
+      "current": "4★ named (calibrated 3★ -> 4★ in PR #2524 ab18be4d4), evidence[1] unregistered benchmark-result removed in PR #2545 (49f07ec08)",
+      "proposed": "Resolved: removed unregistered benchmark-result row 1 via CLI --index in PR #2545 (49f07ec08)",
       "evidence": [
         "registry/named/browser-use/browser-harness.md#evidence[1]",
         "registry/named/browser-use/browser-harness.md",
@@ -2629,33 +2669,30 @@
         "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-056"
       ],
-      "whyHeld": "PR #2524 (ab18be4d4) calibrated 3★ -> 4★ (2026-11-24T10:30:10Z) but left evidence[1] (class=A, type=benchmark-result, https://browser-use.com/posts/online-mind2web-benchmark) unchanged. Custody is now cleared and zero-delta Phase 2.3 cleanup is unblocked (TM 118.59 / Grade A / 4★ stays identical).",
+      "whyHeld": "Resolved in PR #2545 (49f07ec08) after PR #2524 custody cleared; kept in ledger for post-merge audit trail.",
       "recommendation": {
-        "action": "execute_zero_delta_phase2_3_cleanup",
-        "reason": "PR #2524 custody cleared (ab18be4d4); zero-delta audit/retype of unregistered benchmark-result row 1 is now unblocked without changing TM 118.59 or Grade A."
+        "action": "resolved_no_further_action",
+        "reason": "Removed via `gaia dev rm-evidence browser-use/browser-harness --index 1` in PR #2545 (49f07ec08) with verified 0.00 TM (118.59 A / 4★) delta."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2545",
+          "label": "Confirm resolved by PR #2545 (no further action)",
+          "effect": "Marks HOLD-056 closed against commit 49f07ec08."
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2545",
+      "autoApplied": false,
+      "resolvedInCommit": "49f07ec08",
+      "resolutionNote": "Removed via CLI --index 1 in PR #2545 (49f07ec08) with verified 0.00 TM / grade / level delta (118.59 A / 4★)."
     },
     {
       "id": "HOLD-057",
       "group": "pr2524-steward-custody-overlap",
       "target": "mattpocock/tdd",
-      "current": "3★ named (calibrated 2★ -> 3★ in PR #2524), evidence[0] untyped class=B row (0.0 TM)",
-      "proposed": "Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands",
+      "current": "3★ named (calibrated 2★ -> 3★ in PR #2524 ab18be4d4), redundant untyped evidence[0] removed in PR #2545 (49f07ec08)",
+      "proposed": "Resolved: removed redundant untyped row 0 via CLI --index in PR #2545 (49f07ec08)",
       "evidence": [
         "registry/named/mattpocock/tdd.md#evidence[0]",
         "registry/named/mattpocock/tdd.md",
@@ -2664,54 +2701,51 @@
         "https://github.com/mattpocock/skills",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-057"
       ],
-      "whyHeld": "PR #2524 (ab18be4d4) calibrated 2★ -> 3★ (2026-11-24T10:30:24Z) but left evidence[0] (class=B, type=None, identical URL to repo-own row 1) unchanged. Custody is now cleared and zero-delta Phase 2.3 cleanup is unblocked (TM 50.00 / Grade B / 3★ stays identical).",
+      "whyHeld": "Resolved in PR #2545 (49f07ec08) after PR #2524 custody cleared; kept in ledger for post-merge audit trail.",
       "recommendation": {
-        "action": "execute_zero_delta_phase2_3_cleanup",
-        "reason": "PR #2524 custody cleared (ab18be4d4); zero-delta removal of redundant untyped row 0 is now unblocked without changing TM 50.00 or Grade B."
+        "action": "resolved_no_further_action",
+        "reason": "Removed via `gaia dev rm-evidence mattpocock/tdd --index 0` in PR #2545 (49f07ec08) with verified 0.00 TM (50.00 B / 3★) delta."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2545",
+          "label": "Confirm resolved by PR #2545 (no further action)",
+          "effect": "Marks HOLD-057 closed against commit 49f07ec08."
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2545",
+      "autoApplied": false,
+      "resolvedInCommit": "49f07ec08",
+      "resolutionNote": "Removed via CLI --index 0 in PR #2545 (49f07ec08) with verified 0.00 TM / grade / level delta (50.00 B / 3★)."
     },
     {
       "id": "HOLD-058",
       "group": "pr2524-steward-custody-overlap",
       "target": "zhaoxuya520/reverse-skill",
       "current": "4★ named (calibrated 2★ -> 4★ in PR #2524), 51-char placeholder body stub",
-      "proposed": "Author operational documentation and evaluate PR #2524 changes",
+      "proposed": "Author operational documentation (bodyLen=51 placeholder stub on 4★ skill) and confirm post-#2524 standing",
       "evidence": [
         "registry/named/zhaoxuya520/reverse-skill.md (bodyLen=51)",
         "registry/named/zhaoxuya520/reverse-skill.md",
         "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-058"
       ],
-      "whyHeld": "PR #2524 (ab18be4d4) calibrated 2★ -> 4★ (2026-11-24T10:29:49Z) but left the 51-char placeholder body ('## Installation\\nAdd installation instructions here.') unchanged. Custody is cleared; operational documentation still required.",
+      "whyHeld": "PR #2524 (ab18be4d4) cleared the custody barrier (calibrated 2★ -> 4★), leaving the 51-char placeholder body stub unresolved; operational body authoring/review requires human curation.",
       "recommendation": {
         "action": "author_operational_documentation",
-        "reason": "PR #2524 custody cleared (ab18be4d4); skill is now 4★ named on disk but still has a 51-char placeholder body stub."
+        "reason": "PR #2524 custody cleared (ab18be4d4); skill is now 4★ named on disk but still carries a 51-char placeholder body stub."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+          "id": "enrich_operational_body_next_window",
+          "label": "Author operational documentation from upstream SKILL.md without altering 4★ rank",
+          "effect": "Replaces 51-char stub with accurate verified documentation on disk."
         },
         {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "defer_placeholder_body_cleanup",
+          "label": "Keep placeholder-body finding held for next closeout cycle",
+          "effect": "Leaves zhaoxuya520/reverse-skill unchanged at 4★ named."
         }
       ],
       "overlapPr2524": true,
@@ -2730,21 +2764,16 @@
         "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-059"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "gaiabot/gaia-triage overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "gaiabot/gaia-triage updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-059 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2765,21 +2794,16 @@
         "https://github.com/langgenius/dify/blob/main/.agents/skills/backend-code-review/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-060"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "langgenius/backend-code-review overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "langgenius/backend-code-review updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-060 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2800,21 +2824,16 @@
         "https://github.com/langgenius/dify/blob/main/.agents/skills/e2e-cucumber-playwright/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-061"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "langgenius/e2e-cucumber-playwright overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "langgenius/e2e-cucumber-playwright updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-061 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2835,21 +2854,16 @@
         "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-testing/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-062"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "langgenius/frontend-testing overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "langgenius/frontend-testing updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-062 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2869,21 +2883,16 @@
         "registry/named/sickn33/ai-dev-jobs-mcp.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-063"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "sickn33/ai-dev-jobs-mcp overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "sickn33/ai-dev-jobs-mcp updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-063 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2903,21 +2912,16 @@
         "registry/named/sickn33/mcp-builder.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-064"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "sickn33/mcp-builder overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "sickn33/mcp-builder updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-064 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -2937,21 +2941,16 @@
         "registry/named/sickn33/n8n-mcp-tools-expert.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-065"
       ],
-      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "whyHeld": "Resolved in PR #2524 (ab18be4d4); retained in closeout audit trail.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "sickn33/n8n-mcp-tools-expert overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "resolved_no_further_action",
+        "reason": "sickn33/n8n-mcp-tools-expert updated cleanly in PR #2524 (ab18be4d4)."
       },
       "options": [
         {
-          "id": "hold_all_for_pr2524",
-          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
-          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
-        },
-        {
-          "id": "cherry_pick_after_pr2524_rebase",
-          "label": "Coordinate post-merge follow-up PR for the 13 skills",
-          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+          "id": "confirm_resolved_pr2524",
+          "label": "Confirm resolved by PR #2524 (no further action)",
+          "effect": "Marks HOLD-065 closed against commit ab18be4d4."
         }
       ],
       "overlapPr2524": true,
@@ -3585,6 +3584,39 @@
       "overlapPr2524": false,
       "status": "held",
       "autoApplied": false
+    },
+    {
+      "id": "HOLD-084",
+      "group": "timeline-ambiguous-placeholder",
+      "target": "ruvnet/dual-mode",
+      "current": "2★ named (TM 36.00 C); 3 timeline placeholders flagged by `trace_timeline.py --all`, including `2026-07-20T00:00:01Z rank_up 3★→4★` paired with `2026-06-20T06:31:36Z` (a month earlier) and `2026-07-16` paired with `2026-09-02` (+48.6d)",
+      "proposed": "Keep all 3 timeline placeholders unchanged unless Founder explicitly confirms occurrence equivalence (or tool adds per-pair targeting)",
+      "evidence": [
+        "registry/named/ruvnet/dual-mode.md",
+        "skill-trees/ruvnet/skill-tree.json",
+        "founder/reports/november-closeout-2026-11/meta/inputs/timeline-review-queue.json#skills[?skillId=='ruvnet/dual-mode']",
+        "scripts/trace_timeline.py --all (excludes ruvnet/dual-mode from PR #2545 per Lead guidance)"
+      ],
+      "whyHeld": "Pairs 1 (+48.6d Yggdrasil II vs Yggdrasil III) and 2 (-29.7d inverted chronology: Jul 20 placeholder vs Jun 20 G7 registry event already on tree) reflect distinct/ambiguous occurrences, whereas Pair 3 (Sep 02 -> Sep 09) is a match; `trace_timeline.py --supersede` removes all 3 placeholders at once, so Lead held `ruvnet/dual-mode` out of PR #2545 unless equivalence is confirmed.",
+      "recommendation": {
+        "action": "keep_placeholders_unchanged",
+        "reason": "Keep the 3 timeline placeholders intact per conservative Lead guidance because `2026-07-20` (`3★→4★`) pairs with an event a month earlier (`2026-06-20`) and `2026-07-16` (`4★→3★`) pairs with `2026-09-02` across distinct epochs."
+      },
+      "options": [
+        {
+          "id": "keep_dual_mode_placeholders_unchanged",
+          "label": "Keep ruvnet/dual-mode placeholders unchanged (Recommended conservative posture)",
+          "effect": "Preserves existing `skill-trees/ruvnet/skill-tree.json` history and adds per-pair guard / chronological check to trace_timeline.py later."
+        },
+        {
+          "id": "authorize_dual_mode_supersede_apply",
+          "label": "Confirm occurrence equivalence and authorize `trace_timeline.py --supersede ruvnet/dual-mode --apply`",
+          "effect": "Removes all 3 placeholders and appends `2026-09-09T20:31:19Z` demote `3★→2★`."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
     }
   ],
   "overlapPr2524Summary": {
@@ -3595,16 +3627,22 @@
     ],
     "totalOverlapHolds": 17,
     "resolvedByPr2524Count": 12,
-    "remainingHeldOverlapCount": 5,
+    "resolvedByPr2545Count": 2,
+    "resolvedByPr2545Ids": [
+      "HOLD-056",
+      "HOLD-057"
+    ],
+    "remainingHeldOverlapCount": 3,
     "remainingHeldOverlapIds": [
       "HOLD-046",
       "HOLD-048",
-      "HOLD-056",
-      "HOLD-057",
       "HOLD-058"
     ]
   },
-  "activeHoldsCount": 71,
+  "activeHoldsCount": 70,
   "resolvedByPr2524Count": 12,
-  "pr2524MergeSha": "ab18be4d4"
+  "pr2524MergeSha": "ab18be4d4",
+  "sourceCommit": "49f07ec08",
+  "pr2545MergeSha": "49f07ec08",
+  "resolvedByPr2545Count": 2
 }
