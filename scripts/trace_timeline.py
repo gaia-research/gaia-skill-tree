@@ -314,8 +314,10 @@ def reconcile(skill_id: str, apply: bool, supersede: bool = False) -> tuple[int,
     pairs = supersessionPairs(skill_id, timeline, current)
     superseded: list[dict] = []
     heldKeys: set[tuple] = set()
+    approvedKeys: set[tuple] = set()  # registry events replacing a placeholder removed in THIS run
     if supersede:
         superseded = [ph for ph, _ in pairs]
+        approvedKeys = {_evKey(d) for _, d in pairs}
         for ph, d in pairs:
             log.append(f"  {_fmt(ph)}  (superseded by reviewed --supersede; removing, "
                        f"paired with registry event {_fmt(d)})")
@@ -340,10 +342,13 @@ def reconcile(skill_id: str, apply: bool, supersede: bool = False) -> tuple[int,
     # on the tree could be that placeholder's twin. Appending it would write the
     # duplicate under review, so it is held back even if the guard disagrees
     # (e.g. the registry level later changed). The placeholder stands in for it.
+    # Exempt: an event that is the guard-approved replacement for a placeholder
+    # removed in this run (another retained placeholder with the same pair must
+    # not hold it back, or the placeholder would merely move).
     keptPlaceholders = [e for e in _levelEvents(skill_id, timeline)
                         if _SYNTH_DETAILS.match(str(e.get("details") or ""))]
     for ev in md_level_events(skill_id):
-        if (skill_id, ev["timestamp"], ev["action"]) in have:
+        if (skill_id, ev["timestamp"], ev["action"]) in have or _evKey(ev) in approvedKeys:
             continue
         for ph in keptPlaceholders:
             if (_norm(ph.get("previousValue")), _norm(ph.get("newValue"))) == (
