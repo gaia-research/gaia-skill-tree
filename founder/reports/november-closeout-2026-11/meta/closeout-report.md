@@ -8,11 +8,11 @@ date: 2026-11-27
 
 ## Abstract
 
-This report records the provisional monthly closeout for `2026-11` at source snapshot `ccc0d40746fa83333cd8189537e16e295759c3a9` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1048 evidence rows; overall verdict is `fail`.
+This report records the provisional monthly closeout for `2026-11` at source snapshot `e3fbec3047f0f93ff9b0f97295fa9f4e9404cdf3` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1048 evidence rows; overall verdict is `fail`.
 
 ## Status & Cutoff
 
-> **PROVISIONAL RUN**: Executed at `2026-11-27T22:20:24Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+> **PROVISIONAL RUN**: Executed at `2026-11-27T22:49:48Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
 
 | Field | Value |
 |---|---|
@@ -21,8 +21,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Window Start (UTC) | `2026-11-01T00:00:00Z` |
 | Month End (UTC) | `2026-12-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-12-01T00:00:00Z` |
-| Run At (UTC) | `2026-11-27T22:20:24Z` |
-| Actual Wall-Clock (UTC) | `2026-11-27T22:20:24Z` |
+| Run At (UTC) | `2026-11-27T22:49:48Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T22:49:48Z` |
 | Clock Override Applied | `False` |
 | Cutoff Status | `provisional` |
 | Month Profile | `active-changes` |
@@ -168,7 +168,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Generics Added / Removed / Changed: 7 / 0 / 16
 - Named Skills Added / Removed / Changed: 11 / 1 / 194
 - Rank Changes: 67 | Evidence Deltas: 42
-- Reconciled Input Items: 266 (Deduplicated Inputs Dropped: 0)
+- Reconciled Input Items: 267 (Deduplicated Inputs Dropped: 0)
 - Approved Consequences: 0
 
 ### Inventory Changes
@@ -694,6 +694,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `Wave 2B held rank governance & exceptional cases` (`steward-wave2b-held-ranks`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-082: Maintain Steward custody and held ranks pending individual WHY dossiers, lost-link reconciliation, and fresh authorized decisions. | Steward custody and individual rank governance remain in force; no automatic demotions.
 - `Issue #1996 (heygen-com/hyperframes-studio)` (`steward-upstream-404-1996`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-083: Preserve hold and custody; pursue case-specific evidence and governance review only. | Evidence and applicable authority are not established for execution; preserve existing custody.
 - `ruvnet/dual-mode` (`timeline-ambiguous-placeholder`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-084: Preserve hold and custody; pursue case-specific evidence and governance review only. | The July pairings are distinct or ambiguous, and the group is mixed; batch supersede would affect all three without occurrence-specific proof.
+- `50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.` (`badge-rank-drift`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.
 - `PR#2546` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2546` | notes=Merged into dev/november-2026-meta at fda5d2723: removed the 3 remaining legacy type='github-stars' generic rows via rm-evidence --index (performance-tuning, agent-memory-learning) with 0.00 TM/grade/level delta across all 14 affected records, about.html tally 254->251, Terra PASS.
 - `PR#2545` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2545` | notes=Merged into dev/november-2026-meta at 49f07ec08: 41 zero-delta CLI evidence/note/link fixes across 40 registry files, 10 --supersede --apply timeline repairs, 81 deterministic Class S artifacts, Terra PASS.
 - `PR#2542` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2542` | notes=docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527) (base=dev/november-2026-meta, head=docs/nov26-meta-appraisal)
@@ -793,7 +794,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 ## Contested Challengers & Human-Gated Holds
 
 - Contested Challengers (No Canonical Penalty): **2**
-- Human-Gated Holds (`status=held`): **70**
+- Human-Gated Holds (`status=held`): **71**
 
 ### Contested Challengers
 
@@ -872,6 +873,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `Wave 2B held rank governance & exceptional cases` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `Issue #1996 (heygen-com/hyperframes-studio)` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `ruvnet/dual-mode` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.` — boundary `website-production-publish`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 
 ## System Optimization Audit
 
@@ -882,7 +884,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Malformed Evidence / Links | 0 |
 | Missing Coverage Items | 0 |
 | Contested Challengers Held Without Penalty | 2 |
-| Human-Gated Holds | 70 |
+| Human-Gated Holds | 71 |
 | Approved Consequences | 0 |
 
 ### Pipeline Telemetry & Hotspots
@@ -895,24 +897,24 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Agent Fanout Count | `not-observed` |
 | Tokens Observed | `not-observed` |
 | Duration (Seconds) | `not-observed` |
-| Failure Hotspots | `human-gated-holds (70 held item(s))`, `contested-challengers (2 isolated without penalty)` |
+| Failure Hotspots | `human-gated-holds (71 held item(s))`, `contested-challengers (2 isolated without penalty)` |
 
 ### Prioritized Optimization Recommendations
 
 - **[P1] `safe-automation-refactor`** (`humanGated=False`): **Collapse normalized trailing-slash and alias duplicates at intake** — Detected 0 duplicate input(s) and 7 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.
-- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 70 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
+- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 71 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
 - **[P2] `policy-or-schema-gate`** (`humanGated=True`): **Adjudicate contested challenger leads via ev-pipeline and gaia-audit** — 2 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.
 - **[P3] `safe-automation-refactor`** (`humanGated=False`): **Reuse immutable inventory and snapshot digests across --resume runs** — Cache verified content and inventory digests in checkpoint.json to avoid re-hashing unchanged canonical trees on post-cutoff finalization.
 - **[P3] `policy-or-schema-gate`** (`humanGated=True`): **Address deferred Issue #1353 pre-ingest discovery coverage gap** — Pre-ingest packets and seed provenance remain deferred under RFC3 §3.7 / GAP9 pending explicit schema and governance adoption.
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `ccc0d40746fa83333cd8189537e16e295759c3a9` (Snapshot Verified: `True`)
-- Head Commit Timestamp (UTC): `2026-11-27T21:54:17Z`
-- Generator Code SHA: `ccc0d40746fa83333cd8189537e16e295759c3a9`
+- Source SHA: `e3fbec3047f0f93ff9b0f97295fa9f4e9404cdf3` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T22:28:01Z`
+- Generator Code SHA: `e3fbec3047f0f93ff9b0f97295fa9f4e9404cdf3`
 - Inventory Digest: `5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248`
-- Actual Wall-Clock (UTC): `2026-11-27T22:20:24Z` | Clock Override Applied: `False`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha ccc0d40746fa83333cd8189537e16e295759c3a9` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Actual Wall-Clock (UTC): `2026-11-27T22:49:48Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha e3fbec3047f0f93ff9b0f97295fa9f4e9404cdf3` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 

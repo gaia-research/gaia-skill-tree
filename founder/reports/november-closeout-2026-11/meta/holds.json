@@ -4,7 +4,7 @@
   "month": "2026-11",
   "generatedAtUtc": "2026-11-27T21:40:29Z",
   "sourceBranch": "docs/nov26-meta-appraisal",
-  "totalHolds": 84,
+  "totalHolds": 85,
   "groups": [
     {
       "group": "unbacked-star-demotion",
@@ -20,19 +20,19 @@
         "HOLD-005"
       ],
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossiers",
-        "reason": "Stored 2★ versus published 1★ is a META.md §4.1 projection clamp, not itself grounds for demotion. Effective ungraded TM is 0/13.31/7.14/9.76/0; each has one row, none is frozen, and no 4★ is recorded in frontmatter. No material defect establishes demotion. Review individual WHY and evidence dossiers under META.md §§2.4, 3.1, Yggdrasil IV §§I–III and GOVERNANCE.md §3; do not infer from popularity."
+        "action": "individual_retain_or_defer",
+        "reason": "Individual recommendations (not a shared ruling): HOLD-001: retain 2★ or defer; HOLD-002: retain 2★ or defer; HOLD-003: retain 2★ or defer; HOLD-004: retain 2★ or defer; HOLD-005: retain 2★ or defer. These five retain stored 2★ while published 1★ remains the existing grade-ceiling projection. Each candidate failed at least one mandatory gate; no rank change is executable."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Consider individual retain recommendations",
+          "effect": "Individual decisions only; retain the existing stored levels without rank, status, projection, or registry mutation."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer individual rulings",
+          "effect": "Preserve the existing holds, ranks and statuses; no registry mutation is authorized."
         }
       ],
       "activeCount": 5,
@@ -55,19 +55,19 @@
         "HOLD-016"
       ],
       "recommendation": {
-        "action": "hold_for_individual_dossiers_and_gate_verification",
-        "reason": "Not ready: empty preflight gates and computed TM do not authorize promotion. Each has one own self-attestation plus inherited effective evidence, a 51-character registry stub and a 2026-09-04 4★→1★ adjudication for unearned monorepo stars. Review individual evidence provenance, attributable usage, Origin where applicable, status and rank-specific gates under META.md §§1.1, 2.1a, 2.4, 4.1 and GOVERNANCE.md §§2.1, 3; decide afresh."
+        "action": "individual_retain_or_defer",
+        "reason": "Individual recommendations (not a shared ruling): HOLD-009: retain 1★ or defer; HOLD-010: retain 1★ or defer; HOLD-011: retain 1★ or defer; HOLD-012: retain 1★ or defer; HOLD-013: retain 1★ or defer; HOLD-014: retain 1★ or defer; HOLD-015: retain 1★ or defer; HOLD-016: retain 1★ or defer. Each candidate failed at least one mandatory gate; no rank change is executable."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Consider individual retain recommendations",
+          "effect": "Individual decisions only; retain the existing stored levels without rank, status, projection, or registry mutation."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer individual rulings",
+          "effect": "Preserve the existing holds, ranks and statuses; no registry mutation is authorized."
         }
       ],
       "activeCount": 8,
@@ -87,19 +87,19 @@
         "HOLD-022"
       ],
       "recommendation": {
-        "action": "hold_for_individual_dossiers_and_gate_verification",
-        "reason": "Verify each candidate’s status, evidence provenance, live usage and target-specific Star Bar/Origin gates; a reachable URL alone proves neither installation nor usage. META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3. Return for a fresh decision without rank authorization."
+        "action": "individual_retain_or_defer",
+        "reason": "Individual recommendations (not a shared ruling): HOLD-007: retain 2★ or defer; HOLD-008: retain 2★ or defer; HOLD-017: retain 1★ or defer; HOLD-021: retain 1★ or defer; HOLD-022: retain 1★ or defer. Each candidate failed at least one mandatory gate; no rank change is executable."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Consider individual retain recommendations",
+          "effect": "Individual decisions only; retain the existing stored levels without rank, status, projection, or registry mutation."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer individual rulings",
+          "effect": "Preserve the existing holds, ranks and statuses; no registry mutation is authorized."
         }
       ],
       "activeCount": 5,
@@ -567,6 +567,32 @@
       ],
       "activeCount": 1,
       "resolvedCount": 0
+    },
+    {
+      "group": "badge-rank-drift",
+      "title": "Published-rank badge discrepancies requiring human-reviewed infrastructure PR",
+      "decisionType": "badge-artifact-remediation",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": ["HOLD-085"],
+      "recommendation": {
+        "action": "prepare_gated_badge_pr_or_defer",
+        "reason": "Prepare a gated PR for founder review only; no badge regeneration or merge is authorized now."
+      },
+      "options": [
+        {
+          "id": "prepare_pr",
+          "label": "refresh badges via infra/badge-* PR for founder review",
+          "effect": "Prepare a gated infrastructure PR for founder review only; no current regeneration, merge, or website production publish."
+        },
+        {
+          "id": "defer",
+          "label": "defer",
+          "effect": "Preserve current badge artifacts and hold; no regeneration, merge, or website production publish."
+        }
+      ],
+      "activeCount": 1,
+      "resolvedCount": 0
     }
   ],
   "holds": [
@@ -575,175 +601,190 @@
       "group": "unbacked-star-demotion",
       "target": "majiayu000/edge-model-compression",
       "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded); one evidence row, not frozen; no 4★ recorded in frontmatter",
-      "proposed": "Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision.",
+      "proposed": "Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it.",
       "evidence": [
         "registry/named/majiayu000/edge-model-compression.md",
         "docs/graph/named/index.json: published 1★ projection; META.md §4.1 clamp, not stored rank",
         "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-001",
         "Lead-reported UTC raw HTTP GET 2026-11-27 ~22:01: 404; inspectTrustMagnitude effective TM as in current field.",
-        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3"
+        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-001"
       ],
       "whyHeld": "No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossier",
-        "reason": "Retain 2★ pending an individual dossier and fresh authorized decision; no demotion approved."
+        "action": "retain",
+        "level": "2★",
+        "reason": "No verified material degradation justifies the proposed canonical demotion. Own skill file returned 404; a single liveness failure is review debt, not independently verified material degradation. The generic paper does not establish use of this implementation. Investigate any real defect independently; retain the hold for authorized review. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-001"
     },
     {
       "id": "HOLD-002",
       "group": "unbacked-star-demotion",
       "target": "kishorkukreja/inventory-optimization",
       "current": "2★ stored (clamped 1★ published), TM 13.31 (ungraded); one evidence row, not frozen; no 4★ recorded in frontmatter",
-      "proposed": "Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision.",
+      "proposed": "Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it.",
       "evidence": [
         "registry/named/kishorkukreja/inventory-optimization.md",
         "docs/graph/named/index.json: published 1★ projection; META.md §4.1 clamp, not stored rank",
         "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-002",
         "Lead-reported UTC raw HTTP GET 2026-11-27 ~22:01: 200; inspectTrustMagnitude effective TM as in current field.",
-        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3"
+        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-002"
       ],
       "whyHeld": "No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossier",
-        "reason": "Retain 2★ pending an individual dossier and fresh authorized decision; no demotion approved."
+        "action": "retain",
+        "level": "2★",
+        "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; two generic papers are inherited capability evidence, not proof of this implementation’s usage or degradation. Investigate any real defect independently; retain the hold for authorized review. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-002"
     },
     {
       "id": "HOLD-003",
       "group": "unbacked-star-demotion",
       "target": "jpoutrin/create-plugin",
       "current": "2★ stored (clamped 1★ published), TM 7.14 (ungraded); one evidence row, not frozen; no 4★ recorded in frontmatter",
-      "proposed": "Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision.",
+      "proposed": "Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it.",
       "evidence": [
         "registry/named/jpoutrin/create-plugin.md",
         "docs/graph/named/index.json: published 1★ projection; META.md §4.1 clamp, not stored rank",
         "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-003",
         "Lead-reported UTC raw HTTP GET 2026-11-27 ~22:01: 200; inspectTrustMagnitude effective TM as in current field.",
-        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3"
+        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-003"
       ],
       "whyHeld": "No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossier",
-        "reason": "Retain 2★ pending an individual dossier and fresh authorized decision; no demotion approved."
+        "action": "retain",
+        "level": "2★",
+        "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; the generic repo row names Anthropic skill-creator, not this implementation, and cannot alone prove its degradation or usage. Investigate any real defect independently; retain the hold for authorized review. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-003"
     },
     {
       "id": "HOLD-004",
       "group": "unbacked-star-demotion",
       "target": "cis2042/product-design-harness",
       "current": "2★ stored (clamped 1★ published), TM 9.76 (ungraded); one evidence row, not frozen; no 4★ recorded in frontmatter",
-      "proposed": "Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision.",
+      "proposed": "Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it.",
       "evidence": [
         "registry/named/cis2042/product-design-harness.md",
         "docs/graph/named/index.json: published 1★ projection; META.md §4.1 clamp, not stored rank",
         "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-004",
         "Lead-reported UTC raw HTTP GET 2026-11-27 ~22:01: 200; inspectTrustMagnitude effective TM as in current field.",
-        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3"
+        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-004"
       ],
       "whyHeld": "No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossier",
-        "reason": "Retain 2★ pending an individual dossier and fresh authorized decision; no demotion approved."
+        "action": "retain",
+        "level": "2★",
+        "reason": "No verified material degradation justifies the proposed canonical demotion. Pinned own implementation probe returned 200; the only evidence row is own repository stars, with no independently verified material degradation. Investigate any real defect independently; retain the hold for authorized review. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-004"
     },
     {
       "id": "HOLD-005",
       "group": "unbacked-star-demotion",
       "target": "yylo-dev/plan-ledger-tasks-yylo",
       "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded); one evidence row, not frozen; no 4★ recorded in frontmatter",
-      "proposed": "Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision.",
+      "proposed": "Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it.",
       "evidence": [
         "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
         "docs/graph/named/index.json: published 1★ projection; META.md §4.1 clamp, not stored rank",
         "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-005",
         "Lead-reported UTC raw HTTP GET 2026-11-27 ~22:01: 200; inspectTrustMagnitude effective TM as in current field.",
-        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3"
+        "META.md §§2.4, 3.1, 4.1; founder/YGGDRASIL_IV_RATIFICATION_2026-10-25.md §§I–III; GOVERNANCE.md §3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-005"
       ],
       "whyHeld": "No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "recommendation": {
-        "action": "retain_stored_rank_prepare_individual_dossier",
-        "reason": "Retain 2★ pending an individual dossier and fresh authorized decision; no demotion approved."
+        "action": "retain",
+        "level": "2★",
+        "reason": "No verified material degradation justifies the proposed canonical demotion. Own implementation probe returned 200; the generic Hermes documentation is capability context, not direct proof of this implementation’s usage or degradation. Investigate any real defect independently; retain the hold for authorized review. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual WHY and evidence dossiers",
-          "effect": "Retain stored ranks and investigate each case; return for a fresh decision, without authorizing demotion."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-005"
     },
     {
       "id": "HOLD-006",
@@ -785,77 +826,83 @@
       "group": "tolerated-promotion-candidate-gate-blocked",
       "target": "emilkowalski/apple-design",
       "current": "2★, TM 129.67 (A)",
-      "proposed": "Candidate Calibrate 2★ -> 4★ (after resolving ['star-gate']); dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 2★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/emilkowalski/apple-design.md",
         "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-007",
         "Literal pinned link HTTP 200 in lead-reported UTC GET; verify attributable live usage and derived Origin if Unique.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
-        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3"
+        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-007"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "Literal pinned link HTTP 200 in lead-reported UTC GET; verify attributable live usage and derived Origin if Unique. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "2★",
+        "reason": "4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-007"
     },
     {
       "id": "HOLD-008",
       "group": "tolerated-promotion-candidate-gate-blocked",
       "target": "emilkowalski/emil-design-eng",
       "current": "2★, TM 129.67 (A)",
-      "proposed": "Candidate Calibrate 2★ -> 4★ (after resolving ['star-gate']); dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 2★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/emilkowalski/emil-design-eng.md",
         "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-008",
         "Literal pinned link HTTP 200 in lead-reported UTC GET; verify attributable live usage and derived Origin if Unique.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
-        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3"
+        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-008"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "Literal pinned link HTTP 200 in lead-reported UTC GET; verify attributable live usage and derived Origin if Unique. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "2★",
+        "reason": "4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 2★",
+          "effect": "Retain stored 2★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-008"
     },
     {
       "id": "HOLD-009",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/deepchem",
       "current": "1★, TM 111.00 (A)",
-      "proposed": "Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/deepchem.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
@@ -863,35 +910,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-009"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-009"
     },
     {
       "id": "HOLD-010",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/pymc",
       "current": "1★, TM 120.00 (A)",
-      "proposed": "Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/pymc.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
@@ -899,35 +949,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-010"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-010"
     },
     {
       "id": "HOLD-011",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/pytorch-lightning",
       "current": "1★, TM 41.00 (C)",
-      "proposed": "Candidate Calibrate 1★ -> 2★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 2★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/pytorch-lightning.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
@@ -935,35 +988,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "2★: no blob gate; verify status and evidence provenance.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-011"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 2★: no blob gate; verify status and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★ pending Tier 4 generalization and maker-attribution review; named/title and Grade C satisfy the numeric 2★ criteria, but do not override the prior adjudication. No 2★ link or usage gate is imposed."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-011"
     },
     {
       "id": "HOLD-012",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/qiskit",
       "current": "1★, TM 48.96 (C)",
-      "proposed": "Candidate Calibrate 1★ -> 2★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 2★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/qiskit.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md",
@@ -971,35 +1027,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "2★: no blob gate; verify status and evidence provenance.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-012"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 2★: no blob gate; verify status and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★ pending Tier 4 generalization and maker-attribution review; named/title and Grade C satisfy the numeric 2★ criteria, but do not override the prior adjudication. No 2★ link or usage gate is imposed."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-012"
     },
     {
       "id": "HOLD-013",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/scanpy",
       "current": "1★, TM 50.00 (B)",
-      "proposed": "Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 3★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/scanpy.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
@@ -1007,35 +1066,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "3★: verify concrete live blob and evidence provenance.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-013"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 3★: verify concrete live blob and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-013"
     },
     {
       "id": "HOLD-014",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/stable-baselines3",
       "current": "1★, TM 50.00 (B)",
-      "proposed": "Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 3★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/stable-baselines3.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
@@ -1043,35 +1105,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "3★: verify concrete live blob and evidence provenance.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-014"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 3★: verify concrete live blob and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-014"
     },
     {
       "id": "HOLD-015",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/torch-geometric",
       "current": "1★, TM 111.00 (A)",
-      "proposed": "Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/torch-geometric.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
@@ -1079,35 +1144,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-015"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-015"
     },
     {
       "id": "HOLD-016",
       "group": "tolerated-promotion-candidate-ready",
       "target": "k-dense-ai/transformers",
       "current": "1★, TM 50.00 (B)",
-      "proposed": "Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 3★ rank change.",
       "evidence": [
         "registry/named/k-dense-ai/transformers.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md",
@@ -1115,35 +1183,38 @@
         "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage.",
         "3★: verify concrete live blob and evidence provenance.",
         "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
-        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported)."
+        "skill-trees/k-dense-ai/skill-tree.json: 2026-09-04 adjudication; inspectTrustMagnitude effective evidence pool (lead-reported).",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-016"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "One own self-attestation plus inherited effective evidence; 51-character registry stub; 2026-09-04 timeline adjudicated 4★→1★ for unearned monorepo stars. Lead-reported raw HTTP GET 200; liveness is not skill usage. 3★: verify concrete live blob and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Retain 1★: Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-016"
     },
     {
       "id": "HOLD-017",
       "group": "tolerated-promotion-candidate-gate-blocked",
       "target": "laravel/upgrade-laravel-v13",
       "current": "1★, TM 159.24 (A)",
-      "proposed": "Candidate Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link']); dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/laravel/upgrade-laravel-v13.md",
         "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
@@ -1152,28 +1223,31 @@
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-017",
         "No links.github; Laravel PHP evidence-only URL HTTP 200 in lead-reported UTC GET, not proof of installability or usage.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
-        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3"
+        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-017"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "No links.github; Laravel PHP evidence-only URL HTTP 200 in lead-reported UTC GET, not proof of installability or usage. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "4★ remains blocked by the absent configured blob link and unverified attributable usage."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-017"
     },
     {
       "id": "HOLD-018",
@@ -1280,41 +1354,44 @@
       "group": "tolerated-promotion-candidate-gate-blocked",
       "target": "pexp13/sentiment-analysis",
       "current": "1★, TM 126.07 (A)",
-      "proposed": "Candidate Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status']); dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 4★ rank change.",
       "evidence": [
         "registry/named/pexp13/sentiment-analysis.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-021",
         "Awakened and untitled; no links.github and zero own evidence.",
         "4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
-        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3"
+        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-021"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "Awakened and untitled; no links.github and zero own evidence. 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Remain Awakened: reviewer naming, configured implementation link and attributable usage are missing."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-021"
     },
     {
       "id": "HOLD-022",
       "group": "tolerated-promotion-candidate-gate-blocked",
       "target": "xquik-dev/hermes-tweet",
       "current": "1★, TM 42.47 (C)",
-      "proposed": "Candidate Calibrate 1★ -> 2★ (after resolving ['calibrate-status']); dossier and gate verification first, then a fresh decision; no rank authorization.",
+      "proposed": "Retain stored 1★; do not execute the proposed 2★ rank change.",
       "evidence": [
         "registry/named/xquik-dev/hermes-tweet.md",
         "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
@@ -1324,28 +1401,31 @@
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-022",
         "Awakened and untitled; current linked blob HTTP 200 in lead-reported UTC GET.",
         "2★: no blob gate; verify status and evidence provenance.",
-        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3"
+        "META.md §§1.1, 2.1a, 2.4, 4.1; GOVERNANCE.md §§2.1, 3",
+        "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-022"
       ],
       "whyHeld": "Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "recommendation": {
-        "action": "prepare_individual_dossier_verify_gates",
-        "reason": "Awakened and untitled; current linked blob HTTP 200 in lead-reported UTC GET. 2★: no blob gate; verify status and evidence provenance. No immediate promotion; fresh decision required."
+        "action": "retain",
+        "level": "1★",
+        "reason": "Keep Awakened pending reviewer naming and provenance review; C-grade TM alone does not authorize 2★."
       },
       "options": [
         {
-          "id": "prepare_individual_dossiers",
-          "label": "Prepare individual dossiers and verify status and gates",
-          "effect": "Retain current ranks; verify evidence provenance, target-specific gates and status before a fresh decision. No promotion authorized."
+          "id": "retain",
+          "label": "Retain 1★",
+          "effect": "Retain stored 1★; no rank, status, projection, or registry mutation is authorized."
         },
         {
-          "id": "defer_review",
-          "label": "Defer pending case-specific review",
-          "effect": "Retains existing status and rank; no registry action authorized."
+          "id": "defer",
+          "label": "Defer",
+          "effect": "Defer this individual ruling; preserve current hold, rank and status, with no registry mutation authorized."
         }
       ],
       "overlapPr2524": false,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "dossierRef": "founder/reports/november-closeout-2026-11/meta/rank-dossiers.json#/HOLD-022"
     },
     {
       "id": "HOLD-023",
@@ -3397,6 +3477,34 @@
       "overlapPr2524": false,
       "status": "held",
       "autoApplied": false
+    },
+    {
+      "id": "HOLD-085",
+      "group": "badge-rank-drift",
+      "target": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
+      "current": "Badge registry ranks differ from authoritative published levels: 50 mismatches at 2026-11-27; 47 at main commit 5eafdeb71; 3 at October snapshot 525f3c937.",
+      "proposed": "Prepare an infra/badge-* PR that refreshes badge ranks from the published index for founder review; defer remains available. No current regeneration, merge, or production publish.",
+      "evidence": ["founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json"],
+      "whyHeld": "Badge artifacts require a human-reviewed infrastructure PR. The snapshots establish counts only; they do not establish that most mismatches predate November.",
+      "recommendation": {
+        "action": "prepare_gated_badge_pr_or_defer",
+        "reason": "Only prepare the gated PR for founder review if selected; no current regeneration, merge, or website production publish."
+      },
+      "options": [
+        {
+          "id": "prepare_pr",
+          "label": "refresh badges via infra/badge-* PR for founder review",
+          "effect": "Prepare a gated infrastructure PR for founder review only; no current regeneration, merge, or website production publish."
+        },
+        {
+          "id": "defer",
+          "label": "defer",
+          "effect": "Preserve current badge artifacts and hold; no regeneration, merge, or website production publish."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
     }
   ],
   "overlapPr2524Summary": {
@@ -3419,7 +3527,7 @@
       "HOLD-058"
     ]
   },
-  "activeHoldsCount": 70,
+  "activeHoldsCount": 71,
   "resolvedByPr2524Count": 12,
   "pr2524MergeSha": "ab18be4d4",
   "sourceCommit": "fda5d2723",

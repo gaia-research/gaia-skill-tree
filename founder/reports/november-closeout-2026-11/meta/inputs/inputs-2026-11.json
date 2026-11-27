@@ -6228,6 +6228,12 @@
       "boundary": "policy-change",
       "notes": "HOLD-084: Preserve hold and custody; pursue case-specific evidence and governance review only. | The July pairings are distinct or ambiguous, and the group is mixed; batch supersede would affect all three without occurrence-specific proof.",
       "receipt": "hold-2026-11-HOLD-084"
+    }    ,{
+      "kind": "badge-rank-drift",
+      "targetId": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
+      "boundary": "website-production-publish",
+      "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
+      "receipt": "hold-2026-11-HOLD-085"
     }
   ],
   "issuesAndPrs": [
