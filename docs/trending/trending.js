@@ -35,6 +35,17 @@
   var contestedList   = document.getElementById('contested-list');
   var bootstrapBanner = document.getElementById('trending-bootstrap-banner');
   var tabs            = document.querySelectorAll('.trending-tab');
+  var yggLink         = document.getElementById('trending-ygg-link');
+
+  // Keep the current route, unrelated query parameters and fragment on switching.
+  function updateYggLink() {
+    var url = new URL(window.location.href);
+    url.searchParams.set('lens', 'yggdrasil');
+    yggLink.href = url.toString();
+  }
+  updateYggLink();
+  window.addEventListener('gaia:world-change', updateYggLink);
+  window.addEventListener('popstate', updateYggLink);
 
   /* ── Utilities ──────────────────────────────────────────────── */
 

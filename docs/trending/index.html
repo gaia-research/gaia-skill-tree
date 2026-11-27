@@ -17,7 +17,7 @@
   <meta property="og:description" content="Skills gaining trust this week — ranked by evidence velocity, not hype.">
   <meta property="og:url" content="https://gaiaskilltree.com/trending/">
   <!-- RSS feed -->
-  <link rel="alternate" type="application/rss+xml" title="Gaia Trending Skills" href="../api/v1/trending/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Gaia Yggdrasil Trending Skills" href="../api/v1/trending/feed.xml">
   <!-- Web fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,11 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="trending.css?v=9.5.1">
+  <style>
+    /* Fail closed until the shared navigation has resolved the lens. */
+    html:not([data-lens="yggdrasil"]) .trending-standings,
+    html:not([data-lens="arbor"]) .trending-arbor { display: none !important; }
+  </style>
   <!-- Icon sprite helper -->
   <script src="../js/icons.js?v=9.5.1"></script>
 <script type="application/ld+json" data-injector="gaia-json-ld">
@@ -67,10 +72,15 @@
     <section class="process-hero trending-hero">
       <p class="process-kicker">Signals / The ledger, explained</p>
       <h1>Trending Skills</h1>
-      <p class="process-lede">Skills gaining trust this week — ranked by evidence velocity, not hype.</p>
+      <p class="process-lede trending-standings">Skills gaining trust this week — ranked by evidence velocity, not hype.</p>
+      <div class="trending-arbor">
+        <p class="process-lede">Trending standings are available in Yggdrasil.</p>
+        <p><a id="trending-ygg-link" href="?lens=yggdrasil">Switch to Yggdrasil standings</a></p>
+      </div>
       <nav class="editorial-links" aria-label="Editorial pages"><a href="../meta.html">Meta reports</a> · <a href="../reports/">Weekly</a> · <a href="./" aria-current="page">Trending</a> · <a href="../changelog/">Full changelog →</a></nav>
     </section>
 
+    <div class="trending-standings">
     <!-- Bootstrap banner (shown by JS when firstRun=true) -->
     <div id="trending-bootstrap-banner" class="trending-bootstrap-banner" hidden>
       <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg>
@@ -128,6 +138,7 @@
         </div>
       </div>
     </section>
+    </div>
 
   </main>
 
