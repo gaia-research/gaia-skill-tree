@@ -354,3 +354,45 @@ def test_supersede_refuses_when_guard_disagrees(tmp_path, monkeypatch):
     assert changed == 0
     assert any("guard approved no pair" in line for line in log)
     assert treePath.read_text(encoding="utf-8") == before
+
+
+def test_held_twin_survives_guard_failure_after_registry_level_change(tmp_path, monkeypatch, capsys):
+    """Terra final P1: a candidate skill whose registry level later changes makes
+    the guard fail. A default --all --apply must still keep the placeholder AND
+    must not append its paired registry event (the original duplicate); the rest
+    of the drift is handled by a reconciliation."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+    ]
+    mdEvents = [("2026-06-01T00:00:00Z", "demote", "Calibrated level from 3★ to 1★")]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="4★", mdEvents=mdEvents)
+    # The guard no longer agrees (chain ends at 1★, registry says 4★).
+    assert tt.supersededSynth(SKILL, timeline, "4★") == []
+    monkeypatch.setattr("sys.argv", ["trace_timeline.py", "--all", "--apply"])
+    assert tt.main() == 0
+    assert "held: possible duplicate of placeholder" in capsys.readouterr().out
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
+    assert not any(e["timestamp"] == "2026-06-01T00:00:00Z" for e in events)
+    assert any(e.get("details") == PLACEHOLDER for e in events)
+    assert [(e["previousValue"], e["newValue"]) for e in events[1:]] == [
+        ("3★", "1★"), ("1★", "4★")]
+    for prior, cur in zip(events, events[1:]):
+        assert prior["newValue"] == cur["previousValue"]
+    assert tree["unlockedSkills"][0]["level"] == "4★"
+
+
+def test_unrelated_registry_event_is_still_backfilled_beside_a_placeholder(tmp_path, monkeypatch):
+    """The hold is only for a possible twin (same prev->new pair); a different
+    registry event is backfilled as before."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+    ]
+    mdEvents = [("2026-05-01T00:00:00Z", "rank_up", "Calibrated level from 2★ to 3★")]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
+    changed, _ = tt.reconcile(SKILL, apply=True)
+    assert changed == 1
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    assert any(e["timestamp"] == "2026-05-01T00:00:00Z" for e in tree["timeline"])

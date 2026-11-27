@@ -335,6 +335,26 @@ def reconcile(skill_id: str, apply: bool, supersede: bool = False) -> tuple[int,
     # timestamp+action with its registry event must not suppress that event.
     have = {(e.get("skillId"), e.get("timestamp"), e.get("action")) for e in timeline}
 
+    # Loose twin hold, independent of the full guard: while a placeholder
+    # remains, any registry event with the same prev->new pair that is not yet
+    # on the tree could be that placeholder's twin. Appending it would write the
+    # duplicate under review, so it is held back even if the guard disagrees
+    # (e.g. the registry level later changed). The placeholder stands in for it.
+    keptPlaceholders = [e for e in _levelEvents(skill_id, timeline)
+                        if _SYNTH_DETAILS.match(str(e.get("details") or ""))]
+    for ev in md_level_events(skill_id):
+        if (skill_id, ev["timestamp"], ev["action"]) in have:
+            continue
+        for ph in keptPlaceholders:
+            if (_norm(ph.get("previousValue")), _norm(ph.get("newValue"))) == (
+                    ev["previousValue"], ev["newValue"]):
+                heldKeys.add(_evKey(ev))
+                if _evKey(ev) not in {_evKey(d) for _, d in pairs}:
+                    log.append(f"  held: possible duplicate of placeholder {_fmt(ph)}: "
+                               f"registry event {_fmt(ev)} not appended while the "
+                               f"placeholder remains")
+                break
+
     # Level events already on the tree (e.g. the register event) → starting point.
     tree_evs = _levelEvents(skill_id, timeline)
     tree_last = _norm(tree_evs[-1]["newValue"]) if tree_evs else None
