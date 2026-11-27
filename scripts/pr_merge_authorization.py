@@ -18,7 +18,7 @@ policy file withdraws every grant they made. A new commit makes every grant
 stale, because grants name the SHA they cover.
 
 Every changed path, including the old path of a rename, must be inside the
-policy's unattended allowlist (default ``tests/**``) and outside the built-in
+policy's unattended allowlist (default: ``test_*.py`` modules under tests/) and outside the built-in
 protected list. Every unknown or missing input fails closed. The gate only
 decides; it never merges, labels, edits or promotes a draft. Callers must
 re-run it on a fresh snapshot immediately before the merge write and merge
@@ -39,7 +39,6 @@ unusable input. All three print a single JSON decision line.
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import json
 import re
 import sys
@@ -51,13 +50,19 @@ SHAPATTERN = re.compile(r"^[0-9a-f]{40}$")
 # Commands count only as the FIRST line of a comment, matching the workflow
 # trigger (`startsWith(body, '/merge-authorize')`); quoting or documenting the
 # syntax further down a comment, or in a code block, is not a command.
-AUTHORIZECOMMAND = re.compile(r"^/merge-authorize[ \t]+([0-9a-fA-F]{40})[ \t]*$")
-REVOKECOMMAND = re.compile(r"^/merge-revoke\b")
+# Case-insensitive, like the workflow's startsWith(); revocation must never be
+# lost to autocapitalisation.
+AUTHORIZECOMMAND = re.compile(r"^/merge-authorize[ \t]+([0-9a-fA-F]{40})[ \t]*$", re.IGNORECASE)
+REVOKECOMMAND = re.compile(r"^/merge-revoke\b", re.IGNORECASE)
 
-# Rules GitHub itself must enforce on the base branch before unattended
-# landing is acceptable. If the active-rules API returns none of these (or
-# cannot be read), the gate refuses: the workflow is not the only barrier.
-REQUIREDRULETYPES = {"pull_request", "required_status_checks"}
+# Same-timestamp events: a withdrawal always sorts last, so it wins a tie.
+KINDRANK = {"grant": 0, "stale": 1, "revoke": 2}
+
+# GitHub itself must enforce status checks on the base branch before
+# unattended landing is acceptable (the workflow's own wait loop treats
+# cancelled/skipped checks as neutral). If the active-rules API does not show a
+# required_status_checks rule (or cannot be read), the gate refuses.
+REQUIREDRULETYPE = "required_status_checks"
 
 # Deny list: never lands unattended, even if a policy allowlists it.
 DEFAULTPROTECTEDPATHS = (
@@ -89,11 +94,18 @@ DEFAULTPROTECTEDPATHS = (
     "GOVERNANCE.md",
     "tests/conftest.py",
     "**/conftest.py",
+    # Test-runner configuration and import shadowing ("tests/yaml.py").
+    "**/pytest.ini",
+    "**/tox.ini",
+    "**/setup.cfg",
+    "**/pyproject.toml",
+    "**/__init__.py",
 )
 
 # Allow list: every changed path (old and new name) must match one of these.
 # New top-level folders therefore fail closed until someone allowlists them.
-DEFAULTUNATTENDEDPATHS = ("tests/**",)
+# Test modules only (a non-test module under tests/ could shadow a dependency).
+DEFAULTUNATTENDEDPATHS = ("tests/test_*.py", "tests/**/test_*.py")
 
 
 @dataclass
@@ -118,17 +130,38 @@ def refuse(reasons: list[str], headSha: str | None = None, notes: list[str] | No
     return Decision(False, reasons, headSha, [], notes or [])
 
 
+def globRegex(pattern: str) -> re.Pattern[str]:
+    """Segment-aware glob: `*` and `?` never cross "/", `**` spans segments.
+
+    "dir/**" covers dir itself and everything below it; "**/name" covers
+    "name" at any depth, including the top level.
+    """
+    out = ""
+    i = 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i):
+            out += "(?:.*/)?"
+            i += 3
+        elif pattern.startswith("/**", i) and i + 3 == len(pattern):
+            out += "(?:/.*)?"
+            i += 3
+        elif pattern.startswith("**", i):
+            out += ".*"
+            i += 2
+        elif pattern[i] == "*":
+            out += "[^/]*"
+            i += 1
+        elif pattern[i] == "?":
+            out += "[^/]"
+            i += 1
+        else:
+            out += re.escape(pattern[i])
+            i += 1
+    return re.compile(out + r"\Z")
+
+
 def pathMatches(path: str, patterns: list[str]) -> bool:
-    for pattern in patterns:
-        if fnmatch.fnmatchcase(path, pattern):
-            return True
-        # "dir/**" also covers files directly in dir.
-        if pattern.endswith("/**") and (path == pattern[:-3] or path.startswith(pattern[:-2])):
-            return True
-        # "**/name" also covers a top-level "name".
-        if pattern.startswith("**/") and fnmatch.fnmatchcase(path, pattern[3:]):
-            return True
-    return False
+    return any(globRegex(pattern).match(path) for pattern in patterns)
 
 
 def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
@@ -198,6 +231,7 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
 
     events: list[tuple[str, str, str]] = []  # (timestamp, approver, kind)
     vetoes: list[str] = []
+    notes: list[str] = []
     for review in reviews:
         who = login(review)
         if who not in approvers or not isinstance(review, Mapping):
@@ -228,19 +262,31 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
         if not isinstance(when, str) or not isinstance(body, str):
             continue
         line = firstLine(body)
+        # Revocations count however they were made: honouring one fails safe.
         if REVOKECOMMAND.match(line):
             events.append((when, who, "revoke"))
             continue
         match = AUTHORIZECOMMAND.match(line)
-        if match:
-            events.append((when, who, "grant" if match.group(1).lower() == headSha else "stale"))
+        if not match:
+            continue
+        # A comment keeps its author and created_at when someone else with
+        # write access (or an app/workflow token) edits it, so an edited
+        # comment is not the approver's grant. Neither is one posted through
+        # a GitHub App on the approver's behalf.
+        if comment.get("updated_at") != when:
+            notes.append(f"ignored an edited /merge-authorize comment attributed to {who}")
+            continue
+        if comment.get("performed_via_github_app") is not None:
+            notes.append(f"ignored a /merge-authorize comment posted through an app for {who}")
+            continue
+        events.append((when, who, "grant" if match.group(1).lower() == headSha else "stale"))
 
     latest: dict[str, str] = {}
-    for when, who, kind in sorted(events):
+    for when, who, kind in sorted(events, key=lambda e: (e[0], KINDRANK[e[2]])):
         latest[who] = kind
     granted = {who for who, kind in latest.items() if kind == "grant"}
     vetoes += [f"{who} withdrew authorization" for who, kind in sorted(latest.items()) if kind == "revoke"]
-    notes = [f"grant from {who} is stale (covers another commit)" for who, kind in sorted(latest.items()) if kind == "stale"]
+    notes += [f"grant from {who} is stale (covers another commit)" for who, kind in sorted(latest.items()) if kind == "stale"]
     return granted, vetoes, notes
 
 
@@ -300,8 +346,8 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
         reasons.append("base-branch ruleset information is unavailable")
     else:
         ruleTypes = {r.get("type") for r in rules if isinstance(r, Mapping)}
-        if not (ruleTypes & REQUIREDRULETYPES):
-            reasons.append("base branch has no platform-enforced pull-request or status-check rule")
+        if REQUIREDRULETYPE not in ruleTypes:
+            reasons.append("base branch has no platform-enforced required-status-checks rule")
 
     notes: list[str] = []
     granted: set[str] = set()

@@ -16,8 +16,10 @@ name: Auto-merge small PRs
 # DEFAULT branch, never from the pull request. Authorization is evaluated twice:
 # before waiting for checks and again on a fresh snapshot immediately before the
 # merge write, which is pinned with --match-head-commit. Drafts are never
-# promoted. Required checks and branch rulesets still apply at merge time; this
-# workflow is not the only barrier (a same-repo PR can edit workflow files).
+# promoted. The gate requires a platform-enforced required-status-checks rule
+# on the base branch; this workflow is not the only barrier (a same-repo PR can
+# edit workflow files). A grant is a one-shot event: if checks take longer than
+# the 15-minute wait, the run fails and the approver must authorize again.
 
 on:
   pull_request:

@@ -24,7 +24,7 @@ POLICY = {
     "authorizedApprovers": [APPROVER],
     "allowedBaseBranches": ["main"],
     "maxChangedFiles": 20,
-    "unattendedPaths": ["tests/**"],
+    "unattendedPaths": ["tests/test_*.py", "tests/**/test_*.py"],
     "protectedPaths": list(DEFAULTPROTECTEDPATHS),
 }
 
@@ -33,8 +33,9 @@ def review(who: str, state: str, sha: str, when: str) -> dict:
     return {"user": {"login": who}, "state": state, "commit_id": sha, "submitted_at": when}
 
 
-def comment(who: str, body: str, when: str) -> dict:
-    return {"user": {"login": who}, "body": body, "created_at": when}
+def comment(who: str, body: str, when: str, **extra) -> dict:
+    return {"user": {"login": who}, "body": body, "created_at": when, "updated_at": when,
+            "performed_via_github_app": None, **extra}
 
 
 def snapshot(**overrides) -> dict:
@@ -51,7 +52,7 @@ def snapshot(**overrides) -> dict:
             "body": "https://chatgpt.com/codex/tasks/fixture https://jules.google.com/task/fixture",
             "labels": ["auto-merge", "codex", "jules", "skip-scope-check"],
         },
-        "files": ["tests/test_example.py", "tests/fixtures/example.json"],
+        "files": ["tests/test_example.py", "tests/sub/test_other.py"],
         "previousFiles": [],
         "baseRules": [{"type": "pull_request"}, {"type": "required_status_checks"}],
         "reviews": [],
@@ -162,20 +163,51 @@ def test_build_snapshot_from_raw_api_dumps(tmp_path):
         "state": "open", "draft": False, "changed_files": 1,
         "head": {"sha": HEAD, "repo": {"full_name": "o/r"}},
         "base": {"ref": "main", "repo": {"full_name": "o/r"}}}))
-    (tmp_path / "files.json").write_text(pages([{"filename": "tests/new.py", "previous_filename": "registry/old.json"}]))
+    (tmp_path / "files.json").write_text(pages([{"filename": "tests/test_new.py", "previous_filename": "registry/old.json"}]))
     (tmp_path / "reviews.json").write_text(pages([]))
     # A long thread: large bodies must not matter (no argv limit in this path).
     big = [comment(OUTSIDER, "x" * 65000, f"2026-11-27T0{i}:00:00Z") for i in range(5)]
     (tmp_path / "comments.json").write_text(pages(big + [comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")]))
-    (tmp_path / "rules.json").write_text(pages([{"type": "pull_request"}]))
+    (tmp_path / "rules.json").write_text(pages([{"type": "pull_request"}, {"type": "required_status_checks"}]))
     snap = buildSnapshot(tmp_path)
-    assert snap["files"] == ["tests/new.py"] and snap["previousFiles"] == ["registry/old.json"]
+    assert snap["files"] == ["tests/test_new.py"] and snap["previousFiles"] == ["registry/old.json"]
     decision = evaluate(snap, POLICY)
     assert not decision.authorized  # the rename source is protected
-    (tmp_path / "files.json").write_text(pages([{"filename": "tests/new.py"}]))
+    (tmp_path / "files.json").write_text(pages([{"filename": "tests/test_new.py"}]))
     assert evaluate(buildSnapshot(tmp_path), POLICY).authorized
     (tmp_path / "rules.json").write_text("")  # failed read
     assert not evaluate(buildSnapshot(tmp_path), POLICY).authorized
+
+
+def test_edited_authorize_comment_is_not_a_grant():
+    # Round 2: someone with write access can edit an approver's comment; it
+    # keeps the approver's login and created_at.
+    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z",
+                                      updated_at="2026-11-27T12:00:00Z")])
+    decision = evaluate(snap, POLICY)
+    assert not decision.authorized
+    assert any("edited" in n for n in decision.notes)
+
+
+def test_app_posted_authorize_comment_is_not_a_grant():
+    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z",
+                                      performed_via_github_app={"slug": "fixture-app"})])
+    assert not evaluate(snap, POLICY).authorized
+
+
+def test_revocation_is_case_insensitive():
+    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
+    snap = snapshot()
+    snap["comments"] += [comment("fixture-cofounder", f"/merge-authorize {HEAD}", "2026-11-27T10:30:00Z"),
+                         comment(APPROVER, "/Merge-Revoke", "2026-11-27T11:00:00Z")]
+    assert not evaluate(snap, policy).authorized
+
+
+def test_same_second_events_resolve_to_the_withdrawal():
+    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
+    snap = snapshot(reviews=[review("fixture-cofounder", "CHANGES_REQUESTED", HEAD, "2026-11-27T11:00:00Z")])
+    snap["comments"] += [comment("fixture-cofounder", f"/merge-authorize {OLDHEAD}", "2026-11-27T11:00:00Z")]
+    assert not evaluate(snap, policy).authorized
 
 
 def test_regrant_after_revoke_counts_when_latest():
@@ -196,7 +228,7 @@ def test_empty_approver_list_fails_closed():
     assert any("policy list is empty" in r for r in decision.reasons)
 
 
-@pytest.mark.parametrize("rules", [None, [], [{"type": "deletion"}], "unknown"])
+@pytest.mark.parametrize("rules", [None, [], [{"type": "deletion"}], [{"type": "pull_request"}], "unknown"])
 def test_missing_or_insufficient_ruleset_information_fails_closed(rules):
     snap = snapshot()
     if rules is None:
@@ -236,6 +268,9 @@ def test_drafts_and_unknown_draft_state_never_land(isDraft):
     ".agents/skills/x/SKILL.md",
     ".mcp.json",
     ".githooks/pre-commit",
+    "tests/pytest.ini",
+    "tests/sub/__init__.py",
+    "tests/setup.cfg",
     "worker/wrangler.toml",
     "uv.lock",
     "tests/conftest.py",
@@ -248,7 +283,8 @@ def test_protected_surfaces_never_land(path):
     assert any("protected" in r for r in decision.reasons)
 
 
-@pytest.mark.parametrize("path", ["README.md", "newtopdir/file.py", "Makefile"])
+@pytest.mark.parametrize("path", ["README.md", "newtopdir/file.py", "Makefile", "tests/yaml.py",
+                                  "tests/test_dir/yaml.py", "tests/fixtures/a.json"])
 def test_paths_outside_the_allowlist_fail_closed(path):
     decision = evaluate(snapshot(files=["tests/test_example.py", path], changedFiles=2), POLICY)
     assert not decision.authorized
@@ -335,4 +371,4 @@ def test_checked_in_policy_is_fail_closed():
     assert not evaluate(snapshot(), policy).authorized
     # Same protected list as the code default (the policy can only widen it).
     assert set(DEFAULTPROTECTEDPATHS) <= set(policy["protectedPaths"])
-    assert policy["unattendedPaths"] == ["tests/**"]
+    assert policy["unattendedPaths"] == ["tests/test_*.py", "tests/**/test_*.py"]

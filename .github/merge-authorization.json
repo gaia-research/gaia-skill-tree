@@ -6,7 +6,8 @@
   ],
   "maxChangedFiles": 20,
   "unattendedPaths": [
-    "tests/**"
+    "tests/test_*.py",
+    "tests/**/test_*.py"
   ],
   "protectedPaths": [
     ".github/**",
@@ -36,6 +37,11 @@
     "META.md",
     "GOVERNANCE.md",
     "tests/conftest.py",
-    "**/conftest.py"
+    "**/conftest.py",
+    "**/pytest.ini",
+    "**/tox.ini",
+    "**/setup.cfg",
+    "**/pyproject.toml",
+    "**/__init__.py"
   ]
 }

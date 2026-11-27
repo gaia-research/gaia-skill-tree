@@ -17,10 +17,13 @@ jobs:
     permissions:
       pull-requests: read
       contents: read
+    # No checkout here, so gh needs the repository named explicitly; without it
+    # every `gh pr view` failed and is_bot was always false.
+    env:
+      GH_REPO: ${{ github.repository }}
     outputs:
       is_bot: ${{ steps.classify.outputs.is_bot }}
       is_intake: ${{ steps.classify.outputs.is_intake }}
-      evidence_score: ${{ steps.score.outputs.score }}
       has_legendary: ${{ steps.check_legendary.outputs.has_legendary }}
     steps:
       - name: Classify PR source
@@ -38,16 +41,6 @@ jobs:
           else
             echo "is_intake=false" >> $GITHUB_OUTPUT
           fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Extract evidence score
-        id: score
-        if: steps.classify.outputs.is_bot == 'true'
-        run: |
-          BODY=$(gh pr view ${{ github.event.pull_request.number }} --json body -q '.body')
-          SCORE=$(echo "$BODY" | grep -oP 'Evidence Score.*?\|\s*\K\d+' | head -1 || echo "0")
-          echo "score=${SCORE:-0}" >> $GITHUB_OUTPUT
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
