@@ -1515,6 +1515,21 @@
     }
   });
 
+  // Link the existing Home Hall to the contributor spotlight without editing Home markup.
+  if (root === '') {
+    var addSpotlightLink = function () {
+      var hall = document.querySelector('.hoh-footer');
+      if (!hall) return;
+      var link = document.createElement('a');
+      link.href = 'u/?view=spotlight';
+      link.className = 'btn btn-ghost';
+      link.textContent = 'Contributor Spotlight →';
+      hall.appendChild(link);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSpotlightLink, { once: true });
+    else addSpotlightLink();
+  }
+
   // These pages are generated; load their alternate Arbor view without rewriting HTML.
   if (document.body.matches('.profile-page, .profile-directory-page') && document.currentScript) {
     var peopleSource = new URL('arbor-people.js', document.currentScript.src);
@@ -1526,9 +1541,13 @@
     sheet.href = peopleStyles.href;
     document.head.appendChild(sheet);
     var loadPeopleView = function () {
-      var script = document.createElement('script');
-      script.src = peopleSource.href;
-      document.head.appendChild(script);
+      ['arbor-people.js', 'contributor-spotlight.js'].forEach(function (name) {
+        var script = document.createElement('script');
+        var source = new URL(name, peopleSource);
+        source.search = peopleSource.search;
+        script.src = source.href;
+        document.head.appendChild(script);
+      });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadPeopleView, { once: true });
     else loadPeopleView();

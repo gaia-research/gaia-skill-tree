@@ -20,3 +20,29 @@
 .arbor-people li p { margin: 0; color: var(--ink-2); }
 .arbor-people :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (min-width: 768px) { :root[data-world=arbor] .arbor-people { padding-top: 8rem; } }
+
+.contributor-spotlight { width: min(100% - 2.5rem, 68rem); margin: 1rem auto; color: var(--ink); }
+:root[data-world=arbor] .contributor-spotlight { padding-top: 5rem; }
+:root[data-world=arbor] .profile-directory-page .arbor-people { padding-top: 1rem; }
+@media (min-width: 768px) { :root[data-world=arbor] .contributor-spotlight { padding-top: 8rem; } }
+
+.contributor-spotlight nav, .spotlight-controls { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.contributor-spotlight a, .contributor-spotlight button, .contributor-spotlight select { min-height: 44px; }
+
+.contributor-spotlight nav a { display: inline-flex; align-items: center; }
+
+.contributor-spotlight label { display: grid; gap: .5rem; max-width: 28rem; margin: 1rem 0; }
+
+.contributor-spotlight select { max-width: 100%; font: inherit; }
+
+.spotlight-stage, .tm-history-disclosure { border: 1px solid var(--line); padding: 1.25rem; margin: 1rem 0; overflow-wrap: anywhere; }
+
+.spotlight-stage a, .contributor-spotlight nav a, .tm-history-disclosure a { color: var(--accent-ink); }
+
+.spotlight-stage li { margin: .6rem 0; }
+
+.spotlight-active.profile-directory-page > .profile-hero { visibility: hidden; }
+.spotlight-active.profile-directory-page > .profile-section, :root[data-world=arbor] .spotlight-active > .arbor-people { display: none; }
+
+.contributor-spotlight :focus-visible, .tm-history-disclosure :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
