@@ -20,6 +20,8 @@ html[data-world="arbor"] .report-page > .report-wrap { display: none !important;
 .arbor-controls input, .arbor-controls select { width: 100%; min-height: 44px; padding: .65rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); font: inherit; }
 .arbor-row, .arbor-section { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
 .arbor-row h2 { margin: 0; }
+.arbor-capability { padding-top: 1.5rem; }
+.arbor-capability-name { margin: 0; font-family: var(--font-mono); font-size: 1.1rem; }
 .arbor-description { margin: .5rem 0; }
 .arbor-meta { margin: .5rem 0 0; }
 .arbor-pin { font-family: var(--font-mono); font-size: .8rem; overflow-wrap: anywhere; }

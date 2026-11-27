@@ -52,7 +52,11 @@
     const filterLabel = node('label', 'Record');
     const filter = node('select');
     [['all', 'All skills'], ['pinned', 'Runtime pin available'], ['relations', 'Declared relations']].forEach(([value, text]) => { const option = node('option', text); option.value = value; filter.append(option); });
-    filterLabel.append(filter); controls.append(searchLabel, filterLabel); root.append(controls);
+    const viewLabel = node('label', 'View');
+    const view = node('select');
+    [['list', 'All subjects'], ['capability', 'By capability']].forEach(([value, text]) => { const option = node('option', text); option.value = value; view.append(option); });
+    viewLabel.append(view);
+    filterLabel.append(filter); controls.append(searchLabel, filterLabel, viewLabel); root.append(controls);
     const count = node('p', '', 'arbor-count'); count.setAttribute('aria-live', 'polite');
     const list = node('div', null, 'arbor-list'); root.append(count, list);
     const pinned = new Set(data.subjects.filter(s => s.applicable).map(s => s.id));
@@ -65,16 +69,31 @@
       }).sort((a, b) => label(a).localeCompare(label(b)));
       count.textContent = matches.length + (matches.length === 1 ? ' subject' : ' subjects'); list.replaceChildren();
       if (!matches.length) list.append(node('p', 'No subjects match these filters.'));
-      matches.forEach(doc => {
+      const rowFor = doc => {
         const row = node('article', null, 'arbor-row');
         const heading = node('h2');
         heading.append(isPublic(doc) ? link(label(doc), dossierUrl(doc.id)) : node('span', label(doc)));
         row.append(heading, node('p', isPublic(doc) ? (doc.description || 'No description recorded.') : 'Identity withheld.', 'arbor-description'));
         row.append(node('p', pinned.has(doc.id) ? 'Behavioral pin available' : 'Behavioral profile unmeasured', 'arbor-meta'));
-        list.append(row);
+        return row;
+      };
+      if (view.value !== 'capability') { matches.forEach(doc => list.append(rowFor(doc))); return; }
+      // Grouped by the generic capability each public subject implements. No standing is shown.
+      const groups = new Map();
+      matches.forEach(doc => {
+        const key = isPublic(doc) ? (doc.genericSkillRef || 'Unmapped') : 'Classified subjects';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(doc);
+      });
+      [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([key, docs]) => {
+        const group = node('section', null, 'arbor-capability');
+        const head = node('h2', key); head.className = 'arbor-capability-name';
+        group.append(head, node('p', docs.length + (docs.length === 1 ? ' subject' : ' subjects'), 'arbor-meta'));
+        docs.forEach(doc => group.append(rowFor(doc)));
+        list.append(group);
       });
     }
-    search.addEventListener('input', update); filter.addEventListener('change', update); update();
+    search.addEventListener('input', update); filter.addEventListener('change', update); view.addEventListener('change', update); update();
   }
   async function renderDossier(data, id, current) {
     root.replaceChildren(); root.append(link('← All skills', './?lens=arbor'));
