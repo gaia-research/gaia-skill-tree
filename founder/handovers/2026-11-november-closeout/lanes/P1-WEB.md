@@ -218,6 +218,55 @@ Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-pass2-lead-t
 | `atlas-leaderboard.js:88` groups by rounded overall Trust Magnitude, so `mattpocock/diagnose` (94.92) and `mattpocock/to-tickets` (94.82) share a bar, and an evidence-type tab can merge different category scores | Fixed | The group key is contributor, grade and the exact score the view shows for the active tab (`tmOf(state, row)`), never rounded. On live data the two skills now have their own rows (231 grouped, was 233). Test: those two records plus an exact tie. The tab case is covered by the key reading `tmOf`; no test switches tabs. |
 | `atlas-core.js:501`, the Skill Heaven card names any caller-supplied object with `lv >= 2` and no `redacted` flag | Fixed | `A.heaven()` reads only the id and looks it up in the loaded shared registry; the named form is drawn only for the current public record, the general form otherwise, and nothing is named before the registry has loaded. Test: forged objects for a one-star skill, a skill awaiting classification, an unknown id and `__proto__`. |
 
+## Founder pass 3 (2026-11-28): branch `design/nov26-atlas-pass3`
+
+Founder's words and the Lead's triage: `lanes/P1-WEB.founder-pass-3.md`. Draft PR to `dev/november-2026-cosmetics`, unmerged, founder-gated.
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Split Trust Methodology from the Codex | Nav and phone menu: Trust Methodology goes to `/trust/`, The Codex to `codex.html`. `/trust/` carries the type table (formula, weight, cap, repeat factors, decay, per-row floors, ceiling), suite repository cap, benchmark lanes, overall floors and the S gate's type lists, read from `docs/js/tm-config.js` at build and in the browser. |
+| 2 | Dossier panel: near and far views | Toggle "This skill / Whole tree". Near zooms until the capability and everything one link away fit. Default near. |
+| 3 | Drag direction | Both canvases follow the previous tree: drag right carries the front left, drag down pulls it down. The explorer's orbit had both axes the other way; the panel did not turn at all in the dossier and had the vertical axis the other way in Tree Explorer. |
+| 4 | Hover and click linking | Explorer and panel: hovering a node lights its prerequisites and dependents and their links and dims the rest. Click selects (explorer) or moves the near view (panel). |
+| 5 | Random button | Dock button and the X key: flies to a random capability that has a public Origin holder and passes the current filters. |
+| 6 | Balance the 5★ | The Unique Ultimate's size boost is removed and its well, disk and ring are tightened; the Suite Ultimate sun gains prominences, a hot rim and outflowing wind. Same world radius for both. |
+| 7 | Labels lead with author and skill | `@author /skill` first (handle in Honor Red, skill in rank colour), capability second on the strong label and in the tooltip. A capability nobody holds reads by its own name. |
+| 8 | Performance | See the table below. |
+| 9 | 6★ chip on Skills | New chip; with nobody at 6★ it shows the grey seal, "Apex · 6★", "Unclaimed", "Six predicates, all at once". A 6★ record replaces it. |
+
+### Frame cost (item 8)
+
+Headless Chrome on a busy laptop, software rendering, meter read after 9 s (`?debug=frames`). Draw is the explorer's own per-frame cost and is the comparable number; frames per second in headless is noise from the machine, not the code.
+
+| View | Before (cosmetics `e71022dab`) | After |
+|---|---|---|
+| 1440, whole tree | 3.9 ms draw, lite | 2.4 ms draw, lite |
+| 1440, close on the Unique Ultimate | 2.0 ms, lite | 0.8 ms, lite |
+| 390, whole tree | 3.0 ms, lite | 1.7 ms, full |
+| 390, close on the Unique Ultimate | 1.0 ms, lite | 0.6 ms, full |
+| 1440, pointer sweeping across nodes (hover linking active) | n/a | 2.0 ms, lite |
+| 390, pointer sweeping across nodes | n/a | 2.1 ms, full |
+
+What keeps it flat: neighbour marks live in one `Uint8Array` rewritten only when the hovered node changes; label strings and widths are built once; hover links are two batched paths; no arrays are allocated per frame. Not measured on a real phone.
+
+### Decision ledger (pass 3)
+
+| Decision | Ruling | Why |
+|---|---|---|
+| Drag convention | Previous tree's, on both axes, in both canvases. | Founder, in session: "use previous tree logic". Read from `origin/main:docs/js/skill-graph.js` (`orbitY += dx`, `orbitX += dy`), not tried by hand. Fly mode in the explorer is unchanged. |
+| `/codex/` | The Codex link stays `codex.html`. | There is no `docs/codex/index.html`; making `/codex/` resolve would move or duplicate a page. For the Lead. |
+| Star ceilings and Apex predicates on `/trust/` | Written text. | They are Codex rules, not parameters in `tm-config.js`. Every scoring number is read. |
+| Dossier panel default | Near. | The dossier is about one skill; the toggle is one click from the whole tree. |
+| Panel labels | The public Origin holder of each capability, from the shared registry. | Same redaction rule as everywhere: withheld and one-star skills are never named. |
+
+### Visual stamp (1440 and 390, 0 console errors)
+
+Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate close up, phone whole tree. Dossier panel near and far (Yggdrasil 1440, Arbor 390). `/trust/` at both widths. Skills with the 6★ chip. Nav More menu. Not seen: drag direction by hand; a real phone.
+
+### Receipts
+
+- `node --test` on every `tests/*.js`: pass. `build_docs.py --check`: exit 0 (warn-only drift). `check_nav_mounts.py`: pass. Full Python suite: not run locally.
+
 ## Ownership
 
 The Pi team was retired on 2026-11-27 (~16:55). Since then the lane is run by the Lead (Claude Opus 5.5), which plans and reviews, with in-harness Sonnet 5.5 subagents doing the implementation, one unit each. Earlier Pi-era receipts that are still true are kept below; the Pi seat routes are no longer in use.
