@@ -1,6 +1,6 @@
 # P1-WEB — November 2026 website closeout
 
-## Update 4: port the stamped design into production (in progress)
+## Update 4: port the stamped design into production (ready for review)
 
 Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november-2026-cosmetics` @ `cd6a2809e`. Seat: one Claude Code session, `claude-fable-5-2`, medium effort, Herdr tab `nov-atlas`; no subagents. Status: **IN PROGRESS** (shell and Home landed; the other boards follow). PR not yet opened.
 
@@ -20,7 +20,43 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 | 3 | `Skills` (Ledger, Specimens, By capability, Flow) | `/named/` | Landed, whole record, both lenses | `52a5a6327` |
 | 4 | `Dossier` | `/named/report.html?id=` | Landed, both lenses; the build emits a dossier index (query route) | `27a3b5f29` |
 | 5 | `Heroes` | `/heroes/` | Landed; stays Yggdrasil under the Arbor lens | `34133952b` |
-| 6 | `Evidence` (Library, Trust Ledger, Methodology, Challenges) | `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Landed; each tab is a route | this commit |
+| 6 | `Evidence` (Library, Trust Ledger, Methodology, Challenges) | `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Landed; each tab is a route | `2089f8d5f` |
+| 7 | `Contributors` (Profile, Spotlight, Directory) | `/u/`, `/u/<handle>/` (79 generated pages) | Landed; `generateProfilePages.py` emits the shell and prerenders it | `6e1cea2d2` |
+| 8 | `Benchmarks` | `/benchmarks/` | Landed | `94576963f` |
+| 9 | `Changelog` | `/changelog/` | Landed; the live anonymity rule is kept (see ledger) | `98c8f6be6` |
+| 10 | `Reports` (Meta, Weekly, Trending) | `/meta.html`, `/reports/`, `/trending/` | Landed; the weekly generator's archive template emits the shell | `371a51709` |
+| 11 | `Observatory` | `/observatory/` | Landed | `3af180bc4` |
+| 12 | `About` | `/about.html` | Landed; live tally | `cee5548a0` |
+| 13 | `Docs` (landing and article) | `/en/` and its twelve articles | Landed; articles moved into the board's three-column layout | `06a018407`, `daf36b8c7` |
+| 14 | `States` | 404, failed-load notice, dossier loading skeleton | Landed; the build stamps `data-snapshot` on each page | `0758cf680` |
+| 15 | `Share` | share view on Home, Heroes, Skills, dossier | Landed; replaces the legacy modal | `1afde50f5` |
+| 16 | `Explorer3D` | full-screen "Explore in 3D" (Yggdrasil) | Landed; field built in the browser from the live registry | `c41a2816b` |
+| 17 | `Atlas` (Tree Explorer) | `/graph/` | Landed, both worlds; Explore in the nav and footer points here | `70c9fe6db`, `e6ecb5c57` |
+| 18 | No board: badges, codex, methodology, privacy, api, starless, share, benchmark boards, weekly reports | their existing routes | Adopt the system through the palette bridge and the older-primitive rules; structure unchanged | `db48b808d`, `16845ab01` |
+| 19 | No board: meta reports (30 pages and the generator template) | `/meta/reports/*` | The paper stands inside the site shell | `677eed967` |
+| 20 | OG share cards | `scripts/generateOgCards.py` | Generator emits the Share board's card; generated `docs/og/*` not committed (warn-only drift) | `5fee7782b` |
+
+`Weather`, `Mobile`, `System`, `NavCompare`, `Brief`, `Handoff` are specimen and review boards, not pages: their content is in the shell, the tokens and the pages above. `Explorer3DHero` is the review alternative of `Explorer3D`; the shipped explorer is the stamped default (live layout, Uniques as fruit).
+
+### Founder review, pass 1 (2026-11-27, on the interim preview at `0758cf680`)
+
+Source: `lanes/P1-WEB.founder-pass-1.md`. Every item is closed in this lane.
+
+| # | Item | What was done | Commit |
+|---|---|---|---|
+| 1 | Leaderboard names vanish on horizontal scroll | Every bar carries its name: inside a bar that can hold it, above one that cannot. The Trust Ledger table on a phone keeps names whole and holds the name column in place. | `2a7c9fc30`, ledger fix after `e6ecb5c57` |
+| 2 | Ascension Overdrive still has the artifacts | The prototype's lock tag and frame lines are removed; the live section is unchanged. No Overdrive board exists: the Home board shows a capture of the live section. | after `2a7c9fc30` |
+| 3 | Share plaque is the old one | Share board ported. | `1afde50f5` |
+| 4 | Copy buttons missing | One page-wide copy button for every code and prompt block (Home console, About terminal, docs articles). | `40406eec8` |
+| 5 | Badges page old | Colour values in the page's own style block moved to world tokens. No data, asset, markup or script change. **Human-gated: flagged in the PR.** | `16845ab01` |
+| 6 | Codex / methodology old | Palette bridge plus flat buttons, HUD kickers, no gradient fills or glow. | `db48b808d`, `16845ab01` |
+| 7 | 3D DAG old | `Explorer3D` and `Atlas` boards ported; the old explorer is no longer on Home. | `c41a2816b`, `70c9fe6db` |
+| 8 | Dragging the tree downward stops the page | The scene canvas is `touch-action: pan-y`: a vertical drag scrolls the page, a sideways drag turns the tree. | after `2a7c9fc30` |
+| 9 | Hamburger does not open | The nav's backdrop-filter made the nav the sheet's containing block; the sheet is sized from the viewport. | `40406eec8` |
+| 10 | About numbering | The HUD face draws V close to U, so IV, V, VI read as IU, U, UI: roman numerals are set in the display face. | `40406eec8` |
+| 11 | "rank N of 6", rank colour | About shows the rank name and star glyphs in the rank's colour. "N of 6" is gone site-wide (sentences use the glyph, labels say "N stars"). | `40406eec8`, `d5cc9b98a` |
+
+Lead copy note: the Home plate reads "Updated <date>" (the data's generation date once live), not "Snapshot" (`1afde50f5`).
 
 ### Decision ledger (update 4)
 
@@ -44,6 +80,18 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 | Old explorer deep links | `/named/#explorer/<id>` now opens the dossier page. | The Skills board links to the dossier; the overlay is no longer on that page. |
 | Tests that pinned old markup | `test_page_script_coload.py` and `test_evidence_ui_redesign.py` now state their rules against the new pages (ten evidence types styled from tokens, type filters from data, plaque ordering only where plaque.js loads). | The rules still hold; the markup they named is gone. |
 | Footer | Rebuilt to the board's five columns and closing bar; the "Copy page" control is kept. | Shared by every page through `site-footer.js`. |
+| Changelog detail | The page keeps the live anonymity rule: no event details and no actors; identity only on a public-to-public rank change. The board shows details and actors. | The rule is the live site's and protects holders of unnamed skills; a board cannot repeal it. **For the founder if the board's fuller display is wanted.** |
+| About copy | "CI keeps the three version manifests in lockstep", not the board's "pre-commit hook / four manifests". | Factual correction: the hook is a stub and there are three manifests. |
+| Docs articles | The twelve written pages keep their own content components; they take the board's article layout, world tokens and one shared scroll marker. The nav breadcrumb is retired. | The docs list beside the article says where the reader is; the breadcrumb was clipped by the new nav. |
+| Evidence provenance | Dossier and Evidence Library rows go through `evidence-provenance.js` (source host and path, evaluator, date, duplicate mark; absences named). | Every evidence surface must use the one renderer; the port had dropped the evaluator and the duplicate mark. Caught by `test_evidence_provenance_node.py`, which the lane's test glob had not been running. |
+| Palette bridge | `--bg`, `--surface`, `--border`, `--text`, `--muted` resolve to the world tokens for every page. | Founder pass 1: no page keeps the old styling. One change moves every page without a board. |
+| Meta reports | The paper (white sheet, its typography) stays; the page around it is the site shell. | A report is a document. Paper on the world's ground is also the Hell register. |
+| 3D explorer field | Built in the browser from `gaia.json` and the named index through `world-tree-layout.js`; no exported field file. Avatars are loaded per holder into a sheet. The design round's shape and Unique switches are not shipped. | "Updating as Gaia updates": the prototype's field was a one-off export made by the same layout module. |
+| 3D explorer host | A small template runtime (`Lite`, in `atlas-explorer3d.js`) hosts the board's component and markup as written. | The board is 1,100 lines of renderer bound to a template; hosting it keeps the stamped code instead of rewriting it. |
+| Explore | The nav's Explore is the Tree Explorer page (`/graph/`), as in the prototype. `?field=1` on Home still opens the tree. The old explorer (`skill-graph.js`) is no longer loaded by Home. | The board separates the Tree Explorer page from the full-screen 3D view. |
+| Tree Explorer on narrow screens | The skill rail moves below the stage; the board hides it. | Hiding it removed the only skill list from a phone. |
+| OG cards | The generator writes the Share board's card with the skill's medallion in the crest. | A build cannot fetch a portrait; the browser share view shows the portrait. |
+| Arbor canon package (`docs/assets/canon/arbor/`, merged from the Blender lane) | **Not wired in this PR.** | Binding needs the projection's per-domain order, which the contract leaves to #1736; the anchors file is marked `candidate`; and it replaces the stamped Arbor scene's drawing. Stated to the Lead in the checkpoint as the next unit. |
 
 ### Visual stamps (lane owner looked at the rendered page)
 
@@ -62,7 +110,18 @@ Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november
 | `/heroes/` | Yggdrasil 1440, Arbor 1440 and 390 | 1440, 390 | Matches the board: intro, rail, tier headings, stages; phone bar. | Substrate plate showed its square frame: masked to fade out. Under Arbor the Hall took Arbor tokens: `.world-ygg`. |
 | `/evidence/`, `/trust/ledger/`, `/trust/`, `/trust/challenges/` | Yggdrasil 1440; Arbor 390 (library) and 1440 (ledger gate) | 1440, 390 | Matches the board's four tabs. | Table header carried a legacy background: reset. "Evidence" in the nav now stays current across the four routes. |
 
-Console: 0 errors and 0 warnings on every route above in the worlds and widths listed.
+| `/u/`, `/u/mattpocock/` | Yggdrasil 1440 and 390, Arbor 1440 | 1440, 390 | Matches the Contributors board; Arbor profile shows no stars. | None after the unit's own fixes. |
+| `/benchmarks/`, `/changelog/`, `/meta.html`, `/reports/`, `/trending/`, `/observatory/`, `/about.html` | Yggdrasil 1440 and 390, Arbor 1440 (benchmarks, changelog, observatory, about) | 1440, 390 | Match their boards. | About: ranks as name and stars in rank colour; numerals in the display face; terminal copy button. |
+| `/en/`, `/en/getting-started.html`, `/en/cli-reference.html`, `/en/faq.html`, `/en/mcp-server.html`, `/en/named-skills.html`, `/en/evidence-classes.html`, `/en/skill-hierarchy.html`, `/en/fusion.html` | Yggdrasil and Arbor | 1440, 390 | Landing matches the Docs board; articles read as the board's article layout. | Missing nav clearance, duplicate inline contents box, FAQ questions and comparison rows breaking around inline code, oversized section gaps, a contents-rail overlap: all fixed. |
+| `/404.html`, failed-load notice, dossier skeleton | Yggdrasil 1440, Arbor 390 | 1440, 390 | Match the States board. | 404 block aligned to the page wrap. |
+| Share view (Heroes, dossier) | Yggdrasil | 1440, 390 | Matches the Share board: card, confirm, README panel, download menu. PNG (1.1 MB) and SVG (63 KB) downloads produced. | Bar was a `footer` and took legacy styles; slug clipped at the left; README code did not wrap. |
+| Explore in 3D (Home button, `?field=1`) | Yggdrasil | 1440, 390 | Matches the Explorer3D board: lens, search, selection and inspector, fruit Uniques; opens and leaves cleanly. | Lens rows were laid out by a page rule of the same class name: the explorer got its own host scope. |
+| `/graph/` | Yggdrasil and Arbor | 1440, 390 | Matches the Atlas board in both worlds. | Phone layout kept two columns: fixed; rail kept below the stage. |
+| `/badges/?u=mattpocock&s=grill-me`, `/codex.html`, `/codex/trust-methodology.html`, `/privacy.html`, `/api/`, `/share/`, `/starless.html`, `/benchmarks/humaneval/`, `/benchmarks/methodology/`, `/reports/2026-48/` | Yggdrasil 1440; badges, codex, methodology also at 390 and Arbor | 1440, 390 | On the world's ground and ink, flat buttons, no navy. Badges still render. | Codex gradient discs and glowing button removed. |
+| `/meta/reports/2026-10-31-…`, `2026-05-25-…`, `2026-08-10-…` | Yggdrasil and Arbor | 1440, 390 | Paper inside the shell; nav dropdown and phone menu work. | Nav was not fixed without `styles.css`: stated in `paper-shell.css`. |
+| Whole-site pass after the list: 24 routes at 1440 and 390 in Yggdrasil, 12 at 1440 in Arbor (contact sheets) | both | 1440, 390 | Stamped. | Found Home throwing on mount after a refactor (fixed, `e6ecb5c57`) and the Trust Ledger table breaking names at 390 (fixed). |
+
+Console: 0 errors and 0 warnings on every route above in the worlds and widths listed, at the commit that last touched it.
 
 ---
 
