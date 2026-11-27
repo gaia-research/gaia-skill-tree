@@ -221,6 +221,12 @@ Lead reading, applied: P1-MOTION drops alphabetical ordering for Arbor anchors; 
 
 Lead finding, verified: the founder is right. The approved design is on `main` at `founder/handovers/2026-11-20-skill-tree-redesign/prototype/` (26 boards + `atlas.css`, 93 component classes). The live homepage on cosmetics uses **2 of those 93 classes**. P1-WEB (Pi run, then the Lead's units 1–8b) wired data, lens behaviour, Arbor compositions and fixes onto the **old page layouts**; it never rebuilt the pages to the boards. Lead miss: unit acceptance checked surface coverage and data wiring, not visual parity with the boards, and the Lead marked the lane ready without a side-by-side comparison. **P1-WEB is reopened; aggregate #2537 stays draft.** The work already merged (data loaders, lens, security fixes, CLI confinement) is kept and reused under the rebuilt pages.
 
+**2026-11-27 evening PST, in session (after opening the canvas):**
+
+> Yep this is it. So we took... how many turns to get this up? quite baffling. Dispatch a single Fable Medium to wire this in on production code. I don't think "capturing" visual reference is the way here. This is real code, so use the code. Just make sure it is "updating" as Gaia updates, and feels alive--not a snapshot, and each build builds this one.
+
+Lead reading, applied: the canvas at `https://claude.ai/artifact/8LmXZkYNH2HggishnaDwow` (prototype source on `main`) is the stamped design. One Claude Code session on Fable 5.2 at medium effort (Herdr tab `nov-atlas`) ports the prototype's code itself (`atlas.css` and the board markup and logic) into production `docs/`, replacing the old layouts. No screenshot capture step. Every `{{hole}}` reads live generated data at runtime or is emitted by the build, so the site updates as Gaia updates; no snapshot data ships; `gaia dev docs` / `build_docs.py` builds this design. The founder's preview is the stamp. Brief: `lanes/P1-WEB.update-4.md`.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
