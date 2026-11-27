@@ -8,11 +8,11 @@ date: 2026-11-27
 
 ## Abstract
 
-This report records the provisional monthly closeout for `2026-11` at source snapshot `dd0cf16fdae0faae44ec5d399785b51ba46a99a6` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1075 evidence rows; overall verdict is `fail`.
+This report records the provisional monthly closeout for `2026-11` at source snapshot `7e419df7e13ff9748beb1cd40159466474b55a98` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1075 evidence rows; overall verdict is `fail`.
 
 ## Status & Cutoff
 
-> **PROVISIONAL RUN**: Executed at `2026-11-27T16:16:42Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+> **PROVISIONAL RUN**: Executed at `2026-11-27T16:24:01Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
 
 | Field | Value |
 |---|---|
@@ -21,8 +21,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Window Start (UTC) | `2026-11-01T00:00:00Z` |
 | Month End (UTC) | `2026-12-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-12-01T00:00:00Z` |
-| Run At (UTC) | `2026-11-27T16:16:42Z` |
-| Actual Wall-Clock (UTC) | `2026-11-27T16:16:42Z` |
+| Run At (UTC) | `2026-11-27T16:24:01Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T16:24:01Z` |
 | Clock Override Applied | `False` |
 | Cutoff Status | `provisional` |
 | Month Profile | `active-changes` |
@@ -418,7 +418,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `upstream-backlog-2026-11` (`upstream-update`) | stage=`observation` | disposition=`none` | notes=Upstream backlog watcher P2 hosted census (run 44914824283) stopped fail-closed as unknown-incomplete (13 observed, 1 collection-unknown for GBrain, 24 invalid-raw-url repo-root links, 0 writes).
 - `gbrain` (`challenger-lead`) | stage=`candidate-lead` | disposition=`contested-no-penalty` | notes=upstream-shift-hold: records-and-version-sync-only (founder/steward/decisions/issue-question-q-bfd37238.json)
 - `addy-osmani` (`challenger-lead`) | stage=`candidate-lead` | disposition=`contested-no-penalty` | notes=upstream-shift-hold: records-and-version-sync-migration-deferred (founder/steward/decisions/issue-question-q-2568173e.json)
-- `mattpocock/engineering` (`meta-finding`) | findingId=`VER-2026-11-001` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/engineering is a suite capstone with 14 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
+- `mattpocock/engineering` (`meta-finding`) | findingId=`VER-2026-11-001` | stage=`observation` | disposition=`none` | notes=Refuted as Star Bar demotion: mattpocock/engineering is a suite capstone (14 components: 12/14 have SKILL.md blob links.github; 2/14 have directory links.github with SKILL.md blob in evidence[0].source; exempt under META.md §2.4).
 - `mattpocock/productivity` (`meta-finding`) | findingId=`VER-2026-11-002` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/productivity is a suite capstone with 6 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
 - `mattpocock/misc` (`meta-finding`) | findingId=`VER-2026-11-003` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/misc is a suite capstone with 4 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
 - `gsd-build/get-shit-done` (`meta-finding`) | findingId=`VER-2026-11-004` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: gsd-build/get-shit-done is a suite capstone with 5 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh. Secondary observation: empty links.github causes upstream watcher skip until upstream.repo fallback (PLAN.md §A).
@@ -819,12 +819,12 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `dd0cf16fdae0faae44ec5d399785b51ba46a99a6` (Snapshot Verified: `True`)
-- Head Commit Timestamp (UTC): `2026-11-27T16:11:35Z`
-- Generator Code SHA: `dd0cf16fdae0faae44ec5d399785b51ba46a99a6`
+- Source SHA: `7e419df7e13ff9748beb1cd40159466474b55a98` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T16:17:49Z`
+- Generator Code SHA: `7e419df7e13ff9748beb1cd40159466474b55a98`
 - Inventory Digest: `330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351`
-- Actual Wall-Clock (UTC): `2026-11-27T16:16:42Z` | Clock Override Applied: `False`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline generated-output/monthly-closeout/2026-11/baseline-2026-10.json --inputs generated-output/monthly-closeout/2026-11/inputs-2026-11.json --source-sha dd0cf16fdae0faae44ec5d399785b51ba46a99a6` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Actual Wall-Clock (UTC): `2026-11-27T16:24:01Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha 7e419df7e13ff9748beb1cd40159466474b55a98` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 

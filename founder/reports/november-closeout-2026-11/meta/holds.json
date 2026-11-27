@@ -1678,17 +1678,14 @@
       "group": "star-bar-suite-exemption",
       "target": "mattpocock/engineering",
       "current": "4★ suite capstone (suiteComponents=14, links.github=None)",
-      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4); clean 2/14 directory links.github to SKILL.md blob; fix run_meta_sweep.py exemption",
       "evidence": [
-        "registry/named/mattpocock/engineering.md: all 14 suiteComponents carry blob/ links.github URLs",
         "registry/named/mattpocock/engineering.md",
-        "https://github.com/mattpocock/skills",
-        "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs",
-        "https://www.aihero.dev/skills-to-spec",
-        "https://ai.plainenglish.io/i-tested-matt-pococks-claude-code-skills-and-the-lesson-was-not-what-i-expected-9f2aceca59c6",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-034"
+        "registry/named/mattpocock/prototype.md (links.github directory; evidence[0].source=https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)",
+        "registry/named/mattpocock/setup-matt-pocock-skills.md (links.github directory; evidence[0].source=https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)",
+        "META.md §2.4 (lines 192-198)"
       ],
-      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "whyHeld": "Refuted as Star Bar demotion; 12/14 components have SKILL.md links.github and 2/14 carry SKILL.md in evidence[0].source (directory links.github cleanup noted separately).",
       "recommendation": {
         "action": "retain_4_star_exempt_per_meta_2_4",
         "reason": "mattpocock/engineering is a 4★ suite capstone with 100% blob-linked components (exempt per META §2.4); fix run_meta_sweep.py line 268."
@@ -2118,13 +2115,14 @@
       "group": "brand-coupled-generic",
       "target": "agent-reach",
       "current": "Generic node 'agent-reach' (basic)",
-      "proposed": "Rename/supersede with vendor-neutral capability 'multi-platform-social-retrieval' (META §1)",
+      "proposed": "Create vendor-neutral capability 'multi-platform-social-retrieval' (META §1); split generic creation from migrating child panniantong/agent-reach until PR #2524 lands",
       "evidence": [
         "registry/nodes/basic/agent-reach.json: brand/contributor token 'agent-reach (skill-specific)' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/agent-reach.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046"
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046",
+        "registry/named/panniantong/agent-reach.md (PR #2524 overlap dependent)"
       ],
-      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval, AND its named child panniantong/agent-reach is one of the 13 PR #2524 skills (indirect overlap: child migration must wait for PR #2524).",
       "recommendation": {
         "action": "supersede_with_vendor_neutral_generic",
         "reason": "Generic node 'agent-reach' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
@@ -2146,9 +2144,10 @@
           "effect": "Leaves existing generic node IDs unchanged this cycle."
         }
       ],
-      "overlapPr2524": false,
+      "overlapPr2524": true,
       "status": "held",
-      "autoApplied": false
+      "autoApplied": false,
+      "indirectOverlapPr2524": true
     },
     {
       "id": "HOLD-047",
@@ -2870,19 +2869,17 @@
       "id": "HOLD-067",
       "group": "deferred-policy-and-suite-governance",
       "target": "issue-2263-suite-cap-audit",
-      "current": "META §2.1a 49.9 TM SUITE_COMPONENT_REPOSITORY_CAP active; 128 suite components sit at 49.9 TM cap across 9 suites (led by garrytan/gbrain: 67/69)",
+      "current": "META §2.1a 49.9 TM SUITE_COMPONENT_REPOSITORY_CAP active; 292 suiteRef skills (21 frozen locked per META §4.1, 271 non-frozen); 128 components at 49.9 cap; vs live 49.9, raising to 50.0 affects 128 non-frozen skills (+14 frozen locked unchanged)",
       "proposed": "Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263)",
       "evidence": [
-        "src/gaia_cli/trustMagnitude.py SUITE_COMPONENT_REPOSITORY_CAP; full impact table in structuralEvaluation.issue2263SuiteCapImpact",
-        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2263_suiteComponentRepositoryCap",
-        "https://github.com/gaia-research/gaia-skill-tree/issues/2263",
-        "src/gaia_cli/trustMagnitude.py#L96",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-067"
+        "src/gaia_cli/trustMagnitude.py:96 (SUITE_COMPONENT_REPOSITORY_CAP = 49.9)",
+        "META.md §2.1a (line 93) & §4.1 (line 225, frozen locked)",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json (292 suiteRef: 21 frozen; vs 49.9 non-frozen/frozen: 50.0 all=128/14, 50.0 canonical=135/14, 75.0=137/18, 100.0=141/18, uncapped=142/18)"
       ],
       "whyHeld": "Any TM formula, cap, or threshold change requires explicit Founder ratification (P2-META §3).",
       "recommendation": {
         "action": "founder_policy_ruling_required",
-        "reason": "Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263) — requires explicit Founder policy decision before implementation."
+        "reason": "Live trustMagnitude.py:96 and META.md §2.1a enforce 49.9 (2026-11-08 ruling #2148 / #2283 F2), while Issue #2263 reflects the older 50.0 framing. Across 292 suiteRef skills (21 frozen locked), moving from 49.9 to 50.0 changes 128 non-frozen hypothetical scores (14 frozen locked remain unchanged)."
       },
       "options": [
         {
@@ -3262,5 +3259,13 @@
       "status": "held",
       "autoApplied": false
     }
-  ]
+  ],
+  "overlapPr2524Summary": {
+    "directOverlapHolds": 16,
+    "indirectOverlapHolds": 1,
+    "indirectHoldIds": [
+      "HOLD-046"
+    ],
+    "totalOverlapHolds": 17
+  }
 }
