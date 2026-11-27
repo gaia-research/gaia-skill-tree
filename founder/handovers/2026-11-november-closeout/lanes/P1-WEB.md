@@ -323,6 +323,25 @@ Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate c
 
 - `node --test` on every `tests/*.js`: pass. `build_docs.py --check`: exit 0 (warn-only drift). `check_nav_mounts.py`: pass. Full Python suite: not run locally.
 
+## Open item: share-card title spacing in cairosvg PNGs (2026-11-28)
+
+**Symptom.** A card rendered to PNG by cairosvg shows the slash title with gaps: `/g stack`, `/graphif y`, `/writing -plans`.
+
+**Cause.** cairosvg draws text through cairo's simple ("toy") text API, which applies no kerning. An italic face relies on kerning far more than an upright one, so the gaps appear after letters with an overhang (g, f, the hyphen). It is not the weight and not PT Serif: PT Serif italic at 400, 500 and 700, Times New Roman italic and Georgia italic all show it; PT Serif upright does not. The glyph advances cairo reports are self-consistent (whole string equals the sum of letters), which rules out a per-letter layout error. Measured on macOS with cairosvg 2.9.0.
+
+**Where it does and does not show.**
+- The PNGs the site serves are produced by `.github/workflows/og-png-regen.yml`, which runs `scripts/regen_og_pngs.js` with sharp (librsvg, Pango, HarfBuzz) on ubuntu. Rendered locally through sharp 0.35.5, the same three cards have correct title spacing. The side-by-side is `/tmp/atlasport/og-sheet2.png` (not committed).
+- cairosvg is used by `generateOgCards.py` in a local `gaia dev docs` and in the publication rehearsal. Those PNGs carry the flaw until the workflow regenerates them.
+- Not checked: what the ubuntu runner draws. It has no PT Serif, so the title falls to the next family in the stack; I could not run the workflow.
+
+**Options, none taken (each changes the approved card or adds a dependency):**
+1. Leave it: the served PNGs come from sharp and are correct. Cost: a locally generated PNG looks wrong until the workflow runs.
+2. Make `try_render_png` prefer a Pango-based renderer (sharp or `rsvg-convert`) when one is installed, cairosvg otherwise. Fixes local output; adds a second code path.
+3. Convert the title to outlines with fontTools from a font file committed to the repo. Identical on every renderer and machine; needs a licensed font file in the repo and more code.
+4. Set the title upright. Removes the dependence on kerning; changes the stamped card.
+
+**Fixed alongside (PR on `design/nov26-atlas-og-title`):** the "Origin of" value ran past the card's right edge when a true monospace font is used, which is what sharp does ("Founder Mode Orchestration" on the gstack card). It is now sized for a 0.62 em advance, with a floor of 14 px.
+
 ## Ownership
 
 The Pi team was retired on 2026-11-27 (~16:55). Since then the lane is run by the Lead (Claude Opus 5.5), which plans and reviews, with in-harness Sonnet 5.5 subagents doing the implementation, one unit each. Earlier Pi-era receipts that are still true are kept below; the Pi seat routes are no longer in use.
