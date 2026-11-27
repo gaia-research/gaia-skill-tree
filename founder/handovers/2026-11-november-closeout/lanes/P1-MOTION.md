@@ -2,18 +2,18 @@
 
 Lead: Claude Code `claude-fable-5-2`, High, Herdr tab `nov-blender` (founder ruling 2026-11-27, `P1-MOTION.update-1.md`).
 Branch `design/nov26-motion` → `dev/november-2026-cosmetics`. Worktree `~/nov-wt/motion`.
-Times are Philippine time (the machine's `PST`, UTC+8) unless marked UTC.
+Times are Philippine time (the machine's `PST`, UTC+8) unless marked UTC, and are taken from commit timestamps. *Correction: earlier versions of this file carried estimated times up to an hour ahead of the clock; they are replaced here.*
 
 ## Status
 
-**2026-11-27 18:05 (10:05 UTC): deliverables 1 and 2 pushed; Terra round 1 returned FAIL with 13 findings, all being fixed (Decision ledger). Deliverables 3 to 5 are BLOCKED on one founder action (the Drive sources).**
+**2026-11-27 17:11 (09:11 UTC, from the commit clock): deliverables 1 and 2 pushed; Terra round 1 returned FAIL with 13 findings, all being fixed (Decision ledger). Deliverables 3 to 5 are BLOCKED on one founder action (the Drive sources).**
 
 | Field | Value |
 |---|---|
 | PR | [#2540](https://github.com/gaia-research/gaia-skill-tree/pull/2540), draft, base `dev/november-2026-cosmetics` |
 | HEAD SHA | see Receipts for the SHA each check ran against |
 | Verification receipt | see Receipts |
-| Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor. Fixes in progress; one scoped re-check follows |
+| Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor; all fixed at `901807d4a`. The re-check of that SHA hung and was killed with no output. One capped re-check follows the ordering-ruling edits |
 | State | `BLOCKED: drive sources` for deliverables 3 to 5. Deliverables 1 and 2: fixing round 1 findings. |
 
 **The blocker, precisely.** The A1 Blender sources exist only in the founder's Drive archive (gaia-research PR #338, "Editable sources"). No copy is on this machine (searched Spotlight and the worktrees, archive, Documents and Downloads for `*.blend`, `*.glb`, `*.gltf`: none). `rclone lsd Gdrive:` still fails with `invalid_grant` at 16:55. Per update 1, I do not work around it. Either of these unblocks the lane:
@@ -63,7 +63,7 @@ Order: 1 and 2 start now, in parallel, on two workers. 3 then 4 then 5 run one a
 
 ## Render and RAM budget
 
-Measured at the start: 8 GB RAM, about 57% free by `memory_pressure`; disk **2.0 GiB free (99% used)**. Disk is the tighter limit.
+Measured at the start (16:55): 8 GB RAM, about 57% free by `memory_pressure`; disk **2.0 GiB free (99% used)**. Disk is the tighter limit.
 
 - **One Blender instance** (pid 72492, already open). One scene loaded at a time; the scene is closed back to factory default after each step. EEVEE only (A1's own engine and 24 samples). No Cycles.
 - **Render ladder, smallest first:** 400 × 300 smoke frame, then 800 × 600 review posters, then a single 1600 × 1200 frame only if the parity comparison against the A1 plate needs it. The orbit clip is 640 × 480, 24 fps, at most 96 frames (4 s): frames to scratch, encoded once with `ffmpeg` VP9, frames deleted straight after.
@@ -81,11 +81,11 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
 | Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | done in one pass (about 102k tokens). Lead corrected three points (ledger L1 to L3). Committed `f13e08718` |
 | Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | done (about 89k tokens), then one resumed pass for two GLB hardening fixes (ledger L4). Committed `d6c78f86b`, `219d1c91a` |
-| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review, round 1 (deliverables 1 and 2) | FAIL with 13 findings at `219d1c91a`, exit 0, about 12 minutes. Preflight at 17:12 answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
+| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review, round 1 (deliverables 1 and 2) | FAIL with 13 findings at `219d1c91a`, exit 0. Preflight (about 17:00) answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
 
 ## Decision ledger
 
-Founder ruling 2026-11-27 ~17:35 (relayed by the Lead, recorded in `CAMPAIGN.md`): after a Terra review the lane lead decides per finding whether to fix, fix and re-review, or accept with tolerance. No open-ended Terra loops. A critical correctness or canon/safety finding is fixed or escalated to the Lead, never silently tolerated. This replaces the brief's "never self-accept" line.
+Founder ruling 2026-11-27, ~17:35 as the Lead's message gives it (relayed by the Lead mid-session, recorded in `CAMPAIGN.md`): after a Terra review the lane lead decides per finding whether to fix, fix and re-review, or accept with tolerance. No open-ended Terra loops. A critical correctness or canon/safety finding is fixed or escalated to the Lead, never silently tolerated. This replaces the brief's "never self-accept" line.
 
 | # | Source | Finding | Decision | Reason |
 |---|---|---|---|---|
@@ -106,13 +106,16 @@ Founder ruling 2026-11-27 ~17:35 (relayed by the Lead, recorded in `CAMPAIGN.md`
 | T1-F12 | Terra round 1, major | Generative grammar and compressed-asset strategy from #2463 neither specified nor named as follow-ups | fix | Contract gains a named follow-ups section; the plan already listed the grammar |
 | T1-F13 | Terra round 1, minor | Helper parameter named `tmp_path` in the tests | fix | Trivial rename |
 | T1-N1 | Terra round 1, not checked | "No Yggdrasil Blender source exists" cannot be proven from this checkout | fix | Reworded to what the lane knows: none in this repository or in gaia-research PR 338 |
+| T2-HUNG | Terra scoped re-check at `901807d4a` | The run produced no output and sat at 0% CPU waiting on the provider; the Lead killed it | re-run once with a hard 10 minute cap, on the tree that also carries the founder ordering ruling; if it hangs again the lead judges alone and says so here | Lead instruction of 2026-11-27; Terra is not a blocker loop |
+| FR-1 | Founder ruling 2026-11-27 ~18:10 (verbatim in `CAMPAIGN.md`): "alphabetical is not the way to go for arbor, there is a more organic way of ordering skills ... skill tree updates skills all the time" | The lead's decision D4 paired skills with slots by sorted skill ID, and offered a pin file | fix, then include in the capped re-check | D4 and the pin idea are withdrawn. The package ships domains, capacity, slot order and growth rules only; the runtime binds live skills from the Arbor projection's own order; a skill with no published placement is unplaced, never ordered by ID, name or file order. The validator gains `--placement` with a test that one unchanged package validates while skills are added, removed and moved, and a guard that fails an alphabetical Arbor placement |
+| FR-2 | Same ruling | The contract asked the founder which population the scene draws | closed | Answered: whatever the live Arbor projection holds, within capacity plus overflow. Question removed |
 | L3 | Lead review of Worker A's draft | Status header said the contract moves no asset into `docs/assets/`, while this PR plans derivatives there | fixed | Reworded to "wires no asset into a page" |
 
 ## Receipts
 
 Appended per milestone: commands, exit codes, who checked what, Terra verdict.
 
-### Deliverables 1 and 2, at `219d1c91a` (2026-11-27 17:50)
+### Deliverables 1 and 2, at `219d1c91a` (2026-11-27 17:04)
 
 | Check | Command | Result | Run by |
 |---|---|---|---|
