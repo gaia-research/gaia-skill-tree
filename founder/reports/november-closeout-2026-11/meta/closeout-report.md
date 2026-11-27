@@ -8,11 +8,11 @@ date: 2026-11-27
 
 ## Abstract
 
-This report records the provisional monthly closeout for `2026-11` at source snapshot `8384bf25bc38dbeca06e507ba0cc160e21f15138` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1051 evidence rows; overall verdict is `fail`.
+This report records the provisional monthly closeout for `2026-11` at source snapshot `cdce566062663eba578ce549140ad7328932a12a` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1051 evidence rows; overall verdict is `fail`.
 
 ## Status & Cutoff
 
-> **PROVISIONAL RUN**: Executed at `2026-11-27T21:10:56Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+> **PROVISIONAL RUN**: Executed at `2026-11-27T21:15:53Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
 
 | Field | Value |
 |---|---|
@@ -21,8 +21,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Window Start (UTC) | `2026-11-01T00:00:00Z` |
 | Month End (UTC) | `2026-12-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-12-01T00:00:00Z` |
-| Run At (UTC) | `2026-11-27T21:10:56Z` |
-| Actual Wall-Clock (UTC) | `2026-11-27T21:10:56Z` |
+| Run At (UTC) | `2026-11-27T21:15:53Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T21:15:53Z` |
 | Clock Override Applied | `False` |
 | Cutoff Status | `provisional` |
 | Month Profile | `active-changes` |
@@ -168,7 +168,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - Generics Added / Removed / Changed: 7 / 0 / 14
 - Named Skills Added / Removed / Changed: 11 / 1 / 194
 - Rank Changes: 67 | Evidence Deltas: 40
-- Reconciled Input Items: 271 (Deduplicated Inputs Dropped: 0)
+- Reconciled Input Items: 264 (Deduplicated Inputs Dropped: 0)
 - Approved Consequences: 0
 
 ### Inventory Changes
@@ -595,8 +595,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `obra/using-git-worktrees` (`meta-finding`) | findingId=`VER-2026-11-080` | stage=`published-change` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).
 - `obra/verification-before-completion` (`meta-finding`) | findingId=`VER-2026-11-081` | stage=`published-change` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).
 - `obra/writing-plans` (`meta-finding`) | findingId=`VER-2026-11-082` | stage=`published-change` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[7] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged). APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).
-- `hikari9/auto-office` (`meta-finding`) | findingId=`VER-2026-11-083` | stage=`published-change` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).
-- `hikari9/office-submit` (`meta-finding`) | findingId=`VER-2026-11-084` | stage=`published-change` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only. APPLIED in PR #2545 (49f07ec08) with verified 0.00 TM/grade/level delta (phase2-3-before-after.json).
+- `hikari9/auto-office` (`meta-finding`) | findingId=`VER-2026-11-083` | stage=`observation` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only.
+- `hikari9/office-submit` (`meta-finding`) | findingId=`VER-2026-11-084` | stage=`observation` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only.
 - `majiayu000/edge-model-compression` (`meta-finding`) | findingId=`VER-2026-11-085` | stage=`verified-finding` | disposition=`none` | notes=[github-stars-own-consistency][P1] Upheld: verified on disk that evidence[0] (github-stars-own) has stars=8 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).
 - `yylo-dev/plan-ledger-tasks-yylo` (`meta-finding`) | findingId=`VER-2026-11-086` | stage=`verified-finding` | disposition=`none` | notes=[github-stars-own-consistency][P1] Upheld: verified on disk that evidence[0] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).
 - `browser-use/browser-harness` (`meta-finding`) | findingId=`VER-2026-11-087` | stage=`published-change` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=118.59, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3. RESOLVED in Steward PR #2524 (ab18be4d4).
@@ -625,7 +625,6 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `jpoutrin/create-plugin` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-003: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
 - `cis2042/product-design-harness` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-004: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
 - `yylo-dev/plan-ledger-tasks-yylo` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-005: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
-- `browser-use/browser-harness` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-006: Calibrate 3★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `emilkowalski/apple-design` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-007: Calibrate 2★ -> 4★ (after resolving ['star-gate']) | blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `emilkowalski/emil-design-eng` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-008: Calibrate 2★ -> 4★ (after resolving ['star-gate']) | blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `k-dense-ai/deepchem` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-009: Calibrate 1★ -> 4★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
@@ -637,12 +636,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `k-dense-ai/torch-geometric` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-015: Calibrate 1★ -> 4★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `k-dense-ai/transformers` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-016: Calibrate 1★ -> 3★ | rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `laravel/upgrade-laravel-v13` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-017: Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link']) | blocked by preflight gates ['star-bar-blob-link']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
-- `martin-stepanoski/nielsen-heuristics-audit` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-018: Calibrate 1★ -> 2★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
-- `mattpocock/tdd` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-019: Calibrate 2★ -> 3★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
-- `panniantong/agent-reach` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-020: Calibrate 3★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `pexp13/sentiment-analysis` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-021: Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status']) | blocked by preflight gates ['star-bar-blob-link', 'calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `xquik-dev/hermes-tweet` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-022: Calibrate 1★ -> 2★ (after resolving ['calibrate-status']) | blocked by preflight gates ['calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
-- `zhaoxuya520/reverse-skill` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-023: Calibrate 2★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
 - `google-deepmind/pymol` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-024: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
 - `google-deepmind/uniprot-database` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-025: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
 - `k-dense-ai/rdkit` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-026: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
@@ -653,7 +648,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `k-dense-ai/scvi-tools` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-031: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
 - `k-dense-ai/stable-baselines3` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-032: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
 - `k-dense-ai/torch-geometric` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-033: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
-- `mattpocock/engineering` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-034: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
+- `mattpocock/engineering` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-034: Retain 4★ with NO Star Bar demotion (META §2.4); clean 2/14 directory links.github to SKILL.md blob; fix run_meta_sweep.py exemption | Refuted as Star Bar demotion; 12/14 components have SKILL.md links.github and 2/14 carry SKILL.md in evidence[0].source (directory links.github cleanup noted separately).
 - `mattpocock/productivity` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-035: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
 - `mattpocock/misc` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-036: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
 - `gsd-build/get-shit-done` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-037: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
@@ -665,9 +660,9 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `mattpocock-misc` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-043: Rename/supersede with vendor-neutral capability 'developer-workflow-utilities' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
 - `transactional-email-resend` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-044: Rename/supersede with vendor-neutral capability 'transactional-email-delivery' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
 - `x-twitter-automation` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-045: Rename/supersede with vendor-neutral capability 'social-feed-automation' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
-- `agent-reach` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-046: Rename/supersede with vendor-neutral capability 'multi-platform-social-retrieval' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `agent-reach` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-046: Create vendor-neutral capability 'multi-platform-social-retrieval' (META §1) and migrate child panniantong/agent-reach (4★, calibrated in PR #2524 ab18be4d4) | PR #2524 (ab18be4d4) cleared the custody barrier by calibrating child panniantong/agent-reach 3★ -> 4★ (2026-11-24T10:29:23Z), but genericSkillRef remains 'agent-reach' and registry/nodes/basic/agent-reach.json is still brand-coupled; generic taxonomy rename/supersession requires L4/Founder approval.
 - `framework-upgrade` (`champion-cluster`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-047: Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit champion/origin | Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).
-- `langgenius/frontend-code-review` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-048: Hold for PR #2524 resolution (freeze vs remove) | Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `langgenius/frontend-code-review` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-048: Freeze via `gaia dev freeze` or remove awakened dead-link record (langgenius/dify@main HTTP 404) | PR #2524 (ab18be4d4) cleared the custody barrier (refreshed TM stamp only; HTTP 404 on links.github remains). Freeze vs remove requires Founder/L4 governance.
 - `trailhq/graft` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-049: Evaluate relink to Trail-Code fixture/successor vs freeze; 4★ Star Bar review | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
 - `garrytan/cso` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-050: Pin links.github to synced tag v1.91.318.0 or freeze on next gstack upstream sync | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
 - `mbtiongson1/gaia-wiki-sync` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-051: Freeze deprecated local skill via `gaia dev freeze` | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
@@ -675,19 +670,10 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `mattpocock/resolving-merge-conflicts` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-053: Freeze or repoint after confirming upstream deprecation | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
 - `gooseworks/browser-automation-notte` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-054: Freeze or reject awakened intake candidate | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
 - `huggingface/huggingface-llm-trainer` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-055: Freeze removed upstream skill via `gaia dev freeze` | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
-- `browser-use/browser-harness` (`pr2524-overlap-benchmark-row`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-056: Audit/retype unregistered benchmark-result row 1 after PR #2524 lands | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
-- `mattpocock/tdd` (`pr2524-overlap-adj179`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-057: Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
-- `zhaoxuya520/reverse-skill` (`pr2524-overlap-placeholder-body`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-058: Author operational documentation and evaluate PR #2524 changes | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
-- `gaiabot/gaia-triage` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-059: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `langgenius/backend-code-review` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-060: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `langgenius/e2e-cucumber-playwright` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-061: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `langgenius/frontend-testing` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-062: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `sickn33/ai-dev-jobs-mcp` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-063: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `sickn33/mcp-builder` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-064: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
-- `sickn33/n8n-mcp-tools-expert` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-065: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `zhaoxuya520/reverse-skill` (`pr2524-overlap-placeholder-body`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-058: Author operational documentation (bodyLen=51 placeholder stub on 4★ skill) and confirm post-#2524 standing | PR #2524 (ab18be4d4) cleared the custody barrier (calibrated 2★ -> 4★), leaving the 51-char placeholder body stub unresolved; operational body authoring/review requires human curation.
 - `issue-2261-verified-contributor-intake` (`deferred-2261-intake-policy`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-066: Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261) | Intake approval & L4 policy workflow (#2261) require Founder/L4 gate (P2-META §3).
 - `issue-2263-suite-cap-audit` (`deferred-2263-suite-cap`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-067: Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263) | Any TM formula, cap, or threshold change requires explicit Founder ratification (P2-META §3).
-- `issue-2276-garrytan-suite-breadth-pruning` (`deferred-2276-suite-pruning`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-068: Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276) | Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).
+- `issue-2276-garrytan-suite-breadth-pruning` (`deferred-2276-garrytan-breadth`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-068: Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276) | Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).
 - `visual-design-quality-loop` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-069: Create fusion generic 'visual-design-quality-loop' (Visual Design Quality Loop) | New generic/fusion taxonomy additions require L4/Founder approval.
 - `multi-platform-agent-research` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-070: Create fusion generic 'multi-platform-agent-research' (Multi-Platform Agent Research) | New generic/fusion taxonomy additions require L4/Founder approval.
 - `automated-pr-quality-gate` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-071: Create fusion generic 'automated-pr-quality-gate' (Automated PR Quality Gate) | New generic/fusion taxonomy additions require L4/Founder approval.
@@ -697,6 +683,13 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `managed-baas-platform` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-075: Create vendor-neutral basic generic 'managed-baas-platform' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
 - `component-ui-performance` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-076: Create vendor-neutral basic generic 'component-ui-performance' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
 - `developer-workflow-utilities` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-077: Create vendor-neutral fusion generic 'developer-workflow-utilities' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `.github/workflows/pr-guards.yml` (`steward-wave2a-workflow-hygiene`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-078: Governance disposition only; do not apply old attempt-1 patch (3c0319b1021d09acdd1d5a45859dece6e1e3dffc) | Wave 2C #2405 modified pr-guards.yml on HEAD, causing mechanical-reject on attempt 1; old patch must not be applied directly.
+- `.github/workflows/og-png-regen.yml` (`steward-wave2a-workflow-hygiene`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-079: Governance disposition only; do not apply old attempt-2 patch (a676263380979c46d5de137fb8eab0f7da082c7d) | Attempt 2 (run-20261124T184105Z-78d105c1) hit mechanical escalate (attributionFailed after device-sleep PR census TTL expiry); old patch must not be applied directly.
+- `.github/workflows/meta-guard.yml` (`steward-wave2a-workflow-hygiene`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-080: Governance disposition only; do not apply old attempt-2 patch (fd8f210486e00348ea4ec08813fb6bfa15e5cd3b) | Attempt 2 (run-20261124T224423Z-08c1ec3a) was escalated by Terra Shared because apex-gate has no history and uses mutable tags (checkout@v4 / setup-python@v5); old patch must not be applied directly.
+- `SecretScanSensor (52 historical credential_leak findings)` (`steward-wave2c-credential-dispositions`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-081: Governed founder/operator security disposition across all 52 historical findings (including debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b) | Historical credential_leak dispositions require explicit founder authority; founder/steward/security-dispositions/ is currently empty and `gaia steward founder` exits 2 on unsupported Class C debt.
+- `Wave 2B held rank governance & exceptional cases` (`steward-wave2b-held-ranks`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-082: Maintain holds pending individual WHY dossiers, lost-link reconciliation, and explicit founder rulings | Steward rank governance ruling (steward-rank-governance-2026-11-23) forbids automatic 1★ demotions without individual WHY dossiers and preserves freeze, L4, preflight, and non-skill rulings.
+- `Issue #1996 (heygen-com/hyperframes-studio)` (`steward-upstream-404-1996`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-083: Hold #1996 pending upstream SKILL.md restoration or explicit founder issue-closure ruling | Umbrella #1823 closed COMPLETED 2026-10-27 with skip-child-gate (#1994, #1995 closed COMPLETED), while #1996 remains OPEN because upstream SKILL.md returns HTTP 404 and issue-write controls are off.
+- `ruvnet/dual-mode` (`timeline-ambiguous-placeholder`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-084: Keep all 3 timeline placeholders unchanged unless Founder explicitly confirms occurrence equivalence (or tool adds per-pair targeting) | Pairs 1 (+48.6d Yggdrasil II vs Yggdrasil III) and 2 (-29.7d inverted chronology: Jul 20 placeholder vs Jun 20 G7 registry event already on tree) reflect distinct/ambiguous occurrences, whereas Pair 3 (Sep 02 -> Sep 09) is a match; `trace_timeline.py --supersede` removes all 3 placeholders at once, so Lead held `ruvnet/dual-mode` out of PR #2545 unless equivalence is confirmed.
 - `PR#2545` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2545` | notes=Merged into dev/november-2026-meta at 49f07ec08: 41 zero-delta CLI evidence/note/link fixes across 40 registry files, 10 --supersede --apply timeline repairs, 81 deterministic Class S artifacts, Terra PASS.
 - `PR#2542` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2542` | notes=docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527) (base=dev/november-2026-meta, head=docs/nov26-meta-appraisal)
 - `PR#2537` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2537` | notes=November 2026 closeout — Phase I (cosmetics) aggregate (base=main, head=dev/november-2026-cosmetics)
@@ -794,7 +787,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 ## Contested Challengers & Human-Gated Holds
 
 - Contested Challengers (No Canonical Penalty): **2**
-- Human-Gated Holds (`status=held`): **77**
+- Human-Gated Holds (`status=held`): **70**
 
 ### Contested Challengers
 
@@ -808,7 +801,6 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `jpoutrin/create-plugin` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `cis2042/product-design-harness` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `yylo-dev/plan-ledger-tasks-yylo` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `browser-use/browser-harness` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `emilkowalski/apple-design` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `emilkowalski/emil-design-eng` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `k-dense-ai/deepchem` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
@@ -820,12 +812,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `k-dense-ai/torch-geometric` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `k-dense-ai/transformers` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `laravel/upgrade-laravel-v13` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `martin-stepanoski/nielsen-heuristics-audit` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `mattpocock/tdd` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `panniantong/agent-reach` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `pexp13/sentiment-analysis` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `xquik-dev/hermes-tweet` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `zhaoxuya520/reverse-skill` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `google-deepmind/pymol` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `google-deepmind/uniprot-database` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `k-dense-ai/rdkit` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
@@ -858,16 +846,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `mattpocock/resolving-merge-conflicts` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `gooseworks/browser-automation-notte` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `huggingface/huggingface-llm-trainer` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `browser-use/browser-harness` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `mattpocock/tdd` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `zhaoxuya520/reverse-skill` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `gaiabot/gaia-triage` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `langgenius/backend-code-review` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `langgenius/e2e-cucumber-playwright` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `langgenius/frontend-testing` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `sickn33/ai-dev-jobs-mcp` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `sickn33/mcp-builder` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
-- `sickn33/n8n-mcp-tools-expert` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `issue-2261-verified-contributor-intake` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `issue-2263-suite-cap-audit` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `issue-2276-garrytan-suite-breadth-pruning` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
@@ -880,6 +859,13 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 - `managed-baas-platform` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `component-ui-performance` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 - `developer-workflow-utilities` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `.github/workflows/pr-guards.yml` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `.github/workflows/og-png-regen.yml` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `.github/workflows/meta-guard.yml` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `SecretScanSensor (52 historical credential_leak findings)` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `Wave 2B held rank governance & exceptional cases` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `Issue #1996 (heygen-com/hyperframes-studio)` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `ruvnet/dual-mode` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
 
 ## System Optimization Audit
 
@@ -890,7 +876,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Malformed Evidence / Links | 3 |
 | Missing Coverage Items | 0 |
 | Contested Challengers Held Without Penalty | 2 |
-| Human-Gated Holds | 77 |
+| Human-Gated Holds | 70 |
 | Approved Consequences | 0 |
 
 ### Pipeline Telemetry & Hotspots
@@ -903,25 +889,25 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Agent Fanout Count | `not-observed` |
 | Tokens Observed | `not-observed` |
 | Duration (Seconds) | `not-observed` |
-| Failure Hotspots | `malformed-evidence (3 item(s))`, `human-gated-holds (77 held item(s))`, `contested-challengers (2 isolated without penalty)` |
+| Failure Hotspots | `malformed-evidence (3 item(s))`, `human-gated-holds (70 held item(s))`, `contested-challengers (2 isolated without penalty)` |
 
 ### Prioritized Optimization Recommendations
 
 - **[P0] `safe-automation-refactor`** (`humanGated=False`): **Enforce pre-closeout evidence URL and canonical type linting** — Detected 3 malformed evidence/link item(s); reject tree/ URLs and non-canonical types during pre-commit validation.
 - **[P1] `safe-automation-refactor`** (`humanGated=False`): **Collapse normalized trailing-slash and alias duplicates at intake** — Detected 0 duplicate input(s) and 7 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.
-- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 77 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
+- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 70 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
 - **[P2] `policy-or-schema-gate`** (`humanGated=True`): **Adjudicate contested challenger leads via ev-pipeline and gaia-audit** — 2 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.
 - **[P3] `safe-automation-refactor`** (`humanGated=False`): **Reuse immutable inventory and snapshot digests across --resume runs** — Cache verified content and inventory digests in checkpoint.json to avoid re-hashing unchanged canonical trees on post-cutoff finalization.
 - **[P3] `policy-or-schema-gate`** (`humanGated=True`): **Address deferred Issue #1353 pre-ingest discovery coverage gap** — Pre-ingest packets and seed provenance remain deferred under RFC3 §3.7 / GAP9 pending explicit schema and governance adoption.
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `8384bf25bc38dbeca06e507ba0cc160e21f15138` (Snapshot Verified: `True`)
-- Head Commit Timestamp (UTC): `2026-11-27T21:06:56Z`
-- Generator Code SHA: `8384bf25bc38dbeca06e507ba0cc160e21f15138`
+- Source SHA: `cdce566062663eba578ce549140ad7328932a12a` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T21:13:43Z`
+- Generator Code SHA: `cdce566062663eba578ce549140ad7328932a12a`
 - Inventory Digest: `24cebeed8a239c18db03a12e9fa086661d714ba0a3623f07dbb252919aa5dbd6`
-- Actual Wall-Clock (UTC): `2026-11-27T21:10:56Z` | Clock Override Applied: `False`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha 8384bf25bc38dbeca06e507ba0cc160e21f15138` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Actual Wall-Clock (UTC): `2026-11-27T21:15:53Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha cdce566062663eba578ce549140ad7328932a12a` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 
