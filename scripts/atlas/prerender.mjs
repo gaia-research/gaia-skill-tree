@@ -90,7 +90,7 @@ async function renderPage(file) {
   const tag = main[0];
   const root = (tag.match(/\bdata-root="([^"]*)"/) || [, ''])[1];
   const arg = (tag.match(/\bdata-atlas-arg="([^"]*)"/) || [, ''])[1];
-  const names = [...text.matchAll(/<script\b[^>]*\bsrc="[^"]*\/?js\/((?:atlas-[\w-]+|evidence-provenance)\.js)[^"]*"/g)].map((m) => m[1]);
+  const names = [...text.matchAll(/<script\b[^>]*\bsrc="[^"]*\/?js\/((?:atlas-[\w-]+|evidence-provenance|tm-config)\.js)[^"]*"/g)].map((m) => m[1]);
   const sandbox = { console, fetch: fakeFetch, URL, Promise, Math, JSON, Date, GAIA_ATLAS_ARG: arg };
   sandbox.window = sandbox;
   const context = vm.createContext(sandbox);

@@ -5,7 +5,7 @@
  * has an address and its own built HTML; the tabs are links between them:
  *   evidence     /evidence/              Evidence Library: every named-skill evidence row
  *   ledger       /trust/ledger/          Trust Ledger: every graded record (Yggdrasil only)
- *   method       /trust/                 Methodology, abridged from the Codex page
+ *   method       /trust/                 Trust Methodology, numbers read from tm-config.js
  *   challenges   /trust/challenges/      the challenge projection and held reviews
  *
  * Data: docs/graph/named/index.json (evidence rows), docs/graph/ledger/data.json,
@@ -179,26 +179,74 @@
       </div>`;
   }
 
-  // ── Methodology (abridged) ─────────────────────────────────────────────
+  // ── Trust Methodology: every number is read from the live scoring configuration ─────────
+  // (docs/js/tm-config.js, the frontend source of truth that mirrors src/gaia_cli/trustMagnitude.py).
+  // Nothing numeric is typed here: a change to the configuration changes this page at the next
+  // build and in the browser. Star ceilings and the Apex predicates are rules of the Codex, not
+  // scoring parameters, so they are written out.
+  const STAR_CEILING = { C: 'up to 2★', B: 'up to 3★', A: 'up to 4★', S: 'up to 6★, with the gate' };
+  const TYPE_NAMES = { 'github-stars-own': 'GitHub stars, own repository', 'proxy-containment': 'Proxy containment', 'verifier-attestation': 'Verifier attestation', 'benchmark-result': 'Benchmark result', arxiv: 'arXiv paper', 'peer-review': 'Peer review', 'repo-own': 'Own repository activity', 'self-attestation': 'Self attestation', 'social-signal': 'Social signal', 'fusion-recipe': 'Fusion recipe' };
+
+  function num(value) { return String(Math.round(value * 1000) / 1000); }
+  function listOf(items) { return items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1] : items.join(''); }
+
+  function typeRows(TM) {
+    return Object.keys(TM.TYPES).map(function (key) {
+      const c = TM.TYPES[key];
+      const factors = (c.plateau && c.plateau.factors) || [1];
+      const rows = c.plateau ? c.plateau.maxRows : 1;
+      const repeat = rows <= 1 ? 'best row only' : 'up to ' + rows + ' rows: ' + factors.map(function (f) { return '×' + num(f); }).join(', ') + (rows > factors.length ? ', then ×' + num(factors[factors.length - 1]) : '');
+      const fresh = c.freshness ? '−' + num(c.freshness.decayPerYear * 100) + '% a year' : 'none';
+      const floors = ['S', 'A', 'B', 'C'].filter(function (g) { return c.gradeFloors && c.gradeFloors[g] != null; }).map(function (g) { return g + ' ' + num(c.gradeFloors[g]); }).join(' · ') || 'ungraded';
+      const cap = c.contributionCap != null ? 'contributes ' + num(c.contributionCap) : (c.cap == null ? 'none' : num(c.cap));
+      return html`<tr>
+        <th scope="row"><span class="tm-type">${TYPE_NAMES[key] || key}</span><span class="hud">${key}</span></th>
+        <td class="tm-formula">${c.formula}</td>
+        <td class="num">×${num(c.weight)}</td>
+        <td class="num">${cap}</td>
+        <td>${repeat}</td>
+        <td>${fresh}</td>
+        <td class="num">${floors}</td>
+        <td class="num">${c.gradeCeiling || (floors === 'ungraded' ? 'n/a' : 'S')}</td>
+      </tr>`;
+    });
+  }
+
   function method(state, api) {
+    const TM = window.TM_CONFIG || null;
+    const grades = TM ? TM.OVERALL_GRADES.slice().sort(function (a, b) { return a.floor - b.floor; }) : [];
+    const floorOf = function (g) { const found = grades.filter(function (x) { return x.grade === g; })[0]; return found ? num(found.floor) : ''; };
+    const Y = TM ? TM.YGGDRASIL_III : null;
+    const named = function (keys) { return listOf(keys.map(function (k) { return (TYPE_NAMES[k] || k).toLowerCase(); })); };
     return html`${head(state, api, 'method')}
       <div class="wrap codex">
-        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
+        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#types">Evidence types</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
         <article class="article">
           <h2 class="h2 first" id="m1">Per-row score</h2>
-          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted.</p>
-          <div class="formula"><span class="ln">artifact_score(row) = base × cap × weight × freshness</span><span class="ln">                    × creator_mult × engagement × inherit_mult × plateau</span><span class="ln c">plateau: 1.0 for the best row of a type, then 0.5, 0.25 …</span></div>
+          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted. Repeated rows of one type count for less each time.</p>
+          <div class="formula"><span class="ln">artifact_score(row) = min(base, cap) × weight × freshness</span><span class="ln">                    × creator_mult × engagement</span><span class="ln">                    × inherit_mult × plateau</span><span class="ln c">plateau: the best row of a type counts in full,</span><span class="ln c">later rows by the factors in the table below</span></div>
+          ${TM ? html`<h2 class="h2" id="types">Evidence types</h2>
+          <p class="body">The ${Object.keys(TM.TYPES).length} scoring types and every parameter the engine uses for them. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
+          <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
+            <table class="tm-types">
+              <thead><tr><th scope="col">Type</th><th scope="col">Base score</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
+              <tbody>${typeRows(TM)}</tbody>
+            </table>
+          </div>
+          <p class="fine">Benchmark lanes: ${Y.benchmarkVerifiedLanes.join(', ')} score as verified; ${Y.benchmarkReportedLanes.join(', ')} score as reported; ${Y.benchmarkRejectedLanes.join(', ')} score nothing.</p>` : ''}
           <h2 class="h2" id="m2">Trust Magnitude</h2>
           <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
           <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
+          ${TM ? html`<p class="body">One cap applies across rows. A skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">${num(Y.suiteRepositoryBaselineCap)}</span> in total from that repository's ${named(Y.suiteRepositoryBaselineTypes)} rows, which keeps a shared repository just under the grade B floor of <span class="num">${floorOf('B')}</span>.</p>` : ''}
           <h2 class="h2" id="m3">Grades and floors</h2>
-          <p class="body">The overall grade sets a ceiling on stars. Grade C allows 2★, B allows 3★, A allows 4★ and S allows up to 6★.</p>
-          <div class="floors">${FLOORS.map(function (f) { return html`<div><span class="metal floor-metal" data-g="${f[0]}">${f[0]}</span><span class="num floor-n">TM ≥ ${f[1]}</span><span class="fine">${f[2]}</span></div>`; })}</div>
+          <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars.</p>
+          ${TM ? html`<div class="floors">${grades.map(function (g) { return html`<div><span class="metal floor-metal" data-g="${g.grade}">${g.grade}</span><span class="num floor-n">TM ≥ ${num(g.floor)}</span><span class="fine">${g.name} · ${STAR_CEILING[g.grade] || ''}</span></div>`; })}</div>`
+            : html`<div class="floors">${FLOORS.map(function (f) { return html`<div><span class="metal floor-metal" data-g="${f[0]}">${f[0]}</span><span class="num floor-n">TM ≥ ${f[1]}</span><span class="fine">${f[2]}</span></div>`; })}</div>`}
           <h2 class="h2" id="m4">The S diversity gate</h2>
-          <p class="body">Magnitude alone cannot reach S. A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review. Fusion recipes are structural metadata and score nothing.</p>
+          <p class="body">Magnitude alone cannot reach S. ${TM ? html`At <span class="num">${floorOf('S')}</span> or more a skill also needs three distinct positive-scoring evidence types, not counting ${named(TM.SELF_PRODUCIBLE)}, and at least one independent witness: ${named(TM.S_WITNESS_TYPES).replace(/ and /, ' or ')}.` : 'A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review.'} Fusion recipes are structural metadata and score nothing.</p>
           <h2 class="h2" id="m5">The Apex gate</h2>
           <p class="body">Apex, the sixth star, requires six predicates at once: five A-graded origins, one directly nested Suite, one depth-two-only origin, an overall grade of S, an A or S source held for 180 days, and a signed promotion pull request. ${state.apexHeld ? (state.apexHeld === 1 ? 'One record meets' : state.apexHeld + ' records meet') + ' all six today.' : 'No record meets all six today.'}</p>
-          <p class="fine">Abridged from the Codex page. <a class="link" href="${A.href('methodology')}">Read the full Trust Methodology</a>, which keeps the type table, a worked example and the closed gameability vectors.</p>
+          <p class="fine">${TM ? 'Every number on this page is read from the live scoring configuration, the same one that scores each evidence row on the site. ' : ''}The ruling text, a worked example and the closed gameability vectors are in <a class="link" href="${A.href('methodology')}">the Codex's Trust Methodology chapter</a>; the rule book itself is <a class="link" href="${A.url('codex.html')}">the Codex</a>.</p>
         </article>
       </div>`;
   }

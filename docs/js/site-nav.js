@@ -434,7 +434,13 @@
         {
           kind: 'link',
           label: 'Trust Methodology',
-          desc: 'The Codex and Trust Magnitude rules',
+          desc: 'Trust Magnitude, with all the math',
+          href: root + 'trust/',
+        },
+        {
+          kind: 'link',
+          label: 'The Codex',
+          desc: 'The rule book: ranks, structure and governance',
           href: root + 'codex.html',
         },
         {
@@ -544,7 +550,8 @@
     { label: 'Weekly reports', href: root + 'reports/' },
     { label: 'Trending', href: root + 'trending/' },
     { label: 'GitHub badges', href: root + 'badges/' },
-    { label: 'Trust Methodology', href: root + 'codex.html' },
+    { label: 'Trust Methodology', href: root + 'trust/' },
+    { label: 'The Codex', href: root + 'codex.html' },
     { label: 'Skill Tree (outline)', href: root + 'index.html?tree=1' },
     { label: 'API reference', href: root + 'api/' },
     { label: 'About', href: root + 'about.html' },

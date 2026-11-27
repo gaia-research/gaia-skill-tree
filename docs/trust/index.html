@@ -7,8 +7,8 @@
   <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trust methodology, abridged | Gaia Skill Tree</title>
-  <meta name="description" content="How the Gaia registry scores evidence: the per-row score, Trust Magnitude, grades and their floors, the S diversity gate and the Apex gate.">
+  <title>Trust Methodology | Gaia Skill Tree</title>
+  <meta name="description" content="How the Gaia registry scores evidence, with all the math: the per-row score, every evidence type's formula, weight and cap, Trust Magnitude, grade floors, the S diversity gate and the Apex gate.">
   <link rel="canonical" href="https://gaiaskilltree.com/trust/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,22 +56,122 @@
         <nav class="tabs" aria-label="Evidence sections"><a href="../evidence/" aria-current="false">Evidence Library</a><a href="../trust/ledger/" aria-current="false">Trust Ledger</a><a href="../trust/" aria-current="page">Methodology</a><a href="../trust/challenges/" aria-current="false">Challenges</a></nav>
       </div>
       <div class="wrap codex">
-        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
+        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#types">Evidence types</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
         <article class="article">
           <h2 class="h2 first" id="m1">Per-row score</h2>
-          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted.</p>
-          <div class="formula"><span class="ln">artifact_score(row) = base × cap × weight × freshness</span><span class="ln">                    × creator_mult × engagement × inherit_mult × plateau</span><span class="ln c">plateau: 1.0 for the best row of a type, then 0.5, 0.25 …</span></div>
+          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted. Repeated rows of one type count for less each time.</p>
+          <div class="formula"><span class="ln">artifact_score(row) = min(base, cap) × weight × freshness</span><span class="ln">                    × creator_mult × engagement</span><span class="ln">                    × inherit_mult × plateau</span><span class="ln c">plateau: the best row of a type counts in full,</span><span class="ln c">later rows by the factors in the table below</span></div>
+          <h2 class="h2" id="types">Evidence types</h2>
+          <p class="body">The 10 scoring types and every parameter the engine uses for them. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
+          <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
+            <table class="tm-types">
+              <thead><tr><th scope="col">Type</th><th scope="col">Base score</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
+              <tbody><tr>
+        <th scope="row"><span class="tm-type">GitHub stars, own repository</span><span class="hud">github-stars-own</span></th>
+        <td class="tm-formula">min(175, 35 × log₁₀(max(1, stars/10)))</td>
+        <td class="num">×1</td>
+        <td class="num">175</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num">A 100 · B 50 · C 20</td>
+        <td class="num">A</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Proxy containment</span><span class="hud">proxy-containment</span></th>
+        <td class="tm-formula">(containingRepoStars / 1000) × 0.8</td>
+        <td class="num">×1</td>
+        <td class="num">160</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num">S 112 · A 64 · B 32 · C 16</td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Verifier attestation</span><span class="hud">verifier-attestation</span></th>
+        <td class="tm-formula">30 × N verifiers (4★+)</td>
+        <td class="num">×1.5</td>
+        <td class="num">none</td>
+        <td>up to 5 rows: ×1, ×0.85, ×0.7, then ×0.7</td>
+        <td>none</td>
+        <td class="num">S 90 · A 54 · B 27 · C 14</td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Benchmark result</span><span class="hud">benchmark-result</span></th>
+        <td class="tm-formula">benchmark base score × lane multiplier (verified 2×, reported 1×)  (50% decay/yr)</td>
+        <td class="num">×1.4</td>
+        <td class="num">100</td>
+        <td>best row only</td>
+        <td>−50% a year</td>
+        <td class="num">S 95 · A 70 · B 40 · C 20</td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">arXiv paper</span><span class="hud">arxiv</span></th>
+        <td class="tm-formula">citations / 5</td>
+        <td class="num">×1</td>
+        <td class="num">100</td>
+        <td>up to 4 rows: ×1, ×0.5, ×0.25, ×0.125</td>
+        <td>none</td>
+        <td class="num">S 95 · A 70 · B 40 · C 15</td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Peer review</span><span class="hud">peer-review</span></th>
+        <td class="tm-formula">25 × N reviewers (4★+)</td>
+        <td class="num">×1.2</td>
+        <td class="num">none</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>−12.5% a year</td>
+        <td class="num">S 88 · A 60 · B 35 · C 14</td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Own repository activity</span><span class="hud">repo-own</span></th>
+        <td class="tm-formula">(commits / 200) + (contributors² × 2)</td>
+        <td class="num">×0.6</td>
+        <td class="num">60</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>none</td>
+        <td class="num">B 22 · C 9</td>
+        <td class="num">B</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Self attestation</span><span class="hud">self-attestation</span></th>
+        <td class="tm-formula">flat 10</td>
+        <td class="num">×0.5</td>
+        <td class="num">10</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num">C 4</td>
+        <td class="num">C</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Social signal</span><span class="hud">social-signal</span></th>
+        <td class="tm-formula">log₁₀(views) × 8 × creator_mult × engagement_ratio</td>
+        <td class="num">×1</td>
+        <td class="num">80</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>−50% a year</td>
+        <td class="num">A 60 · B 28 · C 12</td>
+        <td class="num">A</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Fusion recipe</span><span class="hud">fusion-recipe</span></th>
+        <td class="tm-formula">structural/provenance metadata only — 0 TM</td>
+        <td class="num">×0</td>
+        <td class="num">contributes 0</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num">ungraded</td>
+        <td class="num">n/a</td>
+      </tr></tbody>
+            </table>
+          </div>
+          <p class="fine">Benchmark lanes: verified, ci-reproduced, verifier-attested score as verified; reported, mirrored score as reported; rejected, pending, candidate, retired, unknown score nothing.</p>
           <h2 class="h2" id="m2">Trust Magnitude</h2>
           <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
           <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
+          <p class="body">One cap applies across rows. A skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">49.9</span> in total from that repository's github stars, own repository and own repository activity rows, which keeps a shared repository just under the grade B floor of <span class="num">50</span>.</p>
           <h2 class="h2" id="m3">Grades and floors</h2>
-          <p class="body">The overall grade sets a ceiling on stars. Grade C allows 2★, B allows 3★, A allows 4★ and S allows up to 6★.</p>
-          <div class="floors"><div><span class="metal floor-metal" data-g="C">C</span><span class="num floor-n">TM ≥ 20</span><span class="fine">up to 2★</span></div><div><span class="metal floor-metal" data-g="B">B</span><span class="num floor-n">TM ≥ 50</span><span class="fine">up to 3★</span></div><div><span class="metal floor-metal" data-g="A">A</span><span class="num floor-n">TM ≥ 100</span><span class="fine">up to 4★</span></div><div><span class="metal floor-metal" data-g="S">S</span><span class="num floor-n">TM ≥ 250</span><span class="fine">up to 6★, with the gate</span></div></div>
+          <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars.</p>
+          <div class="floors"><div><span class="metal floor-metal" data-g="C">C</span><span class="num floor-n">TM ≥ 20</span><span class="fine">Bronze · up to 2★</span></div><div><span class="metal floor-metal" data-g="B">B</span><span class="num floor-n">TM ≥ 50</span><span class="fine">Silver · up to 3★</span></div><div><span class="metal floor-metal" data-g="A">A</span><span class="num floor-n">TM ≥ 100</span><span class="fine">Gold · up to 4★</span></div><div><span class="metal floor-metal" data-g="S">S</span><span class="num floor-n">TM ≥ 250</span><span class="fine">Platinum · up to 6★, with the gate</span></div></div>
           <h2 class="h2" id="m4">The S diversity gate</h2>
-          <p class="body">Magnitude alone cannot reach S. A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review. Fusion recipes are structural metadata and score nothing.</p>
+          <p class="body">Magnitude alone cannot reach S. At <span class="num">250</span> or more a skill also needs three distinct positive-scoring evidence types, not counting fusion recipe, self attestation and own repository activity, and at least one independent witness: benchmark result, verifier attestation or peer review. Fusion recipes are structural metadata and score nothing.</p>
           <h2 class="h2" id="m5">The Apex gate</h2>
           <p class="body">Apex, the sixth star, requires six predicates at once: five A-graded origins, one directly nested Suite, one depth-two-only origin, an overall grade of S, an A or S source held for 180 days, and a signed promotion pull request. No record meets all six today.</p>
-          <p class="fine">Abridged from the Codex page. <a class="link" href="../codex/trust-methodology.html">Read the full Trust Methodology</a>, which keeps the type table, a worked example and the closed gameability vectors.</p>
+          <p class="fine">Every number on this page is read from the live scoring configuration, the same one that scores each evidence row on the site. The ruling text, a worked example and the closed gameability vectors are in <a class="link" href="../codex/trust-methodology.html">the Codex's Trust Methodology chapter</a>; the rule book itself is <a class="link" href="../codex.html">the Codex</a>.</p>
         </article>
       </div>
 <!-- gaia:atlas-end -->
@@ -80,6 +180,7 @@
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
 
+  <script src="../js/tm-config.js?v=9.5.1" defer></script>
   <script src="../js/evidence-provenance.js?v=9.5.1" defer></script>
   <script src="../js/atlas-core.js?v=9.5.1" defer></script>
   <script src="../js/atlas-evidence.js?v=9.5.1" defer></script>
