@@ -26,7 +26,7 @@ Nothing here appears on the live site. Putting it there is the web lane's work, 
 | HEAD SHA | see Receipts for the SHA each check ran against |
 | Verification receipt | see Receipts |
 | Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor; all fixed. Re-check 1 (at `901807d4a`) hung and was killed by the Lead; re-check 2 (at `09191eca0`, 10 minute cap) hung and was killed at 600 s. **No independent PASS exists.** |
-| State | Deliverables 1 and 2 and the measurement tool: `READY FOR REVIEW` (lead-judged, no independent PASS). Deliverable 3 (Arbor export, anchors, measurement) and the stills of deliverables 4 and 5: produced, lead visual stamp given, code not yet Terra-reviewed. Orbit clip: not started, checkpoint given first. Sources arrived 2026-11-27 about 20:49; all three hashes match `gaia-research` PR 338. |
+| State | Deliverables 1 and 2 and the measurement tool: `READY FOR REVIEW` (lead-judged, no independent PASS). Deliverable 3 (Arbor export, anchors, measurement) and the stills of deliverables 4 and 5: produced, lead visual stamp given, code not yet Terra-reviewed. Orbit clip: produced after the checkpoint, lead visual stamp given. Sources arrived 2026-11-27 about 20:49; all three hashes match `gaia-research` PR 338. |
 
 **The blocker, precisely.** The A1 Blender sources exist only in the founder's Drive archive (gaia-research PR #338, "Editable sources"). No copy is on this machine (searched Spotlight and the worktrees, archive, Documents and Downloads for `*.blend`, `*.glb`, `*.gltf`: none). `rclone lsd Gdrive:` still fails with `invalid_grant` at 16:55. Per update 1, I do not work around it. Either of these unblocks the lane:
 
@@ -144,6 +144,7 @@ Lead (Claude Fable 5.2), 2026-11-27 about 21:00, looking at the actual files wit
 | `arbor-ultra-1600x1200.webp` | 1600 | **approved as candidate, weakest of the three.** Gold rings read as a highlight. The two red outer trunk traces are short and read a little like error marks; a founder look is wanted before this state goes further. | nothing |
 | `arbor-anchors-overlay-1600x1200.webp` | 1600 | **approved as a review aid.** Every marker sits on its ring or pad; the five overflow squares stack in the top-right bracket. A few labels overlap where pads cluster. | nothing |
 | `arbor-hell-parity-1600x640.webp` | 1600 | **approved as a review aid.** | nothing |
+| `arbor-heaven-orbit-640x480.webm` (147,535 bytes, 72 frames, 24 fps, yaw 9 to 29 degrees and back), judged from frames 0, 18 and 36 side by side | 640 | **approved as candidate.** The five depth planes separate clearly as the camera turns and the trunk stays legible. The lead looked at three stills, not the moving clip. | nothing |
 
 The green A1 standard plate was not rendered or exported. The founder's preview is the final stamp.
 
