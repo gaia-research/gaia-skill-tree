@@ -320,6 +320,17 @@ Addendum, same pass, verbatim:
 
 Lead reading, applied: nine items (item 9: a 6★ chip on `/named/` with the earlier empty Apex plate; both screenshots saved under `founder-review/2026-11-28-pass3/`) triaged in `lanes/P1-WEB.founder-pass-3.md` (screenshots described there; the files were gone from the macOS temp folder before they could be copied). Atlas takes them on a fresh branch from cosmetics.
 
+**2026-11-28 ~06:15 PST, in session:**
+
+> Once done, I'm happy to have the new website land early. File an issue to marketing-tasks to create a post about the new site. Then prep for compact, I'll compact your session after and I'll be afk, continue working on your tasks. Fallback: in-harness team is now enabled again once pi runs out. So it will be nov-atlas and you only, with you leading Phase 2 and still the orchestrator lead who owns November closeout. Notes: Opus and Sonnet and haiku only, deliberate low/medium/high efforts only (never xhigh). thanks
+
+Lead reading, applied:
+- **The website may land on `main` early, once pass 3 is done.** "Done" = all nine pass-3 items in, Terra on the code with a decision ledger, the Lead's own visual pass at 1440/390 in both worlds, merged into cosmetics, and aggregate PR #2537 (cosmetics → `main`) green on main CI with an updated body. Then the Lead merges #2537 (merge commit). This founder message is the frontend gate for that merge; no further founder look is required. The Phase II branch merges `main` afterwards.
+- **Open security choice on #2539, decided conservatively for the landing:** the policy file's unattended allowlist ships as `"unattendedPaths": []` (nothing lands unattended) unless the founder already chose otherwise; the founder can widen it later. This only narrows authority.
+- **Marketing:** one issue in `marketing-tasks` asking for a post about the new site.
+- **Fallback roster when Pi runs out:** in-harness Claude subagents (Opus, Sonnet, Haiku only; effort low, medium or high, never xhigh). Then the active sessions are `nov-atlas` and the Lead; the Lead leads Phase II directly with subagents and stays the campaign orchestrator.
+- The founder compacts this session and is away; work continues.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
