@@ -32,8 +32,9 @@ Rules:
  14. With --placement: the placement file fits the package (schema, tree, anchorSetRef, known domains,
      non-empty string items, no skill listed twice); reports per-domain drawn and overflow counts and the
      unplaced count. More skills than capacity is a report, never a failure.
- 15. With --placement and tree arbor: a domain list of five or more skills in exact ascending or descending
-     byte order of skill ID fails (founder ruling 2026-11-27); the unplaced list is exempt.
+ 15. With --placement and tree arbor: a domain list of five or more skills in ascending or descending order
+     of skill ID or skill name (the part after the last /), compared as bytes and case-insensitively,
+     fails (founder ruling 2026-11-27); the unplaced list is exempt.
 
 Usage:
     python scripts/motion/check_scene_anchors.py <anchors.json> [--glb FILE]
@@ -579,6 +580,26 @@ placementKeys = frozenset({"schema", "tree", "anchorSetRef", "domains", "unplace
 minimumAlphabeticalRun = 5
 
 
+def isMonotone(keys: list) -> bool:
+    """Non-decreasing or non-increasing, with at least two distinct values."""
+    if len(set(keys)) < 2:
+        return False
+    return keys == sorted(keys) or keys == sorted(keys, reverse=True)
+
+
+def alphabeticalKey(items: list[str]) -> str | None:
+    """Return 'ID' or 'name' if the list is ordered under that key (as UTF-8 bytes or
+    casefolded), else None. The name is the part after the last slash."""
+    for label, pick in (("ID", lambda item: item), ("name", lambda item: item.rsplit("/", 1)[-1])):
+        for fold in (False, True):
+            keys = [
+                (pick(item).casefold() if fold else pick(item)).encode("utf-8") for item in items
+            ]
+            if isMonotone(keys):
+                return label
+    return None
+
+
 def checkPlacement(doc: dict, placement: dict, label: str = "placement") -> list[str]:
     """Rules 14 and 15. Reads both arguments, changes neither. The placement is graph data
     owned by the projection; it is only used here to test that the package can take it."""
@@ -631,13 +652,13 @@ def checkPlacement(doc: dict, placement: dict, label: str = "placement") -> list
                 continue
             if not all(isinstance(item, str) for item in items):
                 continue
-            keys = [item.encode("utf-8") for item in items]
-            if keys == sorted(keys) or keys == sorted(keys, reverse=True):
+            matched = alphabeticalKey(items)
+            if matched:
                 failures.append(
                     f"rule 15 {label}:$.{where}: {len(items)} skills in exact ascending or "
-                    "descending skill ID order; founder ruling 2026-11-27: Arbor skills are "
-                    "never ordered alphabetically or by ID, Arbor order must come from the "
-                    "projection"
+                    f"descending skill {matched} order; founder ruling 2026-11-27: Arbor skills "
+                    "are never ordered alphabetically or by ID or name, Arbor order must come "
+                    "from the projection"
                 )
     return failures
 

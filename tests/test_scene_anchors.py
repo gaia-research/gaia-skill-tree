@@ -1044,6 +1044,47 @@ def test_rule15_sorted_unplaced_list_passes():
     assert csa.checkPlacement(arborPackage(), arborPlacement([], unplaced=ids)) == []
 
 
+nameSorted = ["contributor-e/skill-a", "contributor-b/skill-b", "contributor-d/skill-c",
+              "contributor-a/skill-d", "contributor-c/skill-e"]
+
+
+def test_rule15_name_sorted_five_with_scrambled_contributors_fails():
+    failures = r15(csa.checkPlacement(arborPackage(), arborPlacement(nameSorted)))
+    assert len(failures) == 1 and "skill name order" in failures[0]
+
+
+def test_rule15_name_sorted_five_reversed_fails():
+    failures = r15(csa.checkPlacement(arborPackage(), arborPlacement(nameSorted[::-1])))
+    assert len(failures) == 1 and "skill name order" in failures[0]
+
+
+def test_rule15_mixed_case_id_sorted_five_fails():
+    mixed = ["Contributor-a/skill-a", "contributor-b/Skill-b", "CONTRIBUTOR-c/skill-c",
+             "contributor-d/skill-d", "Contributor-e/skill-e"]
+    assert len(r15(csa.checkPlacement(arborPackage(), arborPlacement(mixed)))) == 1
+
+
+def test_rule15_one_distinct_name_is_not_an_ordering():
+    same = ["contributor-d/skill-k", "contributor-a/skill-k", "contributor-e/skill-k",
+            "contributor-b/skill-k", "contributor-c/skill-k"]
+    assert csa.checkPlacement(arborPackage(), arborPlacement(same)) == []
+
+
+def test_rule15_repeated_names_non_decreasing_with_two_values_fails():
+    names = ["contributor-d/skill-a", "contributor-a/skill-a", "contributor-e/skill-b",
+             "contributor-b/skill-b", "contributor-c/skill-c"]
+    assert len(r15(csa.checkPlacement(arborPackage(), arborPlacement(names)))) == 1
+
+
+def test_rule15_four_name_sorted_pass():
+    assert r15(csa.checkPlacement(arborPackage(), arborPlacement(nameSorted[:4]))) == []
+
+
+def test_rule15_name_without_slash_is_the_whole_string():
+    bare = ["a-skill", "b-skill", "c-skill", "d-skill", "e-skill"]
+    assert len(r15(csa.checkPlacement(arborPackage(), arborPlacement(bare)))) == 1
+
+
 def test_rule15_exits_1_through_main(tmp_path, capsys):
     packagePath = write(tmp_path, "package.json", arborPackage())
     path = write(tmp_path, "alpha.json", arborPlacement(sortedFive()))

@@ -4,17 +4,29 @@ Lead: Claude Code `claude-fable-5-2`, High, Herdr tab `nov-blender` (founder rul
 Branch `design/nov26-motion` → `dev/november-2026-cosmetics`. Worktree `~/nov-wt/motion`.
 Times are Philippine time (the machine's `PST`, UTC+8) unless marked UTC, and are taken from commit timestamps. *Correction: earlier versions of this file carried estimated times up to an hour ahead of the clock; they are replaced here.*
 
+## In plain words
+
+The Arbor view of the website is meant to show a 3D tree one day instead of a flat picture. That tree is modelled once in Blender. **Skills are not drawn in Blender.** The Blender file only marks empty spots where a skill can sit, grouped by layer (the five depth planes of the A1 scene). Each time the site loads, it decides which skill goes on which spot from Arbor's own live data, in Arbor's own order, never alphabetically. So adding or removing a skill never means going back to Blender. A skill Arbor has not placed yet sits on no spot and is counted as "not yet placed". If a layer has more skills than spots, the extras sit behind a "+N" marker.
+
+This lane delivers three things, all as candidates for the founder to judge:
+
+1. The written rules for handing a Blender tree to the website (`founder/website-design/BLENDER-CANON.md`).
+2. A checker that refuses a Blender export that breaks those rules (`scripts/motion/check_scene_anchors.py`), with tests.
+3. Once the A1 source files arrive: the Arbor tree exported for the web with its spots marked, its measured size, two posters and one short clip to look at.
+
+Nothing here appears on the live site. Putting it there is the web lane's work, after the founder accepts it.
+
 ## Status
 
-**2026-11-27 17:11 (09:11 UTC, from the commit clock): deliverables 1 and 2 pushed; Terra round 1 returned FAIL with 13 findings, all being fixed (Decision ledger). Deliverables 3 to 5 are BLOCKED on one founder action (the Drive sources).**
+**2026-11-27 18:15 (10:15 UTC): deliverables 1 and 2 are READY FOR REVIEW by the Lead, on the lead's own judgment (Terra failed round 1, every finding is fixed, and both re-checks hung with no verdict). Deliverables 3 to 5 are BLOCKED on the A1 source files.**
 
 | Field | Value |
 |---|---|
 | PR | [#2540](https://github.com/gaia-research/gaia-skill-tree/pull/2540), draft, base `dev/november-2026-cosmetics` |
 | HEAD SHA | see Receipts for the SHA each check ran against |
 | Verification receipt | see Receipts |
-| Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor; all fixed at `901807d4a`. The re-check of that SHA hung and was killed with no output. One capped re-check follows the ordering-ruling edits |
-| State | `BLOCKED: drive sources` for deliverables 3 to 5. Deliverables 1 and 2: fixing round 1 findings. |
+| Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor; all fixed. Re-check 1 (at `901807d4a`) hung and was killed by the Lead; re-check 2 (at `09191eca0`, 10 minute cap) hung and was killed at 600 s. **No independent PASS exists.** |
+| State | Deliverables 1 and 2: `READY FOR REVIEW` (lead-judged, no independent PASS). Deliverables 3 to 5: `BLOCKED: drive sources`. PR stays a draft while 3 to 5 are pending; the Lead can ask for it to be marked ready to land 1 and 2 on their own. |
 
 **The blocker, precisely.** The A1 Blender sources exist only in the founder's Drive archive (gaia-research PR #338, "Editable sources"). No copy is on this machine (searched Spotlight and the worktrees, archive, Documents and Downloads for `*.blend`, `*.glb`, `*.gltf`: none). `rclone lsd Gdrive:` still fails with `invalid_grant` at 16:55. Per update 1, I do not work around it. Either of these unblocks the lane:
 
@@ -81,7 +93,7 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
 | Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | done in one pass (about 102k tokens). Lead corrected three points (ledger L1 to L3). Committed `f13e08718` |
 | Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | done (about 89k tokens), then one resumed pass for two GLB hardening fixes (ledger L4). Committed `d6c78f86b`, `219d1c91a` |
-| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review, round 1 (deliverables 1 and 2) | FAIL with 13 findings at `219d1c91a`, exit 0. Preflight (about 17:00) answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
+| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review | round 1: FAIL with 13 findings at `219d1c91a`, exit 0. Re-check 1 and capped re-check 2: hung, no output. Preflight (about 17:00) answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
 
 ## Decision ledger
 
@@ -109,6 +121,8 @@ Founder ruling 2026-11-27, ~17:35 as the Lead's message gives it (relayed by the
 | T2-HUNG | Terra scoped re-check at `901807d4a` | The run produced no output and sat at 0% CPU waiting on the provider; the Lead killed it | re-run once with a hard 10 minute cap, on the tree that also carries the founder ordering ruling; if it hangs again the lead judges alone and says so here | Lead instruction of 2026-11-27; Terra is not a blocker loop |
 | FR-1 | Founder ruling 2026-11-27 ~18:10 (verbatim in `CAMPAIGN.md`): "alphabetical is not the way to go for arbor, there is a more organic way of ordering skills ... skill tree updates skills all the time" | The lead's decision D4 paired skills with slots by sorted skill ID, and offered a pin file | fix, then include in the capped re-check | D4 and the pin idea are withdrawn. The package ships domains, capacity, slot order and growth rules only; the runtime binds live skills from the Arbor projection's own order; a skill with no published placement is unplaced, never ordered by ID, name or file order. The validator gains `--placement` with a test that one unchanged package validates while skills are added, removed and moved, and a guard that fails an alphabetical Arbor placement |
 | FR-2 | Same ruling | The contract asked the founder which population the scene draws | closed | Answered: whatever the live Arbor projection holds, within capacity plus overflow. Question removed |
+| T3-HUNG | Capped Terra re-check at `09191eca0` (10 minute cap, final-message instruction in the prompt) | Hung again: killed at 600 s with no output | **lead judges alone**, as the Lead instructed for a second hang | No independent verdict exists for the round 1 fixes or the ordering-ruling edits. The lead re-ran the reviewer's six bypass probes (F2 to F7) and wrote overflow and placement probes of its own; every bypass is now caught (Receipts). This is the lead's own check, not an independent one, and is labelled so |
+| L5 | Lead probe after the ordering ruling | Rule 15 caught a placement sorted by full skill ID but let one sorted by skill name (after the `/`) pass | fixed | The ruling says alphabetical, not only ID order. Rule 15 now checks ID and name, as bytes and case-insensitively |
 | L3 | Lead review of Worker A's draft | Status header said the contract moves no asset into `docs/assets/`, while this PR plans derivatives there | fixed | Reworded to "wires no asset into a page" |
 
 ## Receipts
@@ -126,5 +140,18 @@ Appended per milestone: commands, exit codes, who checked what, Terra verdict.
 | Validator against a real export | not run | no real GLB or anchors file exists yet (sources blocked) | n/a |
 
 Terra round 1 ran against this SHA and failed it (13 findings, Decision ledger rows T1-F1 to T1-N1). Re-check plan: after the fixes land, one scoped Terra re-check of the four critical findings and the overflow design change. No further rounds unless that re-check finds a critical defect.
+
+### Round 1 fixes and the ordering ruling (2026-11-27 18:15)
+
+| Check | Command | Result | Run by |
+|---|---|---|---|
+| Validator tests | `PYTHONDONTWRITEBYTECODE=1 python -m pytest tests/test_scene_anchors.py -q -p no:cacheprovider` | exit 0, `142 passed` | Worker B, then the lead |
+| Lint gate | `python scripts/check_ruff.py --base origin/dev/november-2026-cosmetics` | `PASSED: Ruff multi-tier gate passed` | Worker B, then the lead |
+| Reviewer's six bypass probes (F2 truncated BIN chunk, F3 `NaN` translation, F4 0.0000005 move, F5 absent hash and bytes, F6 append without a revision bump, F7 `translation: "bad"`) | in-memory Python against the test fixtures | all six now return a rule failure; none raises | the lead, at `09191eca0` |
+| Overflow design probes (slot on an overflow anchor; zero or two overflow anchors; `overflowAnchor` naming a slotted or foreign anchor; capacity counting the overflow anchor) | in-memory Python | all six caught (rules 1, 5, 6) | the lead |
+| Ordering-ruling probes (ID-sorted five, ascending and descending; name-sorted five; an unsorted five; placements with skills added, removed, all unplaced; package unchanged afterwards) | in-memory Python | sorted lists fail rule 15; the rest pass; the package is byte-identical before and after | the lead |
+| Contract examples against the validator | `checkDocument` on the anchors example, `checkPlacement` on the placement example | both return no failures | the lead |
+| Contract links, banned word, hex values | lead's link loop and greps | 0 broken links, no match | the lead |
+| Independent re-check | two Terra runs | both hung; no verdict | n/a |
 
 Not run: the full test suite and `build_docs.py --check` (RAM; CI runs them on the PR). The review contract and Terra's raw output are kept outside git in `~/gaia-archive/november-closeout-2026-11/reviews/P1-MOTION/`.
