@@ -256,6 +256,15 @@ Lead reading, applied:
 
 Lead reading, applied: the founder lifts the mission's "do not take over" boundary on PR #2524 for this handover: the Lead picks up the Steward pass from the founder's handoff, polishes it, then hands it to P2-META. Until then P2-META stays read-only (Phase 2.3 registry mutation on hold) and logs every finding that overlaps a record #2524 touches, so the two data streams are reconciled once rather than conflicting.
 
+**2026-11-28 ~00:00 PST, in session:**
+
+> Clear our ram if we don't need blender and rive, quit them safely (saving files of course). Quick backup as well of our work if needed in /unraid-ssh especially on uncommited assets and masters
+
+Lead reading, applied (receipts):
+- **Blender app:** open file `/tmp/nov-motion/work/arbor-states.blend` was saved (not dirty) and is byte-identical to the archived master `motion/masters/arbor-states.blend`; the whole `/tmp/nov-motion` scratch was copied to `motion/scratch-snapshot-20261128/` before quitting. **Rive app** quit (files live in the Rive cloud workspace). Free memory went from 34% to 53%.
+- **Sessions closed and archived:** `nov-rive` (`2e4630ba-…`, Opus 5.5 medium) and `nov-blender` (`4b0126c5-…`, Fable 5.2 high), both worktrees clean and pushed; tabs closed; logs copied to `sessions/P1-RIVE__claude__…` and `sessions/P1-MOTION__claude__…`, `MANIFEST.tsv` updated. Either resumes with `claude --resume <id>`.
+- **Unraid backup** (superadmin route on the founder's instruction; copy only, nothing moved or deleted): `/mnt/disk2/backups/mac-archive/20261128/gaia-november-closeout/` (written to disk2 directly, not the cache pool, which `memory/now.md` treats as at risk), 485 MB, 2,761 files, `sha256sum -c SHA256SUMS` ALL-OK on the server. Contents: `gaia-archive/` (this campaign's local archive: Blender masters and sources, founder-review screenshots, Terra reviews, archived sessions), `rive/` (`lens-glyph.riv`, the watermarked publish build, read-only pulled cloud copies, view sheets), `art-workbench/` (gr-art masters, A3 master incl.), `atlas-scratch/` (Atlas's working renders and OG output, browser profiles excluded), `atlas-uncommitted/` (non-invasive `git diff HEAD --binary` of `design/nov26-atlas` at backup time), `lead-look/`. Manifest copy: `~/gaia-archive/november-closeout-2026-11/unraid-backup-20261128.SHA256SUMS`. A read-only parity check was running on TOWER during the copy.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
