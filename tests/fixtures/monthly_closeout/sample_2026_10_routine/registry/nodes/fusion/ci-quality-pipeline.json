@@ -1,0 +1,20 @@
+{
+  "id": "ci-quality-pipeline",
+  "name": "CI Quality Pipeline",
+  "type": "fusion",
+  "description": "Composes automated test execution and structured code review in CI.",
+  "prerequisites": [
+    "code-review",
+    "test-automation"
+  ],
+  "evidence": [
+    {
+      "type": "benchmark-result",
+      "source": "https://github.com/gaia-research/fixtures/blob/main/benchmarks/ci-quality.json",
+      "score": 88.0,
+      "evaluator": "maintainer",
+      "date": "2026-10-05",
+      "notes": "Reproducible CI quality benchmark."
+    }
+  ]
+}
