@@ -72,18 +72,30 @@ jobs:
           set -o pipefail
           snapshot() {
             # Raw API dumps; the gate assembles them from files, so large
-            # file lists cannot hit the command-line argument-size limit. A
+            # responses cannot hit the command-line argument-size limit. A
             # failed read leaves an empty file, which the gate treats as
             # unknown and refuses.
-            local dir="$1" base
+            local dir="$1" base head baseSha
             rm -rf "$dir" && mkdir -p "$dir"
             # The policy as it is NOW on the default branch, not a copy from
             # job start: a narrowed allowlist takes effect at the final check.
             gh api -H "Accept: application/vnd.github.raw+json" \
               "repos/$REPO/contents/.github/merge-authorization.json?ref=$DEFAULT_BRANCH" > "$dir/policy.json" || : > "$dir/policy.json"
-            gh api --paginate --slurp "repos/$REPO/pulls/$PR_NUMBER/files" > "$dir/files.json" || : > "$dir/files.json"
+            # Metadata first: capture the exact head and base SHAs.
             gh api "repos/$REPO/pulls/$PR_NUMBER" > "$dir/pr.json" || : > "$dir/pr.json"
+            head=$(jq -r '.head.sha // empty' "$dir/pr.json" 2>/dev/null || true)
+            baseSha=$(jq -r '.base.sha // empty' "$dir/pr.json" 2>/dev/null || true)
             base=$(jq -r '.base.ref // empty' "$dir/pr.json" 2>/dev/null || true)
+            # The file list comes from those immutable SHAs, never from the
+            # PR's moving file listing (capped at 300 files; the gate refuses
+            # a list that reaches the cap).
+            if [[ "$head" =~ ^[0-9a-f]{40}$ && "$baseSha" =~ ^[0-9a-f]{40}$ ]]; then
+              gh api "repos/$REPO/compare/$baseSha...$head" > "$dir/compare.json" || : > "$dir/compare.json"
+            else
+              : > "$dir/compare.json"
+            fi
+            # Metadata again: a push or retarget during the snapshot refuses.
+            gh api "repos/$REPO/pulls/$PR_NUMBER" > "$dir/pr-after.json" || : > "$dir/pr-after.json"
             if [ -n "$base" ]; then
               gh api --paginate --slurp "repos/$REPO/rules/branches/$base" > "$dir/rules.json" || : > "$dir/rules.json"
             else
@@ -175,9 +187,10 @@ jobs:
           fi
 
           # Final evaluation on a fresh snapshot, taken immediately before the
-          # write: a new commit, a base change, a draft toggle, a changed file
-          # list or a policy change on the default branch since the first
-          # evaluation refuses the merge.
+          # write: a new commit, a base change, a draft toggle, a file list that
+          # no longer passes, or a policy change on the default branch since
+          # the first evaluation refuses the merge. The merge is pinned to the
+          # head SHA whose diff the gate evaluated.
           source "$RUNNER_TEMP/snapshot.sh"
           snapshot "$RUNNER_TEMP/api-2"
           if ! DECISION=$(python3 scripts/pr_merge_authorization.py \

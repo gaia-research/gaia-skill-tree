@@ -18,6 +18,7 @@ from scripts.pr_merge_authorization import DEFAULTPROTECTEDPATHS, buildSnapshot,
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = "a" * 40
 OLDHEAD = "b" * 40
+BASE = "c" * 40
 POLICY = {
     "allowedBaseBranches": ["main"],
     "maxChangedFiles": 20,
@@ -32,6 +33,7 @@ def snapshot(**overrides) -> dict:
             "state": "open",
             "isDraft": False,
             "headSha": HEAD,
+            "baseSha": BASE,
             "headRepo": "gaia-research/gaia-skill-tree",
             "baseRepo": "gaia-research/gaia-skill-tree",
             "baseRef": "main",
@@ -50,6 +52,11 @@ def snapshot(**overrides) -> dict:
             snap["pullRequest"][key] = value
         else:
             snap[key] = value
+    # A consistent snapshot: the diff and the second metadata read match the
+    # PR identity, unless a test overrides them explicitly.
+    pr = snap["pullRequest"]
+    snap.setdefault("diffRange", {"baseSha": pr["baseSha"], "headSha": pr["headSha"]})
+    snap.setdefault("recheck", {"headSha": pr["headSha"], "baseSha": pr["baseSha"], "baseRef": pr["baseRef"]})
     return snap
 
 
@@ -57,12 +64,24 @@ def pages(items) -> str:
     return json.dumps([items])  # --paginate --slurp shape
 
 
+def prDump(files: int, head: str = HEAD, baseRef: str = "main") -> str:
+    return json.dumps({
+        "state": "open", "draft": False, "changed_files": files, "user": {"login": "fixture-author"},
+        "head": {"sha": head, "repo": {"full_name": "o/r"}},
+        "base": {"ref": baseRef, "sha": BASE, "repo": {"full_name": "o/r"}}})
+
+
+def compareDump(files: list[dict], head: str = HEAD, total: int | None = None) -> str:
+    commits = [{"sha": "d" * 40}, {"sha": head}]
+    return json.dumps({"base_commit": {"sha": BASE}, "total_commits": len(commits) if total is None else total,
+                       "commits": commits, "files": files})
+
+
 def writeDumps(path: Path, files: list[dict]) -> None:
-    (path / "pr.json").write_text(json.dumps({
-        "state": "open", "draft": False, "changed_files": len(files), "user": {"login": "fixture-author"},
-        "head": {"sha": HEAD, "repo": {"full_name": "o/r"}},
-        "base": {"ref": "main", "repo": {"full_name": "o/r"}}}))
-    (path / "files.json").write_text(pages(files))
+    # Workflow order: pr.json, compare.json (base.sha...head.sha), pr-after.json.
+    (path / "pr.json").write_text(prDump(len(files)))
+    (path / "compare.json").write_text(compareDump(files))
+    (path / "pr-after.json").write_text(prDump(len(files)))
     (path / "rules.json").write_text(pages([{"type": "pull_request"}, {"type": "required_status_checks"}]))
 
 
@@ -288,3 +307,56 @@ def test_checked_in_limit_keeps_the_previous_under_twenty_rule():
     files = [f"tests/test_f{i}.py" for i in range(20)]
     assert not evaluate(snapshot(files=files, changedFiles=20), policy).authorized
     assert evaluate(snapshot(files=files[:19], changedFiles=19), policy).authorized
+
+
+# --- PR #2539 review round 2, finding 1: the file list is bound to the head ---
+
+ALLOWED = [{"filename": "tests/test_new.py", "status": "added"}]
+
+
+def test_head_change_between_file_list_and_metadata_reads_is_refused(tmp_path):
+    # The diff was read for HEAD, but a push landed before the second metadata
+    # read: the allowlisted list may belong to a different head. Refuse.
+    writeDumps(tmp_path, ALLOWED)
+    assert evaluate(buildSnapshot(tmp_path), POLICY).authorized
+    (tmp_path / "pr-after.json").write_text(prDump(1, head=OLDHEAD))
+    decision = evaluate(buildSnapshot(tmp_path), POLICY)
+    assert not decision.authorized
+    assert any("changed while the snapshot was taken" in r for r in decision.reasons)
+
+
+def test_retarget_during_the_snapshot_is_refused(tmp_path):
+    writeDumps(tmp_path, ALLOWED)
+    (tmp_path / "pr-after.json").write_text(prDump(1, baseRef="dev/other"))
+    assert not evaluate(buildSnapshot(tmp_path), POLICY).authorized
+
+
+def test_file_list_for_another_head_is_refused(tmp_path):
+    # Same file count, different head in the diff: the list is not bound.
+    writeDumps(tmp_path, ALLOWED)
+    (tmp_path / "compare.json").write_text(compareDump(ALLOWED, head=OLDHEAD))
+    decision = evaluate(buildSnapshot(tmp_path), POLICY)
+    assert not decision.authorized
+    assert any("not bound to the evaluated" in r for r in decision.reasons)
+
+
+@pytest.mark.parametrize("problem", ["missing", "incomplete-commits", "at-cap", "no-base"])
+def test_unverifiable_diff_fails_closed(tmp_path, problem):
+    writeDumps(tmp_path, ALLOWED)
+    if problem == "missing":
+        (tmp_path / "compare.json").write_text("")
+    elif problem == "incomplete-commits":
+        (tmp_path / "compare.json").write_text(compareDump(ALLOWED, total=400))
+    elif problem == "at-cap":
+        many = [{"filename": f"tests/test_f{i}.py", "status": "added"} for i in range(300)]
+        (tmp_path / "pr.json").write_text(prDump(300))
+        (tmp_path / "pr-after.json").write_text(prDump(300))
+        (tmp_path / "compare.json").write_text(compareDump(many))
+    else:
+        (tmp_path / "pr.json").write_text(prDump(1).replace(f'"sha": "{BASE}", ', ""))
+    assert not evaluate(buildSnapshot(tmp_path), {**POLICY, "maxChangedFiles": 1000}).authorized
+
+
+def test_missing_recheck_fails_closed():
+    snap = snapshot(recheck=None)
+    assert not evaluate(snap, POLICY).authorized

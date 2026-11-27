@@ -26,7 +26,8 @@ Usage (CI)::
     python scripts/pr_merge_authorization.py --api-dir DUMPS \
         --policy policy.json [--expect-head SHA] [--expect-base BRANCH]
 
-where DUMPS holds raw ``gh api`` responses (pr.json, files.json, rules.json).
+where DUMPS holds raw ``gh api`` responses (pr.json, compare.json for the
+PR's exact base...head SHAs, pr-after.json, rules.json; see buildSnapshot).
 ``--snapshot FILE`` accepts an already-assembled snapshot instead.
 
 Exit 0 = authorized (decision JSON on stdout); exit 1 = refused; exit 2 =
@@ -43,6 +44,9 @@ from pathlib import Path
 from typing import Any, Mapping
 
 SHAPATTERN = re.compile(r"^[0-9a-f]{40}$")
+# The compare API lists at most this many files; a list that reaches the cap
+# may be truncated, so it is never treated as complete.
+COMPAREFILECAP = 300
 # File-list statuses that must carry `previous_filename`.
 RENAMESTATUSES = ("renamed", "copied")
 
@@ -210,6 +214,22 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None,
     if expectBase is not None and expectBase != pr.get("baseRef"):
         reasons.append("base branch changed since the previous evaluation; re-evaluate from the start")
 
+    # Snapshot consistency (PR #2539 review round 2): the file list must be
+    # the diff between the exact base and head SHAs read from the PR, and a
+    # second metadata read after the diff must show the same head, base SHA
+    # and base branch. Otherwise the files may belong to another head.
+    baseSha = pr.get("baseSha")
+    diffRange = snapshot.get("diffRange")
+    recheck = snapshot.get("recheck")
+    if not isinstance(baseSha, str) or not SHAPATTERN.match(baseSha):
+        reasons.append("base SHA is missing or malformed")
+    elif (not isinstance(diffRange, Mapping) or diffRange.get("baseSha") != baseSha
+            or diffRange.get("headSha") != headSha):
+        reasons.append("changed-file list is not bound to the evaluated base and head SHAs")
+    if (not isinstance(recheck, Mapping) or recheck.get("headSha") != headSha
+            or recheck.get("baseSha") != baseSha or recheck.get("baseRef") != pr.get("baseRef")):
+        reasons.append("pull request head or base changed while the snapshot was taken; re-evaluate")
+
     if pr.get("state") != "open":
         reasons.append("pull request is not open")
     if pr.get("isDraft") is not False:
@@ -268,19 +288,42 @@ def readApiDump(path: Path) -> Any:
     return data
 
 
+def compareHead(compare: Mapping[str, Any]) -> str | None:
+    """Head SHA of a compare response, only when its commit list is complete."""
+    commits = compare.get("commits")
+    total = compare.get("total_commits")
+    if not isinstance(commits, list) or not commits or total != len(commits):
+        return None
+    last = commits[-1]
+    return last.get("sha") if isinstance(last, Mapping) else None
+
+
+def prIdentity(pr: Any) -> dict[str, Any]:
+    if not isinstance(pr, Mapping):
+        return {}
+    head = pr.get("head") if isinstance(pr.get("head"), Mapping) else {}
+    base = pr.get("base") if isinstance(pr.get("base"), Mapping) else {}
+    return {"headSha": head.get("sha"), "baseSha": base.get("sha"), "baseRef": base.get("ref")}
+
+
 def buildSnapshot(apiDir: Path) -> dict[str, Any]:
     """Assemble the gate snapshot from raw API dumps written by the workflow.
 
-    Files: pr.json, files.json, rules.json. Built here, not with
-    `jq --argjson`, so large file lists cannot exceed the kernel
-    argument-size limit, and rename sources are kept.
+    Files, in the order the workflow reads them: pr.json (metadata), then
+    compare.json (``compare/<base.sha>...<head.sha>`` built from pr.json's
+    SHAs, so the file list belongs to those immutable commits), then
+    pr-after.json (metadata again, to detect a push or retarget during the
+    snapshot), and rules.json. Built here, not with `jq --argjson`, so large
+    responses cannot exceed the kernel argument-size limit.
     """
     pr = readApiDump(apiDir / "pr.json")
-    files = readApiDump(apiDir / "files.json")
+    compare = readApiDump(apiDir / "compare.json")
     snapshot: dict[str, Any] = {
         "pullRequest": None,
         "files": None,
         "previousFiles": None,
+        "diffRange": None,
+        "recheck": prIdentity(readApiDump(apiDir / "pr-after.json")) or None,
         "baseRules": readApiDump(apiDir / "rules.json"),
     }
     if isinstance(pr, Mapping):
@@ -292,12 +335,19 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
             "state": pr.get("state"),
             "isDraft": pr.get("draft"),
             "headSha": head.get("sha"),
+            "baseSha": base.get("sha"),
             "headRepo": headRepo.get("full_name"),
             "baseRepo": baseRepo.get("full_name"),
             "baseRef": base.get("ref"),
             "changedFiles": pr.get("changed_files"),
         }
-    if isinstance(files, list) and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files):
+    if not isinstance(compare, Mapping):
+        return snapshot
+    baseCommit = compare.get("base_commit") if isinstance(compare.get("base_commit"), Mapping) else {}
+    snapshot["diffRange"] = {"baseSha": baseCommit.get("sha"), "headSha": compareHead(compare)}
+    files = compare.get("files")
+    if (isinstance(files, list) and len(files) < COMPAREFILECAP
+            and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files)):
         snapshot["files"] = [f["filename"] for f in files]
         # A renamed (or copied) entry without its source path cannot be
         # checked against the protected list: leave previousFiles unknown so

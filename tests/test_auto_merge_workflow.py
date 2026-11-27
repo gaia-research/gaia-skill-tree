@@ -161,3 +161,12 @@ def test_no_pull_request_yaml_workflow_requests_contents_write():
             if grant == "write-all" or (isinstance(grant, dict) and grant.get("contents") == "write"):
                 offenders.append(path.name)
     assert offenders == []
+
+
+def test_snapshot_binds_the_file_list_to_captured_shas():
+    # PR #2539 review round 2, finding 1: metadata first, then the diff of the
+    # exact base...head SHAs, then metadata again; never the moving file list.
+    check = steps()["Check authorization"]["run"]
+    assert "pulls/$PR_NUMBER/files" not in check
+    assert '"repos/$REPO/compare/$baseSha...$head"' in check
+    assert check.index('"$dir/pr.json"') < check.index('"$dir/compare.json"') < check.index('"$dir/pr-after.json"')
