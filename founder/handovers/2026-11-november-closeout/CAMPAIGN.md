@@ -250,6 +250,12 @@ Lead reading, applied:
 - **Roster for Phase II:** one Agy lane, **P2-META**, owns Phase II: Neon orchestrator (`gemini-pro-orchestrator-neon`, effort medium) leading Hydrogen executors at low, medium or high (`gemini-4-hydrogen-*`), at most two at a time. Reviewer: Pi Terra (`openai-codex/gpt-6.1-terra`, preflighted `TERRA OK` ~23:30 PST), capped at 10 minutes per run. The Lead still dispatches and merges into the integration branch. This lifts the 16:45 "no Neon leads" limit for this one lane only.
 - **Founder holds:** every gated rank change, demotion, L4 approval, taxonomy, TM, policy, schema or threshold proposal is held by the lane and gathered by the Lead into one founder decision packet. Brief: `lanes/P2-META.brief.md`.
 
+**2026-11-28 ~00:15 PST, in session:**
+
+> Heads up. I'm doing a checkpoint on the Steward pass. You will be picking it up and polishing it before handing it over to the Neon agy team who WILL have conflicts since they both touch data. I'll send you the full handoff, I'm just prepping it since its from a different environment. Need to be careful here. Thanks
+
+Lead reading, applied: the founder lifts the mission's "do not take over" boundary on PR #2524 for this handover: the Lead picks up the Steward pass from the founder's handoff, polishes it, then hands it to P2-META. Until then P2-META stays read-only (Phase 2.3 registry mutation on hold) and logs every finding that overlaps a record #2524 touches, so the two data streams are reconciled once rather than conflicting.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
