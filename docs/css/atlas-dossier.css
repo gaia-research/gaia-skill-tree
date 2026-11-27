@@ -57,6 +57,10 @@
 .atlas .pred b.ok { color: var(--rank-2); }
 .atlas .pred b.no { color: var(--ink-3); }
 .atlas .mini { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.atlas .mini-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; padding: .5rem .5rem .5rem .9rem; border-bottom: 1px solid var(--line); background: var(--ground-2); }
+.atlas .mini-bar .seg button { min-height: 32px; font-size: .8125rem; }
+.atlas .mini .scene canvas { cursor: grab; touch-action: pan-y; }
+@media (pointer: coarse) { .atlas .mini-bar .seg button { min-height: 40px; } }
 .atlas .lens-tbl { display: flex; flex-direction: column; }
 .atlas .lens-tbl > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); align-items: center; }
 @media (max-width: 760px) {
