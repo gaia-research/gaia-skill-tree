@@ -93,7 +93,7 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
 | Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | draft in one pass, then two resumed passes for the round 1 findings and the ordering ruling (about 143k tokens in total). Lead corrected three points in the draft (ledger L1 to L3). Commits `f13e08718`, `901807d4a`, `09191eca0` |
 | Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | first pass, then four resumed passes: GLB hardening (L4), round 1 findings, the ordering ruling, rule 15 name order (L5). About 160k tokens in total. Commits `d6c78f86b`, `219d1c91a`, `901807d4a`, `09191eca0`, `52bba952a` |
-| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review | round 1: FAIL with 13 findings at `219d1c91a`, exit 0. Re-check 1 and capped re-check 2: hung, no output. Preflight (about 17:00) answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
+| Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review | round 1: FAIL with 13 findings at `219d1c91a`, exit 0. Re-check 1 and capped re-check 2: hung, no output. Preflight (about 17:00) answered, exit 0. The reply named itself a different model; the founder confirmed on 2026-11-27 that the reviewer was Terra throughout, so that self-report was wrong and the earlier flag is withdrawn |
 
 ## Decision ledger
 
