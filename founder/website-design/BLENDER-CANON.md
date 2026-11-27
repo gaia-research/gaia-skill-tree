@@ -193,7 +193,7 @@ Low device memory and missing WebGL go straight to the poster (Endgame section 5
 
 Budgets come from a measured baseline of the real export plus a real-device frame measurement. No budget is asserted before it is measured, and a Cycles scene is not assumed to be exportable.
 
-**Method.** Measure the exported GLB, not the `.blend`. Record bytes raw, gzip and brotli; vertices; triangles; meshes as a draw-call proxy; materials; and textures. Record frames on a real phone and a real desktop with a GPU, not headless software rendering ([`EXPLORER-3D.md`](EXPLORER-3D.md) section 6 marks its own figures as software-rendered comparisons, not targets).
+**Method.** Measure the exported GLB, not the `.blend`, with `scripts/motion/measure_glb.py` (delivered in the same PR; standard library, brotli from the command-line tool at quality 11, no estimates). It does not measure frame time, GPU memory, texture decode size or world-space bounds. Record bytes raw, gzip and brotli; vertices; triangles; meshes as a draw-call proxy; materials; and textures. Record frames on a real phone and a real desktop with a GPU, not headless software rendering ([`EXPLORER-3D.md`](EXPLORER-3D.md) section 6 marks its own figures as software-rendered comparisons, not targets).
 
 | Metric | Full scene | Reduced scene | Poster |
 |---|---|---|---|
