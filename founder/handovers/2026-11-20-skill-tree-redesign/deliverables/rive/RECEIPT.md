@@ -16,6 +16,18 @@ Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
 Blocking findings: (1) the 18 and 24 artboards are missing from the `.riv`; (2) machine types, keys and bindings could not be verified from the string table alone. Not self-accepted. Fix attempt: a freshly created artboard is not exported either (the export hash did not change), so the Rive MCP runtime export writes only the first artboard plus Rive's watermark artboards. **BLOCKED:** the founder must export from the editor menu (Export → For Runtime, file id `2756381`), or say whether the account plan limits the export. If the menu export carries all three artboards, a fresh Terra run follows. For finding (2), the next run will get the runtime-render harness (canvas-advanced) so it can play the file itself.
 
+**Founder menu export (2026-11-27 16:41).** `~/Documents/lens-glyph.riv` is 17,264 bytes with SHA-256 `8c041a7d…bfca12`, byte-identical to the committed file and to fresh MCP exports. It still holds only `lens-glyph-48` and the watermark artboards.
+
+All three artboards are present in the editor with identical export flags: `includeinexport` and `shouldpublish` true, `artboardKind` 0, and each has its own default state machine and bound view model. `validate_structure` is clean. Making `lens-glyph-24` the active artboard does not change the export either (same hash). The export does reflect the current document: the colour fix is in it, with no gold or green bytes and black slots only.
+
+Rive's `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards are present, which points to a plan-tier export that keeps one artboard, though that is not confirmed. R1 stays **BLOCKED** on the 18 and 24 artboards. The founder decides one of:
+
+- (a) export from a paid workspace or plan, then re-run;
+- (b) accept one `lens-glyph-48` artboard scaled at runtime to 24 and 18 px. The geometry is the same: the 24 and 18 artboards are uniform 100 % and 75 % scale copies, and the 18 px mono render shows the scaled path is legible;
+- (c) three single-artboard files, if the plan allows one artboard per file.
+
+No second Terra run on R1 until this is decided: it would only re-confirm finding (1).
+
 ### Evidence
 
 | File | SHA-256 |
@@ -43,9 +55,9 @@ Render method: `@rive-app/canvas-advanced` in Chrome, playing state machine `len
 | State machine runs | `simulateStateMachine`: Entry → `ygg_idle` → (`isArbor`) `to_arbor` (36 frames) → `arbor_idle` → `to_ygg` (36 frames) → `ygg_idle`; Entry with `isArbor=true` → `arbor_idle`. Checked on the 48 and 18 artboards. |
 | Strokes only, no baked colour | Strokes only. Both stroke colours are data-bound; the default instance is neutral black. |
 
-## R2 · Milim field-note idle — BLOCKED: no glance state (per contract, nothing drawn); master check BLOCKED on Rive login
+## R2 · Milim field-note idle — NOT POSSIBLE AS SPECIFIED: the Milim master has no glance state (per contract, nothing drawn)
 
-Recheck (Lead, 2026-11-27): the local exports `~/milim-rive-scratch/milim-webp.riv` (SHA-256 prefix `308fabbd4c75280c`) and `milim-5aea2675a1.riv` both contain only the `HeadLook` / `lookX` / `lookY` / `look-x` / `look-y` gaze controls; neither has a `look_up`, glance or other one-shot glance state. `rive update` → 1.11.0; `rive whoami` → `Not logged in`, so the Milim master in the founder's Rive account was not checked. **Founder step:** run `~/.rive/bin/rive login`. The final R2 verdict waits on that check.
+Master check (2026-11-27, after the founder's `rive login`; workspace Gaia Research 1661576): `rive ls` lists the master `milim` (file 2612098, project Personal Files 2003179). It was downloaded read-only with `rive create --from-remote-file=2612098` into `/tmp` (outside git, never pushed) and inspected with `rive inspect --summary` plus its scene markup. Artboard `Milim` has one state machine with 14 layers: arms, arms-l, blink, breath, expression, gesture, hair-l, hair-r, head, strings, sway, tilt, tips-l and tips-r. It has 26 linear animations: blink-a…d, blink-park, expr-*, gesture-*, idle-* and look-x/look-y. The view model has `lookX`, `lookY`, `expression`, `greet`, `point` and `celebrate`. The only gaze mechanism is the `look` joystick (look-x/look-y), driven continuously by `lookX`/`lookY`. **There is no `look_up`, glance or one-shot look state or trigger in the master.** That matches the local exports: `~/milim-rive-scratch/milim-webp.riv` (SHA-256 prefix `308fabbd4c75280c`) and the file below. This is the final R2 verdict: it is reported, not drawn.
 
 - File inspected (not copied): `~/gaia-research/public/milim/milim-5aea2675a1.riv`
   - SHA-256 `5aea2675a11985a8edd16cc0b370f72940392c07b302cac80b58f46f181f8c29`
@@ -71,9 +83,45 @@ Fallback poster stays the approved `milim-c7d02c8547.webp`.
 Acceptance: not applicable until a glance source exists (face test at 96 px,
 no added effects or text — nothing was added).
 
-## R3 · Lucy at rest — NOT STARTED (go received; held)
+## R3 · Lucy at rest — produced by reuse; Terra review below
 
-Founder ruling recorded in CAMPAIGN.md @ fe5fa35e7: go on the contract's terms, after R1. It is held for two reasons. R1 is still blocked. The Lucy master is in the founder's Rive account, behind the same `rive login`. The local candidate `~/lucy/viewer/candidates/lucy-zero-ae101fd478.riv` exists. The Lead also asked for cost restraint (Claude weekly quota near 94 %).
+The go is the founder ruling in CAMPAIGN.md @ fe5fa35e7: reuse only, the existing Lucy master, zero_idle, eyes closed, no eye flare, no new art. Nothing was drawn, renamed or edited, and the master was not modified.
+
+**Source and provenance.**
+
+- Master: `lucy-zero` (file 2701927, project Personal Files 2003179). The account also holds the combined `lucy` (2702457) and `lucy-heaven/hell/ultra`.
+- The master was downloaded read-only (`rive create --from-remote-file=2701927` into `/tmp`, chmod a-w, never pushed).
+- The committed `.riv` is the existing runtime build `~/lucy/rig/project-zero/build/lucy-zero.riv`. It is the same bytes as `~/lucy/viewer/candidates/lucy-zero-ae101fd478.riv`.
+- Proof that it is the master:
+  - `rive inspect --json` of the master and of `~/lucy/rig/project-zero` give the same canonical artboard hash, `245e5e11ad5abbcb303eb5f919e11f2388e0a0b11bf3733246f94bd811041e31`. The hash ignores ids and line numbers; the only root difference is an editor `Space` object.
+  - All 10 master image assets are embedded byte-for-byte in the `.riv`.
+
+**Machine (as in the master).**
+
+- Artboard `Lucy`, 2304 × 3328.
+- State machine `Lucy`: one layer `idle`, entry → `zero-idle`.
+- `zero-idle` is a 1440-frame loop at 60 fps (24 s).
+- No inputs, no triggers, no view model.
+- The contract's name `zero_idle` maps to the master's animation `zero-idle`. It was not renamed, because this is reuse only.
+
+**Checks.**
+
+- No eye flare: the master has no eye or glow asset. Its images are aura, body, ember, flame-near-0..2, flame-near-shadow, spark, star-far and star-near. The bones `FlareFar` and `FlareNear` drive flame flares, not the eyes.
+- Eyes closed: confirmed on a 1024 px render (frame 0) at the runtime.
+- Never mirrored: no negative `scaleX` or `scaleY` anywhere in the resolved master scene.
+- Rendered with `@rive-app/canvas-advanced`:
+  - the runtime reports state `zero-idle`, with no inputs;
+  - mean pixel motion between t = 0 and t = 12 s is 1.08/255, so the motion is barely there.
+
+**Files** (in this folder):
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `lucy-zero.riv` | 1,228,499 | `ae101fd4781c35bc6878e83bf02ff28e16349ec7068a52e014ea50e624953d5b` |
+| `lucy-zero-96@2x-poster.webp` (96 px tall at 2× = 133 × 192, lossless; also the reduced-motion static) | 30,442 | `da2b023066b3ff98544a9edb67c57fa00c6be2124a490b7d323c0e775213530c` |
+| `lucy-zero-384-zero_idle.webm` (266 × 384, 30 fps, 24 s full loop, VP9 + alpha) | 867,935 | `c33f24f56b7d78b74af55707db0340d61d5ff898770c24e7dcf458bd2170da41` |
+
+**Fallback.** The v5 Zero delivery WebP is `~/lucy/authority/v5/delivery/lucy-zero.webp` (2048 × 3072, SHA-256 `89e88e3c0a694b21bd567963682184c1f8f2aadebd133c08855f8a87f9350871`). It is referenced, not copied; wiring it is the consumer's job (no wiring in this lane).
 
 ## Stamps
 
