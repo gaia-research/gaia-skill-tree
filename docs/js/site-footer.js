@@ -26,7 +26,7 @@
   // The footer the redesign stamped: five plain columns and one closing bar. Group names and
   // links are the live site's own; nothing here is decorative.
   const GROUPS = [
-    ['Explore', [['Home', r + 'index.html'], ['Skill Tree', r + 'index.html?field=1'], ['Starless', r + 'starless.html'], ['Meta changelog', r + 'changelog/']]],
+    ['Explore', [['Home', r + 'index.html'], ['Skill Tree', r + 'graph/'], ['Starless', r + 'starless.html'], ['Meta changelog', r + 'changelog/']]],
     ['Registry', [['The Codex', r + 'codex.html'], ['Named skills', r + 'named/'], ['Contributors', r + 'u/'], ['GitHub badges', r + 'badges/']]],
     ['Signals', [['Benchmarks', r + 'benchmarks/'], ['Weekly reports', r + 'reports/'], ['Trending', r + 'trending/'], ['Hall of Heroes', r + 'heroes/']]],
     ['Build', [['Docs home', r + 'en/'], ['Getting started', r + 'en/getting-started.html'], ['CLI reference', r + 'en/cli-reference.html'], ['Push a skill', r + 'index.html#begin'], ['GitHub', 'https://github.com/gaia-research/gaia-skill-tree', true], ['Open issues', 'https://github.com/gaia-research/gaia-skill-tree/issues', true]]],

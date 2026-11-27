@@ -360,7 +360,7 @@
   // The prototype's route names, resolved to the live site's pages.
   const ROUTES = {
     home: 'index.html',
-    atlas: 'index.html?field=1',
+    atlas: 'graph/',
     skills: 'named/',
     evidence: 'evidence/',
     ledger: 'trust/ledger/',

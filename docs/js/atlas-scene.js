@@ -935,5 +935,83 @@
     });
   }
 
-  window.GaiaAtlasScene = { mount: mount, data: sceneData };
+  // ── Runtime weather transition ─────────────────────────────────────────
+  // An impact frame (hard cuts, no easing), then a glitch (slice tear, scanlines, a shear of at
+  // most 8px), resolving into the new weather. Transform and opacity only, through the Web
+  // Animations API, so a new change cancels the running one and the overlay never stacks.
+  // Flash budget: at most 3 in any second (WCAG 2.3.1); a change that would exceed it plays the
+  // glitch without the impact sheets. Reduced motion replaces all of it with a 150 ms crossfade.
+  const FX = { heaven: { dur: 520, n: 1, amp: 14 }, hell: { dur: 480, n: 1, amp: 26 }, ultra: { dur: 640, n: 2, amp: 22 } };
+  const fxLog = [];
+
+  function fxRun(el, dur, frames, hard) {
+    if (!el) return;
+    el.animate(frames.map(function (k) { return Object.assign({ offset: Math.min(1, k[0] / dur), easing: hard ? 'steps(1, end)' : 'linear' }, k[1]); }), { duration: dur, fill: 'none', id: 'wxfx' });
+  }
+
+  function weatherFx(root, to, shear) {
+    if (!root || !root.animate) return;
+    root.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    (shear || []).forEach(function (s) { if (s) s.getAnimations().forEach(function (a) { if (a.id === 'wxfx') a.cancel(); }); });
+    root.dataset.to = to;
+    const q = function (c) { return root.querySelector(c); };
+    const P = FX[to] || FX.heaven;
+    const D = P.dur;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fxRun(q('.fx-sheet'), 150, [[0, { opacity: 0 }], [60, { opacity: 0.22 }], [150, { opacity: 0 }]], false);
+      return;
+    }
+    const now = performance.now();
+    while (fxLog.length && now - fxLog[0].t > 1000) fxLog.shift();
+    const calm = fxLog.reduce(function (a, r) { return a + r.n; }, 0) + P.n > 3;
+    if (!calm) fxLog.push({ t: now, n: P.n });
+    const O = function (o, t) { return t ? { opacity: o, transform: t } : { opacity: o }; };
+    if (!calm) {
+      if (to === 'heaven') {
+        fxRun(q('.fx-sheet'), D, [[0, O(0.42)], [46, O(0.3)], [92, O(0.36)], [120, O(0)], [D, O(0)]], true);
+        fxRun(q('.fx-wedge'), D, [[0, O(0.85, 'rotate(-28deg) translateX(-6%)')], [46, O(0.85, 'rotate(-28deg) translateX(3%) scaleY(.6)')], [92, O(0.6, 'rotate(-28deg) translateX(8%) scaleY(.3)')], [120, O(0, 'rotate(-28deg)')], [D, O(0, 'rotate(-28deg)')]], true);
+      } else if (to === 'hell') {
+        fxRun(q('.fx-sheet'), D, [[0, O(0.9)], [60, O(0)], [D, O(0)]], true);
+        fxRun(q('.fx-wedge'), D, [[0, O(1, 'rotate(-28deg)')], [60, O(0, 'rotate(-28deg)')], [D, O(0, 'rotate(-28deg)')]], true);
+        fxRun(q('.fx-wedge2'), D, [[0, O(0, 'rotate(-28deg)')], [60, O(0.92, 'rotate(-28deg) translateX(-4%) scaleY(.5)')], [110, O(0, 'rotate(-28deg)')], [D, O(0, 'rotate(-28deg)')]], true);
+        fxRun(q('.fx-mark'), D, [[0, O(1, 'scale(1)')], [60, O(1, 'scale(1.6) rotate(45deg)')], [110, O(0)], [D, O(0)]], true);
+      } else {
+        fxRun(q('.fx-sheet'), D, [[0, O(0.55)], [58, O(0)], [D, O(0)]], true);
+        fxRun(q('.fx-wedge'), D, [[0, O(0.9, 'rotate(-28deg)')], [58, O(0, 'rotate(-28deg)')], [D, O(0, 'rotate(-28deg)')]], true);
+        fxRun(q('.fx-sheet2'), D, [[0, O(0)], [58, O(0.78)], [124, O(0)], [D, O(0)]], true);
+        fxRun(q('.fx-wedge2'), D, [[0, O(0, 'rotate(-28deg)')], [58, O(0.9, 'rotate(-28deg) translateX(-3%)')], [124, O(0, 'rotate(-28deg)')], [D, O(0, 'rotate(-28deg)')]], true);
+      }
+    }
+    if (to === 'ultra') {
+      fxRun(q('.fx-stamp'), D, [[0, O(0, 'scale(1.3)')], [58, O(1, 'scale(1.22) skewX(-8deg)')], [104, O(1, 'scale(1.04) skewX(3deg)')], [150, O(1, 'scale(1)')], [400, O(calm ? 0.7 : 1, 'scale(1)')], [D, O(0, 'scale(.98)')]], false);
+      fxRun(q('.fx-burst'), D, [[0, O(0, 'scale(.6)')], [118, O(0, 'scale(.6)')], [124, O(0.75, 'scale(.8)')], [420, O(0.3, 'scale(1.15)')], [580, O(0, 'scale(1.25)')], [D, O(0, 'scale(1.25)')]], false);
+    }
+    // glitch: slices tear on 46 ms steps, scanlines decay
+    const g0 = calm ? 0 : (to === 'ultra' ? 124 : 110);
+    const amp = P.amp;
+    root.querySelectorAll('.fx-slice').forEach(function (s, i) {
+      s.style.top = (8 + Math.random() * 82).toFixed(1) + '%';
+      s.style.height = (0.4 + Math.random() * (to === 'hell' ? 3.2 : 4.2)).toFixed(2) + '%';
+      const a = amp * (0.6 + Math.random() * 0.6) * (i % 2 ? 1 : -1);
+      const frames = [[0, O(0, 'translateX(0)')]];
+      if (g0) frames.push([g0, O(0, 'translateX(0)')]);
+      for (let k = 0; k < 6; k++) frames.push([g0 + k * 46 + (i % 3) * 8, O(0.85 * (1 - k * 0.12), 'translateX(' + (k % 2 ? -a * 0.7 : a) * (1 - k * 0.14) + 'px)')]);
+      frames.push([Math.min(D - 1, g0 + 300), O(0, 'translateX(0)')], [D, O(0, 'translateX(0)')]);
+      fxRun(s, D, frames, true);
+    });
+    const sc = to === 'ultra' ? 0.6 : 1;
+    fxRun(q('.fx-scan'), D, [[0, O(calm ? 0.3 : 0)], [g0, O(0.6 * sc)], [g0 + 92, O(0.45 * sc)], [g0 + 184, O(0.3 * sc)], [g0 + (to === 'ultra' ? 230 : 300), O(0)], [D, O(0)]], true);
+    (shear || []).forEach(function (s) {
+      fxRun(s, D, [[0, { transform: 'none' }], [g0, { transform: 'translate3d(-8px, 1px, 0) skewX(3deg)' }], [g0 + 46, { transform: 'translate3d(6px, -2px, 0) skewX(-2deg)' }], [g0 + 92, { transform: 'translate3d(-3px, 0, 0)' }], [g0 + 138, { transform: 'none' }], [D, { transform: 'none' }]], true);
+    });
+  }
+
+  // ── Scene ──────────────────────────────────────────────────────────────
+  let scene = null;
+  let chosen = null; // a subject picked through the bridge, kept across re-renders
+
+  // The overlay the transition plays on, and the polite line that names the new weather.
+  const weatherFxMarkup = '<p class="wx-live" aria-live="polite" data-wx-live></p><div class="wxfx" data-wxfx data-keep aria-hidden="true"><i class="fx-sheet"></i><i class="fx-sheet2"></i><i class="fx-burst"></i><i class="fx-wedge"></i><i class="fx-wedge2"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-scan"></i><i class="fx-mark"></i><b class="fx-stamp">Ultra</b></div>';
+
+  window.GaiaAtlasScene = { mount: mount, data: sceneData, weatherFx: weatherFx, weatherFxMarkup: weatherFxMarkup };
 }());

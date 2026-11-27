@@ -167,14 +167,9 @@
     return normalizedCurrent === target;
   }
 
+  // Explore is the Tree Explorer page (/graph/).
   function isExploreActive() {
-    if (root !== '') return false;
-    try {
-      var p = new URLSearchParams(window.location.search);
-      return p.get('field') === '1' || p.get('hud') === '1';
-    } catch (_) {
-      return false;
-    }
+    return isActivePath(root + 'graph/', true);
   }
 
   // ── DOM & SVG helpers (zero innerHTML interpolation) ───────────────────
@@ -344,10 +339,9 @@
   // ── Route inventories (verified existing routes only; no dead routes) ───
   var PRIMARY_LINKS = [
     {
-      kind: 'explore',
-      id: 'navGraphBtn',
+      kind: 'link',
       label: 'Explore',
-      href: root + 'index.html?field=1',
+      href: root + 'graph/',
       active: isExploreActive(),
     },
     {
@@ -520,7 +514,7 @@
 
   var MOBILE_ITEMS = [
     { label: 'Home', href: root + 'index.html' },
-    { label: 'Explore the tree', href: root + 'index.html?field=1', active: isExploreActive() },
+    { label: 'Explore the tree', href: root + 'graph/', active: isExploreActive() },
     { label: 'Skills', href: root + 'named/' },
     { label: 'Leaderboard', href: root + 'trust/leaderboard/' },
     { label: 'Evidence and trust', href: root + 'evidence/' },
@@ -702,17 +696,7 @@
   var navList = createEl('ul', { className: 'nav-primary' });
   PRIMARY_LINKS.forEach(function (item) {
     var li = createEl('li');
-    if (item.kind === 'explore') {
-      var exploreBtn = createEl('button', {
-        type: 'button',
-        id: item.id,
-        className: 'nav-link nav-graph-trigger',
-        'data-graph-trigger': '',
-        'aria-current': item.active ? 'page' : undefined,
-        textContent: item.label,
-      });
-      li.appendChild(exploreBtn);
-    } else {
+    {
       li.appendChild(createEl('a', {
         href: item.href,
         className: 'nav-link',
@@ -933,14 +917,7 @@
     setWorld(LENSES.ARBOR, { source: 'user' });
   });
 
-  // ── Existing consumer wiring: Explore & Skill Tree outline ─────────────
-  var graphBtn = el.querySelector('[data-graph-trigger]');
-  if (graphBtn && root !== '') {
-    graphBtn.addEventListener('click', function () {
-      window.location.href = root + 'index.html?field=1';
-    });
-  }
-
+  // ── Skill Tree outline ────────────────────────────────────────────────
   var treeBtn = el.querySelector('#treeNavBtn');
   if (treeBtn) {
     treeBtn.addEventListener('click', function (e) {

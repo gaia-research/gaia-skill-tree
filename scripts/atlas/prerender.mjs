@@ -38,7 +38,7 @@ const walkRoot = onlyFlag >= 0 ? path.join(docs, args[onlyFlag + 1]) : docs;
 
 const START = '<!-- gaia:atlas-start -->';
 const END = '<!-- gaia:atlas-end -->';
-const SKIP = new Set(['og', 'assets', 'api', 'graph', 'badges', 'archive', 'node_modules']);
+const SKIP = new Set(['og', 'assets', 'api', 'badges', 'archive', 'node_modules']);
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
