@@ -197,14 +197,14 @@ Budgets come from a measured baseline of the real export plus a real-device fram
 
 | Metric | Full scene | Reduced scene | Poster |
 |---|---|---|---|
-| Bytes: raw, gzip, brotli | 293,424 / 55,194 / 36,271 | not built | A1 plate candidates, raw: 59,152 (1600 × 1200) and 51,344 (900 × 1200), from `gaia-research` PR 338 |
+| Bytes: raw, gzip, brotli | 293,424 / 55,179 / 35,693 | not built | A1 plate candidates, raw: 59,152 (1600 × 1200) and 51,344 (900 × 1200), from `gaia-research` PR 338 |
 | Vertices and triangles | 9,068 / 6,098 | not built | not applicable |
 | Meshes (draw-call proxy) | 50 | not built | not applicable |
 | Materials and textures | 21 materials, 0 textures, 0 images | not built | not applicable |
 | Frame time, real phone | not measured (needs a runtime) | not built | not applicable |
 | Frame time, real desktop GPU | not measured (needs a runtime) | not built | not applicable |
 
-The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `bce22b6fd40649c2366ea69499014b762183268c2bd9034dcb727d908ea9b768`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 36 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The new posters are 67,938 (Heaven), 79,748 (Hell) and 68,216 (Ultra) bytes at 1600 × 1200.
+The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `30f9e0e7ad6a5cb89ab62071355a8441b8007e256adf36c99ae5fbcee2838f47`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 35 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The posters are 67,712 (Heaven), 76,024 (Hell) and 64,438 (Ultra) bytes at 1600 × 1200.
 
 ## 9. Tree-Specific Rules: Arbor
 
@@ -222,7 +222,7 @@ Generic rules are sections 1 to 8. Sections 9 and 10 are the only Tree-specific 
 - A state is a material and lighting set on one geometry with one anchors file. Anchor positions are identical in every state. State-only support geometry (the Hell filament, rings and shards) is support geometry: it holds no anchor and is `semantic: false`.
 - **Heaven:** the full prismatic spectrum on deep charcoal ground, used as split light (rules, rings, edges, emission lines). It is never a gradient fill across a surface.
 - **Hell:** the inverted spectrum on paper: Heaven's palette under a full RGB inversion. It reads warm because inversion makes it so; no red is applied by hand. The A1 Hell plate is the reference for this state's geometry, not its colours.
-- **Ultra:** Heaven lit with a gold highlight plus a red edge. It is not flat gold. In the candidate, gold is a light that falls off with horizontal distance from the trunk axis (factor = strength × (1 − distance ÷ reach) raised to a power; reach 0.95 and power 1.4 on the trunk, reach 0.5 and power 1.2 on the primary branches), mixed into each role's Heaven colour, so the hue underneath stays visible. The red edge is one hairline riding the gold core for the full height of the trunk; it reuses the thin filament mesh the GLB already carries (`state-hell.filament`, a name that predates this use).
+- **Ultra:** Heaven lit with a gold highlight plus a red edge. It is not flat gold.
 - Rose appears in the spectrum band only, never as an accent on its own.
 
 The values come from `gaia-research/gaia-skill-heaven` at `39b6489` (`packages/site/DESIGN.md` and `packages/site/src/styles/system.css`), as read by the Lead and recorded in the campaign's `ARBOR-PALETTE.update.md`. This lane has not opened that repository itself. Blender materials take the linear values (sRGB transfer function removed, Rec. 709 primaries, six decimals); the web takes the same colours as named tokens, since no hex value may appear in `docs/**/*.{js,css}` outside the token file.
@@ -246,27 +246,34 @@ The values come from `gaia-research/gaia-skill-heaven` at `39b6489` (`packages/s
 | Hell: paper | `#efece7` | 0.863157, 0.838799, 0.799103 |
 | Hell: ink | `#171618` | 0.008568, 0.008023, 0.009134 |
 
-One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN.md` lists the rose value while `system.css`, the stylesheet the site imports, sets amber. This contract follows `system.css` (amber) for the surface hue and the inverted-spectrum rule for the band. The Hell band's hues are not listed as values in the reference; they are computed by inverting the prism values (table below).
+One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN.md` lists the rose value while `system.css`, the stylesheet the site imports, sets amber. This contract follows `system.css` (amber) for the surface hue and the inverted-spectrum rule for the band. The Hell band's hues are not listed as values in the reference; they are whatever inverting the Heaven frame produces.
 
 **Arbor candidate package** (`docs/assets/canon/arbor/`, referenced by no page). One GLB in the Heaven state, one anchors file, and posters of all three states. Anchors are the branch-end rings (`terminal`) and the small pads on secondary traces (`pad`) on the five depth planes: 76 slots in all (14, 16, 7, 25 and 14 from back plane to front) plus one `overflow` anchor per plane, placed by the lane lead inside the top-right bracket corner as a candidate position. Slot order is `trunk-outward`, measured as horizontal distance from the trunk spine at the anchor's own height (the trunk meanders, so this is not distance from x = 0), ties by height. The trunk crown ring, roots, brackets and floor markings are support geometry. The Hell-only meshes ship in the same GLB as nodes named `state-hell.*`, which the runtime shows only in Hell.
 
-The GLB carries Heaven materials only. The runtime applies the other states by material role:
+**The look (third revision, 27 Nov 2026).** The founder rejected the first renders: the colours were right but the tree read as "a rainbow tree", not as Skill Heaven's prismatic light, and asked for an aura. A second attempt added Skill Heaven's own props (corona ring, glass shards, crown) and was rejected as a copy: "Only capture the identity, do not copy it." What the lane lead took from Skill Heaven's front page, its `DESIGN.md` and its atmosphere captures (`docs/lucy/atmosphere/evidence/` at `39b6489`) is the identity, stated here so the Atlas lane can match it:
 
-| Role | Heaven | Hell (Heaven inverted) | Ultra |
-|---|---|---|---|
-| Trunk traces 0 to 7 | dim, violet, blue, cyan, mint, rose, magenta, dim: the spectrum as split light | each Heaven value inverted: `#65696e`, `#5a751f`, `#906927`, `#a03d29`, `#8e3351`, `#1f6b37`, `#2b874f`, `#65696e` | gold light: the centre pair (3 and 4) mixed 0.9 towards gold, the others 0.25 |
-| Primary branches | violet | `#5a751f` (olive) | gold light: mixed up to 0.85 towards gold at the trunk, back to violet by 0.5 m out |
-| Companion | blue | `#906927` (umber) | as Heaven |
-| Fine | dim | `#65696e` | as Heaven |
-| Ghost, fine root, bracket | faint (`#67635f`, hairline use) | `#989ca0` | as Heaven |
-| Rings | cyan | `#a03d29` (rust: inverted cyan) | gold highlight |
-| Terminal centres | bone | Hell ink `#171618` | gold highlight |
-| Root | blue | `#906927` (umber) | as Heaven |
-| Floor circuit | card | `#d8dbd9` | as Heaven |
-| Ground, centre to edge | panel to void | flat paper `#efece7` | as Heaven |
-| Hell-only filament, ring echo, shards | hidden | `#a03d29`, `#a03d29`, Hell ink `#171618` | filament shown as the red edge; ring echo and shards hidden |
+1. **Light is the subject.** The ground falls to near-black at the frame edge; nothing is a flat coloured fill.
+2. **White light first.** The lines that carry the silhouette (primary branches, terminal rings, terminal centres) are bone, drawn as light with a tight glow. Colour is not painted onto parts.
+3. **Colour appears only where light splits.** In Arbor the tree itself is the prism, in two places. The trunk's eight rules carry the spectrum side by side. And each depth plane's halo takes one prism hue (violet, blue, cyan, mint, rose from the back plane to the front), so the white branches fringe into colour by depth and the fringe shifts as the camera moves. The trunk's own halo is printed slightly out of register (red channel one way, blue the other).
+4. **An aura, not props.** One soft bloom sits behind the trunk in the state's hue. No ring, shard, shaft or crown is borrowed from Skill Heaven; the tree's own traces, pads, brackets and floor circuits are the room.
+5. **Hell is the same frame inverted**, never recoloured by hand, with a faint second print out of register. No smoke: its halos stay tight.
+6. **Ultra is Heaven lit gold**: a larger gold bloom, every halo gold, the trunk core gold, and red only on the leading side of the trunk's split halo and one hairline.
 
-Hell is the full RGB inversion of Heaven, role by role: each Hell value is the Heaven value subtracted from white, never colour-corrected afterwards. Its only red is inverted cyan. The page values (paper and ink) are the reference's own, not arithmetic. This follows `packages/site/DESIGN.md` at `39b6489` ("Hell is a full RGB inversion of Heaven", "its red is inverted cyan"), read by this lane on 27 Nov 2026. The founder directed the change the same evening: the A1 Hell colours (near-black lines with a hand-chosen red) are retired; the A1 Hell geometry (filament, ring echoes, shards) is kept. The Heaven and Ultra role assignments are the lane lead's candidate reading of the band rules.
+| Role | Heaven | Ultra |
+|---|---|---|
+| Trunk rules 0 to 7 | dim, violet, blue, cyan, mint, rose, magenta, dim | gold light: centre pair mixed 0.9 towards gold, the others 0.25 |
+| Primary branches, rings, terminal centres | bone | branches mixed towards gold near the trunk; rings and centres gold |
+| Companion, root | blue | as Heaven |
+| Fine | dim | as Heaven |
+| Ghost, fine root, bracket | faint (hairline use) | as Heaven |
+| Floor circuit | card | as Heaven |
+| Bloom behind the trunk | blue, with a cyan core | gold, taller and stronger |
+| Depth-plane halos, back to front | violet, blue, cyan, mint, rose | all gold |
+| Hairline along the trunk core (`state-hell.filament`) | hidden | red edge |
+
+Hell has no column: it is authored in Heaven's colours, shows the A1 Hell-only geometry (filament, ring echoes, shards), and the finished frame is inverted.
+
+**How the frames were made, and what that means for the web.** The GLB carries geometry, anchors and the Heaven role colours. The glow is not in the GLB. Each poster is a set of Blender renders on a transparent film (the bloom, then each depth plane, then the trunk group), combined by a small script: blur each pass for its halo, tint it, screen it on, and for Hell invert the result. A runtime gets the same result with a bloom pass per depth-plane layer; that is a wiring task for the web lane and is unproven in a browser. The bloom follows the camera (it is a room effect, not an object in the tree's space).
 
 **Pending.** The reduced scene (rung 2) is not built, and frame time is unmeasured. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
 
