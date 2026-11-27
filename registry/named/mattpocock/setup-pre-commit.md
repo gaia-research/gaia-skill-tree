@@ -11,7 +11,7 @@ level: 2★
 description: Set up Husky pre-commit hooks with lint-staged, Prettier, type checking,
   and tests.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T13:02:03Z'
   action: add
@@ -79,11 +79,17 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:43:14Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md'
+- timestamp: '2026-11-27T20:43:25Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,7 +126,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: a641587f956704c18a55102ba830f1c95af0af69ea0bcb8e9daed5c99d2f96c1
+trustMagnitudeInputHash: 1174ea646e45d1724a0c6a9e3bb7b95d3977e919a1e5a8697d3883e8a675572a
 title: Setup Pre-commit
 suiteRef: mattpocock/misc
 ---

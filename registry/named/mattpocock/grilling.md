@@ -11,7 +11,7 @@ level: 2★
 description: Interview the user relentlessly about a plan to stress-test it before
   building.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T12:59:50Z'
   action: add
@@ -79,11 +79,17 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:41:10Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md'
+- timestamp: '2026-11-27T20:41:21Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,7 +126,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: e0ef299778d6ff5b6fa5dc55362f5dcb85b98337687bd767a4b4bdf4f37f4613
+trustMagnitudeInputHash: 4f0cb4603c3d8b8b0b6a332dadafe1f3066dd1ea543bdd47408804f2d13a1b63
 title: Grilling
 ---
 

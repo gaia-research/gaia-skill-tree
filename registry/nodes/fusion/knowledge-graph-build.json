@@ -35,15 +35,15 @@
       "source": "https://arxiv.org/abs/2408.03910",
       "evaluator": "mbtiongson1",
       "date": "2026-06-19",
-      "type": "benchmark-result",
+      "type": "arxiv",
       "class": "A",
-      "notes": "RAG token compression benchmark: up to 71.5x token reduction per query vs raw file reading. AST-based knowledge graph (May 2026). [generic layer; inherits to safishamsi/graphify]"
+      "notes": "CodexGraph (Liu et al., 2024; arXiv:2408.03910) — bridges LLMs with code graph databases for repository-level code tasks."
     }
   ],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-28",
-  "updatedAt": "2026-07-16",
+  "updatedAt": "2026-11-28",
   "version": "0.2.0",
   "timeline": [
     {
@@ -79,6 +79,12 @@
       "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
       "metaEpoch": "yggdrasil-ii",
       "migrationBatch": "yggdrasil-ii@2026-07-16"
+    },
+    {
+      "timestamp": "2026-11-27T20:38:56Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #2 metadata from https://arxiv.org/abs/2408.03910; changed notes, type"
     }
   ],
   "verification": {

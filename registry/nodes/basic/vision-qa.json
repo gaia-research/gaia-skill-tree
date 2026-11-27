@@ -12,9 +12,10 @@
       "source": "https://arxiv.org/abs/2604.17488",
       "evaluator": "mbtiongson1",
       "date": "2026-04-30",
-      "notes": "AutoVQA-G (ICASSP 2026) — self-improving agentic framework for automated VQA and grounding annotation; uses Chain-of-Thought verification + prompt optimization to generate high-quality VQA-G datasets. (backfilled — class-to-type migration)",
+      "notes": "AutoVQA-G (ICASSP 2026) — self-improving agentic framework for automated VQA and grounding annotation; uses Chain-of-Thought verification + prompt optimization to generate structured VQA-G datasets. (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     },
     {
       "class": "C",
@@ -29,7 +30,7 @@
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-30",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -65,6 +66,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://skillsmp.com/api/v1/skills/search?q=vision-qa as B (trustNumber: 70.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:51:00Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://arxiv.org/abs/2604.17488; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }

@@ -26,7 +26,7 @@
         },
         {
           "level": "3★",
-          "achievedAt": "2026-09-04T00:00:01Z",
+          "achievedAt": "2026-09-11T17:46:26Z",
           "source": "demote"
         }
       ]
@@ -349,7 +349,7 @@
         },
         {
           "level": "3★",
-          "achievedAt": "2026-09-04T00:00:01Z",
+          "achievedAt": "2026-09-09T20:31:08Z",
           "source": "demote"
         }
       ]
@@ -1558,22 +1558,6 @@
       "skillId": "mattpocock/ubiquitous-language"
     },
     {
-      "timestamp": "2026-09-04T00:00:01Z",
-      "action": "demote",
-      "previousValue": "4★",
-      "newValue": "3★",
-      "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
-      "skillId": "mattpocock/diagnose"
-    },
-    {
-      "timestamp": "2026-09-04T00:00:01Z",
-      "action": "demote",
-      "previousValue": "4★",
-      "newValue": "3★",
-      "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
-      "skillId": "mattpocock/to-tickets"
-    },
-    {
       "timestamp": "2026-09-06T09:54:37Z",
       "action": "rank_up",
       "previousValue": "3★",
@@ -1608,6 +1592,22 @@
       "newValue": "2★",
       "details": "Calibrated level from 3★ to 2★",
       "skillId": "mattpocock/tdd"
+    },
+    {
+      "timestamp": "2026-09-09T20:31:08Z",
+      "action": "demote",
+      "previousValue": "4★",
+      "newValue": "3★",
+      "details": "Calibrated level from 4★ to 3★",
+      "skillId": "mattpocock/to-tickets"
+    },
+    {
+      "timestamp": "2026-09-11T17:46:26Z",
+      "action": "demote",
+      "previousValue": "4★",
+      "newValue": "3★",
+      "details": "Calibrated level from 4★ to 3★",
+      "skillId": "mattpocock/diagnose"
     },
     {
       "timestamp": "2026-09-12T12:45:00Z",

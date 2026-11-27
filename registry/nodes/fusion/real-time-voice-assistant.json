@@ -16,9 +16,10 @@
       "source": "https://arxiv.org/abs/2312.11805",
       "evaluator": "mbtiongson1",
       "date": "2026-04-28",
-      "notes": "AudioPaLM (Google) â€” unified audio language model supporting real-time spoken dialogue; SOTA on ASR and speech translation, demonstrating end-to-end voice assistant capability. (backfilled — class-to-type migration)",
+      "notes": "AudioPaLM (Google) — unified audio language model supporting real-time spoken dialogue; benchmark-leading results on ASR and speech translation, demonstrating end-to-end voice assistant capability. (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     },
     {
       "class": "A",
@@ -42,7 +43,7 @@
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-28",
-  "updatedAt": "2026-07-16",
+  "updatedAt": "2026-11-28",
   "version": "0.2.0",
   "title": "Eternal Herald",
   "timeline": [
@@ -87,6 +88,12 @@
       "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
       "metaEpoch": "yggdrasil-ii",
       "migrationBatch": "yggdrasil-ii@2026-07-16"
+    },
+    {
+      "timestamp": "2026-11-27T20:51:20Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://arxiv.org/abs/2312.11805; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }
