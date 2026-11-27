@@ -18,7 +18,7 @@ Nothing here appears on the live site. Putting it there is the web lane's work, 
 
 ## Status
 
-**2026-11-27 18:15 (10:15 UTC): deliverables 1 and 2 are READY FOR REVIEW by the Lead, on the lead's own judgment (Terra failed round 1, every finding is fixed, and both re-checks hung with no verdict). Deliverables 3 to 5 are BLOCKED on the A1 source files.**
+**2026-11-27 18:10 (10:10 UTC): deliverables 1 and 2 are READY FOR REVIEW by the Lead, on the lead's own judgment (Terra failed round 1, every finding is fixed, and both re-checks hung with no verdict). Deliverables 3 to 5 are BLOCKED on the A1 source files.**
 
 | Field | Value |
 |---|---|
@@ -91,8 +91,8 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Seat | Model | Effort | Task | Outcome |
 |---|---|---|---|---|
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
-| Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | done in one pass (about 102k tokens). Lead corrected three points (ledger L1 to L3). Committed `f13e08718` |
-| Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | done (about 89k tokens), then one resumed pass for two GLB hardening fixes (ledger L4). Committed `d6c78f86b`, `219d1c91a` |
+| Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | draft in one pass, then two resumed passes for the round 1 findings and the ordering ruling (about 143k tokens in total). Lead corrected three points in the draft (ledger L1 to L3). Commits `f13e08718`, `901807d4a`, `09191eca0` |
+| Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | first pass, then four resumed passes: GLB hardening (L4), round 1 findings, the ordering ruling, rule 15 name order (L5). About 160k tokens in total. Commits `d6c78f86b`, `219d1c91a`, `901807d4a`, `09191eca0`, `52bba952a` |
 | Reviewer | Pi `reviewer`, `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session` | high | independent review | round 1: FAIL with 13 findings at `219d1c91a`, exit 0. Re-check 1 and capped re-check 2: hung, no output. Preflight (about 17:00) answered, exit 0; the reply named itself `gpt-6.2-astra`, which a model's self-report cannot settle. Flagged to the Lead |
 
 ## Decision ledger
@@ -141,7 +141,7 @@ Appended per milestone: commands, exit codes, who checked what, Terra verdict.
 
 Terra round 1 ran against this SHA and failed it (13 findings, Decision ledger rows T1-F1 to T1-N1). Re-check plan: after the fixes land, one scoped Terra re-check of the four critical findings and the overflow design change. No further rounds unless that re-check finds a critical defect.
 
-### Round 1 fixes and the ordering ruling (2026-11-27 18:15)
+### Round 1 fixes and the ordering ruling (2026-11-27 18:10)
 
 | Check | Command | Result | Run by |
 |---|---|---|---|
