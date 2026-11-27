@@ -1,0 +1,1264 @@
+{
+  "schema": "gaia.scene-anchors/v0",
+  "tree": "arbor",
+  "anchorSet": "arbor-anchors",
+  "version": 1,
+  "revision": 1,
+  "status": "candidate",
+  "source": {
+    "blend": {
+      "name": "arbor-reference-hell.blend",
+      "sha256": "665091a831fde56f010fde7475661e80226eb3d6208e708f81be9eabe07a172f",
+      "blenderVersion": "4.3.2"
+    },
+    "exportedWith": "Blender 5.2.2 LTS",
+    "glb": {
+      "path": "arbor-canon.glb",
+      "sha256": "bce22b6fd40649c2366ea69499014b762183268c2bd9034dcb727d908ea9b768",
+      "bytes": 293424
+    }
+  },
+  "coordinates": {
+    "handedness": "right",
+    "up": "+Y",
+    "front": "+Z",
+    "units": "metre",
+    "origin": "trunk base on the ground plane",
+    "bounds": {
+      "min": [
+        -1.165594,
+        -0.057321,
+        -0.529137
+      ],
+      "max": [
+        1.155,
+        1.481151,
+        0.8709
+      ]
+    }
+  },
+  "camera": {
+    "projection": "orthographic",
+    "yawDegrees": 9,
+    "elevationDegrees": 13.928342,
+    "orthoScale": 2.58,
+    "target": [
+      0.01,
+      0.68,
+      0.035
+    ]
+  },
+  "domains": [
+    {
+      "id": "plane-1",
+      "kind": "depth-plane",
+      "order": 0,
+      "slotOrder": "trunk-outward",
+      "capacity": 14,
+      "overflowAnchor": "plane-1/overflow-00"
+    },
+    {
+      "id": "plane-2",
+      "kind": "depth-plane",
+      "order": 1,
+      "slotOrder": "trunk-outward",
+      "capacity": 16,
+      "overflowAnchor": "plane-2/overflow-00"
+    },
+    {
+      "id": "plane-3",
+      "kind": "depth-plane",
+      "order": 2,
+      "slotOrder": "trunk-outward",
+      "capacity": 7,
+      "overflowAnchor": "plane-3/overflow-00"
+    },
+    {
+      "id": "plane-4",
+      "kind": "depth-plane",
+      "order": 3,
+      "slotOrder": "trunk-outward",
+      "capacity": 25,
+      "overflowAnchor": "plane-4/overflow-00"
+    },
+    {
+      "id": "plane-5",
+      "kind": "depth-plane",
+      "order": 4,
+      "slotOrder": "trunk-outward",
+      "capacity": 14,
+      "overflowAnchor": "plane-5/overflow-00"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "plane-1/pad-00",
+      "domain": "plane-1",
+      "slot": 0,
+      "kind": "pad",
+      "position": [
+        -0.19851,
+        0.467081,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-00"
+    },
+    {
+      "id": "plane-1/pad-01",
+      "domain": "plane-1",
+      "slot": 1,
+      "kind": "pad",
+      "position": [
+        -0.25221,
+        0.560602,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-01"
+    },
+    {
+      "id": "plane-1/pad-02",
+      "domain": "plane-1",
+      "slot": 2,
+      "kind": "pad",
+      "position": [
+        -0.336779,
+        0.720127,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-02"
+    },
+    {
+      "id": "plane-1/pad-03",
+      "domain": "plane-1",
+      "slot": 3,
+      "kind": "pad",
+      "position": [
+        -0.408131,
+        0.677226,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-03"
+    },
+    {
+      "id": "plane-1/pad-04",
+      "domain": "plane-1",
+      "slot": 4,
+      "kind": "pad",
+      "position": [
+        0.424234,
+        0.564775,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-04"
+    },
+    {
+      "id": "plane-1/pad-05",
+      "domain": "plane-1",
+      "slot": 5,
+      "kind": "pad",
+      "position": [
+        0.480527,
+        0.425774,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-05"
+    },
+    {
+      "id": "plane-1/pad-06",
+      "domain": "plane-1",
+      "slot": 6,
+      "kind": "pad",
+      "position": [
+        0.496466,
+        0.579183,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-06"
+    },
+    {
+      "id": "plane-1/pad-07",
+      "domain": "plane-1",
+      "slot": 7,
+      "kind": "pad",
+      "position": [
+        -0.529794,
+        0.744002,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-07"
+    },
+    {
+      "id": "plane-1/pad-08",
+      "domain": "plane-1",
+      "slot": 8,
+      "kind": "pad",
+      "position": [
+        0.617248,
+        0.467721,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-08"
+    },
+    {
+      "id": "plane-1/pad-09",
+      "domain": "plane-1",
+      "slot": 9,
+      "kind": "pad",
+      "position": [
+        -0.671849,
+        0.657194,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-09"
+    },
+    {
+      "id": "plane-1/terminal-00",
+      "domain": "plane-1",
+      "slot": 10,
+      "kind": "terminal",
+      "position": [
+        -0.693,
+        0.7,
+        0.503
+      ],
+      "node": "anchor.plane-1.terminal-00"
+    },
+    {
+      "id": "plane-1/pad-10",
+      "domain": "plane-1",
+      "slot": 11,
+      "kind": "pad",
+      "position": [
+        0.701272,
+        0.694821,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-10"
+    },
+    {
+      "id": "plane-1/pad-11",
+      "domain": "plane-1",
+      "slot": 12,
+      "kind": "pad",
+      "position": [
+        0.857885,
+        0.691721,
+        0.502
+      ],
+      "node": "anchor.plane-1.pad-11"
+    },
+    {
+      "id": "plane-1/terminal-01",
+      "domain": "plane-1",
+      "slot": 13,
+      "kind": "terminal",
+      "position": [
+        0.865,
+        0.64,
+        0.503
+      ],
+      "node": "anchor.plane-1.terminal-01"
+    },
+    {
+      "id": "plane-1/overflow-00",
+      "domain": "plane-1",
+      "kind": "overflow",
+      "position": [
+        0.965,
+        1.42,
+        0.5
+      ],
+      "node": "anchor.plane-1.overflow-00"
+    },
+    {
+      "id": "plane-2/pad-00",
+      "domain": "plane-2",
+      "slot": 0,
+      "kind": "pad",
+      "position": [
+        -0.16047,
+        0.449501,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-00"
+    },
+    {
+      "id": "plane-2/pad-01",
+      "domain": "plane-2",
+      "slot": 1,
+      "kind": "pad",
+      "position": [
+        0.236631,
+        0.749241,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-01"
+    },
+    {
+      "id": "plane-2/pad-02",
+      "domain": "plane-2",
+      "slot": 2,
+      "kind": "pad",
+      "position": [
+        0.292405,
+        0.623189,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-02"
+    },
+    {
+      "id": "plane-2/pad-03",
+      "domain": "plane-2",
+      "slot": 3,
+      "kind": "pad",
+      "position": [
+        0.319564,
+        0.621736,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-03"
+    },
+    {
+      "id": "plane-2/pad-04",
+      "domain": "plane-2",
+      "slot": 4,
+      "kind": "pad",
+      "position": [
+        -0.302542,
+        0.338686,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-04"
+    },
+    {
+      "id": "plane-2/pad-05",
+      "domain": "plane-2",
+      "slot": 5,
+      "kind": "pad",
+      "position": [
+        0.42497,
+        0.478684,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-05"
+    },
+    {
+      "id": "plane-2/pad-06",
+      "domain": "plane-2",
+      "slot": 6,
+      "kind": "pad",
+      "position": [
+        -0.315644,
+        0.339955,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-06"
+    },
+    {
+      "id": "plane-2/pad-07",
+      "domain": "plane-2",
+      "slot": 7,
+      "kind": "pad",
+      "position": [
+        -0.424323,
+        0.194307,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-07"
+    },
+    {
+      "id": "plane-2/pad-08",
+      "domain": "plane-2",
+      "slot": 8,
+      "kind": "pad",
+      "position": [
+        0.462153,
+        0.622856,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-08"
+    },
+    {
+      "id": "plane-2/pad-09",
+      "domain": "plane-2",
+      "slot": 9,
+      "kind": "pad",
+      "position": [
+        0.595705,
+        0.365602,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-09"
+    },
+    {
+      "id": "plane-2/terminal-00",
+      "domain": "plane-2",
+      "slot": 10,
+      "kind": "terminal",
+      "position": [
+        0.604,
+        0.455,
+        0.253
+      ],
+      "node": "anchor.plane-2.terminal-00"
+    },
+    {
+      "id": "plane-2/pad-10",
+      "domain": "plane-2",
+      "slot": 11,
+      "kind": "pad",
+      "position": [
+        -0.517259,
+        0.32483,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-10"
+    },
+    {
+      "id": "plane-2/pad-11",
+      "domain": "plane-2",
+      "slot": 12,
+      "kind": "pad",
+      "position": [
+        -0.679565,
+        0.102713,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-11"
+    },
+    {
+      "id": "plane-2/pad-12",
+      "domain": "plane-2",
+      "slot": 13,
+      "kind": "pad",
+      "position": [
+        0.708912,
+        0.557472,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-12"
+    },
+    {
+      "id": "plane-2/terminal-01",
+      "domain": "plane-2",
+      "slot": 14,
+      "kind": "terminal",
+      "position": [
+        -0.773,
+        0.17,
+        0.253
+      ],
+      "node": "anchor.plane-2.terminal-01"
+    },
+    {
+      "id": "plane-2/pad-13",
+      "domain": "plane-2",
+      "slot": 15,
+      "kind": "pad",
+      "position": [
+        -0.805423,
+        0.235221,
+        0.252
+      ],
+      "node": "anchor.plane-2.pad-13"
+    },
+    {
+      "id": "plane-2/overflow-00",
+      "domain": "plane-2",
+      "kind": "overflow",
+      "position": [
+        0.965,
+        1.42,
+        0.25
+      ],
+      "node": "anchor.plane-2.overflow-00"
+    },
+    {
+      "id": "plane-3/pad-00",
+      "domain": "plane-3",
+      "slot": 0,
+      "kind": "pad",
+      "position": [
+        0.24378,
+        0.784295,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-00"
+    },
+    {
+      "id": "plane-3/pad-01",
+      "domain": "plane-3",
+      "slot": 1,
+      "kind": "pad",
+      "position": [
+        0.438082,
+        1.039498,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-01"
+    },
+    {
+      "id": "plane-3/pad-02",
+      "domain": "plane-3",
+      "slot": 2,
+      "kind": "pad",
+      "position": [
+        0.389053,
+        0.870918,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-02"
+    },
+    {
+      "id": "plane-3/pad-03",
+      "domain": "plane-3",
+      "slot": 3,
+      "kind": "pad",
+      "position": [
+        0.476257,
+        1.019192,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-03"
+    },
+    {
+      "id": "plane-3/terminal-00",
+      "domain": "plane-3",
+      "slot": 4,
+      "kind": "terminal",
+      "position": [
+        0.659,
+        1.05,
+        0.003
+      ],
+      "node": "anchor.plane-3.terminal-00"
+    },
+    {
+      "id": "plane-3/pad-04",
+      "domain": "plane-3",
+      "slot": 5,
+      "kind": "pad",
+      "position": [
+        0.673995,
+        1.115902,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-04"
+    },
+    {
+      "id": "plane-3/pad-05",
+      "domain": "plane-3",
+      "slot": 6,
+      "kind": "pad",
+      "position": [
+        0.737075,
+        0.969153,
+        0.002
+      ],
+      "node": "anchor.plane-3.pad-05"
+    },
+    {
+      "id": "plane-3/overflow-00",
+      "domain": "plane-3",
+      "kind": "overflow",
+      "position": [
+        0.965,
+        1.42,
+        0.0
+      ],
+      "node": "anchor.plane-3.overflow-00"
+    },
+    {
+      "id": "plane-4/pad-00",
+      "domain": "plane-4",
+      "slot": 0,
+      "kind": "pad",
+      "position": [
+        -0.183323,
+        0.865947,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-00"
+    },
+    {
+      "id": "plane-4/pad-01",
+      "domain": "plane-4",
+      "slot": 1,
+      "kind": "pad",
+      "position": [
+        0.292242,
+        0.49543,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-01"
+    },
+    {
+      "id": "plane-4/pad-02",
+      "domain": "plane-4",
+      "slot": 2,
+      "kind": "pad",
+      "position": [
+        -0.19815,
+        0.509816,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-02"
+    },
+    {
+      "id": "plane-4/pad-03",
+      "domain": "plane-4",
+      "slot": 3,
+      "kind": "pad",
+      "position": [
+        -0.31698,
+        1.162571,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-03"
+    },
+    {
+      "id": "plane-4/pad-04",
+      "domain": "plane-4",
+      "slot": 4,
+      "kind": "pad",
+      "position": [
+        -0.319674,
+        0.999009,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-04"
+    },
+    {
+      "id": "plane-4/pad-05",
+      "domain": "plane-4",
+      "slot": 5,
+      "kind": "pad",
+      "position": [
+        -0.322575,
+        1.142264,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-05"
+    },
+    {
+      "id": "plane-4/pad-06",
+      "domain": "plane-4",
+      "slot": 6,
+      "kind": "pad",
+      "position": [
+        -0.313125,
+        0.261412,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-06"
+    },
+    {
+      "id": "plane-4/terminal-00",
+      "domain": "plane-4",
+      "slot": 7,
+      "kind": "terminal",
+      "position": [
+        -0.345,
+        1.17,
+        -0.247
+      ],
+      "node": "anchor.plane-4.terminal-00"
+    },
+    {
+      "id": "plane-4/pad-07",
+      "domain": "plane-4",
+      "slot": 8,
+      "kind": "pad",
+      "position": [
+        -0.345078,
+        0.426359,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-07"
+    },
+    {
+      "id": "plane-4/pad-08",
+      "domain": "plane-4",
+      "slot": 9,
+      "kind": "pad",
+      "position": [
+        0.414471,
+        0.807587,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-08"
+    },
+    {
+      "id": "plane-4/pad-09",
+      "domain": "plane-4",
+      "slot": 10,
+      "kind": "pad",
+      "position": [
+        -0.409843,
+        1.033861,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-09"
+    },
+    {
+      "id": "plane-4/pad-10",
+      "domain": "plane-4",
+      "slot": 11,
+      "kind": "pad",
+      "position": [
+        0.426749,
+        0.768567,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-10"
+    },
+    {
+      "id": "plane-4/pad-11",
+      "domain": "plane-4",
+      "slot": 12,
+      "kind": "pad",
+      "position": [
+        -0.399059,
+        0.42594,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-11"
+    },
+    {
+      "id": "plane-4/pad-12",
+      "domain": "plane-4",
+      "slot": 13,
+      "kind": "pad",
+      "position": [
+        -0.43283,
+        1.115485,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-12"
+    },
+    {
+      "id": "plane-4/pad-13",
+      "domain": "plane-4",
+      "slot": 14,
+      "kind": "pad",
+      "position": [
+        0.471397,
+        0.654836,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-13"
+    },
+    {
+      "id": "plane-4/pad-14",
+      "domain": "plane-4",
+      "slot": 15,
+      "kind": "pad",
+      "position": [
+        -0.490744,
+        0.416742,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-14"
+    },
+    {
+      "id": "plane-4/pad-15",
+      "domain": "plane-4",
+      "slot": 16,
+      "kind": "pad",
+      "position": [
+        -0.521639,
+        1.256127,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-15"
+    },
+    {
+      "id": "plane-4/pad-16",
+      "domain": "plane-4",
+      "slot": 17,
+      "kind": "pad",
+      "position": [
+        -0.523096,
+        0.422341,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-16"
+    },
+    {
+      "id": "plane-4/pad-17",
+      "domain": "plane-4",
+      "slot": 18,
+      "kind": "pad",
+      "position": [
+        0.616767,
+        0.615756,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-17"
+    },
+    {
+      "id": "plane-4/pad-18",
+      "domain": "plane-4",
+      "slot": 19,
+      "kind": "pad",
+      "position": [
+        0.637232,
+        0.711949,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-18"
+    },
+    {
+      "id": "plane-4/terminal-01",
+      "domain": "plane-4",
+      "slot": 20,
+      "kind": "terminal",
+      "position": [
+        0.67,
+        0.785,
+        -0.247
+      ],
+      "node": "anchor.plane-4.terminal-01"
+    },
+    {
+      "id": "plane-4/pad-19",
+      "domain": "plane-4",
+      "slot": 21,
+      "kind": "pad",
+      "position": [
+        -0.637928,
+        0.292117,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-19"
+    },
+    {
+      "id": "plane-4/terminal-02",
+      "domain": "plane-4",
+      "slot": 22,
+      "kind": "terminal",
+      "position": [
+        -0.713,
+        0.22,
+        -0.247
+      ],
+      "node": "anchor.plane-4.terminal-02"
+    },
+    {
+      "id": "plane-4/pad-20",
+      "domain": "plane-4",
+      "slot": 23,
+      "kind": "pad",
+      "position": [
+        -0.743607,
+        0.142476,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-20"
+    },
+    {
+      "id": "plane-4/pad-21",
+      "domain": "plane-4",
+      "slot": 24,
+      "kind": "pad",
+      "position": [
+        0.752901,
+        0.883337,
+        -0.248
+      ],
+      "node": "anchor.plane-4.pad-21"
+    },
+    {
+      "id": "plane-4/overflow-00",
+      "domain": "plane-4",
+      "kind": "overflow",
+      "position": [
+        0.965,
+        1.42,
+        -0.25
+      ],
+      "node": "anchor.plane-4.overflow-00"
+    },
+    {
+      "id": "plane-5/pad-00",
+      "domain": "plane-5",
+      "slot": 0,
+      "kind": "pad",
+      "position": [
+        0.392538,
+        1.169511,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-00"
+    },
+    {
+      "id": "plane-5/pad-01",
+      "domain": "plane-5",
+      "slot": 1,
+      "kind": "pad",
+      "position": [
+        0.410239,
+        1.004548,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-01"
+    },
+    {
+      "id": "plane-5/pad-02",
+      "domain": "plane-5",
+      "slot": 2,
+      "kind": "pad",
+      "position": [
+        -0.412333,
+        0.772006,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-02"
+    },
+    {
+      "id": "plane-5/pad-03",
+      "domain": "plane-5",
+      "slot": 3,
+      "kind": "pad",
+      "position": [
+        0.429336,
+        1.158658,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-03"
+    },
+    {
+      "id": "plane-5/pad-04",
+      "domain": "plane-5",
+      "slot": 4,
+      "kind": "pad",
+      "position": [
+        -0.42855,
+        0.941556,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-04"
+    },
+    {
+      "id": "plane-5/pad-05",
+      "domain": "plane-5",
+      "slot": 5,
+      "kind": "pad",
+      "position": [
+        0.520707,
+        1.036555,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-05"
+    },
+    {
+      "id": "plane-5/pad-06",
+      "domain": "plane-5",
+      "slot": 6,
+      "kind": "pad",
+      "position": [
+        -0.495421,
+        0.932929,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-06"
+    },
+    {
+      "id": "plane-5/pad-07",
+      "domain": "plane-5",
+      "slot": 7,
+      "kind": "pad",
+      "position": [
+        -0.560716,
+        0.765342,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-07"
+    },
+    {
+      "id": "plane-5/terminal-00",
+      "domain": "plane-5",
+      "slot": 8,
+      "kind": "terminal",
+      "position": [
+        0.589,
+        1.24,
+        -0.497
+      ],
+      "node": "anchor.plane-5.terminal-00"
+    },
+    {
+      "id": "plane-5/pad-08",
+      "domain": "plane-5",
+      "slot": 9,
+      "kind": "pad",
+      "position": [
+        0.681319,
+        1.301195,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-08"
+    },
+    {
+      "id": "plane-5/pad-09",
+      "domain": "plane-5",
+      "slot": 10,
+      "kind": "pad",
+      "position": [
+        0.699298,
+        1.299078,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-09"
+    },
+    {
+      "id": "plane-5/pad-10",
+      "domain": "plane-5",
+      "slot": 11,
+      "kind": "pad",
+      "position": [
+        -0.674517,
+        0.983553,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-10"
+    },
+    {
+      "id": "plane-5/terminal-01",
+      "domain": "plane-5",
+      "slot": 12,
+      "kind": "terminal",
+      "position": [
+        -0.689,
+        0.93,
+        -0.497
+      ],
+      "node": "anchor.plane-5.terminal-01"
+    },
+    {
+      "id": "plane-5/pad-11",
+      "domain": "plane-5",
+      "slot": 13,
+      "kind": "pad",
+      "position": [
+        -0.787441,
+        1.024767,
+        -0.498
+      ],
+      "node": "anchor.plane-5.pad-11"
+    },
+    {
+      "id": "plane-5/overflow-00",
+      "domain": "plane-5",
+      "kind": "overflow",
+      "position": [
+        0.965,
+        1.42,
+        -0.5
+      ],
+      "node": "anchor.plane-5.overflow-00"
+    }
+  ],
+  "supportGeometry": [
+    {
+      "node": "ground-markings.floor-circuit",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.bracket",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.companion",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.fine",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.ghost",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.primary",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.rings",
+      "semantic": false
+    },
+    {
+      "node": "plane-1.terminal-centers",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.bracket",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.companion",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.fine",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.ghost",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.primary",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.rings",
+      "semantic": false
+    },
+    {
+      "node": "plane-2.terminal-centers",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.bracket",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.fine",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.ghost",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.primary",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.rings",
+      "semantic": false
+    },
+    {
+      "node": "plane-3.terminal-centers",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.bracket",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.companion",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.fine",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.ghost",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.primary",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.rings",
+      "semantic": false
+    },
+    {
+      "node": "plane-4.terminal-centers",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.bracket",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.companion",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.fine",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.ghost",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.primary",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.rings",
+      "semantic": false
+    },
+    {
+      "node": "plane-5.terminal-centers",
+      "semantic": false
+    },
+    {
+      "node": "root-plane.fine-root",
+      "semantic": false
+    },
+    {
+      "node": "root-plane.root",
+      "semantic": false
+    },
+    {
+      "node": "state-hell.filament",
+      "semantic": false
+    },
+    {
+      "node": "state-hell.ring-echo",
+      "semantic": false
+    },
+    {
+      "node": "state-hell.shards",
+      "semantic": false
+    },
+    {
+      "node": "trunk.crown-center",
+      "semantic": false
+    },
+    {
+      "node": "trunk.crown-ring",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-0",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-1",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-2",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-3",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-4",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-5",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-6",
+      "semantic": false
+    },
+    {
+      "node": "trunk.trace-7",
+      "semantic": false
+    }
+  ]
+}

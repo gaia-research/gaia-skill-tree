@@ -105,7 +105,7 @@ An **attachment domain** is a named group of anchors with an order and a capacit
 
 Anchor `kind` is one of `terminal`, `pad`, `junction`, `root`, `overflow`. Domain `kind` is one of `depth-plane`, `ground-plane`, `branch`, `canopy`, `root`.
 
-The format is validated by `scripts/motion/check_scene_anchors.py` against `scripts/motion/scene-anchors.v0.schema.json`, both delivered in the same PR as this file and not yet exercised against a real export. Exit 0 is clean, 1 is any failure, 2 is unreadable or unusable input, including an unreadable placement file. JSON is parsed strictly: `NaN` and `Infinity` are rejected. The rules:
+The format is validated by `scripts/motion/check_scene_anchors.py` against `scripts/motion/scene-anchors.v0.schema.json`, both delivered in the same PR as this file. The Arbor candidate in `docs/assets/canon/arbor/` is the one real export it has been run against (exit 0). Exit 0 is clean, 1 is any failure, 2 is unreadable or unusable input, including an unreadable placement file. JSON is parsed strictly: `NaN` and `Infinity` are rejected. The rules:
 
 1. The file is valid against the schema: no unknown keys at any level, `source.glb.sha256` and `bytes` required, `slotOrder` required on every domain, the camera size term bound to its projection, and `slot` required on every anchor except `overflow` and forbidden on it.
 2. No forbidden graph key (`edges`, `edge`, `skills`, `skill`, `skillId`, `rank`, `level`, `trust`, `trustMagnitude`, `stamp`, `prerequisites`) at any depth, reported by name. With `--glb`, every `extras` object in the GLB is scanned the same way; the rest of the GLB is not.
@@ -197,12 +197,14 @@ Budgets come from a measured baseline of the real export plus a real-device fram
 
 | Metric | Full scene | Reduced scene | Poster |
 |---|---|---|---|
-| Bytes: raw, gzip, brotli | pending export measurement | pending export measurement | A1 plate candidates, raw: 59,152 (1600 × 1200) and 51,344 (900 × 1200), from `gaia-research` PR 338 |
-| Vertices and triangles | pending export measurement | pending export measurement | not applicable |
-| Meshes (draw-call proxy) | pending export measurement | pending export measurement | not applicable |
-| Materials and textures | pending export measurement | pending export measurement | not applicable |
-| Frame time, real phone | pending export measurement | pending export measurement | not applicable |
-| Frame time, real desktop GPU | pending export measurement | pending export measurement | not applicable |
+| Bytes: raw, gzip, brotli | 293,424 / 55,194 / 36,271 | not built | A1 plate candidates, raw: 59,152 (1600 × 1200) and 51,344 (900 × 1200), from `gaia-research` PR 338 |
+| Vertices and triangles | 9,068 / 6,098 | not built | not applicable |
+| Meshes (draw-call proxy) | 50 | not built | not applicable |
+| Materials and textures | 21 materials, 0 textures, 0 images | not built | not applicable |
+| Frame time, real phone | not measured (needs a runtime) | not built | not applicable |
+| Frame time, real desktop GPU | not measured (needs a runtime) | not built | not applicable |
+
+The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `bce22b6fd40649c2366ea69499014b762183268c2bd9034dcb727d908ea9b768`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 36 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The new posters are 67,938 (Heaven), 80,072 (Hell) and 68,532 (Ultra) bytes at 1600 × 1200.
 
 ## 9. Tree-Specific Rules: Arbor
 
@@ -246,9 +248,27 @@ The values come from `gaia-research/gaia-skill-heaven` at `39b6489` (`packages/s
 
 One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN.md` lists the rose value while `system.css`, the stylesheet the site imports, sets amber. This contract follows `system.css` (amber) for the surface hue and the inverted-spectrum rule for the band. The Hell band's own hues (rust, umber, olive, amber, teal) have no source values in the reference, so none are stated here; they are read from the A1 Hell materials once the source file is available.
 
-No Heaven or Ultra render exists. Whether the A1 Hell materials match these values is unmeasured until the source files are on this machine.
+**Arbor candidate package** (`docs/assets/canon/arbor/`, referenced by no page). One GLB in the Heaven state, one anchors file, and posters of all three states. Anchors are the branch-end rings (`terminal`) and the small pads on secondary traces (`pad`) on the five depth planes: 76 slots in all (14, 16, 7, 25 and 14 from back plane to front) plus one `overflow` anchor per plane, placed by the lane lead inside the top-right bracket corner as a candidate position. Slot order is `trunk-outward`. The trunk crown ring, roots, brackets and floor markings are support geometry. The Hell-only meshes ship in the same GLB as nodes named `state-hell.*`, which the runtime shows only in Hell.
 
-**Pending.** The source files are not on this machine yet. Anchor counts, positions, triangle counts and byte budgets are pending export measurement. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
+The GLB carries Heaven materials only. The runtime applies the other states by material role:
+
+| Role | Heaven | Hell (A1 values, unchanged) | Ultra |
+|---|---|---|---|
+| Trunk traces 0 to 7 | dim, violet, blue, cyan, mint, rose, magenta, dim: the spectrum as split light | `#202020`, centre pair `#181719` | as Heaven, traces 0 and 7 take the red edge |
+| Primary branches | violet | `#181719` | as Heaven |
+| Companion | blue | `#545154` | as Heaven |
+| Fine | dim | `#615d5c` | as Heaven |
+| Ghost, fine root, bracket | faint (`#67635f`, hairline use) | `#8f8985`, `#696363`, `#c1b9b4` | as Heaven |
+| Rings | cyan | `#c2181d` | gold highlight |
+| Terminal centres | bone | `#272123` | gold highlight |
+| Root | blue | `#242324` | as Heaven |
+| Floor circuit | card | `#c98987` | as Heaven |
+| Ground, centre to edge | panel to void | `#e0dbd4` to paper | as Heaven |
+| Hell-only filament, ring echo, shards | hidden | `#c2181d`, `#d87a78`, `#252324` | hidden |
+
+Two things in the Hell column need a founder look. The A1 Hell look uses a hand-chosen red for rings and filament, while the band rule says no red is applied by hand; the ruling also says the Hell plate is correct, so it is kept exactly and the tension is recorded. And the A1 Hell hues are greys and reds, not the rust, umber, olive, amber and teal the band rule names. The Heaven and Ultra role assignments are the lane lead's candidate reading of the band rules.
+
+**Pending.** The reduced scene (rung 2) is not built, and frame time is unmeasured. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
 
 ## 10. Tree-Specific Rules: Yggdrasil
 

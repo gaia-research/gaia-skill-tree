@@ -26,7 +26,7 @@ Nothing here appears on the live site. Putting it there is the web lane's work, 
 | HEAD SHA | see Receipts for the SHA each check ran against |
 | Verification receipt | see Receipts |
 | Terra receipt | round 1 at `219d1c91a`: **FAIL**, 4 critical, 8 major, 1 minor; all fixed. Re-check 1 (at `901807d4a`) hung and was killed by the Lead; re-check 2 (at `09191eca0`, 10 minute cap) hung and was killed at 600 s. **No independent PASS exists.** |
-| State | Deliverables 1 and 2: `READY FOR REVIEW` (lead-judged, no independent PASS). Deliverables 3 to 5: `BLOCKED: drive sources`. PR stays a draft while 3 to 5 are pending; the Lead can ask for it to be marked ready to land 1 and 2 on their own. |
+| State | Deliverables 1 and 2 and the measurement tool: `READY FOR REVIEW` (lead-judged, no independent PASS). Deliverable 3 (Arbor export, anchors, measurement) and the stills of deliverables 4 and 5: produced, lead visual stamp given, code not yet Terra-reviewed. Orbit clip: not started, checkpoint given first. Sources arrived 2026-11-27 about 20:49; all three hashes match `gaia-research` PR 338. |
 
 **The blocker, precisely.** The A1 Blender sources exist only in the founder's Drive archive (gaia-research PR #338, "Editable sources"). No copy is on this machine (searched Spotlight and the worktrees, archive, Documents and Downloads for `*.blend`, `*.glb`, `*.gltf`: none). `rclone lsd Gdrive:` still fails with `invalid_grant` at 16:55. Per update 1, I do not work around it. Either of these unblocks the lane:
 
@@ -125,8 +125,27 @@ Founder ruling 2026-11-27, ~17:35 as the Lead's message gives it (relayed by the
 | FR-3 | Founder palette ruling, 2026-11-27 evening (verbatim in CAMPAIGN.md; values in the campaign's `ARBOR-PALETTE.update.md`) | Arbor's green standard look is wrong; Arbor uses Heaven, Hell and Ultra | applied | Contract section 9 gains "Palette and states": Heaven is the default, green is retired, one anchors file for all states, linear values for Blender materials. Deliverable 5 becomes Heaven then Hell (Ultra if time). Open question 2 reworded. Loaded the `impeccable` skill as instructed; the change is contract text only, so no page or token file is touched here (P1-WEB owns the tokens). The parity poster (deliverable 4) now compares against the A1 Hell plate, since the green plate is no longer a valid reference. |
 | FR-3a | Hell surface hue conflict in the reference (`DESIGN.md` rose against `system.css` amber) | Two sources disagree | **flagged, not resolved** | Followed the Lead's instruction: `system.css` amber for the surface hue, inverted-spectrum rule for the band. Recorded in the contract. Founder may overrule. |
 | FR-3b | Same ruling | The Hell band hues (rust, umber, olive, amber, teal) have no values in the reference; the palette values were read by the Lead, not by this lane | open | No value invented. To be read from the A1 Hell materials once the source file arrives. |
+| FR-4 | Founder ruling, 2026-11-27 evening: visual work is approved by the Claude lead's own eyes, not Terra | Terra reviews code only | applied | See "Visual stamp". No image is sent to Terra. |
+| L6 | Arbor export design (lead) | Which points are anchors, and where overflow sits | decided as candidate | Branch-end rings and secondary-trace pads on the five depth planes are anchors (76 slots). The trunk crown ring is support geometry, not a slot: no domain kind fits a one-slot trunk group. Overflow anchors sit inside the top-right bracket corner at each plane's depth; A1 authored no such point, so this is a lead-chosen position the founder may move before a gold stamp. |
+| L7 | Hell state against the band rule | A1 Hell uses hand-chosen red and grey; the palette rule says inverted spectrum, no red by hand | **flagged to founder, not changed** | The ruling says the Hell plate is correct, so it is kept exactly (parity measured). The contract records the tension. Closes FR-3b: the Hell values are the A1 script's, not invented. |
+| L8 | One GLB or three | Open question 2 is still the founder's | candidate choice | One GLB in the Heaven state carrying the Hell-only meshes as `state-hell.*` nodes; other states are applied by material role at runtime (table in the contract). Smallest package, one anchors file. |
+| L9 | Who rendered | Update 1 says workers implement | deviation, recorded | Worker C (Sonnet, medium) built the scene, anchors, export and the 400 x 300 renders. The lead ran the 800 and 1600 renders and assembled the posters directly: three short calls on the one Blender instance, and the ruling needs the lead looking at each frame anyway. |
 | L5 | Lead probe after the ordering ruling | Rule 15 caught a placement sorted by full skill ID but let one sorted by skill name (after the `/`) pass | fixed | The ruling says alphabetical, not only ID order. Rule 15 now checks ID and name, as bytes and case-insensitively |
 | L3 | Lead review of Worker A's draft | Status header said the contract moves no asset into `docs/assets/`, while this PR plans derivatives there | fixed | Reworded to "wires no asset into a page" |
+
+## Visual stamp
+
+Lead (Claude Fable 5.2), 2026-11-27 about 21:00, looking at the actual files with the Read tool. World: Arbor. All frames from the reference camera (orthographic, 9 degrees yaw).
+
+| Looked at | Width | Verdict | Changed after looking |
+|---|---|---|---|
+| `heaven-400.png`, `heaven-800.png` (scratch), then `docs/assets/canon/arbor/arbor-heaven-1600x1200.webp` | 400, 800, 1600 | **approved as candidate.** The trunk reads as split light, eight thin rules in spectrum order on charcoal; violet branches and cyan rings carry the silhouette; nothing is a gradient fill. Weak point: the blue roots are the heaviest mass in the frame and the faint secondary traces sit close to the ground value at small sizes. | nothing |
+| `arbor-hell-1600x1200.webp`, beside the A1 Hell plate, plus a per-pixel difference image | 1600 | **approved: matches A1.** Same geometry, shards, filament and ring echoes. Difference is confined to line edges (mean 1.1 to 1.8 of 255 per channel; 0.59% of pixels differ by more than 24), so no element moved. | nothing |
+| `arbor-ultra-1600x1200.webp` | 1600 | **approved as candidate, weakest of the three.** Gold rings read as a highlight. The two red outer trunk traces are short and read a little like error marks; a founder look is wanted before this state goes further. | nothing |
+| `arbor-anchors-overlay-1600x1200.webp` | 1600 | **approved as a review aid.** Every marker sits on its ring or pad; the five overflow squares stack in the top-right bracket. A few labels overlap where pads cluster. | nothing |
+| `arbor-hell-parity-1600x640.webp` | 1600 | **approved as a review aid.** | nothing |
+
+The green A1 standard plate was not rendered or exported. The founder's preview is the final stamp.
 
 ## Receipts
 
