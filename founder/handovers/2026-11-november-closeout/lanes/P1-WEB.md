@@ -91,6 +91,10 @@ Lead copy note: the Home plate reads "Updated <date>" (the data's generation dat
 | Explore | The nav's Explore is the Tree Explorer page (`/graph/`), as in the prototype. `?field=1` on Home still opens the tree. The old explorer (`skill-graph.js`) is no longer loaded by Home. | The board separates the Tree Explorer page from the full-screen 3D view. |
 | Tree Explorer on narrow screens | The skill rail moves below the stage; the board hides it. | Hiding it removed the only skill list from a phone. |
 | OG cards | The generator writes the Share board's card with the skill's medallion in the crest. | A build cannot fetch a portrait; the browser share view shows the portrait. |
+| Rive deliverables (Rive paused, Lead note 2026-11-27) | R3: Lucy's 24 s rest loop plays in the Observatory's Skill Heaven room where motion is welcome; the built page and reduced motion show her poster. R1: the nav lens glyph stays the stamped SVG drawn from tokens and takes the Rive spec's motion in CSS (600 ms expo-out). The `to_arbor` / `to_ygg` WebM transitions are not used. | The posters and transitions bake in the retired green for Arbor; the overlay proves the SVG geometry is the Rive geometry. |
+| Terra code review (update 4) | **No result.** Two runs (`pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p`), the second narrowed to five files, each passed the 10-minute cap with no output and were stopped. No finding exists to accept or reject. | Not self-accepted as a pass. In its place the lane owner checked every trusted-markup call site in the new views (constants, or the provenance module's escaped output) and the redaction paths of the share view, the 3D field and the Tree Explorer. **For the Lead: re-run Terra when the machine is free, or accept CI plus this check.** |
+| Local full Python suite | Not obtained: three runs aborted on timeouts in tests outside this lane (`tests/steward/prmaintenance`, `tests/cli/test_dev_evidence_benchmark.py`, then plain compute in `origin.py`) on a saturated machine. | Read the full suite from CI on PR #2543. Locally: every `tests/*.js` file passes, and the Python groups for SEO, page script loading, cache-busting, evidence provenance, OG, profiles, posts, badges and colour tokens pass. |
+| Legacy modules still under test | `leaderboard.js`, `heroes.js`, `changelog.js`, `named-skills.js`, `evidence-library.js`, `skill-graph.js`, `skill-explorer.js` are loaded by no ported page but are still read by tests (and the `samples/` pages). Left in place. | Removing them means retiring or rewriting those tests, which is a decision about coverage, not a cleanup. **For the Lead.** |
 | Arbor canon package (`docs/assets/canon/arbor/`, merged from the Blender lane) | **Not wired in this PR.** | Binding needs the projection's per-domain order, which the contract leaves to #1736; the anchors file is marked `candidate`; and it replaces the stamped Arbor scene's drawing. Stated to the Lead in the checkpoint as the next unit. |
 
 ### Visual stamps (lane owner looked at the rendered page)
@@ -121,7 +125,19 @@ Lead copy note: the Home plate reads "Updated <date>" (the data's generation dat
 | `/meta/reports/2026-10-31-…`, `2026-05-25-…`, `2026-08-10-…` | Yggdrasil and Arbor | 1440, 390 | Paper inside the shell; nav dropdown and phone menu work. | Nav was not fixed without `styles.css`: stated in `paper-shell.css`. |
 | Whole-site pass after the list: 24 routes at 1440 and 390 in Yggdrasil, 12 at 1440 in Arbor (contact sheets) | both | 1440, 390 | Stamped. | Found Home throwing on mount after a refactor (fixed, `e6ecb5c57`) and the Trust Ledger table breaking names at 390 (fixed). |
 
+| `/observatory/` Skill Heaven room | Yggdrasil | 1440 | Lucy's rest loop plays (video ready, not paused). | None. |
+| Deployed preview, `/` with the phone menu open | Yggdrasil | 390 | The menu opens fully on the deployed build; 0 console errors. | None. |
+
 Console: 0 errors and 0 warnings on every route above in the worlds and widths listed, at the commit that last touched it.
+
+### Receipts (update 4, at `b5ac9bc12` unless stated)
+
+- **PR:** [#2543](https://github.com/gaia-research/gaia-skill-tree/pull/2543), `design/nov26-atlas` into `dev/november-2026-cosmetics`, ready, unmerged.
+- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `b5ac9bc12` (Actions run 46030874594, success); `/graph/` serves the Tree Explorer.
+- **Build:** `python scripts/build_docs.py --check` exit 0, "Documentation is up to date". Its diff lines are all warn-only classes: badges, trending and 348 OG cards (expected: the generator now writes the Share board's card and generated OG files are not committed). The files the check rewrote were restored.
+- **Prerender:** `node scripts/atlas/prerender.mjs --check` exit 0, 97 pages.
+- **Guards:** `check_hex_colors.py` OK, `check_nav_mounts.py` OK, `check_rank_vocabulary.py` OK (pre-existing allowlisted hits only).
+- **Tests:** every `tests/*.js` file passes. Python: see the ledger row on the full suite.
 
 ---
 
