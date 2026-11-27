@@ -174,7 +174,7 @@ def rank_badge_html(level: str, variant: str = "stars", size: str = "md", label:
     if size not in ("sm", "md", "lg"):
         size = "md"
     chip_label = label if label is not None else f"{n}★"
-    aria = f"Rank {n} of 6"
+    aria = f"{n} star" if n == 1 else f"{n} stars"
 
     def _chip() -> str:
         return f'<span class="rank-badge__chip">{html.escape(chip_label)}</span>'

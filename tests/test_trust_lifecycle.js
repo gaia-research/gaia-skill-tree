@@ -46,7 +46,7 @@ test('real producer scoped challenge preserves baseline and avoids Origin contes
   assert.match(html, /data-chip="open-scoped"[^>]*>.*?Scoped challenge/);
   assert.match(html, /<details class="lc-bout__details">/);
   assert.match(html, /data-event="verified-publication"/);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, published baseline"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, published baseline"/);
   assert.match(html, /<span class="lc-meter" data-kind="current-baseline"/);
   assert.match(html, /<span class="lc-num">72<\/span>/);
 });
@@ -144,11 +144,14 @@ test('mount clears invalid inputs and renders accessible native section', () => 
 
 test('native Explorer entrypoint and sections remain wired', () => {
   const explorer = fs.readFileSync(path.join(__dirname, '../docs/js/skill-explorer.js'), 'utf8');
-  const named = fs.readFileSync(path.join(__dirname, '../docs/named/index.html'), 'utf8');
+  // The Explorer opens from Home; a skill's own page is the dossier. Both carry the lifecycle module.
+  const home = fs.readFileSync(path.join(__dirname, '../docs/index.html'), 'utf8');
+  const dossier = fs.readFileSync(path.join(__dirname, '../docs/named/report.html'), 'utf8');
   assert.match(explorer, /_safeRender\('Trust Lifecycle', 'se-tm'/);
   assert.match(explorer, /renderLifecycleSection\('se-tm', ns\)/);
   for (const section of ['Install', 'Docs', 'Upgrade', 'Timeline']) assert.ok(explorer.includes("_safeRender('" + section + "'"));
-  for (const file of ['named-skills.js', 'trust-lifecycle.js', 'skill-explorer.js']) assert.ok(named.includes(file));
+  for (const file of ['trust-lifecycle.js', 'skill-explorer.js']) assert.ok(home.includes(file));
+  assert.ok(dossier.includes('trust-lifecycle.js'));
 });
 
 // ── Defect 1: baseline/decision must agree with the Explorer hero TM ────────
@@ -319,7 +322,7 @@ test('approved decision renders numeric standing, incumbent and empty challenge 
   assert.equal(vm.origin.status, 'held');
   assert.equal(vm.activeChallengesCount, 0);
   const html = lifecycle.renderTrustLifecycleHtml(vm);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, approved decision"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, approved decision"/);
   assert.match(html, /<span class="lc-meter" data-kind="approved-decision"/);
   assert.match(html, /@author/);
   assert.match(html, /data-lc-state="clear"/);
@@ -369,7 +372,7 @@ test('technical resolution renders Class B proof distinct from pending recalibra
   assert.notEqual(vm.standing.recalibrationPending, null);
   assert.match(vm.standing.recalibrationPending.reason, /recalibration pending/);
   const html = lifecycle.renderTrustLifecycleHtml(vm);
-  assert.match(html, /aria-label="Trust Magnitude 72, 3 of 6 stars, approved decision, recalibration pending"/);
+  assert.match(html, /aria-label="Trust Magnitude 72, 3 stars, approved decision, recalibration pending"/);
   assert.match(html, /<span class="lc-meter" data-kind="approved-decision" data-recal=""/);
   assert.match(html, /Technical resolution recorded; trust recalibration pending\./);
   assert.match(html, /Resolution proof/);

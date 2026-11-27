@@ -184,7 +184,9 @@
     const ceiling = CEILING[grade] || 1;
     const breakdown = Object.keys(state.breakdown).filter(function (k) { return state.breakdown[k] > 0; }).sort(function (a, b) { return state.breakdown[b] - state.breakdown[a]; });
     const most = Math.max.apply(null, [1].concat(breakdown.map(function (k) { return state.breakdown[k]; })));
-    const evidence = entry.evidence || [];
+    // One renderer names where an evidence row came from, on every surface (evidence-provenance.js).
+    const P = window.GaiaEvidenceProvenance;
+    const evidence = P.markDuplicates(entry.evidence || []);
     const timeline = (entry.timeline || []).slice().reverse();
     const shownEvents = state.allEvents ? timeline : timeline.slice(0, JOURNEY);
     const prereqs = (state.generic.prerequisites || []).map(function (id) { return (state.reg.generics[id] || {}).name || id; });
@@ -217,12 +219,12 @@
           <div class="blk-head"><h2 class="h2" id="ev-h">Evidence</h2><span class="hud">${evidence.length} ${evidence.length === 1 ? 'row' : 'rows'}</span></div>
           ${evidence.length ? html`<div role="list">${evidence.map(function (e) {
             const g = GRADE_NAME[e.grade] ? e.grade : '-';
-            const source = String(e.source || '');
+            const d = P.describe(e);
             return html`<div class="ev-row" role="listitem">
               <span class="metal ev-metal" data-g="${g}">${GRADE_NAME[g]}</span>
-              <span class="stack gap-1"><span class="evt" data-t="${e.type || ''}">${e.type || 'unspecified'}</span><span class="fine">${A.fmtDate(e.date)}</span></span>
-              <span class="stack gap-1 c3"><span class="src">${source.replace(/^https?:\/\//, '')}</span><span class="fine">${e.notes || ''}</span></span>
-              <span class="c4">${/^https:\/\//.test(source) ? html`<a class="link ev-open" href="${source}" rel="noopener">Inspect</a>` : ''}</span>
+              <span class="stack gap-1"><span class="evt" data-t="${d.type}">${d.typeLabel}</span><span class="fine">${A.raw(P.renderDate(e))}</span></span>
+              <span class="stack gap-1 c3">${A.raw(P.renderSource(e))}<span class="fine ev-facts">${A.raw(P.renderEvaluator(e))}${A.raw(P.renderDuplicate(e))}${e.notes ? html`<span>${e.notes}</span>` : ''}</span></span>
+              <span class="c4">${d.href ? html`<a class="link ev-open" href="${d.href}" rel="noopener noreferrer">Inspect</a>` : ''}</span>
             </div>`;
           })}</div>` : html`<p class="small">No evidence rows are on record for this skill.</p>`}
           <a class="link" href="${A.href('evidence')}">Open the Evidence Library</a>

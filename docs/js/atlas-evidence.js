@@ -27,6 +27,9 @@
   const LENS = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>');
   const TABS = [['evidence', 'Evidence Library', 'evidence'], ['ledger', 'Trust Ledger', 'ledger'], ['method', 'Methodology', 'trust/'], ['challenges', 'Challenges', 'challenges']];
 
+  // One renderer names where an evidence row came from, on every surface (evidence-provenance.js).
+  const P = window.GaiaEvidenceProvenance;
+
   // ── Data ───────────────────────────────────────────────────────────────
   function load() {
     return Promise.all([A.registry(), A.load('ledger')]).then(function (parts) {
@@ -34,13 +37,15 @@
       const rows = [];
       const types = {};
       reg.skills.forEach(function (s) {
-        ((s.entry && s.entry.evidence) || []).forEach(function (e) {
+        P.markDuplicates((s.entry && s.entry.evidence) || []).forEach(function (e) {
           const grade = GRADE_NAME[e.grade] && e.grade !== '-' ? e.grade : '-';
           const type = e.type || 'unspecified';
           types[type] = (types[type] || 0) + 1;
           rows.push({
-            grade: grade, type: type, date: String(e.date || ''),
+            grade: grade, type: type, typeRecorded: e.type, date: String(e.date || ''),
             src: s.redacted ? '' : String(e.source || ''), notes: s.redacted ? '' : String(e.notes || ''),
+            // The recorded row, for the shared provenance renderer. Withheld with the source until the skill is named.
+            ev: s.redacted ? null : e,
             id: s.id, slug: s.slug, lv: s.lv, br: s.br, redacted: s.redacted,
           });
         });
@@ -119,11 +124,11 @@
                 : html`<a class="sk-name ev-skill" data-l="${e.lv}" data-b="${e.br === 'unique' ? 'unique' : 'suite'}" href="${A.href('dossier', { id: e.id })}">/${e.slug}</a>`;
               const source = e.redacted
                 ? html`<span class="fine">Source and notes are withheld until this skill is named.</span>`
-                : html`${/^https:\/\//.test(e.src) ? html`<a class="src" href="${e.src}" rel="noopener">${e.src.replace(/^https?:\/\//, '')}</a>` : html`<span class="src">${e.src}</span>`}<span class="fine">${e.notes}</span>`;
+                : html`${A.raw(P.renderSource(e.ev))}<span class="fine ev-facts">${A.raw(P.renderEvaluator(e.ev))}${A.raw(P.renderDuplicate(e.ev))}${e.notes ? html`<span>${e.notes}</span>` : ''}</span>`;
               return html`<div class="row-ev" role="listitem">
                 <span class="metal ev-metal" data-g="${e.grade}">${GRADE_NAME[e.grade]}</span>
-                <span class="stack gap-1">${name}<span class="fine">${A.fmtDate(e.date)}</span></span>
-                <span class="evt ev-type" data-t="${e.type}">${e.type}</span>
+                <span class="stack gap-1">${name}<span class="fine">${e.date ? html`<time datetime="${e.date}">${e.date}</time>` : 'undated'}</span></span>
+                <span class="evt ev-type" data-t="${e.type}">${P.typeLabel(e.typeRecorded)}</span>
                 <span class="stack gap-1 c4">${source}</span>
               </div>`;
             })}</div>

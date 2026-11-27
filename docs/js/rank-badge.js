@@ -13,7 +13,7 @@
  *   - opts.variant  'chip' | 'stars' | 'full'   (default 'chip')
  *   - opts.size     'sm' | 'md' | 'lg'          (default 'md')
  *   - opts.label    string                       (default '<N>★', shown in chip)
- *   - opts.ariaLabel string                      (default 'Rank <N> of 6')
+ *   - opts.ariaLabel string                      (default '<N> stars')
  *   - opts.branch   string                       (derived branch — standard |
  *                                                  suite | unique. Omitted
  *                                                  entirely when unknown —
@@ -65,7 +65,7 @@
     if (variant !== 'chip' && variant !== 'stars' && variant !== 'full') variant = 'chip';
     var size = opts.size || 'md';
     if (size !== 'sm' && size !== 'md' && size !== 'lg') size = 'md';
-    var aria = opts.ariaLabel || ('Rank ' + n + ' of 6');
+    var aria = opts.ariaLabel || (n + (n === 1 ? ' star' : ' stars'));
 
     var inner = '';
     if (variant === 'chip') {
