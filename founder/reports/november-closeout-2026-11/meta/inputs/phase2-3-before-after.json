@@ -1,0 +1,935 @@
+{
+  "totalAppraised": 44,
+  "failuresCount": 0,
+  "frozenTouched": [],
+  "modifiedRegistryFiles": [
+    "registry/named/browser-use/browser-harness.md",
+    "registry/named/firecrawl/firecrawl-skills.md",
+    "registry/named/mattpocock/ask-matt.md",
+    "registry/named/mattpocock/codebase-design.md",
+    "registry/named/mattpocock/diagnosing-bugs.md",
+    "registry/named/mattpocock/domain-modeling.md",
+    "registry/named/mattpocock/git-guardrails-claude-code.md",
+    "registry/named/mattpocock/grilling.md",
+    "registry/named/mattpocock/implement.md",
+    "registry/named/mattpocock/migrate-to-shoehorn.md",
+    "registry/named/mattpocock/resolving-merge-conflicts.md",
+    "registry/named/mattpocock/scaffold-exercises.md",
+    "registry/named/mattpocock/setup-pre-commit.md",
+    "registry/named/mattpocock/tdd.md",
+    "registry/named/mattpocock/teach.md",
+    "registry/named/mattpocock/writing-for-agents.md",
+    "registry/named/obra/brainstorming.md",
+    "registry/named/obra/executing-plans.md",
+    "registry/named/obra/subagent-driven-development.md",
+    "registry/named/obra/systematic-debugging.md",
+    "registry/named/obra/using-git-worktrees.md",
+    "registry/named/obra/verification-before-completion.md",
+    "registry/named/obra/writing-plans.md",
+    "registry/named/pbakaus/impeccable.md",
+    "registry/named/ruvnet/ruflo.md",
+    "registry/named/yonatangross/rag-retrieval.md",
+    "registry/nodes/basic/code-explain.json",
+    "registry/nodes/basic/few-shot-learning.json",
+    "registry/nodes/basic/fine-tune.json",
+    "registry/nodes/basic/image-caption.json",
+    "registry/nodes/basic/issue-triage.json",
+    "registry/nodes/basic/optical-character-recognition.json",
+    "registry/nodes/basic/sentiment-analysis.json",
+    "registry/nodes/basic/text-to-speech.json",
+    "registry/nodes/basic/time-series-forecasting.json",
+    "registry/nodes/basic/vision-qa.json",
+    "registry/nodes/fusion/knowledge-graph-build.json",
+    "registry/nodes/fusion/mcp-server-creation.json",
+    "registry/nodes/fusion/ontology-alignment.json",
+    "registry/nodes/fusion/real-time-voice-assistant.json"
+  ],
+  "nonRegistryDirtyFiles": [
+    ".claude/helpers/graft-hooks.cjs",
+    ".claude/helpers/graft-statusline.cjs",
+    ".claude/settings.json",
+    ".claude/skills/graft/SKILL.md"
+  ],
+  "records": [
+    {
+      "skill": "ruvnet/ruflo",
+      "file": "registry/named/ruvnet/ruflo.md",
+      "before": {
+        "tm": 175.34,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 175.34,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "knowledge-graph-build",
+      "file": "registry/nodes/fusion/knowledge-graph-build.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/ask-matt",
+      "file": "registry/named/mattpocock/ask-matt.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/codebase-design",
+      "file": "registry/named/mattpocock/codebase-design.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/diagnosing-bugs",
+      "file": "registry/named/mattpocock/diagnosing-bugs.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/domain-modeling",
+      "file": "registry/named/mattpocock/domain-modeling.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/git-guardrails-claude-code",
+      "file": "registry/named/mattpocock/git-guardrails-claude-code.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/grilling",
+      "file": "registry/named/mattpocock/grilling.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/implement",
+      "file": "registry/named/mattpocock/implement.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/migrate-to-shoehorn",
+      "file": "registry/named/mattpocock/migrate-to-shoehorn.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/resolving-merge-conflicts",
+      "file": "registry/named/mattpocock/resolving-merge-conflicts.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/scaffold-exercises",
+      "file": "registry/named/mattpocock/scaffold-exercises.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/setup-pre-commit",
+      "file": "registry/named/mattpocock/setup-pre-commit.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/teach",
+      "file": "registry/named/mattpocock/teach.md",
+      "before": {
+        "tm": 44.48,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 44.48,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/writing-for-agents",
+      "file": "registry/named/mattpocock/writing-for-agents.md",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/brainstorming",
+      "file": "registry/named/obra/brainstorming.md",
+      "before": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/executing-plans",
+      "file": "registry/named/obra/executing-plans.md",
+      "before": {
+        "tm": 95.15,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 95.15,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/subagent-driven-development",
+      "file": "registry/named/obra/subagent-driven-development.md",
+      "before": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/systematic-debugging",
+      "file": "registry/named/obra/systematic-debugging.md",
+      "before": {
+        "tm": 65.15,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 65.15,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/using-git-worktrees",
+      "file": "registry/named/obra/using-git-worktrees.md",
+      "before": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/verification-before-completion",
+      "file": "registry/named/obra/verification-before-completion.md",
+      "before": {
+        "tm": 97.81,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 97.81,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "obra/writing-plans",
+      "file": "registry/named/obra/writing-plans.md",
+      "before": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "firecrawl/firecrawl-skills",
+      "file": "registry/named/firecrawl/firecrawl-skills.md",
+      "before": {
+        "tm": 72.86,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 72.86,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "pbakaus/impeccable",
+      "file": "registry/named/pbakaus/impeccable.md",
+      "before": {
+        "tm": 171.27,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 171.27,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "code-explain",
+      "file": "registry/nodes/basic/code-explain.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "few-shot-learning",
+      "file": "registry/nodes/basic/few-shot-learning.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "fine-tune",
+      "file": "registry/nodes/basic/fine-tune.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "image-caption",
+      "file": "registry/nodes/basic/image-caption.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "issue-triage",
+      "file": "registry/nodes/basic/issue-triage.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "optical-character-recognition",
+      "file": "registry/nodes/basic/optical-character-recognition.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "sentiment-analysis",
+      "file": "registry/nodes/basic/sentiment-analysis.json",
+      "before": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "text-to-speech",
+      "file": "registry/nodes/basic/text-to-speech.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "time-series-forecasting",
+      "file": "registry/nodes/basic/time-series-forecasting.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "vision-qa",
+      "file": "registry/nodes/basic/vision-qa.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mcp-server-creation",
+      "file": "registry/nodes/fusion/mcp-server-creation.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "ontology-alignment",
+      "file": "registry/nodes/fusion/ontology-alignment.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "real-time-voice-assistant",
+      "file": "registry/nodes/fusion/real-time-voice-assistant.json",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": null,
+        "displayedLevel": null,
+        "scope": "generic"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "yonatangross/rag-retrieval",
+      "file": "registry/named/yonatangross/rag-retrieval.md",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "mattpocock/tdd",
+      "file": "registry/named/mattpocock/tdd.md",
+      "before": {
+        "tm": 50.0,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 50.0,
+        "grade": "B",
+        "storedLevel": "3\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "browser-use/browser-harness",
+      "file": "registry/named/browser-use/browser-harness.md",
+      "before": {
+        "tm": 118.59,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 118.59,
+        "grade": "A",
+        "storedLevel": "4\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "garrytan/citation-graph-ingest",
+      "file": "registry/named/garrytan/citation-graph-ingest.md",
+      "before": {
+        "tm": 49.9,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 49.9,
+        "grade": "C",
+        "storedLevel": "2\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "safishamsi/graphify",
+      "file": "registry/named/safishamsi/graphify.md",
+      "before": {
+        "tm": 318.14,
+        "grade": "S",
+        "storedLevel": "5\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 318.14,
+        "grade": "S",
+        "storedLevel": "5\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "gaiabot/gaia-triage",
+      "file": "registry/named/gaiabot/gaia-triage.md",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    },
+    {
+      "skill": "sickn33/mcp-builder",
+      "file": "registry/named/sickn33/mcp-builder.md",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1\u2605",
+        "displayedLevel": null,
+        "scope": "effective named"
+      },
+      "tmDelta": 0.0,
+      "zeroDeltaVerified": true
+    }
+  ]
+}
