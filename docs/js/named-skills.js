@@ -801,6 +801,57 @@
           return;
         }
 
+        if (viewMode === 'cap') {
+          // By capability: every named implementation grouped under the generic
+          // capability it implements (genericSkillRef). Origin is read from the
+          // emitted `origin` flag on each entry — never computed here.
+          var capGroups = {};
+          filtered.forEach(function(ns) {
+            var ref = ns.genericSkillRef || '';
+            (capGroups[ref] || (capGroups[ref] = [])).push(ns);
+          });
+          var capRefs = Object.keys(capGroups);
+          var topLevel = function(ref) {
+            return capGroups[ref].reduce(function(m, ns){ return Math.max(m, levelNum(ns.level)); }, 0);
+          };
+          var capName = function(ref) {
+            var g = skillMap[ref];
+            return g ? (g.name || ref) : ref;
+          };
+          capRefs.sort(function(a, b) {
+            if (!a) return 1; if (!b) return -1;   // unclassified last
+            if (sortMode === 'name' || sortMode === 'creator') return capName(a).localeCompare(capName(b));
+            var d = sortMode === 'level-asc' ? topLevel(a) - topLevel(b) : topLevel(b) - topLevel(a);
+            if (d !== 0) return d;
+            return capName(a).localeCompare(capName(b));
+          });
+          var capBase = (typeof window.gaiaIconBase === 'function')
+            ? window.gaiaIconBase().replace(/assets\/icons\.svg(\?.*)?$/, '') : '';
+          var capHtml = '';
+          capRefs.forEach(function(ref) {
+            var items = withinGroupSort(capGroups[ref]);
+            var holders = items.filter(function(ns){ return !!ns.origin; });
+            var g = skillMap[ref];
+            var title = ref ? capName(ref) : 'Awaiting classification';
+            var glyph = g && g.type && TYPE_META_G[g.type] ? TYPE_META_G[g.type].glyph : '';
+            var originHtml = holders.length
+              ? '<span class="ns-group-origin"><img class="ns-group-origin-wreath" src="' + esc(capBase + 'assets/origin-wreath-gold.svg') + '" alt="" aria-hidden="true" width="16" height="16">' +
+                'Origin · ' + holders.map(function(ns){ return '@' + esc(ns.contributor || ''); }).join(', ') + '</span>'
+              : '';
+            capHtml += '<div class="ns-group-header ns-group-cap"' + (ref ? ' id="ns-group-cap-' + esc(ref) + '"' : '') + '>' +
+              (glyph ? '<span class="ns-group-glyph" aria-hidden="true">' + esc(glyph) + '</span>' : '') +
+              '<span class="ns-group-cap-name">' + esc(title) + '</span>' +
+              '<span class="ns-group-kind">' + items.length + (items.length === 1 ? ' implementation' : ' implementations') + '</span>' +
+              originHtml +
+            '</div>';
+            capHtml += items.map(function(ns){ return renderTile(ns); }).join('');
+          });
+          grid.className = 'ns-grid-tile ns-grid-cap';
+          grid.innerHTML = capHtml;
+          if (typeof window._wireTrustNotches === 'function') window._wireTrustNotches(grid);
+          return;
+        }
+
         // Champion System: Group by genericSkillRef to featured the highest trust implementation
         var buckets = {};
         filtered.forEach(function(ns) {
