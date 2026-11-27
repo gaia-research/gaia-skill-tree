@@ -18,6 +18,7 @@
   <!-- Site-wide tokens then styles, then page-specific overrides. -->
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/utility-routes.css?v=9.5.1">
   <link rel="stylesheet" href="styles.css?v=9.5.1">
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -37,7 +38,7 @@
   </script>
 </head>
 
-<body class="share-page">
+<body class="share-page utility-route">
 
   <!-- ─── NAV ─── -->
   <nav id="site-nav"></nav>
@@ -56,6 +57,21 @@
       </p>
     </header>
 
+    <!-- Check a bundle you already hold. Structure check only. -->
+    <details class="share-check" id="share-check" open>
+      <summary class="share-check__h">Check a bundle file</summary>
+      <p class="share-check__lede">Choose a bundle you were sent, or paste its JSON. This page checks the structure and lists the install commands. It does not fetch sources or confirm a level.</p>
+      <div class="share-check__row">
+        <label class="share-check__file">Bundle file
+          <input type="file" id="share-check-file" accept="application/json,.json">
+        </label>
+      </div>
+      <label class="share-check__paste" for="share-check-text">Or paste the JSON</label>
+      <textarea id="share-check-text" rows="5" spellcheck="false" autocomplete="off"></textarea>
+      <button type="button" class="btn-copy-all" id="share-check-btn">Check bundle</button>
+      <p class="share-check__result" id="share-check-result" role="alert" hidden></p>
+    </details>
+
     <!-- Loading indicator: shown until the bundle fetch resolves. -->
     <div class="share-loading" id="share-loading" aria-label="Loading bundle" role="status">
       <div class="share-loading__ring" aria-hidden="true"></div>
@@ -63,6 +79,8 @@
 
     <!-- Content: hidden until share.js renders it. -->
     <div id="share-content" hidden>
+
+      <p class="share-validation" id="share-validation" role="status" hidden></p>
 
       <!-- Tree preview block -->
       <section class="share-tree-block" id="share-tree-block" hidden aria-label="Skill Tree preview">

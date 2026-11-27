@@ -22,11 +22,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/utility-routes.css?v=9.5.1">
   <!-- Scripts -->
   <script src="../js/icons.js?v=9.5.1"></script>
-  <script src="../js/mounts.js?v=9.5.1"></script>
-  <script src="../js/site-nav.js?v=9.5.1"></script>
-  <script src="../js/site-footer.js?v=9.5.1"></script>
 
   <style>
     /* ── API Docs Page Styles — tokens only, no hex ── */
@@ -309,8 +307,10 @@
   </script>
 </head>
 
-<body>
-  <!-- Site nav injected by site-nav.js -->
+<body class="utility-route">
+  <nav id="site-nav"></nav>
+  <script src="../js/mounts.js?v=9.5.1"></script>
+  <script src="../js/site-nav.js?v=9.5.1"></script>
 
   <main>
     <!-- ── Hero ── -->
@@ -558,6 +558,7 @@
     </section>
   </main>
 
-  <!-- Site footer injected by site-footer.js -->
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
   <base href="/">
   <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="css/styles.css?v=9.5.1">
+  <link rel="stylesheet" href="css/utility-routes.css?v=9.5.1">
   <style>
     .missing-branch { max-width: 54rem; min-height: 55vh; margin: auto; padding: 5rem 1.25rem 3rem; color: var(--ink, var(--text)); }
     .missing-branch h1 { font-family: var(--d-family, var(--font-display)); font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; }
@@ -29,18 +30,19 @@
 }
 </script>
 </head>
-<body>
+<body class="utility-route">
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
   <main class="missing-branch">
-    <p>404 · Page not found</p>
+    <p class="ur-plate">404 · Page not found</p>
     <h1>This branch has not grown yet</h1>
-    <p>The address may have moved, or it may never have been part of the registry. Search the public skill index or return to the tree.</p>
+    <p class="ur-lede">The address may have moved, or it may never have been part of the registry. Search the public skill index or return to the tree.</p>
     <nav aria-label="Recovery links">
       <a class="btn btn-primary" href="named/">Search skills</a>
       <a class="btn btn-ghost" href="index.html">Back to the tree</a>
     </nav>
+    <p class="ur-note">Renames and merges are recorded on each skill's timeline. If you followed a link to a skill, search for its name.</p>
   </main>
   <div id="site-footer-mount"></div>
   <script src="js/site-footer.js?v=9.5.1"></script>

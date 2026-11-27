@@ -19,117 +19,8 @@
   <script src="js/icons.js?v=9.5.1"></script>
   <!-- Stage 2 — shared rank-badge primitive. -->
   <script src="js/rank-badge.js?v=9.5.1"></script>
-  <style>
-    /* ── Privacy page local overrides ── */
-    .privacy-hero {
-      text-align: center;
-      padding: 4rem 1.5rem 2.5rem;
-    }
-    .privacy-hero .hero-eyebrow {
-      font-size: .75rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--color-accent, #c084fc);
-      margin-bottom: .75rem;
-    }
-    .privacy-hero h1 {
-      font-family: 'EB Garamond', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 500;
-      margin: 0 0 1rem;
-    }
-    .privacy-hero .hero-sub {
-      max-width: 560px;
-      margin: 0 auto;
-      color: var(--color-muted, #9ca3af);
-      line-height: 1.6;
-    }
-    .privacy-body {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.5rem 5rem;
-    }
-    .privacy-body h2 {
-      font-family: 'EB Garamond', serif;
-      font-size: 1.4rem;
-      font-weight: 500;
-      margin: 2.5rem 0 .75rem;
-      border-bottom: 1px solid var(--color-border, rgba(255,255,255,.08));
-      padding-bottom: .5rem;
-    }
-    .privacy-body p,
-    .privacy-body li {
-      line-height: 1.7;
-      color: var(--color-text-secondary, #d1d5db);
-    }
-    .privacy-body ul {
-      padding-left: 1.4rem;
-      margin: .5rem 0 1rem;
-    }
-    .privacy-body li { margin-bottom: .35rem; }
-    .privacy-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0 1.5rem;
-      font-size: .9rem;
-    }
-    .privacy-table th {
-      text-align: left;
-      padding: .5rem .75rem;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 600;
-      font-size: .8rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--color-muted, #9ca3af);
-      border-bottom: 1px solid var(--color-border, rgba(255,255,255,.08));
-    }
-    .privacy-table td {
-      padding: .55rem .75rem;
-      border-bottom: 1px solid var(--color-border, rgba(255,255,255,.05));
-      vertical-align: top;
-      color: var(--color-text-secondary, #d1d5db);
-    }
-    .privacy-table tr:last-child td { border-bottom: none; }
-    .badge-yes {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      color: #86efac;
-      font-weight: 500;
-    }
-    .badge-no {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      color: #f87171;
-      font-weight: 500;
-    }
-    .badge-never {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      color: var(--color-muted, #9ca3af);
-      font-weight: 500;
-    }
-    .callout {
-      border-left: 3px solid var(--color-accent, #c084fc);
-      background: rgba(192, 132, 252, .06);
-      border-radius: 0 6px 6px 0;
-      padding: 1rem 1.25rem;
-      margin: 1.5rem 0;
-    }
-    .callout p { margin: 0; color: var(--color-text-secondary, #d1d5db); }
-    .privacy-footer-note {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--color-border, rgba(255,255,255,.08));
-      font-size: .85rem;
-      color: var(--color-muted, #9ca3af);
-    }
-    .privacy-footer-note a { color: var(--color-accent, #c084fc); }
-  </style>
   <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="css/utility-routes.css?v=9.5.1">
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -148,7 +39,7 @@
   </script>
 </head>
 
-<body>
+<body class="utility-route">
 
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
