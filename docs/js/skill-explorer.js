@@ -2,6 +2,7 @@
   var LEVEL_META_SE = null;
   var TYPE_SYMBOL = null;
   var lastActiveElement = null;
+  var lastOpenerId = null; // skill id the Explorer was opened for; finds the tile again after a re-render
   // True only when this page session pushed an Explorer history entry; a deep link opened directly has none.
   var explorerPushed = false;
   var explorerGeneration = 0;
@@ -2856,6 +2857,7 @@
     }
     if (!explorerEl.classList.contains('open')) {
       lastActiveElement = document.activeElement;
+      lastOpenerId = id;
     }
     // Immediately open modal with loading placeholder — no 6s silent wait.
     explorerEl.classList.add('open');
@@ -3080,8 +3082,39 @@
     if (!el || !el.classList.contains('open')) return;
     el.classList.remove('open');
     document.body.style.overflow = '';
-    if (lastActiveElement?.getClientRects().length) lastActiveElement.focus();
+    restoreOpenerFocus();
     lastActiveElement = null;
+    lastOpenerId = null;
+  }
+
+  // Back, Close and Escape all land here. A mouse click on a tile leaves
+  // document.activeElement on BODY, and a list re-render can detach the
+  // element that was focused, so when the remembered element is unusable the
+  // tile is found again by skill id (never inside the Explorer itself).
+  function restoreOpenerFocus() {
+    var target = lastActiveElement;
+    var usable = target && target !== document.body && target !== document.documentElement &&
+      target.isConnected && target.getClientRects().length;
+    if (!usable) {
+      target = null;
+      if (lastOpenerId) {
+        var tiles = document.querySelectorAll('article.plaque[data-skill-id]');
+        for (var i = 0; i < tiles.length; i++) {
+          var t = tiles[i];
+          if (t.getAttribute('data-skill-id') !== lastOpenerId) continue;
+          if (t.closest('#skillExplorer') || !t.getClientRects().length) continue;
+          target = t;
+          break;
+        }
+      }
+    }
+    if (!target) return;
+    // A tile is an article; make it programmatically focusable without adding
+    // it to the Tab order.
+    if (!target.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(target.tagName)) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus();
   }
 
   // Expose globally for onclick handlers — must be synchronous, before DOMContentLoaded

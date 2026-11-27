@@ -1498,8 +1498,11 @@
         var subject = null;
         (proj.subjects || []).forEach(function (s) { if (s.subjectId === id) subject = s; });
         var reviews = ((res.reviews && res.reviews.reviews) || []).filter(function (r) { return r.subjectId === id; });
+        // Availability is reported on its own: an unavailable projection can
+        // neither confirm nor deny a challenge, whatever the review records say.
+        var verified = proj.status === 'verified';
         var parts = [];
-        if (subject) {
+        if (verified && subject) {
           var open = subject.challenges.filter(function (c) { return !c.isResolved; }).length;
           var done = subject.challenges.length - open;
           if (open) parts.push('<b>Contested</b> by ' + open + ' open admitted challenge' + (open === 1 ? '' : 's') +
@@ -1507,17 +1510,20 @@
             '. Trust Magnitude, stars and rank are unchanged until an approved decision.');
           if (done) parts.push(done + ' resolved admitted challenge' + (done === 1 ? '' : 's') + '.');
         }
+        if (verified && !subject) parts.push('No public challenge on file.');
+        if (!verified) {
+          parts.push('The challenge source is unavailable, so admitted challenges for this skill cannot be confirmed or ruled out.');
+        }
         if (reviews.length) {
           parts.push(reviews.length + ' admission review record' + (reviews.length === 1 ? '' : 's') +
             ' on file (held or rejected at triage), no effect on standing.');
+        } else if (res.reviews && res.reviews.loadFailed) {
+          parts.push('Admission review records could not be loaded.');
         }
-        if (parts.length) {
-          el.innerHTML = '<b>Challenge record:</b> ' + parts.join(' ') + ' <a href="' + page + '#subject-' + encodeURIComponent(id) + '">Open the record</a>';
-        } else if (proj.status !== 'verified') {
-          none('no public challenge on file. The challenge projection source currently reports unavailable.');
-        } else {
-          none('no public challenge on file.');
-        }
+        var link = (verified && subject) || reviews.length
+          ? '<a href="' + page + '#subject-' + encodeURIComponent(id) + '">Open the record</a>'
+          : '<a href="' + page + '">All challenges</a>';
+        el.innerHTML = '<b>Challenge record:</b> ' + parts.join(' ') + ' ' + link;
       }, function () { none('unavailable here.'); });
     }
 
