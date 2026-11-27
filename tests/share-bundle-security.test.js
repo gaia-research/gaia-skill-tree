@@ -140,3 +140,30 @@ test('a rendering failure becomes an error state, not a thrown exception', () =>
   assert.equal(els['share-validation'].hidden, true);
   assert.equal(els['share-validation'].textContent, '');
 });
+
+test('github URL path traversal and malformed shapes are rejected', () => {
+  const base = 'https://github.com/owner/repo/tree/main/';
+  const bad = [
+    base + '../../other/skill', base + './x', base + '..', base + 'a/../b',
+    base + '%2e%2e/x', base + '%2E%2E/x', base + '%2e./x', base + '.%2E/x', base + '%252e%252e/x',
+    base + 'a%2fb', base + 'a\\..\\b', 'https://github.com/owner/repo\\..\\x',
+    'https://github.com/owner//repo', base + 'a//b', base + 'a/', 'https://github.com/owner/repo/',
+    'https://github.com/owner', 'https://github.com/owner/repo/issues/1', 'https://github.com/owner/repo/tree/main',
+    'https://github.com/../repo', 'https://github.com/owner/..',
+  ];
+  for (const url of bad) {
+    assert.equal(share.isSafeGithubUrl(url), false, url);
+    assert.equal(share.installCommand({ github: url }), null, url);
+  }
+});
+
+test('accepted github URL shapes still pass and are copied verbatim', () => {
+  for (const url of [
+    'https://github.com/owner/repo', 'https://github.com/owner/repo/tree/main/skills/x',
+    'https://github.com/owner/repo/blob/v1.2/a/b/SKILL.md', GOOD_URL,
+    'https://github.com/mattpocock/grill-me/blob/main/.claude/skills/grill-me',
+  ]) {
+    assert.equal(share.isSafeGithubUrl(url), true, url);
+    assert.equal(share.installCommand({ github: url }), 'gaia install ' + url);
+  }
+});
