@@ -8,9 +8,37 @@
   - `docs/nov26-meta-appraisal` -> `dev/november-2026-meta` (**PR `#2542`**, open draft — living Phase II record until Phase II closes)
   - `review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta` (**PR `#2545`**, **MERGED** @ `49f07ec08`, Terra `PASS`)
   - `review/meta/nov26-generic-github-stars` -> `dev/november-2026-meta` (**PR `#2546`**, **MERGED** @ `fda5d2723`, Terra `PASS`)
-- **HEAD SHA:** *(updated at commit)*
+- **HEAD SHA:** *(see git HEAD on `docs/nov26-meta-appraisal`)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `PRE-CUTOFF PHASE II READY — coverageComplete=true, malformedEvidenceCount=0 — AWAITING FOUNDER PACKET RULINGS, PREVIEW SLOT & 2026-12-01 UTC CUTOFF`
+- **Status:** `PAUSED — HANDED OVER TO PI TEAM (FOUNDER QUOTA RULING)`
+
+---
+
+## RESUME POINT (2026-11-28 — Handover to Pi Team)
+
+- **Reason for pause:** Founder quota ruling (Agy quota nearly exhausted); Phase II moves cleanly from the Agy lane to the Pi team with zero active background executors.
+- **What is done & verified:**
+  - **Phases 2.0–2.2:** Complete (`801` corpus records: `318` generics + `483` named; `13`-dimension sweep; `107` 1-to-1 `/gaia-audit` verifications: `102` upheld, `5` refuted; `#2261`/`#2262`/`#2263`/`#2276` reconciled).
+  - **Phase 2.3 curation PRs merged into `dev/november-2026-meta`:**
+    - **PR `#2545`** (`49f07ec08`, Terra `PASS`): `41` zero-delta CLI fixes (`40` `registry/` files), `10` `--supersede --apply` timeline repairs (`ruvnet/dual-mode` kept untouched -> `HOLD-084`), `81` deterministic Class S artifacts.
+    - **PR `#2546`** (`fda5d2723`, Terra `PASS`): removed the `3` remaining legacy `type: "github-stars"` generic evidence rows via `rm-evidence --index` (`performance-tuning`, `agent-memory-learning`), `0.00` TM/grade/level delta across all `14` affected records, `docs/about.html` tally `254 -> 251`.
+  - **PR `#2542` living record synced post-`fda5d2723`:** Merged `origin/dev/november-2026-meta` (`fda5d2723`) into `docs/nov26-meta-appraisal`, rebuilt gitignored Class P (`dev docs`), re-ran `scripts.monthly_closeout run --mode read-only` + `validate-ledger` (**exit `0` `VALID`**): `483/483` named, `318/318` generic, `1,048` evidence rows, **`malformedEvidenceCount: 0`**, **`coverageComplete: true`**, `humanGatedHolds: 70`, `approvedConsequences: 0`, `parity.passed: true`, `cutoffStatus: provisional`, zero `generated-output/` refs anywhere under `founder/reports/november-closeout-2026-11/meta/`.
+- **What is in flight:** **Nothing.** `0` Agy Hydrogen executors running; cancelled the malformed-heredoc `r5` Pi Terra invocation (`task-619`) and cleaned `.pi/tasks/` without starting any new run.
+- **Exact next steps for Pi team:**
+  1. *(Optional)* Run a clean Pi Terra verification pass (`p2-meta-pr2542-r5.txt`) against the post-`fda5d2723` tip of `docs/nov26-meta-appraisal`.
+  2. Consume the Lead's **Founder Decision Packet** rulings derived from `holds.json` and execute any resulting founder-authorized CLI calibrations/freezes/taxonomy migrations on fresh `review/meta/*` branches.
+  3. Capture desktop + mobile live-browser previews on the Lead-scheduled shared Cloudflare preview slot (note: `build_docs.py --publication-rehearsal` requires Linux `/proc/self/maps` and is logged as a macOS missing-surface limitation per Lead Adjustment #2).
+  4. **Wave 2A:** Keep **hands off** unless Lead directs otherwise (Lead recommended to founder that runner steps become held decisions `HOLD-078..080`).
+  5. After `2026-12-01T00:00:00Z`, run `scripts.monthly_closeout run --resume` on `docs/nov26-meta-appraisal` to transition `cutoffStatus: provisional -> final`, finalize `founder/reports/november-closeout-2026-11/meta/closeout-report.md`, and hand off Phase III inputs.
+- **Open / merged PRs & SHAs:**
+  - **Open:** PR `#2542` (`https://github.com/gaia-research/gaia-skill-tree/pull/2542`, draft, `docs/nov26-meta-appraisal -> dev/november-2026-meta`, **HEAD SHA updated at pause commit**).
+  - **Integration base:** `origin/dev/november-2026-meta` @ `fda5d2723`.
+  - **Merged into `dev/november-2026-meta`:** PR `#2524` (`ab18be4d4`), PR `#2544` (`cb5c81a7c`), PR `#2545` (`49f07ec08`), PR `#2546` (`fda5d2723`).
+- **`holds.json` state:** `founder/reports/november-closeout-2026-11/meta/holds.json` (`sourceCommit: "fda5d2723"`, `totalHolds: 84` across `17` groups: **`70` active `held`**, **`12` `resolved-by-pr2524`**, **`2` `resolved-by-pr2545`** [`HOLD-056`, `HOLD-057`]; includes `HOLD-078..083` Steward holds and `HOLD-084` `ruvnet/dual-mode`; all `17` groups carry explicit `recommendation` and `options`, zero stale `#2524` wording).
+- **Uncommitted / local-only state in `/Users/marcotiongson/nov-wt/meta`:**
+  - Tracked modified (host graft hooks — leave unstaged, NEVER `git add -A`): `.claude/helpers/graft-hooks.cjs`, `.claude/helpers/graft-statusline.cjs`, `.claude/settings.json`, `.claude/skills/graft/SKILL.md`.
+  - Gitignored local Class P caches freshly rebuilt at `fda5d2723`: `registry/gaia.json`, `registry/named-skills.json`.
+  - Uncommitted staging dir (gitignored telemetry from Phases 2.0–2.2): `generated-output/monthly-closeout/2026-11/`.
 
 ### Lead Adjustments & Sequencing Hold (Binding)
 1. **Class P built locally (read-only tree preserved):** `GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src python3 -m gaia_cli.main dev docs` generated gitignored Class P files (`registry/gaia.json`, `registry/named-skills.json`), followed by `git checkout --` restoring all tracked `docs/`, `registry/`, `skill-trees/`, and `README.md` diffs.
