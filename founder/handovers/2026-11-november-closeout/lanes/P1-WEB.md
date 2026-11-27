@@ -99,6 +99,21 @@ Lead copy note: the Home plate reads "Updated <date>" (the data's generation dat
 | Legacy modules still under test | `leaderboard.js`, `heroes.js`, `changelog.js`, `named-skills.js`, `evidence-library.js`, `skill-graph.js`, `skill-explorer.js` are loaded by no ported page but are still read by tests (and the `samples/` pages). Left in place. | Removing them means retiring or rewriting those tests, which is a decision about coverage, not a cleanup. **For the Lead.** |
 | Arbor canon package (`docs/assets/canon/arbor/`, merged from the Blender lane) | **Not wired in this PR.** | Binding needs the projection's per-domain order, which the contract leaves to #1736; the anchors file is marked `candidate`; and it replaces the stamped Arbor scene's drawing. Stated to the Lead in the checkpoint as the next unit. |
 
+### Review ledger: Lead's Terra run on `docs/js/atlas-*.js` at `ed020246c` (FAIL)
+
+Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terra-0020.md`. Each finding decided; fixes in `31cba1d96`, rules stated in `tests/atlas-safety.test.js` and `tests/atlas-pages.test.js`.
+
+| Finding | Decision | What was done, and why |
+|---|---|---|
+| B1 `atlas-home.js:266`, `atlas-core.js:40`: a report url from `posts.json` passes `A.url()` with no scheme check | Fixed | `A.url` keeps site paths and http(s) and refuses every other scheme, protocol-relative and backslash forms (control characters stripped first). Fixed in the one function every data-built link uses. |
+| B2 `atlas-changelog.js:93`: an `awaitingClassification` record with a 2★+ level and a rank-change event shows its name and contributor | Fixed | Awaiting records are flagged and never named, whatever level or history they carry. |
+| B3 `atlas-evidence.js:53`, `atlas-leaderboard.js:34`: rows trusted from the projection without a registry join | Fixed in the client, and one generator fact recorded for the Lead | Both views now draw a row only when the registry's current record is public (not redacted, two stars or more); built pages are unchanged (346 graded rows). **Generator check, as asked:** `generateLeaderboardData.py` applies `is_redacted` to the stored level and then publishes the FD-7 grade-clamped level, so `docs/graph/ledger/data.json` and `docs/api/v1/leaderboard.json` carry five rows at 1★ with their skill ids (`currentStars: 1★`, `storedStars` higher). The pages never drew them (they filter on the published level, and now on the registry too). Whether the public JSON should list those ids is a publication rule of the Yggdrasil IV clamp and a data change, so it is **not changed in this lane: for the Lead and founder.** |
+| B4 `atlas-share.js:388`: `GaiaAtlasShare.open()` skips the redaction and two-star checks | Fixed | `open()` checks the record itself; the click path relies on it. |
+| N1 `atlas-core.js:591`, `atlas-leaderboard.js:37`: a record without an id throws | Fixed | The registry skips records without a string id; the leaderboard skips rows without an `owner/slug` id. |
+| N2 `atlas-tree.js:40` and the same read in dossier, skills, home and scene: an edge without both endpoints throws | Fixed | `A.edgeEnds(edge)` returns both ids or null; all five readers use it. |
+
+**Narrow re-review of the fix diff (`b9a7d3c5b..31cba1d96`, `docs/js`, 234 lines):** asked of Terra from this lane with a five-minute brief and the ten-minute cap. It ended at the cap with warnings only and no final message, as did this lane's two earlier runs. **No re-review verdict exists.** The fixes are not self-accepted as reviewed: the Lead's Terra runs do return, so the re-review is the Lead's to run (the diff is small and the prompt is in this section's commit message history as `terra-prompt3`).
+
 ### Visual stamps (lane owner looked at the rendered page)
 
 | Route | World | Width | Verdict | Changed after looking |
@@ -132,14 +147,14 @@ Lead copy note: the Home plate reads "Updated <date>" (the data's generation dat
 
 Console: 0 errors and 0 warnings on every route above in the worlds and widths listed, at the commit that last touched it.
 
-### Receipts (update 4, at `b5ac9bc12` unless stated)
+### Receipts (update 4; build and guard lines measured at `b5ac9bc12`, tests re-run at `31cba1d96`)
 
 - **PR:** [#2543](https://github.com/gaia-research/gaia-skill-tree/pull/2543), `design/nov26-atlas` into `dev/november-2026-cosmetics`, ready, unmerged.
-- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `b5ac9bc12` (Actions run 46030874594, success); `/graph/` serves the Tree Explorer.
+- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `31cba1d96` (Actions run 46033837181, success): the contributor count and the review fixes are in it. Earlier runs: 46030874594 (`b5ac9bc12`), 46033020156 (`b9a7d3c5b`).
 - **Build:** `python scripts/build_docs.py --check` exit 0, "Documentation is up to date". Its diff lines are all warn-only classes: badges, trending and 348 OG cards (expected: the generator now writes the Share board's card and generated OG files are not committed). The files the check rewrote were restored.
 - **Prerender:** `node scripts/atlas/prerender.mjs --check` exit 0, 97 pages.
 - **Guards:** `check_hex_colors.py` OK, `check_nav_mounts.py` OK, `check_rank_vocabulary.py` OK (pre-existing allowlisted hits only).
-- **Tests:** every `tests/*.js` file passes. Python: see the ledger row on the full suite.
+- **Tests:** every `tests/*.js` file passes at `31cba1d96`, including `tests/atlas-safety.test.js`; `prerender.mjs --check` exit 0 there. Python: see the ledger row on the full suite.
 
 ---
 
