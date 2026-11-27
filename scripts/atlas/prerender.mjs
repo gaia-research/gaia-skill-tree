@@ -11,7 +11,8 @@
  * Usage:
  *   node scripts/atlas/prerender.mjs            write
  *   node scripts/atlas/prerender.mjs --check    exit 1 if a page is stale
- *   node scripts/atlas/prerender.mjs --docs DIR render a docs tree elsewhere
+ *   node scripts/atlas/prerender.mjs --docs DIR [--only SUB] [--data DIR]
+ *                                               render a docs tree elsewhere, reading data from DIR
  *
  * Called by scripts/build_docs.py (step "atlas-pages"). It reads only local files:
  * the page's fetch is mapped onto the docs tree and anything else is refused.
@@ -30,6 +31,10 @@ const docs = path.resolve(docsFlag >= 0 ? args[docsFlag + 1] : path.join(here, '
 // into a scratch directory but reads the committed graph and API files).
 const dataFlag = args.indexOf('--data');
 const dataRoot = path.resolve(dataFlag >= 0 ? args[dataFlag + 1] : docs);
+
+// --only DIR renders just that subtree of the docs tree (the profile generator uses it).
+const onlyFlag = args.indexOf('--only');
+const walkRoot = onlyFlag >= 0 ? path.join(docs, args[onlyFlag + 1]) : docs;
 
 const START = '<!-- gaia:atlas-start -->';
 const END = '<!-- gaia:atlas-end -->';
@@ -106,7 +111,7 @@ async function renderPage(file) {
 
 let stale = 0;
 let pages = 0;
-for (const file of walk(docs, []).sort()) {
+for (const file of walk(walkRoot, []).sort()) {
   let result;
   try {
     result = await renderPage(file);

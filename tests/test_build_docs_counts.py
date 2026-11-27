@@ -77,9 +77,13 @@ def test_public_directory_counts_all_records_without_calling_them_named_skills(m
     page = profiles.build_directory_page(grouped)
 
     assert set(grouped) == {"classified", "awakened"}
-    assert "2 contributors · 2 skill records" in page
-    assert "2 skill records" in page
-    assert "2 named skills claimed" not in page
+    # The directory counts and lists only contributors who hold a named skill (two stars
+    # and above). A record that is not yet named is never called a named skill, and its
+    # holder is not listed on the public directory.
+    assert "The 1 contributors who hold a named skill" in page
+    assert 'href="classified/"' in page
+    assert "awakened" not in page
+    assert "named skills claimed" not in page
 
 
 def test_about_contributor_total_matches_directory_population(tmp_path, monkeypatch):

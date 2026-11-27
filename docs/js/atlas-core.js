@@ -188,7 +188,8 @@
     return Promise.all([view.load ? view.load() : null].concat(keys.map(function (key) {
       return parts[key].load ? parts[key].load() : null;
     }))).then(function (results) {
-      const state = Object.assign({}, view.state ? view.state(results[0]) : {});
+      // Without a state function the loaded data is the state.
+      const state = Object.assign({}, view.state ? view.state(results[0]) : results[0]);
       keys.forEach(function (key, i) {
         state[key] = Object.assign({}, parts[key].state ? parts[key].state(results[i + 1]) : {});
       });
@@ -240,11 +241,16 @@
     });
   }
 
+  /** The page's argument (<main data-atlas-arg>), e.g. the handle of a profile page. */
+  let pageArg = typeof window !== 'undefined' && window.GAIA_ATLAS_ARG ? String(window.GAIA_ATLAS_ARG) : '';
+  function arg() { return pageArg; }
+
   /** Browser: hydrate the prerendered page, then keep it live. */
   function hydrate(el) {
     const view = views[el.getAttribute('data-atlas-page')];
     if (!view) return Promise.resolve(null);
     setRoot(el.getAttribute('data-root'));
+    pageArg = el.getAttribute('data-atlas-arg') || '';
     const parts = buildParts(view);
     // Until the live data arrives the built HTML stays on screen untouched. If the
     // data cannot be read at all, the built page is still the page.
@@ -575,6 +581,7 @@
     avatar: avatar,
     wreath: wreath,
     isRedacted: isRedacted,
+    arg: arg,
     contestMark: contestMark,
     loadContested: loadContested,
   });
