@@ -114,6 +114,16 @@ Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terr
 
 **Narrow re-review of the fix diff (`b9a7d3c5b..31cba1d96`, `docs/js`, 234 lines):** asked of Terra from this lane with a five-minute brief and the ten-minute cap. It ended at the cap with warnings only and no final message, as did this lane's two earlier runs. **No re-review verdict exists.** The fixes are not self-accepted as reviewed: the Lead's Terra runs do return, so the re-review is the Lead's to run (the diff is small; the brief was: for each of the six findings say closed or not closed with a bypass input, then list any new defect).
 
+**Lead's Terra re-review of `31cba1d96` (FAIL):** full text `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terra-r2-0106.md`. B1, B2, N1, N2 confirmed fixed. Two High, both redaction, both fixed in `3cfef6db2`:
+
+| Finding | Decision | What was done |
+|---|---|---|
+| `atlas-share.js:385`: `open()` trusts the caller's level and redacted fields | Fixed | `open()` takes only the id, resolves it against the current registry (`GaiaAtlasShare.resolve`) and draws that record, or nothing when the skill is unknown, withheld or below two stars. |
+| `atlas-core.js:568`, `atlas-evidence.js:57`, `atlas-leaderboard.js:39`: an id in a public bucket and in `awaitingClassification` is treated as public | Fixed in the shared registry | Awaiting-classification membership overrides the bucket: the record is marked redacted and reads as unnamed, so every view inherits it. No id is in both lists today; built pages are unchanged. |
+| Safety tests mostly checked source patterns | Replaced | `tests/atlas-safety.test.js` builds a small registry fixture and asserts behaviour: a forged five-star object for a withheld id resolves to nothing, and an id in both lists is absent from the rendered leaderboard and Trust Ledger. |
+
+Next re-review is the Lead's.
+
 ### Visual stamps (lane owner looked at the rendered page)
 
 | Route | World | Width | Verdict | Changed after looking |
@@ -147,14 +157,14 @@ Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terr
 
 Console: 0 errors and 0 warnings on every route above in the worlds and widths listed, at the commit that last touched it.
 
-### Receipts (update 4; build and guard lines measured at `b5ac9bc12`, tests re-run at `31cba1d96`)
+### Receipts (update 4; build and guard lines measured at `b5ac9bc12`, tests re-run at `3cfef6db2`)
 
 - **PR:** [#2543](https://github.com/gaia-research/gaia-skill-tree/pull/2543), `design/nov26-atlas` into `dev/november-2026-cosmetics`, ready, unmerged.
-- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `31cba1d96` (Actions run 46033837181, success): the contributor count and the review fixes are in it. Earlier runs: 46030874594 (`b5ac9bc12`), 46033020156 (`b9a7d3c5b`).
+- **Preview:** https://gaia-skill-tree.marco-tngsn.workers.dev/ deployed from `3cfef6db2` (Actions run 46039687604): the contributor count and both rounds of review fixes are in it. Earlier runs: 46030874594 (`b5ac9bc12`), 46033020156 (`b9a7d3c5b`), 46033837181 (`31cba1d96`).
 - **Build:** `python scripts/build_docs.py --check` exit 0, "Documentation is up to date". Its diff lines are all warn-only classes: badges, trending and 348 OG cards (expected: the generator now writes the Share board's card and generated OG files are not committed). The files the check rewrote were restored.
 - **Prerender:** `node scripts/atlas/prerender.mjs --check` exit 0, 97 pages.
 - **Guards:** `check_hex_colors.py` OK, `check_nav_mounts.py` OK, `check_rank_vocabulary.py` OK (pre-existing allowlisted hits only).
-- **Tests:** every `tests/*.js` file passes at `31cba1d96`, including `tests/atlas-safety.test.js`; `prerender.mjs --check` exit 0 there. Python: see the ledger row on the full suite.
+- **Tests:** every `tests/*.js` file passes at `3cfef6db2`, including `tests/atlas-safety.test.js`; `prerender.mjs --check` exit 0 there. Python: see the ledger row on the full suite.
 
 ---
 
