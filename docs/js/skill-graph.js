@@ -600,6 +600,7 @@
     };
 
     function resize() {
+      wake();
       const parent = canvas.parentElement;
       const rect = canvas.getBoundingClientRect();
       state.width = Math.max(1, Math.round(rect.width || parent.clientWidth));
@@ -672,6 +673,7 @@
     }
 
     function setTreeLayout(layout) {
+      wake();
       const heroPose = _normalizePoseMap(layout && layout.heroPose);
       const fieldPose = _normalizePoseMap(layout && layout.fieldPose);
       const requiredIds = state.skills.map(skill => skill.id);
@@ -737,6 +739,7 @@
     }
 
     function setSkills(skills, treeLayout) {
+      wake();
       state.skills = skills;
       if (treeLayout) setTreeLayout(treeLayout);
       else if (!state.treeLayout) state.positions = buildPositions(skills, state.scale, state.layoutMode);
@@ -880,12 +883,28 @@
       return _projectGhost(ghostPose[stop.key], ry, rx, treeMix);
     }
 
+    // Reuse the ordinary node's radial glow; the crisp core and specular
+    // remain vector-drawn. Key by the same rounded stops as the original.
+    const glowSprites = new Map();
     function drawNode(sx, sy, r, color, alpha) {
-      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 3.9);
-      grad.addColorStop(0, `rgba(${color.rgb},${Math.min(alpha * 0.68, 1).toFixed(2)})`);
-      grad.addColorStop(0.42, `rgba(${color.rgb},${Math.min(alpha * 0.24, 1).toFixed(2)})`);
-      grad.addColorStop(1, `rgba(${color.rgb},0)`);
-      ctx.beginPath(); ctx.arc(sx, sy, r * 3.9, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+      const a = Math.min(alpha * 0.68, 1).toFixed(2);
+      const b = Math.min(alpha * 0.24, 1).toFixed(2);
+      const key = color.rgb + ':' + a + ':' + b;
+      let sprite = glowSprites.get(key);
+      if (!sprite) {
+        sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 128;
+        const sc = sprite.getContext('2d');
+        const grad = sc.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, `rgba(${color.rgb},${a})`);
+        grad.addColorStop(0.42, `rgba(${color.rgb},${b})`);
+        grad.addColorStop(1, `rgba(${color.rgb},0)`);
+        sc.fillStyle = grad; sc.fillRect(0, 0, 128, 128);
+        if (glowSprites.size >= 256) glowSprites.delete(glowSprites.keys().next().value);
+        glowSprites.set(key, sprite);
+      }
+      const radius = r * 3.9;
+      ctx.drawImage(sprite, sx - radius, sy - radius, radius * 2, radius * 2);
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color.rgb},${Math.min(alpha * 1.18, 1).toFixed(2)})`; ctx.fill();
       ctx.beginPath(); ctx.arc(sx - r * 0.28, sy - r * 0.28, r * 0.32, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.65).toFixed(2)})`; ctx.fill();
     }
@@ -1512,7 +1531,8 @@
         }
         if (state.redPillActive && !state.namedMap[skill.id]) targetVis = Math.min(targetVis, 0.07);
         if (state.nodeAlphas[skill.id] === undefined) state.nodeAlphas[skill.id] = targetVis;
-        state.nodeAlphas[skill.id] += (targetVis - state.nodeAlphas[skill.id]) * 0.15;
+        if (rmFreeze) state.nodeAlphas[skill.id] = targetVis;
+        else state.nodeAlphas[skill.id] += (targetVis - state.nodeAlphas[skill.id]) * 0.15;
       });
       state.stars.forEach(star => {
         const treeStars = Boolean(state.treeLayout);
@@ -2156,7 +2176,10 @@
           state.neighborCardsEl.style.display = 'none';
         }
       }
-      state.frame = requestAnimationFrame(draw);
+      // Reduced motion has no idle animation. Input and data mutations wake
+      // one fresh frame; an active morph still receives its final frame.
+      state.frame = (!_reducedMotion() || state.viewStartedAt !== null)
+        ? requestAnimationFrame(draw) : null;
     }
 
     // ── VISIBILITY-GATED RENDER LOOP ────────────────────────────
@@ -2186,6 +2209,20 @@
         if (state.frame) cancelAnimationFrame(state.frame);
         state.frame = null;
       }
+    }
+
+    function wake() {
+      if (state.running && state.frame === null) state.frame = requestAnimationFrame(draw);
+    }
+    // Capture even controls that stop propagation; the queued frame runs after
+    // their selection, zoom and other state updates.
+    ['mousemove', 'mouseleave', 'mousedown', 'mouseup', 'wheel', 'touchstart',
+      'touchmove', 'touchend', 'keydown', 'input', 'change', 'click', 'resize'].forEach(function (type) {
+      window.addEventListener(type, wake, { passive: true, capture: true });
+    });
+    if (window.matchMedia) {
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.addEventListener) motion.addEventListener('change', wake);
     }
 
     function start() {
@@ -3208,20 +3245,24 @@
       state.searchDatalist.innerHTML = opts.map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
     }
     function setNamedMap(map) {
+      wake();
       state.namedMap = map || {};
       _refreshSearchDatalist();
     }
     function setTitleMap(map) {
+      wake();
       state.titleMap = map || {};
       _refreshSearchDatalist();
     }
-    function setOriginMap(map) { state.originMap = map || {}; }
+    function setOriginMap(map) {
+      wake(); state.originMap = map || {}; }
 
     // ── RUNTIME MODE SWITCHING ──────────────────────────────────
     // setInteractive(on) — promote the ambient hero graph into a
     // fully interactive exploration canvas (or demote it back).
     // This avoids creating a second graph instance.
     function setInteractive(on) {
+      wake();
       _opts.draggable = on;
       _opts.zoomable = on;
       _opts.hoverable = on;
@@ -3259,6 +3300,7 @@
       }
     }
     function setLabelMode(mode) {
+      wake();
       state.labelMode = mode;
       if (mode !== 'none') state._lastLabelMode = mode;
       if (state.labelsToggleEl) {
@@ -3272,10 +3314,12 @@
     function setStatusEl(el) { state.statusEl = el; setSkills(state.skills); }
 
     function setMeta(meta) {
+      wake();
       state.meta = meta;
     }
 
     function setLayoutMode(mode) {
+      wake();
       if (state.treeLayout) {
         state.layoutMode = 'yggdrasil';
         return;
@@ -3284,17 +3328,21 @@
       state.positions = buildPositions(state.skills, state.scale, mode);
     }
     function setAutoRotate(on) {
+      wake();
       state.autoRotate = on;
     }
     function setColorMode(mode) {
+      wake();
       state.colorMode = mode;
     }
 
     function setDragMode(mode) {
+      wake();
       state.dragMode = mode;
     }
 
     function randomZoom() {
+      wake();
       if (!state.skills.length) return;
       const picked = state.skills[Math.floor(Math.random() * state.skills.length)];
       state.paused = true;
@@ -3323,6 +3371,7 @@
     }
 
     function setPaused(on) {
+      wake();
       state.paused = on;
     }
     function isPaused() {
@@ -3330,6 +3379,7 @@
     }
 
     function setViewMode(mode, viewOptions) {
+      wake();
       const target = mode === 'explorer3d' ? 1 : 0;
       const opts = viewOptions || {};
       if (target === 1 && state.viewMix < 0.001) {
