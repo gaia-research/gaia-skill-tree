@@ -98,7 +98,9 @@
             <div class="light" style="background: ${cur.light}"></div>
             ${cur.key === 'tree' ? html`<img class="tree" src="${A.url('assets/world-tree/yggdrasil-backdrop-941.webp')}" alt="" aria-hidden="true" width="941" height="1672" decoding="async">` : ''}
             ${quiet && cur.key === 'res' ? html`<img class="fig" src="${A.url('assets/skill-tree-redesign/milim-poster.webp')}" alt="Milim Nova, the Gaia Research mascot, standing small in the laboratory light" height="96" decoding="async">` : ''}
-            ${quiet && cur.key === 'hvn' ? html`<img class="fig" src="${A.url('assets/skill-tree-redesign/lucy-v5-zero.webp')}" alt="Lucy, the Skill Heaven persona, seated at rest" height="96" decoding="async">` : ''}
+            ${quiet && cur.key === 'hvn' ? (state.motion
+              ? html`<video class="fig" data-key="lucy-rest" src="${A.url('assets/skill-tree-redesign/lucy-zero-rest.webm')}" poster="${A.url('assets/skill-tree-redesign/lucy-zero-rest-poster.webp')}" height="96" autoplay loop muted playsinline aria-label="Lucy, the Skill Heaven persona, seated at rest"></video>`
+              : html`<img class="fig" src="${A.url('assets/skill-tree-redesign/lucy-zero-rest-poster.webp')}" alt="Lucy, the Skill Heaven persona, seated at rest" height="96" decoding="async">`) : ''}
             <div class="floor"></div>
           </div>
           <div class="swatch" aria-hidden="true">${cur.swatch.map(function (c) { return html`<i style="background: ${c}"></i>`; })}</div>
@@ -134,7 +136,9 @@
   }
 
   A.define('observatory', {
-    state: function () { return { i: 0, rot: 0, presence: 'quiet' }; },
+    // motion: Lucy at rest plays (R3, a 24 s loop) once the browser says motion is welcome; the
+    // built page and reduced motion show her poster.
+    state: function () { return { i: 0, rot: 0, presence: 'quiet', motion: false }; },
     render: render,
     mounted: function (api) {
       api.el.addEventListener('keydown', function (event) {
@@ -146,6 +150,7 @@
       // The keystone follows the pointer on desktop only; reduced motion keeps it still.
       const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!still) api.set({ motion: true });
       const wrap = api.el.querySelector('[data-dome]');
       const tilt = api.el.querySelector('[data-tilt]');
       if (!fine || still || !wrap || !tilt) return;

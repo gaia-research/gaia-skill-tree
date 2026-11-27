@@ -574,6 +574,20 @@ nav#site-nav {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+  /* R1 lens glyph: the stamped SVG drawn from tokens, settling over 600 ms expo-out when its
+     lens is chosen (the Rive file is paused; its motion spec is kept). */
+  opacity: 0.62;
+  transform: scale(0.86) rotate(-8deg);
+  transition: opacity 0.6s var(--gaia-ease), transform 0.6s var(--gaia-ease);
+}
+
+.nav-lens-btn[aria-pressed="true"] svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-lens-btn svg { transition: none; }
 }
 
 .nav-lens-btn .ln-ygg {

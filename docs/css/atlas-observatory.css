@@ -12,7 +12,7 @@
 .atlas .room { display: flex; flex-direction: column; gap: 1.25rem; animation: enter .6s var(--ease) both; }
 .atlas .window { position: relative; height: 300px; border-radius: 150px 150px 10px 10px; overflow: hidden; border: 1px solid var(--line-2); }
 .atlas .window .light { position: absolute; inset: 0; }
-.atlas .window img.fig { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: auto; height: 96px; opacity: .92; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+.atlas .window .fig { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: auto; height: 96px; opacity: .92; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
 .atlas .window img.tree { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); height: 360px; width: auto; max-width: none; opacity: .9; }
 .atlas .window .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(transparent, rgba(0,0,0,.45)); }
 .atlas .swatch { display: flex; height: 6px; border-radius: 1px; overflow: hidden; }
@@ -93,4 +93,4 @@
 .atlas .room-tab { font-family: var(--f-display); font-weight: 500; font-size: 1.5rem; }
 .atlas .obs-foot { justify-content: space-between; padding-block: 2rem 5rem; }
 .atlas .obs-note { max-width: 70ch; }
-.atlas .window img.fig { max-width: none; }
+.atlas .window .fig { max-width: none; }
