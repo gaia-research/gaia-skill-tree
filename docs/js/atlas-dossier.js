@@ -327,6 +327,7 @@
           </dl>
           <p class="fine">Standing, evidence grades and Origin live in the Yggdrasil lens. Arbor neither reads nor changes them.</p>
         </div>
+        ${A.heaven(s, { tight: true })}
       </aside>
     </div>`;
   }
@@ -343,7 +344,8 @@
         <h2 class="h3">Not pinned in Arbor yet</h2>
         <p class="small">This skill has no behavioral identity record, so Arbor shows no position, relations or stamps for it. That is an absence of evaluation, not a finding.</p>
         <div class="row gap-2"><button class="btn btn-ghost" type="button" data-act="swapLens">See its standing in Yggdrasil</button></div>
-      </div>`;
+      </div>
+      ${A.heaven(s)}`;
     }
     return html`<div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${A.href('skills')}">Skills</a><span aria-hidden="true">/</span><span class="starless">${s.gName}</span><span aria-hidden="true">/</span><span class="crumb-here">${arbor ? s.id : '/' + s.slug}</span></nav>

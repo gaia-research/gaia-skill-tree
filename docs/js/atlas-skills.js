@@ -326,7 +326,7 @@
           <p class="lede">${arbor ? 'The same skills with no stars attached. Arbor lists what it has pinned and what it has declared, and marks everything else as not measured.' : 'Contributor implementations of each generic capability, ranked by evidence. Every rank links to the proof behind it.'}</p>
         </div>
         <div class="stack gap-2 sk-aside">
-          ${arbor ? '' : html`<p class="small">Your handle appears in <span class="handle">Honor Red</span> on every skill you hold.</p>`}
+          ${arbor ? A.heaven(null, { slim: true }) : html`<p class="small">Your handle appears in <span class="handle">Honor Red</span> on every skill you hold.</p>`}
           <a class="btn btn-ghost" href="${A.href('submit')}">Register your repo</a>
         </div>
       </div>

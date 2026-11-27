@@ -154,9 +154,10 @@
             <a class="btn btn-solid" href="${A.href('dossier', { id: s.id })}">Open dossier</a>
             <button class="btn btn-ghost" type="button" data-act="lens">${arbor ? 'See its standing' : 'See its behavior'}</button>
           </div>
+          ${arbor ? A.heaven(s, { tight: true }) : ''}
         </div>`;
     } else {
-      inspector = html`<p class="small">${arbor ? 'No pinned subject is named yet.' : 'No skill has reached four stars yet.'}</p>`;
+      inspector = html`<div class="stack gap-3"><p class="small">${arbor ? 'No pinned subject is named yet.' : 'No skill has reached four stars yet.'}</p>${arbor ? A.heaven(null, { tight: true }) : ''}</div>`;
     }
 
     return html`<div class="wrap ax-top">

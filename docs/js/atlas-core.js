@@ -487,6 +487,35 @@
    * handler serves every such button, so a block is copyable before and after hydration.
    * What is copied is what a person would type: prompts ($) and comments are left out.
    */
+  /**
+   * The way into Skill Heaven, the runtime that consumes Arbor. One component for every Arbor
+   * surface. With a public named skill it says how to use that skill there (install the plugin
+   * once, summon the skill by id); without one it is the same two steps for any skill. A skill
+   * that is withheld or below two stars is never named: the general form is drawn instead.
+   * options.slim draws one line with the link, for places that only have room for a note.
+   */
+  const HEAVEN_URL = 'https://gaia-research.github.io/gaia-skill-heaven/';
+  const HEAVEN_INSTALL = 'claude plugin install skill-heaven@gaia-skill-heaven';
+  const HEAVEN_OUT = raw('<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v10h10v-3M11 4h5v5M16 4l-7 7"/></svg>');
+  function heaven(skill, options) {
+    const named = !!skill && typeof skill.id === 'string' && !skill.redacted && skill.lv >= 2;
+    const go = html`<a class="btn btn-ghost hvn-go" href="${HEAVEN_URL}" target="_blank" rel="noopener">Open Skill Heaven ${HEAVEN_OUT}</a>`;
+    if (options && options.slim) {
+      return html`<p class="hvn hvn-slim small"><span class="hud hvn-k">Runtime</span><span>Skill Heaven is the runtime that consumes Arbor: it summons a skill into one session and installs nothing.</span><a class="link hvn-link" href="${HEAVEN_URL}" target="_blank" rel="noopener">Open Skill Heaven ${HEAVEN_OUT}</a></p>`;
+    }
+    return html`<aside class="hvn${options && options.tight ? ' hvn-tight' : ''}" aria-label="${named ? 'Use this skill in Skill Heaven' : 'Skill Heaven, the runtime'}">
+      <div class="hvn-head">
+        <div class="stack gap-1"><span class="hud hvn-k">Runtime · Skill Heaven</span><h2 class="h4 hvn-title">${named ? 'Use it in Skill Heaven' : 'Summon these skills in Skill Heaven'}</h2></div>
+        ${go}
+      </div>
+      <p class="small">${named ? 'Skill Heaven is the runtime that consumes Arbor. It brings this skill into one session and installs nothing.' : 'Skill Heaven is the runtime that consumes Arbor. It brings one skill into one session, when the task needs it, and installs nothing.'}</p>
+      <ol class="hvn-steps">
+        <li><span class="hud">1 · Install the plugin, once</span><div class="code">${copyButton('Copy the plugin install command')}<span class="ln">${HEAVEN_INSTALL}</span></div></li>
+        <li><span class="hud">${named ? '2 · Summon this skill' : '2 · Summon a skill by its id'}</span><div class="code">${copyButton('Copy the summon command')}<span class="ln">/summon ${named ? skill.id : html`<span class="c-cmt">contributor/skill</span>`}</span></div></li>
+      </ol>
+    </aside>`;
+  }
+
   function copyButton(label) {
     return html`<button class="copy copy-block" type="button" data-copy aria-label="${label || 'Copy'}">Copy</button>`;
   }
@@ -651,6 +680,7 @@
     esc: esc,
     edgeEnds: edgeEnds,
     copyButton: copyButton,
+    heaven: heaven,
     morph: morph,
     define: define,
     part: part,
