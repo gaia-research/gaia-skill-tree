@@ -214,6 +214,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | 2026-11-27 ~00:45 | Pi lead `openai/gpt-6.2-sol` + `worker-terra` (`openai/gpt-6.1-terra`) | statusline `Openai 5h ████████ 100% ↻ Fri 5:23 AM` about 15 min after the restart | Founder stopped the Pi lane; Lead quit `nov-pi-web` |
 | 2026-11-27 ~01:10 | Agy Orchestrator Neon (`nov-agy-cond`) | "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h1m41s." | E-COND paused; Hydrogen worker task-240 ended with it; WIP preserved `a052ddf19`. With Pi stopped by the founder, nothing is dispatchable (E-COND needs its Neon orchestrator; no seat swap) |
 | 2026-11-27 ~07:45 | Claude pool (Lead + `nov-rive` Opus) | Pi statusline reads `Claude:● 94% (7d)` as P1-RIVE starts | Not a stop. If the Claude pool runs out, the Lead and the Rive lane both stop; no substitution |
+| 2026-11-27 ~08:27 | Pi lead `openai/gpt-6.2-sol` high | Stopped itself at 87% of the `openai` 5h window, as instructed; window later read 94% (`↻ Fri 12:32 PM`). Session $25.80, up $7.63 from $18.16 at the 07:40 resume. Work pushed at `9597b14e1` | P1-WEB paused until the Lead resumes it after the reset |
 
 ## Handoff contract (every team, every handoff)
 
