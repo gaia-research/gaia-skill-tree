@@ -285,6 +285,36 @@ Receipt: `~/gaia-archive/november-closeout-2026-11/reviews/PR2548-pass3-terra-06
 
 Not covered by a test: the hover filter rule, the pending mount and label collision (browser checks only).
 
+### Review ledger: Terra on the fix diff `904ed66e1..0cd685fab` (FAIL), last round
+
+Receipt: `~/gaia-archive/november-closeout-2026-11/reviews/PR2548-pass3-fix-terra-0704.md`. T2, T4, T5 confirmed fixed. Decisions are the Lead's (07:15 PHT); the Lead verifies by reading the diff, no further Terra run.
+
+| Finding | Decision | What was done |
+|---|---|---|
+| R1 engagement decay shown as 50% a year (major) | Fixed | The row shows what the engine applies (none) and says the published contract declares 50% a year, citing #2549. |
+| R2 the aggregate social cap is missing (major) | Fixed | The sum is `Σ non-social + min(Σ social-signal, cap)`. The engine holds the cap as a literal; the page reads the figure from the configuration's social-signal cap (the same number), says so, and cites #2549. |
+| R3 a hovered node stays lit after a filter hides it (major) | Fixed | A node the filters hide drops out of hover in the frame and cannot be picked. Checked in the browser: hover a 4★ node, filter to Named, hover and tooltip clear. |
+| R4 hover label could put the dossier's skill on another capability (minor) | Fixed | Only the page's own capability carries the subject; any other node reads by its public Origin holder or its capability. |
+| R5 allocations in the label pass (minor) | Fixed, no measurable gain | Label widths are cached per text, collision boxes live in one reused typed buffer, the pass has no closures, arrays or text measuring per frame, and projects without allocating. See the numbers below. |
+
+**Dossier panel frame cost, near view with a node lit** (headless Chrome, 388 by 300 panel, mean of 400 forced frames; the panel only draws on interaction, not continuously):
+
+| | Before R5 | After R5 |
+|---|---|---|
+| Focus lit | 0.65 ms | 0.71 ms |
+| A neighbour hovered | 0.64 ms | 0.70 ms |
+
+The difference is inside run-to-run noise on this machine; the change removes garbage, it does not make the frame faster.
+
+### Main-CI blockers on aggregate #2537 (fixed on this branch)
+
+| Blocker | Cause | Fix |
+|---|---|---|
+| CodeQL `js/incomplete-url-substring-sanitization`, `tests/atlas-safety.test.js` | The test checked the Skill Heaven link with a substring. | It parses the link and compares origin and path prefix. |
+| `test_real_bounded_builders_double_replay_and_surface_corruption` (Linux only): "atlas prerender failed for the contributor pages" | The profiles stage prerendered contributor pages from `docs/graph/gaia.json`, which the later docs-graph-assets stage writes: absent in the fixture, and one build behind in a real run. Behind it, the OG card stage needed `docs/assets/origin-wreath-gold.svg`, which the fixture also lacked. | `prerender.mjs --graph FILE` stands in for `graph/gaia.json`; the profile generator passes `registry/gaia.json`, which the assembly stage has already written, so the pages depend only on data from their own stage or earlier. The fixture now carries `docs/js` and the wreath asset. `STAGE_SPECS` and the test's assertions are unchanged. |
+
+Verified on macOS, where that test skips: the test's own fixture and driver run to completion twice with the Linux-only stage binding (`begin_stage`, `finish_stage`, `activate_rehearsal_context`) removed; all 11 stages exit 0; `docs/u/` is byte-equal between the two builds; a prerender `--check` of `docs/u/` after the full build reports no change (the profile stage's output equals a render made after docs-graph-assets). **Not run:** the real test on Linux, the pinned clock (three timestamped JSON files differed between my two unpinned builds, as expected without the rehearsal context), `stamp_outputs` and the corruption attacks.
+
 ### Visual stamp (1440 and 390, 0 console errors)
 
 Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate close up, phone whole tree. Dossier panel near and far (Yggdrasil 1440, Arbor 390). `/trust/` at both widths. Skills with the 6★ chip. Nav More menu. Not seen: drag direction by hand; a real phone.

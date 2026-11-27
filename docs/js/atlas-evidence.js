@@ -215,6 +215,11 @@
 
   // Types the engine scores that the site's configuration does not describe. Their parameters
   // come from the registry's published type list, as declared there.
+  // Where the engine and the published type list disagree, the page shows what the engine
+  // computes and says what the list declares (issue #2549). Engagement: the engine's decay
+  // table (trustMagnitude._freshnessFactor) has no entry for it, so no decay is applied.
+  const ENGINE_FRESHNESS = { engagement: 'none' };
+
   function publishedRows(TM, published) {
     return (published || []).filter(function (p) { return p && typeof p.id === 'string' && !TM.TYPES[p.id] && !(TM.ALIASES && TM.ALIASES[p.id]); }).map(function (p) {
       const plateau = Array.isArray(p.plateau) && p.plateau.length ? p.plateau : [1];
@@ -226,7 +231,7 @@
         <td class="num">×${num(Number(p.weight))}</td>
         <td class="num">${p.cap == null ? 'none' : num(Number(p.cap))}</td>
         <td>${repeat}</td>
-        <td>${p.freshness || 'not declared'}</td>
+        <td>${ENGINE_FRESHNESS[p.id] ? html`${ENGINE_FRESHNESS[p.id]} applied by the engine. The published contract declares: ${p.freshness || 'nothing'} (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)` : (p.freshness || 'not declared')}</td>
         <td>not in the site configuration</td>
         <td class="num">${p.gradeCeiling || 'n/a'}</td>
       </tr>`;
@@ -262,9 +267,10 @@
           ${extraIds.length ? html`<p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores ${extraList}. A row of ${extraIds.length === 1 ? 'that type' : 'those types'} counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe ${extraIds.length === 1 ? 'it' : 'them'}, so the site cannot show ${extraIds.length === 1 ? 'its' : 'their'} per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>` : ''}
           <p class="fine">Benchmark lanes: ${Y.benchmarkVerifiedLanes.join(', ')} score as verified; ${Y.benchmarkReportedLanes.join(', ')} score as reported; ${Y.benchmarkRejectedLanes.join(', ')} score nothing.</p>` : ''}
           <h2 class="h2" id="m2">Trust Magnitude</h2>
-          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
-          <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
-          ${TM ? html`<p class="body">One cap applies across rows. A skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">${num(Y.suiteRepositoryBaselineCap)}</span> in total from that repository's ${named(Y.suiteRepositoryBaselineTypes)} rows, which keeps a shared repository just under the grade B floor of <span class="num">${floorOf('B')}</span>.</p>` : ''}
+          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL, with the social-signal rows capped as a group.</p>
+          <div class="formula"><span class="ln">TM(skill) = Σ non-social row scores</span><span class="ln">          + min(Σ social-signal row scores, ${TM && TM.TYPES['social-signal'] ? num(TM.TYPES['social-signal'].cap) : '80'})</span><span class="ln c">over the skill's own rows and inherited rows, deduplicated by source</span></div>
+          <p class="body">Two caps apply across rows. First, a skill's social-signal rows together cannot add more than ${TM && TM.TYPES['social-signal'] ? html`<span class="num">${num(TM.TYPES['social-signal'].cap)}</span>` : '80'}, however many creators they come from. <b class="rule-mark">Engine rule.</b> The engine applies this to the summed social rows; the site configuration holds the figure only as the type's per-row cap, which is the same number (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>).</p>
+          ${TM ? html`<p class="body">Second, a skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">${num(Y.suiteRepositoryBaselineCap)}</span> in total from that repository's ${named(Y.suiteRepositoryBaselineTypes)} rows, which keeps a shared repository just under the grade B floor of <span class="num">${floorOf('B')}</span>.</p>` : ''}
           <h2 class="h2" id="m3">Grades and floors</h2>
           <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars. The floors are read from the configuration; the star ceiling beside each is a <b class="rule-mark">Codex rule</b> (<a class="link" href="${A.href('methodology')}#grade-thresholds">grade thresholds in the Codex</a>).</p>
           ${TM ? html`<div class="floors">${grades.map(function (g) { return html`<div><span class="metal floor-metal" data-g="${g.grade}">${g.grade}</span><span class="num floor-n">TM ≥ ${num(g.floor)}</span><span class="fine">${g.name} · ${STAR_CEILING[g.grade] || ''}</span></div>`; })}</div>`

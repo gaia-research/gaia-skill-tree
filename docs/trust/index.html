@@ -172,7 +172,7 @@
         <td class="num">×0.7</td>
         <td class="num">60</td>
         <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
-        <td>50%/year decay (half-life ≈ 1 year)</td>
+        <td>none applied by the engine. The published contract declares: 50%/year decay (half-life ≈ 1 year) (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)</td>
         <td>not in the site configuration</td>
         <td class="num">B</td>
       </tr></tbody>
@@ -181,9 +181,10 @@
           <p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores <span class="hud">npm-downloads</span> and <span class="hud">engagement</span>. A row of those types counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe them, so the site cannot show their per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>
           <p class="fine">Benchmark lanes: verified, ci-reproduced, verifier-attested score as verified; reported, mirrored score as reported; rejected, pending, candidate, retired, unknown score nothing.</p>
           <h2 class="h2" id="m2">Trust Magnitude</h2>
-          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
-          <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
-          <p class="body">One cap applies across rows. A skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">49.9</span> in total from that repository's github stars, own repository and own repository activity rows, which keeps a shared repository just under the grade B floor of <span class="num">50</span>.</p>
+          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL, with the social-signal rows capped as a group.</p>
+          <div class="formula"><span class="ln">TM(skill) = Σ non-social row scores</span><span class="ln">          + min(Σ social-signal row scores, 80)</span><span class="ln c">over the skill's own rows and inherited rows, deduplicated by source</span></div>
+          <p class="body">Two caps apply across rows. First, a skill's social-signal rows together cannot add more than <span class="num">80</span>, however many creators they come from. <b class="rule-mark">Engine rule.</b> The engine applies this to the summed social rows; the site configuration holds the figure only as the type's per-row cap, which is the same number (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>).</p>
+          <p class="body">Second, a skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">49.9</span> in total from that repository's github stars, own repository and own repository activity rows, which keeps a shared repository just under the grade B floor of <span class="num">50</span>.</p>
           <h2 class="h2" id="m3">Grades and floors</h2>
           <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars. The floors are read from the configuration; the star ceiling beside each is a <b class="rule-mark">Codex rule</b> (<a class="link" href="../codex/trust-methodology.html#grade-thresholds">grade thresholds in the Codex</a>).</p>
           <div class="floors"><div><span class="metal floor-metal" data-g="C">C</span><span class="num floor-n">TM ≥ 20</span><span class="fine">Bronze · up to 2★</span></div><div><span class="metal floor-metal" data-g="B">B</span><span class="num floor-n">TM ≥ 50</span><span class="fine">Silver · up to 3★</span></div><div><span class="metal floor-metal" data-g="A">A</span><span class="num floor-n">TM ≥ 100</span><span class="fine">Gold · up to 4★</span></div><div><span class="metal floor-metal" data-g="S">S</span><span class="num floor-n">TM ≥ 250</span><span class="fine">Platinum · up to 6★, with the gate</span></div></div>

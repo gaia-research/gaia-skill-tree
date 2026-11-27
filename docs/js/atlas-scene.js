@@ -105,6 +105,11 @@
   /* how much of the Yggdrasil look is on screen for a given world mix */
   function ygA0(A) { return 1 - A; }
 
+  const LABEL_STRONG = 'rgba(244,236,220,0.98)';
+  const LABEL_SOFT = 'rgba(244,236,220,0.86)';
+  const FONT_STRONG = '600 12px "Bricolage Grotesque", system-ui, sans-serif';
+  const FONT_SOFT = '500 11px "Bricolage Grotesque", system-ui, sans-serif';
+
   function buildModel(D) {
     const G = D.nodes, N = G.length, idx = {};
     G.forEach(function (n, i) { idx[n[0]] = i; });
@@ -416,6 +421,8 @@
       this.world = this.props.world || 'ygg';
       this.weather = this.props.weather || 'none';
       this.M = buildModel(D); this.M.D = D; this.sync();
+      // Label widths are cached; a web font arriving late changes them.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.tw = this.twB = this.twP = null; this.kick(); });
       const c = this.canvas;
       if (!c) return;
       this.ro = new ResizeObserver(() => this.resize());
@@ -512,6 +519,14 @@
       const yy = p[1] - this.cyW, y = yy * cp - z0 * sp, z = yy * sp + z0 * cp;
       const s = 2.6 / (2.6 + z);
       return [this.cx + x * this.sc * s, this.cyS - y * this.sc * s, s, z];
+    }
+    /* proj() without the array: the screen point lands in this.qx, this.qy. */
+    projTo(p) {
+      const pt = this.pitch + (this.pitchA || 0);
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(pt), sp = Math.sin(pt);
+      const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy;
+      const yy = p[1] - this.cyW, y = yy * cp - z0 * sp, s = 2.6 / (2.6 + yy * sp + z0 * cp);
+      this.qx = this.cx + x * this.sc * s; this.qy = this.cyS - y * this.sc * s;
     }
     pick(mx, my) {
       if (!this.M) return;
@@ -796,29 +811,7 @@
         ctx.strokeStyle = 'rgba(250,246,236,' + (0.7 * ygA) + ')'; ctx.lineWidth = 1.2; ctx.beginPath();
         for (let j = 0; j < nb.length; j++) { const q = this.proj(M.yPos[nb[j]]); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q[0], q[1]); }
         ctx.stroke();
-        /* boxes already taken, as [left, top, right, bottom]: a label that would touch one is
-           tried on the node's other side, then left out */
-        const boxes = [];
-        const clear = (b) => { for (let k = 0; k < boxes.length; k++) { const o = boxes[k]; if (b[0] < o[2] + 4 && b[2] > o[0] - 4 && b[1] < o[3] + 2 && b[3] > o[1] - 2) return false; } return true; };
-        if (selG >= 0 && mode === 'mini') {
-          /* the focus plate is drawn later, above its node (see plateLabel): keep its place free */
-          const qs = this.proj(M.yPos[selG]); ctx.font = '600 11px "Bricolage Grotesque", system-ui, sans-serif';
-          const pw = ctx.measureText(this.focusLabel(selG)).width + 14, px = Math.max(6, Math.min(W - pw - 6, qs[0] - pw / 2));
-          let py = qs[1] - 48; if (py < 6) py = qs[1] + 28;
-          boxes.push([px, py, px + pw, py + 20]); boxes.push([qs[0] - 16, qs[1] - 16, qs[0] + 16, qs[1] + 16]);
-        }
-        const put = (i, strong) => {
-          const q = this.proj(M.yPos[i]), text = strong ? this.focusLabel(i) : (M.G[i][7] || M.G[i][1]), size = strong ? 12 : 11;
-          ctx.font = (strong ? '600 ' : '500 ') + size + 'px "Bricolage Grotesque", system-ui, sans-serif';
-          const w = ctx.measureText(text).width, y = q[1] + 4;
-          const right = [q[0] + 9, y - 8, q[0] + 9 + w, y + 7], left = [q[0] - 9 - w, y - 8, q[0] - 9, y + 7];
-          const box = right[2] <= W - 6 && clear(right) ? right : (left[0] >= 6 && clear(left) ? left : null);
-          if (!box || box[1] < 4 || box[3] > H - 2) return;
-          boxes.push(box);
-          this.label(ctx, text, box[0], y, 'rgba(244,236,220,' + ((strong ? 0.98 : 0.86) * ygA) + ')', size, strong);
-        };
-        if (lit !== selG || mode !== 'mini') put(lit, true);
-        for (let j = 0; j < nb.length && boxes.length < 16; j++) put(nb[j], false);
+        this.linkLabels(ctx, lit, nb, selG, mode, ygA, W, H);
       }
       // labels for Yggdrasil explore
       if (ygA > 0.5 && mode === 'explore' && density !== 'far') {
@@ -861,13 +854,63 @@
       const keep = this.nearE !== nearT || (!this.reduced && mode !== 'mini' && !this.props.still) || this.trans < 1 || this.growing || (now - this.selPulse) < 800 || (wx !== 'none' && !this.reduced && !this.props.still) || (hell && sinceWx < 0.3);
       if (this.visible && keep) this.raf = requestAnimationFrame((tt) => this.frame(tt));
     }
-    /* The focus reads as the named skill first (@author /skill), its capability second. The
-       skill is the page's own subject when the registry holds it as public, else the
-       capability's public Origin holder; a capability nobody holds reads by its name alone. */
+    /* The focus reads as the named skill first (@author /skill), its capability second. Only
+       the page's own capability carries the page's subject, and only when the registry holds
+       that skill as public; any other node reads by its public Origin holder, or by its
+       capability alone when nobody holds it. Strings are built once per node and subject. */
     focusLabel(i) {
-      const M = this.M, open = (M.D && M.D.open) || {}, own = this.props.subject && open[this.props.subject];
-      const first = (this.nearIdx >= 0 && this.nearIdx !== this.selIndex() ? '' : own) || M.G[i][7];
-      return first ? first + ' · ' + M.G[i][1] : M.G[i][1];
+      const M = this.M, own = i === this.selIndex() && !(this.nearIdx >= 0 && this.nearIdx !== i) ? (this.props.subject || '') : '';
+      const cache = this.flab || (this.flab = {}), key = i + '|' + own;
+      if (cache[key] === undefined) {
+        const open = (M.D && M.D.open) || {}, first = (own && open[own]) || M.G[i][7];
+        cache[key] = first ? first + ' · ' + M.G[i][1] : M.G[i][1];
+      }
+      return cache[key];
+    }
+    /* Width of a label, measured once per text and weight. */
+    textW(ctx, text, strong) {
+      const cache = strong ? (this.twB || (this.twB = new Map())) : (this.tw || (this.tw = new Map()));
+      let w = cache.get(text);
+      if (w === undefined) { ctx.font = strong ? FONT_STRONG : FONT_SOFT; w = ctx.measureText(text).width; cache.set(text, w); }
+      return w;
+    }
+    /* Does the box (x0, y0, x1, y1) touch one already placed? Boxes live in one reused buffer. */
+    boxFree(x0, y0, x1, y1) {
+      const B = this.lbox;
+      for (let k = 0; k < this.lboxN; k++) { const o = k * 4; if (x0 < B[o + 2] + 4 && x1 > B[o] - 4 && y0 < B[o + 3] + 2 && y1 > B[o + 1] - 2) return false; }
+      return true;
+    }
+    boxTake(x0, y0, x1, y1) { const o = this.lboxN * 4; if (o + 4 > this.lbox.length) return; this.lbox[o] = x0; this.lbox[o + 1] = y0; this.lbox[o + 2] = x1; this.lbox[o + 3] = y1; this.lboxN++; }
+    /* One label beside node i: to its right, else to its left, else not at all. */
+    linkLabel(ctx, i, strong, ygA, W, H) {
+      this.projTo(this.M.yPos[i]);
+      const text = strong ? this.focusLabel(i) : (this.M.G[i][7] || this.M.G[i][1]);
+      const w = this.textW(ctx, text, strong), y = this.qy + 4, y0 = y - 8, y1 = y + 7;
+      if (y0 < 4 || y1 > H - 2) return;
+      let x = this.qx + 9;
+      if (!(x + w <= W - 6 && this.boxFree(x, y0, x + w, y1))) { x = this.qx - 9 - w; if (!(x >= 6 && this.boxFree(x, y0, x + w, y1))) return; }
+      this.boxTake(x, y0, x + w, y1);
+      ctx.font = strong ? FONT_STRONG : FONT_SOFT; ctx.lineWidth = 3.5; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(17,15,12,.88)'; ctx.strokeText(text, x, y);
+      ctx.globalAlpha = Math.min(1, ygA); ctx.fillStyle = strong ? LABEL_STRONG : LABEL_SOFT; ctx.fillText(text, x, y); ctx.globalAlpha = 1;
+    }
+    /* Names for the lit node and its links. Widths are cached and the collision boxes reuse one
+       typed buffer, so a frame with a node lit allocates nothing here. */
+    linkLabels(ctx, lit, nb, selG, mode, ygA, W, H) {
+      if (!this.lbox) this.lbox = new Float32Array(4 * 24);
+      this.lboxN = 0;
+      if (selG >= 0 && mode === 'mini') {
+        /* the focus plate is drawn later, above its node (see plateLabel): keep its place free */
+        this.projTo(this.M.yPos[selG]);
+        const qx = this.qx, qy = this.qy, text = this.focusLabel(selG);
+        const cache = this.twP || (this.twP = new Map()); let tw = cache.get(text);
+        if (tw === undefined) { ctx.font = '600 11px "Bricolage Grotesque", system-ui, sans-serif'; tw = ctx.measureText(text).width; cache.set(text, tw); }
+        const pw = tw + 14, px = Math.max(6, Math.min(W - pw - 6, qx - pw / 2));
+        let py = qy - 48; if (py < 6) py = qy + 28;
+        this.boxTake(px, py, px + pw, py + 20); this.boxTake(qx - 16, qy - 16, qx + 16, qy + 16);
+      }
+      if (lit !== selG || mode !== 'mini') this.linkLabel(ctx, lit, true, ygA, W, H);
+      for (let j = 0; j < nb.length && this.lboxN < 18; j++) this.linkLabel(ctx, nb[j], false, ygA, W, H);
     }
     selIndex() {
       const M = this.M; if (!M) return -1;

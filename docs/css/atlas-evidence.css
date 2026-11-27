@@ -57,6 +57,7 @@
 .atlas .tm-floor { display: inline-block; white-space: nowrap; margin-right: .6rem; }
 .atlas .tm-flag { display: inline-block; margin-top: .3rem; padding: 0 .35rem; border: 1px solid var(--line-2); border-radius: 4px; color: var(--ink-2); }
 .atlas .tm-published td { color: var(--ink-3); }
+.atlas .tm-types td .link { display: inline; min-height: 0; }
 .atlas .tm-gap { border-left: 2px solid var(--line-2); padding-left: 1rem; }
 .atlas .tm-gap .hud { color: var(--ink); }
 .atlas .rule-mark { font-weight: 600; color: var(--ink-2); }

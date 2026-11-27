@@ -125,7 +125,8 @@ test('the Skill Heaven entrance names a skill only when the registry holds it as
   assert.ok(open.includes('/summon public/skill'), 'a public skill gets its own summon line');
   assert.ok(open.includes('claude plugin install skill-heaven@gaia-skill-heaven'));
   assert.ok(open.includes('search') && open.includes('does not promise one exact skill'), 'the summon line is labelled as a search');
-  assert.ok(open.includes('https://gaia-research.github.io/gaia-skill-heaven/') && open.includes('rel="noopener"'));
+  const link = new URL(open.match(/class="btn btn-ghost hvn-go" href="([^"]+)"/)[1]);
+  assert.ok(link.origin === 'https://gaia-research.github.io' && link.pathname.startsWith('/gaia-skill-heaven/') && open.includes('rel="noopener"'));
   for (const id of ['hidden/one', 'both/listed']) {
     const closed = markup(A.heaven(registry.byId[id]));
     assert.ok(!closed.includes(id) && !closed.includes(id.split('/')[0] + '/'), id + ' is not named');
@@ -207,9 +208,11 @@ test('the Trust Methodology page reads its numbers from the live scoring configu
   const formula = page.slice(page.indexOf('class="formula"'), page.indexOf('</div>', page.indexOf('class="formula"')));
   assert.ok(formula.includes('min(magnitude, cap) × weight × freshness') && !/creator|engagement/.test(formula));
   assert.ok(!page.includes('Every number on this page') && page.includes('Codex rule'));
+  // The sum caps the social rows as a group, as the engine does.
+  assert.ok(page.includes('min(Σ social-signal row scores, ' + TM.TYPES['social-signal'].cap + ')'));
   // A type the engine scores and the configuration lacks is shown from the published list, marked,
   // and the gap is stated with its issue; a type the configuration has is never taken from that list.
-  assert.ok(page.includes('>engagement<') && page.includes('engine only') && page.includes('min(60.0, 15.0 * log10(likes))') && page.includes('declared decay'));
+  assert.ok(page.includes('>engagement<') && page.includes('engine only') && page.includes('min(60.0, 15.0 * log10(likes))') && page.includes('none applied by the engine. The published contract declares: declared decay'));
   assert.ok(page.includes('Not yet in the site configuration') && page.includes('issues/2549'));
   assert.ok(!page.includes('ignored: the configuration has it') && !page.includes('×9'));
   // Once the configuration carries the type, the note and the mark go away by themselves.

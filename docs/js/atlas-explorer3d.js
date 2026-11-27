@@ -992,6 +992,8 @@
       for (let i = 0; i < M.N; i++) { const a = this.alpha[i], b = this.target[i]; if (Math.abs(a - b) > 0.004) { this.alpha[i] = this.reduced ? b : a + (b - a) * 0.16; settling = true; } }
       /* hover: the node under the pointer, its prerequisites and what builds on it stay lit; the
          rest falls back. Marks are rewritten only when the hovered node changes. */
+      /* a node the filters have hidden is neither lit nor picked, even with the pointer still on it */
+      if (this.hover >= 0 && this.target[this.hover] < 0.5) { this.hover = -1; this.tipFor = -2; if (this.canvas) this.canvas.dataset.hover = 'false'; }
       const hv = this.hover >= 0 && !this.drag && !this.pinch ? this.hover : -1;
       if (hv >= 0 && hv !== this.hoverLit) {
         const mark = this.hmark || (this.hmark = new Uint8Array(M.N)); mark.fill(0); mark[hv] = 2;
@@ -1518,7 +1520,7 @@
       const M = this.M; let best = -1, bd = 1e9;
       if (this.mx >= 0 && !this.drag) {
         for (let n = this.order.length - 1; n >= 0; n--) {
-          const i = this.order[n]; if (this.sa[i] < 0.2) continue;
+          const i = this.order[n]; if (this.sa[i] < 0.2 || this.target[i] < 0.5) continue;
           const d = Math.hypot(this.sx[i] - this.mx, this.sy[i] - this.my), lim = Math.max(9, Math.min(this.sr[i], 60) * (M.sc[i] === 3 ? 1.5 : 1.2) + 4);
           if (d < lim && d < bd) { bd = d; best = i; }
         }

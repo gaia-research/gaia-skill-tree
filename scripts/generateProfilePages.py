@@ -1313,7 +1313,11 @@ def prerender_pages(out_dir: Path) -> bool:
     """Fill every generated shell with its view, rendered from the current data.
 
     Runs scripts/atlas/prerender.mjs over the generated tree. The data is always read
-    from the repository's docs/ (the pages may be written to a scratch directory).
+    from the repository's docs/ (the pages may be written to a scratch directory), with
+    one exception: the graph. This step runs before the build copies the assembled graph
+    into docs/graph/gaia.json, so the pages read registry/gaia.json, which the assembly
+    step has already written. They then depend only on data produced at or before this
+    step, and are never one build behind.
     Without Node the shells cannot be rendered; the last committed render is carried
     over instead, so a build on such a machine does not blank or restamp the pages.
     Returns True when the pages were rendered.
@@ -1324,8 +1328,12 @@ def prerender_pages(out_dir: Path) -> bool:
     node = shutil.which("node")
     script = REPO_ROOT / "scripts" / "atlas" / "prerender.mjs"
     if node and script.exists():
+        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name, "--data", str(DOCS_DIR)]
+        assembled = REPO_ROOT / "registry" / "gaia.json"
+        if assembled.exists():
+            command += ["--graph", str(assembled)]
         res = subprocess.run(
-            [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name, "--data", str(DOCS_DIR)],
+            command,
             capture_output=True, text=True, check=False, encoding="utf-8", errors="replace",
         )
         if res.returncode != 0:
