@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
+from urllib.parse import unquote
 
 from gaia_cli.registry import named_skills_dir
 from gaia_cli.formatting import _fg, _reset, get_harness_color
@@ -77,8 +78,50 @@ def save_manifest(manifest):
         json.dump(manifest, f, indent=2)
 
 
+def _decode_until_stable(value: str) -> str:
+    """Percent-decode repeatedly until the string stops changing (bounded)."""
+    for _ in range(16):
+        decoded = unquote(value)
+        if decoded == value:
+            break
+        value = decoded
+    return value
+
+
+def _check_url_component(label: str, value: str | None) -> None:
+    """Reject traversal-capable owner/repo/branch/subpath components.
+
+    Raises ValueError on "."/".." segments (raw or percent-decoded, repeatedly),
+    backslashes, NUL, absolute paths and drive-letter prefixes.
+    """
+    if not value:
+        return
+    for form in (value, _decode_until_stable(value)):
+        if "\\" in form or "\x00" in form:
+            raise ValueError(f"unsafe {label} in source link: backslash or NUL not allowed")
+        if form.startswith("/") or re.match(r"^[A-Za-z]:", form):
+            raise ValueError(f"unsafe {label} in source link: absolute path not allowed")
+        if any(seg in (".", "..") for seg in form.split("/")):
+            raise ValueError(f"unsafe {label} in source link: '.' and '..' segments not allowed")
+
+
+def _confine_to_root(root: str, path: str) -> bool:
+    """True when realpath(path) is realpath(root) or inside it."""
+    real_root = os.path.realpath(root)
+    real_path = os.path.realpath(path)
+    try:
+        return os.path.commonpath([real_root, real_path]) == real_root
+    except ValueError:
+        return False
+
+
 def _parse_github_url(url: str) -> tuple[str, str, str]:
-    """Parse a GitHub URL into (repo_url, branch, subpath).
+    """Parse a GitHub URL (raises ValueError on traversal-capable components)
+
+    Wraps the raw parser and validates owner, repo, branch and subpath.
+    Original documentation of the raw parser follows.
+
+    Parse a GitHub URL into (repo_url, branch, subpath).
 
     Examples:
     - https://github.com/owner/repo -> (https://github.com/owner/repo.git, None, "")
@@ -90,6 +133,17 @@ def _parse_github_url(url: str) -> tuple[str, str, str]:
     - owner/repo -> (https://github.com/owner/repo.git, None, "")
     - owner/repo@branch -> (https://github.com/owner/repo.git, branch, "")
     """
+    repo_url, branch, subpath = _parse_github_url_raw(url)
+    match = re.match(r"^https://github\.com/([^/]+)/([^/]+?)(?:\.git)?$", repo_url)
+    if match:
+        _check_url_component("owner", match.group(1))
+        _check_url_component("repo", match.group(2))
+    _check_url_component("branch", branch)
+    _check_url_component("subpath", subpath)
+    return repo_url, branch, subpath
+
+
+def _parse_github_url_raw(url: str) -> tuple[str, str, str]:
     url = url.strip().rstrip("/")
 
     # Pattern for git@github.com:owner/repo(.git)?
@@ -169,7 +223,10 @@ def _resolve_direct_reference(skill_ref: str) -> tuple[str, dict] | tuple[None, 
     if not _is_direct_skill_ref(clean_ref):
         return None, None
 
-    repo_url, branch, subpath = _parse_github_url(clean_ref)
+    try:
+        repo_url, branch, subpath = _parse_github_url(clean_ref)
+    except ValueError:
+        return None, None
     if not repo_url or not (
         repo_url.startswith("http://")
         or repo_url.startswith("https://")
@@ -288,9 +345,19 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Error: Skill '{sid}' has no source repository link.", file=sys.stderr)
         return False
 
-    repo_url, branch, subpath = _parse_github_url(github_url)
+    try:
+        repo_url, branch, subpath = _parse_github_url(github_url)
+    except ValueError as e:
+        print(f"Error: Skill '{sid}' has an unsafe source link: {e}", file=sys.stderr)
+        return False
     owner = sid.split("/", 1)[0]
     repo_name = repo_url.split("/")[-1].replace(".git", "")
+    try:
+        _check_url_component("skill owner", owner)
+        _check_url_component("repo", repo_name)
+    except ValueError as e:
+        print(f"Error: Skill '{sid}' has an unsafe source link: {e}", file=sys.stderr)
+        return False
 
     # 1. Clone/Fetch to global cache
     global_cache = os.path.join(get_global_cache_dir(), owner, repo_name)
@@ -330,6 +397,15 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(
             f"Error: subpath '{subpath}' not found in {repo_url}; "
             "the link may be stale.",
+            file=sys.stderr,
+        )
+        return False
+    skill_md_candidate = os.path.join(source_skill_path, "SKILL.md")
+    if not _confine_to_root(global_cache, source_skill_path) or (
+        os.path.lexists(skill_md_candidate) and not _confine_to_root(global_cache, skill_md_candidate)
+    ):
+        print(
+            f"Error: source path for '{sid}' resolves outside the cloned repository; refusing to install.",
             file=sys.stderr,
         )
         return False
