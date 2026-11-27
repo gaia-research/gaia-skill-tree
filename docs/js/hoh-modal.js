@@ -32,6 +32,7 @@
     return false;
   }
   var lastFocused = null;
+  var lastOverflow = null;
   var inertedSiblings = [];
   var trapKeydownHandler = null;
   var idleTimer = null;
@@ -411,7 +412,7 @@
 
   function closeHohFullscreenModal() {
     var modal = document.getElementById('hohFullscreenModal');
-    if (modal) {
+    if (modal && modal.classList.contains('is-active')) {
       // If we're currently in native fullscreen on this modal, exit first —
       // otherwise the browser stays in fullscreen mode showing the now
       // opacity:0 / pointer-events:none modal, which reads as a blank page.
@@ -439,8 +440,11 @@
     modal.classList.remove('is-idle');
     modal.classList.remove('is-fullscreen');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
+    if (lastOverflow) {
+      document.body.style.overflow = lastOverflow.body;
+      document.documentElement.style.overflow = lastOverflow.root;
+      lastOverflow = null;
+    }
 
     if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
 
@@ -475,7 +479,7 @@
 
   function openHohFullscreenModal(ns) {
     var modal = document.getElementById('hohFullscreenModal');
-    if (!modal) return;
+    if (!modal || modal.classList.contains('is-active') || window.GaiaTreeLens?.getWorld() === 'arbor') return;
 
     // Pre-named/demoted (≤1★) skills are not publicly named — they have no OG
     // card, badge, or shareable permalink. Refuse to open the share modal so
@@ -812,11 +816,13 @@
     modal.classList.add('is-active');
     modal.setAttribute('aria-hidden', 'false');
     modal.setAttribute('aria-modal', 'true');
+    if (!modal.hasAttribute('aria-labelledby')) modal.setAttribute('aria-label', 'Share skill');
     if (!modal.getAttribute('role')) {
       modal.setAttribute('role', 'dialog');
     }
 
-    // Prevent body scroll when active
+    // Prevent body scroll without removing an underlying dialog's lock on close.
+    lastOverflow = { body: document.body.style.overflow, root: document.documentElement.style.overflow };
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 
@@ -932,14 +938,23 @@
 
     // Global Key Bindings
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        // Native fullscreen swallows the first Escape itself — only close the
-        // modal if we're not already inside fullscreen.
-        var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        if (!inFs) {
-          closeHohFullscreenModal();
+      if (e.key !== 'Escape' || !modal.classList.contains('is-active')) return;
+      // Let the browser handle Escape from native fullscreen.
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      e.preventDefault();
+      var downloads = document.getElementById('hohDlPopover');
+      if (downloads && !downloads.hidden) {
+        downloads.hidden = true;
+        downloads.classList.remove('is-open');
+        var button = modal.querySelector('[data-fs-action="download"]');
+        if (button) {
+          button.setAttribute('aria-expanded', 'false');
+          button.classList.remove('is-active');
+          button.focus();
         }
+        return;
       }
+      closeHohFullscreenModal();
     });
 
     // Reflect native fullscreen state on the modal so the icon swaps.

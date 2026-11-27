@@ -3012,7 +3012,7 @@
             // If links.github already points directly to a SKILL.md, use it as-is
             // (handles nested skills like hive-mind-coordination).
             if (/\/SKILL\.md$/i.test(repoUrl)) {
-              readmeUrlRaw = base;
+              readmeUrlRaw = base.replace(/\/blob\//, '/').replace(/\/tree\//, '/');
             } else {
               readmeUrlRaw = base.replace(/\/blob\//, '/').replace(/\/tree\//, '/') + '/main/SKILL.md';
             }
@@ -3037,10 +3037,14 @@
         seShareBtn.style.display = (window.isRedacted && window.isRedacted(ns.level)) ? 'none' : '';
       }
 
-      // Topbar Trust Report button — disabled (reserved for future redesign)
+      // A Dossier is only shareable for a currently public named skill.
       var seTrustReportBtn = document.getElementById('seTrustReport');
       if (seTrustReportBtn) {
-        seTrustReportBtn.style.display = 'none';
+        var canOpenDossier = parseInt(ns.level, 10) >= 2;
+        seTrustReportBtn.style.display = canOpenDossier ? '' : 'none';
+        seTrustReportBtn.onclick = canOpenDossier ? function () {
+          location.assign(getRootPath() + 'named/report.html?id=' + encodeURIComponent(ns.id) + '&lens=yggdrasil');
+        } : null;
       }
 
       // Topbar Submit Evidence button removed — CTA now lives inline in the Evidence
@@ -3048,7 +3052,8 @@
 
       // Push hash (skip if already correct)
       var newHash = '#explorer/' + ns.id;
-      var decodedCurrent = decodeURIComponent(location.hash);
+      var decodedCurrent = location.hash;
+      try { decodedCurrent = decodeURIComponent(decodedCurrent); } catch (_) { /* Replace a malformed fragment. */ }
       if (decodedCurrent !== newHash) {
         history.pushState(null, '', newHash);
       } else if (location.hash !== newHash) {
@@ -3084,7 +3089,12 @@
     }
 
     var closeEl = document.getElementById('seClose');
-    if (closeEl) closeEl.onclick = function(){ closeExplorer(); history.pushState(null, '', location.pathname); };
+    if (closeEl) closeEl.onclick = function () {
+      closeExplorer();
+      if (location.hash.indexOf('#explorer/') === 0) {
+        history.pushState(null, '', location.pathname + location.search);
+      }
+    };
 
     // Topbar Share button → same HOH fullscreen modal as the plaque share button
     var shareBtn = document.getElementById('seShare');
@@ -3189,7 +3199,9 @@
 
     document.addEventListener('keydown', function(e) {
       var explorer = document.getElementById('skillExplorer');
-      if (!explorer || !explorer.classList.contains('open')) return;
+      if (!explorer || !explorer.classList.contains('open') || e.defaultPrevented) return;
+      // A nested dialog owns Escape and focus until it closes.
+      if (document.querySelector('#hohFullscreenModal.is-active, #treeDialog[open]')) return;
 
       if (e.key === 'Escape') {
         var closeEl = document.getElementById('seClose');
