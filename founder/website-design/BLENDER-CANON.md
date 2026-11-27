@@ -204,7 +204,7 @@ Budgets come from a measured baseline of the real export plus a real-device fram
 | Frame time, real phone | not measured (needs a runtime) | not built | not applicable |
 | Frame time, real desktop GPU | not measured (needs a runtime) | not built | not applicable |
 
-The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `30f9e0e7ad6a5cb89ab62071355a8441b8007e256adf36c99ae5fbcee2838f47`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 35 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The posters are 67,712 (Heaven), 76,024 (Hell) and 64,438 (Ultra) bytes at 1600 × 1200.
+The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `30f9e0e7ad6a5cb89ab62071355a8441b8007e256adf36c99ae5fbcee2838f47`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 35 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The posters are 68,516 (Heaven), 77,950 (Hell) and 64,438 (Ultra) bytes at 1600 × 1200.
 
 ## 9. Tree-Specific Rules: Arbor
 
@@ -256,7 +256,7 @@ One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN
 2. **White light first.** The lines that carry the silhouette (primary branches, terminal rings, terminal centres) are bone, drawn as light with a tight glow. Colour is not painted onto parts.
 3. **Colour appears only where light splits.** In Arbor the tree itself is the prism, in two places. The trunk's eight rules carry the spectrum side by side. And each depth plane's halo takes one prism hue (violet, blue, cyan, mint, rose from the back plane to the front), so the white branches fringe into colour by depth and the fringe shifts as the camera moves. The trunk's own halo is printed slightly out of register (red channel one way, blue the other).
 4. **An aura, not props.** One soft bloom sits behind the trunk in the state's hue. No ring, shard, shaft or crown is borrowed from Skill Heaven; the tree's own traces, pads, brackets and floor circuits are the room.
-5. **Hell is the same frame inverted**, never recoloured by hand, with a faint second print out of register. No smoke: its halos stay tight.
+5. **Hell is the same frame inverted**, never recoloured by hand, with a sharp, faint second print out of register. No smoke and no halo.
 6. **Ultra is Heaven lit gold**: a larger gold bloom, every halo gold, the trunk core gold, and red only on the leading side of the trunk's split halo and one hairline.
 
 | Role | Heaven | Ultra |
@@ -274,6 +274,20 @@ One source conflict is recorded, not resolved: for the Hell surface hue, `DESIGN
 Hell has no column: it is authored in Heaven's colours, shows the A1 Hell-only geometry (filament, ring echoes, shards), and the finished frame is inverted.
 
 **How the frames were made, and what that means for the web.** The GLB carries geometry, anchors and the Heaven role colours. The glow is not in the GLB. Each poster is a set of Blender renders on a transparent film (the bloom, then each depth plane, then the trunk group), combined by a small script: blur each pass for its halo, tint it, screen it on, and for Hell invert the result. A runtime gets the same result with a bloom pass per depth-plane layer; that is a wiring task for the web lane and is unproven in a browser. The bloom follows the camera (it is a room effect, not an object in the tree's space).
+
+**Bloom recipe** (what the compositing script does, so the web lane can reproduce it; unproven in a browser). Passes, drawn back to front on the ground colour: the bloom, depth plane 5, plane 4, plane 3, the trunk group (trunk, roots, floor markings, state-only meshes), plane 2, plane 1. Every blur is a Gaussian whose radius is given as a share of frame width (the posters are 1,600 px wide, so 0.81% is 13 px). "Screen" is 1 − (1 − a)(1 − b).
+
+| Step | Heaven | Ultra | Hell |
+|---|---|---|---|
+| Ground | void, darkened towards the frame edge by up to 60% | as Heaven | void, no darkening |
+| Bloom pass, screened twice | radius 0.63% at strength 1.0, and 3.75% at 0.7 | as Heaven (the bloom mesh itself is gold, taller, stronger) | radius 0.63% at 0.10 only |
+| Each layer | drawn over at full opacity | as Heaven | first a second print of the layer at 28% opacity, shifted 0.44% right and 0.25% up, unblurred; then the layer |
+| Tight glow, every layer | radius 0.16%, strength 0.5, the layer's own colour | as Heaven | none |
+| Depth-plane halo | radius 0.81% at 1.9 plus radius 0.31% at 0.8, both tinted with the plane's hue (planes 5 to 1: violet, blue, cyan, mint, rose) | radius 0.81% at 1.25, gold | none |
+| Trunk-group halo | radius 0.81% at 0.9, red channel shifted 0.31% left and blue 0.31% right | radius 0.81%: gold at 1.2, plus a copy shifted 0.56% left in the red edge colour at 0.55 | none |
+| Last step | none | none | invert the whole frame |
+
+The Hell column is deliberately almost empty: on paper a soft halo reads as smudge, and Skill Heaven's rule is that Hell has no smoke.
 
 **Pending.** The reduced scene (rung 2) is not built, and frame time is unmeasured. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
 
