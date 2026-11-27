@@ -204,7 +204,7 @@ Budgets come from a measured baseline of the real export plus a real-device fram
 | Frame time, real phone | not measured (needs a runtime) | not built | not applicable |
 | Frame time, real desktop GPU | not measured (needs a runtime) | not built | not applicable |
 
-The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `bce22b6fd40649c2366ea69499014b762183268c2bd9034dcb727d908ea9b768`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 36 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The new posters are 67,938 (Heaven), 79,748 (Hell) and 68,532 (Ultra) bytes at 1600 × 1200.
+The full-scene column is the Arbor candidate `docs/assets/canon/arbor/arbor-canon.glb` (SHA-256 `bce22b6fd40649c2366ea69499014b762183268c2bd9034dcb727d908ea9b768`), measured on 27 Nov 2026. It has 131 nodes: 50 meshes and 81 anchor empties, and uses `KHR_materials_specular`. For comparison, the A1 trace export measures 247,616 / 43,093 / 27,536 bytes, 8,028 vertices, 5,310 triangles, 40 meshes and 10 materials; the candidate is larger because it adds the anchor nodes, the Hell-only meshes, the ground markings and one material per trunk trace. **Compression decision:** none. At 36 KB over brotli with no textures, Draco or meshopt would add a decoder that costs more than it saves. The new posters are 67,938 (Heaven), 79,748 (Hell) and 68,216 (Ultra) bytes at 1600 × 1200.
 
 ## 9. Tree-Specific Rules: Arbor
 
@@ -222,7 +222,7 @@ Generic rules are sections 1 to 8. Sections 9 and 10 are the only Tree-specific 
 - A state is a material and lighting set on one geometry with one anchors file. Anchor positions are identical in every state. State-only support geometry (the Hell filament, rings and shards) is support geometry: it holds no anchor and is `semantic: false`.
 - **Heaven:** the full prismatic spectrum on deep charcoal ground, used as split light (rules, rings, edges, emission lines). It is never a gradient fill across a surface.
 - **Hell:** the inverted spectrum on paper: Heaven's palette under a full RGB inversion. It reads warm because inversion makes it so; no red is applied by hand. The A1 Hell plate is the reference for this state's geometry, not its colours.
-- **Ultra:** Heaven lit with a gold highlight plus a red edge. It is not flat gold.
+- **Ultra:** Heaven lit with a gold highlight plus a red edge. It is not flat gold. In the candidate, gold is a light that falls off with horizontal distance from the trunk axis (factor = strength × (1 − distance ÷ reach) raised to a power; reach 0.95 and power 1.4 on the trunk, reach 0.5 and power 1.2 on the primary branches), mixed into each role's Heaven colour, so the hue underneath stays visible. The red edge is one hairline riding the gold core for the full height of the trunk; it reuses the thin filament mesh the GLB already carries (`state-hell.filament`, a name that predates this use).
 - Rose appears in the spectrum band only, never as an accent on its own.
 
 The values come from `gaia-research/gaia-skill-heaven` at `39b6489` (`packages/site/DESIGN.md` and `packages/site/src/styles/system.css`), as read by the Lead and recorded in the campaign's `ARBOR-PALETTE.update.md`. This lane has not opened that repository itself. Blender materials take the linear values (sRGB transfer function removed, Rec. 709 primaries, six decimals); the web takes the same colours as named tokens, since no hex value may appear in `docs/**/*.{js,css}` outside the token file.
@@ -254,8 +254,8 @@ The GLB carries Heaven materials only. The runtime applies the other states by m
 
 | Role | Heaven | Hell (Heaven inverted) | Ultra |
 |---|---|---|---|
-| Trunk traces 0 to 7 | dim, violet, blue, cyan, mint, rose, magenta, dim: the spectrum as split light | each Heaven value inverted: `#65696e`, `#5a751f`, `#906927`, `#a03d29`, `#8e3351`, `#1f6b37`, `#2b874f`, `#65696e` | as Heaven, traces 0 and 7 take the red edge |
-| Primary branches | violet | `#5a751f` (olive) | as Heaven |
+| Trunk traces 0 to 7 | dim, violet, blue, cyan, mint, rose, magenta, dim: the spectrum as split light | each Heaven value inverted: `#65696e`, `#5a751f`, `#906927`, `#a03d29`, `#8e3351`, `#1f6b37`, `#2b874f`, `#65696e` | gold light: the centre pair (3 and 4) mixed 0.9 towards gold, the others 0.25 |
+| Primary branches | violet | `#5a751f` (olive) | gold light: mixed up to 0.85 towards gold at the trunk, back to violet by 0.5 m out |
 | Companion | blue | `#906927` (umber) | as Heaven |
 | Fine | dim | `#65696e` | as Heaven |
 | Ghost, fine root, bracket | faint (`#67635f`, hairline use) | `#989ca0` | as Heaven |
@@ -264,7 +264,7 @@ The GLB carries Heaven materials only. The runtime applies the other states by m
 | Root | blue | `#906927` (umber) | as Heaven |
 | Floor circuit | card | `#d8dbd9` | as Heaven |
 | Ground, centre to edge | panel to void | flat paper `#efece7` | as Heaven |
-| Hell-only filament, ring echo, shards | hidden | `#a03d29`, `#a03d29`, Hell ink `#171618` | hidden |
+| Hell-only filament, ring echo, shards | hidden | `#a03d29`, `#a03d29`, Hell ink `#171618` | filament shown as the red edge; ring echo and shards hidden |
 
 Hell is the full RGB inversion of Heaven, role by role: each Hell value is the Heaven value subtracted from white, never colour-corrected afterwards. Its only red is inverted cyan. The page values (paper and ink) are the reference's own, not arithmetic. This follows `packages/site/DESIGN.md` at `39b6489` ("Hell is a full RGB inversion of Heaven", "its red is inverted cyan"), read by this lane on 27 Nov 2026. The founder directed the change the same evening: the A1 Hell colours (near-black lines with a hand-chosen red) are retired; the A1 Hell geometry (filament, ring echoes, shards) is kept. The Heaven and Ultra role assignments are the lane lead's candidate reading of the band rules.
 
