@@ -271,6 +271,8 @@
     for (var i = 0; i < children.length; i++) {
       var el = children[i];
       if (el === modalEl) continue;
+      // The toast is a polite live region; an inert subtree is never announced.
+      if (el.id === 'hohFsToast') continue;
       // Only flip elements we didn't already mark inert
       if (!el.inert) {
         el.inert = true;
@@ -594,6 +596,33 @@
     }
     var markdown = '[![Gaia](' + badgeBase + ')](' + profileUrl + ')';
     if (codeBlock) codeBlock.textContent = markdown;
+    // Honest no-badge state: badges exist only from 2★ and only once generated.
+    // If the asset does not load, say so and offer no markdown to copy.
+    var badgeNote = document.getElementById('hohFsBadgeNote');
+    if (!badgeNote && codeBlock && codeBlock.parentNode && codeBlock.parentNode.parentNode) {
+      badgeNote = document.createElement('p');
+      badgeNote.id = 'hohFsBadgeNote';
+      badgeNote.className = 'hoh-fs-disclaimer';
+      badgeNote.style.display = 'none';
+      badgeNote.textContent = 'No badge has been issued for this skill yet. The plaque and its link still work.';
+      codeBlock.parentNode.parentNode.appendChild(badgeNote);
+    }
+    var badgeWrap = codeBlock && codeBlock.parentNode;
+    var badgeDisc = document.getElementById('hohFsDisclaimer');
+    function setBadgeMissing(missing) {
+      // Inline display, not [hidden]: the modal's own flex rules outrank the attribute.
+      var gone = missing ? 'none' : '';
+      if (badgePreview) badgePreview.style.display = gone;
+      if (badgeWrap) badgeWrap.style.display = gone;
+      if (badgeDisc) badgeDisc.style.display = gone;
+      if (badgesLink && badgesLink.parentNode) badgesLink.parentNode.style.display = gone;
+      if (badgeNote) badgeNote.style.display = missing ? '' : 'none';
+    }
+    setBadgeMissing(false);
+    if (badgePreview) {
+      badgePreview.onerror = function () { if (badgePreview.getAttribute('src')) setBadgeMissing(true); };
+      badgePreview.onload = function () { setBadgeMissing(false); };
+    }
     if (badgesLink) {
       var targetBadgesUrl = prefix + 'badges/?u=' + encodeURIComponent(ns.contributor) + '&s=' + encodeURIComponent(slug);
       badgesLink.href = isSafeUrl(targetBadgesUrl) ? targetBadgesUrl : '';
@@ -639,8 +668,10 @@
     });
 
     // Dynamic Permalinks & URLs
-    var permalink = 'https://gaiaskilltree.com/u/' + ns.contributor + '/#' + ns.id.replace('/', '-');
-    var fullOgUrl = 'https://gaiaskilltree.com/' + ns.ogPath;
+    // Canonical skill URL: the Explorer deep link, the same one the Hall and
+    // search use. (The profile page has no per-skill anchor to land on.)
+    var permalink = 'https://gaiaskilltree.com/named/#explorer/' + String(ns.id || '').split('/').map(encodeURIComponent).join('/');
+    var fullOgUrl = 'https://gaiaskilltree.com/' + (ns.ogPath || ('og/' + ns.contributor + '/' + slug + '.svg'));
 
     // Action: Download — popover bubble with PNG / SVG choices
     var downloadBtn = modal.querySelector('[data-fs-action="download"]');
