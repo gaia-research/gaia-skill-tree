@@ -181,7 +181,15 @@
     };
     return _tokenCache;
   }
-  function invalidateCanvasTokens() { _tokenCache = null; }
+  // Per-frame token reads (Unique ladder hues, cluster hues) go through this memo
+  // so a frame never calls getComputedStyle; it is dropped with the token cache.
+  const _varMemo = new Map();
+  function _readVarMemo(name) {
+    let value = _varMemo.get(name);
+    if (value === undefined) { value = _readVar(name); _varMemo.set(name, value); }
+    return value;
+  }
+  function invalidateCanvasTokens() { _tokenCache = null; _varMemo.clear(); }
   if (typeof window !== 'undefined') window.invalidateCanvasTokens = invalidateCanvasTokens;
 
   // canvasFont(role, sizePx) — single source for every `ctx.font = …`
@@ -349,11 +357,26 @@
     return `${parseInt(raw.slice(0, 2), 16)},${parseInt(raw.slice(2, 4), 16)},${parseInt(raw.slice(4, 6), 16)}`;
   }
 
+  // MediaQueryList objects stay live, so build each once instead of per frame.
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const narrowQuery = window.matchMedia ? window.matchMedia('(max-width:700px)') : null;
+
+  // Called once per node and per edge every frame with a handful of distinct
+  // (from, to, amount) triples, so results are memoised. The cache is cleared
+  // when it grows (the view morph sweeps `amount` through many values).
+  const mixRgbCache = new Map();
   function mixRgb(from, to, amount) {
+    const key = from + '|' + to + '|' + amount;
+    const hit = mixRgbCache.get(key);
+    if (hit !== undefined) return hit;
     const a = String(from || '').split(',').map(Number);
     const b = String(to || '').split(',').map(Number);
-    if (a.length !== 3 || b.length !== 3 || a.some(Number.isNaN) || b.some(Number.isNaN)) return to || from;
-    return [0, 1, 2].map(index => Math.round(lerp(a[index], b[index], amount))).join(',');
+    const mixed = (a.length !== 3 || b.length !== 3 || a.some(Number.isNaN) || b.some(Number.isNaN))
+      ? (to || from)
+      : [0, 1, 2].map(index => Math.round(lerp(a[index], b[index], amount))).join(',');
+    if (mixRgbCache.size > 512) mixRgbCache.clear();
+    mixRgbCache.set(key, mixed);
+    return mixed;
   }
 
   // §6 color-by-rank ramp. Maps an effective star rank (0-6 int) to a rank-token
@@ -681,6 +704,7 @@
       const unavailable = !layout || layout.available === false || layout.status === 'unavailable' || !complete;
       if (unavailable) {
         state.treeLayout = null;
+        state.heroCenterCache = null;
         state.structuralRouteKeys = null;
         state.heroPose = {};
         state.fieldPose = {};
@@ -694,6 +718,7 @@
       }
 
       state.treeLayout = layout;
+      state.heroCenterCache = null;
       // §8 perf: the structural-route key lookup set is derived once here from
       // the frozen layout, not rebuilt every draw() frame.
       state.structuralRouteKeys = layout.structuralRoutes
@@ -795,9 +820,8 @@
       if (!state.treeLayout || !state.treeBounds) return null;
       const mix = easeWorldTree(state.viewMix);
       const bounds = state.treeBounds;
-      const mobileTree = window.matchMedia('(max-width:700px)').matches;
-      const heroCenterValue = parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'));
-      const heroCenterRatio = Number.isFinite(heroCenterValue) ? heroCenterValue : (mobileTree ? 0.5 : 0.72);
+      const mobileTree = Boolean(narrowQuery && narrowQuery.matches);
+      const heroCenterRatio = heroCenterRatioNow();
       const heroHeightFactor = mobileTree ? 0.84 : 0.71;
       const heroFit = Math.max(0.05, Math.min(
         state.width * (mobileTree ? 0.90 : 0.60) / bounds.width,
@@ -1185,8 +1209,8 @@
       const tok = getCanvasTokens();
       // Rank-specific hue: read the ladder token, fall back to the 4★ violet.
       function _uniqueRgbFor(n) {
-        if (n >= 6) return _rgbOnly(_readVar('--rank-6-unique-rgb')) || tok.tier.unique.rgb;
-        if (n >= 5) return _rgbOnly(_readVar('--rank-5-unique-rgb')) || tok.tier.unique.rgb;
+        if (n >= 6) return _rgbOnly(_readVarMemo('--rank-6-unique-rgb')) || tok.tier.unique.rgb;
+        if (n >= 5) return _rgbOnly(_readVarMemo('--rank-5-unique-rgb')) || tok.tier.unique.rgb;
         return tok.tier.unique.rgb;
       }
       const uniqueRgb = _uniqueRgbFor(rk);
@@ -1280,7 +1304,7 @@
       // in the 6★ ink tone. Kept minimal (single stroked rim, no per-pixel work)
       // since no 6★ Unique exists yet; it just needs to render when one is earned.
       if (rk >= 6) {
-        const ink = _readVar('--rank-6-unique-ink');
+        const ink = _readVarMemo('--rank-6-unique-ink');
         ctx.save();
         ctx.globalCompositeOperation = 'difference';
         ctx.beginPath(); ctx.arc(sx, sy, r * 0.92, 0, Math.PI * 2);
@@ -1306,7 +1330,7 @@
 
     function _canonicalSkillColor(skill) {
       if (state.colorMode === 'cluster' && skill.cluster !== undefined) {
-        const hex = _readVar('--cluster-' + (Number(skill.cluster) % 8));
+        const hex = _readVarMemo('--cluster-' + (Number(skill.cluster) % 8));
         const rgb = rgbFromHex(hex);
         if (rgb) return { rgb, hex };
       }
@@ -1349,7 +1373,7 @@
       return { rgb: mixRgb(gold, explorerRgb, amount), hex: canonical.hex };
     }
     // Phase 5: check reduced-motion once per draw frame (cached per graph instance)
-    const _reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const _reducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
     function _updateViewMorph(now) {
       if (state.viewStartedAt === null) return;
@@ -1365,11 +1389,26 @@
       if (typeof done === 'function') done(state.viewPhase);
     }
 
+    // `--hero-tree-center-x` is read from computed style, which forces a style
+    // flush; reading it every frame while the hero writes parallax vars made each
+    // frame pay for it. Resolve once per layout change (resize / viewport query).
+    function heroCenterRatioNow() {
+      if (state.heroCenterCache === null || state.heroCenterCache === undefined) {
+        const value = state.treeLayout
+          ? parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'))
+          : NaN;
+        state.heroCenterCache = Number.isFinite(value) ? value : (narrowQuery && narrowQuery.matches ? 0.5 : 0.72);
+      }
+      return state.heroCenterCache;
+    }
+    window.addEventListener('resize', () => { state.heroCenterCache = null; });
+    if (narrowQuery && narrowQuery.addEventListener) narrowQuery.addEventListener('change', () => { state.heroCenterCache = null; });
+
     function draw(frameNow) {
       if (!state.running) return;
       const now = Number.isFinite(frameNow) ? frameNow : performance.now();
       const mobileIdleTree = state.treeLayout
-        && window.matchMedia('(max-width:700px)').matches
+        && narrowQuery && narrowQuery.matches
         && state.viewStartedAt === null
         && !state.dragging
         && !state.hoveredId
@@ -1595,12 +1634,7 @@
       }
       edges.sort((a, b) => a.avgZ - b.avgZ);
       const treeAmount = state.treeLayout ? easeWorldTree(state.viewMix) : 1;
-      const heroCenterValue = state.treeLayout
-        ? parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue('--hero-tree-center-x'))
-        : NaN;
-      const heroCenterRatio = Number.isFinite(heroCenterValue)
-        ? heroCenterValue
-        : (window.matchMedia('(max-width:700px)').matches ? 0.5 : 0.72);
+      const heroCenterRatio = heroCenterRatioNow();
       const axisX = lerp(state.width * heroCenterRatio, state.width * 0.5, treeAmount);
       const nodeMeta = state.treeLayout && state.treeLayout.nodeMeta ? state.treeLayout.nodeMeta : {};
 
@@ -1616,12 +1650,16 @@
         // fading to a neutral muted mesh as the explorer takes over so the rank
         // ramp owns the color channel. treeAmount: 0 hero -> 1 explorer.
         const meshRgb = mixRgb(gTokens.apexGoldRgb, gTokens.mutedRgb, treeAmount);
-        const meshAlpha = lerp(0.22, 0.10, treeAmount);
+        // The armature is decoration: a straight synthetic skeleton that is not in
+        // the data. In the explorer every visible line must be a real prerequisite
+        // edge, so the skeleton fades out completely as the explorer takes over.
+        const meshAlpha = lerp(0.22, 0, treeAmount);
+        const drawSkeleton = treeAmount < 0.995;
 
         // (a) trunk spine — connect consecutive spine waypoints into one column.
         ctx.lineCap = 'round';
         const spine = armature.spine || [];
-        if (spine.length > 1) {
+        if (drawSkeleton && spine.length > 1) {
           ctx.beginPath();
           let started = false;
           spine.forEach(wp => {
@@ -1636,7 +1674,7 @@
         }
         // (b) boughs + roots — each anchor drapes back to its parent waypoint.
         const limbs = (armature.boughAnchors || []).concat(armature.rootAnchors || []);
-        limbs.forEach(wp => {
+        if (drawSkeleton) limbs.forEach(wp => {
           const parent = wp.parentKey ? ghostPose[wp.parentKey] : null;
           const pa = _projectGhost(parent, ry, rx, treeMix);
           const pb = _projectGhost(ghostPose[wp.key], ry, rx, treeMix);
@@ -1649,7 +1687,7 @@
           ctx.stroke();
         });
         // (c) reserved taproot stub below the collar (faint — no 6★ today).
-        if (armature.taproot && armature.collarKey) {
+        if (drawSkeleton && armature.taproot && armature.collarKey) {
           const pa = _projectGhost(ghostPose[armature.collarKey], ry, rx, treeMix);
           const pb = _projectGhost(ghostPose[armature.taprootKey], ry, rx, treeMix);
           if (pa && pb) {
@@ -2994,11 +3032,16 @@
       if (!_lastRect) _lastRect = canvas.getBoundingClientRect();
       const mx = clientX - _lastRect.left;
       const my = clientY - _lastRect.top;
-      let closest = null, closestDist = 24;
-      Object.entries(state.projectedNodes).forEach(([id, pr]) => {
-        const d = Math.hypot(pr.sx - mx, pr.sy - my);
-        if (d < closestDist) { closestDist = d; closest = id; }
-      });
+      // Runs on every pointer move: no per-event array allocation, and squared
+      // distances (24px radius) instead of Math.hypot.
+      let closest = null, closestSq = 24 * 24;
+      const projected = state.projectedNodes;
+      for (const id in projected) {
+        const pr = projected[id];
+        const dx = pr.sx - mx, dy = pr.sy - my;
+        const d = dx * dx + dy * dy;
+        if (d < closestSq) { closestSq = d; closest = id; }
+      }
       return closest;
     }
     pointerTarget.addEventListener('mousemove', event => {

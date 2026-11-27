@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=../">
+  <meta http-equiv="refresh" content="0; url=../?field=1">
   <title>Gaia Skill Graph</title>
-  <script>window.location.replace('../');</script>
+  <script>
+    // The Skill Graph is the interactive Tree Explorer on the homepage (?field=1;
+    // Arbor focuses its live instrument instead). Keep any lens/world params.
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (!params.has('field') && !params.has('hud')) params.set('field', '1');
+      window.location.replace('../?' + params.toString() + window.location.hash);
+    })();
+  </script>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",

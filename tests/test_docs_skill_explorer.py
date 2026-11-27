@@ -135,3 +135,33 @@ def test_flowchart_renders_suite_components_side_panel():
     assert "max-height: 260px;" in css
     assert "@media (max-width: 1120px)" in css
     assert "@media (max-width: 760px)" in css
+
+
+def test_skill_explorer_share_entries_pass_branch_and_rank_word():
+    js = (ROOT / "docs" / "js" / "skill-explorer.js").read_text(encoding="utf-8")
+
+    # One share entry for the topbar, the Explorer plaque and Specimens tiles.
+    helper = js[js.index("function shareSkill(entry, fallback)"):]
+    helper = helper[: helper.index("function namedEntry(skillId)")]
+    assert "branch: data.branch || ''" in helper
+    assert "rankWord: data.rankWord || ''" in helper
+    assert js.count("window.openHohFullscreenModal({") == 1
+    # Specimens: 2★+ only (1★ badges do not exist); the control is not set on redacted levels.
+    assert "window.isRedacted && window.isRedacted(entry.level)" in js
+    assert "'.plaque--tile .plaque__share-btn'" in js
+
+
+def test_skill_graph_frame_loop_avoids_per_frame_style_reads_and_allocations():
+    js = (ROOT / "docs" / "js" / "skill-graph.js").read_text(encoding="utf-8")
+
+    # getComputedStyle for the hero centre var is resolved once per layout change.
+    assert "function heroCenterRatioNow()" in js
+    assert js.count("getPropertyValue('--hero-tree-center-x')") == 1  # only inside the cached resolver
+    assert "const mixRgbCache = new Map();" in js
+    assert "function _readVarMemo(name)" in js
+    # Pointer picking runs per event: no Object.entries allocation.
+    pick = js[js.index("function _pickNode(clientX, clientY)"):]
+    pick = pick[: pick.index("pointerTarget.addEventListener('mousemove'")]
+    assert "Object.entries" not in pick
+    # The decorative armature fades out in the explorer; only real edges stay.
+    assert "const drawSkeleton = treeAmount < 0.995;" in js
