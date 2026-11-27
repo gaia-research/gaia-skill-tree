@@ -455,12 +455,15 @@ def build_about_stats(check: bool) -> bool:
         for e in entries
         if e.get("origin") is True
     )
-    # Match the public contributors directory: every handle represented by
-    # classified or awaiting-classification entries is included. The API
-    # intentionally projects only non-redacted skills and has a narrower set.
+    # One definition wherever a visitor reads "contributors": the people the
+    # /u/ directory lists, i.e. those who hold at least one named skill (two
+    # stars or more). A contributor whose skills are all awaiting a name is
+    # not counted until one is named, the same rule the pages apply.
     contributors = len({
-        handle for handle, entries in named.get("byContributor", {}).items()
-        if entries
+        entry.get("contributor")
+        for entries in buckets.values()
+        for entry in entries
+        if entry.get("contributor") and levelNum(entry.get("level")) >= 2
     })
     evidence_entries = sum(len(s.get("evidence", [])) for s in skills)
 

@@ -92,11 +92,17 @@ def test_about_contributor_total_matches_directory_population(tmp_path, monkeypa
     monkeypatch.setattr(build_docs, "_read_version", lambda: "test")
     _write_json(tmp_path / "registry/gaia.json", {"skills": [{"id": "one", "evidence": []}]})
     _write_json(tmp_path / "registry/named-skills.json", {
-        "buckets": {"one": [{"contributor": "classified"}]},
+        "buckets": {"one": [
+            {"contributor": "classified", "level": "2★"},
+            # Listed nowhere until one of their skills is named, so not counted.
+            {"contributor": "awakened-only", "level": "1★"},
+            {"contributor": "another-builder", "level": "1★"},
+            {"contributor": "another-builder", "level": "4★"},
+        ]},
         "byContributor": {
-            "classified": [{"id": "classified/one"}],
-            "awakened-only": [{"id": "awakened-only/two"}],
-            "another-builder": [{"id": "another-builder/three"}],
+            "classified": ["classified/one"],
+            "awakened-only": ["awakened-only/two"],
+            "another-builder": ["another-builder/three", "another-builder/four"],
         },
     })
     about = tmp_path / "docs/about.html"
@@ -110,5 +116,5 @@ def test_about_contributor_total_matches_directory_population(tmp_path, monkeypa
     rendered = about.read_text(encoding="utf-8")
     assert (
         '<dt class="ab-tally-label">Contributors</dt>\n'
-        '            <dd class="ab-tally-num">3</dd>'
+        '            <dd class="ab-tally-num">2</dd>'
     ) in rendered

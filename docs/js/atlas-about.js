@@ -25,12 +25,12 @@
     return A.registry().then(function (reg) {
       let evidence = 0;
       (reg.graph.skills || []).forEach(function (s) { evidence += (s.evidence || []).length; });
-      const handles = Object.keys(reg.named.byContributor || {}).filter(function (h) { return (reg.named.byContributor[h] || []).length > 0; });
       return {
         tally: {
           generics: reg.counts.generics,
           origins: reg.skills.filter(function (s) { return s.o; }).length,
-          contributors: handles.length,
+          // The people the /u/ directory lists: holders of at least one named skill.
+          contributors: reg.counts.contributors,
           ultimates: reg.skills.filter(function (s) { return s.lv >= 5; }).length,
           evidence: evidence,
         },
