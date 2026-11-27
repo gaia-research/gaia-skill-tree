@@ -552,9 +552,42 @@ def card_rank_colour(rank: int, branch: str) -> str:
     return _rank_colours.get(f"rank-{min(6, rank)}", CARD_INK)
 
 
+_CSS_VAR_RE = re.compile(r"var\(\s*--([A-Za-z0-9_-]+)\s*(?:,\s*([^()]*?)\s*)?\)")
+_ANY_TOKEN_RE = re.compile(r"^\s*--([A-Za-z0-9_-]+):\s*(#[0-9a-fA-F]{3,8});", re.M)
+_token_colours: dict | None = None
+
+
+def _resolve_css_vars(svg: str) -> str:
+    """Replace every ``var(--name, fallback)`` with a plain colour.
+
+    A share card is a standalone file: nothing defines CSS variables for it, and
+    rasterizers (cairosvg) cannot parse ``var()`` at all, so a card that carries one
+    fails to render to PNG. Each variable becomes the token's value from
+    docs/css/tokens.css when the tokens define it as a hex colour, else its own
+    fallback, else the card's gold.
+    """
+    global _token_colours
+    if "var(" not in svg:
+        return svg
+    if _token_colours is None:
+        try:
+            _token_colours = dict(_ANY_TOKEN_RE.findall((DOCS_DIR / "css" / "tokens.css").read_text(encoding="utf-8")))
+        except OSError:
+            _token_colours = {}
+
+    def swap(match: re.Match) -> str:
+        return _token_colours.get(match.group(1)) or (match.group(2) or "").strip() or CARD_GOLD
+
+    return _CSS_VAR_RE.sub(swap, svg)
+
+
 def _origin_wreath() -> str:
-    """The Origin wreath, inlined around the crest so the card stands alone."""
-    source = (DOCS_DIR / "assets" / "origin-wreath-gold.svg").read_text(encoding="utf-8")
+    """The Origin wreath, inlined around the crest so the card stands alone.
+
+    The asset itself keeps its CSS variables (the site styles it); the copy inlined
+    here has them resolved, because the card has no stylesheet.
+    """
+    source = _resolve_css_vars((DOCS_DIR / "assets" / "origin-wreath-gold.svg").read_text(encoding="utf-8"))
     inner = source[source.index(">", source.index("<svg")) + 1: source.rindex("</svg>")]
     size = 436
     return (f'<svg x="{CREST_CX - size / 2:.0f}" y="{CREST_CY - size / 2:.0f}" width="{size}" height="{size}" '
@@ -627,7 +660,7 @@ def build_plate(skill: dict) -> str:
   {_crest(branch, rank, sid)}
   {_origin_wreath() if is_origin else ""}
   <text x="{TEXT_X}" y="112" font-family="{CARD_MONO}" font-size="18" letter-spacing="1.4" fill="{CARD_INK_3}">{kicker}</text>
-  <text x="{TEXT_X}" y="150" font-family="{CARD_MONO}" font-size="20" letter-spacing="1" fill="{card_rank_colour(rank, branch)}">{html.escape(rank_label)}</text>
+  <text x="{TEXT_X}" y="150" font-family="{CARD_MONO}" font-size="20" letter-spacing="1" fill="{card_rank_colour(rank, branch)}">{_svg_text(rank_label)}</text>
   <text x="{TEXT_X - 4}" y="236" font-family="{DISPLAY_FONT}" font-style="italic" font-weight="500" font-size="{slug_size}" fill="{CARD_INK}">/{html.escape(slug_raw)}</text>
   {body}
   <text x="70" y="574" font-family="{CARD_MONO}" font-size="18" fill="{CARD_INK_3}">gaiaskilltree.com/u/{html.escape(contributor)}</text>
