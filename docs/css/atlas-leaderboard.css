@@ -69,7 +69,7 @@
 .atlas .tbl { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
 .atlas .tr { display: grid; grid-template-columns: 3rem minmax(0, 2.2fr) minmax(0, 1.4fr) 4rem 4rem 5rem 6rem; gap: .75rem; align-items: center; width: 100%; min-height: 52px; padding: .35rem 1rem; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; color: var(--ink); font-size: .875rem; }
 .atlas .tr:last-child { border-bottom: 0; }
-.atlas a.tr:hover { background: var(--panel-2); }
+.atlas .trl:hover { background: var(--panel-2); }
 .atlas .th { min-height: 40px; cursor: default; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
 .atlas .tr .c { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .atlas .tr .num { font-family: var(--f-hud); font-size: .8125rem; color: var(--ink-2); }
@@ -79,7 +79,9 @@
 .atlas .stz { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-hud); font-size: .8125rem; }
 .atlas .stz i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
 @media (max-width: 760px) {
-  .atlas .tr { grid-template-columns: 2rem minmax(0, 1fr) 4.5rem 4.5rem; }
+  /* Five cells stay visible at this width (rank, skill, stars, grade, TM); the board's four-column
+     grid dropped TM onto its own line. */
+  .atlas .tr { grid-template-columns: 1.5rem minmax(0, 1fr) 3rem 2rem 3.25rem; gap: .5rem; padding-inline: .75rem; }
   .atlas .tr .hc { display: none; }
   .atlas .ctl .field { max-width: none; flex-basis: 100%; }
   .atlas .cnt { flex-basis: 100%; }
@@ -90,6 +92,15 @@
 @media (prefers-reduced-motion: reduce) {
   .atlas .bar { transition: none; }
 }
-/* Bars and rows are links to the dossier in production (the prototype used buttons). */
-.atlas a.bar, .atlas a.tr { text-decoration: none; }
-.atlas a.tr { color: var(--ink); }
+/* Bars and rows link to the dossier in production (the prototype used buttons). A row is a
+   plain element whose skill name is the link, stretched over the row, so a contested mark
+   can sit beside it as a link of its own. */
+.atlas a.bar { text-decoration: none; }
+.atlas .trl { position: relative; cursor: pointer; }
+.atlas .trl-link { color: var(--ink); text-decoration: none; }
+.atlas .trl-link::after { content: ''; position: absolute; inset: 0; }
+.atlas .trl-link:focus-visible { outline: none; }
+.atlas .trl:has(.trl-link:focus-visible) { outline: 2px solid var(--sel); outline-offset: -2px; }
+.atlas .lbx-rowmark { position: relative; z-index: 1; flex: none; margin-left: 0; }
+.atlas .lbx-barmark { position: absolute; z-index: 2; margin: 0; padding: .1rem .2rem; background: var(--ground); }
+.atlas .lbx-barmark .cs-rowmark__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -75,7 +75,7 @@
     }
 
     function grouping(state, list) {
-      if (!state.grouped || compact) return list.map(function (row) { return { r: row, n: 1 }; });
+      if (!state.grouped || compact) return list.map(function (row) { return { r: row, n: 1, mem: [row] }; });
       const groups = {};
       const order = [];
       list.forEach(function (row) {
@@ -83,7 +83,20 @@
         if (!groups[key]) { groups[key] = []; order.push(key); }
         groups[key].push(row);
       });
-      return order.map(function (key) { return { r: groups[key][0], n: groups[key].length }; });
+      return order.map(function (key) { return { r: groups[key][0], n: groups[key].length, mem: groups[key] }; });
+    }
+
+    // Yggdrasil IV: an admitted, unresolved challenge marks the skill as contested. The mark
+    // and its wording come from challenge-surfaces.js; standing itself does not move.
+    function contestMark(state, v, extraClass, style) {
+      const C = typeof window !== 'undefined' && window.GaiaChallenges;
+      const T = typeof window !== 'undefined' && window.GaiaTrustLifecycle;
+      if (!C || !T || !state.contested) return '';
+      const entry = C.combineEntries(v.mem.map(function (row) { return state.contested[row.id]; }));
+      if (!entry) return '';
+      const label = C.contestLabel(entry, { isOrigin: v.r.o });
+      const mark = T.components.challengeMark('open', { severity: entry.originContested ? 'material' : 'scoped', size: 'sm', decorative: true });
+      return html`<a class="cs-rowmark ${extraClass}" style="${style || ''}" href="${C.pageHref(A.url(''), entry.subjectId)}" aria-label="${label}" title="${label}">${A.raw(mark)}<span class="cs-rowmark__word">Contested</span></a>`;
     }
 
     function render(state, api) {
@@ -124,7 +137,7 @@
         const aria = row.id + ', ' + row.lv + ' stars, ' + tm.toFixed(1) + ' Trust Magnitude, grade ' + row.g + (row.o ? ', Origin' : '') + (v.n > 1 ? ', grouped with ' + (v.n - 1) + ' more' : '');
         return html`<a class="bar ${rankCls(row)} ${height < 34 ? 'sm' : ''}" href="${A.href('dossier', { id: row.id })}" style="height: ${height}px" aria-label="${aria}" data-bar="${index}">
           <span class="av">${avatarMarkup(row, 24)}</span>${height >= 120 ? html`<span class="nm">${label}</span>` : ''}
-        </a>`;
+        </a>${contestMark(state, v, 'lbx-barmark', 'left: ' + (index * 41 + 20) + 'px; bottom: ' + Math.max(0, height - 12) + 'px')}`;
       });
 
       let tip = '';
@@ -188,15 +201,15 @@
 
         const rows = vis.slice(0, state.shown).map(function (v, i) {
           const row = v.r;
-          return html`<a class="tr ${rankCls(row)}" role="row" href="${A.href('dossier', { id: row.id })}">
+          return html`<div class="tr trl ${rankCls(row)}" role="row">
             <span class="num" role="cell">${i + 1}</span>
-            <span class="who" role="cell"><span class="av">${avatarMarkup(row, 28)}</span><span class="c">${row.name}${v.n > 1 ? ' x' + v.n : ''}</span></span>
+            <span class="who" role="cell"><span class="av">${avatarMarkup(row, 28)}</span><a class="c trl-link" href="${A.href('dossier', { id: row.id })}">${row.name}${v.n > 1 ? ' x' + v.n : ''}</a>${contestMark(state, v, 'lbx-rowmark')}</span>
             <span class="c hc" role="cell">${row.c}</span>
             <span class="stz" role="cell"><i></i>${row.lv}★</span>
             <span class="num" role="cell">${row.g}</span>
             <span class="hc ori" role="cell">${row.o ? 'Origin' : ''}</span>
             <span class="num" role="cell" style="text-align:end">${tmOf(state, row).toFixed(1)}</span>
-          </a>`;
+          </div>`;
         });
         const left = vis.length - state.shown;
         table = html`<div class="stack gap-2" style="margin-top:1.5rem">
@@ -239,6 +252,12 @@
     }
 
     function mounted(api) {
+      if (window.GaiaChallenges) {
+        window.GaiaChallenges.load(A.url('api/v1/'), window.GAIA_VERSION).then(function (result) {
+          const contested = window.GaiaChallenges.contestedIndex(result.projection);
+          if (Object.keys(contested).length) api.set({ contested: contested });
+        }).catch(function () { /* the projection is optional; standing is drawn without it */ });
+      }
       // Tooltip: pointer and keyboard focus both raise it; scroll, leave and Escape drop it.
       const el = api.el;
       function showTip(event) {
@@ -273,7 +292,7 @@
     return {
       load: function () { return A.load('leaderboard'); },
       state: function (data) {
-        return { rows: shapeRows(data), updated: data.generatedAt || '', loaded: true, failed: false, tab: 'all', q: '', contribs: [], grade: 'all', sort: 'tm', grouped: true, msOpen: false, msq: '', tip: null, shown: PAGE };
+        return { rows: shapeRows(data), updated: data.generatedAt || '', loaded: true, failed: false, tab: 'all', q: '', contribs: [], grade: 'all', sort: 'tm', grouped: true, msOpen: false, msq: '', tip: null, shown: PAGE, contested: null };
       },
       render: render,
       mounted: mounted,
@@ -299,3 +318,9 @@
     };
   });
 }());
+
+// The full page at /trust/leaderboard/ is the part on its own.
+window.GaiaAtlas.define('leaderboard', {
+  parts: { lb: ['leaderboard', {}] },
+  render: function (state, api) { return api.parts.lb.render(); },
+});

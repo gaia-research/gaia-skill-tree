@@ -1,0 +1,113 @@
+'use strict';
+// The redesigned pages: one set of templates renders at build time and hydrates in the browser.
+// These tests run the views the way scripts/atlas/prerender.mjs does: in a bare context, no DOM.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { spawnSync } = require('node:child_process');
+
+const ROOT = path.join(__dirname, '..');
+const DOCS = path.join(ROOT, 'docs');
+
+function context(files, extra) {
+  const overrides = extra || {};
+  const sandbox = Object.assign({
+    console, URL, Promise, Math, JSON, Date,
+    fetch(resource) {
+      const clean = String(resource).split('?')[0].replace(/^(\.\.\/)+/, '');
+      if (overrides.files && overrides.files[clean] !== undefined) {
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(overrides.files[clean]) });
+      }
+      const file = path.join(DOCS, clean);
+      const found = fs.existsSync(file);
+      return Promise.resolve({ ok: found, status: found ? 200 : 404, json: () => Promise.resolve(JSON.parse(fs.readFileSync(file, 'utf8'))) });
+    },
+  }, overrides.globals || {});
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  files.forEach((name) => vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', name), 'utf8'), sandbox, { filename: name }));
+  return sandbox;
+}
+
+test('html`` escapes every hole unless it is raw', () => {
+  const A = context(['atlas-core.js']).GaiaAtlas;
+  const hostile = '"><img src=x onerror=alert(1)>';
+  const out = A.html`<a title="${hostile}">${hostile}</a>${A.raw('<b>kept</b>')}${[A.html`<i>${'<'}</i>`]}`.text;
+  assert.ok(!out.includes('<img'), out);
+  assert.ok(out.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(out.includes('&quot;&gt;'));
+  assert.ok(out.includes('<b>kept</b>'));
+  assert.ok(out.includes('<i>&lt;</i>'));
+  assert.strictEqual(A.html`${true}|${false}|${null}|${undefined}|${0}`.text, 'true|false|||0');
+});
+
+test('page-relative URLs follow the page root', async () => {
+  const A = context(['atlas-core.js', 'atlas-leaderboard.js']).GaiaAtlas;
+  const deep = await A.renderStatic('leaderboard', '../../');
+  assert.ok(deep.includes('href="../../named/report.html?id=garrytan%2Fgstack"') || /href="\.\.\/\.\.\/named\/report\.html\?id=/.test(deep));
+  assert.ok(!/href="\/(?!\/)/.test(deep), 'no root-absolute links in a built page');
+});
+
+test('the leaderboard draws graded named skills only and never a holder at one star', async () => {
+  const rows = [
+    { id: 'alpha/top', trustMagnitude: 120, grade: 'A', level: '4★', origin: true, branch: 'suite', typeBreakdown: { 'repo-own': 120 } },
+    { id: 'beta/named', trustMagnitude: 30, grade: 'C', level: '2★', origin: false, branch: 'standard', typeBreakdown: {} },
+    { id: 'hidden/awakened', trustMagnitude: 13, grade: 'ungraded', level: '1★', origin: true, branch: 'standard', typeBreakdown: {} },
+    { id: 'hidden/graded-awakened', trustMagnitude: 25, grade: 'C', level: '1★', origin: true, branch: 'standard', typeBreakdown: {} },
+  ];
+  const A = context(['atlas-core.js', 'atlas-leaderboard.js'], { files: { 'api/v1/leaderboard.json': { generatedAt: '2026-01-02T00:00:00Z', rows } } }).GaiaAtlas;
+  const out = await A.renderStatic('leaderboard', '');
+  assert.ok(out.includes('alpha/top') && out.includes('beta/named'));
+  assert.ok(!out.includes('hidden/') && !out.includes('awakened'), 'one-star rows are left out with their holders');
+  assert.ok(out.includes('2 graded skills'));
+  assert.ok(!out.includes('2026'), 'a built page carries no build date');
+});
+
+test('an admitted, unresolved challenge marks the skill as contested', async () => {
+  const rows = [{ id: 'alpha/top', trustMagnitude: 120, grade: 'A', level: '4★', origin: true, branch: 'suite', typeBreakdown: {} }];
+  const sandbox = context(['atlas-core.js', 'atlas-leaderboard.js'], {
+    files: { 'api/v1/leaderboard.json': { rows } },
+    globals: {
+      GaiaTrustLifecycle: { components: { challengeMark: () => '<svg data-mark></svg>' } },
+      GaiaChallenges: {
+        combineEntries: (list) => { const found = list.filter(Boolean); return found.length ? { subjectId: found[0].subjectId, open: found.length, originContested: true } : null; },
+        contestLabel: () => 'Origin contested <by> one challenge',
+        pageHref: (rootPrefix, id) => rootPrefix + 'trust/challenges/#subject-' + encodeURIComponent(id),
+      },
+    },
+  });
+  const A = sandbox.GaiaAtlas;
+  // The projection arrives after hydration; draw the same state the browser reaches.
+  const original = await A.renderStatic('leaderboard', '');
+  assert.ok(!original.includes('cs-rowmark'), 'no mark without a contested index');
+  A.define('contested', {
+    parts: { lb: ['leaderboard', {}] },
+    render(state, api) { state.lb.contested = { 'alpha/top': { subjectId: 'alpha/top', open: 1, originContested: true } }; return api.parts.lb.render(); },
+  });
+  const markup = await A.renderStatic('contested', '');
+  assert.ok(markup.includes('cs-rowmark lbx-rowmark'));
+  assert.ok(markup.includes('cs-rowmark lbx-barmark'));
+  assert.ok(markup.includes('trust/challenges/#subject-alpha%2Ftop'));
+  assert.ok(markup.includes('Origin contested &lt;by&gt; one challenge'), 'the label is escaped');
+});
+
+test('Home is built from live data and withholds subjects that are not yet named', async () => {
+  const A = context(['atlas-core.js', 'atlas-leaderboard.js', 'atlas-home.js']).GaiaAtlas;
+  const out = await A.renderStatic('home', '');
+  assert.deepStrictEqual(Object.keys(out).sort(), ['bottom', 'top']);
+  const named = JSON.parse(fs.readFileSync(path.join(DOCS, 'graph/named/index.json'), 'utf8'));
+  const graph = JSON.parse(fs.readFileSync(path.join(DOCS, 'graph/gaia.json'), 'utf8'));
+  const count = Object.values(named.buckets).reduce((n, bucket) => n + bucket.length, 0);
+  assert.ok(out.top.includes('Search ' + graph.skills.length + ' capabilities and ' + count + ' named skills'));
+  assert.ok(!/onclick=|onerror=|javascript:/i.test(out.top + out.bottom), 'no inline handlers');
+  // Every one-star named skill must be absent by id from the built page.
+  const hidden = Object.values(named.buckets).flat().filter((entry) => parseInt(entry.level, 10) <= 1).map((entry) => entry.id);
+  hidden.forEach((id) => assert.ok(!(out.top + out.bottom).includes(id), id + ' must not be shown'));
+});
+
+test('the committed pages match a fresh build', () => {
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/atlas/prerender.mjs'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(result.status, 0, result.stdout + result.stderr);
+});
