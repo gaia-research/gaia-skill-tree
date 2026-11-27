@@ -923,7 +923,7 @@
         if (m && !mset) v = Math.min(v, 0.1);
         T[i] = v; if (v < 1) any = true;
       }
-      this.dimmed = any; this.focusSet = lin || pset || mset;
+      this.dimmed = any; this.focusSet = lin || pset || mset; this.targetRev = (this.targetRev || 0) + 1;
     }
 
     /* ── frame ── */
@@ -995,11 +995,12 @@
       const hv = this.hover >= 0 && !this.drag && !this.pinch ? this.hover : -1;
       if (hv >= 0 && hv !== this.hoverLit) {
         const mark = this.hmark || (this.hmark = new Uint8Array(M.N)); mark.fill(0); mark[hv] = 2;
-        const up = M.parents[hv], dn = M.children[hv];
-        for (let j = 0; j < up.length; j++) mark[up[j]] = 1;
-        for (let j = 0; j < dn.length; j++) mark[dn[j]] = 1;
-        this.hoverLit = hv;
-      }
+        /* only what the filters show can be lit: a hidden node stays hidden, with no link and no label */
+        const T = this.target, up = M.parents[hv], dn = M.children[hv];
+        for (let j = 0; j < up.length; j++) if (T[up[j]] >= 0.5) mark[up[j]] = 1;
+        for (let j = 0; j < dn.length; j++) if (T[dn[j]] >= 0.5) mark[dn[j]] = 1;
+        this.hoverLit = hv; this.hoverT = this.targetRev || 0;
+      } else if (hv >= 0 && this.hoverT !== (this.targetRev || 0)) this.hoverLit = -2; /* filters changed under the pointer: rebuild next frame */
       const heT = hv >= 0 ? 1 : 0;
       this.hoverE = this.reduced ? heT : (this.hoverE || 0) + (heT - (this.hoverE || 0)) * 0.22;
       if (Math.abs(heT - this.hoverE) > 0.01) settling = true; else { this.hoverE = heT; if (!heT) this.hoverLit = -1; }
@@ -1237,8 +1238,9 @@
         /* the hovered node's own links: prerequisites in their colour, dependents in bone */
         const h = this.hoverLit, up = M.parents[h], dn = M.children[h];
         ctx.lineWidth = 1.5;
-        if (up.length) { ctx.strokeStyle = 'rgba(' + INK[M.ci[h]] + ',' + (0.9 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < up.length; j++) this.arcPath(ctx, up[j], h); ctx.stroke(); }
-        if (dn.length) { ctx.strokeStyle = 'rgba(250,246,236,' + (0.78 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < dn.length; j++) this.arcPath(ctx, h, dn[j]); ctx.stroke(); }
+        const mk = this.hmark;
+        if (up.length) { ctx.strokeStyle = 'rgba(' + INK[M.ci[h]] + ',' + (0.9 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < up.length; j++) if (mk[up[j]]) this.arcPath(ctx, up[j], h); ctx.stroke(); }
+        if (dn.length) { ctx.strokeStyle = 'rgba(250,246,236,' + (0.78 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < dn.length; j++) if (mk[dn[j]]) this.arcPath(ctx, h, dn[j]); ctx.stroke(); }
       }
     }
     arcPath(ctx, a, b) {
@@ -1548,7 +1550,7 @@
       const cand = [];
       const add = (i, pri) => { if (this.sr[i] > 0 && this.sa[i] > 0.12) cand.push([i, pri]); };
       if (s.sel >= 0) { add(s.sel, 1000); M.parents[s.sel].concat(M.children[s.sel]).forEach((j) => add(j, 500 + M.rk[j])); }
-      if (this.hover >= 0) { if (this.hover === s.sel || !this.tipEl) add(this.hover, 900); /* the tooltip names the hovered node */ const up = M.parents[this.hover], dn = M.children[this.hover]; for (let j = 0; j < up.length; j++) add(up[j], 700 + M.rk[up[j]]); for (let j = 0; j < dn.length; j++) add(dn[j], 700 + M.rk[dn[j]]); }
+      if (this.hover >= 0) { if (this.hover === s.sel || !this.tipEl) add(this.hover, 900); /* the tooltip names the hovered node */ const up = M.parents[this.hover], dn = M.children[this.hover], mk = this.hoverLit === this.hover ? this.hmark : null; if (mk) { for (let j = 0; j < up.length; j++) if (mk[up[j]]) add(up[j], 700 + M.rk[up[j]]); for (let j = 0; j < dn.length; j++) if (mk[dn[j]]) add(dn[j], 700 + M.rk[dn[j]]); } }
       if (this.focusSet && s.sel < 0) this.focusSet.forEach((j) => add(j, 300 + M.rk[j] * 5 + this.sr[j]));
       if (mode > 0) {
         for (let n = 0; n < this.order.length; n++) {

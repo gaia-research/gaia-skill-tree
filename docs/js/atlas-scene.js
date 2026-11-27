@@ -48,6 +48,8 @@
       // The named skill that holds each capability leads its label (@author /skill). Only a public
       // Origin holder is named: the registry has already withheld everyone else.
       const lead = {};
+      const open = {};
+      ((parts[4] && parts[4].skills) || []).forEach(function (s) { if (!s.redacted && s.lv >= 2) open[s.id] = '@' + s.c + ' /' + s.slug; });
       ((parts[4] && parts[4].skills) || []).forEach(function (s) { if (s.o && !s.redacted && s.lv >= 2 && !lead[s.g]) lead[s.g] = '@' + s.c + ' /' + s.slug; });
       const index = {};
       skills.forEach(function (skill, i) { index[skill.id] = i; });
@@ -69,7 +71,7 @@
         const ends = A0.edgeEnds(edge);
         return !!ends && known[ends.from] && known[ends.to];
       }).map(function (edge) { return [edge.relation, edge.pair.from.id, edge.pair.to.id]; });
-      return { nodes: nodes, subjects: subjects, relations: relations };
+      return { nodes: nodes, subjects: subjects, relations: relations, open: open };
     });
   }
 
@@ -413,7 +415,7 @@
       this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.world = this.props.world || 'ygg';
       this.weather = this.props.weather || 'none';
-      this.M = buildModel(D); this.sync();
+      this.M = buildModel(D); this.M.D = D; this.sync();
       const c = this.canvas;
       if (!c) return;
       this.ro = new ResizeObserver(() => this.resize());
@@ -794,17 +796,29 @@
         ctx.strokeStyle = 'rgba(250,246,236,' + (0.7 * ygA) + ')'; ctx.lineWidth = 1.2; ctx.beginPath();
         for (let j = 0; j < nb.length; j++) { const q = this.proj(M.yPos[nb[j]]); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q[0], q[1]); }
         ctx.stroke();
+        /* boxes already taken, as [left, top, right, bottom]: a label that would touch one is
+           tried on the node's other side, then left out */
         const boxes = [];
+        const clear = (b) => { for (let k = 0; k < boxes.length; k++) { const o = boxes[k]; if (b[0] < o[2] + 4 && b[2] > o[0] - 4 && b[1] < o[3] + 2 && b[3] > o[1] - 2) return false; } return true; };
+        if (selG >= 0 && mode === 'mini') {
+          /* the focus plate is drawn later, above its node (see plateLabel): keep its place free */
+          const qs = this.proj(M.yPos[selG]); ctx.font = '600 11px "Bricolage Grotesque", system-ui, sans-serif';
+          const pw = ctx.measureText(this.focusLabel(selG)).width + 14, px = Math.max(6, Math.min(W - pw - 6, qs[0] - pw / 2));
+          let py = qs[1] - 48; if (py < 6) py = qs[1] + 28;
+          boxes.push([px, py, px + pw, py + 20]); boxes.push([qs[0] - 16, qs[1] - 16, qs[0] + 16, qs[1] + 16]);
+        }
         const put = (i, strong) => {
-          const q = this.proj(M.yPos[i]), text = M.G[i][7] || M.G[i][1];
-          const w = text.length * 6.4 + 8, x = q[0] + 9, y = q[1] + 4;
-          if (!strong) { for (let b = 0; b < boxes.length; b++) if (x < boxes[b][2] && x + w > boxes[b][0] && Math.abs(y - boxes[b][1]) < 13) return; }
-          if (x < -20 || x > W || y < 8 || y > H - 4) return;
-          boxes.push([x, y, x + w]);
-          this.label(ctx, text, x, y, 'rgba(244,236,220,' + ((strong ? 0.98 : 0.86) * ygA) + ')', strong ? 12 : 11, strong);
+          const q = this.proj(M.yPos[i]), text = strong ? this.focusLabel(i) : (M.G[i][7] || M.G[i][1]), size = strong ? 12 : 11;
+          ctx.font = (strong ? '600 ' : '500 ') + size + 'px "Bricolage Grotesque", system-ui, sans-serif';
+          const w = ctx.measureText(text).width, y = q[1] + 4;
+          const right = [q[0] + 9, y - 8, q[0] + 9 + w, y + 7], left = [q[0] - 9 - w, y - 8, q[0] - 9, y + 7];
+          const box = right[2] <= W - 6 && clear(right) ? right : (left[0] >= 6 && clear(left) ? left : null);
+          if (!box || box[1] < 4 || box[3] > H - 2) return;
+          boxes.push(box);
+          this.label(ctx, text, box[0], y, 'rgba(244,236,220,' + ((strong ? 0.98 : 0.86) * ygA) + ')', size, strong);
         };
         if (lit !== selG || mode !== 'mini') put(lit, true);
-        for (let j = 0; j < nb.length && boxes.length < 14; j++) put(nb[j], false);
+        for (let j = 0; j < nb.length && boxes.length < 16; j++) put(nb[j], false);
       }
       // labels for Yggdrasil explore
       if (ygA > 0.5 && mode === 'explore' && density !== 'far') {
@@ -823,7 +837,7 @@
         SP = [lerp(Yp[0], s.pos[0], A), lerp(Yp[1], s.pos[1], A), lerp(Yp[2], s.pos[2], A)]; SL = s.label;
       } else if (selG >= 0) {
         const Y = M.yPos[selG], R = M.aPos[selG];
-        SP = [lerp(Y[0], R[0], A), lerp(Y[1], R[1], A), lerp(Y[2], R[2], A)]; SL = M.G[selG][1];
+        SP = [lerp(Y[0], R[0], A), lerp(Y[1], R[1], A), lerp(Y[2], R[2], A)]; SL = this.focusLabel(selG);
       }
       if (hell && this.trans >= 1 && SP) {
         // restrained red only at impact points along the selected route
@@ -846,6 +860,14 @@
       }
       const keep = this.nearE !== nearT || (!this.reduced && mode !== 'mini' && !this.props.still) || this.trans < 1 || this.growing || (now - this.selPulse) < 800 || (wx !== 'none' && !this.reduced && !this.props.still) || (hell && sinceWx < 0.3);
       if (this.visible && keep) this.raf = requestAnimationFrame((tt) => this.frame(tt));
+    }
+    /* The focus reads as the named skill first (@author /skill), its capability second. The
+       skill is the page's own subject when the registry holds it as public, else the
+       capability's public Origin holder; a capability nobody holds reads by its name alone. */
+    focusLabel(i) {
+      const M = this.M, open = (M.D && M.D.open) || {}, own = this.props.subject && open[this.props.subject];
+      const first = (this.nearIdx >= 0 && this.nearIdx !== this.selIndex() ? '' : own) || M.G[i][7];
+      return first ? first + ' · ' + M.G[i][1] : M.G[i][1];
     }
     selIndex() {
       const M = this.M; if (!M) return -1;

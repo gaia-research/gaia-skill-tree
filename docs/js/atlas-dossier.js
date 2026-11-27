@@ -270,7 +270,7 @@
   // The tree panel has two views: near, on this skill and what it links to, and far, the whole tree.
   function treeBar(state) {
     const near = state.treeView !== 'far';
-    return html`<div class="mini-bar"><span class="hud">${near ? 'This skill and its links' : 'The whole tree'}</span><div class="seg" role="group" aria-label="Tree view"><button type="button" aria-pressed="${near}" data-act="treeView" data-view="near">This skill</button><button type="button" aria-pressed="${!near}" data-act="treeView" data-view="far">Whole tree</button></div></div>`;
+    return html`<div class="mini-bar"><span class="hud">Tree</span><div class="seg" role="group" aria-label="Tree view"><button type="button" aria-pressed="${near}" data-act="treeView" data-view="near">This skill</button><button type="button" aria-pressed="${!near}" data-act="treeView" data-view="far">Whole tree</button></div></div>`;
   }
 
   // ── Arbor body ─────────────────────────────────────────────────────────
@@ -363,21 +363,31 @@
   // ── Browser ────────────────────────────────────────────────────────────
   let scene = null;
   let sceneHost = null;
+  let scenePending = null;   // the host a mount is under way for
+  let sceneProps = null;     // the newest props, applied when that mount resolves
+
 
   function syncScene(api) {
     const host = api.el.querySelector('[data-scene]');
     if (!host || !window.GaiaAtlasScene) return;
     const s = api.state.skill;
     const props = { world: api.world, weather: api.world === 'arbor' ? 'heaven' : 'none', mode: 'mini', density: 'far', still: true, focus: s.g, subject: s.id, view: api.state.treeView === 'far' ? 'far' : 'near' };
+    sceneProps = props;
     if (host === sceneHost && scene) { scene.update(props); return; }
+    // A mount for this host is already under way: it takes the newest props when it resolves.
+    if (host === scenePending) return;
     // The two lenses draw their scene in different places, so a lens change mounts it afresh.
     if (scene) scene.destroy();
     scene = null;
     sceneHost = host;
+    scenePending = host;
     window.GaiaAtlasScene.mount(host, props).then(function (made) {
+      if (scenePending === host) scenePending = null;
+      // Superseded while it mounted (the lens changed): this scene is not the page's.
       if (sceneHost !== host) { made.destroy(); return; }
       scene = made;
-    }).catch(function () {});
+      if (sceneProps !== props) made.update(sceneProps);
+    }).catch(function () { if (scenePending === host) scenePending = null; });
   }
 
   A.define('dossier', {

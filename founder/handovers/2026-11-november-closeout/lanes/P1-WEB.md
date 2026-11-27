@@ -259,6 +259,32 @@ What keeps it flat: neighbour marks live in one `Uint8Array` rewritten only when
 | Dossier panel default | Near. | The dossier is about one skill; the toggle is one click from the whole tree. |
 | Panel labels | The public Origin holder of each capability, from the shared registry. | Same redaction rule as everywhere: withheld and one-star skills are never named. |
 
+### Review ledger: Lead's Terra run and visual pass on PR #2548 at `904ed66e1` (FAIL)
+
+Receipt: `~/gaia-archive/november-closeout-2026-11/reviews/PR2548-pass3-terra-0632.md`. Decisions are the Lead's (07:00 PHT, 2026-11-28).
+
+| Finding | Decision | What was done |
+|---|---|---|
+| T1 changed assets keep their `?v=` (major) | Accepted, tolerance | `?v=` follows the release version through `build_docs.py` and is never hand-patched; the Lead carries a version bump at the landing on main. Not touched. |
+| T2 the per-row formula double-counts the social multipliers (major) | Fixed | The formula is stated once, in the engine's order (`computeArtifactScoreOrNone`, `_finalRowScore`, `_applyPlateauAndCreatorDedup`): `min(magnitude, cap) × weight × freshness × inherit × repeat`. No separate creator or engagement term; a paragraph says the social type's own formula carries them, after the cap, ranked per creator. Every table row checked against `trustMagnitude.py`. |
+| T2/T4 addendum: the engine scores 12 types, the config has 10 | Fixed on the page; config untouched | `npm-downloads` and `engagement` are shown from the registry's published type list (`docs/api/v1/evidence-types.json`), marked "engine only", with a note that the site configuration does not carry them yet, citing #2549. The rows and note disappear by themselves when the configuration gains the type. |
+| T3 hover overrides rank filters (major) | Fixed | Only nodes the filters show can be lit; links and labels follow the same marks; marks rebuild when filters change under the pointer. |
+| T4 "every number is read from the configuration" is false (minor) | Fixed | The S gate is quoted from the configuration's own wording. Star ceilings and the Apex predicates are marked "Codex rule" with links to the Codex sections. The closing sentence lists what is read and what is written. |
+| T5 dossier double mount (minor) | Fixed | The pending mount's host is tracked; a second update during the mount only stores the newest props, which are applied when it resolves; a superseded scene is destroyed. |
+| V1 focus label shows the capability | Fixed | Focus plate reads `@author /skill · Capability` in the dossier panel and Tree Explorer, from the registry's public record. |
+| V2 toggle moves between states | Fixed | One bar, no wrap, fixed label. |
+| V3 labels overlap in the near view | Fixed | Real boxes with the focus plate reserved first; a label that would touch another tries the node's other side, then is left out. |
+| V4 `/trust/` table cut off at 1440 | Fixed | Fits at desktop width; sideways scroll under a pinned type column at 760 and below. |
+| V5 eyebrow says The Codex on `/trust/` | Fixed | Reads "Trust Methodology" on that tab. |
+
+**Parity gaps found while checking the table against the engine (not changed here, for the Lead):**
+- `tm-config.js` has no `npm-downloads` or `engagement` (filed by the Lead as #2549).
+- Social signal: the engine caps `log10(views) × 8` and then applies the creator and engagement multipliers; `tm-config.js` multiplies first and caps the product. The two differ whenever the product exceeds the cap. The page states the engine's order.
+- `engagement`: the published type list declares a 50% yearly decay; the engine's decay table (`_freshnessFactor`) lists only benchmark-result, social-signal and peer-review, so no decay is applied today. The page shows the declared text, labelled as declared.
+- Inherit multipliers per type exist in the engine and the published list, not in `tm-config.js`; the page gives no numbers for them.
+
+Not covered by a test: the hover filter rule, the pending mount and label collision (browser checks only).
+
 ### Visual stamp (1440 and 390, 0 console errors)
 
 Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate close up, phone whole tree. Dossier panel near and far (Yggdrasil 1440, Arbor 390). `/trust/` at both widths. Skills with the 6★ chip. Nav More menu. Not seen: drag direction by hand; a real phone.

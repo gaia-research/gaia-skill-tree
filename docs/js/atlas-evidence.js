@@ -72,7 +72,7 @@
     const arbor = api.world === 'arbor';
     const total = state.summary.total || state.ledger.length;
     return html`<div class="wrap ev-head">
-        <div class="plate"><span class="pl-mark">The Codex</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>${state.counts.evidence} named-skill rows${arbor ? '' : ' · ' + total + ' ledger records'}</span><i class="pl-rule"></i></div>
+        <div class="plate"><span class="pl-mark">${tab === 'method' ? 'Trust Methodology' : 'The Codex'}</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>${state.counts.evidence} named-skill rows${arbor ? '' : ' · ' + total + ' ledger records'}</span><i class="pl-rule"></i></div>
         <h1 class="h1" id="evidence-title" tabindex="-1">Evidence and trust</h1>
         <p class="lede">Every rank in the registry is backed by evidence you can open. The metal is the grade; the ledger is the sum; the Codex is the method.</p>
         ${arbor ? html`<p class="small lens-note">You are viewing through the Arbor lens. Evidence grades belong to Yggdrasil standing and keep their meaning here; Arbor adds no grades of its own. The Trust Ledger sits beside this library under the Yggdrasil lens. Benchmark receipts that Arbor will read live under <a class="link" href="${A.href('benchmarks')}">Benchmarks and stamps</a>.</p>${A.heaven(null, { slim: true })}` : ''}
@@ -185,7 +185,7 @@
   // build and in the browser. Star ceilings and the Apex predicates are rules of the Codex, not
   // scoring parameters, so they are written out.
   const STAR_CEILING = { C: 'up to 2★', B: 'up to 3★', A: 'up to 4★', S: 'up to 6★, with the gate' };
-  const TYPE_NAMES = { 'github-stars-own': 'GitHub stars, own repository', 'proxy-containment': 'Proxy containment', 'verifier-attestation': 'Verifier attestation', 'benchmark-result': 'Benchmark result', arxiv: 'arXiv paper', 'peer-review': 'Peer review', 'repo-own': 'Own repository activity', 'self-attestation': 'Self attestation', 'social-signal': 'Social signal', 'fusion-recipe': 'Fusion recipe' };
+  const TYPE_NAMES = { 'github-stars-own': 'GitHub stars, own repository', 'proxy-containment': 'Proxy containment', 'verifier-attestation': 'Verifier attestation', 'benchmark-result': 'Benchmark result', arxiv: 'arXiv paper', 'peer-review': 'Peer review', 'repo-own': 'Own repository activity', 'self-attestation': 'Self attestation', 'social-signal': 'Social signal', 'fusion-recipe': 'Fusion recipe', 'npm-downloads': 'npm downloads', engagement: 'Engagement, without views' };
 
   function num(value) { return String(Math.round(value * 1000) / 1000); }
   function listOf(items) { return items.length > 1 ? items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1] : items.join(''); }
@@ -197,7 +197,8 @@
       const rows = c.plateau ? c.plateau.maxRows : 1;
       const repeat = rows <= 1 ? 'best row only' : 'up to ' + rows + ' rows: ' + factors.map(function (f) { return '×' + num(f); }).join(', ') + (rows > factors.length ? ', then ×' + num(factors[factors.length - 1]) : '');
       const fresh = c.freshness ? '−' + num(c.freshness.decayPerYear * 100) + '% a year' : 'none';
-      const floors = ['S', 'A', 'B', 'C'].filter(function (g) { return c.gradeFloors && c.gradeFloors[g] != null; }).map(function (g) { return g + ' ' + num(c.gradeFloors[g]); }).join(' · ') || 'ungraded';
+      const floorList = ['S', 'A', 'B', 'C'].filter(function (g) { return c.gradeFloors && c.gradeFloors[g] != null; });
+      const floors = floorList.length ? floorList.map(function (g) { return html`<span class="tm-floor">${g} ${num(c.gradeFloors[g])}</span>`; }) : 'ungraded';
       const cap = c.contributionCap != null ? 'contributes ' + num(c.contributionCap) : (c.cap == null ? 'none' : num(c.cap));
       return html`<tr>
         <th scope="row"><span class="tm-type">${TYPE_NAMES[key] || key}</span><span class="hud">${key}</span></th>
@@ -207,46 +208,73 @@
         <td>${repeat}</td>
         <td>${fresh}</td>
         <td class="num">${floors}</td>
-        <td class="num">${c.gradeCeiling || (floors === 'ungraded' ? 'n/a' : 'S')}</td>
+        <td class="num">${c.gradeCeiling || (floorList.length ? 'S' : 'n/a')}</td>
+      </tr>`;
+    });
+  }
+
+  // Types the engine scores that the site's configuration does not describe. Their parameters
+  // come from the registry's published type list, as declared there.
+  function publishedRows(TM, published) {
+    return (published || []).filter(function (p) { return p && typeof p.id === 'string' && !TM.TYPES[p.id] && !(TM.ALIASES && TM.ALIASES[p.id]); }).map(function (p) {
+      const plateau = Array.isArray(p.plateau) && p.plateau.length ? p.plateau : [1];
+      const rows = Number(p.maxEntriesPerSkill) || plateau.length;
+      const repeat = rows <= 1 ? 'best row only' : 'up to ' + rows + ' rows: ' + plateau.map(function (f) { return '×' + num(Number(f)); }).join(', ');
+      return html`<tr class="tm-published">
+        <th scope="row"><span class="tm-type">${TYPE_NAMES[p.id] || p.id}</span><span class="hud">${p.id}</span><span class="hud tm-flag">engine only</span></th>
+        <td class="tm-formula">${p.magnitude || ''}</td>
+        <td class="num">×${num(Number(p.weight))}</td>
+        <td class="num">${p.cap == null ? 'none' : num(Number(p.cap))}</td>
+        <td>${repeat}</td>
+        <td>${p.freshness || 'not declared'}</td>
+        <td>not in the site configuration</td>
+        <td class="num">${p.gradeCeiling || 'n/a'}</td>
       </tr>`;
     });
   }
 
   function method(state, api) {
     const TM = window.TM_CONFIG || null;
+    const extra = TM ? publishedRows(TM, state.published) : [];
+    const extraIds = TM ? (state.published || []).filter(function (p) { return p && typeof p.id === 'string' && !TM.TYPES[p.id] && !(TM.ALIASES && TM.ALIASES[p.id]); }).map(function (p) { return p.id; }) : [];
+    const extraList = A.raw(listOf(extraIds.map(function (id) { return '<span class="hud">' + A.esc(id) + '</span>'; })));
     const grades = TM ? TM.OVERALL_GRADES.slice().sort(function (a, b) { return a.floor - b.floor; }) : [];
     const floorOf = function (g) { const found = grades.filter(function (x) { return x.grade === g; })[0]; return found ? num(found.floor) : ''; };
     const Y = TM ? TM.YGGDRASIL_III : null;
+    const sNote = TM ? ((TM.OVERALL_GRADES.filter(function (g) { return g.grade === 'S'; })[0] || {}).note || '') : '';
     const named = function (keys) { return listOf(keys.map(function (k) { return (TYPE_NAMES[k] || k).toLowerCase(); })); };
     return html`${head(state, api, 'method')}
       <div class="wrap codex">
         <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#types">Evidence types</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
         <article class="article">
           <h2 class="h2 first" id="m1">Per-row score</h2>
-          <p class="body">Every evidence row is scored once, from its type's base formula, capped, weighted, and decayed for age. Social signals add creator and engagement multipliers; inherited rows are discounted. Repeated rows of one type count for less each time.</p>
-          <div class="formula"><span class="ln">artifact_score(row) = min(base, cap) × weight × freshness</span><span class="ln">                    × creator_mult × engagement</span><span class="ln">                    × inherit_mult × plateau</span><span class="ln c">plateau: the best row of a type counts in full,</span><span class="ln c">later rows by the factors in the table below</span></div>
+          <p class="body">Every evidence row is scored once, in this order: the type's raw magnitude, its cap, its weight, decay for age, a discount if the row is inherited from the capability, then the repeat factor for its place among rows of the same type.</p>
+          <div class="formula"><span class="ln">row_score = min(magnitude, cap) × weight × freshness</span><span class="ln">            × inherit × repeat</span><span class="ln c">magnitude: the type's formula in the table below</span><span class="ln c">freshness: 1 − decay × years since last verified, never below 0</span><span class="ln c">inherit:   1 for own rows, less for inherited rows</span><span class="ln c">repeat:    by rank among rows of one type, best first</span></div>
+          <p class="body">A social signal is the one exception to that order, and its table formula already shows it: the cap applies to the view term alone, and the creator and engagement multipliers apply after the cap. They are not applied a second time. Its repeat factors are ranked per creator.</p>
           ${TM ? html`<h2 class="h2" id="types">Evidence types</h2>
-          <p class="body">The ${Object.keys(TM.TYPES).length} scoring types and every parameter the engine uses for them. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
+          <p class="body">The ${Object.keys(TM.TYPES).length} evidence types in the site's scoring configuration, with each one's magnitude formula and parameters${extraIds.length ? ', followed by ' + extraIds.length + ' more that only the registry engine scores today' : ''}. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
           <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
             <table class="tm-types">
-              <thead><tr><th scope="col">Type</th><th scope="col">Base score</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
-              <tbody>${typeRows(TM)}</tbody>
+              <thead><tr><th scope="col">Type</th><th scope="col">Magnitude</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
+              <tbody>${typeRows(TM)}${extra}</tbody>
             </table>
           </div>
+          ${extraIds.length ? html`<p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores ${extraList}. A row of ${extraIds.length === 1 ? 'that type' : 'those types'} counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe ${extraIds.length === 1 ? 'it' : 'them'}, so the site cannot show ${extraIds.length === 1 ? 'its' : 'their'} per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>` : ''}
           <p class="fine">Benchmark lanes: ${Y.benchmarkVerifiedLanes.join(', ')} score as verified; ${Y.benchmarkReportedLanes.join(', ')} score as reported; ${Y.benchmarkRejectedLanes.join(', ')} score nothing.</p>` : ''}
           <h2 class="h2" id="m2">Trust Magnitude</h2>
           <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL.</p>
           <div class="formula"><span class="ln">TM(skill) = Σ artifact_score(row)   over effective_pool</span><span class="ln c">effective_pool = own rows ∪ inherited rows, deduped by source</span></div>
           ${TM ? html`<p class="body">One cap applies across rows. A skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">${num(Y.suiteRepositoryBaselineCap)}</span> in total from that repository's ${named(Y.suiteRepositoryBaselineTypes)} rows, which keeps a shared repository just under the grade B floor of <span class="num">${floorOf('B')}</span>.</p>` : ''}
           <h2 class="h2" id="m3">Grades and floors</h2>
-          <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars.</p>
+          <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars. The floors are read from the configuration; the star ceiling beside each is a <b class="rule-mark">Codex rule</b> (<a class="link" href="${A.href('methodology')}#grade-thresholds">grade thresholds in the Codex</a>).</p>
           ${TM ? html`<div class="floors">${grades.map(function (g) { return html`<div><span class="metal floor-metal" data-g="${g.grade}">${g.grade}</span><span class="num floor-n">TM ≥ ${num(g.floor)}</span><span class="fine">${g.name} · ${STAR_CEILING[g.grade] || ''}</span></div>`; })}</div>`
             : html`<div class="floors">${FLOORS.map(function (f) { return html`<div><span class="metal floor-metal" data-g="${f[0]}">${f[0]}</span><span class="num floor-n">TM ≥ ${f[1]}</span><span class="fine">${f[2]}</span></div>`; })}</div>`}
           <h2 class="h2" id="m4">The S diversity gate</h2>
-          <p class="body">Magnitude alone cannot reach S. ${TM ? html`At <span class="num">${floorOf('S')}</span> or more a skill also needs three distinct positive-scoring evidence types, not counting ${named(TM.SELF_PRODUCIBLE)}, and at least one independent witness: ${named(TM.S_WITNESS_TYPES).replace(/ and /, ' or ')}.` : 'A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review.'} Fusion recipes are structural metadata and score nothing.</p>
+          <p class="body">Magnitude alone cannot reach S. ${TM ? html`At <span class="num">${floorOf('S')}</span> or more, the configuration states the gate as: <q>${sNote}</q>. The independent witness is a positive, eligible ${named(TM.S_WITNESS_TYPES).replace(/ and /, ' or ')} row.` : 'A skill also needs three distinct positive-scoring evidence types and at least one independent witness: a benchmark result, a verifier attestation or a peer review.'} A fusion recipe is structural metadata: it scores nothing and is not one of the distinct types.</p>
           <h2 class="h2" id="m5">The Apex gate</h2>
           <p class="body">Apex, the sixth star, requires six predicates at once: five A-graded origins, one directly nested Suite, one depth-two-only origin, an overall grade of S, an A or S source held for 180 days, and a signed promotion pull request. ${state.apexHeld ? (state.apexHeld === 1 ? 'One record meets' : state.apexHeld + ' records meet') + ' all six today.' : 'No record meets all six today.'}</p>
-          <p class="fine">${TM ? 'Every number on this page is read from the live scoring configuration, the same one that scores each evidence row on the site. ' : ''}The ruling text, a worked example and the closed gameability vectors are in <a class="link" href="${A.href('methodology')}">the Codex's Trust Methodology chapter</a>; the rule book itself is <a class="link" href="${A.url('codex.html')}">the Codex</a>.</p>
+          <p class="fine"><b class="rule-mark">Codex rule.</b> The six predicates and their thresholds are rules of the Codex, written here, not scoring parameters: <a class="link" href="${A.href('methodology')}#apex-gate">the Apex gate in the Codex</a>.</p>
+          <p class="fine">${TM ? 'What this page reads from the site\'s scoring configuration, at build and again in the browser: each type\'s magnitude formula, weight, cap, repeat factors, decay and per-row grade floors, the benchmark lanes, the suite repository cap, the overall grade floors and the wording of the S gate. What it writes out as Codex rules: the order of operations, the star ceiling of each grade and the Apex predicates. ' : ''}The ruling text, a worked example and the closed gameability vectors are in <a class="link" href="${A.href('methodology')}">the Codex's Trust Methodology chapter</a>; the rule book itself is <a class="link" href="${A.url('codex.html')}">the Codex</a>.</p>
         </article>
       </div>`;
   }
@@ -359,7 +387,17 @@
     },
   }));
 
-  A.define('method', Object.assign({}, base, { render: method, mounted: focusOnSwitch }));
+  // The Trust Methodology page also reads the registry's published type list: it names every
+  // type the engine scores, including the ones the site's own configuration does not carry yet.
+  A.define('method', Object.assign({}, base, {
+    load: function () {
+      return Promise.all([load(), A.load('api/v1/evidence-types.json').catch(function () { return null; })]).then(function (parts) {
+        return Object.assign({}, parts[0], { published: parts[1] && Array.isArray(parts[1].types) ? parts[1].types : [] });
+      });
+    },
+    render: method,
+    mounted: focusOnSwitch,
+  }));
 
   A.define('challenges', Object.assign({}, base, {
     render: challenges,

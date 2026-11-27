@@ -186,7 +186,9 @@ test('grouping uses the exact score shown, never a rounded one', async () => {
 
 // ── Founder pass 3 ──────────────────────────────────────────────────────────
 test('the Trust Methodology page reads its numbers from the live scoring configuration', async () => {
-  const sandbox = fixture(['tm-config.js', 'evidence-provenance.js', 'atlas-core.js', 'atlas-evidence.js']);
+  // The registry's published type list names one type the site configuration lacks.
+  const published = { types: [{ id: 'arxiv', magnitude: 'ignored: the configuration has it', weight: 9 }, { id: 'engagement', magnitude: 'min(60.0, 15.0 * log10(likes))', weight: 0.7, cap: 60, gradeCeiling: 'B', freshness: 'declared decay', plateau: [1, 0.5, 0.25], maxEntriesPerSkill: 3 }] };
+  const sandbox = fixture(['tm-config.js', 'evidence-provenance.js', 'atlas-core.js', 'atlas-evidence.js'], Object.assign({}, FILES, { 'api/v1/evidence-types.json': published }));
   const TM = sandbox.TM_CONFIG;
   const page = await sandbox.GaiaAtlas.renderStatic('method', '');
   for (const key of Object.keys(TM.TYPES)) assert.ok(page.includes('>' + key + '<'), key + ' has a row');
@@ -199,6 +201,23 @@ test('the Trust Methodology page reads its numbers from the live scoring configu
   const changed = await sandbox.GaiaAtlas.renderStatic('method', '');
   assert.ok(changed.includes('TM ≥ 777') && !changed.includes('TM ≥ 250'));
   assert.ok(changed.includes('×3.25') && changed.includes('>4321<') && changed.includes('>12.5<'));
+  // The math is stated once: the general formula carries no creator or engagement term of its
+  // own (the social type's formula already shows them), and the page does not claim that every
+  // number comes from the configuration.
+  const formula = page.slice(page.indexOf('class="formula"'), page.indexOf('</div>', page.indexOf('class="formula"')));
+  assert.ok(formula.includes('min(magnitude, cap) × weight × freshness') && !/creator|engagement/.test(formula));
+  assert.ok(!page.includes('Every number on this page') && page.includes('Codex rule'));
+  // A type the engine scores and the configuration lacks is shown from the published list, marked,
+  // and the gap is stated with its issue; a type the configuration has is never taken from that list.
+  assert.ok(page.includes('>engagement<') && page.includes('engine only') && page.includes('min(60.0, 15.0 * log10(likes))') && page.includes('declared decay'));
+  assert.ok(page.includes('Not yet in the site configuration') && page.includes('issues/2549'));
+  assert.ok(!page.includes('ignored: the configuration has it') && !page.includes('×9'));
+  // Once the configuration carries the type, the note and the mark go away by themselves.
+  TM.TYPES.engagement = Object.assign({}, TM.TYPES['social-signal'], { formula: 'now in the configuration' });
+  const closed = await sandbox.GaiaAtlas.renderStatic('method', '');
+  assert.ok(!closed.includes('engine only') && !closed.includes('Not yet in the site configuration') && closed.includes('now in the configuration'));
+  delete TM.TYPES.engagement;
+  assert.ok(page.includes(TM.OVERALL_GRADES.filter((g) => g.grade === 'S')[0].note.replace(/&/g, '&amp;').replace(/≥/g, '≥')), 'the S gate is quoted from the configuration');
 });
 
 test('the Skills filter offers six stars', async () => {
