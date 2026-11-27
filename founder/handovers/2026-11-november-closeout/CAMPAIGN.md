@@ -278,7 +278,7 @@ Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026
 
 1. `/gaia-orchestrator`, then read this file top to bottom.
 2. `git fetch && git worktree list` and `gh pr list --base dev/november-2026-cosmetics`.
-3. `herdr agent list` — live lanes: `nov-rive` (Opus, P1-RIVE), `nov-blender` (Fable, P1-MOTION). P1-WEB is run by the Lead through in-harness subagents.
+3. `herdr agent list` — live lanes: `nov-atlas` (Fable medium, P1-WEB update 4: port the stamped design), `nov-rive` (Opus, P1-RIVE), `nov-blender` (Fable high, P1-MOTION).
 4. Reconcile each lane's `lanes/<lane>.md` against its PR head before acting.
 
 ## Founder decisions requested
