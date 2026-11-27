@@ -6,7 +6,7 @@ origin: true
 genericSkillRef: browser-control
 status: named
 title: The Dom Whispering
-level: 3★
+level: 4★
 description: Self-healing harness for direct browser control via CDP, enabling agents
   to write custom helpers at runtime.
 links:
@@ -16,7 +16,7 @@ tags:
 - cdp
 - automation
 createdAt: '2026-05-14'
-updatedAt: '2026-11-03'
+updatedAt: '2026-11-24'
 evidence:
 - class: B
   source: https://github.com/browser-use/browser-harness
@@ -169,6 +169,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 73.59 -> 118.59, grade B -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-24T10:30:10Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 3★ to 4★
 trustMagnitude: 118.59
 overallTrustGrade: A
 apexGateStatus:

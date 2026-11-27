@@ -9,7 +9,7 @@ level: 1★
 description: Expert at integrating n8n with MCP (Model Context Protocol). Build n8n
   workflows that expose MCP tools, or use MCP tools within n8n workflows.
 createdAt: '2026-05-22'
-updatedAt: '2026-06-10'
+updatedAt: '2026-11-24'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -35,7 +35,12 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 2★ to 1★ per G7 final rankings calibration.
-trustMagnitudeInputHash: e7a063e718f959cc7eade220ab2ba64852d73d402b757ea61579962b7abe5110
+- timestamp: '2026-11-24T10:28:59Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
+trustMagnitudeInputHash: 86b144c0474d812e82a326c5822c3a4dc3dfe486d888a7faaa01fb6a4c7e50ef
 ---
 
 ## Overview

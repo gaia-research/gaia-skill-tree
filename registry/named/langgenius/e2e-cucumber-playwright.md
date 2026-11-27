@@ -9,7 +9,7 @@ level: 1★
 description: Write, update, or review Dify end-to-end tests under e2e/ that use Cucumber,
   Gherkin, and Playwright.
 createdAt: '2026-05-31'
-updatedAt: '2026-06-04'
+updatedAt: '2026-11-24'
 links:
   github: https://github.com/langgenius/dify/blob/main/.agents/skills/e2e-cucumber-playwright/SKILL.md
 timeline:
@@ -30,6 +30,11 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 2★ to 1★ per G7 final rankings calibration.
+- timestamp: '2026-11-24T10:28:34Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -41,7 +46,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 964628827f5d8ad831c8ea7aeffd354a80ff28a5e97e0359ed3a301c606bc714
+trustMagnitudeInputHash: 7fe78ef33962195e30428ae965d7deabfceb5863a00497be57fe338800ed6127
 ---
 
 ## Installation

@@ -174,7 +174,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "panniantong/agent-reach",
-        "level": "3★",
+        "level": "4★",
         "trustMagnitude": 260.83
       },
       "prestigeScore": 260.83,
@@ -369,7 +369,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "zhaoxuya520/reverse-skill",
-        "level": "2★",
+        "level": "4★",
         "trustMagnitude": 127.37
       },
       "prestigeScore": 127.37,
@@ -382,7 +382,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "browser-use/browser-harness",
-        "level": "3★",
+        "level": "4★",
         "trustMagnitude": 118.59
       },
       "prestigeScore": 118.59,
@@ -651,6 +651,19 @@
       }
     },
     {
+      "handle": "martin-stepanoski",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "martin-stepanoski/nielsen-heuristics-audit",
+        "level": "2★",
+        "trustMagnitude": 31.93
+      },
+      "prestigeScore": 31.93,
+      "_links": {
+        "self": "/api/v1/contributors/martin-stepanoski.json"
+      }
+    },
+    {
       "handle": "arcmira",
       "namedSkills": 1,
       "topSkill": {
@@ -690,7 +703,7 @@
       }
     }
   ],
-  "totalContributors": 53,
+  "totalContributors": 54,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

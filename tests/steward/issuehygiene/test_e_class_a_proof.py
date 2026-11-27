@@ -34,7 +34,13 @@ BLOB_THIRD = "https://github.com/obra/superpowers/blob/main/skills/third/SKILL.m
 GOOD_RECORD = skill("obra/writing-skills", BLOB)
 SUITE_V7 = skill(
     "obra/superpowers", "https://github.com/obra/superpowers/blob/main/SKILL.md",
-    extra="upstream:\n  repo: obra/superpowers\n  version: v7.0.0\n",
+    extra=(
+        "suiteComponents:\n"
+        "  - obra/writing-skills\n"
+        "  - obra/other-skill\n"
+        "  - obra/third\n"
+        "upstream:\n  repo: obra/superpowers\n  version: v7.0.0\n"
+    ),
 )
 SUITE_V6 = SUITE_V7.replace("v7.0.0", "v6.0.0")
 RANK = {"A": 3, "B": 2, "C": 1, "none": 0}

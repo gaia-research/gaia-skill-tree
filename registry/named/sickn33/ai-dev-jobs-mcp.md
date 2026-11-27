@@ -8,7 +8,7 @@ status: awakened
 level: 1★
 description: MCP tool for finding AI dev jobs.
 createdAt: '2026-05-22'
-updatedAt: '2026-06-10'
+updatedAt: '2026-11-24'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -34,7 +34,12 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Level updated from 2★ to 1★ per G7 final rankings calibration.
-trustMagnitudeInputHash: 5f0ee7848aabdf1f12e350f0917addc9ac00831b16547c9dd148e96b27653d21
+- timestamp: '2026-11-24T10:28:49Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
+trustMagnitudeInputHash: 83c348a9158922f11db88f5c8d614ee0c99c51c1fa6c8865444d16db3714fd3c
 ---
 
 ## Overview

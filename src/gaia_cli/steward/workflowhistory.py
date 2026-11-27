@@ -31,6 +31,8 @@ existing stop condition. The rows file is accepted unchanged by
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import itertools
 import json
@@ -62,6 +64,7 @@ _RUN_IDS = re.compile(r"^run-ids: ([0-9]+:[0-9]+(?:,[0-9]+:[0-9]+)*)$", re.MULTI
 _JOB_KEY = re.compile(r"^job-key: (.+)$", re.MULTILINE)
 _WORKFLOW_LINE = re.compile(r"^workflow: (.+)$", re.MULTILINE)
 _SAFE_KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_-]{0,99}")
+_SAFE_SHA = re.compile(r"[A-Za-z0-9_.-]+")
 _SAFE_PATH = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.yml")
 _SHELL_BREAKS = {"&&", "||", ";", "|", ">", ">>", "2>&1", "<"}
 
@@ -130,6 +133,16 @@ def _job_display_names(key: str, job: Mapping[str, Any]) -> tuple[str, ...]:
     return tuple(names)
 
 
+def _sibling_display_names(key: str, job: Mapping[str, Any]) -> tuple[str, ...]:
+    """Resolve display names for a sibling job, refusing reusable-workflow calls."""
+
+    if "uses" in job:
+        raise HistoryRefused(
+            f"job {key!r} is a reusable-workflow call whose emitted 'caller / ...' job display names cannot be verified"
+        )
+    return _job_display_names(key, job)
+
+
 def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
     """``(yaml key, display names)`` for ``job``, given as a YAML key or a display name."""
 
@@ -145,7 +158,7 @@ def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
     else:
         matches = []
         for candidate, body in jobs.items():
-            if not isinstance(body, dict):
+            if not isinstance(body, dict) or "uses" in body:
                 continue
             try:
                 if job in _job_display_names(str(candidate), body):
@@ -165,9 +178,12 @@ def resolve_job(workflow_text: str, job: str) -> tuple[str, tuple[str, ...]]:
         if str(other) == key or not isinstance(other_body, dict):
             continue
         try:
-            clash = set(names) & set(_job_display_names(str(other), other_body))
-        except HistoryRefused:
-            continue
+            other_names = _sibling_display_names(str(other), other_body)
+        except HistoryRefused as exc:
+            raise HistoryRefused(
+                f"cannot rule out display-name collision for job {key!r}: job {other!r} is unresolvable ({exc})"
+            ) from exc
+        clash = set(names) & set(other_names)
         if clash:
             raise HistoryRefused(
                 f"job {key!r} shares display name(s) {sorted(clash)} with job {other!r}; rows cannot be attributed"
@@ -211,28 +227,140 @@ def parse_run_ids(value: str) -> list[tuple[int, int]]:
     return pins
 
 
-def sample_runs(workflow: str, repository: str, gh: Gh, limit: int = RUN_SAMPLE) -> list[tuple[int, int]]:
-    """The latest completed runs of the workflow, as (run id, attempt), in API order (newest first)."""
+def _validate_head_sha(head_sha: Any, context: str) -> str:
+    if not isinstance(head_sha, str) or not head_sha or not _SAFE_SHA.fullmatch(head_sha) or ".." in head_sha:
+        raise HistoryUnavailable(f"{context} has no usable headSha: {head_sha!r}")
+    return head_sha
+
+
+def sample_runs_with_sha(
+    workflow: str, repository: str, gh: Gh, limit: int = RUN_SAMPLE
+) -> list[tuple[int, int, str]]:
+    """The latest completed runs of the workflow, as (run id, attempt, headSha), in API order (newest first)."""
 
     raw = _json(
         gh([
             "run", "list", "--repo", repository, "--workflow", PurePosixPath(workflow).name,
-            "--status", "completed", "--limit", str(limit), "--json", "databaseId,attempt",
+            "--status", "completed", "--limit", str(limit), "--json", "databaseId,attempt,headSha",
         ]),
         "gh run list output",
     )
     if not isinstance(raw, list):
         raise HistoryUnavailable("gh run list did not return a list")
-    pins: list[tuple[int, int]] = []
+    runs: list[tuple[int, int, str]] = []
     for item in raw:
         run_id = item.get("databaseId") if isinstance(item, dict) else None
         attempt = item.get("attempt") if isinstance(item, dict) else None
+        head_sha = item.get("headSha") if isinstance(item, dict) else None
         if isinstance(run_id, bool) or not isinstance(run_id, int) or isinstance(attempt, bool) or not isinstance(attempt, int):
             raise HistoryUnavailable(f"gh run list returned an unusable row: {item!r}"[:200])
-        pins.append((run_id, attempt))
-    if len(pins) > limit or len({run_id for run_id, _ in pins}) != len(pins):
+        runs.append((run_id, attempt, _validate_head_sha(head_sha, f"gh run list row for run {run_id}")))
+    if len(runs) > limit or len({run_id for run_id, _, _ in runs}) != len(runs):
         raise HistoryUnavailable("gh run list returned more rows than requested or a repeated run")
-    return pins
+    return runs
+
+
+def sample_runs(workflow: str, repository: str, gh: Gh, limit: int = RUN_SAMPLE) -> list[tuple[int, int]]:
+    """The latest completed runs of the workflow, as (run id, attempt), in API order (newest first)."""
+
+    return [(run_id, attempt) for run_id, attempt, _ in sample_runs_with_sha(workflow, repository, gh, limit=limit)]
+
+
+def _run_head_sha(run_id: int, repository: str, gh: Gh) -> str:
+    data = _json(
+        gh(["api", f"repos/{repository}/actions/runs/{run_id}"]),
+        f"run {run_id}",
+    )
+    if not isinstance(data, dict):
+        raise HistoryUnavailable(f"run {run_id} response is not an object")
+    head_sha = data.get("head_sha") if data.get("head_sha") is not None else data.get("headSha")
+    return _validate_head_sha(head_sha, f"run {run_id}")
+
+
+def _workflow_revision_text(workflow: str, head_sha: str, repository: str, gh: Gh) -> str:
+    """Fetch the workflow YAML text at ``head_sha`` read-only via ``gh api``."""
+
+    data = _json(
+        gh(["api", f"repos/{repository}/contents/{workflow}?ref={head_sha}"]),
+        f"workflow {workflow} at {head_sha}",
+    )
+    if isinstance(data, str):
+        if not data:
+            raise HistoryUnavailable(f"workflow {workflow} at {head_sha} is empty")
+        return data
+    if not isinstance(data, dict):
+        raise HistoryUnavailable(f"workflow {workflow} at {head_sha} response is not an object or string")
+    if data.get("type") not in (None, "file"):
+        raise HistoryUnavailable(f"workflow {workflow} at {head_sha} is not a file")
+    content = data.get("content")
+    if not isinstance(content, str) or not content:
+        raise HistoryUnavailable(f"workflow {workflow} at {head_sha} has no readable content")
+    encoding = data.get("encoding")
+    if encoding == "base64":
+        try:
+            raw_bytes = base64.b64decode("".join(content.split()), validate=True)
+            return raw_bytes.decode("utf-8")
+        except (binascii.Error, UnicodeDecodeError) as exc:
+            raise HistoryUnavailable(f"workflow {workflow} at {head_sha} has undecodable base64 content") from exc
+    if encoding in (None, "utf-8", "none", "raw"):
+        return content
+    raise HistoryUnavailable(f"workflow {workflow} at {head_sha} uses unsupported encoding {encoding!r}")
+
+
+def _historical_attribution_names(
+    revision_text: str,
+    *,
+    key: str,
+    wanted: set[str],
+    run_id: int,
+    head_sha: str,
+) -> set[str]:
+    """Verify no sibling job at ``head_sha`` collided with ``wanted`` and return ``key``'s display names there."""
+
+    try:
+        document = yaml.safe_load(revision_text)
+    except yaml.YAMLError as exc:
+        raise HistoryUnavailable(
+            f"workflow at revision {head_sha} (run {run_id}) does not parse ({type(exc).__name__})"
+        ) from exc
+    jobs = document.get("jobs") if isinstance(document, dict) else None
+    if not isinstance(jobs, dict) or not jobs:
+        raise HistoryUnavailable(f"workflow at revision {head_sha} (run {run_id}) has no jobs mapping")
+    key_body: dict[str, Any] | None = None
+    for raw_other_key, other_body in jobs.items():
+        other_key = str(raw_other_key)
+        if other_key == key:
+            if not isinstance(other_body, dict):
+                raise HistoryUnavailable(
+                    f"workflow at revision {head_sha} (run {run_id}): job {key!r} is not a mapping"
+                )
+            key_body = other_body
+            continue
+        if not isinstance(other_body, dict):
+            raise HistoryUnavailable(
+                f"workflow at revision {head_sha} (run {run_id}): job {other_key!r} is not a mapping"
+            )
+        try:
+            other_names = _sibling_display_names(other_key, other_body)
+        except HistoryRefused as exc:
+            raise HistoryRefused(
+                f"run {run_id} (revision {head_sha}): cannot rule out display-name collision for job {key!r}: "
+                f"job {other_key!r} is unresolvable ({exc})"
+            ) from exc
+        clash = set(other_names) & wanted
+        if clash:
+            raise HistoryRefused(
+                f"run {run_id} (revision {head_sha}): job {other_key!r} used display name(s) {sorted(clash)} "
+                f"of current job {key!r}; historical rows cannot be attributed"
+            )
+    if key_body is None or "uses" in key_body:
+        return set()
+    try:
+        return set(_job_display_names(key, key_body))
+    except HistoryRefused as exc:
+        raise HistoryRefused(
+            f"run {run_id} (revision {head_sha}): cannot resolve historical display name(s) of job {key!r}: {exc}"
+        ) from exc
 
 
 def verify_latest_sample(pins: Sequence[tuple[int, int]], workflow: str, repository: str, gh: Gh) -> None:
@@ -329,21 +457,40 @@ def build_document(
     """The canonical rows document for one job, or raise."""
 
     key, names = resolve_job(workflow_text, job)
-    sampled = list(pins) if pins is not None else sample_runs(workflow, repository, gh)
-    if not sampled:
+    sampled_with_sha: list[tuple[int, int, str | None]] = (
+        [(run_id, attempt, None) for run_id, attempt in pins]
+        if pins is not None
+        else [(run_id, attempt, head_sha) for run_id, attempt, head_sha in sample_runs_with_sha(workflow, repository, gh)]
+    )
+    if not sampled_with_sha:
         raise HistoryUnavailable("the workflow has no completed runs; history cannot be read")
+    sampled = [(run_id, attempt) for run_id, attempt, _ in sampled_with_sha]
     rows: list[dict[str, Any]] = []
     without: list[int] = []
     wanted = set(names)
-    for run_id, attempt in sampled:
+    revision_cache: dict[str, set[str]] = {}
+    for run_id, attempt, maybe_sha in sampled_with_sha:
+        head_sha = maybe_sha if maybe_sha is not None else _run_head_sha(run_id, repository, gh)
+        if head_sha not in revision_cache:
+            revision_text = _workflow_revision_text(workflow, head_sha, repository, gh)
+            revision_cache[head_sha] = _historical_attribution_names(
+                revision_text, key=key, wanted=wanted, run_id=run_id, head_sha=head_sha
+            )
+        historical_key_names = revision_cache[head_sha]
         found = False
         for item in run_jobs(run_id, attempt, repository, gh):
-            if item.get("name") in wanted:
+            row_name = item.get("name")
+            if row_name in wanted:
+                if row_name not in historical_key_names:
+                    raise HistoryRefused(
+                        f"run {run_id} (revision {head_sha}): job row {row_name!r} matches {key!r} display name(s) "
+                        f"but {key!r} did not define that name in that workflow revision"
+                    )
                 found = True
                 rows.append({
                     "runId": run_id,
                     "attempt": attempt,
-                    "name": item.get("name"),
+                    "name": row_name,
                     "conclusion": item.get("conclusion"),
                     "started_at": item.get("started_at"),
                     "completed_at": item.get("completed_at"),
@@ -389,10 +536,20 @@ def _checkout_root(cwd: Path) -> Path | None:
 
 
 def check_out_path(out: Path, checkout: Path | None) -> Path:
-    """``out`` resolved; refused when it lies inside the repository checkout."""
+    """``out`` resolved; refused when checkout is unknown, ``out`` is a symlink, or ``out`` lies inside it."""
 
-    resolved = out.expanduser().resolve()
-    if checkout is not None and (resolved == checkout or checkout in resolved.parents):
+    if checkout is None:
+        raise HistoryRefused(
+            "cannot verify repository checkout root (not inside a git checkout); refusing to write --out"
+        )
+    expanded = out.expanduser()
+    if expanded.is_symlink():
+        raise HistoryRefused(
+            f"--out {out} is a symlink; refusing to write through a symlink"
+        )
+    checkout_root = checkout.expanduser().resolve()
+    resolved = expanded.resolve()
+    if resolved == checkout_root or checkout_root in resolved.parents:
         raise HistoryRefused(
             f"--out {out} is inside the repository checkout; the rows file must live outside it "
             f"(for example {HISTORY_DIR_HINT}/<dispatch-id>/build/<job-key>.json)"
@@ -405,14 +562,17 @@ def fetch_main(args: Any, *, cwd: Path | None = None, gh: Gh = run_gh) -> int:
 
     cwd = (cwd or Path.cwd()).resolve()
     checkout = _checkout_root(cwd)
-    base = checkout or cwd
     try:
+        if checkout is None:
+            raise HistoryRefused(
+                "cannot verify repository checkout root (not inside a git checkout); refusing to write --out"
+            )
         workflow = str(PurePosixPath(args.workflow))
         if PurePosixPath(workflow).parent != PurePosixPath(".github/workflows") or not workflow.endswith(".yml"):
             raise HistoryRefused(f"--workflow {args.workflow!r} is not a direct-child .github/workflows/*.yml path")
         if workflow.endswith(".lock.yml"):
             raise HistoryRefused("--workflow is a gh-aw lock file; that route is founder-gated")
-        path = base / workflow
+        path = checkout / workflow
         if not path.is_file():
             raise HistoryRefused(f"{workflow} does not exist in this checkout")
         out = check_out_path(Path(args.out), checkout)
@@ -612,6 +772,19 @@ def parse_provenance(transcript_text: str) -> tuple[list[FetchRecord], list[tupl
     return records, rules, problems
 
 
+def _path_pair(raw: str) -> tuple[str, str]:
+    """Return ``(normalized_path, resolved_realpath)`` for provenance path matching."""
+
+    if not raw:
+        return raw, raw
+    norm = os.path.normpath(raw)
+    try:
+        resolved = str(Path(raw).expanduser().resolve())
+    except (OSError, RuntimeError) as exc:
+        raise HistoryRefused(f"cannot resolve path {raw!r}: {exc}") from exc
+    return norm, resolved
+
+
 def history_provenance(
     *, evidence: Mapping[str, Any], subject: str | None, transcript_text: str, dispatch_id: str
 ) -> tuple[list[str], list[str]]:
@@ -629,12 +802,47 @@ def history_provenance(
     if subject is None or _SAFE_PATH.fullmatch(subject) is None:
         problems.append(f"the packet subject {subject!r} is not a direct-child workflow path")
     by_job: dict[str, list[FetchRecord]] = {}
+    by_out: dict[str, list[FetchRecord]] = {}
+    by_resolved_out: dict[str, list[FetchRecord]] = {}
+    record_pairs: list[tuple[FetchRecord, tuple[str, str]]] = []
     for record in records:
         by_job.setdefault(record.job, []).append(record)
-    outs = {record.out for record in records}
-    consumed = {args.history for _, args in rules if args.history in outs}
+        try:
+            pair = _path_pair(record.out)
+        except HistoryRefused as exc:
+            problems.append(str(exc))
+            continue
+        record_pairs.append((record, pair))
+        norm_out, resolved_out = pair
+        by_out.setdefault(norm_out, []).append(record)
+        by_resolved_out.setdefault(resolved_out, []).append(record)
+    for out_path, out_records in sorted(by_out.items()):
+        if len(out_records) > 1:
+            jobs_sharing = ", ".join(repr(r.job) for r in out_records)
+            problems.append(
+                f"duplicate --out {out_path!r} shared by {len(out_records)} fetch entries ({jobs_sharing}); "
+                "every fetch entry must use a distinct --out path"
+            )
+    for resolved_path, out_records in sorted(by_resolved_out.items()):
+        if len(out_records) > 1:
+            distinct_norms = {os.path.normpath(r.out) if r.out else r.out for r in out_records}
+            if len(distinct_norms) > 1:
+                jobs_sharing = ", ".join(repr(r.job) for r in out_records)
+                raw_outs = ", ".join(repr(r.out) for r in out_records)
+                problems.append(
+                    f"duplicate --out alias {resolved_path!r} shared by {len(out_records)} fetch entries "
+                    f"({jobs_sharing} via {raw_outs}); every fetch entry must use a distinct --out path"
+                )
+    outs = {pair for _, pair in record_pairs}
+    rule_pairs: list[tuple[str, Any, tuple[str, str]]] = []
     for rule, args in rules:
-        if args.history not in outs:
+        try:
+            history_pair = _path_pair(args.history)
+        except HistoryRefused as exc:
+            problems.append(str(exc))
+            continue
+        rule_pairs.append((rule, args, history_pair))
+        if history_pair not in outs:
             problems.append(f"{rule} --history {args.history} was not produced by a workflowproof fetch entry")
     for job in sorted(set(by_job) - set(flagged)):
         problems.append(f"fetch entry for unflagged job {job[:60]!r}; records must cover exactly the flagged jobs")
@@ -649,10 +857,16 @@ def history_provenance(
             problems.append(f"job {job!r}: {len(found)} fetch entries; exactly one is allowed")
         elif found[0].workflow != subject:
             problems.append(f"job {job!r}: fetched {found[0].workflow}, not the subject {subject}")
-        elif found[0].out not in consumed:
-            problems.append(f"job {job!r}: no history or no-history entry reads its fetched rows file")
         else:
-            chosen[job] = found[0]
+            try:
+                found_pair = _path_pair(found[0].out)
+            except HistoryRefused as exc:
+                problems.append(str(exc))
+                continue
+            if not any(history_pair == found_pair for _, _, history_pair in rule_pairs):
+                problems.append(f"job {job!r}: no history or no-history entry reads its fetched rows file")
+            else:
+                chosen[job] = found[0]
     if problems or not flagged:
         return problems or ["the packet names no flagged job"], []
     commands: list[str] = []

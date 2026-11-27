@@ -51,11 +51,16 @@ from tests.steward.test_fullrun import (
 
 HYGIENE = "repository-hygiene"
 HYDROGEN_ROSTER_DECISION = "steward-agy-hydrogen-roster-2026-11-22"
+CONTINUATION_BRANCH = "dev/steward-continuation-2026-11-23"
+CONTINUATION_CLOCK = "2026-11-23T12:00:00+00:00"
+HYDROGEN_ROSTER_2026_11_23 = "steward-agy-hydrogen-roster-2026-11-23"
+CAP_10_DECISION = "steward-class-b-cap-10-campaign-2026-11-23"
 
 
 @pytest.fixture(autouse=True)
 def noRosterEnv(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
+    monkeypatch.delenv("GAIA_STEWARD_DISPATCH_CAP_DECISION", raising=False)
 
 
 def ledgerOf(store: Any) -> dict[str, Any]:
@@ -1537,3 +1542,92 @@ def test_campaign_scoped_hydrogen_roster_decision_end_to_end(
     run = ledgerOf(store)["runs"][view.runId]
     assert run["modelIds"] == ["gemini-4-hydrogen"]
     assert [a["role"] for a in run["agentAssignments"]] == ["builder", "verifier"]
+
+
+@pytest.mark.parametrize("via", ["config", "env"])
+def test_campaign_scoped_cap_10_and_hydrogen_roster_2026_11_23_end_to_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, via: str
+) -> None:
+    repo, _bare = makeFixture(tmp_path)
+    git(repo, "push", "-q", "origin", f"main:refs/heads/{CONTINUATION_BRANCH}")
+    subjects = [f"leak-{i:02d}" for i in range(11)]
+    sensor = StubSensor(HYGIENE, "repository_hygiene", subjects)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23, status="decided", resolution="approved")
+    writeRosterDecision(repo, CAP_10_DECISION, status="decided", resolution="approved")
+
+    campaignArgs: dict[str, Any] = {
+        "integration_branch": CONTINUATION_BRANCH,
+        "trigger": "manual",
+        "clock": Clock(CONTINUATION_CLOCK),
+    }
+    if via == "env":
+        monkeypatch.setenv("GAIA_STEWARD_ROSTER_DECISION", HYDROGEN_ROSTER_2026_11_23)
+        monkeypatch.setenv("GAIA_STEWARD_DISPATCH_CAP_DECISION", CAP_10_DECISION)
+        runner = makeRunner(repo, store, [sensor], **campaignArgs)
+    else:
+        runner = makeRunner(
+            repo,
+            store,
+            [sensor],
+            roster_decision=HYDROGEN_ROSTER_2026_11_23,
+            dispatch_cap_decision=CAP_10_DECISION,
+            **campaignArgs,
+        )
+
+    view = runner.start("full")
+    assert view.status == "awaiting-action"
+    assert actionTypes(view) == ["agent.build"] * 10
+    dispatchedDebts = [a["params"]["debtId"] for a in view.actions]
+    assert len(set(dispatchedDebts)) == 10
+    for action in view.actions:
+        assert "gemini-4-hydrogen" in action["params"]["allowedModels"]
+
+    doc = ledgerOf(store)
+    run = doc["runs"][view.runId]
+    assert run["rosterDecision"] == HYDROGEN_ROSTER_2026_11_23
+    assert run["dispatchCapDecision"] == CAP_10_DECISION
+    lane = load_lane(doc["lane"], StewardPolicy.load(repo).lane)
+    assert len(lane.in_flight) == 10
+
+    for idx, action in enumerate(view.actions):
+        diff, proof = writeBuildArtifacts(repo, f"cap10-{idx}")
+        runner.record(
+            view.runId,
+            action["stepId"],
+            {
+                **BUILD,
+                "agentId": f"agy-hydrogen-builder-{idx}",
+                "model": "gemini-4-hydrogen",
+                "diffPath": str(diff),
+                "proofPath": str(proof),
+            },
+        )
+    verifying = runner.resume(view.runId)
+    assert actionTypes(verifying) == ["agent.verify"] * 10
+    for idx, action in enumerate(verifying.actions):
+        assert "gemini-4-hydrogen" in action["params"]["allowedModels"]
+        runner.record(
+            view.runId,
+            action["stepId"],
+            {**VERIFY, "agentId": f"agy-hydrogen-verifier-{idx}", "model": "gemini-4-hydrogen"},
+        )
+
+    integrating = runner.resume(view.runId)
+    assert actionTypes(integrating) == ["lead.integrate"] * 10
+    for action in integrating.actions:
+        runner.record(view.runId, action["stepId"], {"decision": "hold", "by": "lead"})
+    heldRun = runner.resume(view.runId)
+    assert heldRun.status == "completed"
+
+    # With 10 verified items held unintegrated, an 11th debt is blocked by maxInFlight == 10.
+    second = makeRunner(
+        repo,
+        store,
+        [sensor],
+        roster_decision=HYDROGEN_ROSTER_2026_11_23,
+        dispatch_cap_decision=CAP_10_DECISION,
+        **campaignArgs,
+    ).start("full")
+    assert "agent.build" not in actionTypes(second)
+    assert "maxInFlight ceiling of 10" in second.summary["class_b"]["reason"]

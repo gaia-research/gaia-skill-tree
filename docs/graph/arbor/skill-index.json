@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-11-24T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:9effb99e70030eb7abe69a2f93aa4bbc968daba8fd4b085dbc30f1413c2a4399",
-  "sourceRevision": "sha256:9effb99e70030eb7abe69a2f93aa4bbc968daba8fd4b085dbc30f1413c2a4399",
+  "sourceDigest": "sha256:46f9026ae045d87018fc6fc9fb84d0bda05d6486fe7fe0fb63f179b8b3027ec7",
+  "sourceRevision": "sha256:46f9026ae045d87018fc6fc9fb84d0bda05d6486fe7fe0fb63f179b8b3027ec7",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -3708,9 +3708,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "3★",
+      "level": "4★",
       "trust": {
-        "level": "3★",
+        "level": "4★",
         "grade": "A",
         "trustNumber": 118.59
       },
@@ -27666,9 +27666,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "1★",
+      "level": "2★",
       "trust": {
-        "level": "1★",
+        "level": "2★",
         "grade": "C",
         "trustNumber": 31.93
       },
@@ -30495,9 +30495,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "2★",
+      "level": "3★",
       "trust": {
-        "level": "2★",
+        "level": "3★",
         "grade": "B",
         "trustNumber": 50
       },
@@ -35816,9 +35816,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "3★",
+      "level": "4★",
       "trust": {
-        "level": "3★",
+        "level": "4★",
         "grade": "A",
         "trustNumber": 260.83
       },
@@ -43922,9 +43922,9 @@
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
-      "level": "2★",
+      "level": "4★",
       "trust": {
-        "level": "2★",
+        "level": "4★",
         "grade": "A",
         "trustNumber": 127.37
       },

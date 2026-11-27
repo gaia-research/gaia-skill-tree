@@ -26,6 +26,7 @@ on:
       - 'docs/**/*.js'
       - 'docs/**/*.html'
       - 'scripts/check_html_sinks.py'
+      - 'scripts/html_sinks_baseline.json'
       - 'src/**/*.py'
       - 'scripts/**/*.py'
       - 'scripts/check_taxonomy_authority.py'
@@ -89,6 +90,7 @@ on:
       - 'docs/**/*.js'
       - 'docs/**/*.html'
       - 'scripts/check_html_sinks.py'
+      - 'scripts/html_sinks_baseline.json'
       - 'src/**/*.py'
       - 'scripts/**/*.py'
       - 'scripts/check_taxonomy_authority.py'
@@ -174,11 +176,23 @@ jobs:
           node-version: '22'
 
       - name: Run guards
+        env:
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
             git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed-files.txt"
             python scripts/pr_guards.py --files-from "$RUNNER_TEMP/changed-files.txt"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$GITHUB_EVENT_NAME" = "push" ] && [ "${BEFORE:-}" = "0000000000000000000000000000000000000000" ]; }; then
+            DEFAULT_BRANCH="${DEFAULT_BRANCH:-main}"
+            git fetch --no-tags --depth=1 origin "${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+            python scripts/pr_guards.py --all --base "origin/${DEFAULT_BRANCH}"
           else
+            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "${BEFORE:-}" ]; then
+              if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+                git fetch --no-tags --depth=1 origin "$BEFORE"
+              fi
+            fi
             python scripts/pr_guards.py --all
           fi

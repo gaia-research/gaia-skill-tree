@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-issue-hygiene-pilot-2026-11-23",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
+  "decision": "Authorize a bounded live issue-hygiene pilot of up to two A1/A2 issue closures after independent Terra verification while keeping issueHygiene.writesEnabled: false globally in POLICY.yaml.",
+  "whyItMatters": "Issue-hygiene policy ratification (steward-issue-closure-authority) kept global live writes disabled (issueHygiene.writesEnabled: false in founder/steward/POLICY.yaml). A narrowly bounded 2-issue A1/A2 pilot validates end-to-end live closure proof, executor behavior, and receipt integrity without enabling broad autonomous closures.",
+  "evidence": [
+    "Founder directive comment on PR #2491 (2026-11-23): https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086954155.",
+    "Verbatim founder directive: \"Authorize a live pilot of up to two A1/A2 issue closures after independent Terra verification. Stop on any failed proof or unexpected outcome. Broader activation requires separate authorization.\"",
+    "Global guard preserved: issueHygiene.writesEnabled remains false in founder/steward/POLICY.yaml; pilot is capped at most 2 A1/A2 closures executed strictly via the canonical issue-hygiene executor after independent Terra verification.",
+    "Fail-closed stop condition: stop immediately on any failed proof, executor refusal, receipt mismatch, or unexpected GitHub response; broader activation requires separate founder authorization."
+  ],
+  "recommended": "Preserve issueHygiene.writesEnabled: false globally in founder/steward/POLICY.yaml; execute at most 2 A1/A2 closures through the canonical issue-hygiene executor only after independent Terra verification, stopping immediately on failed proof, refusal, receipt mismatch, or unexpected GitHub response.",
+  "alternative": "Keep all live GitHub issue closures disabled and retain dry-run reconciliation proposals only.",
+  "unblocks": "Bounded live verification of up to two A1/A2 issue closures with full audit receipts while preserving global write safety.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086954155",
+    "founder/steward/POLICY.yaml",
+    "founder/steward/decisions/steward-issue-closure-authority.json",
+    "src/gaia_cli/steward/issuehygiene/executor.py"
+  ]
+}
