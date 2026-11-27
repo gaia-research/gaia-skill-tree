@@ -227,6 +227,10 @@ Lead finding, verified: the founder is right. The approved design is on `main` a
 
 Lead reading, applied: the canvas at `https://claude.ai/artifact/8LmXZkYNH2HggishnaDwow` (prototype source on `main`) is the stamped design. One Claude Code session on Fable 5.2 at medium effort (Herdr tab `nov-atlas`) ports the prototype's code itself (`atlas.css` and the board markup and logic) into production `docs/`, replacing the old layouts. No screenshot capture step. Every `{{hole}}` reads live generated data at runtime or is emitted by the build, so the site updates as Gaia updates; no snapshot data ships; `gaia dev docs` / `build_docs.py` builds this design. The founder's preview is the stamp. Brief: `lanes/P1-WEB.update-4.md`.
 
+**2026-11-27 evening PST, in session:**
+
+> Big design fork incoming. Arbor was initially green. Have blender and atlas lanes use a different approach: arbor uses heaven and hell colors (and ultra) instead using /impeccable. This means hell is correct--standard (green) is wrong. These are design tokens only probably, but please check canonical reference prismatic colors for heaven in gaia-skill-heaven and then mention to our leads.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
