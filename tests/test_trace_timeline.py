@@ -396,3 +396,47 @@ def test_unrelated_registry_event_is_still_backfilled_beside_a_placeholder(tmp_p
     assert changed == 1
     tree = json.loads(treePath.read_text(encoding="utf-8"))
     assert any(e["timestamp"] == "2026-05-01T00:00:00Z" for e in tree["timeline"])
+
+
+def test_approved_replacement_is_exempt_from_twin_hold_of_other_same_pair_placeholder(
+        tmp_path, monkeypatch, capsys):
+    """workflow-skill-creator shape: two placeholders share the 4★->3★ pair. The
+    Oct placeholder is guard-approved against the Nov registry event; the older
+    Jul placeholder stays. The Nov event must be appended in place of the removed
+    placeholder, not held back by the Jul one, and nothing new is synthesized."""
+    note = ("Reconciled to current registry level 3★ "
+            "(registry-side recalibration; no source event recorded).")
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "4★", "Registered"),
+        _ev("2026-07-16T00:00:01Z", "demote", "4★", "3★", note),
+        _ev("2026-07-30T22:37:34Z", "rank_up", "3★", "4★", "Calibrated level from 3★ to 4★"),
+        _ev("2026-10-30T00:00:01Z", "demote", "4★", "3★", note),
+    ]
+    mdEvents = [
+        ("2026-07-30T22:37:34Z", "rank_up", "Calibrated level from 3★ to 4★"),
+        ("2026-11-06T22:41:33Z", "demote", "Calibrated level from 4★ to 3★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="3★", mdEvents=mdEvents)
+    pairs = tt.supersessionPairs(SKILL, timeline, "3★")
+    assert [(p["timestamp"], d["timestamp"]) for p, d in pairs] == [
+        ("2026-10-30T00:00:01Z", "2026-11-06T22:41:33Z")]
+
+    # Default run: both placeholders kept, Nov event held, nothing changes.
+    before = treePath.read_text(encoding="utf-8")
+    assert tt.reconcile(SKILL, apply=True)[0] == 0
+    assert treePath.read_text(encoding="utf-8") == before
+
+    monkeypatch.setattr("sys.argv", ["trace_timeline.py", "--supersede", SKILL, "--apply"])
+    assert tt.main() == 0
+    assert "held:" not in capsys.readouterr().out
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
+    assert [(e["timestamp"], e["previousValue"], e["newValue"]) for e in events] == [
+        ("2026-04-30T00:00:00Z", None, "4★"),
+        ("2026-07-16T00:00:01Z", "4★", "3★"),          # older placeholder kept
+        ("2026-07-30T22:37:34Z", "3★", "4★"),
+        ("2026-11-06T22:41:33Z", "4★", "3★")]          # appended in place of the Oct one
+    assert not any(e["timestamp"] >= "2026-11-07" for e in events)  # nothing synthesized
+    assert events[-1]["details"] == "Calibrated level from 4★ to 3★"
+    for prior, cur in zip(events, events[1:]):
+        assert prior["newValue"] == cur["previousValue"] or cur["previousValue"] is None
