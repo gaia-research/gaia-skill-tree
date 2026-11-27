@@ -57,14 +57,6 @@
       "grade": "B"
     },
     {
-      "source": "https://github.com/firecrawl/firecrawl",
-      "evaluator": "mbtiongson1",
-      "date": "2026-06-19",
-      "type": "benchmark-result",
-      "class": "A",
-      "notes": "scrape-content-dataset-v1 (1000 URLs): >95% dynamic page scrape success, P95 latency ~3.4s. JS-heavy SPAs and anti-bot protected sites (May 2026)."
-    },
-    {
       "type": "github-stars-own",
       "updatedAt": "2026-10-01",
       "source": "https://github.com/firecrawl/skills/stargazers",
@@ -193,6 +185,18 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 70.69 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-27T20:47:56Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "timestamp": "2026-11-27T20:48:07Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
     }
   ],
   "links": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26",
+  "generatedAt": "2026-11-27",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -4261,12 +4261,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -4296,7 +4290,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:38Z",
@@ -4385,11 +4379,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:39:31Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:39:42Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "83aeaeaaf6caa9cceecb81937c55ded401ae5a4cd79a2d3749cc02d8e1682389",
+        "trustMagnitudeInputHash": "2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -4451,15 +4457,6 @@
             "grade": "B"
           },
           {
-            "source": "https://browser-use.com/posts/online-mind2web-benchmark",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "benchmark-result",
-            "class": "A",
-            "notes": "BU Bench V1 (100 verified tasks from WebArena/Mind2Web): 78-97% task success rate using bu-ultra/max. 80% using Claude Fable 5 (Mid-2026).",
-            "trustNumber": 85.0
-          },
-          {
             "source": "https://www.youtube.com/watch?v=XQn6yGq6oN8",
             "evaluator": "mbtiongson1",
             "date": "2026-06-19",
@@ -4492,7 +4489,7 @@
           }
         ],
         "createdAt": "2026-05-14",
-        "updatedAt": "2026-11-24",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:32:59Z",
@@ -4625,11 +4622,23 @@
             "action": "rank_up",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 3★ to 4★"
+          },
+          {
+            "timestamp": "2026-11-27T20:48:22Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://browser-use.com/posts/online-mind2web-benchmark"
+          },
+          {
+            "timestamp": "2026-11-27T20:48:34Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 118.59 -> 118.59, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 118.59,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "b08291592d16bc49fcc9ad9ffb6c013e71a187067c2b955f287e6118bf02f607",
+        "trustMagnitudeInputHash": "a9054d992ea6b9300583f2a8c186052c48b222265521fc3b95974ee371c7c156",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -7114,12 +7123,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -7149,7 +7152,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:01:05Z",
@@ -7238,12 +7241,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:42:00Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:42:11Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "mattpocock/misc",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "3f9bdfcb15cf77d23f165802b67c9b8d94505f395c6666ad1f3804d36344ecf8",
+        "trustMagnitudeInputHash": "ebe04bd3a2519c5e4352622ca688b99541c87e6882927ea95dfe31612a002a75",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -8045,12 +8060,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -8080,7 +8089,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:59:34Z",
@@ -8169,12 +8178,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:40:45Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:40:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "mattpocock/misc",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "fa9a0814f1e0984e06c4fa5c5c79ca79fba37b5a823aa436700bdaa85b184169",
+        "trustMagnitudeInputHash": "ea8c7ce6eaa89efee61a706232583bf7ae4417113794788a922a8fc35c0dbb20",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -8255,12 +8276,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -8290,7 +8305,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:02:03Z",
@@ -8379,12 +8394,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:43:14Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:43:25Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "mattpocock/misc",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "a641587f956704c18a55102ba830f1c95af0af69ea0bcb8e9daed5c99d2f96c1",
+        "trustMagnitudeInputHash": "1174ea646e45d1724a0c6a9e3bb7b95d3977e919a1e5a8697d3883e8a675572a",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -8876,15 +8903,10 @@
             "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
             "views": 4402,
             "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:33:00Z",
@@ -8956,12 +8978,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 65.15 -> 65.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:46:12Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:46:24Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 65.15 -> 65.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 65.15,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "5fa67a44ffcdb3e5cbac1bb38505df733e3e63f2e7823c3241682988fb3d566c",
+        "trustMagnitudeInputHash": "517867ad5f9cd9089094c902de2f4cf6a9a6c7ea2ac142a2a1ee37a065f0d687",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -9388,12 +9422,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -9423,7 +9451,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:59Z",
@@ -9512,11 +9540,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:39:56Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:40:07Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "1c58591da2296c6d1ee1215c3c448c470754d93ca4c00e24480ff11187c37623",
+        "trustMagnitudeInputHash": "812fabd43bd53ff4fba81753a0f78adf3ccf7e006cc7ae70f6b01dbebb2193a8",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -10773,8 +10813,8 @@
             "source": "https://github.com/pbakaus/impeccable",
             "evaluator": "mbtiongson1",
             "date": "2026-05-14",
-            "notes": "Paul Bakaus /impeccable -- Elite design vocabulary and audit tool with 23 specialized polishing commands. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-            "type": "repo",
+            "notes": "Paul Bakaus /impeccable -- Specialized design vocabulary and audit tool with 23 specialized polishing commands. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
+            "type": "repo-own",
             "commits": 804,
             "contributors": 27,
             "trustNumber": 70.0,
@@ -10801,7 +10841,7 @@
           }
         ],
         "createdAt": "2026-05-14",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-02T01:42:59Z",
@@ -10924,11 +10964,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 169.34 -> 171.27, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:49:08Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Updated evidence #0 metadata from https://github.com/pbakaus/impeccable; changed notes, type"
+          },
+          {
+            "timestamp": "2026-11-27T20:49:20Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 171.27 -> 171.27, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 171.27,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "a184ae8b4a7d800fb7b610672ff93f50d3820c8d37db1804d79f277ca77d040f",
+        "trustMagnitudeInputHash": "d67e2ea11a9514e08b856659f0c0c47414946a4ca6363d06b479744b2e95de7b",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12104,12 +12156,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -12139,7 +12185,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:01:24Z",
@@ -12228,11 +12274,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:42:25Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:42:36Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "21523ce2ee6cbda73385140941ed438fa5362dfcdd7ee6716013e53516a401a4",
+        "trustMagnitudeInputHash": "b14ad63861e953326b6fa33ff16f265a5b7aae6736bdc3c27a50a5975dbccc10",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12480,11 +12538,6 @@
             "grade": "B"
           },
           {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
-          },
-          {
             "source": "https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026",
             "evaluator": "unknown",
             "date": "2026-07-31",
@@ -12496,7 +12549,7 @@
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-09-02",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:46Z",
@@ -12586,12 +12639,24 @@
             "action": "rank_up",
             "contributor": "unknown",
             "details": "Calibrated level from 3★ to 4★"
+          },
+          {
+            "timestamp": "2026-11-27T20:44:55Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:06Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 110.15,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "187b018197782ec871e537e0ce283472c47f644a5d678142c8d81845948d9948",
+        "trustMagnitudeInputHash": "f4d3aae18b07e07e3d7955dccb4d7481f6fd499e2de037befa80bc4b7406923d",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12971,15 +13036,10 @@
             "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
             "views": 4402,
             "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:47Z",
@@ -13057,12 +13117,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:20Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:32Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 95.15,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "5a59bccb98024be395f88015fa2c3ee6bfce3500b2a63c4ca3f725bd08cb8f4a",
+        "trustMagnitudeInputHash": "8c264ed7a51e57cfd7b49f90f4b248aaff4ba650f424d7707ddf19fc3739ee86",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -13313,12 +13385,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -13348,7 +13414,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:00:19Z",
@@ -13437,11 +13503,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:41:35Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:41:46Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "a0237d3738ff473744c5d1702e663ae41625c744ee323b62396d7cf52462dbf6",
+        "trustMagnitudeInputHash": "52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -17300,12 +17378,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -17335,7 +17407,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-24",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:02:23Z",
@@ -17436,11 +17508,23 @@
             "action": "rank_up",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-11-27T20:44:29Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:44:40Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 50.0,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "5776f9e6e804dbac770a2622d062d478cf949cfcaf4d4881bb9577a3272e8055",
+        "trustMagnitudeInputHash": "34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -23393,12 +23477,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -23428,7 +23506,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:59:50Z",
@@ -23517,11 +23595,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:41:10Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:41:21Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "e0ef299778d6ff5b6fa5dc55362f5dcb85b98337687bd767a4b4bdf4f37f4613",
+        "trustMagnitudeInputHash": "4f0cb4603c3d8b8b0b6a332dadafe1f3066dd1ea543bdd47408804f2d13a1b63",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -25264,14 +25354,6 @@
             "grade": "B"
           },
           {
-            "source": "https://github.com/firecrawl/firecrawl",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "benchmark-result",
-            "class": "A",
-            "notes": "scrape-content-dataset-v1 (1000 URLs): >95% dynamic page scrape success, P95 latency ~3.4s. JS-heavy SPAs and anti-bot protected sites (May 2026)."
-          },
-          {
             "type": "github-stars-own",
             "updatedAt": "2026-10-01",
             "source": "https://github.com/firecrawl/skills/stargazers",
@@ -25283,7 +25365,7 @@
           }
         ],
         "createdAt": "2026-05-17",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:33:01Z",
@@ -25402,6 +25484,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 70.69 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:56Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/firecrawl/firecrawl"
+          },
+          {
+            "timestamp": "2026-11-27T20:48:07Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteComponents": [
@@ -25413,7 +25507,7 @@
         ],
         "trustMagnitude": 72.86,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "f90eef10fd0a996373d205d106d16bb2021811b53b3876dafd26a5cda350ce71",
+        "trustMagnitudeInputHash": "934c14b135d9169f0c6fe060e1e0bcdefda3e80220a5b07f4fe270f25223ed5e",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -28536,12 +28630,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -28573,7 +28661,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:02:46Z",
@@ -28656,12 +28744,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 44.48 -> 44.48, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:43:39Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:43:50Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 44.48 -> 44.48, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 44.48,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "793d80005c490b798e5d2190fa98e44ec3444c00826304912094a2ac2b3c1733",
+        "trustMagnitudeInputHash": "2c37c8b90f7423388b18e12bf1a809a3aef1b9d8a6569022e038b8f86b654653",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -34877,12 +34977,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -34932,7 +35026,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:22Z",
@@ -35051,11 +35145,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:39:06Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:39:17Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "fc769333ce03a6093419f470b6c6864ce7ad969a0da9d5844d29b1829433e631",
+        "trustMagnitudeInputHash": "ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -38584,12 +38690,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -38619,7 +38719,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:01:41Z",
@@ -38708,12 +38808,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:42:49Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:43:00Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "mattpocock/misc",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "763a947db45032c8a48515247203e3bc93cdded19abaefc5c44489e4eac948f3",
+        "trustMagnitudeInputHash": "15c186635dfba964ce08ae5847b06ecbaf4a628162cbc3065833a3fadc229879",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -38757,12 +38869,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -38792,7 +38898,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:03:02Z",
@@ -38893,11 +38999,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:44:04Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:44:15Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "11aca17a2e96303090ee3600618013e6512dfc2e717b7b4fb5d086de5002d669",
+        "trustMagnitudeInputHash": "f2cce34a1969f436a2908cfa2af3cca7a6b4b5f2c99408a85e8a49a4d46285fe",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -39374,11 +39492,6 @@
             "grade": "B"
           },
           {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
-          },
-          {
             "source": "https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026",
             "evaluator": "unknown",
             "date": "2026-07-31",
@@ -39390,7 +39503,7 @@
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:48Z",
@@ -39496,12 +39609,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:46Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:58Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 117.65,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "a8d2b5ae838f76a8eb0fd7db0d3e6172cdb250643f8eb71f52582a215e5c999a",
+        "trustMagnitudeInputHash": "37546e933a79b89b5b7ed1179afcfe6c20e14f0224be37e14d1e18ed58e5afb3",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -39920,15 +40045,10 @@
             "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
             "views": 4402,
             "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:49Z",
@@ -40056,12 +40176,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:31Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:42Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 110.15,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "911efe05a52e6b26091aecb83012fd621f0708b4202325f7582d706838bf9ea6",
+        "trustMagnitudeInputHash": "7f4e55d312e1b34b8ca29bf7f4eb5f48ecb74206294c651d3cadc83b26fe4e67",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -40347,15 +40479,10 @@
             "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
             "views": 4402,
             "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-10-09",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:49Z",
@@ -40439,12 +40566,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 95.15 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:05Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:16Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 97.81 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 97.81,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "7856d03a30430774407a08352e8b43dddcc6c5b95f8eb375800b9b151ab4e3f7",
+        "trustMagnitudeInputHash": "96af9a43f48a0de9fda2d48f9f93ef30d5c5ac688515b67517b546274d5d82d2",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -47307,12 +47446,6 @@
         "evidence": [
           {
             "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "class": "B"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md",
             "evaluator": "mbtiongson1",
             "date": "2026-06-20",
             "type": "repo-own",
@@ -47342,7 +47475,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-09-05",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:59:14Z",
@@ -47431,11 +47564,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:40:21Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-27T20:40:31Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "7abdd529495aebbe05cb71e8ca7853bae1bec52ea0954936111703e5905275b5",
+        "trustMagnitudeInputHash": "529df5e64dba07c888f0a47d78ad18d732cda7cfb3a3414ae520c44aa052d315",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -52340,15 +52485,10 @@
             "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
             "views": 4402,
             "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19"
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:49Z",
@@ -52470,12 +52610,24 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:46:39Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:46:50Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteRef": "obra/superpowers",
         "trustMagnitude": 117.65,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "69b5cdc542044db048db5192d64d9e6572e04df88021239f1acda2cb8c8dc9a8",
+        "trustMagnitudeInputHash": "c50bdadeb78d65757971453c43e055dc270e8529e654df9f3c2e34deb56eb634",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -56186,14 +56338,6 @@
             "citations": 20
           },
           {
-            "source": "https://github.com/ruvnet/ruflo",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "benchmark-result",
-            "class": "A",
-            "notes": "SWE-bench swarm solve rate: 84.8% (vendor claim, Feb 2026). Multi-agent SONA routing, up to 75% API cost savings."
-          },
-          {
             "source": "https://www.youtube.com/@ReuvenCohen",
             "evaluator": "mbtiongson1",
             "date": "2026-06-19",
@@ -56203,7 +56347,7 @@
           }
         ],
         "createdAt": "2026-05-19",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:58Z",
@@ -56359,6 +56503,18 @@
             "previousValue": "v3.63.5",
             "newValue": "v3.67.0",
             "details": "synced from https://github.com/ruvnet/ruflo/releases/tag/v3.67.0"
+          },
+          {
+            "timestamp": "2026-11-27T20:38:33Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
+          },
+          {
+            "timestamp": "2026-11-27T20:38:45Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 175.34 -> 175.34, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
         "suiteComponents": [
@@ -56412,7 +56568,7 @@
         ],
         "trustMagnitude": 175.34,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "c2571f5347c8645a5e5767d7099ff551eddec8ef3105dd81d14cc57afa263bf6",
+        "trustMagnitudeInputHash": "c356520bd721b6cb854f89658dbbf5aa25ee86bfda90b1d15ccd16bcc5e43415",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -59174,10 +59330,10 @@
           "agentic-rag"
         ],
         "links": {
-          "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md"
+          "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
         },
         "createdAt": "2026-04-30",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-11-28",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:24Z",
@@ -59223,6 +59379,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:51:25Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
           }
         ],
         "trustMagnitude": 0.0,

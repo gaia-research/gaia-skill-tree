@@ -102,11 +102,6 @@
       "grade": "B"
     },
     {
-      "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-      "evaluator": "unknown",
-      "date": "2026-06-19"
-    },
-    {
       "source": "https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026",
       "evaluator": "unknown",
       "date": "2026-07-31",
@@ -222,6 +217,18 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-27T20:45:46Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+    },
+    {
+      "timestamp": "2026-11-27T20:45:58Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
     }
   ],
   "links": {

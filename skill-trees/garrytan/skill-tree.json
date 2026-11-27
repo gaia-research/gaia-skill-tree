@@ -173,11 +173,6 @@
         },
         {
           "level": "3★",
-          "achievedAt": "2026-09-04T00:00:01Z",
-          "source": "demote"
-        },
-        {
-          "level": "3★",
           "achievedAt": "2026-09-09T20:31:04Z",
           "source": "demote"
         },
@@ -1655,14 +1650,6 @@
       "newValue": "2★",
       "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
       "skillId": "garrytan/garrytan"
-    },
-    {
-      "timestamp": "2026-09-04T00:00:01Z",
-      "action": "demote",
-      "previousValue": "4★",
-      "newValue": "3★",
-      "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
-      "skillId": "garrytan/cso"
     },
     {
       "timestamp": "2026-09-09T20:31:04Z",

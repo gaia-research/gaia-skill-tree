@@ -12,7 +12,7 @@ description: Production-grade RAG retrieval skill covering 30+ patterns includin
   core pipeline composition, HyDE query expansion, pgvector hybrid search, cross-encoder
   reranking, multimodal chunking, and agentic self-RAG and corrective-RAG loops.
 links:
-  github: https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md
+  github: https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md
 tags:
 - rag
 - retrieval
@@ -22,7 +22,7 @@ tags:
 - reranking
 - agentic-rag
 createdAt: '2026-04-30'
-updatedAt: '2026-10-30'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-02T23:48:24Z'
   action: demote
@@ -55,6 +55,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-27T20:51:25Z'
+  action: note
+  contributor: mbtiongson1
+  details: Updated GitHub link to https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:

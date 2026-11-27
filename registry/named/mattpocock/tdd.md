@@ -11,7 +11,7 @@ level: 3★
 description: Test-driven development with red-green-refactor, verifying behavior through
   public interfaces.
 createdAt: '2026-06-19'
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T13:02:23Z'
   action: add
@@ -87,11 +87,17 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 3★
+- timestamp: '2026-11-27T20:44:29Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md'
+- timestamp: '2026-11-27T20:44:40Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -128,7 +134,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 5776f9e6e804dbac770a2622d062d478cf949cfcaf4d4881bb9577a3272e8055
+trustMagnitudeInputHash: 34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8
 title: Test-Driven Development
 ---
 

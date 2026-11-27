@@ -19,7 +19,7 @@ tags:
 - instrumentation
 - reproduction
 createdAt: '2026-05-18'
-updatedAt: '2026-08-30'
+updatedAt: '2026-11-28'
 suiteRef: obra/superpowers
 evidence:
 - class: B
@@ -49,9 +49,6 @@ evidence:
     brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).'
   views: 4402
   grade: B
-- source: https://www.youtube.com/watch?v=6YltXh12W-g
-  evaluator: unknown
-  date: '2026-06-19'
 timeline:
 - timestamp: '2026-06-02T23:33:00Z'
   action: demote
@@ -102,6 +99,16 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 65.15 -> 65.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:46:12Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g'
+- timestamp: '2026-11-27T20:46:24Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 65.15 -> 65.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 trustMagnitude: 65.15
 overallTrustGrade: B
 apexGateStatus:
@@ -115,7 +122,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-19T12:47:17Z'
-trustMagnitudeInputHash: 5fa67a44ffcdb3e5cbac1bb38505df733e3e63f2e7823c3241682988fb3d566c
+trustMagnitudeInputHash: 517867ad5f9cd9089094c902de2f4cf6a9a6c7ea2ac142a2a1ee37a065f0d687
 ---
 
 ## Overview

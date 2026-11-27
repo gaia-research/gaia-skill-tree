@@ -1,9 +1,9 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-11-24T00:00:00.000Z",
+  "generatedAt": "2026-11-28T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:46f9026ae045d87018fc6fc9fb84d0bda05d6486fe7fe0fb63f179b8b3027ec7",
-  "sourceRevision": "sha256:46f9026ae045d87018fc6fc9fb84d0bda05d6486fe7fe0fb63f179b8b3027ec7",
+  "sourceDigest": "sha256:8764f5cdbfcbdd80c67193fb072238dd78cb45c2900b64ca1d8c63d29339fb3d",
+  "sourceRevision": "sha256:8764f5cdbfcbdd80c67193fb072238dd78cb45c2900b64ca1d8c63d29339fb3d",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -43651,7 +43651,7 @@
         "agentic-rag"
       ],
       "links": {
-        "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md"
+        "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
       },
       "installable": true,
       "suiteComponents": [],

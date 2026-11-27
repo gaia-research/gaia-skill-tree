@@ -18,7 +18,7 @@ tags:
 - collaboration
 - pre-implementation
 createdAt: '2026-05-18'
-updatedAt: '2026-09-02'
+updatedAt: '2026-11-28'
 suiteRef: obra/superpowers
 evidence:
 - class: B
@@ -56,9 +56,6 @@ evidence:
     brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).'
   views: 4402
   grade: B
-- source: https://www.youtube.com/watch?v=6YltXh12W-g
-  evaluator: unknown
-  date: '2026-06-19'
 - source: https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026
   evaluator: unknown
   date: '2026-07-31'
@@ -132,6 +129,16 @@ timeline:
   action: rank_up
   contributor: unknown
   details: Calibrated level from 3★ to 4★
+- timestamp: '2026-11-27T20:44:55Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g'
+- timestamp: '2026-11-27T20:45:06Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only,
+    star level unchanged; Issue #1642)'
 trustMagnitude: 110.15
 overallTrustGrade: A
 apexGateStatus:
@@ -145,7 +152,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-19T12:48:14Z'
-trustMagnitudeInputHash: 187b018197782ec871e537e0ce283472c47f644a5d678142c8d81845948d9948
+trustMagnitudeInputHash: f4d3aae18b07e07e3d7955dccb4d7481f6fd499e2de037befa80bc4b7406923d
 ---
 
 ## Overview

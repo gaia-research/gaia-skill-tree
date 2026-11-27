@@ -777,7 +777,7 @@
         "entrypoint": "SKILL.md",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "1c686bc3927b4385260aa9b900e68d7122c8ffc0e830214e193b0f03ff365a3a",
+      "currentSkillContentSha256": "b088f2a21bace21d9e5b23bd55ddf835184c64cd5096f000ffade167b4800980",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -1557,7 +1557,7 @@
         "entrypoint": "",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "eaf549eeabaad3520354e2116d5ba1556aad384490bf1e7c345f6d5dd65b1a46",
+      "currentSkillContentSha256": "1533eb97bd64310f070171e9cc8d4dfc1a0c2e2ef5e5d31e555f4913e3e5de5d",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6301,7 +6301,7 @@
         "entrypoint": "skills/engineering/ask-matt/SKILL.md",
         "installSubpath": "skills/engineering/ask-matt"
       },
-      "currentSkillContentSha256": "2382c92d9219034b4e8e7b3847a12bd60cac0d0788efcfee30a299db963a852b",
+      "currentSkillContentSha256": "e5be5088f97bc7b8bf842ff9bb16fa7b27ccde968e23f8f06dc2cbe57b96f8b7",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6341,7 +6341,7 @@
         "entrypoint": "skills/engineering/codebase-design/SKILL.md",
         "installSubpath": "skills/engineering/codebase-design"
       },
-      "currentSkillContentSha256": "e5e82baa66354cd535d6162b058a7a3d3445a92e371d737e7f56752370eda02e",
+      "currentSkillContentSha256": "c7a852df776044d634544959ef6fa61bd2413fd6c05460c3b95f7fd36e701d1b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6381,7 +6381,7 @@
         "entrypoint": "skills/engineering/diagnosing-bugs/SKILL.md",
         "installSubpath": "skills/engineering/diagnosing-bugs"
       },
-      "currentSkillContentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+      "currentSkillContentSha256": "ec2af0663000e04d4a5ffc5137a905c61593dc62ddbf03e1aeb9037f5df0df90",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6401,7 +6401,7 @@
         "entrypoint": "skills/engineering/domain-modeling/SKILL.md",
         "installSubpath": "skills/engineering/domain-modeling"
       },
-      "currentSkillContentSha256": "7eddca5d56c10a2541ae9051e2af14ab8393c06968ae12993bf56db15e9b95ca",
+      "currentSkillContentSha256": "5ec3634ae031002563ac90690000b74db1ce6ce5dd9c18db395b218adf73077c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6453,7 +6453,7 @@
         "entrypoint": "skills/misc/git-guardrails-claude-code/SKILL.md",
         "installSubpath": "skills/misc/git-guardrails-claude-code"
       },
-      "currentSkillContentSha256": "df1c82b3c540de85d9d8fcd79dd4047692878f7036a7fbbe8a4d2f2b7cedd4ba",
+      "currentSkillContentSha256": "0c55460175ad40c766541bb78e5897874d2fc84b046363b6024a65676723c2ac",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6513,7 +6513,7 @@
         "entrypoint": "skills/productivity/grilling/SKILL.md",
         "installSubpath": "skills/productivity/grilling"
       },
-      "currentSkillContentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
+      "currentSkillContentSha256": "673f23fecff0fce7b6a43dbeed544aba89044452eda241637a61b9b75b634e61",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6553,7 +6553,7 @@
         "entrypoint": "skills/engineering/implement/SKILL.md",
         "installSubpath": "skills/engineering/implement"
       },
-      "currentSkillContentSha256": "74b2febd776d1ac45a7201fed275addd5faade0d6e87d29b2ea678de5fa09695",
+      "currentSkillContentSha256": "c5fa4004c488fcd0ee4d47835b3f192e9eba71abc80be8f756900f1dba3e3a58",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6593,7 +6593,7 @@
         "entrypoint": "skills/misc/migrate-to-shoehorn/SKILL.md",
         "installSubpath": "skills/misc/migrate-to-shoehorn"
       },
-      "currentSkillContentSha256": "fa07e550a0179f7b359f11a02a8b9857bfcb95300751b11fda1907177cc736c8",
+      "currentSkillContentSha256": "4bb84f67e9de866ab844e85aa11ce12ffcd53eaf61b8e11bf749872f5bd7dd9d",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6709,7 +6709,7 @@
         "entrypoint": "skills/engineering/resolving-merge-conflicts/SKILL.md",
         "installSubpath": "skills/engineering/resolving-merge-conflicts"
       },
-      "currentSkillContentSha256": "0262249f7cc4d25e458e733e39883bd84016b03895336fbfda60f1f2f03339b2",
+      "currentSkillContentSha256": "6c1e50e5c2251b039a6a659c2f06a344e3b344ed2dc60720c2d567b82bf41f3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6729,7 +6729,7 @@
         "entrypoint": "skills/misc/scaffold-exercises/SKILL.md",
         "installSubpath": "skills/misc/scaffold-exercises"
       },
-      "currentSkillContentSha256": "3c0545e4c236870fbf241ec6ff687c2c6de0ac4f51a97e8310b025055ab23860",
+      "currentSkillContentSha256": "dea8407c41fae261918c47130981417b2df0a6f563c7ea9e904e6e6c1f187339",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6769,7 +6769,7 @@
         "entrypoint": "skills/misc/setup-pre-commit/SKILL.md",
         "installSubpath": "skills/misc/setup-pre-commit"
       },
-      "currentSkillContentSha256": "8e4e976ce08174b45db8ecdd245ad4c45f164147ce776ddc78bcad3f2570587b",
+      "currentSkillContentSha256": "4e295cfd72dfc5450a83bf1eb046d7a7ec294578390beb26b99fa5d80d879b8c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6809,7 +6809,7 @@
         "entrypoint": "skills/engineering/tdd/SKILL.md",
         "installSubpath": "skills/engineering/tdd"
       },
-      "currentSkillContentSha256": "225377b6d68149e7752908504dfdd04e20d94512f0d9460526d85b456247c7b5",
+      "currentSkillContentSha256": "75a290bbd7e8c8294aed18aefb13106aa6803eee10cf65c51ac08487efdeaacd",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6829,7 +6829,7 @@
         "entrypoint": "skills/productivity/teach/SKILL.md",
         "installSubpath": "skills/productivity/teach"
       },
-      "currentSkillContentSha256": "e37fa55be125dbf8e7508f85cfa4bc5bd4dc14fcd76cec90f39359f4a2a61406",
+      "currentSkillContentSha256": "8bb16a9aec494dd9ddcb1af79cfbbe07f521fb0f32d0989620b7b4e8ac266bdf",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7029,7 +7029,7 @@
         "entrypoint": "skills/productivity/writing-for-agents/SKILL.md",
         "installSubpath": "skills/productivity/writing-for-agents"
       },
-      "currentSkillContentSha256": "4e554ab28dc539d1524262fc3a697c3fb079fa3418c8c72a456dbd8121008b92",
+      "currentSkillContentSha256": "142c213e9458c26a6ed8a6497bfba8e25e165484cae4e2b72b61d5cef2c95010",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7441,7 +7441,7 @@
         "entrypoint": "skills/brainstorming/SKILL.md",
         "installSubpath": "skills/brainstorming"
       },
-      "currentSkillContentSha256": "4b88547826efb8a6e989119a49267a85107bdd349d0de77ed71aa679923932b9",
+      "currentSkillContentSha256": "82e287851f647debaead996ee2911dcf51ec3175b41e31521d9a976d5dc8c980",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7481,7 +7481,7 @@
         "entrypoint": "skills/executing-plans/SKILL.md",
         "installSubpath": "skills/executing-plans"
       },
-      "currentSkillContentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+      "currentSkillContentSha256": "9a0263b3e2c9fb282f6fbaee50d4c5ee4e9b0f8408c00c3bc6f124bc766fb9ff",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7561,7 +7561,7 @@
         "entrypoint": "skills/subagent-driven-development/SKILL.md",
         "installSubpath": "skills/subagent-driven-development"
       },
-      "currentSkillContentSha256": "1de89db6429470eefe80ab16c65e7742ad96b1155ba4d3aef38715293baacf2e",
+      "currentSkillContentSha256": "b88d2cdc114117793ce40154d8fb8cff7a0956337d2c817526dfac9d6c74c5f4",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7601,7 +7601,7 @@
         "entrypoint": "skills/systematic-debugging/SKILL.md",
         "installSubpath": "skills/systematic-debugging"
       },
-      "currentSkillContentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+      "currentSkillContentSha256": "422e1b251c3838dc417fc6ecc60603c67af4ef85487110396c3fe61d1d03fbf1",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7641,7 +7641,7 @@
         "entrypoint": "skills/using-git-worktrees/SKILL.md",
         "installSubpath": "skills/using-git-worktrees"
       },
-      "currentSkillContentSha256": "32fd01430149e078415349f761124ab4ed2d857fcb6bc1bc675e5ecc00b185e3",
+      "currentSkillContentSha256": "3b593e8ccf28bcb51aa6222ac368c30823cbb64da3e569ad83ec83cb1e60ba7b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7661,7 +7661,7 @@
         "entrypoint": "skills/verification-before-completion/SKILL.md",
         "installSubpath": "skills/verification-before-completion"
       },
-      "currentSkillContentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+      "currentSkillContentSha256": "2b9d6dfc2418e1a8e21d12c28805b9b8bdd2c0acbb97eec1e259f718faecc9cc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7681,7 +7681,7 @@
         "entrypoint": "skills/writing-plans/SKILL.md",
         "installSubpath": "skills/writing-plans"
       },
-      "currentSkillContentSha256": "5bc14056ff66b931caf802ce1683318f300930a81c891ab03dff8ab2b96e7fa3",
+      "currentSkillContentSha256": "25e14282769f56864138871dbe069110932e68f4489db5dbb64d780612cc43cb",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7781,7 +7781,7 @@
         "entrypoint": ".agents/skills/impeccable/SKILL.md",
         "installSubpath": ".agents/skills/impeccable"
       },
-      "currentSkillContentSha256": "21dea0b1b2a6da9e474bb60ac843537181d37b4e3526064220aa38f434142724",
+      "currentSkillContentSha256": "3df232562c2ccb261b020429ae477f7b2c5a279462a0518fa365fd794018bb58",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -8549,7 +8549,7 @@
         "entrypoint": "",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "1da7e7ea0bb23aae8c6814b812c13799e508208dcb1630f36874299480a50b1e",
+      "currentSkillContentSha256": "99e4e549be24b0fc3fb8e80fada7014e58c3e044f2b1608181a0f4196f4be62e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9373,15 +9373,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md",
+        "url": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md",
         "owner": "yonatangross",
         "repo": "orchestkit",
         "ref": "main",
-        "subpath": "plugins/ork/skills/rag-retrieval",
-        "entrypoint": "plugins/ork/skills/rag-retrieval/SKILL.md",
-        "installSubpath": "plugins/ork/skills/rag-retrieval"
+        "subpath": "plugins/ork-extras/skills/rag-retrieval",
+        "entrypoint": "plugins/ork-extras/skills/rag-retrieval/SKILL.md",
+        "installSubpath": "plugins/ork-extras/skills/rag-retrieval"
       },
-      "currentSkillContentSha256": "01934b3d281cf96f02ed5b5c44798abf5077e187cceca2e59112b8559dd18165",
+      "currentSkillContentSha256": "414aedb7524b43e60c24afb838a7b58ccce8a16c248ca79adc66c440cda93630",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
