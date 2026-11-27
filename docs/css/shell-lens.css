@@ -119,13 +119,88 @@
   --code-bg: var(--ground-2);
 }
 
-/* Arbor footer ambient adaptation (suppresses Yggdrasil backdrop image cleanly) */
-:root[data-world="arbor"] footer.footer-v2 {
-  background: linear-gradient(180deg, transparent 0%, var(--ground-2) 100%);
+/* ==========================================================================
+   Shared Site Footer (footer.foot, rendered by site-footer.js)
+   Five plain columns and one closing bar, the same in both worlds.
+   ========================================================================== */
+footer.foot {
+  text-align: left;
+  font-size: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 0 2.5rem;
+  background: var(--ground);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  transition: background-color 0.55s var(--gaia-ease), border-color 0.55s var(--gaia-ease);
 }
-:root[data-world="arbor"] footer.footer-v2 .footer-roots {
-  opacity: 0;
+footer.foot::before { content: none; }
+footer.foot .foot-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  box-sizing: border-box;
 }
+footer.foot .foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 2rem;
+}
+footer.foot h4 {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 0.9rem;
+}
+footer.foot ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+footer.foot li { font-size: 0.875rem; line-height: 1.4; }
+footer.foot li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+footer.foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot a:focus-visible, footer.foot button:focus-visible { outline: 2px solid var(--sel); outline-offset: 3px; border-radius: 2px; }
+footer.foot .foot-handle { color: var(--honor-red); font-weight: 600; }
+footer.foot .foot-bar {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+footer.foot .foot-fine { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-3); }
+footer.foot .foot-fine a { color: var(--ink-2); text-decoration: none; }
+footer.foot .foot-fine a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+footer.foot .foot-copy {
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+footer.foot .foot-copy:hover { color: var(--ink); border-color: var(--accent); }
 
 /* ==========================================================================
    Shared Site Header (#site-nav)

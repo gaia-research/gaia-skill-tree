@@ -336,7 +336,8 @@ main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-heig
 .atlas .wx button:hover { color: var(--ink); }
 .atlas .wx button[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); }
 /* ── Scene host ────────────────────────────────────────────────────── */
-.atlas .scene { position: relative; width: 100%; overflow: hidden; }
+.atlas .scene { position: relative; width: 100%; overflow: hidden; background-color: var(--ground); transition: background-color .9s var(--ease); }
+:root[data-world="arbor"] .atlas .scene[data-weather="hell"] { transition-duration: 0s; }
 .atlas .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .atlas .scene canvas:active { cursor: grabbing; }
 .atlas .scene-backdrop { position: absolute; width: auto; max-width: none; opacity: .42; pointer-events: none; transition: opacity 1s var(--ease);

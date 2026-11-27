@@ -1,5 +1,54 @@
 # P1-WEB — November 2026 website closeout
 
+## Update 4: port the stamped design into production (in progress)
+
+Brief: `lanes/P1-WEB.update-4.md`. Branch `design/nov26-atlas` off `dev/november-2026-cosmetics` @ `cd6a2809e`. Seat: one Claude Code session, `claude-fable-5-2`, medium effort, Herdr tab `nov-atlas`; no subagents. Status: **IN PROGRESS** (shell and Home landed; the other boards follow). PR not yet opened.
+
+### How the port is built
+
+- `docs/css/atlas.css` is the prototype's `atlas.css`, scoped to `.atlas`, with every hex mapped to a token. Layer 1 stays in `tokens.css`/`styles.css`; layer 2 stays in `shell-lens.css`.
+- One set of page templates serves the build and the browser. A page's view lives in `docs/js/atlas-<page>.js`. `scripts/atlas/prerender.mjs` (run by `scripts/build_docs.py`, step `atlas-pages`) renders each `<main data-atlas-page>` to real HTML from the current generated data, between `gaia:atlas` markers. The browser (`docs/js/atlas-core.js`) hydrates that HTML in place, then follows the lens and re-reads the live JSON. A page reads, links and indexes without JavaScript (Lead instruction, 2026-11-27).
+- Board code is ported, not redrawn: `atlas-scene.js` is `Scene.dc.html`'s renderer fed by `docs/graph/gaia.json` and `docs/graph/arbor/**`; `atlas-leaderboard.js` is `Leaderboard.dc.html` fed by `docs/api/v1/leaderboard.json`; `atlas-home.js` is `Home.dc.html`.
+- No figure ships as static text. Dates on built pages use the newest named-skill `updatedAt`, not a file's `generatedAt`, so a rebuild on a later day does not restamp every page.
+
+### Units
+
+| Unit | Board(s) | Route | State | Commit |
+|---|---|---|---|---|
+| 1 | `atlas.css`, `Main` (shell, footer), `Home`, `Scene`, `Leaderboard` (compact) | `/` | Landed, both worlds, 1440 and 390 | `0bf548db4` and the commit after it |
+
+### Decision ledger (update 4)
+
+| Subject | Decision | Reason |
+|---|---|---|
+| Build renders the pages with Node | `atlas-pages` runs `node scripts/atlas/prerender.mjs`. Where Node is missing the step warns and is skipped; it does not fail the build. | The page templates are JavaScript so that one copy serves build and browser. A second Python copy of every board would drift. `ubuntu-latest` and the frontend test job already have Node. **For the Lead to confirm**: whether the docs build may require Node outright. |
+| Arbor palette (founder ruling 2026-11-27, `ARBOR-PALETTE.update.md`) | Green Arbor world retired. Arbor at rest is Heaven: washed charcoal ground, bone ink, violet interactive, blue structure, cyan highlight; the prism appears only as split light (rules, rings, traces, the lens sweep). Tokens are named in `shell-lens.css` (`--heaven-*`, `--prism-*`, `--hell-*`, `--ultra-*`, with `-rgb` forms for the canvas). | Canonical values from `gaia-skill-heaven@39b6489`. Yggdrasil and the shell constants are untouched. |
+| Hell surface hue conflict (`DESIGN.md` rose vs `system.css` amber) | Amber (`--hell-amber`) is the Hell UI hue; the Hell text accent is a darkened amber so it holds 4.5:1 on paper. | Lead instruction: follow `system.css`; flagged, not resolved. |
+| Red inside the Hell instrument | Kept as the board draws it (trunk filament, terminal halos, impact marks). Red was removed only from UI I control: the Hell weather card and the `--signal` token, which is now rust. | Founder: "hell is correct". The band rule "no UI red applied by hand" conflicts with the stamped scene; **for the Lead to rule** if the scene's red should also go. |
+| Weather control | Heaven, Hell, Ultra. The prototype's "Clear" state is gone. | Heaven is now the resting state, so "Clear" would be the retired green world. |
+| Arbor subjects | The live projection has 44 applicable subjects; the board's layout had 22 ringed terminals. The extra subjects take secondary terminals, dealt one branch at a time. A subject whose skill is at one star or below keeps its place but shows "Classified subject", no pin and no link. | Live data outgrew the snapshot; redaction law (`src/gaia_cli/redaction.py`). |
+| Leaderboard rows | Only graded rows at two stars or more are drawn. Avatars are GitHub avatar images, not the prototype's sprite. | The API also lists five ungraded one-star rows whose holders are withheld. |
+| Hell-Heaven stamp count | Shown as 0 with six specimen placements. | No governed stamp projection exists yet (already ledgered as BRIDGE above). |
+| Locked Ascension Overdrive | The live section sits in its existing locked frame between the two Home slots, unchanged, Yggdrasil only. | The board shows a capture of it; production keeps the real section. |
+| 3D explorer | The live explorer (`skill-graph.js`) keeps its own stage, out of view until opened from the hero, the nav or `?field=1`. | Bridge until the `Explorer3D` and `Atlas` boards are ported in this lane. |
+| Fixed-nav clearance | Redesigned pages clear the nav by exactly its height on `main[data-atlas-page]`; each section supplies its own breathing room. Nav height is 64px (the board's). | The board's hero sits directly under the nav. This is one rule on the outermost container, not an invented per-page value. |
+| Footer | Rebuilt to the board's five columns and closing bar; the "Copy page" control is kept. | Shared by every page through `site-footer.js`. |
+
+### Visual stamps (lane owner looked at the rendered page)
+
+| Route | World | Width | Verdict | Changed after looking |
+|---|---|---|---|---|
+| `/` | Yggdrasil | 1440 | Matches the Home board: plate strip, title, search, install, live scene aligned to the raster, Hall pedestals, compact Leaderboard, console, assay line, locked Overdrive, metals, reports, threshold, footer. | Page did not hydrate (start hook ran before the page script): fixed. Nav was navy (legacy rule won): fixed. Share control wrapped and lost its icon: fixed. Console and threshold sections were pulled out of the grid by legacy `#paths`/`#ecosystem` rules: ids renamed. Legacy scroll-to-top button removed. Old rainbow footer replaced. |
+| `/` | Arbor, Heaven | 1440 | Matches the board's Arbor composition in the new palette; the instrument reads as split light on charcoal. | The "two lenses" section was missing (wrong reading of the index's `classified` flag): fixed. |
+| `/` | Arbor, Hell | 1440 | Paper and ink inversion inside the frame, as stamped. | The instrument was drawing ink on the dark ground: the scene now carries its own weather ground. |
+| `/` | Yggdrasil | 390 | Stacked hero, two-column pedestals, scrolling chart, no horizontal overflow. | "Explore in 3D" sat on the ledger strip: moved onto the scene's lower edge. |
+| `/` | Arbor | 390 | Readout, actions and weather control stack cleanly. | None. |
+| `/?field=1` path (hero button) | Yggdrasil | 1440 | The live 3D explorer opens full screen from the new hero. | Host was hidden while open: visibility now follows the explorer's own state. |
+
+Console: 0 errors and 0 warnings on `/` in both worlds at both widths.
+
+---
+
 Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
 
 **Status: READY FOR REVIEW (founder visual acceptance). [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` → `dev/november-2026-cosmetics`), unmerged. Units 1–8b landed; Terra findings fixed or ledgered below; fresh preview at the head named in Verification receipts. Branch-scope red is accepted for cosmetics integration.**

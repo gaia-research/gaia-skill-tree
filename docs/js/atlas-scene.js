@@ -55,7 +55,7 @@
       // A subject whose skill is not yet named keeps its place but not its name.
       const subjects = (parts[1].subjects || []).filter(function (s) { return s.applicable && typeof s.id === 'string'; }).map(function (s) {
         const doc = docs[s.id] || {};
-        const open = !doc.classified && A0.levelNum(doc.level) >= 2;
+        const open = A0.levelNum(doc.level) >= 2;
         return [s.id, doc.genericSkillRef || '', open ? s.id : 'Classified subject', open];
       });
       const known = {};
@@ -910,6 +910,8 @@
         this.backdrop.hidden = !(world === 'ygg' && (this.props.mode || 'explore') === 'hero');
         this.backdrop.style.right = 'auto'; this.backdrop.style.left = (s.bdL || 0) + 'px'; this.backdrop.style.top = (s.bdT || 0) + 'px'; this.backdrop.style.height = (s.bdH || 10) + 'px';
       }
+      // The scene carries its own weather so Hell can invert the instrument without the page.
+      this.host.setAttribute('data-weather', world === 'arbor' ? (this.props.weather || 'heaven') : 'none');
       if (this.canvas && M) {
         const fours = M.G.filter((n) => n[3] >= 4).length;
         this.canvas.setAttribute('aria-label', world === 'arbor'

@@ -50,7 +50,7 @@
       // A subject whose skill is not yet named keeps its place but not its name or pin.
       function open(id) {
         const doc = docs[id];
-        return !!doc && !doc.classified && A.levelNum(doc.level) >= 2;
+        return !!doc && A.levelNum(doc.level) >= 2;
       }
       const subjects = (parts[1].subjects || []).filter(function (s) { return s.applicable && typeof s.id === 'string'; }).map(function (s) {
         return { id: s.id, open: open(s.id), sha: String(s.behavioralSha256 || '').slice(0, 12) };
@@ -517,6 +517,7 @@
 
   // ── Scene ──────────────────────────────────────────────────────────────
   let scene = null;
+  let chosen = null; // a subject picked through the bridge, kept across re-renders
 
   function sceneProps(api) {
     const host = api.el.querySelector('[data-scene]');
@@ -524,12 +525,21 @@
       world: api.world,
       weather: api.world === 'arbor' ? api.state.weather : 'none',
       mode: 'hero', align: 'hero',
-      focus: host ? host.getAttribute('data-focus') : '',
-      subject: host ? host.getAttribute('data-subject') : '',
+      focus: chosen ? chosen.focus : (host ? host.getAttribute('data-focus') : ''),
+      subject: chosen ? chosen.subject : (host ? host.getAttribute('data-subject') : ''),
     };
   }
 
   function mounted(api) {
+    arborBridge(api);
+    // After a visitor switches the lens, focus follows to the new world's heading.
+    A.onWorld(function (detail) {
+      if (!detail || detail.source !== 'user') return;
+      setTimeout(function () {
+        const heading = document.getElementById('home-title');
+        if (heading) heading.focus({ preventScroll: true });
+      }, 0);
+    });
     const host = api.el.querySelector('[data-scene]');
     if (host && window.GaiaAtlasScene) {
       const props = sceneProps(api);
@@ -546,6 +556,26 @@
         scene.update(sceneProps(api));
       }).catch(function () {});
     }
+  }
+
+  // Other scripts (the nav's Explore, the Skill Explorer) ask the Arbor instrument to open or
+  // to show a subject. The instrument is this page's hero.
+  function arborBridge(api) {
+    function reveal() {
+      const hero = api.el.querySelector('.hero');
+      if (hero) hero.scrollIntoView({ block: 'start' });
+      const canvas = api.el.querySelector('[data-scene] canvas');
+      if (canvas) canvas.focus({ preventScroll: true });
+    }
+    window.GaiaArborHome = {
+      open: function () { reveal(); },
+      select: function (id) {
+        const subject = api.state.subjects.filter(function (s) { return s.id === id; })[0];
+        if (subject) chosen = { subject: id, focus: (api.state.reg.byId[id] || {}).g || '' };
+        if (scene && subject) scene.update(chosen);
+        reveal();
+      },
+    };
   }
 
   function updated(api, previous) {
