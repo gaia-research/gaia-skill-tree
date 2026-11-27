@@ -31,13 +31,14 @@ on:
 
 # Cancel any in-progress run for the same PR when a new one starts, but only
 # for events that can change the decision: PR events, authorize/revoke
-# commands, and approving/blocking/dismissed reviews. Ordinary comments and
+# commands from repository members/collaborators, and approving/blocking/
+# dismissed reviews. Ordinary comments, commands from anyone else, and
 # comment-only reviews get their own group so they cannot cancel a run that is
 # waiting to merge.
 concurrency:
   group: >-
     auto-merge-${{ github.event.pull_request.number || github.event.issue.number }}${{
-    (github.event_name == 'issue_comment' && !startsWith(github.event.comment.body, '/merge-authorize') && !startsWith(github.event.comment.body, '/merge-revoke'))
+    (github.event_name == 'issue_comment' && !((startsWith(github.event.comment.body, '/merge-authorize') || startsWith(github.event.comment.body, '/merge-revoke')) && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)))
     && format('-comment-{0}', github.event.comment.id)
     || (github.event_name == 'pull_request_review' && github.event.review.state == 'commented')
     && format('-review-{0}', github.event.review.id)
@@ -54,9 +55,12 @@ jobs:
     runs-on: ubuntu-latest
     # Comments only matter on pull requests, and only an authorize command can
     # newly enable a merge (revocations take effect at the next evaluation).
+    # Comment-only reviews cannot change the decision, so they never start a
+    # second merging run.
     if: >-
-      github.event_name != 'issue_comment' ||
-      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge-authorize'))
+      (github.event_name == 'pull_request') ||
+      (github.event_name == 'pull_request_review' && github.event.review.state != 'commented') ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge-authorize'))
     steps:
       # Trusted code only: the gate and policy come from the default branch.
       - name: Checkout default branch gate

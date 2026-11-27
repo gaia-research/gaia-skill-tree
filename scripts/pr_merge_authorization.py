@@ -10,7 +10,8 @@ SHA:
   * an APPROVED pull-request review whose ``commit_id`` equals the head SHA, or
   * a PR comment ``/merge-authorize <40-hex head sha>``.
 
-Commands count only as the first line of a comment. A later ``/merge-revoke``
+Commands count only as the first line of a comment, and a comment grant from
+the PR's own author is ignored (agents act as that account). A later ``/merge-revoke``
 comment or CHANGES_REQUESTED review withdraws that approver's grant, and any
 approver's withdrawal vetoes the merge. A DISMISSED review on the head SHA is a
 sticky veto (its dismissal time is not exposed). Removing the approver from the
@@ -58,8 +59,10 @@ REVOKECOMMAND = re.compile(r"^/merge-revoke\b", re.IGNORECASE)
 # Same-timestamp events: a withdrawal always sorts last, so it wins a tie.
 KINDRANK = {"grant": 0, "stale": 1, "revoke": 2}
 
-# GitHub itself must enforce status checks on the base branch before
-# unattended landing is acceptable (the workflow's own wait loop treats
+# GitHub itself must enforce status checks on the base branch, through a
+# repository RULESET (classic branch protection is not visible to the rules
+# API, so it reads as missing and the gate refuses), before unattended
+# landing is acceptable (the workflow's own wait loop treats
 # cancelled/skipped checks as neutral). If the active-rules API does not show a
 # required_status_checks rule (or cannot be read), the gate refuses.
 REQUIREDRULETYPE = "required_status_checks"
@@ -177,7 +180,7 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
     if not isinstance(bases, list) or not all(isinstance(b, str) and b for b in bases):
         problems.append("policy.allowedBaseBranches must be a list of branch names")
         bases = []
-    maxFiles = raw.get("maxChangedFiles", 20)
+    maxFiles = raw.get("maxChangedFiles", 19)
     if not isinstance(maxFiles, int) or isinstance(maxFiles, bool) or maxFiles < 1:
         problems.append("policy.maxChangedFiles must be a positive integer")
         maxFiles = 0
@@ -214,7 +217,8 @@ def firstLine(body: str) -> str:
     return body.replace("\r\n", "\n").replace("\r", "\n").split("\n", 1)[0]
 
 
-def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str) -> tuple[set[str], list[str], list[str]]:
+def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str,
+                  prAuthor: str | None = None) -> tuple[set[str], list[str], list[str]]:
     """Return (granted approvers, blocking vetoes, notes).
 
     The latest event per trusted approver decides that approver's position.
@@ -246,9 +250,13 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
         elif state == "CHANGES_REQUESTED":
             kind = "revoke"
         elif state == "DISMISSED":
-            if onHead:
+            # Off-head dismissals are usually GitHub's own "dismiss stale
+            # approvals on push": the approval was stale, not an objection.
+            if not onHead:
+                kind = "stale"
+            else:
                 vetoes.append(f"a review by {who} on this head SHA was dismissed")
-            kind = "revoke"
+                kind = "revoke"
         else:
             continue
         events.append((when, who, kind))
@@ -278,6 +286,13 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
             continue
         if comment.get("performed_via_github_app") is not None:
             notes.append(f"ignored a /merge-authorize comment posted through an app for {who}")
+            continue
+        # The account that opened the PR (including agents acting as that
+        # account) cannot authorize it; GitHub already forbids self-approval
+        # by review, and the comment path must not reopen that door.
+        if prAuthor is None or who == prAuthor:
+            notes.append(f"ignored a /merge-authorize comment by the pull request's own author ({who})" if who == prAuthor
+                         else "ignored a /merge-authorize comment: pull request author is unknown")
             continue
         events.append((when, who, "grant" if match.group(1).lower() == headSha else "stale"))
 
@@ -354,7 +369,9 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
     if not policy["authorizedApprovers"]:
         reasons.append("no approvers are authorized for unattended landing (policy list is empty)")
     else:
-        granted, vetoes, notes = collectGrants(snapshot, policy["authorizedApprovers"], headSha)
+        author = pr.get("author")
+        author = author.lower() if isinstance(author, str) and author else None
+        granted, vetoes, notes = collectGrants(snapshot, policy["authorizedApprovers"], headSha, author)
         reasons.extend(vetoes)
         if not granted:
             reasons.append("no current authorization from a trusted approver covers this head SHA")
@@ -406,6 +423,7 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
             "baseRepo": baseRepo.get("full_name"),
             "baseRef": base.get("ref"),
             "changedFiles": pr.get("changed_files"),
+            "author": (pr.get("user") or {}).get("login") if isinstance(pr.get("user"), Mapping) else None,
         }
     if isinstance(files, list) and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files):
         snapshot["files"] = [f["filename"] for f in files]

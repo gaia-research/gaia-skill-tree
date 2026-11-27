@@ -1,10 +1,10 @@
 {
-  "$comment": "Unattended PR merge authorization (issue #2175). Read from the BASE branch only; a PR that edits this file touches .github/** and is never auto-merged. An empty authorizedApprovers list means nothing lands unattended. Every changed path must match unattendedPaths and must not match protectedPaths (the code's built-in list is always added). Adding a login or widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py.",
+  "$comment": "Unattended PR merge authorization (issue #2175). Read from the BASE branch only; a PR that edits this file touches .github/** and is never auto-merged. An empty authorizedApprovers list means nothing lands unattended. Every changed path must match unattendedPaths and must not match protectedPaths (the code's built-in list is always added). Adding a login or widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit.",
   "authorizedApprovers": [],
   "allowedBaseBranches": [
     "main"
   ],
-  "maxChangedFiles": 20,
+  "maxChangedFiles": 19,
   "unattendedPaths": [
     "tests/test_*.py",
     "tests/**/test_*.py"

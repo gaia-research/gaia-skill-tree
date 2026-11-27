@@ -77,3 +77,21 @@ def test_ordinary_comments_cannot_cancel_a_waiting_merge():
     doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     group = doc["concurrency"]["group"]
     assert "github.event.comment.id" in group and "github.event.review.id" in group
+
+
+def test_comment_only_reviews_never_start_a_merging_run():
+    doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert "github.event.review.state != 'commented'" in doc["jobs"]["auto-merge"]["if"]
+
+
+def test_untrusted_command_comments_cannot_cancel_a_waiting_merge():
+    doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert "author_association" in doc["concurrency"]["group"]
+
+
+def test_bot_intake_proposals_still_get_routing_labels():
+    doc = yaml.load(workflowText("auto-triage.yml"), Loader=yaml.BaseLoader)
+    job = doc["jobs"]["route-bot-proposal"]
+    assert "is_intake" not in job["if"]
+    assert '--add-label "intake"' in job["steps"][0]["run"]
+    assert doc["jobs"]["classify"]["env"]["GH_REPO"] == "${{ github.repository }}"

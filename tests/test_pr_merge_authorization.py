@@ -48,6 +48,7 @@ def snapshot(**overrides) -> dict:
             "baseRepo": "gaia-research/gaia-skill-tree",
             "baseRef": "main",
             "changedFiles": 2,
+            "author": "fixture-author",
             # Provenance markers are present on purpose: they must not matter.
             "body": "https://chatgpt.com/codex/tasks/fixture https://jules.google.com/task/fixture",
             "labels": ["auto-merge", "codex", "jules", "skip-scope-check"],
@@ -160,7 +161,7 @@ def test_command_only_counts_as_the_first_line(body):
 def test_build_snapshot_from_raw_api_dumps(tmp_path):
     pages = lambda items: json.dumps([items])  # --paginate --slurp shape
     (tmp_path / "pr.json").write_text(json.dumps({
-        "state": "open", "draft": False, "changed_files": 1,
+        "state": "open", "draft": False, "changed_files": 1, "user": {"login": "fixture-author"},
         "head": {"sha": HEAD, "repo": {"full_name": "o/r"}},
         "base": {"ref": "main", "repo": {"full_name": "o/r"}}}))
     (tmp_path / "files.json").write_text(pages([{"filename": "tests/test_new.py", "previous_filename": "registry/old.json"}]))
@@ -208,6 +209,33 @@ def test_same_second_events_resolve_to_the_withdrawal():
     snap = snapshot(reviews=[review("fixture-cofounder", "CHANGES_REQUESTED", HEAD, "2026-11-27T11:00:00Z")])
     snap["comments"] += [comment("fixture-cofounder", f"/merge-authorize {OLDHEAD}", "2026-11-27T11:00:00Z")]
     assert not evaluate(snap, policy).authorized
+
+
+def test_pr_author_cannot_authorize_their_own_pr_by_comment():
+    # Round 3: agents open PRs as the human account; that account's comment
+    # must not count as the independent grant.
+    decision = evaluate(snapshot(author=APPROVER), POLICY)
+    assert not decision.authorized
+    assert any("own author" in n for n in decision.notes)
+    assert not evaluate(snapshot(author=None), POLICY).authorized
+    # A review grant from another account still works when the author is unknown.
+    snap = snapshot(author=None, comments=[], reviews=[review(APPROVER, "APPROVED", HEAD, "2026-11-27T10:00:00Z")])
+    assert evaluate(snap, POLICY).authorized
+
+
+def test_off_head_dismissal_is_stale_not_a_veto():
+    # Round 3: "dismiss stale approvals on push" marks old approvals DISMISSED.
+    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
+    snap = snapshot(reviews=[review("fixture-cofounder", "DISMISSED", OLDHEAD, "2026-11-27T09:00:00Z")])
+    assert evaluate(snap, policy).authorized
+
+
+def test_checked_in_limit_keeps_the_previous_under_twenty_rule():
+    policy = {**json.loads((ROOT / ".github" / "merge-authorization.json").read_text(encoding="utf-8")),
+              "authorizedApprovers": [APPROVER]}
+    files = [f"tests/test_f{i}.py" for i in range(20)]
+    assert not evaluate(snapshot(files=files, changedFiles=20), policy).authorized
+    assert evaluate(snapshot(files=files[:19], changedFiles=19), policy).authorized
 
 
 def test_regrant_after_revoke_counts_when_latest():
