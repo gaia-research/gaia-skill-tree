@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaiaskilltree.com/schema-candidates/scene-anchors.v0.schema.json",
+  "title": "Scene anchors v0 (candidate format for #2463)",
+  "description": "CANDIDATE format for gaia-skill-tree issue #2463. Not a ratified registry schema. Describes the anchors file a Blender art package hands to the website: anonymous anchor slots grouped into attachment domains, plus the scene bounds, reference camera and support geometry. It carries no graph data (no skill IDs, edges, rank, trust or stamps). Several rules (unique IDs, slot sequences, bounds, GLB cross-checks, append-only history) are enforced by scripts/motion/check_scene_anchors.py, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "tree", "anchorSet", "version", "revision", "status",
+    "source", "coordinates", "camera", "domains", "anchors", "supportGeometry"
+  ],
+  "properties": {
+    "schema": { "const": "gaia.scene-anchors/v0" },
+    "tree": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "anchorSet": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["candidate", "gold"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blend", "exportedWith", "glb"],
+      "properties": {
+        "blend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "sha256", "blenderVersion"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "blenderVersion": { "type": "string", "minLength": 1 }
+          }
+        },
+        "exportedWith": { "type": "string", "minLength": 1 },
+        "glb": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "bytes": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "up", "front", "units", "origin", "bounds"],
+      "properties": {
+        "handedness": { "const": "right" },
+        "up": { "const": "+Y" },
+        "front": { "const": "+Z" },
+        "units": { "const": "metre" },
+        "origin": { "type": "string", "minLength": 1 },
+        "bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "$ref": "#/$defs/vec3" },
+            "max": { "$ref": "#/$defs/vec3" }
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projection", "yawDegrees", "elevationDegrees", "target"],
+      "properties": {
+        "projection": { "enum": ["orthographic", "perspective"] },
+        "yawDegrees": { "type": "number" },
+        "elevationDegrees": { "type": "number" },
+        "orthoScale": { "type": "number", "minimum": 0 },
+        "fovDegrees": { "type": "number", "exclusiveMinimum": 0 },
+        "target": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "order", "capacity", "overflowAnchor"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "kind": { "enum": ["depth-plane", "ground-plane", "branch", "canopy", "root"] },
+          "order": { "type": "integer", "minimum": 0 },
+          "capacity": { "type": "integer", "minimum": 1 },
+          "overflowAnchor": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "domain", "slot", "kind", "position", "node"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+-[0-9]{2,}$" },
+          "domain": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "slot": { "type": "integer", "minimum": 0 },
+          "kind": { "enum": ["terminal", "pad", "junction", "root"] },
+          "position": { "$ref": "#/$defs/vec3" },
+          "node": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "supportGeometry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node", "semantic"],
+        "properties": {
+          "node": { "type": "string", "minLength": 1 },
+          "semantic": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}
