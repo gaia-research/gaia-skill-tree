@@ -3,30 +3,21 @@
 Issue #2483 · campaign #2527 · lane P1-RIVE · contract `../../rive-claude-local.md`.
 Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
-## R1 · Lens glyph morph — produced; Terra run 1 FAIL; BLOCKED on the 24/18 export
+## R1 · Lens glyph morph — produced; 18/24/48 artboards now in the .riv; Terra run 2 below
 
-- **File:** `lens-glyph.riv`, SHA-256 `8c041a7d6618c74d3242901a33f791161a876e388f1c58f59b99dfc518bfca12` (17 KB runtime export).
+- **File:** `lens-glyph.riv`, SHA-256 `6a44e222569c993632fb77c5af7073c6a314fa0d4c86ac4c5d26bb0425ff53ef` (34,191 bytes). It carries artboards `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`, each with its own `lens` machine, plus Rive's watermark artboards. It replaces the 17 KB `8c041a7d…` export, which held only `lens-glyph-48`.
+- **How it was built:** `rive create --from-remote-file=2756381` into a scratch project, then `rive <dir> --publish=local` (CLI 1.11.0, unsigned, no scripts, watermarked per the workspace plan). The editor runtime export (MCP `export_file`, and the founder's app export, byte-identical) writes only the first artboard. The cloud file itself has all three.
 - **Source (master, outside git):** Rive editor file id `2756381` ("Untitled", founder account), built through the Rive MCP. No `.rev` backup in git.
 - **State machine** `lens` on artboard `lens-glyph-48`: states `ygg_idle`, `to_arbor`, `arbor_idle`, `to_ygg`. Entry goes to `ygg_idle` (`isArbor == false`) or straight to `arbor_idle` (`isArbor == true`); `to_*` exit at 100 % into the idle.
 - **Input:** view model `LensGlyph`, Boolean `isArbor`. Colour slots: `colorYgg`, `colorArbor` (colour properties bound to the two strokes). The default instance holds neutral black `#000000` for both slots; no accent colour is baked into the file. The page binds both slots to the accent tokens at runtime.
 - **Motion:** 600 ms (36 frames at 60 fps), cubic-bezier(0.16, 1, 0.3, 1) expo-out on every key. Strokes only: two stroke shapes (`ink-ygg`, round caps; `ink-arbor`, square caps and miter joins) morph the same vertices. `ink-arbor` cross-fades over `ink-ygg`, so each idle shows exactly one prototype stroke style. Mapping: trunk extends 12.5 → 3.5; the left upper and left lower curves fold into Arbor's left branch; the right upper curve becomes the right upper branch; the top sprout slides down into the right lower branch.
-- **Sizes:** geometry lives in 24-unit space inside the group `glyph`, scaled 200 % / 100 % / 75 %. The editor file has three artboards: `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`. **Known gap:** the MCP runtime export emitted only `lens-glyph-48`; the duplicated 24 and 18 artboards were not written into the `.riv`. The 18 and 24 posters are the 48 artboard rendered at those sizes; its geometry is identical, because the 24 and 18 artboards are scaled copies. The export also carries Rive's own `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards; they do not draw on `lens-glyph-48`.
+- **Sizes:** geometry lives in 24-unit space inside the group `glyph`, scaled 200 % / 100 % / 75 %. The editor file has three artboards: `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`. The 18 and 24 posters and the 18 px mono proof were first rendered from the 48 artboard scaled down. Re-rendered from the real `lens-glyph-24` and `lens-glyph-18` artboards of the new `.riv`, they are pixel-identical: max channel difference 0 on all six posters, and 0 on the mono proof. So the committed images stand as renders of the real artboards. The export also carries Rive's own `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards; they do not draw on `lens-glyph-48`.
 
 ### Terra run 1 — FAIL ([TERRA-R1-run1.md](TERRA-R1-run1.md))
 
-Blocking findings: (1) the 18 and 24 artboards are missing from the `.riv`; (2) machine types, keys and bindings could not be verified from the string table alone. Not self-accepted. Fix attempt: a freshly created artboard is not exported either (the export hash did not change), so the Rive MCP runtime export writes only the first artboard plus Rive's watermark artboards. **BLOCKED:** the founder must export from the editor menu (Export → For Runtime, file id `2756381`), or say whether the account plan limits the export. If the menu export carries all three artboards, a fresh Terra run follows. For finding (2), the next run will get the runtime-render harness (canvas-advanced) so it can play the file itself.
+Blocking findings: (1) the 18 and 24 artboards are missing from the `.riv`; (2) machine types, keys and bindings could not be verified from the string table alone. Not self-accepted. Fix attempt: a freshly created artboard is not exported either (the export hash did not change), so the Rive MCP runtime export writes only the first artboard plus Rive's watermark artboards. (At the time: BLOCKED pending a founder export from the editor menu (Export → For Runtime, file id `2756381`), or say whether the account plan limits the export. If the menu export carries all three artboards, a fresh Terra run follows. For finding (2), the next run will get the runtime-render harness (canvas-advanced) so it can play the file itself.)
 
-**Founder menu export (2026-11-27 16:41).** `~/Documents/lens-glyph.riv` is 17,264 bytes with SHA-256 `8c041a7d…bfca12`, byte-identical to the committed file and to fresh MCP exports. It still holds only `lens-glyph-48` and the watermark artboards.
-
-All three artboards are present in the editor with identical export flags: `includeinexport` and `shouldpublish` true, `artboardKind` 0, and each has its own default state machine and bound view model. `validate_structure` is clean. Making `lens-glyph-24` the active artboard does not change the export either (same hash). The export does reflect the current document: the colour fix is in it, with no gold or green bytes and black slots only.
-
-Rive's `Watermark` / `NuRiveBrandmark01` / `NuRiveWordmark01` artboards are present, which points to a plan-tier export that keeps one artboard, though that is not confirmed. R1 stays **BLOCKED** on the 18 and 24 artboards. The founder decides one of:
-
-- (a) export from a paid workspace or plan, then re-run;
-- (b) accept one `lens-glyph-48` artboard scaled at runtime to 24 and 18 px. The geometry is the same: the 24 and 18 artboards are uniform 100 % and 75 % scale copies, and the 18 px mono render shows the scaled path is legible;
-- (c) three single-artboard files, if the plan allows one artboard per file.
-
-No second Terra run on R1 until this is decided: it would only re-confirm finding (1).
+**Finding (1) resolved (2026-11-27).** The founder's menu export (`8c041a7d…`) was byte-identical to the MCP export, so the editor runtime export on this plan writes only the first artboard. This was not a missing manual step. The cloud file has all three artboards (`rive inspect` of the pulled project). `rive --publish=local` writes all three into the new `.riv` above. Finding (2) is addressed by giving run 2 the runtime harness (`/tmp/rive-r1/rt/render.html`, canvas-advanced), so the machine can be played rather than inferred from strings.
 
 ### Evidence
 
