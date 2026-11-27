@@ -3010,12 +3010,12 @@
       "evidence": [
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/fusion/firecrawl.json",
-        "Paired with HOLD-073 as one unresolved question: Firecrawl Fusion has five prerequisites and one child; compare full scope including setup and literature."
+        "Paired with HOLD-038 as one unresolved question: Firecrawl Fusion has five prerequisites and one child; compare full scope including setup and literature."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
       "recommendation": {
         "action": "hold_for_case_specific_design_research",
-        "reason": "Paired with HOLD-073 as one unresolved question: Firecrawl Fusion has five prerequisites and one child; compare full scope including setup and literature. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
+        "reason": "Paired with HOLD-038 as one unresolved question: Firecrawl Fusion has five prerequisites and one child; compare full scope including setup and literature. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
       },
       "options": [
         {
@@ -3042,12 +3042,12 @@
       "evidence": [
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/postgres-best-practices.json",
-        "Paired with HOLD-074 as one unresolved question: Postgres Basic has three children spanning schema and security beyond optimization."
+        "Paired with HOLD-039 as one unresolved question: Postgres Basic has three children spanning schema and security beyond optimization."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
       "recommendation": {
         "action": "hold_for_case_specific_design_research",
-        "reason": "Paired with HOLD-074 as one unresolved question: Postgres Basic has three children spanning schema and security beyond optimization. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
+        "reason": "Paired with HOLD-039 as one unresolved question: Postgres Basic has three children spanning schema and security beyond optimization. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
       },
       "options": [
         {
@@ -3074,12 +3074,12 @@
       "evidence": [
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/supabase.json",
-        "Paired with HOLD-075 as one unresolved question: Supabase Basic has one child, insufficient alone to establish transferable scope."
+        "Paired with HOLD-040 as one unresolved question: Supabase Basic has one child, insufficient alone to establish transferable scope."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
       "recommendation": {
         "action": "hold_for_case_specific_design_research",
-        "reason": "Paired with HOLD-075 as one unresolved question: Supabase Basic has one child, insufficient alone to establish transferable scope. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
+        "reason": "Paired with HOLD-040 as one unresolved question: Supabase Basic has one child, insufficient alone to establish transferable scope. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
       },
       "options": [
         {
@@ -3106,12 +3106,12 @@
       "evidence": [
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/react-performance-optimization.json",
-        "Paired with HOLD-076 as one unresolved question: compare React performance scope with performance-tuning."
+        "Paired with HOLD-041 as one unresolved question: compare React performance scope with performance-tuning."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
       "recommendation": {
         "action": "hold_for_case_specific_design_research",
-        "reason": "Paired with HOLD-076 as one unresolved question: compare React performance scope with performance-tuning. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
+        "reason": "Paired with HOLD-041 as one unresolved question: compare React performance scope with performance-tuning. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
       },
       "options": [
         {
@@ -3138,12 +3138,12 @@
       "evidence": [
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/mattpocock-misc.json",
-        "Paired with HOLD-077 as one unresolved question: mattpocock-misc is declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow."
+        "Paired with HOLD-043 as one unresolved question: mattpocock-misc is declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
       "recommendation": {
         "action": "hold_for_case_specific_design_research",
-        "reason": "Paired with HOLD-077 as one unresolved question: mattpocock-misc is declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
+        "reason": "Paired with HOLD-043 as one unresolved question: mattpocock-misc is declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow. Gate: META.md §§1.2, 2.1a, 4.1, 5; assess children, evidence, Origin and history impact; Basic/Fusion changes require L4 review and GOVERNANCE.md §2. META §1.2 defines node types, not a blanket ban on brands."
       },
       "options": [
         {
