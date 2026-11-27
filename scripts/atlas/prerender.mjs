@@ -11,8 +11,9 @@
  * Usage:
  *   node scripts/atlas/prerender.mjs            write
  *   node scripts/atlas/prerender.mjs --check    exit 1 if a page is stale
- *   node scripts/atlas/prerender.mjs --docs DIR [--only SUB] [--data DIR]
- *                                               render a docs tree elsewhere, reading data from DIR
+ *   node scripts/atlas/prerender.mjs --docs DIR [--only SUB] [--data DIR] [--graph FILE]
+ *                                               render a docs tree elsewhere, reading data from DIR;
+ *                                               --graph reads graph/gaia.json from FILE instead
  *
  * Called by scripts/build_docs.py (step "atlas-pages"). It reads only local files:
  * the page's fetch is mapped onto the docs tree and anything else is refused.
@@ -31,6 +32,12 @@ const docs = path.resolve(docsFlag >= 0 ? args[docsFlag + 1] : path.join(here, '
 // into a scratch directory but reads the committed graph and API files).
 const dataFlag = args.indexOf('--data');
 const dataRoot = path.resolve(dataFlag >= 0 ? args[dataFlag + 1] : docs);
+
+// --graph FILE stands in for graph/gaia.json. The profile generator runs before the build
+// copies the assembled graph into docs/graph/, so it reads the assembled file itself
+// (registry/gaia.json) rather than the copy a previous build left behind.
+const graphFlag = args.indexOf('--graph');
+const graphFile = graphFlag >= 0 ? path.resolve(args[graphFlag + 1]) : '';
 
 // --only DIR renders just that subtree of the docs tree (the profile generator uses it).
 const onlyFlag = args.indexOf('--only');
@@ -56,7 +63,7 @@ function readData(relative) {
   const clean = relative.split('?')[0].replace(/^(\.\.\/)+/, '').replace(/^\//, '');
   if (/^[a-z]+:/i.test(clean) || clean.includes('..')) throw new Error('prerender refuses non-local data: ' + relative);
   if (!jsonCache.has(clean)) {
-    const file = path.join(dataRoot, clean);
+    const file = graphFile && clean === 'graph/gaia.json' ? graphFile : path.join(dataRoot, clean);
     jsonCache.set(clean, fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null);
   }
   return jsonCache.get(clean);
@@ -90,7 +97,7 @@ async function renderPage(file) {
   const tag = main[0];
   const root = (tag.match(/\bdata-root="([^"]*)"/) || [, ''])[1];
   const arg = (tag.match(/\bdata-atlas-arg="([^"]*)"/) || [, ''])[1];
-  const names = [...text.matchAll(/<script\b[^>]*\bsrc="[^"]*\/?js\/((?:atlas-[\w-]+|evidence-provenance)\.js)[^"]*"/g)].map((m) => m[1]);
+  const names = [...text.matchAll(/<script\b[^>]*\bsrc="[^"]*\/?js\/((?:atlas-[\w-]+|evidence-provenance|tm-config)\.js)[^"]*"/g)].map((m) => m[1]);
   const sandbox = { console, fetch: fakeFetch, URL, Promise, Math, JSON, Date, GAIA_ATLAS_ARG: arg };
   sandbox.window = sandbox;
   const context = vm.createContext(sandbox);

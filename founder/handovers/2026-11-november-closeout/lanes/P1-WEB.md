@@ -218,6 +218,111 @@ Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-pass2-lead-t
 | `atlas-leaderboard.js:88` groups by rounded overall Trust Magnitude, so `mattpocock/diagnose` (94.92) and `mattpocock/to-tickets` (94.82) share a bar, and an evidence-type tab can merge different category scores | Fixed | The group key is contributor, grade and the exact score the view shows for the active tab (`tmOf(state, row)`), never rounded. On live data the two skills now have their own rows (231 grouped, was 233). Test: those two records plus an exact tie. The tab case is covered by the key reading `tmOf`; no test switches tabs. |
 | `atlas-core.js:501`, the Skill Heaven card names any caller-supplied object with `lv >= 2` and no `redacted` flag | Fixed | `A.heaven()` reads only the id and looks it up in the loaded shared registry; the named form is drawn only for the current public record, the general form otherwise, and nothing is named before the registry has loaded. Test: forged objects for a one-star skill, a skill awaiting classification, an unknown id and `__proto__`. |
 
+## Founder pass 3 (2026-11-28): branch `design/nov26-atlas-pass3`
+
+Founder's words and the Lead's triage: `lanes/P1-WEB.founder-pass-3.md`. Draft PR to `dev/november-2026-cosmetics`, unmerged, founder-gated.
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Split Trust Methodology from the Codex | Nav and phone menu: Trust Methodology goes to `/trust/`, The Codex to `codex.html`. `/trust/` carries the type table (formula, weight, cap, repeat factors, decay, per-row floors, ceiling), suite repository cap, benchmark lanes, overall floors and the S gate's type lists, read from `docs/js/tm-config.js` at build and in the browser. |
+| 2 | Dossier panel: near and far views | Toggle "This skill / Whole tree". Near zooms until the capability and everything one link away fit. Default near. |
+| 3 | Drag direction | Both canvases follow the previous tree: drag right carries the front left, drag down pulls it down. The explorer's orbit had both axes the other way; the panel did not turn at all in the dossier and had the vertical axis the other way in Tree Explorer. |
+| 4 | Hover and click linking | Explorer and panel: hovering a node lights its prerequisites and dependents and their links and dims the rest. Click selects (explorer) or moves the near view (panel). |
+| 5 | Random button | Dock button and the X key: flies to a random capability that has a public Origin holder and passes the current filters. |
+| 6 | Balance the 5★ | The Unique Ultimate's size boost is removed and its well, disk and ring are tightened; the Suite Ultimate sun gains prominences, a hot rim and outflowing wind. Same world radius for both. |
+| 7 | Labels lead with author and skill | `@author /skill` first (handle in Honor Red, skill in rank colour), capability second on the strong label and in the tooltip. A capability nobody holds reads by its own name. |
+| 8 | Performance | See the table below. |
+| 9 | 6★ chip on Skills | New chip; with nobody at 6★ it shows the grey seal, "Apex · 6★", "Unclaimed", "Six predicates, all at once". A 6★ record replaces it. |
+
+### Frame cost (item 8)
+
+Headless Chrome on a busy laptop, software rendering, meter read after 9 s (`?debug=frames`). Draw is the explorer's own per-frame cost and is the comparable number; frames per second in headless is noise from the machine, not the code.
+
+| View | Before (cosmetics `e71022dab`) | After |
+|---|---|---|
+| 1440, whole tree | 3.9 ms draw, lite | 2.4 ms draw, lite |
+| 1440, close on the Unique Ultimate | 2.0 ms, lite | 0.8 ms, lite |
+| 390, whole tree | 3.0 ms, lite | 1.7 ms, full |
+| 390, close on the Unique Ultimate | 1.0 ms, lite | 0.6 ms, full |
+| 1440, pointer sweeping across nodes (hover linking active) | n/a | 2.0 ms, lite |
+| 390, pointer sweeping across nodes | n/a | 2.1 ms, full |
+
+What keeps it flat: neighbour marks live in one `Uint8Array` rewritten only when the hovered node changes; label strings and widths are built once; hover links are two batched paths; no arrays are allocated per frame. Not measured on a real phone.
+
+### Decision ledger (pass 3)
+
+| Decision | Ruling | Why |
+|---|---|---|
+| Drag convention | Previous tree's, on both axes, in both canvases. | Founder, in session: "use previous tree logic". Read from `origin/main:docs/js/skill-graph.js` (`orbitY += dx`, `orbitX += dy`), not tried by hand. Fly mode in the explorer is unchanged. |
+| `/codex/` | The Codex link stays `codex.html`. | There is no `docs/codex/index.html`; making `/codex/` resolve would move or duplicate a page. For the Lead. |
+| Star ceilings and Apex predicates on `/trust/` | Written text. | They are Codex rules, not parameters in `tm-config.js`. Every scoring number is read. |
+| Dossier panel default | Near. | The dossier is about one skill; the toggle is one click from the whole tree. |
+| Panel labels | The public Origin holder of each capability, from the shared registry. | Same redaction rule as everywhere: withheld and one-star skills are never named. |
+
+### Review ledger: Lead's Terra run and visual pass on PR #2548 at `904ed66e1` (FAIL)
+
+Receipt: `~/gaia-archive/november-closeout-2026-11/reviews/PR2548-pass3-terra-0632.md`. Decisions are the Lead's (07:00 PHT, 2026-11-28).
+
+| Finding | Decision | What was done |
+|---|---|---|
+| T1 changed assets keep their `?v=` (major) | Accepted, tolerance | `?v=` follows the release version through `build_docs.py` and is never hand-patched; the Lead carries a version bump at the landing on main. Not touched. |
+| T2 the per-row formula double-counts the social multipliers (major) | Fixed | The formula is stated once, in the engine's order (`computeArtifactScoreOrNone`, `_finalRowScore`, `_applyPlateauAndCreatorDedup`): `min(magnitude, cap) × weight × freshness × inherit × repeat`. No separate creator or engagement term; a paragraph says the social type's own formula carries them, after the cap, ranked per creator. Every table row checked against `trustMagnitude.py`. |
+| T2/T4 addendum: the engine scores 12 types, the config has 10 | Fixed on the page; config untouched | `npm-downloads` and `engagement` are shown from the registry's published type list (`docs/api/v1/evidence-types.json`), marked "engine only", with a note that the site configuration does not carry them yet, citing #2549. The rows and note disappear by themselves when the configuration gains the type. |
+| T3 hover overrides rank filters (major) | Fixed | Only nodes the filters show can be lit; links and labels follow the same marks; marks rebuild when filters change under the pointer. |
+| T4 "every number is read from the configuration" is false (minor) | Fixed | The S gate is quoted from the configuration's own wording. Star ceilings and the Apex predicates are marked "Codex rule" with links to the Codex sections. The closing sentence lists what is read and what is written. |
+| T5 dossier double mount (minor) | Fixed | The pending mount's host is tracked; a second update during the mount only stores the newest props, which are applied when it resolves; a superseded scene is destroyed. |
+| V1 focus label shows the capability | Fixed | Focus plate reads `@author /skill · Capability` in the dossier panel and Tree Explorer, from the registry's public record. |
+| V2 toggle moves between states | Fixed | One bar, no wrap, fixed label. |
+| V3 labels overlap in the near view | Fixed | Real boxes with the focus plate reserved first; a label that would touch another tries the node's other side, then is left out. |
+| V4 `/trust/` table cut off at 1440 | Fixed | Fits at desktop width; sideways scroll under a pinned type column at 760 and below. |
+| V5 eyebrow says The Codex on `/trust/` | Fixed | Reads "Trust Methodology" on that tab. |
+
+**Parity gaps found while checking the table against the engine (not changed here, for the Lead):**
+- `tm-config.js` has no `npm-downloads` or `engagement` (filed by the Lead as #2549).
+- Social signal: the engine caps `log10(views) × 8` and then applies the creator and engagement multipliers; `tm-config.js` multiplies first and caps the product. The two differ whenever the product exceeds the cap. The page states the engine's order.
+- `engagement`: the published type list declares a 50% yearly decay; the engine's decay table (`_freshnessFactor`) lists only benchmark-result, social-signal and peer-review, so no decay is applied today. The page shows the declared text, labelled as declared.
+- Inherit multipliers per type exist in the engine and the published list, not in `tm-config.js`; the page gives no numbers for them.
+
+Not covered by a test: the hover filter rule, the pending mount and label collision (browser checks only).
+
+### Review ledger: Terra on the fix diff `904ed66e1..0cd685fab` (FAIL), last round
+
+Receipt: `~/gaia-archive/november-closeout-2026-11/reviews/PR2548-pass3-fix-terra-0704.md`. T2, T4, T5 confirmed fixed. Decisions are the Lead's (07:15 PHT); the Lead verifies by reading the diff, no further Terra run.
+
+| Finding | Decision | What was done |
+|---|---|---|
+| R1 engagement decay shown as 50% a year (major) | Fixed | The row shows what the engine applies (none) and says the published contract declares 50% a year, citing #2549. |
+| R2 the aggregate social cap is missing (major) | Fixed | The sum is `Σ non-social + min(Σ social-signal, cap)`. The engine holds the cap as a literal; the page reads the figure from the configuration's social-signal cap (the same number), says so, and cites #2549. |
+| R3 a hovered node stays lit after a filter hides it (major) | Fixed | A node the filters hide drops out of hover in the frame and cannot be picked. Checked in the browser: hover a 4★ node, filter to Named, hover and tooltip clear. |
+| R4 hover label could put the dossier's skill on another capability (minor) | Fixed | Only the page's own capability carries the subject; any other node reads by its public Origin holder or its capability. |
+| R5 allocations in the label pass (minor) | Fixed, no measurable gain | Label widths are cached per text, collision boxes live in one reused typed buffer, the pass has no closures, arrays or text measuring per frame, and projects without allocating. See the numbers below. |
+
+**Dossier panel frame cost, near view with a node lit** (headless Chrome, 388 by 300 panel, mean of 400 forced frames; the panel only draws on interaction, not continuously):
+
+| | Before R5 | After R5 |
+|---|---|---|
+| Focus lit | 0.65 ms | 0.71 ms |
+| A neighbour hovered | 0.64 ms | 0.70 ms |
+
+The difference is inside run-to-run noise on this machine; the change removes garbage, it does not make the frame faster.
+
+### Main-CI blockers on aggregate #2537 (fixed on this branch)
+
+| Blocker | Cause | Fix |
+|---|---|---|
+| CodeQL `js/incomplete-url-substring-sanitization`, `tests/atlas-safety.test.js` | The test checked the Skill Heaven link with a substring. | It parses the link and compares origin and path prefix. |
+| `test_real_bounded_builders_double_replay_and_surface_corruption` (Linux only): "atlas prerender failed for the contributor pages" | The profiles stage prerendered contributor pages from `docs/graph/gaia.json`, which the later docs-graph-assets stage writes: absent in the fixture, and one build behind in a real run. Behind it, the OG card stage needed `docs/assets/origin-wreath-gold.svg`, which the fixture also lacked. | `prerender.mjs --graph FILE` stands in for `graph/gaia.json`; the profile generator passes `registry/gaia.json`, which the assembly stage has already written, so the pages depend only on data from their own stage or earlier. The fixture now carries `docs/js` and the wreath asset. `STAGE_SPECS` and the test's assertions are unchanged. |
+
+Verified on macOS, where that test skips: the test's own fixture and driver run to completion twice with the Linux-only stage binding (`begin_stage`, `finish_stage`, `activate_rehearsal_context`) removed; all 11 stages exit 0; `docs/u/` is byte-equal between the two builds; a prerender `--check` of `docs/u/` after the full build reports no change (the profile stage's output equals a render made after docs-graph-assets). **Not run:** the real test on Linux, the pinned clock (three timestamped JSON files differed between my two unpinned builds, as expected without the rehearsal context), `stamp_outputs` and the corruption attacks.
+
+### Visual stamp (1440 and 390, 0 console errors)
+
+Explorer: whole tree with labels, hover linking, random flight, Suite Ultimate close up, phone whole tree. Dossier panel near and far (Yggdrasil 1440, Arbor 390). `/trust/` at both widths. Skills with the 6★ chip. Nav More menu. Not seen: drag direction by hand; a real phone.
+
+### Receipts
+
+- `node --test` on every `tests/*.js`: pass. `build_docs.py --check`: exit 0 (warn-only drift). `check_nav_mounts.py`: pass. Full Python suite: not run locally.
+
 ## Ownership
 
 The Pi team was retired on 2026-11-27 (~16:55). Since then the lane is run by the Lead (Claude Opus 5.5), which plans and reviews, with in-harness Sonnet 5.5 subagents doing the implementation, one unit each. Earlier Pi-era receipts that are still true are kept below; the Pi seat routes are no longer in use.

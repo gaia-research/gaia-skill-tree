@@ -125,7 +125,8 @@ test('the Skill Heaven entrance names a skill only when the registry holds it as
   assert.ok(open.includes('/summon public/skill'), 'a public skill gets its own summon line');
   assert.ok(open.includes('claude plugin install skill-heaven@gaia-skill-heaven'));
   assert.ok(open.includes('search') && open.includes('does not promise one exact skill'), 'the summon line is labelled as a search');
-  assert.ok(open.includes('https://gaia-research.github.io/gaia-skill-heaven/') && open.includes('rel="noopener"'));
+  const link = new URL(open.match(/class="btn btn-ghost hvn-go" href="([^"]+)"/)[1]);
+  assert.ok(link.origin === 'https://gaia-research.github.io' && link.pathname.startsWith('/gaia-skill-heaven/') && open.includes('rel="noopener"'));
   for (const id of ['hidden/one', 'both/listed']) {
     const closed = markup(A.heaven(registry.byId[id]));
     assert.ok(!closed.includes(id) && !closed.includes(id.split('/')[0] + '/'), id + ' is not named');
@@ -182,4 +183,49 @@ test('grouping uses the exact score shown, never a rounded one', async () => {
   assert.ok(repo.includes('>/same-a<') && repo.includes('>/same-b<'), '30 and 31 keep their own bars on Repo');
   assert.ok(repo.includes('>/diagnose x2<') && !repo.includes('>/to-tickets<'), 'an exact tie on the Repo score groups');
   assert.ok(repo.includes('1 grouped'));
+});
+
+// ── Founder pass 3 ──────────────────────────────────────────────────────────
+test('the Trust Methodology page reads its numbers from the live scoring configuration', async () => {
+  // The registry's published type list names one type the site configuration lacks.
+  const published = { types: [{ id: 'arxiv', magnitude: 'ignored: the configuration has it', weight: 9 }, { id: 'engagement', magnitude: 'min(60.0, 15.0 * log10(likes))', weight: 0.7, cap: 60, gradeCeiling: 'B', freshness: 'declared decay', plateau: [1, 0.5, 0.25], maxEntriesPerSkill: 3 }] };
+  const sandbox = fixture(['tm-config.js', 'evidence-provenance.js', 'atlas-core.js', 'atlas-evidence.js'], Object.assign({}, FILES, { 'api/v1/evidence-types.json': published }));
+  const TM = sandbox.TM_CONFIG;
+  const page = await sandbox.GaiaAtlas.renderStatic('method', '');
+  for (const key of Object.keys(TM.TYPES)) assert.ok(page.includes('>' + key + '<'), key + ' has a row');
+  assert.ok(page.includes(TM.TYPES['github-stars-own'].formula.replace(/&/g, '&amp;')));
+  assert.ok(page.includes('TM ≥ ' + TM.OVERALL_GRADES[0].floor) && page.includes(String(TM.SUITE_COMPONENT_REPOSITORY_CAP)));
+  // Change the configuration and the page follows: nothing numeric is typed into the view.
+  TM.OVERALL_GRADES.forEach((g) => { if (g.grade === 'S') g.floor = 777; });
+  TM.TYPES.arxiv.weight = 3.25; TM.TYPES.arxiv.cap = 4321;
+  TM.YGGDRASIL_III.suiteRepositoryBaselineCap = 12.5;
+  const changed = await sandbox.GaiaAtlas.renderStatic('method', '');
+  assert.ok(changed.includes('TM ≥ 777') && !changed.includes('TM ≥ 250'));
+  assert.ok(changed.includes('×3.25') && changed.includes('>4321<') && changed.includes('>12.5<'));
+  // The math is stated once: the general formula carries no creator or engagement term of its
+  // own (the social type's formula already shows them), and the page does not claim that every
+  // number comes from the configuration.
+  const formula = page.slice(page.indexOf('class="formula"'), page.indexOf('</div>', page.indexOf('class="formula"')));
+  assert.ok(formula.includes('min(magnitude, cap) × weight × freshness') && !/creator|engagement/.test(formula));
+  assert.ok(!page.includes('Every number on this page') && page.includes('Codex rule'));
+  // The sum caps the social rows as a group, as the engine does.
+  assert.ok(page.includes('min(Σ social-signal row scores, ' + TM.TYPES['social-signal'].cap + ')'));
+  // A type the engine scores and the configuration lacks is shown from the published list, marked,
+  // and the gap is stated with its issue; a type the configuration has is never taken from that list.
+  assert.ok(page.includes('>engagement<') && page.includes('engine only') && page.includes('min(60.0, 15.0 * log10(likes))') && page.includes('none applied by the engine. The published contract declares: declared decay'));
+  assert.ok(page.includes('Not yet in the site configuration') && page.includes('issues/2549'));
+  assert.ok(!page.includes('ignored: the configuration has it') && !page.includes('×9'));
+  // Once the configuration carries the type, the note and the mark go away by themselves.
+  TM.TYPES.engagement = Object.assign({}, TM.TYPES['social-signal'], { formula: 'now in the configuration' });
+  const closed = await sandbox.GaiaAtlas.renderStatic('method', '');
+  assert.ok(!closed.includes('engine only') && !closed.includes('Not yet in the site configuration') && closed.includes('now in the configuration'));
+  delete TM.TYPES.engagement;
+  assert.ok(page.includes(TM.OVERALL_GRADES.filter((g) => g.grade === 'S')[0].note.replace(/&/g, '&amp;').replace(/≥/g, '≥')), 'the S gate is quoted from the configuration');
+});
+
+test('the Skills filter offers six stars', async () => {
+  const sandbox = fixture(['atlas-core.js', 'atlas-skills.js'], Object.assign({}, FILES, { 'graph/arbor/runtime/index.json': { subjects: [] }, 'graph/arbor/edges.json': { edges: [] } }));
+  const page = await sandbox.GaiaAtlas.renderStatic('skills', '');
+  const text = typeof page === 'string' ? page : Object.values(page).join('');
+  assert.ok(/data-[a-z-]*="l6"/.test(text) && text.includes('6★'), 'a 6★ chip is drawn');
 });

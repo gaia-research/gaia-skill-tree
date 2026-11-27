@@ -243,7 +243,7 @@
       </div>
 
       <aside class="side" aria-label="Classification">
-        <div class="mini"><div class="scene" data-scene data-keep style="height: 300px"><canvas tabindex="0" role="img" aria-label="Where this capability sits in the tree."></canvas><div class="scene-tip" hidden></div></div></div>
+        <div class="mini">${treeBar(state)}<div class="scene" data-scene data-keep style="height: 300px"><canvas tabindex="0" role="img" aria-label="Where this capability sits in the tree."></canvas><div class="scene-tip" hidden></div></div></div>
         <div class="side-card">
           <h2 class="h4">Classification</h2>
           <dl class="dl">
@@ -265,6 +265,12 @@
         </div>` : ''}
       </aside>
     </div>`;
+  }
+
+  // The tree panel has two views: near, on this skill and what it links to, and far, the whole tree.
+  function treeBar(state) {
+    const near = state.treeView !== 'far';
+    return html`<div class="mini-bar"><span class="hud">Tree</span><div class="seg" role="group" aria-label="Tree view"><button type="button" aria-pressed="${near}" data-act="treeView" data-view="near">This skill</button><button type="button" aria-pressed="${!near}" data-act="treeView" data-view="far">Whole tree</button></div></div>`;
   }
 
   // ── Arbor body ─────────────────────────────────────────────────────────
@@ -317,7 +323,7 @@
         </section>
       </div>
       <aside class="side" aria-label="Position in Arbor">
-        <div class="mini"><div class="scene" data-scene data-keep style="height: 320px"><canvas tabindex="0" role="img" aria-label="Where this subject sits in the Arbor presentation layout."></canvas><div class="scene-tip" hidden></div></div></div>
+        <div class="mini">${treeBar(state)}<div class="scene" data-scene data-keep style="height: 320px"><canvas tabindex="0" role="img" aria-label="Where this subject sits in the Arbor presentation layout."></canvas><div class="scene-tip" hidden></div></div></div>
         <div class="side-card">
           <h2 class="h4">Identity, shared across Trees</h2>
           <dl class="dl">
@@ -357,26 +363,36 @@
   // ── Browser ────────────────────────────────────────────────────────────
   let scene = null;
   let sceneHost = null;
+  let scenePending = null;   // the host a mount is under way for
+  let sceneProps = null;     // the newest props, applied when that mount resolves
+
 
   function syncScene(api) {
     const host = api.el.querySelector('[data-scene]');
     if (!host || !window.GaiaAtlasScene) return;
     const s = api.state.skill;
-    const props = { world: api.world, weather: api.world === 'arbor' ? 'heaven' : 'none', mode: 'mini', density: 'far', still: true, focus: s.g, subject: s.id };
+    const props = { world: api.world, weather: api.world === 'arbor' ? 'heaven' : 'none', mode: 'mini', density: 'far', still: true, focus: s.g, subject: s.id, view: api.state.treeView === 'far' ? 'far' : 'near' };
+    sceneProps = props;
     if (host === sceneHost && scene) { scene.update(props); return; }
+    // A mount for this host is already under way: it takes the newest props when it resolves.
+    if (host === scenePending) return;
     // The two lenses draw their scene in different places, so a lens change mounts it afresh.
     if (scene) scene.destroy();
     scene = null;
     sceneHost = host;
+    scenePending = host;
     window.GaiaAtlasScene.mount(host, props).then(function (made) {
+      if (scenePending === host) scenePending = null;
+      // Superseded while it mounted (the lens changed): this scene is not the page's.
       if (sceneHost !== host) { made.destroy(); return; }
       scene = made;
-    }).catch(function () {});
+      if (sceneProps !== props) made.update(sceneProps);
+    }).catch(function () { if (scenePending === host) scenePending = null; });
   }
 
   A.define('dossier', {
     load: load,
-    state: function (data) { return Object.assign({ copied: false, allEvents: false, challenge: null }, data); },
+    state: function (data) { return Object.assign({ copied: false, allEvents: false, challenge: null, treeView: 'near' }, data); },
     render: render,
     mounted: function (api) {
       const s = api.state.skill;
@@ -401,6 +417,7 @@
         api.set({ copied: true });
       },
       swapLens: function (api) { A.setWorld(api.world === 'arbor' ? 'yggdrasil' : 'arbor'); },
+      treeView: function (api, node) { api.set({ treeView: node.dataset.view === 'far' ? 'far' : 'near' }); },
       toggleEvents: function (api) { api.set({ allEvents: !api.state.allEvents }); },
     },
   });

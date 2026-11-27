@@ -12,7 +12,8 @@
  * GaiaAtlasScene.mount(host, props) -> Promise<scene>; scene.update(props).
  * host is the .scene element holding the canvas, the tooltip and (in hero mode) the
  * approved Yggdrasil raster. props: world, weather, mode (hero | explore | mini),
- * density, align, focus (generic id), subject (named id), onSelect, still.
+ * density, align, focus (generic id), subject (named id), onSelect, still, view (near | far:
+ * near zooms onto the focus and its linked capabilities; far shows the whole tree).
  *
  * Browser only. The page's built HTML carries the static fallback around it.
  */
@@ -42,13 +43,19 @@
 
   /** The live graph and Arbor files, shaped as the renderer's compact tuples. */
   function sceneData() {
-    return Promise.all([A0.load('graph'), A0.load('arborRuntime'), A0.load('arborIndex'), A0.load('arborEdges')]).then(function (parts) {
+    return Promise.all([A0.load('graph'), A0.load('arborRuntime'), A0.load('arborIndex'), A0.load('arborEdges'), A0.registry().catch(function () { return null; })]).then(function (parts) {
       const skills = parts[0].skills || [];
+      // The named skill that holds each capability leads its label (@author /skill). Only a public
+      // Origin holder is named: the registry has already withheld everyone else.
+      const lead = {};
+      const open = {};
+      ((parts[4] && parts[4].skills) || []).forEach(function (s) { if (!s.redacted && s.lv >= 2) open[s.id] = '@' + s.c + ' /' + s.slug; });
+      ((parts[4] && parts[4].skills) || []).forEach(function (s) { if (s.o && !s.redacted && s.lv >= 2 && !lead[s.g]) lead[s.g] = '@' + s.c + ' /' + s.slug; });
       const index = {};
       skills.forEach(function (skill, i) { index[skill.id] = i; });
       const nodes = skills.map(function (skill) {
         const prereqs = (skill.prerequisites || []).map(function (id) { return index[id]; }).filter(function (i) { return i != null; });
-        return [skill.id, skill.name || skill.id, skill.type === 'fusion' ? 1 : 0, A0.levelNum(skill.namedMaxLevel), prereqs, skill.cluster | 0, skill.branch === 'unique' ? 2 : 0];
+        return [skill.id, skill.name || skill.id, skill.type === 'fusion' ? 1 : 0, A0.levelNum(skill.namedMaxLevel), prereqs, skill.cluster | 0, skill.branch === 'unique' ? 2 : 0, lead[skill.id] || ''];
       });
       const docs = {};
       (parts[2].docs || []).forEach(function (doc) { docs[doc.id] = doc; });
@@ -64,7 +71,7 @@
         const ends = A0.edgeEnds(edge);
         return !!ends && known[ends.from] && known[ends.to];
       }).map(function (edge) { return [edge.relation, edge.pair.from.id, edge.pair.to.id]; });
-      return { nodes: nodes, subjects: subjects, relations: relations };
+      return { nodes: nodes, subjects: subjects, relations: relations, open: open };
     });
   }
 
@@ -86,6 +93,22 @@
   function smooth(a, b, x) { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
   function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function polyLen(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], p[i][2] - p[i - 1][2]); return L; }
+
+  /* Capabilities one link away from i: its prerequisites and what is built on it. Built once. */
+  function neighbours(M, i) {
+    if (!M.nb) {
+      M.nb = M.G.map(function () { return []; });
+      M.G.forEach(function (n, k) { n[4].forEach(function (pre) { if (pre !== k) { M.nb[k].push(pre); M.nb[pre].push(k); } }); });
+    }
+    return M.nb[i] || [];
+  }
+  /* how much of the Yggdrasil look is on screen for a given world mix */
+  function ygA0(A) { return 1 - A; }
+
+  const LABEL_STRONG = 'rgba(244,236,220,0.98)';
+  const LABEL_SOFT = 'rgba(244,236,220,0.86)';
+  const FONT_STRONG = '600 12px "Bricolage Grotesque", system-ui, sans-serif';
+  const FONT_SOFT = '500 11px "Bricolage Grotesque", system-ui, sans-serif';
 
   function buildModel(D) {
     const G = D.nodes, N = G.length, idx = {};
@@ -397,7 +420,9 @@
       this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.world = this.props.world || 'ygg';
       this.weather = this.props.weather || 'none';
-      this.M = buildModel(D); this.sync();
+      this.M = buildModel(D); this.M.D = D; this.sync();
+      // Label widths are cached; a web font arriving late changes them.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.tw = this.twB = this.twP = null; this.kick(); });
       const c = this.canvas;
       if (!c) return;
       this.ro = new ResizeObserver(() => this.resize());
@@ -412,7 +437,8 @@
         if (this.drag) {
           const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y;
           if (Math.abs(dx) + Math.abs(dy) > 4) this.drag.moved = true;
-          if ((this.props.mode || 'explore') === 'explore') { this.yaw = this.drag.yaw + dx * 0.006; this.pitch = Math.max(-0.35, Math.min(0.5, this.drag.pitch + dy * 0.003)); }
+          /* as the previous tree turned: dragging right carries the front to the left, dragging down pulls it down */
+          if ((this.props.mode || 'explore') !== 'hero') { this.yaw = this.drag.yaw + dx * 0.006; this.pitch = Math.max(-0.35, Math.min(0.5, this.drag.pitch - dy * 0.003)); }
           this.kick();
           return;
         }
@@ -420,6 +446,7 @@
       };
       this.onUp = (e) => {
         const d = this.drag; this.drag = null;
+        if (d && !d.moved && this.hover >= 0 && this.hoverKind === 'g' && (this.props.mode || 'explore') === 'mini') { this.nearIdx = this.hover === this.selIndex() ? -1 : this.hover; this.selPulse = performance.now(); this.kick(); }
         if (d && !d.moved && this.hover >= 0 && this.props.onSelect) {
           if (this.hoverKind === 's') this.props.onSelect({ kind: 'subject', id: this.M.subj[this.hover].id, generic: this.M.subj[this.hover].g });
           else { const n = this.M.G[this.hover]; this.props.onSelect({ kind: 'generic', id: n[0], name: n[1], type: n[2] ? 'fusion' : 'basic', rank: n[3], prereqs: n[4].length, depth: this.M.depth[this.hover] }); }
@@ -463,7 +490,7 @@
       }
       const wx = this.props.weather || 'none';
       if (wx !== this.weather) { this.weather = wx; this.wxStart = performance.now(); this.wakes = []; }
-      if (pp.subject !== this.props.subject || pp.focus !== this.props.focus) this.selPulse = performance.now();
+      if (pp.subject !== this.props.subject || pp.focus !== this.props.focus) { this.selPulse = performance.now(); this.nearIdx = -1; }
       this.sync(); this.kick();
     }
     resize() {
@@ -493,6 +520,14 @@
       const s = 2.6 / (2.6 + z);
       return [this.cx + x * this.sc * s, this.cyS - y * this.sc * s, s, z];
     }
+    /* proj() without the array: the screen point lands in this.qx, this.qy. */
+    projTo(p) {
+      const pt = this.pitch + (this.pitchA || 0);
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(pt), sp = Math.sin(pt);
+      const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy;
+      const yy = p[1] - this.cyW, y = yy * cp - z0 * sp, s = 2.6 / (2.6 + yy * sp + z0 * cp);
+      this.qx = this.cx + x * this.sc * s; this.qy = this.cyS - y * this.sc * s;
+    }
     pick(mx, my) {
       if (!this.M) return;
       let best = -1, bd = 14 * 14, kind = '';
@@ -512,7 +547,7 @@
       if (best >= 0) {
         const P = kind === 's' ? M.subj[best].pos : (inArbor ? M.aPos[best] : M.yPos[best]);
         const q = this.proj(P);
-        const text = kind === 's' ? M.subj[best].label : M.G[best][1];
+        const text = kind === 's' ? M.subj[best].label : (M.G[best][7] ? M.G[best][7] + ' · ' + M.G[best][1] : M.G[best][1]);
         if (!this.state.tipShow || this.state.tipText !== text || Math.abs(this.state.tipX - q[0]) > 1) this.setState({ tipShow: true, tipX: Math.round(q[0]), tipY: Math.round(q[1]), tipText: text });
       } else if (this.state.tipShow) this.setState({ tipShow: false });
       this.kick();
@@ -534,7 +569,7 @@
       // camera
       const sway = lerp(1, 1.45, A);
       this.pitchA = lerp(0, -0.3, A);
-      if (!this.drag && mode !== 'explore' && !this.reduced) this.yaw = Math.sin(t * 0.09) * 0.32 * sway;
+      if (!this.drag && mode !== 'explore' && !this.reduced && !this.userMoved) this.yaw = Math.sin(t * 0.09) * 0.32 * sway;
       if (!this.drag && mode === 'explore' && !this.reduced && !this.userMoved) this.yaw = Math.sin(t * 0.07) * 0.22 * sway;
       if (this.drag && this.drag.moved) this.userMoved = true;
       const align = this.props.align || 'center';
@@ -550,6 +585,40 @@
       this.sc = fit * this.zoom * (mode === 'mini' ? 0.96 : 1);
       this.cx = W * anchor - lerp(yB.cx, aB.cx, A) * this.sc;
       this.cyS = H * lerp(0.5, 0.465, A);
+      /* near view: ease in on the focus (or the node last clicked) until it sits in the middle */
+      const nearT = this.props.view === 'near' ? 1 : 0;
+      this.nearE = this.reduced || this.nearE == null ? nearT : this.nearE + (nearT - this.nearE) * 0.14;
+      if (Math.abs(nearT - this.nearE) < 0.004) this.nearE = nearT;
+      const fIdx = this.nearIdx >= 0 ? this.nearIdx : this.selIndex();
+      if (this.nearE > 0 && fIdx >= 0) {
+        const Yf = M.yPos[fIdx], Rf = M.aPos[fIdx] || Yf, e = easeIO(this.nearE);
+        /* close enough that the focus and everything one link away fit the panel; measured once
+           per focus and size, facing front, so the zoom holds still while the tree is turned */
+        const zKey = fIdx + ':' + W + ':' + H;
+        if (this.nearKey !== zKey) {
+          const yaw0 = this.yaw, pitch0 = this.pitch; this.yaw = 0; this.pitch = 0.08;
+          this.cx = W * anchor - yB.cx * this.sc;
+          const q0 = this.proj(Yf), nb = neighbours(M, fIdx); let far = 0;
+          for (let j = 0; j < nb.length; j++) { const q = this.proj(M.yPos[nb[j]]); far = Math.max(far, Math.hypot(q[0] - q0[0], q[1] - q0[1])); }
+          this.yaw = yaw0; this.pitch = pitch0;
+          this.nearZoom = far > 1 ? Math.max(1.2, Math.min(3.2, 0.4 * Math.min(W, H) / far)) : 2.4;
+          this.nearKey = zKey;
+        }
+        this.sc *= lerp(1, this.nearZoom, e);
+        this.cx = W * anchor - lerp(yB.cx, aB.cx, A) * this.sc;
+        const qf = this.proj([lerp(Yf[0], Rf[0], A), lerp(Yf[1], Rf[1], A), lerp(Yf[2], Rf[2], A)]);
+        this.cx += (W / 2 - qf[0]) * e; this.cyS += (H * 0.52 - qf[1]) * e;
+      }
+      /* linked capabilities: of the hovered node, else of the near view's centre. Marks are
+         rewritten only when that node changes. */
+      const linkOn = ygA0(A) > 0.5 && mode !== 'hero';
+      const lit = !linkOn ? -1 : (this.hover >= 0 && this.hoverKind === 'g' && !this.drag ? this.hover : (this.nearE > 0.5 ? fIdx : -1));
+      if (lit !== this.litFor) {
+        const mark = this.lmark || (this.lmark = new Uint8Array(M.N)); mark.fill(0);
+        if (lit >= 0) { mark[lit] = 2; const nb = neighbours(M, lit); for (let j = 0; j < nb.length; j++) mark[nb[j]] = 1; }
+        this.litFor = lit;
+      }
+      const lmark = lit >= 0 ? this.lmark : null;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       if (mode === 'hero' && this.world === 'ygg') {
@@ -593,7 +662,7 @@
       if (ygA > 0.01) {
         const explore = mode === 'explore';
         for (const e of M.yEdges) {
-          const al = e.a * ygA * (e.kind === 'graft' && density === 'far' ? 0 : 1);
+          const al = e.a * ygA * (e.kind === 'graft' && density === 'far' ? 0 : 1) * (lmark ? 0.4 : 1);
           if (al < 0.005) continue;
           ctx.strokeStyle = 'rgba(227,182,98,' + al + ')';
           ctx.lineWidth = e.w * (mode === 'mini' ? 0.8 : 1);
@@ -685,11 +754,12 @@
           let rgb = '240,200,120';
           if (explore && rank >= 1) rgb = (rank >= 4 && M.G[i][6] === 2) ? rankRgb(rank, true) : rankRgb(rank, false);
           if (!M.G[i][2] && !explore) rgb = '214,170,96';
-          const rad = (1.4 + rank * 0.62) * q[2] * (mode === 'mini' ? 0.8 : 1);
+          const fade = lmark ? (lmark[i] ? 1 : 0.26) : 1, lift = lmark && lmark[i] ? 1.35 : 1;
+          const rad = (1.4 + rank * 0.62) * q[2] * (mode === 'mini' ? 0.8 : 1) * lift;
           const glow = (rank >= 5 ? 9 : rank >= 4 ? 6 : 4.2) * rad * (mode === 'mini' ? 0.6 : 1);
-          ctx.globalAlpha = ygA * (0.55 + rank * 0.08) * (mode === 'mini' ? 0.7 : 1);
+          ctx.globalAlpha = Math.min(1, ygA * (0.55 + rank * 0.08) * (mode === 'mini' && !(lmark && lmark[i]) ? 0.7 : 1) * fade);
           ctx.drawImage(this.sprite(rgb), q[0] - glow, q[1] - glow, glow * 2, glow * 2);
-          ctx.globalAlpha = ygA;
+          ctx.globalAlpha = ygA * fade;
           ctx.fillStyle = rank >= 5 ? 'rgba(255,240,200,1)' : 'rgba(' + rgb + ',0.95)';
           ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(0.8, rad * 0.55), 0, Math.PI * 2); ctx.fill();
           if (rank >= 5) { ctx.strokeStyle = 'rgba(251,191,36,' + (0.7 * ygA) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q[0], q[1], rad * 1.9, 0, Math.PI * 2); ctx.stroke(); }
@@ -735,13 +805,22 @@
         });
       }
       ctx.globalCompositeOperation = 'source-over';
+      // the lit node's links and their names: named skill first, capability when nobody holds it
+      if (lmark && ygA > 0.5) {
+        const nb = neighbours(M, lit), q0 = this.proj(M.yPos[lit]);
+        ctx.strokeStyle = 'rgba(250,246,236,' + (0.7 * ygA) + ')'; ctx.lineWidth = 1.2; ctx.beginPath();
+        for (let j = 0; j < nb.length; j++) { const q = this.proj(M.yPos[nb[j]]); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q[0], q[1]); }
+        ctx.stroke();
+        this.linkLabels(ctx, lit, nb, selG, mode, ygA, W, H);
+      }
       // labels for Yggdrasil explore
       if (ygA > 0.5 && mode === 'explore' && density !== 'far') {
         for (let i = 0; i < M.N; i++) {
           const rank = M.G[i][3];
           if (rank < (density === 'near' ? 4 : 5) || i === selG) continue;
           const q = this.proj(M.yPos[i]);
-          this.label(ctx, M.G[i][1], q[0] + 9, q[1] + 4, 'rgba(244,236,220,' + (0.75 * ygA) + ')', 12);
+          if (lmark) continue;
+          this.label(ctx, M.G[i][7] || M.G[i][1], q[0] + 9, q[1] + 4, 'rgba(244,236,220,' + (0.75 * ygA) + ')', 12);
         }
       }
       // selection reticle: identity survives the projection change
@@ -751,7 +830,7 @@
         SP = [lerp(Yp[0], s.pos[0], A), lerp(Yp[1], s.pos[1], A), lerp(Yp[2], s.pos[2], A)]; SL = s.label;
       } else if (selG >= 0) {
         const Y = M.yPos[selG], R = M.aPos[selG];
-        SP = [lerp(Y[0], R[0], A), lerp(Y[1], R[1], A), lerp(Y[2], R[2], A)]; SL = M.G[selG][1];
+        SP = [lerp(Y[0], R[0], A), lerp(Y[1], R[1], A), lerp(Y[2], R[2], A)]; SL = this.focusLabel(selG);
       }
       if (hell && this.trans >= 1 && SP) {
         // restrained red only at impact points along the selected route
@@ -772,8 +851,66 @@
         if (mode === 'mini') this.plateLabel(ctx, SL, q[0], q[1], 'rgba(' + col + ',.95)', hell);
         else this.label(ctx, SL, q[0] + 26, q[1] - 12, 'rgba(' + col + ',.95)', 12, true);
       }
-      const keep = (!this.reduced && mode !== 'mini' && !this.props.still) || this.trans < 1 || this.growing || (now - this.selPulse) < 800 || (wx !== 'none' && !this.reduced && !this.props.still) || (hell && sinceWx < 0.3);
+      const keep = this.nearE !== nearT || (!this.reduced && mode !== 'mini' && !this.props.still) || this.trans < 1 || this.growing || (now - this.selPulse) < 800 || (wx !== 'none' && !this.reduced && !this.props.still) || (hell && sinceWx < 0.3);
       if (this.visible && keep) this.raf = requestAnimationFrame((tt) => this.frame(tt));
+    }
+    /* The focus reads as the named skill first (@author /skill), its capability second. Only
+       the page's own capability carries the page's subject, and only when the registry holds
+       that skill as public; any other node reads by its public Origin holder, or by its
+       capability alone when nobody holds it. Strings are built once per node and subject. */
+    focusLabel(i) {
+      const M = this.M, own = i === this.selIndex() && !(this.nearIdx >= 0 && this.nearIdx !== i) ? (this.props.subject || '') : '';
+      const cache = this.flab || (this.flab = {}), key = i + '|' + own;
+      if (cache[key] === undefined) {
+        const open = (M.D && M.D.open) || {}, first = (own && open[own]) || M.G[i][7];
+        cache[key] = first ? first + ' · ' + M.G[i][1] : M.G[i][1];
+      }
+      return cache[key];
+    }
+    /* Width of a label, measured once per text and weight. */
+    textW(ctx, text, strong) {
+      const cache = strong ? (this.twB || (this.twB = new Map())) : (this.tw || (this.tw = new Map()));
+      let w = cache.get(text);
+      if (w === undefined) { ctx.font = strong ? FONT_STRONG : FONT_SOFT; w = ctx.measureText(text).width; cache.set(text, w); }
+      return w;
+    }
+    /* Does the box (x0, y0, x1, y1) touch one already placed? Boxes live in one reused buffer. */
+    boxFree(x0, y0, x1, y1) {
+      const B = this.lbox;
+      for (let k = 0; k < this.lboxN; k++) { const o = k * 4; if (x0 < B[o + 2] + 4 && x1 > B[o] - 4 && y0 < B[o + 3] + 2 && y1 > B[o + 1] - 2) return false; }
+      return true;
+    }
+    boxTake(x0, y0, x1, y1) { const o = this.lboxN * 4; if (o + 4 > this.lbox.length) return; this.lbox[o] = x0; this.lbox[o + 1] = y0; this.lbox[o + 2] = x1; this.lbox[o + 3] = y1; this.lboxN++; }
+    /* One label beside node i: to its right, else to its left, else not at all. */
+    linkLabel(ctx, i, strong, ygA, W, H) {
+      this.projTo(this.M.yPos[i]);
+      const text = strong ? this.focusLabel(i) : (this.M.G[i][7] || this.M.G[i][1]);
+      const w = this.textW(ctx, text, strong), y = this.qy + 4, y0 = y - 8, y1 = y + 7;
+      if (y0 < 4 || y1 > H - 2) return;
+      let x = this.qx + 9;
+      if (!(x + w <= W - 6 && this.boxFree(x, y0, x + w, y1))) { x = this.qx - 9 - w; if (!(x >= 6 && this.boxFree(x, y0, x + w, y1))) return; }
+      this.boxTake(x, y0, x + w, y1);
+      ctx.font = strong ? FONT_STRONG : FONT_SOFT; ctx.lineWidth = 3.5; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(17,15,12,.88)'; ctx.strokeText(text, x, y);
+      ctx.globalAlpha = Math.min(1, ygA); ctx.fillStyle = strong ? LABEL_STRONG : LABEL_SOFT; ctx.fillText(text, x, y); ctx.globalAlpha = 1;
+    }
+    /* Names for the lit node and its links. Widths are cached and the collision boxes reuse one
+       typed buffer, so a frame with a node lit allocates nothing here. */
+    linkLabels(ctx, lit, nb, selG, mode, ygA, W, H) {
+      if (!this.lbox) this.lbox = new Float32Array(4 * 24);
+      this.lboxN = 0;
+      if (selG >= 0 && mode === 'mini') {
+        /* the focus plate is drawn later, above its node (see plateLabel): keep its place free */
+        this.projTo(this.M.yPos[selG]);
+        const qx = this.qx, qy = this.qy, text = this.focusLabel(selG);
+        const cache = this.twP || (this.twP = new Map()); let tw = cache.get(text);
+        if (tw === undefined) { ctx.font = '600 11px "Bricolage Grotesque", system-ui, sans-serif'; tw = ctx.measureText(text).width; cache.set(text, tw); }
+        const pw = tw + 14, px = Math.max(6, Math.min(W - pw - 6, qx - pw / 2));
+        let py = qy - 48; if (py < 6) py = qy + 28;
+        this.boxTake(px, py, px + pw, py + 20); this.boxTake(qx - 16, qy - 16, qx + 16, qy + 16);
+      }
+      if (lit !== selG || mode !== 'mini') this.linkLabel(ctx, lit, true, ygA, W, H);
+      for (let j = 0; j < nb.length && this.lboxN < 18; j++) this.linkLabel(ctx, nb[j], false, ygA, W, H);
     }
     selIndex() {
       const M = this.M; if (!M) return -1;

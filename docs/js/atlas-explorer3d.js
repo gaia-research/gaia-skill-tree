@@ -26,6 +26,7 @@
   let RGB = [];
   let INK = [];
   let GOLD = '';
+  let HONOR = '';
   function readRgb(name, fallback) {
     const value = window.getComputedStyle(document.documentElement).getPropertyValue('--' + name + '-rgb').trim().replace(/\s+/g, '');
     return /^\d+,\d+,\d+$/.test(value) ? value : fallback;
@@ -34,6 +35,7 @@
     return rgb.split(',').map(function (part) { const v = Number(part); return Math.round(v + (255 - v) * 0.36); }).join(',');
   }
   function readPalette() {
+    HONOR = readRgb('honor-red', '239,68,68');
     RGB = RANK_TOKENS.map(function (name) { return readRgb(name, '160,160,160'); });
     INK = RGB.map(lift);
     GOLD = readRgb('apex-gold', RGB[5]);
@@ -437,8 +439,6 @@
       rk[i] = n[4]; br[i] = n[3]; ty[i] = n[2]; ci[i] = colorIndex(n[3], n[4]); sc[i] = structOf(n[2], n[3], n[4]);
       /* Uniques are sized like every other skill of their rank: there are 31 now, not 3 */
       rw[i] = (n[4] === 0 ? 2.5 : 2.3 * Math.exp(0.25 * n[4])) * 0.92;
-      /* a Unique Ultimate and above carries a wider event horizon than its rank alone would give */
-      if (n[3] === 2 && n[4] >= 5) rw[i] *= 1.35;
       ph[i] = n[8]; hd[i] = n[9];
     });
     /* two shapes (live layout, hero tree) and two Unique placements (layout default, fruit) */
@@ -735,7 +735,8 @@
               this.cam.yaw = this.drag.yaw + dx * 0.0042; this.cam.pitch = Math.max(-1.35, Math.min(1.35, this.drag.pitch - dy * 0.0036));
               const f = this.fwd(); this.cam.tx = eye[0] + f[0] * this.cam.d; this.cam.ty = eye[1] + f[1] * this.cam.d; this.cam.tz = eye[2] + f[2] * this.cam.d;
             } else {
-              this.cam.yaw = this.drag.yaw + dx * 0.0058; this.cam.pitch = Math.max(-1.35, Math.min(1.35, this.drag.pitch + dy * 0.0042));
+              /* as the previous tree turned: dragging right carries the front to the left, dragging down pulls it down */
+              this.cam.yaw = this.drag.yaw - dx * 0.0058; this.cam.pitch = Math.max(-1.35, Math.min(1.35, this.drag.pitch - dy * 0.0042));
             }
             this.input();
           }
@@ -864,6 +865,17 @@
       if (fly) this.flyTo(i);
     }
     clearSel() { this.setState({ sel: -1, person: -1 }); }
+    /* Fly to a named skill picked at random, as the previous tree's button did. Only capabilities
+       with a public holder are in the draw (the field carries no one else), and only those the
+       current filters show. */
+    random() {
+      const M = this.M; if (!M) return;
+      const pool = [];
+      for (let i = 0; i < M.N; i++) if (M.hd[i] >= 0 && this.target[i] >= 0.5 && i !== this.state.sel) pool.push(i);
+      if (!pool.length) return;
+      const i = pool[Math.floor(Math.random() * pool.length)];
+      this.input(); this.select(i, false); this.flyTo(i, true);
+    }
     selectPerson(h) {
       const list = this.M.holderNodes[h];
       this.setState({ person: h, sel: -1, resOpen: false, q: '', announce: '@' + this.M.D.holders[h] + ', ' + list.length + ' skills lit' });
@@ -911,7 +923,7 @@
         if (m && !mset) v = Math.min(v, 0.1);
         T[i] = v; if (v < 1) any = true;
       }
-      this.dimmed = any; this.focusSet = lin || pset || mset;
+      this.dimmed = any; this.focusSet = lin || pset || mset; this.targetRev = (this.targetRev || 0) + 1;
     }
 
     /* ── frame ── */
@@ -978,6 +990,23 @@
       /* node alphas ease toward their filter targets */
       let settling = reshaping;
       for (let i = 0; i < M.N; i++) { const a = this.alpha[i], b = this.target[i]; if (Math.abs(a - b) > 0.004) { this.alpha[i] = this.reduced ? b : a + (b - a) * 0.16; settling = true; } }
+      /* hover: the node under the pointer, its prerequisites and what builds on it stay lit; the
+         rest falls back. Marks are rewritten only when the hovered node changes. */
+      /* a node the filters have hidden is neither lit nor picked, even with the pointer still on it */
+      if (this.hover >= 0 && this.target[this.hover] < 0.5) { this.hover = -1; this.tipFor = -2; if (this.canvas) this.canvas.dataset.hover = 'false'; }
+      const hv = this.hover >= 0 && !this.drag && !this.pinch ? this.hover : -1;
+      if (hv >= 0 && hv !== this.hoverLit) {
+        const mark = this.hmark || (this.hmark = new Uint8Array(M.N)); mark.fill(0); mark[hv] = 2;
+        /* only what the filters show can be lit: a hidden node stays hidden, with no link and no label */
+        const T = this.target, up = M.parents[hv], dn = M.children[hv];
+        for (let j = 0; j < up.length; j++) if (T[up[j]] >= 0.5) mark[up[j]] = 1;
+        for (let j = 0; j < dn.length; j++) if (T[dn[j]] >= 0.5) mark[dn[j]] = 1;
+        this.hoverLit = hv; this.hoverT = this.targetRev || 0;
+      } else if (hv >= 0 && this.hoverT !== (this.targetRev || 0)) this.hoverLit = -2; /* filters changed under the pointer: rebuild next frame */
+      const heT = hv >= 0 ? 1 : 0;
+      this.hoverE = this.reduced ? heT : (this.hoverE || 0) + (heT - (this.hoverE || 0)) * 0.22;
+      if (Math.abs(heT - this.hoverE) > 0.01) settling = true; else { this.hoverE = heT; if (!heT) this.hoverLit = -1; }
+      const he = this.hoverLit >= 0 ? this.hoverE : 0, hmark = this.hmark;
       ctx.setTransform(this.dprEff, 0, 0, this.dprEff, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const c = this.cam, cyw = Math.cos(c.yaw), syw = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
@@ -1013,11 +1042,11 @@
         const sx = hx + cs.x[i] * F / z, sy = hy - cs.y[i] * F / z, r = M.rw[i] * F / z;
         this.sx[i] = sx; this.sy[i] = sy; this.sr[i] = r;
         const fog = Math.max(0.24, Math.min(1, 1.18 - z / fogFar)), nf = clamp01((z - NEAR) / (NEAR * 4));
-        this.sa[i] = this.alpha[i] * fog * nf;
+        this.sa[i] = he > 0 ? (hmark[i] ? Math.max(this.alpha[i] * fog, 0.85 * he) * nf : this.alpha[i] * fog * nf * (1 - 0.76 * he)) : this.alpha[i] * fog * nf;
         if (M.sc[i] === 3 && this.sa[i] > 0.05 && lensSet.length < 4) {
           const deep = ci8(M.ci[i]), R = Math.min(r, 230);
           if ((deep ? R > 2.4 : R > 18) && sx > -R * 8 && sx < W + R * 8 && sy > -R * 8 && sy < H + R * 8) {
-            const re = deep ? Math.max(R * 3.1, 20) : R * 1.7;
+            const re = deep ? Math.max(R * 2.5, 16) : R * 1.7;
             lensSet.push({ i: i, x: sx, y: sy, z: z, R: R, re: re, reach: re * (deep ? 5.5 : 4), deep: deep, a: this.sa[i] });
           }
         }
@@ -1058,7 +1087,7 @@
         r = Math.min(r, 54);
         if (r < 1.1) { ctx.globalAlpha = a * 0.9; ctx.fillStyle = 'rgb(' + INK[ci] + ')'; ctx.fillRect(x - 1, y - 1, 2, 2); continue; }
         if (ci === 4 && M.sc[i] === 2) this.drawDwarf(ctx, x, y, r, a, t, ph);
-        else if (ci === 5) this.drawSun(ctx, x, y, r, a, t, ph);
+        else if (ci === 5) this.drawSun(ctx, x, y, r, a, t, ph, q);
         else if (ci === 6) this.drawPulsar(ctx, x, y, r, a, t, ph);
         else if (M.rk[i] === 0 && M.hd[i] < 0) { ctx.globalAlpha = a * 0.75; ctx.strokeStyle = 'rgb(' + INK[0] + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, r * 0.8), 0, Math.PI * 2); ctx.stroke(); }
         else {
@@ -1073,7 +1102,7 @@
       if (q < 1) {
         for (let n = 0; n < lensSet.length; n++) {
           const L = lensSet[n]; if (!L.deep) continue;
-          const wide = Math.min(Math.max(L.R * 13, 90), Math.max(W, H) * 0.9);
+          const wide = Math.min(Math.max(L.R * 9, 70), Math.max(W, H) * 0.9);
           const halo = (S.bh[M.ci[L.i] - 7] || S.bh[1]).halo;
           ctx.globalAlpha = Math.min(1, L.a * 1.15); ctx.drawImage(halo, L.x - wide, L.y - wide, wide * 2, wide * 2);
           ctx.globalAlpha = L.a * 0.8; ctx.drawImage(halo, L.x - wide * 0.6, L.y - wide * 0.6, wide * 1.2, wide * 1.2);
@@ -1187,7 +1216,8 @@
         const a = M.es[e], b = M.et[e], kind = M.ek[e];
         if (lin && lin.has(a) && lin.has(b)) hot.push(e);
       }
-      const dimK = this.dimmed ? 0.3 : 1;
+      const he = this.hoverLit >= 0 ? (this.hoverE || 0) : 0;
+      const dimK = (this.dimmed ? 0.3 : 1) * (1 - 0.6 * he);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const fr = (this.unE || 0) >= 0.5;
       if (la >= 0.01) this.drawWood(ctx, la * dimK, mix, fr ? M.lwoodF : M.lwoodL, LIVE_WOOD);
@@ -1205,6 +1235,14 @@
           ctx.stroke();
         }
         ctx.setLineDash([]);
+      }
+      if (he > 0.02) {
+        /* the hovered node's own links: prerequisites in their colour, dependents in bone */
+        const h = this.hoverLit, up = M.parents[h], dn = M.children[h];
+        ctx.lineWidth = 1.5;
+        const mk = this.hmark;
+        if (up.length) { ctx.strokeStyle = 'rgba(' + INK[M.ci[h]] + ',' + (0.9 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < up.length; j++) if (mk[up[j]]) this.arcPath(ctx, up[j], h); ctx.stroke(); }
+        if (dn.length) { ctx.strokeStyle = 'rgba(250,246,236,' + (0.78 * he).toFixed(3) + ')'; ctx.beginPath(); for (let j = 0; j < dn.length; j++) if (mk[dn[j]]) this.arcPath(ctx, h, dn[j]); ctx.stroke(); }
       }
     }
     arcPath(ctx, a, b) {
@@ -1346,15 +1384,40 @@
       const wx = Math.cos(t * 3.1 + ph) * r * 0.28 + Math.cos(t * 6.7 + ph) * r * 0.13, wy = Math.sin(t * 2.7 + ph) * r * 0.28 + Math.sin(t * 5.9 + ph) * r * 0.13, er = r * 0.62 * (0.8 + 0.35 * fl);
       ctx.globalAlpha = a * fl; ctx.drawImage(S.ember, x + wx - er, y + wy - er, er * 2, er * 2);
     }
-    drawSun(ctx, x, y, r, a, t, ph) {
+    /* Suite Ultimate: a sun, as large and as alive as the Unique Ultimate's black hole. Back to
+       front: corona, two flare wheels turning against each other, prominences looping off the
+       limb, the body with a hot rim, and wind streaming outward (the hole draws matter in). */
+    drawSun(ctx, x, y, r, a, t, ph, q) {
       const S = this.S, br = 0.92 + 0.12 * Math.sin(t * 1.3 + ph) + 0.05 * Math.sin(t * 3.7 + ph * 1.4);
-      const L = r * 5.4 * (1 + 0.12 * Math.sin(t * 2 + ph));
+      const L = r * 6.2 * (1 + 0.12 * Math.sin(t * 2 + ph)), fine = r >= 7 && q >= 1;
+      const R = r * 8.4 * br; ctx.globalAlpha = a; ctx.drawImage(S.sunCorona, x - R, y - R, R * 2, R * 2);
       ctx.save(); ctx.translate(x, y);
       ctx.rotate(t * 0.3 + ph); ctx.globalAlpha = a * 0.95; ctx.drawImage(S.flares, -L, -L, L * 2, L * 2);
-      ctx.rotate(-t * 0.52 + 0.39); ctx.globalAlpha = a * (0.42 + 0.2 * Math.sin(t * 2.6 + ph)); ctx.drawImage(S.flares, -L * 0.82, -L * 0.82, L * 1.64, L * 1.64);
+      ctx.rotate(-t * 0.52 + 0.39); ctx.globalAlpha = a * (0.46 + 0.2 * Math.sin(t * 2.6 + ph)); ctx.drawImage(S.flares, -L * 0.82, -L * 0.82, L * 1.64, L * 1.64);
       ctx.restore();
-      const R = r * 7.4 * br; ctx.globalAlpha = a; ctx.drawImage(S.sunCorona, x - R, y - R, R * 2, R * 2);
-      ctx.drawImage(S.sunBody, x - r, y - r, r * 2, r * 2);
+      const body = r * 1.14;
+      if (fine) {
+        ctx.strokeStyle = 'rgba(253,214,120,.9)'; ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          const an = ph + i * 2.09 + t * 0.07, lift = 0.5 + 0.5 * Math.sin(t * 0.6 + i * 2.2 + ph), pr = body * (0.34 + 0.2 * lift);
+          ctx.globalAlpha = a * (0.3 + 0.5 * lift); ctx.lineWidth = Math.max(1, r * 0.09);
+          ctx.beginPath(); ctx.arc(x + Math.cos(an) * body, y + Math.sin(an) * body, pr, an - 1.75, an + 1.75); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = a; ctx.drawImage(S.sunBody, x - body, y - body, body * 2, body * 2);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(255,246,222,.9)'; ctx.lineWidth = Math.max(1, r * 0.06); ctx.globalAlpha = a * 0.8 * br; ctx.beginPath(); ctx.arc(x, y, body * 0.97, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.lineWidth = Math.max(1.4, r * 0.18); ctx.globalAlpha = a * 0.6 * br; ctx.beginPath(); ctx.arc(x, y, body + Math.max(1.2, r * 0.12), 0, Math.PI * 2); ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+      if (fine) {
+        ctx.fillStyle = 'rgb(255,236,180)';
+        for (let i = 0; i < 9; i++) {
+          const out = ((t * 0.13 + i / 9 + ph * 0.07) % 1 + 1) % 1, o = r * (1.3 + 4.4 * out), an = ph + i * 2.4 + out * 0.9;
+          ctx.globalAlpha = a * 0.85 * Math.sin(Math.PI * out);
+          ctx.beginPath(); ctx.arc(x + Math.cos(an) * o, y + Math.sin(an) * o, Math.max(0.8, r * 0.07 * (1.3 - out)), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
     }
     drawPulsar(ctx, x, y, r, a, t, ph) {
       const S = this.S, spin = t * 1.3 + ph, strobe = Math.pow(Math.max(0, Math.sin(t * 2.4 + ph)), 8);
@@ -1416,13 +1479,13 @@
       const S = this.S.bh[u] || this.S.bh[1], rgb = RGB[7 + u], ink = INK[7 + u], spin = t * 0.9 + ph;
       const breath = 1 + 0.035 * Math.sin(t * 1.1 + ph), lim = Math.max(this.W, this.H) * 0.8;
       /* the ring where the field behind gathers */
-      const re = Math.max(r * 3.1, 20);
+      const re = Math.max(r * 2.5, 16);
       ctx.strokeStyle = 'rgba(' + ink + ',.5)'; ctx.lineWidth = Math.max(1, r * 0.05); ctx.globalAlpha = a * 0.16 * breath; ctx.beginPath(); ctx.arc(x, y, re, 0, Math.PI * 2); ctx.stroke();
-      const well = Math.min(r * 9, lim); ctx.globalAlpha = a * 0.92; ctx.drawImage(S.halo, x - well, y - well, well * 2, well * 2);
+      const well = Math.min(r * 6.4, lim); ctx.globalAlpha = a * 0.92; ctx.drawImage(S.halo, x - well, y - well, well * 2, well * 2);
       ctx.globalCompositeOperation = 'lighter';
-      const aura = Math.min(r * 6.4 * breath, lim); ctx.globalAlpha = a * 0.5; ctx.drawImage(this.S.glow[7 + u], x - aura, y - aura, aura * 2, aura * 2);
+      const aura = Math.min(r * 5.2 * breath, lim); ctx.globalAlpha = a * 0.5; ctx.drawImage(this.S.glow[7 + u], x - aura, y - aura, aura * 2, aura * 2);
       ctx.globalCompositeOperation = 'source-over';
-      const D = r * 4.9, tilt = 0.24, big = D * 1.2, fine = r >= 7;
+      const D = r * 4.2, tilt = 0.24, big = D * 1.2, fine = r >= 7;
       const half = (top) => {
         ctx.save(); ctx.beginPath(); if (top) ctx.rect(x - big, y - big, big * 2, big); else ctx.rect(x - big, y, big * 2, big); ctx.clip();
         ctx.translate(x, y); ctx.rotate(-0.16); ctx.scale(1, tilt);
@@ -1431,9 +1494,9 @@
         ctx.restore();
       };
       half(true);
-      const L = r * 2.3; ctx.globalAlpha = a; ctx.drawImage(S.lens, x - L, y - L, L * 2, L * 2);
+      const L = r * 2.1; ctx.globalAlpha = a; ctx.drawImage(S.lens, x - L, y - L, L * 2, L * 2);
       /* the shadow, wider than the body it hides */
-      const sh = r * 1.22;
+      const sh = r * 1.14;
       ctx.fillStyle = 'rgb(0,0,0)'; ctx.beginPath(); ctx.arc(x, y, sh, 0, Math.PI * 2); ctx.fill();
       /* photon ring: a hot hairline on the shadow's edge, a wider coloured ring just outside */
       ctx.globalCompositeOperation = 'lighter';
@@ -1446,7 +1509,7 @@
         /* matter spiralling in: each mote tightens its orbit, speeds up and dims as it nears the horizon */
         ctx.fillStyle = 'rgb(' + ink + ')';
         for (let i = 0; i < 9; i++) {
-          const fall = ((t * 0.11 + i / 9 + ph * 0.07) % 1 + 1) % 1, o = r * (4.2 - 2.9 * fall * fall), an = ph + i * 2.4 + fall * fall * 9;
+          const fall = ((t * 0.11 + i / 9 + ph * 0.07) % 1 + 1) % 1, o = r * (3.7 - 2.5 * fall * fall), an = ph + i * 2.4 + fall * fall * 9;
           ctx.globalAlpha = a * 0.9 * Math.sin(Math.PI * Math.min(1, fall * 1.15));
           ctx.beginPath(); ctx.arc(x + Math.cos(an - 0.16) * o, y + Math.sin(an) * o * tilt * 1.15, Math.max(0.8, r * 0.07 * (1.4 - fall)), 0, Math.PI * 2); ctx.fill();
         }
@@ -1457,25 +1520,39 @@
       const M = this.M; let best = -1, bd = 1e9;
       if (this.mx >= 0 && !this.drag) {
         for (let n = this.order.length - 1; n >= 0; n--) {
-          const i = this.order[n]; if (this.sa[i] < 0.2) continue;
+          const i = this.order[n]; if (this.sa[i] < 0.2 || this.target[i] < 0.5) continue;
           const d = Math.hypot(this.sx[i] - this.mx, this.sy[i] - this.my), lim = Math.max(9, Math.min(this.sr[i], 60) * (M.sc[i] === 3 ? 1.5 : 1.2) + 4);
           if (d < lim && d < bd) { bd = d; best = i; }
         }
       }
       if (best !== this.hover) { this.hover = best; if (this.canvas) this.canvas.dataset.hover = best >= 0 ? 'true' : 'false'; this.tipFor = -2; }
     }
+    /* A label leads with the named skill that holds the capability (@author /skill), as the
+       previous tree did; a capability nobody holds yet reads by its own name. Built once. */
+    labels() {
+      if (this.lab && this.labFor === this.M) return this.lab;
+      const D = this.M.D, hs = [], sk = [];
+      for (let i = 0; i < this.M.N; i++) { const n = D.nodes[i], held = n[9] >= 0 && n[10]; hs.push(held ? '@' + D.holders[n[9]] + ' ' : ''); sk.push(held ? '/' + n[10] : n[1]); }
+      this.labFor = this.M; this.lw = null;
+      return (this.lab = { h: hs, s: sk });
+    }
     labelW(i, font) {
-      if (!this.lw) { this.lw = new Float32Array(this.M.N).fill(-1); this.lwBold = new Float32Array(this.M.N).fill(-1); }
+      const L = this.labels();
+      if (!this.lw) { const N = this.M.N; this.lw = new Float32Array(N).fill(-1); this.lwBold = new Float32Array(N).fill(-1); this.lhw = new Float32Array(N); this.lhwBold = new Float32Array(N); }
       const arr = font ? this.lwBold : this.lw;
-      if (arr[i] < 0) { this.ctx.font = font ? '600 13px "Bricolage Grotesque", system-ui, sans-serif' : '500 12px "Bricolage Grotesque", system-ui, sans-serif'; arr[i] = this.ctx.measureText(this.M.D.nodes[i][1]).width; }
+      if (arr[i] < 0) {
+        this.ctx.font = font ? '600 13px "Bricolage Grotesque", system-ui, sans-serif' : '500 12px "Bricolage Grotesque", system-ui, sans-serif';
+        const hw = L.h[i] ? this.ctx.measureText(L.h[i]).width : 0;
+        (font ? this.lhwBold : this.lhw)[i] = hw; arr[i] = hw + this.ctx.measureText(L.s[i]).width;
+      }
       return arr[i];
     }
     drawLabels(ctx, W, H) {
-      const M = this.M, s = this.state, mode = s.labels, placed = [];
+      const M = this.M, s = this.state, mode = s.labels, placed = [], LB = this.labels();
       const cand = [];
       const add = (i, pri) => { if (this.sr[i] > 0 && this.sa[i] > 0.12) cand.push([i, pri]); };
       if (s.sel >= 0) { add(s.sel, 1000); M.parents[s.sel].concat(M.children[s.sel]).forEach((j) => add(j, 500 + M.rk[j])); }
-      if (this.hover >= 0) add(this.hover, 900);
+      if (this.hover >= 0) { if (this.hover === s.sel || !this.tipEl) add(this.hover, 900); /* the tooltip names the hovered node */ const up = M.parents[this.hover], dn = M.children[this.hover], mk = this.hoverLit === this.hover ? this.hmark : null; if (mk) { for (let j = 0; j < up.length; j++) if (mk[up[j]]) add(up[j], 700 + M.rk[up[j]]); for (let j = 0; j < dn.length; j++) if (mk[dn[j]]) add(dn[j], 700 + M.rk[dn[j]]); } }
       if (this.focusSet && s.sel < 0) this.focusSet.forEach((j) => add(j, 300 + M.rk[j] * 5 + this.sr[j]));
       if (mode > 0) {
         for (let n = 0; n < this.order.length; n++) {
@@ -1498,7 +1575,7 @@
         let x = this.sx[i] + off, y = this.sy[i];
         if (x + w > W - 12) x = this.sx[i] - off - w;
         if (x < 8) x = 8;
-        const box = [x - 3, y - (avOk ? 14 : 9), x + w + 3, y + (avOk ? 14 : 9)];
+        const box = [x - 3, y - (avOk ? 14 : 9), x + w + 3, y + (avOk ? 14 : 9) + (strong && LB.h[i] ? 14 : 0)];
         if (!strong) { let hit = false; for (let p = 0; p < placed.length; p++) { const b = placed[p]; if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) { hit = true; break; } } if (hit) continue; }
         if (box[2] < 0 || box[0] > W || box[3] < 0 || box[1] > H) continue;
         if (!strong && (box[1] < (W < 760 ? 122 : 66) || box[3] > H - 78)) continue;
@@ -1512,8 +1589,16 @@
           ctx.strokeStyle = 'rgba(' + GOLD + ',.95)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x + sz / 2, y, sz / 2 + 1.5, 0, Math.PI * 2); ctx.stroke();
           x += 32;
         }
-        ctx.strokeStyle = 'rgba(14,12,9,.88)'; ctx.lineWidth = 3.2; ctx.strokeText(M.D.nodes[i][1], x, y);
-        ctx.fillStyle = strong ? 'rgb(250,246,236)' : 'rgb(222,214,198)'; ctx.fillText(M.D.nodes[i][1], x, y);
+        const hText = LB.h[i], sText = LB.s[i], hw = hText ? (strong ? this.lhwBold : this.lhw)[i] : 0;
+        ctx.strokeStyle = 'rgba(14,12,9,.88)'; ctx.lineWidth = 3.2;
+        if (hText) { ctx.strokeText(hText, x, y); ctx.fillStyle = 'rgb(' + HONOR + ')'; ctx.fillText(hText, x, y); }
+        ctx.strokeText(sText, x + hw, y);
+        ctx.fillStyle = hText ? 'rgb(' + INK[M.ci[i]] + ')' : (strong ? 'rgb(250,246,236)' : 'rgb(222,214,198)'); ctx.fillText(sText, x + hw, y);
+        if (strong && hText) {
+          /* the capability it implements, second */
+          ctx.font = '500 11px "Bricolage Grotesque", system-ui, sans-serif';
+          ctx.strokeText(M.D.nodes[i][1], x, y + 15); ctx.fillStyle = 'rgb(200,192,176)'; ctx.fillText(M.D.nodes[i][1], x, y + 15);
+        }
       }
       ctx.globalAlpha = 1;
     }
@@ -1535,7 +1620,8 @@
       ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col + '.9)'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-6, -8); ctx.lineTo(-2, 0); ctx.lineTo(-6, 8); ctx.closePath(); ctx.fill(); ctx.restore();
       ctx.font = '500 12px "Bricolage Grotesque", system-ui, sans-serif'; ctx.textBaseline = 'middle';
       const w = this.labelW(i, false), lx = Math.max(10, Math.min(W - w - 10, x - w / 2)), ly = y + (y > H / 2 ? -20 : 20);
-      ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(14,12,9,.88)'; ctx.strokeText(M.D.nodes[i][1], lx, ly); ctx.fillStyle = 'rgb(250,246,236)'; ctx.fillText(M.D.nodes[i][1], lx, ly);
+      const far = this.labels().h[i] + this.labels().s[i];
+      ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(14,12,9,.88)'; ctx.strokeText(far, lx, ly); ctx.fillStyle = 'rgb(250,246,236)'; ctx.fillText(far, lx, ly);
     }
     hud(now) {
       const M = this.M, i = this.hover;
@@ -1543,8 +1629,9 @@
         if (i >= 0 && i !== this.state.sel) {
           if (this.tipFor !== i) {
             const n = M.D.nodes[i];
-            this.tipName.textContent = GLYPHS[M.sc[i]] + ' ' + n[1];
-            this.tipMeta.textContent = wordFor(M.br[i], M.rk[i]) + ' · ' + starsText(M.rk[i]) + (n[9] >= 0 ? ' · @' + M.D.holders[n[9]] : ' · no named skill yet');
+            const held = n[9] >= 0 && n[10];
+            this.tipName.textContent = held ? '@' + M.D.holders[n[9]] + ' /' + n[10] : GLYPHS[M.sc[i]] + ' ' + n[1];
+            this.tipMeta.textContent = (held ? GLYPHS[M.sc[i]] + ' ' + n[1] + ' · ' : '') + wordFor(M.br[i], M.rk[i]) + ' · ' + starsText(M.rk[i]) + (held ? '' : ' · no named skill yet');
             this.tipFor = i;
           }
           const x = Math.min(this.W - 270, this.sx[i] + 16), y = Math.max(70, this.sy[i] - 52);
@@ -1664,7 +1751,7 @@
         copyLabel: s.copied === 'one' ? 'Copied' : 'Copy', copyAllLabel: s.copied === 'all' ? 'Copied' : 'Copy install commands',
         alts: alts, altRef: this.altRef,
         autoOn: s.auto ? 'true' : 'false', autoRunning: !!s.auto, autoStopped: !s.auto, autoAria: s.auto ? 'Stop the slow turn' : 'Start the slow turn', toggleAuto: () => { this.input(); set({ auto: !s.auto }); },
-        resetView: () => { this.clearSel(); this.overview(false); }, zoomIn: () => this.nudge(1), zoomOut: () => this.nudge(-1),
+        resetView: () => { this.clearSel(); this.overview(false); }, random: () => this.random(), zoomIn: () => this.nudge(1), zoomOut: () => this.nudge(-1),
         spread: s.spread, onSpread: (e) => set({ spread: +e.target.value }),
         hintA: fly ? 'Drag to look ·' : 'Drag to orbit ·', hintB: fly ? 'to fly · Q E down, up' : 'to move · scroll to zoom',
         meterShow: !!s.meter,
@@ -1716,6 +1803,7 @@
       if (k === 'r') { this.clearSel(); this.overview(false); }
       else if (k === 'f' && this.state.sel >= 0) this.flyTo(this.state.sel, true);
       else if (k === 'l') this.setState({ labels: (this.state.labels + 1) % 3 });
+      else if (k === 'x') this.random();
       else if (k === ' ' && tag !== 'BUTTON') { e.preventDefault(); this.input(); this.setState({ auto: !this.state.auto }); }
       else if (k === '+' || k === '=') this.nudge(1);
       else if (k === '-') this.nudge(-1);
@@ -1724,7 +1812,7 @@
   }
 
   // The board's markup, bound to the values above.
-  const TEMPLATE = "<div class=\"x3\" data-world=\"ygg\" data-weather=\"none\" data-inline=\"{{inlineAttr}}\" data-lens=\"{{lensOpen}}\" data-insp=\"{{inspOpen}}\" ref=\"{{rootRef}}\" role=\"{{role}}\" aria-modal=\"{{modal}}\" aria-label=\"Yggdrasil in 3D\" onKeyDown=\"{{onKey}}\" onKeyUp=\"{{onKeyUp}}\">\n  <canvas class=\"x3-cv\" ref=\"{{cvRef}}\" tabindex=\"0\" role=\"img\" data-keep=\"\"></canvas>\n  <div class=\"x3-scrim\" aria-hidden=\"true\"></div>\n\n  <sc-if value=\"{{loading}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-state\"><p>Loading the tree</p></div></sc-if>\n  <sc-if value=\"{{failed}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-state\"><div style=\"text-align: center\"><p>The tree did not load. Check the connection and try again.</p><button class=\"x3-btn\" onClick=\"{{retry}}\">Try again</button></div></div></sc-if>\n\n  <header class=\"x3-top\">\n    <button class=\"x3-btn x3-leave\" onClick=\"{{leave}}\" aria-label=\"{{leaveAria}}\" title=\"Leave 3D (Esc)\">\n      <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10 3.5L5.5 8l4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><span>{{leaveLabel}}</span>\n    </button>\n    <div class=\"x3-title\"><b>Yggdrasil</b><span>{{nSkills}} skills · {{nLinks}} links · <i>{{nUnique}} Unique</i></span></div>\n    <div class=\"x3-search\">\n      <label>\n        <svg class=\"lead\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"></circle><path d=\"M16 16l4.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg>\n        <span class=\"x3-sr\">Find a skill or a person in the tree</span>\n        <input ref=\"{{qRef}}\" type=\"text\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"{{resOpen}}\" aria-controls=\"x3-results\" aria-activedescendant=\"{{activeId}}\" placeholder=\"Find a skill, or @person\" value=\"{{q}}\" onInput=\"{{onQ}}\" onKeyDown=\"{{onQKey}}\" onFocus=\"{{onQFocus}}\" autocomplete=\"off\" spellcheck=\"false\">\n        <span class=\"k\"><kbd>/</kbd></span>\n      </label>\n      <sc-if value=\"{{resShow}}\" hint-placeholder-val=\"{{false}}\">\n        <ul class=\"x3-results x3-surf\" id=\"x3-results\" role=\"listbox\" aria-label=\"Matches\">\n          <sc-for list=\"{{results}}\" as=\"r\" hint-placeholder-count=\"5\">\n            <li role=\"presentation\"><button class=\"x3-res\" id=\"{{r.domId}}\" role=\"option\" aria-selected=\"{{r.active}}\" onClick=\"{{r.go}}\" tabindex=\"-1\">\n              <sc-if value=\"{{r.isPerson}}\" hint-placeholder-val=\"{{false}}\"><span class=\"x3-av\" style=\"width: 28px; height: 28px; background-image: url('{{r.avUrl}}')\" aria-hidden=\"true\"></span></sc-if>\n              <sc-if value=\"{{r.isSkill}}\" hint-placeholder-val=\"{{true}}\"><span class=\"g\" style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span></sc-if>\n              <span class=\"t\"><b>{{r.name}}</b><span>{{r.sub}}</span></span>\n              <span class=\"r\">{{r.right}}</span>\n            </button></li>\n          </sc-for>\n          <sc-if value=\"{{noResults}}\" hint-placeholder-val=\"{{false}}\"><li class=\"x3-noresult\">Nothing in the tree matches “{{q}}”. Try a capability, a skill id, or @ and a GitHub handle.</li></sc-if>\n        </ul>\n      </sc-if>\n    </div>\n    <div class=\"x3-tools\">\n      <div class=\"x3-seg wide\" role=\"group\" aria-label=\"Camera\">\n        <button onClick=\"{{setOrbit}}\" aria-pressed=\"{{isOrbit}}\" title=\"Drag turns the tree around a point\">Orbit</button>\n        <button onClick=\"{{setFly}}\" aria-pressed=\"{{isFly}}\" title=\"Drag looks around, WASD moves you through the tree\">Fly</button>\n      </div>\n      <button class=\"x3-btn wide\" onClick=\"{{cycleLabels}}\" aria-label=\"{{labelsAria}}\" title=\"Cycle labels (L)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h7M2.5 12h9\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"></path></svg><span class=\"x3-lbltext\">{{labelsText}}</span></button>\n      <button class=\"x3-btn\" onClick=\"{{toggleLens}}\" aria-expanded=\"{{lensOpen}}\" aria-controls=\"x3-lens\" title=\"Ranks and filters\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 4h12M4.5 8h7M7 12h2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg><span>Lens</span></button>\n      <a class=\"x3-btn x3-icon wide\" href=\"{{gexf}}\" download=\"\" title=\"Download the graph as GEXF\" aria-label=\"Download the graph as GEXF\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a>\n    </div>\n  </header>\n\n  <sc-if value=\"{{lensShow}}\" hint-placeholder-val=\"{{true}}\">\n    <aside class=\"x3-lens x3-surf\" id=\"x3-lens\" aria-label=\"Ranks and filters\">\n      <button class=\"x3-btn x3-icon ghost x3-lclose\" onClick=\"{{toggleLens}}\" aria-label=\"Close ranks and filters\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      <section>\n        <h3>Rank</h3>\n        <p>Color is the best named skill’s rank. Press a row to filter.</p>\n        <sc-for list=\"{{ladder}}\" as=\"r\" hint-placeholder-count=\"3\">\n          <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\" aria-disabled=\"{{r.disabled}}\"><span class=\"gl\" style=\"color: {{r.color}}\" aria-hidden=\"true\">●</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n        </sc-for>\n        <div class=\"x3-forkhead\" aria-hidden=\"true\"><span>◆ Suite</span><span>◉ Unique</span></div>\n        <div class=\"x3-fork\">\n          <sc-for list=\"{{fork}}\" as=\"r\" hint-placeholder-count=\"6\">\n            <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\" aria-disabled=\"{{r.disabled}}\" aria-label=\"{{r.aria}}\"><span class=\"gl\" style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n          </sc-for>\n        </div>\n      </section>\n      <section>\n        <h3>Structure</h3>\n        <sc-for list=\"{{structs}}\" as=\"r\" hint-placeholder-count=\"4\">\n          <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\"><span class=\"gl\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n        </sc-for>\n      </section>\n      <section>\n        <h3>Links</h3>\n        <button class=\"x3-row\" onClick=\"{{toggleWood}}\" aria-pressed=\"{{woodOn}}\"><span class=\"gl\" aria-hidden=\"true\">┃</span><span>Trunk and boughs</span><span class=\"n\">{{nWood}}</span></button>\n        <button class=\"x3-row\" onClick=\"{{toggleGraft}}\" aria-pressed=\"{{graftOn}}\"><span class=\"gl\" aria-hidden=\"true\">╱</span><span>Other prerequisites</span><span class=\"n\">{{nGraft}}</span></button>\n        <div class=\"x3-foot\"><button class=\"x3-btn\" onClick=\"{{resetFilters}}\" aria-disabled=\"{{noFilters}}\">Clear filters</button></div>\n      </section>\n    </aside>\n  </sc-if>\n\n  <sc-if value=\"{{inspNode}}\" hint-placeholder-val=\"{{false}}\">\n    <aside class=\"x3-insp x3-surf\" aria-label=\"Selected skill\">\n      <div class=\"x3-ih\">\n        <span class=\"x3-chip\" style=\"color: {{s.color}}\">{{s.glyph}} {{s.rankWord}} · {{s.stars}}</span>\n        <button class=\"x3-btn x3-icon ghost\" onClick=\"{{clearSel}}\" aria-label=\"Close skill details\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      </div>\n      <h2 class=\"x3-name\">{{s.name}}</h2>\n      <p class=\"x3-id\">/{{s.id}}</p>\n      <sc-if value=\"{{s.hasHolder}}\" hint-placeholder-val=\"{{true}}\">\n        <button class=\"x3-person\" onClick=\"{{s.openPerson}}\" style=\"width: 100%; cursor: pointer; text-align: left; color: inherit; font: inherit\" aria-label=\"{{s.personAria}}\">\n          <span class=\"x3-avw\" style=\"width: 55px; height: 55px\"><span class=\"x3-av\" style=\"width: 40px; height: 40px; background-image: url('{{s.avUrl}}')\"></span><img class=\"x3-wr\" src=\"{{wreath}}\" alt=\"\" aria-hidden=\"true\"></span>\n          <span class=\"pt\"><b>@{{s.h}}</b><span class=\"slug\">/{{s.slug}}</span><span class=\"fine\">{{s.originLine}}</span></span>\n        </button>\n      </sc-if>\n      <sc-if value=\"{{s.vacant}}\" hint-placeholder-val=\"{{false}}\">\n        <div class=\"x3-vacant\"><span class=\"seat\" aria-hidden=\"true\">{{s.glyph}}</span><span>{{s.vacantLine}}</span></div>\n      </sc-if>\n      <sc-if value=\"{{s.isHole}}\" hint-placeholder-val=\"{{false}}\">\n        <div class=\"x3-bh\"><b style=\"color: {{s.color}}\">{{s.rankWord}}.</b> Carried to this rank alone, with no suite beneath it. {{s.anchorLine}}</div>\n      </sc-if>\n      <p class=\"x3-sum\">{{s.summary}}</p>\n      <dl class=\"x3-facts\">\n        <dt>Structure</dt><dd>{{s.structLabel}}</dd>\n        <dt>Where</dt><dd>{{s.where}}</dd>\n        <dt>Named skills</dt><dd>{{s.named}}</dd>\n        <dt>Lineage</dt><dd>{{s.lineage}}</dd>\n      </dl>\n      <div class=\"x3-acts\">\n        <button class=\"x3-btn solid\" onClick=\"{{s.fly}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 8h9M8.5 4.5L12 8l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>{{s.flyLabel}}</button>\n        <sc-if value=\"{{s.hasHolder}}\" hint-placeholder-val=\"{{true}}\"><button class=\"x3-btn\" onClick=\"{{s.dossier}}\">Open dossier</button></sc-if>\n        <sc-if value=\"{{s.canCollect}}\" hint-placeholder-val=\"{{true}}\"><button class=\"x3-btn\" onClick=\"{{s.collect}}\" aria-pressed=\"{{s.inColl}}\">{{s.collectLabel}}</button></sc-if>\n      </div>\n      <div class=\"x3-cmd\"><code>{{s.cmd}}</code><button class=\"x3-btn\" onClick=\"{{s.copy}}\">{{copyLabel}}</button></div>\n      <div class=\"x3-lin\">\n        <h3><span>Needs</span><span>{{s.nNeeds}}</span></h3>\n        <ul>\n          <sc-for list=\"{{s.needs}}\" as=\"r\" hint-placeholder-count=\"2\">\n            <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n          </sc-for>\n        </ul>\n        <sc-if value=\"{{s.noNeeds}}\" hint-placeholder-val=\"{{false}}\"><p class=\"none\">A root capability. Nothing comes before it.</p></sc-if>\n      </div>\n      <div class=\"x3-lin\">\n        <h3><span>Unlocks</span><span>{{s.nUnlocks}}</span></h3>\n        <ul>\n          <sc-for list=\"{{s.unlocks}}\" as=\"r\" hint-placeholder-count=\"2\">\n            <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n          </sc-for>\n        </ul>\n        <sc-if value=\"{{s.noUnlocks}}\" hint-placeholder-val=\"{{false}}\"><p class=\"none\">Nothing builds on it yet.</p></sc-if>\n      </div>\n    </aside>\n  </sc-if>\n\n  <sc-if value=\"{{inspPerson}}\" hint-placeholder-val=\"{{false}}\">\n    <aside class=\"x3-insp x3-surf\" aria-label=\"Selected person\">\n      <div class=\"x3-ih\">\n        <span class=\"x3-chip\" style=\"color: var(--accent-ink)\">Origin holder</span>\n        <button class=\"x3-btn x3-icon ghost\" onClick=\"{{clearSel}}\" aria-label=\"Close person details\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      </div>\n      <div style=\"display: flex; align-items: center; gap: 1rem; margin-top: 1rem\">\n        <span class=\"x3-avw\" style=\"width: 90px; height: 90px\"><span class=\"x3-av\" style=\"width: 66px; height: 66px; background-image: url('{{p.avUrl}}')\" role=\"img\" aria-label=\"{{p.avAlt}}\"></span><img class=\"x3-wr\" src=\"{{wreath}}\" alt=\"\" aria-hidden=\"true\"></span>\n        <div><h2 class=\"x3-name\" style=\"margin: 0\">@{{p.h}}</h2><p class=\"x3-id\" style=\"margin-top: .3rem\">{{p.line}}</p></div>\n      </div>\n      <p class=\"x3-sum\">Their skills are lit across the tree. Pick one to fly there.</p>\n      <ul class=\"x3-plist x3-lin\">\n        <sc-for list=\"{{p.items}}\" as=\"r\" hint-placeholder-count=\"3\">\n          <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n        </sc-for>\n      </ul>\n      <div class=\"x3-acts\"><button class=\"x3-btn\" onClick=\"{{p.frame}}\">Frame all of them</button></div>\n    </aside>\n  </sc-if>\n\n  <div class=\"x3-alt\" aria-label=\"Altitude in the tree\" role=\"group\">\n    <span class=\"cap\">Altitude</span>\n    <span class=\"rail\" aria-hidden=\"true\"></span>\n    <span class=\"cam\" ref=\"{{altRef}}\" aria-hidden=\"true\" data-keep=\"\"><svg viewBox=\"0 0 13 13\"><path d=\"M1 6.5L11.5 1v11z\" fill=\"currentColor\" style=\"color: var(--accent)\"></path></svg></span>\n    <sc-for list=\"{{alts}}\" as=\"a\" hint-placeholder-count=\"4\">\n      <button style=\"top: {{a.top}}%\" onClick=\"{{a.go}}\" aria-label=\"{{a.aria}}\">{{a.label}}</button>\n    </sc-for>\n  </div>\n\n  <div class=\"x3-dock x3-surf\" role=\"toolbar\" aria-label=\"Camera controls\">\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{toggleAuto}}\" aria-pressed=\"{{autoOn}}\" aria-label=\"{{autoAria}}\" title=\"Slow turn (Space)\">\n      <sc-if value=\"{{autoRunning}}\" hint-placeholder-val=\"{{true}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5.5 3.5v9M10.5 3.5v9\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></sc-if>\n      <sc-if value=\"{{autoStopped}}\" hint-placeholder-val=\"{{false}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 3.2l7.5 4.8L5 12.8z\" fill=\"currentColor\"></path></svg></sc-if>\n    </button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{resetView}}\" aria-label=\"Back to the whole tree\" title=\"Whole tree (R)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.2 6.2A5 5 0 1 1 3 9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path><path d=\"M2.8 2.8v3.6h3.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{zoomOut}}\" aria-label=\"Move back\" title=\"Move back (S)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8h9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg></button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{zoomIn}}\" aria-label=\"Move closer\" title=\"Move closer (W)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8h9M8 3.5v9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg></button>\n    <span class=\"sep\" aria-hidden=\"true\"></span>\n    <label class=\"x3-spread\"><span>Spread</span><input type=\"range\" min=\"70\" max=\"160\" value=\"{{spread}}\" onInput=\"{{onSpread}}\" aria-label=\"Spread the tree apart\"></label>\n    <span class=\"sep wide\" aria-hidden=\"true\"></span>\n    <span class=\"x3-keys\" aria-hidden=\"true\">{{hintA}} <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> {{hintB}}</span>\n\n  </div>\n\n  <div class=\"x3-coll\">\n    <sc-if value=\"{{collOpenShow}}\" hint-placeholder-val=\"{{false}}\">\n      <div class=\"x3-tray x3-surf\" id=\"x3-tray\">\n        <ul>\n          <sc-for list=\"{{collItems}}\" as=\"c\" hint-placeholder-count=\"2\">\n            <li><span>{{c.id}}</span><button class=\"x3-btn ghost\" onClick=\"{{c.remove}}\" aria-label=\"{{c.aria}}\">Remove</button></li>\n          </sc-for>\n        </ul>\n        <div style=\"display: flex; gap: .4rem\"><button class=\"x3-btn\" onClick=\"{{copyAll}}\">{{copyAllLabel}}</button><button class=\"x3-btn ghost\" onClick=\"{{clearColl}}\">Empty</button></div>\n      </div>\n    </sc-if>\n    <sc-if value=\"{{collShow}}\" hint-placeholder-val=\"{{false}}\">\n      <button class=\"x3-btn\" onClick=\"{{toggleColl}}\" aria-expanded=\"{{collOpen}}\" aria-controls=\"x3-tray\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 4.5h10l-1 8H4z M6 4.5V3.2h4v1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"></path></svg>Collection · {{collCount}}</button>\n    </sc-if>\n  </div>\n\n  <div class=\"x3-tip x3-surf\" ref=\"{{tipRef}}\" aria-hidden=\"true\" data-keep=\"\"><b ref=\"{{tipNameRef}}\"></b><span ref=\"{{tipMetaRef}}\"></span></div>\n  <sc-if value=\"{{meterShow}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-meter x3-surf\" ref=\"{{meterRef}}\" aria-live=\"off\" data-keep=\"\">measuring</div></sc-if>\n  <div class=\"x3-sr\" aria-live=\"polite\">{{announce}}</div>\n</div>";
+  const TEMPLATE = "<div class=\"x3\" data-world=\"ygg\" data-weather=\"none\" data-inline=\"{{inlineAttr}}\" data-lens=\"{{lensOpen}}\" data-insp=\"{{inspOpen}}\" ref=\"{{rootRef}}\" role=\"{{role}}\" aria-modal=\"{{modal}}\" aria-label=\"Yggdrasil in 3D\" onKeyDown=\"{{onKey}}\" onKeyUp=\"{{onKeyUp}}\">\n  <canvas class=\"x3-cv\" ref=\"{{cvRef}}\" tabindex=\"0\" role=\"img\" data-keep=\"\"></canvas>\n  <div class=\"x3-scrim\" aria-hidden=\"true\"></div>\n\n  <sc-if value=\"{{loading}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-state\"><p>Loading the tree</p></div></sc-if>\n  <sc-if value=\"{{failed}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-state\"><div style=\"text-align: center\"><p>The tree did not load. Check the connection and try again.</p><button class=\"x3-btn\" onClick=\"{{retry}}\">Try again</button></div></div></sc-if>\n\n  <header class=\"x3-top\">\n    <button class=\"x3-btn x3-leave\" onClick=\"{{leave}}\" aria-label=\"{{leaveAria}}\" title=\"Leave 3D (Esc)\">\n      <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10 3.5L5.5 8l4.5 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><span>{{leaveLabel}}</span>\n    </button>\n    <div class=\"x3-title\"><b>Yggdrasil</b><span>{{nSkills}} skills · {{nLinks}} links · <i>{{nUnique}} Unique</i></span></div>\n    <div class=\"x3-search\">\n      <label>\n        <svg class=\"lead\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"></circle><path d=\"M16 16l4.5 4.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg>\n        <span class=\"x3-sr\">Find a skill or a person in the tree</span>\n        <input ref=\"{{qRef}}\" type=\"text\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"{{resOpen}}\" aria-controls=\"x3-results\" aria-activedescendant=\"{{activeId}}\" placeholder=\"Find a skill, or @person\" value=\"{{q}}\" onInput=\"{{onQ}}\" onKeyDown=\"{{onQKey}}\" onFocus=\"{{onQFocus}}\" autocomplete=\"off\" spellcheck=\"false\">\n        <span class=\"k\"><kbd>/</kbd></span>\n      </label>\n      <sc-if value=\"{{resShow}}\" hint-placeholder-val=\"{{false}}\">\n        <ul class=\"x3-results x3-surf\" id=\"x3-results\" role=\"listbox\" aria-label=\"Matches\">\n          <sc-for list=\"{{results}}\" as=\"r\" hint-placeholder-count=\"5\">\n            <li role=\"presentation\"><button class=\"x3-res\" id=\"{{r.domId}}\" role=\"option\" aria-selected=\"{{r.active}}\" onClick=\"{{r.go}}\" tabindex=\"-1\">\n              <sc-if value=\"{{r.isPerson}}\" hint-placeholder-val=\"{{false}}\"><span class=\"x3-av\" style=\"width: 28px; height: 28px; background-image: url('{{r.avUrl}}')\" aria-hidden=\"true\"></span></sc-if>\n              <sc-if value=\"{{r.isSkill}}\" hint-placeholder-val=\"{{true}}\"><span class=\"g\" style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span></sc-if>\n              <span class=\"t\"><b>{{r.name}}</b><span>{{r.sub}}</span></span>\n              <span class=\"r\">{{r.right}}</span>\n            </button></li>\n          </sc-for>\n          <sc-if value=\"{{noResults}}\" hint-placeholder-val=\"{{false}}\"><li class=\"x3-noresult\">Nothing in the tree matches “{{q}}”. Try a capability, a skill id, or @ and a GitHub handle.</li></sc-if>\n        </ul>\n      </sc-if>\n    </div>\n    <div class=\"x3-tools\">\n      <div class=\"x3-seg wide\" role=\"group\" aria-label=\"Camera\">\n        <button onClick=\"{{setOrbit}}\" aria-pressed=\"{{isOrbit}}\" title=\"Drag turns the tree around a point\">Orbit</button>\n        <button onClick=\"{{setFly}}\" aria-pressed=\"{{isFly}}\" title=\"Drag looks around, WASD moves you through the tree\">Fly</button>\n      </div>\n      <button class=\"x3-btn wide\" onClick=\"{{cycleLabels}}\" aria-label=\"{{labelsAria}}\" title=\"Cycle labels (L)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h7M2.5 12h9\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"></path></svg><span class=\"x3-lbltext\">{{labelsText}}</span></button>\n      <button class=\"x3-btn\" onClick=\"{{toggleLens}}\" aria-expanded=\"{{lensOpen}}\" aria-controls=\"x3-lens\" title=\"Ranks and filters\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 4h12M4.5 8h7M7 12h2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg><span>Lens</span></button>\n      <a class=\"x3-btn x3-icon wide\" href=\"{{gexf}}\" download=\"\" title=\"Download the graph as GEXF\" aria-label=\"Download the graph as GEXF\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a>\n    </div>\n  </header>\n\n  <sc-if value=\"{{lensShow}}\" hint-placeholder-val=\"{{true}}\">\n    <aside class=\"x3-lens x3-surf\" id=\"x3-lens\" aria-label=\"Ranks and filters\">\n      <button class=\"x3-btn x3-icon ghost x3-lclose\" onClick=\"{{toggleLens}}\" aria-label=\"Close ranks and filters\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      <section>\n        <h3>Rank</h3>\n        <p>Color is the best named skill’s rank. Press a row to filter.</p>\n        <sc-for list=\"{{ladder}}\" as=\"r\" hint-placeholder-count=\"3\">\n          <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\" aria-disabled=\"{{r.disabled}}\"><span class=\"gl\" style=\"color: {{r.color}}\" aria-hidden=\"true\">●</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n        </sc-for>\n        <div class=\"x3-forkhead\" aria-hidden=\"true\"><span>◆ Suite</span><span>◉ Unique</span></div>\n        <div class=\"x3-fork\">\n          <sc-for list=\"{{fork}}\" as=\"r\" hint-placeholder-count=\"6\">\n            <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\" aria-disabled=\"{{r.disabled}}\" aria-label=\"{{r.aria}}\"><span class=\"gl\" style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n          </sc-for>\n        </div>\n      </section>\n      <section>\n        <h3>Structure</h3>\n        <sc-for list=\"{{structs}}\" as=\"r\" hint-placeholder-count=\"4\">\n          <button class=\"x3-row\" onClick=\"{{r.toggle}}\" onMouseEnter=\"{{r.enter}}\" onMouseLeave=\"{{r.leave}}\" onFocus=\"{{r.enter}}\" onBlur=\"{{r.leave}}\" aria-pressed=\"{{r.pressed}}\"><span class=\"gl\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.label}}</span><span class=\"n\">{{r.n}}</span></button>\n        </sc-for>\n      </section>\n      <section>\n        <h3>Links</h3>\n        <button class=\"x3-row\" onClick=\"{{toggleWood}}\" aria-pressed=\"{{woodOn}}\"><span class=\"gl\" aria-hidden=\"true\">┃</span><span>Trunk and boughs</span><span class=\"n\">{{nWood}}</span></button>\n        <button class=\"x3-row\" onClick=\"{{toggleGraft}}\" aria-pressed=\"{{graftOn}}\"><span class=\"gl\" aria-hidden=\"true\">╱</span><span>Other prerequisites</span><span class=\"n\">{{nGraft}}</span></button>\n        <div class=\"x3-foot\"><button class=\"x3-btn\" onClick=\"{{resetFilters}}\" aria-disabled=\"{{noFilters}}\">Clear filters</button></div>\n      </section>\n    </aside>\n  </sc-if>\n\n  <sc-if value=\"{{inspNode}}\" hint-placeholder-val=\"{{false}}\">\n    <aside class=\"x3-insp x3-surf\" aria-label=\"Selected skill\">\n      <div class=\"x3-ih\">\n        <span class=\"x3-chip\" style=\"color: {{s.color}}\">{{s.glyph}} {{s.rankWord}} · {{s.stars}}</span>\n        <button class=\"x3-btn x3-icon ghost\" onClick=\"{{clearSel}}\" aria-label=\"Close skill details\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      </div>\n      <h2 class=\"x3-name\">{{s.name}}</h2>\n      <p class=\"x3-id\">/{{s.id}}</p>\n      <sc-if value=\"{{s.hasHolder}}\" hint-placeholder-val=\"{{true}}\">\n        <button class=\"x3-person\" onClick=\"{{s.openPerson}}\" style=\"width: 100%; cursor: pointer; text-align: left; color: inherit; font: inherit\" aria-label=\"{{s.personAria}}\">\n          <span class=\"x3-avw\" style=\"width: 55px; height: 55px\"><span class=\"x3-av\" style=\"width: 40px; height: 40px; background-image: url('{{s.avUrl}}')\"></span><img class=\"x3-wr\" src=\"{{wreath}}\" alt=\"\" aria-hidden=\"true\"></span>\n          <span class=\"pt\"><b>@{{s.h}}</b><span class=\"slug\">/{{s.slug}}</span><span class=\"fine\">{{s.originLine}}</span></span>\n        </button>\n      </sc-if>\n      <sc-if value=\"{{s.vacant}}\" hint-placeholder-val=\"{{false}}\">\n        <div class=\"x3-vacant\"><span class=\"seat\" aria-hidden=\"true\">{{s.glyph}}</span><span>{{s.vacantLine}}</span></div>\n      </sc-if>\n      <sc-if value=\"{{s.isHole}}\" hint-placeholder-val=\"{{false}}\">\n        <div class=\"x3-bh\"><b style=\"color: {{s.color}}\">{{s.rankWord}}.</b> Carried to this rank alone, with no suite beneath it. {{s.anchorLine}}</div>\n      </sc-if>\n      <p class=\"x3-sum\">{{s.summary}}</p>\n      <dl class=\"x3-facts\">\n        <dt>Structure</dt><dd>{{s.structLabel}}</dd>\n        <dt>Where</dt><dd>{{s.where}}</dd>\n        <dt>Named skills</dt><dd>{{s.named}}</dd>\n        <dt>Lineage</dt><dd>{{s.lineage}}</dd>\n      </dl>\n      <div class=\"x3-acts\">\n        <button class=\"x3-btn solid\" onClick=\"{{s.fly}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 8h9M8.5 4.5L12 8l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>{{s.flyLabel}}</button>\n        <sc-if value=\"{{s.hasHolder}}\" hint-placeholder-val=\"{{true}}\"><button class=\"x3-btn\" onClick=\"{{s.dossier}}\">Open dossier</button></sc-if>\n        <sc-if value=\"{{s.canCollect}}\" hint-placeholder-val=\"{{true}}\"><button class=\"x3-btn\" onClick=\"{{s.collect}}\" aria-pressed=\"{{s.inColl}}\">{{s.collectLabel}}</button></sc-if>\n      </div>\n      <div class=\"x3-cmd\"><code>{{s.cmd}}</code><button class=\"x3-btn\" onClick=\"{{s.copy}}\">{{copyLabel}}</button></div>\n      <div class=\"x3-lin\">\n        <h3><span>Needs</span><span>{{s.nNeeds}}</span></h3>\n        <ul>\n          <sc-for list=\"{{s.needs}}\" as=\"r\" hint-placeholder-count=\"2\">\n            <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n          </sc-for>\n        </ul>\n        <sc-if value=\"{{s.noNeeds}}\" hint-placeholder-val=\"{{false}}\"><p class=\"none\">A root capability. Nothing comes before it.</p></sc-if>\n      </div>\n      <div class=\"x3-lin\">\n        <h3><span>Unlocks</span><span>{{s.nUnlocks}}</span></h3>\n        <ul>\n          <sc-for list=\"{{s.unlocks}}\" as=\"r\" hint-placeholder-count=\"2\">\n            <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n          </sc-for>\n        </ul>\n        <sc-if value=\"{{s.noUnlocks}}\" hint-placeholder-val=\"{{false}}\"><p class=\"none\">Nothing builds on it yet.</p></sc-if>\n      </div>\n    </aside>\n  </sc-if>\n\n  <sc-if value=\"{{inspPerson}}\" hint-placeholder-val=\"{{false}}\">\n    <aside class=\"x3-insp x3-surf\" aria-label=\"Selected person\">\n      <div class=\"x3-ih\">\n        <span class=\"x3-chip\" style=\"color: var(--accent-ink)\">Origin holder</span>\n        <button class=\"x3-btn x3-icon ghost\" onClick=\"{{clearSel}}\" aria-label=\"Close person details\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg></button>\n      </div>\n      <div style=\"display: flex; align-items: center; gap: 1rem; margin-top: 1rem\">\n        <span class=\"x3-avw\" style=\"width: 90px; height: 90px\"><span class=\"x3-av\" style=\"width: 66px; height: 66px; background-image: url('{{p.avUrl}}')\" role=\"img\" aria-label=\"{{p.avAlt}}\"></span><img class=\"x3-wr\" src=\"{{wreath}}\" alt=\"\" aria-hidden=\"true\"></span>\n        <div><h2 class=\"x3-name\" style=\"margin: 0\">@{{p.h}}</h2><p class=\"x3-id\" style=\"margin-top: .3rem\">{{p.line}}</p></div>\n      </div>\n      <p class=\"x3-sum\">Their skills are lit across the tree. Pick one to fly there.</p>\n      <ul class=\"x3-plist x3-lin\">\n        <sc-for list=\"{{p.items}}\" as=\"r\" hint-placeholder-count=\"3\">\n          <li><button onClick=\"{{r.go}}\"><span style=\"color: {{r.color}}\" aria-hidden=\"true\">{{r.glyph}}</span><span>{{r.name}}</span><span class=\"r\">{{r.stars}}</span></button></li>\n        </sc-for>\n      </ul>\n      <div class=\"x3-acts\"><button class=\"x3-btn\" onClick=\"{{p.frame}}\">Frame all of them</button></div>\n    </aside>\n  </sc-if>\n\n  <div class=\"x3-alt\" aria-label=\"Altitude in the tree\" role=\"group\">\n    <span class=\"cap\">Altitude</span>\n    <span class=\"rail\" aria-hidden=\"true\"></span>\n    <span class=\"cam\" ref=\"{{altRef}}\" aria-hidden=\"true\" data-keep=\"\"><svg viewBox=\"0 0 13 13\"><path d=\"M1 6.5L11.5 1v11z\" fill=\"currentColor\" style=\"color: var(--accent)\"></path></svg></span>\n    <sc-for list=\"{{alts}}\" as=\"a\" hint-placeholder-count=\"4\">\n      <button style=\"top: {{a.top}}%\" onClick=\"{{a.go}}\" aria-label=\"{{a.aria}}\">{{a.label}}</button>\n    </sc-for>\n  </div>\n\n  <div class=\"x3-dock x3-surf\" role=\"toolbar\" aria-label=\"Camera controls\">\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{toggleAuto}}\" aria-pressed=\"{{autoOn}}\" aria-label=\"{{autoAria}}\" title=\"Slow turn (Space)\">\n      <sc-if value=\"{{autoRunning}}\" hint-placeholder-val=\"{{true}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5.5 3.5v9M10.5 3.5v9\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path></svg></sc-if>\n      <sc-if value=\"{{autoStopped}}\" hint-placeholder-val=\"{{false}}\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 3.2l7.5 4.8L5 12.8z\" fill=\"currentColor\"></path></svg></sc-if>\n    </button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{resetView}}\" aria-label=\"Back to the whole tree\" title=\"Whole tree (R)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.2 6.2A5 5 0 1 1 3 9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path><path d=\"M2.8 2.8v3.6h3.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{random}}\" aria-label=\"Fly to a random named skill\" title=\"Random skill (X)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.8l1.5 4.2 4.2 1.5-4.2 1.5L8 13.2 6.5 9 2.3 7.5 6.5 6z\" fill=\"currentColor\"></path><path d=\"M13 11.6l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z\" fill=\"currentColor\"></path></svg></button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{zoomOut}}\" aria-label=\"Move back\" title=\"Move back (S)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8h9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg></button>\n    <button class=\"x3-btn ghost x3-icon\" onClick=\"{{zoomIn}}\" aria-label=\"Move closer\" title=\"Move closer (W)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3.5 8h9M8 3.5v9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path></svg></button>\n    <span class=\"sep\" aria-hidden=\"true\"></span>\n    <label class=\"x3-spread\"><span>Spread</span><input type=\"range\" min=\"70\" max=\"160\" value=\"{{spread}}\" onInput=\"{{onSpread}}\" aria-label=\"Spread the tree apart\"></label>\n    <span class=\"sep wide\" aria-hidden=\"true\"></span>\n    <span class=\"x3-keys\" aria-hidden=\"true\">{{hintA}} <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> {{hintB}}</span>\n\n  </div>\n\n  <div class=\"x3-coll\">\n    <sc-if value=\"{{collOpenShow}}\" hint-placeholder-val=\"{{false}}\">\n      <div class=\"x3-tray x3-surf\" id=\"x3-tray\">\n        <ul>\n          <sc-for list=\"{{collItems}}\" as=\"c\" hint-placeholder-count=\"2\">\n            <li><span>{{c.id}}</span><button class=\"x3-btn ghost\" onClick=\"{{c.remove}}\" aria-label=\"{{c.aria}}\">Remove</button></li>\n          </sc-for>\n        </ul>\n        <div style=\"display: flex; gap: .4rem\"><button class=\"x3-btn\" onClick=\"{{copyAll}}\">{{copyAllLabel}}</button><button class=\"x3-btn ghost\" onClick=\"{{clearColl}}\">Empty</button></div>\n      </div>\n    </sc-if>\n    <sc-if value=\"{{collShow}}\" hint-placeholder-val=\"{{false}}\">\n      <button class=\"x3-btn\" onClick=\"{{toggleColl}}\" aria-expanded=\"{{collOpen}}\" aria-controls=\"x3-tray\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 4.5h10l-1 8H4z M6 4.5V3.2h4v1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"></path></svg>Collection · {{collCount}}</button>\n    </sc-if>\n  </div>\n\n  <div class=\"x3-tip x3-surf\" ref=\"{{tipRef}}\" aria-hidden=\"true\" data-keep=\"\"><b ref=\"{{tipNameRef}}\"></b><span ref=\"{{tipMetaRef}}\"></span></div>\n  <sc-if value=\"{{meterShow}}\" hint-placeholder-val=\"{{false}}\"><div class=\"x3-meter x3-surf\" ref=\"{{meterRef}}\" aria-live=\"off\" data-keep=\"\">measuring</div></sc-if>\n  <div class=\"x3-sr\" aria-live=\"polite\">{{announce}}</div>\n</div>";
 
   // ── Open and close ─────────────────────────────────────────────────────────
   let current = null;
