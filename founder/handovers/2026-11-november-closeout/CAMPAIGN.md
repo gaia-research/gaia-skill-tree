@@ -26,7 +26,7 @@ Trust outranks throughput.
 
 **Next actions, in order:**
 1. **Website pass 3:** when Atlas checkpoints → capped Terra on its code diff (`pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p "…only your final message is captured…"`, 10-min cap; hung run at 0% CPU = kill) → Atlas fixes per its decision ledger → **Lead's own visual pass** (playwright in `/tmp/lead-look`, `pass2.mjs` pattern; check the methodology page math, Codex split, dossier zoom views and drag direction, 3D hover linking, random button, balanced 5★, author/slash labels, 6★ empty Apex, performance numbers) → merge the PR into cosmetics.
-2. **Land the website early (founder ruling 06:15):** small PR into cosmetics setting `.github/merge-authorization.json` `"unattendedPaths": []` (Lead's conservative choice, recorded) → update aggregate **#2537** body (cosmetics → `main`; every lane, receipts, Entrypoints) → mark ready → **main CI green** (fix whatever main-only checks find, on cosmetics) → Lead merges #2537 (merge commit). Cosmetics is auto-deleted. Then merge `main` into `dev/november-2026-meta` and tell the Pi lead. Confirm gaiaskilltree.com serves the new site, then comment on marketing-tasks #315 that it is live.
+2. **Land the website early (founder rulings 06:15 and 06:25):** `.github/merge-authorization.json` ships **unchanged** (founder 06:25: test-only allowlist as built; do NOT set `[]`) → update aggregate **#2537** body (cosmetics → `main`; every lane, receipts, Entrypoints) → mark ready → **main CI green** (fix whatever main-only checks find, on cosmetics) → Lead merges #2537 (merge commit). Cosmetics is auto-deleted. Then merge `main` into `dev/november-2026-meta` and tell the Pi lead. Confirm gaiaskilltree.com serves the new site, then comment on marketing-tasks #315 that it is live.
 3. **Phase II:** follow the Pi lead's checkpoints; merge its `review/meta/*` PRs into meta after Terra and the Lead's independent zero-delta check (generated index + leaderboard diff). When `holds.json` is packet-ready, build the **founder decision packet as local HTML** (never a claude.ai Artifact; founder rulings 2026-11-06/08), one card per group with recommendation and options, never pre-selected; record answers verbatim before acting.
 4. **Wave 2A:** untouched. The Lead recommended dropping the Termux runner steps (hold as decisions); the founder has not answered.
 5. **If Pi runs out:** fallback roster (founder 06:15): in-harness Opus/Sonnet/Haiku subagents, effort low/medium/high only (never xhigh); the Lead leads Phase II directly from the Pi lead's handoff.
@@ -346,6 +346,14 @@ Lead reading, applied:
 - **Marketing:** one issue in `marketing-tasks` asking for a post about the new site.
 - **Fallback roster when Pi runs out:** in-harness Claude subagents (Opus, Sonnet, Haiku only; effort low, medium or high, never xhigh). Then the active sessions are `nov-atlas` and the Lead; the Lead leads Phase II directly with subagents and stays the campaign orchestrator.
 - The founder compacts this session and is away; work continues.
+
+**2026-11-28 ~06:25 PST, in session:**
+
+> im authorizing it, so i don't need any rulings
+
+Asked to scope it, the founder chose **"Website landing only"** — option text: "Land the website on main after pass 3 with no further look from you; #2539's unattended policy ships exactly as built (test-only allowlist, no change to []). Phase II holds, demotions and Wave 2A still wait for you."
+
+Lead reading, applied: **supersedes the Lead's 06:15 conservative choice.** `.github/merge-authorization.json` lands unchanged (test-only unattended allowlist as built in #2539). The website lands on `main` after pass 3 (Terra, Lead visual pass, main CI green) with no further founder look. Phase II holds, demotions and Wave 2A remain founder decisions.
 
 ## Lane ledger
 
