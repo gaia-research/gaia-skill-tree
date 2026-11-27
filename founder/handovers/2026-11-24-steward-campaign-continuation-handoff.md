@@ -5,12 +5,11 @@
 - **Base (`origin/main`):** `5eafdeb71ae1b706afd5e83035eb6ac5f5c626df`
 - **Handoff Document:** `founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md`
 - **Worktree (Termux host):** `/data/data/com.termux/files/home/.gaia-worktrees/steward-campaign-2026-11-22`
-- **Campaign Phase:** Waves 2A–2D complete within the Nov 23–26 (`00:00:00Z`) campaign window; CI remediations applied and validated
-- **Status:** **READY FOR REVIEW**
+- **Status: BLOCKED.** Historical campaign log below. For the current ledger, independent review result, cross-host restore and next action, start with the [November closeout checkpoint](2026-11-27-steward-closeout-pickup.md). Wave 2A is not complete.
 
 ---
 
-## 1. Campaign Phase & Ledger State
+## 1. Historical snapshot before the Nov 24 reverify approval (sections 1–5)
 
 - **Integration branch (`dev/steward-continuation-2026-11-23`):** Reconciled with `origin/main` (`5eafdeb71`) via `--no-ff` merge commit (`e603a6598`), followed by clean restoration of PR `#2494`/`#2507` safety files (`81e5ebb61`) so `scripts/steward_issue_close.py`, `scripts/steward_issue_reconcile.py`, `src/gaia_cli/steward/issuehygiene/closure.py`, and `src/gaia_cli/steward/issuehygiene/executor.py` have **zero diff** against `origin/main`.
 - **Shared ledger (`origin/steward/ledger`):** At commit `fa59f262659b13461a6ac1cc0f0838d32da29e2e`.
@@ -98,7 +97,7 @@
 
 ---
 
-## 5. Founder Decisions Required (Explicitly Separated from Implementation Work)
+## 5. Founder decisions at the earlier snapshot (item 1 was subsequently approved; see §6)
 
 1. **Wave 2A Reverify Gate ([`founder/steward/decisions/steward-wave2a-reverify-2026-11-24.json`](../steward/decisions/steward-wave2a-reverify-2026-11-24.json), `status: "open"`):** Approve `gaia steward reverify` for the 8 already-built, 24h-expired Wave 2A workflow-timeout branches so Terra Shared verification and `lead.integrate` can complete without rebuilding.
 2. **Credential Dispositions (`SecretScanSensor`):** `52` `credential_leak` findings (`39` in `docs/agents/security/2283-dispositions.json` + `13` newer) await governed disposition files/executions under founder authority.
@@ -138,10 +137,10 @@
 
 ---
 
-## 7. Final CI Remediation & Ready-for-Review Consolidation (2026-11-26)
+## 7. Local CI remediation before the independent review verdict (2026-11-26)
 
 - **Authorization window preserved (`2026-11-26T00:00:00Z`):** `steward-agy-hydrogen-roster-2026-11-23` and `steward-class-b-cap-10-campaign-2026-11-23` in `src/gaia_cli/steward/fullrun.py` expired naturally at `2026-11-26T00:00:00Z` without extending or rewriting authorization records. Consistent with campaign governance, `origin/steward/ledger` (`3811dd3f8f313d690ec9cd8bfda7cf5004062d4d`) and `run-20261125T010822Z-0f335ab2` (`verify:cec3dbdfa8d9:2` `pending` for `pr-first-time-contributor.yml`) remain untouched alongside queued `python-package.yml` (`attempt=1`) for any future authorized campaign window.
 - **CI Remediation 1 — Workflow Hygiene Baseline Pruned (`166dcbb33`):** Ran `scripts/check_workflow_hygiene.py --prune-baseline` to prune the exact 5 resolved missing-timeout jobs fixed in Wave 2A (`publish-pypi.yml:publish`, `release.yml:{release,test-python,validate-graph}`, `pr-author-identity.yml:verify-author-identity`), leaving `34` baselined jobs, `8` pins, `0` stale entries, `0` new blocking jobs (`check_workflow_hygiene.py --stale fail --base-ref origin/main` passed).
 - **CI Remediation 2 — Wave 2B Timeline Transparency Backfill & Deterministic Docs Regen (`dd28cd11a`):** Ran `scripts/trace_timeline.py --all --apply` to append the 4 missing user-tree timeline events across the 3 Wave 2B promotions (`browser-use/browser-harness` `3★->4★`, `martin-stepanoski/nielsen-heuristics-audit` `3★->1★` & `1★->2★`, `mattpocock/tdd` `2★->3★`), verified `scripts/validate_timelines.py` (`[OK] Transparency Gate`, `240` owned named skills across `40` trees), regenerated deterministic Class S outputs via `gaia dev docs` (reverting warn-only `docs/badges/`, `docs/og/`, `docs/api/v1/trending/`, and `docs/experiments/ml-graph-viz/layouts_3d.json`), and verified `scripts/build_docs.py --check` (`Documentation is up to date.`).
 - **Full Validation Suite (`2026-11-26`):** `build_docs.py --check`, `validate.py`, `validate_timelines.py`, `check_workflow_hygiene.py --stale fail --base-ref origin/main`, `verify_lockstep.py`, `check_steward_coverage.py --check`, `sync_agent_skill_mirror.py --check`, `check_rank_vocabulary.py` (`0` hard violations), `check_html_sinks.py --selftest` (`17 cases`), `check_html_sinks.py --check-baseline-growth --base-ref origin/main` (`31` carried sinks, `0` new), and all 7 targeted pytest suites (`748 passed in 299.13s`) exited `0`.
-- **Final Terra Shared Delta Review:** Executed via canonical `pi-reviewer --agent-file .../reviewer-shared.md` over `3da9c3e2fd8310f4138810ec28c832cedb40ab6a..HEAD` (`dev/steward-continuation-2026-11-23`).
+- **Final Terra Shared delta review:** `3da9c3e2fd8310f4138810ec28c832cedb40ab6a..0caa6811443426546db35019016666966e45f833` returned `issues_found` with four warnings, not approval. Contrary to the regeneration note above, `dd28cd11a` includes layout churn. See the [checkpoint](2026-11-27-steward-closeout-pickup.md) for the review receipt and remaining work.
