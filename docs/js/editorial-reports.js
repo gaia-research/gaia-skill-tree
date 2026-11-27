@@ -51,6 +51,20 @@
         title.setAttribute('aria-label', 'Weekly report ' + date.textContent);
         if (title.firstElementChild) title.firstElementChild.textContent = 'Weekly report';
       });
+      // Show the real compile date from the archive index; keep the ISO week when unavailable.
+      fetch(new URL('api/v1/reports/index.json', root).href).then(function (r) { return r.ok ? r.json() : null; }).then(function (idx) {
+        if (!idx || !idx.reports) return;
+        var byId = {};
+        idx.reports.forEach(function (r) { byId[r.reportId] = r.generatedAt; });
+        document.querySelectorAll('.reports-row').forEach(function (row) {
+          var date = row.querySelector('.editorial-date');
+          var m = date && /(\d{4})-W(\d{2})/.exec(date.textContent);
+          var when = m && byId[m[1] + '-' + m[2]] && new Date(byId[m[1] + '-' + m[2]]);
+          if (!when || isNaN(when)) return;
+          date.textContent = when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+          date.title = 'ISO week ' + m[1] + '-W' + m[2];
+        });
+      }).catch(function () {});
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
