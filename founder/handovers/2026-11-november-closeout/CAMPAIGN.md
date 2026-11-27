@@ -308,6 +308,14 @@ Lead reading, applied:
 - **Agy paused gracefully:** the Neon lead stopped dispatching, committed and pushed its RESUME POINT (PR #2542 @ `4edb23477`, nothing in flight), then quit. Archived: lead session `981a728b-…` (final statusline `$3.544`) and 10 Hydrogen worker sessions, `sessions/P2-META__agy*`.
 - **Pi team for Phase II:** lead `openai/gpt-6.2-sol`, thinking high (the lead uses the `openai` provider per the 2026-11-26 ruling); subagents `scout-luna`, `worker-luna`(`-high`), `worker-terra`, `worker-sol`, `planner-sol` (sparingly), `advisor-astra` (at times) and `reviewer` (Terra, `openai-codex`). Lead preflight ~05:40: Sol high, Luna, Terra, Astra and Codex Terra each answered `OK`. Rules as before: the lead does not implement, at most two subagents at a time, statusline check before each dispatch, checkpoint at 60% and stop at 85% of the 5h window, Terra at PR checkpoints with a decision ledger. Brief: `lanes/P2-META.update-2.md`.
 
+**2026-11-28 ~06:05 PST, in session (website pass 3):**
+
+> [Image #2] -> issue found. "Trust Methodology" goes to Codex. The path should be split, Codex goes to codex, and Trust Methodology goes to Trust methodology page straight with all the math. Also [Image #3] I do think we had a "zoomed in" view and a "zoomed out" view supposedly, and its lost somehow. Also, mouse drag seems inverted? Am I tripping? Lastly, there is the interaction with the graph that is "lost" . Also black hole for 5 star too big, other 5 stars should be as big (the suites) and as impressive. Balance them out. [Image #4] -> inverted drag again? I do think that "previous" yggdrasil tree had magnificent linking hover and clicking, and a "random" button that zoomes in to the skill node is cool--hope we can bring that back.  Right now the tree is magnificent but 3d view serves no purpose if the linked items are not showing. Same logic from previous tree should apply here. Check for performance though if impacted--optimize thoughtfully.
+
+> Also skill names should be showing in the 3d tree with the author+slash skill first... like before thanks
+
+Lead reading, applied: eight items triaged in `lanes/P1-WEB.founder-pass-3.md` (screenshots described there; the files were gone from the macOS temp folder before they could be copied). Atlas takes them on a fresh branch from cosmetics.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
