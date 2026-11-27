@@ -501,10 +501,9 @@ nav.docs-nav .nav-logo > span {
 }
 
 /* ============================================================================
-   docs/en pages — the legacy in-page <nav class="docs-nav"> element is
-   now redundant: site-nav.js renders breadcrumbs inline next to the Gaia
-   logo. Hide the old element entirely; the body padding clears the fixed
-   site-nav.
+   Pages with the fixed site-nav clear it themselves (see
+   docs/agents/fixed-nav-clearance.md); a legacy in-page <nav class="docs-nav">
+   stays hidden wherever one is still present.
    ========================================================================== */
 body:has(> nav#site-nav) {
   padding-top: 0;
@@ -514,31 +513,16 @@ body:has(> nav#site-nav) nav.docs-nav {
 }
 
 /* ============================================================================
-   Site-nav left cluster — logo + (optional) breadcrumb sit together.
+   Site-nav left cluster.
    ========================================================================== */
 .nav-left {
   display: flex;
   align-items: center;
   gap: .9rem;
-  min-width: 0;            /* allow breadcrumb to truncate, not push the layout */
-}
-
-/* Breadcrumb: inline strip directly after .nav-logo. Only emitted on /en/*. */.nav-breadcrumb-link:hover,.nav-breadcrumb-link[aria-current="page"] {
-  color: var(--tier-basic);
+  min-width: 0;
 }
 
 @media (max-width: 700px) {
-  .nav-breadcrumb {
-    font-size: .72rem;
-    gap: .35rem;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .nav-breadcrumb-current {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
   .nav-left {
     flex: 1 1 0;
     min-width: 0;
