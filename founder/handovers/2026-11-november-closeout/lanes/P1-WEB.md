@@ -112,7 +112,7 @@ Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-u4-lead-terr
 | N1 `atlas-core.js:591`, `atlas-leaderboard.js:37`: a record without an id throws | Fixed | The registry skips records without a string id; the leaderboard skips rows without an `owner/slug` id. |
 | N2 `atlas-tree.js:40` and the same read in dossier, skills, home and scene: an edge without both endpoints throws | Fixed | `A.edgeEnds(edge)` returns both ids or null; all five readers use it. |
 
-**Narrow re-review of the fix diff (`b9a7d3c5b..31cba1d96`, `docs/js`, 234 lines):** asked of Terra from this lane with a five-minute brief and the ten-minute cap. It ended at the cap with warnings only and no final message, as did this lane's two earlier runs. **No re-review verdict exists.** The fixes are not self-accepted as reviewed: the Lead's Terra runs do return, so the re-review is the Lead's to run (the diff is small and the prompt is in this section's commit message history as `terra-prompt3`).
+**Narrow re-review of the fix diff (`b9a7d3c5b..31cba1d96`, `docs/js`, 234 lines):** asked of Terra from this lane with a five-minute brief and the ten-minute cap. It ended at the cap with warnings only and no final message, as did this lane's two earlier runs. **No re-review verdict exists.** The fixes are not self-accepted as reviewed: the Lead's Terra runs do return, so the re-review is the Lead's to run (the diff is small; the brief was: for each of the six findings say closed or not closed with a bypass input, then list any new defect).
 
 ### Visual stamps (lane owner looked at the rendered page)
 
