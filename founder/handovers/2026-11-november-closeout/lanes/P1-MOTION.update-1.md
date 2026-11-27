@@ -9,7 +9,7 @@ Read `P1-MOTION.brief.md` and `_COMMON.md` first. This update replaces the brief
 - **Workers:** Claude subagents on Sonnet or Opus (Haiku for mechanical lookups). Cheapest model that fits. **Every dispatch states its model and effort explicitly** (medium by default; raise only with a reason you record). At most two workers at a time.
 - **Independent review:** Pi `reviewer` (Terra): `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p "<review contract>"`; if that provider is gone, `--model openai/gpt-6.1-terra`; if neither answers, `/code-review`. Findings go back to a fresh review; you never self-accept.
 
-## Tools (preflighted by the Lead, 2026-11-27 ~17:05 PST)
+## Tools (preflighted by the Lead, 2026-11-27 ~16:52 PST)
 - Blender 5.2.2 LTS is open with the MCP add-on serving `127.0.0.1:9876`; an `execute` call returned in 1 s (default scene, 3 objects). The `blender` MCP server (`~/.local/bin/blender-mcp`) is in the user Claude config and loads into your session.
 - Worktree `~/nov-wt/motion`, branch `design/nov26-motion` off `dev/november-2026-cosmetics` at `0d313a9a5`.
 
