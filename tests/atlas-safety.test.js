@@ -131,10 +131,16 @@ test('the Skill Heaven entrance names a skill only when the registry holds it as
     assert.ok(!closed.includes(id) && !closed.includes(id.split('/')[0] + '/'), id + ' is not named');
     assert.ok(closed.includes('/summon'), 'the general form is drawn instead');
   }
-  // A caller's own object cannot name a skill either: only the fields are read, and they say withheld.
-  assert.ok(!markup(A.heaven({ id: 'hidden/one', lv: 1 })).includes('hidden/one'));
-  assert.ok(!markup(A.heaven({ id: 'x/<b>', lv: 3 })).includes('<b>'), 'the id is escaped');
+  // A forged object cannot name a skill: only its id is read, and the registry decides.
+  for (const forged of [{ id: 'hidden/one', lv: 3, redacted: false }, { id: 'both/listed', lv: 5, redacted: false }, { id: 'ghost/unknown', lv: 3 }, { id: 'x/<b>', lv: 3 }, { id: '__proto__', lv: 3 }]) {
+    const card = markup(A.heaven(forged));
+    assert.ok(!card.includes(forged.id) && card.includes('contributor/skill'), forged.id + ' is not named from a forged object');
+  }
+  assert.ok(markup(A.heaven({ id: 'public/skill', lv: 0, redacted: true })).includes('/summon public/skill'), 'the public record wins over the caller\'s fields');
+  assert.ok(markup(A.heaven('public/skill')).includes('/summon public/skill'), 'an id alone is enough');
   for (const bad of [null, undefined, {}, { id: 7, lv: 3 }]) assert.ok(markup(A.heaven(bad)).includes('contributor/skill'));
+  // Before the registry has loaded, nothing is named.
+  assert.ok(!markup(fixture(['atlas-core.js']).GaiaAtlas.heaven({ id: 'public/skill', lv: 3 })).includes('public/skill'));
   assert.ok(markup(A.heaven(null, { slim: true })).includes('Open Skill Heaven'));
 });
 
@@ -153,4 +159,19 @@ test('leaderboard names take the slash form, and Home groups a contributor\'s sa
   const compact = await A.renderStatic('compactboard', '');
   assert.equal((compact.match(/data-bar=/g) || []).length, 2, 'two bars: the grouped pair and the other contributor');
   assert.ok(compact.includes('/skill x2') && compact.includes('1 grouped'));
+});
+
+test('grouping uses the exact score shown, never a rounded one', async () => {
+  const row = (slug, tm, repo) => ({ id: 'mattpocock/' + slug, trustMagnitude: tm, grade: 'B', level: '3★', branch: 'standard', typeBreakdown: { 'repo-own': repo } });
+  const entry = (slug) => ({ id: 'mattpocock/' + slug, contributor: 'mattpocock', level: '3★', genericSkillRef: 'one', overallTrustGrade: 'B' });
+  const files = Object.assign({}, FILES, {
+    'graph/named/index.json': { buckets: { one: ['diagnose', 'to-tickets', 'same-a', 'same-b'].map(entry) } },
+    // diagnose and to-tickets differ by a tenth overall; same-a and same-b tie overall but differ by evidence type.
+    'api/v1/leaderboard.json': { rows: [row('diagnose', 94.92, 10), row('to-tickets', 94.82, 10), row('same-a', 60, 30), row('same-b', 60, 31)] },
+  });
+  const sandbox = fixture(['atlas-core.js', 'atlas-leaderboard.js'], files);
+  const all = await sandbox.GaiaAtlas.renderStatic('leaderboard', '');
+  assert.ok(all.includes('>/diagnose<') && all.includes('>/to-tickets<'), '94.92 and 94.82 keep their own bars');
+  assert.ok(all.includes('>/same-a x2<'), 'an exact tie groups');
+  assert.ok(all.includes('1 grouped'));
 });

@@ -493,13 +493,20 @@
    * once, summon with the skill's id as the search text); without one it is the same two steps
    * for any skill. /summon is a search by intent, so the copy never promises an exact-id install. A skill
    * that is withheld or below two stars is never named: the general form is drawn instead.
+   * The skill is looked up by id in the shared registry; the caller's own fields are not trusted.
    * options.slim draws one line with the link, for places that only have room for a note.
    */
   const HEAVEN_URL = 'https://gaia-research.github.io/gaia-skill-heaven/';
   const HEAVEN_INSTALL = 'claude plugin install skill-heaven@gaia-skill-heaven';
   const HEAVEN_OUT = raw('<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v10h10v-3M11 4h5v5M16 4l-7 7"/></svg>');
-  function heaven(skill, options) {
-    const named = !!skill && typeof skill.id === 'string' && !skill.redacted && skill.lv >= 2;
+  function heaven(target, options) {
+    // Only the id is taken from the caller. Level and withholding come from the loaded registry,
+    // so a forged or stale object cannot put a withheld skill's id on the card. Before the
+    // registry has loaded, nothing is named.
+    const id = typeof target === 'string' ? target : (target && typeof target.id === 'string' ? target.id : '');
+    const current = id && publicById && Object.prototype.hasOwnProperty.call(publicById, id) ? publicById[id] : null;
+    const skill = current && !current.redacted && current.lv >= 2 ? current : null;
+    const named = !!skill;
     const go = html`<a class="btn btn-ghost hvn-go" href="${HEAVEN_URL}" target="_blank" rel="noopener">Open Skill Heaven ${HEAVEN_OUT}</a>`;
     if (options && options.slim) {
       return html`<p class="hvn hvn-slim small"><span class="hud hvn-k">Runtime</span><span>Skill Heaven is the runtime that consumes Arbor: it summons a skill into one session and installs nothing.</span><a class="link hvn-link" href="${HEAVEN_URL}" target="_blank" rel="noopener">Open Skill Heaven ${HEAVEN_OUT}</a></p>`;
@@ -583,6 +590,7 @@
   }
 
   let registryPromise = null;
+  let publicById = null;
 
   function registry() {
     if (registryPromise) return registryPromise;
@@ -649,6 +657,8 @@
         return (b.lv - a.lv) || ((b.tm || 0) - (a.tm || 0)) || a.id.localeCompare(b.id);
       });
 
+      // Kept for parts that draw synchronously and must check a skill against the record itself.
+      publicById = byId;
       return {
         graph: graph,
         named: named,

@@ -208,7 +208,15 @@ Leaderboard and Home's leaderboard (Yggdrasil); 3D explorer whole tree, close on
 - `python scripts/build_docs.py --check`: exit 0, warn-only drift (badges, trending, OG), run before the lite-tier commit.
 - `python scripts/check_nav_mounts.py`: pass. Full Python suite: not run locally, read from CI.
 - Preview runs: 46071677936 (`b0fe4887f`), 46071937498 (`13cf9ccd0`).
-- Independent review (Terra): the Lead's run on `13cf9ccd0`; verdict and triage to be added here when it returns.
+
+### Review ledger: Lead's Terra run on PR #2547 at `13cf9ccd0` (FAIL, two P2)
+
+Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-pass2-lead-terra-0543.md`.
+
+| Finding | Decision | What was done |
+|---|---|---|
+| `atlas-leaderboard.js:88` groups by rounded overall Trust Magnitude, so `mattpocock/diagnose` (94.92) and `mattpocock/to-tickets` (94.82) share a bar, and an evidence-type tab can merge different category scores | Fixed | The group key is contributor, grade and the exact score the view shows for the active tab (`tmOf(state, row)`), never rounded. On live data the two skills now have their own rows (231 grouped, was 233). Test: those two records plus an exact tie. The tab case is covered by the key reading `tmOf`; no test switches tabs. |
+| `atlas-core.js:501`, the Skill Heaven card names any caller-supplied object with `lv >= 2` and no `redacted` flag | Fixed | `A.heaven()` reads only the id and looks it up in the loaded shared registry; the named form is drawn only for the current public record, the general form otherwise, and nothing is named before the registry has loaded. Test: forged objects for a one-star skill, a skill awaiting classification, an unknown id and `__proto__`. |
 
 ## Ownership
 

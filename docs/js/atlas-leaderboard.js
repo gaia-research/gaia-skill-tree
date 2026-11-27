@@ -85,7 +85,8 @@
       const groups = {};
       const order = [];
       list.forEach(function (row) {
-        const key = row.c + '|' + row.g + '|' + Math.round(row.tm);
+        // Same-scored means the exact score this view shows for the active tab, never a rounded one.
+        const key = row.c + '|' + row.g + '|' + tmOf(state, row);
         if (!groups[key]) { groups[key] = []; order.push(key); }
         groups[key].push(row);
       });
@@ -186,7 +187,7 @@
             <option value="grade" ${state.sort === 'grade' ? A.raw('selected') : ''}>Sort: Grade</option>
             <option value="contributor" ${state.sort === 'contributor' ? A.raw('selected') : ''}>Sort: Contributor</option>
           </select>
-          <button class="chip" type="button" aria-pressed="${state.grouped}" data-act="${api.ns}toggleGroup" title="Group skills with the same contributor, grade and Trust Magnitude" style="min-height:44px">Grouped</button>`;
+          <button class="chip" type="button" aria-pressed="${state.grouped}" data-act="${api.ns}toggleGroup" title="Group skills with the same contributor, grade and exact score" style="min-height:44px">Grouped</button>`;
 
         const dist = { S: 0, A: 0, B: 0, C: 0 };
         state.rows.forEach(function (row) { dist[row.g] += 1; });
