@@ -195,7 +195,7 @@ Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` 
 | P1-RIVE R1–R3 | #2483 | Opus agent (founder authorized 2026-11-27; herdr `nov-rive`, Claude Code `claude-opus-5-5` medium, Rive MCP via session `--mcp-config`) | `design/skill-tree-redesign-rive` → cosmetics | `~/nov-wt/rive` | **BLOCKED on two founder steps** (2026-11-27 07:54 PST). R1 built (machine `lens`, 4 states, `isArbor`; overlay ≤0.125 px at 48 px; baked colours removed); Terra run 1 FAIL: the MCP export writes only the 48 px artboard (18 and 24 px missing). Founder: (1) in the Rive app, file 2756381 "Untitled", Export → For Runtime (say if the plan limits export to one artboard); (2) `~/.rive/bin/rive login` (CLI updated to 1.11.0, not logged in) so R2 is rechecked against the Milim master and the Lucy master can be pulled for R3. R2: both local Milim exports have gaze inputs only, no glance. R3: go noted, not started. Draft PR #2535 @ `d67e37cfc`.
 | P1-MOTION Blender canon | #2463 | Pi lead (second lane) | same | same | paused (Pi lane stopped by founder) |
 | P1-ART A3 (+ image gaps from P1-WEB) | #2482 | Agy solo C (herdr `nov-agy-art`; Hydrogen high) | gaia-research `assets/skill-tree-redesign-a3-2482` → `assets/skill-tree-redesign-2482` (#338) | `~/nov-wt/gr-art` | **ready-for-review → handoff merged.** gaia-research #343 rewritten PNG-free @ `d314eec` (Lead verified: 0 `.png` objects on the branch, WebP `d5e2ff18…` unchanged, master `ee1127fe…` in gitignored `assets/workbench/masters/`; Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676). Backup **pending** (rclone `invalid_grant`). Canonical skill PR gaia-research #344 @ `19e62d0` (`.agents` + `.pi` copies, to `main`, founder-gated). Handoff PR #2534 merged → cosmetics `55a95ef92`. Agy slot now free. Session closed and archived 2026-11-27 |
-| E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **resumed 2026-11-27 ~07:40 PST** after the Agy Neon reset (paused 01:10–07:40 on "Individual quota reached"). Terra rounds since resume: 8 → fixed (`215de2dbb`, `b41bf4a78`, `e46495906`, `83a22013c`); latest Terra on `83a22013c`: CHANGES REQUESTED, 5 findings. Hydrogen pass on those 5 cut off; Lead preserved it **unreviewed** at `a052ddf19`. Resume: Neon verifies `a052ddf19` against the 5, tests, gates, fresh Terra |
+| E-COND conductor | #2194 | Agy team B (herdr `nov-agy-cond`; Neon orchestrator medium + one Hydrogen High) | `infra/gaia-monthly-closeout-2194` → cosmetics | `~/nov-wt/cond` | **merged** PR #2536 @ `c20c08991` → cosmetics `ba132db37` (2026-11-27 ~08:20 PST). Terra PASS on `5bac60091` (raw log checked by the Lead); Lead re-ran 71 tests and the four skill gates. Size flagged for the founder (≈5.3k lines of primitives). Issue #2194 closes when cosmetics reaches `main`. Session closed and archived (orchestrator + 13 workers) |
 | P2 Meta | #2261 #2262 #2263 #2276 | Pi team | → meta | — | queued (LR-7) |
 | P3 Publication | #2527 | Pi + Lead | → meta | — | queued |
 
@@ -221,13 +221,13 @@ Lane handoffs go to `lanes/<lane>.md` in this folder (the team writes them; the 
 
 ## Session archive
 
-Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026-11/sessions/`, outside git: one folder per session (`<lane>__<harness>__<session-id>`, holding the conversation DB, the brain folder and the pane scrollback) plus `MANIFEST.tsv` (lane, harness, model, session ID, final statusline tokens and cost). Agy `-p` workers are attributed to a lane by worktree path. Archived 2026-11-27: P1-DOCS (orchestrator + 23 workers), P1-ART (session + 2 workers), P1-SKILL.
+Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026-11/sessions/`, outside git: one folder per session (`<lane>__<harness>__<session-id>`, holding the conversation DB, the brain folder and the pane scrollback) plus `MANIFEST.tsv` (lane, harness, model, session ID, final statusline tokens and cost). Agy `-p` workers are attributed to a lane by worktree path. Archived 2026-11-27: P1-DOCS (orchestrator + 23 workers), P1-ART (session + 2 workers), P1-SKILL; E-COND (orchestrator + 13 workers).
 
 ## Resumption
 
 1. `/gaia-orchestrator`, then read this file top to bottom.
 2. `git fetch && git worktree list` and `gh pr list --base dev/november-2026-cosmetics`.
-3. `herdr agent list` — live lanes: Pi lead in pane `w3F:p2` (tab `nov-web`), `nov-agy-cond`, `nov-rive`.
+3. `herdr agent list` — live lanes: Pi lead in pane `w3F:p2` (tab `nov-web`), `nov-rive`.
 4. Reconcile each lane's `lanes/<lane>.md` against its PR head before acting.
 
 ## Founder decisions requested
