@@ -26,12 +26,15 @@
        --tier-* canonical forms) are sourced from
        registry/gaia.json.meta.typeColors via tokens.css above.
        Do not re-declare them here — single source of truth. */
-  --bg: #030712;
-  --surface: #0f172a;
-  --border: #1e293b;
-  --text: #e2e8f0;
-  --muted: #64748b;
-  --code-bg: #0f172a;
+  /* The page palette follows the current world (shell-lens.css): these older role names are
+     kept so every page that still uses them stands on the same ground and ink as the rest
+     of the site (founder review, 2026-11-27: no page keeps the navy styling). */
+  --bg: var(--ground);
+  --surface: var(--panel);
+  --border: var(--line);
+  --text: var(--ink);
+  --muted: var(--ink-3);
+  --code-bg: var(--ground-2);
   /* Hunter's Atlas brand-voice role tokens (Phase 1) */
   --honor-red: #ef4444;
   --honor-red-rgb: 239, 68, 68;
