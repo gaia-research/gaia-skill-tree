@@ -523,44 +523,8 @@ body:has(> nav#site-nav) nav.docs-nav {
   min-width: 0;            /* allow breadcrumb to truncate, not push the layout */
 }
 
-/* Breadcrumb: inline strip directly after .nav-logo. Only emitted on /en/*. */
-.nav-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-width: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: .82rem;
-  letter-spacing: .02em;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.nav-breadcrumb-sep {
-  color: var(--muted);
-  opacity: .55;
-}
-
-.nav-breadcrumb-link {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color .15s;
-}
-.nav-breadcrumb-link:hover,
-.nav-breadcrumb-link:focus-visible {
-  color: var(--text);
-  outline: none;
-}
-.nav-breadcrumb-link[aria-current="page"] {
+/* Breadcrumb: inline strip directly after .nav-logo. Only emitted on /en/*. */.nav-breadcrumb-link:hover,.nav-breadcrumb-link[aria-current="page"] {
   color: var(--tier-basic);
-}
-
-.nav-breadcrumb-current {
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
 }
 
 @media (max-width: 700px) {

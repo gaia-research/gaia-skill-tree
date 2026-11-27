@@ -15,100 +15,15 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: var(--bg, #030712);
-      color: var(--text, #e2e8f0);
-      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    a { color: var(--tier-basic, #38bdf8); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Nav (legacy in-page nav — hidden when #site-nav present) ── */
-    .docs-nav {
-      border-bottom: 1px solid var(--border, #1e293b);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      height: 52px;
-      position: sticky;
-      top: 0;
-      background: rgba(3, 7, 18, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-    .nav-logo {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--text, #e2e8f0);
-      letter-spacing: .02em;
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--rank-5, #fbbf24); }
-    .nav-sep { color: var(--muted, #64748b); font-size: 0.85rem; }
-    .nav-crumb { font-size: 0.85rem; color: var(--muted, #64748b); text-decoration: none; }
-    .nav-crumb.current { color: var(--text, #e2e8f0); }
-    .nav-crumb:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .nav-spacer { flex: 1; }
-    .nav-version { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted, #64748b); }
-
-    /* ── Page layout ── */
-    .page-layout {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      max-width: 1200px;
-      margin: 0 auto;
-      min-height: calc(100vh - 52px);
-    }
-
-    /* ── Sidebar ── */
-    .sidebar {
-      border-right: 1px solid var(--border, #1e293b);
-      padding: 2rem 1.25rem;
-      position: sticky;
-      top: 52px;
-      height: calc(100vh - 52px);
-      overflow-y: auto;
-    }
-    .sidebar-section { margin-bottom: 1.75rem; }
-    .sidebar-section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--muted, #64748b);
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      margin-bottom: 0.6rem;
-    }
-    .sidebar-link {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--muted, #64748b);
-      padding: 0.28rem 0;
-      text-decoration: none;
-      transition: color 0.12s;
-    }
-    .sidebar-link:hover, .sidebar-link.active { color: var(--text, #e2e8f0); text-decoration: none; }
-
-    /* ── Main content ── */
-    .main {
-      padding: 2.5rem 3rem 4rem;
-      min-width: 0;
-      max-width: 820px;
-    }
-
-    /* ── Page header ── */
     .page-eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
       letter-spacing: .1em;
       text-transform: uppercase;
       margin-bottom: 0.6rem;
@@ -118,22 +33,21 @@
       font-size: clamp(1.9rem, 4vw, 2.8rem);
       font-weight: 500;
       line-height: 1.15;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin-bottom: 1rem;
       letter-spacing: -0.02em;
     }
     .page-lead {
       font-size: 1.05rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       max-width: 600px;
       margin-bottom: 2.5rem;
       line-height: 1.65;
     }
 
-    /* ── Quick path banner ── */
     .quick-path {
-      background: rgba(56, 189, 248, 0.05);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: color-mix(in oklch, var(--accent) 5%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 20%, transparent);
       border-radius: 10px;
       padding: 1.25rem 1.5rem;
       margin-bottom: 2.5rem;
@@ -143,12 +57,12 @@
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
       margin-bottom: 0.75rem;
     }
     .quick-path-cmd {
-      background: #08080a;
-      border: 1px solid var(--border, #1e293b);
+      background: var(--ground-2);
+      border: 1px solid var(--border, var(--line));
       border-radius: 6px;
       padding: 0.65rem 1rem;
       font-family: 'JetBrains Mono', monospace;
@@ -163,72 +77,70 @@
       align-items: center;
     }
     .gate-pill {
-      background: var(--surface, #0f172a);
-      border: 1px solid var(--border, #1e293b);
+      background: var(--surface, var(--ground-2));
+      border: 1px solid var(--border, var(--line));
       border-radius: 6px;
       padding: 0.55rem 0.9rem;
       font-size: 0.83rem;
     }
-    .gate-pill strong { color: var(--text, #e2e8f0); display: block; font-size: 0.78rem; margin-bottom: 0.2rem; }
-    .gate-pill span { color: var(--muted, #64748b); font-size: 0.78rem; }
-    .gate-sep { color: var(--muted, #64748b); font-size: 1.1rem; }
+    .gate-pill strong { color: var(--text, var(--ink)); display: block; font-size: 0.78rem; margin-bottom: 0.2rem; }
+    .gate-pill span { color: var(--muted, var(--ink-3)); font-size: 0.78rem; }
+    .gate-sep { color: var(--muted, var(--ink-3)); font-size: 1.1rem; }
     .gate-done { background: rgba(134, 239, 172, 0.06); border-color: rgba(134, 239, 172, 0.2); }
     .gate-done strong { color: #86efac; }
     .quick-path-note {
       font-size: 0.78rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       margin-top: 0.9rem;
     }
 
-    /* ── On this page ── */
-    .otp {
-      background: var(--surface, #0f172a);
-      border: 1px solid var(--border, #1e293b);
+    .toc-inline {
+      background: var(--surface, var(--ground-2));
+      border: 1px solid var(--border, var(--line));
       border-radius: 8px;
       padding: 1.1rem 1.25rem;
       margin-bottom: 2.5rem;
     }
-    .otp h4 {
+    .toc-inline h4 {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       margin-bottom: 0.65rem;
     }
-    .otp ol { margin: 0 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
-    .otp ol li a { font-size: 0.85rem; color: var(--muted, #64748b); }
-    .otp ol li a:hover { color: var(--tier-basic, #38bdf8); text-decoration: none; }
+    .toc-inline ol { margin: 0 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .toc-inline ol li a { font-size: 0.85rem; color: var(--muted, var(--ink-3)); }
+    .toc-inline ol li a:hover { color: var(--tier-basic, var(--accent-ink)); text-decoration: none; }
 
-    /* ── Prose ── */
     .prose h2 {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.55rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 3rem 0 1rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--border, #1e293b);
+      border-top: 1px solid var(--border, var(--line));
     }
     .prose h2:first-child { border-top: none; margin-top: 0; padding-top: 0; }
     .prose h3 {
       font-size: 1.05rem;
       font-weight: 600;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 1.8rem 0 0.6rem;
     }
-    .prose p { color: var(--muted, #64748b); margin-bottom: 1rem; }
-    .prose p strong { color: var(--text, #e2e8f0); font-weight: 600; }
-    .prose ul, .prose ol { margin: 0.75rem 0 1rem 1.4rem; color: var(--muted, #64748b); }
+    .prose p { color: var(--muted, var(--ink-3)); margin-bottom: 1rem; }
+    .prose p strong { color: var(--text, var(--ink)); font-weight: 600; }
+    .prose ul, .prose ol { margin: 0.75rem 0 1rem 1.4rem; color: var(--muted, var(--ink-3)); }
     .prose li { margin-bottom: 0.35rem; line-height: 1.6; }
     .prose code {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.18);
+      background: color-mix(in oklch, var(--accent) 8%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 18%, transparent);
       border-radius: 4px;
       padding: 0.1em 0.4em;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.83em;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
     }
     .prose table {
       width: 100%;
@@ -237,29 +149,28 @@
       font-size: 0.88rem;
     }
     .prose th {
-      background: var(--surface, #0f172a);
-      color: var(--muted, #64748b);
+      background: var(--surface, var(--ground-2));
+      color: var(--muted, var(--ink-3));
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: .06em;
       padding: 0.6rem 0.9rem;
       text-align: left;
-      border-bottom: 1px solid var(--border, #1e293b);
+      border-bottom: 1px solid var(--border, var(--line));
     }
     .prose td {
       padding: 0.65rem 0.9rem;
-      border-bottom: 1px solid var(--border, #1e293b);
-      color: var(--muted, #64748b);
+      border-bottom: 1px solid var(--border, var(--line));
+      color: var(--muted, var(--ink-3));
       vertical-align: top;
     }
-    .prose td strong { color: var(--text, #e2e8f0); }
+    .prose td strong { color: var(--text, var(--ink)); }
     .prose tr:last-child td { border-bottom: none; }
 
-    /* ── Code fences ── */
     .code-fence {
-      background: #08080a;
-      border: 1px solid var(--border, #1e293b);
+      background: var(--ground-2);
+      border: 1px solid var(--border, var(--line));
       border-radius: 8px;
       overflow: hidden;
       margin: 1rem 0 1.5rem;
@@ -269,31 +180,30 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.55rem 1rem;
-      border-bottom: 1px solid var(--border, #1e293b);
-      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border, var(--line));
+      background: color-mix(in oklch, var(--ink) 2%, transparent);
     }
     .code-fence-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
     .code-fence pre {
       padding: 1.1rem 1.2rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       line-height: 1.75;
-      color: #c9d1d9;
+      color: var(--ink);
       overflow-x: auto;
       white-space: pre;
     }
-    .code-fence pre .c   { color: #4b5563; font-style: italic; }
-    .code-fence pre .kw  { color: var(--tier-basic, #38bdf8); }
+    .code-fence pre .c { color: #4b5563; font-style: italic; }
+    .code-fence pre .kw { color: var(--tier-basic, var(--accent-ink)); }
     .code-fence pre .cmd { color: #86efac; }
     .code-fence pre .arg { color: var(--rank-4, #e879f9); }
     .code-fence pre .str { color: #fbbf24; }
-    .code-fence pre .pl  { color: #a78bfa; }
+    .code-fence pre .pl { color: #a78bfa; }
 
-    /* ── Callouts ── */
     .callout {
       border-radius: 8px;
       padding: 1rem 1.2rem;
@@ -304,43 +214,42 @@
       line-height: 1.6;
     }
     .callout-icon { font-size: 1rem; flex-shrink: 0; line-height: 1.7; }
-    .callout.info  { background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.25); color: var(--text, #e2e8f0); }
-    .callout.warn  { background: rgba(251, 191, 36, 0.07); border: 1px solid rgba(251, 191, 36, 0.25); color: var(--text, #e2e8f0); }
-    .callout.stop  { background: rgba(239, 68, 68, 0.07); border: 1px solid rgba(239, 68, 68, 0.25); color: var(--text, #e2e8f0); }
-    .callout.tip   { background: rgba(134, 239, 172, 0.06); border: 1px solid rgba(134, 239, 172, 0.22); color: var(--text, #e2e8f0); }
+    .callout.info { background: color-mix(in oklch, var(--accent) 7%, transparent); border: 1px solid color-mix(in oklch, var(--accent) 25%, transparent); color: var(--text, var(--ink)); }
+    .callout.warn { background: rgba(251, 191, 36, 0.07); border: 1px solid rgba(251, 191, 36, 0.25); color: var(--text, var(--ink)); }
+    .callout.stop { background: rgba(239, 68, 68, 0.07); border: 1px solid rgba(239, 68, 68, 0.25); color: var(--text, var(--ink)); }
+    .callout.tip { background: rgba(134, 239, 172, 0.06); border: 1px solid rgba(134, 239, 172, 0.22); color: var(--text, var(--ink)); }
     .callout p { color: inherit; margin: 0; }
     .callout strong { color: inherit; }
 
-    /* ── Phase headers ── */
     .phase-header {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       margin: 3rem 0 1.25rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--border, #1e293b);
+      border-top: 1px solid var(--border, var(--line));
     }
     .phase-header:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
     .phase-num {
       width: 2rem;
       height: 2rem;
       border-radius: 50%;
-      border: 1.5px solid var(--tier-basic, #38bdf8);
-      background: rgba(56, 189, 248, 0.08);
+      border: 1.5px solid var(--tier-basic, var(--accent-ink));
+      background: color-mix(in oklch, var(--accent) 8%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
       flex-shrink: 0;
     }
     .phase-header h2 {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.45rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 0;
       border: none;
       padding: 0;
@@ -349,7 +258,7 @@
       font-family: 'Bricolage Grotesque', system-ui, sans-serif;
       font-size: 0.85rem;
       font-weight: 400;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       margin-left: 0.6rem;
     }
     .gate-banner {
@@ -363,9 +272,8 @@
     }
     .gate-banner-icon { font-size: 1.1rem; flex-shrink: 0; }
     .gate-banner-body strong { color: var(--rank-5, #fbbf24); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 0.3rem; }
-    .gate-banner-body p { font-size: 0.88rem; color: var(--text, #e2e8f0); margin: 0; }
+    .gate-banner-body p { font-size: 0.88rem; color: var(--text, var(--ink)); margin: 0; }
 
-    /* ── Step counter ── */
     .step-list {
       list-style: none;
       counter-reset: step;
@@ -380,27 +288,26 @@
       gap: 0.75rem;
       align-items: flex-start;
       font-size: 0.9rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
     .step-list li::before {
       content: counter(step);
       width: 1.4rem;
       height: 1.4rem;
       border-radius: 50%;
-      border: 1.5px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.07);
+      border: 1.5px solid color-mix(in oklch, var(--accent) 40%, transparent);
+      background: color-mix(in oklch, var(--accent) 7%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       font-weight: 700;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
       flex-shrink: 0;
       margin-top: 0.1rem;
     }
 
-    /* ── CTA card ── */
     .cta-card {
       background: rgba(134, 239, 172, 0.04);
       border: 1px solid rgba(134, 239, 172, 0.2);
@@ -412,34 +319,11 @@
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.3rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin-bottom: 0.6rem;
     }
-    .cta-card p { color: var(--muted, #64748b); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .cta-card p { color: var(--muted, var(--ink-3)); font-size: 0.9rem; margin-bottom: 1.25rem; }
 
-    /* ── Page nav footer ── */
-    .page-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border, #1e293b);
-    }
-    .page-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      color: var(--muted, #64748b);
-      padding: 0.55rem 1rem;
-      border: 1px solid var(--border, #1e293b);
-      border-radius: 6px;
-      transition: border-color 0.15s, color 0.15s;
-      text-decoration: none;
-    }
-    .page-nav-btn:hover { border-color: rgba(56,189,248,0.4); color: var(--tier-basic, #38bdf8); text-decoration: none; }
-
-    /* ── Code fence copy behaviour (matches cli-reference mini-terminal) ── */
     .code-fence {
       cursor: pointer;
       user-select: none;
@@ -447,15 +331,14 @@
     }
     .code-fence pre { user-select: text; }
     .code-fence:hover {
-      border-color: var(--tier-basic, #38bdf8);
-      box-shadow: 0 6px 16px rgba(56,189,248,0.12);
+      border-color: var(--tier-basic, var(--accent-ink));
+      box-shadow: 0 6px 16px color-mix(in oklch, var(--accent) 12%, transparent);
       transform: translateY(-1.5px);
     }
     .code-fence:active { transform: translateY(0); }
     .code-fence-header {
       position: relative;
     }
-    /* macOS dots in header */
     .code-fence-header::before {
       content: '';
       display: inline-flex;
@@ -463,9 +346,9 @@
       width: 36px;
       height: 8px;
       background:
-        radial-gradient(circle 3px at 4px 4px, #475569 100%, transparent 100%),
-        radial-gradient(circle 3px at 16px 4px, #475569 100%, transparent 100%),
-        radial-gradient(circle 3px at 28px 4px, #475569 100%, transparent 100%);
+        radial-gradient(circle 3px at 4px 4px, var(--ink-3) 100%, transparent 100%),
+        radial-gradient(circle 3px at 16px 4px, var(--ink-3) 100%, transparent 100%),
+        radial-gradient(circle 3px at 28px 4px, var(--ink-3) 100%, transparent 100%);
       margin-right: 8px;
       flex-shrink: 0;
       transition: background 0.15s;
@@ -476,14 +359,13 @@
         radial-gradient(circle 3px at 16px 4px, #fbbf24 100%, transparent 100%),
         radial-gradient(circle 3px at 28px 4px, #22c55e 100%, transparent 100%);
     }
-    /* copy feedback toast */
     .copy-toast {
       position: fixed;
       bottom: 1.5rem;
       right: 1.5rem;
-      background: var(--surface, #0f172a);
-      border: 1px solid var(--tier-basic, #38bdf8);
-      color: var(--tier-basic, #38bdf8);
+      background: var(--surface, var(--ground-2));
+      border: 1px solid var(--tier-basic, var(--accent-ink));
+      color: var(--tier-basic, var(--accent-ink));
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       padding: 0.5rem 1rem;
@@ -496,11 +378,10 @@
     }
     .copy-toast.show { opacity: 1; transform: translateY(0); }
 
-    /* copy-status label on the header right side */
     .code-fence-copy-status {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.65rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       margin-left: auto;
       opacity: 0;
       transition: opacity 0.15s, color 0.15s;
@@ -520,7 +401,7 @@
 }
 </script>
 </head>
-<body>
+<body class="atlas-page">
 
   <!-- Global site nav (injected by mounts.js) -->
   <nav id="site-nav"></nav>
@@ -528,53 +409,30 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
-  <!-- Legacy in-page nav (hidden when #site-nav present) -->
-  <nav class="docs-nav">
-    <a class="nav-logo" href="../index.html">Gaia <span>◆</span></a>
-    <span class="nav-sep">/</span>
-    <a class="nav-crumb" href="index.html">Docs</a>
-    <span class="nav-sep">/</span>
-    <a class="nav-crumb" href="contributing.html">Contributing</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-crumb current">Manual Curation Pipeline</span>
-    <span class="nav-spacer"></span>
-    <span class="nav-version">v9.5.1</span>
-  </nav>
 
-  <div class="page-layout">
-
-    <!-- ── SIDEBAR ── -->
-    <aside class="sidebar">
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">Start here</div>
-        <a href="getting-started.html" class="sidebar-link">Getting Started</a>
-        <a href="cli-reference.html" class="sidebar-link">CLI Reference</a>
-        <a href="contributing.html" class="sidebar-link">Contributing</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">On this page</div>
-        <a href="#overview" class="sidebar-link">Overview</a>
-        <a href="#phase-1" class="sidebar-link">1 — gaia-curate</a>
-        <a href="#phase-2" class="sidebar-link">2 — L4 Review</a>
-        <a href="#phase-3" class="sidebar-link">3 — Push + PR</a>
-        <a href="#phase-4" class="sidebar-link">4 — ev-pipeline</a>
-        <a href="#phase-5" class="sidebar-link">5 — gaia-ingest</a>
-        <a href="#phase-6" class="sidebar-link">6 — Close</a>
-        <a href="#tm-grades" class="sidebar-link">TM grade reference</a>
-        <a href="#errors" class="sidebar-link">Common errors</a>
-        <a href="#cheatsheet" class="sidebar-link">Cheat sheet</a>
-        <a href="#become-contributor" class="sidebar-link">Become a contributor</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">See also</div>
-        <a href="named-skills.html" class="sidebar-link">Named Skills</a>
-        <a href="evidence-classes.html" class="sidebar-link">Evidence &amp; Trust</a>
-        <a href="index.html" class="sidebar-link">← Docs home</a>
-      </div>
-    </aside>
-
-    <!-- ── MAIN ── -->
-    <main class="main">
+  <main class="atlas docs-article" data-root="../">
+    <div class="wrap art">
+      <nav class="dnav" aria-label="Documentation">
+        <a href="./">Docs home</a>
+        <span class="grp">Start</span>
+        <a href="getting-started.html">Getting started</a>
+        <a href="cli-reference.html">CLI reference</a>
+        <a href="skill-hierarchy.html">Skill hierarchy</a>
+        <span class="grp">Contribute</span>
+        <a href="contributing.html">Contributing</a>
+        <a href="named-skills.html">Named skills and Origin</a>
+        <a href="manual-curation-pipeline.html" aria-current="page">Manual curation pipeline</a>
+        <span class="grp">Trust</span>
+        <a href="evidence-classes.html">Evidence and trust</a>
+        <a href="timeline-audit.html">Timeline audit and repair</a>
+        <span class="grp">Integrate</span>
+        <a href="mcp-server.html">MCP server</a>
+        <a href="share-bundles.html">Share bundles</a>
+        <a href="fusion.html">Skill fusion</a>
+        <span class="grp">Help</span>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <article class="prose main">
 
       <p class="page-eyebrow">Contributing</p>
       <h1 class="page-title">Manual Curation Pipeline</h1>
@@ -607,7 +465,7 @@
       </div>
 
       <!-- On this page -->
-      <div class="otp">
+      <div class="toc-inline">
         <h4>On this page</h4>
         <ol>
           <li><a href="#overview">Pipeline overview</a></li>
@@ -1082,15 +940,30 @@
           </div>
         </div>
 
-        <!-- Page nav footer -->
-        <div class="page-nav-footer">
-          <a href="contributing.html" class="page-nav-btn">← Contributing</a>
-          <a href="evidence-classes.html" class="page-nav-btn">Evidence &amp; Trust →</a>
-        </div>
 
       </div><!-- /.prose -->
-    </main>
-  </div><!-- /.page-layout -->
+        <nav class="pn" aria-label="More documentation"><a class="pv" href="named-skills.html"><span class="hud">Previous</span><b>Named skills and Origin</b></a><a class="nx" href="evidence-classes.html"><span class="hud">Next</span><b>Evidence and trust</b></a></nav>
+      </article>
+      <nav class="otp" aria-label="On this page">
+        <span class="hud otp-h">On this page</span>
+        <a href="#overview">Overview</a>
+        <a href="#phase-1">1 — gaia-curate</a>
+        <a href="#phase-2">2 — L4 Review</a>
+        <a href="#phase-3">3 — Push + PR</a>
+        <a href="#phase-4">4 — ev-pipeline</a>
+        <a href="#phase-5">5 — gaia-ingest</a>
+        <a href="#phase-6">6 — Close</a>
+        <a href="#tm-grades">TM grade reference</a>
+        <a href="#errors">Common errors</a>
+        <a href="#cheatsheet">Cheat sheet</a>
+        <a href="#become-contributor">Become a contributor</a>
+      </nav>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
+  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
 
   <script>
     // Click-to-copy for every .code-fence (matches cli-reference behaviour)
@@ -1140,23 +1013,6 @@
     })();
   </script>
 
-  <script>
-    // Highlight active sidebar link on scroll
-    (function () {
-      const links = document.querySelectorAll('.sidebar-link[href^="#"]');
-      const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            links.forEach(l => l.classList.remove('active'));
-            const active = Array.from(links).find(l => l.getAttribute('href') === '#' + e.target.id);
-            if (active) active.classList.add('active');
-          }
-        });
-      }, { rootMargin: '-20% 0px -70% 0px' });
-      sections.forEach(s => obs.observe(s));
-    })();
-  </script>
 
 </body>
 </html>

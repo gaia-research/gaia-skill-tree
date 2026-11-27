@@ -544,53 +544,6 @@
     { label: 'Star on GitHub ↗', href: 'https://github.com/gaia-research/gaia-skill-tree', external: true },
   ];
 
-  // ── docs/en breadcrumb ─────────────────────────────────────────────────
-  var DOCS_PAGE_LABELS = {
-    'index.html': null,
-    'getting-started.html': 'Getting Started',
-    'cli-reference.html': 'CLI Reference',
-    'contributing.html': 'Contributing',
-    'evidence-classes.html': 'Evidence Classes',
-    'faq.html': 'FAQ',
-    'fusion.html': 'Fusion',
-    'mcp-server.html': 'MCP Server',
-    'named-skills.html': 'Named Skills',
-    'share-bundles.html': 'Share Bundles',
-    'skill-hierarchy.html': 'Skill Hierarchy',
-    'timeline-audit.html': 'Timeline Audit',
-    'manual-curation-pipeline.html': 'Manual Curation Pipeline',
-  };
-
-  function buildBreadcrumb() {
-    if (dir.indexOf('en') === -1) return null;
-    var isHtml = /\.html?$/i.test(lastSeg);
-    var filename = isHtml ? lastSeg : 'index.html';
-    var label = DOCS_PAGE_LABELS[filename];
-    var docsRoot = root + 'en/';
-
-    var bc = createEl('div', {
-      className: 'nav-breadcrumb',
-      role: 'navigation',
-      'aria-label': 'Breadcrumb',
-    });
-    bc.appendChild(createEl('span', { className: 'nav-breadcrumb-sep', 'aria-hidden': 'true', textContent: '/' }));
-    bc.appendChild(createEl('a', {
-      href: docsRoot,
-      className: 'nav-breadcrumb-link',
-      'aria-current': filename === 'index.html' ? 'page' : undefined,
-      textContent: 'Docs',
-    }));
-    if (label) {
-      bc.appendChild(createEl('span', { className: 'nav-breadcrumb-sep', 'aria-hidden': 'true', textContent: '/' }));
-      bc.appendChild(createEl('span', {
-        className: 'nav-breadcrumb-current',
-        'aria-current': 'page',
-        textContent: label,
-      }));
-    }
-    return bc;
-  }
-
   // ── Tree Lens state & event bus ────────────────────────────────────────
   var yggBtn = null;
   var arborBtn = null;
@@ -732,7 +685,7 @@
 
   var navInner = createEl('div', { className: 'nav-in' });
 
-  // Left: Brand + optional /en/* breadcrumb
+  // Left: Brand
   var navLeft = createEl('div', { className: 'nav-left' });
   var brandLink = createEl('a', {
     href: root + 'index.html',
@@ -743,8 +696,6 @@
     createEl('span', { className: 'nav-wordmark', textContent: 'Gaia Skill Tree' }),
   ]);
   navLeft.appendChild(brandLink);
-  var breadcrumb = buildBreadcrumb();
-  if (breadcrumb) navLeft.appendChild(breadcrumb);
   navInner.appendChild(navLeft);
 
   // Primary navigation list

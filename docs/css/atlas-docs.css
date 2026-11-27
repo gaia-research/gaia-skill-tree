@@ -1,0 +1,114 @@
+/* Docs (/en/): landing and article layout. Ported from the prototype board Docs.dc.html. */
+.atlas .dh { padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: end; }
+@media (max-width: 900px) {
+  .atlas .dh { grid-template-columns: minmax(0, 1fr); }
+}
+.atlas .mode { display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+.atlas .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.atlas .path li + li { border-left: 1px solid var(--line); }
+.atlas .path button { width: 100%; height: 100%; text-align: left; background: none; border: 0; padding: 1.25rem; cursor: pointer; display: flex; flex-direction: column; gap: .5rem; color: inherit; min-height: 150px; transition: background .2s; }
+.atlas .path button:hover { background: var(--accent-wash); }
+.atlas .path code { font-size: .8125rem; color: var(--accent-ink); }
+@media (max-width: 900px) {
+  .atlas .path { grid-template-columns: minmax(0, 1fr); }
+  .atlas .path li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .atlas .path button { min-height: 0; }
+}
+.atlas .index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 2.5rem 3rem; padding-block: 3.5rem 5rem; }
+.atlas .index h3 { font-family: var(--f-hud); font-weight: 400; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 .5rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+.atlas .index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.atlas .index li button { width: 100%; background: none; border: 0; text-align: left; cursor: pointer; padding: .75rem 0; display: flex; flex-direction: column; gap: .2rem; color: inherit; border-bottom: 1px solid var(--line); }
+.atlas .index li button:hover b { color: var(--accent-ink); }
+.atlas .index b { font-weight: 600; font-size: 1rem; }
+.atlas .art { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 2rem 6rem; }
+@media (max-width: 1100px) {
+  .atlas .art { grid-template-columns: 200px minmax(0, 1fr); }
+  .atlas .art .otp { display: none; }
+}
+@media (max-width: 760px) {
+  .atlas .art { grid-template-columns: minmax(0, 1fr); }
+  .atlas .art .dnav { display: none; }
+}
+.atlas .dnav, .atlas .otp { position: sticky; top: 90px; align-self: start; display: flex; flex-direction: column; gap: .15rem; }
+.atlas .dnav button, .atlas .otp a { background: none; border: 0; text-align: left; cursor: pointer; padding: .4rem .6rem; border-radius: 6px; font-size: .875rem; color: var(--ink-2); text-decoration: none; min-height: 34px; }
+.atlas .dnav button:hover, .atlas .otp a:hover { color: var(--ink); background: var(--accent-wash); }
+.atlas .dnav button[aria-current="page"] { color: var(--ink); background: var(--panel-2); }
+.atlas .dnav .grp { font-family: var(--f-hud); font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: .9rem .6rem .3rem; }
+.atlas .otp { border-left: 1px solid var(--line); padding-left: .5rem; }
+.atlas .prose { max-width: 70ch; display: flex; flex-direction: column; gap: 1.1rem; }
+.atlas .prose h2 { font-family: var(--f-display); font-weight: 500; font-size: 1.85rem; margin: 1.5rem 0 0; line-height: 1.15; }
+.atlas .prose h3 { font-size: 1.1rem; margin: .5rem 0 0; }
+.atlas .prose p, .atlas .prose li { color: var(--ink-2); line-height: 1.7; }
+.atlas .prose ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .35rem; }
+.atlas .prose code { color: var(--ink); background: var(--ground-2); padding: .1rem .35rem; border-radius: 4px; }
+.atlas .codeblk { position: relative; }
+.atlas .codeblk .copy { position: absolute; top: .5rem; right: .5rem; min-height: 32px; padding: 0 .65rem; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; font-family: var(--f-hud); font-size: .6875rem; }
+.atlas .codeblk .lang { position: absolute; top: .7rem; right: 5.2rem; font-family: var(--f-hud); font-size: .625rem; color: var(--ink-3); }
+.atlas .note { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: .8rem; padding: 1rem 1.1rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--ground-2); }
+.atlas .note svg { width: 18px; height: 18px; color: var(--accent-ink); margin-top: .2rem; }
+.atlas .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.atlas .pn button { text-align: left; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; cursor: pointer; display: flex; flex-direction: column; gap: .2rem; color: inherit; }
+.atlas .pn button:hover { border-color: var(--line-2); }
+.atlas .pn button.nx { text-align: right; align-items: flex-end; }
+.atlas .dev-only { border-left: 0; }
+
+/* ── Production additions: landing ── */
+.atlas .dh-search { max-width: 560px; position: relative; }
+.atlas .mode-note { max-width: 36ch; }
+.atlas .path a { width: 100%; height: 100%; text-decoration: none; padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; color: inherit; min-height: 150px; transition: background .2s; }
+.atlas .path a:hover { background: var(--accent-wash); }
+.atlas .index li a { text-decoration: none; padding: .75rem 0; display: flex; flex-direction: column; gap: .2rem; color: inherit; border-bottom: 1px solid var(--line); }
+.atlas .index li a:hover b { color: var(--accent-ink); }
+@media (max-width: 900px) { .atlas .path a { min-height: 0; } }
+
+/* ── Production additions: the written article pages under /en/ ─────────
+   Each article is a hand-written document with its own component styles (command tables,
+   code fences, callouts). This sheet gives them the board's article layout and the world's
+   tokens: the docs list on the left, the prose in the middle, "On this page" on the right. */
+.atlas.docs-article {
+  --bg: var(--ground); --surface: var(--panel); --surface-2: var(--panel-2); --border: var(--line);
+  --text: var(--ink); --muted: var(--ink-3); --code-bg: var(--ground-2);
+}
+.atlas .dnav, .atlas .otp { top: calc(var(--gaia-nav-height, 64px) + 26px); max-height: calc(100vh - var(--gaia-nav-height, 64px) - 52px); overflow-y: auto; scrollbar-width: thin; }
+.atlas .dnav a { text-align: left; padding: .4rem .6rem; border-radius: 6px; font-size: .875rem; color: var(--ink-2); text-decoration: none; min-height: 34px; display: flex; align-items: center; }
+.atlas .dnav a:hover { color: var(--ink); background: var(--accent-wash); }
+.atlas .dnav a[aria-current="page"] { color: var(--ink); background: var(--panel-2); }
+.atlas .otp a.active { color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
+.atlas .otp-h { padding: 0 .6rem .4rem; }
+.atlas .prose { min-width: 0; max-width: 78ch; }
+.atlas .prose > section { display: flex; flex-direction: column; gap: 1.1rem; scroll-margin-top: calc(var(--gaia-nav-height, 64px) + 24px); }
+.atlas .prose [id] { scroll-margin-top: calc(var(--gaia-nav-height, 64px) + 24px); }
+.atlas .prose h1 { font-family: var(--d-family); font-weight: var(--d-weight); font-stretch: var(--d-stretch); letter-spacing: var(--d-track); font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); line-height: 1.08; margin: 0; text-wrap: balance; color: var(--ink); }
+.atlas .prose h2 { color: var(--ink); border: 0; padding: 0; }
+:root[data-world="arbor"] .atlas .prose h2 { font-family: var(--f-ui); font-stretch: 75%; font-weight: 600; }
+.atlas .prose h3 { font-family: var(--f-ui); font-weight: 600; color: var(--ink); line-height: 1.3; }
+.atlas .prose h4 { font-family: var(--f-ui); font-weight: 600; font-size: 1rem; color: var(--ink); margin: .25rem 0 0; }
+.atlas .prose p, .atlas .prose li { font-size: 1rem; }
+.atlas .prose ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: .35rem; }
+.atlas .prose strong { color: var(--ink); font-weight: 600; }
+.atlas .prose a:not([class]) { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.atlas .prose .page-eyebrow, .atlas .prose .eyebrow { font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); margin: 0; }
+.atlas .prose .page-lead, .atlas .prose .lead { font-size: clamp(1.08rem, 1rem + .35vw, 1.28rem); line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin: 0; }
+.atlas .prose pre { font-family: var(--f-hud); font-size: .8125rem; line-height: 1.7; color: var(--ink); background: oklch(0.12 0.006 75); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.15rem; overflow-x: auto; white-space: pre; margin: 0; }
+:root[data-world="arbor"] .atlas .prose pre { background: oklch(0.19 0.004 308); }
+.atlas .prose pre code { background: none; padding: 0; color: inherit; }
+.atlas .prose table { width: 100%; border-collapse: collapse; font-size: .9375rem; display: block; overflow-x: auto; }
+.atlas .prose th { text-align: left; font-family: var(--f-hud); font-weight: 400; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 0 1rem .75rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.atlas .prose td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.55; }
+.atlas .prose .toc-inline { display: none; }
+.atlas .otp .grp { font-family: var(--f-hud); font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: .9rem .6rem .3rem; }
+.atlas .otp a { text-decoration: none; display: block; }
+.atlas .otp a code { background: none; padding: 0; color: inherit; font-size: .8125rem; }
+.atlas .pn a { text-decoration: none; text-align: left; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .3rem; color: var(--ink); transition: border-color .2s, background .2s; }
+.atlas .pn a:hover { border-color: var(--line-2); background: var(--accent-wash); }
+.atlas .pn a.nx { text-align: right; align-items: flex-end; }
+.atlas.docs-article { --tier-basic: var(--accent-ink); --surface-hover: var(--panel-2); --font-mono: var(--f-hud); }
+@media (max-width: 760px) { .atlas .art { padding-block: 1rem 4rem; } .atlas .pn { grid-template-columns: 1fr; } }
+/* The article shell is static HTML (no view), so it restates the page-shell rules that
+   atlas.css keys on main[data-atlas-page]. */
+main.docs-article { max-width: none; margin: 0; padding: var(--gaia-nav-height, 60px) 0 0; width: 100%; min-height: 60vh; background: var(--ground); }
+body:has(main.docs-article) { background: var(--ground); }
+.atlas .prose .faq-question-text { flex: 1; min-width: 0; text-align: left; }
+@media (max-width: 1100px) { .atlas .prose .toc-inline { display: block; } }
+.atlas .prose .section { padding-block: 0; }
+.atlas .otp a { min-height: 0; line-height: 1.35; overflow-wrap: anywhere; }

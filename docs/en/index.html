@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gaia Docs</title>
-  <meta name="description" content="Technical documentation for Gaia — the open, evidence-backed skill registry for AI agents.">
+  <title>Docs: build with Gaia | Gaia Skill Tree</title>
+  <meta name="description" content="Documentation for the Gaia CLI and registry: install, scan and propose your skills, the skill hierarchy, named skills and Origin, evidence and trust, and the MCP server.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
-  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -33,52 +36,61 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
-  <script src="../js/ui.js?v=9.5.1"></script>
-  <main class="docs-home">
-    <header class="docs-home-hero">
-      <div><p class="docs-kicker">Docs / gaiaskilltree.com/en</p><h1>Build with Gaia</h1>
-        <p class="docs-lede" data-builder="Install the CLI, scan your agent repository, and propose the skills you find." data-developer="Reference for the CLI, the registry, and the curation pipeline.">Install the CLI, scan your agent repository, and propose the skills you find.</p>
-        <label class="docs-search">Search the docs <input type="search" id="docs-search" placeholder="Search by topic or command"></label>
+
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="docs" data-root="../">
+<!-- gaia:atlas-start -->
+<div class="wrap dh">
+        <div class="stack gap-3">
+          <div class="plate"><span class="pl-mark">Docs</span><i class="pl-sep"></i><span>gaiaskilltree.com/en</span><i class="pl-sep"></i><span>12 pages</span><i class="pl-rule"></i></div>
+          <h1 class="h1" id="docs-title" tabindex="-1">Build with Gaia</h1>
+          <p class="lede">Install the CLI, scan your agent repository, and put the skills you already have on the record.</p>
+          <label class="field dh-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span class="sr-only">Search the docs</span><input type="search" placeholder="Search the docs" value="" data-input="q" autocomplete="off"></label>
+        </div>
+        <div class="mode">
+          <span class="hud">Reading as</span>
+          <div class="seg" role="group" aria-label="Documentation mode">
+            <button type="button" data-act="mode" data-mode="builder" aria-pressed="true">Builder</button>
+            <button type="button" data-act="mode" data-mode="developer" aria-pressed="false">Developer</button>
+          </div>
+          <p class="fine mode-note">Plain steps and use cases. Switch to Developer for flags, schemas and the curation pipeline.</p>
+        </div>
       </div>
-      <div class="docs-mode"><span>Reading as</span><div role="group" aria-label="Documentation mode"><button type="button" data-docs-mode="builder" aria-pressed="true">Builder</button><button type="button" data-docs-mode="developer" aria-pressed="false">Developer</button></div><p data-builder="Plain steps and use cases. Switch to Developer for curation and audit tooling." data-developer="Technical guidance, including curation and audit tooling.">Plain steps and use cases. Switch to Developer for curation and audit tooling.</p></div>
-    </header>
-    <section aria-labelledby="start-title"><h2 id="start-title">Start here: five steps, in order</h2><ol class="docs-path">
-      <li><a href="getting-started.html#install"><span>1</span><b>Install</b><code>curl -fsSL https://gaiaskilltree.com/install.sh | sh</code><small>Python 3.10 or newer</small></a></li>
-      <li><a href="getting-started.html#init"><span>2</span><b>Initialise</b><code>gaia init --user &lt;handle&gt;</code><small>Set up your profile</small></a></li>
-      <li><a href="getting-started.html#scan"><span>3</span><b>Scan</b><code>gaia scan</code><small>Find skills in your repository</small></a></li>
-      <li><a href="getting-started.html#push"><span>4</span><b>Propose</b><code>gaia push --dry-run</code><small>Preview before submitting</small></a></li>
-      <li><a href="getting-started.html#tree"><span>5</span><b>See your tree</b><code>gaia tree</code><small>View your local tree</small></a></li>
-    </ol></section>
-    <section aria-labelledby="topics-title"><h2 id="topics-title">Explore the docs</h2><div class="docs-index">
-      <section class="docs-group"><h3>Start</h3><ul>
-        <li><a href="getting-started.html"><b>Getting started</b><span data-builder="Install the CLI and scan your repository." data-developer="Install, initialise, scan and submit for intake.">Install the CLI and scan your repository.</span></a></li>
-        <li><a href="cli-reference.html"><b>CLI reference</b><span data-builder="Commands and examples." data-developer="Commands, flags and options for the CLI.">Commands and examples.</span></a></li>
-        <li><a href="skill-hierarchy.html"><b>Skill hierarchy</b><span data-builder="How skills combine and stars are earned." data-developer="Types, branches and the star ladder.">How skills combine and stars are earned.</span></a></li>
-      </ul></section>
-      <section class="docs-group"><h3>Contribute</h3><ul>
-        <li><a href="contributing.html"><b>Contributing</b><span data-builder="Ways to contribute to the registry." data-developer="Intake and maintainer contribution workflows.">Ways to contribute to the registry.</span></a></li>
-        <li><a href="named-skills.html"><b>Named skills and Origin</b><span data-builder="Learn about named skills and attribution." data-developer="Named implementations and merit-derived Origin.">Learn about named skills and attribution.</span></a></li>
-        <li data-developer-only><a href="manual-curation-pipeline.html"><b>Manual curation pipeline</b><span data-builder="Curation workflow." data-developer="Review, evidence and ingestion workflows.">Curation workflow.</span></a></li>
-      </ul></section>
-      <section class="docs-group"><h3>Trust</h3><ul>
-        <li><a href="evidence-classes.html"><b>Evidence and trust</b><span data-builder="What counts as evidence." data-developer="Evidence types and grades.">What counts as evidence.</span></a></li>
-        <li data-developer-only><a href="timeline-audit.html"><b>Timeline audit and repair</b><span data-builder="Audit a timeline." data-developer="Audit and repair rank timelines.">Audit a timeline.</span></a></li>
-      </ul></section>
-      <section class="docs-group"><h3>Integrate</h3><ul>
-        <li><a href="mcp-server.html"><b>MCP server</b><span data-builder="Give your agent access to skills." data-developer="Skill Heaven summon and integration.">Give your agent access to skills.</span></a></li>
-        <li><a href="share-bundles.html"><b>Share bundles</b><span data-builder="Share your tree in a file." data-developer="Bundle format and install flow.">Share your tree in a file.</span></a></li>
-        <li><a href="fusion.html"><b>Skill fusion</b><span data-builder="Combine skills you hold." data-developer="Fusion recipes and local fusion.">Combine skills you hold.</span></a></li>
-      </ul></section>
-      <section class="docs-group"><h3>Help</h3><ul>
-        <li><a href="faq.html"><b>FAQ</b><span data-builder="Answers to common questions." data-developer="Answers linked to relevant documentation.">Answers to common questions.</span></a></li>
-      </ul></section>
-    </div><p id="docs-no-results" hidden>No matching pages. Try a command or topic.</p></section>
+      <div class="wrap stack gap-3">
+        <h2 class="h3">Start here: five commands, in order</h2>
+        <ol class="path"><li><a href="../en/getting-started.html#install"><span class="hud">1</span><b>Install</b><code>curl … | sh</code><span class="fine">Python 3.10 or newer.</span></a></li><li><a href="../en/getting-started.html#init"><span class="hud">2</span><b>Initialise</b><code>gaia init</code><span class="fine">Your handle, permanently.</span></a></li><li><a href="../en/getting-started.html#scan"><span class="hud">3</span><b>Scan</b><code>gaia scan</code><span class="fine">Finds skills you already hold.</span></a></li><li><a href="../en/getting-started.html#push"><span class="hud">4</span><b>Propose</b><code>gaia push</code><span class="fine">Sends structure to canon.</span></a></li><li><a href="../en/getting-started.html#tree"><span class="hud">5</span><b>See your tree</b><code>gaia tree</code><span class="fine">Renders it locally.</span></a></li></ol>
+      </div>
+      <div class="wrap index">
+        <div data-key="Start">
+            <h3>Start</h3>
+            <ul><li><a href="../en/getting-started.html"><b>Getting started</b><span class="small">Install the CLI and scan your repository.</span></a></li><li><a href="../en/cli-reference.html"><b>CLI reference</b><span class="small">Commands and examples.</span></a></li><li><a href="../en/skill-hierarchy.html"><b>Skill hierarchy</b><span class="small">How skills combine and stars are earned.</span></a></li></ul>
+          </div><div data-key="Contribute">
+            <h3>Contribute</h3>
+            <ul><li><a href="../en/contributing.html"><b>Contributing</b><span class="small">Ways to contribute to the registry.</span></a></li><li><a href="../en/named-skills.html"><b>Named skills and Origin</b><span class="small">Learn about named skills and attribution.</span></a></li></ul>
+          </div><div data-key="Trust">
+            <h3>Trust</h3>
+            <ul><li><a href="../en/evidence-classes.html"><b>Evidence and trust</b><span class="small">What counts as evidence.</span></a></li></ul>
+          </div><div data-key="Integrate">
+            <h3>Integrate</h3>
+            <ul><li><a href="../en/mcp-server.html"><b>MCP server</b><span class="small">Give your agent access to skills.</span></a></li><li><a href="../en/share-bundles.html"><b>Share bundles</b><span class="small">Share your tree in a file.</span></a></li><li><a href="../en/fusion.html"><b>Skill fusion</b><span class="small">Combine skills you hold.</span></a></li></ul>
+          </div><div data-key="Help">
+            <h3>Help</h3>
+            <ul><li><a href="../en/faq.html"><b>FAQ</b><span class="small">Answers to common questions.</span></a></li></ul>
+          </div>
+        
+      </div>
+<!-- gaia:atlas-end -->
   </main>
-  <div id="site-footer-mount"></div><script src="../js/site-footer.js?v=9.5.1"></script>
-  <script src="docs-home.js?v=9.5.1"></script>
+
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
+
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-docs.js?v=9.5.1" defer></script>
 </body>
 </html>

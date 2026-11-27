@@ -1158,7 +1158,6 @@ nav#site-nav {
     gap: 0.55rem;
   }
   #site-nav .nav-wordmark,
-  #site-nav .nav-breadcrumb,
   #site-nav .nav-gh {
     display: none;
   }
