@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-11-27T20:55:00Z",
+  "generatedAt": "2026-11-27T21:21:29Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -788,30 +788,11 @@
       ],
       "derivatives": [],
       "conditions": "",
-      "evidence": [
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        },
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        }
-      ],
+      "evidence": [],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-05-19",
-      "updatedAt": "2026-07-16",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -847,6 +828,18 @@
           "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
           "metaEpoch": "yggdrasil-ii",
           "migrationBatch": "yggdrasil-ii@2026-07-16"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:12Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:20Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
         }
       ],
       "cluster": 0,
@@ -13902,21 +13895,11 @@
       "prerequisites": [],
       "derivatives": [],
       "conditions": "",
-      "evidence": [
-        {
-          "class": "B",
-          "source": "https://github.com/ruvnet/ruflo",
-          "evaluator": "mbtiongson1",
-          "date": "2026-05-19",
-          "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-          "type": "github-stars",
-          "trustNumber": 50.0
-        }
-      ],
+      "evidence": [],
       "knownAgents": [],
       "status": "provisional",
       "createdAt": "2026-05-19",
-      "updatedAt": "2026-06-21",
+      "updatedAt": "2026-11-28",
       "version": "0.1.0",
       "timeline": [
         {
@@ -13938,6 +13921,12 @@
           "action": "evidence_graded",
           "contributor": "unknown",
           "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as C (trustNumber: 50.0)"
+        },
+        {
+          "timestamp": "2026-11-27T21:21:05Z",
+          "action": "evidence_removed",
+          "contributor": "mbtiongson1",
+          "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
         }
       ],
       "cluster": 3,
