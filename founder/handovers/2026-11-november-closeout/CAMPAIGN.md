@@ -231,6 +231,8 @@ Lead reading, applied: the canvas at `https://claude.ai/artifact/8LmXZkYNH2Hggis
 
 > Big design fork incoming. Arbor was initially green. Have blender and atlas lanes use a different approach: arbor uses heaven and hell colors (and ultra) instead using /impeccable. This means hell is correct--standard (green) is wrong. These are design tokens only probably, but please check canonical reference prismatic colors for heaven in gaia-skill-heaven and then mention to our leads.
 
+Lead reading, applied: Arbor's green standard palette is retired; Arbor's default is Heaven, with Hell (already correct) and Ultra. Canonical values read from `gaia-skill-heaven@39b6489` (`packages/site/DESIGN.md`, `src/styles/system.css`); one conflict there (Hell surface hue rose in DESIGN.md vs amber in system.css) is flagged to the founder. Instruction to both leads: `lanes/ARBOR-PALETTE.update.md`.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
