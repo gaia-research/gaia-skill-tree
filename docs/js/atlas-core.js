@@ -37,8 +37,24 @@
     pageRoot = String(value || '');
   }
 
+  /**
+   * A site path made relative to this page, or an absolute http(s) address unchanged. Paths can
+   * come from data (a report's url in posts.json), so any other scheme (javascript:, data:)
+   * and protocol-relative forms are refused: they resolve to the page root instead.
+   */
   function url(path) {
-    return pageRoot + String(path).replace(/^\//, '');
+    const text = String(path == null ? '' : path).replace(/[\u0000-\u0020\u007f]+/g, '');
+    if (/^https?:\/\//i.test(text)) return text;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(text) || text.indexOf('//') === 0 || text.indexOf('\\') >= 0) return pageRoot || './';
+    return pageRoot + text.replace(/^\//, '');
+  }
+
+  /** The two subject ids of an applicable Arbor edge, or null when the record is malformed. */
+  function edgeEnds(edge) {
+    const pair = edge && edge.pairApplicable && edge.pair;
+    const from = pair && pair.from && pair.from.id;
+    const to = pair && pair.to && pair.to.id;
+    return typeof from === 'string' && from && typeof to === 'string' && to ? { from: from, to: to } : null;
   }
 
   // ── Escaped templating ─────────────────────────────────────────────────
@@ -550,6 +566,8 @@
       let evidenceRows = 0;
       Object.keys(named.buckets || {}).forEach(function (bucket) {
         (named.buckets[bucket] || []).forEach(function (entry) {
+          // A record without an id cannot be addressed, linked or sorted: it is skipped.
+          if (!entry || typeof entry.id !== 'string' || !entry.id) return;
           const level = levelNum(entry.level);
           const generic = entry.genericSkillRef || bucket;
           const parts = String(entry.id || '').split('/');
@@ -622,6 +640,7 @@
     html: html,
     raw: raw,
     esc: esc,
+    edgeEnds: edgeEnds,
     copyButton: copyButton,
     morph: morph,
     define: define,

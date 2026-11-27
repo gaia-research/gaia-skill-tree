@@ -60,7 +60,7 @@
     return 'other';
   }
 
-  function eventsOf(skill, named, out) {
+  function eventsOf(skill, named, out, awaiting) {
     if (!Array.isArray(skill.timeline)) return;
     skill.timeline.forEach(function (t) {
       const stamp = String(t.timestamp || t.date || '');
@@ -68,7 +68,8 @@
       const iso = Number.isFinite(parsed) ? new Date(parsed).toISOString() : '';
       const change = rankChange(t);
       const family = classify(t, change);
-      const publicName = named && !!iso && rank(skill.level) >= 2
+      // A record awaiting classification is never named, whatever level or history it carries.
+      const publicName = named && !awaiting && !!iso && rank(skill.level) >= 2
         && !!change && change.every(function (value) { return value >= 2; })
         && /^[\w-]+\/[\w.-]+$/.test(skill.id);
       out.push({
@@ -90,10 +91,12 @@
     const seen = {};
     let all = [];
     Object.keys(named.buckets || {}).forEach(function (k) { all = all.concat(named.buckets[k] || []); });
+    const awaiting = {};
+    (named.awaitingClassification || []).forEach(function (s) { if (s && s.id) awaiting[s.id] = true; });
     all.concat(named.awaitingClassification || []).forEach(function (s) {
-      if (!s || !s.id || seen[s.id]) return;
+      if (!s || typeof s.id !== 'string' || !s.id || seen[s.id]) return;
       seen[s.id] = true;
-      eventsOf(s, true, events);
+      eventsOf(s, true, events, awaiting[s.id] === true);
     });
     events.sort(function (a, b) { return a.iso === b.iso ? 0 : (a.iso > b.iso ? -1 : 1); });
     const reports = {};

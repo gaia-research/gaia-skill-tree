@@ -37,9 +37,10 @@
       subjects.forEach(function (s) { pinned[s.id] = true; });
       const relCount = {};
       (parts[3].edges || []).forEach(function (edge) {
-        if (!edge.pairApplicable || !edge.pair || !pinned[edge.pair.from.id] || !pinned[edge.pair.to.id]) return;
-        relCount[edge.pair.from.id] = (relCount[edge.pair.from.id] || 0) + 1;
-        relCount[edge.pair.to.id] = (relCount[edge.pair.to.id] || 0) + 1;
+        const ends = A.edgeEnds(edge);
+        if (!ends || !pinned[ends.from] || !pinned[ends.to]) return;
+        relCount[ends.from] = (relCount[ends.from] || 0) + 1;
+        relCount[ends.to] = (relCount[ends.to] || 0) + 1;
       });
       return { reg: reg, subjects: subjects, relCount: relCount };
     });

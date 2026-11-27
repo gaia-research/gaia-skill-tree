@@ -61,7 +61,8 @@
       const known = {};
       subjects.forEach(function (s) { known[s[0]] = true; });
       const relations = (parts[3].edges || []).filter(function (edge) {
-        return edge.pairApplicable && edge.pair && known[edge.pair.from.id] && known[edge.pair.to.id];
+        const ends = A0.edgeEnds(edge);
+        return !!ends && known[ends.from] && known[ends.to];
       }).map(function (edge) { return [edge.relation, edge.pair.from.id, edge.pair.to.id]; });
       return { nodes: nodes, subjects: subjects, relations: relations };
     });

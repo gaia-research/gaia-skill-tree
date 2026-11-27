@@ -58,7 +58,8 @@
       const pinned = {};
       subjects.forEach(function (s) { pinned[s.id] = true; });
       const relations = (parts[3].edges || []).filter(function (edge) {
-        return edge.pairApplicable && edge.pair && pinned[edge.pair.from.id] && pinned[edge.pair.to.id];
+        const ends = A.edgeEnds(edge);
+        return !!ends && pinned[ends.from] && pinned[ends.to];
       }).map(function (edge) {
         const from = edge.pair.from.id;
         const to = edge.pair.to.id;

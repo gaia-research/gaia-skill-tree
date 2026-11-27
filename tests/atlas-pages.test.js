@@ -50,6 +50,13 @@ test('page-relative URLs follow the page root', async () => {
   assert.ok(!/href="\/(?!\/)/.test(deep), 'no root-absolute links in a built page');
 });
 
+// The registry the leaderboard joins its rows to: a row is drawn only when the registry's
+// current record for that skill is public.
+function registryFiles(levels) {
+  const bucket = Object.keys(levels).map((id) => ({ id, contributor: id.split('/')[0], level: levels[id], genericSkillRef: 'one' }));
+  return { 'graph/gaia.json': { skills: [{ id: 'one', name: 'One' }] }, 'graph/named/index.json': { buckets: { one: bucket } } };
+}
+
 test('the leaderboard draws graded named skills only and never a holder at one star', async () => {
   const rows = [
     { id: 'alpha/top', trustMagnitude: 120, grade: 'A', level: '4★', origin: true, branch: 'suite', typeBreakdown: { 'repo-own': 120 } },
@@ -57,10 +64,16 @@ test('the leaderboard draws graded named skills only and never a holder at one s
     { id: 'hidden/awakened', trustMagnitude: 13, grade: 'ungraded', level: '1★', origin: true, branch: 'standard', typeBreakdown: {} },
     { id: 'hidden/graded-awakened', trustMagnitude: 25, grade: 'C', level: '1★', origin: true, branch: 'standard', typeBreakdown: {} },
   ];
-  const A = context(['atlas-core.js', 'atlas-leaderboard.js'], { files: { 'api/v1/leaderboard.json': { generatedAt: '2026-01-02T00:00:00Z', rows } } }).GaiaAtlas;
+  rows.push({ id: 'stale/demoted', trustMagnitude: 90, grade: 'B', level: '3★', origin: false, branch: 'standard', typeBreakdown: {} });
+  rows.push({ id: 'ghost/unknown', trustMagnitude: 80, grade: 'B', level: '3★', origin: false, branch: 'standard', typeBreakdown: {} });
+  rows.push({ trustMagnitude: 70, grade: 'B', level: '3★' });
+  const files = Object.assign({ 'api/v1/leaderboard.json': { generatedAt: '2026-01-02T00:00:00Z', rows } },
+    registryFiles({ 'alpha/top': '4★', 'beta/named': '2★', 'hidden/awakened': '1★', 'hidden/graded-awakened': '1★', 'stale/demoted': '1★' }));
+  const A = context(['atlas-core.js', 'atlas-leaderboard.js'], { files }).GaiaAtlas;
   const out = await A.renderStatic('leaderboard', '');
   assert.ok(out.includes('alpha/top') && out.includes('beta/named'));
   assert.ok(!out.includes('hidden/') && !out.includes('awakened'), 'one-star rows are left out with their holders');
+  assert.ok(!out.includes('stale/') && !out.includes('ghost/'), 'a row the registry no longer shows as public is left out, and so is one it does not know');
   assert.ok(out.includes('2 graded skills'));
   assert.ok(!out.includes('2026'), 'a built page carries no build date');
 });
@@ -68,7 +81,7 @@ test('the leaderboard draws graded named skills only and never a holder at one s
 test('an admitted, unresolved challenge marks the skill as contested', async () => {
   const rows = [{ id: 'alpha/top', trustMagnitude: 120, grade: 'A', level: '4★', origin: true, branch: 'suite', typeBreakdown: {} }];
   const sandbox = context(['atlas-core.js', 'atlas-leaderboard.js'], {
-    files: { 'api/v1/leaderboard.json': { rows } },
+    files: Object.assign({ 'api/v1/leaderboard.json': { rows } }, registryFiles({ 'alpha/top': '4★' })),
     globals: {
       GaiaTrustLifecycle: { components: { challengeMark: () => '<svg data-mark></svg>' } },
       GaiaChallenges: {

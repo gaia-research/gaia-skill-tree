@@ -381,6 +381,8 @@
   }
 
   function open(skill, from) {
+    // Only a public record has a share view, however open() is reached.
+    if (!skill || typeof skill.id !== 'string' || skill.redacted || !(skill.lv >= 2)) return;
     if (host) close();
     plate = toPlate(skill);
     state = { confirm: plate.lv >= 2, readme: 'closed', dl: false, toast: '' };
@@ -426,7 +428,7 @@
     const id = button.getAttribute('data-skill-id');
     A.registry().then(function (registry) {
       const skill = registry.byId[id];
-      if (skill && !skill.redacted && skill.lv >= 2) open(skill, button);
+      if (skill) open(skill, button);
     }).catch(function () { /* without the registry there is no card to draw */ });
   });
 

@@ -30,9 +30,14 @@
     return (frac <= 1 ? 1 : frac <= 2 ? 2 : frac <= 5 ? 5 : 10) * power;
   }
 
-  function shapeRows(data) {
+  // The leaderboard projection is not the authority on who may be named: a row is drawn only
+  // when the registry's current record for that skill is public (named, two stars or more).
+  function shapeRows(data, reg) {
     return (data.rows || []).filter(function (row) {
-      return GRADE_ORDER[row.grade] !== undefined && A.levelNum(row.level) >= 2;
+      if (!row || typeof row.id !== 'string' || row.id.indexOf('/') < 1) return false;
+      const current = reg && reg.byId[row.id];
+      return !!current && !current.redacted && current.lv >= 2
+        && GRADE_ORDER[row.grade] !== undefined && A.levelNum(row.level) >= 2;
     }).map(function (row) {
       const slash = row.id.indexOf('/');
       return {
@@ -276,9 +281,9 @@
     }
 
     return {
-      load: function () { return A.load('leaderboard'); },
+      load: function () { return Promise.all([A.load('leaderboard'), A.registry()]).then(function (parts) { return { board: parts[0], reg: parts[1] }; }); },
       state: function (data) {
-        return { rows: shapeRows(data), updated: data.generatedAt || '', loaded: true, failed: false, tab: 'all', q: '', contribs: [], grade: 'all', sort: 'tm', grouped: true, msOpen: false, msq: '', tip: null, shown: PAGE, contested: null };
+        return { rows: shapeRows(data.board, data.reg), updated: data.board.generatedAt || '', loaded: true, failed: false, tab: 'all', q: '', contribs: [], grade: 'all', sort: 'tm', grouped: true, msOpen: false, msq: '', tip: null, shown: PAGE, contested: null };
       },
       render: render,
       mounted: mounted,

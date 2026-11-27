@@ -51,7 +51,12 @@
         });
       });
       rows.sort(function (a, b) { return b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug); });
-      const ledger = (parts[1].rows || []).filter(function (r) { return A.levelNum(r.currentStars) >= 2; }).map(function (r) {
+      // The ledger projection is not the authority on who may be named: a row is listed only
+      // when the registry's current record for that skill is public (named, two stars or more).
+      const ledger = (parts[1].rows || []).filter(function (r) {
+        const current = r && typeof r.skillId === 'string' ? reg.byId[r.skillId] : null;
+        return !!current && !current.redacted && current.lv >= 2 && A.levelNum(r.currentStars) >= 2;
+      }).map(function (r) {
         return { id: r.skillId, tm: r.tm || 0, gr: GRADE_NAME[r.grade] && r.grade !== '-' ? r.grade : '-', lv: A.levelNum(r.currentStars), br: r.branch || 'standard', o: r.origin === true };
       }).sort(function (a, b) { return b.tm - a.tm || a.id.localeCompare(b.id); });
       return {

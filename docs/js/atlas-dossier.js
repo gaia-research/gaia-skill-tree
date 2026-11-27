@@ -59,7 +59,8 @@
       const row = (parts[1].rows || []).filter(function (r) { return r.id === id; })[0];
       const subject = (parts[2].subjects || []).filter(function (s) { return s.id === id && s.applicable; })[0] || null;
       const relations = (parts[3].edges || []).filter(function (edge) {
-        return edge.pairApplicable && edge.pair && (edge.pair.from.id === id || edge.pair.to.id === id);
+        const ends = A.edgeEnds(edge);
+        return !!ends && (ends.from === id || ends.to === id);
       }).map(function (edge) {
         const other = edge.pair.from.id === id ? edge.pair.to.id : edge.pair.from.id;
         const otherSkill = reg.byId[other];

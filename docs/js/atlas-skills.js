@@ -44,8 +44,9 @@
       (parts[1].subjects || []).forEach(function (s) { if (s.applicable) pinned[s.id] = true; });
       const relCount = {};
       (parts[2].edges || []).forEach(function (edge) {
-        if (!edge.pairApplicable || !edge.pair) return;
-        [edge.pair.from.id, edge.pair.to.id].forEach(function (id) { relCount[id] = (relCount[id] || 0) + 1; });
+        const ends = A.edgeEnds(edge);
+        if (!ends) return;
+        [ends.from, ends.to].forEach(function (id) { relCount[id] = (relCount[id] || 0) + 1; });
       });
       const skills = reg.ranked.map(function (s) {
         const generic = reg.generics[s.g] || {};
