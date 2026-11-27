@@ -5743,126 +5743,126 @@
       "kind": "unbacked-star-demotion",
       "targetId": "majiayu000/edge-model-compression",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-001: Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
+      "notes": "HOLD-001: Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "receipt": "hold-2026-11-HOLD-001"
     },
     {
       "kind": "unbacked-star-demotion",
       "targetId": "kishorkukreja/inventory-optimization",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-002: Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
+      "notes": "HOLD-002: Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "receipt": "hold-2026-11-HOLD-002"
     },
     {
       "kind": "unbacked-star-demotion",
       "targetId": "jpoutrin/create-plugin",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-003: Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
+      "notes": "HOLD-003: Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "receipt": "hold-2026-11-HOLD-003"
     },
     {
       "kind": "unbacked-star-demotion",
       "targetId": "cis2042/product-design-harness",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-004: Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
+      "notes": "HOLD-004: Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "receipt": "hold-2026-11-HOLD-004"
     },
     {
       "kind": "unbacked-star-demotion",
       "targetId": "yylo-dev/plan-ledger-tasks-yylo",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-005: Retain stored 2★; prepare an individual WHY/evidence dossier and seek a fresh decision. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
+      "notes": "HOLD-005: Retain stored 2★; do not execute the proposed 1★ rank change. Published 1★ remains the grade-ceiling projection; retaining stored 2★ does not change it. | No material defect establishes demotion; projection clamp is not stored-rank authority. Individual evidence and WHY review is required, not popularity-only inference.",
       "receipt": "hold-2026-11-HOLD-005"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "emilkowalski/apple-design",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-007: Candidate Calibrate 2★ -> 4★ (after resolving ['star-gate']); dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-007: Retain stored 2★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-007"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "emilkowalski/emil-design-eng",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-008: Candidate Calibrate 2★ -> 4★ (after resolving ['star-gate']); dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-008: Retain stored 2★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-008"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/deepchem",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-009: Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-009: Retain stored 1★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-009"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/pymc",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-010: Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-010: Retain stored 1★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-010"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/pytorch-lightning",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-011: Candidate Calibrate 1★ -> 2★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
+      "notes": "HOLD-011: Retain stored 1★; do not execute the proposed 2★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-011"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/qiskit",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-012: Candidate Calibrate 1★ -> 2★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
+      "notes": "HOLD-012: Retain stored 1★; do not execute the proposed 2★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-012"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/scanpy",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-013: Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
+      "notes": "HOLD-013: Retain stored 1★; do not execute the proposed 3★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-013"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/stable-baselines3",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-014: Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
+      "notes": "HOLD-014: Retain stored 1★; do not execute the proposed 3★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-014"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/torch-geometric",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-015: Candidate Calibrate 1★ -> 4★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-015: Retain stored 1★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-015"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "k-dense-ai/transformers",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-016: Candidate Calibrate 1★ -> 3★; dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
+      "notes": "HOLD-016: Retain stored 1★; do not execute the proposed 3★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 3★: verify concrete live blob and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-016"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "laravel/upgrade-laravel-v13",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-017: Candidate Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link']); dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-017: Retain stored 1★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-017"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "pexp13/sentiment-analysis",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-021: Candidate Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status']); dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
+      "notes": "HOLD-021: Retain stored 1★; do not execute the proposed 4★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 4★: verify attributable live usage, grade and live blob; verify derived Origin if Unique.",
       "receipt": "hold-2026-11-HOLD-021"
     },
     {
       "kind": "tolerated-promotion-candidate",
       "targetId": "xquik-dev/hermes-tweet",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-022: Candidate Calibrate 1★ -> 2★ (after resolving ['calibrate-status']); dossier and gate verification first, then a fresh decision; no rank authorization. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
+      "notes": "HOLD-022: Retain stored 1★; do not execute the proposed 2★ rank change. | Preflight/TM and HTTP liveness do not establish all rank-specific gates; 2★: no blob gate; verify status and evidence provenance.",
       "receipt": "hold-2026-11-HOLD-022"
     },
     {
