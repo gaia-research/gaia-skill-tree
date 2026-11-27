@@ -1,6 +1,6 @@
 # P2-META — update 1: Steward #2524 handover (2026-11-28)
 
-Read `P2-META.brief.md` first; this update adds to it. Authority: founder, 2026-11-27 ~23:50 PST ("You will be picking it up and polishing it before handing it over to the Neon agy team") and 2026-11-28 ~01:20 PST (answers recorded in `CAMPAIGN.md` §Founder rulings).
+Read `P2-META.brief.md` first; this update adds to it. Authority: founder, 2026-11-27 ~23:50 PST ("You will be picking it up and polishing it before handing it over to the Neon agy team") and 2026-11-28 ~03:50 PST (answers recorded in `CAMPAIGN.md` §Founder rulings).
 
 ## What changed under you
 
