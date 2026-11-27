@@ -80,7 +80,8 @@
     }
 
     function grouping(state, list) {
-      if (!state.grouped || compact) return list.map(function (row) { return { r: row, n: 1, mem: [row] }; });
+      // Home's compact chart groups too: one bar for a contributor's skills that share a grade and score.
+      if (!state.grouped) return list.map(function (row) { return { r: row, n: 1, mem: [row] }; });
       const groups = {};
       const order = [];
       list.forEach(function (row) {
@@ -129,7 +130,7 @@
         const row = v.r;
         const tm = tmOf(state, row);
         const height = Math.max(3, Math.round(tm / top * H));
-        const label = row.name + (v.n > 1 ? ' x' + v.n : '');
+        const label = '/' + row.name + (v.n > 1 ? ' x' + v.n : '');
         const aria = row.id + ', ' + row.lv + ' stars, ' + tm.toFixed(1) + ' Trust Magnitude, grade ' + row.g + (row.o ? ', Origin' : '') + (v.n > 1 ? ', grouped with ' + (v.n - 1) + ' more' : '');
         return html`<a class="bar ${rankCls(row)} ${height < 34 ? 'sm' : ''}" href="${A.href('dossier', { id: row.id })}" style="height: ${height}px" aria-label="${aria}" data-bar="${index}">
           <span class="av">${avatarMarkup(row, 24)}</span><span class="nm${height >= 72 ? '' : ' out'}">${label}</span>
@@ -142,7 +143,7 @@
         const row = v.r;
         const typeLabel = (TYPES.filter(function (t) { return t[0] === state.tab; })[0] || [])[1];
         tip = html`<div class="tip" style="left: ${state.tip.x}px" role="status">
-          <b>${row.name}</b><span class="fine">${row.id}</span>
+          <b>/${row.name}</b><span class="fine">@${row.c}</span>
           <div class="r"><span>Stars</span><span>${row.lv}★</span></div>
           <div class="r"><span>${state.tab === 'all' ? 'Trust Magnitude' : 'TM, ' + typeLabel}</span><span>${tmOf(state, row).toFixed(2)}</span></div>
           <div class="r"><span>Overall Trust Grade</span><span>${GRADE_NAME[row.g]} (${row.g})</span></div>
@@ -199,8 +200,8 @@
           const row = v.r;
           return html`<div class="tr trl ${rankCls(row)}" role="row">
             <span class="num" role="cell">${i + 1}</span>
-            <span class="who" role="cell"><span class="av">${avatarMarkup(row, 28)}</span><a class="c trl-link" href="${A.href('dossier', { id: row.id })}">${row.name}${v.n > 1 ? ' x' + v.n : ''}</a>${contestMark(state, v, 'lbx-rowmark')}</span>
-            <span class="c hc" role="cell">${row.c}</span>
+            <span class="who" role="cell"><span class="av">${avatarMarkup(row, 28)}</span><a class="c trl-link" href="${A.href('dossier', { id: row.id })}">/${row.name}${v.n > 1 ? ' x' + v.n : ''}</a>${contestMark(state, v, 'lbx-rowmark')}</span>
+            <span class="c hc" role="cell">@${row.c}</span>
             <span class="stz" role="cell"><i></i>${row.lv}★</span>
             <span class="num" role="cell">${row.g}</span>
             <span class="hc ori" role="cell">${row.o ? 'Origin' : ''}</span>
