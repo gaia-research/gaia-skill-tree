@@ -170,7 +170,7 @@
       <span class="fine">${s.title || ''}</span>
       ${holder(s)}
       ${arbor ? html`<span class="hud">${pinLabel(s)}</span>` : html`<span class="row gap-1 wrapx"><span class="rk" data-l="${s.lv}" data-b="${branch}">${A.rankName(s.lv, s.br)}</span><span class="metal gr-sm" data-g="${s.gr || '-'}">${s.gr || '-'}</span></span>`}
-      ${arbor || s.redacted || s.lv < 2 ? '' : html`<button class="pc-share plaque__share-btn" type="button" data-skill-id="${s.id}" data-skill-name="${s.title || s.slug}" data-handle="${s.c}" data-og="${A.url('og/' + s.c + '/' + s.slug + '.svg')}" aria-label="Share the /${s.slug} plaque">${LINK}Share plaque</button>`}
+      ${arbor || s.redacted || s.lv < 2 ? '' : html`<button class="pc-share plaque__share-btn" type="button" data-skill-id="${s.id}" aria-label="Share the /${s.slug} plaque">${LINK}Share plaque</button>`}
     </div>`;
   }
 

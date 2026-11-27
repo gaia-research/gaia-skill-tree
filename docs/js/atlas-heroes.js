@@ -81,7 +81,7 @@
           : html`<div class="fu" title="${FUSION_TIP}"><span class="hud">Fusion Score</span><span class="v">${score}</span><span class="hud">${sub}</span></div>`}
         <div class="acts">
           <a class="btn btn-gold" href="${A.href('dossier', { id: p.id })}">View skill entry</a>
-          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="${p.id}" data-skill-name="${p.title || p.slug}" data-handle="${p.c}" data-og="${A.url('og/' + p.c + '/' + p.slug + '.svg')}" aria-label="Share the /${p.slug} plaque">${LINK}Share plaque</button>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="${p.id}" aria-label="Share the /${p.slug} plaque">${LINK}Share plaque</button>
         </div>
       </div>
     </article>`;

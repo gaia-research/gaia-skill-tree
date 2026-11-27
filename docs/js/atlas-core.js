@@ -565,6 +565,8 @@
           // The day the registry last changed: the newest updatedAt among named skills. Not the
           // file's generatedAt, which moves on every build and would restamp every built page.
           snapshot: skills.reduce(function (latest, skill) { return skill.updated > latest ? skill.updated : latest; }, '').slice(0, 10),
+          // When the data files were last generated. Shown only by a live page (see snapshot above).
+          generated: String(graph.generatedAt || named.generatedAt || '').slice(0, 10),
           generics: (graph.skills || []).length,
           named: skills.length,
           contributors: Object.keys(contributors).length,

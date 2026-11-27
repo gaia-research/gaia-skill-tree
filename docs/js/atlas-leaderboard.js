@@ -95,7 +95,7 @@
       const head = compact
         ? html`<div class="lbx-head"><h2 class="h2">Leaderboard</h2><a class="btn btn-ghost" href="${A.href('leaderboard')}">Full leaderboard ${ARROW}</a></div>`
         : html`<div class="stack gap-2">
-            <div class="plate"><span class="pl-mark">Standing</span><i class="pl-sep"></i><span>Trust Magnitude, by named skill</span><i class="pl-sep"></i><span>${state.rows.length} graded skills${api.live && state.updated ? ' · built ' + A.fmtDate(state.updated) : ''}</span><i class="pl-rule"></i></div>
+            <div class="plate"><span class="pl-mark">Standing</span><i class="pl-sep"></i><span>Trust Magnitude, by named skill</span><i class="pl-sep"></i><span>${state.rows.length} graded skills${api.live && state.updated ? ' · updated ' + A.fmtDate(state.updated) : ''}</span><i class="pl-rule"></i></div>
             <h1 class="h1" id="lbx-title" tabindex="-1">Leaderboard</h1>
             <p class="lede">Every graded named skill, one bar each. Height is Trust Magnitude, colour is the skill's current star rank, and the golden wreath marks Origin.</p>
           </div>`;

@@ -87,7 +87,7 @@
     </div>`;
   }
 
-  function hero(state, world) {
+  function hero(state, world, live) {
     const c = state.reg.counts;
     const arbor = world === 'arbor';
     const focus = state.example;
@@ -109,7 +109,7 @@
           <div class="show-sm-wx stack gap-1"><span class="hud">Runtime weather</span>${weatherControl(state)}</div>
         </div>`
       : html`<div class="hero-col">
-          <div class="plate enter"><span class="pl-mark">Plate I</span><i class="pl-sep"></i><span>The World Tree</span><i class="pl-sep"></i><span>Snapshot ${A.fmtDate(c.snapshot)}</span><i class="pl-rule"></i></div>
+          <div class="plate enter"><span class="pl-mark">Plate I</span><i class="pl-sep"></i><span>The World Tree</span><i class="pl-sep"></i><span>Updated ${A.fmtDate(live && c.generated ? c.generated : c.snapshot)}</span><i class="pl-rule"></i></div>
           <h1 class="display hero-title enter enter-1" id="home-title" tabindex="-1">Gaia<span class="gold-line">Skill Tree</span></h1>
           <p class="lede enter enter-2">See what agents can do, who proved it first, and the evidence behind every claim.</p>
           <a class="search-cta enter enter-3" href="${A.href('skills')}" data-act="search">${LENS}<span>Search ${c.generics} capabilities and ${c.named} named skills</span><span class="kbd">⌘K</span></a>
@@ -179,7 +179,7 @@
           <span class="rk" data-l="5" data-b="${unique ? 'unique' : 'suite'}">${rank} · 5★</span>
           <span class="row gap-1"><span class="metal" data-g="${s.gr}">${s.gr} · ${(s.tm || 0).toFixed(2)}</span></span>
         </div>
-        <button class="ped-share plaque__share-btn" type="button" data-skill-id="${s.id}" data-skill-name="${s.title || s.slug}" data-handle="${s.c}" data-og="${A.url('og/' + s.c + '/' + s.slug + '.svg')}" aria-label="Share the /${s.slug} plaque">${LINK}Share plaque</button>
+        <button class="ped-share plaque__share-btn" type="button" data-skill-id="${s.id}" aria-label="Share the /${s.slug} plaque">${LINK}Share plaque</button>
       </div>`;
     });
     const fours = c.levels[4] || 0;
@@ -434,7 +434,7 @@
     const world = api.world;
     const arborWorld = world === 'arbor';
     return {
-      top: html`${hero(state, world)}
+      top: html`${hero(state, world, api.live)}
         ${arborWorld ? html`<div class="fade" data-key="arbor">${arbor(state)}</div>` : html`<div class="fade" data-key="ygg">${hall(state)}<section class="section section-flush" aria-label="Leaderboard">${api.parts.lb.render()}</section></div>`}
         ${begin(state, world)}
         ${arborWorld ? '' : review()}`,

@@ -169,7 +169,7 @@
             ? html`<span class="unknown">No public install path on record</span>`
             : html`<button class="btn btn-solid" type="button" data-act="copyInstall">${state.copied ? 'Copied: ' + command : 'Copy install command'}</button>`}
           <button class="btn btn-ghost" type="button" data-act="swapLens">${arbor ? 'See its standing in Yggdrasil' : 'See its behavior in Arbor'}</button>
-          ${arbor ? '' : html`<button class="btn btn-quiet share-quiet plaque__share-btn" type="button" data-skill-id="${s.id}" data-skill-name="${s.title || s.slug}" data-handle="${s.c}" data-og="${A.url('og/' + s.c + '/' + s.slug + '.svg')}">${LINK}Share plaque</button>`}
+          ${arbor ? '' : html`<button class="btn btn-quiet share-quiet plaque__share-btn" type="button" data-skill-id="${s.id}">${LINK}Share plaque</button>`}
         </div>
         ${/^https:\/\//.test(github) ? html`<a class="hud src-link" href="${github}" rel="noopener">${github.replace(/^https?:\/\//, '')}</a>` : ''}
       </div>
