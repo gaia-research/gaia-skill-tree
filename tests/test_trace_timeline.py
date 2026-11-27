@@ -71,9 +71,11 @@ def _stepanoskiShape():
 
 def test_placeholder_superseded_leaves_one_sourced_transition(tmp_path, monkeypatch):
     treePath = _setup(tmp_path, monkeypatch, _stepanoskiShape())
-    assert tt.drifting_skills() == [SKILL]
+    # A candidate alone is not drift: batch runs must not churn on it.
+    assert tt.drifting_skills() == []
+    assert [c[0] for c in tt.supersessionCandidates()] == [SKILL]
 
-    changed, log = tt.reconcile(SKILL, apply=True)
+    changed, log = tt.reconcile(SKILL, apply=True, supersede=True)
     assert changed == 1
     assert any("superseded" in line for line in log)
 
@@ -96,7 +98,7 @@ def test_placeholder_superseded_leaves_one_sourced_transition(tmp_path, monkeypa
 def test_dry_run_does_not_write(tmp_path, monkeypatch):
     treePath = _setup(tmp_path, monkeypatch, _stepanoskiShape())
     before = treePath.read_text(encoding="utf-8")
-    changed, _ = tt.reconcile(SKILL, apply=False)
+    changed, _ = tt.reconcile(SKILL, apply=False, supersede=True)
     assert changed == 1
     assert treePath.read_text(encoding="utf-8") == before
 
@@ -159,7 +161,7 @@ def test_repeated_transition_removes_only_when_documented_chain_complete(tmp_pat
         ("2026-09-09T00:00:00Z", "demote", "Calibrated level from 3★ to 1★"),
     ]
     treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
-    tt.reconcile(SKILL, apply=True)
+    tt.reconcile(SKILL, apply=True, supersede=True)
     tree = json.loads(treePath.read_text(encoding="utf-8"))
     demotes = [e["timestamp"] for e in tree["timeline"] if e["action"] == "demote"]
     assert demotes == ["2026-06-01T00:00:00Z", "2026-09-09T00:00:00Z"]
@@ -208,9 +210,10 @@ def test_full_undocumented_repeated_cycle_keeps_both_placeholders(tmp_path, monk
     treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="3★", mdEvents=mdEvents)
     before = treePath.read_text(encoding="utf-8")
     assert tt.supersededSynth(SKILL, timeline, "3★") == []
-    changed, _ = tt.reconcile(SKILL, apply=True)
-    assert changed == 0
-    assert treePath.read_text(encoding="utf-8") == before
+    for flag in (False, True):
+        changed, _ = tt.reconcile(SKILL, apply=True, supersede=flag)
+        assert changed == 0
+        assert treePath.read_text(encoding="utf-8") == before
 
 
 def test_same_timestamp_placeholder_does_not_suppress_registry_backfill(tmp_path, monkeypatch):
@@ -224,7 +227,7 @@ def test_same_timestamp_placeholder_does_not_suppress_registry_backfill(tmp_path
         _ev("2026-11-24T10:30:38Z", "rank_up", "1★", "2★", "Calibrated level from 1★ to 2★"),
     ]
     treePath = _setup(tmp_path, monkeypatch, timeline)
-    changed, _ = tt.reconcile(SKILL, apply=True)
+    changed, _ = tt.reconcile(SKILL, apply=True, supersede=True)
     assert changed == 2  # one placeholder removed, one registry event added
     tree = json.loads(treePath.read_text(encoding="utf-8"))
     events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
@@ -271,3 +274,83 @@ def test_chain_guard_rejects_missing_previous_value():
     assert tt._chainHolds(events, "3★") is False
     events[1]["previousValue"] = "2★"
     assert tt._chainHolds(events, "3★") is True
+
+
+# ---------------------------------------------------------------------------
+# Opt-in supersession (Terra r3): chronology + chain continuity cannot prove
+# provenance, so removal needs an explicit per-skill --supersede.
+# ---------------------------------------------------------------------------
+
+def _terraR3(tmp_path, monkeypatch):
+    """Registered 3★; registry records a 3★->1★; an undocumented 1★->3★ has no
+    event at all; then a 3★->1★ placeholder is the SOLE record of the second
+    demotion. The registry demotion is not on the tree yet."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+    ]
+    mdEvents = [("2026-06-01T00:00:00Z", "demote", "Calibrated level from 3★ to 1★")]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
+    return treePath
+
+
+def test_default_run_keeps_placeholder_and_reports_candidate(tmp_path, monkeypatch):
+    treePath = _terraR3(tmp_path, monkeypatch)
+    before = treePath.read_text(encoding="utf-8")
+    # The guard agrees (same slot, one-to-one, chain ends at 1★) ...
+    assert len(tt.supersededSynth(SKILL, json.loads(before)["timeline"], "1★")) == 1
+    # ... but a default run never acts on it: nothing removed, and the paired
+    # registry event is held back rather than written beside its placeholder.
+    changed, log = tt.reconcile(SKILL, apply=True)
+    assert changed == 0
+    assert any("supersession candidate (needs review)" in line for line in log)
+    assert treePath.read_text(encoding="utf-8") == before
+    assert tt.drifting_skills() == []
+    assert [(c[0], c[1]["timestamp"], c[2]["timestamp"])
+            for c in tt.supersessionCandidates()] == [
+        (SKILL, "2026-09-04T00:00:01Z", "2026-06-01T00:00:00Z")]
+
+
+def test_all_mode_never_removes_and_lists_candidates(tmp_path, monkeypatch, capsys):
+    treePath = _terraR3(tmp_path, monkeypatch)
+    before = treePath.read_text(encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["trace_timeline.py", "--all", "--apply"])
+    assert tt.main() == 0
+    out = capsys.readouterr().out
+    assert "Supersession candidates (needs review)" in out
+    assert SKILL in out
+    assert treePath.read_text(encoding="utf-8") == before
+
+
+def test_supersede_flag_names_the_skill_and_removes_when_guard_agrees(tmp_path, monkeypatch, capsys):
+    treePath = _terraR3(tmp_path, monkeypatch)
+    monkeypatch.setattr("sys.argv", ["trace_timeline.py", "--supersede", SKILL, "--apply"])
+    assert tt.main() == 0
+    assert "superseded by reviewed --supersede" in capsys.readouterr().out
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
+    assert [(e["timestamp"], e["action"]) for e in events] == [
+        ("2026-04-30T00:00:00Z", "register"), ("2026-06-01T00:00:00Z", "demote")]
+    assert tt.supersessionCandidates() == []
+
+
+def test_supersede_other_skill_does_not_touch_this_one(tmp_path, monkeypatch):
+    treePath = _terraR3(tmp_path, monkeypatch)
+    before = treePath.read_text(encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["trace_timeline.py", "--all", "--apply",
+                                     "--supersede", "alice/other"])
+    tt.main()
+    assert treePath.read_text(encoding="utf-8") == before
+
+
+def test_supersede_refuses_when_guard_disagrees(tmp_path, monkeypatch):
+    """The flag is the provenance decision, not a bypass: an unsafe pair
+    (missing previousValue on the following neighbour) is still kept."""
+    timeline = _stepanoskiShape()
+    timeline[4]["previousValue"] = None
+    treePath = _setup(tmp_path, monkeypatch, timeline)
+    before = treePath.read_text(encoding="utf-8")
+    changed, log = tt.reconcile(SKILL, apply=True, supersede=True)
+    assert changed == 0
+    assert any("guard approved no pair" in line for line in log)
+    assert treePath.read_text(encoding="utf-8") == before
