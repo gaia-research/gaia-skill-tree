@@ -2,7 +2,7 @@
 
 Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527) · redesign [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481).
 
-**Status: IMPLEMENTATION COMPLETE, awaiting independent review (Terra) and founder visual acceptance. Draft [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` -> `dev/november-2026-cosmetics`) stays draft and unmerged. Units 1-7 landed on `design/nov26-web`; unit 7 (final QA) is branch `design/nov26-web-qa`, merged into the lane by the Lead. Branch-scope red is accepted for cosmetics integration.**
+**Status: READY FOR REVIEW (founder visual acceptance). [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` → `dev/november-2026-cosmetics`), unmerged. Units 1–8b landed; Terra findings fixed or ledgered below; fresh preview at the head named in Verification receipts. Branch-scope red is accepted for cosmetics integration.**
 
 ## Ownership
 
@@ -142,11 +142,22 @@ Evidence: headless Chrome at 1440 and 390 px, one browser at a time, `?lens=yggd
 
 ## Decision ledger
 
-The Lead fills this after Terra's review.
+Founder ruling 2026-11-27 ~17:00 PST (`CAMPAIGN.md`): after a Terra review the lead decides per finding and records it here. Reviews are kept outside git in `~/gaia-archive/november-closeout-2026-11/reviews/`.
 
-| Finding | Decision | Reason |
-|---|---|---|
-| | | |
+| Review | Finding | Decision | Reason |
+|---|---|---|---|
+| Terra `9c3a6ab1e` (FAIL) | 1 P1 shell-command injection in `/share/` install command | Fixed, unit 8 (`f845f8317`) | strict id charset, URL allowlist, entries rebuilt from validated fields, shell-quoted; `tests/share-bundle-security.test.js` |
+| Terra `9c3a6ab1e` | 2 P1 attribute injection in specimen share (`plaque.js`) | Fixed, unit 8 | data attribute + delegated listener; `jsStr` hex-escapes; same class removed from `named-skills.js` (found by the fixer, not Terra); tests for both |
+| Terra `9c3a6ab1e` | 3 P2 dossier claims "no challenge" when the projection is unavailable | Fixed, unit 8 | availability reported separately; `tests/report-challenge-line.test.js` |
+| Terra `9c3a6ab1e` | 4 P2 malformed nested `skillMeta` passes and crashes render | Fixed, unit 8 | nested validation before success; render errors become an error state |
+| Terra narrow `f845f8317` (FAIL; confirms 1–4 fixed) | P1 GitHub URL `../` traversal reaches the copied command | Fixed, unit 8b (`b35903e34`); **no further Terra round** (Lead judgment) | segment charset rejects `.`/`..`/encoded/backslash/empty; parsed URL must equal raw; regression tests; 58 JS tests pass. The CLI side (path confinement in `gaia install`) is fixed in its own `cli/` PR to cosmetics |
+| Unit 7 QA F1 | Arbor rank chips/stars on Evidence, About, report detail, methodology | Fixed, unit 7b (`9c3a6ab1e`) | Arbor-scoped rules; preview check: 0 non-GitHub ★ on Evidence/About; methodology repo-star counts tagged "GitHub stars" in unit 8 |
+| Unit 7b note | Rank colours (`--rank-*`) remain on the methodology page in Arbor | Accepted | the same tokens carry evidence-grade meaning, which must keep its meaning in both worlds |
+| Unit 7 QA F2 | `/badges/` shows star seals in Arbor | Accepted, out of lane | `docs/badges/` changes only via human-reviewed `infra/badge-*` PRs; badges are a Yggdrasil artefact |
+| Unit 7 QA F3 | Registry description text with star wording shows in Arbor lists | Accepted | it is registry data; lanes do not edit data |
+| Unit 7 QA F5–F7 | `/trust/` lens loss; Explorer Back leaving the site; focus after lens switch | Fixed, units 7b and 8 | preview browser check PASS for F5, F6 navigation and F7; Explorer focus-return fixed in unit 8 |
+| Unit 7 note | Hell-Heaven placement marked BRIDGE without a `.wip-banner` | Not a bridge | the 20 Nov decision table approves a Hell-Heaven **placeholder**; the page states the placement is unissued, which is the approved state |
+| Unit 7 QA F6 detail | Explorer "Upgrade Path" section is labelled "Progression Path" | Accepted | existing copy, unchanged by this lane |
 
 ## Known follow-ups (out of lane scope)
 
