@@ -22,7 +22,7 @@
       "zhaoxuya520/reverse-skill"
     ],
     "inputs": [
-      "generated-output/monthly-closeout/2026-11/sweep-13d-canonical.json",
+      "founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json",
       "generated-output/monthly-closeout/2026-11/phase2-1-evidence-audit.json",
       "generated-output/monthly-closeout/2026-11/prepass-nov26.json",
       "docs/graph/named/index.json",

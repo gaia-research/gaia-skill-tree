@@ -4008,7 +4008,7 @@
   },
   "metaSweep": {
     "dimensionsRun": 13,
-    "receipt": "p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z",
+    "receipt": "p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z (receipts: founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json)",
     "independentVerifications": [
       {
         "findingId": "VER-2026-11-001",
@@ -6767,27 +6767,27 @@
     "upstreamUpdates": {
       "checked": true,
       "checkedAtUtc": "2026-11-27T16:10:00Z",
-      "receipt": "p2-2-reconciliation-upstream-backlog-2026-11"
+      "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#upstreamBacklog2026_11"
     },
     "challengerLeads": {
       "checked": true,
       "checkedAtUtc": "2026-11-27T16:10:00Z",
-      "receipt": "p2-2-reconciliation-challenger-leads-2026-11"
+      "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
     },
     "metaFindings": {
       "checked": true,
       "checkedAtUtc": "2026-11-27T16:10:00Z",
-      "receipt": "p2-2-independent-verification-107-findings-2026-11"
+      "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json"
     },
     "intakeQueue": {
       "checked": true,
       "checkedAtUtc": "2026-11-27T16:10:00Z",
-      "receipt": "p2-2-reconciliation-intake-2261-and-77-holds-2026-11"
+      "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#issue2261_verifiedUpstreamAuthorL4Defaults"
     },
     "issuesAndPrs": {
       "checked": true,
       "checkedAtUtc": "2026-11-27T16:10:00Z",
-      "receipt": "p2-2-reconciliation-8-prs-71-issues-2026-11"
+      "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
     },
     "stewardReceipts": {
       "checked": true,

@@ -8,11 +8,11 @@ date: 2026-11-27
 
 ## Abstract
 
-This report records the provisional monthly closeout for `2026-11` at source snapshot `7e419df7e13ff9748beb1cd40159466474b55a98` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1075 evidence rows; overall verdict is `fail`.
+This report records the provisional monthly closeout for `2026-11` at source snapshot `ed234728bbc21010c4c79221af1bb0ef1f02d341` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1075 evidence rows; overall verdict is `fail`.
 
 ## Status & Cutoff
 
-> **PROVISIONAL RUN**: Executed at `2026-11-27T16:24:01Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+> **PROVISIONAL RUN**: Executed at `2026-11-27T16:28:21Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
 
 | Field | Value |
 |---|---|
@@ -21,8 +21,8 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 | Window Start (UTC) | `2026-11-01T00:00:00Z` |
 | Month End (UTC) | `2026-12-01T00:00:00Z` |
 | Cutoff (UTC) | `2026-12-01T00:00:00Z` |
-| Run At (UTC) | `2026-11-27T16:24:01Z` |
-| Actual Wall-Clock (UTC) | `2026-11-27T16:24:01Z` |
+| Run At (UTC) | `2026-11-27T16:28:21Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T16:28:21Z` |
 | Clock Override Applied | `False` |
 | Cutoff Status | `provisional` |
 | Month Profile | `active-changes` |
@@ -41,7 +41,7 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 
 ## Audit & Public-Surface Coverage
 
-- 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z` | Independent Verifications=`107`
+- 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z (receipts: founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json)` | Independent Verifications=`107`
 - Per-Record Dispositions: `reviewed-no-change`=708, `proposed-change`=80, `blocked`=13, `missing-coverage`=0
 - Preview Mode: `live-browser`
 - Desktop & Mobile Preview Verification (`gaia-preview`): Verified=`False` | Desktop=`False` | Mobile=`False` | Receipt=`none`
@@ -819,12 +819,12 @@ This report records the provisional monthly closeout for `2026-11` at source sna
 
 ## Commands, SHAs & Known Limits
 
-- Source SHA: `7e419df7e13ff9748beb1cd40159466474b55a98` (Snapshot Verified: `True`)
-- Head Commit Timestamp (UTC): `2026-11-27T16:17:49Z`
-- Generator Code SHA: `7e419df7e13ff9748beb1cd40159466474b55a98`
+- Source SHA: `ed234728bbc21010c4c79221af1bb0ef1f02d341` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T16:25:10Z`
+- Generator Code SHA: `ed234728bbc21010c4c79221af1bb0ef1f02d341`
 - Inventory Digest: `330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351`
-- Actual Wall-Clock (UTC): `2026-11-27T16:24:01Z` | Clock Override Applied: `False`
-- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha 7e419df7e13ff9748beb1cd40159466474b55a98` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Actual Wall-Clock (UTC): `2026-11-27T16:28:21Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline founder/reports/november-closeout-2026-11/meta/inputs/baseline-2026-10.json --inputs founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json --source-sha ed234728bbc21010c4c79221af1bb0ef1f02d341` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
 - Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
 - Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
 

@@ -8,7 +8,7 @@
 - **PR:** `#2542` (`https://github.com/gaia-research/gaia-skill-tree/pull/2542`, draft)
 - **HEAD SHA:** *(updated at commit)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `PHASE 2.4 READ-ONLY COMPLETE (TERRA R1 FIXED, R2 PENDING) — PHASE 2.3 ON HOLD PENDING PR #2524 HANDOFF`
+- **Status:** `PHASE 2.4 READ-ONLY COMPLETE (TERRA R1+R2 LOGGED, ALL FINDINGS FIXED) — PHASE 2.3 ON HOLD PENDING PR #2524 HANDOFF`
 
 ### Lead Adjustments & Sequencing Hold (Binding)
 1. **Class P built locally (read-only tree preserved):** `GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src python3 -m gaia_cli.main dev docs` generated gitignored Class P files (`registry/gaia.json`, `registry/named-skills.json`), followed by `git checkout --` restoring all tracked `docs/`, `registry/`, `skill-trees/`, and `README.md` diffs.
@@ -181,6 +181,7 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 | `p2-meta-pr2542-r1` | **F5 (P2):** `HOLD-046` (`agent-reach`) had `overlapPr2524: false` despite child `panniantong/agent-reach` being in PR `#2524`, and `issue-triage`/`mcp-server-creation` had indirect `#2524` dependents. | **FIX** | Set `overlapPr2524: true` + `indirectOverlapPr2524: true` on `HOLD-046` (splitting generic creation from child migration until `#2524` lands; total overlap holds `17`: `16` direct + `1` indirect) and tagged indirect `#2524` dependents on `APPLY-NOTES-issue-triage-r1` and `APPLY-NOTES-mcp-server-creation-r0`. | Lane Lead (`Gemini 4 Neon`, Medium) |
 | `p2-meta-pr2542-r1` | **F6 (P2):** Reproduction baseline, inputs, and Phase 2.2 JSON receipts lived only under gitignored `generated-output/`. | **FIX** | Committed durable inputs & verification/reconciliation JSONs under `founder/reports/november-closeout-2026-11/meta/inputs/` and re-ran `scripts.monthly_closeout` against those tracked paths so `closeout-report.md` is self-contained in the PR. | Lane Lead (`Gemini 4 Neon`, Medium) |
 | `p2-meta-pr2542-r1` | **F7 (P3):** `APPLY-NOTES-sentiment-analysis-r0` and `-r1` misstated generic baseline TM as `0.0/ungraded` instead of `180.10/A`. | **FIX** | Corrected before/after TM to `180.10 / A -> 180.10 / A` (`Δ 0.0`) in `phase2-2-independent-verification.json` and `P2-META.md`. | Lane Lead (`Gemini 4 Neon`, Medium) |
+| `p2-meta-pr2542-r2` (`ed234728b`, `FAIL`) | **F6-residual (P2):** Verified F1–F5 & F7 resolved (`VALID` ledger), but `holds.json` still contained 77 untracked `generated-output/...` strings and `closeout-report.md` did not cite the committed sweep/verification/reconciliation receipt paths. | **FIX** | Rewrote every receipt reference in `holds.json` and `meta/inputs/*.json` to `founder/reports/november-closeout-2026-11/meta/inputs/{sweep-13d-canonical,phase2-2-independent-verification,phase2-2-reconciliation}.json`, updated `metaSweep.receipt` and `activitySources` in `inputs-2026-11.json`, re-ran `scripts.monthly_closeout` (`validate-ledger` exit `0`), and verified `rg` zero `generated-output/` matches in `holds.json`, `closeout-ledger.json`, and `closeout-report.md`. No further Terra loop per brief. | Lane Lead (`Gemini 4 Neon`, Medium) |
 
 ---
 
@@ -197,7 +198,7 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 | Executor #5 | `gemini-4-hydrogen-high` | High | Phase 2.2 1-to-1 `/gaia-audit` adversarial verification & `humanGatedHolds` | Completed (exit 0) |
 | Executor #6 | `gemini-4-hydrogen-medium` | Medium | Phase 2.4 provisional `gaia-monthly-closeout` conductor run | Completed (`validate-ledger` exit 0) |
 | Executor #7 | `gemini-4-hydrogen-medium` | Medium | Phase 2.4 grouped machine-readable `holds.json` (`77` holds) | Completed (exit 0) |
-| Independent Reviewer | `openai-codex/gpt-6.1-terra` | High | Independent adversarial review of PR `#2542` (r1 + r2) | r1 `FAIL` (7 findings fixed); r2 pending |
+| Independent Reviewer | `openai-codex/gpt-6.1-terra` | High | Independent adversarial review of PR `#2542` (r1 + r2) | r1 `FAIL` (7 findings fixed); r2 `FAIL` (F1–F5, F7 verified resolved; F6 residual path refs fixed & re-validated) |
 
 ### Verification Receipt (Phases 2.0–2.1 Read-Only)
 - **Plan & branch:** `docs/nov26-meta-appraisal` branched from `dev/november-2026-meta` (`fc3b32b55`), draft PR `#2542`. Zero tracked mutations to `registry/`, `docs/`, or `skill-trees/`.
@@ -258,5 +259,5 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 - **Conductor (`scripts.monthly_closeout`):** `validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` -> **exit `0` (`VALID`)** (`483/483` named, `318/318` generic, `1075` evidence rows, `cutoffStatus: provisional`, `snapshotVerified: true`, `baselineProvided: true`, `reconciliationComplete: true`, `metaSweepComplete: true`, `dimensionsRun: 13`, `verdict: fail` fail-closed on `24` registry malformed evidence rows + uncaptured desktop/mobile live-browser previews). Durable inputs committed under `founder/reports/november-closeout-2026-11/meta/inputs/`.
 - **Grouped Holds (`founder/reports/november-closeout-2026-11/meta/holds.json`):** `77` holds (`HOLD-001`..`HOLD-077`) across `12` decision groups (`17` `overlapPr2524: true`: `16` direct + `1` indirect `HOLD-046`), all `status: "held"`, `autoApplied: false`.
 - **Independent Review (`openai-codex/gpt-6.1-terra`, high):**
-  - `r1`: `~/gaia-archive/november-closeout-2026-11/reviews/p2-meta-pr2542-r1.txt` -> `FAIL` (`7` findings: `6` P2, `1` P3; all `7` fixed and logged in §6 Decision Ledger).
-  - `r2`: pending verification run on updated PR `#2542` HEAD.
+  - `r1` (`7e419df7e`): `~/gaia-archive/november-closeout-2026-11/reviews/p2-meta-pr2542-r1.txt` -> `FAIL` (`7` findings: `6` P2, `1` P3; all `7` fixed and logged in §6 Decision Ledger).
+  - `r2` (`ed234728b`): `~/gaia-archive/november-closeout-2026-11/reviews/p2-meta-pr2542-r2.txt` -> `FAIL` (`F1`–`F5` and `F7` verified resolved; `1` residual `F6` durable receipt-path finding fixed and verified via `validate-ledger` exit `0` + `rg` zero untracked refs).

@@ -3,21 +3,21 @@
   "month": "2026-11",
   "latestRun": {
     "month": "2026-11",
-    "runAtUtc": "2026-11-27T16:24:01Z",
+    "runAtUtc": "2026-11-27T16:28:21Z",
     "cutoffUtc": "2026-12-01T00:00:00Z",
     "cutoffStatus": "provisional",
     "verdict": "fail",
-    "sourceSha": "7e419df7e13ff9748beb1cd40159466474b55a98",
+    "sourceSha": "ed234728bbc21010c4c79221af1bb0ef1f02d341",
     "inventoryDigest": "330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351"
   },
   "runs": [
     {
       "month": "2026-11",
-      "runAtUtc": "2026-11-27T16:24:01Z",
+      "runAtUtc": "2026-11-27T16:28:21Z",
       "cutoffUtc": "2026-12-01T00:00:00Z",
       "cutoffStatus": "provisional",
       "verdict": "fail",
-      "sourceSha": "7e419df7e13ff9748beb1cd40159466474b55a98",
+      "sourceSha": "ed234728bbc21010c4c79221af1bb0ef1f02d341",
       "inventoryDigest": "330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351"
     }
   ]

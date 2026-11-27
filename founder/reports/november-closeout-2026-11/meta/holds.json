@@ -435,7 +435,7 @@
         "registry/named/majiayu000/edge-model-compression.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
         "registry/named/majiayu000/edge-model-compression.md",
         "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-001"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-001"
       ],
       "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
       "recommendation": {
@@ -473,7 +473,7 @@
         "registry/named/kishorkukreja/inventory-optimization.md: ceiling-exceeded calibration drift; TM 13.31 < 20.0 Grade C floor",
         "registry/named/kishorkukreja/inventory-optimization.md",
         "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-002"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-002"
       ],
       "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
       "recommendation": {
@@ -511,7 +511,7 @@
         "registry/named/jpoutrin/create-plugin.md: ceiling-exceeded calibration drift; TM 7.14 < 20.0 Grade C floor",
         "registry/named/jpoutrin/create-plugin.md",
         "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-003"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-003"
       ],
       "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
       "recommendation": {
@@ -549,7 +549,7 @@
         "registry/named/cis2042/product-design-harness.md: ceiling-exceeded calibration drift; TM 9.76 < 20.0 Grade C floor",
         "registry/named/cis2042/product-design-harness.md",
         "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-004"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-004"
       ],
       "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
       "recommendation": {
@@ -587,7 +587,7 @@
         "registry/named/yylo-dev/plan-ledger-tasks-yylo.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
         "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
         "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-005"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-005"
       ],
       "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
       "recommendation": {
@@ -630,7 +630,7 @@
         "https://www.youtube.com/watch?v=XQn6yGq6oN8",
         "https://scored.tools/blog/browser-harness-review-2026/",
         "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-006"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-006"
       ],
       "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -663,7 +663,7 @@
         "registry/named/emilkowalski/apple-design.md: TM 129.67, grade A; unmet gates: ['star-gate']",
         "registry/named/emilkowalski/apple-design.md",
         "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-007"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-007"
       ],
       "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -701,7 +701,7 @@
         "registry/named/emilkowalski/emil-design-eng.md: TM 129.67, grade A; unmet gates: ['star-gate']",
         "registry/named/emilkowalski/emil-design-eng.md",
         "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-008"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-008"
       ],
       "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -739,7 +739,7 @@
         "registry/named/k-dense-ai/deepchem.md: TM 111.00, grade A",
         "registry/named/k-dense-ai/deepchem.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-009"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-009"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -777,7 +777,7 @@
         "registry/named/k-dense-ai/pymc.md: TM 120.00, grade A",
         "registry/named/k-dense-ai/pymc.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-010"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-010"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -815,7 +815,7 @@
         "registry/named/k-dense-ai/pytorch-lightning.md: TM 41.00, grade C",
         "registry/named/k-dense-ai/pytorch-lightning.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-011"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-011"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -853,7 +853,7 @@
         "registry/named/k-dense-ai/qiskit.md: TM 48.96, grade C",
         "registry/named/k-dense-ai/qiskit.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-012"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-012"
       ],
       "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -891,7 +891,7 @@
         "registry/named/k-dense-ai/scanpy.md: TM 50.00, grade B",
         "registry/named/k-dense-ai/scanpy.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-013"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-013"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -929,7 +929,7 @@
         "registry/named/k-dense-ai/stable-baselines3.md: TM 50.00, grade B",
         "registry/named/k-dense-ai/stable-baselines3.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-014"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-014"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -967,7 +967,7 @@
         "registry/named/k-dense-ai/torch-geometric.md: TM 111.00, grade A",
         "registry/named/k-dense-ai/torch-geometric.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-015"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-015"
       ],
       "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1005,7 +1005,7 @@
         "registry/named/k-dense-ai/transformers.md: TM 50.00, grade B",
         "registry/named/k-dense-ai/transformers.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-016"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-016"
       ],
       "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1045,7 +1045,7 @@
         "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
         "https://github.com/laravel/boost",
         "https://www.youtube.com/watch?v=CH8y8nR_uTI",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-017"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-017"
       ],
       "whyHeld": "blocked by preflight gates ['star-bar-blob-link']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1084,7 +1084,7 @@
         "registry/named/martin-stepanoski/nielsen-heuristics-audit.md",
         "https://github.com/mastepanoski/claude-skills/blob/main/skills/nielsen-heuristics-audit/SKILL.md",
         "https://www.npmjs.com/package/@mastepanoski/claude-skills",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-018"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-018"
       ],
       "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1119,7 +1119,7 @@
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
         "https://github.com/mattpocock/skills",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-019"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-019"
       ],
       "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1159,7 +1159,7 @@
         "https://skillsllm.com/skill/agent-reach",
         "https://github.com/Panniantong/Agent-Reach",
         "https://wavect.io/blog/agent-reach-open-source-review/",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-020"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-020"
       ],
       "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1191,7 +1191,7 @@
       "evidence": [
         "registry/named/pexp13/sentiment-analysis.md: TM 126.07, grade A; unmet gates: ['star-bar-blob-link', 'calibrate-status']",
         "registry/named/pexp13/sentiment-analysis.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-021"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-021"
       ],
       "whyHeld": "blocked by preflight gates ['star-bar-blob-link', 'calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1232,7 +1232,7 @@
         "https://docs.xquik.com/guides/hermes-tweet",
         "https://github.com/Xquik-dev/hermes-tweet",
         "https://www.youtube.com/watch?v=8VJKkftUY3M",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-022"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-022"
       ],
       "whyHeld": "blocked by preflight gates ['calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1270,7 +1270,7 @@
         "registry/named/zhaoxuya520/reverse-skill.md: TM 127.37, grade A",
         "registry/named/zhaoxuya520/reverse-skill.md",
         "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-023"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-023"
       ],
       "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
       "recommendation": {
@@ -1303,7 +1303,7 @@
         "registry/named/google-deepmind/pymol.md: Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
         "registry/named/google-deepmind/pymol.md",
         "https://github.com/google-deepmind/science-skills/blob/main/skills/pymol/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-024"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-024"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1341,7 +1341,7 @@
         "registry/named/google-deepmind/uniprot-database.md: Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
         "registry/named/google-deepmind/uniprot-database.md",
         "https://github.com/google-deepmind/science-skills/blob/main/skills/uniprot_database/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-025"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-025"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1379,7 +1379,7 @@
         "registry/named/k-dense-ai/rdkit.md: Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/rdkit.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/rdkit/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-026"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-026"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1417,7 +1417,7 @@
         "registry/named/k-dense-ai/deepchem.md: Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
         "registry/named/k-dense-ai/deepchem.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-027"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-027"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1455,7 +1455,7 @@
         "registry/named/k-dense-ai/pymc.md: Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/pymc.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-028"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-028"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1493,7 +1493,7 @@
         "registry/named/k-dense-ai/pytorch-lightning.md: Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
         "registry/named/k-dense-ai/pytorch-lightning.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-029"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-029"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1531,7 +1531,7 @@
         "registry/named/k-dense-ai/scanpy.md: Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/scanpy.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-030"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-030"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1569,7 +1569,7 @@
         "registry/named/k-dense-ai/scvi-tools.md: Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/scvi-tools.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scvi-tools/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-031"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-031"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1607,7 +1607,7 @@
         "registry/named/k-dense-ai/stable-baselines3.md: Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/stable-baselines3.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-032"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-032"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1645,7 +1645,7 @@
         "registry/named/k-dense-ai/torch-geometric.md: Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
         "registry/named/k-dense-ai/torch-geometric.md",
         "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-033"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-033"
       ],
       "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
       "recommendation": {
@@ -1719,7 +1719,7 @@
         "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs",
         "https://www.ai.joaoqueiros.com/blog/matt-pocock-ai-coding-skills-grill-spec-ticket-review",
         "https://ai.plainenglish.io/i-tested-matt-pococks-claude-code-skills-and-the-lesson-was-not-what-i-expected-9f2aceca59c6",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-035"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-035"
       ],
       "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
       "recommendation": {
@@ -1754,7 +1754,7 @@
         "https://github.com/mattpocock/skills",
         "https://buzzrag.com/article/matt-pocock-modular-claude-code-skills-explained",
         "https://www.ai.joaoqueiros.com/blog/matt-pocock-ai-coding-skills-grill-spec-ticket-review",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-036"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-036"
       ],
       "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
       "recommendation": {
@@ -1789,7 +1789,7 @@
         "https://github.com/gsd-build/get-shit-done/stargazers",
         "https://github.com/gsd-build/get-shit-done",
         "https://arxiv.org/html/2606.04967v1",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-037"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-037"
       ],
       "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
       "recommendation": {
@@ -1821,7 +1821,7 @@
       "evidence": [
         "registry/nodes/fusion/firecrawl.json: Generic skill node 'firecrawl' is brand-coupled to vendor/product 'firecrawl'",
         "registry/nodes/fusion/firecrawl.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-038"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-038"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -1859,7 +1859,7 @@
         "registry/nodes/basic/postgres-best-practices.json: Generic skill node 'postgres-best-practices' is brand-coupled to vendor/product 'postgres'",
         "registry/nodes/basic/postgres-best-practices.json",
         "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-039"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-039"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -1897,7 +1897,7 @@
         "registry/nodes/basic/supabase.json: Generic skill node 'supabase' is brand-coupled to vendor/product 'supabase'",
         "registry/nodes/basic/supabase.json",
         "https://github.com/supabase/agent-skills/blob/main/skills/supabase/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-040"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-040"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -1934,7 +1934,7 @@
       "evidence": [
         "registry/nodes/basic/react-performance-optimization.json: Generic skill node 'react-performance-optimization' is brand-coupled to vendor/product 'react'",
         "registry/nodes/basic/react-performance-optimization.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-041"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-041"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -1971,7 +1971,7 @@
       "evidence": [
         "registry/nodes/basic/google-workspace-automation.json: brand/contributor token 'google' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/google-workspace-automation.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-042"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-042"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -2008,7 +2008,7 @@
       "evidence": [
         "registry/nodes/basic/mattpocock-misc.json: brand/contributor token 'mattpocock (contributor handle)' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/mattpocock-misc.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-043"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-043"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -2045,7 +2045,7 @@
       "evidence": [
         "registry/nodes/basic/transactional-email-resend.json: brand/contributor token 'resend' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/transactional-email-resend.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-044"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-044"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -2082,7 +2082,7 @@
       "evidence": [
         "registry/nodes/fusion/x-twitter-automation.json: brand/contributor token 'x / twitter' missed by run_meta_sweep.py allowlist",
         "registry/nodes/fusion/x-twitter-automation.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-045"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-045"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
       "recommendation": {
@@ -2119,7 +2119,7 @@
       "evidence": [
         "registry/nodes/basic/agent-reach.json: brand/contributor token 'agent-reach (skill-specific)' missed by run_meta_sweep.py allowlist",
         "registry/nodes/basic/agent-reach.json",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046",
         "registry/named/panniantong/agent-reach.md (PR #2524 overlap dependent)"
       ],
       "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval, AND its named child panniantong/agent-reach is one of the 13 PR #2524 skills (indirect overlap: child migration must wait for PR #2524).",
@@ -2168,7 +2168,7 @@
         "https://github.com/laravel/boost",
         "https://www.youtube.com/watch?v=CH8y8nR_uTI",
         "registry/named/remotion-dev/remotion-upgrade.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-047"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-047"
       ],
       "whyHeld": "Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).",
       "recommendation": {
@@ -2201,7 +2201,7 @@
         "registry/named/langgenius/frontend-code-review.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/langgenius/frontend-code-review.md",
         "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-048"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-048"
       ],
       "whyHeld": "Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2237,7 +2237,7 @@
         "https://github.com/trailhq/Graft",
         "https://github.com/trailhq/Graft/blob/main/README.md",
         "https://x.com/thisdudelikesAI/status/2096894022963073207",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-049"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-049"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2276,7 +2276,7 @@
         "registry/named/garrytan/cso.md",
         "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md",
         "https://github.com/garrytan/gstack",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-050"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-050"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2314,7 +2314,7 @@
         "registry/named/mbtiongson1/gaia-wiki-sync.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/mbtiongson1/gaia-wiki-sync.md",
         "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-051"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-051"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2352,7 +2352,7 @@
         "registry/named/mbtiongson1/gaia-integrity.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/mbtiongson1/gaia-integrity.md",
         "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-052"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-052"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2392,7 +2392,7 @@
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts",
         "https://github.com/mattpocock/skills",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-053"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-053"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2430,7 +2430,7 @@
         "registry/named/gooseworks/browser-automation-notte.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/gooseworks/browser-automation-notte.md",
         "https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-054"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-054"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2468,7 +2468,7 @@
         "registry/named/huggingface/huggingface-llm-trainer.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
         "registry/named/huggingface/huggingface-llm-trainer.md",
         "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-055"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-055"
       ],
       "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
       "recommendation": {
@@ -2511,7 +2511,7 @@
         "https://www.youtube.com/watch?v=XQn6yGq6oN8",
         "https://scored.tools/blog/browser-harness-review-2026/",
         "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-056"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-056"
       ],
       "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
       "recommendation": {
@@ -2546,7 +2546,7 @@
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
         "https://github.com/mattpocock/skills",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-057"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-057"
       ],
       "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
       "recommendation": {
@@ -2579,7 +2579,7 @@
         "registry/named/zhaoxuya520/reverse-skill.md (bodyLen=51)",
         "registry/named/zhaoxuya520/reverse-skill.md",
         "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-058"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-058"
       ],
       "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
       "recommendation": {
@@ -2612,7 +2612,7 @@
         "registry/named/gaiabot/gaia-triage.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/gaiabot/gaia-triage.md",
         "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-059"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-059"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2645,7 +2645,7 @@
         "registry/named/langgenius/backend-code-review.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/langgenius/backend-code-review.md",
         "https://github.com/langgenius/dify/blob/main/.agents/skills/backend-code-review/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-060"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-060"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2678,7 +2678,7 @@
         "registry/named/langgenius/e2e-cucumber-playwright.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/langgenius/e2e-cucumber-playwright.md",
         "https://github.com/langgenius/dify/blob/main/.agents/skills/e2e-cucumber-playwright/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-061"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-061"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2711,7 +2711,7 @@
         "registry/named/langgenius/frontend-testing.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/langgenius/frontend-testing.md",
         "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-testing/SKILL.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-062"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-062"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2743,7 +2743,7 @@
       "evidence": [
         "registry/named/sickn33/ai-dev-jobs-mcp.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/sickn33/ai-dev-jobs-mcp.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-063"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-063"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2775,7 +2775,7 @@
       "evidence": [
         "registry/named/sickn33/mcp-builder.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/sickn33/mcp-builder.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-064"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-064"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2807,7 +2807,7 @@
       "evidence": [
         "registry/named/sickn33/n8n-mcp-tools-expert.md: listed in PR #2524 13-skill overlap boundary",
         "registry/named/sickn33/n8n-mcp-tools-expert.md",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-065"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-065"
       ],
       "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
       "recommendation": {
@@ -2838,11 +2838,11 @@
       "proposed": "Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261)",
       "evidence": [
         "docs/graph/named/index.json awaitingClassification=46; founder/reports/upstream-backlog-2026-11/PLAN.md P6",
-        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2261_verifiedUpstreamAuthorL4Defaults",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#reconciliations.issue2261_verifiedUpstreamAuthorL4Defaults",
         "https://github.com/gaia-research/gaia-skill-tree/issues/2261",
         "src/gaia_cli/prefill.py",
         "src/gaia_cli/commands/dev/ratify.py",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-066"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-066"
       ],
       "whyHeld": "Intake approval & L4 policy workflow (#2261) require Founder/L4 gate (P2-META §3).",
       "recommendation": {
@@ -2904,10 +2904,10 @@
       "current": "117 garrytan/* skills across 61 generic buckets (30 multi-sibling buckets; 70 placeholder body stubs; 69 in gbrain, 46 in gstack)",
       "proposed": "Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276)",
       "evidence": [
-        "structuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
-        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2276_garrytanSuiteBreadth",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#reconciliations.issue2276_garrytanSuiteBreadth",
         "https://github.com/gaia-research/gaia-skill-tree/issues/2276",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-068"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-068"
       ],
       "whyHeld": "Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).",
       "recommendation": {
@@ -2938,7 +2938,7 @@
       "proposed": "Create fusion generic 'visual-design-quality-loop' (Visual Design Quality Loop)",
       "evidence": [
         "Addresses the single most crowded non-bio cluster in the November 2026 corpus: design-generation (10 implementations), ui-audit (5 implementations), and ux-audit (5 implementations). Composes generative frontend styling (pbakaus/impeccable, leonxlnx/cook) with heuristic & animation critique (martin-stepanoski/nielsen-heuristics-audit, emilkowalski/review-animations).",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
       ],
       "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
       "recommendation": {
@@ -2974,7 +2974,7 @@
       "proposed": "Create fusion generic 'multi-platform-agent-research' (Multi-Platform Agent Research)",
       "evidence": [
         "Resolves the brand/implementation-coupled 'agent-reach' generic bucket (currently holding panniantong/agent-reach, 3★ TM 260.83 A) by composing web search/scraping, CDP browser control (browser-use/browser-harness), and social feed retrieval into one abstract fusion capability.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
       ],
       "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
       "recommendation": {
@@ -3010,7 +3010,7 @@
       "proposed": "Create fusion generic 'automated-pr-quality-gate' (Automated PR Quality Gate)",
       "evidence": [
         "Bridges the November 2026 PR-lifecycle additions (t3dotgg/tstack 'pr-lifecycle-orchestration', langgenius/{backend-code-review,frontend-testing,e2e-cucumber-playwright} in PR #2524, garrytan/{review,qa,cso}) with pre-merge verification and security auditing.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
       ],
       "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
       "recommendation": {
@@ -3046,7 +3046,7 @@
       "proposed": "Create fusion generic 'scientific-target-discovery' (Scientific Target Discovery)",
       "evidence": [
         "Consolidates the 35 google-deepmind/* awakened skills clustered across genomic-data-retrieval (9), scientific-literature-retrieval (5), clinical-data-retrieval (4), and proteomic-data-retrieval (4) with k-dense-ai/* bioinformatics modeling into a cohesive multi-database target-discovery workflow.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
       ],
       "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
       "recommendation": {
@@ -3082,7 +3082,7 @@
       "proposed": "Create vendor-neutral fusion generic 'agentic-web-extraction' and migrate children",
       "evidence": [
         "Vendor-neutral supersession of brand-coupled 'firecrawl' node (META §1), preserving its 5-prerequisite topology for firecrawl/firecrawl-skills.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/fusion/firecrawl.json"
       ],
       "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
@@ -3119,7 +3119,7 @@
       "proposed": "Create vendor-neutral basic generic 'relational-database-optimization' and migrate children",
       "evidence": [
         "Vendor-neutral supersession of brand-coupled 'postgres-best-practices' (META §1), covering garrytan/db-repair, garrytan/postgres-adopt, and supabase/supabase-postgres-best-practices.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/postgres-best-practices.json"
       ],
       "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
@@ -3156,7 +3156,7 @@
       "proposed": "Create vendor-neutral basic generic 'managed-baas-platform' and migrate children",
       "evidence": [
         "Vendor-neutral supersession of brand-coupled 'supabase' node (META §1), covering supabase/supabase.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/supabase.json"
       ],
       "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
@@ -3193,7 +3193,7 @@
       "proposed": "Create vendor-neutral basic generic 'component-ui-performance' and migrate children",
       "evidence": [
         "Vendor-neutral supersession of brand-coupled 'react-performance-optimization' node (META §1), covering vercel-labs/vercel-react-best-practices.",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/react-performance-optimization.json"
       ],
       "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
@@ -3230,7 +3230,7 @@
       "proposed": "Create vendor-neutral fusion generic 'developer-workflow-utilities' and migrate children",
       "evidence": [
         "Vendor/contributor-neutral supersession of unflagged contributor-coupled node 'mattpocock-misc' (META §1).",
-        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/mattpocock-misc.json"
       ],
       "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",

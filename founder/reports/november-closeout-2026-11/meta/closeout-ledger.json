@@ -9,25 +9,25 @@
     "monthEndUtc": "2026-12-01T00:00:00Z",
     "cutoffUtc": "2026-12-01T00:00:00Z",
     "requestedCutoffUtc": "2026-12-01T00:00:00Z",
-    "runAtUtc": "2026-11-27T16:24:01Z",
+    "runAtUtc": "2026-11-27T16:28:21Z",
     "cutoffStatus": "provisional",
     "cutoffOverrideApplied": false,
     "earlyCutoffOverride": false,
-    "actualWallClockUtc": "2026-11-27T16:24:01Z",
+    "actualWallClockUtc": "2026-11-27T16:28:21Z",
     "clockOverrideApplied": false,
     "reconciledFromProvisional": false
   },
   "sourceSnapshot": {
-    "sourceSha": "7e419df7e13ff9748beb1cd40159466474b55a98",
-    "headSha": "7e419df7e13ff9748beb1cd40159466474b55a98",
-    "headCommitAtUtc": "2026-11-27T16:17:49Z",
+    "sourceSha": "ed234728bbc21010c4c79221af1bb0ef1f02d341",
+    "headSha": "ed234728bbc21010c4c79221af1bb0ef1f02d341",
+    "headCommitAtUtc": "2026-11-27T16:25:10Z",
     "repoRoot": ".",
     "isGitRepo": true,
     "fixtureSnapshot": false,
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "7e419df7e13ff9748beb1cd40159466474b55a98",
+    "generatorRepoSha": "ed234728bbc21010c4c79221af1bb0ef1f02d341",
     "inventoryDigest": "330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351",
     "repoRootDisplay": ".",
     "outDirDisplay": "founder/reports/november-closeout-2026-11/meta",
@@ -51,7 +51,7 @@
     ],
     "metaSweep": {
       "dimensionsRun": 13,
-      "receipt": "p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z",
+      "receipt": "p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z (receipts: founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json)",
       "independentVerifications": [
         {
           "findingId": "VER-2026-11-001",
@@ -20626,27 +20626,27 @@
       "upstreamUpdates": {
         "checked": true,
         "checkedAtUtc": "2026-11-27T16:10:00Z",
-        "receipt": "p2-2-reconciliation-upstream-backlog-2026-11"
+        "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#upstreamBacklog2026_11"
       },
       "challengerLeads": {
         "checked": true,
         "checkedAtUtc": "2026-11-27T16:10:00Z",
-        "receipt": "p2-2-reconciliation-challenger-leads-2026-11"
+        "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
       },
       "metaFindings": {
         "checked": true,
         "checkedAtUtc": "2026-11-27T16:10:00Z",
-        "receipt": "p2-2-independent-verification-107-findings-2026-11"
+        "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json"
       },
       "intakeQueue": {
         "checked": true,
         "checkedAtUtc": "2026-11-27T16:10:00Z",
-        "receipt": "p2-2-reconciliation-intake-2261-and-77-holds-2026-11"
+        "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#issue2261_verifiedUpstreamAuthorL4Defaults"
       },
       "issuesAndPrs": {
         "checked": true,
         "checkedAtUtc": "2026-11-27T16:10:00Z",
-        "receipt": "p2-2-reconciliation-8-prs-71-issues-2026-11"
+        "receipt": "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#novemberEcosystemShiftsAndActivity"
       },
       "stewardReceipts": {
         "checked": true,
