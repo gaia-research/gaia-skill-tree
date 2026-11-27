@@ -4,7 +4,7 @@
   "month": "2026-11",
   "generatedAtUtc": "2026-11-27T16:17:13Z",
   "sourceBranch": "docs/nov26-meta-appraisal",
-  "totalHolds": 77,
+  "totalHolds": 83,
   "groups": [
     {
       "group": "unbacked-star-demotion",
@@ -287,7 +287,7 @@
     },
     {
       "group": "pr2524-steward-custody-overlap",
-      "title": "PR #2524 Steward Continuation Custody Overlap (13 Skills / 16 Holds)",
+      "title": "PR #2524 Steward Continuation Custody Overlap (12 Resolved, 4 Held Post-Merge)",
       "decisionType": "custody-barrier-defer-to-pr2524",
       "sharedRulingEligible": true,
       "count": 16,
@@ -310,8 +310,8 @@
         "HOLD-065"
       ],
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "All 16 holds (covering all 13/13 PR #2524 overlap skills) touch records actively modified on PR #2524 (dev/steward-continuation-2026-11-23). Hold all 16 from P2-META mutation until PR #2524 merges or closes to avoid merge conflicts and split custody."
+        "action": "close_12_resolved_and_process_4_remaining",
+        "reason": "PR #2524 merged at ab18be4d4, resolving 12/16 direct overlap holds (5 governed calibrations HOLD-006/018/019/020/023 and 7 non-frozen stamp refreshes HOLD-059..065). The remaining 4 direct holds (HOLD-048 404, HOLD-056/057 zero-delta evidence cleanup, HOLD-058 placeholder body) plus indirect HOLD-046 remain held with custody cleared."
       },
       "options": [
         {
@@ -420,6 +420,112 @@
           "id": "defer_all_5_new_generics",
           "label": "Defer all 5 new generic proposals",
           "effect": "Leaves existing generic nodes unchanged."
+        }
+      ]
+    },
+    {
+      "group": "steward-wave2a-escalated-builds",
+      "title": "Steward Wave 2A Escalated Workflow Builds (3 Workflows)",
+      "decisionType": "steward-wave2a-governance-disposition",
+      "sharedRulingEligible": false,
+      "count": 3,
+      "holdIds": [
+        "HOLD-078",
+        "HOLD-079",
+        "HOLD-080"
+      ],
+      "recommendation": {
+        "action": "fresh_authoring_or_governed_disposition_do_not_apply_old_patches",
+        "reason": "All 3 Wave 2A workflow_hygiene candidates escalated during continuation (pr-guards attempt 1 mechanical-reject against Wave 2C #2405 baseline; og-png-regen attempt 2 mechanical escalate on attributionFailed; meta-guard attempt 2 Terra Shared escalate on apex-gate no-history & mutable tags). Do not apply old patches directly."
+      },
+      "options": [
+        {
+          "id": "fresh_bounded_repairs_next_window",
+          "label": "Authorize fresh bounded repairs under a new authorized campaign window",
+          "effect": "Drops stale attempt patches and schedules clean workflow timeout/pinning repairs against current main."
+        },
+        {
+          "id": "defer_wave2a_escalations",
+          "label": "Keep all 3 escalated Wave 2A items held for next closeout cycle",
+          "effect": "Preserves current workflow files and ledger state with zero patch application."
+        }
+      ]
+    },
+    {
+      "group": "steward-wave2c-credential-dispositions",
+      "title": "Steward Wave 2C Historical Credential Dispositions (52 Findings)",
+      "decisionType": "steward-security-disposition-governance",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": [
+        "HOLD-081"
+      ],
+      "recommendation": {
+        "action": "author_governed_security_dispositions",
+        "reason": "SecretScanSensor reports 52 historical credential_leak findings (39 in docs/agents/security/2283-dispositions.json + 13 newer, including debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b) with 0 credential_review and an empty founder/steward/security-dispositions/ directory."
+      },
+      "options": [
+        {
+          "id": "triage_and_record_dispositions",
+          "label": "Triage all 52 credential_leak findings into founder/steward/security-dispositions/",
+          "effect": "Establishes governed disposition records under founder authority before any remediation or allowlist."
+        },
+        {
+          "id": "defer_credential_dispositions",
+          "label": "Hold 52 historical credential findings pending security review",
+          "effect": "Leaves founder/steward/security-dispositions/ empty; `gaia steward founder` continues to flag unsupported Class C debt."
+        }
+      ]
+    },
+    {
+      "group": "steward-wave2b-held-ranks",
+      "title": "Steward Wave 2B Held Rank Governance & Exceptional Cases",
+      "decisionType": "steward-wave2b-rank-governance",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": [
+        "HOLD-082"
+      ],
+      "recommendation": {
+        "action": "preserve_held_ranks_pending_dossiers_and_rulings",
+        "reason": "Wave 2B preserved all held/blocked rank cases per steward-rank-governance-2026-11-23.json: 0 1★ demotions executed (3 WHY-dossier skills + 2 empty-pool skills), 50.0 -> 49.9 TM stamps, preflight-refused candidates, frozen/held stale stamps (5 frozen recomputationOnly + 16 held stale), and gaiabot/repo-docs-before-pr non-skill ruling."
+      },
+      "options": [
+        {
+          "id": "maintain_wave2b_holds_until_dossiers",
+          "label": "Keep Wave 2B held rank cases gated behind individual WHY dossiers and founder rulings",
+          "effect": "Preserves zero unapproved 1★ demotions and existing freeze/L4/non-skill rulings."
+        },
+        {
+          "id": "schedule_why_dossiers_next_cycle",
+          "label": "Commission WHY dossiers & lost-link reconciliation for the 5 1★ demotion candidates",
+          "effect": "Prepares individual dossiers for cis2042/product-design-harness, jpoutrin/create-plugin, kishorkukreja/inventory-optimization, majiayu000/edge-model-compression, and yylo-dev/plan-ledger-tasks-yylo."
+        }
+      ]
+    },
+    {
+      "group": "steward-upstream-404-1996",
+      "title": "Steward Wave 2C Upstream-404 Child Issue #1996 (heygen-com/hyperframes-studio)",
+      "decisionType": "steward-upstream-404-issue-disposition",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": [
+        "HOLD-083"
+      ],
+      "recommendation": {
+        "action": "hold_1996_pending_upstream_skill_md_or_close_ruling",
+        "reason": "Umbrella #1823 (heygen-com/hyperframes -> v0.8.207) closed COMPLETED 2026-10-27 with skip-child-gate and child issues #1994 & #1995 closed COMPLETED, but child #1996 (heygen-com/hyperframes-studio) remains OPEN because upstream SKILL.md returns HTTP 404."
+      },
+      "options": [
+        {
+          "id": "keep_1996_open_until_upstream_restored",
+          "label": "Keep #1996 OPEN until upstream heygen-com/hyperframes-studio SKILL.md is live",
+          "effect": "Preserves #1996 open without unauthorized issue writes."
+        },
+        {
+          "id": "close_1996_as_not_planned_upstream_404",
+          "label": "Authorize closing #1996 as upstream-404 / not planned",
+          "effect": "Closes #1996 under explicit founder issue-write authorization."
         }
       ]
     }
@@ -650,8 +756,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): browser-use/browser-harness calibrated 3★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 118.59, grade: A, timeline 2026-11-24T10:30:10Z rank_up; trust_appraise.py confirms grade A). Underlying evidence[1] benchmark-result row remains tracked separately in HOLD-056."
     },
     {
       "id": "HOLD-007",
@@ -1104,8 +1212,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): martin-stepanoski/nielsen-heuristics-audit calibrated 1★ -> 2★ on disk (level: 2★, status: named, updatedAt: '2026-11-24', TM: 31.93, grade: C, timeline 2026-11-24T10:30:38Z rank_up; trust_appraise.py confirms grade C)."
     },
     {
       "id": "HOLD-019",
@@ -1139,8 +1249,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): mattpocock/tdd calibrated 2★ -> 3★ on disk (level: 3★, status: named, updatedAt: '2026-11-24', TM: 50.0, grade: B, timeline 2026-11-24T10:30:24Z rank_up; trust_appraise.py confirms grade B). Underlying untyped evidence[0] row remains tracked separately in HOLD-057."
     },
     {
       "id": "HOLD-020",
@@ -1179,8 +1291,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): panniantong/agent-reach calibrated 3★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 260.83, grade: A, timeline 2026-11-24T10:29:23Z rank_up; trust_appraise.py confirms grade A). Brand-coupled generic node 'agent-reach' remains tracked separately in HOLD-046."
     },
     {
       "id": "HOLD-021",
@@ -1290,8 +1404,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): zhaoxuya520/reverse-skill calibrated 2★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 127.37, grade: A, timeline 2026-11-24T10:29:49Z rank_up; trust_appraise.py confirms grade A). Underlying 51-char placeholder body remains tracked separately in HOLD-058."
     },
     {
       "id": "HOLD-024",
@@ -2122,10 +2238,10 @@
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046",
         "registry/named/panniantong/agent-reach.md (PR #2524 overlap dependent)"
       ],
-      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval, AND its named child panniantong/agent-reach is one of the 13 PR #2524 skills (indirect overlap: child migration must wait for PR #2524).",
+      "whyHeld": "PR #2524 (ab18be4d4) cleared the custody barrier by calibrating child panniantong/agent-reach 3★ -> 4★ (2026-11-24T10:29:23Z), but genericSkillRef remains 'agent-reach' and registry/nodes/basic/agent-reach.json is still brand-coupled; generic taxonomy rename/supersession requires L4/Founder approval.",
       "recommendation": {
-        "action": "supersede_with_vendor_neutral_generic",
-        "reason": "Generic node 'agent-reach' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+        "action": "ratify_vendor_neutral_generic_and_migrate_child",
+        "reason": "PR #2524 custody barrier is cleared (ab18be4d4); child panniantong/agent-reach is now 4★. Ratify 'multi-platform-social-retrieval' (META §1) and migrate panniantong/agent-reach."
       },
       "options": [
         {
@@ -2195,7 +2311,7 @@
       "id": "HOLD-048",
       "group": "pr2524-steward-custody-overlap",
       "target": "langgenius/frontend-code-review",
-      "current": "1★ awakened, links.github 404 (removed from langgenius/dify@main)",
+      "current": "1★ awakened (stamp refreshed 2026-11-24T10:28:39Z, TM 0.0 ungraded), links.github 404 (removed from langgenius/dify@main)",
       "proposed": "Hold for PR #2524 resolution (freeze vs remove)",
       "evidence": [
         "registry/named/langgenius/frontend-code-review.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
@@ -2203,10 +2319,10 @@
         "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-048"
       ],
-      "whyHeld": "Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "whyHeld": "PR #2524 (ab18be4d4) only refreshed the TM stamp (hash 19b2b0358e953a9af5dc11a7d3c17310cb6aa4cb3112e57888bcf515a8226d00, 2026-11-24T10:28:39Z) and did NOT fix links.github HTTP 404; freeze-vs-remove decision still requires Founder/Steward governance.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "langgenius/frontend-code-review overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "freeze_or_remove_dead_link_skill",
+        "reason": "PR #2524 custody cleared (ab18be4d4); links.github remains HTTP 404. Decide freeze vs remove."
       },
       "options": [
         {
@@ -2500,7 +2616,7 @@
       "id": "HOLD-056",
       "group": "pr2524-steward-custody-overlap",
       "target": "browser-use/browser-harness",
-      "current": "3★ named, evidence[1] unregistered benchmark-result (BU Bench V1, 0.0 TM)",
+      "current": "4★ named (calibrated 3★ -> 4★ in PR #2524), evidence[1] unregistered benchmark-result (BU Bench V1, 0.0 TM)",
       "proposed": "Audit/retype unregistered benchmark-result row 1 after PR #2524 lands",
       "evidence": [
         "registry/named/browser-use/browser-harness.md#evidence[1]",
@@ -2513,10 +2629,10 @@
         "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-056"
       ],
-      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "whyHeld": "PR #2524 (ab18be4d4) calibrated 3★ -> 4★ (2026-11-24T10:30:10Z) but left evidence[1] (class=A, type=benchmark-result, https://browser-use.com/posts/online-mind2web-benchmark) unchanged. Custody is now cleared and zero-delta Phase 2.3 cleanup is unblocked (TM 118.59 / Grade A / 4★ stays identical).",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "browser-use/browser-harness overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "execute_zero_delta_phase2_3_cleanup",
+        "reason": "PR #2524 custody cleared (ab18be4d4); zero-delta audit/retype of unregistered benchmark-result row 1 is now unblocked without changing TM 118.59 or Grade A."
       },
       "options": [
         {
@@ -2538,7 +2654,7 @@
       "id": "HOLD-057",
       "group": "pr2524-steward-custody-overlap",
       "target": "mattpocock/tdd",
-      "current": "2★ named, evidence[0] untyped class=B row (0.0 TM)",
+      "current": "3★ named (calibrated 2★ -> 3★ in PR #2524), evidence[0] untyped class=B row (0.0 TM)",
       "proposed": "Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands",
       "evidence": [
         "registry/named/mattpocock/tdd.md#evidence[0]",
@@ -2548,10 +2664,10 @@
         "https://github.com/mattpocock/skills",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-057"
       ],
-      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "whyHeld": "PR #2524 (ab18be4d4) calibrated 2★ -> 3★ (2026-11-24T10:30:24Z) but left evidence[0] (class=B, type=None, identical URL to repo-own row 1) unchanged. Custody is now cleared and zero-delta Phase 2.3 cleanup is unblocked (TM 50.00 / Grade B / 3★ stays identical).",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "mattpocock/tdd overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "execute_zero_delta_phase2_3_cleanup",
+        "reason": "PR #2524 custody cleared (ab18be4d4); zero-delta removal of redundant untyped row 0 is now unblocked without changing TM 50.00 or Grade B."
       },
       "options": [
         {
@@ -2573,7 +2689,7 @@
       "id": "HOLD-058",
       "group": "pr2524-steward-custody-overlap",
       "target": "zhaoxuya520/reverse-skill",
-      "current": "2★ named, 51-char placeholder body stub (and promotion-candidate to 4★)",
+      "current": "4★ named (calibrated 2★ -> 4★ in PR #2524), 51-char placeholder body stub",
       "proposed": "Author operational documentation and evaluate PR #2524 changes",
       "evidence": [
         "registry/named/zhaoxuya520/reverse-skill.md (bodyLen=51)",
@@ -2581,10 +2697,10 @@
         "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-058"
       ],
-      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "whyHeld": "PR #2524 (ab18be4d4) calibrated 2★ -> 4★ (2026-11-24T10:29:49Z) but left the 51-char placeholder body ('## Installation\\nAdd installation instructions here.') unchanged. Custody is cleared; operational documentation still required.",
       "recommendation": {
-        "action": "hold_until_pr2524_merges",
-        "reason": "zhaoxuya520/reverse-skill overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+        "action": "author_operational_documentation",
+        "reason": "PR #2524 custody cleared (ab18be4d4); skill is now 4★ named on disk but still has a 51-char placeholder body stub."
       },
       "options": [
         {
@@ -2632,8 +2748,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): gaiabot/gaia-triage non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3, timeline 2026-11-24T10:28:24Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-060",
@@ -2665,8 +2783,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): langgenius/backend-code-review non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 5df6133d3ac08d61a94ff20cc7bd6555df4f759fa94d66ed842616048ca00268, timeline 2026-11-24T10:28:29Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-061",
@@ -2698,8 +2818,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): langgenius/e2e-cucumber-playwright non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 7fe78ef33962195e30428ae965d7deabfceb5863a00497be57fe338800ed6127, timeline 2026-11-24T10:28:34Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-062",
@@ -2731,8 +2853,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): langgenius/frontend-testing non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: c267646fac30b782c9d05df56e827c02005811fd4892511b0adcbf2517566d68, timeline 2026-11-24T10:28:44Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-063",
@@ -2763,8 +2887,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): sickn33/ai-dev-jobs-mcp non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 83c348a9158922f11db88f5c8d614ee0c99c51c1fa6c8865444d16db3714fd3c, timeline 2026-11-24T10:28:49Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-064",
@@ -2795,8 +2921,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): sickn33/mcp-builder non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: b5e93ed0805696ae74354178570d53680e74eb6137b0571a4f0996a0f7b8e808, timeline 2026-11-24T10:28:54Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-065",
@@ -2827,8 +2955,10 @@
         }
       ],
       "overlapPr2524": true,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-pr2524",
+      "autoApplied": false,
+      "resolvedInCommit": "ab18be4d4",
+      "resolutionNote": "Resolved in PR #2524 (ab18be4d4): sickn33/n8n-mcp-tools-expert non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 86b144c0474d812e82a326c5822c3a4dc3dfe486d888a7faaa01fb6a4c7e50ef, timeline 2026-11-24T10:28:59Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
     },
     {
       "id": "HOLD-066",
@@ -3258,6 +3388,203 @@
       "overlapPr2524": false,
       "status": "held",
       "autoApplied": false
+    },
+    {
+      "id": "HOLD-078",
+      "group": "steward-wave2a-escalated-builds",
+      "target": ".github/workflows/pr-guards.yml",
+      "current": "Escalated (attempt 1, mechanical-reject against Wave 2C #2405 baseline)",
+      "proposed": "Governance disposition only; do not apply old attempt-1 patch (3c0319b1021d09acdd1d5a45859dece6e1e3dffc)",
+      "evidence": [
+        "debt:workflow_hygiene:github-workflows-pr-guards-yml:faa60e755df62f9f",
+        "origin/steward/b/workflow-hygiene-8b4275035138 (attempt 1: 3c0319b1021d09acdd1d5a45859dece6e1e3dffc)",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L120"
+      ],
+      "whyHeld": "Wave 2C #2405 modified pr-guards.yml on HEAD, causing mechanical-reject on attempt 1; old patch must not be applied directly.",
+      "recommendation": {
+        "action": "fresh_bounded_repair_do_not_apply_old_patch",
+        "reason": "Do not apply attempt-1 patch 3c0319b10; Wave 2C HTML sink guards on HEAD supersede the attempt-1 baseline."
+      },
+      "options": [
+        {
+          "id": "fresh_bounded_repairs_next_window",
+          "label": "Authorize fresh bounded repairs under a new authorized campaign window",
+          "effect": "Drops stale attempt patches and schedules clean workflow timeout/pinning repairs against current main."
+        },
+        {
+          "id": "defer_wave2a_escalations",
+          "label": "Keep all 3 escalated Wave 2A items held for next closeout cycle",
+          "effect": "Preserves current workflow files and ledger state with zero patch application."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-079",
+      "group": "steward-wave2a-escalated-builds",
+      "target": ".github/workflows/og-png-regen.yml",
+      "current": "Escalated (attempt 2, mechanical escalate on attributionFailed after PR census TTL expiry)",
+      "proposed": "Governance disposition only; do not apply old attempt-2 patch (a676263380979c46d5de137fb8eab0f7da082c7d)",
+      "evidence": [
+        "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
+        "refs/heads/preserve/steward-november-2026/og-regen-attempt-2 (a676263380979c46d5de137fb8eab0f7da082c7d)",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md#L20-L30",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L121"
+      ],
+      "whyHeld": "Attempt 2 (run-20261124T184105Z-78d105c1) hit mechanical escalate (attributionFailed after device-sleep PR census TTL expiry); old patch must not be applied directly.",
+      "recommendation": {
+        "action": "fresh_bounded_repair_do_not_apply_old_patch",
+        "reason": "Do not apply attempt-2 patch a67626338 directly; requires governed fresh repair or disposition."
+      },
+      "options": [
+        {
+          "id": "fresh_bounded_repairs_next_window",
+          "label": "Authorize fresh bounded repairs under a new authorized campaign window",
+          "effect": "Drops stale attempt patches and schedules clean workflow timeout/pinning repairs against current main."
+        },
+        {
+          "id": "defer_wave2a_escalations",
+          "label": "Keep all 3 escalated Wave 2A items held for next closeout cycle",
+          "effect": "Preserves current workflow files and ledger state with zero patch application."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-080",
+      "group": "steward-wave2a-escalated-builds",
+      "target": ".github/workflows/meta-guard.yml",
+      "current": "Escalated (attempt 2, Terra Shared escalate: apex-gate has no history & uses mutable tags checkout@v4 / setup-python@v5)",
+      "proposed": "Governance disposition only; do not apply old attempt-2 patch (fd8f210486e00348ea4ec08813fb6bfa15e5cd3b)",
+      "evidence": [
+        "debt:workflow_hygiene:github-workflows-meta-guard-yml:e4d2cbafd65aa5a2",
+        "refs/heads/preserve/steward-november-2026/meta-guard-attempt-2 (fd8f210486e00348ea4ec08813fb6bfa15e5cd3b)",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md#L20-L30",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L122"
+      ],
+      "whyHeld": "Attempt 2 (run-20261124T224423Z-08c1ec3a) was escalated by Terra Shared because apex-gate has no history and uses mutable tags (checkout@v4 / setup-python@v5); old patch must not be applied directly.",
+      "recommendation": {
+        "action": "fresh_bounded_repair_do_not_apply_old_patch",
+        "reason": "Do not apply attempt-2 patch fd8f21048 directly; requires SHA-pinning and timeout remediation under fresh authority."
+      },
+      "options": [
+        {
+          "id": "fresh_bounded_repairs_next_window",
+          "label": "Authorize fresh bounded repairs under a new authorized campaign window",
+          "effect": "Drops stale attempt patches and schedules clean workflow timeout/pinning repairs against current main."
+        },
+        {
+          "id": "defer_wave2a_escalations",
+          "label": "Keep all 3 escalated Wave 2A items held for next closeout cycle",
+          "effect": "Preserves current workflow files and ledger state with zero patch application."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-081",
+      "group": "steward-wave2c-credential-dispositions",
+      "target": "SecretScanSensor (52 historical credential_leak findings)",
+      "current": "52 credential_leak findings (39 in docs/agents/security/2283-dispositions.json + 13 newer), 0 credential_review, founder/steward/security-dispositions/ empty",
+      "proposed": "Governed founder/operator security disposition across all 52 historical findings (including debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b)",
+      "evidence": [
+        "debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b",
+        "docs/agents/security/2283-dispositions.json",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md#L11",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L60"
+      ],
+      "whyHeld": "Historical credential_leak dispositions require explicit founder authority; founder/steward/security-dispositions/ is currently empty and `gaia steward founder` exits 2 on unsupported Class C debt.",
+      "recommendation": {
+        "action": "author_governed_security_dispositions",
+        "reason": "SecretScanSensor reports 52 historical credential_leak findings (39 in docs/agents/security/2283-dispositions.json + 13 newer, including debt:credential_leak:agents-skills-firecrawl-skill-md:dd0fc386f410185b) with 0 credential_review and an empty founder/steward/security-dispositions/ directory."
+      },
+      "options": [
+        {
+          "id": "triage_and_record_dispositions",
+          "label": "Triage all 52 credential_leak findings into founder/steward/security-dispositions/",
+          "effect": "Establishes governed disposition records under founder authority before any remediation or allowlist."
+        },
+        {
+          "id": "defer_credential_dispositions",
+          "label": "Hold 52 historical credential findings pending security review",
+          "effect": "Leaves founder/steward/security-dispositions/ empty; `gaia steward founder` continues to flag unsupported Class C debt."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-082",
+      "group": "steward-wave2b-held-ranks",
+      "target": "Wave 2B held rank governance & exceptional cases",
+      "current": "0 1★ demotions executed; held 50.0 -> 49.9 TM stamps; 5 frozen recomputationOnly + 16 held stale stamps; preflight-refused candidates; gaiabot/repo-docs-before-pr non-skill ruling preserved",
+      "proposed": "Maintain holds pending individual WHY dossiers, lost-link reconciliation, and explicit founder rulings",
+      "evidence": [
+        "founder/steward/decisions/steward-rank-governance-2026-11-23.json",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md#L11",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L54"
+      ],
+      "whyHeld": "Steward rank governance ruling (steward-rank-governance-2026-11-23) forbids automatic 1★ demotions without individual WHY dossiers and preserves freeze, L4, preflight, and non-skill rulings.",
+      "recommendation": {
+        "action": "preserve_held_ranks_pending_dossiers_and_rulings",
+        "reason": "Wave 2B preserved all held/blocked rank cases per steward-rank-governance-2026-11-23.json: 0 1★ demotions executed (3 WHY-dossier skills + 2 empty-pool skills), 50.0 -> 49.9 TM stamps, preflight-refused candidates, frozen/held stale stamps (5 frozen recomputationOnly + 16 held stale), and gaiabot/repo-docs-before-pr non-skill ruling."
+      },
+      "options": [
+        {
+          "id": "maintain_wave2b_holds_until_dossiers",
+          "label": "Keep Wave 2B held rank cases gated behind individual WHY dossiers and founder rulings",
+          "effect": "Preserves zero unapproved 1★ demotions and existing freeze/L4/non-skill rulings."
+        },
+        {
+          "id": "schedule_why_dossiers_next_cycle",
+          "label": "Commission WHY dossiers & lost-link reconciliation for the 5 1★ demotion candidates",
+          "effect": "Prepares individual dossiers for cis2042/product-design-harness, jpoutrin/create-plugin, kishorkukreja/inventory-optimization, majiayu000/edge-model-compression, and yylo-dev/plan-ledger-tasks-yylo."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-083",
+      "group": "steward-upstream-404-1996",
+      "target": "Issue #1996 (heygen-com/hyperframes-studio)",
+      "current": "OPEN child issue of closed umbrella #1823 (heygen-com/hyperframes -> v0.8.207); upstream SKILL.md returns HTTP 404",
+      "proposed": "Hold #1996 pending upstream SKILL.md restoration or explicit founder issue-closure ruling",
+      "evidence": [
+        "https://github.com/gaia-research/gaia-skill-tree/issues/1996",
+        "https://github.com/gaia-research/gaia-skill-tree/issues/1823",
+        "founder/handovers/2026-11-27-steward-closeout-pickup.md#L11",
+        "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L59"
+      ],
+      "whyHeld": "Umbrella #1823 closed COMPLETED 2026-10-27 with skip-child-gate (#1994, #1995 closed COMPLETED), while #1996 remains OPEN because upstream SKILL.md returns HTTP 404 and issue-write controls are off.",
+      "recommendation": {
+        "action": "hold_1996_pending_upstream_skill_md_or_close_ruling",
+        "reason": "Umbrella #1823 (heygen-com/hyperframes -> v0.8.207) closed COMPLETED 2026-10-27 with skip-child-gate and child issues #1994 & #1995 closed COMPLETED, but child #1996 (heygen-com/hyperframes-studio) remains OPEN because upstream SKILL.md returns HTTP 404."
+      },
+      "options": [
+        {
+          "id": "keep_1996_open_until_upstream_restored",
+          "label": "Keep #1996 OPEN until upstream heygen-com/hyperframes-studio SKILL.md is live",
+          "effect": "Preserves #1996 open without unauthorized issue writes."
+        },
+        {
+          "id": "close_1996_as_not_planned_upstream_404",
+          "label": "Authorize closing #1996 as upstream-404 / not planned",
+          "effect": "Closes #1996 under explicit founder issue-write authorization."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
     }
   ],
   "overlapPr2524Summary": {
@@ -3266,6 +3593,18 @@
     "indirectHoldIds": [
       "HOLD-046"
     ],
-    "totalOverlapHolds": 17
-  }
+    "totalOverlapHolds": 17,
+    "resolvedByPr2524Count": 12,
+    "remainingHeldOverlapCount": 5,
+    "remainingHeldOverlapIds": [
+      "HOLD-046",
+      "HOLD-048",
+      "HOLD-056",
+      "HOLD-057",
+      "HOLD-058"
+    ]
+  },
+  "activeHoldsCount": 71,
+  "resolvedByPr2524Count": 12,
+  "pr2524MergeSha": "ab18be4d4"
 }

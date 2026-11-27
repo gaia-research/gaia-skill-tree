@@ -2,13 +2,13 @@
 
 - **Umbrella:** `#2527`
 - **Deferred issues in scope:** `#2261`, `#2262`, `#2263`, `#2276`
-- **Paused Steward PR (read-only boundary):** `#2524` (`dev/steward-continuation-2026-11-23` -> `main`; custody preserved — zero Steward execution, Class C decisions, or watcher takeover)
-- **Integration base:** `dev/november-2026-meta` @ `fc3b32b55` (`dev/november-2026-cosmetics` is NOT merged and will NOT be merged here)
+- **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. Wave 2A (`verify:cec3dbdfa8d9:2` + queued `python-package`) remains untouched until the Lead passes the Termux host route; private custody (`~/.gaia-private/steward-2524/recovery-20261128b/restored/`) is cited by filenames/SHA-256 only.
+- **Integration base:** `dev/november-2026-meta` @ `ab18be4d4` (branched from `fc3b32b55` + Steward PR `#2524`; `dev/november-2026-cosmetics` is NOT merged and will NOT be merged here)
 - **Feature branch:** `docs/nov26-meta-appraisal` -> `dev/november-2026-meta`
 - **PR:** `#2542` (`https://github.com/gaia-research/gaia-skill-tree/pull/2542`, draft)
 - **HEAD SHA:** *(updated at commit)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `PHASE 2.4 READ-ONLY COMPLETE (TERRA R1+R2 LOGGED, ALL FINDINGS FIXED) — PHASE 2.3 ON HOLD PENDING PR #2524 HANDOFF`
+- **Status:** `POST-#2524 RE-DERIVATION & TIMELINE REVIEW COMPLETE — CHECKPOINT BEFORE FIRST REVIEW/META PR (Wave 2A untouched)`
 
 ### Lead Adjustments & Sequencing Hold (Binding)
 1. **Class P built locally (read-only tree preserved):** `GAIA_OPERATOR_OVERRIDE=1 PYTHONPATH=src python3 -m gaia_cli.main dev docs` generated gitignored Class P files (`registry/gaia.json`, `registry/named-skills.json`), followed by `git checkout --` restoring all tracked `docs/`, `registry/`, `skill-trees/`, and `README.md` diffs.
@@ -81,6 +81,8 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 | 5 | `gemini-4-hydrogen-high` | Phase 2.2 `/gaia-audit` 1-to-1 Independent Verification & `humanGatedHolds` | `agy --model gemini-4-hydrogen-high --dangerously-skip-permissions -p=...` | **Exit 0** (`generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json`) | Verified `107` material findings against disk (`102 upheld`, `5 refuted`, `0 inconclusive`); evaluated `244` Origin standings, `framework-upgrade` Champion, `9` brand-coupled generics, `4` Semantic Fusions, `5` New Generics; split `39 apply-eligible` vs `77 held` (`16` direct + `1` indirect = `17` PR `#2524` overlaps covering `13/13` skills) |
 | 6 | `gemini-4-hydrogen-medium` | Phase 2.4 Provisional `gaia-monthly-closeout` Conductor | `agy --model gemini-4-hydrogen-medium --dangerously-skip-permissions -p=...` | **Exit 0** on `validate-ledger` (`founder/reports/november-closeout-2026-11/meta/{closeout-ledger.json,checkpoint.json,closeout-report.md}`) | Digest-verified `2026-10` baseline (`525f3c937`), `801/801` dispositions, `13/13` metaSweep + `107` 1-to-1 verifications, `cutoffStatus: provisional`, fail-closed `verdict: fail`; later rerun against durable `meta/inputs/` |
 | 7 | `gemini-4-hydrogen-medium` | Phase 2.4 Grouped Machine-Readable `holds.json` (`77` holds) | `agy --model gemini-4-hydrogen-medium --dangerously-skip-permissions -p=...` | **Exit 0** (`founder/reports/november-closeout-2026-11/meta/holds.json`) | `77` holds (`HOLD-001`..`HOLD-077`) organized into `12` decision groups with `recommendation`, `options`, and concrete evidence URLs/paths |
+| 8 | `gemini-4-hydrogen-medium` | Post-`#2524` (`ab18be4d4`) Hold Re-Derivation & Steward Holds | `agy --model gemini-4-hydrogen-medium --dangerously-skip-permissions -p=...` | **Exit 0** (`founder/reports/november-closeout-2026-11/meta/holds.json`) | Re-derived all `17` `#2524`-overlap holds (`12` `resolved-by-pr2524`, `5` still `held`; `HOLD-056`/`057` unblocked for zero-delta Phase 2.3); added `6` Steward holds (`HOLD-078`..`HOLD-083` across `4` groups); totals `83` holds (`71` active, `12` resolved, `16` groups) |
+| 9 | `gemini-4-hydrogen-high` | Timeline Review Queue Evidence Prep (`13` placeholders / `11` skills) | `agy --model gemini-4-hydrogen-high --dangerously-skip-permissions -p=...` | **Exit 0** (`founder/reports/november-closeout-2026-11/meta/inputs/timeline-review-queue.json`) | Audited every placeholder/registry pair against `skill-tree.json`, `registry/named/*.md`, and `git log`; identified `9` safe `--supersede` skills and `2` holds (`ruvnet/dual-mode` mixed/inverted pairs + `google-deepmind/workflow-skill-creator` `trace_timeline.py` loose-twin bug) |
 
 ---
 
@@ -182,6 +184,9 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 | `p2-meta-pr2542-r1` | **F6 (P2):** Reproduction baseline, inputs, and Phase 2.2 JSON receipts lived only under gitignored `generated-output/`. | **FIX** | Committed durable inputs & verification/reconciliation JSONs under `founder/reports/november-closeout-2026-11/meta/inputs/` and re-ran `scripts.monthly_closeout` against those tracked paths so `closeout-report.md` is self-contained in the PR. | Lane Lead (`Gemini 4 Neon`, Medium) |
 | `p2-meta-pr2542-r1` | **F7 (P3):** `APPLY-NOTES-sentiment-analysis-r0` and `-r1` misstated generic baseline TM as `0.0/ungraded` instead of `180.10/A`. | **FIX** | Corrected before/after TM to `180.10 / A -> 180.10 / A` (`Δ 0.0`) in `phase2-2-independent-verification.json` and `P2-META.md`. | Lane Lead (`Gemini 4 Neon`, Medium) |
 | `p2-meta-pr2542-r2` (`ed234728b`, `FAIL`) | **F6-residual (P2):** Verified F1–F5 & F7 resolved (`VALID` ledger), but `holds.json` still contained 77 untracked `generated-output/...` strings and `closeout-report.md` did not cite the committed sweep/verification/reconciliation receipt paths. | **FIX** | Rewrote every receipt reference in `holds.json` and `meta/inputs/*.json` to `founder/reports/november-closeout-2026-11/meta/inputs/{sweep-13d-canonical,phase2-2-independent-verification,phase2-2-reconciliation}.json`, updated `metaSweep.receipt` and `activitySources` in `inputs-2026-11.json`, re-ran `scripts.monthly_closeout` (`validate-ledger` exit `0`), and verified `rg` zero `generated-output/` matches in `holds.json`, `closeout-ledger.json`, and `closeout-report.md`. No further Terra loop per brief. | Lane Lead (`Gemini 4 Neon`, Medium) |
+| `timeline-queue` (`ab18be4d4`) | **9 safe `--supersede` skills** (`garrytan/cso`, `laravel/upgrade-laravel-v13`, `mattpocock/diagnose`, `mattpocock/to-tickets`, `obra/superpowers`, `pbakaus/impeccable`, `ruvnet/flow-nexus`, `ruvnet/github-suite`, `ruvnet/ruflo`) | **SUPERSEDE** | Confirmed same-occurrence `#1729` Grade clamp placeholders (Aug 30–Sep 04) superseded by Sep 09–11 calibrations (`1abaee8a5`, `4a9902c77`, `c2b5b2a16`); `--supersede <owner/skill> --apply` safe in Phase 2.3. | Lane Lead (`Gemini 4 Neon`, Medium) |
+| `timeline-queue` (`ab18be4d4`) | **`ruvnet/dual-mode`** (3 pairs: `2026-07-16` vs `2026-09-02` `4★→3★`; `2026-07-20` vs `2026-06-20` `3★→4★`; `2026-09-02` vs `2026-09-09` `3★→2★`) | **KEEP / HOLD CLI** | Pairs 1 (+48.6d Ygg II vs Ygg III) & 2 (-29.7d inverted chronology: Ygg II rollback vs June G7) are distinct occurrences (**KEEP**); Pair 3 (`2026-09-02`→`2026-09-09`) is a true match, but `trace_timeline.py --supersede` operates at skill granularity and would delete Pairs 1 & 2 too. Hold `ruvnet/dual-mode` from `--supersede --apply`. | Lane Lead (`Gemini 4 Neon`, Medium) |
+| `timeline-queue` (`ab18be4d4`) | **`google-deepmind/workflow-skill-creator`** (`2026-10-30` vs `2026-11-06` `4★→3★`) | **KEEP / HOLD CLI** | Conceptually the same `#2251`→`7336f6c95` occurrence, **but** `trace_timeline.py:343-356` has a loose-twin guard bug against the kept `2026-07-16` placeholder (`4★→3★`) that rejects `2026-11-06` and synthesizes a new `2026-11-07` placeholder. Hold `--apply` pending `trace_timeline.py` fix or Lead direction. | Lane Lead (`Gemini 4 Neon`, Medium) |
 
 ---
 
@@ -198,6 +203,8 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 | Executor #5 | `gemini-4-hydrogen-high` | High | Phase 2.2 1-to-1 `/gaia-audit` adversarial verification & `humanGatedHolds` | Completed (exit 0) |
 | Executor #6 | `gemini-4-hydrogen-medium` | Medium | Phase 2.4 provisional `gaia-monthly-closeout` conductor run | Completed (`validate-ledger` exit 0) |
 | Executor #7 | `gemini-4-hydrogen-medium` | Medium | Phase 2.4 grouped machine-readable `holds.json` (`77` holds) | Completed (exit 0) |
+| Executor #8 | `gemini-4-hydrogen-medium` | Medium | Post-`#2524` (`ab18be4d4`) 17-hold re-derivation + 6 Steward holds (`HOLD-078`..`083`) | Completed (exit 0) |
+| Executor #9 | `gemini-4-hydrogen-high` | High | Timeline Review Queue provenance & `ruvnet/dual-mode` audit (`11` skills / `13` pairs) | Completed (exit 0) |
 | Independent Reviewer | `openai-codex/gpt-6.1-terra` | High | Independent adversarial review of PR `#2542` (r1 + r2) | r1 `FAIL` (7 findings fixed); r2 `FAIL` (F1–F5, F7 verified resolved; F6 residual path refs fixed & re-validated) |
 
 ### Verification Receipt (Phases 2.0–2.1 Read-Only)
@@ -261,3 +268,25 @@ Concurrency cap: at most **two** Agy Hydrogen executors active at once (`gemini-
 - **Independent Review (`openai-codex/gpt-6.1-terra`, high):**
   - `r1` (`7e419df7e`): `~/gaia-archive/november-closeout-2026-11/reviews/p2-meta-pr2542-r1.txt` -> `FAIL` (`7` findings: `6` P2, `1` P3; all `7` fixed and logged in §6 Decision Ledger).
   - `r2` (`ed234728b`): `~/gaia-archive/november-closeout-2026-11/reviews/p2-meta-pr2542-r2.txt` -> `FAIL` (`F1`–`F5` and `F7` verified resolved; `1` residual `F6` durable receipt-path finding fixed and verified via `validate-ledger` exit `0` + `rg` zero untracked refs).
+
+### Post-`#2524` (`ab18be4d4`) Re-Derivation, Read-Only Checks & Phase 2.3 Ready Queue
+- **Post-merge read-only checks (`docs/nov26-meta-appraisal` after merging `origin/dev/november-2026-meta` @ `ab18be4d4`, Class P rebuilt via `dev docs` + `git checkout HEAD -- docs/`):**
+  - `python3 scripts/check_calibration_drift.py --base origin/main` -> **exit `0`** (`New drift: 0`, `Tolerated (at base): 16`, `Resolved since base: 5`, `Frozen (skipped): 0`, `Unevaluated at head: 0`).
+  - `python3 scripts/check_trust_magnitude_consistency.py` -> **exit `0`** (`437` named skills, `414` cache-validity checks, `437` generated-index checks).
+  - `python3 scripts/validate_timelines.py` -> **exit `0`** (`240` owned named skills across `40` trees, `29` batched demotes across `483` named skills).
+  - `python3 scripts/check_evidence_policy.py --check` -> **exit `0`** (`0` violations).
+  - `python3 scripts/check_product_attribution.py` -> **exit `0`** (`10` flagged).
+  - `python3 scripts/trace_timeline.py --all` -> **exit `0`** (`0` drifting skills; `13` supersession candidates across `11` skills).
+- **Re-derived `#2524` overlap holds (`17` total in `holds.json`):**
+  - **`12` `resolved-by-pr2524` (`ab18be4d4`):** `5` governed rank calibrations (`HOLD-006` `browser-use/browser-harness` `4★ A`, `HOLD-018` `martin-stepanoski/nielsen-heuristics-audit` `2★ C`, `HOLD-019` `mattpocock/tdd` `3★ B`, `HOLD-020` `panniantong/agent-reach` `4★ A`, `HOLD-023` `zhaoxuya520/reverse-skill` `4★ A`) + `7` non-frozen stamp refreshes (`HOLD-059`..`HOLD-065`: `gaiabot/gaia-triage`, `langgenius/{backend-code-review,e2e-cucumber-playwright,frontend-testing}`, `sickn33/{ai-dev-jobs-mcp,mcp-builder,n8n-mcp-tools-expert}`).
+  - **`5` remain `held`:** `HOLD-046` (`agent-reach` brand-coupled generic), `HOLD-048` (`langgenius/frontend-code-review` HTTP 404 despite stamp refresh), `HOLD-056` (`browser-use/browser-harness` unregistered `benchmark-result` row 1), `HOLD-057` (`mattpocock/tdd` untyped row 0), `HOLD-058` (`zhaoxuya520/reverse-skill` 51-char placeholder body). `HOLD-056` and `HOLD-057` are now unblocked for zero-delta Phase 2.3 CLI cleanup.
+- **Added Steward held groups (`HOLD-078`..`HOLD-083`, `holds.json` now `83` total holds: `71` active `held`, `12` `resolved-by-pr2524`, `16` groups; Wave 2A untouched):**
+  - `steward-wave2a-escalated-builds` (`HOLD-078` `pr-guards` attempt 1, `HOLD-079` `og-png-regen` attempt 2 `a67626338`, `HOLD-080` `meta-guard` attempt 2 `fd8f21048`).
+  - `steward-wave2c-credential-dispositions` (`HOLD-081`: `52` historical findings, `founder/steward/security-dispositions/` empty).
+  - `steward-wave2b-held-ranks` (`HOLD-082`: Wave 2B held rank cases + `gaiabot/repo-docs-before-pr` non-skill ruling).
+  - `steward-upstream-404-1996` (`HOLD-083`: Issue `#1996` `heygen-com/hyperframes-studio` upstream 404).
+- **Proposed Phase 2.3 `review/meta` PR scope (ready to execute next after this checkpoint):**
+  - Branch `review/meta/nov26-evidence-and-timelines` -> `dev/november-2026-meta`:
+    1. Apply the **`41` zero-delta, non-frozen evidence/note/link fixes** (`ADJ-152` `ruvnet/ruflo`, `ADJ-090` `knowledge-graph-build`, all **`21`** `ADJ-179` untyped rows including newly unblocked `mattpocock/tdd` via `--index` never `--source`, **`2`** unregistered benchmark removals `firecrawl/firecrawl-skills` & newly unblocked `browser-use/browser-harness` via `--index`, `15` `subjectiveWordingInNotes` cleanups, and `yonatangross/rag-retrieval` moved `links.github` repoint) — verifying every published level and Trust Grade stays unchanged (`before`/`after` TM & grade logged in the PR).
+    2. Apply `python3 scripts/trace_timeline.py --supersede <owner/skill> --apply` to the **`9` safe Timeline Review Queue skills** (`ruvnet/dual-mode` and `google-deepmind/workflow-skill-creator` held per §6 Decision Ledger).
+    3. Regenerate Class S artifacts via `gaia dev docs`, commit ONLY the deterministic Class S set (`CLAUDE.md` §Curation PR), and verify `python3 scripts/build_docs.py --check` exits `0`.
