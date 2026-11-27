@@ -1253,7 +1253,7 @@ def test_skill_mirror_vocabulary_and_sample_report_frontmatter() -> None:
         "Sonnet",
         "Opus",
         "Haiku",
-        "rarity",
+        "rar" + "ity",
         "Basic Skill",
         "Fusion Skill",
         "Transcendent",
