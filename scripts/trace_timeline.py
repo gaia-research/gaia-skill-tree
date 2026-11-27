@@ -142,24 +142,55 @@ def md_level_events(skill_id: str) -> list[dict]:
     return out
 
 
-def supersededSynth(skill_id: str, timeline: list) -> list[dict]:
+def _levelEvents(skill_id: str, timeline: list) -> list[dict]:
+    """The skill's level-bearing events on the tree, chronologically sorted."""
+    return sorted((e for e in timeline
+                   if e.get("skillId") == skill_id and e.get("newValue")),
+                  key=lambda e: str(e.get("timestamp", "")))
+
+
+def _chainHolds(events: list[dict], current: str) -> bool:
+    """True when each event starts where the previous one ended and the run
+    finishes at ``current``. The first event (e.g. register) is unconstrained."""
+    for prior, nxt in zip(events, events[1:]):
+        start = _norm(nxt.get("previousValue"))
+        if start and start != _norm(prior.get("newValue")):
+            return False
+    return bool(events) and _norm(events[-1].get("newValue")) == current
+
+
+def supersededSynth(skill_id: str, timeline: list, current: str) -> list[dict]:
     """Tree events that are synthesized reconciliations now explained by the
     registry node.
 
     A reconciliation placeholder (see ``_SYNTH_DETAILS``) stands in for a
-    transition the registry did not yet document. Once the registry node's own
-    timeline documents that same transition (identical previousValue and
-    newValue on a level-change event), keeping both leaves two copies of one
-    transition, and the sourced one contradicts the placeholder's chronology.
-    Only such placeholders are returned; no other event is ever a candidate,
-    and a placeholder with no matching documented transition is kept.
+    transition the registry did not yet document. A skill may legitimately
+    repeat a transition, so a matching previousValue->newValue pair elsewhere
+    in the registry timeline is not proof that a placeholder is redundant.
+    Instead the placeholders are judged in chronological context: they are
+    removed only when the *documented* record alone (every non-placeholder
+    level event on the tree, plus every registry-node level event) forms an
+    unbroken chain that ends at the current registry level. If that record
+    still has a gap or ends elsewhere, the placeholders are standing in for
+    real undocumented history and ALL are kept. Within that rule only
+    placeholders whose exact pair the registry documents are candidates, and
+    no other event is ever removed.
     """
-    documented = {(ev["previousValue"], ev["newValue"])
-                  for ev in md_level_events(skill_id)}
-    return [e for e in timeline
-            if e.get("skillId") == skill_id
-            and _SYNTH_DETAILS.match(str(e.get("details") or ""))
-            and (_norm(e.get("previousValue")), _norm(e.get("newValue"))) in documented]
+    documentedEvents = md_level_events(skill_id)
+    documentedPairs = {(ev["previousValue"], ev["newValue"]) for ev in documentedEvents}
+    candidates = [e for e in timeline
+                  if e.get("skillId") == skill_id
+                  and _SYNTH_DETAILS.match(str(e.get("details") or ""))
+                  and (_norm(e.get("previousValue")), _norm(e.get("newValue"))) in documentedPairs]
+    if not candidates:
+        return []
+    dropIds = {id(e) for e in candidates}
+    kept = [e for e in _levelEvents(skill_id, timeline) if id(e) not in dropIds]
+    have = {(e.get("timestamp"), e.get("action")) for e in kept}
+    combined = sorted(kept + [ev for ev in documentedEvents
+                              if (ev["timestamp"], ev["action"]) not in have],
+                      key=lambda e: str(e.get("timestamp", "")))
+    return candidates if _chainHolds(combined, current) else []
 
 
 def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
@@ -180,7 +211,7 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
 
     # Placeholders the registry node now explains are removed before anything
     # else is derived, so the rest of the run sees the corrected chain.
-    superseded = supersededSynth(skill_id, timeline)
+    superseded = supersededSynth(skill_id, timeline, current)
     for ev in superseded:
         log.append(f"  {ev.get('timestamp')}  {ev.get('action'):7} "
                    f"{ev.get('previousValue')}→{ev.get('newValue')}"
@@ -190,9 +221,7 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
         timeline = [e for e in timeline if id(e) not in dropIds]
 
     # Level events already on the tree (e.g. the register event) → starting point.
-    tree_evs = sorted((e for e in timeline
-                       if e.get("skillId") == skill_id and e.get("newValue")),
-                      key=lambda e: str(e.get("timestamp", "")))
+    tree_evs = _levelEvents(skill_id, timeline)
     tree_last = _norm(tree_evs[-1]["newValue"]) if tree_evs else None
 
     # Documented registry-node level changes, deduped against the tree.
@@ -202,7 +231,11 @@ def reconcile(skill_id: str, apply: bool) -> tuple[int, list[str]]:
     # Does the documented record reach the current level? If not (an
     # undocumented registry-side recalibration), synthesize ONE clearly-labeled
     # reconciliation event so the timeline explains the rank.
-    reached = _norm(to_add[-1]["newValue"]) if to_add else tree_last
+    # Judge that against the combined, chronologically sorted run (tree events
+    # plus backfill), not just the newest backfilled event: an older missing
+    # event must not hide a later event already on the tree.
+    combined = sorted(tree_evs + to_add, key=lambda e: str(e.get("timestamp", "")))
+    reached = _norm(combined[-1]["newValue"]) if combined else None
     if reached != current:
         prev = reached or tree_last or "0★"
         act = "rank_up" if int(_norm(current).rstrip("★") or 0) > int(prev.rstrip("★") or 0) else "demote"
@@ -265,7 +298,7 @@ def drifting_skills() -> list[str]:
                          key=lambda e: str(e.get("timestamp", "")))
             tl = _norm(evs[-1]["newValue"]) if evs else None
             if (_norm(entry.get("level")) != reg[sid] or tl != reg[sid]
-                    or supersededSynth(sid, timeline)):
+                    or supersededSynth(sid, timeline, reg[sid])):
                 out.append(sid)
     return out
 

@@ -116,4 +116,72 @@ def test_never_removes_events_without_exact_placeholder_text(tmp_path, monkeypat
     timeline = _stepanoskiShape()
     timeline[2]["details"] = "Reconciled to current registry level 1★ by a human note."
     _setup(tmp_path, monkeypatch, timeline)
-    assert tt.supersededSynth(SKILL, timeline) == []
+    assert tt.supersededSynth(SKILL, timeline, "2★") == []
+
+
+def test_repeated_transition_keeps_undocumented_placeholder(tmp_path, monkeypatch):
+    """A skill may demote 3★→1★ twice. The earlier documented 3★→1★ must not
+    justify removing a later 3★→1★ placeholder that is the only record of the
+    second demotion."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-06-01T00:00:00Z", "demote", "3★", "1★", "Calibrated level from 3★ to 1★"),
+        _ev("2026-07-01T00:00:00Z", "rank_up", "1★", "3★", "Calibrated level from 1★ to 3★"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+    ]
+    mdEvents = [
+        ("2026-06-01T00:00:00Z", "demote", "Calibrated level from 3★ to 1★"),
+        ("2026-07-01T00:00:00Z", "rank_up", "Calibrated level from 1★ to 3★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
+    before = treePath.read_text(encoding="utf-8")
+    assert tt.supersededSynth(SKILL, timeline, "1★") == []
+    assert tt.drifting_skills() == []
+    changed, _ = tt.reconcile(SKILL, apply=True)
+    assert changed == 0
+    assert treePath.read_text(encoding="utf-8") == before
+
+
+def test_repeated_transition_removes_only_when_documented_chain_complete(tmp_path, monkeypatch):
+    """Same repeated 3★→1★, but now the second demotion is documented too:
+    the stale placeholder is redundant and exactly one copy of each real
+    demotion remains."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "3★", "Registered"),
+        _ev("2026-06-01T00:00:00Z", "demote", "3★", "1★", "Calibrated level from 3★ to 1★"),
+        _ev("2026-07-01T00:00:00Z", "rank_up", "1★", "3★", "Calibrated level from 1★ to 3★"),
+        _ev("2026-09-04T00:00:01Z", "demote", "3★", "1★", PLACEHOLDER),
+        _ev("2026-09-09T00:00:00Z", "demote", "3★", "1★", "Calibrated level from 3★ to 1★"),
+    ]
+    mdEvents = [
+        ("2026-06-01T00:00:00Z", "demote", "Calibrated level from 3★ to 1★"),
+        ("2026-07-01T00:00:00Z", "rank_up", "Calibrated level from 1★ to 3★"),
+        ("2026-09-09T00:00:00Z", "demote", "Calibrated level from 3★ to 1★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline, registryLevel="1★", mdEvents=mdEvents)
+    tt.reconcile(SKILL, apply=True)
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    demotes = [e["timestamp"] for e in tree["timeline"] if e["action"] == "demote"]
+    assert demotes == ["2026-06-01T00:00:00Z", "2026-09-09T00:00:00Z"]
+
+
+def test_older_missing_event_does_not_hide_later_existing_event(tmp_path, monkeypatch):
+    """Backfilling an older registry demotion must judge 'reached' from the
+    combined sorted run, so the already-present later 1★→2★ is not duplicated
+    by a spurious reconciliation."""
+    timeline = [
+        _ev("2026-04-30T00:00:00Z", "register", None, "2★", "Registered"),
+        _ev("2026-06-20T06:31:30Z", "rank_up", "2★", "3★", "Level updated"),
+        _ev("2026-11-24T10:30:38Z", "rank_up", "1★", "2★", "Calibrated level from 1★ to 2★"),
+    ]
+    treePath = _setup(tmp_path, monkeypatch, timeline)
+    changed, log = tt.reconcile(SKILL, apply=True)
+    assert changed == 1
+    assert not any("reconciled" in line for line in log)
+    tree = json.loads(treePath.read_text(encoding="utf-8"))
+    events = [e for e in tree["timeline"] if e["skillId"] == SKILL]
+    assert [(e["timestamp"], e["previousValue"], e["newValue"]) for e in events[-2:]] == [
+        ("2026-09-09T20:31:08Z", "3★", "1★"),
+        ("2026-11-24T10:30:38Z", "1★", "2★")]
+    assert not any("Reconciled" in str(e.get("details")) for e in events)
+    assert tt.drifting_skills() == []
