@@ -34,7 +34,7 @@ I verify each hash against #338 before opening anything. `hall-stage.blend` (A2)
 
 - **Only Arbor has a Blender source.** A1 was authored in Blender 4.3.2: an eight-trace trunk, five depth-plane collections, terminal pads, angled ground traces; one geometry with a Hell material variant plus Hell-only filament, rings and shards; a GLB of the default trace geometry.
 - **Yggdrasil has no Blender source.** The brief scopes this lane to "the web export and the graph-anchor contract, built from those sources". Authoring a Yggdrasil world would be new production, so it is a follow-up.
-- **Real Arbor projection today:** 13 behavioural profiles and 3 edges (`registry/arbor/`). The anchor capacity rules are sized and tested against that, not against invented nodes.
+- **Real Arbor projection today** (counted 2026-11-27): behavioural profiles for 44 subjects from 13 contributors, 45 pinned subjects, 3 declared edges with `pairsEvaluated: 0` (`registry/arbor/`). By doctrine every canonical skill is an Arbor subject (`registry/arbor/README.md`); the retrieval index lists 483. The scene will have fewer anchors than subjects, so the overflow rule carries real weight. *Correction: the first version of this plan said "13 behavioural profiles". That was the lead's miscount (13 is the number of contributor folders). Worker A caught the mismatch against `EXPERIENCE-MANIFESTS.md`.*
 - **Tools:** Blender 5.2.2 LTS answers on `127.0.0.1:9876` (read-only query returned in under a second; glTF exporter and ffmpeg present; idle RSS 45 MB). The `blender` MCP server's tools did **not** load into this session, so workers drive the same add-on socket with a small client script. `ffmpeg` and `cwebp` are installed. `gltf-transform` and `gltfpack` are not; nothing gets installed unless a measurement calls for compression.
 
 ## Deliverables before the Phase II deadline
@@ -81,6 +81,16 @@ Default is Sonnet at medium effort. Anything else is recorded here with its reas
 | Lead | `claude-fable-5-2` | high | plan, briefs, review, integration, handoff | this plan |
 | Worker A | Claude `sonnet` (in-harness subagent) | medium | deliverable 1, contract draft from the lead's decisions | dispatched 17:10 |
 | Worker B | Claude `sonnet` (in-harness subagent) | medium | deliverable 2, schema, validator, tests | dispatched 17:10 |
+
+## Decision ledger
+
+Founder ruling 2026-11-27 ~17:35 (relayed by the Lead, recorded in `CAMPAIGN.md`): after a Terra review the lane lead decides per finding whether to fix, fix and re-review, or accept with tolerance. No open-ended Terra loops. A critical correctness or canon/safety finding is fixed or escalated to the Lead, never silently tolerated. This replaces the brief's "never self-accept" line.
+
+| # | Source | Finding | Decision | Reason |
+|---|---|---|---|---|
+| L1 | Lead review of Worker A's draft | Live Arbor count wrong ("13 profiles"), inherited from the lead's own spec | fixed | Real counts are 44 profiled subjects, 45 pins, 3 edges; corrected in the contract, the spec and this plan |
+| L2 | Lead review of Worker A's draft | Decision D7 sent reduced motion to the poster, which disagrees with `MOTION-AND-ACCESS.md` §2 (still frame, repaint on input) | fixed | The existing document governs; reduced motion now keeps the rung |
+| L3 | Lead review of Worker A's draft | Status header said the contract moves no asset into `docs/assets/`, while this PR plans derivatives there | fixed | Reworded to "wires no asset into a page" |
 
 ## Receipts
 
