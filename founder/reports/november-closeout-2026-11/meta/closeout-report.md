@@ -1,0 +1,834 @@
+---
+title: "Gaia Monthly Closeout Report: 2026-11 (Provisional)"
+author: "Gaia Research"
+summary: "Monthly closeout reconciliation for 2026-11 covering 483/483 named skills and 318/318 generic nodes with verdict fail."
+label: "Monthly Closeout (Provisional)"
+date: 2026-11-27
+---
+
+## Abstract
+
+This report records the provisional monthly closeout for `2026-11` at source snapshot `dd0cf16fdae0faae44ec5d399785b51ba46a99a6` in `read-only` mode. Coverage accounted for 483/483 named skills and 318/318 generic nodes across 78 contributors, 25 suites, and 1075 evidence rows; overall verdict is `fail`.
+
+## Status & Cutoff
+
+> **PROVISIONAL RUN**: Executed at `2026-11-27T16:16:42Z` before the end-of-month cutoff `2026-12-01T00:00:00Z`. Re-run with `--resume` after cutoff to seal final status.
+
+| Field | Value |
+|---|---|
+| Month | `2026-11` |
+| Mode | `read-only` |
+| Window Start (UTC) | `2026-11-01T00:00:00Z` |
+| Month End (UTC) | `2026-12-01T00:00:00Z` |
+| Cutoff (UTC) | `2026-12-01T00:00:00Z` |
+| Run At (UTC) | `2026-11-27T16:16:42Z` |
+| Actual Wall-Clock (UTC) | `2026-11-27T16:16:42Z` |
+| Clock Override Applied | `False` |
+| Cutoff Status | `provisional` |
+| Month Profile | `active-changes` |
+| Snapshot Verified | `True` |
+| Verdict | `fail` |
+
+## Coverage Denominators & Missing Coverage
+
+| Layer | Reviewed | Missing | Total |
+|---|---|---|---|
+| Named Skills | 483 | 0 | 483 |
+| Generic Nodes | 318 | 0 | 318 |
+
+- Suites: **25** | Contributors: **78** | Evidence Rows: **1075**
+- Coverage Complete: `False` | Malformed Evidence: `24` | Duplicate Evidence: `7`
+
+## Audit & Public-Surface Coverage
+
+- 13-Dimension Meta Sweep (`gaia-meta-sweep`): Complete=`True` | Dimensions Run=`13/13` | Receipt=`p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z` | Independent Verifications=`107`
+- Per-Record Dispositions: `reviewed-no-change`=708, `proposed-change`=80, `blocked`=13, `missing-coverage`=0
+- Preview Mode: `live-browser`
+- Desktop & Mobile Preview Verification (`gaia-preview`): Verified=`False` | Desktop=`False` | Mobile=`False` | Receipt=`none`
+- Preview Limitation: Desktop and mobile live-browser captures not executed in P2-META read-only lane: (a) macOS host is missing Linux /proc/self/maps required by build_docs.py --publication-rehearsal; (b) dev/november-2026-cosmetics is unstamped and preview deploys are scheduled by the Lead on the shared Cloudflare slot.
+- Missing Audit/Preview Coverage:
+  - publicSurfaceVerification.desktopCaptured must be True
+  - publicSurfaceVerification.mobileCaptured must be True
+  - publicSurfaceVerification.receipt missing or empty
+
+### Independent Finding Verifications
+
+- `VER-2026-11-001` (`mattpocock/engineering`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`refuted`, receipt=`iv-2026-11-VER-2026-11-001`
+- `VER-2026-11-002` (`mattpocock/productivity`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`refuted`, receipt=`iv-2026-11-VER-2026-11-002`
+- `VER-2026-11-003` (`mattpocock/misc`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`refuted`, receipt=`iv-2026-11-VER-2026-11-003`
+- `VER-2026-11-004` (`gsd-build/get-shit-done`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`refuted`, receipt=`iv-2026-11-VER-2026-11-004`
+- `VER-2026-11-005` (`langgenius/frontend-code-review`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-005`
+- `VER-2026-11-006` (`mattpocock/ubiquitous-language`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-006`
+- `VER-2026-11-007` (`mattpocock/obsidian-vault`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-007`
+- `VER-2026-11-008` (`mattpocock/write-a-skill`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-008`
+- `VER-2026-11-009` (`mattpocock/zoom-out`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-009`
+- `VER-2026-11-010` (`mattpocock/resolving-merge-conflicts`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-010`
+- `VER-2026-11-011` (`mattpocock/edit-article`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-011`
+- `VER-2026-11-012` (`majiayu000/edge-model-compression`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-012`
+- `VER-2026-11-013` (`mbtiongson1/gaia-wiki-sync`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-013`
+- `VER-2026-11-014` (`mbtiongson1/gaia-integrity`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-014`
+- `VER-2026-11-015` (`leonxlnx/output-skill`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-015`
+- `VER-2026-11-016` (`yonatangross/rag-retrieval`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-016`
+- `VER-2026-11-017` (`trailhq/graft`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-017`
+- `VER-2026-11-018` (`gooseworks/browser-automation-notte`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-018`
+- `VER-2026-11-019` (`huggingface/huggingface-llm-trainer`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-019`
+- `VER-2026-11-020` (`garrytan/cso`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-020`
+- `VER-2026-11-021` (`garrytan/investigate`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-021`
+- `VER-2026-11-022` (`majiayu000/edge-model-compression`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-022`
+- `VER-2026-11-023` (`kishorkukreja/inventory-optimization`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-023`
+- `VER-2026-11-024` (`jpoutrin/create-plugin`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-024`
+- `VER-2026-11-025` (`cis2042/product-design-harness`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-025`
+- `VER-2026-11-026` (`yylo-dev/plan-ledger-tasks-yylo`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-026`
+- `VER-2026-11-027` (`firecrawl`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-027`
+- `VER-2026-11-028` (`postgres-best-practices`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-028`
+- `VER-2026-11-029` (`supabase`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-029`
+- `VER-2026-11-030` (`react-performance-optimization`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-030`
+- `VER-2026-11-031` (`mbtiongson1/gaia-meta-audit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`refuted`, receipt=`iv-2026-11-VER-2026-11-031`
+- `VER-2026-11-032` (`framework-upgrade`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-032`
+- `VER-2026-11-033` (`google-deepmind/pymol`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-033`
+- `VER-2026-11-034` (`google-deepmind/uniprot-database`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-034`
+- `VER-2026-11-035` (`k-dense-ai/rdkit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-035`
+- `VER-2026-11-036` (`k-dense-ai/deepchem`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-036`
+- `VER-2026-11-037` (`k-dense-ai/pymc`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-037`
+- `VER-2026-11-038` (`k-dense-ai/pytorch-lightning`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-038`
+- `VER-2026-11-039` (`k-dense-ai/scanpy`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-039`
+- `VER-2026-11-040` (`k-dense-ai/scvi-tools`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-040`
+- `VER-2026-11-041` (`k-dense-ai/stable-baselines3`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-041`
+- `VER-2026-11-042` (`k-dense-ai/torch-geometric`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-042`
+- `VER-2026-11-043` (`browser-use/browser-harness`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-043`
+- `VER-2026-11-044` (`firecrawl/firecrawl-skills`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-044`
+- `VER-2026-11-045` (`ruvnet/ruflo`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-045`
+- `VER-2026-11-046` (`knowledge-graph-build`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-046`
+- `VER-2026-11-047` (`pbakaus/impeccable`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-047`
+- `VER-2026-11-048` (`code-explain`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-048`
+- `VER-2026-11-049` (`few-shot-learning`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-049`
+- `VER-2026-11-050` (`fine-tune`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-050`
+- `VER-2026-11-051` (`image-caption`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-051`
+- `VER-2026-11-052` (`issue-triage`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-052`
+- `VER-2026-11-053` (`optical-character-recognition`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-053`
+- `VER-2026-11-054` (`sentiment-analysis`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-054`
+- `VER-2026-11-055` (`sentiment-analysis`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-055`
+- `VER-2026-11-056` (`text-to-speech`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-056`
+- `VER-2026-11-057` (`time-series-forecasting`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-057`
+- `VER-2026-11-058` (`vision-qa`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-058`
+- `VER-2026-11-059` (`mcp-server-creation`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-059`
+- `VER-2026-11-060` (`ontology-alignment`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-060`
+- `VER-2026-11-061` (`real-time-voice-assistant`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-061`
+- `VER-2026-11-062` (`mattpocock/ask-matt`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-062`
+- `VER-2026-11-063` (`mattpocock/codebase-design`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-063`
+- `VER-2026-11-064` (`mattpocock/diagnosing-bugs`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-064`
+- `VER-2026-11-065` (`mattpocock/domain-modeling`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-065`
+- `VER-2026-11-066` (`mattpocock/git-guardrails-claude-code`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-066`
+- `VER-2026-11-067` (`mattpocock/grilling`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-067`
+- `VER-2026-11-068` (`mattpocock/implement`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-068`
+- `VER-2026-11-069` (`mattpocock/migrate-to-shoehorn`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-069`
+- `VER-2026-11-070` (`mattpocock/resolving-merge-conflicts`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-070`
+- `VER-2026-11-071` (`mattpocock/scaffold-exercises`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-071`
+- `VER-2026-11-072` (`mattpocock/setup-pre-commit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-072`
+- `VER-2026-11-073` (`mattpocock/tdd`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-073`
+- `VER-2026-11-074` (`mattpocock/teach`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-074`
+- `VER-2026-11-075` (`mattpocock/writing-for-agents`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-075`
+- `VER-2026-11-076` (`obra/brainstorming`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-076`
+- `VER-2026-11-077` (`obra/executing-plans`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-077`
+- `VER-2026-11-078` (`obra/subagent-driven-development`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-078`
+- `VER-2026-11-079` (`obra/systematic-debugging`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-079`
+- `VER-2026-11-080` (`obra/using-git-worktrees`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-080`
+- `VER-2026-11-081` (`obra/verification-before-completion`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-081`
+- `VER-2026-11-082` (`obra/writing-plans`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-082`
+- `VER-2026-11-083` (`hikari9/auto-office`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-083`
+- `VER-2026-11-084` (`hikari9/office-submit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-084`
+- `VER-2026-11-085` (`majiayu000/edge-model-compression`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-085`
+- `VER-2026-11-086` (`yylo-dev/plan-ledger-tasks-yylo`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-086`
+- `VER-2026-11-087` (`browser-use/browser-harness`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-087`
+- `VER-2026-11-088` (`cis2042/product-design-harness`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-088`
+- `VER-2026-11-089` (`emilkowalski/apple-design`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-089`
+- `VER-2026-11-090` (`emilkowalski/emil-design-eng`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-090`
+- `VER-2026-11-091` (`jpoutrin/create-plugin`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-091`
+- `VER-2026-11-092` (`k-dense-ai/deepchem`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-092`
+- `VER-2026-11-093` (`k-dense-ai/pymc`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-093`
+- `VER-2026-11-094` (`k-dense-ai/pytorch-lightning`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-094`
+- `VER-2026-11-095` (`k-dense-ai/qiskit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-095`
+- `VER-2026-11-096` (`k-dense-ai/scanpy`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-096`
+- `VER-2026-11-097` (`k-dense-ai/stable-baselines3`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-097`
+- `VER-2026-11-098` (`k-dense-ai/torch-geometric`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-098`
+- `VER-2026-11-099` (`k-dense-ai/transformers`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-099`
+- `VER-2026-11-100` (`kishorkukreja/inventory-optimization`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-100`
+- `VER-2026-11-101` (`laravel/upgrade-laravel-v13`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-101`
+- `VER-2026-11-102` (`martin-stepanoski/nielsen-heuristics-audit`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-102`
+- `VER-2026-11-103` (`mattpocock/tdd`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-103`
+- `VER-2026-11-104` (`panniantong/agent-reach`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-104`
+- `VER-2026-11-105` (`pexp13/sentiment-analysis`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-105`
+- `VER-2026-11-106` (`xquik-dev/hermes-tweet`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-106`
+- `VER-2026-11-107` (`zhaoxuya520/reverse-skill`): verifier=`Executor #5 (Phase 2.2 Independent Verification)`, status=`verified`, receipt=`iv-2026-11-VER-2026-11-107`
+
+## Differential Monthly Inventory & Reconciliation
+
+- Baseline Provided: `True` | Reconciliation Complete: `True`
+- Baseline Provenance: month=`2026-10`, sourceSha=`525f3c93730a3f726a0cc0d50860ac51e011f8b4`, asOfUtc=`2026-11-01T00:00:00Z`, digest=`0f1d9a3527d8c3461d6f08bd2934767a67582a19428b8c9b20a113cf4075e5c6`
+- Generics Added / Removed / Changed: 7 / 0 / 0
+- Named Skills Added / Removed / Changed: 11 / 1 / 157
+- Rank Changes: 62 | Evidence Deltas: 1
+- Reconciled Input Items: 269 (Deduplicated Inputs Dropped: 0)
+- Approved Consequences: 0
+
+### Inventory Changes
+
+- Generic Added: `autonomous-pr-delivery`
+- Generic Added: `merge-ready-pr-delivery`
+- Generic Added: `pr-ci-monitoring`
+- Generic Added: `pr-lifecycle-orchestration`
+- Generic Added: `pull-request-authoring`
+- Generic Added: `reference-guided-visual-iteration`
+- Generic Added: `stale-pr-reconciliation`
+- Named Skill Added: `leonxlnx/cook`
+- Named Skill Added: `t3dotgg/babysit-pr`
+- Named Skill Added: `t3dotgg/council`
+- Named Skill Added: `t3dotgg/file-pr`
+- Named Skill Added: `t3dotgg/full-send`
+- Named Skill Added: `t3dotgg/full-stop`
+- Named Skill Added: `t3dotgg/leaving-pr-comments`
+- Named Skill Added: `t3dotgg/modernize`
+- Named Skill Added: `t3dotgg/sol-loop`
+- Named Skill Added: `t3dotgg/takeover`
+- Named Skill Added: `t3dotgg/tstack`
+- Named Skill Removed: `gaiabot/repo-docs-before-pr`
+- Named Skill Changed: `addy-osmani/api-and-interface-design` (fields: `content`)
+- Named Skill Changed: `addy-osmani/browser-testing-with-devtools` (fields: `content`)
+- Named Skill Changed: `addy-osmani/ci-cd-and-automation` (fields: `content`)
+- Named Skill Changed: `addy-osmani/code-review-and-quality` (fields: `level`, `content`)
+- Named Skill Changed: `addy-osmani/code-simplification` (fields: `content`)
+- Named Skill Changed: `addy-osmani/constraint-driven-development` (fields: `content`)
+- Named Skill Changed: `addy-osmani/context-engineering` (fields: `content`)
+- Named Skill Changed: `addy-osmani/debugging-and-error-recovery` (fields: `content`)
+- Named Skill Changed: `addy-osmani/deprecation-and-migration` (fields: `content`)
+- Named Skill Changed: `addy-osmani/documentation-and-adrs` (fields: `content`)
+- Named Skill Changed: `addy-osmani/doubt-driven-development` (fields: `content`)
+- Named Skill Changed: `addy-osmani/frontend-ui-engineering` (fields: `content`)
+- Named Skill Changed: `addy-osmani/git-workflow-and-versioning` (fields: `content`)
+- Named Skill Changed: `addy-osmani/idea-refine` (fields: `content`)
+- Named Skill Changed: `addy-osmani/incremental-implementation` (fields: `content`)
+- Named Skill Changed: `addy-osmani/interview-me` (fields: `content`)
+- Named Skill Changed: `addy-osmani/observability-and-instrumentation` (fields: `content`)
+- Named Skill Changed: `addy-osmani/performance-optimization` (fields: `level`, `content`)
+- Named Skill Changed: `addy-osmani/planning-and-task-breakdown` (fields: `content`)
+- Named Skill Changed: `addy-osmani/security-and-hardening` (fields: `content`)
+- Named Skill Changed: `addy-osmani/shipping-and-launch` (fields: `level`, `content`)
+- Named Skill Changed: `addy-osmani/source-driven-development` (fields: `content`)
+- Named Skill Changed: `addy-osmani/spec-driven-development` (fields: `content`)
+- Named Skill Changed: `anthropics/creating-financial-models` (fields: `level`, `content`)
+- Named Skill Changed: `cathrynlavery/diagram-design` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/animate` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/animate-expo` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/animation-performance` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/break-ui` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/find-animation-opportunities` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/improve-animations` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/mobile-native` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/prototype` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/review-animations` (fields: `level`, `content`)
+- Named Skill Changed: `emilkowalski/write-swift` (fields: `level`, `content`)
+- Named Skill Changed: `firecrawl/firecrawl-build-interact` (fields: `level`, `content`)
+- Named Skill Changed: `firecrawl/firecrawl-build-onboarding` (fields: `level`, `content`)
+- Named Skill Changed: `firecrawl/firecrawl-build-scrape` (fields: `content`)
+- Named Skill Changed: `firecrawl/firecrawl-build-search` (fields: `content`)
+- Named Skill Changed: `firecrawl/firecrawl-research-index` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/academic-verify` (fields: `content`)
+- Named Skill Changed: `garrytan/archive-crawler` (fields: `content`)
+- Named Skill Changed: `garrytan/article-enrichment` (fields: `content`)
+- Named Skill Changed: `garrytan/ask-user` (fields: `content`)
+- Named Skill Changed: `garrytan/benchmark` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/blog-ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/book-mirror` (fields: `content`)
+- Named Skill Changed: `garrytan/brain-ingest-gate` (fields: `content`)
+- Named Skill Changed: `garrytan/brain-link-discipline` (fields: `content`)
+- Named Skill Changed: `garrytan/brain-ops` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/brain-pdf` (fields: `content`)
+- Named Skill Changed: `garrytan/brain-taxonomist` (fields: `content`)
+- Named Skill Changed: `garrytan/briefing` (fields: `content`)
+- Named Skill Changed: `garrytan/bulk-ingestion` (fields: `content`)
+- Named Skill Changed: `garrytan/canary` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/capture` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/chat-connectors` (fields: `content`)
+- Named Skill Changed: `garrytan/citation-fixer` (fields: `content`)
+- Named Skill Changed: `garrytan/citation-graph-ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/cold-start` (fields: `content`)
+- Named Skill Changed: `garrytan/company-brainify` (fields: `content`)
+- Named Skill Changed: `garrytan/concept-synthesis` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/context-audit` (fields: `content`)
+- Named Skill Changed: `garrytan/conversation-archive` (fields: `content`)
+- Named Skill Changed: `garrytan/correction-pipeline` (fields: `content`)
+- Named Skill Changed: `garrytan/cron-scheduler` (fields: `content`)
+- Named Skill Changed: `garrytan/cross-modal-review` (fields: `content`)
+- Named Skill Changed: `garrytan/cso` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/daily-task-manager` (fields: `content`)
+- Named Skill Changed: `garrytan/daily-task-prep` (fields: `content`)
+- Named Skill Changed: `garrytan/data-loss-gate` (fields: `content`)
+- Named Skill Changed: `garrytan/data-research` (fields: `content`)
+- Named Skill Changed: `garrytan/db-repair` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/design-consultation` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/design-html` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/design-shotgun` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/document-generate` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/draft-in-voice` (fields: `content`)
+- Named Skill Changed: `garrytan/eiirp` (fields: `content`)
+- Named Skill Changed: `garrytan/enrich` (fields: `content`)
+- Named Skill Changed: `garrytan/fact-check` (fields: `content`)
+- Named Skill Changed: `garrytan/frontmatter-guard` (fields: `content`)
+- Named Skill Changed: `garrytan/functional-area-resolver` (fields: `content`)
+- Named Skill Changed: `garrytan/gbrain-upgrade` (fields: `content`)
+- Named Skill Changed: `garrytan/google-loops` (fields: `content`)
+- Named Skill Changed: `garrytan/idea-ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/idea-lineage` (fields: `content`)
+- Named Skill Changed: `garrytan/ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/investigate` (fields: `content`)
+- Named Skill Changed: `garrytan/land-and-deploy` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/mcp-access` (fields: `content`)
+- Named Skill Changed: `garrytan/measure-before-you-fix` (fields: `content`)
+- Named Skill Changed: `garrytan/media-ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/meeting-ingestion` (fields: `content`)
+- Named Skill Changed: `garrytan/minion-orchestrator` (fields: `content`)
+- Named Skill Changed: `garrytan/perplexity-research` (fields: `content`)
+- Named Skill Changed: `garrytan/plan-ceo-review` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/plan-design-review` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/plan-devex-review` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/postgres-adopt` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/publish` (fields: `content`)
+- Named Skill Changed: `garrytan/qa` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/query` (fields: `content`)
+- Named Skill Changed: `garrytan/remote-mcp` (fields: `content`)
+- Named Skill Changed: `garrytan/repo-architecture` (fields: `content`)
+- Named Skill Changed: `garrytan/reports` (fields: `content`)
+- Named Skill Changed: `garrytan/research-compendium` (fields: `content`)
+- Named Skill Changed: `garrytan/resolve-before-asking` (fields: `content`)
+- Named Skill Changed: `garrytan/review` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/schema-author` (fields: `content`)
+- Named Skill Changed: `garrytan/schema-unify` (fields: `content`)
+- Named Skill Changed: `garrytan/ship` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/signal-detector` (fields: `content`)
+- Named Skill Changed: `garrytan/skill-autobench` (fields: `content`)
+- Named Skill Changed: `garrytan/skill-creator` (fields: `content`)
+- Named Skill Changed: `garrytan/skill-optimizer` (fields: `content`)
+- Named Skill Changed: `garrytan/skillify` (fields: `level`, `content`)
+- Named Skill Changed: `garrytan/skillpack-harvest` (fields: `content`)
+- Named Skill Changed: `garrytan/smoke-test` (fields: `content`)
+- Named Skill Changed: `garrytan/soul-audit` (fields: `content`)
+- Named Skill Changed: `garrytan/strategic-reading` (fields: `content`)
+- Named Skill Changed: `garrytan/testing` (fields: `content`)
+- Named Skill Changed: `garrytan/two-tier-extraction` (fields: `content`)
+- Named Skill Changed: `garrytan/voice-note-ingest` (fields: `content`)
+- Named Skill Changed: `garrytan/webhook-transforms` (fields: `content`)
+- Named Skill Changed: `google-deepmind/workflow-skill-creator` (fields: `level`, `content`)
+- Named Skill Changed: `gsd-build/gsd-discuss-phase` (fields: `level`, `content`)
+- Named Skill Changed: `gsd-build/gsd-execute-phase` (fields: `level`, `content`)
+- Named Skill Changed: `gsd-build/gsd-plan-phase` (fields: `level`, `content`)
+- Named Skill Changed: `gsd-build/gsd-ship` (fields: `level`, `content`)
+- Named Skill Changed: `gsd-build/gsd-verify-work` (fields: `content`)
+- Named Skill Changed: `heygen-com/figma` (fields: `level`, `content`)
+- Named Skill Changed: `heygen-com/hyperframes-cli` (fields: `level`, `content`)
+- Named Skill Changed: `heygen-com/hyperframes-registry` (fields: `level`, `content`)
+- Named Skill Changed: `heygen-com/media-use` (fields: `level`, `content`)
+- Named Skill Changed: `heygen-com/remotion-to-hyperframes` (fields: `level`, `content`)
+- Named Skill Changed: `heygen-com/slideshow` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/brandkit` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/brutalist-skill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/gpt-tasteskill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/image-to-code-skill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/imagegen-frontend-mobile` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/imagegen-frontend-web` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/minimalist-skill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/output-skill` (fields: `evidence`, `content`)
+- Named Skill Changed: `leonxlnx/redesign-skill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/soft-skill` (fields: `level`, `content`)
+- Named Skill Changed: `leonxlnx/stitch-skill` (fields: `level`, `content`)
+- Named Skill Changed: `mattpocock/engineering` (fields: `content`)
+- Named Skill Changed: `mattpocock/productivity` (fields: `content`)
+- Named Skill Changed: `mattpocock/to-tickets` (fields: `content`)
+- Named Skill Changed: `obra/dispatching-parallel-agents` (fields: `level`, `content`)
+- Named Skill Changed: `obra/test-driven-development` (fields: `level`, `content`)
+- Named Skill Changed: `obra/writing-skills` (fields: `content`)
+- Named Skill Changed: `ruvnet/agentdb` (fields: `content`)
+- Named Skill Changed: `ruvnet/hive-mind` (fields: `content`)
+- Named Skill Changed: `theqtcompanyrnd/qt-qml-review` (fields: `level`, `content`)
+- Rank Change: `addy-osmani/code-review-and-quality`: `3★` -> `2★`
+- Rank Change: `addy-osmani/performance-optimization`: `3★` -> `2★`
+- Rank Change: `addy-osmani/shipping-and-launch`: `3★` -> `2★`
+- Rank Change: `anthropics/creating-financial-models`: `2★` -> `4★`
+- Rank Change: `cathrynlavery/diagram-design`: `2★` -> `4★`
+- Rank Change: `emilkowalski/animate`: `2★` -> `4★`
+- Rank Change: `emilkowalski/animate-expo`: `2★` -> `4★`
+- Rank Change: `emilkowalski/animation-performance`: `2★` -> `4★`
+- Rank Change: `emilkowalski/break-ui`: `2★` -> `4★`
+- Rank Change: `emilkowalski/find-animation-opportunities`: `2★` -> `4★`
+- Rank Change: `emilkowalski/improve-animations`: `2★` -> `4★`
+- Rank Change: `emilkowalski/mobile-native`: `2★` -> `4★`
+- Rank Change: `emilkowalski/prototype`: `2★` -> `4★`
+- Rank Change: `emilkowalski/review-animations`: `2★` -> `4★`
+- Rank Change: `emilkowalski/write-swift`: `2★` -> `4★`
+- Rank Change: `firecrawl/firecrawl-build-interact`: `3★` -> `2★`
+- Rank Change: `firecrawl/firecrawl-build-onboarding`: `3★` -> `2★`
+- Rank Change: `firecrawl/firecrawl-research-index`: `3★` -> `2★`
+- Rank Change: `garrytan/benchmark`: `3★` -> `2★`
+- Rank Change: `garrytan/brain-ops`: `3★` -> `2★`
+- Rank Change: `garrytan/canary`: `3★` -> `2★`
+- Rank Change: `garrytan/capture`: `3★` -> `2★`
+- Rank Change: `garrytan/concept-synthesis`: `3★` -> `2★`
+- Rank Change: `garrytan/cso`: `3★` -> `2★`
+- Rank Change: `garrytan/db-repair`: `2★` -> `3★`
+- Rank Change: `garrytan/design-consultation`: `3★` -> `2★`
+- Rank Change: `garrytan/design-html`: `3★` -> `2★`
+- Rank Change: `garrytan/design-shotgun`: `3★` -> `2★`
+- Rank Change: `garrytan/document-generate`: `3★` -> `2★`
+- Rank Change: `garrytan/land-and-deploy`: `3★` -> `2★`
+- Rank Change: `garrytan/plan-ceo-review`: `3★` -> `2★`
+- Rank Change: `garrytan/plan-design-review`: `3★` -> `2★`
+- Rank Change: `garrytan/plan-devex-review`: `3★` -> `2★`
+- Rank Change: `garrytan/postgres-adopt`: `2★` -> `3★`
+- Rank Change: `garrytan/qa`: `3★` -> `2★`
+- Rank Change: `garrytan/review`: `3★` -> `2★`
+- Rank Change: `garrytan/ship`: `3★` -> `2★`
+- Rank Change: `garrytan/skillify`: `3★` -> `2★`
+- Rank Change: `google-deepmind/workflow-skill-creator`: `4★` -> `3★`
+- Rank Change: `gsd-build/gsd-discuss-phase`: `3★` -> `2★`
+- Rank Change: `gsd-build/gsd-execute-phase`: `3★` -> `2★`
+- Rank Change: `gsd-build/gsd-plan-phase`: `3★` -> `2★`
+- Rank Change: `gsd-build/gsd-ship`: `3★` -> `2★`
+- Rank Change: `heygen-com/figma`: `3★` -> `2★`
+- Rank Change: `heygen-com/hyperframes-cli`: `3★` -> `2★`
+- Rank Change: `heygen-com/hyperframes-registry`: `3★` -> `2★`
+- Rank Change: `heygen-com/media-use`: `3★` -> `2★`
+- Rank Change: `heygen-com/remotion-to-hyperframes`: `3★` -> `2★`
+- Rank Change: `heygen-com/slideshow`: `3★` -> `2★`
+- Rank Change: `leonxlnx/brandkit`: `3★` -> `2★`
+- Rank Change: `leonxlnx/brutalist-skill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/gpt-tasteskill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/image-to-code-skill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/imagegen-frontend-mobile`: `3★` -> `2★`
+- Rank Change: `leonxlnx/imagegen-frontend-web`: `3★` -> `2★`
+- Rank Change: `leonxlnx/minimalist-skill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/redesign-skill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/soft-skill`: `3★` -> `2★`
+- Rank Change: `leonxlnx/stitch-skill`: `3★` -> `2★`
+- Rank Change: `obra/dispatching-parallel-agents`: `3★` -> `2★`
+- Rank Change: `obra/test-driven-development`: `2★` -> `3★`
+- Rank Change: `theqtcompanyrnd/qt-qml-review`: `2★` -> `3★`
+- Evidence Delta (`named:leonxlnx/output-skill`): count `1` -> `2`, addedUrls=[`https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md`], removedUrls=[none]
+
+### Reconciled Monthly Items
+
+- `upstream-backlog-2026-11` (`upstream-update`) | stage=`observation` | disposition=`none` | notes=Upstream backlog watcher P2 hosted census (run 44914824283) stopped fail-closed as unknown-incomplete (13 observed, 1 collection-unknown for GBrain, 24 invalid-raw-url repo-root links, 0 writes).
+- `gbrain` (`challenger-lead`) | stage=`candidate-lead` | disposition=`contested-no-penalty` | notes=upstream-shift-hold: records-and-version-sync-only (founder/steward/decisions/issue-question-q-bfd37238.json)
+- `addy-osmani` (`challenger-lead`) | stage=`candidate-lead` | disposition=`contested-no-penalty` | notes=upstream-shift-hold: records-and-version-sync-migration-deferred (founder/steward/decisions/issue-question-q-2568173e.json)
+- `mattpocock/engineering` (`meta-finding`) | findingId=`VER-2026-11-001` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/engineering is a suite capstone with 14 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
+- `mattpocock/productivity` (`meta-finding`) | findingId=`VER-2026-11-002` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/productivity is a suite capstone with 6 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
+- `mattpocock/misc` (`meta-finding`) | findingId=`VER-2026-11-003` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: mattpocock/misc is a suite capstone with 4 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.
+- `gsd-build/get-shit-done` (`meta-finding`) | findingId=`VER-2026-11-004` | stage=`observation` | disposition=`none` | notes=[star-bar][P1] Refuted as a Star Bar violation: gsd-build/get-shit-done is a suite capstone with 5 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh. Secondary observation: empty links.github causes upstream watcher skip until upstream.repo fallback (PLAN.md §A).
+- `langgenius/frontend-code-review` (`meta-finding`) | findingId=`VER-2026-11-005` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 on main and verified via GitHub tree API that langgenius/dify@main no longer contains .agents/skills/frontend-code-review/SKILL.md (remaining .agents/skills are backend-code-review, e2e-cucumber-playwright, frontend-testing, how-to-write-component). Tagged overlapPr2524: true; held pending PR #2524.
+- `mattpocock/ubiquitous-language` (`meta-finding`) | findingId=`VER-2026-11-006` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md returns HTTP 404, but mattpocock/ubiquitous-language is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `mattpocock/obsidian-vault` (`meta-finding`) | findingId=`VER-2026-11-007` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault returns HTTP 404, but mattpocock/obsidian-vault is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `mattpocock/write-a-skill` (`meta-finding`) | findingId=`VER-2026-11-008` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md returns HTTP 404, but mattpocock/write-a-skill is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `mattpocock/zoom-out` (`meta-finding`) | findingId=`VER-2026-11-009` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md returns HTTP 404, but mattpocock/zoom-out is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `mattpocock/resolving-merge-conflicts` (`meta-finding`) | findingId=`VER-2026-11-010` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 on main; upstream mattpocock/skills@main tree shows skills/engineering/resolving-merge-conflicts/SKILL.md was moved/converted to docs/engineering/resolving-merge-conflicts.md. Requires Class C / Steward structural freeze-vs-repoint decision (no auto-demotion per Yggdrasil IV).
+- `mattpocock/edit-article` (`meta-finding`) | findingId=`VER-2026-11-011` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md returns HTTP 404, but mattpocock/edit-article is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `majiayu000/edge-model-compression` (`meta-finding`) | findingId=`VER-2026-11-012` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 on ai-ml/edge-model-compression/SKILL.md in majiayu000/claude-skill-registry-data@main. Skill also sits at TM 0.00 (ungraded, stored 2★). Requires Class C / Steward freeze-or-relink verification; no auto-demotion.
+- `mbtiongson1/gaia-wiki-sync` (`meta-finding`) | findingId=`VER-2026-11-013` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404: .agents/skills/gaia-wiki-sync/SKILL.md was deprecated in #945 and deleted in commit b91e933ba (2026-07-12). Local 1★ skill; candidate for gaia dev freeze.
+- `mbtiongson1/gaia-integrity` (`meta-finding`) | findingId=`VER-2026-11-014` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404: .agents/skills/gaia-integrity/SKILL.md was deleted in commit b91e933ba (2026-07-12). Local 1★ skill; candidate for gaia dev freeze.
+- `leonxlnx/output-skill` (`meta-finding`) | findingId=`VER-2026-11-015` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md returns HTTP 404, but leonxlnx/output-skill is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `yonatangross/rag-retrieval` (`meta-finding`) | findingId=`VER-2026-11-016` | stage=`proposed-canonical-action` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 at old path plugins/ork/skills/rag-retrieval/SKILL.md, and verified moved upstream path at https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md in yonatangross/orchestkit@main. Apply-eligible links.github repoint on 1★ awakened record (zero TM/level/grade change).
+- `trailhq/graft` (`meta-finding`) | findingId=`VER-2026-11-017` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 at trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md: upstream repo renamed/redirected to trailhq/Trail-Code and .claude/skills/graft/SKILL.md is absent on main (only test/fixtures/skills/graft/SKILL.md exists). 4★ Star Bar link requires human-gated relink-vs-freeze decision.
+- `gooseworks/browser-automation-notte` (`meta-finding`) | findingId=`VER-2026-11-018` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404: gooseworks-ai/goose-skills@main tree (truncated=False, 185 SKILL.md files) has zero matches for 'browser' or 'notte'. 1★ awakened skill; candidate for freeze or intake rejection.
+- `huggingface/huggingface-llm-trainer` (`meta-finding`) | findingId=`VER-2026-11-019` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404: huggingface/skills@main tree (truncated=False, 20 SKILL.md files) no longer contains skills/huggingface-llm-trainer/SKILL.md (now has huggingface-vision-trainer and train-sentence-transformers). 1★ named skill; candidate for freeze.
+- `garrytan/cso` (`meta-finding`) | findingId=`VER-2026-11-020` | stage=`verified-finding` | disposition=`none` | notes=[liveness][P1] Confirmed HTTP 404 on blob/main/cso/SKILL.md (removed on garrytan/gstack@main), HOWEVER cso/SKILL.md exists live at synced release tag v1.91.318.0 (https://github.com/garrytan/gstack/blob/v1.91.318.0/cso/SKILL.md). Held for upstream sync / #2276 freeze-vs-tag-pin decision.
+- `garrytan/investigate` (`meta-finding`) | findingId=`VER-2026-11-021` | stage=`observation` | disposition=`none` | notes=[liveness][P1] Upheld as historical liveness observation only: https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md returns HTTP 404, but garrytan/investigate is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.
+- `majiayu000/edge-model-compression` (`meta-finding`) | findingId=`VER-2026-11-022` | stage=`verified-finding` | disposition=`none` | notes=[unbacked-star][P1] Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 0.00 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_evidence_gap (#2201). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).
+- `kishorkukreja/inventory-optimization` (`meta-finding`) | findingId=`VER-2026-11-023` | stage=`verified-finding` | disposition=`none` | notes=[unbacked-star][P1] Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 13.31 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).
+- `jpoutrin/create-plugin` (`meta-finding`) | findingId=`VER-2026-11-024` | stage=`verified-finding` | disposition=`none` | notes=[unbacked-star][P1] Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 7.14 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).
+- `cis2042/product-design-harness` (`meta-finding`) | findingId=`VER-2026-11-025` | stage=`verified-finding` | disposition=`none` | notes=[unbacked-star][P1] Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 9.76 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).
+- `yylo-dev/plan-ledger-tasks-yylo` (`meta-finding`) | findingId=`VER-2026-11-026` | stage=`verified-finding` | disposition=`none` | notes=[unbacked-star][P1] Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 0.00 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_evidence_gap (#2201). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).
+- `firecrawl` (`meta-finding`) | findingId=`VER-2026-11-027` | stage=`proposed-canonical-action` | disposition=`none` | notes=[brand-coupled][P2] Upheld: generic node 'firecrawl' (fusion) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['firecrawl/firecrawl-skills']. Proposed vendor-neutral replacement: 'agentic-web-extraction'. Held for L4/Founder taxonomy ratification.
+- `postgres-best-practices` (`meta-finding`) | findingId=`VER-2026-11-028` | stage=`proposed-canonical-action` | disposition=`none` | notes=[brand-coupled][P2] Upheld: generic node 'postgres-best-practices' (basic) contains vendor/product brand token in violation of META §1. Affects 3 named child(ren): ['garrytan/db-repair', 'garrytan/postgres-adopt', 'supabase/supabase-postgres-best-practices']. Proposed vendor-neutral replacement: 'relational-database-optimization'. Held for L4/Founder taxonomy ratification.
+- `supabase` (`meta-finding`) | findingId=`VER-2026-11-029` | stage=`proposed-canonical-action` | disposition=`none` | notes=[brand-coupled][P2] Upheld: generic node 'supabase' (basic) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['supabase/supabase']. Proposed vendor-neutral replacement: 'managed-baas-platform'. Held for L4/Founder taxonomy ratification.
+- `react-performance-optimization` (`meta-finding`) | findingId=`VER-2026-11-030` | stage=`proposed-canonical-action` | disposition=`none` | notes=[brand-coupled][P2] Upheld: generic node 'react-performance-optimization' (basic) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['vercel-labs/vercel-react-best-practices']. Proposed vendor-neutral replacement: 'component-ui-performance'. Held for L4/Founder taxonomy ratification.
+- `mbtiongson1/gaia-meta-audit` (`meta-finding`) | findingId=`VER-2026-11-031` | stage=`observation` | disposition=`none` | notes=[testuser-timelines][P2] Refuted (false positive): 'testuser' appears in_fm=False, in_body=True. Verified on disk in registry/named/mbtiongson1/gaia-meta-audit.md: zero occurrences in YAML frontmatter (timeline, evaluator, contributor). The sole match is line 99 in the Markdown documentation body ('- **Placeholder bodies / `testuser` timelines** — common artifacts of intake automation.'), legitimately documenting what gaia-meta-audit detects. scripts/run_meta_sweep.py line 426 scanned the raw file instead of frontmatter.
+- `framework-upgrade` (`meta-finding`) | findingId=`VER-2026-11-032` | stage=`verified-finding` | disposition=`none` | notes=[champion-cluster][P3] Upheld as rank/Origin ordering review item (never write a champion field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) derives as Champion alphabetically over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.
+- `google-deepmind/pymol` (`meta-finding`) | findingId=`VER-2026-11-033` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=5728) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=awakened, TM=10.82, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `google-deepmind/uniprot-database` (`meta-finding`) | findingId=`VER-2026-11-034` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=11918) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=awakened, TM=10.82, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/rdkit` (`meta-finding`) | findingId=`VER-2026-11-035` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=5.0, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/deepchem` (`meta-finding`) | findingId=`VER-2026-11-036` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=111.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/pymc` (`meta-finding`) | findingId=`VER-2026-11-037` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=120.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/pytorch-lightning` (`meta-finding`) | findingId=`VER-2026-11-038` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=41.0, grade=C). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/scanpy` (`meta-finding`) | findingId=`VER-2026-11-039` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=50.0, grade=B). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/scvi-tools` (`meta-finding`) | findingId=`VER-2026-11-040` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=5.0, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/stable-baselines3` (`meta-finding`) | findingId=`VER-2026-11-041` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=50.0, grade=B). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `k-dense-ai/torch-geometric` (`meta-finding`) | findingId=`VER-2026-11-042` | stage=`verified-finding` | disposition=`none` | notes=[product-attribution][P1] Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=111.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.
+- `browser-use/browser-harness` (`meta-finding`) | findingId=`VER-2026-11-043` | stage=`verified-finding` | disposition=`none` | notes=[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://browser-use.com/posts/online-mind2web-benchmark) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Held due to PR #2524 overlap.
+- `firecrawl/firecrawl-skills` (`meta-finding`) | findingId=`VER-2026-11-044` | stage=`proposed-canonical-action` | disposition=`none` | notes=[benchmark-catalog-audit][P1] Upheld: row 1 (type=benchmark-result, url=https://github.com/firecrawl/firecrawl) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (3★) and TM (72.86) unchanged.
+- `ruvnet/ruflo` (`meta-finding`) | findingId=`VER-2026-11-045` | stage=`proposed-canonical-action` | disposition=`none` | notes=[benchmark-catalog-audit][P1] Upheld: row 3 (type=benchmark-result, url=https://github.com/ruvnet/ruflo) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (4★) and TM (175.34) unchanged.
+- `knowledge-graph-build` (`meta-finding`) | findingId=`VER-2026-11-046` | stage=`proposed-canonical-action` | disposition=`none` | notes=[benchmark-catalog-audit][P1] Upheld: row 2 (type=benchmark-result, url=https://arxiv.org/abs/2408.03910) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (generic) and TM (0.0) unchanged.
+- `pbakaus/impeccable` (`meta-finding`) | findingId=`VER-2026-11-047` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['elite'] in named pbakaus/impeccable evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `code-explain` (`meta-finding`) | findingId=`VER-2026-11-048` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic code-explain evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `few-shot-learning` (`meta-finding`) | findingId=`VER-2026-11-049` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic few-shot-learning evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `fine-tune` (`meta-finding`) | findingId=`VER-2026-11-050` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['state-of-the-art'] in generic fine-tune evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `image-caption` (`meta-finding`) | findingId=`VER-2026-11-051` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic image-caption evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `issue-triage` (`meta-finding`) | findingId=`VER-2026-11-052` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic issue-triage evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `optical-character-recognition` (`meta-finding`) | findingId=`VER-2026-11-053` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic optical-character-recognition evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `sentiment-analysis` (`meta-finding`) | findingId=`VER-2026-11-054` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `sentiment-analysis` (`meta-finding`) | findingId=`VER-2026-11-055` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `text-to-speech` (`meta-finding`) | findingId=`VER-2026-11-056` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic text-to-speech evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `time-series-forecasting` (`meta-finding`) | findingId=`VER-2026-11-057` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic time-series-forecasting evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `vision-qa` (`meta-finding`) | findingId=`VER-2026-11-058` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic vision-qa evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `mcp-server-creation` (`meta-finding`) | findingId=`VER-2026-11-059` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['high-quality'] in generic mcp-server-creation evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `ontology-alignment` (`meta-finding`) | findingId=`VER-2026-11-060` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['gold standard'] in generic ontology-alignment evidence[2].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `real-time-voice-assistant` (`meta-finding`) | findingId=`VER-2026-11-061` | stage=`proposed-canonical-action` | disposition=`none` | notes=[subjective-wording-notes][P3] Upheld: verified verbatim terms ['sota'] in generic real-time-voice-assistant evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).
+- `mattpocock/ask-matt` (`meta-finding`) | findingId=`VER-2026-11-062` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/codebase-design` (`meta-finding`) | findingId=`VER-2026-11-063` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/diagnosing-bugs` (`meta-finding`) | findingId=`VER-2026-11-064` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/domain-modeling` (`meta-finding`) | findingId=`VER-2026-11-065` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/git-guardrails-claude-code` (`meta-finding`) | findingId=`VER-2026-11-066` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/grilling` (`meta-finding`) | findingId=`VER-2026-11-067` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/implement` (`meta-finding`) | findingId=`VER-2026-11-068` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/migrate-to-shoehorn` (`meta-finding`) | findingId=`VER-2026-11-069` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/resolving-merge-conflicts` (`meta-finding`) | findingId=`VER-2026-11-070` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/scaffold-exercises` (`meta-finding`) | findingId=`VER-2026-11-071` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/setup-pre-commit` (`meta-finding`) | findingId=`VER-2026-11-072` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/tdd` (`meta-finding`) | findingId=`VER-2026-11-073` | stage=`verified-finding` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (B). Held due to PR #2524 overlap.
+- `mattpocock/teach` (`meta-finding`) | findingId=`VER-2026-11-074` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `mattpocock/writing-for-agents` (`meta-finding`) | findingId=`VER-2026-11-075` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/brainstorming` (`meta-finding`) | findingId=`VER-2026-11-076` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/executing-plans` (`meta-finding`) | findingId=`VER-2026-11-077` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/subagent-driven-development` (`meta-finding`) | findingId=`VER-2026-11-078` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/systematic-debugging` (`meta-finding`) | findingId=`VER-2026-11-079` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[3] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/using-git-worktrees` (`meta-finding`) | findingId=`VER-2026-11-080` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/verification-before-completion` (`meta-finding`) | findingId=`VER-2026-11-081` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `obra/writing-plans` (`meta-finding`) | findingId=`VER-2026-11-082` | stage=`proposed-canonical-action` | disposition=`none` | notes=[adj-179-untyped-rows][P2] Upheld: verified on disk that evidence[7] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).
+- `hikari9/auto-office` (`meta-finding`) | findingId=`VER-2026-11-083` | stage=`observation` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only.
+- `hikari9/office-submit` (`meta-finding`) | findingId=`VER-2026-11-084` | stage=`observation` | disposition=`none` | notes=[github-stars-own-consistency][P2] Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only.
+- `majiayu000/edge-model-compression` (`meta-finding`) | findingId=`VER-2026-11-085` | stage=`verified-finding` | disposition=`none` | notes=[github-stars-own-consistency][P1] Upheld: verified on disk that evidence[0] (github-stars-own) has stars=8 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).
+- `yylo-dev/plan-ledger-tasks-yylo` (`meta-finding`) | findingId=`VER-2026-11-086` | stage=`verified-finding` | disposition=`none` | notes=[github-stars-own-consistency][P1] Upheld: verified on disk that evidence[0] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).
+- `browser-use/browser-harness` (`meta-finding`) | findingId=`VER-2026-11-087` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=118.59, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.
+- `cis2042/product-design-harness` (`meta-finding`) | findingId=`VER-2026-11-088` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P1] Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=9.76, liveGrade=ungraded. Demotion requires Founder Class C approval.
+- `emilkowalski/apple-design` (`meta-finding`) | findingId=`VER-2026-11-089` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=129.67, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-gate'].
+- `emilkowalski/emil-design-eng` (`meta-finding`) | findingId=`VER-2026-11-090` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=129.67, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-gate'].
+- `jpoutrin/create-plugin` (`meta-finding`) | findingId=`VER-2026-11-091` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P1] Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=7.14, liveGrade=ungraded. Demotion requires Founder Class C approval.
+- `k-dense-ai/deepchem` (`meta-finding`) | findingId=`VER-2026-11-092` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=111.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/pymc` (`meta-finding`) | findingId=`VER-2026-11-093` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=120.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/pytorch-lightning` (`meta-finding`) | findingId=`VER-2026-11-094` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=41.00, liveGrade=C. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/qiskit` (`meta-finding`) | findingId=`VER-2026-11-095` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=48.96, liveGrade=C. Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/scanpy` (`meta-finding`) | findingId=`VER-2026-11-096` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/stable-baselines3` (`meta-finding`) | findingId=`VER-2026-11-097` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/torch-geometric` (`meta-finding`) | findingId=`VER-2026-11-098` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=111.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.
+- `k-dense-ai/transformers` (`meta-finding`) | findingId=`VER-2026-11-099` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Rank promotion is Founder/L4-gated per P2-META §3.
+- `kishorkukreja/inventory-optimization` (`meta-finding`) | findingId=`VER-2026-11-100` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P1] Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=13.31, liveGrade=ungraded. Demotion requires Founder Class C approval.
+- `laravel/upgrade-laravel-v13` (`meta-finding`) | findingId=`VER-2026-11-101` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=159.24, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-bar-blob-link'].
+- `martin-stepanoski/nielsen-heuristics-audit` (`meta-finding`) | findingId=`VER-2026-11-102` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=31.93, liveGrade=C. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.
+- `mattpocock/tdd` (`meta-finding`) | findingId=`VER-2026-11-103` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=2★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.
+- `panniantong/agent-reach` (`meta-finding`) | findingId=`VER-2026-11-104` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=260.83, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.
+- `pexp13/sentiment-analysis` (`meta-finding`) | findingId=`VER-2026-11-105` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=126.07, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-bar-blob-link', 'calibrate-status'].
+- `xquik-dev/hermes-tweet` (`meta-finding`) | findingId=`VER-2026-11-106` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=42.47, liveGrade=C. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['calibrate-status'].
+- `zhaoxuya520/reverse-skill` (`meta-finding`) | findingId=`VER-2026-11-107` | stage=`verified-finding` | disposition=`none` | notes=[tolerated-calibration-drift][P2] Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=127.37, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.
+- `majiayu000/edge-model-compression` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-001: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
+- `kishorkukreja/inventory-optimization` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-002: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
+- `jpoutrin/create-plugin` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-003: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
+- `cis2042/product-design-harness` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-004: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
+- `yylo-dev/plan-ledger-tasks-yylo` (`unbacked-star-demotion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-005: Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review | Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.
+- `browser-use/browser-harness` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-006: Calibrate 3★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `emilkowalski/apple-design` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-007: Calibrate 2★ -> 4★ (after resolving ['star-gate']) | blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `emilkowalski/emil-design-eng` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-008: Calibrate 2★ -> 4★ (after resolving ['star-gate']) | blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/deepchem` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-009: Calibrate 1★ -> 4★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/pymc` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-010: Calibrate 1★ -> 4★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/pytorch-lightning` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-011: Calibrate 1★ -> 2★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/qiskit` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-012: Calibrate 1★ -> 2★ | rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/scanpy` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-013: Calibrate 1★ -> 3★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/stable-baselines3` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-014: Calibrate 1★ -> 3★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/torch-geometric` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-015: Calibrate 1★ -> 4★ | held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `k-dense-ai/transformers` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-016: Calibrate 1★ -> 3★ | rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `laravel/upgrade-laravel-v13` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-017: Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link']) | blocked by preflight gates ['star-bar-blob-link']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `martin-stepanoski/nielsen-heuristics-audit` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-018: Calibrate 1★ -> 2★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `mattpocock/tdd` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-019: Calibrate 2★ -> 3★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `panniantong/agent-reach` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-020: Calibrate 3★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `pexp13/sentiment-analysis` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-021: Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status']) | blocked by preflight gates ['star-bar-blob-link', 'calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `xquik-dev/hermes-tweet` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-022: Calibrate 1★ -> 2★ (after resolving ['calibrate-status']) | blocked by preflight gates ['calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `zhaoxuya520/reverse-skill` (`tolerated-promotion-candidate`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-023: Calibrate 2★ -> 4★ | overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)
+- `google-deepmind/pymol` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-024: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `google-deepmind/uniprot-database` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-025: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/rdkit` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-026: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/deepchem` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-027: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/pymc` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-028: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/pytorch-lightning` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-029: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/scanpy` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-030: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/scvi-tools` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-031: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/stable-baselines3` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-032: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `k-dense-ai/torch-geometric` (`product-attribution`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-033: Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar | Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.
+- `mattpocock/engineering` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-034: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
+- `mattpocock/productivity` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-035: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
+- `mattpocock/misc` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-036: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
+- `gsd-build/get-shit-done` (`star-bar-suite-exemption`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-037: Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback | Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.
+- `firecrawl` (`brand-coupled-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-038: Rename/supersede with vendor-neutral capability 'agentic-web-extraction' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `postgres-best-practices` (`brand-coupled-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-039: Rename/supersede with vendor-neutral capability 'relational-database-optimization' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `supabase` (`brand-coupled-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-040: Rename/supersede with vendor-neutral capability 'managed-baas-platform' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `react-performance-optimization` (`brand-coupled-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-041: Rename/supersede with vendor-neutral capability 'component-ui-performance' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `google-workspace-automation` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-042: Rename/supersede with vendor-neutral capability 'cloud-productivity-suite' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `mattpocock-misc` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-043: Rename/supersede with vendor-neutral capability 'developer-workflow-utilities' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `transactional-email-resend` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-044: Rename/supersede with vendor-neutral capability 'transactional-email-delivery' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `x-twitter-automation` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-045: Rename/supersede with vendor-neutral capability 'social-feed-automation' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `agent-reach` (`brand-coupled-generic-unflagged`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-046: Rename/supersede with vendor-neutral capability 'multi-platform-social-retrieval' (META §1) | Generic taxonomy renames/supersessions require L4/Founder approval.
+- `framework-upgrade` (`champion-cluster`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-047: Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit champion/origin | Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).
+- `langgenius/frontend-code-review` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-048: Hold for PR #2524 resolution (freeze vs remove) | Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `trailhq/graft` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-049: Evaluate relink to Trail-Code fixture/successor vs freeze; 4★ Star Bar review | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `garrytan/cso` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-050: Pin links.github to synced tag v1.91.318.0 or freeze on next gstack upstream sync | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `mbtiongson1/gaia-wiki-sync` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-051: Freeze deprecated local skill via `gaia dev freeze` | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `mbtiongson1/gaia-integrity` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-052: Freeze removed local skill via `gaia dev freeze` | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `mattpocock/resolving-merge-conflicts` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-053: Freeze or repoint after confirming upstream deprecation | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `gooseworks/browser-automation-notte` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-054: Freeze or reject awakened intake candidate | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `huggingface/huggingface-llm-trainer` (`liveness-404-structural`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-055: Freeze removed upstream skill via `gaia dev freeze` | Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.
+- `browser-use/browser-harness` (`pr2524-overlap-benchmark-row`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-056: Audit/retype unregistered benchmark-result row 1 after PR #2524 lands | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
+- `mattpocock/tdd` (`pr2524-overlap-adj179`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-057: Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
+- `zhaoxuya520/reverse-skill` (`pr2524-overlap-placeholder-body`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-058: Author operational documentation and evaluate PR #2524 changes | Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.
+- `gaiabot/gaia-triage` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-059: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `langgenius/backend-code-review` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-060: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `langgenius/e2e-cucumber-playwright` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-061: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `langgenius/frontend-testing` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-062: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `sickn33/ai-dev-jobs-mcp` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-063: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `sickn33/mcp-builder` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-064: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `sickn33/n8n-mcp-tools-expert` (`pr2524-overlap-custody`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-065: Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23) | PR #2524 Steward custody hold (Lead Adjustment #7).
+- `issue-2261-verified-contributor-intake` (`deferred-2261-intake-policy`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-066: Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261) | Intake approval & L4 policy workflow (#2261) require Founder/L4 gate (P2-META §3).
+- `issue-2263-suite-cap-audit` (`deferred-2263-suite-cap`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-067: Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263) | Any TM formula, cap, or threshold change requires explicit Founder ratification (P2-META §3).
+- `issue-2276-garrytan-suite-breadth-pruning` (`deferred-2276-suite-pruning`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-068: Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276) | Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).
+- `visual-design-quality-loop` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-069: Create fusion generic 'visual-design-quality-loop' (Visual Design Quality Loop) | New generic/fusion taxonomy additions require L4/Founder approval.
+- `multi-platform-agent-research` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-070: Create fusion generic 'multi-platform-agent-research' (Multi-Platform Agent Research) | New generic/fusion taxonomy additions require L4/Founder approval.
+- `automated-pr-quality-gate` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-071: Create fusion generic 'automated-pr-quality-gate' (Automated PR Quality Gate) | New generic/fusion taxonomy additions require L4/Founder approval.
+- `scientific-target-discovery` (`structural-proposal-semantic-fusion`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-072: Create fusion generic 'scientific-target-discovery' (Scientific Target Discovery) | New generic/fusion taxonomy additions require L4/Founder approval.
+- `agentic-web-extraction` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-073: Create vendor-neutral fusion generic 'agentic-web-extraction' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `relational-database-optimization` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-074: Create vendor-neutral basic generic 'relational-database-optimization' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `managed-baas-platform` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-075: Create vendor-neutral basic generic 'managed-baas-platform' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `component-ui-performance` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-076: Create vendor-neutral basic generic 'component-ui-performance' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `developer-workflow-utilities` (`structural-proposal-new-generic`) | stage=`proposed-canonical-action` | disposition=`held` | notes=HOLD-077: Create vendor-neutral fusion generic 'developer-workflow-utilities' and migrate children | New generic taxonomy additions & migrations require L4/Founder approval.
+- `PR#2542` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2542` | notes=docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527) (base=dev/november-2026-meta, head=docs/nov26-meta-appraisal)
+- `PR#2537` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2537` | notes=November 2026 closeout — Phase I (cosmetics) aggregate (base=main, head=dev/november-2026-cosmetics)
+- `PR#2529` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2529` | notes=docs(founder): November 2026 closeout campaign record (base=dev/november-2026-cosmetics, head=docs/november-closeout-campaign)
+- `PR#2526` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2526` | notes=fix(watcher): route scheduled runs to repo-envelope batch settlement (#2495 / #2512) (base=main, head=fix/watcher-repo-envelope-2512)
+- `PR#2525` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2525` | notes=docs(en): routine 081 — star-change wording on contributing page (base=main, head=docs/routines/072)
+- `PR#2524` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2524` | notes=steward: campaign continuation through Wave 2D (#2405 sinks, Wave 2B Trust Magnitude, Wave 2A/C governance) (base=main, head=dev/steward-continuation-2026-11-23)
+- `PR#2506` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2506` | notes=docs(founder): PR reconciliation round 2026-11-23 — handoff and records (base=main, head=claude/gaia-skill-tree-reconcile-w6vakl)
+- `PR#2493` (`open-pr`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/pull/2493` | notes=infra(watcher): weekly-gated legacy fanout cutover (inert until UPSTREAM_BATCH_STAGING=weekly) (base=main, head=ccr-210135a3-ylvaqi)
+- `issue#2528` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2528` | notes=Wire the approved redesign into docs/ (November 2026 closeout, Phase I)
+- `issue#2527` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2527` | notes=[EPIC] November 2026 Closeout — website redesign, November Meta, closeout report
+- `issue#2520` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2520` | notes=[badges] Committed docs/badges tree is stale since 2026-10-11; a full regeneration rewrites many contributors
+- `issue#2517` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2517` | notes=Arbor retrieval index: expand the 83 missing skill documents (backlog)
+- `issue#2516` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2516` | notes=[CLI] `gaia trust explain` crashes: ImportError for load_registry from gaia_cli.registry
+- `issue#2515` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2515` | notes=trustMagnitudeInputHash leaves out `creator`, so a creator edit changes TM but not the hash
+- `issue#2513` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2513` | notes=CLI gap: no verb normalizes a URL-valued `origin` in named-skill frontmatter to the required boolean
+- `issue#2512` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2512` | notes=[watcher] Implement the repo_envelope writer: one umbrella per upstream repo for sibling suites
+- `issue#2510` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2510` | notes=Flaky: test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environment fails on an unrelated markdown-only change
+- `issue#2508` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2508` | notes=tests: issue-hygiene conftest fixtures are skipped when its files follow a tests/steward/*.py file on the pytest command line
+- `issue#2505` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2505` | notes=Arbor upstream drift unrecorded: 9 garrytan Arbor subjects changed upstream; scheduled drift check red since 2026-11-16
+- `issue#2504` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2504` | notes=[CI] Weekly Evidence Health Check has failed on all 30 retained runs: issue step uses nonexistent 'automated' label
+- `issue#2503` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2503` | notes=[CI] og-png-regen.yml pushes directly to main and is now rejected by the Main Ruleset (GH013); 108 OG SVGs on main have no PNG
+- `issue#2501` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2501` | notes=[docs] Release commits contradict CLAUDE.md Class S rules: sync-artifacts `git add .` commits trending/layouts_3d/og, and ledger/layouts carry version stamps
+- `issue#2500` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2500` | notes=[infra] Merging main into a curation branch can silently revert main's warn-only Class S artifacts (docs/api/v1/trending/**); no guard catches it
+- `issue#2499` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2499` | notes=[infra] review_meta_close.py: stage allowlist diverges from CLAUDE.md curation artifact list; check flags main's incoming founder/handovers files as leaks mid-merge
+- `issue#2498` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2498` | notes=[CLI] gaia dev docs (build_docs.py write mode) exits 0 when build steps fail, so partial regenerations look successful
+- `issue#2497` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2497` | notes=[CI] Release bump classifier reads only main's HEAD commit message, so feat commits inside merged PRs never produce a minor bump
+- `issue#2496` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2496` | notes=[CI] sync-artifacts: RELEASE_PAT is set but fails validation on every run and silently falls back to GITHUB_TOKEN; release PR checks then need manual approval (action_required)
+- `issue#2495` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2495` | notes=[CI] Scheduled Upstream Watcher refuses on shared-source sibling suites (garrytan/gstack): legacy fanout writer cannot represent repo_envelope siblings
+- `issue#2489` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2489` | notes=Arbor: Hell/Heaven stamps supersede the invocation facets as what Skill Ultra campaigns consume
+- `issue#2488` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2488` | notes=Arbor: carry what Skill Ultra needs to keep human-led and publishing skills off a campaign's automatic path
+- `issue#2485` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2485` | notes=gaia-image-production skill copy drifts from the canonical gaia-research skill
+- `issue#2484` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2484` | notes=Redesign design-intent documentation (Agy docs team)
+- `issue#2483` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2483` | notes=Redesign Rive requests R1 to R3 (local Claude team)
+- `issue#2482` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2482` | notes=Redesign image assets A1 to A5 (Codex Sol, Terra verifies, Claude stamps)
+- `issue#2481` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2481` | notes=Skill Tree redesign: stamped assets, Rive and design docs before wiring
+- `issue#2480` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2480` | notes=World Tree layout: 31 Unique skills collapse onto 6 outside anchors, so only 6 black holes can be seen or clicked
+- `issue#2464` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2464` | notes=[Website Endgame] Adaptive homepage, Tree experience manifests and semantic design invariants
+- `issue#2463` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2463` | notes=[Website Endgame] Blender Tree canon, web export and graph-anchor contract
+- `issue#2462` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2462` | notes=[Website Endgame][EPIC] Adaptive multi-Tree Gaia Atlas (Yggdrasil IV default)
+- `issue#2454` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2454` | notes=gaia dev build rewrites hundreds of tracked Class S files; ratify freshness error hides stale-catalog cause
+- `issue#2453` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2453` | notes=Docs/tooling drift: CONTRIBUTING and CURATION-CORE describe an unwired L4 authorization-envelope route
+- `issue#2447` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2447` | notes=Steward: cloud subagent runs must durably persist scan/dispatch/proof/verifier evidence, and fail closed
+- `issue#2434` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2434` | notes=steward: reduce full-campaign orchestration overhead through scheduling and coordination
+- `issue#2433` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2433` | notes=docs(Claude): clarify API-equivalent cost reporting in CLAUDE.md
+- `issue#2431` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2431` | notes=namedSkill schema has drifted from the registry: 472/472 named files fail full schema validation
+- `issue#2426` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2426` | notes=Steward #2283 closeout: routable leftovers
+- `issue#2420` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2420` | notes=Steward leftover: 64 MiB ledger cap default + durable ledger telemetry (from closed #2393)
+- `issue#2419` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2419` | notes=Steward improvement: shared ratchet-gate kit + a prevention gate per repairable debt kind
+- `issue#2418` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2418` | notes=Steward improvement: scope re-observation to the change and drop the repo-wide merge freeze
+- `issue#2416` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2416` | notes=[Steward][Proposal] Five narrowly scoped deterministic Class A routes and prevention gates
+- `issue#2415` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2415` | notes=[Steward][Design] One run, one integration PR: batch Class A and verified Class B safely
+- `issue#2405` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2405` | notes=Steward route: browser_sink_risk repair route + sink ratchet gate (renderer trust boundary needs founder design call)
+- `issue#2404` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2404` | notes=Steward route: swallowed_exception repair route (allowlist proof + read-only opens)
+- `issue#2403` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2403` | notes=RFC: count upstream framework/CLI package downloads as a separate, ungraded evidence category
+- `issue#2338` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2338` | notes=Steward workflows upload hidden .gaia paths that upload-artifact@v4 skips
+- `issue#2318` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2318` | notes=tech-debt(steward): #1981 closed by an agent under a personal token; Upstream Watcher neither detects nor self-corrects an out-of-band child closure
+- `issue#2306` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2306` | notes=tech-debt(curation): implement trustworthy L4 authorization for new-discovery ratify route
+- `issue#2305` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2305` | notes=tech-debt(intake): make approved L4 receipts durable beyond Actions artifact retention
+- `issue#2301` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2301` | notes=fix(cli): gaia dev list --generic --json must work without generated registry/gaia.json
+- `issue#2283` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2283` | notes=[Steward Full][P1] Ledger memory/archival repair + 43 Class C decision queue (Nov 5 Termux)
+- `issue#2280` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2280` | notes=[Evidence integrity] Frozen output-skill retains a dead upstream evidence URL: establish historical-link handling
+- `issue#2279` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2279` | notes=[Governance][Yggdrasil IV] Reconcile ratification implementation-status header after v9.0.0 release
+- `issue#2278` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2278` | notes=[CI] Upstream Watcher fails every scheduled run: open-issue listing 215 vs repository 218 (refusing)
+- `issue#2277` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2277` | notes=[CLI] No gaia dev verb can correct a frozen record (no restore or thaw); forced a hand-edit under founder waiver
+- `issue#2276` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2276` | notes=Audit: prune garrytan suite breadth to keep the tree curated (future pass)
+- `issue#2272` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2272` | notes=CLI tech debt surfaced during October 2026 calibration (#2251 C9)
+- `issue#2265` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2265` | notes=Meta report template overflows horizontally at 390px (add_post.py)
+- `issue#2263` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2263` | notes=Audit: suite-component repository TM cap (50 per component, META §2.1a)
+- `issue#2262` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2262` | notes=November: deferred evidence corrections (ADJ-152, ADJ-179, ADJ-090)
+- `issue#2228` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2228` | notes=[upstream:bootstrap] leonxlnx/taste-skill → baseline at v2.1.5
+- `issue#2227` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2227` | notes=[upstream] heygen-com/hyperframes → v0.8.216
+- `issue#2226` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2226` | notes=[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0
+- `issue#2203` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2203` | notes=[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0
+- `issue#2201` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2201` | notes=Steward: discover qualifying evidence before treating zero-row trust calibration as demotion
+- `issue#2194` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2194` | notes=feat(skills): /gaia-monthly-closeout — comprehensive reusable Gaia month-end audit and publication workflow
+- `issue#2175` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2175` | notes=P0: Harden bot PR merge authorization before unattended Gaia execution
+- `issue#2158` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2158` | notes=[RFC/Pilot] Gaia Economic Orchestration: Pi-first deterministic dispatch, shared context, and verification-aware escalation
+- `issue#2152` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2152` | notes=[P2][CLI] Match GitHub repositories case-insensitively in sync-upstream preflight
+- `issue#2138` (`open-issue`) | stage=`observation` | disposition=`none` | url=`https://github.com/gaia-research/gaia-skill-tree/issues/2138` | notes=Founder-scoped Steward ruling: evaluate 1★ exception for addy-osmani/api-and-interface-design
+- `phase2-1-adversarial-evidence-audit` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=Phase 2.1 adversarial evidence audit completed across 801 records (ADJ-152, ADJ-179, ADJ-090 appraised).
+- `phase2-1-tolerated-calibration-drift` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=Tolerated calibration drift: 21 items, 0 frozen skipped.
+- `phase2-1-timeline-continuity` (`steward-receipt`) | stage=`observation` | disposition=`none` | notes=Timeline continuity: 40 user trees, 483 named skills checked.
+
+### Approved Consequences
+
+- None.
+
+## Public-Surface & Projection Parity
+
+- Parity Passed: `True` | Mismatches: `0`
+- Checked Surfaces: `docs/graph/ledger/data.json`, `docs/api/v1/leaderboard.json`, `docs/graph/named/index.json`
+
+## Contested Challengers & Human-Gated Holds
+
+- Contested Challengers (No Canonical Penalty): **2**
+- Human-Gated Holds (`status=held`): **77**
+
+### Contested Challengers
+
+- `gbrain` — stage `candidate-lead`, disposition `contested-no-penalty`, canonicalPenaltyApplied=`False`
+- `addy-osmani` — stage `candidate-lead`, disposition `contested-no-penalty`, canonicalPenaltyApplied=`False`
+
+### Held Human-Gated Boundaries
+
+- `majiayu000/edge-model-compression` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `kishorkukreja/inventory-optimization` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `jpoutrin/create-plugin` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `cis2042/product-design-harness` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `yylo-dev/plan-ledger-tasks-yylo` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `browser-use/browser-harness` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `emilkowalski/apple-design` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `emilkowalski/emil-design-eng` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/deepchem` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/pymc` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/pytorch-lightning` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/qiskit` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/scanpy` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/stable-baselines3` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/torch-geometric` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/transformers` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `laravel/upgrade-laravel-v13` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `martin-stepanoski/nielsen-heuristics-audit` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/tdd` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `panniantong/agent-reach` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `pexp13/sentiment-analysis` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `xquik-dev/hermes-tweet` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `zhaoxuya520/reverse-skill` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `google-deepmind/pymol` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `google-deepmind/uniprot-database` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/rdkit` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/deepchem` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/pymc` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/pytorch-lightning` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/scanpy` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/scvi-tools` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/stable-baselines3` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `k-dense-ai/torch-geometric` — boundary `canonical-origin-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/engineering` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/productivity` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/misc` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `gsd-build/get-shit-done` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `firecrawl` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `postgres-best-practices` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `supabase` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `react-performance-optimization` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `google-workspace-automation` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock-misc` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `transactional-email-resend` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `x-twitter-automation` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `agent-reach` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `framework-upgrade` — boundary `canonical-rank-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `langgenius/frontend-code-review` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `trailhq/graft` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `garrytan/cso` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mbtiongson1/gaia-wiki-sync` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mbtiongson1/gaia-integrity` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/resolving-merge-conflicts` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `gooseworks/browser-automation-notte` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `huggingface/huggingface-llm-trainer` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `browser-use/browser-harness` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `mattpocock/tdd` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `zhaoxuya520/reverse-skill` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `gaiabot/gaia-triage` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `langgenius/backend-code-review` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `langgenius/e2e-cucumber-playwright` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `langgenius/frontend-testing` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `sickn33/ai-dev-jobs-mcp` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `sickn33/mcp-builder` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `sickn33/n8n-mcp-tools-expert` — boundary `canonical-evidence-mutation`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `issue-2261-verified-contributor-intake` — boundary `policy-change`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `issue-2263-suite-cap-audit` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `issue-2276-garrytan-suite-breadth-pruning` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `visual-design-quality-loop` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `multi-platform-agent-research` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `automated-pr-quality-gate` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `scientific-target-discovery` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `agentic-web-extraction` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `relational-database-optimization` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `managed-baas-platform` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `component-ui-performance` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+- `developer-workflow-utilities` — boundary `schema-adoption`, status `held`, stage `proposed-canonical-action`, autoApplied=`False`
+
+## System Optimization Audit
+
+| Metric | Count |
+|---|---|
+| Duplicate Inputs Collapsed | 0 |
+| Duplicate Intra-Skill Evidence | 7 |
+| Malformed Evidence / Links | 24 |
+| Missing Coverage Items | 0 |
+| Contested Challengers Held Without Penalty | 2 |
+| Human-Gated Holds | 77 |
+| Approved Consequences | 0 |
+
+### Pipeline Telemetry & Hotspots
+
+| Signal | Value |
+|---|---|
+| Queue Throughput | `not-observed` |
+| PR Latency (Hours) | `not-observed` |
+| Repeated Work Count | `7` |
+| Agent Fanout Count | `not-observed` |
+| Tokens Observed | `not-observed` |
+| Duration (Seconds) | `not-observed` |
+| Failure Hotspots | `malformed-evidence (24 item(s))`, `human-gated-holds (77 held item(s))`, `contested-challengers (2 isolated without penalty)` |
+
+### Prioritized Optimization Recommendations
+
+- **[P0] `safe-automation-refactor`** (`humanGated=False`): **Enforce pre-closeout evidence URL and canonical type linting** — Detected 24 malformed evidence/link item(s); reject tree/ URLs and non-canonical types during pre-commit validation.
+- **[P1] `safe-automation-refactor`** (`humanGated=False`): **Collapse normalized trailing-slash and alias duplicates at intake** — Detected 0 duplicate input(s) and 7 intra-skill duplicate evidence row(s); canonicalize URLs and evidence aliases earlier.
+- **[P1] `policy-or-schema-gate`** (`humanGated=True`): **Review and ratify or close held human-gated proposals** — 77 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.
+- **[P2] `policy-or-schema-gate`** (`humanGated=True`): **Adjudicate contested challenger leads via ev-pipeline and gaia-audit** — 2 challenger lead(s) remain isolated at contested-no-penalty pending verified benchmark/evidence review.
+- **[P3] `safe-automation-refactor`** (`humanGated=False`): **Reuse immutable inventory and snapshot digests across --resume runs** — Cache verified content and inventory digests in checkpoint.json to avoid re-hashing unchanged canonical trees on post-cutoff finalization.
+- **[P3] `policy-or-schema-gate`** (`humanGated=True`): **Address deferred Issue #1353 pre-ingest discovery coverage gap** — Pre-ingest packets and seed provenance remain deferred under RFC3 §3.7 / GAP9 pending explicit schema and governance adoption.
+
+## Commands, SHAs & Known Limits
+
+- Source SHA: `dd0cf16fdae0faae44ec5d399785b51ba46a99a6` (Snapshot Verified: `True`)
+- Head Commit Timestamp (UTC): `2026-11-27T16:11:35Z`
+- Generator Code SHA: `dd0cf16fdae0faae44ec5d399785b51ba46a99a6`
+- Inventory Digest: `330a05c66d15cca65d0998a99889ad704742adb3472f4146ab4619fe0e6ef351`
+- Actual Wall-Clock (UTC): `2026-11-27T16:16:42Z` | Clock Override Applied: `False`
+- Reproduction Command: `python3 -m scripts.monthly_closeout run --month 2026-11 --repo-root . --out-dir founder/reports/november-closeout-2026-11/meta --mode read-only --baseline generated-output/monthly-closeout/2026-11/baseline-2026-10.json --inputs generated-output/monthly-closeout/2026-11/inputs-2026-11.json --source-sha dd0cf16fdae0faae44ec5d399785b51ba46a99a6` (Result: `verdict=fail`, `cutoffStatus=provisional`, `exit=1`)
+- Validate Ledger Command: `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (Result: `PASS (exit 0)`)
+- Pre-Ingest Coverage Limit (Issue #1353): Discovery-to-ingest artifacts (`registry-for-review/discovery-packets/`, `evidence/seeds/`, `registry/provenance/`) remain deferred/blocked under RFC3 §3.7 / GAP9 and are outside this post-ingest sweep.
+
+## References
+
+[1] Gaia Issue #2194 — Monthly Closeout Skill & Deterministic Ledger Contract.
+[2] Gaia Issue #1353 — Deferred Pre-Ingest Audit Coverage (RFC3 §3.7 / GAP9).

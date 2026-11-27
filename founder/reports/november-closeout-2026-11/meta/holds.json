@@ -1,0 +1,3266 @@
+{
+  "schemaVersion": "gaia-nov26-meta-holds/v1",
+  "lane": "P2-META",
+  "month": "2026-11",
+  "generatedAtUtc": "2026-11-27T16:17:13Z",
+  "sourceBranch": "docs/nov26-meta-appraisal",
+  "totalHolds": 77,
+  "groups": [
+    {
+      "group": "unbacked-star-demotion",
+      "title": "Unbacked Star Demotions (Below Grade C 20.0 Floor)",
+      "decisionType": "rank-demotion-class-c",
+      "sharedRulingEligible": true,
+      "count": 5,
+      "holdIds": [
+        "HOLD-001",
+        "HOLD-002",
+        "HOLD-003",
+        "HOLD-004",
+        "HOLD-005"
+      ],
+      "recommendation": {
+        "action": "approve_demotion_to_1_star",
+        "reason": "All 5 skills have stored 2★ level exceeding their ungraded (<20.0 TM) ceiling and are already clamped to 1★ in docs/graph/named/index.json. Approve Class C demotion to 1★ (splitting trust_evidence_gap #2201 vs ceiling-exceeded drift) unless independent evidence is ingested first."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ]
+    },
+    {
+      "group": "tolerated-promotion-candidate-ready",
+      "title": "Tolerated Promotion Candidates (Ready — Zero Unmet Gates)",
+      "decisionType": "rank-promotion-calibration",
+      "sharedRulingEligible": true,
+      "count": 8,
+      "holdIds": [
+        "HOLD-009",
+        "HOLD-010",
+        "HOLD-011",
+        "HOLD-012",
+        "HOLD-013",
+        "HOLD-014",
+        "HOLD-015",
+        "HOLD-016"
+      ],
+      "recommendation": {
+        "action": "batch_calibrate_after_attribution_check",
+        "reason": "All 8 k-dense-ai/* candidates have gatesUnmet: [] and no PR #2524 overlap. However, 7 of the 8 (all except k-dense-ai/qiskit) are also held in product-attribution (HOLD-027..030, 032..033) for 51-char placeholder bodies and missing maker attribution; promote k-dense-ai/qiskit immediately and gate the remaining 7 on attribution/body enrichment (or promote as a batch if attribution is decoupled)."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ]
+    },
+    {
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "title": "Tolerated Promotion Candidates (Blocked by Preflight Gates)",
+      "decisionType": "rank-promotion-gate-resolution",
+      "sharedRulingEligible": true,
+      "count": 5,
+      "holdIds": [
+        "HOLD-007",
+        "HOLD-008",
+        "HOLD-017",
+        "HOLD-021",
+        "HOLD-022"
+      ],
+      "recommendation": {
+        "action": "resolve_gates_before_calibration",
+        "reason": "Each of these 5 non-PR2524 candidates fails one or more preflight gates (star-gate, star-bar-blob-link, or calibrate-status). Resolve each unmet gate before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ]
+    },
+    {
+      "group": "product-attribution",
+      "title": "Tier 4 Product-Coupled Attribution & Placeholder Body Holds",
+      "decisionType": "tier4-attribution-remediation",
+      "sharedRulingEligible": true,
+      "count": 10,
+      "holdIds": [
+        "HOLD-024",
+        "HOLD-025",
+        "HOLD-026",
+        "HOLD-027",
+        "HOLD-028",
+        "HOLD-029",
+        "HOLD-030",
+        "HOLD-031",
+        "HOLD-032",
+        "HOLD-033"
+      ],
+      "recommendation": {
+        "action": "enrich_body_and_add_maker_attribution",
+        "reason": "All 10 skills document third-party scientific/ML tools (PyMOL, UniProt, RDKit, DeepChem, PyMC, PyTorch Lightning, Scanpy, scvi-tools, Stable-Baselines3, PyTorch Geometric) without crediting the upstream tool maker in body or evidence (and 8/10 k-dense-ai/* files have 51-char placeholder bodies). Remediate attribution and body depth before promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ]
+    },
+    {
+      "group": "star-bar-suite-exemption",
+      "title": "Star Bar Suite Capstone Exemptions (Refuted Violations)",
+      "decisionType": "meta-policy-exemption-and-tooling-fix",
+      "sharedRulingEligible": true,
+      "count": 4,
+      "holdIds": [
+        "HOLD-034",
+        "HOLD-035",
+        "HOLD-036",
+        "HOLD-037"
+      ],
+      "recommendation": {
+        "action": "retain_4_star_and_fix_sweep_and_watcher",
+        "reason": "Independent verification refuted all 4 Star Bar findings: all 4 are 4★ suite capstones with 100% concrete blob/ links.github on their suiteComponents (exempt per META §2.4). Retain 4★, fix scripts/run_meta_sweep.py line 268 exemption, and add upstream.repo watcher fallback for gsd-build/get-shit-done."
+      },
+      "options": [
+        {
+          "id": "retain_4_star_fix_tooling",
+          "label": "Retain 4★ for all 4 capstones + fix run_meta_sweep.py & watcher fallback",
+          "effect": "No demotion; schedules tooling fixes for run_meta_sweep.py (§2.4 exemption) and gsd-build/get-shit-done upstream.repo watcher fallback."
+        },
+        {
+          "id": "retain_4_star_no_tooling_change",
+          "label": "Retain 4★ only; defer sweep/watcher tooling changes",
+          "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
+        }
+      ]
+    },
+    {
+      "group": "brand-coupled-generic",
+      "title": "Brand & Contributor-Coupled Generic Nodes (META §1)",
+      "decisionType": "taxonomy-rename-supersession",
+      "sharedRulingEligible": true,
+      "count": 9,
+      "holdIds": [
+        "HOLD-038",
+        "HOLD-039",
+        "HOLD-040",
+        "HOLD-041",
+        "HOLD-042",
+        "HOLD-043",
+        "HOLD-044",
+        "HOLD-045",
+        "HOLD-046"
+      ],
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic_migrations",
+        "reason": "All 9 generic nodes (4 flagged + 5 unflagged) embed vendor, product, or contributor names in violation of META §1. Ratify vendor-neutral replacements (paired with HOLD-073..077 for the 5 with concrete newGenericProposals) and migrate named children via `gaia dev`."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ]
+    },
+    {
+      "group": "champion-cluster",
+      "title": "Champion Cluster Review: framework-upgrade",
+      "decisionType": "cluster-liveness-installability-review",
+      "sharedRulingEligible": false,
+      "count": 1,
+      "holdIds": [
+        "HOLD-047"
+      ],
+      "recommendation": {
+        "action": "repair_laravel_links_and_review_installability",
+        "reason": "Champion is derived automatically (never manually edited). garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin) derives as Champion over laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false, missing links.github despite blob URL in evidence[0].source). Review laravel/upgrade-laravel-v13 links.github & installability."
+      },
+      "options": [
+        {
+          "id": "populate_laravel_link_review_installability",
+          "label": "Inspect/populate laravel/upgrade-laravel-v13 links.github & installability",
+          "effect": "Resolves Star Bar / installability standing before any calibration of laravel/upgrade-laravel-v13."
+        },
+        {
+          "id": "keep_derived_champion_no_action",
+          "label": "Keep current derived Champion (garrytan/gbrain-upgrade) with no changes",
+          "effect": "Leaves cluster unchanged; laravel/upgrade-laravel-v13 remains 1★ (installable: false)."
+        }
+      ]
+    },
+    {
+      "group": "liveness-404-structural",
+      "title": "Dead Upstream Links (Non-PR2524 HTTP 404 Structural Decisions)",
+      "decisionType": "liveness-freeze-vs-relink",
+      "sharedRulingEligible": false,
+      "count": 7,
+      "holdIds": [
+        "HOLD-049",
+        "HOLD-050",
+        "HOLD-051",
+        "HOLD-052",
+        "HOLD-053",
+        "HOLD-054",
+        "HOLD-055"
+      ],
+      "recommendation": {
+        "action": "case_by_case_freeze_or_repoint",
+        "reason": "7 non-PR2524 unfrozen skills have verified HTTP 404 links.github: 2 deleted local skills (mbtiongson1/gaia-wiki-sync, gaia-integrity) and 2 absent upstream skills (gooseworks/browser-automation-notte, huggingface/huggingface-llm-trainer) should be frozen; garrytan/cso can pin to synced tag v1.91.318.0; trailhq/graft (4★) and mattpocock/resolving-merge-conflicts require relink-vs-freeze review."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ]
+    },
+    {
+      "group": "pr2524-steward-custody-overlap",
+      "title": "PR #2524 Steward Continuation Custody Overlap (13 Skills / 16 Holds)",
+      "decisionType": "custody-barrier-defer-to-pr2524",
+      "sharedRulingEligible": true,
+      "count": 16,
+      "holdIds": [
+        "HOLD-006",
+        "HOLD-018",
+        "HOLD-019",
+        "HOLD-020",
+        "HOLD-023",
+        "HOLD-048",
+        "HOLD-056",
+        "HOLD-057",
+        "HOLD-058",
+        "HOLD-059",
+        "HOLD-060",
+        "HOLD-061",
+        "HOLD-062",
+        "HOLD-063",
+        "HOLD-064",
+        "HOLD-065"
+      ],
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "All 16 holds (covering all 13/13 PR #2524 overlap skills) touch records actively modified on PR #2524 (dev/steward-continuation-2026-11-23). Hold all 16 from P2-META mutation until PR #2524 merges or closes to avoid merge conflicts and split custody."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ]
+    },
+    {
+      "group": "deferred-policy-and-suite-governance",
+      "title": "Deferred Policy & Suite Governance (#2261, #2263, #2276)",
+      "decisionType": "founder-policy-ruling",
+      "sharedRulingEligible": false,
+      "count": 3,
+      "holdIds": [
+        "HOLD-066",
+        "HOLD-067",
+        "HOLD-068"
+      ],
+      "recommendation": {
+        "action": "decide_each_policy_issue_individually",
+        "reason": "These 3 holds govern cross-cutting repository policy: #2261 (verified upstream author L4 defaults), #2263 (49.9 vs 50.0 suite-component repository TM cap), and #2276 (garrytan suite breadth pruning across 117 skills). Each requires an explicit Founder policy decision."
+      },
+      "options": [
+        {
+          "id": "ratify_policies_individually",
+          "label": "Review and issue separate Founder rulings on #2261, #2263, and #2276",
+          "effect": "Unblocks targeted CLI/policy updates for whichever issues are ratified."
+        },
+        {
+          "id": "defer_all_3_to_next_cycle",
+          "label": "Keep #2261, #2263, and #2276 held for next closeout cycle",
+          "effect": "Preserves current status quo (manual L4 ratify, 49.9 TM cap in code, no garrytan pruning)."
+        }
+      ]
+    },
+    {
+      "group": "structural-proposal-semantic-fusion",
+      "title": "November 2026 Semantic Fusion Proposals (4 New Fusions)",
+      "decisionType": "structural-fusion-ratification",
+      "sharedRulingEligible": true,
+      "count": 4,
+      "holdIds": [
+        "HOLD-069",
+        "HOLD-070",
+        "HOLD-071",
+        "HOLD-072"
+      ],
+      "recommendation": {
+        "action": "ratify_via_gaia_dev_fuse",
+        "reason": "All 4 semantic fusions synthesize crowded November 2026 capability clusters (visual-design-quality-loop, multi-platform-agent-research, automated-pr-quality-gate, scientific-target-discovery) using existing generic prerequisites. Ratify and materialize via `gaia dev fuse`."
+      },
+      "options": [
+        {
+          "id": "approve_all_4_fusions",
+          "label": "Approve all 4 semantic fusion generics via `gaia dev fuse`",
+          "effect": "Creates the 4 new fusion generic nodes in registry/nodes/fusion/."
+        },
+        {
+          "id": "select_subset_of_fusions",
+          "label": "Approve selected fusions individually; defer others",
+          "effect": "Materializes only founder-selected fusion nodes."
+        },
+        {
+          "id": "defer_all_4_fusions",
+          "label": "Defer all 4 semantic fusion proposals",
+          "effect": "No new fusion generic nodes created this cycle."
+        }
+      ]
+    },
+    {
+      "group": "structural-proposal-new-generic",
+      "title": "New Vendor-Neutral Generic Supersession Proposals (5 Nodes)",
+      "decisionType": "structural-new-generic-ratification",
+      "sharedRulingEligible": true,
+      "count": 5,
+      "holdIds": [
+        "HOLD-073",
+        "HOLD-074",
+        "HOLD-075",
+        "HOLD-076",
+        "HOLD-077"
+      ],
+      "recommendation": {
+        "action": "ratify_paired_with_brand_coupled_group",
+        "reason": "These 5 new generic proposals provide the concrete target schemas (agentic-web-extraction, relational-database-optimization, managed-baas-platform, component-ui-performance, developer-workflow-utilities) to supersede 5 brand/contributor-coupled nodes in HOLD-038..041 and HOLD-043."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "id": "HOLD-001",
+      "group": "unbacked-star-demotion",
+      "target": "majiayu000/edge-model-compression",
+      "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": [
+        "registry/named/majiayu000/edge-model-compression.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
+        "registry/named/majiayu000/edge-model-compression.md",
+        "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-001"
+      ],
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "recommendation": {
+        "action": "demote_to_1_star_or_ingest_evidence",
+        "reason": "majiayu000/edge-model-compression is classified as trust_evidence_gap (#2201) with stored 2★ exceeding its ungraded (<20.0 TM) ceiling (already clamped to 1★ in index.json)."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-002",
+      "group": "unbacked-star-demotion",
+      "target": "kishorkukreja/inventory-optimization",
+      "current": "2★ stored (clamped 1★ published), TM 13.31 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": [
+        "registry/named/kishorkukreja/inventory-optimization.md: ceiling-exceeded calibration drift; TM 13.31 < 20.0 Grade C floor",
+        "registry/named/kishorkukreja/inventory-optimization.md",
+        "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-002"
+      ],
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "recommendation": {
+        "action": "approve_demotion_to_1_star",
+        "reason": "kishorkukreja/inventory-optimization is classified as ceiling-exceeded calibration drift with stored 2★ exceeding its ungraded (<20.0 TM) ceiling (already clamped to 1★ in index.json)."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-003",
+      "group": "unbacked-star-demotion",
+      "target": "jpoutrin/create-plugin",
+      "current": "2★ stored (clamped 1★ published), TM 7.14 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": [
+        "registry/named/jpoutrin/create-plugin.md: ceiling-exceeded calibration drift; TM 7.14 < 20.0 Grade C floor",
+        "registry/named/jpoutrin/create-plugin.md",
+        "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-003"
+      ],
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "recommendation": {
+        "action": "approve_demotion_to_1_star",
+        "reason": "jpoutrin/create-plugin is classified as ceiling-exceeded calibration drift with stored 2★ exceeding its ungraded (<20.0 TM) ceiling (already clamped to 1★ in index.json)."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-004",
+      "group": "unbacked-star-demotion",
+      "target": "cis2042/product-design-harness",
+      "current": "2★ stored (clamped 1★ published), TM 9.76 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": [
+        "registry/named/cis2042/product-design-harness.md: ceiling-exceeded calibration drift; TM 9.76 < 20.0 Grade C floor",
+        "registry/named/cis2042/product-design-harness.md",
+        "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-004"
+      ],
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "recommendation": {
+        "action": "approve_demotion_to_1_star",
+        "reason": "cis2042/product-design-harness is classified as ceiling-exceeded calibration drift with stored 2★ exceeding its ungraded (<20.0 TM) ceiling (already clamped to 1★ in index.json)."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-005",
+      "group": "unbacked-star-demotion",
+      "target": "yylo-dev/plan-ledger-tasks-yylo",
+      "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": [
+        "registry/named/yylo-dev/plan-ledger-tasks-yylo.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
+        "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
+        "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-005"
+      ],
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "recommendation": {
+        "action": "demote_to_1_star_or_ingest_evidence",
+        "reason": "yylo-dev/plan-ledger-tasks-yylo is classified as trust_evidence_gap (#2201) with stored 2★ exceeding its ungraded (<20.0 TM) ceiling (already clamped to 1★ in index.json)."
+      },
+      "options": [
+        {
+          "id": "demote_all_to_1_star",
+          "label": "Approve Class C demotion to 1★ for all 5",
+          "effect": "Runs `gaia dev calibrate` to align stored level from 2★ to 1★ (ungraded), matching published index."
+        },
+        {
+          "id": "split_gap_vs_drift_ingest_first",
+          "label": "Split: demote ceiling-exceeded (3), hold trust_evidence_gap (2) for evidence",
+          "effect": "Demotes kishorkukreja/inventory-optimization, jpoutrin/create-plugin, and cis2042/product-design-harness to 1★; holds majiayu000/edge-model-compression and yylo-dev/plan-ledger-tasks-yylo (#2201) for independent evidence intake."
+        },
+        {
+          "id": "defer_all_for_evidence",
+          "label": "Defer demotion and request independent evidence for all 5",
+          "effect": "Keeps stored 2★ (published 1★ clamped) until next cycle evidence intake."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-006",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "browser-use/browser-harness",
+      "current": "3★, TM 118.59 (A)",
+      "proposed": "Calibrate 3★ -> 4★",
+      "evidence": [
+        "registry/named/browser-use/browser-harness.md: TM 118.59, grade A",
+        "registry/named/browser-use/browser-harness.md",
+        "https://github.com/browser-use/browser-harness/blob/main/SKILL.md",
+        "https://github.com/browser-use/browser-harness",
+        "https://browser-use.com/posts/online-mind2web-benchmark",
+        "https://www.youtube.com/watch?v=XQn6yGq6oN8",
+        "https://scored.tools/blog/browser-harness-review-2026/",
+        "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-006"
+      ],
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "browser-use/browser-harness overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-007",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "target": "emilkowalski/apple-design",
+      "current": "2★, TM 129.67 (A)",
+      "proposed": "Calibrate 2★ -> 4★ (after resolving ['star-gate'])",
+      "evidence": [
+        "registry/named/emilkowalski/apple-design.md: TM 129.67, grade A; unmet gates: ['star-gate']",
+        "registry/named/emilkowalski/apple-design.md",
+        "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-007"
+      ],
+      "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "resolve_unmet_gates_before_calibration",
+        "reason": "emilkowalski/apple-design is blocked by preflight gates; resolve unmet gates per Calibrate 2★ -> 4★ (after resolving ['star-gate']) before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-008",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "target": "emilkowalski/emil-design-eng",
+      "current": "2★, TM 129.67 (A)",
+      "proposed": "Calibrate 2★ -> 4★ (after resolving ['star-gate'])",
+      "evidence": [
+        "registry/named/emilkowalski/emil-design-eng.md: TM 129.67, grade A; unmet gates: ['star-gate']",
+        "registry/named/emilkowalski/emil-design-eng.md",
+        "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-008"
+      ],
+      "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "resolve_unmet_gates_before_calibration",
+        "reason": "emilkowalski/emil-design-eng is blocked by preflight gates; resolve unmet gates per Calibrate 2★ -> 4★ (after resolving ['star-gate']) before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-009",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/deepchem",
+      "current": "1★, TM 111.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": [
+        "registry/named/k-dense-ai/deepchem.md: TM 111.00, grade A",
+        "registry/named/k-dense-ai/deepchem.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-009"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/deepchem has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-010",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/pymc",
+      "current": "1★, TM 120.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": [
+        "registry/named/k-dense-ai/pymc.md: TM 120.00, grade A",
+        "registry/named/k-dense-ai/pymc.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-010"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/pymc has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-011",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/pytorch-lightning",
+      "current": "1★, TM 41.00 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": [
+        "registry/named/k-dense-ai/pytorch-lightning.md: TM 41.00, grade C",
+        "registry/named/k-dense-ai/pytorch-lightning.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-011"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/pytorch-lightning has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-012",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/qiskit",
+      "current": "1★, TM 48.96 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": [
+        "registry/named/k-dense-ai/qiskit.md: TM 48.96, grade C",
+        "registry/named/k-dense-ai/qiskit.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-012"
+      ],
+      "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "approve_calibration_1_to_2_star",
+        "reason": "k-dense-ai/qiskit has gatesUnmet: [] and is NOT held in product-attribution; ready for immediate calibration 1★ -> 2★."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-013",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/scanpy",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": [
+        "registry/named/k-dense-ai/scanpy.md: TM 50.00, grade B",
+        "registry/named/k-dense-ai/scanpy.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-013"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/scanpy has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-014",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/stable-baselines3",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": [
+        "registry/named/k-dense-ai/stable-baselines3.md: TM 50.00, grade B",
+        "registry/named/k-dense-ai/stable-baselines3.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-014"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/stable-baselines3 has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-015",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/torch-geometric",
+      "current": "1★, TM 111.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": [
+        "registry/named/k-dense-ai/torch-geometric.md: TM 111.00, grade A",
+        "registry/named/k-dense-ai/torch-geometric.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-015"
+      ],
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/torch-geometric has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-016",
+      "group": "tolerated-promotion-candidate-ready",
+      "target": "k-dense-ai/transformers",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": [
+        "registry/named/k-dense-ai/transformers.md: TM 50.00, grade B",
+        "registry/named/k-dense-ai/transformers.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-016"
+      ],
+      "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_for_product_attribution_then_calibrate",
+        "reason": "k-dense-ai/transformers has gatesUnmet: [] for promotion, but is also held in product-attribution for 51-char placeholder body and missing maker credit; remediate attribution first or batch-approve."
+      },
+      "options": [
+        {
+          "id": "promote_qiskit_hold_7_for_attribution",
+          "label": "Promote k-dense-ai/qiskit now; hold other 7 until product-attribution resolved",
+          "effect": "Calibrates k-dense-ai/qiskit (1★ -> 2★) immediately; holds the 7 placeholder-body k-dense-ai/* skills pending Tier 4 attribution."
+        },
+        {
+          "id": "promote_all_8_ready",
+          "label": "Approve batch promotion calibration for all 8 ready candidates",
+          "effect": "Runs `gaia dev calibrate` across all 8 k-dense-ai/* skills to match computed TM grades (2★/3★/4★)."
+        },
+        {
+          "id": "defer_all_promotions",
+          "label": "Defer all 8 promotions to next closeout cycle",
+          "effect": "Retains current stored 1★ levels (tolerated calibration drift)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-017",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "target": "laravel/upgrade-laravel-v13",
+      "current": "1★, TM 159.24 (A)",
+      "proposed": "Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link'])",
+      "evidence": [
+        "registry/named/laravel/upgrade-laravel-v13.md: TM 159.24, grade A; unmet gates: ['star-bar-blob-link']",
+        "registry/named/laravel/upgrade-laravel-v13.md",
+        "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
+        "https://github.com/laravel/boost",
+        "https://www.youtube.com/watch?v=CH8y8nR_uTI",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-017"
+      ],
+      "whyHeld": "blocked by preflight gates ['star-bar-blob-link']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "resolve_unmet_gates_before_calibration",
+        "reason": "laravel/upgrade-laravel-v13 is blocked by preflight gates; resolve unmet gates per Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link']) before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-018",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "martin-stepanoski/nielsen-heuristics-audit",
+      "current": "1★, TM 31.93 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": [
+        "registry/named/martin-stepanoski/nielsen-heuristics-audit.md: TM 31.93, grade C",
+        "registry/named/martin-stepanoski/nielsen-heuristics-audit.md",
+        "https://github.com/mastepanoski/claude-skills/blob/main/skills/nielsen-heuristics-audit/SKILL.md",
+        "https://www.npmjs.com/package/@mastepanoski/claude-skills",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-018"
+      ],
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "martin-stepanoski/nielsen-heuristics-audit overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-019",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "mattpocock/tdd",
+      "current": "2★, TM 50.00 (B)",
+      "proposed": "Calibrate 2★ -> 3★",
+      "evidence": [
+        "registry/named/mattpocock/tdd.md: TM 50.00, grade B",
+        "registry/named/mattpocock/tdd.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
+        "https://github.com/mattpocock/skills",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-019"
+      ],
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "mattpocock/tdd overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-020",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "panniantong/agent-reach",
+      "current": "3★, TM 260.83 (A)",
+      "proposed": "Calibrate 3★ -> 4★",
+      "evidence": [
+        "registry/named/panniantong/agent-reach.md: TM 260.83, grade A",
+        "registry/named/panniantong/agent-reach.md",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/skill/SKILL.md",
+        "https://lobehub.com/skills/panniantong-agent-reach-skill",
+        "https://www.youtube.com/watch?v=aanqEqQwjNU",
+        "https://www.youtube.com/watch?v=GCXBAcJiov8",
+        "https://www.sitepoint.com/agent-reach-giving-your-ai-eyes-on-the-web/",
+        "https://skillsllm.com/skill/agent-reach",
+        "https://github.com/Panniantong/Agent-Reach",
+        "https://wavect.io/blog/agent-reach-open-source-review/",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-020"
+      ],
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "panniantong/agent-reach overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-021",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "target": "pexp13/sentiment-analysis",
+      "current": "1★, TM 126.07 (A)",
+      "proposed": "Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status'])",
+      "evidence": [
+        "registry/named/pexp13/sentiment-analysis.md: TM 126.07, grade A; unmet gates: ['star-bar-blob-link', 'calibrate-status']",
+        "registry/named/pexp13/sentiment-analysis.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-021"
+      ],
+      "whyHeld": "blocked by preflight gates ['star-bar-blob-link', 'calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "resolve_unmet_gates_before_calibration",
+        "reason": "pexp13/sentiment-analysis is blocked by preflight gates; resolve unmet gates per Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status']) before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-022",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "target": "xquik-dev/hermes-tweet",
+      "current": "1★, TM 42.47 (C)",
+      "proposed": "Calibrate 1★ -> 2★ (after resolving ['calibrate-status'])",
+      "evidence": [
+        "registry/named/xquik-dev/hermes-tweet.md: TM 42.47, grade C; unmet gates: ['calibrate-status']",
+        "registry/named/xquik-dev/hermes-tweet.md",
+        "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
+        "https://docs.xquik.com/guides/hermes-tweet",
+        "https://github.com/Xquik-dev/hermes-tweet",
+        "https://www.youtube.com/watch?v=8VJKkftUY3M",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-022"
+      ],
+      "whyHeld": "blocked by preflight gates ['calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "resolve_unmet_gates_before_calibration",
+        "reason": "xquik-dev/hermes-tweet is blocked by preflight gates; resolve unmet gates per Calibrate 1★ -> 2★ (after resolving ['calibrate-status']) before running `gaia dev calibrate`."
+      },
+      "options": [
+        {
+          "id": "resolve_gates_then_calibrate",
+          "label": "Hold calibration until unmet gates (star-gate / blob-link / status) are resolved",
+          "effect": "Queues gate remediation (blob links, status promotion, or star-gate review) prior to star calibration."
+        },
+        {
+          "id": "override_star_gate_only",
+          "label": "Approve star-gate override for emilkowalski/* (2); hold blob-link/status items (3)",
+          "effect": "Calibrates emilkowalski/apple-design and emilkowalski/emil-design-eng (2★ -> 4★); keeps laravel, pexp13, and xquik-dev held."
+        },
+        {
+          "id": "defer_all_gate_blocked",
+          "label": "Defer all 5 gate-blocked candidates",
+          "effect": "No calibration or status changes applied this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-023",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "zhaoxuya520/reverse-skill",
+      "current": "2★, TM 127.37 (A)",
+      "proposed": "Calibrate 2★ -> 4★",
+      "evidence": [
+        "registry/named/zhaoxuya520/reverse-skill.md: TM 127.37, grade A",
+        "registry/named/zhaoxuya520/reverse-skill.md",
+        "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-023"
+      ],
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "zhaoxuya520/reverse-skill overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-024",
+      "group": "product-attribution",
+      "target": "google-deepmind/pymol",
+      "current": "1★ (awakened), TM 10.82, bodyLen=5728",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/google-deepmind/pymol.md: Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
+        "registry/named/google-deepmind/pymol.md",
+        "https://github.com/google-deepmind/science-skills/blob/main/skills/pymol/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-024"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "google-deepmind/pymol lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-025",
+      "group": "product-attribution",
+      "target": "google-deepmind/uniprot-database",
+      "current": "1★ (awakened), TM 10.82, bodyLen=11918",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/google-deepmind/uniprot-database.md: Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
+        "registry/named/google-deepmind/uniprot-database.md",
+        "https://github.com/google-deepmind/science-skills/blob/main/skills/uniprot_database/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-025"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "google-deepmind/uniprot-database lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-026",
+      "group": "product-attribution",
+      "target": "k-dense-ai/rdkit",
+      "current": "1★ (named), TM 5.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/rdkit.md: Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/rdkit.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/rdkit/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-026"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/rdkit lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-027",
+      "group": "product-attribution",
+      "target": "k-dense-ai/deepchem",
+      "current": "1★ (named), TM 111.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/deepchem.md: Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
+        "registry/named/k-dense-ai/deepchem.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-027"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/deepchem lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-028",
+      "group": "product-attribution",
+      "target": "k-dense-ai/pymc",
+      "current": "1★ (named), TM 120.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/pymc.md: Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/pymc.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-028"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/pymc lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-029",
+      "group": "product-attribution",
+      "target": "k-dense-ai/pytorch-lightning",
+      "current": "1★ (named), TM 41.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/pytorch-lightning.md: Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
+        "registry/named/k-dense-ai/pytorch-lightning.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-029"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/pytorch-lightning lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-030",
+      "group": "product-attribution",
+      "target": "k-dense-ai/scanpy",
+      "current": "1★ (named), TM 50.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/scanpy.md: Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/scanpy.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-030"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/scanpy lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-031",
+      "group": "product-attribution",
+      "target": "k-dense-ai/scvi-tools",
+      "current": "1★ (named), TM 5.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/scvi-tools.md: Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/scvi-tools.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scvi-tools/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-031"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/scvi-tools lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-032",
+      "group": "product-attribution",
+      "target": "k-dense-ai/stable-baselines3",
+      "current": "1★ (named), TM 50.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/stable-baselines3.md: Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/stable-baselines3.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-032"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/stable-baselines3 lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-033",
+      "group": "product-attribution",
+      "target": "k-dense-ai/torch-geometric",
+      "current": "1★ (named), TM 111.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": [
+        "registry/named/k-dense-ai/torch-geometric.md: Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
+        "registry/named/k-dense-ai/torch-geometric.md",
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-033"
+      ],
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "recommendation": {
+        "action": "add_maker_attribution_and_enrich_body",
+        "reason": "k-dense-ai/torch-geometric lacks third-party tool maker attribution in body/evidence; remediate before any star promotion."
+      },
+      "options": [
+        {
+          "id": "remediate_attribution_and_bodies",
+          "label": "Require maker attribution + operational body enrichment before promotion",
+          "effect": "Keeps all 10 held at 1★ until maker credit and full documentation are added."
+        },
+        {
+          "id": "reclassify_or_demote_unattributed",
+          "label": "Reclassify or reject/demote unattributed third-party wrappers",
+          "effect": "Marks non-compliant wrappers per #1766/#1801/#1803 bar."
+        },
+        {
+          "id": "waive_for_named_keep_awakened_held",
+          "label": "Waive attribution gate for named k-dense-ai/* (8); hold awakened google-deepmind/* (2)",
+          "effect": "Unblocks k-dense-ai/* promotions while keeping google-deepmind/* held in awakened status."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-034",
+      "group": "star-bar-suite-exemption",
+      "target": "mattpocock/engineering",
+      "current": "4★ suite capstone (suiteComponents=14, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": [
+        "registry/named/mattpocock/engineering.md: all 14 suiteComponents carry blob/ links.github URLs",
+        "registry/named/mattpocock/engineering.md",
+        "https://github.com/mattpocock/skills",
+        "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs",
+        "https://www.aihero.dev/skills-to-spec",
+        "https://ai.plainenglish.io/i-tested-matt-pococks-claude-code-skills-and-the-lesson-was-not-what-i-expected-9f2aceca59c6",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-034"
+      ],
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "recommendation": {
+        "action": "retain_4_star_exempt_per_meta_2_4",
+        "reason": "mattpocock/engineering is a 4★ suite capstone with 100% blob-linked components (exempt per META §2.4); fix run_meta_sweep.py line 268."
+      },
+      "options": [
+        {
+          "id": "retain_4_star_fix_tooling",
+          "label": "Retain 4★ for all 4 capstones + fix run_meta_sweep.py & watcher fallback",
+          "effect": "No demotion; schedules tooling fixes for run_meta_sweep.py (§2.4 exemption) and gsd-build/get-shit-done upstream.repo watcher fallback."
+        },
+        {
+          "id": "retain_4_star_no_tooling_change",
+          "label": "Retain 4★ only; defer sweep/watcher tooling changes",
+          "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-035",
+      "group": "star-bar-suite-exemption",
+      "target": "mattpocock/productivity",
+      "current": "4★ suite capstone (suiteComponents=6, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": [
+        "registry/named/mattpocock/productivity.md: all 6 suiteComponents carry blob/ links.github URLs",
+        "registry/named/mattpocock/productivity.md",
+        "https://github.com/mattpocock/skills",
+        "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs",
+        "https://www.ai.joaoqueiros.com/blog/matt-pocock-ai-coding-skills-grill-spec-ticket-review",
+        "https://ai.plainenglish.io/i-tested-matt-pococks-claude-code-skills-and-the-lesson-was-not-what-i-expected-9f2aceca59c6",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-035"
+      ],
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "recommendation": {
+        "action": "retain_4_star_exempt_per_meta_2_4",
+        "reason": "mattpocock/productivity is a 4★ suite capstone with 100% blob-linked components (exempt per META §2.4); fix run_meta_sweep.py line 268."
+      },
+      "options": [
+        {
+          "id": "retain_4_star_fix_tooling",
+          "label": "Retain 4★ for all 4 capstones + fix run_meta_sweep.py & watcher fallback",
+          "effect": "No demotion; schedules tooling fixes for run_meta_sweep.py (§2.4 exemption) and gsd-build/get-shit-done upstream.repo watcher fallback."
+        },
+        {
+          "id": "retain_4_star_no_tooling_change",
+          "label": "Retain 4★ only; defer sweep/watcher tooling changes",
+          "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-036",
+      "group": "star-bar-suite-exemption",
+      "target": "mattpocock/misc",
+      "current": "4★ suite capstone (suiteComponents=4, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": [
+        "registry/named/mattpocock/misc.md: all 4 suiteComponents carry blob/ links.github URLs",
+        "registry/named/mattpocock/misc.md",
+        "https://github.com/mattpocock/skills",
+        "https://buzzrag.com/article/matt-pocock-modular-claude-code-skills-explained",
+        "https://www.ai.joaoqueiros.com/blog/matt-pocock-ai-coding-skills-grill-spec-ticket-review",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-036"
+      ],
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "recommendation": {
+        "action": "retain_4_star_exempt_per_meta_2_4",
+        "reason": "mattpocock/misc is a 4★ suite capstone with 100% blob-linked components (exempt per META §2.4); fix run_meta_sweep.py line 268."
+      },
+      "options": [
+        {
+          "id": "retain_4_star_fix_tooling",
+          "label": "Retain 4★ for all 4 capstones + fix run_meta_sweep.py & watcher fallback",
+          "effect": "No demotion; schedules tooling fixes for run_meta_sweep.py (§2.4 exemption) and gsd-build/get-shit-done upstream.repo watcher fallback."
+        },
+        {
+          "id": "retain_4_star_no_tooling_change",
+          "label": "Retain 4★ only; defer sweep/watcher tooling changes",
+          "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-037",
+      "group": "star-bar-suite-exemption",
+      "target": "gsd-build/get-shit-done",
+      "current": "4★ suite capstone (suiteComponents=5, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": [
+        "registry/named/gsd-build/get-shit-done.md: all 5 suiteComponents carry blob/ links.github URLs",
+        "registry/named/gsd-build/get-shit-done.md",
+        "https://github.com/gsd-build/get-shit-done/stargazers",
+        "https://github.com/gsd-build/get-shit-done",
+        "https://arxiv.org/html/2606.04967v1",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-037"
+      ],
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "recommendation": {
+        "action": "retain_4_star_and_add_upstream_repo_watcher_fallback",
+        "reason": "Suite capstone with 5 linked blob/ components (exempt per META §2.4); retain 4★ and add upstream.repo watcher fallback."
+      },
+      "options": [
+        {
+          "id": "retain_4_star_fix_tooling",
+          "label": "Retain 4★ for all 4 capstones + fix run_meta_sweep.py & watcher fallback",
+          "effect": "No demotion; schedules tooling fixes for run_meta_sweep.py (§2.4 exemption) and gsd-build/get-shit-done upstream.repo watcher fallback."
+        },
+        {
+          "id": "retain_4_star_no_tooling_change",
+          "label": "Retain 4★ only; defer sweep/watcher tooling changes",
+          "effect": "Closes holds with no registry changes; leaves sweep false-positive for next cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-038",
+      "group": "brand-coupled-generic",
+      "target": "firecrawl",
+      "current": "Generic node 'firecrawl' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'agentic-web-extraction' (META §1)",
+      "evidence": [
+        "registry/nodes/fusion/firecrawl.json: Generic skill node 'firecrawl' is brand-coupled to vendor/product 'firecrawl'",
+        "registry/nodes/fusion/firecrawl.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-038"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'firecrawl' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-039",
+      "group": "brand-coupled-generic",
+      "target": "postgres-best-practices",
+      "current": "Generic node 'postgres-best-practices' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'relational-database-optimization' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/postgres-best-practices.json: Generic skill node 'postgres-best-practices' is brand-coupled to vendor/product 'postgres'",
+        "registry/nodes/basic/postgres-best-practices.json",
+        "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-039"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'postgres-best-practices' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-040",
+      "group": "brand-coupled-generic",
+      "target": "supabase",
+      "current": "Generic node 'supabase' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'managed-baas-platform' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/supabase.json: Generic skill node 'supabase' is brand-coupled to vendor/product 'supabase'",
+        "registry/nodes/basic/supabase.json",
+        "https://github.com/supabase/agent-skills/blob/main/skills/supabase/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-040"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'supabase' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-041",
+      "group": "brand-coupled-generic",
+      "target": "react-performance-optimization",
+      "current": "Generic node 'react-performance-optimization' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'component-ui-performance' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/react-performance-optimization.json: Generic skill node 'react-performance-optimization' is brand-coupled to vendor/product 'react'",
+        "registry/nodes/basic/react-performance-optimization.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-041"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'react-performance-optimization' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-042",
+      "group": "brand-coupled-generic",
+      "target": "google-workspace-automation",
+      "current": "Generic node 'google-workspace-automation' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'cloud-productivity-suite' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/google-workspace-automation.json: brand/contributor token 'google' missed by run_meta_sweep.py allowlist",
+        "registry/nodes/basic/google-workspace-automation.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-042"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'google-workspace-automation' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-043",
+      "group": "brand-coupled-generic",
+      "target": "mattpocock-misc",
+      "current": "Generic node 'mattpocock-misc' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'developer-workflow-utilities' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/mattpocock-misc.json: brand/contributor token 'mattpocock (contributor handle)' missed by run_meta_sweep.py allowlist",
+        "registry/nodes/basic/mattpocock-misc.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-043"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'mattpocock-misc' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-044",
+      "group": "brand-coupled-generic",
+      "target": "transactional-email-resend",
+      "current": "Generic node 'transactional-email-resend' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'transactional-email-delivery' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/transactional-email-resend.json: brand/contributor token 'resend' missed by run_meta_sweep.py allowlist",
+        "registry/nodes/basic/transactional-email-resend.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-044"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'transactional-email-resend' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-045",
+      "group": "brand-coupled-generic",
+      "target": "x-twitter-automation",
+      "current": "Generic node 'x-twitter-automation' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'social-feed-automation' (META §1)",
+      "evidence": [
+        "registry/nodes/fusion/x-twitter-automation.json: brand/contributor token 'x / twitter' missed by run_meta_sweep.py allowlist",
+        "registry/nodes/fusion/x-twitter-automation.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-045"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'x-twitter-automation' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-046",
+      "group": "brand-coupled-generic",
+      "target": "agent-reach",
+      "current": "Generic node 'agent-reach' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'multi-platform-social-retrieval' (META §1)",
+      "evidence": [
+        "registry/nodes/basic/agent-reach.json: brand/contributor token 'agent-reach (skill-specific)' missed by run_meta_sweep.py allowlist",
+        "registry/nodes/basic/agent-reach.json",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-046"
+      ],
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "recommendation": {
+        "action": "supersede_with_vendor_neutral_generic",
+        "reason": "Generic node 'agent-reach' violates META §1 brand/contributor neutrality; ratify replacement and migrate named children."
+      },
+      "options": [
+        {
+          "id": "approve_all_9_vendor_neutral_renames",
+          "label": "Approve vendor-neutral supersession for all 9 generic nodes",
+          "effect": "Creates/maps vendor-neutral generic nodes and migrates named children per META §1."
+        },
+        {
+          "id": "approve_4_flagged_defer_5_unflagged",
+          "label": "Approve 4 sweep-flagged renames now; defer 5 unflagged to next cycle",
+          "effect": "Supersedes firecrawl, postgres-best-practices, supabase, react-performance-optimization; defers the 5 unflagged nodes."
+        },
+        {
+          "id": "defer_all_taxonomy_renames",
+          "label": "Defer all 9 generic taxonomy renames",
+          "effect": "Leaves existing generic node IDs unchanged this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-047",
+      "group": "champion-cluster",
+      "target": "framework-upgrade",
+      "current": "Derived Champion: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "proposed": "Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit champion/origin",
+      "evidence": [
+        "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",
+        "registry/nodes/basic/framework-upgrade.json",
+        "registry/named/garrytan/gbrain-upgrade.md",
+        "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md",
+        "registry/named/heygen-com/remotion-to-hyperframes.md",
+        "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
+        "https://github.com/heygen-com/hyperframes",
+        "registry/named/laravel/upgrade-laravel-v13.md",
+        "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
+        "https://github.com/laravel/boost",
+        "https://www.youtube.com/watch?v=CH8y8nR_uTI",
+        "registry/named/remotion-dev/remotion-upgrade.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-047"
+      ],
+      "whyHeld": "Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).",
+      "recommendation": {
+        "action": "repair_laravel_links_and_review_installability",
+        "reason": "Champion is derived automatically (never manually edited). garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin) derives as Champion over laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false, missing links.github despite blob URL in evidence[0].source). Review laravel/upgrade-laravel-v13 links.github & installability."
+      },
+      "options": [
+        {
+          "id": "populate_laravel_link_review_installability",
+          "label": "Inspect/populate laravel/upgrade-laravel-v13 links.github & installability",
+          "effect": "Resolves Star Bar / installability standing before any calibration of laravel/upgrade-laravel-v13."
+        },
+        {
+          "id": "keep_derived_champion_no_action",
+          "label": "Keep current derived Champion (garrytan/gbrain-upgrade) with no changes",
+          "effect": "Leaves cluster unchanged; laravel/upgrade-laravel-v13 remains 1★ (installable: false)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-048",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "langgenius/frontend-code-review",
+      "current": "1★ awakened, links.github 404 (removed from langgenius/dify@main)",
+      "proposed": "Hold for PR #2524 resolution (freeze vs remove)",
+      "evidence": [
+        "registry/named/langgenius/frontend-code-review.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/langgenius/frontend-code-review.md",
+        "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-048"
+      ],
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "langgenius/frontend-code-review overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-049",
+      "group": "liveness-404-structural",
+      "target": "trailhq/graft",
+      "current": "4★ named, links.github 404 (repo renamed trailhq/Graft -> trailhq/Trail-Code; .claude/skills/graft/SKILL.md removed)",
+      "proposed": "Evaluate relink to Trail-Code fixture/successor vs freeze; 4★ Star Bar review",
+      "evidence": [
+        "registry/named/trailhq/graft.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/trailhq/graft.md",
+        "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md",
+        "https://github.com/trailhq/Graft",
+        "https://github.com/trailhq/Graft/blob/main/README.md",
+        "https://x.com/thisdudelikesAI/status/2096894022963073207",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-049"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "evaluate_relink_vs_freeze",
+        "reason": "trailhq/graft is HTTP 404 on main with potential successor/moved path; verify relink target vs `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-050",
+      "group": "liveness-404-structural",
+      "target": "garrytan/cso",
+      "current": "2★ named (suiteRef garrytan/gstack), blob/main/cso/SKILL.md 404 (exists at synced tag v1.91.318.0)",
+      "proposed": "Pin links.github to synced tag v1.91.318.0 or freeze on next gstack upstream sync",
+      "evidence": [
+        "registry/named/garrytan/cso.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/garrytan/cso.md",
+        "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md",
+        "https://github.com/garrytan/gstack",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-050"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "pin_to_synced_tag_v1_91_318_0",
+        "reason": "garrytan/cso is 404 on main but live at synced release tag v1.91.318.0; pin links.github or freeze on next gstack sync."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-051",
+      "group": "liveness-404-structural",
+      "target": "mbtiongson1/gaia-wiki-sync",
+      "current": "1★ named, links.github 404 (deleted locally in b91e933ba)",
+      "proposed": "Freeze deprecated local skill via `gaia dev freeze`",
+      "evidence": [
+        "registry/named/mbtiongson1/gaia-wiki-sync.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/mbtiongson1/gaia-wiki-sync.md",
+        "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-051"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "freeze_via_gaia_dev_freeze",
+        "reason": "mbtiongson1/gaia-wiki-sync is confirmed HTTP 404 and absent from upstream/local tree; freeze via `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-052",
+      "group": "liveness-404-structural",
+      "target": "mbtiongson1/gaia-integrity",
+      "current": "1★ named, links.github 404 (deleted locally in b91e933ba)",
+      "proposed": "Freeze removed local skill via `gaia dev freeze`",
+      "evidence": [
+        "registry/named/mbtiongson1/gaia-integrity.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/mbtiongson1/gaia-integrity.md",
+        "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-052"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "freeze_via_gaia_dev_freeze",
+        "reason": "mbtiongson1/gaia-integrity is confirmed HTTP 404 and absent from upstream/local tree; freeze via `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-053",
+      "group": "liveness-404-structural",
+      "target": "mattpocock/resolving-merge-conflicts",
+      "current": "2★ named, links.github & evidence 404 (moved to docs/engineering/resolving-merge-conflicts.md)",
+      "proposed": "Freeze or repoint after confirming upstream deprecation",
+      "evidence": [
+        "registry/named/mattpocock/resolving-merge-conflicts.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/mattpocock/resolving-merge-conflicts.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts",
+        "https://github.com/mattpocock/skills",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-053"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "evaluate_relink_vs_freeze",
+        "reason": "mattpocock/resolving-merge-conflicts is HTTP 404 on main with potential successor/moved path; verify relink target vs `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-054",
+      "group": "liveness-404-structural",
+      "target": "gooseworks/browser-automation-notte",
+      "current": "1★ awakened, links.github 404 (absent in gooseworks-ai/goose-skills@main)",
+      "proposed": "Freeze or reject awakened intake candidate",
+      "evidence": [
+        "registry/named/gooseworks/browser-automation-notte.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/gooseworks/browser-automation-notte.md",
+        "https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-054"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "freeze_via_gaia_dev_freeze",
+        "reason": "gooseworks/browser-automation-notte is confirmed HTTP 404 and absent from upstream/local tree; freeze via `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-055",
+      "group": "liveness-404-structural",
+      "target": "huggingface/huggingface-llm-trainer",
+      "current": "1★ named, links.github 404 (absent in huggingface/skills@main)",
+      "proposed": "Freeze removed upstream skill via `gaia dev freeze`",
+      "evidence": [
+        "registry/named/huggingface/huggingface-llm-trainer.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+        "registry/named/huggingface/huggingface-llm-trainer.md",
+        "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-055"
+      ],
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "recommendation": {
+        "action": "freeze_via_gaia_dev_freeze",
+        "reason": "huggingface/huggingface-llm-trainer is confirmed HTTP 404 and absent from upstream/local tree; freeze via `gaia dev freeze`."
+      },
+      "options": [
+        {
+          "id": "freeze_removed_repoint_cso_review_graft",
+          "label": "Freeze 4 confirmed-removed skills; pin garrytan/cso to v1.91.318.0; review graft & resolving-merge-conflicts",
+          "effect": "Applies targeted freeze/pin actions while preserving 4★ trailhq/graft and mattpocock/resolving-merge-conflicts for relink verification."
+        },
+        {
+          "id": "freeze_all_7_dead_links",
+          "label": "Freeze all 7 non-PR2524 404 skills via `gaia dev freeze`",
+          "effect": "Freezes all 7 skills at current levels/links per Yggdrasil IV."
+        },
+        {
+          "id": "defer_all_404_holds",
+          "label": "Defer all 7 liveness holds pending upstream author outreach",
+          "effect": "Leaves all 7 unfrozen until next liveness sweep."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-056",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "browser-use/browser-harness",
+      "current": "3★ named, evidence[1] unregistered benchmark-result (BU Bench V1, 0.0 TM)",
+      "proposed": "Audit/retype unregistered benchmark-result row 1 after PR #2524 lands",
+      "evidence": [
+        "registry/named/browser-use/browser-harness.md#evidence[1]",
+        "registry/named/browser-use/browser-harness.md",
+        "https://github.com/browser-use/browser-harness/blob/main/SKILL.md",
+        "https://github.com/browser-use/browser-harness",
+        "https://browser-use.com/posts/online-mind2web-benchmark",
+        "https://www.youtube.com/watch?v=XQn6yGq6oN8",
+        "https://scored.tools/blog/browser-harness-review-2026/",
+        "https://www.tensorlake.ai/blog/browser-harness-cdp-self-healing",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-056"
+      ],
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "browser-use/browser-harness overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-057",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "mattpocock/tdd",
+      "current": "2★ named, evidence[0] untyped class=B row (0.0 TM)",
+      "proposed": "Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands",
+      "evidence": [
+        "registry/named/mattpocock/tdd.md#evidence[0]",
+        "registry/named/mattpocock/tdd.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd",
+        "https://github.com/mattpocock/skills",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-057"
+      ],
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "mattpocock/tdd overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-058",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "zhaoxuya520/reverse-skill",
+      "current": "2★ named, 51-char placeholder body stub (and promotion-candidate to 4★)",
+      "proposed": "Author operational documentation and evaluate PR #2524 changes",
+      "evidence": [
+        "registry/named/zhaoxuya520/reverse-skill.md (bodyLen=51)",
+        "registry/named/zhaoxuya520/reverse-skill.md",
+        "https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-058"
+      ],
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "zhaoxuya520/reverse-skill overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-059",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "gaiabot/gaia-triage",
+      "current": "1★ (awakened), gen=issue-triage, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/gaiabot/gaia-triage.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/gaiabot/gaia-triage.md",
+        "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-059"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "gaiabot/gaia-triage overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-060",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "langgenius/backend-code-review",
+      "current": "1★ (awakened), gen=code-review-pipeline, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/langgenius/backend-code-review.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/langgenius/backend-code-review.md",
+        "https://github.com/langgenius/dify/blob/main/.agents/skills/backend-code-review/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-060"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "langgenius/backend-code-review overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-061",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "langgenius/e2e-cucumber-playwright",
+      "current": "1★ (awakened), gen=e2e-testing, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/langgenius/e2e-cucumber-playwright.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/langgenius/e2e-cucumber-playwright.md",
+        "https://github.com/langgenius/dify/blob/main/.agents/skills/e2e-cucumber-playwright/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-061"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "langgenius/e2e-cucumber-playwright overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-062",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "langgenius/frontend-testing",
+      "current": "1★ (awakened), gen=automated-testing, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/langgenius/frontend-testing.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/langgenius/frontend-testing.md",
+        "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-testing/SKILL.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-062"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "langgenius/frontend-testing overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-063",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "sickn33/ai-dev-jobs-mcp",
+      "current": "1★ (awakened), gen=mcp-integration, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/sickn33/ai-dev-jobs-mcp.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/sickn33/ai-dev-jobs-mcp.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-063"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "sickn33/ai-dev-jobs-mcp overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-064",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "sickn33/mcp-builder",
+      "current": "1★ (awakened), gen=mcp-server-creation, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/sickn33/mcp-builder.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/sickn33/mcp-builder.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-064"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "sickn33/mcp-builder overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-065",
+      "group": "pr2524-steward-custody-overlap",
+      "target": "sickn33/n8n-mcp-tools-expert",
+      "current": "1★ (awakened), gen=mcp-integration, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": [
+        "registry/named/sickn33/n8n-mcp-tools-expert.md: listed in PR #2524 13-skill overlap boundary",
+        "registry/named/sickn33/n8n-mcp-tools-expert.md",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-065"
+      ],
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "recommendation": {
+        "action": "hold_until_pr2524_merges",
+        "reason": "sickn33/n8n-mcp-tools-expert overlaps PR #2524 (dev/steward-continuation-2026-11-23); preserve custody and defer P2-META mutation until PR #2524 resolves."
+      },
+      "options": [
+        {
+          "id": "hold_all_for_pr2524",
+          "label": "Preserve PR #2524 custody: defer all 16 holds until PR #2524 lands",
+          "effect": "Zero P2-META writes on the 13 overlap skills; re-evaluates promotions, 404s, adj-179, benchmark row, and placeholder body post-merge."
+        },
+        {
+          "id": "cherry_pick_after_pr2524_rebase",
+          "label": "Coordinate post-merge follow-up PR for the 13 skills",
+          "effect": "Schedules a dedicated post-#2524 cleanup pass instead of waiting for next monthly closeout."
+        }
+      ],
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-066",
+      "group": "deferred-policy-and-suite-governance",
+      "target": "issue-2261-verified-contributor-intake",
+      "current": "46 awakened records on disk (35 google-deepmind/*, 5 langgenius/*, 3 sickn33/*, 1 gaiabot/*, 1 pexp13/*, 1 xquik-dev/*) + open intake backlog",
+      "proposed": "Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261)",
+      "evidence": [
+        "docs/graph/named/index.json awaitingClassification=46; founder/reports/upstream-backlog-2026-11/PLAN.md P6",
+        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2261_verifiedUpstreamAuthorL4Defaults",
+        "https://github.com/gaia-research/gaia-skill-tree/issues/2261",
+        "src/gaia_cli/prefill.py",
+        "src/gaia_cli/commands/dev/ratify.py",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-066"
+      ],
+      "whyHeld": "Intake approval & L4 policy workflow (#2261) require Founder/L4 gate (P2-META §3).",
+      "recommendation": {
+        "action": "founder_policy_ruling_required",
+        "reason": "Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261) — requires explicit Founder policy decision before implementation."
+      },
+      "options": [
+        {
+          "id": "ratify_policies_individually",
+          "label": "Review and issue separate Founder rulings on #2261, #2263, and #2276",
+          "effect": "Unblocks targeted CLI/policy updates for whichever issues are ratified."
+        },
+        {
+          "id": "defer_all_3_to_next_cycle",
+          "label": "Keep #2261, #2263, and #2276 held for next closeout cycle",
+          "effect": "Preserves current status quo (manual L4 ratify, 49.9 TM cap in code, no garrytan pruning)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-067",
+      "group": "deferred-policy-and-suite-governance",
+      "target": "issue-2263-suite-cap-audit",
+      "current": "META §2.1a 49.9 TM SUITE_COMPONENT_REPOSITORY_CAP active; 128 suite components sit at 49.9 TM cap across 9 suites (led by garrytan/gbrain: 67/69)",
+      "proposed": "Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263)",
+      "evidence": [
+        "src/gaia_cli/trustMagnitude.py SUITE_COMPONENT_REPOSITORY_CAP; full impact table in structuralEvaluation.issue2263SuiteCapImpact",
+        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2263_suiteComponentRepositoryCap",
+        "https://github.com/gaia-research/gaia-skill-tree/issues/2263",
+        "src/gaia_cli/trustMagnitude.py#L96",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-067"
+      ],
+      "whyHeld": "Any TM formula, cap, or threshold change requires explicit Founder ratification (P2-META §3).",
+      "recommendation": {
+        "action": "founder_policy_ruling_required",
+        "reason": "Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263) — requires explicit Founder policy decision before implementation."
+      },
+      "options": [
+        {
+          "id": "ratify_policies_individually",
+          "label": "Review and issue separate Founder rulings on #2261, #2263, and #2276",
+          "effect": "Unblocks targeted CLI/policy updates for whichever issues are ratified."
+        },
+        {
+          "id": "defer_all_3_to_next_cycle",
+          "label": "Keep #2261, #2263, and #2276 held for next closeout cycle",
+          "effect": "Preserves current status quo (manual L4 ratify, 49.9 TM cap in code, no garrytan pruning)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-068",
+      "group": "deferred-policy-and-suite-governance",
+      "target": "issue-2276-garrytan-suite-breadth-pruning",
+      "current": "117 garrytan/* skills across 61 generic buckets (30 multi-sibling buckets; 70 placeholder body stubs; 69 in gbrain, 46 in gstack)",
+      "proposed": "Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276)",
+      "evidence": [
+        "structuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
+        "generated-output/monthly-closeout/2026-11/phase2-2-reconciliation.json#reconciliations.issue2276_garrytanSuiteBreadth",
+        "https://github.com/gaia-research/gaia-skill-tree/issues/2276",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#humanGatedHolds.HOLD-068"
+      ],
+      "whyHeld": "Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).",
+      "recommendation": {
+        "action": "founder_policy_ruling_required",
+        "reason": "Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276) — requires explicit Founder policy decision before implementation."
+      },
+      "options": [
+        {
+          "id": "ratify_policies_individually",
+          "label": "Review and issue separate Founder rulings on #2261, #2263, and #2276",
+          "effect": "Unblocks targeted CLI/policy updates for whichever issues are ratified."
+        },
+        {
+          "id": "defer_all_3_to_next_cycle",
+          "label": "Keep #2261, #2263, and #2276 held for next closeout cycle",
+          "effect": "Preserves current status quo (manual L4 ratify, 49.9 TM cap in code, no garrytan pruning)."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-069",
+      "group": "structural-proposal-semantic-fusion",
+      "target": "visual-design-quality-loop",
+      "current": "No fused generic for prerequisites ['design-generation', 'ui-audit', 'ux-audit']",
+      "proposed": "Create fusion generic 'visual-design-quality-loop' (Visual Design Quality Loop)",
+      "evidence": [
+        "Addresses the single most crowded non-bio cluster in the November 2026 corpus: design-generation (10 implementations), ui-audit (5 implementations), and ux-audit (5 implementations). Composes generative frontend styling (pbakaus/impeccable, leonxlnx/cook) with heuristic & animation critique (martin-stepanoski/nielsen-heuristics-audit, emilkowalski/review-animations).",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+      ],
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_fusion_generic",
+        "reason": "Proposed fusion 'visual-design-quality-loop' consolidates active November 2026 cluster using existing prerequisites."
+      },
+      "options": [
+        {
+          "id": "approve_all_4_fusions",
+          "label": "Approve all 4 semantic fusion generics via `gaia dev fuse`",
+          "effect": "Creates the 4 new fusion generic nodes in registry/nodes/fusion/."
+        },
+        {
+          "id": "select_subset_of_fusions",
+          "label": "Approve selected fusions individually; defer others",
+          "effect": "Materializes only founder-selected fusion nodes."
+        },
+        {
+          "id": "defer_all_4_fusions",
+          "label": "Defer all 4 semantic fusion proposals",
+          "effect": "No new fusion generic nodes created this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-070",
+      "group": "structural-proposal-semantic-fusion",
+      "target": "multi-platform-agent-research",
+      "current": "No fused generic for prerequisites ['web-search', 'web-scrape', 'browser-control', 'x-twitter-automation']",
+      "proposed": "Create fusion generic 'multi-platform-agent-research' (Multi-Platform Agent Research)",
+      "evidence": [
+        "Resolves the brand/implementation-coupled 'agent-reach' generic bucket (currently holding panniantong/agent-reach, 3★ TM 260.83 A) by composing web search/scraping, CDP browser control (browser-use/browser-harness), and social feed retrieval into one abstract fusion capability.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+      ],
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_fusion_generic",
+        "reason": "Proposed fusion 'multi-platform-agent-research' consolidates active November 2026 cluster using existing prerequisites."
+      },
+      "options": [
+        {
+          "id": "approve_all_4_fusions",
+          "label": "Approve all 4 semantic fusion generics via `gaia dev fuse`",
+          "effect": "Creates the 4 new fusion generic nodes in registry/nodes/fusion/."
+        },
+        {
+          "id": "select_subset_of_fusions",
+          "label": "Approve selected fusions individually; defer others",
+          "effect": "Materializes only founder-selected fusion nodes."
+        },
+        {
+          "id": "defer_all_4_fusions",
+          "label": "Defer all 4 semantic fusion proposals",
+          "effect": "No new fusion generic nodes created this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-071",
+      "group": "structural-proposal-semantic-fusion",
+      "target": "automated-pr-quality-gate",
+      "current": "No fused generic for prerequisites ['code-review-pipeline', 'automated-testing', 'e2e-testing', 'security-audit']",
+      "proposed": "Create fusion generic 'automated-pr-quality-gate' (Automated PR Quality Gate)",
+      "evidence": [
+        "Bridges the November 2026 PR-lifecycle additions (t3dotgg/tstack 'pr-lifecycle-orchestration', langgenius/{backend-code-review,frontend-testing,e2e-cucumber-playwright} in PR #2524, garrytan/{review,qa,cso}) with pre-merge verification and security auditing.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+      ],
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_fusion_generic",
+        "reason": "Proposed fusion 'automated-pr-quality-gate' consolidates active November 2026 cluster using existing prerequisites."
+      },
+      "options": [
+        {
+          "id": "approve_all_4_fusions",
+          "label": "Approve all 4 semantic fusion generics via `gaia dev fuse`",
+          "effect": "Creates the 4 new fusion generic nodes in registry/nodes/fusion/."
+        },
+        {
+          "id": "select_subset_of_fusions",
+          "label": "Approve selected fusions individually; defer others",
+          "effect": "Materializes only founder-selected fusion nodes."
+        },
+        {
+          "id": "defer_all_4_fusions",
+          "label": "Defer all 4 semantic fusion proposals",
+          "effect": "No new fusion generic nodes created this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-072",
+      "group": "structural-proposal-semantic-fusion",
+      "target": "scientific-target-discovery",
+      "current": "No fused generic for prerequisites ['genomic-data-retrieval', 'proteomic-data-retrieval', 'clinical-data-retrieval', 'scientific-literature-retrieval']",
+      "proposed": "Create fusion generic 'scientific-target-discovery' (Scientific Target Discovery)",
+      "evidence": [
+        "Consolidates the 35 google-deepmind/* awakened skills clustered across genomic-data-retrieval (9), scientific-literature-retrieval (5), clinical-data-retrieval (4), and proteomic-data-retrieval (4) with k-dense-ai/* bioinformatics modeling into a cohesive multi-database target-discovery workflow.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals"
+      ],
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_fusion_generic",
+        "reason": "Proposed fusion 'scientific-target-discovery' consolidates active November 2026 cluster using existing prerequisites."
+      },
+      "options": [
+        {
+          "id": "approve_all_4_fusions",
+          "label": "Approve all 4 semantic fusion generics via `gaia dev fuse`",
+          "effect": "Creates the 4 new fusion generic nodes in registry/nodes/fusion/."
+        },
+        {
+          "id": "select_subset_of_fusions",
+          "label": "Approve selected fusions individually; defer others",
+          "effect": "Materializes only founder-selected fusion nodes."
+        },
+        {
+          "id": "defer_all_4_fusions",
+          "label": "Defer all 4 semantic fusion proposals",
+          "effect": "No new fusion generic nodes created this cycle."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-073",
+      "group": "structural-proposal-new-generic",
+      "target": "agentic-web-extraction",
+      "current": "Brand/contributor-coupled generic 'firecrawl'",
+      "proposed": "Create vendor-neutral fusion generic 'agentic-web-extraction' and migrate children",
+      "evidence": [
+        "Vendor-neutral supersession of brand-coupled 'firecrawl' node (META §1), preserving its 5-prerequisite topology for firecrawl/firecrawl-skills.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "registry/nodes/fusion/firecrawl.json"
+      ],
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic",
+        "reason": "Proposed generic 'agentic-web-extraction' provides the vendor-neutral replacement for a brand/contributor-coupled node (META §1)."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-074",
+      "group": "structural-proposal-new-generic",
+      "target": "relational-database-optimization",
+      "current": "Brand/contributor-coupled generic 'postgres-best-practices'",
+      "proposed": "Create vendor-neutral basic generic 'relational-database-optimization' and migrate children",
+      "evidence": [
+        "Vendor-neutral supersession of brand-coupled 'postgres-best-practices' (META §1), covering garrytan/db-repair, garrytan/postgres-adopt, and supabase/supabase-postgres-best-practices.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "registry/nodes/basic/postgres-best-practices.json"
+      ],
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic",
+        "reason": "Proposed generic 'relational-database-optimization' provides the vendor-neutral replacement for a brand/contributor-coupled node (META §1)."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-075",
+      "group": "structural-proposal-new-generic",
+      "target": "managed-baas-platform",
+      "current": "Brand/contributor-coupled generic 'supabase'",
+      "proposed": "Create vendor-neutral basic generic 'managed-baas-platform' and migrate children",
+      "evidence": [
+        "Vendor-neutral supersession of brand-coupled 'supabase' node (META §1), covering supabase/supabase.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "registry/nodes/basic/supabase.json"
+      ],
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic",
+        "reason": "Proposed generic 'managed-baas-platform' provides the vendor-neutral replacement for a brand/contributor-coupled node (META §1)."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-076",
+      "group": "structural-proposal-new-generic",
+      "target": "component-ui-performance",
+      "current": "Brand/contributor-coupled generic 'react-performance-optimization'",
+      "proposed": "Create vendor-neutral basic generic 'component-ui-performance' and migrate children",
+      "evidence": [
+        "Vendor-neutral supersession of brand-coupled 'react-performance-optimization' node (META §1), covering vercel-labs/vercel-react-best-practices.",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "registry/nodes/basic/react-performance-optimization.json"
+      ],
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic",
+        "reason": "Proposed generic 'component-ui-performance' provides the vendor-neutral replacement for a brand/contributor-coupled node (META §1)."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-077",
+      "group": "structural-proposal-new-generic",
+      "target": "developer-workflow-utilities",
+      "current": "Brand/contributor-coupled generic 'mattpocock-misc'",
+      "proposed": "Create vendor-neutral fusion generic 'developer-workflow-utilities' and migrate children",
+      "evidence": [
+        "Vendor/contributor-neutral supersession of unflagged contributor-coupled node 'mattpocock-misc' (META §1).",
+        "generated-output/monthly-closeout/2026-11/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "registry/nodes/basic/mattpocock-misc.json"
+      ],
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "recommendation": {
+        "action": "ratify_vendor_neutral_generic",
+        "reason": "Proposed generic 'developer-workflow-utilities' provides the vendor-neutral replacement for a brand/contributor-coupled node (META §1)."
+      },
+      "options": [
+        {
+          "id": "approve_all_5_new_generics",
+          "label": "Approve all 5 vendor-neutral generic nodes and migrate children",
+          "effect": "Creates the 5 vendor-neutral generic nodes and supersedes the corresponding brand-coupled nodes."
+        },
+        {
+          "id": "approve_4_flagged_defer_mattpocock_misc",
+          "label": "Approve 4 flagged replacements; defer developer-workflow-utilities (mattpocock-misc)",
+          "effect": "Creates 4 vendor-neutral nodes matching sweep-flagged brand-coupled nodes."
+        },
+        {
+          "id": "defer_all_5_new_generics",
+          "label": "Defer all 5 new generic proposals",
+          "effect": "Leaves existing generic nodes unchanged."
+        }
+      ],
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    }
+  ]
+}
