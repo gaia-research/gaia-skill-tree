@@ -25,10 +25,6 @@
     },
     {
       "workflow": ".github/workflows/auto-triage.yml",
-      "job": "auto-merge"
-    },
-    {
-      "workflow": ".github/workflows/auto-triage.yml",
       "job": "check-named-skills"
     },
     {
