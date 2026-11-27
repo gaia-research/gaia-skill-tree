@@ -1,0 +1,70 @@
+/* Changelog: every skill change, newest first. Ported from the prototype board Changelog.dc.html. */
+.atlas .ch-head { padding-block: clamp(3rem, 6vw, 5rem) 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.atlas .ch-stats { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; padding-top: .5rem; }
+.atlas .ch-stat { display: flex; flex-direction: column; gap: .1rem; }
+.atlas .ch-stat b { font-family: var(--f-hud); font-weight: 400; font-size: 1.5rem; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.atlas .ch-ctl { display: flex; flex-direction: column; gap: .9rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
+.atlas .ch-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.atlas .ch-row .field { flex: 1 1 280px; max-width: 460px; }
+.atlas .ch-sel { min-height: 48px; padding: 0 .8rem; background: var(--ground-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .9375rem; max-width: 100%; }
+.atlas .ch-sel:focus-visible { border-color: var(--accent); }
+.atlas .ch-act { display: flex; gap: .5rem; margin-left: auto; flex-wrap: wrap; }
+.atlas .ch-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.atlas .chip .n { font-family: var(--f-hud); font-weight: 400; font-size: .6875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.atlas .ch-list { padding-block: .5rem 2rem; }
+.atlas .it { min-width: 0; }
+.atlas .it-m { position: sticky; top: 0; z-index: 2; background: var(--ground); padding-block: 1.75rem .6rem; border-bottom: 1px solid var(--line-2); display: flex; align-items: baseline; gap: 1rem; }
+.atlas .it-m h2 { margin: 0; font-family: var(--d-family); font-weight: var(--d-weight); font-stretch: var(--d-stretch); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.1; letter-spacing: var(--d-track); }
+.atlas .it-d { display: flex; align-items: center; gap: .7rem; padding-top: 1.1rem; padding-bottom: .3rem; }
+.atlas .it-r { display: flex; align-items: center; gap: .6rem; padding: .55rem .75rem; margin: .35rem 0 .15rem; border: 1px dashed var(--accent-line); border-radius: 6px; background: var(--accent-wash); font-size: .875rem; color: var(--ink); }
+.atlas .it-r i { width: 6px; height: 6px; border: 1px solid var(--accent-ink); transform: rotate(45deg); flex: none; }
+.atlas .it-e { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 11rem; gap: .25rem 1.25rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 55%, transparent); }
+.atlas .ev-v { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--f-hud); font-size: .75rem; letter-spacing: .02em; color: var(--ink-2); line-height: 1.4; }
+.atlas .ev-v i { width: 8px; height: 8px; border-radius: 50%; background: var(--fc, var(--ink-3)); flex: none; }
+.atlas .f-promoted { --fc: var(--rank-2); }
+.atlas .f-demoted { --fc: var(--honor-red); }
+.atlas .f-origin { --fc: var(--apex-gold); }
+.atlas .f-named { --fc: var(--rank-3); }
+.atlas .f-evidence { --fc: var(--ev-silver); }
+.atlas .f-added { --fc: var(--rank-1); }
+.atlas .f-fused { --fc: var(--tier-fusion); }
+.atlas .f-trust { --fc: var(--accent); }
+.atlas .f-upstream { --fc: var(--rank-4); }
+.atlas .f-other { --fc: var(--ink-3); }
+.atlas .ev-m { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.atlas .ev-sk { display: inline-flex; gap: .55rem; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+.atlas .sk-b { background: none; border: 0; padding: 0; min-height: 28px; cursor: pointer; text-align: left; font-family: var(--f-display); font-style: italic; font-size: 1.12rem; color: var(--ink); overflow-wrap: anywhere; line-height: 1.3; }
+.atlas .sk-b:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.atlas .sk-t { font-family: var(--f-display); font-style: italic; font-size: 1.12rem; color: var(--ink); overflow-wrap: anywhere; line-height: 1.3; }
+:root[data-world="arbor"] .atlas .sk-b, :root[data-world="arbor"] .atlas .sk-t { font-family: var(--f-hud); font-style: normal; font-size: .9rem; }
+.atlas .ev-ty { font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.atlas .ev-dt { font-size: .875rem; line-height: 1.5; color: var(--ink-2); margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.atlas .ev-who { display: flex; align-items: center; gap: .5rem; min-width: 0; justify-content: flex-end; font-size: .8125rem; color: var(--ink-3); }
+.atlas .ev-who span.h { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas .av { width: 22px; height: 22px; border-radius: 50%; flex: none; background: var(--panel-2); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-2); object-fit: cover; text-transform: uppercase; }
+.atlas .ch-more { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding-block: 2rem 5rem; }
+.atlas .ch-empty { padding: 3rem 0 5rem; }
+@media (max-width: 760px) {
+  .atlas .it-e { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "v w" "m m"; gap: .3rem .75rem; padding-block: .85rem; }
+  .atlas .it-e > .ev-v { grid-area: v; }
+  .atlas .it-e > .ev-who { grid-area: w; }
+  .atlas .it-e > .ev-m { grid-area: m; }
+  .atlas .ch-act { margin-left: 0; width: 100%; }
+  .atlas .ch-act .btn { flex: 1 1 0; }
+  .atlas .ch-sel { flex: 1 1 140px; }
+  .atlas .sk-b { min-height: 44px; display: inline-flex; align-items: center; }
+  .atlas .chip { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas * { transition: none !important; }
+}
+
+/* ── Production additions ── */
+.atlas .it-m { top: var(--gaia-nav-height, 64px); }
+.atlas .day-rule { flex: 1; height: 1px; background: var(--line); }
+.atlas .it-r-link { color: var(--ink); text-decoration: none; }
+.atlas .it-r-link:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.atlas a.sk-b { text-decoration: none; display: inline-flex; align-items: center; }
+.atlas .sk-t.is-classified { color: var(--ink-3); font-style: normal; font-family: var(--f-ui); font-size: .9375rem; }
+.atlas .ev-who .handle { font-size: .8125rem; }
+.atlas .ev-who img.av { display: block; }
