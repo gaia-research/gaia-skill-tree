@@ -10,20 +10,28 @@ SHA:
   * an APPROVED pull-request review whose ``commit_id`` equals the head SHA, or
   * a PR comment ``/merge-authorize <40-hex head sha>``.
 
-A later ``/merge-revoke`` comment, a later CHANGES_REQUESTED review, or a
-DISMISSED review from that approver withdraws their grant. Removing the
-approver from the policy file withdraws every grant they made. A new commit
-makes every grant stale, because grants name the SHA they cover.
+Commands count only as the first line of a comment. A later ``/merge-revoke``
+comment or CHANGES_REQUESTED review withdraws that approver's grant, and any
+approver's withdrawal vetoes the merge. A DISMISSED review on the head SHA is a
+sticky veto (its dismissal time is not exposed). Removing the approver from the
+policy file withdraws every grant they made. A new commit makes every grant
+stale, because grants name the SHA they cover.
 
-Every unknown or missing input fails closed. The gate only decides; it never
-merges, labels, edits or promotes a draft. Callers must re-run it on a fresh
-snapshot immediately before the merge write and merge with
-``--match-head-commit``.
+Every changed path, including the old path of a rename, must be inside the
+policy's unattended allowlist (default ``tests/**``) and outside the built-in
+protected list. Every unknown or missing input fails closed. The gate only
+decides; it never merges, labels, edits or promotes a draft. Callers must
+re-run it on a fresh snapshot immediately before the merge write and merge
+with ``--match-head-commit``.
 
 Usage (CI)::
 
-    python scripts/pr_merge_authorization.py --snapshot snapshot.json \
+    python scripts/pr_merge_authorization.py --api-dir DUMPS \
         --policy policy.json [--expect-head SHA]
+
+where DUMPS holds raw ``gh api`` responses (pr.json, files.json,
+reviews.json, comments.json, rules.json). ``--snapshot FILE`` accepts an
+already-assembled snapshot instead.
 
 Exit 0 = authorized (decision JSON on stdout); exit 1 = refused; exit 2 =
 unusable input. All three print a single JSON decision line.
@@ -40,32 +48,52 @@ from pathlib import Path
 from typing import Any, Mapping
 
 SHAPATTERN = re.compile(r"^[0-9a-f]{40}$")
-AUTHORIZECOMMAND = re.compile(r"^/merge-authorize[ \t]+([0-9a-fA-F]{40})[ \t]*$", re.MULTILINE)
-REVOKECOMMAND = re.compile(r"^/merge-revoke\b", re.MULTILINE)
+# Commands count only as the FIRST line of a comment, matching the workflow
+# trigger (`startsWith(body, '/merge-authorize')`); quoting or documenting the
+# syntax further down a comment, or in a code block, is not a command.
+AUTHORIZECOMMAND = re.compile(r"^/merge-authorize[ \t]+([0-9a-fA-F]{40})[ \t]*$")
+REVOKECOMMAND = re.compile(r"^/merge-revoke\b")
 
 # Rules GitHub itself must enforce on the base branch before unattended
 # landing is acceptable. If the active-rules API returns none of these (or
 # cannot be read), the gate refuses: the workflow is not the only barrier.
 REQUIREDRULETYPES = {"pull_request", "required_status_checks"}
 
+# Deny list: never lands unattended, even if a policy allowlists it.
 DEFAULTPROTECTEDPATHS = (
     ".github/**",
+    ".githooks/**",
+    ".claude/**",
+    ".agents/**",
+    ".mcp.json",
     "registry/**",
     "src/gaia_cli/data/registry/**",
     "skill-trees/**",
     "founder/**",
     "docs/**",
     "scripts/**",
-    "src/gaia_cli/**",
+    "src/**",
+    "packages/**",
+    "worker/**",
+    "workers/**",
+    "**/wrangler.toml",
     "pyproject.toml",
+    "uv.lock",
+    "Taskfile.yml",
     "**/package.json",
     "**/package-lock.json",
-    "CLAUDE.md",
-    "AGENTS.md",
+    "**/CLAUDE.md",
+    "**/AGENTS.md",
     "SECURITY.md",
     "META.md",
     "GOVERNANCE.md",
+    "tests/conftest.py",
+    "**/conftest.py",
 )
+
+# Allow list: every changed path (old and new name) must match one of these.
+# New top-level folders therefore fail closed until someone allowlists them.
+DEFAULTUNATTENDEDPATHS = ("tests/**",)
 
 
 @dataclass
@@ -126,6 +154,10 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         protected = list(DEFAULTPROTECTEDPATHS)
     # Never let a policy narrow the built-in protected surfaces.
     protected = sorted(set(protected) | set(DEFAULTPROTECTEDPATHS))
+    unattended = raw.get("unattendedPaths", list(DEFAULTUNATTENDEDPATHS))
+    if not isinstance(unattended, list) or not all(isinstance(p, str) and p for p in unattended):
+        problems.append("policy.unattendedPaths must be a list of glob patterns")
+        unattended = []
     if problems:
         return None, problems
     return {
@@ -133,6 +165,7 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
         "allowedBaseBranches": set(bases),
         "maxChangedFiles": maxFiles,
         "protectedPaths": protected,
+        "unattendedPaths": unattended,
     }, []
 
 
@@ -144,25 +177,43 @@ def login(entity: Any) -> str | None:
     return None
 
 
-def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str) -> tuple[set[str], list[str]]:
-    """Latest event per trusted approver decides; grants must name headSha."""
+def firstLine(body: str) -> str:
+    return body.replace("\r\n", "\n").replace("\r", "\n").split("\n", 1)[0]
+
+
+def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str) -> tuple[set[str], list[str], list[str]]:
+    """Return (granted approvers, blocking vetoes, notes).
+
+    The latest event per trusted approver decides that approver's position.
+    Any approver whose latest position is a withdrawal vetoes the merge, so one
+    approver cannot override another's objection. A DISMISSED review on the
+    current head is a sticky veto: GitHub keeps the review's original
+    submitted_at, so its dismissal time cannot be ordered against later
+    events; re-authorizing needs a new commit.
+    """
     reviews = snapshot.get("reviews")
     comments = snapshot.get("comments")
     if not isinstance(reviews, list) or not isinstance(comments, list):
-        return set(), ["reviews or comments could not be read; authorization is unknown"]
+        return set(), ["reviews or comments could not be read; authorization is unknown"], []
 
     events: list[tuple[str, str, str]] = []  # (timestamp, approver, kind)
+    vetoes: list[str] = []
     for review in reviews:
         who = login(review)
-        if who not in approvers:
+        if who not in approvers or not isinstance(review, Mapping):
             continue
-        when = review.get("submitted_at") if isinstance(review, Mapping) else None
-        state = review.get("state") if isinstance(review, Mapping) else None
+        when = review.get("submitted_at")
+        state = review.get("state")
         if not isinstance(when, str) or not isinstance(state, str):
             continue
+        onHead = review.get("commit_id") == headSha
         if state == "APPROVED":
-            kind = "grant" if review.get("commit_id") == headSha else "stale"
-        elif state in ("CHANGES_REQUESTED", "DISMISSED"):
+            kind = "grant" if onHead else "stale"
+        elif state == "CHANGES_REQUESTED":
+            kind = "revoke"
+        elif state == "DISMISSED":
+            if onHead:
+                vetoes.append(f"a review by {who} on this head SHA was dismissed")
             kind = "revoke"
         else:
             continue
@@ -170,26 +221,27 @@ def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str
 
     for comment in comments:
         who = login(comment)
-        if who not in approvers:
+        if who not in approvers or not isinstance(comment, Mapping):
             continue
-        when = comment.get("created_at") if isinstance(comment, Mapping) else None
-        body = comment.get("body") if isinstance(comment, Mapping) else None
+        when = comment.get("created_at")
+        body = comment.get("body")
         if not isinstance(when, str) or not isinstance(body, str):
             continue
-        if REVOKECOMMAND.search(body):
+        line = firstLine(body)
+        if REVOKECOMMAND.match(line):
             events.append((when, who, "revoke"))
             continue
-        shas = [m.lower() for m in AUTHORIZECOMMAND.findall(body)]
-        if shas:
-            events.append((when, who, "grant" if headSha in shas else "stale"))
+        match = AUTHORIZECOMMAND.match(line)
+        if match:
+            events.append((when, who, "grant" if match.group(1).lower() == headSha else "stale"))
 
     latest: dict[str, str] = {}
     for when, who, kind in sorted(events):
         latest[who] = kind
     granted = {who for who, kind in latest.items() if kind == "grant"}
+    vetoes += [f"{who} withdrew authorization" for who, kind in sorted(latest.items()) if kind == "revoke"]
     notes = [f"grant from {who} is stale (covers another commit)" for who, kind in sorted(latest.items()) if kind == "stale"]
-    notes += [f"grant from {who} was withdrawn" for who, kind in sorted(latest.items()) if kind == "revoke"]
-    return granted, notes
+    return granted, vetoes, notes
 
 
 def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> Decision:
@@ -221,9 +273,12 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
         reasons.append("base branch is not eligible for unattended landing")
 
     files = snapshot.get("files")
+    previousFiles = snapshot.get("previousFiles")
     changedFiles = pr.get("changedFiles")
     if not isinstance(files, list) or not all(isinstance(f, str) for f in files):
         reasons.append("changed-file list could not be read")
+    elif not isinstance(previousFiles, list) or not all(isinstance(f, str) for f in previousFiles):
+        reasons.append("renamed-file sources could not be read")
     elif not isinstance(changedFiles, int) or changedFiles != len(files):
         reasons.append("changed-file list is incomplete")
     else:
@@ -231,9 +286,14 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
             reasons.append("pull request changes no files")
         if len(files) > policy["maxChangedFiles"]:
             reasons.append(f"pull request changes {len(files)} files (limit {policy['maxChangedFiles']})")
-        protected = sorted(f for f in files if pathMatches(f, policy["protectedPaths"]))
+        # A rename touches both its old and its new path.
+        touched = sorted(set(files) | set(previousFiles))
+        protected = [f for f in touched if pathMatches(f, policy["protectedPaths"])]
         if protected:
-            reasons.append(f"pull request modifies protected surfaces ({len(protected)} files, e.g. {protected[0]})")
+            reasons.append(f"pull request touches protected surfaces ({len(protected)} paths, e.g. {protected[0]})")
+        outside = [f for f in touched if not pathMatches(f, policy["unattendedPaths"])]
+        if outside:
+            reasons.append(f"pull request touches paths outside the unattended allowlist ({len(outside)} paths, e.g. {outside[0]})")
 
     rules = snapshot.get("baseRules")
     if not isinstance(rules, list):
@@ -248,7 +308,8 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
     if not policy["authorizedApprovers"]:
         reasons.append("no approvers are authorized for unattended landing (policy list is empty)")
     else:
-        granted, notes = collectGrants(snapshot, policy["authorizedApprovers"], headSha)
+        granted, vetoes, notes = collectGrants(snapshot, policy["authorizedApprovers"], headSha)
+        reasons.extend(vetoes)
         if not granted:
             reasons.append("no current authorization from a trusted approver covers this head SHA")
 
@@ -257,15 +318,66 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
     return Decision(True, [], headSha, sorted(granted), notes)
 
 
+def readApiDump(path: Path) -> Any:
+    """Read a `gh api` response. `--paginate --slurp` yields a list of pages,
+    which is flattened. Missing or unparsable files return None (fail closed)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if isinstance(data, list) and data and all(isinstance(page, list) for page in data):
+        return [item for page in data for item in page]
+    return data
+
+
+def buildSnapshot(apiDir: Path) -> dict[str, Any]:
+    """Assemble the gate snapshot from raw API dumps written by the workflow.
+
+    Files: pr.json, files.json, reviews.json, comments.json, rules.json. Built
+    here, not with `jq --argjson`, so large comment threads cannot exceed the
+    kernel argument-size limit, and rename sources are kept.
+    """
+    pr = readApiDump(apiDir / "pr.json")
+    files = readApiDump(apiDir / "files.json")
+    snapshot: dict[str, Any] = {
+        "pullRequest": None,
+        "files": None,
+        "previousFiles": None,
+        "reviews": readApiDump(apiDir / "reviews.json"),
+        "comments": readApiDump(apiDir / "comments.json"),
+        "baseRules": readApiDump(apiDir / "rules.json"),
+    }
+    if isinstance(pr, Mapping):
+        head = pr.get("head") if isinstance(pr.get("head"), Mapping) else {}
+        base = pr.get("base") if isinstance(pr.get("base"), Mapping) else {}
+        headRepo = head.get("repo") if isinstance(head.get("repo"), Mapping) else {}
+        baseRepo = base.get("repo") if isinstance(base.get("repo"), Mapping) else {}
+        snapshot["pullRequest"] = {
+            "state": pr.get("state"),
+            "isDraft": pr.get("draft"),
+            "headSha": head.get("sha"),
+            "headRepo": headRepo.get("full_name"),
+            "baseRepo": baseRepo.get("full_name"),
+            "baseRef": base.get("ref"),
+            "changedFiles": pr.get("changed_files"),
+        }
+    if isinstance(files, list) and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files):
+        snapshot["files"] = [f["filename"] for f in files]
+        snapshot["previousFiles"] = [f["previous_filename"] for f in files if isinstance(f.get("previous_filename"), str)]
+    return snapshot
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--snapshot", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--snapshot", type=Path, help="assembled snapshot JSON")
+    source.add_argument("--api-dir", dest="apiDir", type=Path, help="directory of raw gh api dumps")
     parser.add_argument("--policy", required=True, type=Path)
     parser.add_argument("--expect-head", dest="expectHead")
     args = parser.parse_args(argv)
     try:
-        snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
         policy = json.loads(args.policy.read_text(encoding="utf-8"))
+        snapshot = buildSnapshot(args.apiDir) if args.apiDir else json.loads(args.snapshot.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         print(refuse([f"input could not be read: {type(exc).__name__}"]).toJson())
         return 2

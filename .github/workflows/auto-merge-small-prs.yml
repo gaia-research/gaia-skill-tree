@@ -5,9 +5,11 @@ name: Auto-merge small PRs
 # Provenance (Jules/Codex body signatures, bot labels, the `auto-merge` label)
 # never authorizes a merge. The only grant is an approval by a login listed in
 # the default branch's .github/merge-authorization.json, bound to the PR's
-# current head SHA: an APPROVED review on that commit, or a comment
-# `/merge-authorize <head sha>`. `/merge-revoke`, a later CHANGES_REQUESTED or
-# DISMISSED review, or a new commit withdraws it. The policy ships with an empty
+# current head SHA: an APPROVED review on that commit, or a comment whose first
+# line is `/merge-authorize <head sha>`. `/merge-revoke`, a CHANGES_REQUESTED
+# review, a dismissed review on the head, or a new commit withdraws it; any
+# approver's withdrawal vetoes. Every changed path (incl. rename sources) must
+# be inside the policy's unattended allowlist and outside the protected list. The policy ships with an empty
 # approver list, so nothing lands unattended until the founder adds a login.
 #
 # The gate (scripts/pr_merge_authorization.py) and the policy are read from the
@@ -25,9 +27,19 @@ on:
   issue_comment:
     types: [created]
 
-# Cancel any in-progress run for the same PR when a new one starts.
+# Cancel any in-progress run for the same PR when a new one starts, but only
+# for events that can change the decision: PR events, authorize/revoke
+# commands, and approving/blocking/dismissed reviews. Ordinary comments and
+# comment-only reviews get their own group so they cannot cancel a run that is
+# waiting to merge.
 concurrency:
-  group: auto-merge-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: >-
+    auto-merge-${{ github.event.pull_request.number || github.event.issue.number }}${{
+    (github.event_name == 'issue_comment' && !startsWith(github.event.comment.body, '/merge-authorize') && !startsWith(github.event.comment.body, '/merge-revoke'))
+    && format('-comment-{0}', github.event.comment.id)
+    || (github.event_name == 'pull_request_review' && github.event.review.state == 'commented')
+    && format('-review-{0}', github.event.review.id)
+    || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -64,29 +76,25 @@ jobs:
         run: |
           set -o pipefail
           snapshot() {
-            # Any read failure becomes null, and the gate refuses on null.
-            local pr files reviews comments rules base
-            pr=$(gh api "repos/$REPO/pulls/$PR_NUMBER") || pr=null
-            base=$(echo "$pr" | jq -r '.base.ref // empty')
-            files=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' | jq -R . | jq -s .) || files=null
-            reviews=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/reviews" | jq -s 'add // []') || reviews=null
-            comments=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" | jq -s 'add // []') || comments=null
+            # Raw API dumps; the gate assembles them from files, so large
+            # threads cannot hit the command-line argument-size limit. A failed read leaves
+            # an empty file, which the gate treats as unknown and refuses.
+            local dir="$1" base
+            rm -rf "$dir" && mkdir -p "$dir"
+            gh api "repos/$REPO/pulls/$PR_NUMBER" > "$dir/pr.json" || : > "$dir/pr.json"
+            gh api --paginate --slurp "repos/$REPO/pulls/$PR_NUMBER/files" > "$dir/files.json" || : > "$dir/files.json"
+            gh api --paginate --slurp "repos/$REPO/pulls/$PR_NUMBER/reviews" > "$dir/reviews.json" || : > "$dir/reviews.json"
+            gh api --paginate --slurp "repos/$REPO/issues/$PR_NUMBER/comments" > "$dir/comments.json" || : > "$dir/comments.json"
+            base=$(jq -r '.base.ref // empty' "$dir/pr.json" 2>/dev/null || true)
             if [ -n "$base" ]; then
-              rules=$(gh api --paginate "repos/$REPO/rules/branches/$base" | jq -s 'add // []') || rules=null
+              gh api --paginate --slurp "repos/$REPO/rules/branches/$base" > "$dir/rules.json" || : > "$dir/rules.json"
             else
-              rules=null
+              : > "$dir/rules.json"
             fi
-            jq -n --argjson pr "$pr" --argjson files "$files" --argjson reviews "$reviews" \
-                  --argjson comments "$comments" --argjson rules "$rules" '{
-              pullRequest: (if $pr == null then null else {
-                state: $pr.state, isDraft: $pr.draft, headSha: $pr.head.sha,
-                headRepo: $pr.head.repo.full_name, baseRepo: $pr.base.repo.full_name,
-                baseRef: $pr.base.ref, changedFiles: $pr.changed_files } end),
-              files: $files, reviews: $reviews, comments: $comments, baseRules: $rules }'
           }
-          snapshot > "$RUNNER_TEMP/snapshot-1.json"
+          snapshot "$RUNNER_TEMP/api-1"
           if DECISION=$(python3 scripts/pr_merge_authorization.py \
-                --snapshot "$RUNNER_TEMP/snapshot-1.json" --policy .github/merge-authorization.json); then
+                --api-dir "$RUNNER_TEMP/api-1" --policy .github/merge-authorization.json); then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
             echo "head_sha=$(echo "$DECISION" | jq -r .headSha)" >> "$GITHUB_OUTPUT"
             echo "Authorized: $DECISION"
@@ -172,9 +180,9 @@ jobs:
           # before the write: a new commit, a revocation, a draft toggle or a
           # changed file list since the first evaluation refuses the merge.
           source "$RUNNER_TEMP/snapshot.sh"
-          snapshot > "$RUNNER_TEMP/snapshot-2.json"
+          snapshot "$RUNNER_TEMP/api-2"
           if ! DECISION=$(python3 scripts/pr_merge_authorization.py \
-                --snapshot "$RUNNER_TEMP/snapshot-2.json" --policy .github/merge-authorization.json \
+                --api-dir "$RUNNER_TEMP/api-2" --policy .github/merge-authorization.json \
                 --expect-head "$AUTHORIZED_SHA"); then
             echo "::warning::Authorization no longer holds for PR #$PR_NUMBER; not merging: $DECISION"
             exit 0

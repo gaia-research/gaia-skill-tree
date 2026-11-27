@@ -32,7 +32,7 @@ def test_wait_loop_ignores_its_own_pending_check():
 WORKFLOWS = WORKFLOW.parent
 
 
-def workflow_text(name: str) -> str:
+def workflowText(name: str) -> str:
     return (WORKFLOWS / name).read_text(encoding="utf-8")
 
 
@@ -50,22 +50,30 @@ def test_authorization_is_evaluated_twice_and_merge_is_sha_pinned():
     assert "scripts/pr_merge_authorization.py" in merge
     assert '--expect-head "$AUTHORIZED_SHA"' in merge
     assert '--match-head-commit "$AUTHORIZED_SHA"' in merge
+    assert "--api-dir" in check and "--api-dir" in merge
+    assert "--argjson" not in check
     assert merge.index("pr_merge_authorization.py") < merge.index("gh pr merge")
 
 
 def test_drafts_are_never_promoted_and_provenance_is_not_read():
-    text = workflow_text("auto-merge-small-prs.yml")
+    text = workflowText("auto-merge-small-prs.yml")
     assert "gh pr ready" not in text
     assert "jules\\.google\\.com" not in text and "chatgpt\\.com/codex" not in text
     assert 'grep -qx "auto-merge"' not in text
 
 
 def test_provenance_labeling_no_longer_adds_auto_merge():
-    text = workflow_text("auto-label-bot-prs.yml")
+    text = workflowText("auto-label-bot-prs.yml")
     assert "labelsToAdd.push('auto-merge')" not in text
 
 
 def test_auto_triage_never_merges_from_body_score():
-    text = workflow_text("auto-triage.yml")
+    text = workflowText("auto-triage.yml")
     assert "gh pr merge" not in text
     assert "--squash" not in text
+
+
+def test_ordinary_comments_cannot_cancel_a_waiting_merge():
+    doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    group = doc["concurrency"]["group"]
+    assert "github.event.comment.id" in group and "github.event.review.id" in group

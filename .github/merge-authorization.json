@@ -1,24 +1,41 @@
 {
-  "$comment": "Unattended PR merge authorization (issue #2175). Read from the BASE branch only; a PR that edits this file touches .github/** and is never auto-merged. An empty authorizedApprovers list means nothing lands unattended. Adding a login is a founder decision. See scripts/pr_merge_authorization.py.",
+  "$comment": "Unattended PR merge authorization (issue #2175). Read from the BASE branch only; a PR that edits this file touches .github/** and is never auto-merged. An empty authorizedApprovers list means nothing lands unattended. Every changed path must match unattendedPaths and must not match protectedPaths (the code's built-in list is always added). Adding a login or widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py.",
   "authorizedApprovers": [],
-  "allowedBaseBranches": ["main"],
+  "allowedBaseBranches": [
+    "main"
+  ],
   "maxChangedFiles": 20,
+  "unattendedPaths": [
+    "tests/**"
+  ],
   "protectedPaths": [
     ".github/**",
+    ".githooks/**",
+    ".claude/**",
+    ".agents/**",
+    ".mcp.json",
     "registry/**",
     "src/gaia_cli/data/registry/**",
     "skill-trees/**",
     "founder/**",
     "docs/**",
     "scripts/**",
-    "src/gaia_cli/**",
+    "src/**",
+    "packages/**",
+    "worker/**",
+    "workers/**",
+    "**/wrangler.toml",
     "pyproject.toml",
+    "uv.lock",
+    "Taskfile.yml",
     "**/package.json",
     "**/package-lock.json",
-    "CLAUDE.md",
-    "AGENTS.md",
+    "**/CLAUDE.md",
+    "**/AGENTS.md",
     "SECURITY.md",
     "META.md",
-    "GOVERNANCE.md"
+    "GOVERNANCE.md",
+    "tests/conftest.py",
+    "**/conftest.py"
   ]
 }

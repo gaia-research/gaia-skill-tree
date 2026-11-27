@@ -19,10 +19,12 @@
 
 - `scripts/pr_merge_authorization.py`: a pure decision gate.
   - Provenance never authorizes.
-  - The only grant comes from a login in the base-branch policy, bound to the PR's head SHA: an APPROVED review on that commit, or a comment `/merge-authorize <sha>`.
-  - `/merge-revoke`, a later CHANGES_REQUESTED or DISMISSED review, removal from the policy, or a new commit withdraws the grant.
-  - Fails closed on drafts, forks, unknown state, a truncated file list, missing ruleset info, protected surfaces and malformed policy.
-- `.github/merge-authorization.json`: **empty approver list**, so nothing lands unattended until you add a login. Protected surfaces: `.github`, `registry`, bundled registry, `skill-trees`, `founder`, `docs`, `scripts`, `src/gaia_cli`, manifests and governance docs. The code default cannot be narrowed by the policy.
+  - The only grant comes from a login in the base-branch policy, bound to the PR's head SHA: an APPROVED review on that commit, or a comment whose **first line** is `/merge-authorize <sha>`.
+  - Withdrawal: `/merge-revoke`, a CHANGES_REQUESTED review, removal from the policy, or a new commit. A dismissed review on the head is a sticky veto, because GitHub does not expose the dismissal time. Any approver's withdrawal vetoes the merge.
+  - Every changed path, including the old path of a rename, must match the **unattended allowlist** (default `tests/**`) and must not match the built-in protected list. The protected list covers `.github`, `.claude`, `.agents`, `.mcp.json`, `.githooks`, `registry`, `skill-trees`, `founder`, `docs`, `scripts`, `src`, `packages`, workers/wrangler, manifests and lockfiles, every `CLAUDE.md`/`AGENTS.md`, governance docs and `conftest.py`.
+  - The workflow writes raw `gh api` responses to files and the gate assembles them, so large comment threads cannot hit the argument-size limit.
+  - Fails closed on drafts, forks, unknown state, a truncated file list, missing ruleset info and malformed policy.
+- `.github/merge-authorization.json`: **empty approver list**, so nothing lands unattended until you add a login. `unattendedPaths: ["tests/**"]`.
 - `auto-merge-small-prs.yml` runs the gate and policy from the **default branch**. It evaluates twice (before the wait and on a fresh snapshot right before the write), never runs `gh pr ready`, and merges with `--merge --match-head-commit`. It also triggers on reviews and `/merge-authorize` comments.
 - `auto-label-bot-prs.yml` no longer adds `auto-merge` (provenance labels are kept).
 - `auto-triage.yml`: the body-score merge job is replaced with "label `needs-review`".
@@ -36,13 +38,14 @@
   - A configured approver merges with `--match-head-commit`.
   - A rules-API failure refuses.
   - A head-SHA change between evaluations refuses at the merge step.
+- `/code-review` round 1 produced 9 findings: rename bypass, comment-cancel race, ARG_MAX, CRLF commands, protected-path gaps, dismissal ordering, approver veto, trigger/gate mismatch, and naming. All are fixed with tests, and the simulation was re-run (260 KB thread, CRLF grant, rename out of `.github`).
 - **Not done:** live verification with the current SHA on GitHub. That needs merge, a configured approver and a real PR, all of which are founder actions.
 
 ## 4. Decisions required (founder)
 
 1. **Adopt the grant model?** SHA-bound review approval and/or a `/merge-authorize <sha>` comment by a listed login. Bot PRs opened under your own account cannot receive your review approval (GitHub forbids self-approval), which is why the comment form exists.
 2. **Who is listed** in `authorizedApprovers` (empty = unattended landing off).
-3. **Protected surfaces.** The default is broad, so only tests and misc files can land unattended. Narrow it by changing code, not policy.
+3. **Unattended allowlist.** Only `tests/**` by default. Widening `unattendedPaths` is a policy edit, which is itself protected. The built-in protected list can only change in code.
 4. **`skip-scope-check` from body signatures.** This is still granted to Jules/Codex PRs by `auto-label-bot-prs.yml`. It is a check bypass derived from provenance. Remove it, or keep it?
 5. **`auto-triage` bot proposals** now always route to review. Confirm that losing body-score auto-merge (which was non-functional) is intended.
 
