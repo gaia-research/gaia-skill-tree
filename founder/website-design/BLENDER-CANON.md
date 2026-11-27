@@ -48,7 +48,7 @@ Masters (the `.blend`, the full-resolution gold frame, any PNG) live outside git
 
 An **anchor** is a named point in scene space where one node may be drawn. It carries no skill.
 
-An **attachment domain** is a named group of anchors with an order and a capacity equal to the number of its slotted anchors. Each domain also has one reserved `overflow` anchor, which is not counted in the capacity and never carries a node. A domain has no meaning inside the art package. Binding a domain to a data dimension is the projection's job, declared in the projection or experience manifest, never in Blender. Until a binding is ratified, domains are filled by the neutral rule in section 5.
+An **attachment domain** is a named group of anchors with an order and a capacity equal to the number of its slotted anchors and a `slotOrder` that says how its slots are meant to be filled (section 5). Each domain also has one reserved `overflow` anchor, which is not counted in the capacity and never carries a node. A domain has no meaning inside the art package. Binding a domain to a data dimension is the projection's job, declared in the projection or experience manifest, never in Blender. What a domain carries at runtime comes from the live Arbor projection (section 5), never from the package.
 
 **Anchor ID:** `<domain-id>/<kind>-<two-or-more-digits>`, for example `plane-2/terminal-03`. IDs are lowercase `[a-z0-9-]` segments joined by one `/`, and an ID starts with its own domain id.
 
@@ -78,7 +78,7 @@ An **attachment domain** is a named group of anchors with an order and a capacit
   },
   "camera": { "projection": "orthographic", "yawDegrees": 9, "elevationDegrees": 0, "orthoScale": 1, "target": [0, 0, 0] },
   "domains": [
-    { "id": "plane-0", "kind": "depth-plane", "order": 0, "capacity": 2, "overflowAnchor": "plane-0/overflow-00" }
+    { "id": "plane-0", "kind": "depth-plane", "order": 0, "slotOrder": "trunk-outward", "capacity": 2, "overflowAnchor": "plane-0/overflow-00" }
   ],
   "anchors": [
     { "id": "plane-0/terminal-00", "domain": "plane-0", "slot": 0, "kind": "terminal", "position": [0, 0, 0], "node": "anchor.plane-0.terminal-00" },
@@ -99,15 +99,15 @@ An **attachment domain** is a named group of anchors with an order and a capacit
 | `source.glb` | Path, SHA-256 and byte length of the exported GLB. Hash and byte length are both required |
 | `coordinates` | Conventions (section 3) and the scene bounds |
 | `camera` | The reference camera that defines the gold frame: `projection`, `yawDegrees`, `elevationDegrees`, `target`, and exactly one of `orthoScale` (orthographic) or `fovDegrees` (perspective) |
-| `domains[]` | `id`, `kind`, `order`, `capacity` (the count of slotted anchors), and `overflowAnchor`, the ID of the domain's single `overflow` anchor |
+| `domains[]` | `id`, `kind`, `order`, `slotOrder` (required: `trunk-outward`, `base-upward` or `authored`), `capacity` (the count of slotted anchors), and `overflowAnchor`, the ID of the domain's single `overflow` anchor |
 | `anchors[]` | `id`, `domain`, `kind`, `position`, and `node`, the GLB node that marks the point. Every anchor except `overflow` also has a `slot`; an `overflow` anchor has none |
 | `supportGeometry[]` | Decorative GLB nodes, each with `semantic: false` (section 6) |
 
 Anchor `kind` is one of `terminal`, `pad`, `junction`, `root`, `overflow`. Domain `kind` is one of `depth-plane`, `ground-plane`, `branch`, `canopy`, `root`.
 
-The format is validated by `scripts/motion/check_scene_anchors.py` against `scripts/motion/scene-anchors.v0.schema.json`, both delivered in the same PR as this file and not yet exercised against a real export. Exit 0 is clean, 1 is any failure, 2 is unreadable or unusable input. JSON is parsed strictly: `NaN` and `Infinity` are rejected. The rules:
+The format is validated by `scripts/motion/check_scene_anchors.py` against `scripts/motion/scene-anchors.v0.schema.json`, both delivered in the same PR as this file and not yet exercised against a real export. Exit 0 is clean, 1 is any failure, 2 is unreadable or unusable input, including an unreadable placement file. JSON is parsed strictly: `NaN` and `Infinity` are rejected. The rules:
 
-1. The file is valid against the schema: no unknown keys at any level, `source.glb.sha256` and `bytes` required, the camera size term bound to its projection, and `slot` required on every anchor except `overflow` and forbidden on it.
+1. The file is valid against the schema: no unknown keys at any level, `source.glb.sha256` and `bytes` required, `slotOrder` required on every domain, the camera size term bound to its projection, and `slot` required on every anchor except `overflow` and forbidden on it.
 2. No forbidden graph key (`edges`, `edge`, `skills`, `skill`, `skillId`, `rank`, `level`, `trust`, `trustMagnitude`, `stamp`, `prerequisites`) at any depth, reported by name. With `--glb`, every `extras` object in the GLB is scanned the same way; the rest of the GLB is not.
 3. Anchor IDs are unique, well-formed, and start with their own `domain` id.
 4. Every anchor names a declared domain; every domain has at least one slotted anchor and exactly one `overflow` anchor.
@@ -120,22 +120,52 @@ The format is validated by `scripts/motion/check_scene_anchors.py` against `scri
 11. With `--previous` (same `anchorSet` and `version`): every previous anchor still exists with the same `domain`, `slot`, `kind` and `position`, compared exactly on the six-decimal grid. If anchors were added, `revision` must be strictly higher; if the anchor set is unchanged it must be equal or higher; lower always fails. A different `version` skips this check and says so.
 12. With `--nodes <count>`: report total capacity against that count and how many nodes would overflow. A report line, not a failure.
 13. Every number in `position`, `bounds` and `camera.target` is finite and canonical at six decimal places; each offender is reported by anchor ID or JSON path.
+14. With `--placement FILE` (repeatable): the placement file fits the package. `schema` is `gaia.scene-placement/v0`; `tree` equals the package's `tree`; `anchorSetRef` equals `<anchorSet>-v<version>`; every key of `domains` is a declared domain id; every list item is a non-empty string; no skill appears twice anywhere in the file, across all domains and `unplaced`; unknown top-level keys fail. A domain absent from `domains` is empty. More skills than capacity is not a failure: one report line per domain gives drawn and overflow counts, and one gives the unplaced count.
+15. With `--placement` and `tree` `arbor`: a domain list of five or more skills that is exactly in ascending or descending byte order of skill ID fails, citing the founder ruling of 27 Nov 2026 (section 5). The `unplaced` list is exempt because it is not spatial. Other Trees are not checked by this rule.
 
-## 5. Assignment, Capacity, Overflow and Growth
+The anchors file is never modified by, and never needs to change for, any placement.
 
-Assignment is computed by the web projection. It is not stored in the art package.
+## 5. Binding, Capacity, Overflow and Growth
 
-1. Take the nodes bound to a domain and sort them by canonical skill ID in byte order.
-2. Sort that domain's slotted anchors (every anchor except the `overflow` one) by `slot`.
-3. Pair them in order. The same inputs give the same picture.
+Founder ruling, 27 Nov 2026:
 
-Because sorted assignment shifts neighbours when a skill is added, the projection may **pin** assignments once a layout is published. The pin file is graph data and lives with the projection, not with the art.
+> "For blender -- alphabetical is not the way to go for arbor, there is a more organic way of ordering skills--not sure how relevant this is for blender team. ... Also note that skill tree updates skills all the time."
 
-This follows [`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 14: node placement "must remain data-driven" and "the UI must not encode guessed semantics into layout logic". A domain has no meaning until a manifest binds it, and the neutral sort above is a tie-break, not a claim that position means anything.
+**What the package ships.** Attachment domains, capacity, stable domain and slot IDs, the slot order, one reserved `overflow` anchor per domain, and the growth rule (append-only, a new `revision`). It ships no skill and no per-skill position. Skills are added and removed all the time, and none of that may require a re-export or any change to the package.
 
-**Capacity** is the count of slotted anchors. The `overflow` anchor is reserved: it never carries a node and is not counted. If a domain is bound to more nodes than its capacity, the first `capacity` nodes in sorted order are drawn on their slots, and the rest are not drawn at invented positions. The `overflow` anchor shows a marker "+N" that opens the list of the undrawn nodes; N counts exactly those undrawn nodes. The marker never displaces a drawn node. Overflow is disclosed and never silently dropped.
+**Slot order is a fill order.** Slots 0 to n-1 in a domain are a fill order chosen by the artist: slot 0 is filled first. Each domain declares what that order means in `slotOrder`: `trunk-outward` (slot 0 nearest the trunk), `base-upward` (slot 0 lowest), or `authored` (the artist's own sequence, no geometric rule claimed). Slot order says where the next node goes. It says nothing about which skill that is.
 
-**Growth.** When overflow persists, the art side appends slotted anchors (a new `revision`) or issues a new `version`. The renderer never grows geometry procedurally and calls the result canon.
+**Binding happens at runtime, from the live Arbor projection.** The projection decides which skills belong to which domain and in what order, from Arbor's own signals: behaviour profiles, declared interactions and edges, and depth plane. This contract does not define how the projection derives that order; that is the projection's work, tracked by [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736). It defines only the interface:
+
+1. For each domain, the projection supplies an ordered list of skills.
+2. The runtime pairs the i-th skill with slot i.
+3. Skills beyond the domain's capacity go behind that domain's `overflow` anchor.
+
+The scene draws whatever the live projection holds, within capacity plus overflow.
+
+**A slot is not identity.** A skill's slot is not part of its identity. When live data changes, the binding is recomputed and a skill may move. Identity is the canonical skill ID, which survives ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) INV-8: "Tree switching preserves Skill identity"). A Skill may occupy different positions in different Trees (INV-9: "A Skill is allowed to occupy radically different positions in different Trees"), and switching Trees will "move the selected capability to its Arbor position" (section 8, step 4).
+
+**Unplaced is the honest neutral state.** No signal, no position. A skill for which the projection publishes no placement is **unplaced**: it sits on no slot. The renderer discloses the count of unplaced subjects in the scene's own chrome (for example "N subjects not yet placed") and lists them on request; that list is not a spatial placement. Unplaced is never replaced by ID order, name order, file order or any other invented order. File order in the registry is an accident of paths, not an Arbor signal, so it is excluded too.
+
+This follows [`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 14, where node placement "must remain data-driven" and "The UI must not encode guessed semantics into layout logic", and INV-11: "Prototype topology must never silently become canonical Arbor semantics". The package therefore holds geometry and slots, and nothing that reads as a ranking of skills.
+
+**Capacity** is the count of slotted anchors. The `overflow` anchor is reserved: it never carries a node and is not counted. If a domain is bound to more skills than its capacity, the first `capacity` skills in the projection's order are drawn on their slots, and the rest are not drawn at invented positions. The `overflow` anchor shows a marker "+N" that opens the list of the undrawn skills; N counts exactly those undrawn skills. The marker never displaces a drawn node. Overflow is disclosed and never silently dropped.
+
+**Growth.** When overflow persists, the art side appends slotted anchors (a new `revision`) or issues a new `version`. The renderer never grows geometry procedurally and calls the result canon. Adding or removing skills never needs a re-export.
+
+**Placement file (test input only).** The projection's output can be written as a placement file. It is projection-owned graph data, lives with the projection, and is never part of the art package. This v0 shape is illustrative, and the skill IDs are synthetic:
+
+```json
+{
+  "schema": "gaia.scene-placement/v0",
+  "tree": "arbor",
+  "anchorSetRef": "arbor-anchors-v1",
+  "domains": { "plane-0": ["contributor-a/skill-x", "contributor-b/skill-y"] },
+  "unplaced": ["contributor-c/skill-z"]
+}
+```
+
+The validator reads such files through `--placement` (rules 14 and 15 in section 4) to prove that one unchanged package survives changing skills: skills added, removed, moved between domains, all unplaced, or more than capacity.
 
 ## 6. Edges
 
@@ -182,7 +212,7 @@ Generic rules are sections 1 to 8. Sections 9 and 10 are the only Tree-specific 
 
 **Candidate mapping.** Depth planes become attachment domains of kind `depth-plane`; the ground plane, if it carries root pads, becomes a `ground-plane` domain. Terminals and pads become anchors. The trunk and traces become support geometry.
 
-**Live data** (counted in this branch on 27 Nov 2026). `registry/arbor/profiles/` holds behavioural profiles for 44 subjects from 13 contributors, `registry/arbor/pins/` holds 45 pinned subjects, and `registry/arbor/edges.json` holds 3 declared edges with `pairsEvaluated: 0`. Site copies are under `docs/graph/arbor/`. The doctrine in `registry/arbor/README.md` makes every canonical skill, generic or named, an Arbor subject; this lane has not counted that total. The figure 483 is the number of documents in the named-skill retrieval index (`docs/graph/arbor/skill-index.json`), not a count of Arbor subjects. Anchor counts are unmeasured, so no comparison with any population is made here. If the population bound to the scene exceeds its capacity, the overflow rule in section 5 applies. Which population the scene draws is a projection decision (section 14, question 4).
+**Live data** (counted in this branch on 27 Nov 2026). `registry/arbor/profiles/` holds behavioural profiles for 44 subjects from 13 contributors, `registry/arbor/pins/` holds 45 pinned subjects, and `registry/arbor/edges.json` holds 3 declared edges with `pairsEvaluated: 0`. Site copies are under `docs/graph/arbor/`. The doctrine in `registry/arbor/README.md` makes every canonical skill, generic or named, an Arbor subject; this lane has not counted that total. The figure 483 is the number of documents in the named-skill retrieval index (`docs/graph/arbor/skill-index.json`), not a count of Arbor subjects. Anchor counts are unmeasured, so no comparison with any population is made here. The scene draws whatever the live Arbor projection holds, within capacity plus overflow (section 5), and subjects with no published placement are unplaced.
 
 **Pending.** The source files are not on this machine yet. Anchor counts, positions, triangle counts and byte budgets are pending export measurement. No Arbor domain is bound to a data dimension. No gold stamp exists. Arbor edges must still wait for [#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736) interaction semantics before any family gets a stroke pattern ([`ARBOR-DESIGN.md`](../ARBOR-DESIGN.md) section 6).
 
@@ -214,7 +244,7 @@ These #2463 deliverables are not specified by this contract. Each is named so it
 - **Compressed-asset strategy.** Mesh and texture compression is chosen only after the export is measured (section 8). No codec is selected here.
 - **Yggdrasil reference world.** Waits on a founder decision to commission a Yggdrasil Blender source (section 10).
 - **Three.js web proof and parity review.** Waits on a stamped or candidate package that validates, and on the web lane (section 13).
-- **Separate art repository.** Waits on the founder's answer to the location question (section 14, question 2).
+- **Separate art repository.** Waits on the founder's answer to the location question (section 14, question 1).
 
 ## 13. Acceptance
 
@@ -223,6 +253,8 @@ These #2463 deliverables are not specified by this contract. Each is named so it
 - [ ] `check_scene_anchors.py` exits 0 on `anchors.json`, with `--glb` against the real GLB (hash and byte length both recorded and matching).
 - [ ] For a revision, `--previous` passes against the prior file of the same `version`.
 - [ ] A reviewer has inspected the whole package (every file, node names, paths and other strings) for graph data. The validator checks only the listed keys in the anchors file and GLB `extras`.
+- [ ] The package validates unchanged against at least two different placements (skills added and removed), with `--placement`.
+- [ ] No file in the package or its documents orders Arbor skills by ID or name.
 - [ ] The camera carries the size term for its projection, and all numbers are on the six-decimal grid.
 - [ ] Every support node is `semantic: false`.
 - [ ] Source and GLB hashes are recorded; masters are outside git.
@@ -238,8 +270,7 @@ These #2463 deliverables are not specified by this contract. Each is named so it
 
 ## 14. Open Questions for the Founder
 
-1. **Pinning:** once a layout is published, are assignments pinned in a projection-owned file (stable positions, more data to maintain), or left to the sorted rule (no pin file, but neighbours shift when a skill is added)?
-2. **Art repository location:** where does the separate repository live, under which organization and licence, and who may stamp?
-3. **Hell as a variant:** should Hell ship as a material variant of one GLB (smaller, shared anchors), or as a second GLB (Hell-only geometry such as the trunk filament, terminal rings and base shards stays separable)?
-4. **Population and domain binding:** which Arbor subjects does the scene draw (pinned subjects, subjects with a declared edge, or every canonical skill behind overflow markers), which data dimension, if any, does each depth plane carry, and who ratifies both? Until then planes are filled by the neutral rule only.
-5. **Reduced scene:** which support meshes may be dropped at rung 2 without changing the silhouette the gold frame approved?
+1. **Art repository location:** where does the separate repository live, under which organization and licence, and who may stamp?
+2. **Hell as a variant:** should Hell ship as a material variant of one GLB (smaller, shared anchors), or as a second GLB (Hell-only geometry such as the trunk filament, terminal rings and base shards stays separable)?
+3. **Domain binding:** which Arbor signal each depth plane carries is the projection's to define ([#1736](https://github.com/gaia-research/gaia-skill-tree/issues/1736)). Who ratifies it?
+4. **Reduced scene:** which support meshes may be dropped at rung 2 without changing the silhouette the gold frame approved?

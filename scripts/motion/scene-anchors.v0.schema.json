@@ -227,6 +227,7 @@
           "kind",
           "order",
           "capacity",
+          "slotOrder",
           "overflowAnchor"
         ],
         "properties": {
@@ -250,6 +251,14 @@
           "capacity": {
             "type": "integer",
             "minimum": 1
+          },
+          "slotOrder": {
+            "description": "What the fill order of slots 0..n-1 means. Slot 0 is filled first. It says where the next node goes, never which skill that is.",
+            "enum": [
+              "trunk-outward",
+              "base-upward",
+              "authored"
+            ]
           },
           "overflowAnchor": {
             "type": "string",

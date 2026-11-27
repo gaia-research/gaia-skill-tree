@@ -52,8 +52,10 @@ def baseDoc():
         },
         "domains": [
             {"id": "plane-0", "kind": "depth-plane", "order": 0, "capacity": 2,
+             "slotOrder": "trunk-outward",
              "overflowAnchor": "plane-0/overflow-00"},
             {"id": "plane-1", "kind": "depth-plane", "order": 1, "capacity": 2,
+             "slotOrder": "base-upward",
              "overflowAnchor": "plane-1/overflow-00"},
         ],
         "anchors": [
@@ -803,3 +805,260 @@ def test_main_exit2_for_nan_in_previous_file(tmp_path):
     older.write_text(json.dumps(validDoc()).replace("[0, 1, 0]", "[NaN, 1, 0]", 1),
                      encoding="utf-8")
     assert csa.main([write(tmp_path, "a.json", validDoc()), "--previous", str(older)]) == 2
+
+
+# slotOrder (R2) -------------------------------------------------------------------
+
+
+def test_slotOrder_missing_fails_rule1():
+    doc = validDoc()
+    del doc["domains"][0]["slotOrder"]
+    assert any(f.startswith("rule 1 $.domains[0]") and "slotOrder" in f
+               for f in csa.checkDocument(doc))
+
+
+def test_slotOrder_unknown_value_fails():
+    doc = validDoc()
+    doc["domains"][1]["slotOrder"] = "by-skill-id"
+    assert any("$.domains[1].slotOrder" in f for f in csa.checkDocument(doc))
+
+
+@pytest.mark.parametrize("value", ["trunk-outward", "base-upward", "authored"])
+def test_slotOrder_accepts_the_three_meanings(value):
+    doc = validDoc()
+    doc["domains"][0]["slotOrder"] = value
+    assert csa.checkDocument(doc) == []
+
+
+# Placement (rules 14 and 15) ------------------------------------------------------
+# Synthetic skill IDs only. Happy-path lists are deliberately not in sorted order.
+
+skillBase = {
+    "schema": "gaia.scene-placement/v0",
+    "tree": "testtree",
+    "anchorSetRef": "test-anchors-v1",
+    "domains": {
+        "plane-0": ["contributor-c/skill-m", "contributor-a/skill-x"],
+        "plane-1": ["contributor-b/skill-q", "contributor-d/skill-e", "contributor-a/skill-b"],
+    },
+    "unplaced": ["contributor-e/skill-z"],
+}
+
+
+def placement(**changes):
+    result = copy.deepcopy(skillBase)
+    result.update(copy.deepcopy(changes))
+    return result
+
+
+def digest(doc):
+    return hashlib.sha256(json.dumps(doc, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def r14(failures):
+    return [f for f in failures if f.startswith("rule 14 ")]
+
+
+def r15(failures):
+    return [f for f in failures if f.startswith("rule 15 ")]
+
+
+def test_placement_variants_validate_against_one_unchanged_package(tmp_path, capsys):
+    package = validDoc()
+    packagePath = tmp_path / "package.json"
+    packagePath.write_text(json.dumps(package), encoding="utf-8")
+    bytesBefore = packagePath.read_bytes()
+    hashBefore = digest(package)
+    variants = {
+        "base": placement(),
+        "added": placement(domains={
+            "plane-0": ["contributor-c/skill-m", "contributor-a/skill-x"],
+            "plane-1": ["contributor-b/skill-q", "contributor-d/skill-e",
+                        "contributor-a/skill-b", "contributor-f/skill-n"]}),
+        "removed": placement(domains={"plane-0": ["contributor-a/skill-x"], "plane-1": []}),
+        "moved": placement(domains={
+            "plane-0": ["contributor-c/skill-m", "contributor-d/skill-e"],
+            "plane-1": ["contributor-b/skill-q", "contributor-a/skill-x",
+                        "contributor-a/skill-b"]}),
+        "all unplaced": placement(domains={}, unplaced=[
+            "contributor-c/skill-m", "contributor-a/skill-x", "contributor-b/skill-q"]),
+        "over capacity": placement(domains={
+            "plane-0": ["contributor-c/skill-m", "contributor-a/skill-x",
+                        "contributor-g/skill-k", "contributor-h/skill-c"]}),
+    }
+    for label, variant in variants.items():
+        assert csa.checkPlacement(package, variant, label) == [], label
+        path = write(tmp_path, f"{label.replace(' ', '-')}.json", variant)
+        assert csa.main([str(packagePath), "--placement", path]) == 0, label
+        assert digest(package) == hashBefore, label
+        assert packagePath.read_bytes() == bytesBefore, label
+    capsys.readouterr()
+
+
+def test_placement_is_not_mutated_by_the_check():
+    package, variant = validDoc(), placement()
+    before = digest(variant)
+    csa.checkPlacement(package, variant)
+    csa.placementReport(package, variant)
+    assert digest(variant) == before
+
+
+def test_placement_report_counts_overflow_exactly(tmp_path, capsys):
+    over = placement(domains={"plane-0": ["contributor-c/skill-m", "contributor-a/skill-x",
+                                           "contributor-g/skill-k", "contributor-h/skill-c",
+                                           "contributor-i/skill-d"]})
+    packagePath = write(tmp_path, "package.json", validDoc())
+    assert csa.main([packagePath, "--placement", write(tmp_path, "over.json", over)]) == 0
+    out = capsys.readouterr().out
+    assert "PLACEMENT over.json: domain plane-0: 5 skills, capacity 2, 2 drawn, 3 overflow" in out
+    assert "PLACEMENT over.json: domain plane-1: 0 skills, capacity 2, 0 drawn, 0 overflow" in out
+    assert "PLACEMENT over.json: 1 unplaced" in out
+
+
+def test_placement_all_unplaced_reports_the_count(tmp_path, capsys):
+    allOut = placement(domains={}, unplaced=["contributor-c/skill-m", "contributor-a/skill-x"])
+    packagePath = write(tmp_path, "package.json", validDoc())
+    assert csa.main([packagePath, "--placement", write(tmp_path, "none.json", allOut)]) == 0
+    assert "PLACEMENT none.json: 2 unplaced" in capsys.readouterr().out
+
+
+def test_placement_option_is_repeatable(tmp_path, capsys):
+    args = [write(tmp_path, "package.json", validDoc())]
+    for name in ("one.json", "two.json"):
+        args += ["--placement", write(tmp_path, name, placement())]
+    assert csa.main(args) == 0
+    out = capsys.readouterr().out
+    assert "PLACEMENT one.json:" in out and "PLACEMENT two.json:" in out
+
+
+def test_rule14_unknown_domain():
+    bad = placement(domains={"plane-9": ["contributor-a/skill-x"]})
+    assert any("$.domains.plane-9: not a declared domain" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_duplicate_within_a_domain():
+    bad = placement(domains={"plane-0": ["contributor-a/skill-x", "contributor-a/skill-x"]})
+    assert any("already listed at $.domains.plane-0" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_duplicate_across_domains():
+    bad = placement(domains={"plane-0": ["contributor-a/skill-x"],
+                             "plane-1": ["contributor-a/skill-x"]})
+    assert any("already listed at $.domains.plane-0" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_duplicate_between_domain_and_unplaced():
+    bad = placement(domains={"plane-0": ["contributor-a/skill-x"]},
+                    unplaced=["contributor-a/skill-x"])
+    assert any("$.unplaced[0]" in f and "already listed at $.domains.plane-0" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_wrong_tree():
+    assert any("$.tree" in f for f in r14(csa.checkPlacement(validDoc(), placement(tree="other"))))
+
+
+def test_rule14_wrong_anchorSetRef():
+    bad = placement(anchorSetRef="test-anchors-v2")
+    assert any("$.anchorSetRef" in f for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_wrong_schema_const():
+    bad = placement(schema="gaia.scene-placement/v1")
+    assert any("$.schema" in f for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_unknown_top_level_key():
+    bad = placement(pins={"a": 1})
+    assert any("$.pins: unknown top-level key" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+@pytest.mark.parametrize("item", [5, None, "", ["x"]])
+def test_rule14_non_string_or_empty_item(item):
+    bad = placement(domains={"plane-0": [item]})
+    assert any("$.domains.plane-0[0]: must be a non-empty string" in f
+               for f in r14(csa.checkPlacement(validDoc(), bad)))
+
+
+def test_rule14_malformed_domains_and_unplaced_types_do_not_raise():
+    package = validDoc()
+    assert r14(csa.checkPlacement(package, placement(domains=["x"])))
+    assert r14(csa.checkPlacement(package, placement(unplaced="x")))
+    assert r14(csa.checkPlacement(package, placement(domains={"plane-0": "x"})))
+
+
+def test_rule14_failure_exits_1_and_prints_no_report(tmp_path, capsys):
+    bad = placement(tree="other")
+    packagePath = write(tmp_path, "package.json", validDoc())
+    assert csa.main([packagePath, "--placement", write(tmp_path, "bad.json", bad)]) == 1
+    out = capsys.readouterr().out
+    assert "FAIL rule 14 bad.json:$.tree" in out
+    assert "PLACEMENT" not in out
+
+
+def sortedFive():
+    return [f"contributor-{c}/skill-{c}" for c in "abcde"]
+
+
+def arborPackage():
+    doc = validDoc()
+    doc["tree"] = "arbor"
+    return doc
+
+
+def arborPlacement(items, unplaced=None):
+    return placement(tree="arbor", domains={"plane-0": items}, unplaced=unplaced or [])
+
+
+def test_rule15_five_ascending_fails():
+    failures = csa.checkPlacement(arborPackage(), arborPlacement(sortedFive()))
+    assert len(r15(failures)) == 1
+    assert "2026-11-27" in failures[-1] and "projection" in failures[-1]
+
+
+def test_rule15_five_descending_fails():
+    failures = csa.checkPlacement(arborPackage(), arborPlacement(sortedFive()[::-1]))
+    assert len(r15(failures)) == 1
+
+
+def test_rule15_four_ascending_passes():
+    assert r15(csa.checkPlacement(arborPackage(), arborPlacement(sortedFive()[:4]))) == []
+
+
+def test_rule15_five_in_non_sorted_order_passes():
+    five = sortedFive()
+    five[1], five[3] = five[3], five[1]
+    assert csa.checkPlacement(arborPackage(), arborPlacement(five)) == []
+
+
+def test_rule15_same_sorted_five_under_another_tree_passes():
+    assert csa.checkPlacement(validDoc(), placement(domains={"plane-0": sortedFive()})) == []
+
+
+def test_rule15_sorted_unplaced_list_passes():
+    ids = sortedFive() + ["contributor-f/skill-f"]
+    assert csa.checkPlacement(arborPackage(), arborPlacement([], unplaced=ids)) == []
+
+
+def test_rule15_exits_1_through_main(tmp_path, capsys):
+    packagePath = write(tmp_path, "package.json", arborPackage())
+    path = write(tmp_path, "alpha.json", arborPlacement(sortedFive()))
+    assert csa.main([packagePath, "--placement", path]) == 1
+    assert "FAIL rule 15 alpha.json:$.domains.plane-0" in capsys.readouterr().out
+
+
+def test_placement_unreadable_or_malformed_is_exit_2(tmp_path, capsys):
+    packagePath = write(tmp_path, "package.json", validDoc())
+    assert csa.main([packagePath, "--placement", str(tmp_path / "missing.json")]) == 2
+    notJson = tmp_path / "bad.json"
+    notJson.write_text("{nope", encoding="utf-8")
+    assert csa.main([packagePath, "--placement", str(notJson)]) == 2
+    assert csa.main([packagePath, "--placement", write(tmp_path, "list.json", [1])]) == 2
+    nanFile = tmp_path / "nan.json"
+    nanFile.write_text('{"unplaced": [NaN]}', encoding="utf-8")
+    assert csa.main([packagePath, "--placement", str(nanFile)]) == 2
+    capsys.readouterr()

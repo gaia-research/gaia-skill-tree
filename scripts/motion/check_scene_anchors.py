@@ -5,7 +5,7 @@ scripts/motion/check_scene_anchors.py — validator for the "scene anchors" file
 A Blender art package hands the website one small JSON file that lists where a node
 may be drawn in the scene (anonymous anchor slots grouped into attachment domains),
 plus the scene bounds, reference camera and support geometry. This script checks
-that file against the thirteen v0 rules below.
+that file against the fifteen v0 rules below.
 
 CANDIDATE TOOLING for gaia-skill-tree issue #2463. The format and this checker are
 not a ratified registry schema.
@@ -29,10 +29,15 @@ Rules:
      position), and revision is higher if anchors were appended, else not lower; a different version is skipped.
  12. With --nodes N: report total slotted capacity against N and how many nodes would overflow (never a failure).
  13. Every number in anchor positions, coordinates.bounds and camera.target is finite and on the 6-decimal grid.
+ 14. With --placement: the placement file fits the package (schema, tree, anchorSetRef, known domains,
+     non-empty string items, no skill listed twice); reports per-domain drawn and overflow counts and the
+     unplaced count. More skills than capacity is a report, never a failure.
+ 15. With --placement and tree arbor: a domain list of five or more skills in exact ascending or descending
+     byte order of skill ID fails (founder ruling 2026-11-27); the unplaced list is exempt.
 
 Usage:
     python scripts/motion/check_scene_anchors.py <anchors.json> [--glb FILE]
-        [--previous FILE] [--nodes N]
+        [--previous FILE] [--nodes N] [--placement FILE ...]
 
 Exit 0 if clean; exit 1 if any rule fails (one failure per line, naming the rule and
 the offending anchor ID or JSON path); exit 2 on a usage error or unreadable or
@@ -567,6 +572,91 @@ def capacityReport(doc: dict, nodeCount: int) -> str:
     )
 
 
+# Rules 14 and 15 -------------------------------------------------------------------
+
+placementSchema = "gaia.scene-placement/v0"
+placementKeys = frozenset({"schema", "tree", "anchorSetRef", "domains", "unplaced"})
+minimumAlphabeticalRun = 5
+
+
+def checkPlacement(doc: dict, placement: dict, label: str = "placement") -> list[str]:
+    """Rules 14 and 15. Reads both arguments, changes neither. The placement is graph data
+    owned by the projection; it is only used here to test that the package can take it."""
+    failures: list[str] = []
+    for key in sorted(set(placement) - placementKeys):
+        failures.append(f"rule 14 {label}:$.{key}: unknown top-level key")
+    if placement.get("schema") != placementSchema:
+        failures.append(f"rule 14 {label}:$.schema: must be '{placementSchema}'")
+    if placement.get("tree") != doc["tree"]:
+        failures.append(
+            f"rule 14 {label}:$.tree: {placement.get('tree')!r} != package tree {doc['tree']!r}"
+        )
+    expectedRef = f"{doc['anchorSet']}-v{doc['version']}"
+    if placement.get("anchorSetRef") != expectedRef:
+        failures.append(
+            f"rule 14 {label}:$.anchorSetRef: {placement.get('anchorSetRef')!r} != '{expectedRef}'"
+        )
+    domains = placement.get("domains")
+    unplaced = placement.get("unplaced")
+    lists: dict[str, list] = {}
+    if not isinstance(domains, dict):
+        failures.append(f"rule 14 {label}:$.domains: must be an object of domain id to list")
+    else:
+        declared = {domain["id"] for domain in doc["domains"]}
+        for domainId, items in domains.items():
+            if domainId not in declared:
+                failures.append(f"rule 14 {label}:$.domains.{domainId}: not a declared domain")
+            if not isinstance(items, list):
+                failures.append(f"rule 14 {label}:$.domains.{domainId}: must be a list")
+            else:
+                lists[f"domains.{domainId}"] = items
+    if not isinstance(unplaced, list):
+        failures.append(f"rule 14 {label}:$.unplaced: must be a list")
+    else:
+        lists["unplaced"] = unplaced
+    seen: dict[str, str] = {}
+    for where, items in lists.items():
+        for index, item in enumerate(items):
+            if not isinstance(item, str) or not item:
+                failures.append(f"rule 14 {label}:$.{where}[{index}]: must be a non-empty string")
+            elif item in seen:
+                failures.append(
+                    f"rule 14 {label}:$.{where}[{index}]: '{item}' already listed at $.{seen[item]}"
+                )
+            else:
+                seen[item] = where
+    if placement.get("tree") == "arbor":
+        for where, items in lists.items():
+            if where == "unplaced" or len(items) < minimumAlphabeticalRun:
+                continue
+            if not all(isinstance(item, str) for item in items):
+                continue
+            keys = [item.encode("utf-8") for item in items]
+            if keys == sorted(keys) or keys == sorted(keys, reverse=True):
+                failures.append(
+                    f"rule 15 {label}:$.{where}: {len(items)} skills in exact ascending or "
+                    "descending skill ID order; founder ruling 2026-11-27: Arbor skills are "
+                    "never ordered alphabetically or by ID, Arbor order must come from the "
+                    "projection"
+                )
+    return failures
+
+
+def placementReport(doc: dict, placement: dict, label: str = "placement") -> list[str]:
+    """Report lines for a placement that passed rule 14: drawn and overflow per domain."""
+    lines: list[str] = []
+    domains = placement["domains"]
+    for domain in doc["domains"]:
+        count = len(domains.get(domain["id"], []))
+        drawn = min(count, domain["capacity"])
+        lines.append(
+            f"PLACEMENT {label}: domain {domain['id']}: {count} skills, capacity "
+            f"{domain['capacity']}, {drawn} drawn, {count - drawn} overflow"
+        )
+    lines.append(f"PLACEMENT {label}: {len(placement['unplaced'])} unplaced")
+    return lines
+
+
 # Orchestration ----------------------------------------------------------------------
 
 
@@ -592,6 +682,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("anchors", help="anchors JSON file")
     parser.add_argument("--glb", help="GLB file to cross-check (rule 10)")
     parser.add_argument("--previous", help="older anchors file, same anchorSet (rule 11)")
+    parser.add_argument(
+        "--placement", action="append", default=[],
+        help="projection placement file to test against the package (rules 14 and 15); repeatable",
+    )
     parser.add_argument("--nodes", type=int, help="node count for the capacity report (rule 12)")
     args = parser.parse_args(argv)
     if args.nodes is not None and args.nodes < 0:
@@ -606,6 +700,10 @@ def main(argv: list[str] | None = None) -> int:
             except OSError as err:
                 raise InputError(f"cannot read GLB {args.glb}: {err}") from err
         previous = loadJson(args.previous) if args.previous else None
+        placements = [(path, loadJson(path)) for path in args.placement]
+        for path, content in placements:
+            if not isinstance(content, dict):
+                raise InputError(f"placement file {path} is not a JSON object")
     except InputError as err:
         print(f"ERROR: {err}")
         return 2
@@ -626,6 +724,15 @@ def main(argv: list[str] | None = None) -> int:
                 if note:
                     notes.append(note)
 
+    reports: list[str] = []
+    if schemaValid:
+        for path, content in placements:
+            label = Path(path).name
+            placementFailures = checkPlacement(doc, content, label)
+            failures.extend(placementFailures)
+            if not any(f.startswith("rule 14 ") for f in placementFailures):
+                reports.extend(placementReport(doc, content, label))
+
     for note in notes:
         print(f"NOTE: {note}")
     for failure in failures:
@@ -637,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
             f"OK: {anchorSetRef(doc)}, {len(doc['anchors'])} anchors, "
             f"{len(doc['domains'])} domains, total capacity {totalCapacity(doc)}"
         )
+    for line in reports:
+        print(line)
     if args.nodes is not None and schemaValid:
         print(capacityReport(doc, args.nodes))
     return 1 if failures else 0
