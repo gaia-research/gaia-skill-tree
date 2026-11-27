@@ -2,6 +2,8 @@
   var LEVEL_META_SE = null;
   var TYPE_SYMBOL = null;
   var lastActiveElement = null;
+  // True only when this page session pushed an Explorer history entry; a deep link opened directly has none.
+  var explorerPushed = false;
   var explorerGeneration = 0;
   var _currentNs = null; // tracks the skill open in the explorer
 
@@ -3064,6 +3066,7 @@
       try { decodedCurrent = decodeURIComponent(decodedCurrent); } catch (_) { /* Replace a malformed fragment. */ }
       if (decodedCurrent !== newHash) {
         history.pushState(null, '', newHash);
+        explorerPushed = true;
       } else if (location.hash !== newHash) {
         history.replaceState(null, '', newHash);
       }
@@ -3091,8 +3094,14 @@
       backEl.setAttribute('title', 'Back');
       backEl.setAttribute('aria-label', 'Back');
       backEl.onclick = function () {
+        var hadEntry = explorerPushed;
+        explorerPushed = false;
         closeExplorer();
-        history.back();
+        if (hadEntry) history.back();
+        else if (location.hash.indexOf('#explorer/') === 0) {
+          // Opened on a deep link: no in-site entry to return to, so stay on the list.
+          history.replaceState(null, '', location.pathname + location.search);
+        }
       };
     }
 
@@ -3100,7 +3109,9 @@
     if (closeEl) closeEl.onclick = function () {
       closeExplorer();
       if (location.hash.indexOf('#explorer/') === 0) {
-        history.pushState(null, '', location.pathname + location.search);
+        if (explorerPushed) history.pushState(null, '', location.pathname + location.search);
+        else history.replaceState(null, '', location.pathname + location.search);
+        explorerPushed = false;
       }
     };
 
