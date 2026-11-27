@@ -39,7 +39,7 @@
       const publicName = id => {
         const doc = docs.get(id);
         const rank = doc && parseInt(doc.level, 10);
-        return rank >= 2 ? id : 'Classified holder / ' + (doc?.name || 'subject');
+        return rank >= 2 ? id : 'Classified subject';
       };
       subjects = runtime.subjects.filter(item => item.applicable && typeof item.id === 'string').map(item => ({ ...item, label: publicName(item.id) }));
       const ids = new Set(subjects.map(item => item.id));
@@ -58,7 +58,9 @@
         select.value = i < 0 ? '' : String(i); scene.select(id); relations.replaceChildren();
         if (i < 0) return;
         const pin = document.createElement('p');
-        pin.textContent = `Behavioral identity pin: ${subjects[i].behavioralSha256 || 'unknown'}. Hell-Heaven placement: no accepted record.`;
+        pin.textContent = publicName(id) === id
+          ? `Behavioral identity pin: ${subjects[i].behavioralSha256 || 'unknown'}. Hell-Heaven placement: no accepted record.`
+          : 'Subject identity and pin are withheld. Hell-Heaven placement: no accepted record.';
         relations.append(pin);
         const matches = edges.filter(edge => edge.pair.from.id === id || edge.pair.to.id === id);
         if (!matches.length) { relations.append('No declared relationship for this subject in the current projection. Other pairs may not have been evaluated.'); return; }

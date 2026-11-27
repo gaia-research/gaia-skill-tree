@@ -2,6 +2,7 @@
   var LEVEL_META_SE = null;
   var TYPE_SYMBOL = null;
   var lastActiveElement = null;
+  var explorerGeneration = 0;
   var _currentNs = null; // tracks the skill open in the explorer
 
   // ── Yggdrasil II PR3b — READ emitted branch, don't recompute ──────
@@ -2789,7 +2790,7 @@
           '<span class="plaque__install-cmd ns-install-cmd-txt">' + cmd + '</span>' +
           '<button class="plaque__install-copy ns-install-copy" type="button" aria-label="Copy install command" ' +
             'data-cmd="' + cmd + '" onclick="' + copyClick + '">' +
-            '<svg width="13" height="13" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg>' +
+            (typeof window.gaiaIcon === 'function' ? window.gaiaIcon('copy', { size: 13 }) : '') +
           '</button>' +
         '</div>';
     }
@@ -2846,6 +2847,11 @@
       window.location.href = prefix + 'named/#explorer/' + encodeURIComponent(id).replace(/%2F/g, '/');
       return;
     }
+    var generation = ++explorerGeneration;
+    function isCurrent() {
+      return generation === explorerGeneration && explorerEl.classList.contains('open') &&
+        window.GaiaTreeLens?.getWorld() !== 'arbor';
+    }
     if (!explorerEl.classList.contains('open')) {
       lastActiveElement = document.activeElement;
     }
@@ -2858,6 +2864,7 @@
     function _waitWithTimeout(cb) {
       var tries = 0;
       function check() {
+        if (!isCurrent()) return;
         if (window._gaiaSkillMap && window._gaiaNamedBuckets) {
           cb(true);
           return;
@@ -2871,6 +2878,7 @@
       check();
     }
     _waitWithTimeout(function(success){
+      if (!isCurrent()) return;
       if (!success) {
         // Cold-load timeout — show error with retry
         if (explorerEl) _showSeError(explorerEl, id);
@@ -3063,14 +3071,14 @@
   }
 
   function closeExplorer() {
-    var el = document.getElementById('skillExplorer');
-    if (el) el.classList.remove('open');
+    explorerGeneration++;
     _currentNs = null;
+    var el = document.getElementById('skillExplorer');
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
     document.body.style.overflow = '';
-    if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-      lastActiveElement.focus();
-      lastActiveElement = null;
-    }
+    if (lastActiveElement?.getClientRects().length) lastActiveElement.focus();
+    lastActiveElement = null;
   }
 
   // Expose globally for onclick handlers — must be synchronous, before DOMContentLoaded
@@ -3170,11 +3178,13 @@
     });
 
     function routeHash() {
-      if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+      if (window.GaiaTreeLens?.getWorld() === 'arbor') {
         closeExplorer();
         return;
       }
-      var decodedHash = decodeURIComponent(location.hash);
+      var decodedHash;
+      try { decodedHash = decodeURIComponent(location.hash); }
+      catch (_) { closeExplorer(); return; }
       var m = decodedHash.match(/^#explorer\/(.+)$/);
       if (m && m[1].trim()) { openExplorer(m[1].trim()); }
       else { closeExplorer(); }
