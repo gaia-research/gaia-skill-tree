@@ -440,6 +440,9 @@
       c.addEventListener('pointerdown', this.onDown);
       c.addEventListener('pointermove', this.onMove);
       c.addEventListener('pointerup', this.onUp);
+      // The browser takes over a vertical touch drag to scroll the page (touch-action: pan-y).
+      this.onCancel = () => { this.drag = null; };
+      c.addEventListener('pointercancel', this.onCancel);
       c.addEventListener('pointerleave', this.onLeave);
       c.addEventListener('keydown', this.onKey);
     }
@@ -448,7 +451,7 @@
       if (this.ro) this.ro.disconnect();
       if (this.io) this.io.disconnect();
       const c = this.canvas;
-      if (c) { c.removeEventListener('wheel', this.onWheel); c.removeEventListener('pointerdown', this.onDown); c.removeEventListener('pointermove', this.onMove); c.removeEventListener('pointerup', this.onUp); c.removeEventListener('pointerleave', this.onLeave); c.removeEventListener('keydown', this.onKey); }
+      if (c) { c.removeEventListener('wheel', this.onWheel); c.removeEventListener('pointerdown', this.onDown); c.removeEventListener('pointercancel', this.onCancel); c.removeEventListener('pointermove', this.onMove); c.removeEventListener('pointerup', this.onUp); c.removeEventListener('pointerleave', this.onLeave); c.removeEventListener('keydown', this.onKey); }
     }
     update(next) {
       const pp = this.props; this.props = Object.assign({}, pp, next);
