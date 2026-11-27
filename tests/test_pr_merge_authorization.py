@@ -1,4 +1,6 @@
-"""Issue #2175: provenance never authorizes; only a trusted, SHA-bound grant does.
+"""Issue #2175: provenance never authorizes; only the default-branch policy does.
+
+Founder ruling 2026-11-27: there are no approvers and no grant commands.
 
 All logins, SHAs and timestamps are synthetic.
 """
@@ -16,25 +18,12 @@ from scripts.pr_merge_authorization import DEFAULTPROTECTEDPATHS, buildSnapshot,
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = "a" * 40
 OLDHEAD = "b" * 40
-APPROVER = "fixture-founder"
-OUTSIDER = "fixture-contributor"
-
 POLICY = {
-    "authorizedApprovers": [APPROVER],
     "allowedBaseBranches": ["main"],
     "maxChangedFiles": 20,
     "unattendedPaths": ["tests/test_*.py", "tests/**/test_*.py"],
     "protectedPaths": list(DEFAULTPROTECTEDPATHS),
 }
-
-
-def review(who: str, state: str, sha: str, when: str) -> dict:
-    return {"user": {"login": who}, "state": state, "commit_id": sha, "submitted_at": when}
-
-
-def comment(who: str, body: str, when: str, **extra) -> dict:
-    return {"user": {"login": who}, "body": body, "created_at": when, "updated_at": when,
-            "performed_via_github_app": None, **extra}
 
 
 def snapshot(**overrides) -> dict:
@@ -47,16 +36,14 @@ def snapshot(**overrides) -> dict:
             "baseRepo": "gaia-research/gaia-skill-tree",
             "baseRef": "main",
             "changedFiles": 2,
-            "author": "fixture-author",
             # Provenance markers are present on purpose: they must not matter.
+            "author": "fixture-author",
             "body": "https://chatgpt.com/codex/tasks/fixture https://jules.google.com/task/fixture",
             "labels": ["auto-merge", "codex", "jules", "skip-scope-check"],
         },
         "files": ["tests/test_example.py", "tests/sub/test_other.py"],
         "previousFiles": [],
         "baseRules": [{"type": "pull_request"}, {"type": "required_status_checks"}],
-        "reviews": [],
-        "comments": [comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")],
     }
     for key, value in overrides.items():
         if key in snap["pullRequest"]:
@@ -66,43 +53,30 @@ def snapshot(**overrides) -> dict:
     return snap
 
 
-def test_positive_trusted_comment_grant_on_head_sha():
+def pages(items) -> str:
+    return json.dumps([items])  # --paginate --slurp shape
+
+
+def writeDumps(path: Path, files: list[dict]) -> None:
+    (path / "pr.json").write_text(json.dumps({
+        "state": "open", "draft": False, "changed_files": len(files), "user": {"login": "fixture-author"},
+        "head": {"sha": HEAD, "repo": {"full_name": "o/r"}},
+        "base": {"ref": "main", "repo": {"full_name": "o/r"}}}))
+    (path / "files.json").write_text(pages(files))
+    (path / "rules.json").write_text(pages([{"type": "pull_request"}, {"type": "required_status_checks"}]))
+
+
+def test_policy_allowlisted_change_lands():
     decision = evaluate(snapshot(), POLICY)
     assert decision.authorized, decision.reasons
-    assert decision.approvedBy == [APPROVER]
     assert decision.headSha == HEAD
 
 
-def test_positive_trusted_review_on_head_sha():
-    decision = evaluate(snapshot(comments=[], reviews=[review(APPROVER, "APPROVED", HEAD, "2026-11-27T10:00:00Z")]), POLICY)
-    assert decision.authorized, decision.reasons
-
-
-def test_provenance_body_signature_and_labels_alone_never_authorize():
-    decision = evaluate(snapshot(comments=[]), POLICY)
+def test_provenance_never_widens_the_allowlist():
+    # Bot labels and body signatures are present in every snapshot; a
+    # non-allowlisted path is still refused.
+    decision = evaluate(snapshot(files=["README.md"], changedFiles=1), POLICY)
     assert not decision.authorized
-    assert any("no current authorization" in r for r in decision.reasons)
-
-
-def test_untrusted_account_cannot_grant():
-    snap = snapshot(comments=[comment(OUTSIDER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")],
-                    reviews=[review(OUTSIDER, "APPROVED", HEAD, "2026-11-27T10:00:00Z")])
-    assert not evaluate(snap, POLICY).authorized
-
-
-def test_grant_text_quoted_by_untrusted_content_does_not_count():
-    # PR body / outsider comments that *contain* the command are content, not a grant.
-    snap = snapshot(comments=[comment(OUTSIDER, f"> {APPROVER} said:\n/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")],
-                    body=f"/merge-authorize {HEAD}")
-    assert not evaluate(snap, POLICY).authorized
-
-
-def test_stale_approval_after_head_sha_change():
-    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {OLDHEAD}", "2026-11-27T10:00:00Z")],
-                    reviews=[review(APPROVER, "APPROVED", OLDHEAD, "2026-11-27T10:00:00Z")])
-    decision = evaluate(snap, POLICY)
-    assert not decision.authorized
-    assert any("stale" in n for n in decision.notes)
 
 
 def test_head_sha_changed_between_evaluations():
@@ -111,161 +85,45 @@ def test_head_sha_changed_between_evaluations():
     assert any("head SHA changed" in r for r in decision.reasons)
 
 
-@pytest.mark.parametrize("withdrawal", [
-    comment(APPROVER, "/merge-revoke", "2026-11-27T11:00:00Z"),
-    review(APPROVER, "CHANGES_REQUESTED", HEAD, "2026-11-27T11:00:00Z"),
-    review(APPROVER, "DISMISSED", HEAD, "2026-11-27T11:00:00Z"),
-])
-def test_withdrawn_grant(withdrawal):
-    snap = snapshot()
-    key = "comments" if "body" in withdrawal else "reviews"
-    snap[key] = snap[key] + [withdrawal]
-    decision = evaluate(snap, POLICY)
+def test_base_branch_change_between_evaluations_is_refused():
+    # PR #2539 review finding 3: the final check re-verifies the base.
+    assert evaluate(snapshot(), POLICY, expectHead=HEAD, expectBase="main").authorized
+    policy = {**POLICY, "allowedBaseBranches": ["main", "release"]}
+    decision = evaluate(snapshot(baseRef="release"), policy, expectHead=HEAD, expectBase="main")
     assert not decision.authorized
-    assert any("withdrew" in r or "dismissed" in r for r in decision.reasons)
-
-
-def test_one_approvers_withdrawal_vetoes_anothers_grant():
-    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
-    snap = snapshot()
-    snap["comments"].append(comment("fixture-cofounder", "/merge-revoke", "2026-11-27T11:00:00Z"))
-    assert not evaluate(snap, policy).authorized
-    snap = snapshot(reviews=[review("fixture-cofounder", "CHANGES_REQUESTED", HEAD, "2026-11-27T11:00:00Z")])
-    assert not evaluate(snap, policy).authorized
-
-
-def test_dismissed_review_on_head_is_a_sticky_veto():
-    # GitHub keeps the dismissed review's original submitted_at, so a later
-    # grant comment must not outrank the dismissal.
-    snap = snapshot(reviews=[review(APPROVER, "DISMISSED", HEAD, "2026-11-27T09:00:00Z")],
-                    comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")])
-    decision = evaluate(snap, POLICY)
-    assert not decision.authorized
-    assert any("dismissed" in r for r in decision.reasons)
-
-
-def test_crlf_comment_with_trailing_text_still_counts():
-    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}\r\nlooks good", "2026-11-27T10:00:00Z")])
-    assert evaluate(snap, POLICY).authorized
-
-
-@pytest.mark.parametrize("body", [
-    f"Reviewed.\n/merge-authorize {HEAD}",
-    f"Syntax:\n```\n/merge-authorize {HEAD}\n```",
-])
-def test_command_only_counts_as_the_first_line(body):
-    assert not evaluate(snapshot(comments=[comment(APPROVER, body, "2026-11-27T10:00:00Z")]), POLICY).authorized
+    assert any("base branch changed" in r for r in decision.reasons)
 
 
 def test_build_snapshot_from_raw_api_dumps(tmp_path):
-    pages = lambda items: json.dumps([items])  # --paginate --slurp shape
-    (tmp_path / "pr.json").write_text(json.dumps({
-        "state": "open", "draft": False, "changed_files": 1, "user": {"login": "fixture-author"},
-        "head": {"sha": HEAD, "repo": {"full_name": "o/r"}},
-        "base": {"ref": "main", "repo": {"full_name": "o/r"}}}))
-    (tmp_path / "files.json").write_text(pages([{"filename": "tests/test_new.py", "previous_filename": "registry/old.json"}]))
-    (tmp_path / "reviews.json").write_text(pages([]))
-    # A long thread: large bodies must not matter (no argv limit in this path).
-    big = [comment(OUTSIDER, "x" * 65000, f"2026-11-27T0{i}:00:00Z") for i in range(5)]
-    (tmp_path / "comments.json").write_text(pages(big + [comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z")]))
-    (tmp_path / "rules.json").write_text(pages([{"type": "pull_request"}, {"type": "required_status_checks"}]))
+    writeDumps(tmp_path, [{"filename": "tests/test_new.py", "status": "renamed", "previous_filename": "registry/old.json"}])
     snap = buildSnapshot(tmp_path)
     assert snap["files"] == ["tests/test_new.py"] and snap["previousFiles"] == ["registry/old.json"]
-    decision = evaluate(snap, POLICY)
-    assert not decision.authorized  # the rename source is protected
-    (tmp_path / "files.json").write_text(pages([{"filename": "tests/test_new.py"}]))
+    assert not evaluate(snap, POLICY).authorized  # the rename source is protected
+    writeDumps(tmp_path, [{"filename": "tests/test_new.py", "status": "added"}])
     assert evaluate(buildSnapshot(tmp_path), POLICY).authorized
     (tmp_path / "rules.json").write_text("")  # failed read
     assert not evaluate(buildSnapshot(tmp_path), POLICY).authorized
 
 
-def test_edited_authorize_comment_is_not_a_grant():
-    # Round 2: someone with write access can edit an approver's comment; it
-    # keeps the approver's login and created_at.
-    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z",
-                                      updated_at="2026-11-27T12:00:00Z")])
+@pytest.mark.parametrize("status", ["renamed", "copied"])
+def test_rename_entry_without_its_source_fails_closed(tmp_path, status):
+    # PR #2539 review finding 6.
+    writeDumps(tmp_path, [{"filename": "tests/test_new.py", "status": status}])
+    snap = buildSnapshot(tmp_path)
+    assert snap["previousFiles"] is None
     decision = evaluate(snap, POLICY)
     assert not decision.authorized
-    assert any("edited" in n for n in decision.notes)
+    assert any("renamed-file sources" in r for r in decision.reasons)
+    # With the source present (and allowlisted) the same entry is fine.
+    writeDumps(tmp_path, [{"filename": "tests/test_new.py", "status": status, "previous_filename": "tests/test_old.py"}])
+    assert evaluate(buildSnapshot(tmp_path), POLICY).authorized
 
 
-def test_editing_away_a_revocation_does_not_revive_the_grant():
-    # Round 4: an edited revoke ("nevermind") must still withdraw.
-    snap = snapshot()
-    snap["comments"].append(comment(APPROVER, "nevermind", "2026-11-27T11:00:00Z", updated_at="2026-11-27T11:30:00Z"))
-    assert not evaluate(snap, POLICY).authorized
-
-
-def test_revoke_in_a_review_body_withdraws():
-    # Round 4: a comment-only review whose first line is /merge-revoke.
-    snap = snapshot(reviews=[{**review(APPROVER, "COMMENTED", HEAD, "2026-11-27T11:00:00Z"), "body": "/merge-revoke\nfound a bug"}])
-    assert not evaluate(snap, POLICY).authorized
-
-
-def test_app_posted_authorize_comment_is_not_a_grant():
-    snap = snapshot(comments=[comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T10:00:00Z",
-                                      performed_via_github_app={"slug": "fixture-app"})])
-    assert not evaluate(snap, POLICY).authorized
-
-
-def test_revocation_is_case_insensitive():
-    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
-    snap = snapshot()
-    snap["comments"] += [comment("fixture-cofounder", f"/merge-authorize {HEAD}", "2026-11-27T10:30:00Z"),
-                         comment(APPROVER, "/Merge-Revoke", "2026-11-27T11:00:00Z")]
+def test_github_folder_is_always_protected():
+    assert ".github/**" in DEFAULTPROTECTEDPATHS
+    policy = {**POLICY, "protectedPaths": [], "unattendedPaths": ["**"]}
+    snap = snapshot(files=[".github/workflows/auto-merge-small-prs.yml"], changedFiles=1)
     assert not evaluate(snap, policy).authorized
-
-
-def test_same_second_events_resolve_to_the_withdrawal():
-    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
-    snap = snapshot(reviews=[review("fixture-cofounder", "CHANGES_REQUESTED", HEAD, "2026-11-27T11:00:00Z")])
-    snap["comments"] += [comment("fixture-cofounder", f"/merge-authorize {OLDHEAD}", "2026-11-27T11:00:00Z")]
-    assert not evaluate(snap, policy).authorized
-
-
-def test_pr_author_cannot_authorize_their_own_pr_by_comment():
-    # Round 3: agents open PRs as the human account; that account's comment
-    # must not count as the independent grant.
-    decision = evaluate(snapshot(author=APPROVER), POLICY)
-    assert not decision.authorized
-    assert any("own author" in n for n in decision.notes)
-    assert not evaluate(snapshot(author=None), POLICY).authorized
-    # A review grant from another account still works when the author is unknown.
-    snap = snapshot(author=None, comments=[], reviews=[review(APPROVER, "APPROVED", HEAD, "2026-11-27T10:00:00Z")])
-    assert evaluate(snap, POLICY).authorized
-
-
-def test_off_head_dismissal_is_stale_not_a_veto():
-    # Round 3: "dismiss stale approvals on push" marks old approvals DISMISSED.
-    policy = {**POLICY, "authorizedApprovers": [APPROVER, "fixture-cofounder"]}
-    snap = snapshot(reviews=[review("fixture-cofounder", "DISMISSED", OLDHEAD, "2026-11-27T09:00:00Z")])
-    assert evaluate(snap, policy).authorized
-
-
-def test_checked_in_limit_keeps_the_previous_under_twenty_rule():
-    policy = {**json.loads((ROOT / ".github" / "merge-authorization.json").read_text(encoding="utf-8")),
-              "authorizedApprovers": [APPROVER]}
-    files = [f"tests/test_f{i}.py" for i in range(20)]
-    assert not evaluate(snapshot(files=files, changedFiles=20), policy).authorized
-    assert evaluate(snapshot(files=files[:19], changedFiles=19), policy).authorized
-
-
-def test_regrant_after_revoke_counts_when_latest():
-    snap = snapshot()
-    snap["comments"] += [comment(APPROVER, "/merge-revoke", "2026-11-27T11:00:00Z"),
-                         comment(APPROVER, f"/merge-authorize {HEAD}", "2026-11-27T12:00:00Z")]
-    assert evaluate(snap, POLICY).authorized
-
-
-def test_withdrawn_authority_approver_removed_from_policy():
-    policy = {**POLICY, "authorizedApprovers": ["someone-else"]}
-    assert not evaluate(snapshot(), policy).authorized
-
-
-def test_empty_approver_list_fails_closed():
-    decision = evaluate(snapshot(), {**POLICY, "authorizedApprovers": []})
-    assert not decision.authorized
-    assert any("policy list is empty" in r for r in decision.reasons)
 
 
 @pytest.mark.parametrize("rules", [None, [], [{"type": "deletion"}], [{"type": "pull_request"}], "unknown"])
@@ -367,18 +225,28 @@ def test_file_list_problems_fail_closed(overrides):
     {"baseRef": "dev/integration"},
     {"state": "closed"},
     {"headSha": "not-a-sha"},
+    {"baseRepo": None},
 ])
 def test_pr_shape_problems_fail_closed(overrides):
     assert not evaluate(snapshot(**overrides), POLICY).authorized
 
 
-@pytest.mark.parametrize("policy", [None, {}, {"authorizedApprovers": "fixture-founder"}, {**POLICY, "maxChangedFiles": 0}])
+@pytest.mark.parametrize("policy", [None, [], {**POLICY, "maxChangedFiles": 0}, {**POLICY, "unattendedPaths": "tests/**"},
+                                    {**POLICY, "allowedBaseBranches": "main"}])
 def test_malformed_policy_fails_closed(policy):
     assert not evaluate(snapshot(), policy).authorized
 
 
-def test_unreadable_reviews_or_comments_fail_closed():
-    assert not evaluate(snapshot(comments=None), POLICY).authorized
+def test_retired_approver_list_is_refused():
+    # Founder ruling 2026-11-27: no approvers. A policy still naming them was
+    # written for another contract and fails closed.
+    decision = evaluate(snapshot(), {**POLICY, "authorizedApprovers": ["fixture-founder"]})
+    assert not decision.authorized
+    assert any("retired" in r for r in decision.reasons)
+
+
+def test_empty_allowlist_switches_unattended_landing_off():
+    assert not evaluate(snapshot(), {**POLICY, "unattendedPaths": []}).authorized
 
 
 def test_cli_exit_codes(tmp_path):
@@ -405,10 +273,18 @@ def test_cli_exit_codes(tmp_path):
     assert broken.returncode == 2
 
 
-def test_checked_in_policy_is_fail_closed():
+def test_checked_in_policy_is_the_narrow_default():
     policy = json.loads((ROOT / ".github" / "merge-authorization.json").read_text(encoding="utf-8"))
-    assert policy["authorizedApprovers"] == []
-    assert not evaluate(snapshot(), policy).authorized
+    assert "authorizedApprovers" not in policy
+    assert policy["allowedBaseBranches"] == ["main"]
+    assert evaluate(snapshot(), policy).authorized
     # Same protected list as the code default (the policy can only widen it).
     assert set(DEFAULTPROTECTEDPATHS) <= set(policy["protectedPaths"])
     assert policy["unattendedPaths"] == ["tests/test_*.py", "tests/**/test_*.py"]
+
+
+def test_checked_in_limit_keeps_the_previous_under_twenty_rule():
+    policy = json.loads((ROOT / ".github" / "merge-authorization.json").read_text(encoding="utf-8"))
+    files = [f"tests/test_f{i}.py" for i in range(20)]
+    assert not evaluate(snapshot(files=files, changedFiles=20), policy).authorized
+    assert evaluate(snapshot(files=files[:19], changedFiles=19), policy).authorized

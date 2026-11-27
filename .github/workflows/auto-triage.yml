@@ -68,8 +68,8 @@ jobs:
   # Bot proposals are no longer merged from a body-parsed "Evidence Score"
   # (issue #2175): the PR body is contributor-controlled content, and this job
   # runs under pull_request_target with a write token. Every bot proposal is
-  # routed for review; unattended landing goes only through the SHA-bound
-  # authorization gate in auto-merge-small-prs.yml (registry/** is a protected
+  # routed for review; unattended landing goes only through the policy
+  # gate in auto-merge-small-prs.yml (registry/** is a protected
   # surface there, so these PRs need a human merge).
   route-bot-proposal:
     needs: classify

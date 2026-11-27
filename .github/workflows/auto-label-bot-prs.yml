@@ -53,8 +53,8 @@ jobs:
             const labelsToAdd = [label];
             // Provenance labels only. A body signature records who/what
             // authored the PR; it never authorizes landing it (issue #2175),
-            // so 'auto-merge' is no longer added here. Unattended landing needs
-            // a SHA-bound grant (see auto-merge-small-prs.yml).
+            // so 'auto-merge' is no longer added here. Unattended landing is
+            // decided only by the default-branch policy (auto-merge-small-prs.yml).
             // DECISION PENDING (founder): 'skip-scope-check' is still granted
             // from the body signature; see the #2175 handoff.
             if (label === 'jules' || label === 'codex') {

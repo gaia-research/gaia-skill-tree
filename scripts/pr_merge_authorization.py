@@ -1,38 +1,33 @@
 """Unattended PR merge authorization gate (issue #2175).
 
-Separates WHO/WHAT AUTHORED a pull request (provenance: bot body signatures,
-provenance labels) from WHO AUTHORIZED THIS EXACT HEAD SHA TO LAND.
+Provenance (bot body signatures, provenance labels, the PR author) never
+authorizes a merge, and there are no approver grants: founder ruling
+2026-11-27 ("I dont like the idea of having approvers as I'm the only
+maintainer"). Unattended merge authority comes ONLY from the default-branch
+policy file the founder controls:
 
-Provenance never authorizes. The only grants are made by a GitHub-authenticated
-account listed in the base-branch policy file, bound to the PR's current head
-SHA:
+  * every changed path, including the old path of a rename, matches the
+    policy's unattended allowlist (default: ``test_*.py`` modules under
+    tests/) and none matches the protected list (built-in list always added);
+  * at most ``maxChangedFiles`` files, at least one;
+  * the base branch is listed in ``allowedBaseBranches`` and carries a
+    platform-enforced required-status-checks rule (repository ruleset);
+  * the PR is open, not a draft, and from this repository (no forks).
 
-  * an APPROVED pull-request review whose ``commit_id`` equals the head SHA, or
-  * a PR comment ``/merge-authorize <40-hex head sha>``.
-
-Commands count only as the first line of a comment, and a comment grant from
-the PR's own author is ignored (agents act as that account). A later ``/merge-revoke``
-comment or CHANGES_REQUESTED review withdraws that approver's grant, and any
-approver's withdrawal vetoes the merge. A DISMISSED review on the head SHA is a
-sticky veto (its dismissal time is not exposed). Removing the approver from the
-policy file withdraws every grant they made. A new commit makes every grant
-stale, because grants name the SHA they cover.
-
-Every changed path, including the old path of a rename, must be inside the
-policy's unattended allowlist (default: ``test_*.py`` modules under tests/) and outside the built-in
-protected list. Every unknown or missing input fails closed. The gate only
-decides; it never merges, labels, edits or promotes a draft. Callers must
-re-run it on a fresh snapshot immediately before the merge write and merge
-with ``--match-head-commit``.
+Everything else is simply not auto-merged; it waits for the founder's manual
+merge. Every unknown or missing input fails closed. The gate only decides; it
+never merges, labels, edits or promotes a draft. Callers must re-run it on a
+fresh snapshot (with the policy re-read from the default branch) immediately
+before the merge write, pass ``--expect-head``/``--expect-base`` from the first
+evaluation, and merge with ``--match-head-commit``.
 
 Usage (CI)::
 
     python scripts/pr_merge_authorization.py --api-dir DUMPS \
-        --policy policy.json [--expect-head SHA]
+        --policy policy.json [--expect-head SHA] [--expect-base BRANCH]
 
-where DUMPS holds raw ``gh api`` responses (pr.json, files.json,
-reviews.json, comments.json, rules.json). ``--snapshot FILE`` accepts an
-already-assembled snapshot instead.
+where DUMPS holds raw ``gh api`` responses (pr.json, files.json, rules.json).
+``--snapshot FILE`` accepts an already-assembled snapshot instead.
 
 Exit 0 = authorized (decision JSON on stdout); exit 1 = refused; exit 2 =
 unusable input. All three print a single JSON decision line.
@@ -48,16 +43,8 @@ from pathlib import Path
 from typing import Any, Mapping
 
 SHAPATTERN = re.compile(r"^[0-9a-f]{40}$")
-# Commands count only as the FIRST line of a comment, matching the workflow
-# trigger (`startsWith(body, '/merge-authorize')`); quoting or documenting the
-# syntax further down a comment, or in a code block, is not a command.
-# Case-insensitive, like the workflow's startsWith(); revocation must never be
-# lost to autocapitalisation.
-AUTHORIZECOMMAND = re.compile(r"^/merge-authorize[ \t]+([0-9a-fA-F]{40})[ \t]*$", re.IGNORECASE)
-REVOKECOMMAND = re.compile(r"^/merge-revoke\b", re.IGNORECASE)
-
-# Same-timestamp events: a withdrawal always sorts last, so it wins a tie.
-KINDRANK = {"grant": 0, "stale": 1, "revoke": 2}
+# File-list statuses that must carry `previous_filename`.
+RENAMESTATUSES = ("renamed", "copied")
 
 # GitHub itself must enforce status checks on the base branch, through a
 # repository RULESET (classic branch protection is not visible to the rules
@@ -116,21 +103,19 @@ class Decision:
     authorized: bool
     reasons: list[str] = field(default_factory=list)  # blocking reasons
     headSha: str | None = None
-    approvedBy: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)  # informational only
 
     def toJson(self) -> str:
         return json.dumps({
             "authorized": self.authorized,
             "headSha": self.headSha,
-            "approvedBy": self.approvedBy,
             "reasons": self.reasons,
             "notes": self.notes,
         }, sort_keys=True)
 
 
 def refuse(reasons: list[str], headSha: str | None = None, notes: list[str] | None = None) -> Decision:
-    return Decision(False, reasons, headSha, [], notes or [])
+    return Decision(False, reasons, headSha, notes or [])
 
 
 def globRegex(pattern: str) -> re.Pattern[str]:
@@ -172,10 +157,10 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
     if not isinstance(raw, Mapping):
         return None, ["policy is missing or not an object"]
     problems: list[str] = []
-    approvers = raw.get("authorizedApprovers")
-    if not isinstance(approvers, list) or not all(isinstance(a, str) and a.strip() for a in approvers):
-        problems.append("policy.authorizedApprovers must be a list of GitHub logins")
-        approvers = []
+    if "authorizedApprovers" in raw:
+        # Retired by founder ruling 2026-11-27: a policy that still names
+        # approvers was written for a different contract; refuse it.
+        problems.append("policy.authorizedApprovers is retired; there are no approver grants")
     bases = raw.get("allowedBaseBranches", ["main"])
     if not isinstance(bases, list) or not all(isinstance(b, str) and b for b in bases):
         problems.append("policy.allowedBaseBranches must be a list of branch names")
@@ -197,7 +182,6 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
     if problems:
         return None, problems
     return {
-        "authorizedApprovers": {a.strip().lower() for a in approvers},
         "allowedBaseBranches": set(bases),
         "maxChangedFiles": maxFiles,
         "protectedPaths": protected,
@@ -205,115 +189,8 @@ def loadPolicy(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
     }, []
 
 
-def login(entity: Any) -> str | None:
-    if isinstance(entity, Mapping):
-        user = entity.get("user") if "user" in entity else entity.get("author")
-        if isinstance(user, Mapping) and isinstance(user.get("login"), str):
-            return user["login"].lower()
-    return None
-
-
-def firstLine(body: str) -> str:
-    return body.replace("\r\n", "\n").replace("\r", "\n").split("\n", 1)[0]
-
-
-def collectGrants(snapshot: Mapping[str, Any], approvers: set[str], headSha: str,
-                  prAuthor: str | None = None) -> tuple[set[str], list[str], list[str]]:
-    """Return (granted approvers, blocking vetoes, notes).
-
-    The latest event per trusted approver decides that approver's position.
-    Any approver whose latest position is a withdrawal vetoes the merge, so one
-    approver cannot override another's objection. A DISMISSED review on the
-    current head is a sticky veto: GitHub keeps the review's original
-    submitted_at, so its dismissal time cannot be ordered against later
-    events; re-authorizing needs a new commit.
-    """
-    reviews = snapshot.get("reviews")
-    comments = snapshot.get("comments")
-    if not isinstance(reviews, list) or not isinstance(comments, list):
-        return set(), ["reviews or comments could not be read; authorization is unknown"], []
-
-    events: list[tuple[str, str, str]] = []  # (timestamp, approver, kind)
-    vetoes: list[str] = []
-    notes: list[str] = []
-    for review in reviews:
-        who = login(review)
-        if who not in approvers or not isinstance(review, Mapping):
-            continue
-        when = review.get("submitted_at")
-        state = review.get("state")
-        if not isinstance(when, str) or not isinstance(state, str):
-            continue
-        onHead = review.get("commit_id") == headSha
-        body = review.get("body")
-        # "/merge-revoke" as the first line of any review (including a
-        # comment-only review) withdraws, like the issue-comment form.
-        if isinstance(body, str) and REVOKECOMMAND.match(firstLine(body)):
-            events.append((when, who, "revoke"))
-            continue
-        if state == "APPROVED":
-            kind = "grant" if onHead else "stale"
-        elif state == "CHANGES_REQUESTED":
-            kind = "revoke"
-        elif state == "DISMISSED":
-            # Off-head dismissals are usually GitHub's own "dismiss stale
-            # approvals on push": the approval was stale, not an objection.
-            if not onHead:
-                kind = "stale"
-            else:
-                vetoes.append(f"a review by {who} on this head SHA was dismissed")
-                kind = "revoke"
-        else:
-            continue
-        events.append((when, who, kind))
-
-    for comment in comments:
-        who = login(comment)
-        if who not in approvers or not isinstance(comment, Mapping):
-            continue
-        when = comment.get("created_at")
-        body = comment.get("body")
-        if not isinstance(when, str) or not isinstance(body, str):
-            continue
-        line = firstLine(body)
-        # Revocations count however they were made: honouring one fails safe.
-        if REVOKECOMMAND.match(line):
-            events.append((when, who, "revoke"))
-            continue
-        # Any edited comment by an approver is treated as a withdrawal at its
-        # creation time: an edit could have erased a revocation (it keeps the
-        # approver's login and created_at). Deleted comments cannot be seen;
-        # see the handoff.
-        if comment.get("updated_at") != when:
-            events.append((when, who, "revoke"))
-            notes.append(f"an edited comment by {who} is treated as a withdrawal")
-            continue
-        match = AUTHORIZECOMMAND.match(line)
-        if not match:
-            continue
-        # Not a grant if posted through a GitHub App on the approver's behalf.
-        if comment.get("performed_via_github_app") is not None:
-            notes.append(f"ignored a /merge-authorize comment posted through an app for {who}")
-            continue
-        # The account that opened the PR (including agents acting as that
-        # account) cannot authorize it; GitHub already forbids self-approval
-        # by review, and the comment path must not reopen that door.
-        if prAuthor is None or who == prAuthor:
-            notes.append(f"ignored a /merge-authorize comment by the pull request's own author ({who})" if who == prAuthor
-                         else "ignored a /merge-authorize comment: pull request author is unknown")
-            continue
-        events.append((when, who, "grant" if match.group(1).lower() == headSha else "stale"))
-
-    latest: dict[str, str] = {}
-    for when, who, kind in sorted(events, key=lambda e: (e[0], KINDRANK[e[2]])):
-        latest[who] = kind
-    granted = {who for who, kind in latest.items() if kind == "grant"}
-    vetoes += [f"{who} withdrew authorization" for who, kind in sorted(latest.items()) if kind == "revoke"]
-    notes += [f"grant from {who} is stale (covers another commit)" for who, kind in sorted(latest.items()) if kind == "stale"]
-    return granted, vetoes, notes
-
-
-def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> Decision:
+def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None,
+             expectBase: str | None = None) -> Decision:
     policy, problems = loadPolicy(rawPolicy)
     if policy is None:
         return refuse(problems)
@@ -330,6 +207,8 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
     reasons: list[str] = []
     if expectHead is not None and expectHead != headSha:
         reasons.append("head SHA changed since the previous evaluation; re-evaluate from the start")
+    if expectBase is not None and expectBase != pr.get("baseRef"):
+        reasons.append("base branch changed since the previous evaluation; re-evaluate from the start")
 
     if pr.get("state") != "open":
         reasons.append("pull request is not open")
@@ -372,21 +251,9 @@ def evaluate(snapshot: Any, rawPolicy: Any, expectHead: str | None = None) -> De
         if REQUIREDRULETYPE not in ruleTypes:
             reasons.append("base branch has no platform-enforced required-status-checks rule")
 
-    notes: list[str] = []
-    granted: set[str] = set()
-    if not policy["authorizedApprovers"]:
-        reasons.append("no approvers are authorized for unattended landing (policy list is empty)")
-    else:
-        author = pr.get("author")
-        author = author.lower() if isinstance(author, str) and author else None
-        granted, vetoes, notes = collectGrants(snapshot, policy["authorizedApprovers"], headSha, author)
-        reasons.extend(vetoes)
-        if not granted:
-            reasons.append("no current authorization from a trusted approver covers this head SHA")
-
     if reasons:
-        return refuse(reasons, headSha, notes)
-    return Decision(True, [], headSha, sorted(granted), notes)
+        return refuse(reasons, headSha)
+    return Decision(True, [], headSha)
 
 
 def readApiDump(path: Path) -> Any:
@@ -404,9 +271,9 @@ def readApiDump(path: Path) -> Any:
 def buildSnapshot(apiDir: Path) -> dict[str, Any]:
     """Assemble the gate snapshot from raw API dumps written by the workflow.
 
-    Files: pr.json, files.json, reviews.json, comments.json, rules.json. Built
-    here, not with `jq --argjson`, so large comment threads cannot exceed the
-    kernel argument-size limit, and rename sources are kept.
+    Files: pr.json, files.json, rules.json. Built here, not with
+    `jq --argjson`, so large file lists cannot exceed the kernel
+    argument-size limit, and rename sources are kept.
     """
     pr = readApiDump(apiDir / "pr.json")
     files = readApiDump(apiDir / "files.json")
@@ -414,8 +281,6 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
         "pullRequest": None,
         "files": None,
         "previousFiles": None,
-        "reviews": readApiDump(apiDir / "reviews.json"),
-        "comments": readApiDump(apiDir / "comments.json"),
         "baseRules": readApiDump(apiDir / "rules.json"),
     }
     if isinstance(pr, Mapping):
@@ -431,11 +296,14 @@ def buildSnapshot(apiDir: Path) -> dict[str, Any]:
             "baseRepo": baseRepo.get("full_name"),
             "baseRef": base.get("ref"),
             "changedFiles": pr.get("changed_files"),
-            "author": (pr.get("user") or {}).get("login") if isinstance(pr.get("user"), Mapping) else None,
         }
     if isinstance(files, list) and all(isinstance(f, Mapping) and isinstance(f.get("filename"), str) for f in files):
         snapshot["files"] = [f["filename"] for f in files]
-        snapshot["previousFiles"] = [f["previous_filename"] for f in files if isinstance(f.get("previous_filename"), str)]
+        # A renamed (or copied) entry without its source path cannot be
+        # checked against the protected list: leave previousFiles unknown so
+        # the gate refuses instead of treating the list as complete.
+        if not any(f.get("status") in RENAMESTATUSES and not isinstance(f.get("previous_filename"), str) for f in files):
+            snapshot["previousFiles"] = [f["previous_filename"] for f in files if isinstance(f.get("previous_filename"), str)]
     return snapshot
 
 
@@ -446,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--api-dir", dest="apiDir", type=Path, help="directory of raw gh api dumps")
     parser.add_argument("--policy", required=True, type=Path)
     parser.add_argument("--expect-head", dest="expectHead")
+    parser.add_argument("--expect-base", dest="expectBase")
     args = parser.parse_args(argv)
     try:
         policy = json.loads(args.policy.read_text(encoding="utf-8"))
@@ -453,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(refuse([f"input could not be read: {type(exc).__name__}"]).toJson())
         return 2
-    decision = evaluate(snapshot, policy, args.expectHead)
+    decision = evaluate(snapshot, policy, args.expectHead, args.expectBase)
     print(decision.toJson())
     return 0 if decision.authorized else 1
 
