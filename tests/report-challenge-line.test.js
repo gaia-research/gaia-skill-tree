@@ -3,22 +3,22 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync('docs/named/report.html', 'utf8');
-const start = html.indexOf('function renderChallengeLine(skill)');
-const end = html.indexOf('/* ── Main ── */', start);
-assert.ok(start > 0 && end > start, 'renderChallengeLine found in report.html');
-const fnSource = html.slice(start, end);
+// The dossier's challenge line is drawn by docs/js/atlas-dossier.js. It is a pure function of
+// the projection the shared fail-closed reader returns, so it is exercised here directly.
+function load() {
+  const sandbox = { console, URL, Promise, Math, JSON, encodeURIComponent };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  for (const name of ['atlas-core.js', 'atlas-dossier.js']) {
+    vm.runInContext(fs.readFileSync('docs/js/' + name, 'utf8'), sandbox, { filename: name });
+  }
+  return sandbox.GaiaAtlasDossier;
+}
+
+const dossier = load();
 
 function run(res) {
-  const el = { innerHTML: '' };
-  const window = {
-    GAIA_VERSION: 'test',
-    GaiaChallenges: { load: () => Promise.resolve(res) },
-  };
-  const context = { window, document: { getElementById: () => el }, encodeURIComponent, Promise };
-  vm.runInNewContext(fnSource + '; this.renderChallengeLine = renderChallengeLine;', context);
-  context.renderChallengeLine({ id: 'octo/skill' });
-  return new Promise((resolve) => setImmediate(() => resolve(el.innerHTML)));
+  return Promise.resolve(dossier.challengeLine(res, 'octo/skill', '../trust/challenges/').text);
 }
 
 const review = { subjectId: 'octo/skill' };
