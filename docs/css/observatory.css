@@ -5,3 +5,7 @@
 @media (min-width:768px){.observatory{padding-top:8rem}.obs-selectors{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:960px){.obs-stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem)}}
 @media (prefers-reduced-motion:reduce){.obs-rotor,.obs-dome::before{transition:none}}
+
+/* The A5 alone responds to a fine pointer; the dome geometry stays fixed. */
+.obs-keystone img{transform:perspective(700px) rotateX(var(--seal-tilt-x,0deg)) rotateY(var(--seal-tilt-y,0deg));transition:transform 180ms ease-out}
+@media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.obs-keystone img{transform:none;transition:none}}

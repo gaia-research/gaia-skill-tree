@@ -14,6 +14,26 @@
   var poster = document.getElementById('room-poster');
   var seal = document.getElementById('obs-seal');
   var current = 'tree', rotation = 0;
+  // Only the seal tilts: the floor and its apertures remain one rigid plane.
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function resetTilt() {
+    seal.style.removeProperty('--seal-tilt-x');
+    seal.style.removeProperty('--seal-tilt-y');
+  }
+  function motionChanged() { if (!finePointer.matches || reducedMotion.matches) resetTilt(); }
+  dome.addEventListener('pointermove', function (event) {
+    if (!finePointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
+    var rect = dome.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    var y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    seal.style.setProperty('--seal-tilt-x', (-y * 6).toFixed(2) + 'deg');
+    seal.style.setProperty('--seal-tilt-y', (x * 6).toFixed(2) + 'deg');
+  }, { passive: true });
+  dome.addEventListener('pointerleave', resetTilt);
+  if (finePointer.addEventListener) finePointer.addEventListener('change', motionChanged);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionChanged);
   function setWorld(world) {
     var stem = base + seals[world === 'arbor' ? 'arbor' : 'ygg'];
     seal.srcset = stem + '-112.webp 112w, ' + stem + '-192.webp 192w, ' + stem + '-320.webp 320w';
