@@ -28,11 +28,11 @@ Trust outranks throughput.
 1. **Website pass 3:** when Atlas checkpoints → capped Terra on its code diff (`pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p "…only your final message is captured…"`, 10-min cap; hung run at 0% CPU = kill) → Atlas fixes per its decision ledger → **Lead's own visual pass** (playwright in `/tmp/lead-look`, `pass2.mjs` pattern; check the methodology page math, Codex split, dossier zoom views and drag direction, 3D hover linking, random button, balanced 5★, author/slash labels, 6★ empty Apex, performance numbers) → merge the PR into cosmetics.
 2. **Land the website early (founder rulings 06:15 and 06:25):** `.github/merge-authorization.json` ships **unchanged** (founder 06:25: test-only allowlist as built; do NOT set `[]`) → update aggregate **#2537** body (cosmetics → `main`; every lane, receipts, Entrypoints) → mark ready → **main CI green** (fix whatever main-only checks find, on cosmetics) → Lead merges #2537 (merge commit). Cosmetics is auto-deleted. Then merge `main` into `dev/november-2026-meta` and tell the Pi lead. Confirm gaiaskilltree.com serves the new site, then comment on marketing-tasks #315 that it is live.
 3. **Phase II:** follow the Pi lead's checkpoints; merge its `review/meta/*` PRs into meta after Terra and the Lead's independent zero-delta check (generated index + leaderboard diff). When `holds.json` is packet-ready, build the **founder decision packet as local HTML** (never a claude.ai Artifact; founder rulings 2026-11-06/08), one card per group with recommendation and options, never pre-selected; record answers verbatim before acting.
-4. **Wave 2A:** untouched. The Lead recommended dropping the Termux runner steps (hold as decisions); the founder has not answered.
+4. **Wave 2A:** runner steps **dropped by the founder (06:30)**; nothing to run.
 5. **If Pi runs out:** fallback roster (founder 06:15): in-harness Opus/Sonnet/Haiku subagents, effort low/medium/high only (never xhigh); the Lead leads Phase II directly from the Pi lead's handoff.
 6. **After 2026-12-01T00:00:00Z** (08:00 PHT): conductor `--resume` to seal `final`; then Phase III (publication).
 
-**Open founder decisions:** Wave 2A runner steps; the five 1★ rows published in ledger/leaderboard JSON; Rive R1 branding (parked); Hell hue amber vs rose; E-COND size flag; gaia-research #344 location clause; all 70 Phase II holds (packet pending).
+**Open founder decisions:** Rive R1 branding and Blender continuation (paused as open issues #2483, #2463); Hell hue amber vs rose; E-COND size flag; gaia-research #344 location clause; all 70 Phase II holds (packet pending).
 
 ## PAUSED — 2026-11-26 ~17:45 PST (founder: "Pause now.") — **RESUMED 2026-11-27 ~00:25 PST: full roster, two Agy lanes (see Founder rulings)**
 
@@ -354,6 +354,15 @@ Lead reading, applied:
 Asked to scope it, the founder chose **"Website landing only"** — option text: "Land the website on main after pass 3 with no further look from you; #2539's unattended policy ships exactly as built (test-only allowlist, no change to []). Phase II holds, demotions and Wave 2A still wait for you."
 
 Lead reading, applied: **supersedes the Lead's 06:15 conservative choice.** `.github/merge-authorization.json` lands unchanged (test-only unattended allowlist as built in #2539). The website lands on `main` after pass 3 (Terra, Lead visual pass, main CI green) with no further founder look. Phase II holds, demotions and Wave 2A remain founder decisions.
+
+**2026-11-28 ~06:30 PST, in session:**
+
+> drop termux, continue on your own. 5 1 star rows stay in public. rive and blender paused as open issues for continuation when I feel like it.
+
+Lead reading, applied:
+- **Wave 2A runner steps dropped.** `verify:cec3dbdfa8d9:2` and the queued `python-package` build are not run; the 03:50 authority is withdrawn unused; no Termux route is needed. The Steward ledger stays as it is (never written back). The three escalated builds remain governance holds; P2-META updates HOLD-078..080 to "dropped by founder 2026-11-28" for the two runner steps. "Continue on your own": the Lead carries on without waiting for the founder.
+- **The five grade-clamped 1★ rows stay in the public ledger/leaderboard JSON.** Generators unchanged; the pages keep not drawing them.
+- **Rive (#2483) and Blender (#2463) paused as open issues** for the founder to continue later; resume notes posted on both issues. Their delivered assets stay merged in cosmetics.
 
 ## Lane ledger
 
