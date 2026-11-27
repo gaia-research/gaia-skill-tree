@@ -1,0 +1,17 @@
+{
+  "id": "test-automation",
+  "name": "Test Automation",
+  "type": "basic",
+  "description": "Automated verification of software behavior through repeatable test suites.",
+  "prerequisites": [],
+  "evidence": [
+    {
+      "type": "peer-review",
+      "source": "https://github.com/gaia-research/fixtures/blob/main/reviews/test-automation.md",
+      "reviewers": 3,
+      "evaluator": "maintainer",
+      "date": "2026-09-20",
+      "notes": "Independent reviewer walkthrough."
+    }
+  ]
+}
