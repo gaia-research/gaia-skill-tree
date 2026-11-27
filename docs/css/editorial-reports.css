@@ -20,6 +20,11 @@
 .editorial-weekly .reports-row .rr-meta > span:first-child { display: none; }
 .editorial-meta .meta-report-card::after { content: 'Meta report'; grid-column: 3; grid-row: 1; color: var(--muted); font: .8rem/1.5 var(--font-mono); }
 .editorial-meta .meta-report-card { grid-template-columns: 9rem minmax(0, 1fr) auto; }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type { border-top: 2px solid var(--apex-gold); padding-block: 2rem; }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type::after { content: 'Latest meta report'; color: var(--text); }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type .meta-report-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.editorial-trending .trending-cards, .editorial-trending .ascended-list, .editorial-trending .contested-list { gap: 0; }
+.editorial-trending .trending-card, .editorial-trending .ascended-card, .editorial-trending .contested-bucket { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 1.5rem 0; }
 html[data-world="arbor"] .editorial-header h1, html[data-world="arbor"] .editorial-meta .meta-report-title, html[data-world="arbor"] .editorial-weekly .rr-title { font-family: var(--font-body); font-stretch: 75%; font-weight: 600; }
 @media (max-width: 700px) {
   .editorial-weekly .reports-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }

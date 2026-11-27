@@ -17,13 +17,26 @@
     var root = new URL('../', source.src);
     var header = document.createElement('div');
     header.className = 'editorial-header';
-    header.innerHTML = '<p class="editorial-plate">Signals <span aria-hidden="true"> / </span> The ledger, explained</p>' +
-      '<h1>Reports</h1><p class="editorial-intro">Reports explain a shift. The changelog lists every skill change behind them, newest first.</p>' +
-      '<a class="editorial-changelog" href="' + new URL('changelog/', root).href + '">Full changelog of skills →</a>' +
-      '<nav class="editorial-families" aria-label="Report families">' +
-      [['meta', 'meta.html', 'Meta reports'], ['weekly', 'reports/', 'Weekly'], ['trending', 'trending/', 'Trending']].map(function (item) {
-        return '<a href="' + new URL(item[1], root).href + '"' + (family === item[0] ? ' aria-current="page"' : '') + '>' + item[2] + '</a>';
-      }).join('') + '</nav>';
+    function add(parent, tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+    var plate = add(header, 'p', 'editorial-plate', 'Signals ');
+    add(plate, 'span', '', ' / ').setAttribute('aria-hidden', 'true');
+    plate.appendChild(document.createTextNode(' The ledger, explained'));
+    add(header, 'h1', '', 'Reports');
+    add(header, 'p', 'editorial-intro', 'Reports explain a shift. The changelog lists every skill change behind them, newest first.');
+    add(header, 'a', 'editorial-changelog', 'Full changelog of skills →').href = new URL('changelog/', root).href;
+    var nav = add(header, 'nav', 'editorial-families');
+    nav.setAttribute('aria-label', 'Report families');
+    [['meta', 'meta.html', 'Meta reports'], ['weekly', 'reports/', 'Weekly'], ['trending', 'trending/', 'Trending']].forEach(function (item) {
+      var link = add(nav, 'a', '', item[2]);
+      link.href = new URL(item[1], root).href;
+      if (family === item[0]) link.setAttribute('aria-current', 'page');
+    });
     hero.insertBefore(header, hero.firstChild);
 
     if (family === 'weekly') {
@@ -34,12 +47,9 @@
         var date = document.createElement('span');
         date.className = 'editorial-date';
         date.textContent = meta.firstElementChild ? meta.firstElementChild.textContent : '';
-        var label = document.createElement('span');
-        label.className = 'editorial-family';
-        label.textContent = 'Weekly report';
         row.insertBefore(date, title);
-        row.insertBefore(label, meta);
-        title.firstElementChild.textContent = 'Weekly report · ' + title.firstElementChild.textContent;
+        title.setAttribute('aria-label', 'Weekly report ' + date.textContent);
+        if (title.firstElementChild) title.firstElementChild.textContent = 'Weekly report';
       });
     }
   }
