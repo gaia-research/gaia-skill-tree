@@ -103,11 +103,7 @@
 .atlas .pn a:hover { border-color: var(--line-2); background: var(--accent-wash); }
 .atlas .pn a.nx { text-align: right; align-items: flex-end; }
 .atlas.docs-article { --tier-basic: var(--accent-ink); --surface-hover: var(--panel-2); --font-mono: var(--f-hud); }
-@media (max-width: 760px) { .atlas .art { padding-block: 1rem 4rem; } .atlas .pn { grid-template-columns: 1fr; } }
-/* The article shell is static HTML (no view), so it restates the page-shell rules that
-   atlas.css keys on main[data-atlas-page]. */
-main.docs-article { max-width: none; margin: 0; padding: var(--gaia-nav-height, 60px) 0 0; width: 100%; min-height: 60vh; background: var(--ground); }
-body:has(main.docs-article) { background: var(--ground); }
+@media (max-width: 760px) { .atlas .art { padding-block: 2rem 4rem; } .atlas .pn { grid-template-columns: 1fr; } }
 .atlas .prose .faq-question-text { flex: 1; min-width: 0; text-align: left; }
 @media (max-width: 1100px) { .atlas .prose .toc-inline { display: block; } }
 .atlas .prose .section { padding-block: 0; }

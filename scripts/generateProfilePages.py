@@ -1345,6 +1345,10 @@ def prerender_pages(out_dir: Path) -> bool:
             continue
         before, rest = text.split(ATLAS_START, 1)
         after = rest.split(ATLAS_END, 1)[1]
+        # The render's snapshot stamp on <main> travels with the render it describes.
+        stamp = re.search(r'<main\b[^>]*?(\sdata-snapshot="[^"]*")', committed.read_text(encoding="utf-8"))
+        if stamp and "data-snapshot=" not in before:
+            before = re.sub(r'(<main\b[^>]*)>(?![\s\S]*<main\b)', lambda m: m.group(1) + stamp.group(1) + ">", before, count=1)
         page.write_text(before + ATLAS_START + region + ATLAS_END + after, encoding="utf-8")
     return False
 

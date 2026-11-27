@@ -38,7 +38,8 @@
 
 /* The page host. Legacy element rules in styles.css (main, section, h1, h2, pre,
    table) are neutralised inside it; atlas components set their own. */
-main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-height, 60px) 0 0; width: 100%; min-height: 60vh; background: var(--ground); }
+/* .atlas-static: a hand-written page in the atlas shell with no view behind it (404, the /en/ articles). */
+main[data-atlas-page], main.atlas-static { max-width: none; margin: 0; padding: var(--gaia-nav-height, 60px) 0 0; width: 100%; min-height: 60vh; background: var(--ground); }
 .atlas section { max-width: none; margin: 0; padding: 0; }
 .atlas h1, .atlas h2, .atlas h3, .atlas h4, .atlas p { margin: 0; }
 .atlas h1 span, .atlas h1 em { border-bottom: 0; padding-bottom: 0; font-style: inherit; font-weight: inherit; color: inherit; }
@@ -392,4 +393,19 @@ main[data-atlas-page] { max-width: none; margin: 0; padding: var(--gaia-nav-heig
 }
 
 /* A redesigned page stands on its world's ground from the first paint. */
-body:has(main[data-atlas-page]) { background: var(--ground); }
+body:has(main[data-atlas-page]), body:has(main.atlas-static) { background: var(--ground); }
+
+/* ── Quiet states (board: States.dc.html) ───────────────────────────────
+   Loading keeps the shape of what is coming; a failed live read names the snapshot it
+   fell back to. Empty search and the Arbor "unknown" mark live with their pages above. */
+@keyframes atlas-shimmer { from { background-position: -320px 0; } to { background-position: 320px 0; } }
+.atlas .sk { height: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--panel) 0%, var(--panel-2) 50%, var(--panel) 100%); background-size: 640px 100%; animation: atlas-shimmer 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .atlas .sk { animation: none; } }
+.atlas .stale { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; margin-top: 1.25rem; padding: .9rem 1.1rem; border: 1px solid color-mix(in oklch, var(--ev-gold) 28%, transparent); background: color-mix(in oklch, var(--ev-gold) 6%, transparent); border-radius: 8px; }
+.atlas .stale svg { color: var(--ev-gold); }
+.atlas .stale-body { display: flex; flex-direction: column; gap: .15rem; }
+.atlas .stale-body b { font-weight: 600; color: var(--ink); }
+@media (max-width: 640px) { .atlas .stale { grid-template-columns: auto minmax(0, 1fr); } .atlas .stale .btn { grid-column: 1 / -1; justify-self: start; } }
+.atlas .lost { min-height: 62vh; display: flex; flex-direction: column; gap: 1.1rem; justify-content: center; padding-block: 4rem 6rem; }
+.atlas .lost > * { max-width: 46rem; }
+.atlas .lost .small { max-width: 46ch; }

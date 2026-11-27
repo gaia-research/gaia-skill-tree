@@ -105,3 +105,13 @@
 @media (max-width: 760px) { .atlas .idx-row { grid-template-columns: minmax(0, 1fr) auto; } .atlas .idx-row .starless, .atlas .idx-row .handle { display: none; } }
 .atlas .idx-row > * { justify-self: start; text-align: left; max-width: 100%; }
 .atlas .idx-row > .rk { justify-self: end; }
+
+/* Loading: a dossier address shows the dossier's shape until its record arrives, not the index. */
+.atlas .dossier-pending { display: none; flex-direction: column; gap: 1.5rem; padding-block: 3rem 6rem; min-height: 60vh; }
+main[data-pending] > .dossier-pending { display: flex; }
+main[data-pending] > :not(.dossier-pending) { display: none; }
+.atlas .sk-seal { width: 120px; height: 120px; border-radius: 12px; flex: none; }
+.atlas .sk-lines { flex: 1; }
+.atlas .sk-40 { width: 40%; } .atlas .sk-55 { width: 55%; } .atlas .sk-30 { width: 30%; }
+.atlas .sk-title { width: 70%; height: 30px; }
+.atlas .sk-meter { width: 100%; height: 10px; }

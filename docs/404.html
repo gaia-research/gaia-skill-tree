@@ -12,15 +12,10 @@
   <base href="/">
   <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="css/utility-routes.css?v=9.5.1">
-  <style>
-    .missing-branch { max-width: 54rem; min-height: 55vh; margin: auto; padding: 5rem 1.25rem 3rem; color: var(--ink, var(--text)); }
-    .missing-branch h1 { font-family: var(--d-family, var(--font-display)); font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; }
-    .missing-branch nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
-    .missing-branch nav a { min-height: 44px; }
-    .missing-branch :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    @media (min-width: 768px) { .missing-branch { padding-top: 8rem; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="stylesheet" href="css/atlas.css?v=9.5.1">
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -30,19 +25,21 @@
 }
 </script>
 </head>
-<body class="utility-route">
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
-  <main class="missing-branch">
-    <p class="ur-plate">404 · Page not found</p>
-    <h1>This branch has not grown yet</h1>
-    <p class="ur-lede">The address may have moved, or it may never have been part of the registry. Search the public skill index or return to the tree.</p>
-    <nav aria-label="Recovery links">
-      <a class="btn btn-primary" href="named/">Search skills</a>
-      <a class="btn btn-ghost" href="index.html">Back to the tree</a>
-    </nav>
-    <p class="ur-note">Renames and merges are recorded on each skill's timeline. If you followed a link to a skill, search for its name.</p>
+  <main class="atlas atlas-static">
+    <div class="wrap lost">
+      <span class="hud">404 · Page not found</span>
+      <h1 class="h1">This branch has not grown yet</h1>
+      <p class="small">The address points at a skill or page the registry does not hold. It may have been renamed, merged into another capability, or never proposed.</p>
+      <nav class="row gap-2 wrapx" aria-label="Recovery links">
+        <a class="btn btn-solid" href="named/">Search skills</a>
+        <a class="btn btn-ghost" href="index.html">Back to the tree</a>
+      </nav>
+      <p class="fine">Renames and merges are recorded on each skill's timeline. If you followed a link to a skill, search for its name.</p>
+    </div>
   </main>
   <div id="site-footer-mount"></div>
   <script src="js/site-footer.js?v=9.5.1"></script>

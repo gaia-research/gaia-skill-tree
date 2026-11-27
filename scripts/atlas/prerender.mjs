@@ -106,7 +106,22 @@ async function renderPage(file) {
     if (!next.includes(start) || !next.includes(end)) throw new Error('missing atlas markers ' + start + ' in ' + file);
     next = next.slice(0, next.indexOf(start) + start.length) + '\n' + markup.trim() + '\n' + next.slice(next.indexOf(end));
   }
+  // The registry snapshot date, for the page's own "live data did not load" fallback.
+  const stamped = tag.replace(/\s+data-snapshot="[^"]*"/, '').replace(/>$/, ' data-snapshot="' + (await snapshotDate()) + '">');
+  next = next.replace(tag, stamped);
   return { changed: next !== text, next };
+}
+
+let snapshot = null;
+/** Newest named-skill update in the registry, as the pages themselves compute it. */
+function snapshotDate() {
+  if (!snapshot) {
+    const sandbox = { console, fetch: fakeFetch, URL, Promise, Math, JSON, Date };
+    sandbox.window = sandbox;
+    loadScript('atlas-core.js').runInContext(vm.createContext(sandbox));
+    snapshot = sandbox.GaiaAtlas.registry().then((registry) => String(registry.counts.snapshot || '').slice(0, 10));
+  }
+  return snapshot;
 }
 
 let stale = 0;

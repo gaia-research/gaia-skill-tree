@@ -283,6 +283,7 @@
         });
         if (!rendered) {
           rendered = true;
+          el.removeAttribute('data-pending');
           el.setAttribute('data-atlas-live', '');
           if (view.mounted) view.mounted(api);
           Object.keys(parts).forEach(function (key) { if (parts[key].mounted) parts[key].mounted(api.parts[key]); });
@@ -310,8 +311,29 @@
       return api;
     }).catch(function (error) {
       if (typeof console !== 'undefined') console.warn('Gaia Atlas: live data unavailable, showing the built page.', error);
+      el.removeAttribute('data-pending');
+      showStale(el);
       return null;
     });
+  }
+
+  /**
+   * The live data could not be read: the built page stays, and says so. The build stamps
+   * the registry snapshot date on <main data-snapshot>, so the fallback names its date.
+   */
+  function showStale(el) {
+    if (el.querySelector('.stale')) return;
+    const snapshot = el.getAttribute('data-snapshot');
+    const note = document.createElement('div');
+    note.className = 'wrap';
+    note.innerHTML = html`<div class="stale" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L22 20H2Z" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M12 9v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <div class="stale-body"><b>The live registry did not load</b>
+          <span class="small">Showing ${snapshot ? 'the registry snapshot from ' + fmtDate(snapshot) : 'this page as it was built'}. Ranks and evidence may be out of date.</span></div>
+        <button type="button" class="btn btn-ghost">Try again</button>
+      </div>`.text;
+    note.querySelector('button').addEventListener('click', function () { window.location.reload(); });
+    el.insertBefore(note, el.firstChild);
   }
 
   function start() {
