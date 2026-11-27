@@ -1006,9 +1006,6 @@
     });
   }
 
-  // ── Scene ──────────────────────────────────────────────────────────────
-  let scene = null;
-  let chosen = null; // a subject picked through the bridge, kept across re-renders
 
   // The overlay the transition plays on, and the polite line that names the new weather.
   const weatherFxMarkup = '<p class="wx-live" aria-live="polite" data-wx-live></p><div class="wxfx" data-wxfx data-keep aria-hidden="true"><i class="fx-sheet"></i><i class="fx-sheet2"></i><i class="fx-burst"></i><i class="fx-wedge"></i><i class="fx-wedge2"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-scan"></i><i class="fx-mark"></i><b class="fx-stamp">Ultra</b></div>';

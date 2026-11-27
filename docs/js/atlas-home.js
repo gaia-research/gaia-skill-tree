@@ -444,6 +444,10 @@
     };
   }
 
+  // ── Scene ──────────────────────────────────────────────────────────────
+  let scene = null;
+  let chosen = null; // a subject picked through the bridge, kept across re-renders
+
   function sceneProps(api) {
     const host = api.el.querySelector('[data-scene]');
     return {
