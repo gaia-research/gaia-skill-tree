@@ -314,7 +314,11 @@ Lead reading, applied:
 
 > Also skill names should be showing in the 3d tree with the author+slash skill first... like before thanks
 
-Lead reading, applied: eight items triaged in `lanes/P1-WEB.founder-pass-3.md` (screenshots described there; the files were gone from the macOS temp folder before they could be copied). Atlas takes them on a fresh branch from cosmetics.
+Addendum, same pass, verbatim:
+
+> [Image #5] Named skills filter is not showing 6 stars. We do have 6 stars, just none as of the moment. I like the empty "Apex" /var/folders/lx/k6kw155s56d7l_crqplcn8nw0000gn/T/TemporaryItems/NSIRD_screencaptureui_oWujR5/Screenshot\ 2026-11-28\ at\ 6.08.52 AM.png before.
+
+Lead reading, applied: nine items (item 9: a 6★ chip on `/named/` with the earlier empty Apex plate; both screenshots saved under `founder-review/2026-11-28-pass3/`) triaged in `lanes/P1-WEB.founder-pass-3.md` (screenshots described there; the files were gone from the macOS temp folder before they could be copied). Atlas takes them on a fresh branch from cosmetics.
 
 ## Lane ledger
 

@@ -26,3 +26,13 @@ On the preview deployed from `design/nov26-atlas-pass2` @ `3f97f584b` (run 46072
 | 6 | Balance the 5★ | 3D explorer | The Unique Ultimate black hole is too big. Suite Ultimates (5★) are as big and as impressive in their own idiom; balance the two so neither dominates. |
 | 7 | Labels: author + slash skill first | 3D explorer (and the panel) | Node labels lead with the named skill as before (`author/skill` or `@author /skill`, per the previous tree on `main`), the generic capability second. |
 | 8 | Performance | 3D explorer, panel | Hover highlighting and labels must not cost frame rate: measure before and after on the lite tier and at phone size, optimise thoughtfully (neighbour maps precomputed, no per-frame allocation), record the numbers. |
+
+## Addendum (same pass, founder, verbatim)
+
+> [Image #5] Named skills filter is not showing 6 stars. We do have 6 stars, just none as of the moment. I like the empty "Apex" /var/folders/lx/k6kw155s56d7l_crqplcn8nw0000gn/T/TemporaryItems/NSIRD_screencaptureui_oWujR5/Screenshot\ 2026-11-28\ at\ 6.08.52 AM.png before.
+
+Screenshots saved: `~/gaia-archive/november-closeout-2026-11/founder-review/2026-11-28-pass3/` — `Screenshot 2026-11-28 at 6.08.23 AM.png` (Image #5: `/named/` header, filter chips `5★ · 4★ · 3★ · 2★ and below · Suite branch · Unique branch · Origin holders`, no 6★) and `Screenshot 2026-11-28 at 6.08.52 AM.png` (the earlier design's empty Apex plate: a grey seal, "Apex · 6★", "Unclaimed", "Six predicates, all at once").
+
+| # | Item | Surface | Reading |
+|---|---|---|---|
+| 9 | 6★ filter with the empty Apex state | Named skills (`/named/`) filter chips | Add a 6★ chip. 6★ exists as a rank (Apex on the Suite branch, Impossible on the Unique branch) though no skill holds it today. Selecting it shows the empty state the founder liked: the unclaimed Apex plate ("Apex · 6★ · Unclaimed · Six predicates, all at once"), drawn in the stamped system and live (it fills itself if a 6★ ever lands). Rank names per `CONTEXT.md`. |
