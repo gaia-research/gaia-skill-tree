@@ -1,6 +1,6 @@
 # P1-RIVE handoff — Rive deliverables R1–R3 (#2483)
 
-**Status: BLOCKED on one founder decision (R1 branding).** R2 is final. R3 is produced (Terra verdict below). PR #2535 is a draft against `dev/november-2026-cosmetics`; it is not merged.
+**Status: BLOCKED — R1 needs one founder decision (Rive splash branding; see founder note, ledger L3/L5).** R2 is final (no glance state; nothing drawn). R3: Terra **PASS**. PR #2535 is a draft against `dev/november-2026-cosmetics`; it is not merged.
 
 - PR: #2535 https://github.com/gaia-research/gaia-skill-tree/pull/2535
 - Branch: `design/skill-tree-redesign-rive`. HEAD is the commit that carries this file (see `git log -1`).
@@ -19,7 +19,7 @@ The workspace **Gaia Research (1661576)** is on a plan with the Rive splash scre
 
 There is no branding-free `.riv` route on this plan, and removing or suppressing the splash would get around Rive's licence terms, so the lane does not do it. **Founder decision needed:**
 
-- **(a)** Allow a plan or workspace that publishes without the splash; the lane then re-runs `rive --publish=local` (one command; the scene is unchanged).
+- **(a)** Allow a plan or workspace without the splash. The lane then exports from the editor, which keeps the state names: all three artboards in one file if that plan allows it, or one file per size otherwise. Not via `rive --publish`, which strips the names (Terra L5).
 - **(b)** Accept the splash on the lens glyph.
 - **(c)** Ship R1 as a non-Rive asset instead (out of this lane's contract).
 
@@ -35,7 +35,7 @@ The watermarked build is kept outside git: `~/Documents/gaia-rive-builds/lens-gl
     - 600 ms expo-out.
   - The real 18 and 24 artboards render pixel-identical to the committed posters and mono proof (max difference 0).
   - **No `.riv` is in git** until the founder's branding decision.
-  - Terra run 1 FAIL; run 2: see the ledger.
+  - Terra run 1 FAIL; run 2 FAIL on stripped names in the CLI build (L5). Both are escalated with branding.
 - **R2 (Milim glance):**
   - The master `milim` (2612098) was checked read-only after login.
   - It has no glance or `look_up` state, only the continuous `lookX`/`lookY` joystick.
@@ -67,7 +67,10 @@ Founder ruling 2026-11-27 ~17:35: after a Terra review, the lead decides per fin
 | L3 | Lead: the `--publish` build shows Rive branding | **Escalated to founder** (founder note above); `.riv` withdrawn from git | Verified: a ~1.5 s splash in the standard web runtime. Every route on this plan, editor export included, carries it. Branding on a site asset is the founder's call; plan or billing is not the lane's to change. |
 | L4 | Lead: why the 1.2 MB `lucy-zero.riv` is in git | **Removed from git**; SHA-256 recorded | It is a byte-identical reuse of an existing build, needed only for reference. |
 
-<!-- TERRA-LEDGER -->
+| L5 | Terra R1 run 2 (1) **blocking**: the `--publish` build has blank animation and state names; `strings` finds none of `ygg_idle` / `arbor_idle` / `to_arbor` / `to_ygg` | **Escalated with L3**; that build is already withdrawn | Confirmed: the CLI publish strips names and has no flag to keep them, while the editor export keeps them (`8c041a7d…` carries all four). Machine behaviour is correct without names, because consumers drive `isArbor` and toggles worked on all three artboards in Terra's runtime test. But the contract names the states, so this is not tolerated. The shipping build must come from a route that keeps names and all three artboards without the splash; today that needs the founder's plan decision. |
+| L6 | Terra R1 run 2 (2)–(5) non-blocking: artboards, machine, motion, colours, overlay (0.125 / 0 px), packaging, all 11 SHA-256s | **Accepted** | Independently reproduced by Terra; nothing to fix. |
+| L7 | Terra R3 run 1: **PASS**, six non-blocking notes. (1) Terra did not decompile the whole `.riv` scene. (2) The animation is `zero-idle`, not `zero_idle`. | **Accepted with tolerance** | (1) Assets are byte-identical and the master and rig scenes match canonically. The `.riv` is the rig's own build: same SHA-256 as `~/lucy/rig/project-zero/build/lucy-zero.riv`. (2) Reuse only, so no rename; consumers use `zero-idle`, as the handoff states. |
+| L8 | Process: both first Terra runs hung on the provider and were killed by the Lead | **Re-ran once each with a 10-minute cap**; both completed | Per the Lead's instruction; no further Terra loop. |
 
 ## Verification receipt
 
@@ -76,7 +79,7 @@ Founder ruling 2026-11-27 ~17:35: after a Terra review, the lead decides per fin
   - `@rive-app/canvas-advanced` for the posters, proofs and Lucy frames;
   - `@rive-app/canvas` for the splash probe.
 - `shasum -a 256` of every deliverable, listed in the receipt.
-- Terra: `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p …`; one run each on R1 run 2 and R3.
+- Terra: `pi --model openai-codex/gpt-6.1-terra --thinking high --no-session -p …` with a 10-minute cap. R1 run 2: FAIL, one blocker (L5). R3 run 1: PASS.
 
 ## Seats used
 

@@ -3,7 +3,7 @@
 Issue #2483 · campaign #2527 · lane P1-RIVE · contract `../../rive-claude-local.md`.
 Base `dev/november-2026-cosmetics`. No wiring; nothing under `docs/`.
 
-## R1 · Lens glyph morph — produced; 18/24/48 artboards now in the .riv; Terra run 2 below
+## R1 · Lens glyph morph — BLOCKED on founder decision (Rive splash on every build on this plan; CLI build strips state names). Terra run 2 FAIL ([TERRA-R1-run2.md](TERRA-R1-run2.md))
 
 - **File (outside git, withdrawn for Rive branding — see the lane handoff founder note):** `~/Documents/gaia-rive-builds/lens-glyph-publish-6a44e222.riv`, SHA-256 `6a44e222569c993632fb77c5af7073c6a314fa0d4c86ac4c5d26bb0425ff53ef` (34,191 bytes). It carries artboards `lens-glyph-48`, `lens-glyph-24` and `lens-glyph-18`, each with its own `lens` machine, plus Rive's watermark artboards. It replaces the 17 KB `8c041a7d…` export, which held only `lens-glyph-48`.
 - **How it was built:** `rive create --from-remote-file=2756381` into a scratch project, then `rive <dir> --publish=local` (CLI 1.11.0, unsigned, no scripts, watermarked per the workspace plan). The editor runtime export (MCP `export_file`, and the founder's app export, byte-identical) writes only the first artboard. The cloud file itself has all three.
@@ -74,7 +74,7 @@ Fallback poster stays the approved `milim-c7d02c8547.webp`.
 Acceptance: not applicable until a glance source exists (face test at 96 px,
 no added effects or text — nothing was added).
 
-## R3 · Lucy at rest — produced by reuse; Terra review below
+## R3 · Lucy at rest — produced by reuse; Terra run 1 PASS ([TERRA-R3-run1.md](TERRA-R3-run1.md))
 
 The go is the founder ruling in CAMPAIGN.md @ fe5fa35e7: reuse only, the existing Lucy master, zero_idle, eyes closed, no eye flare, no new art. Nothing was drawn, renamed or edited, and the master was not modified.
 
