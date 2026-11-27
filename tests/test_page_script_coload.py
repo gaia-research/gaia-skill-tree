@@ -41,7 +41,8 @@ def test_explorer_pages_are_discovered() -> None:
     # Guard against the scan silently matching nothing.
     # named/index.html left this set with the redesign: Skills links to the dossier page
     # (named/report.html) instead of opening the explorer overlay.
-    assert {"index.html", "badges/index.html", "meta.html"} <= names
+    # meta.html left with it: a meta report opens its own page.
+    assert {"index.html", "badges/index.html"} <= names
     # The contributor pages (u/) left it too: a profile links to dossier pages.
 
 
