@@ -843,7 +843,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
 
   <section id="review-showcase" class="reveal review-showcase-section" data-section="review-showcase">
     <h2>How Your Skills Get Reviewed</h2>
-    <p class="section-sub">Every contribution undergoes rigorous programmatic and contributor checks before merge, ensuring registry integrity. Click "Simulate Review" below to see it in action.</p>
+    <p class="section-sub">Every contribution undergoes rigorous programmatic and contributor checks before merge, ensuring registry integrity. "Simulate Review" below replays a scripted sample run; the skill, issue number and verdicts are illustrative, not a real submission.</p>
 
     <!-- Simulator Button Control -->
     <div class="review-sim-controls">
@@ -1568,7 +1568,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
           // Step 1: gaia init
           { delay: 300, action: () => addLocalLog("<span class='cmd'>$ gaia init</span>", "cmd") },
           { delay: 500, action: () => addLocalLog("[System] Initializing Gaia workspace...", "system") },
-          { delay: 500, action: () => addLocalLog("[System] Created `.gaia/config.json` and registry templates.", "pass") },
+          { delay: 500, action: () => addLocalLog("[System] Created `.gaia/config.toml`.", "pass") },
 
           // Step 2: gaia scan
           { delay: 800, action: () => addLocalLog("<span class='cmd'>$ gaia scan</span>", "cmd") },
@@ -1582,7 +1582,7 @@ Use https://github.com/gaia-research/gaia-skill-tree as the source of truth and 
           { delay: 600, action: () => addLocalLog("[System] Running schema validation...", "system") },
           { delay: 600, action: () => addLocalLog("[Gate g1-g3] PASS! Local schema check verified, 0 cycles.", "pass") },
           { delay: 800, action: () => addLocalLog("[System] Creating GitHub Intake Issue automatically...", "system") },
-          { delay: 800, action: () => addLocalLog("[System] Created GitHub Intake Issue #402!", "pass") },
+          { delay: 800, action: () => addLocalLog("[System] Sample: Intake Issue #402 (illustrative, nothing was submitted)", "pass") },
 
           // Step 5: Remote Reviewer Gate processes
           { delay: 1000, action: () => addRemoteLog("[GitHub] Detected Intake Issue #402: \"Intake: Add openai/swarm\"", "system") },

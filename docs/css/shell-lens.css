@@ -1041,6 +1041,14 @@
   }
 }
 
+/* Arbor: the narrow-width .btn-primary rule in styles.css paints a blue-to-purple
+   gradient; Arbor keeps the single-token primary fill used at desktop widths. */
+:root[data-world="arbor"] .btn-primary {
+  background: var(--apex-gold);
+  color: var(--bg);
+  box-shadow: 0 0 24px rgba(var(--apex-gold-rgb), .3);
+}
+
 /* Respect system reduced motion */
 @media (prefers-reduced-motion: reduce) {
   #site-nav,
