@@ -1,0 +1,558 @@
+/**
+ * atlas-core.js — the small view and data layer every redesigned page shares.
+ *
+ * One set of page templates serves two callers:
+ *   - the build (scripts/atlas/prerender.mjs, run by scripts/build_docs.py) renders
+ *     each page to real HTML from the current generated data, so a page reads,
+ *     links and indexes without JavaScript;
+ *   - the browser hydrates that HTML in place, then keeps it fresh: it re-reads the
+ *     live JSON, follows the Tree lens and runs the interactive parts.
+ *
+ * Exposes window.GaiaAtlas:
+ *   html`...`, raw(), esc()      escaped templating (every hole is escaped unless raw)
+ *   define(name, view)           register a page view
+ *   part(name, factory)          register a reusable part (used by several pages)
+ *   url(path), href(route, o)    page-relative URLs for data and navigation
+ *   load(name)                   cached read of one live generated file
+ *   registry()                   the registry read once, shaped for the pages
+ *   rankName, meterPct, fmtDate, medallion, avatar, wreath
+ *
+ * A page is <main class="atlas" data-atlas-page="NAME" data-root="../">. Pages read
+ * live generated data only (docs/graph, docs/api/v1, docs/meta). Nothing here
+ * carries a figure, a name or a ranking of its own.
+ *
+ * Load after mounts.js and site-nav.js (it reads window.GaiaTreeLens).
+ */
+(function () {
+  'use strict';
+
+  // ── Page root ──────────────────────────────────────────────────────────
+  // The prefix from this page back to the site root: '' at the root, '../' one
+  // level down. The page states it on <main data-root>, so the same value is
+  // used when the build renders the page and when the browser hydrates it.
+  const hasDom = typeof document !== 'undefined' && !!document.querySelector;
+  let pageRoot = '';
+
+  function setRoot(value) {
+    pageRoot = String(value || '');
+  }
+
+  function url(path) {
+    return pageRoot + String(path).replace(/^\//, '');
+  }
+
+  // ── Escaped templating ─────────────────────────────────────────────────
+  function Raw(text) { this.text = text; }
+  function raw(text) { return new Raw(text == null ? '' : String(text)); }
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fill(value) {
+    if (value == null) return '';
+    if (value === true || value === false) return String(value); // for aria-pressed and friends
+    if (value instanceof Raw) return value.text;
+    if (Array.isArray(value)) return value.map(fill).join('');
+    return esc(value);
+  }
+
+  /** html`<p>${text}</p>` returns a Raw; holes are escaped unless they are Raw or arrays of Raw. */
+  function html(strings) {
+    let out = strings[0];
+    for (let i = 1; i < strings.length; i++) out += fill(arguments[i]) + strings[i];
+    return new Raw(out);
+  }
+
+  // ── DOM morph ──────────────────────────────────────────────────────────
+  // Positional reconciliation. Elements keep their identity when the tag (and
+  // data-key, where given) matches, so focus, scroll, canvases and running
+  // animations survive a re-render. Nodes marked data-keep are never touched
+  // after they are first inserted: they belong to another script.
+  function sameNode(a, b) {
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType !== 1) return true;
+    if (a.tagName !== b.tagName) return false;
+    return (a.getAttribute('data-key') || '') === (b.getAttribute('data-key') || '');
+  }
+
+  function syncAttributes(from, to) {
+    const next = to.attributes;
+    for (let i = 0; i < next.length; i++) {
+      if (from.getAttribute(next[i].name) !== next[i].value) from.setAttribute(next[i].name, next[i].value);
+    }
+    const prev = from.attributes;
+    for (let i = prev.length - 1; i >= 0; i--) {
+      if (!to.hasAttribute(prev[i].name)) from.removeAttribute(prev[i].name);
+    }
+    if (from.tagName === 'INPUT' || from.tagName === 'TEXTAREA' || from.tagName === 'SELECT') {
+      const wanted = to.getAttribute('value');
+      if (wanted !== null && from.value !== wanted && document.activeElement !== from) from.value = wanted;
+      if (from.type === 'checkbox' || from.type === 'radio') from.checked = to.hasAttribute('checked');
+    }
+  }
+
+  function morphChildren(from, to) {
+    let a = from.firstChild;
+    let b = to.firstChild;
+    while (b) {
+      const nextB = b.nextSibling;
+      if (a && sameNode(a, b)) {
+        if (a.nodeType === 1) {
+          if (!a.hasAttribute('data-keep')) {
+            syncAttributes(a, b);
+            morphChildren(a, b);
+          }
+        } else if (a.nodeValue !== b.nodeValue) {
+          a.nodeValue = b.nodeValue;
+        }
+        a = a.nextSibling;
+      } else {
+        // Look ahead for a keyed match before inserting, so a keyed node moves instead of being rebuilt.
+        let found = null;
+        if (b.nodeType === 1 && b.hasAttribute('data-key')) {
+          for (let scan = a; scan; scan = scan.nextSibling) {
+            if (sameNode(scan, b)) { found = scan; break; }
+          }
+        }
+        if (found) {
+          from.insertBefore(found, a);
+          if (!found.hasAttribute('data-keep')) {
+            syncAttributes(found, b);
+            morphChildren(found, b);
+          }
+        } else {
+          from.insertBefore(b, a);
+        }
+      }
+      b = nextB;
+    }
+    while (a) {
+      const nextA = a.nextSibling;
+      from.removeChild(a);
+      a = nextA;
+    }
+  }
+
+  function morph(target, markup) {
+    const template = document.createElement('template');
+    template.innerHTML = markup instanceof Raw ? markup.text : String(markup);
+    morphChildren(target, template.content);
+  }
+
+  // ── Views ──────────────────────────────────────────────────────────────
+  /**
+   * A view is:
+   *   load:     () => Promise<data>      every live file the page reads
+   *   state:    (data) => object         initial state built from that data
+   *   render:   (state, api) => Raw      pure: the build calls it too. It may
+   *                                      instead return { slot: Raw } to fill the
+   *                                      page's [data-atlas-slot] elements, when
+   *                                      hand-kept markup sits between them
+   *   actions:  { name(api, el, event) } for elements carrying data-act="name"
+   *   inputs:   { name(api, el, event) } for data-input / data-change="name"
+   *   parts:    { key: partName | [partName, options] }
+   *   mounted:  (api) => void            browser only, once after hydration
+   *   updated:  (api, previousState)     browser only, after every later render
+   * api is { state, set(patch), world, el, parts }. A part has the same shape; its
+   * state lives at state[key], its actions are addressed as "key:name", and the
+   * page draws it with api.parts[key].render().
+   */
+  const views = {};
+  const partFactories = {};
+
+  function define(name, view) { views[name] = view; }
+  function part(name, factory) { partFactories[name] = factory; }
+
+  function buildParts(view) {
+    const out = {};
+    Object.keys(view.parts || {}).forEach(function (key) {
+      const spec = view.parts[key];
+      const name = Array.isArray(spec) ? spec[0] : spec;
+      const options = Array.isArray(spec) ? spec[1] : {};
+      if (!partFactories[name]) throw new Error('atlas part not loaded: ' + name);
+      out[key] = partFactories[name](options || {});
+    });
+    return out;
+  }
+
+  function loadAll(view, parts) {
+    const keys = Object.keys(parts);
+    return Promise.all([view.load ? view.load() : null].concat(keys.map(function (key) {
+      return parts[key].load ? parts[key].load() : null;
+    }))).then(function (results) {
+      const state = Object.assign({}, view.state ? view.state(results[0]) : {});
+      keys.forEach(function (key, i) {
+        state[key] = Object.assign({}, parts[key].state ? parts[key].state(results[i + 1]) : {});
+      });
+      return state;
+    });
+  }
+
+  function makeApi(view, parts, state, world, el, onSet) {
+    // live is false while the build renders the page and true in the browser.
+    const api = { el: el, state: state, world: world, parts: {}, ns: '', live: !!el };
+    api.set = function (patch) {
+      const previous = api.state;
+      api.state = Object.assign({}, previous, typeof patch === 'function' ? patch(previous) : patch);
+      if (onSet) onSet(previous);
+    };
+    Object.keys(parts).forEach(function (key) {
+      const scoped = {
+        el: el,
+        ns: key + ':',
+        live: !!el,
+        get world() { return api.world; },
+        get state() { return api.state[key]; },
+        set: function (patch) {
+          const current = api.state[key];
+          const next = {};
+          next[key] = Object.assign({}, current, typeof patch === 'function' ? patch(current) : patch);
+          api.set(next);
+        },
+        render: function () { return parts[key].render(api.state[key], scoped); },
+      };
+      api.parts[key] = scoped;
+    });
+    return api;
+  }
+
+  /** Build-time render of one page in the default world. Returns the markup string. */
+  function renderStatic(name, root) {
+    const view = views[name];
+    if (!view) return Promise.reject(new Error('atlas page not defined: ' + name));
+    setRoot(root);
+    const parts = buildParts(view);
+    return loadAll(view, parts).then(function (state) {
+      const api = makeApi(view, parts, state, 'ygg', null, null);
+      const out = view.render(api.state, api);
+      if (out instanceof Raw) return out.text;
+      const slots = {};
+      Object.keys(out).forEach(function (key) { slots[key] = out[key].text; });
+      return slots;
+    });
+  }
+
+  /** Browser: hydrate the prerendered page, then keep it live. */
+  function hydrate(el) {
+    const view = views[el.getAttribute('data-atlas-page')];
+    if (!view) return Promise.resolve(null);
+    setRoot(el.getAttribute('data-root'));
+    const parts = buildParts(view);
+    // Until the live data arrives the built HTML stays on screen untouched. If the
+    // data cannot be read at all, the built page is still the page.
+    return loadAll(view, parts).then(function (state) {
+      let queued = false;
+      let rendered = false;
+      let before = null;
+
+      const api = makeApi(view, parts, state, currentWorld(), el, function (previous) {
+        if (!before) before = previous;
+        schedule();
+      });
+
+      function schedule() {
+        if (queued) return;
+        queued = true;
+        Promise.resolve().then(paint);
+      }
+
+      function paint() {
+        queued = false;
+        const previous = before;
+        before = null;
+        api.world = currentWorld();
+        const out = view.render(api.state, api);
+        if (out instanceof Raw) morph(el, out);
+        else Object.keys(out).forEach(function (key) {
+          const slot = el.querySelector('[data-atlas-slot="' + key + '"]');
+          if (slot) morph(slot, out[key]);
+        });
+        if (!rendered) {
+          rendered = true;
+          el.setAttribute('data-atlas-live', '');
+          if (view.mounted) view.mounted(api);
+          Object.keys(parts).forEach(function (key) { if (parts[key].mounted) parts[key].mounted(api.parts[key]); });
+        } else {
+          if (view.updated) view.updated(api, previous || api.state);
+          Object.keys(parts).forEach(function (key) { if (parts[key].updated) parts[key].updated(api.parts[key]); });
+        }
+      }
+
+      function dispatch(kind, attribute, event) {
+        const node = event.target.closest('[' + attribute + ']');
+        if (!node || !el.contains(node)) return;
+        const address = node.getAttribute(attribute).split(':');
+        const owner = address.length > 1 ? parts[address[0]] : view;
+        const scope = address.length > 1 ? api.parts[address[0]] : api;
+        const handler = owner && owner[kind] && owner[kind][address[address.length - 1]];
+        if (handler) handler(scope, node, event);
+      }
+
+      el.addEventListener('click', function (event) { dispatch('actions', 'data-act', event); });
+      el.addEventListener('input', function (event) { dispatch('inputs', 'data-input', event); });
+      el.addEventListener('change', function (event) { dispatch('inputs', 'data-change', event); });
+      onWorld(function () { schedule(); });
+      paint();
+      return api;
+    }).catch(function (error) {
+      if (typeof console !== 'undefined') console.warn('Gaia Atlas: live data unavailable, showing the built page.', error);
+      return null;
+    });
+  }
+
+  function start() {
+    const el = document.querySelector('main[data-atlas-page]');
+    if (el) hydrate(el);
+  }
+
+  // ── World ──────────────────────────────────────────────────────────────
+  function currentWorld() {
+    if (!hasDom) return 'ygg';
+    return window.GaiaTreeLens ? window.GaiaTreeLens.getWorld() : (document.documentElement.dataset.world || 'ygg');
+  }
+
+  function onWorld(fn) {
+    if (hasDom && window.GaiaTreeLens) return window.GaiaTreeLens.onChange(fn);
+    return function () {};
+  }
+
+  function setWorld(world) {
+    if (hasDom && window.GaiaTreeLens) window.GaiaTreeLens.setWorld(world, { source: 'user' });
+  }
+
+  // ── Routes ─────────────────────────────────────────────────────────────
+  // The prototype's route names, resolved to the live site's pages.
+  const ROUTES = {
+    home: 'index.html',
+    atlas: 'index.html?field=1',
+    skills: 'named/',
+    evidence: 'evidence/',
+    ledger: 'trust/ledger/',
+    methodology: 'codex/trust-methodology.html',
+    challenges: 'trust/challenges/',
+    benchmarks: 'benchmarks/',
+    contributors: 'u/',
+    spotlight: 'u/?view=spotlight',
+    heroes: 'heroes/',
+    docs: 'en/',
+    start: 'en/getting-started.html',
+    submit: 'en/contributing.html',
+    observatory: 'observatory/',
+    reports: 'meta.html',
+    weekly: 'reports/',
+    trending: 'trending/',
+    leaderboard: 'trust/leaderboard/',
+    changelog: 'changelog/',
+    about: 'about.html',
+    badges: 'badges/',
+    starless: 'starless.html',
+  };
+
+  function href(route, opts) {
+    const o = opts || {};
+    if (route === 'dossier') return url('named/report.html') + '?id=' + encodeURIComponent(o.id || '');
+    if (route === 'profile') return url('u/' + encodeURIComponent(o.handle || '') + '/');
+    if (route === 'capability') return url('named/') + '?generic=' + encodeURIComponent(o.id || '');
+    return url(ROUTES[route] || route);
+  }
+
+  // ── Live data ──────────────────────────────────────────────────────────
+  const FILES = {
+    graph: 'graph/gaia.json',
+    named: 'graph/named/index.json',
+    ledger: 'graph/ledger/data.json',
+    leaderboard: 'api/v1/leaderboard.json',
+    arborRuntime: 'graph/arbor/runtime/index.json',
+    arborIndex: 'graph/arbor/skill-index.json',
+    arborEdges: 'graph/arbor/edges.json',
+    posts: 'meta/posts.json',
+    weekly: 'api/v1/reports/index.json',
+  };
+  const cache = {};
+
+  function load(name) {
+    const path = FILES[name] || name;
+    if (!cache[path]) {
+      cache[path] = fetch(url(path), { cache: 'no-cache' }).then(function (response) {
+        if (!response.ok) throw new Error(path + ' ' + response.status);
+        return response.json();
+      });
+      cache[path].catch(function () { delete cache[path]; });
+    }
+    return cache[path];
+  }
+
+  // ── Formatting ─────────────────────────────────────────────────────────
+  const RANK_NAMES = { 0: 'Basic', 1: 'Awakened', 2: 'Named', 3: 'Evolved', 4: 'Extra', 5: 'Ultimate', 6: 'Apex' };
+  const RANK_NAMES_UNIQUE = { 4: 'Unique', 5: 'Unique Ultimate', 6: 'Unique Impossible' };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function levelNum(level) {
+    if (typeof level === 'number') return level | 0;
+    const match = String(level == null ? '' : level).match(/\d+/);
+    return match ? parseInt(match[0], 10) : 0;
+  }
+
+  function rankWord(level, branch) {
+    return level >= 4 && branch === 'unique' ? RANK_NAMES_UNIQUE[level] : RANK_NAMES[level];
+  }
+
+  function rankName(level, branch) {
+    return rankWord(level, branch) + ' · ' + level + '★';
+  }
+
+  /** Position on the log Trust Magnitude bar, 0 to 500. */
+  function meterPct(tm) {
+    return Math.min(100, Math.log(1 + (tm || 0)) / Math.log(501) * 100).toFixed(1);
+  }
+
+  /** '2026-11-24' or an ISO timestamp -> '24 Nov 2026'. */
+  function fmtDate(value) {
+    const parts = String(value || '').slice(0, 10).split('-');
+    return parts.length === 3 && MONTHS[+parts[1] - 1] ? (+parts[2]) + ' ' + MONTHS[+parts[1] - 1] + ' ' + parts[0] : String(value || '');
+  }
+
+  const MEDALLION_SUITE = { 1: 'c1-suite-awakened', 2: 'c2-suite-named', 3: 'c3-suite-evolved', 4: 'c4-suite-extra', 5: 'c5-suite-ultimate', 6: 'c6-suite-apex' };
+  const MEDALLION_UNIQUE = { 4: 'd4-unique', 5: 'd5-unique-ultimate', 6: 'd6-unique-impossible' };
+
+  /** The approved rank medallion art for a level and branch. */
+  function medallion(level, branch) {
+    const name = (branch === 'unique' && MEDALLION_UNIQUE[level]) || MEDALLION_SUITE[level] || MEDALLION_SUITE[1];
+    return url('assets/ascension-overdrive/aov4-' + name + '-badge.webp');
+  }
+
+  function avatar(handle, size) {
+    return 'https://avatars.githubusercontent.com/' + encodeURIComponent(handle || '') + '?s=' + (size || 96);
+  }
+
+  function wreath() {
+    return url('assets/origin-wreath-gold.svg');
+  }
+
+  // ── Registry, shaped once ──────────────────────────────────────────────
+  // A named skill at one star or below is not yet named: its holder is withheld
+  // on every public surface (mirror of src/gaia_cli/redaction.py).
+  function isRedacted(level) {
+    return levelNum(level) <= 1;
+  }
+
+  let registryPromise = null;
+
+  function registry() {
+    if (registryPromise) return registryPromise;
+    registryPromise = Promise.all([load('graph'), load('named')]).then(function (parts) {
+      const graph = parts[0];
+      const named = parts[1];
+      const generics = {};
+      (graph.skills || []).forEach(function (skill) { generics[skill.id] = skill; });
+
+      const skills = [];
+      const grades = { S: 0, A: 0, B: 0, C: 0, '-': 0 };
+      let evidenceRows = 0;
+      Object.keys(named.buckets || {}).forEach(function (bucket) {
+        (named.buckets[bucket] || []).forEach(function (entry) {
+          const level = levelNum(entry.level);
+          const generic = entry.genericSkillRef || bucket;
+          const parts = String(entry.id || '').split('/');
+          (entry.evidence || []).forEach(function (row) {
+            evidenceRows += 1;
+            const grade = row.grade && grades[row.grade] !== undefined ? row.grade : '-';
+            grades[grade] += 1;
+          });
+          skills.push({
+            id: entry.id,
+            slug: parts[1] || entry.id,
+            c: entry.contributor || parts[0] || '',
+            title: entry.title || entry.name || '',
+            description: entry.description || '',
+            lv: level,
+            br: entry.branch === 'unique' ? 'unique' : (entry.branch === 'suite' ? 'suite' : 'standard'),
+            tm: typeof entry.trustMagnitude === 'number' ? entry.trustMagnitude : null,
+            gr: entry.overallTrustGrade || '-',
+            o: entry.origin === true,
+            g: generic,
+            gName: generics[generic] ? generics[generic].name : generic,
+            type: entry.type || (generics[generic] && generics[generic].type) || '',
+            redacted: isRedacted(level),
+            updated: entry.updatedAt || '',
+            entry: entry,
+          });
+        });
+      });
+
+      const byId = {};
+      skills.forEach(function (skill) { byId[skill.id] = skill; });
+      const levels = {};
+      skills.forEach(function (skill) { levels[skill.lv] = (levels[skill.lv] || 0) + 1; });
+      const contributors = {};
+      skills.forEach(function (skill) { if (!skill.redacted && skill.c) contributors[skill.c] = true; });
+
+      const ranked = skills.slice().sort(function (a, b) {
+        return (b.lv - a.lv) || ((b.tm || 0) - (a.tm || 0)) || a.id.localeCompare(b.id);
+      });
+
+      return {
+        graph: graph,
+        named: named,
+        generics: generics,
+        skills: skills,
+        byId: byId,
+        ranked: ranked,
+        plates: ranked.filter(function (skill) { return skill.lv >= 4; }),
+        counts: {
+          // The day the registry last changed: the newest updatedAt among named skills. Not the
+          // file's generatedAt, which moves on every build and would restamp every built page.
+          snapshot: skills.reduce(function (latest, skill) { return skill.updated > latest ? skill.updated : latest; }, '').slice(0, 10),
+          generics: (graph.skills || []).length,
+          named: skills.length,
+          contributors: Object.keys(contributors).length,
+          levels: levels,
+          evidence: evidenceRows,
+          grades: grades,
+        },
+      };
+    });
+    registryPromise.catch(function () { registryPromise = null; });
+    return registryPromise;
+  }
+
+  window.GaiaAtlas = Object.freeze({
+    html: html,
+    raw: raw,
+    esc: esc,
+    morph: morph,
+    define: define,
+    part: part,
+    renderStatic: renderStatic,
+    hydrate: hydrate,
+    url: url,
+    href: href,
+    load: load,
+    registry: registry,
+    world: currentWorld,
+    onWorld: onWorld,
+    setWorld: setWorld,
+    levelNum: levelNum,
+    rankWord: rankWord,
+    rankName: rankName,
+    meterPct: meterPct,
+    fmtDate: fmtDate,
+    medallion: medallion,
+    avatar: avatar,
+    wreath: wreath,
+    isRedacted: isRedacted,
+  });
+
+  // Page scripts load after this file and register their views; hydrate once they have.
+  if (hasDom) {
+    // Deferred scripts run while readyState is 'interactive', before DOMContentLoaded.
+    if (document.readyState === 'complete') start();
+    else document.addEventListener('DOMContentLoaded', start, { once: true });
+  }
+}());

@@ -21,7 +21,7 @@
   /* Shell motion & elevation */
   --gaia-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gaia-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --gaia-nav-height: 60px;
+  --gaia-nav-height: 64px;
 
   /* Layer 2 — Default World: Yggdrasil IV (warm obsidian + antique gold) */
   --ground: oklch(0.165 0.008 75);
@@ -46,28 +46,65 @@
 
   /* Lens glyph accents (R1 static SVG fallback) */
   --lens-ygg-color: oklch(0.80 0.115 82);
-  --lens-arbor-color: oklch(0.745 0.15 148);
+  --lens-arbor-color: oklch(0.692 0.126 297);
 }
 
-/* Layer 2 — Arbor I World (washed charcoal + warm bone + Arbor green accent).
+/* Arbor runtime palette — Heaven, Hell, Ultra (founder ruling 2026-11-27: the green
+   Arbor world is retired; Arbor's default state is Heaven). Values are the canonical
+   Skill Heaven ones (gaia-skill-heaven packages/site DESIGN.md and system.css), held
+   here as named tokens. The -rgb forms feed the canvas scene. */
+:root {
+  --heaven-void: oklch(0.220 0.004 308);
+  --heaven-panel: oklch(0.242 0.005 326);
+  --heaven-card: oklch(0.264 0.006 338);
+  --heaven-bone: oklch(0.941 0.007 81);
+  --heaven-bone-rgb: 238, 235, 230;
+  --heaven-dim: oklch(0.675 0.009 74);
+  --heaven-dim-rgb: 154, 150, 145;
+  --prism-violet: oklch(0.692 0.126 297);
+  --prism-violet-rgb: 165, 138, 224;
+  --prism-blue: oklch(0.672 0.108 261);
+  --prism-blue-rgb: 111, 150, 216;
+  --prism-cyan: oklch(0.762 0.097 213);
+  --prism-cyan-rgb: 95, 194, 214;
+  --prism-mint: oklch(0.780 0.098 170);
+  --prism-mint-rgb: 113, 204, 174;
+  --prism-rose: oklch(0.758 0.113 339);
+  --prism-rose-rgb: 224, 148, 200;
+  --prism-magenta: oklch(0.691 0.133 344);
+  --hell-paper: oklch(0.944 0.007 81);
+  --hell-paper-rgb: 239, 236, 231;
+  --hell-ink: oklch(0.202 0.004 308);
+  --hell-ink-rgb: 23, 22, 24;
+  --hell-amber: oklch(0.713 0.120 82);
+  --hell-amber-rgb: 200, 154, 63;
+  --ultra-gold: oklch(0.781 0.114 85);
+  --ultra-gold-rgb: 217, 178, 92;
+  --ultra-edge: oklch(0.535 0.203 28);
+  --ultra-edge-rgb: 200, 30, 30;
+}
+
+/* Layer 2 — Arbor I World, at rest in Heaven: washed charcoal, bone ink, and the
+   prism as split light (rules, rings, borders), never as a fill. Violet is the
+   interactive hue, blue is structure, cyan is highlight.
    Theme is strictly ambient: never recolors --rank-*, --evidence-*, --honor-red,
    --apex-gold, --challenge*, medallions, or Origin wreath. */
 :root[data-world="arbor"] {
-  --ground: oklch(0.225 0.004 145);
-  --ground-2: oklch(0.25 0.005 145);
-  --panel: oklch(0.27 0.006 145);
-  --panel-2: oklch(0.30 0.007 145);
-  --line: oklch(0.40 0.008 145);
-  --line-2: oklch(0.50 0.01 145);
-  --ink: oklch(0.935 0.010 85);
-  --ink-2: oklch(0.82 0.010 110);
-  --ink-3: oklch(0.71 0.012 140);
-  --accent: oklch(0.745 0.15 148);
-  --accent-ink: oklch(0.84 0.13 148);
-  --accent-wash: oklch(0.745 0.15 148 / 0.10);
-  --accent-line: oklch(0.745 0.15 148 / 0.34);
-  --signal: oklch(0.86 0.12 148);
-  --sel: oklch(0.97 0.02 120);
+  --ground: var(--heaven-void);
+  --ground-2: var(--heaven-panel);
+  --panel: var(--heaven-card);
+  --panel-2: oklch(0.292 0.007 338);
+  --line: oklch(0.941 0.007 81 / 0.13);
+  --line-2: oklch(0.941 0.007 81 / 0.24);
+  --ink: var(--heaven-bone);
+  --ink-2: oklch(0.83 0.008 78);
+  --ink-3: var(--heaven-dim);
+  --accent: var(--prism-violet);
+  --accent-ink: oklch(0.80 0.10 297);
+  --accent-wash: oklch(0.692 0.126 297 / 0.10);
+  --accent-line: oklch(0.692 0.126 297 / 0.36);
+  --signal: var(--prism-cyan);
+  --sel: oklch(0.97 0.012 250);
   --d-family: var(--font-body);
   --d-weight: 600;
   --d-stretch: 75%;
@@ -96,7 +133,9 @@
    all routes. Replaces rainbow per-link hues & gold CTA pill.
    ========================================================================== */
 
-#site-nav {
+/* nav#site-nav (not #site-nav) so these win over the legacy header rule that
+   follows this import in styles.css. */
+nav#site-nav {
   height: var(--gaia-nav-height);
   padding: 0 clamp(1rem, 3vw, 2rem);
   background: color-mix(in oklch, var(--ground) 92%, transparent);
@@ -940,14 +979,17 @@
   animation: gaia-lens-sweep-move 1.05s var(--gaia-ease-io) both;
 }
 
+/* Toward Arbor the sweep is split light: five thin rules, not a wash. */
 .gaia-lens-sweep[data-to="arbor"] .gaia-lens-sweep-band {
+  width: 22%;
   background: linear-gradient(
     90deg,
-    transparent,
-    oklch(0.745 0.15 148 / 0.18) 45%,
-    oklch(0.98 0.02 140 / 0.22) 50%,
-    oklch(0.745 0.15 148 / 0.18) 55%,
-    transparent
+    transparent 0 30%,
+    oklch(0.692 0.126 297 / 0.5) 30% 31.2%, transparent 31.2% 38%,
+    oklch(0.672 0.108 261 / 0.5) 38% 39.2%, transparent 39.2% 46%,
+    oklch(0.762 0.097 213 / 0.55) 46% 47.2%, transparent 47.2% 54%,
+    oklch(0.780 0.098 170 / 0.5) 54% 55.2%, transparent 55.2% 62%,
+    oklch(0.758 0.113 339 / 0.45) 62% 63.2%, transparent 63.2%
   );
 }
 
