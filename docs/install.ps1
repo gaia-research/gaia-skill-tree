@@ -4,7 +4,7 @@
 $ErrorActionPreference = "Stop"
 
 $MinPythonMajor = 3
-$MinPythonMinor = 8
+$MinPythonMinor = 10
 
 Write-Host "Checking for Python..." -ForegroundColor Cyan
 
@@ -30,7 +30,7 @@ foreach ($cmd in @("python", "py")) {
 }
 
 if ($null -eq $PythonCmd) {
-    Write-Error "Error: Python 3.8+ is required but not found on your system. Please install Python from https://python.org and try again."
+    Write-Error "Error: Python 3.10+ is required but not found on your system. Please install Python from https://python.org and try again."
     exit 1
 }
 
