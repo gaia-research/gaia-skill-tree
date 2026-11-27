@@ -1,0 +1,928 @@
+{
+  "changeCounts": {
+    "championChanged": 18,
+    "eitherChanged": 19,
+    "originHolderChanged": 19
+  },
+  "changedBuckets": [
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/full-send",
+            "level": "4★",
+            "trustMagnitude": 124.01
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/full-send",
+        "level": "4★",
+        "trustMagnitude": 124.01
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "autonomous-pr-delivery",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "emilkowalski/write-swift",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/design-html",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "emilkowalski/write-swift",
+        "level": "4★",
+        "trustMagnitude": 129.67
+      },
+      "championBefore": {
+        "id": "garrytan/design-html",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "code-generation",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 2,
+          "after": 2
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "garrytan/concept-synthesis",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/idea-lineage",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/concept-synthesis",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "garrytan/concept-synthesis",
+        "level": "2★",
+        "trustMagnitude": 49.9
+      },
+      "championBefore": {
+        "id": "garrytan/concept-synthesis",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": false,
+      "genericRef": "concept-synthesis",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 2,
+          "after": 2
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "addy-osmani/ci-cd-and-automation",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/land-and-deploy",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/land-and-deploy",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "addy-osmani/ci-cd-and-automation",
+        "level": "2★",
+        "trustMagnitude": 49.9
+      },
+      "championBefore": {
+        "id": "garrytan/land-and-deploy",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "deployment-automation",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 5,
+          "after": 5
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "emilkowalski/prototype",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/design-shotgun",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "emilkowalski/prototype",
+        "level": "4★",
+        "trustMagnitude": 129.67
+      },
+      "championBefore": {
+        "id": "garrytan/design-shotgun",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "design-review",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 3,
+          "after": 3
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/takeover",
+            "level": "3★",
+            "trustMagnitude": 92.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "addy-osmani/shipping-and-launch",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          },
+          {
+            "id": "garrytan/ship",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          },
+          {
+            "id": "gsd-build/gsd-ship",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/takeover",
+        "level": "3★",
+        "trustMagnitude": 92.9
+      },
+      "championBefore": {
+        "id": "addy-osmani/shipping-and-launch",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "finishing-a-development-branch",
+      "originHolderChanged": true,
+      "reason": "Entrant signal: a holder absent from the entire before named snapshot appears in this after bucket. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "entrant",
+        "bucketCompetitorCounts": {
+          "before": 4,
+          "after": 5
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "garrytan/gbrain-upgrade",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "heygen-com/remotion-to-hyperframes",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "heygen-com/remotion-to-hyperframes",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "garrytan/gbrain-upgrade",
+        "level": "2★",
+        "trustMagnitude": 49.9
+      },
+      "championBefore": {
+        "id": "heygen-com/remotion-to-hyperframes",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "framework-upgrade",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 4,
+          "after": 4
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "garrytan/brain-ingest-gate",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/brain-link-discipline",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/brain-ops",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/brain-taxonomist",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/eiirp",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          },
+          {
+            "id": "garrytan/repo-architecture",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/brain-ops",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "garrytan/brain-ingest-gate",
+        "level": "2★",
+        "trustMagnitude": 49.9
+      },
+      "championBefore": {
+        "id": "garrytan/brain-ops",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "knowledge-management",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 9,
+          "after": 9
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/full-stop",
+            "level": "4★",
+            "trustMagnitude": 124.01
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/full-stop",
+        "level": "4★",
+        "trustMagnitude": 124.01
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "merge-ready-pr-delivery",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/council",
+            "level": "4★",
+            "trustMagnitude": 129.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/codex",
+            "level": "2★",
+            "trustMagnitude": 36.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/council",
+        "level": "4★",
+        "trustMagnitude": 129.9
+      },
+      "championBefore": {
+        "id": "garrytan/codex",
+        "level": "2★",
+        "trustMagnitude": 36.0
+      },
+      "championChanged": true,
+      "genericRef": "multi-agent-debate",
+      "originHolderChanged": true,
+      "reason": "Entrant signal: a holder absent from the entire before named snapshot appears in this after bucket. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "entrant",
+        "bucketCompetitorCounts": {
+          "before": 1,
+          "after": 2
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/babysit-pr",
+            "level": "3★",
+            "trustMagnitude": 81.01
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/babysit-pr",
+        "level": "3★",
+        "trustMagnitude": 81.01
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "pr-ci-monitoring",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/tstack",
+            "level": "4★",
+            "trustMagnitude": 172.41
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/tstack",
+        "level": "4★",
+        "trustMagnitude": 172.41
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "pr-lifecycle-orchestration",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/file-pr",
+            "level": "2★",
+            "trustMagnitude": 49.9
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/file-pr",
+        "level": "2★",
+        "trustMagnitude": 49.9
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "pull-request-authoring",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/sol-loop",
+            "level": "4★",
+            "trustMagnitude": 124.01
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "obra/receiving-code-review",
+            "level": "2★",
+            "trustMagnitude": 36.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/sol-loop",
+        "level": "4★",
+        "trustMagnitude": 124.01
+      },
+      "championBefore": {
+        "id": "obra/receiving-code-review",
+        "level": "2★",
+        "trustMagnitude": 36.0
+      },
+      "championChanged": true,
+      "genericRef": "receiving-code-review",
+      "originHolderChanged": true,
+      "reason": "Entrant signal: a holder absent from the entire before named snapshot appears in this after bucket. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "entrant",
+        "bucketCompetitorCounts": {
+          "before": 1,
+          "after": 2
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "leonxlnx/cook",
+            "level": "4★",
+            "trustMagnitude": 142.65
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "leonxlnx/cook",
+        "level": "4★",
+        "trustMagnitude": 142.65
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "reference-guided-visual-iteration",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "zhaoxuya520/reverse-skill",
+            "level": "4★",
+            "trustMagnitude": 127.37
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "garrytan/cso",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "zhaoxuya520/reverse-skill",
+        "level": "4★",
+        "trustMagnitude": 127.37
+      },
+      "championBefore": {
+        "id": "garrytan/cso",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "security-audit",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 5,
+          "after": 5
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "t3dotgg/modernize",
+            "level": "3★",
+            "trustMagnitude": 83.83
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "t3dotgg/modernize",
+        "level": "3★",
+        "trustMagnitude": 83.83
+      },
+      "championBefore": null,
+      "championChanged": true,
+      "genericRef": "stale-pr-reconciliation",
+      "originHolderChanged": true,
+      "reason": "Newly represented bucket: before has no visible Origin holder; after adds a qualifying holder. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "new_bucket",
+        "bucketCompetitorCounts": {
+          "before": 0,
+          "after": 1
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "emilkowalski/animate",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          },
+          {
+            "id": "emilkowalski/animate-expo",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "heygen-com/hyperframes-animation",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          },
+          {
+            "id": "heygen-com/hyperframes-keyframes",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          },
+          {
+            "id": "heygen-com/motion-graphics",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "emilkowalski/animate",
+        "level": "4★",
+        "trustMagnitude": 129.67
+      },
+      "championBefore": {
+        "id": "heygen-com/hyperframes-animation",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "timeline-animation",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. Relevant holder(s) are frozen at one or both refs; lock semantics preserve cached TM/grade, but freeze is not claimed as cause.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 6,
+          "after": 6
+        },
+        "relevantFrozenHolderCount": 3,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    },
+    {
+      "after": {
+        "holders": [
+          {
+            "id": "emilkowalski/find-animation-opportunities",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          },
+          {
+            "id": "emilkowalski/improve-animations",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          },
+          {
+            "id": "emilkowalski/review-animations",
+            "level": "4★",
+            "trustMagnitude": 129.67
+          }
+        ],
+        "redactedCount": 0
+      },
+      "before": {
+        "holders": [
+          {
+            "id": "leonxlnx/redesign-skill",
+            "level": "3★",
+            "trustMagnitude": 50.0
+          }
+        ],
+        "redactedCount": 0
+      },
+      "championAfter": {
+        "id": "emilkowalski/find-animation-opportunities",
+        "level": "4★",
+        "trustMagnitude": 129.67
+      },
+      "championBefore": {
+        "id": "leonxlnx/redesign-skill",
+        "level": "3★",
+        "trustMagnitude": 50.0
+      },
+      "championChanged": true,
+      "genericRef": "ui-audit",
+      "originHolderChanged": true,
+      "reason": "Existing-contender merit signal: at least one continuing same-bucket contender’s published level/TM changed. No relevant holder is frozen at either ref.",
+      "reasonBasis": {
+        "signal": "merit_change",
+        "bucketCompetitorCounts": {
+          "before": 5,
+          "after": 5
+        },
+        "relevantFrozenHolderCount": 0,
+        "frozenStatusTransitionsAmongRelevantHolders": 0,
+        "idsEvaluatedInternally": true
+      }
+    }
+  ],
+  "comparison": {
+    "afterRevision": "fda5d2723",
+    "beforeRevision": "525f3c937",
+    "readOnly": true,
+    "surface": "docs/graph/named/index.json"
+  },
+  "denominators": {
+    "afterAwaiting": 46,
+    "afterBuckets": 230,
+    "beforeAwaiting": 47,
+    "beforeBuckets": 223,
+    "unionBucketsAndAwaitingAndStandings": 244
+  },
+  "limits": [
+    "No generator rerun.",
+    "No network or repository mutation."
+  ],
+  "method": {
+    "champion": "first record in regular .buckets; actual generator championSortKey rank descending, Origin first, id ascending; awaitingClassification excluded",
+    "governanceNote": "This reflects generated data, not endorsement of governance wording. META §4.1 says awakened do not compete; both snapshots nevertheless contain 38 status=awakened standing rows. October used different rounding/frozen semantics in origin.py; do not replay current rules or attribute moves to a cutoff. META §6.1 generic wording is not the generator definition.",
+    "originHolders": "actual origin:true on bucket and awaitingClassification records, identity evaluated internally; public originStandings cross-check",
+    "privacy": "never emit identifiers/handles for redacted or <=1★ records; same placeholder may conceal distinct internal holders",
+    "reasonBasis": "For each changed regular bucket, compare visible holder IDs internally against both named-index snapshots across global bucket+awaiting membership, genericSkillRef/location, status, published level/TM, and same-bucket competitors. Frozen counts use exact-revision registry/named git archives parsed by gaia_cli.frontmatter and frozen.py frozenIds/frozenLock; no IDs are emitted in reason details."
+  },
+  "originStandingsCrossCheckMismatchBucketCounts": {
+    "after": 0,
+    "before": 0
+  },
+  "schemaVersion": 1,
+  "frozenAggregate": {
+    "basis": "registry/named archives at exact refs; frozenIds and frozenLock from each revision frozen.py",
+    "before": {
+      "frozenIds": 23,
+      "validLocks": 23
+    },
+    "after": {
+      "frozenIds": 24,
+      "validLocks": 24
+    }
+  }
+}
