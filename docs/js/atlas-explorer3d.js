@@ -1067,6 +1067,19 @@
         }
         if (mix < 1) { ctx.globalAlpha = (1 - mix) * a; const g = r * 3; ctx.drawImage(S.gold, x - g, y - g, g * 2, g * 2); }
       }
+      /* Lite tier (slow frames, most phones): the extra field and mirror images are skipped, so the
+         hole darkens its whole neighbourhood instead, over nodes in front of it too, and is then
+         drawn again on top. Two sprite draws and one hole. */
+      if (q < 1) {
+        for (let n = 0; n < lensSet.length; n++) {
+          const L = lensSet[n]; if (!L.deep) continue;
+          const wide = Math.min(Math.max(L.R * 13, 90), Math.max(W, H) * 0.9);
+          const halo = (S.bh[M.ci[L.i] - 7] || S.bh[1]).halo;
+          ctx.globalAlpha = Math.min(1, L.a * 1.15); ctx.drawImage(halo, L.x - wide, L.y - wide, wide * 2, wide * 2);
+          ctx.globalAlpha = L.a * 0.8; ctx.drawImage(halo, L.x - wide * 0.6, L.y - wide * 0.6, wide * 1.2, wide * 1.2);
+          this.drawHole(ctx, L.x, L.y, L.R, L.a, t, M.ph[L.i], M.ci[L.i] - 7, q);
+        }
+      }
       ctx.globalAlpha = 1;
       this.pickHover();
       this.drawLabels(ctx, W, H);
