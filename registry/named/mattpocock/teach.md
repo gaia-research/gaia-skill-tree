@@ -11,7 +11,7 @@ level: 2★
 description: Teach the user a new skill or concept in a workspace with mission, reference
   materials, and lessons.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-04'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T13:02:46Z'
   action: add
@@ -76,11 +76,17 @@ timeline:
   contributor: unknown
   details: 'TM 44.48 -> 44.48, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:43:39Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md'
+- timestamp: '2026-11-27T20:43:50Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 44.48 -> 44.48, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,9 +126,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 793d80005c490b798e5d2190fa98e44ec3444c00826304912094a2ac2b3c1733
+trustMagnitudeInputHash: 2c37c8b90f7423388b18e12bf1a809a3aef1b9d8a6569022e038b8f86b654653
 title: Teach
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

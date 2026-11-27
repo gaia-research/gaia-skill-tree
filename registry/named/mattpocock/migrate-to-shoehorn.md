@@ -11,7 +11,7 @@ level: 2★
 description: Migrate test files from type assertions to shoehorn for type-safe partial
   test data.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T13:01:05Z'
   action: add
@@ -79,11 +79,17 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:42:00Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md'
+- timestamp: '2026-11-27T20:42:11Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,7 +126,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 3f9bdfcb15cf77d23f165802b67c9b8d94505f395c6666ad1f3804d36344ecf8
+trustMagnitudeInputHash: ebe04bd3a2519c5e4352622ca688b99541c87e6882927ea95dfe31612a002a75
 title: Migrate to Shoehorn
 suiteRef: mattpocock/misc
 ---

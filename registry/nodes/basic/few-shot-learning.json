@@ -15,15 +15,16 @@
       "source": "https://arxiv.org/abs/2005.14165",
       "evaluator": "mbtiongson1",
       "date": "2026-04-29",
-      "notes": "Brown et al. (2020) â€” Language Models are Few-Shot Learners (GPT-3); in-context learning from 1-100 examples achieves near-SOTA on SuperGLUE, translation, and QA benchmarks. (backfilled — class-to-type migration)",
+      "notes": "Brown et al. (2020) — Language Models are Few-Shot Learners (GPT-3); in-context learning from 1-100 examples achieves competitive benchmark results on SuperGLUE, translation, and QA benchmarks. (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     }
   ],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-29",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.2.0",
   "timeline": [
     {
@@ -75,6 +76,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://arxiv.org/abs/2005.14165 as A (trustNumber: 85.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:49:56Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://arxiv.org/abs/2005.14165; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }

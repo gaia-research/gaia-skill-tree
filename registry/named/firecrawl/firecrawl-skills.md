@@ -20,7 +20,7 @@ tags:
 - extraction
 - crawler
 createdAt: '2026-05-17'
-updatedAt: '2026-10-24'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-02T23:33:01Z'
   action: demote
@@ -107,6 +107,16 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 70.69 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:47:56Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/firecrawl/firecrawl'
+- timestamp: '2026-11-27T20:48:07Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
 - class: B
   source: https://github.com/firecrawl/firecrawl
@@ -120,13 +130,6 @@ evidence:
   contributors: 150
   trustNumber: 70.0
   grade: B
-- source: https://github.com/firecrawl/firecrawl
-  evaluator: mbtiongson1
-  date: '2026-06-19'
-  type: benchmark-result
-  class: A
-  notes: 'scrape-content-dataset-v1 (1000 URLs): >95% dynamic page scrape success,
-    P95 latency ~3.4s. JS-heavy SPAs and anti-bot protected sites (May 2026).'
 - type: github-stars-own
   updatedAt: '2026-10-01'
   source: https://github.com/firecrawl/skills/stargazers
@@ -148,7 +151,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-10T05:38:16Z'
-trustMagnitudeInputHash: f90eef10fd0a996373d205d106d16bb2021811b53b3876dafd26a5cda350ce71
+trustMagnitudeInputHash: 934c14b135d9169f0c6fe060e1e0bcdefda3e80220a5b07f4fe270f25223ed5e
 suiteComponents:
 - firecrawl/firecrawl-build-interact
 - firecrawl/firecrawl-build-onboarding

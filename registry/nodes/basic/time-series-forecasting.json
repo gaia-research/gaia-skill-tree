@@ -20,9 +20,10 @@
       "source": "https://arxiv.org/abs/2602.18465",
       "evaluator": "unknown",
       "date": "2026-06-03",
-      "notes": "Revisiting the Seasonal Trend Decomposition for Enhanced Time Series Forecasting (ICASSP 2026): component-specific normalization strategy; ~10% MSE reduction across four SOTA baselines; validated on USGS hydrological data (backfilled — class-to-type migration)",
+      "notes": "Revisiting the Seasonal Trend Decomposition for Enhanced Time Series Forecasting (ICASSP 2026): component-specific normalization strategy; ~10% MSE reduction across four benchmark baselines; validated on USGS hydrological data (backfilled — class-to-type migration)",
       "type": "arxiv",
-      "trustNumber": 85.0
+      "trustNumber": 85.0,
+      "grade": "B"
     },
     {
       "class": "C",
@@ -37,7 +38,7 @@
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-06-03",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -81,6 +82,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://github.com/unit8co/darts as B (trustNumber: 70.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:52Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #1 from https://arxiv.org/abs/2602.18465; changed grade, notes (grade: ungraded → B)"
     }
   ]
 }
