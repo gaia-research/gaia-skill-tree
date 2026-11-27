@@ -112,6 +112,7 @@ class NamedRecord:
     upstreamVersion: str | None
     # True when the record declares an upstream repo that is not a non-empty string (L3). Never A.
     upstreamRepoInvalid: bool = False
+    suiteComponents: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -234,10 +235,16 @@ def readNamed(path: Path, relPath: str) -> tuple[NamedRecord | None, Unreadable 
             upstreamVersion = upstream["version"]
     status = data.get("status") if isinstance(data.get("status"), str) else None
     installable = data["installable"] if isinstance(data.get("installable"), bool) else None
+    raw_components = data.get("suiteComponents")
+    if isinstance(raw_components, list) and all(isinstance(c, str) for c in raw_components):
+        suiteComponents = tuple(c.strip() for c in raw_components if c.strip())
+    else:
+        suiteComponents = ()
     record = NamedRecord(
         id=identifier, contributor=contributor, slug=slug, path=relPath, sha256=sha256(raw),
         status=status, installable=installable, github=github,
         upstreamRepo=upstreamRepo, upstreamVersion=upstreamVersion, upstreamRepoInvalid=upstreamRepoInvalid,
+        suiteComponents=suiteComponents,
     )
     return record, None
 

@@ -139,14 +139,14 @@
     {
       "id": "mattpocock/tdd",
       "name": "TDD",
-      "level": "2★",
+      "level": "3★",
       "trustMagnitude": 50.0,
       "overallTrustGrade": "B",
       "fusionScore": 0.0,
       "contributor": "mattpocock",
       "type": "basic",
       "branch": "standard",
-      "rankWord": "Named",
+      "rankWord": "Evolved",
       "medallion": "◇",
       "_links": {
         "self": "/api/v1/skills/mattpocock/tdd.json"
@@ -853,7 +853,7 @@
   ],
   "page": 3,
   "totalPages": 7,
-  "totalSkills": 348,
+  "totalSkills": 349,
   "_links": {
     "self": "/api/v1/skills/page-3.json",
     "prev": "/api/v1/skills/page-2.json",

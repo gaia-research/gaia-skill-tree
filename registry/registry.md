@@ -13,6 +13,7 @@
 | · [mattpocock](../docs/u/mattpocock/)/handoff | Fusion | 3★ | `/agent-handoff` |
 | · ████████/agentdb-learning | Fusion | — | `/agent-memory-learning` |
 | · [ruvnet](../docs/u/ruvnet/)/agentdb | Fusion | 3★ | `/agent-memory-platform` |
+| ○ [panniantong](../docs/u/panniantong/)/agent-reach | Basic | 4★ | `/agent-reach` |
 | · ████████/sparc-methodology | Fusion | — | `/agentic-workflow-design` |
 | · [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Fusion | 4★ | `/animation-performance` |
 | ○ ████████/hf-cli | Basic | — | `/api-call` |
@@ -30,7 +31,7 @@
 | · [obra](../docs/u/obra/)/brainstorming | Fusion | 4★ | `/brainstorming` |
 | ○ [anthropics](../docs/u/anthropics/)/brand-guidelines | Basic | 4★ | `/brand-guideline-application` |
 | · [firecrawl](../docs/u/firecrawl/)/firecrawl-build | Fusion | 2★ | `/browser-automation` |
-| ○ [browser-use](../docs/u/browser-use/)/browser-harness | Basic | 3★ | `/browser-control` |
+| ○ [browser-use](../docs/u/browser-use/)/browser-harness | Basic | 4★ | `/browser-control` |
 | · [santifer](../docs/u/santifer/)/career-ops | Fusion | 2★ | `/career-operations` |
 | · [aj-geddes](../docs/u/aj-geddes/)/causal-inference | Fusion | 2★ | `/causal-inference` |
 | ○ /chain-of-thought | Basic | — | `/chain-of-thought` |
@@ -210,7 +211,7 @@
 | · /scientific-writing | Fusion | — | `/scientific-writing` |
 | ○ /score-relevance | Basic | — | `/score-relevance` |
 | · /search-engine-optimization | Fusion | — | `/search-engine-optimization` |
-| · [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | 2★ | `/security-audit` |
+| · [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Fusion | 4★ | `/security-audit` |
 | ○ /self-critique | Basic | — | `/self-critique` |
 | ○ /sentiment-analysis | Basic | — | `/sentiment-analysis` |
 | · ████████/scvi-tools | Fusion | — | `/single-cell-omics-modeling` |
@@ -285,12 +286,14 @@
 
 | Name | Class | Top ★ | Skill Call |
 |---|---|---|---|
+| ◉ [panniantong](../docs/u/panniantong/)/agent-reach | Unique Skill | 4★ | `/agent-reach` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animation-performance | Unique Skill | 4★ | `/animation-performance` |
 | ◉ [cathrynlavery](../docs/u/cathrynlavery/)/diagram-design | Unique Skill | 4★ | `/architecture-diagram` |
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/full-send | Unique Skill | 4★ | `/autonomous-pr-delivery` |
 | ◉ [mvanhorn](../docs/u/mvanhorn/)/last30days | Unique Skill | 4★ | `/autonomous-web-research` |
 | ◉ [obra](../docs/u/obra/)/brainstorming | Unique Skill | 4★ | `/brainstorming` |
 | ◉ [anthropics](../docs/u/anthropics/)/brand-guidelines | Unique Skill | 4★ | `/brand-guideline-application` |
+| ◉ [browser-use](../docs/u/browser-use/)/browser-harness | Unique Skill | 4★ | `/browser-control` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/write-swift | Unique Skill | 4★ | `/code-generation` |
 | ◉ [trailhq](../docs/u/trailhq/)/graft | Unique Skill | 4★ | `/codebase-graph-retrieval` |
 | ◉ [mksglu](../docs/u/mksglu/)/context-mode | Unique Skill | 4★ | `/context-safe-execution` |
@@ -308,6 +311,7 @@
 | ◉ [t3dotgg](../docs/u/t3dotgg/)/sol-loop | Unique Skill | 4★ | `/receiving-code-review` |
 | ◉ [addy-osmani](../docs/u/addy-osmani/)/code-simplification | Unique Skill | 4★ | `/refactor-code` |
 | ◉ [leonxlnx](../docs/u/leonxlnx/)/cook | Unique Skill | 4★ | `/reference-guided-visual-iteration` |
+| ◉ [zhaoxuya520](../docs/u/zhaoxuya520/)/reverse-skill | Unique Skill | 4★ | `/security-audit` |
 | ◉ [obra](../docs/u/obra/)/subagent-driven-development | Unique Skill | 4★ | `/subagent-driven-development` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/animate | Unique Skill | 4★ | `/timeline-animation` |
 | ◉ [emilkowalski](../docs/u/emilkowalski/)/find-animation-opportunities | Unique Skill | 4★ | `/ui-audit` |
@@ -325,7 +329,6 @@
 | Name | Class | Top ★ | Skill Call |
 |---|---|---|---|
 | ○ Adversarial Review | Intrinsic Skill | 2★ | `/adversarial-review` |
-| ○ Agent Reach | Intrinsic Skill | 3★ | `/agent-reach` |
 | ○ Audio Mixing | Intrinsic Skill | 3★ | `/audio-mixing` |
 | ○ CI Churn Analysis | Intrinsic Skill | 2★ | `/ci-churn-analysis` |
 | ○ Clinical Data Retrieval | Intrinsic Skill | — | `/clinical-data-retrieval` |

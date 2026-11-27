@@ -2,14 +2,14 @@
   "id": "zhaoxuya520/reverse-skill",
   "name": "reverse-skill-router",
   "contributor": "zhaoxuya520",
-  "level": "2★",
+  "level": "4★",
   "type": "fusion",
   "status": "named",
   "trustMagnitude": 127.37,
   "overallTrustGrade": "A",
-  "branch": "standard",
-  "rankWord": "Named",
-  "medallion": "◇",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
   "_links": {
     "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json",
     "contributor": "/api/v1/contributors/zhaoxuya520.json",
@@ -66,6 +66,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM (none) -> 127.37, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-24T10:29:49Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 2★ to 4★"
     }
   ],
   "links": {

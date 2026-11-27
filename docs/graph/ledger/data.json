@@ -95,7 +95,7 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
@@ -267,7 +267,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -2199,7 +2199,7 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",
@@ -2784,16 +2784,16 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-11-24T04:26:21Z",
+  "generatedAt": "2026-11-26T08:22:00Z",
   "summary": {
-    "total": 353,
+    "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 237,
+    "C": 238,
     "ungraded": 7,
     "floor": 0,
-    "up": 6
+    "up": 2
   },
   "rows": [
     {
@@ -2887,12 +2887,12 @@
       "skillId": "panniantong/agent-reach",
       "tm": 260.83,
       "grade": "A",
-      "currentStars": "3★",
-      "storedStars": "3★",
-      "mayStars": "3★",
-      "juneStars": "3★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "social-signal": 48.86,
@@ -2902,7 +2902,7 @@
         "peer-review": 30.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "nextlevelbuilder/ui-ux-pro-max",
@@ -3577,18 +3577,18 @@
       "skillId": "zhaoxuya520/reverse-skill",
       "tm": 127.37,
       "grade": "A",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 127.37
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "t3dotgg/full-send",
@@ -3668,12 +3668,12 @@
       "skillId": "browser-use/browser-harness",
       "tm": 118.59,
       "grade": "A",
-      "currentStars": "3★",
-      "storedStars": "3★",
+      "currentStars": "4★",
+      "storedStars": "4★",
       "mayStars": "2★",
-      "juneStars": "3★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "repo-own": 36.0,
@@ -3681,7 +3681,7 @@
         "peer-review": 45.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "obra/subagent-driven-development",
@@ -4810,12 +4810,12 @@
       "skillId": "mattpocock/tdd",
       "tm": 50.0,
       "grade": "B",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
       "g7Stars": "3★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "repo-own": 36.0,
@@ -8766,6 +8766,24 @@
         "github-stars-own": 33.06
       },
       "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "martin-stepanoski/nielsen-heuristics-audit",
+      "tm": 31.93,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.95,
+        "github-stars-own": 26.98
+      },
+      "origin": false,
       "branch": "standard"
     },
     {

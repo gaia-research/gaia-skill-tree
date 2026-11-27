@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-24T00:08:50Z",
+  "generatedAt": "2026-11-24T11:26:13Z",
   "distribution": {
-    "total": 353,
+    "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 237,
+    "C": 238,
     "ungraded": 7,
     "floor": 0,
-    "up": 6
+    "up": 2
   },
   "rows": [
     {
@@ -60,8 +60,8 @@
       "id": "panniantong/agent-reach",
       "trustMagnitude": 260.83,
       "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
+      "level": "4★",
+      "storedStars": "4★",
       "typeBreakdown": {
         "social-signal": 48.86,
         "self-attestation": 5.0,
@@ -70,7 +70,7 @@
         "peer-review": 30.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "id": "nextlevelbuilder/ui-ux-pro-max",
@@ -560,13 +560,13 @@
       "id": "zhaoxuya520/reverse-skill",
       "trustMagnitude": 127.37,
       "grade": "A",
-      "level": "2★",
-      "storedStars": "2★",
+      "level": "4★",
+      "storedStars": "4★",
       "typeBreakdown": {
         "github-stars-own": 127.37
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "id": "t3dotgg/full-send",
@@ -626,15 +626,15 @@
       "id": "browser-use/browser-harness",
       "trustMagnitude": 118.59,
       "grade": "A",
-      "level": "3★",
-      "storedStars": "3★",
+      "level": "4★",
+      "storedStars": "4★",
       "typeBreakdown": {
         "repo-own": 36.0,
         "social-signal": 37.59,
         "peer-review": 45.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "id": "obra/subagent-driven-development",
@@ -1458,8 +1458,8 @@
       "id": "mattpocock/tdd",
       "trustMagnitude": 50.0,
       "grade": "B",
-      "level": "2★",
-      "storedStars": "2★",
+      "level": "3★",
+      "storedStars": "3★",
       "typeBreakdown": {
         "repo-own": 36.0,
         "self-attestation": 5.0,
@@ -4282,6 +4282,19 @@
       "branch": "standard"
     },
     {
+      "id": "martin-stepanoski/nielsen-heuristics-audit",
+      "trustMagnitude": 31.93,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "repo-own": 4.95,
+        "github-stars-own": 26.98
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "id": "arcmira/find-quotes",
       "trustMagnitude": 30.83,
       "grade": "C",
@@ -4588,7 +4601,7 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
@@ -4760,7 +4773,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -6692,7 +6705,7 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",

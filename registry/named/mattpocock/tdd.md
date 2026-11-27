@@ -7,11 +7,11 @@ genericSkillRef: test-driven-development
 status: named
 links:
   github: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
-level: 2★
+level: 3★
 description: Test-driven development with red-green-refactor, verifying behavior through
   public interfaces.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-10'
+updatedAt: '2026-11-24'
 timeline:
 - timestamp: '2026-06-19T13:02:23Z'
   action: add
@@ -83,6 +83,10 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Calibrated level from 3★ to 2★
+- timestamp: '2026-11-24T10:30:24Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 3★
 evidence:
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
   evaluator: unknown

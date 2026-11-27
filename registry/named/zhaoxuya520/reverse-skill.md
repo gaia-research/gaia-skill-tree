@@ -5,12 +5,12 @@ contributor: zhaoxuya520
 origin: false
 genericSkillRef: security-audit
 status: named
-level: 2★
+level: 4★
 description: Routes reverse engineering, exploitation, penetration testing, malware,
   mobile, firmware, browser automation, documentation, and security tasks to the appropriate
   specialist skill.
 createdAt: '2026-11-03'
-updatedAt: '2026-11-03'
+updatedAt: '2026-11-24'
 title: Reverse Skill Router
 links:
   github: https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md
@@ -29,6 +29,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM (none) -> 127.37, grade (none) -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-24T10:29:49Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 2★ to 4★
 evidence:
 - source: https://github.com/zhaoxuya520/reverse-skill/blob/main/skills/SKILL.md
   evaluator: mbtiongson1

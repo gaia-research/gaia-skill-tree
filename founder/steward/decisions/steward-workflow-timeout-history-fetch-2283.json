@@ -1,7 +1,9 @@
 {
   "schemaVersion": "steward-decision-v1",
   "id": "steward-workflow-timeout-history-fetch-2283",
-  "status": "open",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
   "decision": "Accept the workflowproof fetch route as the way a workflow-timeout builder produces the per-job raw history rows file that proof item 2 requires, with the verifier recomputing from the same pinned input? (Pending independent acceptance under Founder Ruling 4; no new founder ruling is requested.)",
   "whyItMatters": "The packet was unsatisfiable as written. Proof item 2 required a per-job rows file for workflowproof history/no-history, but the allowed paths are only .github/workflows/*.yml (.gaia/steward/** forbidden), no allowed command produced the file (gh api --jq emits one JSON line per job per run), and the jobs API keys jobs by display name, not YAML key. All four batch-11 builders correctly stopped; the lead unblocked them with an out-of-band prefetch script, which is a workaround, not a route.",
   "evidence": [
@@ -11,7 +13,8 @@
     "Verifier recompute: mechanical verification rejects a packet commissioned with fetch unless every flagged job has a fetch entry and a history/no-history entry reading exactly its rows file; the verifier prompt then lists fetch --run-ids <pinned> --expect-sha256 <digest>, which first proves from an independent run list that the pins are exactly the current latest 50 completed runs and then proves byte identity (exit 4 on either difference, nothing written) and the history command on the refetched file (for a no-history job the verifier derives class and waits itself), built only from the packet and validated digests, never from builder text.",
     "A builder never pins runs: a builder fetch entry carrying --run-ids or --expect-sha256 is rejected, so the sample is always the latest completed runs, and fetch fails closed (exit 3, nothing written) on any malformed jobs response, including an unknown conclusion or a timestamp that is not ISO 8601 with a timezone.",
     "Packets dispatched before this change keep their envelope: the provenance check applies only when the packet's allowed commands include fetch.",
-    "Acceptance state: OPEN. Founder Ruling 4 supplies standing authority to activate a routine, demonstrably safe Class B route after independent acceptance; it does not accept this implementation. No independent review has accepted this change yet. This record moves to decided only when an independent reviewer accepts the change and its negative tests, citing that review."
+    "Acceptance state: OPEN. Founder Ruling 4 supplies standing authority to activate a routine, demonstrably safe Class B route after independent acceptance; it does not accept this implementation. No independent review has accepted this change yet. This record moves to decided only when an independent reviewer accepts the change and its negative tests, citing that review.",
+    "Independent acceptance (2026-11-23): Accepted under Founder Ruling 4 by Terra Shared (`reviewer-shared` / `openai-codex/gpt-6.1-terra:high` via canonical `pi-reviewer` CLI) returning status `clean` on `src/gaia_cli/steward/workflowhistory.py`, `src/gaia_cli/steward/workflowproof.py`, and `tests/steward/test_workflow_history_fetch.py` after hardening unresolvable sibling collision refusal, missing checkout-root fail-closed refusal, symlink-alias `--out` deduplication, per-run `headSha` historical workflow revision attribution, and reusable-workflow sibling refusal (`351 passed` across `test_workflow_history_fetch.py`, `test_workflow_no_history.py`, `test_workflow_timeout_route.py`, `test_sensors_ci.py`)."
   ],
   "recommended": "Once an independent reviewer accepts this change and its negative tests, activate under Founder Ruling 4: produce history rows only with workflowproof fetch, outside the checkout, and verify by pinned refetch plus recompute.",
   "alternative": "Keep the lead-side prefetch workaround for every workflow_hygiene batch.",

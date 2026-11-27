@@ -88,11 +88,11 @@ So that means, its the developers who make skills maintaining this. I have a tho
   │  │  └─ ○ /computer-use
 
 Uniques — Basic Skills that reached elite mastery (4★+) through depth alone, with no fusion path forward.
+  ◉ panniantong/agent-reach  [4★]
   ◉ emilkowalski/animation-performance  [4★]
     ├─ ○ addy-osmani/performance-optimization  [2★]
     └─ ○ emilkowalski/animate  [4★]
   ◉ cathrynlavery/diagram-design  [4★]
-    ├─ ○ /data-visualize
 
 (318 skills total — see docs/tree.md)
 ```

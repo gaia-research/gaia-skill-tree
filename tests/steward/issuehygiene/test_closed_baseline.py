@@ -942,7 +942,8 @@ def restoreOutcome(tmp_path: Path, *, listing=None, apiFail=False, downloadFail=
     bin_ = tmp_path / "bin"
     work.mkdir()
     bin_.mkdir()
-    (bin_ / "gh").write_text(FAKE_GH, encoding="utf-8")
+    bashPath = shutil.which("bash") or "/bin/bash"
+    (bin_ / "gh").write_text(FAKE_GH.replace("#!/bin/bash", f"#!{bashPath}", 1), encoding="utf-8")
     (bin_ / "gh").chmod(0o755)
     (tmp_path / "api.json").write_text(json.dumps(listing if listing is not None else {"total_count": 0, "artifacts": []}))
     (tmp_path / "stored.json").write_text(json.dumps({"stored": True}))

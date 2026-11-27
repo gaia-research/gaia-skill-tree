@@ -10,14 +10,14 @@
 
 | Skill | Type | Rank | Tier name | Source | Date |
 |---|---|---|---|---|---|
-| ○ martin-stepanoski/nielsen-heuristics-audit | Basic | 1★ | Awakened | martin-stepanoski/gaia-skill-tree | 2026-04-30T00:00:00Z |
+| ○ martin-stepanoski/nielsen-heuristics-audit | Basic | 2★ | Named | martin-stepanoski/gaia-skill-tree | 2026-04-30T00:00:00Z |
 
 ---
 
 ## Upgrade Path
 
 ```
-GAIA SKILL TREE — martin-stepanoski  ·  generated 2026-11-24
+GAIA SKILL TREE — martin-stepanoski  ·  generated 2026-11-26
 ══════════════════════════════════════════════════════════════════════
 ✓ = owned   · = unowned   ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -66,10 +66,10 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ · ○ garrytan/correction-pipeline  [2★]  (↑ see above)
   ├─ · ○ mattpocock/edit-article  [3★]
   ├─ · · firecrawl/firecrawl-build  [2★]  (↑ see above)
-  ├─ · · zhaoxuya520/reverse-skill  [2★]
+  ├─ · · zhaoxuya520/reverse-skill  [4★]
   │  ├─ · · garrytan/plan-eng-review  [3★]  (↑ see above)
   │  └─ · ○ garrytan/benchmark  [2★]  (↑ see above)
-  ├─ · ○ browser-use/browser-harness  [3★]
+  ├─ · ○ browser-use/browser-harness  [4★]
   ├─ · · firecrawl/firecrawl-build-scrape  [4★]
   │  ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   │  ├─ · ○ /parse-html  (↑ see above)

@@ -725,7 +725,7 @@
     },
     {
       "skillId": "mattpocock/tdd",
-      "level": "2★",
+      "level": "3★",
       "unlockedAt": "2026-06-20T00:00:00Z",
       "unlockedIn": "mattpocock/gaia-skill-tree",
       "combinedFrom": [],
@@ -749,6 +749,11 @@
           "level": "2★",
           "achievedAt": "2026-09-09T20:31:08Z",
           "source": "demote"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-11-24T10:30:24Z",
+          "source": "promotion"
         }
       ]
     },
@@ -1633,6 +1638,14 @@
       "action": "rename",
       "skillId": "interview-me",
       "details": "Renamed from grill-me to interview-me"
+    },
+    {
+      "timestamp": "2026-11-24T10:30:24Z",
+      "action": "rank_up",
+      "previousValue": "2★",
+      "newValue": "3★",
+      "details": "Calibrated level from 2★ to 3★",
+      "skillId": "mattpocock/tdd"
     }
   ],
   "stats": {

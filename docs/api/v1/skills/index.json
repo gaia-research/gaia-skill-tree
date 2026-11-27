@@ -129,15 +129,15 @@
     {
       "id": "panniantong/agent-reach",
       "name": "Agent Reach",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 260.83,
       "overallTrustGrade": "A",
       "fusionScore": 0.0,
       "contributor": "panniantong",
       "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/panniantong/agent-reach.json"
       },
@@ -904,15 +904,15 @@
     {
       "id": "zhaoxuya520/reverse-skill",
       "name": "reverse-skill-router",
-      "level": "2★",
+      "level": "4★",
       "trustMagnitude": 127.37,
       "overallTrustGrade": "A",
       "fusionScore": 80.0,
       "contributor": "zhaoxuya520",
       "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
       },
@@ -994,15 +994,15 @@
     {
       "id": "browser-use/browser-harness",
       "name": "Browser Harness",
-      "level": "3★",
+      "level": "4★",
       "trustMagnitude": 118.59,
       "overallTrustGrade": "A",
       "fusionScore": 0.0,
       "contributor": "browser-use",
       "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
       "_links": {
         "self": "/api/v1/skills/browser-use/browser-harness.json"
       },
@@ -1062,7 +1062,7 @@
   ],
   "page": 1,
   "totalPages": 7,
-  "totalSkills": 348,
+  "totalSkills": 349,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1163,7 +1163,7 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
@@ -1335,7 +1335,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -3267,7 +3267,7 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",

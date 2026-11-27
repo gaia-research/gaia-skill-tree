@@ -626,6 +626,23 @@
       "genericSkillRef": "synthetic-data-generation"
     },
     {
+      "id": "martin-stepanoski/nielsen-heuristics-audit",
+      "name": "Nielsen Heuristics Audit",
+      "level": "2★",
+      "trustMagnitude": 31.93,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "martin-stepanoski",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/martin-stepanoski/nielsen-heuristics-audit.json"
+      },
+      "genericSkillRef": "ux-audit"
+    },
+    {
       "id": "arcmira/find-quotes",
       "name": "find-quotes",
       "level": "2★",
@@ -853,7 +870,7 @@
   ],
   "page": 7,
   "totalPages": 7,
-  "totalSkills": 348,
+  "totalSkills": 349,
   "_links": {
     "self": "/api/v1/skills/page-7.json",
     "prev": "/api/v1/skills/page-6.json"

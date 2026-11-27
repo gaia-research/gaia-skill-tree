@@ -72,7 +72,11 @@ def closedChild(number, suggested, parent, url=None):
 
 
 def suiteRecord(root: Path, version: str) -> None:
-    writeNamed(root, SUITE, skill(SUITE, extra=f"upstream:\n  repo: {SUITE}\n  version: {version}\n"))
+    writeNamed(
+        root,
+        SUITE,
+        skill(SUITE, extra=f"suiteComponents:\n  - obra/alpha\nupstream:\n  repo: {SUITE}\n  version: {version}\n"),
+    )
 
 
 # --------------------------------------------------------------- suppression of the same batch
