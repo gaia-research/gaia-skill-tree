@@ -10,7 +10,16 @@
   - `review/meta/nov26-generic-github-stars` -> `dev/november-2026-meta` (**PR `#2546`**, **MERGED** @ `fda5d2723`, Terra `PASS`)
 - **HEAD SHA:** *(see git HEAD on `docs/nov26-meta-appraisal`)*
 - **Reporting timezone & cutoff:** `UTC`; cutoff `2026-11-30T23:59:59Z` (`monthEndUtc`: `2026-12-01T00:00:00Z`). All pre-cutoff runs are **provisional**; post-cutoff `--resume` reconciliation runs after `2026-12-01T00:00:00Z`.
-- **Status:** `PAUSED — HANDED OVER TO PI TEAM (FOUNDER QUOTA RULING)`
+- **Status:** `READY FOR REVIEW` — Pi takeover checkpoint only; Phase II remains provisional and PR #2542 remains draft.
+
+---
+
+## Pi Takeover Checkpoint (update 2, task 1)
+
+- **Verified starting point:** local HEAD, the live remote `docs/nov26-meta-appraisal` ref and open draft [PR #2542](https://github.com/gaia-research/gaia-skill-tree/pull/2542) all agreed at `4edb2347703cfe7a47d24309d1d6523f76465c38`. Live integration `fda5d2723e529f2fce15d33b705ac6de4509c55f` is an ancestor. The PR diff was confined to the Phase II handoff and report receipts. The four pre-existing `.claude/` host modifications were left unstaged and untouched.
+- **Read-only checks, run once on the starting point:** `python3 scripts/check_calibration_drift.py --base origin/main` (base `5eafdeb71ae1`, 0 new / 16 tolerated / 5 resolved); `python3 scripts/check_trust_magnitude_consistency.py` (437 named, 414 cache checks, 437 index checks); `python3 scripts/validate_timelines.py` (240 owned skills, 40 trees, 29 batched demotes checked); `python3 scripts/check_evidence_policy.py --check` (0 violations); `python3 scripts/check_product_attribution.py` (10 existing flags, diagnostic); `python3 scripts/trace_timeline.py --all` (0 drift, 3 retained `ruvnet/dual-mode` candidates); `python3 -m scripts.monthly_closeout validate-ledger --ledger founder/reports/november-closeout-2026-11/meta/closeout-ledger.json` (`VALID`). All seven exited `0`. Existing Class P outputs were used; no regeneration, rehearsal, or new conductor run.
+- **Ledger and boundaries:** the validated ledger is provisional (`verdict: fail`; desktop and mobile live-browser captures still missing), with 483 named + 318 generic dispositions, 1,048 evidence rows, 0 malformed, and JSON parity recorded. The packet input remains 84 holds / 17 groups / 70 active; recommendations are not yet packet-ready. Wave 2A stays untouched pending Lead direction: `HOLD-078..080` describe the three already escalated builds, not the two pending runner steps. No registry, site, hold or Steward state changed.
+- **Seat and review:** Pi lead `openai/gpt-6.2-sol`, high, verified from the session environment; no child dispatched. No new Terra verdict: PR #2542's last completed receipt is r4 at `79d41aff1` (residual path finding fixed; see §6); r5 did not complete. Merged PRs #2545 and #2546 retain their independent `PASS` receipts. Next: task 2, the mission gap check.
 
 ---
 
