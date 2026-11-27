@@ -1,3 +1,40 @@
+## 2026-11-27 — Routine 083
+
+**Branch:** `docs/routines/072` (continued; PR #2525 is open as a draft, so no new PR was opened). Branch number is still stale relative to the routine number. Kept the branch name to stay on the open PR.
+**Task chosen:** CONTINUE from "Planned next (Routine 083)": ROTATE to `share-bundles.html`, words only.
+
+### What I did
+
+- Checked the install flow against `src/gaia_cli/share.py`. The `[A]`/`[P]`/`[V]`/`[Q]` keys, Enter-quits, unrecognized-answer-views-only, and the three-count summary (installed, skipped, unresolved) all match the code. No change needed there.
+- Added one sentence to the `[P] Pick` row: out-of-range and non-numeric entries are ignored. `_prompt_picks` drops them silently, and the page did not say so.
+- Vocabulary scan: no `merge`, `combine`, `compose`, `rarity`, `rank`, or retired tier names in visible text.
+
+### Design decisions
+
+- Words only, inside an existing table cell. No markup, class, or layout change, so the frontend human gate does not apply.
+- No hex added. Stylesheet links unchanged.
+
+### Behavior change
+
+- None to documented CLI behavior. The page now describes existing `share.py` behavior that it previously omitted.
+
+### Issues informed
+
+- None filed or commented.
+
+### Files
+
+- `docs/en/share-bundles.html` (one table cell)
+- `docs/en/DOCS.md` (Page Map row 11)
+- `docs/en/MEMORY.md` (this entry)
+
+### Planned next (Routine 084)
+
+- ROTATE to `timeline-audit.html` (Page Map row 12). Check the two CLI-gap workaround examples against `dev timeline` flags. Words only unless a flag is wrong.
+- Still open for the weekly editor: the `[extra]` and `[merge]` sample labels in `contributing.html`, and the branch-number mismatch (`docs/routines/072` at routine 083).
+
+---
+
 ## 2026-11-26 — Routine 082
 
 **Branch:** `docs/routines/072` (continued; PR #2525 is open as a draft, so no new PR was opened). The branch number is stale relative to the routine number. I kept the branch name to stay on the open PR.
