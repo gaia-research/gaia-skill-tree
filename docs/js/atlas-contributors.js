@@ -56,7 +56,7 @@
     return html`<div class="wrap ch">
         <div class="plate"><span class="pl-mark">Registry</span><i class="pl-sep"></i><span>Named contributors</span><i class="pl-sep"></i><span>${state.hall.length} on the record</span><i class="pl-rule"></i></div>
         <div class="row wrapx ch-row"><h1 class="h1" id="people-title" tabindex="-1">Contributors</h1><a class="btn btn-ghost hall-link" href="${A.href('heroes')}">Enter the Hall of Heroes →</a></div>
-        ${arbor ? html`<p class="small lens-note">Attribution is shared across Trees: a contributor's handle and their skills keep their identity under the Arbor lens. The Hall of Heroes is Yggdrasil's ceremony and is not restyled for Arbor; Arbor has no leaderboard.</p>` : ''}
+        ${arbor ? html`<p class="small lens-note">Attribution is shared across Trees: a contributor's handle and their skills keep their identity under the Arbor lens. The Hall of Heroes is Yggdrasil's ceremony and is not restyled for Arbor; Arbor has no leaderboard.</p>${A.heaven(null, { slim: true })}` : ''}
       </div>
       <div class="wrap">
         <nav class="tabs" aria-label="Contributor views">${tabs.map(function (t) {

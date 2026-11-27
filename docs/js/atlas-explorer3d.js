@@ -404,6 +404,7 @@
   const COLS = 8;
   let ROWS = 6;
   const NEAR = 6;
+  function ci8(index) { return index >= 8; }
   /* altitude stops in world height, per shape */
   const ALTS = {
     live: { top: 300, bot: -290, marks: [{ y: 250, label: 'Crown' }, { y: 120, label: 'Boughs' }, { y: -40, label: 'Heartwood' }, { y: -150, label: 'Collar' }, { y: -235, label: 'Roots' }] },
@@ -436,6 +437,8 @@
       rk[i] = n[4]; br[i] = n[3]; ty[i] = n[2]; ci[i] = colorIndex(n[3], n[4]); sc[i] = structOf(n[2], n[3], n[4]);
       /* Uniques are sized like every other skill of their rank: there are 31 now, not 3 */
       rw[i] = (n[4] === 0 ? 2.5 : 2.3 * Math.exp(0.25 * n[4])) * 0.92;
+      /* a Unique Ultimate and above carries a wider event horizon than its rank alone would give */
+      if (n[3] === 2 && n[4] >= 5) rw[i] *= 1.35;
       ph[i] = n[8]; hd[i] = n[9];
     });
     /* two shapes (live layout, hero tree) and two Unique placements (layout default, fruit) */
@@ -999,8 +1002,11 @@
         cs.x[j] = x1; cs.y[j] = dy * cp - z1 * sp; cs.z[j] = dy * sp + z1 * cp;
       }
       const fogFar = Math.max(1100, c.d * 2.2);
-      /* near black holes bend the starfield (cheap screen-space lensing) */
-      const lensSet = [];
+      /* Black holes bend what lies behind them: stars, nodes and wood. A Unique Ultimate does so
+         at any distance; a 4★ Unique only on close approach, so the field stays calm around the
+         thirty-odd of them. Each lens is {x, y, z, R, re (Einstein radius), reach}. */
+      const lensSet = this.lenses || (this.lenses = []); lensSet.length = 0;
+      const ghosts = this.ghosts || (this.ghosts = []); ghosts.length = 0;
       for (let i = 0; i < N; i++) {
         const z = cs.z[i];
         if (z <= NEAR) { this.sr[i] = 0; continue; }
@@ -1008,10 +1014,36 @@
         this.sx[i] = sx; this.sy[i] = sy; this.sr[i] = r;
         const fog = Math.max(0.24, Math.min(1, 1.18 - z / fogFar)), nf = clamp01((z - NEAR) / (NEAR * 4));
         this.sa[i] = this.alpha[i] * fog * nf;
-        if (M.sc[i] === 3 && r > 12 && sx > -r * 6 && sx < W + r * 6 && sy > -r * 6 && sy < H + r * 6) lensSet.push(i);
+        if (M.sc[i] === 3 && this.sa[i] > 0.05 && lensSet.length < 4) {
+          const deep = ci8(M.ci[i]), R = Math.min(r, 230);
+          if ((deep ? R > 2.4 : R > 18) && sx > -R * 8 && sx < W + R * 8 && sy > -R * 8 && sy < H + R * 8) {
+            const re = deep ? Math.max(R * 3.1, 20) : R * 1.7;
+            lensSet.push({ i: i, x: sx, y: sy, z: z, R: R, re: re, reach: re * (deep ? 5.5 : 4), deep: deep, a: this.sa[i] });
+          }
+        }
+      }
+      /* nodes behind a lens slide outward along its radius and swell a little; close ones also
+         throw a small inverted image on the far side of the ring */
+      if (lensSet.length) {
+        for (let n = 0; n < lensSet.length; n++) {
+          const L = lensSet[n];
+          for (let j = 0; j < N; j++) {
+            if (j === L.i || this.sr[j] <= 0 || cs.z[j] <= L.z + 0.5) continue;
+            const dx = this.sx[j] - L.x, dy = this.sy[j] - L.y, d = Math.hypot(dx, dy);
+            if (d >= L.reach || d < 0.5) continue;
+            const f = 1 - (d / L.reach) * (d / L.reach), root = Math.sqrt(d * d + 4 * L.re * L.re), nd = d + ((d + root) / 2 - d) * f * f;
+            this.sx[j] = L.x + dx / d * nd; this.sy[j] = L.y + dy / d * nd;
+            this.sr[j] *= Math.min(1.45, nd / d);
+            if (L.deep && this.q2 >= 1 && d < L.re * 2.4) {
+              const gm = (root - d) / 2;
+              if (gm > L.R * 1.3) ghosts.push([L.x - dx / d * gm, L.y - dy / d * gm, Math.max(1, this.sr[j] * 0.55 * gm / L.re), M.ci[j], this.sa[j] * L.a * 0.6 * gm / L.re]);
+            }
+          }
+        }
       }
       this.drawStars(ctx, cyw, syw, cp, sp, F, hx, hy, lensSet);
       this.drawEdges(ctx, F, hx, hy, mix, t);
+      for (let n = 0; n < ghosts.length; n++) { const g = ghosts[n], gr = g[2] * 2.6; ctx.globalAlpha = Math.min(1, g[4]); ctx.drawImage(S.glow[g[3]], g[0] - gr, g[1] - gr, gr * 2, gr * 2); }
       /* nodes far to near */
       const order = this.order; order.length = 0;
       for (let i = 0; i < N; i++) { const r = this.sr[i]; if (r <= 0) continue; const sx = this.sx[i], sy = this.sy[i], m = r * (M.sc[i] === 3 ? 9 : 6) + 4; if (sx < -m || sx > W + m || sy < -m || sy > H + m) continue; order.push(i); }
@@ -1035,6 +1067,19 @@
         }
         if (mix < 1) { ctx.globalAlpha = (1 - mix) * a; const g = r * 3; ctx.drawImage(S.gold, x - g, y - g, g * 2, g * 2); }
       }
+      /* Lite tier (slow frames, most phones): the extra field and mirror images are skipped, so the
+         hole darkens its whole neighbourhood instead, over nodes in front of it too, and is then
+         drawn again on top. Two sprite draws and one hole. */
+      if (q < 1) {
+        for (let n = 0; n < lensSet.length; n++) {
+          const L = lensSet[n]; if (!L.deep) continue;
+          const wide = Math.min(Math.max(L.R * 13, 90), Math.max(W, H) * 0.9);
+          const halo = (S.bh[M.ci[L.i] - 7] || S.bh[1]).halo;
+          ctx.globalAlpha = Math.min(1, L.a * 1.15); ctx.drawImage(halo, L.x - wide, L.y - wide, wide * 2, wide * 2);
+          ctx.globalAlpha = L.a * 0.8; ctx.drawImage(halo, L.x - wide * 0.6, L.y - wide * 0.6, wide * 1.2, wide * 1.2);
+          this.drawHole(ctx, L.x, L.y, L.R, L.a, t, M.ph[L.i], M.ci[L.i] - 7, q);
+        }
+      }
       ctx.globalAlpha = 1;
       this.pickHover();
       this.drawLabels(ctx, W, H);
@@ -1045,9 +1090,9 @@
       const animate = !this.reduced && this.visible && !document.hidden;
       if (animate || this.flight || this.moving || settling || mix < 1 || Object.keys(this.keys).some((x) => this.keys[x])) this.raf = requestAnimationFrame(this.loop);
     }
-    drawStars(ctx, cyw, syw, cp, sp, F, hx, hy, lensSet) {
-      const st = this.stars, W = this.W, H = this.H;
-      const lens = lensSet.map((i) => [this.sx[i], this.sy[i], Math.min(this.sr[i], 230)]);
+    drawStars(ctx, cyw, syw, cp, sp, F, hx, hy, lens) {
+      const st = this.stars, W = this.W, H = this.H, nl = lens.length;
+      const arcs = this.arcs || (this.arcs = []); arcs.length = 0;
       for (let band = 0; band < 3; band++) {
         ctx.fillStyle = band === 0 ? 'rgba(236,228,214,.28)' : band === 1 ? 'rgba(236,228,214,.5)' : 'rgba(250,244,232,.8)';
         ctx.beginPath();
@@ -1056,17 +1101,80 @@
           if (z2 <= 0.05) continue;
           let x = hx + x1 * F / z2, y = hy - y2 * F / z2;
           if (x < 0 || x > W || y < 0 || y > H) continue;
-          let hide = false;
-          for (let L = 0; L < lens.length; L++) {
-            const b = lens[L], dx = x - b[0], dy = y - b[1], d = Math.hypot(dx, dy), R = b[2];
-            if (d < R * 1.15) { hide = true; break; }
-            if (d < R * 10) { const re = R * 2.5, nd = d + re * re / d; x = b[0] + dx / d * nd; y = b[1] + dy / d * nd; }
+          let streak = false;
+          for (let n = 0; n < nl; n++) {
+            const L = lens[n], dx = x - L.x, dy = y - L.y, d = Math.hypot(dx, dy);
+            if (d >= L.reach || d < 0.5) continue;
+            const f = 1 - (d / L.reach) * (d / L.reach), root = Math.sqrt(d * d + 4 * L.re * L.re), nd = d + ((d + root) / 2 - d) * f * f;
+            if (L.deep && d < L.re * 2.6) {
+              /* near the ring a star smears along it; its mirror image sits inside the ring */
+              const ang = Math.atan2(dy, dx), len = Math.min(L.re * 0.9, 1.5 * nd / d), gm = (root - d) / 2;
+              arcs.push(L.x, L.y, nd, ang, len / (2 * nd), band);
+              if (gm > L.R * 1.28) arcs.push(L.x, L.y, gm, ang + Math.PI, Math.min(0.5, len / (2 * gm)), 0);
+              streak = true; break;
+            }
+            x = L.x + dx / d * nd; y = L.y + dy / d * nd;
           }
-          if (hide) continue;
+          if (streak) continue;
           const z = band === 2 ? 1.6 : 1.1; ctx.rect(x, y, z, z);
         }
         ctx.fill();
       }
+      /* Faint background light that only a deep lens magnifies into view: a second, denser field
+         drawn solely inside the lens's reach, so the ring has something to smear. */
+      if (this.q2 >= 1) {
+        let deep = false; for (let n = 0; n < nl; n++) if (lens[n].deep) deep = true;
+        if (deep) {
+          const dust = this.dust || (this.dust = (function () { const r = rng(9091), out = new Float32Array(3400 * 3); for (let i = 0; i < 3400; i++) { const u = r() * 2 - 1, a = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); out[i * 3] = s * Math.cos(a); out[i * 3 + 1] = u; out[i * 3 + 2] = s * Math.sin(a); } return out; })());
+          ctx.fillStyle = 'rgba(236,228,214,.42)'; ctx.beginPath();
+          for (let j = 0; j < dust.length; j += 3) {
+            const x1 = dust[j] * cyw - dust[j + 2] * syw, z1 = dust[j] * syw + dust[j + 2] * cyw, z2 = dust[j + 1] * sp + z1 * cp;
+            if (z2 <= 0.05) continue;
+            const x = hx + x1 * F / z2, y = hy - (dust[j + 1] * cp - z1 * sp) * F / z2;
+            for (let n = 0; n < nl; n++) {
+              const L = lens[n]; if (!L.deep) continue;
+              const dx = x - L.x, dy = y - L.y, lim = L.re * 3.4;
+              if (dx > lim || dx < -lim || dy > lim || dy < -lim) continue;
+              const d = Math.hypot(dx, dy); if (d >= lim || d < 0.5) continue;
+              const root = Math.sqrt(d * d + 4 * L.re * L.re), nd = (d + root) / 2, gm = (root - d) / 2;
+              if (d < L.re * 2.2) {
+                const ang = Math.atan2(dy, dx), len = Math.min(L.re * 0.8, 1.3 * nd / d);
+                arcs.push(L.x, L.y, nd, ang, len / (2 * nd), (j / 3) % 3 === 0 ? 1 : 0);
+                if (gm > L.R * 1.28) arcs.push(L.x, L.y, gm, ang + Math.PI, Math.min(0.5, len / (2 * gm)), 0);
+              } else if ((j / 3) % 2 === 0) ctx.rect(L.x + dx / d * nd, L.y + dy / d * nd, 1, 1);
+              break;
+            }
+          }
+          ctx.fill();
+        }
+      }
+      if (arcs.length) {
+        ctx.lineCap = 'round';
+        for (let band = 0; band < 3; band++) {
+          ctx.strokeStyle = band === 0 ? 'rgba(236,228,214,.34)' : band === 1 ? 'rgba(236,228,214,.6)' : 'rgba(250,244,232,.9)';
+          ctx.lineWidth = band === 2 ? 1.5 : 1.1;
+          ctx.beginPath();
+          for (let k = 0; k < arcs.length; k += 6) {
+            if (arcs[k + 5] !== band) continue;
+            const r = arcs[k + 2], a0 = arcs[k + 3], da = arcs[k + 4];
+            ctx.moveTo(arcs[k] + Math.cos(a0 - da) * r, arcs[k + 1] + Math.sin(a0 - da) * r);
+            ctx.arc(arcs[k], arcs[k + 1], r, a0 - da, a0 + da);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+    /* Where a screen point behind a lens appears. Writes this.bx, this.by; returns true when moved. */
+    bend(x, y, z) {
+      const lens = this.lenses; let moved = false;
+      for (let n = 0; n < lens.length; n++) {
+        const L = lens[n]; if (z <= L.z + 0.5) continue;
+        const dx = x - L.x, dy = y - L.y, d = Math.hypot(dx, dy);
+        if (d >= L.reach || d < 0.5) continue;
+        const f = 1 - (d / L.reach) * (d / L.reach), nd = d + ((d + Math.sqrt(d * d + 4 * L.re * L.re)) / 2 - d) * f * f;
+        x = L.x + dx / d * nd; y = L.y + dy / d * nd; moved = true;
+      }
+      this.bx = x; this.by = y; return moved;
     }
     edgeBucket(ci, z, kind) { const fog = 1.18 - z / Math.max(1100, this.cam.d * 2.2); const band = fog > 0.75 ? 0 : fog > 0.45 ? 1 : 2; return (kind * 10 + ci) * 3 + band; }
     drawEdges(ctx, F, hx, hy, mix, t) {
@@ -1137,7 +1245,10 @@
       let need = 0; for (let e = 0; e < wood.length; e++) need += wood[e].pts.length / 3;
       if (!this.wxy || this.wxy.length < need * 2) this.wxy = new Float32Array(need * 2 + 64);
       if (!this.wo || this.wo.length < wood.length * 2) this.wo = new Int32Array(wood.length * 2);
-      const XY = this.wxy, WO = this.wo; let off = 0;
+      if (!this.wz || this.wz.length < need) this.wz = new Float32Array(need + 32);
+      const XY = this.wxy, WO = this.wo, WZ = this.wz, lens = this.lenses || [], nl = lens.length; let off = 0;
+      if (!this.wl || this.wl.length < wood.length) this.wl = new Uint8Array(wood.length);
+      const WL = this.wl;
       for (let e = 0; e < wood.length; e++) {
         const w = wood[e];
         if (w.k === 3 ? !s.graft : !s.wood) continue;
@@ -1145,7 +1256,14 @@
         if (w.a >= 0 && this.target[w.a] < 0.5) continue;
         const n = this.projPoly(w.pts); if (!n) continue;
         WO[e * 2] = off; WO[e * 2 + 1] = n;
-        for (let j = 0; j < n; j++) { const z = this.pz[j]; if (z <= NEAR) { XY[off++] = NaN; XY[off++] = NaN; } else { XY[off++] = T.hx + this.px[j] * F / z; XY[off++] = T.hy - this.py[j] * F / z; } }
+        let near = 0;
+        for (let j = 0; j < n; j++) {
+          const z = this.pz[j]; WZ[off >> 1] = z;
+          if (z <= NEAR) { XY[off++] = NaN; XY[off++] = NaN; continue; }
+          const x = T.hx + this.px[j] * F / z, y = T.hy - this.py[j] * F / z; XY[off++] = x; XY[off++] = y;
+          for (let q = 0; q < nl && !near; q++) { const L = lens[q]; if (z > L.z + 0.5 && Math.abs(x - L.x) < L.reach * 1.3 && Math.abs(y - L.y) < L.reach * 1.3) near = 1; }
+        }
+        WL[e] = near;
         const zm = this.pz[n >> 1], fog = 1.18 - zm / fogFar, band = fog > 0.75 ? 0 : fog > 0.45 ? 1 : 2;
         WB[(w.k * 11 + w.ci + 1) * 3 + band].push(e);
       }
@@ -1159,6 +1277,19 @@
         ctx.beginPath();
         for (let n = 0; n < list.length; n++) {
           const e = list[n], o = WO[e * 2], m = WO[e * 2 + 1]; let pen = false;
+          if (WL[e]) {
+            let lx = 0, ly = 0, lz = 0;
+            for (let j = 0; j < m; j++) {
+              const x = XY[o + j * 2]; if (x !== x) { pen = false; continue; }
+              const y = XY[o + j * 2 + 1], z = WZ[(o >> 1) + j];
+              if (pen) {
+                const cuts = Math.max(1, Math.min(10, Math.ceil(Math.hypot(x - lx, y - ly) / 9)));
+                for (let c = 1; c <= cuts; c++) { const u = c / cuts; this.bend(lx + (x - lx) * u, ly + (y - ly) * u, lz + (z - lz) * u); ctx.lineTo(this.bx, this.by); }
+              } else { this.bend(x, y, z); ctx.moveTo(this.bx, this.by); pen = true; }
+              lx = x; ly = y; lz = z;
+            }
+            continue;
+          }
           for (let j = 0; j < m; j++) { const x = XY[o + j * 2]; if (x !== x) { pen = false; continue; } const y = XY[o + j * 2 + 1]; if (pen) ctx.lineTo(x, y); else { ctx.moveTo(x, y); pen = true; } }
         }
         ctx.stroke();
@@ -1180,7 +1311,10 @@
         pts[6] = fx; pts[7] = fy + M.rw[i] * 1.1; pts[8] = fz;
         const n = this.projPoly(pts); if (n !== 3 || this.pz[0] <= NEAR || this.pz[1] <= NEAR || this.pz[2] <= NEAR) continue;
         const X = (j) => this.tf.hx + this.px[j] * F / this.pz[j], Y = (j) => this.tf.hy - this.py[j] * F / this.pz[j];
-        ctx.moveTo(X(0), Y(0)); ctx.quadraticCurveTo(X(1), Y(1), X(2), Y(2));
+        this.bend(X(0), Y(0), this.pz[0]); const x0 = this.bx, y0 = this.by;
+        this.bend(X(1), Y(1), this.pz[1]); const x1 = this.bx, y1 = this.by;
+        this.bend(X(2), Y(2), this.pz[2]);
+        ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x1, y1, this.bx, this.by);
       }
       ctx.stroke();
     }
@@ -1233,10 +1367,13 @@
     }
     drawHole(ctx, x, y, r, a, t, ph, u, q) {
       /* Unique: calmer and denser as rank climbs (5★ spins slower, fewer particles) */
-      const cfg = [{ spin: 1, parts: 8, pa: 0.55 }, { spin: 0.78, parts: 6, pa: 0.45 }, { spin: 0.6, parts: 4, pa: 0.32 }][u] || { spin: 1, parts: 8, pa: 0.55 };
+      if (u >= 1 && r >= 3) { this.drawSingularity(ctx, x, y, r, a, t, ph, u, q); return; }
+      /* a 4★ Unique is the quiet one: a small dark well, a thin ring, three slow motes */
+      const cfg = [{ spin: 0.7, parts: 3, pa: 0.34 }, { spin: 0.78, parts: 6, pa: 0.45 }, { spin: 0.6, parts: 4, pa: 0.32 }][u] || { spin: 0.7, parts: 3, pa: 0.34 };
+      const calm = u === 0;
       const S = this.S.bh[u] || this.S.bh[0], spin = t * 1.9 * cfg.spin + ph, rgb = RGB[7 + u], ink = INK[7 + u];
-      const H = Math.min(r * (r >= 18 ? 6 : 4.6), Math.max(this.W, this.H) * 0.7);
-      ctx.globalAlpha = a * (r >= 18 ? 0.85 : 0.72); ctx.drawImage(S.halo, x - H, y - H, H * 2, H * 2);
+      const H = Math.min(r * (r >= 18 ? 6 : calm ? 3.3 : 4.6), Math.max(this.W, this.H) * 0.7);
+      ctx.globalAlpha = a * (r >= 18 ? 0.85 : calm ? 0.46 : 0.72); ctx.drawImage(S.halo, x - H, y - H, H * 2, H * 2);
       if (r >= 18) {
         /* close approach: lensed accretion disk, photon ring, Doppler-bright left limb */
         const D = r * 5, tilt = 0.2, big = D * 1.2;
@@ -1257,7 +1394,7 @@
       }
       if (r > 2.2) {
         ctx.save(); ctx.translate(x, y); ctx.rotate(spin * 0.3); ctx.scale(1, 0.45); ctx.rotate(spin * 0.7);
-        ctx.globalAlpha = a * 0.5; const A = r * 5; ctx.drawImage(S.arms, -A, -A, A * 2, A * 2); ctx.restore();
+        ctx.globalAlpha = a * (calm ? 0.26 : 0.5); const A = r * (calm ? 3.8 : 5); ctx.drawImage(S.arms, -A, -A, A * 2, A * 2); ctx.restore();
       }
       if (r > 3.5 && q >= 1) {
         ctx.fillStyle = 'rgb(' + ink + ')';
@@ -1267,8 +1404,53 @@
           ctx.beginPath(); ctx.arc(x + Math.cos(an) * o, y + Math.sin(an) * o * 0.35, Math.max(0.7, r * 0.12), 0, Math.PI * 2); ctx.fill();
         }
       }
-      ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(' + ink + ',.75)'; ctx.lineWidth = r > 4 ? 1.3 : 1; ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(' + ink + (calm ? ',.5)' : ',.75)'); ctx.lineWidth = r > 4 && !calm ? 1.3 : 1; ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = 'rgb(0,0,0)'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    /* Unique Ultimate and above: a black hole with a hard event horizon. Back to front: the well
+       that darkens the field, the far half of the tilted disk, the disk's own image bent over the
+       pole, the shadow, the photon ring with its approaching limb burning brighter, the near half
+       of the disk, and matter falling in. Lensing of what lies behind is done in the frame loop. */
+    drawSingularity(ctx, x, y, r, a, t, ph, u, q) {
+      const S = this.S.bh[u] || this.S.bh[1], rgb = RGB[7 + u], ink = INK[7 + u], spin = t * 0.9 + ph;
+      const breath = 1 + 0.035 * Math.sin(t * 1.1 + ph), lim = Math.max(this.W, this.H) * 0.8;
+      /* the ring where the field behind gathers */
+      const re = Math.max(r * 3.1, 20);
+      ctx.strokeStyle = 'rgba(' + ink + ',.5)'; ctx.lineWidth = Math.max(1, r * 0.05); ctx.globalAlpha = a * 0.16 * breath; ctx.beginPath(); ctx.arc(x, y, re, 0, Math.PI * 2); ctx.stroke();
+      const well = Math.min(r * 9, lim); ctx.globalAlpha = a * 0.92; ctx.drawImage(S.halo, x - well, y - well, well * 2, well * 2);
+      ctx.globalCompositeOperation = 'lighter';
+      const aura = Math.min(r * 6.4 * breath, lim); ctx.globalAlpha = a * 0.5; ctx.drawImage(this.S.glow[7 + u], x - aura, y - aura, aura * 2, aura * 2);
+      ctx.globalCompositeOperation = 'source-over';
+      const D = r * 4.9, tilt = 0.24, big = D * 1.2, fine = r >= 7;
+      const half = (top) => {
+        ctx.save(); ctx.beginPath(); if (top) ctx.rect(x - big, y - big, big * 2, big); else ctx.rect(x - big, y, big * 2, big); ctx.clip();
+        ctx.translate(x, y); ctx.rotate(-0.16); ctx.scale(1, tilt);
+        ctx.globalAlpha = a; ctx.drawImage(S.disk, -D, -D, D * 2, D * 2);
+        if (fine) { ctx.rotate(spin * 0.5); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * 0.9; ctx.drawImage(S.streak, -D, -D, D * 2, D * 2); }
+        ctx.restore();
+      };
+      half(true);
+      const L = r * 2.3; ctx.globalAlpha = a; ctx.drawImage(S.lens, x - L, y - L, L * 2, L * 2);
+      /* the shadow, wider than the body it hides */
+      const sh = r * 1.22;
+      ctx.fillStyle = 'rgb(0,0,0)'; ctx.beginPath(); ctx.arc(x, y, sh, 0, Math.PI * 2); ctx.fill();
+      /* photon ring: a hot hairline on the shadow's edge, a wider coloured ring just outside */
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(' + rgb + ',.55)'; ctx.lineWidth = Math.max(1.6, r * 0.2); ctx.globalAlpha = a * 0.7 * breath; ctx.beginPath(); ctx.arc(x, y, sh + Math.max(1.2, r * 0.13), 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,246,238,.96)'; ctx.lineWidth = Math.max(1, r * 0.06); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, sh, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = Math.max(1.4, r * 0.13); ctx.globalAlpha = a * 0.85; ctx.beginPath(); ctx.arc(x, y, sh + Math.max(0.4, r * 0.03), Math.PI * 0.62, Math.PI * 1.38); ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+      half(false);
+      if (fine && q >= 1) {
+        /* matter spiralling in: each mote tightens its orbit, speeds up and dims as it nears the horizon */
+        ctx.fillStyle = 'rgb(' + ink + ')';
+        for (let i = 0; i < 9; i++) {
+          const fall = ((t * 0.11 + i / 9 + ph * 0.07) % 1 + 1) % 1, o = r * (4.2 - 2.9 * fall * fall), an = ph + i * 2.4 + fall * fall * 9;
+          ctx.globalAlpha = a * 0.9 * Math.sin(Math.PI * Math.min(1, fall * 1.15));
+          ctx.beginPath(); ctx.arc(x + Math.cos(an - 0.16) * o, y + Math.sin(an) * o * tilt * 1.15, Math.max(0.8, r * 0.07 * (1.4 - fall)), 0, Math.PI * 2); ctx.fill();
+        }
+      }
       ctx.globalAlpha = 1;
     }
     pickHover() {

@@ -350,6 +350,10 @@
         </div>
       </section>
 
+      <section class="section section-flush" aria-label="Skill Heaven, the runtime">
+        <div class="wrap">${A.heaven(null)}</div>
+      </section>
+
       <section class="section section-flush" aria-labelledby="st-h">
         <div class="wrap">
           <div class="section-head">

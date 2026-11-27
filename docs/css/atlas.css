@@ -412,6 +412,25 @@ body:has(main[data-atlas-page]), body:has(main.atlas-static) { background: var(-
 .atlas .lost .small { max-width: 46ch; }
 
 /* Copy button on a code or prompt block (GaiaAtlas.copyButton). */
+/* Skill Heaven entrance: the runtime that consumes Arbor. One component, world tokens only. */
+.atlas .hvn { border: 1px solid var(--line); border-radius: 12px; background: var(--ground-2); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; position: relative; overflow: hidden; }
+.atlas .hvn::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--prism-blue), var(--prism-cyan), var(--prism-violet), var(--prism-rose)); opacity: .8; }
+.atlas .hvn-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.atlas .hvn-k { color: var(--accent-ink); }
+.atlas .hvn-title { margin: 0; }
+.atlas .hvn > p { max-width: 62ch; margin: 0; }
+.atlas .hvn-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.atlas .hvn-steps li { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.atlas .hvn-steps .code { padding-top: .8rem; padding-bottom: .8rem; }
+.atlas .hvn-steps .code .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+.atlas .hvn-tight { padding: 1.25rem; }
+.atlas .hvn-tight .hvn-steps { grid-template-columns: minmax(0, 1fr); }
+.atlas .hvn-slim { border: 1px solid var(--line); border-radius: 8px; background: none; padding: .8rem 1rem; max-width: 70ch; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; overflow: visible; }
+.atlas .hvn-slim::before { content: none; }
+.atlas .hvn-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 0; white-space: nowrap; }
+.atlas .hvn-go { white-space: nowrap; }
+.atlas .hvn-go svg, .atlas .hvn-link svg { flex: none; }
+
 .atlas .code:has(> .copy-block) { position: relative; padding-right: 5.25rem; }
 .atlas .copy-block { position: absolute; top: .5rem; right: .5rem; min-height: 32px; padding: 0 .65rem; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .04em; }
 .atlas .copy-block:hover { color: var(--ink); border-color: var(--accent); }

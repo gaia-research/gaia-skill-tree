@@ -336,6 +336,9 @@
     );
   }
 
+  // Skill Heaven is the runtime that consumes Arbor: under the Arbor lens every page carries a way in.
+  var SKILL_HEAVEN_URL = 'https://gaia-research.github.io/gaia-skill-heaven/';
+
   // ── Route inventories (verified existing routes only; no dead routes) ───
   var PRIMARY_LINKS = [
     {
@@ -355,6 +358,9 @@
       label: 'Leaderboard',
       href: root + 'trust/leaderboard/',
       active: isActivePath(root + 'trust/leaderboard/'),
+      // Arbor does not rank, so under the Arbor lens this place in the bar goes to Skill Heaven.
+      // The leaderboard stays in the phone menu and on Home.
+      worldOnly: 'ygg',
     },
     {
       kind: 'link',
@@ -368,6 +374,13 @@
       label: 'Docs',
       href: root + 'en/',
       active: isActivePath(root + 'en/', true),
+    },    {
+      kind: 'link',
+      label: 'Skill Heaven ↗',
+      title: 'Skill Heaven, the runtime that consumes Arbor (opens in a new tab)',
+      href: SKILL_HEAVEN_URL,
+      worldOnly: 'arbor',
+      external: true,
     },
   ];
 
@@ -516,6 +529,7 @@
     { label: 'Home', href: root + 'index.html' },
     { label: 'Explore the tree', href: root + 'graph/', active: isExploreActive() },
     { label: 'Skills', href: root + 'named/' },
+    { label: 'Skill Heaven, the runtime ↗', href: SKILL_HEAVEN_URL, worldOnly: 'arbor', external: true },
     { label: 'Leaderboard', href: root + 'trust/leaderboard/' },
     { label: 'Evidence and trust', href: root + 'evidence/' },
     { label: 'Trust Ledger', href: root + 'trust/ledger/', worldOnly: 'ygg' },
@@ -695,11 +709,14 @@
   // Primary navigation list
   var navList = createEl('ul', { className: 'nav-primary' });
   PRIMARY_LINKS.forEach(function (item) {
-    var li = createEl('li');
+    var li = createEl('li', { 'data-world-only': item.worldOnly || undefined });
     {
       li.appendChild(createEl('a', {
         href: item.href,
-        className: 'nav-link',
+        className: 'nav-link' + (item.external ? ' nav-link-out' : ''),
+        target: item.external ? '_blank' : undefined,
+        rel: item.external ? 'noopener' : undefined,
+        title: item.title || undefined,
         'aria-current': item.active ? 'page' : undefined,
         textContent: item.label,
       }));

@@ -75,7 +75,7 @@
         <div class="plate"><span class="pl-mark">The Codex</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>${state.counts.evidence} named-skill rows${arbor ? '' : ' · ' + total + ' ledger records'}</span><i class="pl-rule"></i></div>
         <h1 class="h1" id="evidence-title" tabindex="-1">Evidence and trust</h1>
         <p class="lede">Every rank in the registry is backed by evidence you can open. The metal is the grade; the ledger is the sum; the Codex is the method.</p>
-        ${arbor ? html`<p class="small lens-note">You are viewing through the Arbor lens. Evidence grades belong to Yggdrasil standing and keep their meaning here; Arbor adds no grades of its own. The Trust Ledger sits beside this library under the Yggdrasil lens. Benchmark receipts that Arbor will read live under <a class="link" href="${A.href('benchmarks')}">Benchmarks and stamps</a>.</p>` : ''}
+        ${arbor ? html`<p class="small lens-note">You are viewing through the Arbor lens. Evidence grades belong to Yggdrasil standing and keep their meaning here; Arbor adds no grades of its own. The Trust Ledger sits beside this library under the Yggdrasil lens. Benchmark receipts that Arbor will read live under <a class="link" href="${A.href('benchmarks')}">Benchmarks and stamps</a>.</p>${A.heaven(null, { slim: true })}` : ''}
       </div>
       <div class="wrap">
         <nav class="tabs" aria-label="Evidence sections">${TABS.filter(function (t) { return !(arbor && t[0] === 'ledger' && tab !== 'ledger'); }).map(function (t) {

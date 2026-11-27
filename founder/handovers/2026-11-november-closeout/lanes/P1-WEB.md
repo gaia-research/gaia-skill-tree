@@ -172,6 +172,52 @@ Issue [#2528](https://github.com/gaia-research/gaia-skill-tree/issues/2528) · u
 
 **Status: READY FOR REVIEW (founder visual acceptance). [PR #2532](https://github.com/gaia-research/gaia-skill-tree/pull/2532) (`design/nov26-web` → `dev/november-2026-cosmetics`), unmerged. Units 1–8b landed; Terra findings fixed or ledgered below; fresh preview at the head named in Verification receipts. Branch-scope red is accepted for cosmetics integration.**
 
+## Founder pass 2 (2026-11-28): PR #2547, branch `design/nov26-atlas-pass2`
+
+Founder's words and the Lead's triage: `lanes/P1-WEB.founder-pass-2.md`. Draft PR to `dev/november-2026-cosmetics`, unmerged, founder-gated.
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Leaderboard skills start with a slash | Bars, hover card and ranked list read `/skill-name`; handles read `@handle`. |
+| 2 | 4★ Uniques quieter in the 3D tree | Smaller and fainter well, thinner ring, three slow motes. Still a black hole, so distinct from the 4★ Suite dwarf. |
+| 3 | 5★ Unique Ultimate, overdrive | Wider shadow with a hot photon ring, tilted accretion disk, infalling matter, and lensing of what lies behind: star arcs with a mirror image inside the ring, nodes pushed outward, wood and stems bent. |
+| 4 | Home's leaderboard groups same-scored skills of one author | The compact chart groups by contributor, grade and score. |
+| 5 | Easy entrance to Skill Heaven almost everywhere in Arbor | One component, `A.heaven()`, and a nav link under the Arbor lens. |
+
+### Entrypoints (item 5)
+
+Nav bar and phone menu on every page (Arbor only); Home in Arbor (full card); Tree Explorer inspector and Arbor dossier (for the skill in view); Skills, Contributors and Evidence in Arbor (one-line note). No new page, so `GAIA_MOUNTS`, footer and the cache-bust list are unchanged.
+
+### Decision ledger (pass 2)
+
+| Decision | Ruling | Why |
+|---|---|---|
+| Summon line | Keep `/summon contributor/slug`, labelled as a search; the card says it does not install and does not promise one exact skill. | Lead, 2026-11-28: `/summon` takes free-text intent, so never promise an exact-id install. |
+| Nav under Arbor | Skill Heaven takes the Leaderboard slot in the bar; the leaderboard stays in the phone menu and on Home. | A sixth link overlapped the brand at 1440. Arbor does not rank. Accepted by the Lead; the founder sees it in pass 3. |
+| Slow devices | In the lite quality tier the Unique Ultimate blacks out its neighbourhood, over nodes in front of it too, and is redrawn on top. | Founder, in session: fall back to an easy distortion, blacker surroundings, covering even those in front. Lite skips the extra field and mirror images, and most phones land there. |
+| Redaction | The card names a skill only when its record is public (not withheld, two stars or more). | Standing rule; behavioural test in `tests/atlas-safety.test.js`. |
+| Only one Unique Ultimate exists today | The lens list is capped at four per frame, nearest first by draw order. | Frame budget if more arrive. |
+
+### Visual stamp (lane owner looked at real renders, 1440 and 390, 0 console errors)
+
+Leaderboard and Home's leaderboard (Yggdrasil); 3D explorer whole tree, close on the Unique Ultimate, reduced motion, and lite tier at both widths; Home, Tree Explorer, Skills, dossier, Contributors, Evidence and the phone menu in Arbor. Not seen on a real phone: the lite tier was observed in headless Chrome only.
+
+### Receipts
+
+- `node --test` on every `tests/*.js`: pass before the lite-tier commit; `atlas-safety` and `atlas-pages` re-run after each later commit (14 pass).
+- `python scripts/build_docs.py --check`: exit 0, warn-only drift (badges, trending, OG), run before the lite-tier commit.
+- `python scripts/check_nav_mounts.py`: pass. Full Python suite: not run locally, read from CI.
+- Preview runs: 46071677936 (`b0fe4887f`), 46071937498 (`13cf9ccd0`).
+
+### Review ledger: Lead's Terra run on PR #2547 at `13cf9ccd0` (FAIL, two P2)
+
+Full text: `~/gaia-archive/november-closeout-2026-11/reviews/P1-WEB-pass2-lead-terra-0543.md`.
+
+| Finding | Decision | What was done |
+|---|---|---|
+| `atlas-leaderboard.js:88` groups by rounded overall Trust Magnitude, so `mattpocock/diagnose` (94.92) and `mattpocock/to-tickets` (94.82) share a bar, and an evidence-type tab can merge different category scores | Fixed | The group key is contributor, grade and the exact score the view shows for the active tab (`tmOf(state, row)`), never rounded. On live data the two skills now have their own rows (231 grouped, was 233). Test: those two records plus an exact tie. The tab case is covered by the key reading `tmOf`; no test switches tabs. |
+| `atlas-core.js:501`, the Skill Heaven card names any caller-supplied object with `lv >= 2` and no `redacted` flag | Fixed | `A.heaven()` reads only the id and looks it up in the loaded shared registry; the named form is drawn only for the current public record, the general form otherwise, and nothing is named before the registry has loaded. Test: forged objects for a one-star skill, a skill awaiting classification, an unknown id and `__proto__`. |
+
 ## Ownership
 
 The Pi team was retired on 2026-11-27 (~16:55). Since then the lane is run by the Lead (Claude Opus 5.5), which plans and reviews, with in-harness Sonnet 5.5 subagents doing the implementation, one unit each. Earlier Pi-era receipts that are still true are kept below; the Pi seat routes are no longer in use.
