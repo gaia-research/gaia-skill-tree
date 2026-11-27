@@ -141,7 +141,7 @@
         </div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
-      ${arbor ? '' : html`<a class="tree-cta fade" href="${A.href('atlas')}" data-act="open3d">${GLOBE}Explore in 3D</a>`}
+      ${arbor ? '' : html`<a class="tree-cta fade" href="${A.href('atlas')}" data-explore-3d>${GLOBE}Explore in 3D</a>`}
       <div class="hero-frame" data-wx="${arbor ? state.weather : 'heaven'}" aria-hidden="true"></div>
       ${arbor ? html`<div class="frame-top fade" data-wx="${state.weather}"><span class="proto-tag">Presentation layout · positions are not observations</span></div>
         <div class="frame-hud fade" data-wx="${state.weather}">
@@ -530,8 +530,26 @@
     };
   }
 
+  // The tree explorer has one way in for each world: Yggdrasil opens in 3D, Arbor shows its
+  // instrument (this page's hero). The nav's Explore and ?field=1 (or the older ?hud=1) use it.
+  function exploreTree() {
+    if (A.world() === 'arbor') { if (window.GaiaArborHome) window.GaiaArborHome.open(); return; }
+    if (window.GaiaExplorer3D) window.GaiaExplorer3D.open();
+  }
+
   function mounted(api) {
     arborBridge(api);
+    document.addEventListener('click', function (event) {
+      const trigger = event.target.closest && event.target.closest('[data-graph-trigger]');
+      if (!trigger) return;
+      event.preventDefault();
+      exploreTree();
+    });
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const on = function (key) { return params.has(key) && /^(|1|true|on)$/i.test(params.get(key) || ''); };
+      if (on('field') || on('hud')) setTimeout(exploreTree, 0);
+    } catch (error) { /* a malformed query opens nothing */ }
     // After a visitor switches the lens, focus follows to the new world's heading.
     A.onWorld(function (detail) {
       if (!detail || detail.source !== 'user') return;
@@ -547,6 +565,8 @@
         if (sel.kind === 'subject') {
           const subject = api.state.subjects.filter(function (s) { return s.id === sel.id; })[0];
           if (subject && subject.open) window.location.href = A.href('dossier', { id: sel.id });
+        } else if (window.GaiaExplorer3D) {
+          window.GaiaExplorer3D.open({ focus: sel.id });
         } else {
           window.location.href = A.href('atlas');
         }
@@ -609,12 +629,6 @@
         if (!trigger) return;
         event.preventDefault();
         trigger.click();
-      },
-      open3d: function (api, node, event) {
-        const toggle = document.getElementById('hudToggleBtn');
-        if (!toggle) return;
-        event.preventDefault();
-        toggle.click();
       },
     },
   });

@@ -770,9 +770,19 @@ test('challenge hue is distinct from the Unique copper ladder and meets contrast
   const tokens = read('../docs/css/tokens.css');
   const css = read('../docs/css/styles.css');
   const hex = name => {
-    const m = (name === '--bg' ? css : tokens).match(new RegExp('\\n  ' + name + ': (#[0-9a-fA-F]{6});'));
+    const m = tokens.match(new RegExp('\\n  ' + name + ': (#[0-9a-fA-F]{6});'));
     assert.ok(m, name);
     return [1, 3, 5].map(i => parseInt(m[1].slice(i, i + 2), 16));
+  };
+  // The page ground is the Yggdrasil world's --ground (shell-lens.css), which --bg resolves to.
+  const ground = () => {
+    assert.match(css, /\n  --bg: var\(--ground\);/);
+    const m = read('../docs/css/shell-lens.css').match(/\n  --ground: oklch\(([\d.]+) ([\d.]+) ([\d.]+)\);/);
+    assert.ok(m, '--ground');
+    const [L, C, H] = m.slice(1).map(Number), a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), mm = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+    const linear = [4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * mm + 1.7076147010 * s];
+    return linear.map(v => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055))));
   };
   const hue = ([r, g, b]) => {
     const [R, G, B] = [r, g, b].map(v => v / 255), max = Math.max(R, G, B), min = Math.min(R, G, B), d = max - min;
@@ -790,6 +800,6 @@ test('challenge hue is distinct from the Unique copper ladder and meets contrast
     const diff = Math.abs(hue(challenge) - hue(hex(unique)));
     assert.ok(Math.min(diff, 360 - diff) >= 40, unique + ' hue too close: ' + diff);
   }
-  assert.ok(contrast(challenge, hex('--bg')) >= 4.5);
+  assert.ok(contrast(challenge, ground()) >= 4.5);
   assert.ok(contrast(hex('--challenge-deep'), hex('--challenge-steel')) >= 3);
 });

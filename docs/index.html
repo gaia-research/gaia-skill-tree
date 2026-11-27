@@ -40,10 +40,10 @@
   <link rel="stylesheet" href="css/ascension-wrapper.css?v=9.5.1">
   <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
   <!-- The 3D World Tree explorer (opened from the hero and from Explore in the nav). -->
-  <link rel="stylesheet" href="css/world-tree-hero.css?v=9.5.1">
   <!-- The redesign: design system, then this page's compositions. -->
   <link rel="stylesheet" href="css/atlas.css?v=9.5.1">
   <link rel="stylesheet" href="css/atlas-share.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-explorer3d.css?v=9.5.1">
   <link rel="stylesheet" href="css/challenge-surfaces.css?v=9.5.1">
   <link rel="stylesheet" href="css/atlas-leaderboard.css?v=9.5.1">
   <link rel="stylesheet" href="css/atlas-home.css?v=9.5.1">
@@ -139,7 +139,7 @@
         </div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <a class="tree-cta fade" href="index.html?field=1" data-act="open3d"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6" fill="none" stroke="currentColor" stroke-width="1.2"></ellipse></svg>Explore in 3D</a>
+      <a class="tree-cta fade" href="index.html?field=1" data-explore-3d><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"></circle><ellipse cx="8" cy="8" rx="2.6" ry="6" fill="none" stroke="currentColor" stroke-width="1.2"></ellipse></svg>Explore in 3D</a>
       <div class="hero-frame" data-wx="heaven" aria-hidden="true"></div>
       
       <div class="wrap hero-copy"><div class="hero-col">
@@ -666,21 +666,6 @@
     </div>
   </main>
 
-  <!-- ─── 3D WORLD TREE EXPLORER HOST ───
-       The live explorer (skill-graph.js) keeps its own stage. It stays out of
-       view until it is opened full screen from the hero, the nav or ?field=1. -->
-  <section id="hero" class="hero-tree-shell atlas-explorer-host" data-tree-state="hero2d" aria-label="3D World Tree explorer">
-    <canvas id="canvas3d" aria-label="Gaia Skill Tree, rendered as a golden Yggdrasil from the live skill graph"></canvas>
-    <div class="hero-tree-atmosphere" aria-hidden="true"></div>
-    <div class="hero-pills hero-tree-utilities" aria-label="Registry utilities">
-      <button class="field-trigger hero-tree-explore" type="button" id="hudToggleBtn" aria-pressed="false" aria-label="Explore the Gaia Skill Tree in 3D" tabindex="-1">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#view-tree"/></svg>
-        <span>Explore in 3D</span>
-      </button>
-    </div>
-    <div class="hero-content"><div class="hero-tree-copy"></div></div>
-  </section>
-
   <!-- ─── TREE DIALOG ─── -->
   <a id="tree" tabindex="-1" aria-hidden="true"></a>
   <dialog id="treeDialog" class="tree-dialog" aria-labelledby="treeDialogTitle">
@@ -750,8 +735,6 @@
   <!-- ─── SCRIPTS ─── -->
   <script src="js/atlas-helpers.js?v=9.5.1" defer></script>
   <script src="js/world-tree-layout.js?v=9.5.1" defer></script>
-  <script src="js/skill-graph.js?v=9.5.1" defer></script>
-  <script src="js/hud-toggle.js?v=9.5.1" defer></script>
   <script src="js/evidence-provenance.js?v=9.5.1" defer></script>
   <script src="js/trust-lifecycle.js?v=9.5.1" defer></script>
   <script src="js/challenge-surfaces.js?v=9.5.1" defer></script>
@@ -763,6 +746,7 @@
   <!-- The redesign: view layer, parts, then this page. -->
   <script src="js/atlas-core.js?v=9.5.1" defer></script>
   <script src="js/atlas-share.js?v=9.5.1" defer></script>
+  <script src="js/atlas-explorer3d.js?v=9.5.1" defer></script>
   <script src="js/atlas-scene.js?v=9.5.1" defer></script>
   <script src="js/atlas-leaderboard.js?v=9.5.1" defer></script>
   <script src="js/atlas-home.js?v=9.5.1" defer></script>

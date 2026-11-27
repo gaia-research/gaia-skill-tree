@@ -191,12 +191,6 @@
 /* Without JavaScript the approved raster stands in for the live scene. */
 .atlas .scene-backdrop[hidden] { display: none; }
 
-/* The 3D explorer keeps its own stage (skill-graph.js). Outside full screen it is
-   laid out at viewport size but not shown, so opening it never reflows the page. */
-#hero.atlas-explorer-host[data-tree-state="hero2d"], #hero.atlas-explorer-host[data-tree-state="loading"] {
-  position: fixed; inset: 0; z-index: -1; visibility: hidden; pointer-events: none;
-}
-
 /* Stacked hero: the 3D entry sits on the scene's lower edge, clear of the ledger strip. */
 @media (max-width: 860px) {
   .atlas .tree-cta { position: relative; inset: auto; order: 2; align-self: flex-end; margin: -3.75rem 1rem 1rem 0; }
