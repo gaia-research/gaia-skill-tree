@@ -98,6 +98,8 @@ Terra r1 on `infra/upstream-change-sensor` (20:25): FAIL (review: `~/gaia-archiv
 
 Auth (20:25): `gh` keyring token for mbtiongson1 is invalid ("gh auth refresh -h github.com" needed by the founder). SSH authenticates as mbtiongson1, so the Lead pushes the campaign branch over SSH (same identity). The Lead does not switch `gh` to the other logged-in account (nova-gaia). `gh` reads (PR/CI checks) are unavailable until the founder refreshes.
 
+Fix round 1 (21:28): head `6f95a5f32`, Lead verified (scope, 39 trace tests, ruff). Terra r2 (21:29, final round): FAIL (`reviews/upstream-trace-terra-r2.md`); r1 #1, #3, #5 closed. Lead decision ledger (no r3): #4 not closed (first-seen id taken from the redirect destination would let a later run auto-propose an unproven transfer) → fix: only an id recorded while the old full_name resolved without redirect can prove a transfer, else always hold; #2 residual (404 on a cross-repo search hit read as definite non-candidate) → fix: unknown, never concludes removal; new P2 (one match from an incomplete move scan presented as destination) → fix: ambiguous candidate when moveStatus incomplete. Final small fix by the same agent; Lead verifies the diff and tests; no further review loop.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
