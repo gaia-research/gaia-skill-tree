@@ -100,6 +100,8 @@ Auth (20:25): `gh` keyring token for mbtiongson1 is invalid ("gh auth refresh -h
 
 Fix round 1 (21:28): head `6f95a5f32`, Lead verified (scope, 39 trace tests, ruff). Terra r2 (21:29, final round): FAIL (`reviews/upstream-trace-terra-r2.md`); r1 #1, #3, #5 closed. Lead decision ledger (no r3): #4 not closed (first-seen id taken from the redirect destination would let a later run auto-propose an unproven transfer) → fix: only an id recorded while the old full_name resolved without redirect can prove a transfer, else always hold; #2 residual (404 on a cross-repo search hit read as definite non-candidate) → fix: unknown, never concludes removal; new P2 (one match from an incomplete move scan presented as destination) → fix: ambiguous candidate when moveStatus incomplete. Final small fix by the same agent; Lead verifies the diff and tests; no further review loop.
 
+Final fix (21:32): head `0ecf190f1` on LOCAL `infra/upstream-change-sensor` (worktree `.claude/worktrees/wf_dfef632a-f92-2`). Lead verified: scope (trace modules, tests, watcher doc only), 41 trace tests pass, ruff clean, `storedRepoId` accepts only a pre-redirect id (repeated redirects stay hold). Agent reports tests/upstream_watcher 1181 passed, 2 skipped. Backup bundle: `~/gaia-archive/november-closeout-2026-11/infra-upstream-change-sensor-0ecf190f1.bundle`. Not pushed. Landing decided by the founder in the learnings phase; live Jev not approved.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
