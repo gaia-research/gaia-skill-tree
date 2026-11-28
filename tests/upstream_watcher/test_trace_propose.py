@@ -17,7 +17,9 @@ CASES = ("diagnose-renamed", "career-ops-transfer", "resolving-merge-conflicts",
 CAREER_CONTENTS = "repos/career-ops-hq/career-ops/contents/.agents/skills/career-ops/SKILL.md?ref=main"
 
 
-CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill", "repo": {"id": 1201476594}}]}
+# A prior read where santifer/career-ops resolved without a redirect: its id is the pre-redirect identity.
+CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill",
+                          "repo": {"id": 1201476594, "fullName": "santifer/career-ops"}}]}
 PRIORS = {"career-ops-transfer": CAREER_PRIOR}  # the transfer is proven only against a stored repository id
 
 

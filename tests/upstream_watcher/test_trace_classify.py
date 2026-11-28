@@ -31,7 +31,9 @@ from tests.upstream_watcher.tracekit import (
 
 DIAGNOSE_NEW = "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
 CAREER_NEW = "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md"
-CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill", "repo": {"id": 1201476594}}]}
+# A prior read where santifer/career-ops resolved without a redirect: its id is the pre-redirect identity.
+CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill",
+                          "repo": {"id": 1201476594, "fullName": "santifer/career-ops"}}]}
 RMC = "mattpocock/resolving-merge-conflicts"
 SKILLS_TREE = "repos/mattpocock/skills/git/trees/main?recursive=1"
 RMC_SEARCH = "search/code?q=resolving-merge-conflicts%20filename%3ASKILL.md%20user%3Amattpocock&per_page=20"
@@ -135,27 +137,46 @@ def test_repo_transfer_same_id_relinks():
     assert "career-ops-hq" in item["attributionNote"]
 
 
-def test_transfer_without_prior_id_is_likely_hold_then_proven():
-    """Review r1 P2: a redirect is proven only when its id equals a stored or first-seen id."""
+def test_transfer_needs_a_pre_redirect_id():
+    """Review r1/r2 P2: a redirect is proven only when its destination id equals an id stored from a read where the
+    recorded name resolved WITHOUT a redirect. Observing the destination again never promotes it."""
     clock = VirtualClock(NOW)
-    rows, cache, _ = run("career-ops-transfer", clock=clock)  # first run: no prior ledger
+    rows, cache, _ = run("career-ops-transfer", clock=clock)  # first run: redirected, no prior ledger
     item = row(rows, "santifer/career-ops")
     assert item["class"] == "repo-transferred" and item["tier"] != "proven"
     assert "repo-id-unverified" in item["flags"]
     assert item["autonomy"] == HOLD and item["proposal"]["held"] is True
-    assert item["repo"]["id"] == 1201476594
     merge_prior(rows, None, clock)
-    assert item["repo"]["firstSeenId"] == 1201476594  # recorded so the next run can prove it
+    assert "firstSeenId" not in item["repo"]  # a redirect destination's id is never stored as first-seen
+    ledger = build_ledger(rows, {"generatedAt": NOW}, cache)
+    clock.advance_hours(24)
+    rows, cache, _ = run("career-ops-transfer", prior=ledger, clock=clock)  # second redirected run
+    item = row(rows, "santifer/career-ops")
+    assert item["tier"] != "proven" and "repo-id-unverified" in item["flags"]
+    assert item["autonomy"] == HOLD
+
+    # A run that first saw the original name unredirected, then a redirect with the same id, is proven.
+    clock = VirtualClock(NOW)
+    original = dict(endpoints("career-ops-transfer")["repos/santifer/career-ops"], full_name="santifer/career-ops")
+    rows, cache, _ = run("career-ops-transfer", clock=clock, extra={"repos/santifer/career-ops": original})
+    merge_prior(rows, None, clock)
+    item = row(rows, "santifer/career-ops")
+    assert item["repo"]["firstSeenId"] == 1201476594 and item["repo"]["firstSeenFor"] == "santifer/career-ops"
     ledger = build_ledger(rows, {"generatedAt": NOW}, cache)
     clock.advance_hours(24)
     rows, _, _ = run("career-ops-transfer", prior=ledger, clock=clock)
     item = row(rows, "santifer/career-ops")
-    assert item["tier"] == "proven" and "repo-id-unverified" not in item["flags"]
-    assert item["autonomy"] == AUTO
+    assert item["class"] == "repo-transferred" and item["tier"] == "proven"
+    assert "repo-id-unverified" not in item["flags"] and item["autonomy"] == AUTO
+    recreated = dict(endpoints("career-ops-transfer")["repos/santifer/career-ops"], id=42)
+    rows, _, _ = run("career-ops-transfer", prior=ledger, clock=clock, extra={"repos/santifer/career-ops": recreated})
+    item = row(rows, "santifer/career-ops")
+    assert item["class"] != "repo-transferred" and "repo-id-changed" in item["trapsFired"]
 
 
 def test_transfer_with_different_id_is_not_transfer():
-    prior = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill", "repo": {"id": 999}}]}
+    prior = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill",
+                       "repo": {"id": 999, "fullName": "santifer/career-ops"}}]}
     rows, _, _ = run("career-ops-transfer", prior=prior)
     item = row(rows, "santifer/career-ops")
     assert item["class"] != "repo-transferred"
@@ -324,3 +345,30 @@ def test_failed_search_or_name_read_is_not_removed():
     spent.searches = CODE_SEARCH_LIMIT
     with pytest.raises(UnknownEvidenceError):
         spent.code_search("resolving-merge-conflicts filename:SKILL.md user:mattpocock")
+
+
+def test_unreadable_cross_repo_hit_is_not_removed():
+    """Review r2: a 404 on a same-owner search hit leaves the candidate unresolved: unobserved, never removed."""
+    hit = {"path": "skills/resolving-merge-conflicts/SKILL.md",
+           "repository": {"fork": False, "full_name": "mattpocock/other-skills", "id": 7, "owner": {"login": "mattpocock"}}}
+    contents = "repos/mattpocock/other-skills/contents/skills/resolving-merge-conflicts/SKILL.md"
+    for failure in ({"__status__": 404}, {"__status__": 502}):
+        rows, _, _ = run("resolving-merge-conflicts", extra={RMC_SEARCH: {"items": [hit], "total_count": 1},
+                                                             contents: failure})
+        item = row(rows, RMC)
+        assert item["class"] == "unobserved" and item["proposal"] is None, failure
+
+
+def test_incomplete_move_scan_makes_a_single_match_ambiguous():
+    """Review r2: one observed same-name path while another name read failed is a candidate, not a destination."""
+    moved = "skills/engineering/merge-conflict-helper/SKILL.md"
+    extra = splitMove(moved)
+    tree = endpoints("resolving-merge-conflicts")[SKILLS_TREE]
+    other = next(e["sha"] for e in tree["tree"] if e["path"].endswith("/SKILL.md"))
+    extra[f"repos/mattpocock/skills/git/blobs/{other}"] = {"__status__": 502}
+    rows, _, _ = run("resolving-merge-conflicts", extra=extra)
+    item = row(rows, RMC)
+    assert item["class"] == "path-moved" and item["tier"] == "candidate"
+    assert "move-scan-incomplete" in item["flags"] and not item.get("newUrl")
+    assert item["autonomy"] == HOLD and item["proposal"] is None
+    assert [c["path"] for c in item["candidates"]] == [moved]

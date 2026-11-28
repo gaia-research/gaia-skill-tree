@@ -29,7 +29,7 @@ from scripts.upstream_watcher.challenge_watch import (
     process_availability_probe,
 )
 from scripts.upstream_watcher.prechecks import normalize_blob
-from scripts.upstream_watcher.trace_classify import AUTO, HOLD, INFO, rowDigest, settle
+from scripts.upstream_watcher.trace_classify import AUTO, HOLD, INFO, rowDigest, settle, storedRepoId
 from scripts.upstream_watcher.transport import Clock, Response
 
 SCHEMA_VERSION = "gaia-upstream-trace/v1"
@@ -89,7 +89,8 @@ def sameClock(priorProbe: dict | None, key: dict) -> bool:
 def merge_prior(rows: list[dict], prior_ledger: dict | None, clock: Clock) -> dict:
     """Fold the previous ledger into this run's rows, in place. Returns the merged blob-name cache.
 
-    - ``firstObservedAt`` and the first-seen repository id carry forward;
+    - ``firstObservedAt`` carries forward; the first-seen repository id is stored only from a read where the recorded
+      ``owner/repo`` resolved without a redirect (a redirect destination's id is never stored as first-seen);
     - an ``unobserved`` row keeps its prior probe clock untouched and records ``lastKnown``;
     - a C14 row advances its clock through ``process_availability_probe`` (404), but only a clock kept for the same
       normalized source link and the same failure kind (repo or path); otherwise it starts fresh at t0;
@@ -112,8 +113,14 @@ def merge_prior(rows: list[dict], prior_ledger: dict | None, clock: Clock) -> di
                 row["firstObservedAt"] = prior.get("firstObservedAt") or now
             repo = row.get("repo")
             if isinstance(repo, dict) and repo.get("id") is not None:
-                priorRepo = (prior or {}).get("repo") or {}
-                repo["firstSeenId"] = priorRepo.get("firstSeenId") or priorRepo.get("id") or repo["id"]
+                link = row.get("link") or {}
+                linked = f"{link.get('owner') or ''}/{link.get('repo') or ''}"
+                carried = storedRepoId(prior, linked)
+                if carried is not None:
+                    repo["firstSeenId"], repo["firstSeenFor"] = carried, linked.lower()
+                elif (repo.get("fullName") or "").lower() == linked.lower():
+                    # Only an unredirected read of the recorded name establishes its identity (C4).
+                    repo["firstSeenId"], repo["firstSeenFor"] = repo["id"], linked.lower()
             observed = row.get("observed") or {}
             if observed.get("blobSha") and observed.get("upstreamName") is not None:
                 cache[observed["blobSha"]] = observed["upstreamName"]

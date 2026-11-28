@@ -592,10 +592,21 @@ def setClass(row: dict, name: str, tier: str, confidence: float | None = None) -
     return row
 
 
-def storedRepoId(prior: dict | None):
-    """The repository id a prior ledger stored for this row: its first-seen id, else its observed id, else None."""
+def storedRepoId(prior: dict | None, linkedName: str):
+    """The pre-redirect id a prior ledger stored for the recorded ``owner/repo``, or None.
+
+    Only an observation where ``linkedName`` resolved WITHOUT a redirect (``full_name`` equal to it) establishes the
+    original repository's identity: ``firstSeenId`` kept for ``firstSeenFor == linkedName``, or (an older row) its
+    observed ``id`` when its ``fullName`` equals ``linkedName``. A redirect destination's id never counts, however
+    often it is observed.
+    """
     repo = (prior or {}).get("repo") or {}
-    return repo.get("firstSeenId") if repo.get("firstSeenId") is not None else repo.get("id")
+    name = linkedName.lower()
+    if repo.get("firstSeenId") is not None and (repo.get("firstSeenFor") or "").lower() == name:
+        return repo["firstSeenId"]
+    if repo.get("id") is not None and (repo.get("fullName") or "").lower() == name:
+        return repo["id"]
+    return None
 
 
 def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHistory | None,
@@ -629,7 +640,7 @@ def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHi
     row["repo"] = {"id": info.get("id"), "fullName": fullName, "archived": bool(info.get("archived")),
                    "fork": bool(info.get("fork")), "defaultBranch": info.get("default_branch")}
     linkedName = f"{link['owner']}/{link['repo']}"
-    priorId = storedRepoId(prior)
+    priorId = storedRepoId(prior, linkedName)
     transferred = False
     row["trapsChecked"].append("repo-id-stable")
     if fullName.lower() != linkedName.lower():
@@ -643,13 +654,14 @@ def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHi
             row["evidence"].append(evidence("G1", f"{linkedName} redirects to {fullName} (id {info.get('id')})",
                                             url=f"https://github.com/{fullName}"))
             if priorId is None or info.get("id") is None:
-                # C4 needs the returned id to equal a stored or first-seen id. With no prior id the transfer is
-                # likely, not proven: the id is recorded now so the next run can prove it.
+                # C4 needs the destination's id to equal an id stored when the recorded name resolved without a
+                # redirect. Without one the transfer stays likely (hold); observing the destination again proves
+                # nothing about the original repository, so it is never promoted by repetition.
                 row["flags"].append("repo-id-unverified")
-                row["evidence"].append(evidence("G1", f"no stored or first-seen id to compare; id {info.get('id')} "
-                                                      "recorded for the next run"))
+                row["evidence"].append(evidence("G1", f"no pre-redirect id of {linkedName} to compare with "
+                                                      f"id {info.get('id')}"))
             else:
-                row["evidence"].append(evidence("G1", f"id {info.get('id')} equals the stored id"))
+                row["evidence"].append(evidence("G1", f"id {info.get('id')} equals the pre-redirect id of {linkedName}"))
             if fullName.split("/")[0].lower() != link["owner"].lower():
                 row["attributionNote"] = (f"owner changed {link['owner']} -> {fullName.split('/')[0]}; contributor "
                                           f"attribution ({subject.contributor}) is not changed by a transfer")
@@ -831,7 +843,7 @@ def classifyVanished(row, subject, obs, history, ref, target, transferred) -> di
     row["trapsChecked"].append("split-move-same-name")
     named = [p for p, name in sorted(history.moveNames.items())
              if p != target and not is_trap_path(p) and (sameName(name, subject.slug) or sameName(name, oldDir))]
-    if len(named) == 1:
+    if len(named) == 1 and history.moveStatus == "ok":
         moved = named[0]
         row["candidates"] = [{"path": moved, "blobSha": obs.pathSha(ref, moved), "name": history.moveNames[moved]}]
         row["observed"] = {"path": moved, "blobSha": obs.pathSha(ref, moved), "upstreamName": history.moveNames[moved]}
@@ -840,8 +852,12 @@ def classifyVanished(row, subject, obs, history, ref, target, transferred) -> di
         setClass(row, "path-moved", "strong")
         return settle(row)
     if named:
+        # Several matches, or one match while other names went unread: an ambiguous candidate, never a destination.
         row["candidates"] = [{"path": p, "blobSha": obs.pathSha(ref, p), "name": history.moveNames[p]} for p in named]
-        row["evidence"].append(evidence("G4", f"{len(named)} HEAD paths carry the same name: {', '.join(named)}"))
+        row["evidence"].append(evidence("G4", f"{len(named)} HEAD path(s) carry the same name: {', '.join(named)}"))
+        if history.moveStatus != "ok":
+            row["flags"].append("move-scan-incomplete")
+            row["evidence"].append(evidence("G4", "not every same-repo SKILL.md name was read; another match may exist"))
         setClass(row, "path-moved", "candidate")
         return settle(row)
 

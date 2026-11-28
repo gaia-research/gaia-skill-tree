@@ -383,10 +383,8 @@ class Observer:
             except TraceBudgetExhausted:
                 history.searchStatus = "unknown"
                 raise
-            except GhNotFound:
-                continue  # the indexed file is gone: definitively not a candidate
-            except (UnknownEvidenceError, SuiteUnavailable):
-                complete = False
+            except (GhNotFound, UnknownEvidenceError, SuiteUnavailable):
+                complete = False  # a hit that cannot be read (even a 404) is unresolved, never a definite non-candidate
                 continue
             htmlUrl = data.get("html_url") or ""
             entry["ref"] = htmlUrl.split("/blob/", 1)[1].split("/", 1)[0] if "/blob/" in htmlUrl else None
