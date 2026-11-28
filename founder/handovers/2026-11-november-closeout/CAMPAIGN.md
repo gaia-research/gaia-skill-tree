@@ -45,6 +45,17 @@ Lead disclosure: after the 08:55 ruling authorized the share-card landing, the L
 Lead decision: the Pi lead is not needed now (its Phase II work is merged into meta; the recalibration work waits for the founder's hold verdicts). Archive pane `w3F:pK` (session `01a21ef8-b613-7625-8984-22991cb1aef3`) to `sessions/` with a MANIFEST row, then open a fresh idle pi-team slot `nov-pi-meta` in `~/nov-wt/meta` on provider `openai-codex` (`gpt-6.2-sol`, thinking high; never xhigh).
 - 18:28 Done. Archive `sessions/P2-META__pi__01a21ef8-b613-7625-8984-22991cb1aef3/` (session jsonl 7.3 MB, pi-tasks, pane scrollback truncated by the 16:20 compaction) + MANIFEST row (final statusline ↑2.1M ↓172k R55M $8.855 sub). Pi exited, tab `w3F:tG` closed. New slot: tab `w3F:tJ`, pane `w3F:pP`, herdr name `nov-pi-meta`, `(openai-codex) gpt-6.2-sol • high`, fresh session, idle, no brief.
 
+## Founder message 2026-11-28 ~18:45 PST (verbatim; investigate only)
+
+"Hi, i'm noting mattpocock engineering. Its pretty high on the leaderboard, and as a suite what happened to it? also is it a freeze candidate? don't act on it yet, I'll decide depending on what happened upstream. Normally we trace the upstream repo for any changes--this might be the gap we need for closeouts"
+
+Lead findings (read-only; registry at meta `8a257fdff`, upstream via GitHub API):
+- `mattpocock/engineering`: 4★ suite, TM 102.4 (A), Origin of `engineering-discipline`, `suiteRef: mattpocock/skills`, no `links.github` (suite), no `upstream:` block of its own. Description "Removed from mattpocock/skills suite in v1.0.1" is stale: upstream `skills/engineering/` is live (repo 334,478 stars, last engineering commit 2026-11-27, release v1.3.2 2026-10-29).
+- 14 suite components: 11 still live upstream. 3 frozen (`upstream_deprecated`): `zoom-out` (removed upstream 2026-06-17, `e112a6b03`; true removal); `ubiquitous-language` (deleted 2026-08-05, `c66bdeeee`; upstream changeset names `/domain-modeling` as its replacement); `diagnose` (frozen 2026-08-19, but upstream it was renamed to `diagnosing-bugs`, actively maintained; the registry link already points at `diagnosing-bugs`). The diagnose freeze treated a rename as a removal.
+- Upstream engineering skills not in the suite: `ask-matt`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `implement` (all in the registry at 2★, not components), `tdd` (registry 3★, separate), and `implement-spec`, `pr`, `retro` (not in the registry).
+- Freeze candidate: on the freeze policy (docs/agents/upstream-watcher.md, "freeze, don't delete" for components dropped upstream) the suite itself is not one; upstream is alive. Its component list is stale (one rename frozen as a removal, replacements and new skills not added).
+- Gap: only 17 of 483 named records carry an `upstream:` block (the big suites, incl. `mattpocock/skills`); sub-suites and standalone skills are not traced, renames are not distinguished from removals, and new upstream components are not proposed. Founder decides; nothing changed.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
