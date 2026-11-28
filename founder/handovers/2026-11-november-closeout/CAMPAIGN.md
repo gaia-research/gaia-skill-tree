@@ -110,6 +110,10 @@ Lead (21:51): all Lead-side GitHub activity stopped (no sensor, trace or gh call
 
 Scout report (read-only; 22:0x): most likely trigger = the scraper-shaped automated bursts with the personal token (agent live dry runs 19:32–20:23 ending two minutes before the token failed; the 18:00–19:00 crawl of ~80 third-party repos with sustained search/code near its 10/min limit and retries after rate limiting), compounded by concurrent agent sessions sharing one token (ToS §H "You may not share API tokens to exceed GitHub's rate limitations"). The refresh-then-invalid pattern indicates an account-level action. Email could not be checked (the Gmail connector failed auth). ToS §B.3: "One person or legal entity may maintain no more than one free Account" (+ one machine account used "exclusively for performing automated tasks"); using milim-gaia or nova-gaia as a backup for the founder's own work carries real risk of linked suspension. Appeal path: https://support.github.com/contact/reinstatement (up to six months; decided by humans). Lead: milim-gaia not set up; awaiting founder decision. All GitHub automation on this machine stays stopped.
 
+## Founder decision 2026-11-28 ~22:00 PST (verbatim)
+
+"Ok I'm setting up the appeal. Draft me one. In the meantime, use milim-gaia not to do bulk activity, but to at least get the gaiaskilltree.com site up in the gaia-research repo. No API sweeps, have it disable all "suspicious" workflows before the deploy. This is a separate pr to fix the website only. Subagent."
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
