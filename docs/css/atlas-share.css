@@ -1,0 +1,90 @@
+/* The share view for one named skill. Ported from the prototype board Share.dc.html. */
+.atlas-share .sh { position: fixed; inset: 0; z-index: 5000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: oklch(0.12 0.006 75); color: var(--ink); animation: enter-soft .25s var(--ease) both; }
+.atlas-share .sh-bg { position: absolute; inset: -40px; z-index: 0; pointer-events: none; will-change: transform; transition: transform .6s var(--ease); }
+.atlas-share .sh-bg img { position: absolute; left: 50%; top: 50%; height: 125%; width: auto; max-width: none; transform: translate(-50%, -50%); opacity: .3; }
+.atlas-share .sh-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 25%, oklch(0.10 0.006 75 / .9) 75%); }
+.atlas-share .chrome { position: relative; z-index: 2; transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.atlas-share .sh.idle .chrome { opacity: 0; pointer-events: none; }
+.atlas-share .sh.idle .sh-top { transform: translateY(-8px); }
+.atlas-share .sh.idle .sh-bar { transform: translateY(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .atlas-share .chrome, .atlas-share .sh-bg { transition: none; }
+}
+.atlas-share .sh-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 3vw, 2rem); }
+.atlas-share .brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.atlas-share .brand svg { width: 26px; height: 26px; color: var(--apex-gold); }
+.atlas-share .sq { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line-2); background: oklch(0.16 0.006 75 / .7); color: var(--ink); cursor: pointer; }
+.atlas-share .sq:hover { border-color: var(--apex-gold); color: var(--apex-gold); }
+.atlas-share .sq svg { width: 17px; height: 17px; }
+.atlas-share .sh-stage { position: relative; z-index: 1; display: grid; place-items: center; padding: .5rem clamp(1rem, 4vw, 3rem); min-height: 0; }
+.atlas-share .og-fit { position: relative; width: min(100%, 1080px, calc((100vh - 230px) * 1.905)); aspect-ratio: 1200 / 630; }
+.atlas-share .og { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; transform-origin: 0 0; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px oklch(0.80 0.115 82 / .35);
+  background: radial-gradient(circle at 25% 50%, oklch(0.80 0.115 82 / .16), transparent 46%), linear-gradient(160deg, oklch(0.19 0.01 75), oklch(0.13 0.008 75)); }
+.atlas-share .og-tree { position: absolute; right: -60px; top: -120px; height: 900px; opacity: .14; }
+.atlas-share .og-frame { position: absolute; inset: 24px; border: 1.5px solid oklch(0.80 0.115 82 / .5); border-radius: 6px; }
+.atlas-share .og-frame::after { content: ''; position: absolute; inset: 8px; border: 1px solid oklch(0.80 0.115 82 / .16); border-radius: 3px; }
+.atlas-share .og-crest { position: absolute; left: 130px; top: 145px; width: 340px; height: 340px; }
+.atlas-share .og-crest .ring { position: absolute; inset: -12px; border-radius: 50%; border: 2px solid oklch(0.80 0.115 82 / .6); }
+.atlas-share .og-crest .ph { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--panel-2); }
+.atlas-share .og-crest .wr { position: absolute; inset: -48px; width: 436px; height: 436px; }
+.atlas-share .og-crest .md { position: absolute; right: -36px; bottom: -14px; width: 116px; height: 116px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.atlas-share .og-txt { position: absolute; left: 560px; right: 70px; top: 92px; display: flex; flex-direction: column; gap: 14px; }
+.atlas-share .og-kick { font-family: var(--f-hud); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.atlas-share .og-rank { font-family: var(--f-hud); font-size: 20px; letter-spacing: .05em; }
+.atlas-share .og-rank[data-l="1"] { color: var(--rank-1); }
+.atlas-share .og-rank[data-l="2"] { color: var(--rank-2); }
+.atlas-share .og-rank[data-l="3"] { color: var(--rank-3); }
+.atlas-share .og-rank[data-l="5"] { color: var(--rank-5); }
+.atlas-share .og-rank[data-l="4"] { color: var(--rank-4); }
+.atlas-share .og-rank[data-l="5"][data-b="unique"] { color: var(--rank-5-unique-ink); }
+.atlas-share .og-rank[data-l="4"][data-b="unique"] { color: var(--rank-4-unique-ink); }
+.atlas-share .og-slug { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 92px; line-height: .95; margin: 4px 0 0; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atlas-share .og-slug[data-long="true"] { font-size: 66px; }
+.atlas-share .og-title { font-family: var(--f-display); font-size: 30px; color: var(--ink-2); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.atlas-share .og-by { font-family: var(--f-ui); font-size: 28px; font-weight: 600; color: var(--honor-red); }
+.atlas-share .og-stats { display: flex; gap: 34px; margin-top: 10px; font-family: var(--f-hud); font-size: 22px; color: var(--ink); }
+.atlas-share .og-stats span { display: flex; flex-direction: column; gap: 6px; }
+.atlas-share .og-stats b { font-weight: 400; white-space: nowrap; }
+.atlas-share .og-stats em { font-style: normal; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.atlas-share .og-foot { position: absolute; left: 70px; right: 70px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; font-family: var(--f-hud); font-size: 18px; color: var(--ink-3); }
+.atlas-share .og-foot b { font-family: var(--f-display); font-size: 24px; font-weight: 600; color: var(--apex-gold); letter-spacing: .01em; }
+.atlas-share .confirm { position: absolute; z-index: 3; left: 50%; top: 76px; transform: translateX(-50%); display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem .45rem 1rem; border-radius: 999px; border: 1px solid oklch(0.80 0.115 82 / .4); background: oklch(0.15 0.006 75 / .92); white-space: nowrap; }
+.atlas-share .confirm b { color: var(--honor-red); font-weight: 600; }
+.atlas-share .pill { min-height: 34px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--ink); cursor: pointer; font-weight: 600; font-size: .875rem; }
+.atlas-share .pill.yes { background: var(--apex-gold); color: oklch(0.2 0.02 80); border-color: var(--apex-gold); }
+.atlas-share .readme { position: absolute; z-index: 3; right: clamp(1rem, 3vw, 2rem); bottom: 96px; width: min(440px, calc(100% - 2rem)); display: flex; flex-direction: column; gap: .8rem; padding: 1rem 1.1rem 1.1rem; border-radius: 12px; border: 1px solid oklch(0.80 0.115 82 / .35); background: oklch(0.15 0.006 75 / .96); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.atlas-share .readme-h { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.atlas-share .mini { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.atlas-share .mini:hover { background: var(--accent-wash); color: var(--ink); }
+.atlas-share .mini svg { width: 14px; height: 14px; }
+.atlas-share .badge-box { min-height: 28px; display: flex; align-items: center; overflow-x: auto; }
+.atlas-share .badge-box svg { display: block; height: 28px; width: auto; max-width: none; }
+.atlas-share .code { display: flex; align-items: flex-start; gap: .5rem; padding: .6rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: oklch(0.11 0.004 75); }
+.atlas-share .code code { flex: 1; min-width: 0; font-family: var(--f-hud); font-size: .72rem; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.atlas-share .restore { position: absolute; z-index: 3; right: clamp(1rem, 3vw, 2rem); bottom: 96px; }
+.atlas-share .sh-bar { display: flex; justify-content: center; gap: .6rem; padding: 1rem 1rem 1.4rem; }
+.atlas-share .dl { position: relative; display: flex; width: 44px; }
+.atlas-share .pop { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 250px; display: flex; flex-direction: column; gap: .4rem; padding: .7rem; border-radius: 10px; border: 1px solid var(--line-2); background: oklch(0.16 0.006 75); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.atlas-share .pop button { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 6px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.atlas-share .pop button:hover { border-color: var(--apex-gold); }
+.atlas-share .pop .fmt { font-family: var(--f-hud); font-size: .9rem; }
+.atlas-share .toast { position: absolute; z-index: 4; left: 50%; bottom: 92px; transform: translateX(-50%); max-width: min(90%, 520px); padding: .6rem 1rem; border-radius: 8px; background: var(--ink); color: var(--ground); font-size: .875rem; text-align: center; animation: enter .25s var(--ease) both; }
+.atlas-share .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .atlas-share .confirm { top: 70px; }
+  .atlas-share .readme { bottom: 86px; }
+}
+
+/* ── Production additions ── */
+html.atlas-share-open { overflow: hidden; }
+.atlas-share { position: relative; z-index: 5000; }
+.atlas-share .sh-stage { overflow: hidden; }
+.atlas-share .badge-box img { display: block; height: 28px; width: auto; max-width: none; }
+.atlas-share .readme .link { align-self: flex-start; }
+.atlas-share .sq:focus-visible, .atlas-share .pill:focus-visible, .atlas-share .mini:focus-visible, .atlas-share .pop button:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .atlas-share .og-fit { width: 100%; }
+  .atlas-share .readme { left: 1rem; right: 1rem; width: auto; }
+}
+.atlas-share .og-slug { padding-inline: 8px; margin-inline: -8px; }
+.atlas-share .code code { white-space: normal; background: none; padding: 0; }

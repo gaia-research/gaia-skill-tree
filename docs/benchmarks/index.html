@@ -1,388 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benchmarks | Gaia Skill Tree</title>
-  <meta name="description" content="Benchmark evidence for Gaia skills: verified rows score at 2x, reported public claims score at 1x after human gate approval, and rejected rows score zero.">
+  <title>Benchmarks and stamps: how we know a skill works | Gaia Skill Tree</title>
+  <meta name="description" content="How a benchmark receipt is read in the Gaia registry: its anatomy, the registered sources, the two readings (Trust Magnitude and the Hell-Heaven Index) and the six stamps.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
 
-  <script>
-    window.gaiaIconBase = function () { return '../assets/icons.svg'; };
-  </script>
-  <style>
-    /* ─────────────────────────────────────────────────────────────
-       BENCHMARKS LANDING — proof surface, not marketing landing.
-       One bold moment (the leaderboard row). Everything else quiet.
-       Body copy sits on --text, not --muted, so it clears 4.5:1
-       contrast on --bg (#030712). Mono is reserved for identifiers
-       and provenance labels.
-       ───────────────────────────────────────────────────────────── */
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-benchmarks.css?v=9.5.1">
 
-    .bench-shell {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: 5rem 1.5rem 6rem;
-      color: var(--text);
-      font-family: var(--font-body);
-    }
-    @media (min-width: 768px) {
-      .bench-shell { padding: 8rem 2rem 7rem; }
-    }
-
-    /* ── Hero: thesis, not tagline ─────────────────────────── */
-    .bench-hero {
-      max-width: 44rem;
-      margin: 0 0 5.5rem;
-    }
-    .bench-hero h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.4rem, 6.5vw, 4.25rem);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      margin: 0 0 1.75rem;
-      color: var(--text);
-    }
-    .bench-hero h1 em {
-      font-style: italic;
-      color: var(--apex-gold);
-      font-weight: 400;
-    }
-    .bench-hero p {
-      font-size: 1.15rem;
-      line-height: 1.55;
-      color: var(--text);
-      opacity: 0.82;
-      margin: 0 0 1rem;
-      max-width: 38rem;
-    }
-    @media (min-width: 768px) {
-      .bench-hero p { font-size: 1.25rem; }
-    }
-    .bench-hero .contract {
-      margin-top: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.7;
-      color: var(--text);
-      opacity: 0.72;
-      max-width: 40rem;
-    }
-    .bench-hero .contract code {
-      font-family: var(--font-mono);
-      color: var(--apex-gold);
-      background: none;
-      padding: 0;
-    }
-
-    /* ── External benchmarks: the loud row ─────────────────── */
-    .bench-block { margin-bottom: 6rem; }
-    .bench-block h2 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin: 0 0 0.6rem;
-      color: var(--text);
-    }
-    .bench-block .block-sub {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text);
-      opacity: 0.78;
-      margin: 0 0 2.5rem;
-      max-width: 38rem;
-    }
-
-    /* Leaderboard tile grid — the one bold moment. Wide-format
-       tiles, generous vertical space, single-color hairline. */
-    .lb-tiles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    @keyframes lb-tile-enter {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .lb-tile {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      padding: 2rem 1.75rem 1.75rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--surface);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-      opacity: 0;
-      animation: lb-tile-enter 0.35s ease-out forwards;
-      position: relative;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .lb-tile { opacity: 1; animation: none; }
-    }
-    .lb-tile:hover {
-      border-color: var(--apex-gold);
-      transform: translateY(-1px);
-    }
-    .lb-tile-id {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text);
-      opacity: 0.55;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-    .lb-tile-name {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 1.7rem;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-    .lb-tile-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text);
-      opacity: 0.72;
-    }
-    .lb-prov {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .lb-prov::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-    .lb-prov--ci { color: var(--rank-2); }
-    .lb-prov--mirrored { color: var(--rank-0); }
-    .lb-tile-arrow {
-      opacity: 0.5;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .lb-tile:hover .lb-tile-arrow {
-      opacity: 1;
-      color: var(--apex-gold);
-      transform: translateX(3px);
-    }
-    .lb-empty {
-      padding: 3rem 1.5rem;
-      border: 1px dashed var(--border);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text);
-      opacity: 0.6;
-      text-align: center;
-    }
-    .lb-empty--error { color: var(--rank-4); opacity: 0.85; }
-
-    .methodology-line {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text);
-      opacity: 0.8;
-    }
-    .methodology-line a {
-      color: var(--apex-gold);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-    .methodology-line a:hover { border-bottom-color: var(--apex-gold); }
-
-    /* ── GSB: quiet typographic panel with mobile-first parallax
-       —————————————————————————————————————————————————————————
-       Per DESIGN.md §Motion: the block frames its content with a
-       decorative benchmark-matrix image behind it, translateY-driven
-       at 0.45× scroll speed (RAF, never background-attachment:fixed),
-       disabled below 768px, respects prefers-reduced-motion.
-       The dark overlay preserves 4.5:1 body contrast on --text. */
-    .gsb {
-      position: relative;
-      padding: 4.5rem 0 3.5rem;
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--border);
-      isolation: isolate;
-    }
-    .gsb-bg {
-      position: absolute;
-      inset: -30% 0;
-      background-image: url('assets/benchmark-matrix.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.28;
-      will-change: transform;
-      z-index: -1;
-      pointer-events: none;
-    }
-    @media (min-width: 768px) {
-      .gsb { padding: 5.5rem 0 4.5rem; }
-      .gsb-bg { opacity: 0.35; }
-    }
-    .gsb-status {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--apex-gold);
-      margin: 0 0 1rem;
-    }
-    .gsb h2 { margin-bottom: 0.75rem; }
-    .gsb-lede {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.15rem, 2vw, 1.35rem);
-      line-height: 1.5;
-      color: var(--text);
-      opacity: 0.85;
-      max-width: 36rem;
-      margin: 0 0 2.5rem;
-    }
-
-    /* Pillar list — typographic, not tiled. Weight number in the
-       margin, name in body face, description opts for prose over
-       card labels. Numbers ARE the sequence signal here. */
-    .gsb-pillars {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 2.5rem;
-      counter-reset: pillar;
-    }
-    .gsb-pillar {
-      display: grid;
-      grid-template-columns: 4.5rem 1fr;
-      gap: 1.25rem;
-      padding: 1.15rem 0;
-      border-bottom: 1px solid var(--border);
-      align-items: baseline;
-    }
-    .gsb-pillar:first-child { border-top: 1px solid var(--border); }
-    .gsb-pillar-weight {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--apex-gold);
-      letter-spacing: 0.02em;
-    }
-    .gsb-pillar-body {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 0.85rem;
-    }
-    .gsb-pillar-name {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 500;
-      color: var(--text);
-      letter-spacing: -0.005em;
-    }
-    .gsb-pillar-desc {
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--text);
-      opacity: 0.75;
-      flex: 1 1 20rem;
-    }
-
-    /* Flow: single sentence with mono accents; not a card, not
-       a diagram — a claim about the pipeline in one line. */
-    .gsb-flow {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--text);
-      opacity: 0.85;
-      margin: 0 0 2.25rem;
-      max-width: 40rem;
-    }
-    .gsb-flow code {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      color: var(--apex-gold);
-      background: none;
-      padding: 0;
-    }
-
-    .gsb-actions {
-      display: flex;
-      gap: 1.75rem;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-    }
-    .gsb-actions a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--apex-gold);
-      padding-bottom: 2px;
-      transition: color 0.15s ease;
-    }
-    .gsb-actions a:hover { color: var(--apex-gold); }
-    .gsb-actions a.secondary {
-      border-bottom-color: var(--border);
-      color: var(--text);
-      opacity: 0.7;
-    }
-    .gsb-actions a.secondary:hover {
-      opacity: 1;
-      border-bottom-color: var(--apex-gold);
-    }
-
-    .gsb-attribution {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text);
-      opacity: 0.6;
-      line-height: 1.7;
-    }
-    .gsb-attribution a { color: var(--apex-gold); text-decoration: none; }
-    .gsb-attribution a:hover { text-decoration: underline; }
-
-    /* ── Footer strip ──────────────────────────────────────── */
-    .bench-foot {
-      margin-top: 5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text);
-      opacity: 0.6;
-      line-height: 1.7;
-    }
-    .bench-foot a { color: var(--apex-gold); text-decoration: none; }
-    .bench-foot a:hover { text-decoration: underline; }
-  </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 [
   {
@@ -413,193 +49,82 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
 
-  <main class="bench-shell">
-
-    <!-- ─── HERO: the thesis ─── -->
-    <section class="bench-hero">
-      <h1>How do we know a&nbsp;skill <em>is real?</em></h1>
-      <p>
-        Reproducibility fingerprints for verified rows. Human-gated reported
-        public claims. A simple lane multiplier for Trust Magnitude. Self-attestation
-        is rejected at the schema; rejected benchmarks score zero.
-      </p>
-      <p class="contract">
-        Every row carries a benchmark lane: <code>verified</code> (CI/verifier reproduced,
-        2.0×), <code>reported</code> (public claim or mirrored evidence approved by the
-        human gate, 1.0×), or <code>rejected</code> (blacklist/no scoring, 0×). Legacy
-        aliases are still accepted during migration.
-      </p>
-    </section>
-
-    <!-- ─── LEADERBOARDS: the bold row ─── -->
-    <section class="bench-block" aria-labelledby="lb-heading">
-      <h2 id="lb-heading">External benchmarks</h2>
-      <p class="block-sub">
-        Public tasksets, either verified inside a Gaia CI/verifier harness or
-        reported from a public source after the human gate. Every score links
-        back to the source that supports it.
-      </p>
-
-      <div class="lb-tiles" id="lb-tiles-mount"></div>
-
-      <p class="methodology-line">
-        How rows are ingested, hashed, and gated at merge time is documented in
-        the <a href="methodology/">benchmark methodology</a>.
-      </p>
-    </section>
-
-    <!-- ─── GAIA SKILL BENCH: the direction ─── -->
-    <section class="bench-block gsb" aria-labelledby="gsb-heading">
-      <div class="gsb-bg" aria-hidden="true"></div>
-      <p class="gsb-status">In design</p>
-      <h2 id="gsb-heading">Gaia Skill Bench</h2>
-      <p class="gsb-lede">
-        A frozen taskset that scores the skill&mdash;its harness, its prompts,
-        its refusal behaviour&mdash;independent of the model executing it.
-      </p>
-
-      <ol class="gsb-pillars">
-        <li class="gsb-pillar">
-          <span class="gsb-pillar-weight">40%</span>
-          <div class="gsb-pillar-body">
-            <span class="gsb-pillar-name">Performance</span>
-            <span class="gsb-pillar-desc">Task success rate against the frozen taskset hash.</span>
-          </div>
-        </li>
-        <li class="gsb-pillar">
-          <span class="gsb-pillar-weight">30%</span>
-          <div class="gsb-pillar-body">
-            <span class="gsb-pillar-name">Reliability</span>
-            <span class="gsb-pillar-desc">Consistency across repeated seeded runs.</span>
-          </div>
-        </li>
-        <li class="gsb-pillar">
-          <span class="gsb-pillar-weight">20%</span>
-          <div class="gsb-pillar-body">
-            <span class="gsb-pillar-name">Triggering</span>
-            <span class="gsb-pillar-desc">Fires when it should; stays silent when it shouldn't.</span>
-          </div>
-        </li>
-        <li class="gsb-pillar">
-          <span class="gsb-pillar-weight">10%</span>
-          <div class="gsb-pillar-body">
-            <span class="gsb-pillar-name">Efficiency</span>
-            <span class="gsb-pillar-desc">Tokens, calls, and latency to reach the answer.</span>
-          </div>
-        </li>
-      </ol>
-
-      <p class="gsb-flow">
-        Submissions enter through the community harness. Gaia CI re-executes
-        the run against the frozen taskset hash and, on success, writes a row
-        with <code>provenance: verified</code>. Public claims can enter as
-        <code>reported</code> only after the human gate; disputed rows become
-        <code>rejected</code>.
-      </p>
-
-      <div class="gsb-actions">
-        <a href="https://github.com/gaia-research/gaia-skill-tree/blob/dev/sprint-d-benchmark-leaderboard/founder/handovers/GAIA_BENCH_VISION.md" target="_blank" rel="noopener">Read the vision doc</a>
-        <a class="secondary" href="https://github.com/gaia-research/gaia-skill-tree/issues/960" target="_blank" rel="noopener">Follow issue&nbsp;#960</a>
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="benchmarks" data-root="../" data-snapshot="2026-11-28">
+<!-- gaia:atlas-start -->
+<div class="wrap bh">
+        <div class="stack gap-3">
+          <div class="plate"><span class="pl-mark">Signals</span><i class="pl-sep"></i><span>Benchmarks and stamps</span><i class="pl-sep"></i><span>3 registered sources</span><i class="pl-rule"></i></div>
+          <h1 class="h1" id="bench-title" tabindex="-1">How do we know a skill works?</h1>
+          <p class="lede">A benchmark receipt is an observation. Yggdrasil reads it as credibility; Arbor reads it as behavior. The two readings never merge into one score.</p>
+        </div>
+        <div class="stack gap-1">
+          <span class="hud">On the record</span>
+          <p class="small"><span class="num bh-n">1</span> benchmark-result rows across named skills · <span class="num bh-n">0</span> Hell-Heaven stamps issued · <span class="num bh-n">0</span> Arbor pairs evaluated</p>
+        </div>
       </div>
 
-      <p class="gsb-attribution">
-        Original proposal by <a href="https://github.com/rico-favor" target="_blank" rel="noopener">@rico-favor</a> in
-        <a href="https://github.com/gaia-research/gaia-skill-tree/issues/960" target="_blank" rel="noopener">issue&nbsp;#960</a>.
-      </p>
-    </section>
+      <section class="section rc" aria-labelledby="rc-h">
+        <div class="wrap split rc-split">
+          <div class="stack gap-3">
+            <h2 class="h2" id="rc-h">Anatomy of a receipt</h2>
+            <p class="body">A receipt pins exactly what ran: the skill's content hash, the harness and its version, the model, and a container digest. Its score is a weighted sum of four pillars. Change any input and it is a different receipt.</p>
+            <span class="proto-tag rc-tag">Specimen layout · field names only, no published values</span>
+          </div>
+          <div class="receipt" role="group" aria-label="Benchmark receipt specimen">
+            <div class="receipt-h"><span class="receipt-t">Benchmark receipt</span><span>gsb-submission · v1</span></div>
+            <div class="receipt-b">
+              <div class="rf"><span>subject</span><span>[skill id] @ [content sha256]</span></div><div class="rf"><span>harness</span><span>[harness] [pinned version]</span></div><div class="rf"><span>model</span><span>[model id, as served]</span></div><div class="rf"><span>containerSha</span><span>sha256:[64 hex]</span></div><div class="rf"><span>suite</span><span>[registered benchmark source id]</span></div><div class="rf"><span>observed</span><span>[UTC date] · [observer]</span></div>
+              <div class="pillars" aria-label="Pillar weights"><div><b>0.40</b><span>performance</span></div><div><b>0.30</b><span>reliability</span></div><div><b>0.20</b><span>triggering</span></div><div><b>0.10</b><span>efficiency</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <footer class="bench-foot">
-      Per-skill benchmark evidence surfaces on the <a href="../named/">skill explorer</a> pages.
-      Schema: <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/registry/schema/evidence/benchmark-result.schema.json">benchmark-result.schema.json</a>.
-      Leaderboard URLs frozen at <code>/benchmarks/humaneval/</code> and <code>/benchmarks/mmlu/</code> through Sprint&nbsp;F.
-    </footer>
+      <section class="section section-flush" aria-labelledby="two-h">
+        <div class="wrap stack gap-4">
+          <div><h2 class="h2" id="two-h">One receipt, two readings</h2></div>
+          <div class="split2">
+            <div class="reading ygg"><span class="hud reading-k">Yggdrasil · Trust Magnitude</span><h3 class="h3">How strongly should Gaia believe the claim?</h3><p class="small">A benchmark-result row scores into Trust Magnitude, counts as an independent witness for the S gate, and can move a grade ceiling.</p></div>
+            <div class="arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 20h28M26 12l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></div>
+            <div class="reading arb"><span class="hud reading-k">Arbor · Hell-Heaven Index</span><h3 class="h3">What behavioral effect was demonstrated?</h3><p class="small">The same receipt, interpreted under governance, can derive a Hell-Heaven stamp. It never changes Trust Magnitude, and Trust never grants a stamp.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-flush" aria-labelledby="cat-h">
+        <div class="wrap">
+          <div class="section-head"><div><h2 class="h2" id="cat-h">Registered sources</h2><p class="body">Benchmark results score only against a registered source. Vendor claims stay out until a source is registered and verified.</p></div><a class="link" href="../benchmarks/methodology/">Benchmark methodology</a></div>
+          <div class="catalog"><div><a class="h4 cat-name" href="../benchmarks/alphaxiv-arxivqa/">alphaXiv ArXivQA Retrieval</a><span><span class="state cat-state ">reported</span></span><span class="hud">alphaxiv-arxivqa@v1.0</span></div><div><a class="h4 cat-name" href="../benchmarks/humaneval/">HumanEval</a><span><span class="state cat-state is-verified">verified</span></span><span class="hud">humaneval@v1.0</span></div><div><a class="h4 cat-name" href="../benchmarks/mmlu/">MMLU (Massive Multitask Language Understanding)</a><span><span class="state cat-state ">reported</span></span><span class="hud">mmlu@2024-03</span></div></div>
+        </div>
+      </section>
+
+      <section class="section section-flush" aria-labelledby="lad-h">
+        <div class="wrap stack gap-4">
+          <div class="section-head lad-head"><div><h2 class="h2" id="lad-h">From nothing to a stamp</h2><p class="body">Five states, in order. Most of Arbor sits in the first; a declared relation is the second; no skill has reached the last.</p></div></div>
+          <div class="ladder"><div class="now"><span class="k">1 · today, almost everywhere</span><h3 class="h4">Not measured</h3><span class="unknown">no record</span><p class="fine">Shown as unknown. Never zero, never safe.</p></div><div class=""><span class="k">2</span><h3 class="h4">Declared</h3><p class="fine">A sourced hypothesis with conditions. Never a stamp.</p></div><div class=""><span class="k">3</span><h3 class="h4">Observed</h3><p class="fine">A receipt exists for the subject and pair.</p></div><div class=""><span class="k">4</span><h3 class="h4">Interpreted</h3><p class="fine">A governed reading of the receipt is accepted.</p></div><div class=""><span class="k">5</span><h3 class="h4">Stamp issued</h3><p class="fine">The derived label appears on the Arbor dossier.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section section-flush" aria-labelledby="st-h">
+        <div class="wrap">
+          <div class="section-head"><div><h2 class="h2" id="st-h">The six stamps</h2><p class="body">Stamps are impressions, not medallions: square, struck, and specific to the weather they describe. Heaven is split light, Hell is ink on paper, Ultra is a gold trace. None has been issued.</p><span class="proto-tag st-tag">Placeholder marks · the stamp artwork is not ratified; only the placement is</span></div></div>
+          <div class="stampsheet"><div class="st-card"><div class="st-art dark"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Heaven-native stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--heaven-bone)" stroke-width="1.5"></rect><rect x="9" y="9" width="62" height="62" rx="2" fill="none" stroke="var(--heaven-bone)" stroke-width=".8"></rect><path d="M18 26L40 50M62 26L40 50M40 22V50" fill="none" stroke="var(--prism-violet)" stroke-width="1.2"></path><path d="M19 25L41 49M63 25L41 49M41 21V49" fill="none" stroke="var(--prism-cyan)" stroke-width="1.2"></path><path d="M40 50V62" stroke="var(--heaven-bone)" stroke-width="2"></path><circle cx="40" cy="50" r="2.5" fill="var(--heaven-bone)"></circle></svg></div><div class="st-txt"><h3 class="h4">Heaven-native</h3><p class="small">Converging is what the skill does best: many routes into one.</p></div></div><div class="st-card"><div class="st-art dark"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Heaven-safe stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--heaven-bone)" stroke-width="1.5"></rect><rect x="9" y="9" width="62" height="62" rx="2" fill="none" stroke="var(--heaven-bone)" stroke-width=".8" stroke-dasharray="3 3"></rect><path d="M24 30L40 46M56 30L40 46" fill="none" stroke="var(--prism-blue)" stroke-width="1.2"></path><path d="M25 29L41 45M57 29L41 45" fill="none" stroke="var(--prism-mint)" stroke-width="1.2"></path><path d="M40 46V58" stroke="var(--heaven-bone)" stroke-width="2"></path></svg></div><div class="st-txt"><h3 class="h4">Heaven-safe</h3><p class="small">Holds up when the search is narrowed. Dashed inner frame marks safe, not native.</p></div></div><div class="st-card"><div class="st-art paper"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Hell-native stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--hell-ink)" stroke-width="1.5"></rect><rect x="9" y="9" width="62" height="62" rx="2" fill="none" stroke="var(--hell-ink)" stroke-width=".8"></rect><path d="M40 62V36M40 36L22 22M40 36L58 22M40 44L28 36M40 44L54 38" fill="none" stroke="var(--hell-ink)" stroke-width="1.6"></path><rect x="37" y="33" width="6" height="6" fill="var(--hell-amber)"></rect></svg></div><div class="st-txt"><h3 class="h4">Hell-native</h3><p class="small">Exploring is what the skill does best: one route into many.</p></div></div><div class="st-card"><div class="st-art paper"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Hell-safe stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--hell-ink)" stroke-width="1.5"></rect><rect x="9" y="9" width="62" height="62" rx="2" fill="none" stroke="var(--hell-ink)" stroke-width=".8" stroke-dasharray="3 3"></rect><path d="M40 58V40M40 40L28 30M40 40L52 30" fill="none" stroke="var(--hell-ink)" stroke-width="1.6"></path></svg></div><div class="st-txt"><h3 class="h4">Hell-safe</h3><p class="small">Survives widened search without breaking.</p></div></div><div class="st-card"><div class="st-art dual"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Dual-safe stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--heaven-dim)" stroke-width="1.5"></rect><path d="M24 14L40 32M56 14L40 32" fill="none" stroke="var(--prism-cyan)" stroke-width="1.3"></path><path d="M40 48L24 66M40 48L56 66" fill="none" stroke="var(--hell-ink)" stroke-width="1.5"></path><path d="M10 40H70" stroke="var(--heaven-dim)" stroke-width="1"></path></svg></div><div class="st-txt"><h3 class="h4">Dual-safe</h3><p class="small">Safe in both directions. The stamp is split at the horizon.</p></div></div><div class="st-card"><div class="st-art dark"><span class="spec">Specimen</span><svg viewBox="0 0 80 80" role="img" aria-label="Ultra-ready stamp specimen"><rect x="4" y="4" width="72" height="72" rx="3" fill="none" stroke="var(--prism-blue)" stroke-width="1.5"></rect><path d="M16 50C24 30 32 30 40 40S56 50 64 30" fill="none" stroke="var(--ultra-gold)" stroke-width="6" opacity=".18"></path><path d="M16 50C24 30 32 30 40 40S56 50 64 30" fill="none" stroke="var(--ultra-gold)" stroke-width="1.6"></path><path d="M16 53C24 33 32 33 40 43S56 53 64 33" fill="none" stroke="var(--ultra-edge)" stroke-width=".7" opacity=".8"></path><circle cx="64" cy="30" r="3" fill="var(--ultra-gold)"></circle></svg></div><div class="st-txt"><h3 class="h4">Ultra-ready</h3><p class="small">Governs the swing between the two. Gold here is a trace of movement, not a metal.</p></div></div></div>
+        </div>
+      </section>
+<!-- gaia:atlas-end -->
   </main>
 
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
-  <script>
-  /* Mobile-first parallax on the GSB panel per DESIGN.md §Motion.
-     - RAF-driven translateY, never background-attachment:fixed
-     - 0.45× speed
-     - disabled below 768px
-     - honors prefers-reduced-motion */
-  (function () {
-    var bg = document.querySelector('.gsb .gsb-bg');
-    var section = document.querySelector('.gsb');
-    if (!bg || !section) return;
 
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    var wide   = window.matchMedia && window.matchMedia('(min-width: 768px)');
-    if (reduce && reduce.matches) return;
-    if (!wide || !wide.matches) return;
-
-    var speed = 0.45;
-    var ticking = false;
-    var lastY = 0;
-
-    function update() {
-      ticking = false;
-      var rect = section.getBoundingClientRect();
-      var viewportH = window.innerHeight || document.documentElement.clientHeight;
-      // Only translate while the section is in-flight of the viewport
-      if (rect.bottom < 0 || rect.top > viewportH) return;
-      var offset = (rect.top - viewportH / 2) * -speed;
-      bg.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
-    }
-    function onScroll() {
-      lastY = window.scrollY || window.pageYOffset || 0;
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    // Prime the first frame so the image isn't stuck at 0 on load.
-    update();
-  })();
-  </script>
-  <script>
-  (function () {
-    var mount = document.getElementById('lb-tiles-mount');
-    if (!mount) return;
-    fetch('../api/v1/benchmarks/index.json')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || !data.benchmarks || !data.benchmarks.length) {
-          mount.innerHTML = '<p class="lb-empty">No leaderboards available yet.</p>';
-          return;
-        }
-        var html = '';
-        data.benchmarks.forEach(function (b, i) {
-          var slug = (b.id || '').split('@')[0];
-          var lane = (b.provenance === 'verified' || b.provenance === 'ci-reproduced' || b.provenance === 'verifier-attested') ? 'verified'
-                   : (b.provenance === 'reported' || b.provenance === 'mirrored') ? 'reported'
-                   : 'rejected';
-          var provClass = lane === 'reported' ? 'lb-prov--mirrored' : 'lb-prov--ci';
-          var provLabel = lane === 'verified' ? 'Verified · 2×'
-                        : lane === 'reported' ? 'Reported · 1×'
-                        : 'Rejected · 0×';
-          html += '<a class="lb-tile" href="' + slug + '/" style="animation-delay:' + (i * 0.06) + 's">';
-          html += '<div class="lb-tile-id">' + (b.id || '') + '</div>';
-          html += '<div class="lb-tile-name">' + (b.name || slug) + '</div>';
-          html += '<div class="lb-tile-foot">';
-          html += '<span class="lb-prov ' + provClass + '">' + provLabel + '</span>';
-          html += '<span class="lb-tile-arrow" aria-hidden="true">&rarr;</span>';
-          html += '</div>';
-          html += '</a>';
-        });
-        mount.innerHTML = html;
-      })
-      .catch(function () {
-        mount.innerHTML = '<p class="lb-empty lb-empty--error">Could not load leaderboard index.</p>';
-      });
-  })();
-  </script>
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-benchmarks.js?v=9.5.1" defer></script>
 </body>
 </html>

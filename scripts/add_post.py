@@ -600,7 +600,7 @@ _REPORT_CSS = """\
       --paper-bg: #ffffff;
       --paper-text: #111111;
       --paper-muted: #666666;
-      --accent: #ef4444;
+      --paper-accent: #ef4444;
       --font-serif: 'EB Garamond', Georgia, serif;
       --font-sans: 'Bricolage Grotesque', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -709,7 +709,7 @@ _REPORT_CSS = """\
     pre code { background: none; border: none; padding: 0; font-size: 0.85rem; }
     blockquote { border-left: 3px solid #c8a84b; margin: 2rem 0; padding: 1rem 1.5rem; background: #fafaf8; color: #444; font-style: italic; }
     .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
-    .report-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
     table { width: max-content; min-width: 100%; border-collapse: collapse; margin: 3rem 0; font-family: var(--font-serif); font-size: 1rem; }
     thead tr { border-top: 2px solid var(--paper-text); border-bottom: 1px solid var(--paper-text); }
     th { font-weight: 600; text-align: left; padding: 0.8rem 0.5rem; font-variant-caps: small-caps; }
@@ -721,7 +721,7 @@ _REPORT_CSS = """\
     .ref-item { font-size: 0.9rem; margin-bottom: 1.2rem; text-indent: -1.8rem; padding-left: 1.8rem; text-align: left; }
     .footer-nav { margin-top: 5rem; text-align: center; font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
     .footer-nav a { color: var(--paper-text); text-decoration: none; border-bottom: 1px solid #ddd; padding-bottom: 2px; transition: border-color 0.2s; }
-    .footer-nav a:hover { border-color: var(--accent); }
+    .footer-nav a:hover { border-color: var(--paper-accent); }
     .floating-cluster {
       position: fixed; top: 2rem; right: 2rem; z-index: 1000;
       display: flex; align-items: center; gap: 0.5rem;
@@ -920,11 +920,17 @@ def render_report_html(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 {chart_script_tag}
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shell-lens.css">
+  <link rel="stylesheet" href="../../css/paper-shell.css">
   <style>
 {_REPORT_CSS}
   </style>
 </head>
-<body>
+<body class="paper-page">
+  <nav id="site-nav"></nav>
+  <script src="../../js/mounts.js"></script>
+  <script src="../../js/site-nav.js"></script>
 
   <div class="floating-cluster">
     <button type="button" class="pja-btn" id="reportShareBtn" aria-label="Share report">
@@ -984,6 +990,8 @@ def render_report_html(
 {_CHANGELOG_JS}
 {chart_init}
   </script>
+  <div id="site-footer-mount"></div>
+  <script src="../../js/site-footer.js"></script>
 </body>
 </html>
 """

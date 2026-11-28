@@ -39,8 +39,11 @@ def explorerPages() -> list[Path]:
 def test_explorer_pages_are_discovered() -> None:
     names = {page.relative_to(DOCS).as_posix() for page in explorerPages()}
     # Guard against the scan silently matching nothing.
-    assert {"index.html", "named/index.html", "badges/index.html", "meta.html"} <= names
-    assert any(name.startswith("u/") for name in names)
+    # named/index.html left this set with the redesign: Skills links to the dossier page
+    # (named/report.html) instead of opening the explorer overlay.
+    # meta.html left with it: a meta report opens its own page.
+    assert {"index.html", "badges/index.html"} <= names
+    # The contributor pages (u/) left it too: a profile links to dossier pages.
 
 
 def test_every_skill_explorer_page_loads_trust_lifecycle_first() -> None:
@@ -63,6 +66,10 @@ def test_profile_generator_template_loads_trust_lifecycle_first() -> None:
     sources = scriptSources(source)
     lifecycle = indexOfScript(sources, "trust-lifecycle.js")
     explorer = indexOfScript(sources, "skill-explorer.js")
+    if explorer < 0:
+        # The redesigned profile template no longer opens the explorer overlay, so the
+        # ordering rule has nothing to bind. It applies again the moment the template does.
+        return
     assert 0 <= lifecycle < explorer
 
 

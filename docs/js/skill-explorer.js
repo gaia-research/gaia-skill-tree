@@ -2,6 +2,10 @@
   var LEVEL_META_SE = null;
   var TYPE_SYMBOL = null;
   var lastActiveElement = null;
+  var lastOpenerId = null; // skill id the Explorer was opened for; finds the tile again after a re-render
+  // True only when this page session pushed an Explorer history entry; a deep link opened directly has none.
+  var explorerPushed = false;
+  var explorerGeneration = 0;
   var _currentNs = null; // tracks the skill open in the explorer
 
   // ── Yggdrasil II PR3b — READ emitted branch, don't recompute ──────
@@ -2789,7 +2793,7 @@
           '<span class="plaque__install-cmd ns-install-cmd-txt">' + cmd + '</span>' +
           '<button class="plaque__install-copy ns-install-copy" type="button" aria-label="Copy install command" ' +
             'data-cmd="' + cmd + '" onclick="' + copyClick + '">' +
-            '<svg width="13" height="13" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg>' +
+            (typeof window.gaiaIcon === 'function' ? window.gaiaIcon('copy', { size: 13 }) : '') +
           '</button>' +
         '</div>';
     }
@@ -2835,6 +2839,10 @@
   }
 
   function openExplorer(id) {
+    if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+      window.GaiaArborHome.select(id);
+      return;
+    }
     var explorerEl = document.getElementById('skillExplorer');
     var isNamedPage = !!(document.body && document.body.classList.contains('named-explorer-page'));
     if (!explorerEl || !isNamedPage) {
@@ -2842,8 +2850,14 @@
       window.location.href = prefix + 'named/#explorer/' + encodeURIComponent(id).replace(/%2F/g, '/');
       return;
     }
+    var generation = ++explorerGeneration;
+    function isCurrent() {
+      return generation === explorerGeneration && explorerEl.classList.contains('open') &&
+        window.GaiaTreeLens?.getWorld() !== 'arbor';
+    }
     if (!explorerEl.classList.contains('open')) {
       lastActiveElement = document.activeElement;
+      lastOpenerId = id;
     }
     // Immediately open modal with loading placeholder — no 6s silent wait.
     explorerEl.classList.add('open');
@@ -2854,6 +2868,7 @@
     function _waitWithTimeout(cb) {
       var tries = 0;
       function check() {
+        if (!isCurrent()) return;
         if (window._gaiaSkillMap && window._gaiaNamedBuckets) {
           cb(true);
           return;
@@ -2867,6 +2882,7 @@
       check();
     }
     _waitWithTimeout(function(success){
+      if (!isCurrent()) return;
       if (!success) {
         // Cold-load timeout — show error with retry
         if (explorerEl) _showSeError(explorerEl, id);
@@ -3008,7 +3024,7 @@
             // If links.github already points directly to a SKILL.md, use it as-is
             // (handles nested skills like hive-mind-coordination).
             if (/\/SKILL\.md$/i.test(repoUrl)) {
-              readmeUrlRaw = base;
+              readmeUrlRaw = base.replace(/\/blob\//, '/').replace(/\/tree\//, '/');
             } else {
               readmeUrlRaw = base.replace(/\/blob\//, '/').replace(/\/tree\//, '/') + '/main/SKILL.md';
             }
@@ -3033,10 +3049,14 @@
         seShareBtn.style.display = (window.isRedacted && window.isRedacted(ns.level)) ? 'none' : '';
       }
 
-      // Topbar Trust Report button — disabled (reserved for future redesign)
+      // A Dossier is only shareable for a currently public named skill.
       var seTrustReportBtn = document.getElementById('seTrustReport');
       if (seTrustReportBtn) {
-        seTrustReportBtn.style.display = 'none';
+        var canOpenDossier = parseInt(ns.level, 10) >= 2;
+        seTrustReportBtn.style.display = canOpenDossier ? '' : 'none';
+        seTrustReportBtn.onclick = canOpenDossier ? function () {
+          location.assign(getRootPath() + 'named/report.html?id=' + encodeURIComponent(ns.id) + '&lens=yggdrasil');
+        } : null;
       }
 
       // Topbar Submit Evidence button removed — CTA now lives inline in the Evidence
@@ -3044,9 +3064,11 @@
 
       // Push hash (skip if already correct)
       var newHash = '#explorer/' + ns.id;
-      var decodedCurrent = decodeURIComponent(location.hash);
+      var decodedCurrent = location.hash;
+      try { decodedCurrent = decodeURIComponent(decodedCurrent); } catch (_) { /* Replace a malformed fragment. */ }
       if (decodedCurrent !== newHash) {
         history.pushState(null, '', newHash);
+        explorerPushed = true;
       } else if (location.hash !== newHash) {
         history.replaceState(null, '', newHash);
       }
@@ -3054,14 +3076,45 @@
   }
 
   function closeExplorer() {
-    var el = document.getElementById('skillExplorer');
-    if (el) el.classList.remove('open');
+    explorerGeneration++;
     _currentNs = null;
+    var el = document.getElementById('skillExplorer');
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
     document.body.style.overflow = '';
-    if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-      lastActiveElement.focus();
-      lastActiveElement = null;
+    restoreOpenerFocus();
+    lastActiveElement = null;
+    lastOpenerId = null;
+  }
+
+  // Back, Close and Escape all land here. A mouse click on a tile leaves
+  // document.activeElement on BODY, and a list re-render can detach the
+  // element that was focused, so when the remembered element is unusable the
+  // tile is found again by skill id (never inside the Explorer itself).
+  function restoreOpenerFocus() {
+    var target = lastActiveElement;
+    var usable = target && target !== document.body && target !== document.documentElement &&
+      target.isConnected && target.getClientRects().length;
+    if (!usable) {
+      target = null;
+      if (lastOpenerId) {
+        var tiles = document.querySelectorAll('article.plaque[data-skill-id]');
+        for (var i = 0; i < tiles.length; i++) {
+          var t = tiles[i];
+          if (t.getAttribute('data-skill-id') !== lastOpenerId) continue;
+          if (t.closest('#skillExplorer') || !t.getClientRects().length) continue;
+          target = t;
+          break;
+        }
+      }
     }
+    if (!target) return;
+    // A tile is an article; make it programmatically focusable without adding
+    // it to the Tab order.
+    if (!target.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(target.tagName)) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus();
   }
 
   // Expose globally for onclick handlers — must be synchronous, before DOMContentLoaded
@@ -3074,34 +3127,63 @@
       backEl.setAttribute('title', 'Back');
       backEl.setAttribute('aria-label', 'Back');
       backEl.onclick = function () {
+        var hadEntry = explorerPushed;
+        explorerPushed = false;
         closeExplorer();
-        history.back();
+        if (hadEntry) history.back();
+        else if (location.hash.indexOf('#explorer/') === 0) {
+          // Opened on a deep link: no in-site entry to return to, so stay on the list.
+          history.replaceState(null, '', location.pathname + location.search);
+        }
       };
     }
 
     var closeEl = document.getElementById('seClose');
-    if (closeEl) closeEl.onclick = function(){ closeExplorer(); history.pushState(null, '', location.pathname); };
+    if (closeEl) closeEl.onclick = function () {
+      closeExplorer();
+      if (location.hash.indexOf('#explorer/') === 0) {
+        if (explorerPushed) history.pushState(null, '', location.pathname + location.search);
+        else history.replaceState(null, '', location.pathname + location.search);
+        explorerPushed = false;
+      }
+    };
+
+    // One share entry for every surface (Explorer topbar, Explorer plaque; Specimens tiles
+    // render their own control in plaque.js). Branch and rankWord come from the emitted named-index fields so the
+    // modal renders the same plaque as the build-rendered OG card.
+    function shareSkill(entry, fallback) {
+      if (typeof window.openHohFullscreenModal !== 'function') return;
+      var data = entry || {};
+      var skillId = data.id || (fallback && fallback.id) || '';
+      if (!skillId) return;
+      var handle = data.contributor || (fallback && fallback.handle) || skillId.split('/')[0];
+      var slug = skillId.split('/').pop();
+      window.openHohFullscreenModal({
+        id: skillId,
+        contributor: handle,
+        name: data.name || (fallback && fallback.name) || slug,
+        level: data.level || '',
+        type: data.type || 'basic',
+        branch: data.branch || '',
+        rankWord: data.rankWord || '',
+        origin: !!data.origin,
+        ogPath: (fallback && fallback.ogPath) || (handle && slug ? 'og/' + handle + '/' + slug + '.svg' : ''),
+        description: data.description || '',
+        tags: Array.isArray(data.tags) ? data.tags : [],
+      });
+    }
+
+    function namedEntry(skillId) {
+      var allNamed = window._gaiaNamedAll || [];
+      return allNamed.find(function(s){ return s.id === skillId; }) || null;
+    }
 
     // Topbar Share button → same HOH fullscreen modal as the plaque share button
     var shareBtn = document.getElementById('seShare');
     if (shareBtn) {
       shareBtn.onclick = function() {
         if (!_currentNs) return;
-        if (typeof window.openHohFullscreenModal !== 'function') return;
-        var skillId = _currentNs.id || '';
-        var handle  = _currentNs.contributor || skillId.split('/')[0];
-        var slug    = skillId.split('/').pop();
-        window.openHohFullscreenModal({
-          id: skillId,
-          contributor: handle,
-          name: _currentNs.name || slug,
-          level: _currentNs.level || '',
-          type: _currentNs.type || 'basic',
-          origin: !!_currentNs.origin,
-          ogPath: handle && slug ? 'og/' + handle + '/' + slug + '.svg' : '',
-          description: _currentNs.description || '',
-          tags: Array.isArray(_currentNs.tags) ? _currentNs.tags : [],
-        });
+        shareSkill(_currentNs);
       };
     }
 
@@ -3112,24 +3194,12 @@
         var btn = e.target.closest('.plaque__share-btn');
         if (!btn) return;
         e.stopPropagation();
-        if (typeof window.openHohFullscreenModal !== 'function') return;
         var skillId = btn.getAttribute('data-skill-id') || '';
-        var handle  = btn.getAttribute('data-handle') || skillId.split('/')[0];
-        var name    = btn.getAttribute('data-skill-name') || skillId.split('/').pop();
-        var ogPath  = btn.getAttribute('data-og') || ('og/' + handle + '/' + skillId.split('/').pop() + '.svg');
-        // Pull level/type from the named all-skills list if available
-        var allNamed = window._gaiaNamedAll || [];
-        var nsEntry = allNamed.find(function(s){ return s.id === skillId; }) || {};
-        window.openHohFullscreenModal({
+        shareSkill(namedEntry(skillId), {
           id: skillId,
-          contributor: handle,
-          name: name,
-          level: nsEntry.level || '',
-          type: nsEntry.type || 'basic',
-          origin: !!nsEntry.origin,
-          ogPath: ogPath,
-          description: nsEntry.description || '',
-          tags: Array.isArray(nsEntry.tags) ? nsEntry.tags : [],
+          handle: btn.getAttribute('data-handle') || skillId.split('/')[0],
+          name: btn.getAttribute('data-skill-name') || skillId.split('/').pop(),
+          ogPath: btn.getAttribute('data-og') || '',
         });
       });
     }
@@ -3156,12 +3226,19 @@
     });
 
     function routeHash() {
-      var decodedHash = decodeURIComponent(location.hash);
+      if (window.GaiaTreeLens?.getWorld() === 'arbor') {
+        closeExplorer();
+        return;
+      }
+      var decodedHash;
+      try { decodedHash = decodeURIComponent(location.hash); }
+      catch (_) { closeExplorer(); return; }
       var m = decodedHash.match(/^#explorer\/(.+)$/);
       if (m && m[1].trim()) { openExplorer(m[1].trim()); }
       else { closeExplorer(); }
     }
     window.addEventListener('hashchange', routeHash);
+    if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(routeHash);
     routeHash();
 
     // Focus trap and accessibility for skillExplorer
@@ -3180,7 +3257,9 @@
 
     document.addEventListener('keydown', function(e) {
       var explorer = document.getElementById('skillExplorer');
-      if (!explorer || !explorer.classList.contains('open')) return;
+      if (!explorer || !explorer.classList.contains('open') || e.defaultPrevented) return;
+      // A nested dialog owns Escape and focus until it closes.
+      if (document.querySelector('#hohFullscreenModal.is-active, #treeDialog[open]')) return;
 
       if (e.key === 'Escape') {
         var closeEl = document.getElementById('seClose');
@@ -3301,6 +3380,10 @@
   ].join('\n');
 
   function openTreeDialog() {
+    if (window.GaiaArborHome && window.GaiaTreeLens && window.GaiaTreeLens.getWorld() === 'arbor') {
+      window.GaiaArborHome.open();
+      return;
+    }
     treeDialog.style.cssText = '';
     treeDialogTitle.textContent = 'Gaia Skill Tree';
     window._treeDownloadName = 'gaia-skill-tree.md';
@@ -3611,6 +3694,9 @@
 
   treeNavBtn.addEventListener('click', openTreeDialog);
   treeCloseBtn.addEventListener('click', closeTreeDialog);
+  if (window.GaiaTreeLens) window.GaiaTreeLens.onChange(function () {
+    if (window.GaiaArborHome && window.GaiaTreeLens.getWorld() === 'arbor' && treeDialog.hasAttribute('open')) closeTreeDialog();
+  });
 
   // Landing here via a nav redirect (mobile drawer link, or the desktop
   // "Skill Tree" button on a non-homepage page — see site-nav.js) carries
@@ -3655,7 +3741,7 @@
   treeHeader.addEventListener('mousedown', function(e) {
     if (e.target.closest('button')) return;
     var rect = treeDialog.getBoundingClientRect();
-    treeDialog.style.margin = '0★';
+    treeDialog.style.margin = '0';
     treeDialog.style.position = 'fixed';
     treeDialog.style.left = rect.left + 'px';
     treeDialog.style.top = rect.top + 'px';

@@ -1,0 +1,75 @@
+/* Benchmarks and Hell-Heaven stamps. Ported from the prototype board Benchmarks.dc.html. */
+.atlas .bh { padding-block: clamp(3rem, 6vw, 5rem) 3rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: end; }
+@media (max-width: 900px) {
+  .atlas .bh { grid-template-columns: minmax(0, 1fr); }
+}
+.atlas .receipt { border: 1px solid var(--line-2); border-radius: 4px; background: var(--ground-2); font-family: var(--f-hud); font-size: .75rem; color: var(--ink-2); }
+.atlas .receipt-h { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; border-bottom: 1px dashed var(--line-2); }
+.atlas .receipt-b { padding: .4rem 1.1rem 1rem; }
+.atlas .rf { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; border-bottom: 1px dotted var(--line); }
+.atlas .rf span:last-child { color: var(--ink-3); overflow-wrap: anywhere; }
+.atlas .pillars { display: grid; grid-template-columns: 40fr 30fr 20fr 10fr; gap: 3px; margin-top: .6rem; }
+.atlas .pillars > div { border: 1px dashed var(--line-2); padding: .45rem .5rem; display: flex; flex-direction: column; gap: .15rem; }
+.atlas .pillars b { font-weight: 400; color: var(--ink); }
+.atlas .pillars > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .atlas .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas .rf { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+}
+.atlas .split2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+.atlas .split2 > .arrow { display: grid; place-items: center; color: var(--ink-3); }
+.atlas .reading { border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+.atlas .reading.ygg { background: linear-gradient(160deg, oklch(0.80 0.115 82 / .08), transparent 60%); }
+.atlas .reading.arb { background: linear-gradient(160deg, oklch(0.692 0.126 297 / .08), transparent 60%); }
+@media (max-width: 860px) {
+  .atlas .split2 { grid-template-columns: minmax(0, 1fr); }
+  .atlas .split2 > .arrow { transform: rotate(90deg); }
+}
+.atlas .catalog > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+.atlas .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.atlas .ladder > div { padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+.atlas .ladder > div + div { border-left: 1px solid var(--line); }
+.atlas .ladder .k { font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-3); }
+.atlas .ladder .now { background: var(--accent-wash); }
+@media (max-width: 860px) {
+  .atlas .ladder { grid-template-columns: minmax(0, 1fr); }
+  .atlas .ladder > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+.atlas .stampsheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 900px) {
+  .atlas .stampsheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .atlas .stampsheet { grid-template-columns: minmax(0, 1fr); }
+}
+.atlas .st-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.atlas .st-art { aspect-ratio: 16 / 10; display: grid; place-items: center; position: relative; }
+.atlas .st-art.dark { background: var(--heaven-void); }
+.atlas .st-art.paper { background: var(--hell-paper); }
+.atlas .st-art svg { width: 46%; height: auto; }
+.atlas .st-art .spec { position: absolute; top: .7rem; left: .7rem; font-family: var(--f-hud); font-size: .625rem; letter-spacing: .05em; color: oklch(0.82 0.01 110); border: 1px dashed currentColor; padding: .15rem .4rem; border-radius: 2px; }
+.atlas .st-art.paper .spec { color: oklch(0.344 0.007 308); }
+.atlas .st-txt { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; gap: .45rem; }
+
+/* ── Production additions ──────────────────────────────────────────────
+   Inline styles from the board as classes. The Arbor reading takes the Heaven palette. */
+.atlas .bh-n { color: var(--ink); }
+.atlas .section.rc { padding-top: 1rem; }
+.atlas .rc-split { align-items: center; }
+.atlas .rc-tag { align-self: flex-start; }
+.atlas .receipt-t { color: var(--ink); }
+.atlas .reading.ygg .reading-k { color: oklch(0.86 0.10 84); }
+.atlas .reading.arb .reading-k { color: oklch(0.80 0.10 297); }
+.atlas .cat-name { text-decoration: none; color: var(--ink); }
+.atlas .cat-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.atlas .cat-state { font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .04em; padding: .2rem .5rem; border: 1px solid var(--line-2); border-radius: 3px; color: var(--ink-3); }
+.atlas .cat-state.is-verified { color: var(--ink); }
+.atlas .lad-head { margin-bottom: 0; }
+.atlas .st-tag { margin-top: .75rem; }
+.atlas .st-art.dual { background: linear-gradient(180deg, var(--heaven-void) 50%, var(--hell-paper) 50%); }
+.atlas .st-art.dual .spec, .atlas .st-art.dark .spec { color: var(--heaven-dim); }
+.atlas .st-art.paper .spec { color: var(--hell-ink); }
+/* The fourth pillar is the narrowest; keep its word whole (the board broke "efficiency" mid-word). */
+.atlas .pillars { grid-template-columns: 40fr 30fr 20fr minmax(5.75rem, 10fr); }
+.atlas .pillars > div { overflow-wrap: normal; }
+@media (max-width: 600px) { .atlas .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

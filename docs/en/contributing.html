@@ -15,139 +15,38 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg, #030712);
-      color: var(--text, #e2e8f0);
-      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    a { color: var(--tier-basic, #38bdf8); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Nav ── */
-    .docs-nav {
-      border-bottom: 1px solid var(--border, #1e293b);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      height: 52px;
-      position: sticky;
-      top: 0;
-      background: rgba(3, 7, 18, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-    .nav-logo {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--text, #e2e8f0);
-      letter-spacing: .02em;
-    }
-    .nav-logo span { color: var(--rank-5); }
-    .nav-sep { color: var(--muted, #64748b); font-size: 0.85rem; }
-    .nav-crumb { font-size: 0.82rem; color: var(--muted, #64748b); }
-    .nav-crumb:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .nav-crumb.current { color: var(--text, #e2e8f0); }
-    .nav-spacer { flex: 1; }
-    .nav-version {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted, #64748b);
-      padding: 0.2rem 0.5rem;
-      border: 1px solid var(--border, #1e293b);
-      border-radius: 4px;
-    }
-
-    /* ── Layout ── */
-    .page-layout {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    /* ── Sidebar ── */
-    .sidebar {
-      position: sticky;
-      top: 52px;
-      height: calc(100vh - 52px);
-      overflow-y: auto;
-      padding: 2rem 0 2rem 1.5rem;
-      border-right: 1px solid var(--border, #1e293b);
-      scrollbar-width: thin;
-      scrollbar-color: var(--border, #1e293b) transparent;
-    }
-    .sidebar-group { margin-bottom: 1.75rem; }
-    .sidebar-group-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      color: var(--muted, #64748b);
-      margin-bottom: 0.5rem;
-    }
-    .sidebar-links { list-style: none; display: flex; flex-direction: column; gap: 0.1rem; }
-    .sidebar-links a {
-      display: block;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.84rem;
-      color: var(--muted, #64748b);
-      border-radius: 4px;
-      transition: color 0.15s, background 0.15s;
-    }
-    .sidebar-links a:hover {
-      color: var(--text, #e2e8f0);
-      background: rgba(255,255,255,0.04);
-      text-decoration: none;
-    }
-    .sidebar-links a.active {
-      color: var(--tier-basic, #38bdf8);
-      background: rgba(56,189,248,0.07);
-    }
-
-    /* ── Main ── */
-    .main-content {
-      padding: 2.5rem 3rem 4rem 3rem;
-      max-width: 820px;
-      min-width: 0;
-    }
+    *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     .page-title {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 2.4rem;
       font-weight: 500;
       line-height: 1.2;
       margin-bottom: 0.75rem;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
     .page-lead {
       font-size: 1.05rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       max-width: 580px;
       line-height: 1.65;
       margin-bottom: 2.5rem;
     }
 
-    /* ── Sections ── */
     .section { margin-bottom: 3.5rem; }
     .section-title {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.7rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin-bottom: 0.5rem;
       padding-top: 0.5rem;
     }
     .section-body {
       font-size: 0.95rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
@@ -158,11 +57,10 @@
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.25rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 1.75rem 0 0.6rem;
     }
 
-    /* ── Path cards ── */
     .path-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -172,40 +70,37 @@
     /* mobile-first: base layout handled by docs-en-shell.css */
     @media (min-width: 861px) {
       .path-grid { grid-template-columns: 1fr 1fr 1fr; }
-      .page-layout { grid-template-columns: 220px 1fr; }
-      .sidebar { display: block; }
     }
 
     @media (max-width: 860px) {
       .path-grid { grid-template-columns: 1fr; }
-      .main-content { padding: 1.5rem 1.25rem 3rem; }
     }
     .path-card {
-      border: 1px solid var(--border, #1e293b);
+      border: 1px solid var(--border, var(--line));
       border-radius: 10px;
       padding: 1.25rem;
-      background: var(--surface, #0f172a);
+      background: var(--surface, var(--ground-2));
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
     .path-card.recommended {
-      border-color: rgba(56,189,248,0.3);
-      box-shadow: 0 0 0 1px rgba(56,189,248,0.08) inset;
+      border-color: color-mix(in oklch, var(--accent) 30%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in oklch, var(--accent) 8%, transparent) inset;
     }
     .path-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: .1em;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
     .path-label .badge {
-      background: rgba(56,189,248,0.15);
-      color: var(--tier-basic, #38bdf8);
+      background: color-mix(in oklch, var(--accent) 15%, transparent);
+      color: var(--tier-basic, var(--accent-ink));
       padding: 0.1rem 0.4rem;
       border-radius: 3px;
       font-size: 0.62rem;
@@ -213,26 +108,25 @@
     .path-name {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
     .path-desc {
       font-size: 0.845rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       line-height: 1.55;
       flex: 1;
     }
     .path-cmd {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      color: var(--tier-basic, #38bdf8);
-      background: rgba(56,189,248,0.07);
-      border: 1px solid rgba(56,189,248,0.15);
+      color: var(--tier-basic, var(--accent-ink));
+      background: color-mix(in oklch, var(--accent) 7%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 15%, transparent);
       border-radius: 4px;
       padding: 0.35rem 0.6rem;
       margin-top: 0.25rem;
     }
 
-    /* ── Data table ── */
     .data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0; }
     .data-table th {
       text-align: left;
@@ -240,36 +134,35 @@
       font-size: 0.64rem;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid var(--border, #1e293b);
+      border-bottom: 1px solid var(--border, var(--line));
     }
     .data-table td {
       padding: 0.55rem 0.75rem;
       vertical-align: top;
-      border-bottom: 1px solid rgba(30,41,59,0.5);
-      color: var(--muted, #64748b);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted, var(--ink-3));
     }
     .data-table tr:last-child td { border-bottom: none; }
     .data-table td:first-child {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       white-space: nowrap;
     }
     .data-table code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      background: rgba(255,255,255,0.06);
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
       padding: 0.1em 0.35em;
       border-radius: 3px;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
-    /* ── Code fence ── */
     .code-fence {
-      background: #06080f;
-      border: 1px solid var(--border, #1e293b);
+      background: var(--ground-2);
+      border: 1px solid var(--border, var(--line));
       border-radius: 6px;
       overflow: hidden;
       margin: 1rem 0;
@@ -279,17 +172,17 @@
       font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       padding: 0.45rem 1rem;
-      border-bottom: 1px solid var(--border, #1e293b);
-      background: rgba(255,255,255,0.015);
+      border-bottom: 1px solid var(--border, var(--line));
+      background: color-mix(in oklch, var(--ink) 2%, transparent);
     }
     .code-fence pre {
       padding: 0.85rem 1rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       line-height: 1.8;
-      color: #c9d1d9;
+      color: var(--ink);
       overflow-x: auto;
     }
     .code-fence pre .c { color: #6b7280; }
@@ -297,7 +190,6 @@
     .code-fence pre .str { color: #86efac; }
     .code-fence pre .flag { color: #c084fc; }
 
-    /* ── Callout ── */
     .callout {
       border-left: 3px solid;
       padding: 0.85rem 1rem;
@@ -307,9 +199,9 @@
       margin: 1rem 0;
     }
     .callout.info {
-      border-color: var(--tier-basic, #38bdf8);
-      background: rgba(56,189,248,0.07);
-      color: #bae6fd;
+      border-color: var(--tier-basic, var(--accent-ink));
+      background: color-mix(in oklch, var(--accent) 7%, transparent);
+      color: var(--ink);
     }
     .callout.warn {
       border-color: #f59e0b;
@@ -325,46 +217,44 @@
     .callout code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      background: rgba(255,255,255,0.08);
+      background: color-mix(in oklch, var(--ink) 8%, transparent);
       padding: 0.1em 0.35em;
       border-radius: 3px;
     }
 
-    /* ── Checklist ── */
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
     .checklist li {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
       font-size: 0.9rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       line-height: 1.55;
     }
     .checklist li::before {
       content: "☐";
       font-size: 0.9rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       flex-shrink: 0;
       margin-top: 0.05rem;
     }
     .checklist li code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      background: rgba(255,255,255,0.06);
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
       padding: 0.1em 0.35em;
       border-radius: 3px;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
-    /* ── Step list ── */
     .step-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin: 1rem 0; counter-reset: step; }
     .step-list li {
       display: flex;
       gap: 1rem;
       padding: 0.85rem 0;
-      border-bottom: 1px solid rgba(30,41,59,0.5);
+      border-bottom: 1px solid var(--line);
       font-size: 0.9rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       line-height: 1.6;
       counter-increment: step;
     }
@@ -374,9 +264,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--tier-basic, #38bdf8);
-      background: rgba(56,189,248,0.1);
-      border: 1px solid rgba(56,189,248,0.2);
+      color: var(--tier-basic, var(--accent-ink));
+      background: color-mix(in oklch, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 20%, transparent);
       border-radius: 50%;
       width: 1.6rem;
       height: 1.6rem;
@@ -386,77 +276,36 @@
       flex-shrink: 0;
       margin-top: 0.1rem;
     }
-    .step-list li strong { color: var(--text, #e2e8f0); font-weight: 600; }
+    .step-list li strong { color: var(--text, var(--ink)); font-weight: 600; }
     .step-list li code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      background: rgba(255,255,255,0.06);
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
       padding: 0.1em 0.35em;
       border-radius: 3px;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
-    /* ── Footer ── */
     .page-footer {
-      border-top: 1px solid var(--border, #1e293b);
+      border-top: 1px solid var(--border, var(--line));
       margin-top: 4rem;
       padding-top: 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.8rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
-    .page-footer a { color: var(--muted, #64748b); }
-    .page-footer a:hover { color: var(--text, #e2e8f0); }
+    .page-footer a { color: var(--muted, var(--ink-3)); }
+    .page-footer a:hover { color: var(--text, var(--ink)); }
 
-    code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: rgba(255,255,255,0.06); padding: 0.1em 0.35em; border-radius: 3px; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; background: color-mix(in oklch, var(--ink) 6%, transparent); padding: 0.1em 0.35em; border-radius: 3px; }
 
     /* ── Mobile fixes ── */
     @media (max-width: 480px) {
-      .main-content { padding: 1.5rem 1rem 2rem 1rem; }
       .data-table { overflow-x: auto; display: block; margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; }
       .data-table td:first-child { word-break: break-word; overflow-wrap: break-word; }
       .data-table code { font-size: 0.75rem; overflow-wrap: break-word; word-break: break-word; }
-      .nav-version { font-size: 0.6rem; padding: 0.15rem 0.35rem; }
-    }
-    @media (max-width: 360px) {
-      .nav-version { display: none; }
-    }
-
-    /* Mobile Navigation Fixes */
-    @media (max-width: 600px) {
-      .docs-nav {
-        padding: 0 1rem;
-        gap: 0.5rem;
-      }
-      .nav-logo, .docs-nav-logo {
-        font-size: 0.95rem;
-        flex-shrink: 0;
-      }
-      .nav-sep, .docs-nav-sep {
-        font-size: 0.7rem;
-        flex-shrink: 0;
-      }
-      .nav-version, .docs-nav-version,
-      .nav-spacer, .docs-nav-spacer {
-        display: none !important;
-      }
-      /* Hide intermediate "Docs" crumb and its subsequent separator */
-      .docs-nav a[href="index.html"]:not(.active),
-      .docs-nav a[href="index.html"]:not(.active) + span {
-        display: none !important;
-      }
-      /* Ensure the current page title is visible, does not wrap, and truncates cleanly if needed */
-      .docs-nav span.nav-crumb,
-      .docs-nav span.docs-nav-link {
-        font-size: 0.8rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex-shrink: 1;
-        min-width: 0;
-      }
     }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
@@ -476,7 +325,7 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
@@ -484,51 +333,30 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
-
-
-  <!-- Nav -->
-  <nav class="docs-nav">
-    <a class="nav-logo" href="../index.html">Gaia <span>◆</span></a>
-    <span class="nav-sep">/</span>
-    <a class="nav-crumb" href="index.html">Docs</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-crumb current">Contributing</span>
-    <span class="nav-spacer"></span>
-    <span class="nav-version">v9.5.1</span>
-  </nav>
-
   <!-- Layout -->
-  <div class="page-layout">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">On this page</div>
-        <ul class="sidebar-links">
-          <li><a href="#pick-workflow">Pick your workflow</a></li>
-          <li><a href="#path-a">Path A — gaia push</a></li>
-          <li><a href="#path-b">Path B — Curation chain</a></li>
-          <li><a href="#path-c">Path C — Direct CLI</a></li>
-          <li><a href="#source-truth">Source of truth</a></li>
-          <li><a href="#branch-naming">Branch naming</a></li>
-          <li><a href="#pr-checklist">PR checklist</a></li>
-          <li><a href="#automated">Automated maintenance</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">See also</div>
-        <ul class="sidebar-links">
-          <li><a href="getting-started.html">Getting Started</a></li>
-          <li><a href="named-skills.html">Named Skills</a></li>
-          <li><a href="cli-reference.html">CLI Reference</a></li>
-          <li><a href="skill-hierarchy.html">Skill Hierarchy</a></li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- Main -->
-    <main class="main-content">
+  <main class="atlas atlas-static docs-article" data-root="../">
+    <div class="wrap art">
+      <nav class="dnav" aria-label="Documentation">
+        <a href="./">Docs home</a>
+        <span class="grp">Start</span>
+        <a href="getting-started.html">Getting started</a>
+        <a href="cli-reference.html">CLI reference</a>
+        <a href="skill-hierarchy.html">Skill hierarchy</a>
+        <span class="grp">Contribute</span>
+        <a href="contributing.html" aria-current="page">Contributing</a>
+        <a href="named-skills.html">Named skills and Origin</a>
+        <a href="manual-curation-pipeline.html">Manual curation pipeline</a>
+        <span class="grp">Trust</span>
+        <a href="evidence-classes.html">Evidence and trust</a>
+        <a href="timeline-audit.html">Timeline audit and repair</a>
+        <span class="grp">Integrate</span>
+        <a href="mcp-server.html">MCP server</a>
+        <a href="share-bundles.html">Share bundles</a>
+        <a href="fusion.html">Skill fusion</a>
+        <span class="grp">Help</span>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <article class="prose main-content">
       <h1 class="page-title">Contributing</h1>
       <p class="page-lead">Three paths to help Gaia: submit a known skill, review external candidates, or apply a maintainer-approved graph change.</p>
 
@@ -852,26 +680,26 @@ gaia dev validate --intake   <span class="c"># validate intake batch too</span><
           <p>Use the primary scope prefix. If your changes unavoidably span scopes, add the <code>skip-scope-check</code> label and explain why in the PR description. CI will still validate content; the label only bypasses the file-scope check.</p>
         </div>
       </section>
+        <nav class="pn" aria-label="More documentation"><a class="pv" href="skill-hierarchy.html"><span class="hud">Previous</span><b>Skill hierarchy</b></a><a class="nx" href="named-skills.html"><span class="hud">Next</span><b>Named skills and Origin</b></a></nav>
+      </article>
+      <nav class="otp" aria-label="On this page">
+        <span class="hud otp-h">On this page</span>
+        <a href="#pick-workflow">Pick your workflow</a>
+        <a href="#path-a">Path A — gaia push</a>
+        <a href="#path-b">Path B — Curation chain</a>
+        <a href="#path-c">Path C — Direct CLI</a>
+        <a href="#source-truth">Source of truth</a>
+        <a href="#branch-naming">Branch naming</a>
+        <a href="#pr-checklist">PR checklist</a>
+        <a href="#automated">Automated maintenance</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </main>
 
-      <div id="site-footer-mount"></div>
+  <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
-    </main>
-  </div>
+  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
 
-  <script>
-    // Sidebar scroll-spy
-    const links = document.querySelectorAll('.sidebar-links a');
-    const sections = [...document.querySelectorAll('.section[id]')];
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.classList.remove('active'));
-          const active = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach(s => observer.observe(s));
-  </script>
 </body>
 </html>

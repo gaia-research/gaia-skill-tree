@@ -15,124 +15,15 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: var(--bg, #030712);
-      color: var(--text, #e2e8f0);
-      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    a { color: var(--tier-basic, #38bdf8); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Nav ── */
-    .docs-nav {
-      border-bottom: 1px solid var(--border, #1e293b);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      height: 52px;
-      position: sticky;
-      top: 0;
-      background: rgba(3, 7, 18, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-
-    .nav-logo {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--text, #e2e8f0);
-      letter-spacing: .02em;
-    }
-
-    .nav-logo span { color: var(--rank-5); }
-    .nav-sep { color: var(--muted, #64748b); font-size: 0.85rem; }
-    .nav-crumb { font-size: 0.82rem; color: var(--muted, #64748b); }
-    .nav-crumb.current { color: var(--text, #e2e8f0); }
-    .nav-spacer { flex: 1; }
-    .nav-version {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted, #64748b);
-      padding: 0.2rem 0.5rem;
-      border: 1px solid var(--border, #1e293b);
-      border-radius: 4px;
-    }
-
-    /* ── Layout ── */
-    .page-layout {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      grid-template-rows: auto;
-      max-width: 1120px;
-      margin: 0 auto;
-      gap: 0;
-    }
-
-    /* ── Sidebar ── */
-    .sidebar {
-      position: sticky;
-      top: 52px;
-      height: calc(100vh - 52px);
-      overflow-y: auto;
-      padding: 2.5rem 1.5rem 2rem 0;
-      border-right: 1px solid var(--border, #1e293b);
-    }
-
-    .sidebar-section {
-      margin-bottom: 2rem;
-    }
-
-    .sidebar-section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--muted, #64748b);
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      margin-bottom: 0.6rem;
-    }
-
-    .sidebar-link {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--muted, #64748b);
-      padding: 0.3rem 0.5rem;
-      border-radius: 4px;
-      margin-bottom: 0.1rem;
-      transition: color 0.15s, background 0.15s;
-      text-decoration: none;
-    }
-
-    .sidebar-link:hover {
-      color: var(--text, #e2e8f0);
-      background: rgba(255,255,255,0.03);
-      text-decoration: none;
-    }
-
-    .sidebar-link.active {
-      color: var(--tier-basic, #38bdf8);
-      background: rgba(56, 189, 248, 0.06);
-    }
-
-    /* ── Main ── */
-    .main {
-      padding: 3rem 2rem 5rem 3rem;
-      min-width: 0;
-    }
-
-    /* ── Eyebrow + title ── */
     .page-eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: var(--tier-basic, #38bdf8);
+      color: var(--tier-basic, var(--accent-ink));
       letter-spacing: .1em;
       text-transform: uppercase;
       margin-bottom: 0.75rem;
@@ -143,27 +34,26 @@
       font-size: clamp(1.9rem, 4vw, 2.8rem);
       font-weight: 500;
       line-height: 1.15;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin-bottom: 1rem;
     }
 
     .page-lead {
       font-size: 1.05rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       max-width: 600px;
       margin-bottom: 2.5rem;
       line-height: 1.65;
     }
 
-    /* ── Prose ── */
     .prose h2 {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.55rem;
       font-weight: 500;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 3rem 0 1rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border, #1e293b);
+      border-top: 1px solid var(--border, var(--line));
     }
 
     .prose h2:first-child { border-top: none; margin-top: 0; }
@@ -171,23 +61,23 @@
     .prose h3 {
       font-size: 1.05rem;
       font-weight: 600;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       margin: 1.8rem 0 0.6rem;
     }
 
     .prose p {
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       margin-bottom: 1rem;
     }
 
     .prose p strong {
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       font-weight: 600;
     }
 
     .prose ul, .prose ol {
       margin: 0.75rem 0 1rem 1.4rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
 
     .prose li {
@@ -195,21 +85,20 @@
       line-height: 1.6;
     }
 
-    .prose li strong { color: var(--text, #e2e8f0); }
+    .prose li strong { color: var(--text, var(--ink)); }
 
     .prose code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82em;
-      background: rgba(255,255,255,0.06);
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
       padding: 0.1em 0.35em;
       border-radius: 3px;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
-    /* ── Code fence ── */
     .code-fence {
-      background: #08080a;
-      border: 1px solid var(--border, #1e293b);
+      background: var(--ground-2);
+      border: 1px solid var(--border, var(--line));
       border-radius: 8px;
       overflow: hidden;
       margin: 1rem 0 1.5rem;
@@ -220,14 +109,14 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.55rem 1rem;
-      border-bottom: 1px solid var(--border, #1e293b);
-      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border, var(--line));
+      background: color-mix(in oklch, var(--ink) 2%, transparent);
     }
 
     .code-fence-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
 
     .code-fence pre {
@@ -235,21 +124,15 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       line-height: 1.75;
-      color: #c9d1d9;
+      color: var(--ink);
       overflow-x: auto;
       white-space: pre;
     }
 
-    /* syntax micro-highlighting */
-    .code-fence pre .c  { color: #4b5563; }          /* comment */
-    .code-fence pre .kw { color: var(--tier-basic, #38bdf8); }
-    .code-fence pre .cmd { color: #86efac; }          /* command highlight */
-    .code-fence pre .arg { color: var(--rank-4); }
+    .code-fence pre .c { color: #4b5563; }          .code-fence pre .kw { color: var(--tier-basic, var(--accent-ink)); }
+    .code-fence pre .cmd { color: #86efac; }          .code-fence pre .arg { color: var(--rank-4); }
     .code-fence pre .str { color: #fbbf24; }
-    .code-fence pre .pl  { color: #a78bfa; }          /* placeholder */
-
-    /* ── Callout boxes ── */
-    .callout {
+    .code-fence pre .pl { color: #a78bfa; }          .callout {
       border-radius: 8px;
       padding: 1rem 1.2rem;
       margin: 1.25rem 0;
@@ -262,27 +145,26 @@
     .callout-icon { font-size: 1rem; flex-shrink: 0; line-height: 1.7; }
 
     .callout.info {
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--text, #e2e8f0);
+      background: color-mix(in oklch, var(--accent) 7%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 25%, transparent);
+      color: var(--text, var(--ink));
     }
 
     .callout.warn {
       background: rgba(251, 191, 36, 0.07);
       border: 1px solid rgba(251, 191, 36, 0.25);
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
     .callout.tip {
       background: rgba(134, 239, 172, 0.06);
       border: 1px solid rgba(134, 239, 172, 0.22);
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
     .callout p { color: inherit; margin: 0; }
     .callout strong { color: inherit; }
 
-    /* ── Step labels ── */
     .step-list {
       list-style: none;
       margin: 0 0 1.5rem;
@@ -298,7 +180,7 @@
       gap: 1rem;
       align-items: flex-start;
       counter-increment: step;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
 
     .step-list li::before {
@@ -307,9 +189,9 @@
       width: 1.8rem;
       height: 1.8rem;
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--tier-basic, #38bdf8);
+      background: color-mix(in oklch, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+      color: var(--tier-basic, var(--accent-ink));
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       display: flex;
@@ -322,7 +204,7 @@
       margin: 0 0 0.3rem;
       font-size: 0.95rem;
       font-weight: 600;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
     }
 
     .step-content p {
@@ -330,7 +212,6 @@
       font-size: 0.875rem;
     }
 
-    /* ── Tier table ── */
     .tier-table {
       width: 100%;
       border-collapse: collapse;
@@ -344,16 +225,16 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       font-weight: 400;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       text-transform: uppercase;
       letter-spacing: .06em;
-      border-bottom: 1px solid var(--border, #1e293b);
+      border-bottom: 1px solid var(--border, var(--line));
     }
 
     .tier-table td {
       padding: 0.6rem 0.8rem;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
-      color: var(--muted, #64748b);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted, var(--ink-3));
       vertical-align: middle;
     }
 
@@ -373,30 +254,29 @@
       white-space: nowrap;
     }
 
-    .tier-pill.basic   { background: var(--tier-basic-bg, rgba(56,189,248,.12)); border: 1px solid var(--tier-basic-border, rgba(56,189,248,.35)); color: var(--tier-basic, #38bdf8); }
-    .tier-pill.extra   { background: var(--rank-4-bg); border: 1px solid var(--rank-4-border); color: var(--rank-4); }
-    .tier-pill.unique  { background: var(--tier-unique-bg, rgba(124,58,237,.12)); border: 1px solid var(--tier-unique-border, rgba(124,58,237,.35)); color: var(--tier-unique, #7c3aed); }
+    .tier-pill.basic { background: var(--tier-basic-bg, color-mix(in oklch, var(--accent) 12%, transparent)); border: 1px solid var(--tier-basic-border, color-mix(in oklch, var(--accent) 35%, transparent)); color: var(--tier-basic, var(--accent-ink)); }
+    .tier-pill.extra { background: var(--rank-4-bg); border: 1px solid var(--rank-4-border); color: var(--rank-4); }
+    .tier-pill.unique { background: var(--tier-unique-bg, rgba(124,58,237,.12)); border: 1px solid var(--tier-unique-border, rgba(124,58,237,.35)); color: var(--tier-unique, #7c3aed); }
     .tier-pill.ultimate { background: var(--rank-5-bg); border: 1px solid var(--rank-5-border); color: var(--rank-5); }
 
-    /* ── On-this-page jump links ── */
-    .otp {
-      background: var(--surface, #0f172a);
-      border: 1px solid var(--border, #1e293b);
+    .toc-inline {
+      background: var(--surface, var(--ground-2));
+      border: 1px solid var(--border, var(--line));
       border-radius: 8px;
       padding: 1.1rem 1.3rem;
       margin-bottom: 2rem;
     }
 
-    .otp h4 {
+    .toc-inline h4 {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       text-transform: uppercase;
       letter-spacing: .08em;
       margin-bottom: 0.75rem;
     }
 
-    .otp ol {
+    .toc-inline ol {
       list-style: decimal;
       margin-left: 1.2rem;
       display: flex;
@@ -404,88 +284,12 @@
       gap: 0.3rem;
     }
 
-    .otp ol li a {
+    .toc-inline ol li a {
       font-size: 0.85rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
     }
 
-    .otp ol li a:hover { color: var(--tier-basic, #38bdf8); }
-
-    /* ── Nav footer ── */
-    .page-nav-footer {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border, #1e293b);
-    }
-
-    .page-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      color: var(--muted, #64748b);
-      padding: 0.55rem 1rem;
-      border: 1px solid var(--border, #1e293b);
-      border-radius: 6px;
-      transition: border-color 0.15s, color 0.15s;
-      text-decoration: none;
-    }
-
-    .page-nav-btn:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      color: var(--tier-basic, #38bdf8);
-      text-decoration: none;
-    }
-
-    /* ── Responsive ── */
-    /* mobile-first: base layout handled by docs-en-shell.css */
-    @media (min-width: 769px) {
-      .page-layout { grid-template-columns: 220px 1fr; }
-      .sidebar { display: block; }
-    }
-
-    @media (max-width: 768px) {
-      .main {
-        padding: 2rem 1.25rem 4rem;
-      }
-    }
-
-    /* Mobile Navigation Fixes */
-    @media (max-width: 600px) {
-      .docs-nav {
-        padding: 0 1rem;
-        gap: 0.5rem;
-      }
-      .nav-logo, .docs-nav-logo {
-        font-size: 0.95rem;
-        flex-shrink: 0;
-      }
-      .nav-sep, .docs-nav-sep {
-        font-size: 0.7rem;
-        flex-shrink: 0;
-      }
-      .nav-version, .docs-nav-version,
-      .nav-spacer, .docs-nav-spacer {
-        display: none !important;
-      }
-      /* Hide intermediate "Docs" crumb and its subsequent separator */
-      .docs-nav a[href="index.html"]:not(.active),
-      .docs-nav a[href="index.html"]:not(.active) + span {
-        display: none !important;
-      }
-      /* Ensure the current page title is visible, does not wrap, and truncates cleanly if needed */
-      .docs-nav span.nav-crumb,
-      .docs-nav span.docs-nav-link {
-        font-size: 0.8rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex-shrink: 1;
-        min-width: 0;
-      }
-    }
+    .toc-inline ol li a:hover { color: var(--tier-basic, var(--accent-ink)); }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
@@ -504,7 +308,7 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
@@ -512,46 +316,29 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
-
-
-  <!-- Nav -->
-  <nav class="docs-nav">
-    <a class="nav-logo" href="../index.html">Gaia <span>◆</span></a>
-    <span class="nav-sep">/</span>
-    <a class="nav-crumb" href="index.html">Docs</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-crumb current">Getting Started</span>
-    <span class="nav-spacer"></span>
-    <span class="nav-version">v9.5.1</span>
-  </nav>
-
-  <div class="page-layout">
-
-    <!-- ── SIDEBAR ── -->
-    <aside class="sidebar">
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">On this page</div>
-        <a href="#requirements" class="sidebar-link">Prerequisites</a>
-        <a href="#install" class="sidebar-link">Installation</a>
-        <a href="#init" class="sidebar-link">Initialise your profile</a>
-        <a href="#scan" class="sidebar-link">Scan your repo</a>
-        <a href="#promote" class="sidebar-link">Propose to canon</a>
-        <a href="#tree" class="sidebar-link">View your tree</a>
-        <a href="#push" class="sidebar-link">Submit for intake</a>
-        <a href="#concepts" class="sidebar-link">Core concepts</a>
-        <a href="#workspace-mode" class="sidebar-link">Workspace Mode</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-section-label">Also in Docs</div>
-        <a href="index.html" class="sidebar-link">← Docs home</a>
-        <a href="cli-reference.html" class="sidebar-link" style="opacity:0.5;">CLI Reference</a>
-        <a href="skill-hierarchy.html" class="sidebar-link" style="opacity:0.5;">Skill Hierarchy</a>
-        <a href="named-skills.html" class="sidebar-link" style="opacity:0.5;">Named Skills</a>
-      </div>
-    </aside>
-
-    <!-- ── MAIN ── -->
-    <main class="main">
+  <main class="atlas atlas-static docs-article" data-root="../">
+    <div class="wrap art">
+      <nav class="dnav" aria-label="Documentation">
+        <a href="./">Docs home</a>
+        <span class="grp">Start</span>
+        <a href="getting-started.html" aria-current="page">Getting started</a>
+        <a href="cli-reference.html">CLI reference</a>
+        <a href="skill-hierarchy.html">Skill hierarchy</a>
+        <span class="grp">Contribute</span>
+        <a href="contributing.html">Contributing</a>
+        <a href="named-skills.html">Named skills and Origin</a>
+        <a href="manual-curation-pipeline.html">Manual curation pipeline</a>
+        <span class="grp">Trust</span>
+        <a href="evidence-classes.html">Evidence and trust</a>
+        <a href="timeline-audit.html">Timeline audit and repair</a>
+        <span class="grp">Integrate</span>
+        <a href="mcp-server.html">MCP server</a>
+        <a href="share-bundles.html">Share bundles</a>
+        <a href="fusion.html">Skill fusion</a>
+        <span class="grp">Help</span>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <article class="prose main">
 
       <p class="page-eyebrow">Getting Started</p>
       <h1 class="page-title">Install, scan, and claim your first skill.</h1>
@@ -562,7 +349,7 @@
       </p>
 
       <!-- on-this-page quick nav (mobile-friendly) -->
-      <div class="otp">
+      <div class="toc-inline">
         <h4>On this page</h4>
         <ol>
           <li><a href="#requirements">Prerequisites</a></li>
@@ -987,36 +774,27 @@
         </ul>
 
       </div><!-- /.prose -->
-
-      <!-- page navigation footer -->
-      <div class="page-nav-footer">
-        <a href="cli-reference.html" class="page-nav-btn">CLI Reference →</a>
-      </div>
-
-    </main>
-  </div><!-- /.page-layout -->
-
-  <script>
-    // Highlight active sidebar link on scroll
-    (function () {
-      const links = document.querySelectorAll('.sidebar-link[href^="#"]');
-      const headings = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
-
-      function onScroll() {
-        const scrollY = window.scrollY + 90;
-        let active = null;
-        headings.forEach((h, i) => {
-          if (h && h.offsetTop <= scrollY) active = i;
-        });
-        links.forEach((l, i) => l.classList.toggle('active', i === active));
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
+        <nav class="pn" aria-label="More documentation"><span></span><a class="nx" href="cli-reference.html"><span class="hud">Next</span><b>CLI reference</b></a></nav>
+      </article>
+      <nav class="otp" aria-label="On this page">
+        <span class="hud otp-h">On this page</span>
+        <a href="#requirements">Prerequisites</a>
+        <a href="#install">Installation</a>
+        <a href="#init">Initialise your profile</a>
+        <a href="#scan">Scan your repo</a>
+        <a href="#promote">Propose to canon</a>
+        <a href="#tree">View your tree</a>
+        <a href="#push">Submit for intake</a>
+        <a href="#concepts">Core concepts</a>
+        <a href="#workspace-mode">Workspace Mode</a>
+      </nav>
+    </div>
+  </main>
 
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
+  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
+
+
 </body>
 </html>

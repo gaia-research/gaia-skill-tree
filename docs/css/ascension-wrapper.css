@@ -1,0 +1,27 @@
+.ascension-frame {
+  position: relative;
+  background: oklch(0.14 0.01 60);
+}
+html[data-world="arbor"] .ascension-frame { display: none; }
+.ascension-frame-window { position: relative; }
+.ascension-frame.is-collapsed .ascension-frame-window { max-height: 880px; overflow: clip; }
+.ascension-frame.is-collapsed .ascension-frame-window::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 180px;
+  background: linear-gradient(transparent, oklch(0.14 0.01 60));
+  pointer-events: none;
+}
+.ascension-frame-controls { text-align: center; padding: 1.25rem; }
+.ascension-frame-controls[hidden] { display: none; }
+.ascension-frame-controls button {
+  min-height: 44px;
+  padding: .65rem 1.2rem;
+  border: 1px solid oklch(0.80 0.115 82 / .4);
+  background: oklch(0.14 0.01 60);
+  color: oklch(0.90 0.06 82);
+  cursor: pointer;
+  font: inherit;
+}
+.ascension-frame-controls button:focus-visible { outline: 3px solid oklch(0.9 0.14 90); outline-offset: 3px; }

@@ -419,6 +419,34 @@ def _rebuildArchive(
         tpl.render(reports=entries, generatedAt=generatedAt, version=version),
         encoding="utf-8",
     )
+    _prerenderArchive(docsRoot)
+
+
+def _prerenderArchive(docsRoot: Path) -> None:
+    """Render the archive page's own view into the shell the template just wrote.
+
+    The archive is the Weekly tab of the Reports page; its view lives in
+    docs/js/atlas-reports.js and scripts/atlas/prerender.mjs renders it. This is best
+    effort: without Node the template's plain list stands until the next `gaia dev docs`
+    build, whose atlas-pages step renders it.
+    """
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    script = Path(__file__).resolve().parents[1] / "atlas" / "prerender.mjs"
+    if not node or not script.exists():
+        print("[content-engine] atlas prerender skipped (Node.js not found); "
+              "the next `gaia dev docs` build renders /reports/.", file=sys.stderr)
+        return
+    repoDocs = Path(__file__).resolve().parents[2] / "docs"
+    res = subprocess.run(
+        [node, str(script), "--docs", str(docsRoot), "--only", "reports", "--data", str(docsRoot if (docsRoot / "api").exists() else repoDocs)],
+        capture_output=True, text=True, check=False, encoding="utf-8", errors="replace",
+    )
+    if res.returncode != 0:
+        print("[content-engine] atlas prerender failed; the template's plain list stands.\n"
+              + res.stdout + res.stderr, file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------

@@ -220,8 +220,8 @@ test('the page renders admitted subjects with marks, standing from approved data
   assert.match(html, /id="subject-skill\/material-example" data-origin-contested="true"/);
   assert.match(html, /data-origin-contested="false"/);
   assert.match(html, /data-chip="open-material"/);
-  assert.match(html, /Approved decision: 3 of 6 stars, Trust Magnitude 72\./);
-  assert.match(html, /Published baseline: 3 of 6 stars/);
+  assert.match(html, /Approved decision: 3★, Trust Magnitude 72\./);
+  assert.match(html, /Published baseline: 3★/);
   assert.match(html, /A challenge never changes these figures by itself\./);
   assert.match(html, /Verification receipt/);
   assert.match(html, /Resolution receipt/);

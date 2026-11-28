@@ -1,14 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=../codex/trust-methodology.html">
-  <title>Trust Methodology — redirecting…</title>
-  <link rel="canonical" href="https://gaiaskilltree.com/codex/trust-methodology.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Methodology | Gaia Skill Tree</title>
+  <meta name="description" content="How the Gaia registry scores evidence, with all the math: the per-row score, every evidence type's formula, weight and cap, Trust Magnitude, grade floors, the S diversity gate and the Apex gate.">
+  <link rel="canonical" href="https://gaiaskilltree.com/trust/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
+
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-evidence.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -26,7 +37,174 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
-  <p>This page has moved. <a href="../codex/trust-methodology.html">Go to Trust Methodology →</a></p>
+<body class="atlas-page">
+  <nav id="site-nav"></nav>
+  <script src="../js/mounts.js?v=9.5.1"></script>
+  <script src="../js/site-nav.js?v=9.5.1"></script>
+
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="method" data-root="../" data-snapshot="2026-11-28">
+<!-- gaia:atlas-start -->
+<div class="wrap ev-head">
+        <div class="plate"><span class="pl-mark">Trust Methodology</span><i class="pl-sep"></i><span>Evidence and trust</span><i class="pl-sep"></i><span>759 named-skill rows · 354 ledger records</span><i class="pl-rule"></i></div>
+        <h1 class="h1" id="evidence-title" tabindex="-1">Evidence and trust</h1>
+        <p class="lede">Every rank in the registry is backed by evidence you can open. The metal is the grade; the ledger is the sum; the Codex is the method.</p>
+        
+      </div>
+      <div class="wrap">
+        <nav class="tabs" aria-label="Evidence sections"><a href="../evidence/" aria-current="false">Evidence Library</a><a href="../trust/ledger/" aria-current="false">Trust Ledger</a><a href="../trust/" aria-current="page">Methodology</a><a href="../trust/challenges/" aria-current="false">Challenges</a></nav>
+      </div>
+      <div class="wrap codex">
+        <nav class="toc" aria-label="On this page"><span class="hud toc-h">On this page</span><a href="#m1">Per-row score</a><a href="#types">Evidence types</a><a href="#m2">Trust Magnitude</a><a href="#m3">Grades and floors</a><a href="#m4">The S diversity gate</a><a href="#m5">The Apex gate</a></nav>
+        <article class="article">
+          <h2 class="h2 first" id="m1">Per-row score</h2>
+          <p class="body">Every evidence row is scored once, in this order: the type's raw magnitude, its cap, its weight, decay for age, a discount if the row is inherited from the capability, then the repeat factor for its place among rows of the same type.</p>
+          <div class="formula"><span class="ln">row_score = min(magnitude, cap) × weight × freshness</span><span class="ln">            × inherit × repeat</span><span class="ln c">magnitude: the type's formula in the table below</span><span class="ln c">freshness: 1 − decay × years since last verified, never below 0</span><span class="ln c">inherit:   1 for own rows, less for inherited rows</span><span class="ln c">repeat:    by rank among rows of one type, best first</span></div>
+          <p class="body">A social signal is the one exception to that order, and its table formula already shows it: the cap applies to the view term alone, and the creator and engagement multipliers apply after the cap. They are not applied a second time. Its repeat factors are ranked per creator.</p>
+          <h2 class="h2" id="types">Evidence types</h2>
+          <p class="body">The 10 evidence types in the site's scoring configuration, with each one's magnitude formula and parameters, followed by 2 more that only the registry engine scores today. A per-row grade is read from the row's own score against that type's floors, and never rises above the type's ceiling.</p>
+          <div class="tm-scroll" tabindex="0" role="region" aria-label="Evidence type parameters">
+            <table class="tm-types">
+              <thead><tr><th scope="col">Type</th><th scope="col">Magnitude</th><th scope="col">Weight</th><th scope="col">Cap</th><th scope="col">Repeat rows</th><th scope="col">Freshness decay</th><th scope="col">Per-row grade floors</th><th scope="col">Ceiling</th></tr></thead>
+              <tbody><tr>
+        <th scope="row"><span class="tm-type">GitHub stars, own repository</span><span class="hud">github-stars-own</span></th>
+        <td class="tm-formula">min(175, 35 × log₁₀(max(1, stars/10)))</td>
+        <td class="num">×1</td>
+        <td class="num">175</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">A 100</span><span class="tm-floor">B 50</span><span class="tm-floor">C 20</span></td>
+        <td class="num">A</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Proxy containment</span><span class="hud">proxy-containment</span></th>
+        <td class="tm-formula">(containingRepoStars / 1000) × 0.8</td>
+        <td class="num">×1</td>
+        <td class="num">160</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">S 112</span><span class="tm-floor">A 64</span><span class="tm-floor">B 32</span><span class="tm-floor">C 16</span></td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Verifier attestation</span><span class="hud">verifier-attestation</span></th>
+        <td class="tm-formula">30 × N verifiers (4★+)</td>
+        <td class="num">×1.5</td>
+        <td class="num">none</td>
+        <td>up to 5 rows: ×1, ×0.85, ×0.7, then ×0.7</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">S 90</span><span class="tm-floor">A 54</span><span class="tm-floor">B 27</span><span class="tm-floor">C 14</span></td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Benchmark result</span><span class="hud">benchmark-result</span></th>
+        <td class="tm-formula">benchmark base score × lane multiplier (verified 2×, reported 1×)  (50% decay/yr)</td>
+        <td class="num">×1.4</td>
+        <td class="num">100</td>
+        <td>best row only</td>
+        <td>−50% a year</td>
+        <td class="num"><span class="tm-floor">S 95</span><span class="tm-floor">A 70</span><span class="tm-floor">B 40</span><span class="tm-floor">C 20</span></td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">arXiv paper</span><span class="hud">arxiv</span></th>
+        <td class="tm-formula">citations / 5</td>
+        <td class="num">×1</td>
+        <td class="num">100</td>
+        <td>up to 4 rows: ×1, ×0.5, ×0.25, ×0.125</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">S 95</span><span class="tm-floor">A 70</span><span class="tm-floor">B 40</span><span class="tm-floor">C 15</span></td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Peer review</span><span class="hud">peer-review</span></th>
+        <td class="tm-formula">25 × N reviewers (4★+)</td>
+        <td class="num">×1.2</td>
+        <td class="num">none</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>−12.5% a year</td>
+        <td class="num"><span class="tm-floor">S 88</span><span class="tm-floor">A 60</span><span class="tm-floor">B 35</span><span class="tm-floor">C 14</span></td>
+        <td class="num">S</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Own repository activity</span><span class="hud">repo-own</span></th>
+        <td class="tm-formula">(commits / 200) + (contributors² × 2)</td>
+        <td class="num">×0.6</td>
+        <td class="num">60</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">B 22</span><span class="tm-floor">C 9</span></td>
+        <td class="num">B</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Self attestation</span><span class="hud">self-attestation</span></th>
+        <td class="tm-formula">flat 10</td>
+        <td class="num">×0.5</td>
+        <td class="num">10</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num"><span class="tm-floor">C 4</span></td>
+        <td class="num">C</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Social signal</span><span class="hud">social-signal</span></th>
+        <td class="tm-formula">log₁₀(views) × 8 × creator_mult × engagement_ratio</td>
+        <td class="num">×1</td>
+        <td class="num">80</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>−50% a year</td>
+        <td class="num"><span class="tm-floor">A 60</span><span class="tm-floor">B 28</span><span class="tm-floor">C 12</span></td>
+        <td class="num">A</td>
+      </tr><tr>
+        <th scope="row"><span class="tm-type">Fusion recipe</span><span class="hud">fusion-recipe</span></th>
+        <td class="tm-formula">structural/provenance metadata only — 0 TM</td>
+        <td class="num">×0</td>
+        <td class="num">contributes 0</td>
+        <td>best row only</td>
+        <td>none</td>
+        <td class="num">ungraded</td>
+        <td class="num">n/a</td>
+      </tr><tr class="tm-published">
+        <th scope="row"><span class="tm-type">npm downloads</span><span class="hud">npm-downloads</span><span class="hud tm-flag">engine only</span></th>
+        <td class="tm-formula">min(150.0, 30.0 * log10(max(1.0, downloads / 100.0)))</td>
+        <td class="num">×0.9</td>
+        <td class="num">150</td>
+        <td>best row only</td>
+        <td>re-fetch quarterly; no time decay</td>
+        <td>not in the site configuration</td>
+        <td class="num">A</td>
+      </tr><tr class="tm-published">
+        <th scope="row"><span class="tm-type">Engagement, without views</span><span class="hud">engagement</span><span class="hud tm-flag">engine only</span></th>
+        <td class="tm-formula">min(60.0, 15.0 * log10(max(1.0, likes + comments * 3)))</td>
+        <td class="num">×0.7</td>
+        <td class="num">60</td>
+        <td>up to 3 rows: ×1, ×0.5, ×0.25</td>
+        <td>none applied by the engine. The published contract declares: 50%/year decay (half-life ≈ 1 year) (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>)</td>
+        <td>not in the site configuration</td>
+        <td class="num">B</td>
+      </tr></tbody>
+            </table>
+          </div>
+          <p class="body tm-gap"><b class="rule-mark">Not yet in the site configuration.</b> The registry engine also scores <span class="hud">npm-downloads</span> and <span class="hud">engagement</span>. A row of those types counts toward Trust Magnitude in the registry, but the site's scoring configuration does not describe them, so the site cannot show their per-row arithmetic or per-row grade. The rows marked engine only are read from the registry's published type list, as declared there, not from the configuration. Tracked as <a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">issue #2549</a>.</p>
+          <p class="fine">Benchmark lanes: verified, ci-reproduced, verifier-attested score as verified; reported, mirrored score as reported; rejected, pending, candidate, retired, unknown score nothing.</p>
+          <h2 class="h2" id="m2">Trust Magnitude</h2>
+          <p class="body">A skill's Trust Magnitude is the sum of its row scores over its own and inherited rows, deduplicated by source URL, with the social-signal rows capped as a group.</p>
+          <div class="formula"><span class="ln">TM(skill) = Σ non-social row scores</span><span class="ln">          + min(Σ social-signal row scores, 80)</span><span class="ln c">over the skill's own rows and inherited rows, deduplicated by source</span></div>
+          <p class="body">Two caps apply across rows. First, a skill's social-signal rows together cannot add more than <span class="num">80</span>, however many creators they come from. <b class="rule-mark">Engine rule.</b> The engine applies this to the summed social rows; the site configuration holds the figure only as the type's per-row cap, which is the same number (<a class="link" href="https://github.com/gaia-research/gaia-skill-tree/issues/2549">#2549</a>).</p>
+          <p class="body">Second, a skill that is a component of a suite and cites the suite's own repository cannot draw more than <span class="num">49.9</span> in total from that repository's github stars, own repository and own repository activity rows, which keeps a shared repository just under the grade B floor of <span class="num">50</span>.</p>
+          <h2 class="h2" id="m3">Grades and floors</h2>
+          <p class="body">The overall grade is read from Trust Magnitude and sets a ceiling on stars. The floors are read from the configuration; the star ceiling beside each is a <b class="rule-mark">Codex rule</b> (<a class="link" href="../codex/trust-methodology.html#grade-thresholds">grade thresholds in the Codex</a>).</p>
+          <div class="floors"><div><span class="metal floor-metal" data-g="C">C</span><span class="num floor-n">TM ≥ 20</span><span class="fine">Bronze · up to 2★</span></div><div><span class="metal floor-metal" data-g="B">B</span><span class="num floor-n">TM ≥ 50</span><span class="fine">Silver · up to 3★</span></div><div><span class="metal floor-metal" data-g="A">A</span><span class="num floor-n">TM ≥ 100</span><span class="fine">Gold · up to 4★</span></div><div><span class="metal floor-metal" data-g="S">S</span><span class="num floor-n">TM ≥ 250</span><span class="fine">Platinum · up to 6★, with the gate</span></div></div>
+          <h2 class="h2" id="m4">The S diversity gate</h2>
+          <p class="body">Magnitude alone cannot reach S. At <span class="num">250</span> or more, the configuration states the gate as: <q>requires ≥3 distinct positive scoring types AND an eligible independent witness</q>. The independent witness is a positive, eligible benchmark result, verifier attestation or peer review row. A fusion recipe is structural metadata: it scores nothing and is not one of the distinct types.</p>
+          <h2 class="h2" id="m5">The Apex gate</h2>
+          <p class="body">Apex, the sixth star, requires six predicates at once: five A-graded origins, one directly nested Suite, one depth-two-only origin, an overall grade of S, an A or S source held for 180 days, and a signed promotion pull request. No record meets all six today.</p>
+          <p class="fine"><b class="rule-mark">Codex rule.</b> The six predicates and their thresholds are rules of the Codex, written here, not scoring parameters: <a class="link" href="../codex/trust-methodology.html#apex-gate">the Apex gate in the Codex</a>.</p>
+          <p class="fine">What this page reads from the site&#39;s scoring configuration, at build and again in the browser: each type&#39;s magnitude formula, weight, cap, repeat factors, decay and per-row grade floors, the benchmark lanes, the suite repository cap, the overall grade floors and the wording of the S gate. What it writes out as Codex rules: the order of operations, the star ceiling of each grade and the Apex predicates. The ruling text, a worked example and the closed gameability vectors are in <a class="link" href="../codex/trust-methodology.html">the Codex's Trust Methodology chapter</a>; the rule book itself is <a class="link" href="../codex.html">the Codex</a>.</p>
+        </article>
+      </div>
+<!-- gaia:atlas-end -->
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="../js/site-footer.js?v=9.5.1"></script>
+
+  <script src="../js/tm-config.js?v=9.5.1" defer></script>
+  <script src="../js/evidence-provenance.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-evidence.js?v=9.5.1" defer></script>
 </body>
 </html>

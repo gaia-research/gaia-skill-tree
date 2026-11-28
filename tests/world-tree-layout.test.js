@@ -104,9 +104,33 @@ test('projects every canonical gaia.json edge into both World Tree poses', () =>
       && result.fieldPose[source] && result.fieldPose[target]), true);
 });
 
+test('live Unique fruit positions are distinct, stable, and grounded in real edges', () => {
+  const result = buildWorldTreeLayout(canonicalGraph);
+  const reversed = buildWorldTreeLayout({ ...canonicalGraph,
+    skills: canonicalGraph.skills.slice().reverse(), edges: canonicalGraph.edges.slice().reverse() });
+  const ids = result.nodes.filter(({ id }) => result.nodeMeta[id].isUnique).map(({ id }) => id);
+  assert.equal(ids.length, 32);
+  const positions = new Set();
+  const loads = new Map();
+  ids.forEach((id) => {
+    const p = result.fieldPose[id];
+    assert.ok([p.x, p.y, p.z].every(Number.isFinite));
+    positions.add(JSON.stringify([p.x, p.y, p.z]));
+    assert.deepEqual(p, reversed.fieldPose[id]);
+    const parent = result.nodeMeta[id].fruitParent;
+    if (parent) {
+      assert.ok(result.edges.some((edge) => edge.source === parent && edge.target === id));
+      loads.set(parent, (loads.get(parent) || 0) + 1);
+      assert.ok(loads.get(parent) <= 3);
+    }
+  });
+  assert.equal(positions.size, 32);
+  assert.deepEqual(result.edges, reversed.edges);
+});
+
 test('canonical World Tree has roots, a centered waist, a rounded crown, and real volume', () => {
   const result = buildWorldTreeLayout(canonicalGraph);
-  const primaryIds = result.components[0];
+  const primaryIds = result.components[0].filter((id) => !result.nodeMeta[id].isUnique);
   const heroPoints = primaryIds.map((id) => result.heroPose[id]);
   const bands = silhouetteBands(heroPoints);
   const crownWidth = robustWidth(bands.crown);
@@ -262,6 +286,11 @@ test('structural wood chooses the closest real parent within the preferred branc
   structuralByTarget.forEach((selected, target) => {
     const targetMeta = result.nodeMeta[target];
     const parents = result.parents[target];
+    if (targetMeta.isUnique) {
+      assert.equal(selected, targetMeta.fruitParent);
+      assert.ok(parents.includes(selected));
+      return;
+    }
     const sameGroup = parents.filter((parent) =>
       result.nodeMeta[parent].boughGroup === targetMeta.boughGroup);
     const candidates = sameGroup.length ? sameGroup : parents;
@@ -502,6 +531,11 @@ test('structural edges re-route over the ghost skeleton; grafts are not routed',
       assert.equal(stop.kind, 'ghost');
       assert.ok(result.ghostPose[stop.key], `route stop ${stop.key} must exist in ghostPose`);
     });
+    const [source, target] = key.split('\u0000');
+    if (result.nodeMeta[target].isUnique) {
+      assert.deepEqual(route, [{ kind: 'node', id: source }, { kind: 'node', id: target }]);
+      return;
+    }
     // the drape passes through at least one spine waypoint (node->bough->spine->root).
     const touchesSpine = route.some((stop) =>
       stop.kind === 'ghost' && result.ghostPose[stop.key].role === 'spine');

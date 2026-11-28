@@ -1,0 +1,46 @@
+{
+  "$comment": "Unattended PR merge policy (issue #2175). There are no approvers and no grant commands (founder ruling 2026-11-27): this file IS the authority. Read from the DEFAULT branch through the API on every evaluation; a PR that edits it touches .github/** and is never auto-merged. A same-repo, non-draft PR lands unattended only if every changed path (incl. rename sources) matches unattendedPaths and none matches protectedPaths (the code's built-in list is always added), it changes at most maxChangedFiles files, its base is in allowedBaseBranches, and required checks are green. Everything else waits for the founder's manual merge. Widening unattendedPaths is a founder decision. See scripts/pr_merge_authorization.py. Requires a repository ruleset with required status checks on the base branch (classic branch protection is not detected and fails closed). maxChangedFiles 19 matches the previous '< 20' limit. Set unattendedPaths to [] to switch unattended landing off.",
+  "allowedBaseBranches": [
+    "main"
+  ],
+  "maxChangedFiles": 19,
+  "unattendedPaths": [
+    "tests/test_*.py",
+    "tests/**/test_*.py"
+  ],
+  "protectedPaths": [
+    ".github/**",
+    ".githooks/**",
+    ".claude/**",
+    ".agents/**",
+    ".mcp.json",
+    "registry/**",
+    "src/gaia_cli/data/registry/**",
+    "skill-trees/**",
+    "founder/**",
+    "docs/**",
+    "scripts/**",
+    "src/**",
+    "packages/**",
+    "worker/**",
+    "workers/**",
+    "**/wrangler.toml",
+    "pyproject.toml",
+    "uv.lock",
+    "Taskfile.yml",
+    "**/package.json",
+    "**/package-lock.json",
+    "**/CLAUDE.md",
+    "**/AGENTS.md",
+    "SECURITY.md",
+    "META.md",
+    "GOVERNANCE.md",
+    "tests/conftest.py",
+    "**/conftest.py",
+    "**/pytest.ini",
+    "**/tox.ini",
+    "**/setup.cfg",
+    "**/pyproject.toml",
+    "**/__init__.py"
+  ]
+}
