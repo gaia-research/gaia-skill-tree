@@ -18,9 +18,9 @@ Three phases, in order:
 
 Trust outranks throughput.
 
-## RESUME HERE — state at 2026-11-28 08:48 PST (founder away; Lead continuing; website LIVE)
+## RESUME HERE — state at 2026-11-28 09:00 PST (founder rulings 08:55 applied; website LIVE)
 
-**Live sessions (Herdr workspace `w3F`):** `nov-atlas` (pane `w3F:pE`, Fable 5.2 medium, worktree `~/nov-wt/atlas`) working on website **pass 3** (nine items, `lanes/P1-WEB.founder-pass-3.md`) on a fresh branch from cosmetics. `nov-pi-meta` (pane `w3F:pK`, Pi `openai/gpt-6.2-sol` high, worktree `~/nov-wt/meta`, branch `docs/nov26-meta-appraisal`) leading **Phase II** per `lanes/P2-META.update-2.md`: task 2 (mission gap check), then task 3 (verify holds, especially the five proposed 1★ demotions) → `holds.json` packet-ready. Monitor script `/tmp/nov-lane-monitor.sh` (`agents=(nov-atlas nov-pi-meta)`), re-arm on each 30-min expiry. Rive, Blender and Agy sessions are closed and archived.
+**Live sessions (Herdr workspace `w3F`):** `nov-pi-meta` (pane `w3F:pK`, Pi `openai/gpt-6.2-sol` high, worktree `~/nov-wt/meta`, branch `docs/nov26-meta-appraisal`) idle until its Openai window resets at 10:24 PST; then merges meta into its branch and does task 4 (rendered verification on the meta preview). **`nov-atlas` decommissioned 08:58 by founder ruling 08:55** (archived `sessions/P1-WEB-ATLAS__claude__4628a813-…`, MANIFEST row added, tab closed, worktree removed). Website follow-ups go to the Lead's in-harness subagents. **In flight (in-harness Sonnet, medium, isolated worktrees, dispatched 08:57):** share-card refresh + #2555 → PR to `main` (`design/share-cards-refresh`; SVGs regenerated, PNGs by `og-png-regen.yml` dispatched on the branch); badge refresh → PR to `main` (`infra/badge-refresh-2026-11`, answers HOLD-085). Both land on `main` first, after the Lead's look. Monitor `/tmp/nov-lane-monitor.sh` now watches `nov-pi-meta` only.
 
 **Branches:** cosmetics `e71022dab` (website, pass 1 + pass 2 merged). Meta `fda5d2723` (conductor + #2524 Steward + #2544 timeline fix + #2545/#2546 curation). `main` `5eafdeb71`.
 
