@@ -30,18 +30,19 @@ def test_registry_load_and_deduplication():
     assert "contributors" in reg
     manifest = plan_campaign(reg, {})
 
-    # Snapshot of the committed docs/badges/registry.json: 44 distinct repositories
+    # Snapshot of the committed docs/badges/registry.json: 59 distinct repositories
     # after deduplication. A badge PR that adds or removes a contributor repository
-    # must update these pinned counts in the same PR (leonxlnx/cook, #2519, made it 44).
-    assert manifest["total_unique_repositories"] == 44
+    # must update these pinned counts in the same PR (leonxlnx/cook, #2519, made it 44;
+    # the November closeout badge refresh, #2558, made it 59).
+    assert manifest["total_unique_repositories"] == 59
 
     # Invariant: Sum of classifications equals total repositories
     counts = manifest["classification_counts"]
-    assert sum(counts.values()) == 44
+    assert sum(counts.values()) == 59
     assert counts["PILOT_CANDIDATE"] == 3
-    assert counts["REVIEW"] == 3
-    assert counts["SKIP"] == 3
-    assert counts["READY"] == 35
+    assert counts["REVIEW"] == 4
+    assert counts["SKIP"] == 4
+    assert counts["READY"] == 48
 
 
 def test_unique_single_skill_mapping():
@@ -542,13 +543,13 @@ def test_multi_badge_five_to_eight_skill_repo():
     manifest = plan_campaign(reg, {})
 
     rec = manifest["repositories"]["firecrawl/skills"]
-    assert rec["eligible_skill_count"] == 5
-    assert len(rec["eligible_skills"]) == 5
+    assert rec["eligible_skill_count"] == 6
+    assert len(rec["eligible_skills"]) == 6
 
     pres = rec["badge_presentation"]
     assert pres["tier"] == "LABELED_SECTION"
-    assert pres["eligible_count"] == 5
-    assert pres["displayed_count"] == 5
+    assert pres["eligible_count"] == 6
+    assert pres["displayed_count"] == 6
     assert pres["is_curated_selection"] is False
     assert "### Gaia Skill Tree Recognition" in pres["markdown"]
     assert "gaia-badge-section" in pres["html"]
@@ -559,7 +560,9 @@ def test_multi_badge_nine_plus_skill_repo():
     reg = load_registry(DEFAULT_REGISTRY)
     manifest = plan_campaign(reg, {})
 
-    rec = manifest["repositories"]["leonxlnx/taste-skill"]
+    # leonxlnx/taste-skill held this case until #2558: leonxlnx's skills now link to
+    # several repositories, so the 12-skill emilkowalski/skills repo carries it.
+    rec = manifest["repositories"]["emilkowalski/skills"]
     assert rec["eligible_skill_count"] == 12
     assert len(rec["eligible_skills"]) == 12
     # Full eligible skill set must be retained in offered_skills
@@ -570,11 +573,11 @@ def test_multi_badge_nine_plus_skill_repo():
     assert pres["eligible_count"] == 12
     assert pres["displayed_count"] == 1
     assert pres["is_curated_selection"] is True
-    assert pres["displayed_skill_ids"] == ["leonxlnx/taste-skill"]
+    assert pres["displayed_skill_ids"] == ["emilkowalski/animate"]
     # Curated display displays top badge + collection link
     assert "Explore all 12 recognized skills" in pres["markdown"]
-    assert "https://gaiaskilltree.com/u/leonxlnx/" in pres["markdown"]
-    assert "<a href=\"https://gaiaskilltree.com/u/leonxlnx/\">" in pres["html"]
+    assert "https://gaiaskilltree.com/u/emilkowalski/" in pres["markdown"]
+    assert "<a href=\"https://gaiaskilltree.com/u/emilkowalski/\">" in pres["html"]
 
 
 def test_multi_badge_duplicate_skills_deduplicated():
@@ -756,7 +759,7 @@ def test_graphify_upstream_migration_preserves_history_and_state():
     # Must appear only once under the new canonical repo
     assert "safishamsi/graphify" not in manifest["repositories"]
     assert "Graphify-Labs/graphify" in manifest["repositories"]
-    assert manifest["total_unique_repositories"] == 44
+    assert manifest["total_unique_repositories"] == 59
 
     record = manifest["repositories"]["Graphify-Labs/graphify"]
     assert record["eligibility"] == "PILOT_CANDIDATE"
