@@ -159,7 +159,8 @@ def fetch_json(
     timeout: int = 10,
     *,
     strict: bool = False,
-) -> dict | None:
+    allow_list: bool = False,
+) -> dict | list | None:
     """Fetch *endpoint* and return the parsed JSON dict.
 
     *endpoint* may be:
@@ -182,6 +183,9 @@ def fetch_json(
     raises :class:`GitHubNotFound`, and every other failure raises
     :class:`GitHubFetchError`. Callers that treat an error as unknown evidence
     (the upstream watcher) must use strict mode.
+
+    ``allow_list=True`` (strict mode only) also accepts a JSON array body, for
+    list endpoints such as ``/repos/{o}/{r}/commits`` (the upstream trace).
     """
     # Normalise to a full URL
     if endpoint.startswith("/"):
@@ -192,7 +196,7 @@ def fetch_json(
         url = endpoint
 
     if strict:
-        return _fetch_strict(url, token, timeout)
+        return _fetch_strict(url, token, timeout, allow_list=allow_list)
 
     if url in _CACHE:
         return _CACHE[url]
@@ -226,7 +230,7 @@ def fetch_json(
         time.sleep(0.1)  # 100 ms throttle — same as heartbeat
 
 
-def _fetch_strict(url: str, token: str | None, timeout: int) -> dict:
+def _fetch_strict(url: str, token: str | None, timeout: int, *, allow_list: bool = False) -> dict | list:
     """Strict GET: return parsed JSON, or raise. Never cached, never swallowed."""
     resolved_token = token or os.environ.get("GH_TOKEN", "")
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
@@ -254,6 +258,8 @@ def _fetch_strict(url: str, token: str | None, timeout: int) -> dict:
         data = json.loads(raw)
     except ValueError as exc:
         raise GitHubFetchError(f"unparseable JSON from {url}: {exc}") from exc
+    if allow_list and isinstance(data, list):
+        return data
     if not isinstance(data, dict):
         raise GitHubFetchError(f"unexpected JSON shape from {url}: expected an object")
     return data
