@@ -18,6 +18,12 @@ Three phases, in order:
 
 Trust outranks throughput.
 
+## Lead resumed 2026-11-28 10:03 PST (founder: "Continue. Compact pi team before starting it again later.")
+
+- 10:05 Share cards #2559 merged to main (merge commit `f7bb02cc3`, PR state CLEAN; branch scope is a non-required check and its reruns reuse the pre-label payload; label `skip-scope-check` added as documented). Pages deployed; live `og/garrytan/gstack.png` = main bytes (417047), Lead looked: new design, text inside frame. `/u/garrytan/` serves absolute `og:image`, `twitter:card summary_large_image`, `twitter:image`. Agent worktree a6b15c19 removed (only warn-only trending churn left).
+- 10:04 Nav fix `0a82cb4ea` re-checked live, width sweep 1000–1440: no overlap.
+- Pi lead: to be compacted after its quota reset (10:24) and before it is re-briefed with the 08:55 rulings.
+
 ## RESUME HERE — Lead PAUSED for compaction at 2026-11-28 09:20 PST (founder: "Hi. Pause (you only), checkpoint for compaction.")
 
 **Founder rulings in force** (verbatim in §Founder rulings): 08:55 — Atlas decommissioned; follow-ups go to the Lead's in-harness subagents (Opus/Sonnet/Haiku, effort low/medium/high, never xhigh); **wait for the Pi team, do not take Phase II over**; Steward follow-through stays with the Pi team; **release held** until the full closeout, then a **major** release with `/gaia-release` (changelog + PyPI); share cards fixed and landed on `main` first; badges checked and refreshed now. Earlier: website landing (06:15/06:25), Wave 2A dropped, 1★ rows stay public, Rive/Blender paused (06:30).
