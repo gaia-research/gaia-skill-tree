@@ -22,7 +22,7 @@ Trust outranks throughput.
 
 - 10:05 Share cards #2559 merged to main (merge commit `f7bb02cc3`, PR state CLEAN; branch scope is a non-required check and its reruns reuse the pre-label payload; label `skip-scope-check` added as documented). Pages deployed; live `og/garrytan/gstack.png` = main bytes (417047), Lead looked: new design, text inside frame. `/u/garrytan/` serves absolute `og:image`, `twitter:card summary_large_image`, `twitter:image`. Agent worktree a6b15c19 removed (only warn-only trending churn left).
 - 10:04 Nav fix `0a82cb4ea` re-checked live, width sweep 1000–1440: no overlap.
-- Pi lead: to be compacted after its quota reset (10:24) and before it is re-briefed with the 08:55 rulings.
+- Pi lead: compaction attempted 10:26 and 10:31 (founder: compact Pi before restarting it). Both failed: "Subscription Sharing usage limit" from OpenAI, although the 5h window reset (3%, next reset 15:26; weekly 71%). This is a separate cap with no visible reset. Lead stopped retrying; no provider switch (no quota circumvention). Pi stays idle and un-briefed; founder informed. Next: retry compaction when the founder says the cap is clear, then re-send the 08:55 briefing.
 
 ## RESUME HERE — Lead PAUSED for compaction at 2026-11-28 09:20 PST (founder: "Hi. Pause (you only), checkpoint for compaction.")
 
