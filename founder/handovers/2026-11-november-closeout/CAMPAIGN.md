@@ -38,6 +38,12 @@ Founder choices on HOLD-001..003 (source `31d1aa6ea`), verbatim JSON: `founder-c
 
 Lead disclosure: after the 08:55 ruling authorized the share-card landing, the Lead also merged #2561 (badge test pins, `cdc9c32ad`) to main on its own judgment and filed tech-debt issue #2562. Neither was named by the founder. Reported to the founder at 18:00; no further main merges or follow-up issues.
 
+## Founder ruling 2026-11-28 18:10 PST (verbatim)
+
+"Update: pi lead will now use "shared" openai-codex provider moving forward when you use it. If you don't need it, archive the pane properly for cost analysis and open a pi-team slot."
+
+Lead decision: the Pi lead is not needed now (its Phase II work is merged into meta; the recalibration work waits for the founder's hold verdicts). Archive pane `w3F:pK` (session `01a21ef8-b613-7625-8984-22991cb1aef3`) to `sessions/` with a MANIFEST row, then open a fresh idle pi-team slot `nov-pi-meta` in `~/nov-wt/meta` on provider `openai-codex` (`gpt-6.2-sol`, thinking high; never xhigh).
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
