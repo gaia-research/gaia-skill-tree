@@ -114,6 +114,14 @@ Scout report (read-only; 22:0x): most likely trigger = the scraper-shaped automa
 
 "Ok I'm setting up the appeal. Draft me one. In the meantime, use milim-gaia not to do bulk activity, but to at least get the gaiaskilltree.com site up in the gaia-research repo. No API sweeps, have it disable all "suspicious" workflows before the deploy. This is a separate pr to fix the website only. Subagent."
 
+Lead finding (22:02): the gaia-research org, its repo and Pages all return 404 publicly (org hidden/suspended with its owner), so a milim-gaia PR cannot restore the site. Domain DNS is on Cloudflare; local wrangler login exists. Appeal draft: `~/gaia-archive/november-closeout-2026-11/github-appeal-draft-2026-11-28.md`.
+
+## Founder decision 2026-11-28 ~22:10 PST (verbatim, answer to the Lead's route question)
+
+"Cloudflare from main, but make this the backup. Keep it frozen until mbtiongson1 is reinstated."
+
+Lead plan: a subagent deploys main's `docs/` at `cdc9c32ad` (what was live) with local wrangler to a SEPARATE Worker `gaia-skill-tree-backup` (temp config outside the repo; the preview Worker is untouched), routed for gaiaskilltree.com/* and www.gaiaskilltree.com/*. No GitHub calls, no repo change. Frozen: no redeploys until mbtiongson1 is reinstated; then the routes are removed and Pages resumes.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
