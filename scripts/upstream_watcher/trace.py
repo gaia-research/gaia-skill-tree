@@ -79,7 +79,7 @@ EXIT_REGISTRY = 3
 HOPS = 5
 NAME_HISTORY_COMMITS = 3
 ADDED_NAME_READS = 5
-CANDIDATE_NAME_READS = 3
+MOVE_NAME_READS = 80  # per repository, shared by its subjects; cached blob names cost nothing
 CROSS_REPO_READS = 3
 SUITE_NEW_NAME_READS = 10
 
@@ -145,6 +145,7 @@ class Observer:
         self.transport = transport
         self.blobCache = dict(blobCache or {})
         self.priorRows = priorRows or {}
+        self.moveReads: dict[str, int] = {}
 
     def repo(self, owner: str, repo: str) -> RepoObservation:
         obs = RepoObservation(owner=owner, repo=repo)
@@ -290,6 +291,7 @@ class Observer:
             history.status = "unknown"
 
     def removalContext(self, obs, subject, history, ref, target, removal) -> None:
+        """Gather what rules a move in or out before a removal is concluded (C2, C5, C6, the C7 pre-check)."""
         owner, _ = self.splitName(obs)
         added = [f for f in removal.get("files") or [] if f.get("status") == "added" and (f.get("filename") or "").endswith("SKILL.md")]
         for entry in added[:ADDED_NAME_READS]:
@@ -298,24 +300,58 @@ class Observer:
                 self.name(obs, sha)
                 history.addedNames[entry["filename"]] = obs.names.get(sha)
         oldDir = skillDirName(target) or subject.slug
-        heads = [p for p in obs.skillPaths(ref) if skillDirName(p) == oldDir and p != target and not is_trap_path(p)]
-        for path in heads[:CANDIDATE_NAME_READS]:
-            sha = obs.pathSha(ref, path)
-            self.name(obs, sha)
-            history.candidateNames[path] = obs.names.get(sha)
+        self.moveScan(obs, history, ref, target)
+        for path in obs.skillPaths(ref):
+            if skillDirName(path) == oldDir and path != target and not is_trap_path(path):
+                history.candidateNames[path] = history.moveNames.get(path)
         present = {skillDirName(p) for p in obs.skillPaths(ref) if not is_trap_path(p)}
         claims = succession_claims(changesetLines(removal), oldDir)
-        if heads or any(t in present for c in claims if not c["negated"] for t in c["targets"]):
+        moved = any(sameName(name, subject.slug) or sameName(name, oldDir) for name in history.moveNames.values())
+        if moved or any(t in present for c in claims if not c["negated"] for t in c["targets"]):
+            history.searchStatus = "skipped"  # a same-repo move (C2) or a replacement (C6) decides before C5
             return
         self.crossRepo(obs, history, owner, oldDir)
 
+    def moveScan(self, obs, history, ref, target) -> None:
+        """C7 pre-check: the G4 name of every other HEAD ``SKILL.md`` in this repository, so a remove/add split across
+        commits into a differently named folder is caught. Any name left unread makes ``moveStatus`` unknown."""
+        tree = obs.trees.get(ref)
+        if obs.treeStatus.get(ref) != "ok" or getattr(tree, "truncated", False):
+            history.moveStatus = "unknown"
+            return
+        complete = True
+        for path in obs.skillPaths(ref):
+            if path == target or is_trap_path(path):
+                continue
+            sha = obs.pathSha(ref, path)
+            if not sha:
+                complete = False
+                continue
+            if sha not in obs.names and sha not in self.blobCache:
+                spent = self.moveReads.get(obs.fullName, 0)
+                if spent >= MOVE_NAME_READS:
+                    complete = False
+                    continue
+                self.moveReads[obs.fullName] = spent + 1
+            self.name(obs, sha)
+            if sha in obs.names:
+                history.moveNames[path] = obs.names[sha]
+            else:
+                complete = False
+        history.moveStatus = "ok" if complete else "unknown"
+
     def crossRepo(self, obs, history, owner, oldDir) -> None:
+        """C5 candidates from owner-scoped code search. A failed or unavailable search, or a matching hit left unread,
+        sets ``searchStatus`` unknown: it is never read as "no candidate"."""
         try:
             hits = self.transport.code_search(f"{oldDir} filename:SKILL.md user:{owner}")
         except TraceBudgetExhausted:
+            history.searchStatus = "unknown"
             raise
         except (GhNotFound, UnknownEvidenceError, SuiteUnavailable):
-            return  # search is a candidate source only; its failure leaves no candidate
+            history.searchStatus = "unknown"
+            return
+        complete = True
         for item in hits:
             repo = (item.get("repository") or {})
             path = item.get("path") or ""
@@ -327,25 +363,36 @@ class Observer:
             repo = item.get("repository") or {}
             path = item.get("path") or ""
             fullName = repo.get("full_name") or ""
-            if reads >= CROSS_REPO_READS or is_trap_path(path) or not fullName or fullName.lower() == obs.fullName.lower():
+            if is_trap_path(path) or not fullName or fullName.lower() == obs.fullName.lower():
                 continue
             if not (path.endswith(f"/{oldDir}/SKILL.md") or path == f"{oldDir}/SKILL.md"):
                 continue
-            reads += 1
             hostOwner, _, hostRepo = fullName.partition("/")
+            entry = {"fullName": fullName, "path": path, "ref": None, "id": repo.get("id"),
+                     "owner": (repo.get("owner") or {}).get("login") or hostOwner, "fork": bool(repo.get("fork")),
+                     "name": None}
+            if entry["fork"]:
+                history.crossRepo.append(entry)  # a fork is never a candidate; no read is spent on it
+                continue
+            if reads >= CROSS_REPO_READS:
+                complete = False
+                continue
+            reads += 1
             try:
                 data = self.transport.contents(hostOwner, hostRepo, path, None)
             except TraceBudgetExhausted:
+                history.searchStatus = "unknown"
                 raise
-            except (GhNotFound, UnknownEvidenceError, SuiteUnavailable):
+            except GhNotFound:
+                continue  # the indexed file is gone: definitively not a candidate
+            except (UnknownEvidenceError, SuiteUnavailable):
+                complete = False
                 continue
             htmlUrl = data.get("html_url") or ""
-            refPart = htmlUrl.split("/blob/", 1)[1].split("/", 1)[0] if "/blob/" in htmlUrl else None
-            history.crossRepo.append({
-                "fullName": fullName, "path": path, "ref": refPart, "id": repo.get("id"),
-                "owner": (repo.get("owner") or {}).get("login") or hostOwner, "fork": bool(repo.get("fork")),
-                "name": frontmatterName(decodeBlob(data)) if data.get("content") else None,
-            })
+            entry["ref"] = htmlUrl.split("/blob/", 1)[1].split("/", 1)[0] if "/blob/" in htmlUrl else None
+            entry["name"] = frontmatterName(decodeBlob(data)) if data.get("content") else None
+            history.crossRepo.append(entry)
+        history.searchStatus = "ok" if complete else "unknown"
 
 
 def suiteRows(subjects: list[TraceSubject], observations: dict, index: dict, now: str, observer: Observer) -> list[dict]:

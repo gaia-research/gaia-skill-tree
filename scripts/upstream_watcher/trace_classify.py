@@ -89,7 +89,14 @@ SUCCESSION_RE = re.compile(
 )
 NEGATION_RE = re.compile(
     r"\bnothing replaces\b|\bno replacement\b|\bnot replaced\b|\bwithout (?:a )?replacement\b|"
-    r"\bno successor\b|\bno longer needed\b|\bnothing (?:else )?(?:takes|took) (?:its|their) place\b",
+    r"\bno successor\b|\bno longer needed\b|\bnothing (?:else )?(?:takes|took) (?:its|their) place\b|"
+    r"\bnever (?:\w+ )?replaced\b|\bnot (?:\w+ )?replaced\b",
+    re.IGNORECASE,
+)
+# Any negator word between the old name and the first target voids the claim ("was never replaced by",
+# "was not actually replaced by", "is no longer moved to"). False negatives are preferred over false positives.
+NEGATOR_RE = re.compile(
+    r"\b(?:not|never|no|nothing|none|nobody|neither|nor|without|cannot)\b|n't\b|\bno longer\b",
     re.IGNORECASE,
 )
 TARGET_RE = re.compile(r"`/?([a-z0-9][a-z0-9._-]*)`|\*\*/?([a-z0-9][a-z0-9._-]*)\*\*|(?<![\w/])/([a-z0-9][a-z0-9-]*)\b")
@@ -290,6 +297,9 @@ class PathHistory:
     ``addedNames``: G4 names of SKILL.md files added in the removal commit.
     ``crossRepo``: verified same-owner candidates (``fullName``, ``path``, ``name``, ``owner``, ``fork``, ``id``).
     ``searchHits``: raw owner-scoped code-search hits (``repo``, ``path``), before trap filtering.
+    ``moveNames``: G4 names of every other non-trap HEAD ``SKILL.md`` (the C7 pre-check for a split move).
+    ``moveStatus`` / ``searchStatus``: ``ok`` only when every name was read / the search ran and every matching
+    hit was read; ``unknown`` otherwise (``skipped`` for a search a move or replacement made unnecessary).
     """
 
     path: str = ""
@@ -301,6 +311,9 @@ class PathHistory:
     crossRepo: list[dict] = field(default_factory=list)
     searchHits: list[dict] = field(default_factory=list)
     candidateNames: dict[str, str | None] = field(default_factory=dict)  # same-repo HEAD candidates: path -> name
+    moveNames: dict[str, str | None] = field(default_factory=dict)
+    moveStatus: str = "none"  # none, ok, unknown
+    searchStatus: str = "none"  # none, ok, unknown, skipped
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -418,9 +431,11 @@ def succession_claims(lines: Iterable[str], slug: str) -> list[dict]:
     """Positive succession claims for ``slug`` (T1). A claim needs, in one sentence:
 
     the slug, then a succession phrase after it, then the target after the phrase. A negation anywhere in that
-    sentence (``nothing replaces``, ``no replacement``, ``not replaced``, ``without replacement``, ``no successor``,
-    ``no longer needed``) drops the claim. A slug named only before the phrase, or only after a negation, is never a
-    target (``daa01d8aa`` names ``ask-matt`` after "nothing replaces it").
+    sentence (``nothing replaces``, ``no replacement``, ``not replaced``, ``never replaced``, ``without
+    replacement``, ``no successor``, ``no longer needed``) drops the claim, and so does any negator word (``not``,
+    ``never``, ``no``, ``no longer``, ``nothing``, ``without``, ``n't``) between the slug and the first target
+    ("was not actually replaced by"). A slug named only before the phrase, or only after a negation, is never a
+    target (``daa01d8aa`` names ``ask-matt`` after "nothing replaces it"). False negatives are preferred.
     """
     claims: list[dict] = []
     for line in lines:
@@ -437,11 +452,16 @@ def succession_claims(lines: Iterable[str], slug: str) -> list[dict]:
                 continue
             after = rest[phrase.end():]
             targets: list[str] = []
+            firstTarget = None
             for match in TARGET_RE.finditer(after):
                 token = next(group for group in match.groups() if group)
                 token = token.strip("/").lower()
                 if token and token != slug.lower() and token not in targets:
                     targets.append(token)
+                    firstTarget = match.start() if firstTarget is None else firstTarget
+            if targets and NEGATOR_RE.search(rest[: phrase.end() + firstTarget]):
+                claims.append({"line": line.strip(), "targets": [], "negated": True, "phrase": phrase.group(1)})
+                continue
             if targets:
                 claims.append({"line": line.strip(), "targets": targets, "negated": False, "phrase": phrase.group(1)})
     return claims
@@ -572,6 +592,12 @@ def setClass(row: dict, name: str, tier: str, confidence: float | None = None) -
     return row
 
 
+def storedRepoId(prior: dict | None):
+    """The repository id a prior ledger stored for this row: its first-seen id, else its observed id, else None."""
+    repo = (prior or {}).get("repo") or {}
+    return repo.get("firstSeenId") if repo.get("firstSeenId") is not None else repo.get("id")
+
+
 def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHistory | None,
              prior: dict | None, now: str) -> dict:
     """Classify one named skill. ``prior`` is its row in the previous ledger (optional memory, never proof)."""
@@ -603,7 +629,7 @@ def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHi
     row["repo"] = {"id": info.get("id"), "fullName": fullName, "archived": bool(info.get("archived")),
                    "fork": bool(info.get("fork")), "defaultBranch": info.get("default_branch")}
     linkedName = f"{link['owner']}/{link['repo']}"
-    priorId = ((prior or {}).get("repo") or {}).get("id")
+    priorId = storedRepoId(prior)
     transferred = False
     row["trapsChecked"].append("repo-id-stable")
     if fullName.lower() != linkedName.lower():
@@ -616,6 +642,14 @@ def classify(subject: TraceSubject, obs: RepoObservation | None, history: PathHi
             row["flags"].append("repo-transferred")
             row["evidence"].append(evidence("G1", f"{linkedName} redirects to {fullName} (id {info.get('id')})",
                                             url=f"https://github.com/{fullName}"))
+            if priorId is None or info.get("id") is None:
+                # C4 needs the returned id to equal a stored or first-seen id. With no prior id the transfer is
+                # likely, not proven: the id is recorded now so the next run can prove it.
+                row["flags"].append("repo-id-unverified")
+                row["evidence"].append(evidence("G1", f"no stored or first-seen id to compare; id {info.get('id')} "
+                                                      "recorded for the next run"))
+            else:
+                row["evidence"].append(evidence("G1", f"id {info.get('id')} equals the stored id"))
             if fullName.split("/")[0].lower() != link["owner"].lower():
                 row["attributionNote"] = (f"owner changed {link['owner']} -> {fullName.split('/')[0]}; contributor "
                                           f"attribution ({subject.contributor}) is not changed by a transfer")
@@ -673,7 +707,10 @@ def classifyPresent(row, subject, obs, history, prior, ref, target, sha, transfe
             setClass(row, "stale-pin", "fact")
             return settle(row)
     if transferred:
-        setClass(row, "repo-transferred", "proven", 0.98)
+        if "repo-id-unverified" in row["flags"]:
+            setClass(row, "repo-transferred", "strong", 0.85)
+        else:
+            setClass(row, "repo-transferred", "proven", 0.98)
         row["newUrl"] = blobUrl(fullName, ref, target)
         return settle(row)
     if target.endswith(".md") and name is not None and not sameName(name, subject.slug):
@@ -790,12 +827,23 @@ def classifyVanished(row, subject, obs, history, ref, target, transferred) -> di
     clean = [p for p in heads if not is_trap_path(p)]
     if clean:
         row["candidates"] = [{"path": p, "blobSha": obs.pathSha(ref, p), "name": history.candidateNames.get(p)} for p in clean]
-        if len(clean) == 1 and sameName(history.candidateNames.get(clean[0]), subject.slug):
-            row["observed"] = {"path": clean[0], "blobSha": obs.pathSha(ref, clean[0]), "upstreamName": history.candidateNames.get(clean[0])}
-            row["newUrl"] = blobUrl(fullName, ref, clean[0])
-            row["evidence"].append(evidence("G4", f"{clean[0]} carries the same name; move inferred across commits"))
-            setClass(row, "path-moved", "strong")
-            return settle(row)
+    # The same G4 name anywhere else at HEAD in this repo, any directory (a remove/add split across commits).
+    row["trapsChecked"].append("split-move-same-name")
+    named = [p for p, name in sorted(history.moveNames.items())
+             if p != target and not is_trap_path(p) and (sameName(name, subject.slug) or sameName(name, oldDir))]
+    if len(named) == 1:
+        moved = named[0]
+        row["candidates"] = [{"path": moved, "blobSha": obs.pathSha(ref, moved), "name": history.moveNames[moved]}]
+        row["observed"] = {"path": moved, "blobSha": obs.pathSha(ref, moved), "upstreamName": history.moveNames[moved]}
+        row["newUrl"] = blobUrl(fullName, ref, moved)
+        row["evidence"].append(evidence("G4", f"{moved} carries the same name; move inferred across commits"))
+        setClass(row, "path-moved", "strong")
+        return settle(row)
+    if named:
+        row["candidates"] = [{"path": p, "blobSha": obs.pathSha(ref, p), "name": history.moveNames[p]} for p in named]
+        row["evidence"].append(evidence("G4", f"{len(named)} HEAD paths carry the same name: {', '.join(named)}"))
+        setClass(row, "path-moved", "candidate")
+        return settle(row)
 
     # Explicit replacement wording (T1).
     lines = changesetLines(removal)
@@ -852,6 +900,18 @@ def classifyVanished(row, subject, obs, history, ref, target, transferred) -> di
         setClass(row, "cross-repo-move", "candidate", 0.7 if verified else 0.6)
         return settle(row)
 
+    # C7 only after the move checks are negative, not merely unread (a failed read or search is unknown).
+    row["trapsChecked"].append("move-checks-complete")
+    gaps = []
+    if history.moveStatus != "ok":
+        gaps.append("not every same-repo SKILL.md name was read")
+    if history.searchStatus != "ok":
+        gaps.append("the same-owner search did not complete")
+    if gaps:
+        row["flags"].append("unknown-read")
+        row["evidence"].append(evidence("G4", "removal not concluded: " + "; ".join(gaps)))
+        setClass(row, "unobserved", "weak", 0.0)
+        return settle(row)
     row["lineage"] = lineageInputs(subject, target, walk, history, obs, ref, [])
     setClass(row, "removed", "strong", 0.8 if walk["inferred"] else 0.9)
     return settle(row)
@@ -1014,6 +1074,8 @@ def autonomy_for(row: dict) -> str:
 def gateAuto(row: dict) -> str:
     if row.get("trapsFired") or row.get("advisoryLowered"):
         return HOLD
+    if "repo-id-unverified" in (row.get("flags") or []):
+        return HOLD  # a relink onto a redirected repository whose id was never compared
     return AUTO
 
 

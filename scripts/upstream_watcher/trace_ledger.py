@@ -28,6 +28,7 @@ from scripts.upstream_watcher.challenge_watch import (
     WatchLedger,
     process_availability_probe,
 )
+from scripts.upstream_watcher.prechecks import normalize_blob
 from scripts.upstream_watcher.trace_classify import AUTO, HOLD, INFO, rowDigest, settle
 from scripts.upstream_watcher.transport import Clock, Response
 
@@ -61,9 +62,28 @@ def probeState(priorProbe: dict | None) -> dict:
     }
 
 
-def probeView(state: dict) -> dict:
-    return {"status": state.get("status"), "failedProbes": int(state.get("failed_probes") or 0),
+def probeView(state: dict, key: dict | None = None) -> dict:
+    view = {"status": state.get("status"), "failedProbes": int(state.get("failed_probes") or 0),
             "t0": state.get("t0_utc"), "t24": state.get("t24_utc"), "t72": state.get("t72_utc")}
+    if key:
+        view.update(key)
+    return view
+
+
+def probeKey(row: dict) -> dict:
+    """What one probe clock is about: the normalized source link and the failure kind (``repo`` for a repository
+    that does not answer, ``path`` for a path absent with no history). The skill id is the row itself."""
+    url = (row.get("link") or {}).get("url")
+    kind = "repo" if row.get("class") == "repo-unreachable" else "path"
+    return {"source": normalize_blob(url) if url else None, "failureKind": kind}
+
+
+def sameClock(priorProbe: dict | None, key: dict) -> bool:
+    """True only when a prior clock was kept for the same source and the same failure kind. A clock written before
+    the key existed matches nothing, so it restarts at t0 (conservative: escalation is delayed, never sped up)."""
+    if not isinstance(priorProbe, dict) or not key.get("source"):
+        return False
+    return priorProbe.get("source") == key["source"] and priorProbe.get("failureKind") == key["failureKind"]
 
 
 def merge_prior(rows: list[dict], prior_ledger: dict | None, clock: Clock) -> dict:
@@ -71,7 +91,8 @@ def merge_prior(rows: list[dict], prior_ledger: dict | None, clock: Clock) -> di
 
     - ``firstObservedAt`` and the first-seen repository id carry forward;
     - an ``unobserved`` row keeps its prior probe clock untouched and records ``lastKnown``;
-    - a C14 row advances its clock through ``process_availability_probe`` (404);
+    - a C14 row advances its clock through ``process_availability_probe`` (404), but only a clock kept for the same
+      normalized source link and the same failure kind (repo or path); otherwise it starts fresh at t0;
     - any other observed row with a failed clock is probed as a success, which clears it (recovery).
     """
     now = clock.now_utc()
@@ -107,9 +128,12 @@ def merge_prior(rows: list[dict], prior_ledger: dict | None, clock: Clock) -> di
                 settle(row)
                 continue
             if row["class"] in PROBED_CLASSES and (row.get("probe") or {}).get("status") != "permanent":
-                state = probeState(priorProbe)
+                # Probe clocks are keyed by (skill id, source link, failure kind): a changed link or a different
+                # failure (repository vs path) is a new fact and starts a fresh clock at t0.
+                key = probeKey(row)
+                state = probeState(priorProbe if sameClock(priorProbe, key) else None)
                 process_availability_probe(probeChallenge(row, now), Response(status_code=404), state, clock, watch)
-                row["probe"] = probeView(state)
+                row["probe"] = probeView(state, key)
                 if row["probe"]["status"] == "unavailability_review_pending":
                     row["evidence"].append({"kind": "G1", "url": None, "sha": None,
                                             "detail": "unavailable across t0, +24h and +72h probes"})

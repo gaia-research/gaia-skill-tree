@@ -17,15 +17,21 @@ CASES = ("diagnose-renamed", "career-ops-transfer", "resolving-merge-conflicts",
 CAREER_CONTENTS = "repos/career-ops-hq/career-ops/contents/.agents/skills/career-ops/SKILL.md?ref=main"
 
 
-def ledgerOf(cases=CASES):
+CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill", "repo": {"id": 1201476594}}]}
+PRIORS = {"career-ops-transfer": CAREER_PRIOR}  # the transfer is proven only against a stored repository id
+
+
+def ledgerOf(cases=CASES, priors=None):
     rows = []
     for case in cases:
-        rows.extend(run(case)[0])
+        rows.extend(run(case, prior=(priors or {}).get(case))[0])
     return build_ledger(rows, {"generatedAt": "2026-11-28T00:00:00Z", "registryRef": "fixture"})
 
 
 def test_plan_contains_only_auto_rows_and_argv_lists():
-    ledger = ledgerOf()
+    unproven = ledgerOf()
+    assert {r["skillId"] for r in unproven["rows"] if r["autonomy"] == AUTO} == {"mattpocock/diagnose"}
+    ledger = ledgerOf(priors=PRIORS)
     plan = build_plan(ledger)
     autos = {r["skillId"] for r in ledger["rows"] if r["autonomy"] == AUTO}
     assert autos == {"mattpocock/diagnose", "santifer/career-ops"}
@@ -37,7 +43,7 @@ def test_plan_contains_only_auto_rows_and_argv_lists():
 
 
 def test_preconditions_detect_blob_change_and_new_freeze(tmp_path):
-    plan = build_plan(ledgerOf(("career-ops-transfer",)))
+    plan = build_plan(ledgerOf(("career-ops-transfer",), PRIORS))
     entry = plan["entries"][0]
     sha = next(p for p in entry["preconditions"] if p["check"] == "blob-sha")["expected"]
     writeRegistry(tmp_path, records("career-ops-transfer"))
@@ -55,7 +61,7 @@ def test_preconditions_detect_blob_change_and_new_freeze(tmp_path):
 
 
 def test_no_plan_entry_touches_rank_tm_origin_evidence():
-    plan = build_plan(ledgerOf())
+    plan = build_plan(ledgerOf(priors=PRIORS))
     for entry in plan["entries"]:
         assert entry["argv"][:3] == ["gaia", "dev", "update-named"] and entry["argv"][4] == "--github-link"
         assert len(entry["argv"]) == 6

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from scripts.upstream_watcher.trace_classify import (
     AUTO,
     HOLD,
@@ -11,10 +13,30 @@ from scripts.upstream_watcher.trace_classify import (
     proposal_for,
     succession_claims,
 )
-from tests.upstream_watcher.tracekit import CASES, endpoints, frozenVariant, records, registryIndex, row, run
+from scripts.upstream_watcher.trace_github import CODE_SEARCH_LIMIT, FixtureTraceTransport
+from scripts.upstream_watcher.trace_ledger import build_ledger, merge_prior
+from scripts.upstream_watcher.transport import VirtualClock
+from scripts.upstream_watcher.live import UnknownEvidenceError
+from tests.upstream_watcher.tracekit import (
+    CASES,
+    FIXTURES,
+    NOW,
+    endpoints,
+    frozenVariant,
+    records,
+    registryIndex,
+    row,
+    run,
+)
 
 DIAGNOSE_NEW = "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
 CAREER_NEW = "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md"
+CAREER_PRIOR = {"rows": [{"skillId": "santifer/career-ops", "kind": "named-skill", "repo": {"id": 1201476594}}]}
+RMC = "mattpocock/resolving-merge-conflicts"
+SKILLS_TREE = "repos/mattpocock/skills/git/trees/main?recursive=1"
+RMC_SEARCH = "search/code?q=resolving-merge-conflicts%20filename%3ASKILL.md%20user%3Amattpocock&per_page=20"
+UL_COMMIT = "repos/mattpocock/skills/commits/c66bdeeee002d81e3f8b21403c07f9a0d7bea6da"
+UL_SEARCH = "search/code?q=ubiquitous-language%20filename%3ASKILL.md%20user%3Amattpocock&per_page=20"
 DAA_LINE = (
     "Remove the **`resolving-merge-conflicts`** skill. It's no longer needed, and nothing replaces it: the agent "
     "works through an in-progress merge or rebase conflict without a dedicated skill. It leaves the Claude Code "
@@ -103,13 +125,33 @@ def test_fixture_paths_are_never_candidates():
 
 
 def test_repo_transfer_same_id_relinks():
-    rows, _, _ = run("career-ops-transfer")
+    rows, _, _ = run("career-ops-transfer", prior=CAREER_PRIOR)
     item = row(rows, "santifer/career-ops")
     assert item["class"] == "repo-transferred" and item["classCode"] == "C4"
     assert item["tier"] == "proven" and item["repo"]["id"] == 1201476594
+    assert "repo-id-unverified" not in item["flags"]
     assert item["autonomy"] == AUTO
     assert item["proposal"]["argv"][-1] == CAREER_NEW
     assert "career-ops-hq" in item["attributionNote"]
+
+
+def test_transfer_without_prior_id_is_likely_hold_then_proven():
+    """Review r1 P2: a redirect is proven only when its id equals a stored or first-seen id."""
+    clock = VirtualClock(NOW)
+    rows, cache, _ = run("career-ops-transfer", clock=clock)  # first run: no prior ledger
+    item = row(rows, "santifer/career-ops")
+    assert item["class"] == "repo-transferred" and item["tier"] != "proven"
+    assert "repo-id-unverified" in item["flags"]
+    assert item["autonomy"] == HOLD and item["proposal"]["held"] is True
+    assert item["repo"]["id"] == 1201476594
+    merge_prior(rows, None, clock)
+    assert item["repo"]["firstSeenId"] == 1201476594  # recorded so the next run can prove it
+    ledger = build_ledger(rows, {"generatedAt": NOW}, cache)
+    clock.advance_hours(24)
+    rows, _, _ = run("career-ops-transfer", prior=ledger, clock=clock)
+    item = row(rows, "santifer/career-ops")
+    assert item["tier"] == "proven" and "repo-id-unverified" not in item["flags"]
+    assert item["autonomy"] == AUTO
 
 
 def test_transfer_with_different_id_is_not_transfer():
@@ -189,3 +231,96 @@ def test_installable_false_is_not_frozen():
     assert records("laravel-registry-only")[0]["installable"] is False
     assert item["frozen"] is False
     assert item["class"] == "untracked" and item["classCode"] == "C12" and item["autonomy"] == INFO
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Review r1 regressions
+# --------------------------------------------------------------------------------------------------------------
+
+
+def test_negated_succession_never_yields_a_replacement():
+    """Review r1 P1: negation anywhere between the old name and the target voids the claim (C6)."""
+    for text in (
+        "`old-skill` was never replaced by `new-skill`.",
+        "`old-skill` was not actually replaced by `new-skill`.",
+        "`old-skill` has not, in the end, been superseded by `new-skill`.",
+        "`old-skill` is no longer merged into `new-skill`.",
+        "`old-skill` wasn't moved to `new-skill`.",
+        "`old-skill`: nothing replaces it, though `new-skill` is close.",
+        "`old-skill` has no replacement; see `new-skill`.",
+    ):
+        claims = succession_claims([text], "old-skill")
+        assert claims, text
+        assert all(c["negated"] and c["targets"] == [] for c in claims), text
+    assert not [c for c in succession_claims([DAA_LINE], "resolving-merge-conflicts") if not c["negated"]]
+    positive = succession_claims(["`old-skill` was replaced by `new-skill`."], "old-skill")
+    assert positive == [{"line": "`old-skill` was replaced by `new-skill`.", "targets": ["new-skill"],
+                         "negated": False, "phrase": "replaced by"}]
+
+
+def test_negated_changeset_is_not_removed_replaced():
+    commit = endpoints("ubiquitous-language")[UL_COMMIT]
+    files = []
+    for entry in commit["files"]:
+        if entry["filename"].startswith(".changeset/"):
+            entry = dict(entry, patch=entry["patch"].replace(
+                "**`ubiquitous-language`** \u2192 **`/domain-modeling`**",
+                "**`ubiquitous-language`** was never replaced by **`/domain-modeling`**"))
+            assert "never replaced by" in entry["patch"]
+        files.append(entry)
+    extra = {UL_COMMIT: dict(commit, files=files), UL_SEARCH: {"items": []}}
+    rows, _, _ = run("ubiquitous-language", extra=extra)
+    item = row(rows, "mattpocock/ubiquitous-language")
+    assert item["class"] == "removed" and not item.get("replacements")
+    assert "negated-succession" in item["trapsFired"]
+    assert "replaced by" not in str(item["proposal"])
+
+
+def splitMove(*paths: str, name: str = "resolving-merge-conflicts") -> dict:
+    """The resolving-merge-conflicts fixture plus SKILL.md files under other directories carrying ``name``."""
+    tree = endpoints("resolving-merge-conflicts")[SKILLS_TREE]
+    entries = list(tree["tree"])
+    extra = {}
+    for n, path in enumerate(paths):
+        sha = f"{n + 1:040x}"
+        entries.append({"path": path, "sha": sha, "type": "blob"})
+        extra[f"repos/mattpocock/skills/git/blobs/{sha}"] = {"encoding": "utf-8", "content": f"---\nname: {name}\n---\n"}
+    extra[SKILLS_TREE] = dict(tree, tree=entries)
+    return extra
+
+
+def test_split_move_into_differently_named_folder_is_not_removed():
+    """Review r1 P1: a remove in one commit and an add in another, under a new folder name, is a move (C2)."""
+    moved = "skills/engineering/merge-conflict-helper/SKILL.md"
+    rows, _, _ = run("resolving-merge-conflicts", extra=splitMove(moved))
+    item = row(rows, RMC)
+    assert item["class"] == "path-moved" and item["tier"] == "strong"
+    assert item["newUrl"] == f"https://github.com/mattpocock/skills/blob/main/{moved}"
+    assert item["autonomy"] == HOLD and item["proposal"]["verb"] == "update-named" and item["proposal"]["held"]
+    assert "split-move-same-name" in item["trapsChecked"]
+    rows, _, _ = run("resolving-merge-conflicts", extra=splitMove(moved, "skills/misc/merge-conflicts/SKILL.md"))
+    item = row(rows, RMC)
+    assert item["class"] == "path-moved" and item["tier"] == "candidate" and len(item["candidates"]) == 2
+    assert item["autonomy"] == HOLD and item["proposal"] is None
+    rows, _, _ = run("resolving-merge-conflicts", extra=splitMove("test/fixtures/merge/SKILL.md"))
+    assert row(rows, RMC)["class"] == "removed"  # a trap path never counts as the move
+
+
+def test_failed_search_or_name_read_is_not_removed():
+    """Review r1 P1: a failed or unavailable move check is unobserved, never a negative."""
+    for failure in ({"__status__": 503}, {"__status__": 429}):
+        rows, _, _ = run("resolving-merge-conflicts", extra={RMC_SEARCH: failure})
+        item = row(rows, RMC)
+        assert item["class"] == "unobserved" and item["autonomy"] == INFO, failure
+        assert item["proposal"] is None and "unknown-read" in item["flags"]
+    tree = endpoints("resolving-merge-conflicts")[SKILLS_TREE]
+    some = next(e["sha"] for e in tree["tree"] if e["path"].endswith("/SKILL.md"))
+    rows, _, _ = run("resolving-merge-conflicts", extra={f"repos/mattpocock/skills/git/blobs/{some}": {"__status__": 502}})
+    item = row(rows, RMC)
+    assert item["class"] == "unobserved" and item["proposal"] is None
+    rows, _, _ = run("resolving-merge-conflicts", extra={SKILLS_TREE: dict(tree, truncated=True)})
+    assert row(rows, RMC)["class"] != "removed"
+    spent = FixtureTraceTransport(FIXTURES / "resolving-merge-conflicts")
+    spent.searches = CODE_SEARCH_LIMIT
+    with pytest.raises(UnknownEvidenceError):
+        spent.code_search("resolving-merge-conflicts filename:SKILL.md user:mattpocock")

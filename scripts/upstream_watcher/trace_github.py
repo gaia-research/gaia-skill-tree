@@ -139,15 +139,18 @@ class EndpointTransport:
         self.budgetExhausted = False
         self.searches = 0
 
-    # Subclasses implement one GET.
+    # Subclasses implement one logical GET and call ``spend`` before every HTTP attempt it makes (retries included).
     def fetch(self, endpoint: str, allowList: bool) -> Any:  # pragma: no cover - abstract
         raise NotImplementedError
 
-    def get(self, endpoint: str, allowList: bool = False) -> Any:
+    def spend(self, endpoint: str) -> None:
+        """Count one HTTP attempt against ``max_requests``; raise :class:`TraceBudgetExhausted` once it is spent."""
         if self.requests >= self.maxRequests:
             self.budgetExhausted = True
             raise TraceBudgetExhausted(f"request budget of {self.maxRequests} spent before {endpoint}")
         self.requests += 1
+
+    def get(self, endpoint: str, allowList: bool = False) -> Any:
         return self.fetch(endpoint, allowList)
 
     def repo(self, owner: str, repo: str) -> dict:
@@ -219,7 +222,8 @@ class EndpointTransport:
 
     def code_search(self, q: str) -> list[dict]:
         if self.searches >= CODE_SEARCH_LIMIT:
-            return []
+            # An unavailable search is unknown evidence, never "no candidate" (a removal must not rest on it).
+            raise UnknownEvidenceError(f"code search limit of {CODE_SEARCH_LIMIT} per run reached before {q!r}")
         self.searches += 1
         self.pace()
         data = self.get(f"search/code?q={quote(q, safe='')}&per_page=20")
@@ -249,6 +253,7 @@ class LiveTraceTransport(EndpointTransport):
 
     def fetch(self, endpoint: str, allowList: bool) -> Any:
         def once() -> Any:
+            self.spend(endpoint)  # every attempt, including each transient retry, counts against the budget
             return self.fetcher(endpoint, self.token, 20, strict=True, allow_list=allowList)
 
         try:
@@ -301,6 +306,7 @@ class FixtureTraceTransport(EndpointTransport):
         self.calls: list[str] = []
 
     def fetch(self, endpoint: str, allowList: bool) -> Any:
+        self.spend(endpoint)
         self.calls.append(endpoint)
         if endpoint not in self.responses:
             raise UnknownEvidenceError(f"no recorded response for {endpoint}")
