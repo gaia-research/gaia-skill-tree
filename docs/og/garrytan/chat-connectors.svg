@@ -87,7 +87,7 @@
 </svg>
   <text x="560" y="112" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="18" letter-spacing="1.4" fill="#a59e92">GAIA SKILL TREE · NAMED SKILL</text>
   <text x="560" y="150" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="20" letter-spacing="1" fill="#63cab7">Named · 2<tspan font-family="'Apple Symbols','Arial Unicode MS','Noto Sans Symbols 2',sans-serif">★</tspan></text>
-  <text x="556" y="236" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-style="italic" font-weight="500" font-size="84" fill="#ece8df">/chat-connectors</text>
+  <text x="556" y="236" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-style="italic" font-weight="500" font-size="67" fill="#ece8df">/chat-connectors</text>
   <text x="560" y="286" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-size="30" fill="#c8c1b5">Chat Connectors</text>
   <text x="560" y="338" font-family="'Bricolage Grotesque','DejaVu Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="28" fill="#ef4444">@garrytan</text>
   <text x="560" y="400" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" letter-spacing="1" fill="#a59e92">TRUST MAGNITUDE</text>

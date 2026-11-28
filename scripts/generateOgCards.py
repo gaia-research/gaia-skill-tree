@@ -534,6 +534,56 @@ CREST_CX, CREST_CY, CREST_R = 300, 315, 170
 TEXT_X = 560
 TEXT_W = OG_W - TEXT_X - 70
 
+# Text must stay 40 px inside the inner frame (its right edge is x = 1167.5).
+TEXT_RIGHT = 1127
+
+# Advance widths (1/2048 em, printable ASCII 32..126) of the DejaVu faces. The CI runner has none
+# of the card's design fonts, so librsvg falls back to DejaVu, which is wider; lines are sized
+# against the wider of DejaVu and the design face. Measured from DejaVu 2.37. DejaVu Serif and its
+# Italic share these advances here (the upright table is the conservative one).
+_DV_SERIF = [int(w, 16) for w in (
+    "28b 337 3ae 6b4 517 79a 71f 233 31f 31f 400 6b4 28b 2b4 28b 2b2 517 517 517 517 517 517 517 "
+    "517 517 517 2b2 2b2 6b4 6b4 6b4 44a 800 5c7 5e1 61f 66a 5d7 58d 664 6fa 329 335 5fa 550 831 "
+    "700 68f 562 68f 606 57b 556 6be 5c7 839 5b2 548 58f 31f 2b2 31f 6b4 400 400 4c5 51f 47b 51f "
+    "4bc 2f6 51f 527 28f 27b 4d9 28f 796 527 4d1 51f 51f 3d3 41b 337 527 485 6d9 483 485 437 517 "
+    "2b2 517 6b4").split()]
+_DV_SANS_BOLD = [int(w, 16) for w in (
+    "2c9 3a6 42b 6b4 591 804 6fa 273 3a8 3a8 42f 6b4 30a 352 30a 2ec 591 591 591 591 591 591 591 "
+    "591 591 591 333 333 6b4 6b4 6b4 4a4 800 631 619 5df 6a4 577 577 691 6b2 2fa 2fa 633 519 7f6 "
+    "6b2 6cd 5dd 6cd 629 5c3 575 67f 631 8d3 62b 5cb 5cd 3a8 2ec 3a8 6b4 400 400 566 5ba 4be 5ba "
+    "56d 37b 5ba 5b2 2be 2be 552 2be 856 5b2 57f 5ba 5ba 3f2 4c3 3d3 5b2 537 764 529 537 4a8 5b2 "
+    "2ec 5b2 6b4").split()]
+_DV_MONO = 1233 / 2048
+# Design faces, as a generous average advance per em for each kind (PT Serif, Bricolage, Departure).
+_DESIGN_AVG = {"serif": 0.5, "sans": 0.58, "mono": 0.62}
+
+
+def measure(text: str, kind: str, size: float, spacing: float = 0.0) -> float:
+    """Width in px of `text` in the wider of DejaVu and the design face (kind: serif/sans/mono)."""
+    table = _DV_SANS_BOLD if kind == "sans" else _DV_SERIF
+    if kind == "mono":
+        dejavu = len(text) * _DV_MONO
+    else:
+        dejavu = sum((table[ord(c) - 32] if 32 <= ord(c) < 127 else 2300) for c in text) / 2048
+    design = len(text) * _DESIGN_AVG[kind]
+    return max(dejavu, design) * size + spacing * len(text)
+
+
+def fit_size(text: str, kind: str, size: int, avail: float, floor: int) -> int:
+    """Largest size <= `size` (not below `floor`) at which `text` fits `avail` px."""
+    while size > floor and measure(text, kind, size) > avail:
+        size -= 1
+    return size
+
+
+def fit_text(text: str, kind: str, size: float, avail: float) -> str:
+    """Truncate `text` with an ellipsis until it fits `avail` px at `size`."""
+    if measure(text, kind, size) <= avail:
+        return text
+    while text and measure(text + "…", kind, size) > avail:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
 _TOKEN_RE = re.compile(r"^\s*--(rank-[0-6](?:-unique)?):\s*(#[0-9a-fA-F]{6});", re.M)
 _rank_colours: dict | None = None
 
@@ -616,7 +666,7 @@ def build_plate(skill: dict) -> str:
     fields, never a stored type; Trust Magnitude and grade are the record's own.
     """
     contributor = skill.get("contributor", "")
-    title_raw = truncate(skill.get("title") or "", 40)
+    title_raw = fit_text(truncate(skill.get("title") or "", 40), "serif", 30, TEXT_RIGHT - TEXT_X)
     slug_raw = slug_after_slash(skill)
     is_origin = bool(skill.get("origin"))
     rank = level_num(skill.get("level", ""))
@@ -624,9 +674,9 @@ def build_plate(skill: dict) -> str:
     branch = og_branch(skill)
     rank_label = og_rank_label(rank, og_rank_word(skill))
     magnitude, grade = resolveTrustData(skill, "—")
-    trust = magnitude + (" · " + grade.title() if grade else "")
+    trust = fit_text(magnitude + (" · " + grade.title() if grade else ""), "mono", 22, TEXT_RIGHT - TEXT_X)
     kicker = "GAIA SKILL TREE · HALL OF HEROES" if rank >= 4 else "GAIA SKILL TREE · NAMED SKILL"
-    slug_size = autoscale_font("/" + slug_raw, default_px=92, available_w=TEXT_W, avg_glyph_ratio=0.42)
+    slug_size = fit_size("/" + slug_raw, "serif", 92, TEXT_RIGHT - (TEXT_X - 4), 24)
     generic = truncate(str(skill.get("genericSkillRef") or "").replace("-", " ").title(), 26)
 
     y = 236
@@ -635,7 +685,10 @@ def build_plate(skill: dict) -> str:
         y += 50
         rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{DISPLAY_FONT}" font-size="30" fill="{CARD_INK_2}">{html.escape(title_raw)}</text>')
     y += 52
-    rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{CARD_SANS}" font-weight="600" font-size="28" fill="{CARD_HONOR_RED}">@{html.escape(contributor)}</text>')
+    handle_text = "@" + contributor
+    handle_size = fit_size(handle_text, "sans", 28, TEXT_RIGHT - TEXT_X, 18)
+    handle_text = fit_text(handle_text, "sans", handle_size, TEXT_RIGHT - TEXT_X)
+    rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{CARD_SANS}" font-weight="600" font-size="{handle_size}" fill="{CARD_HONOR_RED}">{html.escape(handle_text)}</text>')
     y += 62
     rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{CARD_MONO}" font-size="15" letter-spacing="1" fill="{CARD_INK_3}">TRUST MAGNITUDE</text>')
     rows.append(f'<text x="{TEXT_X}" y="{y + 30}" font-family="{CARD_MONO}" font-size="22" fill="{CARD_INK}">{html.escape(trust)}</text>')
@@ -643,7 +696,9 @@ def build_plate(skill: dict) -> str:
         rows.append(f'<text x="{TEXT_X + 290}" y="{y}" font-family="{CARD_MONO}" font-size="15" letter-spacing="1" fill="{CARD_INK_3}">ORIGIN OF</text>')
         # The value is set in a monospace face whose width differs by renderer and machine. Size
         # it for a true monospace advance (0.6 em) so it stays inside the card's right margin.
-        generic_size = max(14, min(22, int((1130 - (TEXT_X + 290)) / (max(1, len(generic)) * 0.62))))
+        generic_avail = TEXT_RIGHT - (TEXT_X + 290)
+        generic_size = fit_size(generic, "mono", 22, generic_avail, 14)
+        generic = fit_text(generic, "mono", generic_size, generic_avail)
         rows.append(f'<text x="{TEXT_X + 290}" y="{y + 30}" font-family="{CARD_MONO}" font-size="{generic_size}" fill="{CARD_INK}">{html.escape(generic)}</text>')
     body = "\n  ".join(rows)
 
