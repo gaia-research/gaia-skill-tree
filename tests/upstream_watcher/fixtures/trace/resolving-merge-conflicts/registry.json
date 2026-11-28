@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Resolve in-progress git merge and rebase conflicts preserving both intents with automated checks.",
+   "id": "mattpocock/resolving-merge-conflicts",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Agentic job search pipeline that automates scanning, fit scoring, and CV tailoring.",
+   "id": "santifer/career-ops",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/santifer/career-ops/blob/main/.agents/skills/career-ops/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

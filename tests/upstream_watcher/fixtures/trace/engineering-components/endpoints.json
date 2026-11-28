@@ -1,0 +1,630 @@
+{
+ "repos/mattpocock/skills": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "mattpocock/skills",
+  "id": 1148788086,
+  "owner": {
+   "login": "mattpocock"
+  },
+  "pushed_at": "2026-11-27T17:07:54Z"
+ },
+ "repos/mattpocock/skills/commits/221ffca96736afefdc08ca7cf0b3965e9ea83f41": {
+  "commit": {
+   "message": "feat: Add new skills and templates for domain modeling, bug diagnosis, and architectural improvement\n\n- Introduced a human-in-the-loop script for bug diagnosis to capture user feedback.\n- Created ADR and CONTEXT formats to standardize architectural decision records and domain context documentation.\n- Developed a domain modeling skill to refine terminology and maintain a shared language.\n- Enhanced the improve-codebase-architecture skill to provide visual reports and deepening opportunities.\n- Consolidated grilling and handoff skills for better user interaction and documentation.\n- Updated existing skills to improve clarity and consistency in descriptions and functionality."
+  },
+  "files": [
+   {
+    "filename": "skills/engineering/codebase-design/SKILL.md",
+    "patch": "@@ -0,0 +1,114 @@\n+name: codebase-design",
+    "sha": "db1f10ab40b52fd38058d48ab7f69876bd888f1a",
+    "status": "added"
+   },
+   {
+    "filename": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "patch": "@@ -1,13 +1,13 @@\n-name: diagnose\n+name: diagnosing-bugs",
+    "previous_filename": "skills/engineering/diagnose/SKILL.md",
+    "sha": "31b3cdaae0d39af251f27aba9a99577c68f29e5a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/engineering/domain-modeling/SKILL.md",
+    "patch": "@@ -0,0 +1,74 @@\n+name: domain-modeling",
+    "sha": "221af0db233184f7b0094b7524ddd919b27ca595",
+    "status": "added"
+   },
+   {
+    "filename": "skills/engineering/grill-with-docs/SKILL.md",
+    "patch": "@@ -1,88 +1,10 @@\n name: grill-with-docs",
+    "sha": "634f7da5fa647dfb2c4f28510f1d25e8d9c80517",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "patch": "@@ -1,38 +1,23 @@\n name: improve-codebase-architecture\n@@ -50,7 +35,7 @@ Write a self-contained HTML file to the OS temp directory so nothing lands in th\n@@ -61,7 +46,7 @@ For each candidate, the same template as before, but rendered as a card:\n@@ -71,11 +56,11 @@ Do NOT propose interfaces yet. After the file is written, ask the user: \"Which o",
+    "sha": "a79b493ea386d537208beacc41ad26336da257eb",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/prototype/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: prototype",
+    "sha": "ddebc187ed68bae0e90f3aa6dab3f9a8740ced3a",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "patch": "@@ -1,6 +1,6 @@\n name: setup-matt-pocock-skills\n@@ -60,7 +60,7 @@ Default: each role's string equals its name. Ask the user if they want to overri",
+    "sha": "1e069753ab80bf9942fd47bea61712d35106ca66",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/tdd/SKILL.md",
+    "sha": "54f486264cdcde46eced05924f7c0cb1d291e6ca",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/to-issues/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: to-issues",
+    "sha": "9b7dec9e234e5f26c454504b1b6b52bd93760470",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/to-prd/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: to-prd",
+    "sha": "6844b17858bc7bf64a750fcf5472b46c041ff0ab",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/triage/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: triage\n@@ -66,7 +67,7 @@ Show counts and a one-line summary per issue. Let the maintainer pick.",
+    "sha": "145a98f2d4d74693e16ea66fc54d2145006f3c0d",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/zoom-out/SKILL.md",
+    "patch": "@@ -1,6 +1,6 @@\n name: zoom-out",
+    "sha": "8cc007c4f5928bcf0e265410ebc39518bfa94505",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/caveman/SKILL.md",
+    "patch": "@@ -1,10 +1,7 @@\n name: caveman",
+    "sha": "9b0fc8bb1063ae7feaf83d21310b61ba9be00c4b",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/grill-me/SKILL.md",
+    "patch": "@@ -1,10 +1,7 @@\n name: grill-me",
+    "sha": "7ea10d6caabf92e2e4e1dea141788c544c61b80b",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/grilling/SKILL.md",
+    "patch": "@@ -0,0 +1,10 @@\n+name: grilling",
+    "sha": "68c768eac02d5cb0c0acb00e51074db5dc8391f4",
+    "status": "added"
+   },
+   {
+    "filename": "skills/productivity/handoff/SKILL.md",
+    "patch": "@@ -2,6 +2,7 @@\n name: handoff",
+    "sha": "ec762d97a70ec7474893671aa1a51ef209a1be0a",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/write-a-skill/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: write-a-skill",
+    "sha": "4f085e51025d7fe0f7f41d3913af6486f2adf660",
+    "status": "modified"
+   }
+  ],
+  "sha": "221ffca96736afefdc08ca7cf0b3965e9ea83f41"
+ },
+ "repos/mattpocock/skills/commits/c66bdeeee002d81e3f8b21403c07f9a0d7bea6da": {
+  "commit": {
+   "message": "chore: remove six unused skills and the personal bucket\n\nDelete the four skills in deprecated/ — design-an-interface, qa,\nrequest-refactor-plan, ubiquitous-language — each already absorbed by a\npromoted skill. The bucket itself stays, now empty: a retired skill is\ndeleted, and the changeset that removes it names its replacement.\n\nDelete edit-article and obsidian-vault along with the personal/ bucket.\nobsidian-vault hardcoded a path to Matt's own vault and was\nmodel-invocable, so any skills.sh user could have had it fire on them.\n\nNone of the six was in the plugin, but skills.sh serves every SKILL.md in\nthe repo, so all six were installable — hence the changeset.\n\nReframe in-progress/ from scratchpad to beta channel: public on purpose,\nfeedback wanted, not in the plugin, and installable one skill at a time\nthrough skills.sh. Nothing there is deleted or graduated.\n\nDrop qa from the two live docs that cited it as an issue-tracker skill.\nADR 0002 is left untouched — it records reasoning that was true when\ndecided.\n\nResolves mattpocock/personal-wiki#256\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": ".changeset/remove-deprecated-and-personal.md",
+    "patch": "@@ -0,0 +1,19 @@\n+---\n+\"mattpocock-skills\": patch\n+---\n+\n+Remove six skills from the repo. None of them was in the Claude Code plugin, but all six were installable through [skills.sh](https://skills.sh/mattpocock/skills), which serves every skill in the repo — so this is what leaves that listing, and where each one went.\n+\n+Four retired skills, each already absorbed by a skill that does the job better:\n+\n+- **`ubiquitous-language`** → **`/domain-modeling`**, which builds and maintains the whole domain model rather than dumping a glossary from one conversation.\n+- **`design-an-interface`** → **`/codebase-design`**. Nothing is lost: the \"design it twice\" technique — parallel sub-agents generating radically different designs, from Ousterhout — ships inside that skill as `DESIGN-IT-TWICE.md`.\n+- **`qa`** → **`/triage`** and **`/to-tickets`**.\n+- **`request-refactor-plan`** → **`/to-spec`** and **`/improve-codebase-architecture`**.\n+\n+And two that were only ever mine — tied to my own machine and never meant for anyone else. The `personal/` bucket goes with them:\n+\n+- **`edit-article`**\n+- **`obsidian-vault`**, which hardcoded a path to my own Obsidian vault.\n+\n+`skills/deprecated/` stays as a bucket, now empty. `skills/in-progress/` is unchanged and is now described for what it actually is: a beta channel, published on purpose, installable one skill at a time through skills.sh.",
+    "sha": "24cdc7f6783c714bc062b8df90f6c3b171688ce8",
+    "status": "added"
+   },
+   {
+    "filename": "skills/deprecated/design-an-interface/SKILL.md",
+    "patch": "@@ -1,94 +0,0 @@\n-name: design-an-interface",
+    "sha": "d056bd183229ca93bd41cf1b8c10c6fd1f30e75f",
+    "status": "removed"
+   },
+   {
+    "filename": "skills/deprecated/qa/SKILL.md",
+    "patch": "@@ -1,130 +0,0 @@\n-name: qa",
+    "sha": "305e43fbc1a171987fcab977ebd124c3f9792d39",
+    "status": "removed"
+   },
+   {
+    "filename": "skills/deprecated/request-refactor-plan/SKILL.md",
+    "patch": "@@ -1,68 +0,0 @@\n-name: request-refactor-plan",
+    "sha": "7e8b2e41d7ce805746d18b8e9dba4559301db251",
+    "status": "removed"
+   },
+   {
+    "filename": "skills/deprecated/ubiquitous-language/SKILL.md",
+    "patch": "@@ -1,93 +0,0 @@\n-name: ubiquitous-language",
+    "sha": "35b649ddcd4f6da16d70f27662e0dfb86fb34870",
+    "status": "removed"
+   },
+   {
+    "filename": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "sha": "4cbdd0f60f1fb47fa63b93102d75d74dd0e24fae",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/personal/edit-article/SKILL.md",
+    "patch": "@@ -1,15 +0,0 @@\n-name: edit-article",
+    "sha": "2a6ad33e969068afa6917b5ed778b5f53aa357ca",
+    "status": "removed"
+   },
+   {
+    "filename": "skills/personal/obsidian-vault/SKILL.md",
+    "patch": "@@ -1,59 +0,0 @@\n-name: obsidian-vault",
+    "sha": "b9393654a90811d6e1ce25163b3bd77f803c1026",
+    "status": "removed"
+   }
+  ],
+  "sha": "c66bdeeee002d81e3f8b21403c07f9a0d7bea6da"
+ },
+ "repos/mattpocock/skills/commits/d80fa0f4ebe0c5714af0adf8670336065233ecc6": {
+  "commit": {
+   "message": "rename CONTEXT.md/CONTEXT-MAP.md convention to GLOSSARY.md/GLOSSARY-MAP.md\n\nThe prior commit renamed only this repo's own root glossary. This\ncommit does the thing actually asked for: repoint every skill and doc\nthat reads/writes the domain-doc convention in consumer repos —\ndomain-modeling, grill-with-docs, improve-codebase-architecture,\nsetup-matt-pocock-skills, triage, tdd, diagnosing-bugs, ask-matt,\ncodebase-design, wait-what — plus their docs pages, .agents/ notes,\nand the top-level README. CONTEXT-FORMAT.md is renamed to\nGLOSSARY-FORMAT.md alongside it.\n\nLeft untouched on purpose: CHANGELOG.md and the one still-unreleased\nCONTEXT.md-era changeset, both historical records of what shipped\nunder the old name; and the README's pinned course-video-manager\nlink, which points at a real file that is still literally named\nCONTEXT.md at that commit in another repo.\n\nCo-Authored-By: Claude <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": ".changeset/rename-context-to-glossary.md",
+    "patch": "@@ -2,4 +2,6 @@\n \"mattpocock-skills\": minor\n ---\n \n-Rename this repo's own root domain glossary from `CONTEXT.md` to `GLOSSARY.md`. This only affects the skills repo's own file — the `CONTEXT.md` convention that skills like `domain-modeling` and `grill-with-docs` read and write in consumer repos is unchanged.\n+Rename the `CONTEXT.md`/`CONTEXT-MAP.md` domain-doc convention to `GLOSSARY.md`/`GLOSSARY-MAP.md` everywhere the skills read and write it — `domain-modeling`, `grill-with-docs`, `improve-codebase-architecture`, `setup-matt-pocock-skills`, `triage`, `tdd`, `diagnosing-bugs`, `ask-matt`, `codebase-design`, `wait-what` — plus the docs pages and this repo's own root glossary.\n+\n+If you have an existing `CONTEXT.md` (or `CONTEXT-MAP.md`) from before this change, `git mv` it to the new name — the skills only look for `GLOSSARY.md`/`GLOSSARY-MAP.md` going forward.",
+    "sha": "ee72ac561ebe3b695a1ccc8edc6755e7acdfd637",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/ask-matt/SKILL.md",
+    "sha": "1ca08d5bc3d013f8a83fcab88a50559810ad3e40",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha": "1b929e29fb519c26b500d3eda744177986883ac8",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/domain-modeling/SKILL.md",
+    "patch": "@@ -1,49 +1,49 @@\n name: domain-modeling\n@@ -57,11 +57,11 @@ When domain relationships are being discussed, stress-test them with specific sc",
+    "sha": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "sha": "44cc7d3136c44534d68ac523fa6cd37e759d2846",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "patch": "@@ -10,7 +10,7 @@ Scaffold the per-repo configuration that the engineering skills assume:\n@@ -22,7 +22,7 @@ Look at the current repo to understand its starting state. Read whatever exists;\n@@ -56,9 +56,9 @@ If it is installed, ask exactly one question:\n The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.",
+    "sha": "c0d850b976fc47d2c5807e8b0f50a2c03e8a29ab",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/tdd/SKILL.md",
+    "sha": "250871ccdfefa7525309acfebda090edf4046882",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/triage/SKILL.md",
+    "sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/wait-what/SKILL.md",
+    "sha": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+    "status": "modified"
+   }
+  ],
+  "sha": "d80fa0f4ebe0c5714af0adf8670336065233ecc6"
+ },
+ "repos/mattpocock/skills/commits/e112a6b03cd7893a36760fea1d387dffa6cba80a": {
+  "commit": {
+   "message": "Remove zoom-out skill and all references\n\nCo-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": "skills/engineering/zoom-out/SKILL.md",
+    "patch": "@@ -1,7 +0,0 @@\n-name: zoom-out",
+    "sha": "8cc007c4f5928bcf0e265410ebc39518bfa94505",
+    "status": "removed"
+   }
+  ],
+  "sha": "e112a6b03cd7893a36760fea1d387dffa6cba80a"
+ },
+ "repos/mattpocock/skills/commits/f3fc5632f401156837ee3872f14fe33ccf1024ea": {
+  "commit": {
+   "message": "diagnosing-bugs: prove a forced mutation landed before trusting the red (#1209)\n\nCloses #955.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": ".changeset/diagnosing-bugs-prove-mutation.md",
+    "patch": "@@ -0,0 +1,5 @@\n+---\n+\"mattpocock-skills\": patch\n+---\n+\n+`diagnosing-bugs` Phase 5 now has the agent `diff` a forced mutation against a pristine copy before trusting the red, so an edit that silently changed nothing can't pass as a failing test (#955).",
+    "sha": "75fc13166f988eefdc3902d5cad077c13e11d9c6",
+    "status": "added"
+   },
+   {
+    "filename": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+    "status": "modified"
+   }
+  ],
+  "sha": "f3fc5632f401156837ee3872f14fe33ccf1024ea"
+ },
+ "repos/mattpocock/skills/commits?path=skills/deprecated/ubiquitous-language/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-08-05T10:07:56Z"
+    },
+    "message": "chore: remove six unused skills and the personal bucket\n\nDelete the four skills in deprecated/ — design-an-interface, qa,\nrequest-refactor-plan, ubiquitous-language — each already absorbed by a\npromoted skill. The bucket itself stays, now empty: a retired skill is\ndeleted, and the changeset that rem"
+   },
+   "sha": "c66bdeeee002d81e3f8b21403c07f9a0d7bea6da"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-04-28T08:42:34Z"
+    },
+    "message": "Add new skills for TDD, issue management, PRD creation, and productivity tools\n\n- Introduced TDD skills including deep modules, interface design, mocking, refactoring, and testing guidelines.\n- Added skills for breaking plans into GitHub issues and creating PRDs from conversation context.\n- Implemen"
+   },
+   "sha": "62f43a18177be6ec82da242e59ffbc490a4c22ea"
+  }
+ ],
+ "repos/mattpocock/skills/commits?path=skills/engineering/diagnosing-bugs/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-10-07T10:22:44Z"
+    },
+    "message": "diagnosing-bugs: prove a forced mutation landed before trusting the red (#1209)\n\nCloses #955.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>"
+   },
+   "sha": "f3fc5632f401156837ee3872f14fe33ccf1024ea"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-08-15T20:18:23Z"
+    },
+    "message": "rename CONTEXT.md/CONTEXT-MAP.md convention to GLOSSARY.md/GLOSSARY-MAP.md\n\nThe prior commit renamed only this repo's own root glossary. This\ncommit does the thing actually asked for: repoint every skill and doc\nthat reads/writes the domain-doc convention in consumer repos —\ndomain-modeling, grill-w"
+   },
+   "sha": "d80fa0f4ebe0c5714af0adf8670336065233ecc6"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-05-31T15:47:36Z"
+    },
+    "message": "feat: Add new skills and templates for domain modeling, bug diagnosis, and architectural improvement\n\n- Introduced a human-in-the-loop script for bug diagnosis to capture user feedback.\n- Created ADR and CONTEXT formats to standardize architectural decision records and domain context documentation.\n"
+   },
+   "sha": "221ffca96736afefdc08ca7cf0b3965e9ea83f41"
+  }
+ ],
+ "repos/mattpocock/skills/commits?path=skills/engineering/zoom-out/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-06-17T13:19:52Z"
+    },
+    "message": "Remove zoom-out skill and all references\n\nCo-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+   },
+   "sha": "e112a6b03cd7893a36760fea1d387dffa6cba80a"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-05-31T15:47:36Z"
+    },
+    "message": "feat: Add new skills and templates for domain modeling, bug diagnosis, and architectural improvement\n\n- Introduced a human-in-the-loop script for bug diagnosis to capture user feedback.\n- Created ADR and CONTEXT formats to standardize architectural decision records and domain context documentation.\n"
+   },
+   "sha": "221ffca96736afefdc08ca7cf0b3965e9ea83f41"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-04-28T08:42:34Z"
+    },
+    "message": "Add new skills for TDD, issue management, PRD creation, and productivity tools\n\n- Introduced TDD skills including deep modules, interface design, mocking, refactoring, and testing guidelines.\n- Added skills for breaking plans into GitHub issues and creating PRDs from conversation context.\n- Implemen"
+   },
+   "sha": "62f43a18177be6ec82da242e59ffbc490a4c22ea"
+  }
+ ],
+ "repos/mattpocock/skills/git/blobs/01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985": {
+  "content": "---\nname: tdd\ndescription: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.\n---\n# Test-Driven Development\n\nTDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/12149acf2dd23b4514dec57b04a6293eaa1352fa": {
+  "content": "---\nname: retro\ndescription: \"Conduct a retrospective on a coding session.\"\ndisable-model-invocation: true\n---\nThe user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.\n\n## Steps\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/147b9df336c95e960ea8c3b579c778114e57ce42": {
+  "content": "---\nname: to-tickets\ndescription: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).\ndisable-model-invocation: true\n---\n# To Tickets\n\nBreak a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/2df0b07981718fa5d9a51526dfbcaee87e3a543d": {
+  "content": "---\nname: setup-matt-pocock-skills\ndescription: \"Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.\"\ndisable-model-invocation: true\n---\n# Setup Matt Pocock's Skills\n\nScaffold the per-repo configuration that the engineering skills assume:\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/3f52599ae2a4347aee5a07432c2707518e691a7f": {
+  "content": "---\nname: to-spec\ndescription: \"Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.\"\ndisable-model-invocation: true\n---\nThis skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.\n\nThe issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/3f63c8146dd2604b419c929e9876b90c30d410e9": {
+  "content": "---\nname: codebase-design\ndescription: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.\n---\n# Codebase Design\n\nDesign **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/3fd5617e906cf9b71a6b17424791adb905fc248b": {
+  "content": "---\nname: triage\ndescription: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.\ndisable-model-invocation: true\n---\n# Triage\n\nMove issues on the project issue tracker through a small state machine of triage roles.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/4bfeeb61dae548b8b7754c4fba7bd40ab3926099": {
+  "content": "---\nname: ask-matt\ndescription: Ask which skill or flow fits your situation. A router over the skills in this repo.\ndisable-model-invocation: true\n---\n# Ask Matt\n\nYou don't remember every skill, so ask.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/62b9efb6f991d1b229adee7506962f13ced0c499": {
+  "content": "---\nname: grill-with-docs\ndescription: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.\ndisable-model-invocation: true\n---\nCall the Skill tool twice, for \"grilling\" and \"domain-modeling\".\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/73d36c23958bd04423ba3ded1c90ff0d0b858b72": {
+  "content": "---\nname: implement-spec\ndescription: \"Implement the result of /to-spec and /to-tickets in code.\"\ndisable-model-invocation: true\n---\nYou have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.\n\nThe issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/83183e0ad36fd0eef25d37c7e483284b7e34c1f0": {
+  "content": "---\nname: code-review\ndescription: \"Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".\"\n---\nTwo-axis review of the diff between `HEAD` and a fixed point the user supplies:\n\n- **Standards**: does the code conform to this repo's documented coding standards?\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/84dd4fb2f068e9f6282690235d20dd505b418119": {
+  "content": "---\nname: pr\ndescription: \"Use when writing a PR body.\"\nmetadata:\n  credits:\n    skill: show-me\n    author: Dex Horthy\n    organisation: Humanlayer\n    url: \"https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md\"\n---\nUse this template for writing the PR body:\n\n```markdown\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/975d6bf9c0a49d18a651f3335e0b4dcf8650fe31": {
+  "content": "---\nname: wayfinder\ndescription: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.\ndisable-model-invocation: true\n---\nA loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.\n\nThe destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/a0044501fe0d385b4d8575b610188ede9b236ccf": {
+  "content": "---\nname: prototype\ndescription: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.\n---\n# Prototype\n\nA prototype is **throwaway code that answers a question**. The question decides the shape.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/a4438c6879c517d1a08e2b5fbca049b632688dfe": {
+  "content": "---\nname: domain-modeling\ndescription: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.\n---\n# Domain Modeling\n\nActively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/bd49e472984c7b99aac40286fdae749bb955a842": {
+  "content": "---\nname: implement\ndescription: \"Implement a piece of work based on a spec or set of tickets.\"\ndisable-model-invocation: true\n---\nImplement the work described by the user in the spec or tickets.\n\nIf the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/c4294ad8298b9b95fc727496b1b802b1f7363fba": {
+  "content": "---\nname: wizard\ndescription: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.\n---\n# Wizard\n\nA **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/d039541ddd1c46e6ddbd662fe99d49b686fc5e12": {
+  "content": "---\nname: diagnosing-bugs\ndescription: Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.\n---\n# Diagnosing Bugs\n\nA discipline for hard bugs. Skip phases only when explicitly justified.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/f1eabb568464f03ae79a3346fc1918fdde6d8285": {
+  "content": "---\nname: improve-codebase-architecture\ndescription: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.\ndisable-model-invocation: true\n---\n# Improve Codebase Architecture\n\nSurface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/blobs/ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc": {
+  "content": "---\nname: research\ndescription: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.\n---\nSpin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.\n\nIts job:\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/trees/main?recursive=1": {
+  "sha": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+  "tree": [
+   {
+    "path": "skills/engineering/ask-matt/SKILL.md",
+    "sha": "4bfeeb61dae548b8b7754c4fba7bd40ab3926099",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/code-review/SKILL.md",
+    "sha": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/codebase-design/SKILL.md",
+    "sha": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/domain-modeling/SKILL.md",
+    "sha": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/grill-with-docs/SKILL.md",
+    "sha": "62b9efb6f991d1b229adee7506962f13ced0c499",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/implement-spec/SKILL.md",
+    "sha": "73d36c23958bd04423ba3ded1c90ff0d0b858b72",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/implement/SKILL.md",
+    "sha": "bd49e472984c7b99aac40286fdae749bb955a842",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "sha": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/pr/SKILL.md",
+    "sha": "84dd4fb2f068e9f6282690235d20dd505b418119",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/prototype/SKILL.md",
+    "sha": "a0044501fe0d385b4d8575b610188ede9b236ccf",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/research/SKILL.md",
+    "sha": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/retro/SKILL.md",
+    "sha": "12149acf2dd23b4514dec57b04a6293eaa1352fa",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "sha": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/tdd/SKILL.md",
+    "sha": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/to-spec/SKILL.md",
+    "sha": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/to-tickets/SKILL.md",
+    "sha": "147b9df336c95e960ea8c3b579c778114e57ce42",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/triage/SKILL.md",
+    "sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/wayfinder/SKILL.md",
+    "sha": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/wizard/SKILL.md",
+    "sha": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/chief-of-staff/SKILL.md",
+    "sha": "d823bf86956c570f74545e93b77b25338b437671",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/claude-handoff/SKILL.md",
+    "sha": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/loop-me/SKILL.md",
+    "sha": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+    "sha": "7e30047eaeda175de5d93886596a37baf365bb90",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/software-factory/SKILL.md",
+    "sha": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-beats/SKILL.md",
+    "sha": "3d3b25b605491adc5c62ae5423127717a94b9632",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-fragments/SKILL.md",
+    "sha": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-shape/SKILL.md",
+    "sha": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+    "sha": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+    "sha": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/scaffold-exercises/SKILL.md",
+    "sha": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/setup-pre-commit/SKILL.md",
+    "sha": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/grill-me/SKILL.md",
+    "sha": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/grilling/SKILL.md",
+    "sha": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/handoff/SKILL.md",
+    "sha": "a224edc643a20ddb989f9bca1547440169159810",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/teach/SKILL.md",
+    "sha": "493fa3bae0dada971c4dfb965790e56920b1dced",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/to-questionnaire/SKILL.md",
+    "sha": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/wait-what/SKILL.md",
+    "sha": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/writing-for-agents/SKILL.md",
+    "sha": "a37608daf6e835e767deecfb498facecaaba82ba",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ },
+ "search/code?q=zoom-out%20filename%3ASKILL.md%20user%3Amattpocock&per_page=20": {
+  "items": [],
+  "total_count": 0
+ }
+}

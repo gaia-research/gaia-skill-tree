@@ -1,0 +1,104 @@
+{
+ "repos/trailhq/Graft": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "trailhq/Trail-Code",
+  "id": 1288325627,
+  "owner": {
+   "login": "trailhq"
+  },
+  "pushed_at": "2026-11-28T07:43:42Z"
+ },
+ "repos/trailhq/Trail-Code/commits/dc18f56fb1d7561a073caf5199711ce89ef2d504": {
+  "commit": {
+   "message": "Commit trail's shared setup in Trail-Code (#725)\n\n* Commit trail's shared setup so teammates start from the repo's learnings\n\n* Add learning on the shared setup and the no-trail check\n\n* Regenerate the shared hook after #734\n\n* Trim the Oct 15 learnings' touches and drop private repo details\n\nEach of the three Oct 15 learnings listed the same ten paths, six of which\ndon't exist. List only the files each one is about. Also drop the name of a\nprivate repo and an internal endpoint, since this repo is public.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Shrish Dwivedi <shrish@nanonets.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": ".claude/helpers/graft-hooks.cjs",
+    "sha": "9ca64e2a4a6dd293901d14274e4abda52807ff85",
+    "status": "removed"
+   },
+   {
+    "filename": ".claude/helpers/graft-statusline.cjs",
+    "sha": "2d40f41f562534d041a397486a2506eb4615d788",
+    "status": "removed"
+   },
+   {
+    "filename": ".claude/skills/graft/SKILL.md",
+    "patch": "@@ -1,150 +0,0 @@\n-name: graft",
+    "sha": "4302ec8e5ddc961ebb5ee62170d6936021fabd08",
+    "status": "removed"
+   }
+  ],
+  "sha": "dc18f56fb1d7561a073caf5199711ce89ef2d504"
+ },
+ "repos/trailhq/Trail-Code/commits?path=.claude/skills/graft/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-11-08T10:54:53Z"
+    },
+    "message": "Commit trail's shared setup in Trail-Code (#725)\n\n* Commit trail's shared setup so teammates start from the repo's learnings\n\n* Add learning on the shared setup and the no-trail check\n\n* Regenerate the shared hook after #734\n\n* Trim the Oct 15 learnings' touches and drop private repo details\n\nEach o"
+   },
+   "sha": "dc18f56fb1d7561a073caf5199711ce89ef2d504"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-08-11T10:28:31Z"
+    },
+    "message": "fix: put the tokens-saved line on top of tool output"
+   },
+   "sha": "9c4a2e089c0ec750f9e5a5c2b3444de76756b936"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-07-15T12:35:53Z"
+    },
+    "message": "Collapse CLI to build/check/ask, add wiring cards + active ask channel\n\n- build / build --deep replace init + graph / graph --llm\n- wiring graph relocated to hidden graft/.graph/wiring.json\n- new per-file wiring cards (Tier 2) + graft/INDEX.md roster\n- new graft ask: structural (edge-walk) + lexical"
+   },
+   "sha": "3aca1f337eb54089985c1ab140e1a028e032c3f8"
+  }
+ ],
+ "repos/trailhq/Trail-Code/git/trees/main?recursive=1": {
+  "sha": "d8a59c17cf58abdbbaa2ba310c103b2fb38ca802",
+  "tree": [
+   {
+    "path": "test/fixtures/skills/graft/SKILL.md",
+    "sha": "36fbb7df9996d70158b29eab6573859e612d8cd6",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ },
+ "search/code?q=graft%20filename%3ASKILL.md%20user%3Atrailhq&per_page=20": {
+  "items": [
+   {
+    "path": "test/fixtures/skills/graft/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "trailhq/Trail-Code",
+     "id": 1288325627,
+     "owner": {
+      "login": "trailhq"
+     }
+    }
+   },
+   {
+    "path": "test/fixtures/skills/trail/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "trailhq/Trail-Code",
+     "id": 1288325627,
+     "owner": {
+      "login": "trailhq"
+     }
+    }
+   }
+  ],
+  "total_count": 2
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "records": [
+  {
+   "description": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+   "id": "mattpocock/engineering",
+   "level": "4\u2605",
+   "status": "named",
+   "suiteComponents": [
+    "mattpocock/code-review",
+    "mattpocock/diagnose",
+    "mattpocock/grill-with-docs",
+    "mattpocock/improve-codebase-architecture",
+    "mattpocock/prototype",
+    "mattpocock/research",
+    "mattpocock/setup-matt-pocock-skills",
+    "mattpocock/to-spec",
+    "mattpocock/to-tickets",
+    "mattpocock/triage",
+    "mattpocock/ubiquitous-language",
+    "mattpocock/wayfinder",
+    "mattpocock/wizard",
+    "mattpocock/zoom-out"
+   ]
+  },
+  {
+   "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them s",
+   "id": "mattpocock/code-review",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Drives a rigorous five-phase debugging discipline \u2014 build a feedback loop, minimise, hypothesise, instrument, fix and regression-test \u2014 refusing to proceed until a fast deterministic pass/fail signal exists. Applies to hard bugs and performance regressions. Removed from mattpocock/skills suite in v1",
+   "id": "mattpocock/diagnose",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "The ultimate evolution of the grill pattern. Fuses relentless Socratic questioning with deep domain awareness, ensuring every decision is cross-referenced against a persistent ubiquitous language and documented via real-time ADR generation.",
+   "id": "mattpocock/grill-with-docs",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Identifies architectural deepening opportunities in a codebase \u2014 shallow modules with high interface-to-implementation ratios \u2014 using domain-glossary vocabulary and the deletion test, then grills the developer on the chosen candidate to design a deep-module replacement with better locality and testa",
+   "id": "mattpocock/improve-codebase-architecture",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
+   "id": "mattpocock/prototype",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+   "id": "mattpocock/research",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
+   "id": "mattpocock/setup-matt-pocock-skills",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Synthesises the current conversation context and codebase knowledge into a fully-structured PRD \u2014 problem statement, extensive numbered user stories, implementation decisions (modules, interfaces, schema), testing decisions, and out-of-scope items \u2014 then publishes it to the project issue tracker.",
+   "id": "mattpocock/to-spec",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Breaks a plan, spec, or PRD into independently-grabbable GitHub issues as tracer-bullet vertical slices that each cut through all integration layers end-to-end. Classifies each slice HITL or AFK, maps dependency chains, quizzes the user on granularity, and publishes structured issues with acceptance",
+   "id": "mattpocock/to-tickets",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Moves GitHub issues through a two-category (bug/enhancement) \u00d7 five-state (needs-triage/needs-info/ready-for-agent/ready-for-human/wontfix) state machine. Reproduces bugs from issue steps, runs a domain-aware grilling session when needed, writes structured agent briefs, and appends AI-generated tria",
+   "id": "mattpocock/triage",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Extracts and formalises a project's domain terminology into a shared glossary, enforcing consistent naming across code and conversations to eliminate ambiguity. Removed from mattpocock/skills suite in v1.0.1.",
+   "id": "mattpocock/ubiquitous-language",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+   "id": "mattpocock/wayfinder",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.",
+   "id": "mattpocock/wizard",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Signals the agent to ascend one layer of abstraction and produce a map of all relevant modules, callers, and domain-glossary terms in the unfamiliar code area, without explaining implementation details. Removed from mattpocock/skills suite in v1.0.1.",
+   "id": "mattpocock/zoom-out",
+   "level": "1\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md"
+   },
+   "status": "named"
+  },
+  {
+   "description": "Systematic diagnosis loop for hard bugs and performance regressions using a tight feedback loop.",
+   "id": "mattpocock/diagnosing-bugs",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

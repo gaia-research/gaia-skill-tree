@@ -1,0 +1,47 @@
+{
+ "records": [
+  {
+   "description": "Implements sub-millisecond cross-node vector synchronization using QUIC protocol with hybrid metadata-filtered search and MMR diversity retrieval.",
+   "id": "ruvnet/agentdb-advanced",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/ruvnet/ruflo"
+   },
+   "status": "named",
+   "suiteRef": "ruvnet/ruflo"
+  },
+  {
+   "description": "Playwright-based browser automation for web scraping, E2E testing, form interaction, and screenshot capture within agent workflows.",
+   "id": "ruvnet/browser",
+   "level": "1\u2605",
+   "links": {
+    "github": "https://github.com/ruvnet/ruflo"
+   },
+   "status": "named",
+   "suiteRef": "ruvnet/ruflo"
+  },
+  {
+   "description": "Complete Ruflo v3 modernization sprint: CLI modernization, core implementation, DDD architecture, MCP optimization, memory unification, performance tuning, security overhaul, and swarm coordination.",
+   "id": "ruvnet/ruflo-v3",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/ruvnet/ruflo"
+   },
+   "status": "named",
+   "suiteComponents": [
+    "ruvnet/swarm-advanced",
+    "ruvnet/swarm-orchestration",
+    "ruvnet/v3-cli-modernization",
+    "ruvnet/v3-core-implementation",
+    "ruvnet/v3-ddd-architecture",
+    "ruvnet/v3-integration-deep",
+    "ruvnet/v3-mcp-optimization",
+    "ruvnet/v3-memory-unification",
+    "ruvnet/v3-performance-optimization",
+    "ruvnet/v3-security-overhaul",
+    "ruvnet/v3-swarm-coordination"
+   ],
+   "suiteRef": "ruvnet/ruflo"
+  }
+ ]
+}

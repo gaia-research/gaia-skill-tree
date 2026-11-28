@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Infrastructure-first security audit focusing on secrets archaeology, dependency supply chain, and CI/CD security. Includes OWASP Top 10, STRIDE threat modeling, and active verification with daily (zero-noise) and monthly (comprehensive) scan modes.",
+   "id": "garrytan/cso",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

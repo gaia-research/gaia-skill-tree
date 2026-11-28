@@ -1,0 +1,78 @@
+{
+ "repos/career-ops-hq/career-ops/git/blobs/19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4": {
+  "content": "---\nname: career-ops\ndescription: \"Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for interviews, draft outreach/emails, or run any career-ops mode.\"\narguments: mode\nuser-invocable: true\nargument-hint: \"[scan | discover | deep | pdf | ats | text | latex | latex-tex | cover | email | proposal | add | expand | eu-swe | oferta | ofertas | apply | capture | triage | batch | tracker | agent-inbox | pipeline | contacto | gambit | training | project | interview-prep | interview | master-profile | intake | retro | interview/plan | interview/practice | interview/debrief | interview-redflag | patterns | calibrate | offer-prep | titles | upskill | followup | reply-watch | outcome | update]\"\nlicense: MIT\n---\n# career-ops: open-source AI job search agent\n\ncareer-ops is a multi-CLI AI job search agent. The routing below is shared across supported agent CLIs even when the invocation surface differs.\n",
+  "encoding": "utf-8"
+ },
+ "repos/career-ops-hq/career-ops/git/trees/main?recursive=1": {
+  "sha": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
+  "tree": [
+   {
+    "path": ".agents/skills/career-ops/SKILL.md",
+    "sha": "19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4",
+    "type": "blob"
+   },
+   {
+    "path": ".antigravitycli/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": ".claude/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": ".grok/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": ".kimi/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": ".opencode/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": ".qwen/skills/career-ops/SKILL.md",
+    "sha": "82b454738b2a048650713a9e6a9f502e156c0440",
+    "type": "blob"
+   },
+   {
+    "path": "antigravity-directory/skills/career-ops/SKILL.md",
+    "sha": "19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4",
+    "type": "blob"
+   },
+   {
+    "path": "claude-directory/skills/career-ops/SKILL.md",
+    "sha": "19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4",
+    "type": "blob"
+   },
+   {
+    "path": "cursor-directory/skills/career-ops/SKILL.md",
+    "sha": "19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4",
+    "type": "blob"
+   },
+   {
+    "path": "openai-directory/skills/career-ops/SKILL.md",
+    "sha": "19f45ca4705ebdc328dfb70bb2c23f2dc5b5ada4",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ },
+ "repos/santifer/career-ops": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "career-ops-hq/career-ops",
+  "id": 1201476594,
+  "owner": {
+   "login": "career-ops-hq"
+  },
+  "pushed_at": "2026-11-28T11:27:30Z"
+ }
+}

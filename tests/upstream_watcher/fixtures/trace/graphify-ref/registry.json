@@ -1,0 +1,14 @@
+{
+ "note": "Variant of the real record: on 2026-11-28 the live repository makes v8 its default branch, so the real link resolves (ok). This fixture replays the November state the design recorded: the v8 ref answers 404 and the file is present on main.",
+ "records": [
+  {
+   "description": "Maps codebases and documentation into a queryable knowledge graph using AST analysis and semantic extraction.",
+   "id": "safishamsi/graphify",
+   "level": "5\u2605",
+   "links": {
+    "github": "https://github.com/Graphify-Labs/graphify/blob/v8/graphify/__init__.py"
+   },
+   "status": "named"
+  }
+ ]
+}

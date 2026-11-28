@@ -1,0 +1,80 @@
+{
+ "repos/majiayu000/claude-skill-registry-data": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "majiayu000/claude-skill-registry-data",
+  "id": 1149879200,
+  "owner": {
+   "login": "majiayu000"
+  },
+  "pushed_at": "2026-11-28T07:16:23Z"
+ },
+ "repos/majiayu000/claude-skill-registry-data/commits/51337a0d7494edbd2cff6b98e3d72aedc82d85e7": {
+  "commit": {
+   "message": "chore: keep metadata only for archives without an open-source license (#116)\n\nProduced by claude-skill-registry-core scripts (PR #445) on main@be56fea8637:\nrefresh_official_licenses.py --apply (twice), then\nwithheld_archives.py --apply and --check.\n\n- 303,425 archives with no license, NOASSERTION, proprietary, NC/ND or\n  unrecognised terms now keep only metadata.json with the source link,\n  description and body fingerprint. 69,293 archives with an open-source\n  license (copyleft and CC-BY/CC-BY-SA included) keep their files.\n- Official anthropics archives refresh their license from upstream; the\n  Office skills are now Apache-2.0.\n- Add NOTICE and describe the metadata-only layout in README.\n\nSigned-off-by: majiayu000 <1835304752@qq.com>"
+  },
+  "files": [],
+  "sha": "51337a0d7494edbd2cff6b98e3d72aedc82d85e7"
+ },
+ "repos/majiayu000/claude-skill-registry-data/commits?path=ai-ml/edge-model-compression/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-11-13T06:01:51Z"
+    },
+    "message": "chore: keep metadata only for archives without an open-source license (#116)\n\nProduced by claude-skill-registry-core scripts (PR #445) on main@be56fea8637:\nrefresh_official_licenses.py --apply (twice), then\nwithheld_archives.py --apply and --check.\n\n- 303,425 archives with no license, NOASSERTION, p"
+   },
+   "sha": "51337a0d7494edbd2cff6b98e3d72aedc82d85e7"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-05-29T14:05:23Z"
+    },
+    "message": "data: migrate current other full rerun batch018"
+   },
+   "sha": "9c14674fe6f05b636837ce08fd9c3711dd66d8dc"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-05-22T15:20:27Z"
+    },
+    "message": "Move remaining auto-safe skills out of other"
+   },
+   "sha": "54d93174063919449fa03bdbdbaaecd644927a56"
+  }
+ ],
+ "repos/majiayu000/claude-skill-registry-data/contents/ai-ml/edge-model-compression/SKILL.md?ref=main": {
+  "__status__": 404
+ },
+ "repos/majiayu000/claude-skill-registry-data/git/trees/main?recursive=1": {
+  "sha": "c766c24aa5d99b04e4974e86cfadca2eaf9a9002",
+  "tree": [],
+  "truncated": true
+ },
+ "repos/majiayu000/claude-skill-registry/contents/skills/ai-ml/edge-model-compression/SKILL.md": {
+  "content": "# edge-model-compression\n\nThis page used to hold an archived copy of this skill. The archive now lives in the registry's data repository.\n",
+  "encoding": "utf-8",
+  "html_url": "https://github.com/majiayu000/claude-skill-registry/blob/main/skills/ai-ml/edge-model-compression/SKILL.md",
+  "path": "skills/ai-ml/edge-model-compression/SKILL.md",
+  "sha": "5cff164af9c6868a0a6dd0f9c5dc37b192c369be"
+ },
+ "search/code?q=edge-model-compression%20filename%3ASKILL.md%20user%3Amajiayu000&per_page=20": {
+  "items": [
+   {
+    "path": "skills/ai-ml/edge-model-compression/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "majiayu000/claude-skill-registry",
+     "id": 1122193038,
+     "owner": {
+      "login": "majiayu000"
+     }
+    }
+   }
+  ],
+  "total_count": 1
+ }
+}

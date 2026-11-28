@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Extracts and formalises a project's domain terminology into a shared glossary, enforcing consistent naming across code and conversations to eliminate ambiguity. Removed from mattpocock/skills suite in v1.0.1.",
+   "id": "mattpocock/ubiquitous-language",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

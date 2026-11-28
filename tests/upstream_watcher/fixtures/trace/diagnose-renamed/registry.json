@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Drives a rigorous five-phase debugging discipline \u2014 build a feedback loop, minimise, hypothesise, instrument, fix and regression-test \u2014 refusing to proceed until a fast deterministic pass/fail signal exists. Applies to hard bugs and performance regressions. Removed from mattpocock/skills suite in v1",
+   "id": "mattpocock/diagnose",
+   "level": "3\u2605",
+   "links": {
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnose/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

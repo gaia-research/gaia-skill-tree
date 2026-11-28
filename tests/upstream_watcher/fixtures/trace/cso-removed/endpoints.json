@@ -1,0 +1,513 @@
+{
+ "repos/garrytan/gstack": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "garrytan/gstack",
+  "id": 1179264259,
+  "owner": {
+   "login": "garrytan"
+  },
+  "pushed_at": "2026-11-28T11:58:29Z"
+ },
+ "repos/garrytan/gstack/commits/2fae1d78d60fee5faa6e4503b2a3f5bdba3b4f11": {
+  "commit": {
+   "message": "Remove the /cso security audit skill, since a plain audit request finds more (#4833)\n\n/cso is gone: the skill, its native helper programs, scanner images, CI\njobs, docs and the rest of its tests. Upgrading removes gstack's own\n`/cso` entries and old helper files, and leaves a skill of your own\nnamed `cso` alone.\n\nWhy: on 52 real security advisories, plainly asking the agent to audit\nthe code caught more than /cso (13 vs 7 on particle-1; 12 vs 8 of 51 on\nClaude Opus 5.5, within the margin of error).\n\nTo do: nothing. Optional cleanup of old scanner images and reports is in\nthe changelog entry.\n\nCo-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>\nReview-Finding: p1/outside-voice#1 reader=outside-voice\nReview-Finding: p1/outside-voice#2 reader=outside-voice\nReview-Finding: p1/adversarial-native#1 reader=adversarial-native\nReview-Finding: p1/adversarial-native#2 reader=adversarial-native"
+  },
+  "files": [
+   {
+    "filename": "SKILL.md",
+    "sha": "842f171110ec312b1ce351c017b3349e36d24e25",
+    "status": "modified"
+   },
+   {
+    "filename": "cso/SKILL.md",
+    "patch": "@@ -1,171 +0,0 @@\n-name: cso",
+    "sha": "8b7af95f4e12a9e5c544d829fddafc4591f22108",
+    "status": "removed"
+   }
+  ],
+  "sha": "2fae1d78d60fee5faa6e4503b2a3f5bdba3b4f11"
+ },
+ "repos/garrytan/gstack/commits?path=cso/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-11-25T21:59:08Z"
+    },
+    "message": "Remove the /cso security audit skill, since a plain audit request finds more (#4833)\n\n/cso is gone: the skill, its native helper programs, scanner images, CI\njobs, docs and the rest of its tests. Upgrading removes gstack's own\n`/cso` entries and old helper files, and leaves a skill of your own\nnamed"
+   },
+   "sha": "2fae1d78d60fee5faa6e4503b2a3f5bdba3b4f11"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-11-23T14:12:15Z"
+    },
+    "message": "/cso searches the whole repository in one call with a hard time limit (GST-3588) (#4742)\n\n/cso can now search every file in a repository with one helper call,\nwhich stops at a hard time limit, and a daily report.md lists its\nlow-confidence hypotheses.\n\nWhy: audits that started never reached the vuln"
+   },
+   "sha": "a3ecfd530df3c78c2d60e92b6488586a75e0ff91"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-03-22T20:19:10Z"
+    },
+    "message": "fix: community security + stability fixes (wave 1) (#325)\n\n* feat: add /cso skill — OWASP Top 10 + STRIDE security audit\n\n* fix: harden gstack-slug against shell injection via eval\n\nWhitelist safe characters (a-zA-Z0-9._-) in SLUG and BRANCH output\nto prevent shell metacharacter injection when used "
+   },
+   "sha": "cf3582c637b01ad6d58ee89091c858f466576d99"
+  }
+ ],
+ "repos/garrytan/gstack/git/trees/main?recursive=1": {
+  "sha": "586e51b10e41149bfe4cea36fac4f3b5e17174f3",
+  "tree": [
+   {
+    "path": "SKILL.md",
+    "sha": "842f171110ec312b1ce351c017b3349e36d24e25",
+    "type": "blob"
+   },
+   {
+    "path": "autoplan/SKILL.md",
+    "sha": "a8d8338daacf35220b1495c2b4930e37fcbad1bc",
+    "type": "blob"
+   },
+   {
+    "path": "benchmark-models/SKILL.md",
+    "sha": "69aca7e09f9da0ae655b6eacebfe1196265871fb",
+    "type": "blob"
+   },
+   {
+    "path": "benchmark/SKILL.md",
+    "sha": "1b3d19cfdd81ae72ca07c5ea55aae25d4588afec",
+    "type": "blob"
+   },
+   {
+    "path": "browse/SKILL.md",
+    "sha": "ff72c3a60ba32c31b93b80a0d9102a0d7a6b31eb",
+    "type": "blob"
+   },
+   {
+    "path": "browser-skills/hackernews-frontpage/SKILL.md",
+    "sha": "aa90258f6b9332fff82ed1903f9268181d9d7873",
+    "type": "blob"
+   },
+   {
+    "path": "build-check/SKILL.md",
+    "sha": "b0aa9f0b7e7c73be6bb55d8aff2ea06d280e1e5b",
+    "type": "blob"
+   },
+   {
+    "path": "canary/SKILL.md",
+    "sha": "e3b23d95c6a14d2da2c78b4168369f8700d74f67",
+    "type": "blob"
+   },
+   {
+    "path": "captain/SKILL.md",
+    "sha": "2a08fb681fa67fd398ac5e6522305756b0c328eb",
+    "type": "blob"
+   },
+   {
+    "path": "capy/skill/gstack/SKILL.md",
+    "sha": "14c7137ac18c93cfb18f07b9626563b66b5ed937",
+    "type": "blob"
+   },
+   {
+    "path": "careful/SKILL.md",
+    "sha": "f5c81f613838f1c82ab0fc507b4dd60e0459d2df",
+    "type": "blob"
+   },
+   {
+    "path": "codex/SKILL.md",
+    "sha": "26425ebc04ec781905a50780eeb947212077f144",
+    "type": "blob"
+   },
+   {
+    "path": "context-restore/SKILL.md",
+    "sha": "634e9117f12edd1ff83c745a55de5cf2197a94bb",
+    "type": "blob"
+   },
+   {
+    "path": "context-save/SKILL.md",
+    "sha": "405772dcfd22508a2bcfab3a17ea776a6c36f33d",
+    "type": "blob"
+   },
+   {
+    "path": "design-consultation/SKILL.md",
+    "sha": "38ea8c0e60842820829ac977d660bb3bea3612d7",
+    "type": "blob"
+   },
+   {
+    "path": "design-html/SKILL.md",
+    "sha": "7ba21d2e93dcd47c469062795062c89cdf53c1dd",
+    "type": "blob"
+   },
+   {
+    "path": "design-motion/SKILL.md",
+    "sha": "e5cf2d299c29bf483c0b493446c3ae0bd4a39edb",
+    "type": "blob"
+   },
+   {
+    "path": "design-review/SKILL.md",
+    "sha": "21701ec35ec907a98a9c01cd3bb8f543ae551072",
+    "type": "blob"
+   },
+   {
+    "path": "design-shotgun/SKILL.md",
+    "sha": "85d5784b68c83733702be2e0ec22be28a5fbdfa8",
+    "type": "blob"
+   },
+   {
+    "path": "deslop-shared-libs/SKILL.md",
+    "sha": "a5988668810021f95bf227e825e3f795d04a2bbd",
+    "type": "blob"
+   },
+   {
+    "path": "devex-review/SKILL.md",
+    "sha": "68a1e5d8d5c573c49354c6ee5d3ad9f8f0577135",
+    "type": "blob"
+   },
+   {
+    "path": "diagram/SKILL.md",
+    "sha": "6a710610368126fabee046d824201eaebc41d538",
+    "type": "blob"
+   },
+   {
+    "path": "document-generate/SKILL.md",
+    "sha": "c54c11eb2ad7159ecd410cb9640e69352b854fe0",
+    "type": "blob"
+   },
+   {
+    "path": "document-release/SKILL.md",
+    "sha": "65dd9d8116505dc1c1ef57581b71f36168286688",
+    "type": "blob"
+   },
+   {
+    "path": "eval-plan/SKILL.md",
+    "sha": "ba4b58eafd98d853869c1beab379ca3ad96e45ca",
+    "type": "blob"
+   },
+   {
+    "path": "freeze/SKILL.md",
+    "sha": "da4b5100801234079968c374efa53d8b7f21f4e6",
+    "type": "blob"
+   },
+   {
+    "path": "gstack-upgrade/SKILL.md",
+    "sha": "b3b587adaae5499653ca26e0fdea06b3e2d1ba81",
+    "type": "blob"
+   },
+   {
+    "path": "guard/SKILL.md",
+    "sha": "a6c1230e297f4e5175d66d8aa70ee383b4923d79",
+    "type": "blob"
+   },
+   {
+    "path": "health/SKILL.md",
+    "sha": "e261965ba6cb0216f875a4aa82fb303657888cf7",
+    "type": "blob"
+   },
+   {
+    "path": "ios-clean/SKILL.md",
+    "sha": "1911a555bce141a728775f137a7af2e124d7fb87",
+    "type": "blob"
+   },
+   {
+    "path": "ios-design-review/SKILL.md",
+    "sha": "869834701e8242222a36b44e778bfb35e80bee33",
+    "type": "blob"
+   },
+   {
+    "path": "ios-fix/SKILL.md",
+    "sha": "e4782d05addf6ce96750cf52cf72a428973410d5",
+    "type": "blob"
+   },
+   {
+    "path": "ios-qa/SKILL.md",
+    "sha": "eee138419ba63d932d39484445ca3e6f955bbd42",
+    "type": "blob"
+   },
+   {
+    "path": "ios-sync/SKILL.md",
+    "sha": "4f34089768e01576d9590ecf316ba3b6c77b5503",
+    "type": "blob"
+   },
+   {
+    "path": "land-and-deploy/SKILL.md",
+    "sha": "7297adef16083c669843e6e8f91b01013c574eeb",
+    "type": "blob"
+   },
+   {
+    "path": "landing-report/SKILL.md",
+    "sha": "e62df76d0db9dd79eb88c894c4d9ff5a0f7088a2",
+    "type": "blob"
+   },
+   {
+    "path": "learn/SKILL.md",
+    "sha": "c1a9512fa606f113cf1dba4a521525db990125ec",
+    "type": "blob"
+   },
+   {
+    "path": "make-pdf/SKILL.md",
+    "sha": "6bf483ed361f04e337128f933d1d825018239f01",
+    "type": "blob"
+   },
+   {
+    "path": "modernize/SKILL.md",
+    "sha": "4a904ab5d96e5335b9a2e85db5019d21c72d835e",
+    "type": "blob"
+   },
+   {
+    "path": "office-hours/SKILL.md",
+    "sha": "cc2369aa1cb7f04333fa8dcda019a42f4b9f0584",
+    "type": "blob"
+   },
+   {
+    "path": "open-gstack-browser/SKILL.md",
+    "sha": "6477d448158fde13d5683997a0680171ea3554df",
+    "type": "blob"
+   },
+   {
+    "path": "openclaw/skills/gstack-openclaw-ceo-review/SKILL.md",
+    "sha": "c0b191cfb5a5d0e7ecd7318df70a2cc0328a1338",
+    "type": "blob"
+   },
+   {
+    "path": "openclaw/skills/gstack-openclaw-office-hours/SKILL.md",
+    "sha": "9d52b3134e65a40454d3ee4172910e32cb4aaef0",
+    "type": "blob"
+   },
+   {
+    "path": "openclaw/skills/gstack-openclaw-retro/SKILL.md",
+    "sha": "1e823b3f0936afe054d639cc4f336b475a4e92e8",
+    "type": "blob"
+   },
+   {
+    "path": "pair-agent/SKILL.md",
+    "sha": "ee84a5e9ab7851c7376a5e3527368ab4379981f5",
+    "type": "blob"
+   },
+   {
+    "path": "plan-ceo-review/SKILL.md",
+    "sha": "8c8024a2d6ed78f1c589ae73e017c5bc7294fe4f",
+    "type": "blob"
+   },
+   {
+    "path": "plan-design-review/SKILL.md",
+    "sha": "28d8c46732ff38fa06dd3adeace61b6c2a9dffaa",
+    "type": "blob"
+   },
+   {
+    "path": "plan-devex-review/SKILL.md",
+    "sha": "f8aaef84adcee0415cefe12a3e055716e183753f",
+    "type": "blob"
+   },
+   {
+    "path": "plan-eng-review/SKILL.md",
+    "sha": "766783272626348078f5813c611f7f49e419389d",
+    "type": "blob"
+   },
+   {
+    "path": "plan-tune/SKILL.md",
+    "sha": "433aa0622fc072dd04f0e4d2e8908d456eb355b4",
+    "type": "blob"
+   },
+   {
+    "path": "qa-only/SKILL.md",
+    "sha": "e6ebb9494e7571846c7be685334c4e8407ddd267",
+    "type": "blob"
+   },
+   {
+    "path": "qa/SKILL.md",
+    "sha": "8c91a5b40af9839337c985a774881866be061a77",
+    "type": "blob"
+   },
+   {
+    "path": "qm/sandbox/skills/gstack-plan/SKILL.md",
+    "sha": "b1b80dbeea586bf80dfdb4ee026299e3e91f774c",
+    "type": "blob"
+   },
+   {
+    "path": "retro/SKILL.md",
+    "sha": "7ab8a94cf8a83f10a2502ac64e62393e46b27bcd",
+    "type": "blob"
+   },
+   {
+    "path": "review/SKILL.md",
+    "sha": "8371a7eeca95db5c5b0716268da6a97f1aa17f55",
+    "type": "blob"
+   },
+   {
+    "path": "runaway-stopper/SKILL.md",
+    "sha": "72322db704d92df12898ad910c6949a32da5db91",
+    "type": "blob"
+   },
+   {
+    "path": "scrape/SKILL.md",
+    "sha": "e9ef82cd859f21a26908d2bef6b68f446793d900",
+    "type": "blob"
+   },
+   {
+    "path": "setup-browser-cookies/SKILL.md",
+    "sha": "7f7187581c2daca025dec93d205c9381b781ac5c",
+    "type": "blob"
+   },
+   {
+    "path": "setup-deploy/SKILL.md",
+    "sha": "f23ddfea9fa2a586cd309e059b2513a019db8d70",
+    "type": "blob"
+   },
+   {
+    "path": "setup-gbrain/SKILL.md",
+    "sha": "087afc1a7b175a9282682fb12c07958dfbe94630",
+    "type": "blob"
+   },
+   {
+    "path": "ship/SKILL.md",
+    "sha": "5534912e0e3002396247a7565e81acd850b7ea70",
+    "type": "blob"
+   },
+   {
+    "path": "skillify/SKILL.md",
+    "sha": "e4fb012f73d4f0723098170ba8c4e4c9a7c3ca1a",
+    "type": "blob"
+   },
+   {
+    "path": "spec/SKILL.md",
+    "sha": "92e9eddf32cbc74aa5c7a3b2d6481f80e2aca391",
+    "type": "blob"
+   },
+   {
+    "path": "sync-gbrain/SKILL.md",
+    "sha": "3f78089ecd85c3a10753010b6df2e99bf6fcd8a8",
+    "type": "blob"
+   },
+   {
+    "path": "test-audit/SKILL.md",
+    "sha": "348b8627170cb5d0c19bf143fe0cc0a9c41f3a08",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/auq-pre-cut-plan-ceo-review-SKILL.md",
+    "sha": "62ea32227412f6172b9c63613c334ea38f337466",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/context-bill/tree-a/alpha/SKILL.md",
+    "sha": "98f55e48dbe04780c0e11626b3bed37e14178919",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/context-bill/tree-a/beta/SKILL.md",
+    "sha": "5b52c33592d0926ff8e1e89bf675b0b6a7aa8b05",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/golden/agy-ship-SKILL.md",
+    "sha": "d02a287792e83405d3909e45ae0904a8b281d497",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/golden/claude-ship-SKILL.md",
+    "sha": "5534912e0e3002396247a7565e81acd850b7ea70",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/golden/codex-ship-SKILL.md",
+    "sha": "241501ec7078d64a76cc713cade6f8904873d1ab",
+    "type": "blob"
+   },
+   {
+    "path": "test/fixtures/golden/factory-ship-SKILL.md",
+    "sha": "ad29fcc69140b8f89ff6becedf4e8011ef644bae",
+    "type": "blob"
+   },
+   {
+    "path": "ubicloud/SKILL.md",
+    "sha": "6ed392f7a6a9ec46e2e319926848d9130d488717",
+    "type": "blob"
+   },
+   {
+    "path": "unfreeze/SKILL.md",
+    "sha": "5c86cd3aa1b3c962560424a444bfce88713d406c",
+    "type": "blob"
+   },
+   {
+    "path": "write-skill/SKILL.md",
+    "sha": "a86adbe270ee85e47e732410188e87508260f2ab",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ },
+ "search/code?q=cso%20filename%3ASKILL.md%20user%3Agarrytan&per_page=20": {
+  "items": [
+   {
+    "path": "browse/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   },
+   {
+    "path": "scrape/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   },
+   {
+    "path": "canary/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   },
+   {
+    "path": "benchmark/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   },
+   {
+    "path": "devex-review/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   },
+   {
+    "path": "design-review/SKILL.md",
+    "repository": {
+     "fork": false,
+     "full_name": "garrytan/gstack",
+     "id": 1179264259,
+     "owner": {
+      "login": "garrytan"
+     }
+    }
+   }
+  ],
+  "total_count": 6
+ }
+}

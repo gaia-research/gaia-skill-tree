@@ -1,0 +1,714 @@
+{
+ "repos/aiskillstore/marketplace": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "aiskillstore/marketplace",
+  "id": 1120059050,
+  "owner": {
+   "login": "aiskillstore"
+  },
+  "pushed_at": "2026-11-28T11:57:10Z"
+ },
+ "repos/aiskillstore/marketplace/commits/222b7de26cc50d85e5ae706585e5a231d33b2d36": {
+  "commit": {
+   "message": "refactor: rename plugins/ to skills/ for terminology consistency\n\nDirectory and configuration changes:\n- Rename plugins/ directory to skills/\n- Update marketplace.json: pluginRoot → skillRoot, plugins → skills\n- Update schema: plugins → skills, pluginEntry → skillEntry\n- Update pending/.gitkeep comments\n\nGitHub workflow updates (all 9 files):\n- Update path triggers from plugins/** to skills/**\n- Rename variable names (PLUGIN_* → SKILL_*)\n- Update commit messages and PR titles\n- Update function names and comments\n\nThis aligns the marketplace repository terminology with the\nskillstore project for consistency across the ecosystem.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>"
+  },
+  "files": [
+   {
+    "filename": "skills/01000001-01001110/jira-safe/SKILL.md",
+    "previous_filename": "plugins/01000001-01001110/jira-safe/SKILL.md",
+    "sha": "83814d542c0cb9a53651552be9f3b9d6cfbe67a3",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/01000001-01001110/jira-safe/jira-workflow/SKILL.md",
+    "previous_filename": "plugins/01000001-01001110/jira-safe/jira-workflow/SKILL.md",
+    "sha": "10b54d4e27db1587716155f1118596731d11d5f7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/01000001-01001110/jira-workflow/SKILL.md",
+    "previous_filename": "plugins/01000001-01001110/jira-workflow/SKILL.md",
+    "sha": "10b54d4e27db1587716155f1118596731d11d5f7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0918nobita/chinese-learning-assistant/SKILL.md",
+    "previous_filename": "plugins/0918nobita/chinese-learning-assistant/SKILL.md",
+    "sha": "2256244f5bd479a345fb45eda3a90a424977f020",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0chan-smc/frontend-dev-guidelines/SKILL.md",
+    "previous_filename": "plugins/0chan-smc/frontend-dev-guidelines/SKILL.md",
+    "sha": "5b374f1209f77f09c09d758ba5ea15bc7eb81e39",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0chan-smc/skill-developer/SKILL.md",
+    "previous_filename": "plugins/0chan-smc/skill-developer/SKILL.md",
+    "sha": "f09b6bdeaa342bd97075f7ae099775ad3d146522",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0tarof/create-pr/SKILL.md",
+    "previous_filename": "plugins/0tarof/create-pr/SKILL.md",
+    "sha": "48491dd70a3196cad8f930a0d1f2d46a05870598",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0x6a77/create-svg-from-prompt/SKILL.md",
+    "previous_filename": "plugins/0x6a77/create-svg-from-prompt/SKILL.md",
+    "sha": "70ae5ce55e3d5be6138ef6568825b2e6643e68ce",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0x8506/vibe-security/SKILL.md",
+    "previous_filename": "plugins/0x8506/vibe-security/SKILL.md",
+    "sha": "50edae78102016371160b817b3fa6c0a9d27d98f",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/axe-ios-simulator/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/axe-ios-simulator/SKILL.md",
+    "sha": "83fcc10db65843ec3fa0521cc3fffea6b4ae0d59",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/canton-network-repos/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/canton-network-repos/SKILL.md",
+    "sha": "f3594bb98c3fbd109cf4784d23c565b110f9c878",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/extract-transcripts/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/extract-transcripts/SKILL.md",
+    "sha": "16cc1d393acfa5883b283c9f1a6c55d8df931652",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/gen-env/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/gen-env/SKILL.md",
+    "sha": "d67ce09aa97a5bfb706cc21020c8cf91874d510c",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/go-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/go-best-practices/SKILL.md",
+    "sha": "12d407b80add174d5520d7464432a7c49da04a49",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/linear/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/linear/SKILL.md",
+    "sha": "26a4f1d7cfe49336f865d25efa8068767c6619c2",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/playwright-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/playwright-best-practices/SKILL.md",
+    "sha": "fb5a7243181fe2833f2a85229d72d8f717d35a4c",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/python-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/python-best-practices/SKILL.md",
+    "sha": "a7533a459b5d6e49ccb1fb908e07499b99681bc2",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/react-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/react-best-practices/SKILL.md",
+    "sha": "1d8fc2eac1db1bff7fc960dd2a86246dfa24d4f3",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/tamagui-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/tamagui-best-practices/SKILL.md",
+    "sha": "05fd3498cdb0b5ed049f5069b765db8f46e13494",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/tilt/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/tilt/SKILL.md",
+    "sha": "d3c0bd3b604d9b95d68d9a4b4c5784ad4a97e6c0",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/tmux-processes/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/tmux-processes/SKILL.md",
+    "sha": "ecff033626b4affa8c21eb68ac61f7f2dfd9da1b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/typescript-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/typescript-best-practices/SKILL.md",
+    "sha": "703db2bff0cd55813d85feae0908d5a6784c9eba",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/web-fetch/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/web-fetch/SKILL.md",
+    "sha": "bc75010d52e87f5219c799720d366366f72f164a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/zig-best-practices/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/zig-best-practices/SKILL.md",
+    "sha": "e13cfde51c2df9e6dc6f4597ace81acfe6d46456",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xbigboss/zig-docs/SKILL.md",
+    "previous_filename": "plugins/0xbigboss/zig-docs/SKILL.md",
+    "sha": "3b6563853544f793045bdcdcbf7dfde6280833e0",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/claude-code-debug/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/claude-code-debug/SKILL.md",
+    "sha": "ee4cbfa2866dc9bfafc464029f7e8a6bd1c0a1f8",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/claude-code-headless/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/claude-code-headless/SKILL.md",
+    "sha": "e819cb834944e27d9a5d76a2bdc3c99b3ee153b9",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/claude-code-hooks/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/claude-code-hooks/SKILL.md",
+    "sha": "28a63bcd1f1538b1b9f491e5310e4c6f79bd1b37",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/claude-code-templates/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/claude-code-templates/SKILL.md",
+    "sha": "dd4574499d19c519a9aecb8a482e9dbafea9fd7b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/code-stats/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/code-stats/SKILL.md",
+    "sha": "ff13e975b1396c9827543ea190dbff34b6e99377",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/container-orchestration/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/container-orchestration/SKILL.md",
+    "sha": "560e17f9461bf4a509e55f475cf99e1da661955f",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/data-processing/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/data-processing/SKILL.md",
+    "sha": "ec40018f92e12e76b0f5b742defd4e3323993d1b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/doc-scanner/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/doc-scanner/SKILL.md",
+    "sha": "efbb9022670aceed369abc256ea764f86e3dce0d",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/file-search/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/file-search/SKILL.md",
+    "sha": "2f360db641b5e2342a5dbb3a46ac99953a350e33",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/find-replace/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/find-replace/SKILL.md",
+    "sha": "715580e4c2608ed23470fca60a0f965b9b73528e",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/git-workflow/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/git-workflow/SKILL.md",
+    "sha": "a906164e900065da5c4de4059c0e581e428e4984",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/mcp-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/mcp-patterns/SKILL.md",
+    "sha": "702cb987c185535e5e619962e4bc1f78551afb35",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/project-planner/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/project-planner/SKILL.md",
+    "sha": "fdf09335d309ef3fc536ffd61ac701da999ec020",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-async-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-async-patterns/SKILL.md",
+    "sha": "72c36674a0fedf795af44bd5022cd69e833709cb",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-cli-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-cli-patterns/SKILL.md",
+    "sha": "1e9ded90f8ad8b3280abab51a3318a8cc71ccb10",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-database-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-database-patterns/SKILL.md",
+    "sha": "023ec4babfff49668531ae530246cec3155d1735",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-env/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-env/SKILL.md",
+    "sha": "d75c19dd7df23d9290ecc3ebeddfbc6b1c4b0240",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-fastapi-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-fastapi-patterns/SKILL.md",
+    "sha": "a60130c34350d1bf30e2338cb7c31d19ca8b57d0",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-observability-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-observability-patterns/SKILL.md",
+    "sha": "22acdc1f3d08c3615e6002a638c3ab20571d9fd8",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/.claude-plugin/plugin.json",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/.claude-plugin/plugin.json",
+    "sha": "b9d288e0ed4472ba5db840ffe70e18a4a10e58a1",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/SKILL.md",
+    "sha": "63b803c77146e64a75f04199af57c71e16e17ec6",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/assets/conftest.py.template",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/assets/conftest.py.template",
+    "sha": "7545c941d56380d4b3ea22821ed2c59242fc3dd3",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/assets/pytest.ini.template",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/assets/pytest.ini.template",
+    "sha": "fe15306aa6051d2add58b2b73c241b3dd9a2ae2f",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/marketplace-entry.json",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/marketplace-entry.json",
+    "sha": "958fd07331f65691bdcb392fb342c476e3398218",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/async-testing.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/async-testing.md",
+    "sha": "e27a05cd0c9fa4bafa65563c15dd8138e9498cde",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/coverage-strategies.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/coverage-strategies.md",
+    "sha": "fe92a9948ebb6e7e127cee2f7600aca8b701814b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/fixtures-advanced.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/fixtures-advanced.md",
+    "sha": "b554243022adb3e0022fe0834547ce7a5913a328",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/integration-testing.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/integration-testing.md",
+    "sha": "1ee85a7e503e848e893e771af1f311f0dfd4592d",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/mocking-patterns.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/mocking-patterns.md",
+    "sha": "f93c2beb7afc936eba05010afdd44ca7dae401d5",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/property-testing.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/property-testing.md",
+    "sha": "e3d1671d51867f99c698d76b4763c42ec21ede6d",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/references/test-architecture.md",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/references/test-architecture.md",
+    "sha": "d1b53487bba2756b49e8ae1cada843b41b6b5658",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/scripts/generate-conftest.sh",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/scripts/generate-conftest.sh",
+    "sha": "bd69cdd8c20012037270827f7ca70b7c0bfb0328",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/scripts/run-tests.sh",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/scripts/run-tests.sh",
+    "sha": "4667c1e5f3d743542104bc156a78c8b4b3dd72a6",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-pytest-patterns/skill-report.json",
+    "previous_filename": "plugins/0xdarkmatter/python-pytest-patterns/skill-report.json",
+    "sha": "7d3d2e32febf486ffb747843ac636478b27f96ee",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/python-typing-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/python-typing-patterns/SKILL.md",
+    "sha": "27c7ad1488c3e077a8e5a81f117c1f2d1d8df153",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/rest-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/rest-patterns/SKILL.md",
+    "sha": "47052bd372e0dde3a49bc4a95f30924c0de3d9d7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/security-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/security-patterns/SKILL.md",
+    "sha": "5ef0e40c4058ba8891f6787952a9e83901ae17af",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/sql-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/sql-patterns/SKILL.md",
+    "sha": "69576fa3d9f62f4d698856d3f684d8f00b995c62",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/sqlite-ops/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/sqlite-ops/SKILL.md",
+    "sha": "ed2772cae5b0039a9517393e004886536a662e9b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/structural-search/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/structural-search/SKILL.md",
+    "sha": "56ef61e4d2a13c064e0bbffd4d4a7439e85ce555",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/tailwind-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/tailwind-patterns/SKILL.md",
+    "sha": "50d405d3abadb2d92593d758c8d1b1235edc99b7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/task-runner/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/task-runner/SKILL.md",
+    "sha": "4fe8efb86fc9a57780acb1504ffaa80c39ca9cd5",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/testing-patterns/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/testing-patterns/SKILL.md",
+    "sha": "417688f461af19c179ed5415ca74b994d9ce5119",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xdarkmatter/tool-discovery/SKILL.md",
+    "previous_filename": "plugins/0xdarkmatter/tool-discovery/SKILL.md",
+    "sha": "0bde3dcd30202f2199cad69cea1917102d8e1e2e",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xhiroki/doc-writer/SKILL.md",
+    "previous_filename": "plugins/0xhiroki/doc-writer/SKILL.md",
+    "sha": "1e6ff0e5ec34f12beee8a408bafb2b24044a600f",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xkynz/data-visualization/SKILL.md",
+    "previous_filename": "plugins/0xkynz/data-visualization/SKILL.md",
+    "sha": "b247a8876b10acc85fe1e96407e906d14e8bddd8",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xkynz/memory-bank/SKILL.md",
+    "previous_filename": "plugins/0xkynz/memory-bank/SKILL.md",
+    "sha": "c4937b7df7ec6b29929df448ca2cb3cabffa2d26",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xkynz/pdf-processing/SKILL.md",
+    "previous_filename": "plugins/0xkynz/pdf-processing/SKILL.md",
+    "sha": "7ca9f667ecbb3b7def85675af5e8ac8c6117ab3a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xkynz/python-fastapi/SKILL.md",
+    "previous_filename": "plugins/0xkynz/python-fastapi/SKILL.md",
+    "sha": "cc38201bc9d63c20a034a22e6923572c72123ec1",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xmsc/commit/SKILL.md",
+    "previous_filename": "plugins/0xmsc/commit/SKILL.md",
+    "sha": "4c77bfda8a1dd79a6a5fc17d931d100f8a499acc",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xmsc/create-skill/SKILL.md",
+    "previous_filename": "plugins/0xmsc/create-skill/SKILL.md",
+    "sha": "6a5aa593711f0fd93fa95afe052f63ece1ad58f0",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xmsc/develop/SKILL.md",
+    "previous_filename": "plugins/0xmsc/develop/SKILL.md",
+    "sha": "8a67bef9da1c7c92978d7fef1647562e08a071f4",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xmsc/plan/SKILL.md",
+    "previous_filename": "plugins/0xmsc/plan/SKILL.md",
+    "sha": "ba39286fb0564693636fc84bbb4eca7d6a1a9fbe",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xmsc/review-code/SKILL.md",
+    "previous_filename": "plugins/0xmsc/review-code/SKILL.md",
+    "sha": "7eed9ed31c5b1180ca7c430306ac8ba232a3e291",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xraduan/skill-builder/SKILL.md",
+    "previous_filename": "plugins/0xraduan/skill-builder/SKILL.md",
+    "sha": "ebe03b57597c8b5f7366901885557da239011f61",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/knowledge/SKILL.md",
+    "previous_filename": "plugins/0xrdan/knowledge/SKILL.md",
+    "sha": "3f9306b384943fef68c3701db568911e27ccec30",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/learn-off/SKILL.md",
+    "previous_filename": "plugins/0xrdan/learn-off/SKILL.md",
+    "sha": "f04969ccdcade46d1f367cc50bf9870544aee008",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/learn-on/SKILL.md",
+    "previous_filename": "plugins/0xrdan/learn-on/SKILL.md",
+    "sha": "beeb9bff28d4a027a8360eb185e62b2659ccf6b8",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/learn-reset/SKILL.md",
+    "previous_filename": "plugins/0xrdan/learn-reset/SKILL.md",
+    "sha": "3b561f667e0de9798fb3fb4ef8f1a48956f50525",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/learn/SKILL.md",
+    "previous_filename": "plugins/0xrdan/learn/SKILL.md",
+    "sha": "1ff8d85a481248f406c49e5927253dac3019d18a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/route/SKILL.md",
+    "previous_filename": "plugins/0xrdan/route/SKILL.md",
+    "sha": "e9a24bd3e74afc877b5011067ff3e5d119939928",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xrdan/router-stats/SKILL.md",
+    "previous_filename": "plugins/0xrdan/router-stats/SKILL.md",
+    "sha": "2a2d0bdfbc2ab670394de3d8deb803ec7dbeca16",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/api-skill/SKILL.md",
+    "previous_filename": "plugins/0xsero/api-skill/SKILL.md",
+    "sha": "791fb77cf9ca543dcc9ff266a986b6216b9fe8c7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/architect/SKILL.md",
+    "previous_filename": "plugins/0xsero/architect/SKILL.md",
+    "sha": "7cdde6020dd6355fb70bf218f138ff6cd1b65f94",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/coder/SKILL.md",
+    "previous_filename": "plugins/0xsero/coder/SKILL.md",
+    "sha": "18cdfd6a6c78516943e59fa12a9df95eef86939b",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/docs/SKILL.md",
+    "previous_filename": "plugins/0xsero/docs/SKILL.md",
+    "sha": "0e1cee090e49fe26727a9bf9216cd1f573db8b84",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/explorer/SKILL.md",
+    "previous_filename": "plugins/0xsero/explorer/SKILL.md",
+    "sha": "70e7d03da997aeee1a0ecc9ff77b35078d457b27",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/linear/SKILL.md",
+    "previous_filename": "plugins/0xsero/linear/SKILL.md",
+    "sha": "59a37cec55e6a70b8401dc73f332b95cb8bb9955",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/tester/SKILL.md",
+    "previous_filename": "plugins/0xsero/tester/SKILL.md",
+    "sha": "7f1cd2119b6df3ed531b07f66c0b1d0053333cc9",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/0xsero/vision/SKILL.md",
+    "previous_filename": "plugins/0xsero/vision/SKILL.md",
+    "sha": "e519ea65cf73dd2378b8d232c29b2367b8eac054",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/10k-digital/lovable/SKILL.md",
+    "previous_filename": "plugins/10k-digital/lovable/SKILL.md",
+    "sha": "b7b9e31feafca813221726389ad42413a2ebcf8c",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/10k-digital/yolo/SKILL.md",
+    "previous_filename": "plugins/10k-digital/yolo/SKILL.md",
+    "sha": "2803ed4498b27cb02475cfec5bcf2a85e9e7264f",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/199-biotechnologies/deep-research/SKILL.md",
+    "previous_filename": "plugins/199-biotechnologies/deep-research/SKILL.md",
+    "sha": "c31894156479580484d217d0d56003c0b10266e7",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1bertogit/frontend-design/SKILL.md",
+    "previous_filename": "plugins/1bertogit/frontend-design/SKILL.md",
+    "sha": "600b6db41fac7e2081c7528ec6982960892c819d",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1bertogit/seo-copywriter-pro/SKILL.md",
+    "previous_filename": "plugins/1bertogit/seo-copywriter-pro/SKILL.md",
+    "sha": "9af886ae263d13b33f2481d141b2310d44f2f47a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1gy/creating-pull-requests/SKILL.md",
+    "previous_filename": "plugins/1gy/creating-pull-requests/SKILL.md",
+    "sha": "fb74a3f53b4c527806a945d014bbffef15ee4843",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1gy/implementing-code/SKILL.md",
+    "previous_filename": "plugins/1gy/implementing-code/SKILL.md",
+    "sha": "f258cb80e749f36f24ad2403ebe9cb9772ef9958",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1gy/managing-branches/SKILL.md",
+    "previous_filename": "plugins/1gy/managing-branches/SKILL.md",
+    "sha": "2bb38919d457b4d0ccd0be372410b98597a42658",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1gy/running-tests/SKILL.md",
+    "previous_filename": "plugins/1gy/running-tests/SKILL.md",
+    "sha": "73f5b08759f9c1c862f6755e7a1cb6181844e8b4",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1jehuang/firefox-browser/SKILL.md",
+    "previous_filename": "plugins/1jehuang/firefox-browser/SKILL.md",
+    "sha": "327dba76a66ee1918c50406c98845e51c059c32a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1natsu172/git-analysis/SKILL.md",
+    "previous_filename": "plugins/1natsu172/git-analysis/SKILL.md",
+    "sha": "941a8cd0d2e849da446a6a99533a4269affe1d9e",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/1natsu172/github-pr-best-practices/SKILL.md",
+    "previous_filename": "plugins/1natsu172/github-pr-best-practices/SKILL.md",
+    "sha": "86cf9b84ed0990e4fee107836ca9ab5b33f30dbc",
+    "status": "renamed"
+   }
+  ],
+  "sha": "222b7de26cc50d85e5ae706585e5a231d33b2d36"
+ },
+ "repos/aiskillstore/marketplace/commits?path=skills/0xdarkmatter/python-pytest-patterns/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-01-13T06:32:44Z"
+    },
+    "message": "refactor: rename plugins/ to skills/ for terminology consistency\n\nDirectory and configuration changes:\n- Rename plugins/ directory to skills/\n- Update marketplace.json: pluginRoot → skillRoot, plugins → skills\n- Update schema: plugins → skills, pluginEntry → skillEntry\n- Update pending/.gitkeep comm"
+   },
+   "sha": "222b7de26cc50d85e5ae706585e5a231d33b2d36"
+  }
+ ],
+ "repos/aiskillstore/marketplace/git/blobs/63b803c77146e64a75f04199af57c71e16e17ec6": {
+  "content": "---\nname: python-pytest-patterns\ndescription: \"pytest testing patterns for Python. Triggers on: pytest, fixture, mark, parametrize, mock, conftest, test coverage, unit test, integration test, pytest.raises.\"\ncompatibility: \"pytest 7.0+, Python 3.9+. Some features require pytest-asyncio, pytest-mock, pytest-cov.\"\nallowed-tools: \"Read Write Bash\"\ndepends-on: []\nrelated-skills: [python-typing-patterns, python-async-patterns]\n---\n# Python pytest Patterns\n\nModern pytest patterns for effective testing.\n",
+  "encoding": "utf-8"
+ },
+ "repos/aiskillstore/marketplace/git/trees/main?recursive=1": {
+  "sha": "87f658b0116cc5d90e43487629673ff5008557a7",
+  "tree": [
+   {
+    "path": "skills/0xdarkmatter/python-pytest-patterns/SKILL.md",
+    "sha": "63b803c77146e64a75f04199af57c71e16e17ec6",
+    "type": "blob"
+   },
+   {
+    "path": "skills/89jobrien/tdd-pytest/SKILL.md",
+    "sha": "3f35f20e4fce3fa5c8ecba7001ecedb50366843b",
+    "type": "blob"
+   },
+   {
+    "path": "skills/abdullahmalik17/pytest-mastery/SKILL.md",
+    "sha": "f2b1acbf8da13668eb7c70a1c33d3d501d89fd03",
+    "type": "blob"
+   },
+   {
+    "path": "skills/bossjones/pytest-mock-guide/SKILL.md",
+    "sha": "be2dc8f982d86ba87b0176863d3afb53de833d60",
+    "type": "blob"
+   },
+   {
+    "path": "skills/bossjones/pytest-recording/SKILL.md",
+    "sha": "4d13ef28ab43ce3b3920b24f195ea792040aa4c6",
+    "type": "blob"
+   },
+   {
+    "path": "skills/bossjones/pytest/SKILL.md",
+    "sha": "1e99ce2aae2ff792abad71ead172aeb75393a2b6",
+    "type": "blob"
+   }
+  ],
+  "truncated": true
+ }
+}

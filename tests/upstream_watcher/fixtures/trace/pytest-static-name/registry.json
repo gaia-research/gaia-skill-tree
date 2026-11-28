@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Comprehensive pytest skill covering modern patterns for Python test automation including fixtures, parametrize, async testing, mocking, coverage strategies, integration tests, and conftest organisation for pytest 7.0+ projects.",
+   "id": "0xdarkmatter/pytest-patterns",
+   "level": "1\u2605",
+   "links": {
+    "github": "https://github.com/aiskillstore/marketplace/blob/main/skills/0xdarkmatter/python-pytest-patterns/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}

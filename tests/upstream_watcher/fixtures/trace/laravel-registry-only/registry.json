@@ -1,0 +1,11 @@
+{
+ "records": [
+  {
+   "description": "Guides an AI agent through upgrading a Laravel 12 application to Laravel 13 safely, covering breaking changes, dependency updates, config migrations, and post-upgrade test validation.",
+   "id": "laravel/upgrade-laravel-v13",
+   "installable": false,
+   "level": "1\u2605",
+   "status": "named"
+  }
+ ]
+}

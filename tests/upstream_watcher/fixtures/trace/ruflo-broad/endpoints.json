@@ -1,0 +1,49 @@
+{
+ "repos/ruvnet/ruflo": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "ruvnet/ruflo",
+  "id": 995029641,
+  "owner": {
+   "login": "ruvnet"
+  },
+  "pushed_at": "2026-11-28T07:32:51Z"
+ },
+ "repos/ruvnet/ruflo/git/trees/main?recursive=1": {
+  "sha": "df1204f53829568e59da0f69f637bd97905f4b24",
+  "tree": [
+   {
+    "path": ".agents/skills/agentdb-advanced/SKILL.md",
+    "sha": "298845ea470337ae4ff684adaceab33bc8d0e172",
+    "type": "blob"
+   },
+   {
+    "path": ".claude/skills/agentdb-advanced/SKILL.md",
+    "sha": "1caa8bc88bf02a40495b0fed404d6c7af1542d83",
+    "type": "blob"
+   },
+   {
+    "path": ".claude/skills/browser/SKILL.md",
+    "sha": "4f0b216e5a8fa928c23a41378da241f8da4a1703",
+    "type": "blob"
+   },
+   {
+    "path": "v3/@claude-flow/browser/skills/browser/SKILL.md",
+    "sha": "4f0b216e5a8fa928c23a41378da241f8da4a1703",
+    "type": "blob"
+   },
+   {
+    "path": "v3/@claude-flow/cli/.claude/skills/agentdb-advanced/SKILL.md",
+    "sha": "1caa8bc88bf02a40495b0fed404d6c7af1542d83",
+    "type": "blob"
+   },
+   {
+    "path": "v3/@claude-flow/cli/.claude/skills/browser/SKILL.md",
+    "sha": "4f0b216e5a8fa928c23a41378da241f8da4a1703",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ }
+}

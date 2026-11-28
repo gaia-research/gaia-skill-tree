@@ -1,0 +1,357 @@
+{
+ "repos/mattpocock/skills": {
+  "archived": false,
+  "default_branch": "main",
+  "fork": false,
+  "full_name": "mattpocock/skills",
+  "id": 1148788086,
+  "owner": {
+   "login": "mattpocock"
+  },
+  "pushed_at": "2026-11-27T17:07:54Z"
+ },
+ "repos/mattpocock/skills/commits/221ffca96736afefdc08ca7cf0b3965e9ea83f41": {
+  "commit": {
+   "message": "feat: Add new skills and templates for domain modeling, bug diagnosis, and architectural improvement\n\n- Introduced a human-in-the-loop script for bug diagnosis to capture user feedback.\n- Created ADR and CONTEXT formats to standardize architectural decision records and domain context documentation.\n- Developed a domain modeling skill to refine terminology and maintain a shared language.\n- Enhanced the improve-codebase-architecture skill to provide visual reports and deepening opportunities.\n- Consolidated grilling and handoff skills for better user interaction and documentation.\n- Updated existing skills to improve clarity and consistency in descriptions and functionality."
+  },
+  "files": [
+   {
+    "filename": "skills/engineering/codebase-design/SKILL.md",
+    "patch": "@@ -0,0 +1,114 @@\n+name: codebase-design",
+    "sha": "db1f10ab40b52fd38058d48ab7f69876bd888f1a",
+    "status": "added"
+   },
+   {
+    "filename": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "patch": "@@ -1,13 +1,13 @@\n-name: diagnose\n+name: diagnosing-bugs",
+    "previous_filename": "skills/engineering/diagnose/SKILL.md",
+    "sha": "31b3cdaae0d39af251f27aba9a99577c68f29e5a",
+    "status": "renamed"
+   },
+   {
+    "filename": "skills/engineering/domain-modeling/SKILL.md",
+    "patch": "@@ -0,0 +1,74 @@\n+name: domain-modeling",
+    "sha": "221af0db233184f7b0094b7524ddd919b27ca595",
+    "status": "added"
+   },
+   {
+    "filename": "skills/engineering/grill-with-docs/SKILL.md",
+    "patch": "@@ -1,88 +1,10 @@\n name: grill-with-docs",
+    "sha": "634f7da5fa647dfb2c4f28510f1d25e8d9c80517",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "patch": "@@ -1,38 +1,23 @@\n name: improve-codebase-architecture\n@@ -50,7 +35,7 @@ Write a self-contained HTML file to the OS temp directory so nothing lands in th\n@@ -61,7 +46,7 @@ For each candidate, the same template as before, but rendered as a card:\n@@ -71,11 +56,11 @@ Do NOT propose interfaces yet. After the file is written, ask the user: \"Which o",
+    "sha": "a79b493ea386d537208beacc41ad26336da257eb",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/prototype/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: prototype",
+    "sha": "ddebc187ed68bae0e90f3aa6dab3f9a8740ced3a",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "patch": "@@ -1,6 +1,6 @@\n name: setup-matt-pocock-skills\n@@ -60,7 +60,7 @@ Default: each role's string equals its name. Ask the user if they want to overri",
+    "sha": "1e069753ab80bf9942fd47bea61712d35106ca66",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/tdd/SKILL.md",
+    "sha": "54f486264cdcde46eced05924f7c0cb1d291e6ca",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/to-issues/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: to-issues",
+    "sha": "9b7dec9e234e5f26c454504b1b6b52bd93760470",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/to-prd/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: to-prd",
+    "sha": "6844b17858bc7bf64a750fcf5472b46c041ff0ab",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/triage/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: triage\n@@ -66,7 +67,7 @@ Show counts and a one-line summary per issue. Let the maintainer pick.",
+    "sha": "145a98f2d4d74693e16ea66fc54d2145006f3c0d",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/engineering/zoom-out/SKILL.md",
+    "patch": "@@ -1,6 +1,6 @@\n name: zoom-out",
+    "sha": "8cc007c4f5928bcf0e265410ebc39518bfa94505",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/caveman/SKILL.md",
+    "patch": "@@ -1,10 +1,7 @@\n name: caveman",
+    "sha": "9b0fc8bb1063ae7feaf83d21310b61ba9be00c4b",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/grill-me/SKILL.md",
+    "patch": "@@ -1,10 +1,7 @@\n name: grill-me",
+    "sha": "7ea10d6caabf92e2e4e1dea141788c544c61b80b",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/grilling/SKILL.md",
+    "patch": "@@ -0,0 +1,10 @@\n+name: grilling",
+    "sha": "68c768eac02d5cb0c0acb00e51074db5dc8391f4",
+    "status": "added"
+   },
+   {
+    "filename": "skills/productivity/handoff/SKILL.md",
+    "patch": "@@ -2,6 +2,7 @@\n name: handoff",
+    "sha": "ec762d97a70ec7474893671aa1a51ef209a1be0a",
+    "status": "modified"
+   },
+   {
+    "filename": "skills/productivity/write-a-skill/SKILL.md",
+    "patch": "@@ -1,6 +1,7 @@\n name: write-a-skill",
+    "sha": "4f085e51025d7fe0f7f41d3913af6486f2adf660",
+    "status": "modified"
+   }
+  ],
+  "sha": "221ffca96736afefdc08ca7cf0b3965e9ea83f41"
+ },
+ "repos/mattpocock/skills/commits?path=skills/engineering/diagnose/SKILL.md&sha=main&per_page=100": [
+  {
+   "commit": {
+    "author": {
+     "date": "2026-05-31T15:47:36Z"
+    },
+    "message": "feat: Add new skills and templates for domain modeling, bug diagnosis, and architectural improvement\n\n- Introduced a human-in-the-loop script for bug diagnosis to capture user feedback.\n- Created ADR and CONTEXT formats to standardize architectural decision records and domain context documentation.\n"
+   },
+   "sha": "221ffca96736afefdc08ca7cf0b3965e9ea83f41"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-04-28T15:33:37Z"
+    },
+    "message": "Add setup-matt-pocock-skills; rename github-triage to triage; migrate engineering skills to vague prose\n\nEngineering skills no longer hard-code GitHub or specific label strings.\nA new setup skill scaffolds an `## Agent skills` block in\nAGENTS.md/CLAUDE.md plus `docs/agents/` so each repo can declare"
+   },
+   "sha": "7afa86d3a5dd96edde06ffa014e16c64e733681e"
+  },
+  {
+   "commit": {
+    "author": {
+     "date": "2026-04-28T08:42:34Z"
+    },
+    "message": "Add new skills for TDD, issue management, PRD creation, and productivity tools\n\n- Introduced TDD skills including deep modules, interface design, mocking, refactoring, and testing guidelines.\n- Added skills for breaking plans into GitHub issues and creating PRDs from conversation context.\n- Implemen"
+   },
+   "sha": "62f43a18177be6ec82da242e59ffbc490a4c22ea"
+  }
+ ],
+ "repos/mattpocock/skills/git/blobs/d039541ddd1c46e6ddbd662fe99d49b686fc5e12": {
+  "content": "---\nname: diagnosing-bugs\ndescription: Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.\n---\n# Diagnosing Bugs\n\nA discipline for hard bugs. Skip phases only when explicitly justified.\n",
+  "encoding": "utf-8"
+ },
+ "repos/mattpocock/skills/git/trees/main?recursive=1": {
+  "sha": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+  "tree": [
+   {
+    "path": "skills/engineering/ask-matt/SKILL.md",
+    "sha": "4bfeeb61dae548b8b7754c4fba7bd40ab3926099",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/code-review/SKILL.md",
+    "sha": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/codebase-design/SKILL.md",
+    "sha": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/domain-modeling/SKILL.md",
+    "sha": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/grill-with-docs/SKILL.md",
+    "sha": "62b9efb6f991d1b229adee7506962f13ced0c499",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/implement-spec/SKILL.md",
+    "sha": "73d36c23958bd04423ba3ded1c90ff0d0b858b72",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/implement/SKILL.md",
+    "sha": "bd49e472984c7b99aac40286fdae749bb955a842",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "sha": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/pr/SKILL.md",
+    "sha": "84dd4fb2f068e9f6282690235d20dd505b418119",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/prototype/SKILL.md",
+    "sha": "a0044501fe0d385b4d8575b610188ede9b236ccf",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/research/SKILL.md",
+    "sha": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/retro/SKILL.md",
+    "sha": "12149acf2dd23b4514dec57b04a6293eaa1352fa",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "sha": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/tdd/SKILL.md",
+    "sha": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/to-spec/SKILL.md",
+    "sha": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/to-tickets/SKILL.md",
+    "sha": "147b9df336c95e960ea8c3b579c778114e57ce42",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/triage/SKILL.md",
+    "sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/wayfinder/SKILL.md",
+    "sha": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31",
+    "type": "blob"
+   },
+   {
+    "path": "skills/engineering/wizard/SKILL.md",
+    "sha": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/chief-of-staff/SKILL.md",
+    "sha": "d823bf86956c570f74545e93b77b25338b437671",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/claude-handoff/SKILL.md",
+    "sha": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/loop-me/SKILL.md",
+    "sha": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+    "sha": "7e30047eaeda175de5d93886596a37baf365bb90",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/software-factory/SKILL.md",
+    "sha": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-beats/SKILL.md",
+    "sha": "3d3b25b605491adc5c62ae5423127717a94b9632",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-fragments/SKILL.md",
+    "sha": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+    "type": "blob"
+   },
+   {
+    "path": "skills/in-progress/writing-shape/SKILL.md",
+    "sha": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+    "sha": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+    "sha": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/scaffold-exercises/SKILL.md",
+    "sha": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+    "type": "blob"
+   },
+   {
+    "path": "skills/misc/setup-pre-commit/SKILL.md",
+    "sha": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/grill-me/SKILL.md",
+    "sha": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/grilling/SKILL.md",
+    "sha": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/handoff/SKILL.md",
+    "sha": "a224edc643a20ddb989f9bca1547440169159810",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/teach/SKILL.md",
+    "sha": "493fa3bae0dada971c4dfb965790e56920b1dced",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/to-questionnaire/SKILL.md",
+    "sha": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/wait-what/SKILL.md",
+    "sha": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+    "type": "blob"
+   },
+   {
+    "path": "skills/productivity/writing-for-agents/SKILL.md",
+    "sha": "a37608daf6e835e767deecfb498facecaaba82ba",
+    "type": "blob"
+   }
+  ],
+  "truncated": false
+ }
+}

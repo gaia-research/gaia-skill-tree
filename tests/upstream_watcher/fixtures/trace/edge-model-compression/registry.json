@@ -1,0 +1,13 @@
+{
+ "records": [
+  {
+   "description": "Applies pruning, quantization, distillation, and architecture search to optimize models for edge deployment.",
+   "id": "majiayu000/edge-model-compression",
+   "level": "2\u2605",
+   "links": {
+    "github": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md"
+   },
+   "status": "named"
+  }
+ ]
+}
