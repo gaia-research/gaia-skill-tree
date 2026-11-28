@@ -272,6 +272,64 @@ Description staleness, if a maintainer feels it, is refreshed via a normal `revi
 
 See [Deprecation policy](#deprecation-policy--freeze-dont-delete).
 
+### F9. Trace ledger (all named skills, read-only)
+
+**Decision: a read-only trace lane beside the watcher, not inside its issue writer.** The watcher covers suites with releases (F1, F2). The trace covers **every named skill** with a `links.github`, emits a ledger that closeouts and Steward read, and adds **zero GitHub writes**. It never imports `issuer`, `batch`, `repository_batch`, `staging` or `approval`, and it does not touch `upstream-watcher.yml`, `upstream-approve.yml` or `upstream-reject.yml`. Code: `scripts/upstream_watcher/trace*.py`; usage: [`scripts/upstream_watcher/README.md`](../../scripts/upstream_watcher/README.md#upstream-trace-ledger-f9).
+
+**Evidence kinds.** G1 repo identity (`GET /repos`, the redirect and the stable `id`), G2 tree fact (one recursive tree per repo), G3 file history (`commits?path=` plus commit `files[]` with `status` and `previous_filename`), G4 frontmatter `name:` (by blob SHA, cached forever), T1 commit and `.changeset` text, T2 owner-scoped code search, A1 advisory (Jev or Luna). Only G1 to G4 can make a verdict `proven`.
+
+**Precedence.** Removal is concluded only after every identity and rename probe is negative:
+
+```
+repo identity (G1) -> ref (G1/G2) -> path present at HEAD (G2)
+ -> history chain: renamed or moved, up to 5 hops (G3)
+ -> same-commit add with the same name (G3+G4)
+ -> explicit replacement wording (T1, positive and non-negated)
+ -> same-owner cross-repo match (T2+G2+G4)
+ -> removal (G3) -> unexplained absence (probe clock)
+```
+
+**Classes.**
+
+| # | Class | Proof | Traps checked |
+|---|---|---|---|
+| C0 | `ok` (and `stale-pin`) | path present at the linked ref; name matches the slug | a pin present at its tag but absent at HEAD is `stale-pin` (info), not a removal |
+| C1 | `content-changed` | same path, blob SHA differs from the previous ledger | a counter, not a judgment |
+| C2 | `path-moved` | G3 `renamed` with `previous_filename` == recorded path; new path at HEAD; same name | folder move without a file-level rename drops to strong; moves into `deprecated/`, `archive/`, `in-progress/`, `test/`, `fixtures/` become C7 |
+| C3 | `skill-renamed` | as C2 with a changed `name:`, or a commit patch changing `name:` from the slug in place | a static name mismatch is C11, not a rename |
+| C4 | `repo-transferred` | the old name redirects and the returned `id` matches the first-seen id | a different id (recreated repo) or a redirect to a fork is not a transfer; attribution is not changed |
+| C5 | `cross-repo-move` | removal, plus a same-owner repo holding `<old-dir>/SKILL.md` | fixtures, examples, vendor, forks, other owners and aggregators; never proven |
+| C6 | `removed-replaced` | removal plus a positive succession phrase after the slug and the target after the phrase, target present at HEAD | negation guard (`nothing replaces`, `no replacement`, `not replaced`, `without replacement`, `no successor`, `no longer needed`) |
+| C7 | `removed` | removal with C2, C3, C5 and C6 negative | split renames by directory name; a commit with an omitted file list is an inferred removal |
+| C8 | `repo-archived` | `archived: true` | archived repos still install |
+| C9 | `new-upstream-component` | a `<slug>/SKILL.md` under the suite's derived component root that no component or record lists | retired buckets, registry-present and alias-suspect slugs (`prechecks.registry_state`) |
+| C10 | `link-too-broad` | repo-root link, or a SKILL.md path shared by records | suites are exempt (Star Bar); divergent mirrors hold; one candidate with `name == slug` is proven |
+| C11 | `name-mismatch-static` | name differs and no read commit changed it | keeps C3 honest |
+| C12 | `untracked` | no `links.github` | no source is ever guessed |
+| C13 | `ref-missing` | the linked ref answers 404 | the pin may be deliberate |
+| C14 | `repo-unreachable` / `path-vanished-unexplained` | 404 with no redirect, or absence with no history | a single 404 is `observing`; 429, 5xx and rate-limited 403 are unknown and become `unobserved` |
+
+**Autonomy.** Hard gates first: a frozen skill (`gaia_cli.frozen.frozenIds`, never `installable: false`), a tier below proven, an unknown read or a spent budget force `info`. A frozen row whose evidence says it is alive (C2, C3, C4) carries `frozenConflict: true`, information only.
+
+| Class | Autonomy | Prepared route |
+|---|---|---|
+| C2, C3, C4 proven; C10 with one `name == slug` candidate (non-suite) | **auto-propose** | `gaia dev update-named <id> --github-link <blob-url>`; a C3 rename and a C4 attribution or `upstream.repo` repoint stay held suggestions |
+| C5, C6, C7, C13; C10 with several candidates; C14 after t0, +24h and +72h | **hold** | prepared, never run: relink candidate, `gaia dev freeze`, intake candidate |
+| C9 | **hold** as an intake candidate | intake YAML stub (`gaia push --from-file` or the form, never `gaia dev add`); a suite listing fewer than half of the folders under its root gets one `info` summary row instead |
+| C0, C1, C8, C11, C12, stale-pin, suite C10, C14 before +72h | **info** | none |
+
+The plan (`upstream-trace-plan.json`) carries only auto-propose rows, as argv lists, and only the verb `update-named --github-link`. No class proposes `calibrate`, `evidence`, `rm-evidence` or `--origin`; a relink changes no merit input, so TM and Origin do not move. A Verifier runs the plan on a `review/meta/` branch after `verify_preconditions` re-checks each entry (link unchanged, not frozen at the execution ref, path present with the traced blob SHA), then runs `gaia dev docs` and `build_docs.py --check`; a human merges.
+
+**State.** Correctness is stateless: every proven verdict comes from reads in the same run. The previous ledger is optional memory for the blob-name cache, C1 deltas, first-seen repository ids and the C14 probe clock (`challenge_watch.process_availability_probe`). Losing it is conservative: clocks restart at t0.
+
+**Where it runs.** `.github/workflows/upstream-trace.yml` is `workflow_dispatch` only (`contents: read`, `actions: read`); the weekly cron stays commented out until the founder reviews one dispatch run. The closeout pre-step runs `python -m scripts.upstream_watcher.trace --ref origin/<integration-branch> --previous <last ledger> --out <closeout-dir>/upstream/` first, before holds are drafted. `--steward-manifest` writes `.gaia/upstream-watcher/trace-<date>.json`, which Steward's `UpstreamWatcherSensor` reads as `upstream_drift` (hold and auto rows `unresolved`, info rows `up_to_date`).
+
+**Cost.** Grouped by repository: one repo read and one recursive tree per repository, blob reads only for SHAs not in the previous ledger's cache, history only for vanished paths and name mismatches. `--max-requests` (default 800) marks unfinished rows `unobserved`, never `ok` or `removed`. Code search: at most 10 calls a run, 7 seconds apart.
+
+**Jev.** Optional and offline by default (`--jev off`). With `--jev live` (closeout pre-step only, local budget ledger) removal-family rows below proven and auto-proposed renames get a lineage question; at 0.75 or more the answer is recorded next to the evidence and can only **lower** autonomy (a confident disagreement with a proven rename drops it to hold). It never raises a hold, never chooses a freeze and never names a successor outside the deterministic candidates. Below the threshold, uncertain, offline or out of budget, the row gets a `worker-luna-high` handoff packet (`worker-luna-xhigh` for cross-repo attribution).
+
+**Phase 2 (founder-gated, after #2526).** Sub-suite C9 rows may ride the repository envelope using the trace's derived component root (no schema change). Relinks could follow the `upstream-approve.yml` pattern (a label on a trace issue, a workflow runs the plan on `review/meta/upstream-trace-<date>`, draft PR), which needs `issues: write` and the same custody decision #2526 raised.
+
 ---
 
 ## Data model
@@ -703,6 +761,8 @@ Mutates `links.github`, appends a timeline event. Used when link liveness detect
 
 **Not V1 core**, but the watcher will surface cases that need it. Implement alongside the watcher if trivial; defer to V1.1 if not.
 
+**Status (F9, 2026-11-28): not built.** No `gaia dev relink` verb exists on `main`. The trace ledger's plan uses the working equivalent, `gaia dev update-named <id> --github-link <blob-url>`, which already checks the blob format and refuses frozen skills, and carries the ledger `rowDigest` as its receipt in the PR body. See Known limit L-6.
+
 ---
 
 ## Bootstrap protocol
@@ -799,6 +859,10 @@ Recorded in the round-5 remediation (C9, 2026-10-22). None of these is coded in 
 - **L-3. A tag that moves backwards is proposed as an update.** `compute_finding` reports any stored version that differs from the live tag as an update, so a re-pointed or older tag opens an umbrella for a version below the one recorded. The approval is human-gated, so nothing is applied automatically.
 - **L-4. A rate-limited link check is recorded as a broken link.** `check_component_liveness` records every non-2xx HEAD status, so a 429 or a 403 from `raw.githubusercontent.com` becomes a hashed `linkLiveness` row. Only a network error is excluded (L2). The umbrella then changes, and an approval resets, until the row clears. The status is visible in the row.
 - **L-5. A child closed without a disposition leaves its row unresolved.** M6 keeps such a row unresolved and carried forward, with the note `child closed without a disposition`. The umbrella therefore stays open, and its approval PR says `Refs`, not `Fixes`, until a human labels the child `upstream:rejected` or the candidate becomes registry-present.
+
+- **L-6. The trace's relink has no receipt in the timeline (F9).** `gaia dev relink` does not exist, and `gaia dev update-named --github-link` logs a generic `note` event and drops `--notes` for link changes, so the ledger `rowDigest` lives in the PR body, not in the record's timeline. `update-named` also does not check that the new URL resolves; the plan's `verify_preconditions` re-reads it right before each call.
+- **L-7. The trace's name history is bounded (F9).** For a present path whose name differs from the slug, the trace reads the path's commit list and at most three commit details (the two newest and the oldest listed), each at most two pages of files. A rename buried deeper is reported as C11 (`name-mismatch-static`, info), never as a removal.
+- **L-8. A commit whose file list GitHub omits is an inferred removal (F9).** When the newest commit that touched a now-absent path lists no files (a very large diff, such as a metadata-only rewrite), the trace infers the removal, flags `removal-inferred`, keeps the tier at strong and still checks rename and cross-repo candidates. It is always a hold.
 
 ## Founder lock reconciliation (#2283 C1–C4)
 

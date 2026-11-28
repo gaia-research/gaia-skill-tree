@@ -120,6 +120,62 @@ The workflow's scheduled path reads the repository variable `GAIA_CHALLENGE_WATC
 
 ---
 
+## Upstream trace ledger (F9)
+
+A read-only trace of **every** named skill's `links.github` (the watcher above covers only suites with releases).
+It classifies each row (rename, move, transfer, removal, replacement, new component, too-broad link...) with
+evidence, a confidence tier, an autonomy level and, where allowed, a prepared CLI command. It writes nothing to
+GitHub or to the registry. Design: [`docs/agents/upstream-watcher.md` § F9](../../docs/agents/upstream-watcher.md#f9-trace-ledger-all-named-skills-read-only).
+
+```bash
+# Closeout pre-step: run this FIRST, before any hold is drafted.
+PYTHONPATH=src:. python -m scripts.upstream_watcher.trace \
+  --ref origin/<integration-branch> \
+  --previous <last upstream-trace-ledger.json> \
+  --out founder/reports/<closeout>/upstream/
+
+# A few skills only
+PYTHONPATH=src:. python -m scripts.upstream_watcher.trace --ref origin/main --out /tmp/trace \
+  --skill mattpocock/diagnose --skill santifer/career-ops
+
+# Offline, from recorded fixtures (what the tests use)
+PYTHONPATH=src:. python -m scripts.upstream_watcher.trace --out /tmp/trace \
+  --registry-root <dir holding registry/named> --transport fixture:tests/upstream_watcher/fixtures/trace
+```
+
+Flags: `--ref` (default: the working tree), `--registry-root` (default `.`), `--out`, `--previous`, `--skill`
+(repeatable), `--transport live|fixture:DIR`, `--max-requests` (default 800; unfinished rows become
+`unobserved`), `--jev off|live` (default off: Luna handoff packets only), `--jev-state-dir` (default
+`~/.gaia/jev`), `--steward-manifest [PATH]` (default `.gaia/upstream-watcher/trace-<date>.json`), `--as-of ISO`
+(virtual clock). Exit codes: `0` written, `1` bad arguments, `3` registry unreadable. Unknown reads for one
+repository never fail the run.
+
+Outputs in `--out`:
+
+| File | Contents |
+|---|---|
+| `upstream-trace-ledger.json` | `gaia-upstream-trace/v1`: header, counts, one row per named skill (plus C9 component rows), blob cache, self-digest |
+| `upstream-trace-plan.json` | auto-propose rows only: `gaia dev update-named <id> --github-link <url>` argv plus preconditions; receipt = `rowDigest` |
+| `upstream-trace.md`, `upstream-trace.html` | the closeout packet grouped by autonomy, then class (local files) |
+
+Running the plan (a Verifier, on a `review/meta/` branch): for each entry call
+`trace_propose.verify_preconditions(entry, transport, registry_root)` and skip any entry with a failure, run the
+argv, then `gaia dev docs`, commit the deterministic Class S set, and `python scripts/build_docs.py --check`. Cite
+the receipts in the PR body (L-6). Holds stay with the Lead: freezes, renames, attribution, new components
+(through intake) and C14 unavailability.
+
+Dispatch in CI: **Actions -> Upstream Trace Ledger -> Run workflow** (`contents: read`, `actions: read`; the weekly
+cron is commented out pending the founder's decision). The artifact `upstream-trace-ledger` is kept 90 days and is
+the next run's `--previous`.
+
+Modules: `trace.py` (CLI and observer), `trace_github.py` (live and fixture transports, request budget),
+`trace_classify.py` (pure classifier, autonomy, proposals), `trace_ledger.py` (memory, probe clock, digest,
+packets, Steward manifest), `trace_propose.py` (plan and execution-time re-check), `trace_lineage.py` (Jev
+lineage advisory and Luna handoff). Tests: `tests/upstream_watcher/test_trace_*.py` on fixtures recorded from the
+November closeout cases (`tests/upstream_watcher/fixtures/trace/`).
+
+---
+
 ## Module layout
 
 ```
@@ -138,6 +194,12 @@ scripts/upstream_watcher/
 ├── records.py            # Records mode: full batch rows in watcher-authored record comments, written per generation
 ├── prechecks.py          # Registry, tracked and prior-disposition checks for candidate rows
 ├── live.py               # GitHub access for the planner: paginated LISTs, comments, fail-closed errors
+├── trace.py              # F9 trace ledger CLI and observer (read-only, every named skill)
+├── trace_github.py       # F9 live and fixture transports with a request budget
+├── trace_classify.py     # F9 pure classifier: classes C0 to C14, autonomy, proposals
+├── trace_ledger.py       # F9 memory, probe clock, digest, Markdown/HTML packet, Steward manifest
+├── trace_propose.py      # F9 relink plan (update-named --github-link only) and execution-time re-check
+├── trace_lineage.py      # F9 Jev lineage advisory (can only lower autonomy) and Luna handoff
 ├── tests/
 │   ├── test_upstream_watcher.py  # Unit tests for suite watcher (all API calls mocked)
 │   ├── test_challenge_watch.py   # Watch policy (explicit TEST-only admission)
