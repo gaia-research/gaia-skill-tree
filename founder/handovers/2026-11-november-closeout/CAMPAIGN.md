@@ -365,6 +365,23 @@ Lead reading, applied:
 - **The five grade-clamped 1★ rows stay in the public ledger/leaderboard JSON.** Generators unchanged; the pages keep not drawing them.
 - **Rive (#2483) and Blender (#2463) paused as open issues** for the founder to continue later; resume notes posted on both issues. Their delivered assets stay merged in cosmetics.
 
+**2026-11-28 08:55 PST, in session (founder back briefly):**
+
+> Great work so far. Decomission Fable on Atlas lane since website work has landed. All follow-ups go to your in-harness agents. Pi team is out, wait for it rather than take over. 
+>
+> For release, hold on until full closeout is done, and do a Major release using the canonical skill /gaia-release complete with changelog and pypi publishing.
+>
+> Steward follow through still goes to pi team.
+>
+> Share card issue needs resolving during the closeout. Use the workflow to regenerate, authorized to do it quickly and land on main before anything else. Good idea to check badges as well for discrepancies, possibly with a simple sonnet just to finish right away (again, public facing so I ld rather expedite)
+
+Lead reading, applied:
+- **Atlas (Fable 5.2, `nov-atlas`) is decommissioned:** session archived and closed. Website follow-ups go to the Lead's in-harness subagents (Opus/Sonnet/Haiku, effort low/medium/high, never xhigh).
+- **Phase II stays with the Pi team.** The Lead waits for its 10:24 window reset rather than taking Phase II over. Steward follow-through (HOLD-078..080 and the other Steward holds) also stays with the Pi team.
+- **Release held.** Auto-release PR #2554 (v9.5.2) is not merged. After the full closeout (Phase II sealed after the 2026-12-01 cutoff, Phase III done), the Lead cuts a **major** release with `/gaia-release`, with changelog and PyPI publishing.
+- **Share cards: authorized to fix quickly and land on `main` first, ahead of anything else.** Regenerate the card SVGs in the new design, and rasterize them with `og-png-regen.yml` (sharp/librsvg), dispatched on a branch because a direct push to `main` is blocked. The Lead reads the profile-page `og:image` defect (#2555: relative URL, arbitrary card) as part of "the share card issue". The workflow file itself (HOLD-079) is Steward work and is not changed here.
+- **Badges: authorized to check and refresh now** with a Sonnet subagent, as an `infra/badge-*` PR to `main`; this answers HOLD-085 ("refresh badges via infra/badge-* PR for founder review"), and the founder asked to expedite it. Public-facing: the Lead still looks at the rendered result before merging.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
