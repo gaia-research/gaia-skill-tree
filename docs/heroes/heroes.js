@@ -620,7 +620,7 @@
     // data-share-level / data-share-type feed hero-share.js so the shared
     // plaque carries this skill's real rank and type instead of guessing them
     // back out of the rendered stats row.
-    html += '<button class="hero-card__share" data-share-handle="' + esc(handle) + '" data-share-skill="' + esc(skillId) + '" data-share-branch="' + esc(branch) + '" data-share-level="' + esc(contributor.topSkill.level || '') + '" data-share-type="' + esc(contributor.topSkill.type || 'basic') + '">';
+    html += '<button class="hero-card__share" data-share-handle="' + esc(handle) + '" data-share-skill="' + esc(skillId) + '" data-share-branch="' + esc(branch) + '" data-share-level="' + esc(contributor.topSkill.level || '') + '" data-share-type="' + esc(contributor.topSkill.type || 'basic') + '" data-share-name="' + esc(contributor.topSkill.name || '') + '" data-share-origin="' + (contributor.topSkill.origin ? 'true' : 'false') + '" data-share-rank-word="' + esc(contributor.topSkill.rankWord || '') + '">';
     html += '<svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#link"></use></svg>';
     html += 'Share plaque';
     html += '</button>';
@@ -1144,6 +1144,13 @@
 
   // ── Main init ─────────────────────────────────────────────────
   function init() {
+    var switchWorld = document.getElementById('heroesViewYggdrasil');
+    if (switchWorld) switchWorld.addEventListener('click', function () {
+      if (window.GaiaTreeLens && window.GaiaTreeLens.setWorld('yggdrasil')) {
+        var heading = document.querySelector('#heroesGallery .heroes-header__title');
+        if (heading) heading.focus();
+      }
+    });
     initFirstLoadReveal();
     var container = document.getElementById('heroesStages');
     if (!container) return;

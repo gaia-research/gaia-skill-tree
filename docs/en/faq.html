@@ -15,86 +15,36 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    .page-title { font-family: 'EB Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 500; line-height: 1.2; margin-bottom: 0.75rem; color: var(--text, var(--ink)); }
+    .page-lead { font-size: 1.05rem; color: var(--muted, var(--ink-3)); max-width: 580px; line-height: 1.65; margin-bottom: 2.5rem; }
 
-    body {
-      background: var(--bg, #030712);
-      color: var(--text, #e2e8f0);
-      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    a { color: var(--tier-basic, #38bdf8); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Nav ── */
-    .docs-nav {
-      border-bottom: 1px solid var(--border, #1e293b);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      height: 52px;
-      position: sticky;
-      top: 0;
-      background: rgba(3, 7, 18, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-    .nav-logo { font-family: 'EB Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; color: var(--text, #e2e8f0); letter-spacing: .02em; }
-    .nav-logo span { color: var(--rank-5); }
-    .nav-sep { color: var(--muted, #64748b); font-size: 0.85rem; }
-    .nav-crumb { font-size: 0.82rem; color: var(--muted, #64748b); }
-    .nav-crumb:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .nav-crumb.current { color: var(--text, #e2e8f0); }
-    .nav-spacer { flex: 1; }
-    .nav-version { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted, #64748b); padding: 0.2rem 0.5rem; border: 1px solid var(--border, #1e293b); border-radius: 4px; }
-
-    /* ── Layout ── */
-    .page-layout { display: grid; grid-template-columns: 220px 1fr; max-width: 1120px; margin: 0 auto; }
-
-    /* ── Sidebar ── */
-    .sidebar { position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto; padding: 2rem 0 2rem 1.5rem; border-right: 1px solid var(--border, #1e293b); scrollbar-width: thin; scrollbar-color: var(--border, #1e293b) transparent; }
-    .sidebar-group { margin-bottom: 1.75rem; }
-    .sidebar-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted, #64748b); margin-bottom: 0.5rem; }
-    .sidebar-links { list-style: none; display: flex; flex-direction: column; gap: 0.1rem; }
-    .sidebar-links a { display: block; padding: 0.25rem 0.6rem; font-size: 0.84rem; color: var(--muted, #64748b); border-radius: 4px; transition: color 0.15s, background 0.15s; }
-    .sidebar-links a:hover { color: var(--text, #e2e8f0); background: rgba(255,255,255,0.04); text-decoration: none; }
-    .sidebar-links a.active { color: var(--tier-basic, #38bdf8); background: rgba(56,189,248,0.07); }
-
-    /* ── Main ── */
-    .main-content { padding: 2.5rem 3rem 4rem 3rem; max-width: 820px; min-width: 0; }
-    .page-title { font-family: 'EB Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 500; line-height: 1.2; margin-bottom: 0.75rem; color: var(--text, #e2e8f0); }
-    .page-lead { font-size: 1.05rem; color: var(--muted, #64748b); max-width: 580px; line-height: 1.65; margin-bottom: 2.5rem; }
-
-    /* ── Category header ── */
     .cat-header {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: .12em;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border, #1e293b);
+      border-bottom: 1px solid var(--border, var(--line));
       margin-bottom: 0.25rem;
       margin-top: 3rem;
     }
     .cat-header:first-of-type { margin-top: 0; }
 
-    /* ── FAQ items ── */
     .faq-list { display: flex; flex-direction: column; gap: 0; }
     .faq-item {
-      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+      border-bottom: 1px solid var(--line);
     }
     .faq-item:last-child { border-bottom: none; }
     .faq-question {
       width: 100%;
       background: none;
       border: none;
-      color: var(--text, #e2e8f0);
+      color: var(--text, var(--ink));
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 1.15rem;
       font-weight: 500;
@@ -108,25 +58,25 @@
       line-height: 1.35;
       transition: color 0.15s;
     }
-    .faq-question:hover { color: var(--tier-basic, #38bdf8); }
-    .faq-question[aria-expanded="true"] { color: var(--tier-basic, #38bdf8); }
+    .faq-question:hover { color: var(--tier-basic, var(--accent-ink)); }
+    .faq-question[aria-expanded="true"] { color: var(--tier-basic, var(--accent-ink)); }
     .faq-chevron {
       flex-shrink: 0;
       width: 18px;
       height: 18px;
-      border: 1px solid var(--border, #1e293b);
+      border: 1px solid var(--border, var(--line));
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.65rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       transition: transform 0.2s, border-color 0.15s;
     }
     .faq-question[aria-expanded="true"] .faq-chevron {
       transform: rotate(180deg);
-      border-color: rgba(56,189,248,0.4);
-      color: var(--tier-basic, #38bdf8);
+      border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+      color: var(--tier-basic, var(--accent-ink));
     }
     .faq-answer {
       max-height: 0;
@@ -136,7 +86,7 @@
     .faq-answer-inner {
       padding: 0 0 1.4rem 0;
       font-size: 0.93rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       line-height: 1.75;
     }
     .faq-answer-inner p { margin-bottom: 0.85rem; }
@@ -144,61 +94,46 @@
     .faq-answer-inner ul, .faq-answer-inner ol { padding-left: 1.25rem; margin-bottom: 0.85rem; }
     .faq-answer-inner li { margin-bottom: 0.35rem; }
 
-    /* ── Code ── */
-    .code-block { background: #08080a; border: 1px solid var(--border, #1e293b); border-radius: 8px; overflow: hidden; margin: 1rem 0; }
-    .code-block-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border, #1e293b); background: rgba(255,255,255,0.02); }
-    .code-block-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted, #64748b); }
-    .code-block pre { padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.7; color: #c9d1d9; overflow-x: auto; }
-    .code-block pre .c  { color: var(--muted, #64748b); }
-    .code-block pre .cmd{ color: #86efac; }
-    .code-block pre .kw { color: var(--tier-basic, #38bdf8); }
-    .code-block pre .str{ color: var(--rank-4); }
-    code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: rgba(255,255,255,0.06); padding: 0.1em 0.35em; border-radius: 3px; color: var(--text, #e2e8f0); }
+    .code-block { background: var(--ground-2); border: 1px solid var(--border, var(--line)); border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .code-block-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border, var(--line)); background: color-mix(in oklch, var(--ink) 2%, transparent); }
+    .code-block-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted, var(--ink-3)); }
+    .code-block pre { padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.7; color: var(--ink); overflow-x: auto; }
+    .code-block pre .c { color: var(--muted, var(--ink-3)); }
+    .code-block pre .cmd { color: #86efac; }
+    .code-block pre .kw { color: var(--tier-basic, var(--accent-ink)); }
+    .code-block pre .str { color: var(--rank-4); }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: color-mix(in oklch, var(--ink) 6%, transparent); padding: 0.1em 0.35em; border-radius: 3px; color: var(--text, var(--ink)); }
 
-    /* ── Callouts ── */
     .callout { border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; line-height: 1.65; }
     .callout-warn { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.25); color: #fcd34d; }
-    .callout-info { background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.2); color: var(--tier-basic, #38bdf8); }
+    .callout-info { background: color-mix(in oklch, var(--accent) 6%, transparent); border: 1px solid color-mix(in oklch, var(--accent) 20%, transparent); color: var(--tier-basic, var(--accent-ink)); }
     .callout-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 0.4rem; display: block; }
     .callout p { color: inherit; margin-bottom: 0.4rem; }
     .callout p:last-child { margin-bottom: 0; }
-    .callout strong { color: #fff; }
+    .callout strong { color: var(--ink); }
 
-    /* ── Tier pills ── */
     .tier-pill { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.78rem; font-weight: 500; border: 1px solid; white-space: nowrap; vertical-align: middle; }
-    .pill-basic { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); color: #38bdf8; }
+    .pill-basic { background: color-mix(in oklch, var(--accent) 10%, transparent); border-color: color-mix(in oklch, var(--accent) 30%, transparent); color: var(--accent-ink); }
     .pill-extra { background: rgba(192,132,252,0.1); border-color: rgba(192,132,252,0.3); color: #c084fc; }
     .pill-unique { background: rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
     .pill-ultimate { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #f59e0b; }
 
-    /* ── Footer ── */
-    .footer-v2 { border-top: 1px solid var(--border, #1e293b); margin-top: 5rem; padding: 3rem 2rem 2rem; max-width: 1120px; margin-left: auto; margin-right: auto; }
+    .footer-v2 { border-top: 1px solid var(--border, var(--line)); margin-top: 5rem; padding: 3rem 2rem 2rem; max-width: 1120px; margin-left: auto; margin-right: auto; }
     .footer-inner { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
     .footer-brand-col { flex: 0 0 180px; }
     .footer-brand-mark { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .footer-wordmark { font-family: 'EB Garamond', Georgia, serif; font-size: 1.1rem; color: var(--text, #e2e8f0); }
-    .footer-tagline { font-size: 0.82rem; color: var(--muted, #64748b); line-height: 1.6; }
+    .footer-wordmark { font-family: 'EB Garamond', Georgia, serif; font-size: 1.1rem; color: var(--text, var(--ink)); }
+    .footer-tagline { font-size: 0.82rem; color: var(--muted, var(--ink-3)); line-height: 1.6; }
     .footer-cols { flex: 1; display: flex; gap: 3rem; flex-wrap: wrap; }
     .footer-col { display: flex; flex-direction: column; gap: 0.6rem; }
-    .footer-col-heading { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted, #64748b); }
+    .footer-col-heading { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted, var(--ink-3)); }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .footer-col a { font-size: 0.85rem; color: var(--muted, #64748b); }
-    .footer-col a:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .footer-bottom { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #1e293b); display: flex; gap: 1rem; align-items: center; font-size: 0.78rem; color: var(--muted, #64748b); }
+    .footer-col a { font-size: 0.85rem; color: var(--muted, var(--ink-3)); }
+    .footer-col a:hover { color: var(--text, var(--ink)); text-decoration: none; }
+    .footer-bottom { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, var(--line)); display: flex; gap: 1rem; align-items: center; font-size: 0.78rem; color: var(--muted, var(--ink-3)); }
     .footer-bottom-sep { opacity: 0.4; }
 
-    /* mobile-first: base layout handled by docs-en-shell.css */
-    @media (min-width: 769px) {
-      .page-layout { grid-template-columns: 220px 1fr; }
-      .sidebar { display: block; }
-    }
-
-    @media (max-width: 768px) {
-      .main-content { padding: 1.5rem 1.25rem 3rem; }
-    }
-
     @media (max-width: 480px) {
-      .main-content { padding: 1.25rem 0.75rem 2.5rem; }
       .faq-question { padding: 0.85rem 0; gap: 0.6rem; font-size: 0.95rem; }
       .faq-chevron { flex-shrink: 0; width: 16px; height: 16px; font-size: 0.6rem; }
       .faq-answer-inner { padding: 0 0 1rem 0; font-size: 0.85rem; }
@@ -210,41 +145,6 @@
       .faq-answer-inner { font-size: 0.8rem; }
       code { font-size: 0.75rem; overflow-wrap: break-word; word-break: break-word; }
       .page-title { font-size: 1.8rem; }
-    }
-
-    /* Mobile Navigation Fixes */
-    @media (max-width: 600px) {
-      .docs-nav {
-        padding: 0 1rem;
-        gap: 0.5rem;
-      }
-      .nav-logo, .docs-nav-logo {
-        font-size: 0.95rem;
-        flex-shrink: 0;
-      }
-      .nav-sep, .docs-nav-sep {
-        font-size: 0.7rem;
-        flex-shrink: 0;
-      }
-      .nav-version, .docs-nav-version,
-      .nav-spacer, .docs-nav-spacer {
-        display: none !important;
-      }
-      /* Hide intermediate "Docs" crumb and its subsequent separator */
-      .docs-nav a[href="index.html"]:not(.active),
-      .docs-nav a[href="index.html"]:not(.active) + span {
-        display: none !important;
-      }
-      /* Ensure the current page title is visible, does not wrap, and truncates cleanly if needed */
-      .docs-nav span.nav-crumb,
-      .docs-nav span.docs-nav-link {
-        font-size: 0.8rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex-shrink: 1;
-        min-width: 0;
-      }
     }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
@@ -264,7 +164,7 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
@@ -272,52 +172,29 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
-
-
-  <!-- nav -->
-  <nav class="docs-nav">
-    <a href="../index.html" class="nav-logo">Gaia <span>◆</span></a>
-    <span class="nav-sep">/</span>
-    <a href="index.html" class="nav-crumb">Docs</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-crumb current">FAQ</span>
-    <span class="nav-spacer"></span>
-    <span class="nav-version">v9.5.1</span>
-  </nav>
-
-  <div class="page-layout">
-
-    <!-- sidebar -->
-    <aside class="sidebar" aria-label="Page sections">
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Categories</div>
-        <ul class="sidebar-links">
-          <li><a href="#cli">CLI &amp; Setup</a></li>
-          <li><a href="#skills">Skills &amp; Hierarchy</a></li>
-          <li><a href="#scan-propose">Scan &amp; Propose</a></li>
-          <li><a href="#mcp">MCP Server</a></li>
-          <li><a href="#contributing">Contributing</a></li>
-        </ul>
-      </div>
-      <div class="sidebar-group">
-        <div class="sidebar-group-label">Docs</div>
-        <ul class="sidebar-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="getting-started.html">Getting Started</a></li>
-          <li><a href="cli-reference.html">CLI Reference</a></li>
-          <li><a href="skill-hierarchy.html">Skill Hierarchy</a></li>
-          <li><a href="contributing.html">Contributing</a></li>
-          <li><a href="named-skills.html">Named Skills</a></li>
-          <li><a href="evidence-classes.html">Evidence Classes</a></li>
-          <li><a href="fusion.html">Skill Fusion</a></li>
-          <li><a href="mcp-server.html">MCP Server</a></li>
-          <li><a href="faq.html" class="active">FAQ</a></li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- main -->
-    <main class="main-content">
+  <main class="atlas atlas-static docs-article" data-root="../">
+    <div class="wrap art">
+      <nav class="dnav" aria-label="Documentation">
+        <a href="./">Docs home</a>
+        <span class="grp">Start</span>
+        <a href="getting-started.html">Getting started</a>
+        <a href="cli-reference.html">CLI reference</a>
+        <a href="skill-hierarchy.html">Skill hierarchy</a>
+        <span class="grp">Contribute</span>
+        <a href="contributing.html">Contributing</a>
+        <a href="named-skills.html">Named skills and Origin</a>
+        <a href="manual-curation-pipeline.html">Manual curation pipeline</a>
+        <span class="grp">Trust</span>
+        <a href="evidence-classes.html">Evidence and trust</a>
+        <a href="timeline-audit.html">Timeline audit and repair</a>
+        <span class="grp">Integrate</span>
+        <a href="mcp-server.html">MCP server</a>
+        <a href="share-bundles.html">Share bundles</a>
+        <a href="fusion.html">Skill fusion</a>
+        <span class="grp">Help</span>
+        <a href="faq.html" aria-current="page">FAQ</a>
+      </nav>
+      <article class="prose main-content">
       <h1 class="page-title">FAQ</h1>
       <p class="page-lead">
         Common questions about the CLI, the skill system, scan and propose, the MCP server,
@@ -330,7 +207,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            I ran <code>gaia init</code> and <code>gaia scan</code> outside a Git repo — why won't <code>gaia push</code> work?
+            <span class="faq-question-text">I ran <code>gaia init</code> and <code>gaia scan</code> outside a Git repo — why won't <code>gaia push</code> work?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -358,7 +235,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Why does <code>gaia tree</code> show canonical registry skills instead of my local ones?
+            <span class="faq-question-text">Why does <code>gaia tree</code> show canonical registry skills instead of my local ones?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -395,7 +272,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I check my authorization status before running <code>gaia dev</code> commands?
+            <span class="faq-question-text">How do I check my authorization status before running <code>gaia dev</code> commands?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -422,7 +299,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            I ran <code>gaia push</code> once. Now there's a duplicate proposal when I run it again.
+            <span class="faq-question-text">I ran <code>gaia push</code> once. Now there's a duplicate proposal when I run it again.</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -455,7 +332,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What's the difference between Basic, Extra, Unique, and Ultimate skills?
+            <span class="faq-question-text">What's the difference between Basic, Extra, Unique, and Ultimate skills?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -491,7 +368,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What are the rank names for each star level?
+            <span class="faq-question-text">What are the rank names for each star level?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -499,47 +376,47 @@
               <p>Each star level has a named rank on the progression axis:</p>
               <table style="width:100%; border-collapse:collapse; font-size:0.88rem; margin:0.75rem 0;">
                 <thead>
-                  <tr style="border-bottom:1px solid var(--border,#1e293b);">
-                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,#64748b);">Stars</th>
-                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,#64748b);">Rank name</th>
-                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,#64748b);">Notes</th>
+                  <tr style="border-bottom:1px solid var(--border,var(--line));">
+                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,var(--ink-3));">Stars</th>
+                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,var(--ink-3));">Rank name</th>
+                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,var(--ink-3));">Notes</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">0★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Unawakened</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Generic / starless reference</td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">0★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Unawakened</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Generic / starless reference</td>
                   </tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">1★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Awakened</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">First sighting / Grade C (Bronze) evidence</td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">1★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Awakened</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">First sighting / Grade C (Bronze) evidence</td>
                   </tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">2★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Named</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Claimed by a real contributor (Grade C+ evidence)</td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">2★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Named</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Claimed by a real contributor (Grade C+ evidence)</td>
                   </tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">3★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Evolved</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Reproducible evidence (Grade B / Silver)</td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">3★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Evolved</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Reproducible evidence (Grade B / Silver)</td>
                   </tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">4★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Extra (Suite) / Unique (Unique branch)</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Verifier threshold — peer-reviewed or battle-tested (Grade A / Gold)</td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">4★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Extra (Suite) / Unique (Unique branch)</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Verifier threshold — peer-reviewed or battle-tested (Grade A / Gold)</td>
                   </tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);">
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">5★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Ultimate (Suite) / Unique Ultimate (Unique branch)</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);"></td>
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">5★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Ultimate (Suite) / Unique Ultimate (Unique branch)</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));"></td>
                   </tr>
                   <tr>
-                    <td style="padding:0.45rem 0.6rem; color:var(--text,#e2e8f0);">6★</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Apex (Suite) / Unique Impossible (Unique branch)</td>
-                    <td style="padding:0.45rem 0.6rem; color:var(--muted,#64748b);">Apex — highest attainable rank (Suite branch)</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--text,var(--ink));">6★</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Apex (Suite) / Unique Impossible (Unique branch)</td>
+                    <td style="padding:0.45rem 0.6rem; color:var(--muted,var(--ink-3));">Apex — highest attainable rank (Suite branch)</td>
                   </tr>
                 </tbody>
               </table>
@@ -549,7 +426,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What's a "Named Skill" versus a generic (starless) skill?
+            <span class="faq-question-text">What's a "Named Skill" versus a generic (starless) skill?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -576,7 +453,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What's the difference between Evidence Class (A/B/C) and Evidence Grade (S/A/B/C)?
+            <span class="faq-question-text">What's the difference between Evidence Class (A/B/C) and Evidence Grade (S/A/B/C)?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -606,7 +483,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How does <code>gaia scan</code> decide what skills I have?
+            <span class="faq-question-text">How does <code>gaia scan</code> decide what skills I have?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -632,7 +509,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <code>gaia push</code> says there's nothing new to submit. Why?
+            <span class="faq-question-text"><code>gaia push</code> says there's nothing new to submit. Why?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -658,7 +535,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What's the difference between <code>gaia push</code> and <code>gaia propose</code>?
+            <span class="faq-question-text">What's the difference between <code>gaia push</code> and <code>gaia propose</code>?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -694,7 +571,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I connect Claude Code to the Gaia Registry?
+            <span class="faq-question-text">How do I connect Claude Code to the Gaia Registry?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -711,7 +588,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Does summoning skills leave permanent files in my repository?
+            <span class="faq-question-text">Does summoning skills leave permanent files in my repository?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -727,7 +604,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Does the MCP server need <code>GAIA_USER</code> or <code>GITHUB_TOKEN</code>?
+            <span class="faq-question-text">Does the MCP server need <code>GAIA_USER</code> or <code>GITHUB_TOKEN</code>?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -753,7 +630,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I claim a Named Skill for myself?
+            <span class="faq-question-text">How do I claim a Named Skill for myself?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -775,7 +652,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Can I edit <code>registry/nodes/</code> or <code>registry/gaia.json</code> directly?
+            <span class="faq-question-text">Can I edit <code>registry/nodes/</code> or <code>registry/gaia.json</code> directly?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -801,7 +678,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I install a Named Skill from another contributor's repo?
+            <span class="faq-question-text">How do I install a Named Skill from another contributor's repo?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -833,7 +710,7 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What branch naming convention should I use?
+            <span class="faq-question-text">What branch naming convention should I use?</span>
             <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
@@ -841,18 +718,18 @@
               <p>CI enforces branch scope via <code>.github/workflows/branch-scope.yml</code>. Use the right prefix or CI will block your PR:</p>
               <table style="width:100%; border-collapse:collapse; font-size:0.87rem; margin:0.75rem 0;">
                 <thead>
-                  <tr style="border-bottom:1px solid var(--border,#1e293b);">
-                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,#64748b);">Prefix</th>
-                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,#64748b);">What it covers</th>
+                  <tr style="border-bottom:1px solid var(--border,var(--line));">
+                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,var(--ink-3));">Prefix</th>
+                    <th style="text-align:left; padding:0.4rem 0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted,var(--ink-3));">What it covers</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);"><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">cli/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);"><code>src/</code>, <code>packages/</code>, <code>tests/</code></td></tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);"><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">review/meta/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);"><code>registry/</code> curation</td></tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);"><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">docs/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);">Documentation in <code>docs/</code></td></tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);"><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">schema/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);"><code>registry/schema/</code> changes only</td></tr>
-                  <tr style="border-bottom:1px solid rgba(30,41,59,0.5);"><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">infra/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);">CI, <code>.github/</code>, tooling</td></tr>
-                  <tr><td style="padding:0.4rem 0.6rem; color:#38bdf8; font-family:'JetBrains Mono',monospace;">claude/… · dev/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,#64748b);">Experimental — unrestricted scope</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">cli/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));"><code>src/</code>, <code>packages/</code>, <code>tests/</code></td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">review/meta/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));"><code>registry/</code> curation</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">docs/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));">Documentation in <code>docs/</code></td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">schema/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));"><code>registry/schema/</code> changes only</td></tr>
+                  <tr style="border-bottom:1px solid var(--line);"><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">infra/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));">CI, <code>.github/</code>, tooling</td></tr>
+                  <tr><td style="padding:0.4rem 0.6rem; color:var(--accent-ink); font-family:'JetBrains Mono',monospace;">claude/… · dev/…</td><td style="padding:0.4rem 0.6rem; color:var(--muted,var(--ink-3));">Experimental — unrestricted scope</td></tr>
                 </tbody>
               </table>
               <p>Add the <code>skip-scope-check</code> label to bypass in emergencies (maintainer only).</p>
@@ -861,31 +738,26 @@
         </div>
 
       </div><!-- /faq-list -->
+        <nav class="pn" aria-label="More documentation"><a class="pv" href="fusion.html"><span class="hud">Previous</span><b>Skill fusion</b></a><span></span></nav>
+      </article>
+      <nav class="otp" aria-label="On this page">
+        <span class="hud otp-h">On this page</span>
+        <span class="grp">Categories</span>
+        <a href="#cli">CLI &amp; Setup</a>
+        <a href="#skills">Skills &amp; Hierarchy</a>
+        <a href="#scan-propose">Scan &amp; Propose</a>
+        <a href="#mcp">MCP Server</a>
+        <a href="#contributing">Contributing</a>
+      </nav>
+    </div>
+  </main>
 
-    </main>
-  </div>
-
-  <!-- footer -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
+  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
+
 
   <script>
-    /* Sidebar scroll-spy */
-    (function () {
-      const links = document.querySelectorAll('.sidebar-links a[href^="#"]');
-      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            links.forEach(l => l.classList.remove('active'));
-            const active = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
-            if (active) active.classList.add('active');
-          }
-        });
-      }, { rootMargin: '-25% 0px -65% 0px' });
-      sections.forEach(s => obs.observe(s));
-    })();
-
     /* FAQ accordion */
     (function () {
       document.querySelectorAll('.faq-question').forEach(btn => {

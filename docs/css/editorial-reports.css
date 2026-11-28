@@ -1,0 +1,45 @@
+/* Shared editorial grammar for the three report routes. */
+.editorial-header { margin: 0 0 2.5rem; }
+.editorial-header .editorial-plate { margin: 0 0 1rem; font: 500 .75rem/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.editorial-header h1 { margin: 0 0 1rem; font: 500 clamp(3rem, 6vw, 5rem)/1 var(--font-display); color: var(--text); }
+.editorial-header .editorial-intro { max-width: 62ch; margin: 0 0 1.5rem; color: var(--text); line-height: 1.6; }
+.editorial-changelog { display: inline-block; padding: .7rem 1rem; border: 1px solid var(--border); border-radius: .4rem; color: var(--text); text-decoration: none; }
+.editorial-families { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 2rem; border-bottom: 1px solid var(--border); }
+.editorial-families a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 0; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.editorial-families a[aria-current="page"] { color: var(--text); border-color: var(--apex-gold); }
+.editorial-families a:focus-visible, .editorial-changelog:focus-visible { outline: 2px solid var(--apex-gold); outline-offset: 3px; }
+.editorial-meta .process-hero > h1, .editorial-meta .process-hero > .process-kicker,
+.editorial-trending .trending-hero > h1, .editorial-trending .trending-hero > .process-kicker,
+.editorial-trending .trending-hero > .editorial-links,
+.editorial-weekly .reports-hero > h1, .editorial-weekly .reports-hero > nav,
+.editorial-weekly .reports-hero > .contract:first-of-type { display: none; }
+.editorial-weekly .reports-hero { max-width: none; margin-bottom: 3rem; }
+.editorial-weekly .reports-row { grid-template-columns: 9rem minmax(0, 1fr) auto; }
+.editorial-weekly .reports-row .editorial-date, .editorial-weekly .reports-row .editorial-family { color: var(--muted); font: .8rem/1.5 var(--font-mono); }
+.editorial-weekly .reports-row .rr-meta { grid-column: 2; }
+.editorial-weekly .reports-row .rr-meta > span:first-child { display: none; }
+.editorial-meta .meta-report-card::after { content: 'Meta report'; grid-column: 3; grid-row: 1; color: var(--muted); font: .8rem/1.5 var(--font-mono); }
+.editorial-meta .meta-report-card { grid-template-columns: 9rem minmax(0, 1fr) auto; }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type { border-top: 2px solid var(--apex-gold); padding-block: 2rem; }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type::after { content: 'Latest meta report'; color: var(--text); }
+.editorial-meta .meta-report-grid > .meta-report-card:first-of-type .meta-report-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.editorial-trending .trending-cards, .editorial-trending .ascended-list, .editorial-trending .contested-list { gap: 0; }
+.editorial-trending .trending-card, .editorial-trending .ascended-card, .editorial-trending .contested-bucket { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 1.5rem 0; }
+/* One column and one row grammar across Meta, Weekly and Trending. */
+.editorial-meta .process-hero, .editorial-meta .process-section, .editorial-trending .trending-hero, .editorial-trending div.trending-standings { max-width: 58rem; margin-inline: auto; }
+.editorial-meta .process-hero, .editorial-meta .process-section, .editorial-trending .trending-hero { padding-inline: 0; }
+.editorial-trending .trending-hero .process-lede { margin-inline: 0; }
+.editorial-trending .trending-arbor a { color: var(--apex-gold); }
+.editorial-trending .trending-main { max-width: 62rem; padding-inline: 2rem; }
+.editorial-meta .process-actions a[href="reports/"], .editorial-meta .process-actions a[href="trending/"], .editorial-meta .process-actions a[href="changelog/"] { display: none; }
+.editorial-trending .trending-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.5rem; padding-inline: 0; }
+.editorial-trending .trending-rank { justify-self: start; }
+.editorial-trending .trending-count-line { margin: 0 0 .5rem; font: .8rem/1.5 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.editorial-trending section.trending-list-section, .editorial-trending section.trending-section { padding-inline: 0; }
+@media (max-width: 700px) { .editorial-trending .trending-card { grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; } }
+html[data-world="arbor"] .editorial-header h1, html[data-world="arbor"] .editorial-meta .meta-report-title, html[data-world="arbor"] .editorial-weekly .rr-title { font-family: var(--font-body); font-stretch: 75%; font-weight: 600; }
+@media (max-width: 700px) {
+  .editorial-weekly .reports-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .editorial-weekly .reports-row .rr-meta { grid-column: auto; }
+  .editorial-meta .meta-report-card::after { display: block; margin-top: .5rem; }
+}

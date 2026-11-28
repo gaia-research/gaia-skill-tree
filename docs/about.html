@@ -7,890 +7,22 @@
   <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Gaia Skill Tree</title>
-  <meta name="description" content="Gaia is maintained by Marcus B. Tiongson (@mbtiongson1). This page explains why the registry exists, who keeps it, and what makes it last.">
+  <title>About Gaia: the founder and the record | Gaia Skill Tree</title>
+  <meta name="description" content="Why Gaia exists: a registry, not a marketplace, built so that skills stay attributed to the people who proved them. The founder, the guarantees the record makes, and how to put your own work on it.">
+
   <meta property="og:type" content="profile">
   <meta property="og:title" content="About — Gaia Skill Tree">
   <meta property="og:description" content="An evidence-backed atlas of agent capabilities, kept with obsessive care.">
   <meta property="og:url" content="https://gaiaskilltree.com/about.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
-  <script src="js/icons.js?v=9.5.1"></script>
-  <script src="js/atlas-helpers.js?v=9.5.1"></script>
-  <script src="js/rank-badge.js?v=9.5.1"></script>
 
-  <style>
-    /* ─── about.html — atlas frontispiece layout ───────────────── */
+  <link rel="stylesheet" href="css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-about.css?v=9.5.1">
 
-    @keyframes ab-rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .ab-animate {
-      opacity: 0;
-      animation: ab-rise .65s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ab-animate { opacity: 1; animation: none; }
-    }
-
-    /* Page-local layout primitives */
-    .ab-page-wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-    }
-
-    /* Plate marker — re-uses the path-plate-num idiom from /index */
-    .ab-plate-mark {
-      display: flex;
-      align-items: baseline;
-      gap: .85rem;
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .ab-plate-mark::before {
-      content: '';
-      flex: 0 0 2.5rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border));
-      transform: translateY(-.25em);
-    }
-    .ab-plate-mark .pm-num {
-      color: var(--apex-gold);
-      letter-spacing: .12em;
-    }
-
-    /* ─── PLATE I — Frontispiece ─────────────────────────────── */
-    .ab-frontis {
-      padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem);
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-frontis-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-    .ab-frontis-mark {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.25rem;
-    }
-    .ab-frontis-seal {
-      width: 32px;
-      height: 32px;
-      color: var(--apex-gold);
-      opacity: .55;
-    }
-    .ab-frontis-portrait {
-      display: block;
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      aspect-ratio: 1;
-      border-radius: 4px;
-      border: 1px solid rgba(251, 191, 36, .22);
-      box-shadow: 0 0 0 4px rgba(251, 191, 36, .05),
-                  0 24px 60px -20px rgba(0, 0, 0, .6);
-      object-fit: cover;
-      object-position: center top;
-      filter: saturate(.95);
-    }
-    .ab-frontis-meta {
-      display: flex;
-      flex-direction: column;
-      gap: .35rem;
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .12em;
-      color: var(--muted);
-      text-transform: uppercase;
-      width: 100%;
-      padding-top: .25rem;
-      border-top: 1px solid var(--border);
-    }
-    .ab-frontis-meta dt {
-      color: var(--muted);
-      opacity: .7;
-      margin-top: .65rem;
-    }
-    .ab-frontis-meta dd {
-      margin: 0;
-      color: var(--text);
-      letter-spacing: .04em;
-    }
-    .ab-frontis-meta dd.is-honor {
-      color: var(--honor-red);
-      font-weight: 500;
-    }
-    .ab-frontis-meta dd.is-honor a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color .18s;
-    }
-    .ab-frontis-meta dd.is-honor a:hover {
-      border-bottom-color: rgba(var(--honor-red-rgb), .5);
-    }
-
-    .ab-frontis-body {
-      padding-top: .5rem;
-    }
-    .ab-frontis-eyebrow {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 1.5rem;
-    }
-    .ab-frontis-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.02;
-      letter-spacing: -.015em;
-      margin: 0 0 1.25rem;
-      text-wrap: balance;
-    }
-    .ab-frontis-role {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 0 0 2rem;
-      max-width: 32ch;
-    }
-    .ab-frontis-statement {
-      font-family: var(--font-body);
-      font-size: clamp(1rem, 1.7vw, 1.1rem);
-      line-height: 1.7;
-      color: var(--text);
-      max-width: 52ch;
-      margin: 0;
-      padding: 1.5rem 0 0;
-      border-top: 1px solid var(--border);
-    }
-    .ab-frontis-statement::before {
-      content: '“';
-      font-family: var(--font-display);
-      color: var(--apex-gold);
-      font-size: 1.6em;
-      line-height: 0;
-      margin-right: .15em;
-      vertical-align: -.25em;
-    }
-
-    @media (max-width: 760px) {
-      .ab-frontis-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .ab-frontis-mark {
-        flex-direction: column;
-        align-items: center;
-        gap: 1.25rem;
-      }
-      .ab-frontis-seal { width: 24px; height: 24px; }
-      .ab-frontis-portrait { width: 100%; max-width: 180px; }
-      .ab-frontis-meta {
-        display: none;
-      }
-      .ab-frontis-body {
-        text-align: center;
-      }
-      .ab-frontis-role {
-        margin: 0 auto 2rem;
-      }
-      .ab-frontis-statement {
-        margin: 0 auto;
-      }
-    }
-
-    /* ─── PLATE II — On the Record ────────────────────────────── */
-    .ab-record {
-      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-record-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    }
-    .ab-section-h {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.6vw, 2.4rem);
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -.01em;
-      line-height: 1.1;
-      margin: .5rem 0 0;
-      text-wrap: balance;
-    }
-
-    .ab-tally {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: end;
-      gap: 1px;
-      padding: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: clamp(2rem, 4vw, 2.75rem);
-    }
-    .ab-tally-cell {
-      background: var(--bg);
-      padding: clamp(1.1rem, 2.5vw, 1.6rem) clamp(.85rem, 2vw, 1.25rem);
-      display: flex;
-      flex-direction: column;
-      gap: .45rem;
-      min-width: 0;
-    }
-    .ab-tally-num {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1;
-      letter-spacing: -.02em;
-      font-variant-numeric: tabular-nums;
-    }
-    .ab-tally-num.is-apex {
-      color: var(--apex-gold);
-    }
-    .ab-tally-label {
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-    .ab-tally-note {
-      font-family: var(--font-mono);
-      font-size: .7rem;
-      color: var(--muted);
-      margin: 0 0 clamp(2rem, 4vw, 2.5rem);
-      letter-spacing: .02em;
-    }
-    .ab-tally-note a {
-      color: var(--tier-basic);
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(56, 189, 248, .35);
-    }
-    .ab-tally-note a:hover {
-      color: var(--text);
-      border-bottom-color: var(--text);
-    }
-
-    .ab-record-prose {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(2rem, 4vw, 3.5rem);
-      max-width: 920px;
-    }
-    .ab-record-prose p {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--text);
-      margin: 0;
-      max-width: 50ch;
-      text-wrap: pretty;
-    }
-    .ab-record-prose p + p {
-      margin-top: 1.1rem;
-    }
-    .ab-record-prose p strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-    .ab-record-prose p em {
-      font-family: var(--font-display);
-      font-style: italic;
-      color: var(--muted);
-    }
-
-    @media (max-width: 720px) {
-      .ab-tally {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .ab-tally-cell:nth-child(5) {
-        grid-column: span 2;
-      }
-      .ab-record-prose {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ─── PLATE III — What Makes It Last ──────────────────────── */
-    .ab-trust {
-      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-trust-head {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
-      align-items: end;
-      margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    }
-    .ab-trust-lede {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
-      line-height: 1.55;
-      color: var(--muted);
-      margin: 0;
-      max-width: 36ch;
-      padding-bottom: .35rem;
-    }
-    @media (max-width: 720px) {
-      .ab-trust-head {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-    }
-
-    .ab-trust-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .ab-trust-item {
-      background: var(--bg);
-      padding: clamp(1.5rem, 3vw, 2rem);
-      display: grid;
-      grid-template-columns: 2.25rem 1fr;
-      gap: 1rem;
-      align-items: start;
-      transition: background .25s ease;
-    }
-    .ab-trust-item:hover {
-      background: rgba(251, 191, 36, .025);
-    }
-    .ab-trust-numeral {
-      font-family: var(--font-mono);
-      font-size: .85rem;
-      color: var(--apex-gold);
-      letter-spacing: .05em;
-      padding-top: .3rem;
-      opacity: .9;
-    }
-    .ab-trust-body dt {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-      margin: 0 0 .5rem;
-    }
-    .ab-trust-body dd {
-      font-family: var(--font-body);
-      font-size: .925rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin: 0;
-      max-width: 50ch;
-    }
-    .ab-trust-body dd code {
-      font-family: var(--font-mono);
-      font-size: .8em;
-      color: var(--tier-basic);
-      background: var(--tier-basic-bg);
-      border: 1px solid var(--tier-basic-border);
-      padding: .08em .38em;
-      border-radius: 3px;
-    }
-    @media (max-width: 720px) {
-      .ab-trust-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ─── PLATE IV — Why These Names ──────────────────────────── */
-    .ab-names {
-      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-names-head {
-      max-width: 720px;
-      margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    }
-    .ab-names-lede {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--muted);
-      max-width: 56ch;
-      margin: 1.25rem 0 0;
-    }
-
-    .ab-names-list {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(3rem, 6vw, 4.5rem);
-    }
-    .ab-name-entry {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      padding-top: clamp(2rem, 4vw, 3rem);
-      border-top: 1px solid var(--border);
-    }
-    .ab-name-entry:first-child {
-      border-top: none;
-      padding-top: 0;
-    }
-    @media (min-width: 880px) {
-      .ab-names-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem;
-      }
-      .ab-name-entry {
-        padding-top: 0;
-        border-top: none;
-      }
-    }
-
-    .ab-name-quote {
-      font-family: var(--font-body);
-      font-style: normal;
-      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--text);
-      margin: 0;
-      max-width: 36ch;
-      text-wrap: pretty;
-      position: relative;
-    }
-    .ab-name-quote::before {
-      content: '“';
-      position: absolute;
-      left: -.6em;
-      top: -.05em;
-      color: var(--apex-gold);
-      opacity: .5;
-      font-size: 1.4em;
-      line-height: 1;
-    }
-    .ab-name-quote::after {
-      content: '”';
-      color: var(--apex-gold);
-      opacity: .5;
-      margin-left: .05em;
-    }
-    .ab-quote-author {
-      display: block;
-      margin-top: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-style: normal;
-    }
-
-    .ab-name-card {
-      display: flex;
-      flex-direction: column;
-      gap: .9rem;
-      padding: 1.4rem 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: rgba(255, 255, 255, .015);
-      align-self: start;
-    }
-    .ab-name-card-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .5rem .65rem;
-      font-family: var(--font-mono);
-      font-size: .78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .ab-name-handle {
-      color: var(--honor-red);
-      text-decoration: none;
-      font-weight: 500;
-      letter-spacing: .01em;
-    }
-    .ab-name-handle:hover {
-      text-decoration: underline;
-      text-underline-offset: .2em;
-    }
-    .ab-name-skill {
-      font-family: var(--font-body);
-      font-size: .9rem;
-      color: var(--text);
-      line-height: 1.4;
-    }
-    .ab-name-card .rank-badge {
-      transform: translateY(-1px);
-    }
-    .ab-name-src {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: .02em;
-      padding-top: .65rem;
-      border-top: 1px solid var(--border);
-      transition: color .18s;
-      display: flex;
-      align-items: center;
-      gap: .35rem;
-    }
-    .ab-name-src:hover { color: var(--tier-basic); }
-    .ab-name-src .arr { opacity: .6; }
-
-    @media (max-width: 720px) {
-      .ab-name-entry,
-      .ab-name-entry--right,
-      .ab-name-entry--left {
-        grid-template-columns: 1fr;
-      }
-      .ab-name-quote::before { left: 0; position: static; margin-right: .1em; }
-    }
-
-    /* ─── PLATE V — Contribute ────────────────────────────────── */
-    .ab-contribute {
-      padding: clamp(4rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-contribute-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-    .ab-contribute-frame {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .ab-contribute-h {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.6vw, 2.4rem);
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -.01em;
-      line-height: 1.15;
-      margin: .5rem 0 0;
-      text-wrap: balance;
-      max-width: 16ch;
-    }
-    .ab-contribute-h em {
-      font-family: var(--font-display);
-      font-style: italic;
-      color: var(--apex-gold);
-      font-weight: 500;
-    }
-    .ab-contribute-frame p {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 0;
-      max-width: 42ch;
-    }
-    .ab-contribute-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-top: .5rem;
-    }
-    .ab-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-family: var(--font-body);
-      font-size: .9rem;
-      font-weight: 500;
-      padding: .7rem 1.25rem;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: all .18s ease;
-      line-height: 1;
-    }
-    .ab-cta-primary {
-      background: var(--apex-gold);
-      color: var(--bg);
-      border: 1px solid var(--apex-gold);
-      box-shadow: 0 0 24px rgba(var(--apex-gold-rgb), .22);
-    }
-    .ab-cta-primary:hover {
-      box-shadow: 0 0 32px rgba(var(--apex-gold-rgb), .42);
-      transform: translateY(-1px);
-    }
-    .ab-cta-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .ab-cta-ghost:hover {
-      border-color: var(--tier-basic);
-      color: var(--tier-basic);
-    }
-
-    .ab-contribute-shell {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: rgba(255, 255, 255, .015);
-      overflow: hidden;
-      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .55);
-    }
-    .ab-contribute-shell-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: .7rem 1rem;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: rgba(255, 255, 255, .015);
-    }
-    .ab-contribute-shell-dots {
-      display: inline-flex;
-      gap: .35rem;
-    }
-    .ab-contribute-shell-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border);
-    }
-    .ab-contribute-shell pre {
-      margin: 0;
-      padding: 1.4rem 1.5rem;
-      font-family: var(--font-mono);
-      font-size: .82rem;
-      line-height: 1.85;
-      color: var(--text);
-      background: var(--bg);
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .ab-contribute-shell pre .cmd     { color: var(--tier-basic); }
-    .ab-contribute-shell pre .arg     { color: var(--text); }
-    .ab-contribute-shell pre .flag    { color: var(--rank-3); }
-    .ab-contribute-shell pre .comment { color: #4b6378; font-style: italic; }
-    .ab-contribute-shell pre .prompt  { color: var(--muted); user-select: none; }
-
-    @media (max-width: 720px) {
-      .ab-contribute-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-
-    /* ─── PLATE VI — Timeline & Contact ───────────────────────── */
-    .ab-timeline {
-      padding: clamp(4rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
-      border-bottom: 1px solid var(--border);
-    }
-    .ab-timeline-head {
-      max-width: 720px;
-      margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    }
-    .ab-timeline-lede {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.7;
-      color: var(--muted);
-      max-width: 56ch;
-      margin: 1.25rem 0 0;
-    }
-
-    .ab-timeline-list {
-      max-width: 760px;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(2.5rem, 5vw, 3.75rem);
-    }
-    .ab-tl-entry {
-      display: grid;
-      grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
-      gap: clamp(1rem, 3vw, 2.5rem);
-      align-items: baseline;
-    }
-    .ab-tl-year {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.6vw, 1.85rem);
-      font-weight: 500;
-      color: var(--apex-gold);
-      line-height: 1;
-      letter-spacing: -.005em;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .ab-tl-year.is-present {
-      color: var(--text);
-    }
-    .ab-tl-body {
-      min-width: 0;
-    }
-    .ab-tl-role {
-      font-family: var(--font-body);
-      font-size: clamp(1.05rem, 1.9vw, 1.2rem);
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-      margin: 0 0 .35rem;
-      text-wrap: balance;
-    }
-    .ab-tl-org {
-      font-family: var(--font-mono);
-      font-size: .72rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 .9rem;
-    }
-    .ab-tl-blurb {
-      font-family: var(--font-body);
-      font-size: .95rem;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 0;
-      max-width: 52ch;
-      text-wrap: pretty;
-    }
-    .ab-tl-blurb strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-    /* Terminal Gaia entry: no nav-away, the present, anchored */
-    .ab-tl-entry.is-now .ab-tl-year {
-      color: var(--apex-gold);
-    }
-    .ab-tl-entry.is-now .ab-tl-role {
-      color: var(--apex-gold);
-    }
-
-    @media (max-width: 720px) {
-      .ab-tl-entry {
-        grid-template-columns: 1fr;
-        gap: .35rem;
-      }
-      .ab-tl-year {
-        font-size: 1.4rem;
-      }
-    }
-
-    /* Contact rail (foot of Plate VI) */
-    .ab-contact {
-      max-width: 760px;
-      margin-top: clamp(3.5rem, 6vw, 5rem);
-      padding-top: clamp(2rem, 4vw, 2.75rem);
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem 1.25rem;
-    }
-    .ab-contact-label {
-      font-family: var(--font-mono);
-      font-size: .68rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      flex: 0 0 auto;
-    }
-    .ab-contact-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .65rem;
-    }
-    .ab-contact-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .55rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: .88rem;
-      color: var(--text);
-      text-decoration: none;
-      transition: border-color .18s, color .18s, background .18s;
-      line-height: 1;
-    }
-    .ab-contact-pill:hover,
-    .ab-contact-pill:focus-visible {
-      border-color: var(--honor-red);
-      color: var(--honor-red);
-      outline: none;
-    }
-    .ab-contact-pill .ico {
-      flex-shrink: 0;
-      opacity: .85;
-    }
-    .ab-contact-pill .pill-handle {
-      color: var(--honor-red);
-      font-family: var(--font-mono);
-      font-size: .82rem;
-    }
-
-    /* ─── Closing colophon ─────────────────────────────────────── */
-    .ab-close {
-      padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem);
-      text-align: center;
-    }
-    .ab-close-seal {
-      width: 22px;
-      height: 22px;
-      color: var(--apex-gold);
-      opacity: .55;
-      margin: 0 auto 1.25rem;
-      display: block;
-    }
-    .ab-close-rule {
-      width: clamp(60px, 12vw, 120px);
-      height: 1px;
-      margin: 0 auto 1.5rem;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(251, 191, 36, .35),
-        transparent
-      );
-    }
-    .ab-close p {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.5;
-      letter-spacing: .005em;
-    }
-  </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -908,86 +40,158 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-
-<body class="about-page">
-
-  <!-- ─── NAV ─── -->
+<body class="atlas-page about-page">
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
 
-  <!-- ─── BACK ─── -->
-  <div class="profile-back-row">
-    <a class="profile-back" href="index.html" aria-label="Back" onclick="if(history.length>1){event.preventDefault();history.back();}">
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#arrow-back"/></svg>
-      <span>Back</span>
-    </a>
-  </div>
-
-  <main>
-
-    <!-- ─── PLATE I — Frontispiece ─── -->
-    <section class="ab-frontis ab-animate" style="animation-delay: .05s" aria-labelledby="ab-name">
-      <div class="ab-page-wrap">
-        <div class="ab-frontis-grid">
-
-          <div class="ab-frontis-mark">
-            <svg class="ico ab-frontis-seal" aria-hidden="true" focusable="false">
-              <use href="assets/icons.svg#seal-diamond"/>
-            </svg>
-            <img
-              class="ab-frontis-portrait"
-              src="assets/mbtiongson1-avatar.jpg"
-              alt="Marcus B. Tiongson at an immersive art installation"
-              width="240"
-              height="240"
-            >
-            <dl class="ab-frontis-meta" aria-label="Identity">
-              <dt>Plate</dt><dd>I</dd>
-              <dt>Role</dt><dd>Founder, Maintainer</dd>
-              <dt>GitHub</dt><dd class="is-honor"><a href="https://github.com/mbtiongson1" target="_blank" rel="noopener">@mbtiongson1</a></dd>
-              <dt>LinkedIn</dt><dd class="is-honor"><a href="https://www.linkedin.com/in/marcus-tiongson" target="_blank" rel="noopener">marcus-tiongson</a></dd>
-            </dl>
-          </div>
-
-          <div class="ab-frontis-body">
-            <p class="ab-frontis-eyebrow">About Gaia · Plate I</p>
-            <h1 class="ab-frontis-name" id="ab-name">Marcus B. Tiongson</h1>
-            <p class="ab-frontis-role">Founder &amp; Maintainer of Gaia, the open, evidence-backed atlas of agent capabilities.</p>
-            <p class="ab-frontis-statement">I built this because skills should be attributed to the people who proved them. Permanently, not just until the repo goes private.</p>
-          </div>
-
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="about" data-root="" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="wrap">
+      <section class="ab-front" aria-labelledby="ab-name">
+        <div>
+          <img class="ab-portrait" src="assets/mbtiongson1-avatar.jpg" alt="Marcus B. Tiongson at an immersive art installation" width="240" height="240" decoding="async">
+          <dl class="ab-meta" aria-label="Identity">
+            <dt>Plate</dt><dd>I</dd>
+            <dt>Role</dt><dd>Founder, Maintainer</dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/mbtiongson1" rel="noopener">@mbtiongson1</a></dd>
+            <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/marcus-tiongson" rel="noopener">marcus-tiongson</a></dd>
+          </dl>
         </div>
-      </div>
-    </section>
+        <div>
+          <div class="plate"><span class="pl-mark">About Gaia</span><i class="pl-sep"></i><span>Plate I</span><i class="pl-rule"></i></div>
+          <h1 class="ab-name" id="ab-name" tabindex="-1">Marcus B. Tiongson</h1>
+          <p class="ab-role">Founder &amp; Maintainer of Gaia, the open, evidence-backed atlas of agent capabilities.</p>
+          <p class="ab-statement">I built this because skills should be attributed to the people who proved them. Permanently, not just until the repo goes private.</p>
+        </div>
+      </section>
 
-    <!-- Disambiguation strip. This page is the founder story and keeps that
-         job (V5-11). The ecosystem explainer — what the three names are and how
-         they relate — is canonical on Gaia Research; point at it, never
-         duplicate it here. -->
-    <aside class="ab-eco-note" aria-label="Where the ecosystem explainer lives">
-      <p>
-        This page is the founder&rsquo;s story. Looking for what the Skill Tree, Research,
-        and Skill Heaven (housing Skill Zero and Skill Hell) each are and how they relate?
-        <a href="https://research.gaiaskilltree.com/about" target="_blank" rel="noopener">Read the ecosystem explainer <span aria-hidden="true">&#8599;</span></a>
-      </p>
-      <style>
-        .ab-eco-note{max-width:52rem;margin:0 auto;padding:0 clamp(1.5rem,4vw,2.5rem)}
-        .ab-eco-note p{border-left:2px solid rgba(var(--research-blue-rgb),.55);padding:.65rem 0 .65rem 1rem;margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
-        .ab-eco-note a{color:var(--research-blue);font-family:var(--font-research);font-weight:700;text-decoration:none}
-        .ab-eco-note a:hover{text-decoration:underline}
-      </style>
-    </aside>
+      <aside class="ab-sec ab-eco-sec" aria-label="Where the ecosystem explainer lives">
+        <p class="ab-eco small">This page is the founder’s story. Looking for what the Skill Tree, Research, and Skill Heaven (housing Skill Zero and Skill Hell) each are and how they relate? <a href="https://research.gaiaskilltree.com/about" rel="noopener">Read the ecosystem explainer <span aria-hidden="true">↗</span></a></p>
+      </aside>
 
-    <!-- ─── PLATE II — On the Record ─── -->
-    <section class="ab-record ab-animate" style="animation-delay: .15s" aria-labelledby="ab-record-h">
-      <div class="ab-page-wrap">
-        <header class="ab-record-head">
-          <p class="ab-plate-mark"><span class="pm-num">II</span><span>On the Record Today</span></p>
-          <h2 class="ab-section-h" id="ab-record-h">A registry, not a marketplace.</h2>
-        </header>
+      <section class="ab-sec" aria-labelledby="ab-record-h">
+        <div class="plate"><span class="pl-mark pl-num">II</span><i class="pl-sep"></i><span>On the Record Today</span><i class="pl-rule"></i></div>
+        <h2 class="ab-h" id="ab-record-h">A registry, not a marketplace.</h2>
+        <dl class="ab-tally" aria-label="What is on the record today">
+          <div class="tc"><dt>Generic refs</dt><dd>318</dd></div>
+          <div class="tc"><dt>Origin skills</dt><dd>271</dd></div>
+          <div class="tc"><dt>Contributors</dt><dd>53</dd></div>
+          <div class="tc"><dt>Ultimates</dt><dd class="apex">3</dd></div>
+          <div class="tc"><dt>Evidence entries</dt><dd>254</dd></div>
+        </dl>
+        <p class="fine ab-note">Read from <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/registry/gaia.json" rel="noopener">registry/gaia.json</a> on every build and again when this page opens. Counts grow with the record.</p>
+        <div class="ab-prose">
+          <p>Gaia is a registry, not a marketplace. A marketplace asks <em>what you can use</em>. A registry asks <em>what’s on the record</em>: who demonstrated a capability first, and the evidence that proves it.</p>
+          <p>Attribution is permanent and public, the way an inventor’s name stays on a patent. Everywhere else, skills get shipped and forgotten. Here they don’t.</p>
+        </div>
+      </section>
 
-        <!-- gaia:about-tally-start -->
+      <section class="ab-sec" aria-labelledby="ab-trust-h">
+        <div class="plate"><span class="pl-mark pl-num">III</span><i class="pl-sep"></i><span>What Makes It Last</span><i class="pl-rule"></i></div>
+        <h2 class="ab-h" id="ab-trust-h">Built so the record outlives the repo.</h2>
+        <p class="ab-lede ab-gap">Four guarantees the record makes to anyone reading it.</p>
+        <dl class="ab-trust">
+        <div class="ti"><span class="nu" aria-hidden="true">i.</span><div><dt>Every change is on the record.</dt><dd>A timeline event is written for every rank change, fusion, and evidence update. No silent edits: the build fails if the timeline can’t explain a skill’s rank.</dd></div></div>
+        <div class="ti"><span class="nu" aria-hidden="true">ii.</span><div><dt>The schema is open and forkable.</dt><dd><code>registry/gaia.json</code> is public, with a published JSON schema. If this repo goes dark, anyone can fork and re-host the record.</dd></div></div>
+        <div class="ti"><span class="nu" aria-hidden="true">iii.</span><div><dt>Every name traces back to a commit.</dt><dd>Each origin skill ties a handle to a real commit history. The people on the record have a reason to keep it accurate.</dd></div></div>
+        <div class="ti"><span class="nu" aria-hidden="true">iv.</span><div><dt>Versioned and locked.</dt><dd>Every change ships in a versioned release. CI keeps the three version manifests in lockstep — no untracked edits.</dd></div></div>
+      </dl>
+      </section>
+
+      <section class="ab-sec" aria-labelledby="ab-names-h">
+        <div class="plate"><span class="pl-mark pl-num">IV</span><i class="pl-sep"></i><span>Why These Names</span><i class="pl-rule"></i></div>
+        <h2 class="ab-h" id="ab-names-h">The tools that taught Gaia what to keep.</h2>
+        <p class="lede ab-gap">These developers don’t work on Gaia. Their public tools are part of why it exists. Gaia catalogued each one by evidence, handle attached — their words below, from their own sources.</p>
+        <div class="ab-names"><article class="ab-ent">
+            <div class="ab-card">
+              <img class="ab-av" src="https://avatars.githubusercontent.com/pbakaus?s=112" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <div class="stack ab-who">
+                <a class="ab-handle" href="u/pbakaus/">@pbakaus</a>
+                <span class="hud ab-rank" data-l="4" data-b="unique">Unique · 4★</span>
+                <a class="small ab-skill" href="named/report.html?id=pbakaus%2Fimpeccable">The Aesthetic Shield</a>
+                <a class="ab-src" href="https://www.paulbakaus.com/about/" rel="noopener">paulbakaus.com/about ↗</a>
+              </div>
+            </div>
+            <blockquote class="ab-quote">The thread connecting jQuery UI, Chrome DevTools, Google for Creators, and now Impeccable: each time, a technology shift was happening and the tools hadn’t caught up yet.<cite>— Paul Bakaus</cite></blockquote>
+          </article><article class="ab-ent">
+            <div class="ab-card">
+              <img class="ab-av" src="https://avatars.githubusercontent.com/mattpocock?s=112" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <div class="stack ab-who">
+                <a class="ab-handle" href="u/mattpocock/">@mattpocock</a>
+                <span class="hud ab-rank" data-l="5" data-b="suite">Ultimate · 5★</span>
+                <a class="small ab-skill" href="named/report.html?id=mattpocock%2Fskills">The Matt Pocock Discipline</a>
+                <a class="ab-src" href="https://github.com/mattpocock/skills" rel="noopener">github.com/mattpocock/skills ↗</a>
+              </div>
+            </div>
+            <blockquote class="ab-quote">These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career.<cite>— Matt Pocock</cite></blockquote>
+          </article><article class="ab-ent">
+            <div class="ab-card">
+              <img class="ab-av" src="https://avatars.githubusercontent.com/garrytan?s=112" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <div class="stack ab-who">
+                <a class="ab-handle" href="u/garrytan/">@garrytan</a>
+                <span class="hud ab-rank" data-l="5" data-b="suite">Ultimate · 5★</span>
+                <a class="small ab-skill" href="named/report.html?id=garrytan%2Fgstack">Gstack — Garry Tan&#39;s Full-Stack Agent Suite</a>
+                <a class="ab-src" href="https://github.com/garrytan/gstack" rel="noopener">github.com/garrytan/gstack ↗</a>
+              </div>
+            </div>
+            <blockquote class="ab-quote">This is my open source software factory. I use it every day. I’m sharing it because these tools should be available to everyone.<cite>— Garry Tan</cite></blockquote>
+          </article></div>
+      </section>
+
+      <section class="ab-sec" aria-labelledby="ab-cta-h">
+        <div class="ab-contrib">
+          <div>
+            <div class="plate"><span class="pl-mark pl-num">V</span><i class="pl-sep"></i><span>Put your work on the record</span><i class="pl-rule"></i></div>
+            <h2 class="ab-cta-h" id="ab-cta-h">Bring a repo. Earn a <em>name</em>.</h2>
+            <p class="lede">Build skills for agents? Point the CLI at your repo, scan, and push. If the evidence holds, you earn a named entry — your handle, in Honor Red.</p>
+            <div class="row wrapx ab-actions">
+              <a class="btn btn-solid" href="index.html#begin">Register your repo</a>
+              <a class="btn btn-ghost" href="https://github.com/gaia-research/gaia-skill-tree" rel="noopener">View on GitHub</a>
+              <a class="btn btn-ghost" href="codex.html">Read the curation process</a>
+            </div>
+          </div>
+          <figure class="ab-shell" aria-label="Steps to contribute">
+            <figcaption>~/your-repo</figcaption>
+            <div class="code"><button class="copy copy-block" type="button" data-copy aria-label="Copy the commands">Copy</button><span class="ln"><span class="c"># install, then point it at your repo</span></span><span class="ln"><span class="p">$</span> gaia init <span class="f">--user</span> &lt;your-handle&gt;</span><span class="ln"><span class="p">$</span> gaia scan</span><span class="ln"><span class="p">$</span> gaia appraise</span><span class="ln"><span class="p">$</span> gaia push   <span class="c"># opens a draft batch for review</span></span></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="ab-sec" aria-labelledby="ab-tl-h">
+        <div class="plate"><span class="pl-mark pl-num">VI</span><i class="pl-sep"></i><span>How I Got Here</span><i class="pl-rule"></i></div>
+        <h2 class="ab-h" id="ab-tl-h">A decade across IT, EdTech, and AI.</h2>
+        <p class="lede ab-gap">Mechanical engineer by training. Systems architect by trade. Currently reading for an M.Eng. in AI at UP Diliman, building Gaia in the open in between.</p>
+        <ol class="ab-tl">
+        <li><span class="yr">2013–2019</span><div><h3>B.S. Mechanical Engineering, Cum Laude</h3><p class="org">University of the Philippines, Diliman</p><p class="bl">University Scholar. Graduated with honors. Took the licensure exam in 2020 and registered as a Mechanical Engineer with the Philippine PRC.</p></div></li>
+        <li><span class="yr">2020–2022</span><div><h3>CTO, Academic Gateway EdTech</h3><p class="org">Quezon City, Philippines</p><p class="bl">Stood up the EdTech division from zero through the COVID-19 pandemic. Migrated the LMS to the cloud with redundant backups; minimised downtime to 0%. Held pre-pandemic pricing while annual enrolment grew 10×.</p></div></li>
+        <li><span class="yr">2022–2024</span><div><h3>Chief Product Engineer, AG EdTech</h3><p class="org">Virtual Classroom Project</p><p class="bl">Owned the LMS platform integrating Zoom, Google Classroom, EasyLMS, and Wistia. Automated infrastructure for live and async classes; streamlined ops by 60%, cut peak-season cost by 40%.</p></div></li>
+        <li><span class="yr">2025</span><div><h3>SAP Consultant, Apps &amp; Analytics</h3><p class="org">GECO Philippines · ServiceNow</p><p class="bl">ITSM support for tools used by 50K+ sales executives across SAP CRM, Harmony, Gainsight, ONE360. Architected seven internal dashboards that improved SLA response times by up to 80%.</p></div></li>
+        <li><span class="yr">2025–Now</span><div><h3>M.Eng. in Artificial Intelligence</h3><p class="org">University of the Philippines, Diliman</p><p class="bl">Research focus on interpretable ML for systems data. Co-authored an IEEE paper applying Random Forest with SHAP / LIME interpretability to 172K+ national agricultural inventory records (R²=0.916).</p></div></li>
+        <li><span class="yr">May 2026</span><div><h3>Founded Gaia Skill Tree</h3><p class="org">gaiaskilltree.com · the record</p><p class="bl">An evidence-backed atlas of agent capabilities, establishing the permanent public record of verified skills, origin contributors, and progression trails.</p></div></li>
+        <li><span class="yr">Jul 2026</span><div><h3>Founded Gaia Research Organization</h3><p class="org">research.gaiaskilltree.com · the laboratory</p><p class="bl">Established the open laboratory to measure capability costs, token economics, and harness behavior — housing the Skill Tree as its permanent registry.</p></div></li>
+        <li class="now"><span class="yr">Aug 2026</span><div><h3>Launched Skill Heaven</h3><p class="org">gaia-research.github.io/gaia-skill-heaven · the runtime umbrella</p><p class="bl">Released the runtime umbrella housing Skill Zero (clean launcher), on-demand <code>/summon</code>, and the unified skill entropy line. <strong>You’re reading the record.</strong></p></div></li>
+      </ol>
+        <div class="ab-reach" aria-label="Get in touch">
+          <span class="hud">Reach me</span>
+          <div class="ab-pills">
+            <a class="ab-pill" href="https://www.linkedin.com/in/marcus-tiongson" rel="noopener">LinkedIn <span class="ph">marcus-tiongson</span></a>
+            <a class="ab-pill" href="https://github.com/mbtiongson1" rel="noopener">GitHub <span class="ph">@mbtiongson1</span></a>
+            <a class="ab-pill" href="mailto:marco.tngsn@gmail.com">Email <span class="ph">marco.tngsn@gmail.com</span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="ab-close"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z"/></svg><p>The record is open. Read it.</p></div>
+    </div>
+<!-- gaia:atlas-end -->
+  </main>
+  <!-- Build-maintained registry counts (scripts/build_docs.py build_about_stats). Inert: the page
+       draws its own tally from the same data. -->
+  <template id="gaia-build-stats">
+<!-- gaia:about-tally-start -->
 <dl class="ab-tally" aria-label="What is on the record today">
           <div class="ab-tally-cell">
             <dt class="ab-tally-label">Generic refs</dt>
@@ -999,7 +203,7 @@
           </div>
           <div class="ab-tally-cell">
             <dt class="ab-tally-label">Contributors</dt>
-            <dd class="ab-tally-num">78</dd>
+            <dd class="ab-tally-num">53</dd>
           </div>
           <div class="ab-tally-cell">
             <dt class="ab-tally-label">Ultimates</dt>
@@ -1012,299 +216,11 @@
         </dl>
         <p class="ab-tally-note">Live from <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/registry/gaia.json" target="_blank" rel="noopener">registry/gaia.json</a> v9.5.1. Counts grow with the record.</p>
 <!-- gaia:about-tally-end -->
-
-        <div class="ab-record-prose">
-          <p>Gaia is a registry, not a marketplace. A marketplace asks <em>what you can use</em>. A registry asks <em>what's on the record</em>: who demonstrated a capability first, and the evidence that proves it.</p>
-          <p>Attribution is permanent and public, the way an inventor's name stays on a patent. Everywhere else, skills get shipped and forgotten. Here they don't.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── PLATE III — What Makes It Last ─── -->
-    <section class="ab-trust ab-animate" style="animation-delay: .25s" aria-labelledby="ab-trust-h">
-      <div class="ab-page-wrap">
-        <header class="ab-trust-head">
-          <div>
-            <p class="ab-plate-mark"><span class="pm-num">III</span><span>What Makes It Last</span></p>
-            <h2 class="ab-section-h" id="ab-trust-h">Built so the record outlives the repo.</h2>
-          </div>
-          <p class="ab-trust-lede">Four guarantees the record makes to anyone reading it.</p>
-        </header>
-
-        <dl class="ab-trust-grid">
-          <div class="ab-trust-item">
-            <span class="ab-trust-numeral" aria-hidden="true">i.</span>
-            <div class="ab-trust-body">
-              <dt>Every change is on the record.</dt>
-              <dd>A timeline event is written for every rank change, fusion, and evidence update. No silent edits: the build fails if the timeline can't explain a skill's rank.</dd>
-            </div>
-          </div>
-          <div class="ab-trust-item">
-            <span class="ab-trust-numeral" aria-hidden="true">ii.</span>
-            <div class="ab-trust-body">
-              <dt>The schema is open and forkable.</dt>
-              <dd><code>registry/gaia.json</code> is public, with a published JSON schema. If this repo goes dark, anyone can fork and re-host the record.</dd>
-            </div>
-          </div>
-          <div class="ab-trust-item">
-            <span class="ab-trust-numeral" aria-hidden="true">iii.</span>
-            <div class="ab-trust-body">
-              <dt>Every name traces back to a commit.</dt>
-              <dd>Each origin skill ties a handle to a real commit history. The people on the record have a reason to keep it accurate.</dd>
-            </div>
-          </div>
-          <div class="ab-trust-item">
-            <span class="ab-trust-numeral" aria-hidden="true">iv.</span>
-            <div class="ab-trust-body">
-              <dt>Versioned and locked.</dt>
-              <dd>Every change ships in a versioned release. A pre-commit hook keeps four manifests in lockstep — no untracked edits.</dd>
-            </div>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ─── PLATE IV — Why These Names ─── -->
-    <section class="ab-names ab-animate" style="animation-delay: .35s" aria-labelledby="ab-names-h">
-      <div class="ab-page-wrap">
-        <header class="ab-names-head">
-          <p class="ab-plate-mark"><span class="pm-num">IV</span><span>Why These Names</span></p>
-          <h2 class="ab-section-h" id="ab-names-h">The tools that taught Gaia what to keep.</h2>
-          <p class="ab-names-lede">These developers don't work on Gaia. Their public tools are part of why it exists. Gaia catalogued each one by evidence, handle attached — their words below, from their own sources.</p>
-        </header>
-
-        <div class="ab-names-list">
-
-          <article class="ab-name-entry ab-name-entry--right">
-            <aside class="ab-name-card">
-              <div class="ab-name-card-row">
-                <a class="ab-name-handle" href="https://github.com/pbakaus" target="_blank" rel="noopener">@pbakaus</a>
-                <span class="rank-slot" data-level="4" data-tier="unique" data-variant="full" data-aria="Unique, rank 4 of 6"></span>
-              </div>
-              <span class="ab-name-skill">Impeccable — The Aesthetic Shield</span>
-              <a class="ab-name-src" href="https://www.paulbakaus.com/about/" target="_blank" rel="noopener">paulbakaus.com/about <span class="arr" aria-hidden="true">↗</span></a>
-            </aside>
-            <blockquote class="ab-name-quote">
-              The thread connecting jQuery UI, Chrome DevTools, Google for Creators, and now Impeccable: each time, a technology shift was happening and the tools hadn't caught up yet.
-              <cite class="ab-quote-author">— Paul Bakaus</cite>
-            </blockquote>
-          </article>
-
-          <article class="ab-name-entry ab-name-entry--left">
-            <aside class="ab-name-card">
-              <div class="ab-name-card-row">
-                <a class="ab-name-handle" href="https://github.com/mattpocock" target="_blank" rel="noopener">@mattpocock</a>
-                <span class="rank-slot" data-level="5" data-variant="full" data-aria="Ultimate Skill, rank 5 of 6"></span>
-              </div>
-              <span class="ab-name-skill">Matt Pocock Skills</span>
-              <a class="ab-name-src" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills <span class="arr" aria-hidden="true">↗</span></a>
-            </aside>
-            <blockquote class="ab-name-quote">
-              These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career.
-              <cite class="ab-quote-author">— Matt Pocock</cite>
-            </blockquote>
-          </article>
-
-          <article class="ab-name-entry ab-name-entry--right">
-            <aside class="ab-name-card">
-              <div class="ab-name-card-row">
-                <a class="ab-name-handle" href="https://github.com/garrytan" target="_blank" rel="noopener">@garrytan</a>
-                <span class="rank-slot" data-level="5" data-variant="full" data-aria="Ultimate Skill, rank 5 of 6"></span>
-              </div>
-              <span class="ab-name-skill">gstack — Founder Mode</span>
-              <a class="ab-name-src" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack <span class="arr" aria-hidden="true">↗</span></a>
-            </aside>
-            <blockquote class="ab-name-quote">
-              This is my open source software factory. I use it every day. I'm sharing it because these tools should be available to everyone.
-              <cite class="ab-quote-author">— Garry Tan</cite>
-            </blockquote>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── PLATE V — Contribute ─── -->
-    <section class="ab-contribute ab-animate" style="animation-delay: .45s" aria-labelledby="ab-contribute-h">
-      <div class="ab-page-wrap">
-        <div class="ab-contribute-grid">
-
-          <div class="ab-contribute-frame">
-            <p class="ab-plate-mark"><span class="pm-num">V</span><span>Put your work on the record</span></p>
-            <h2 class="ab-contribute-h" id="ab-contribute-h">Bring a repo. Earn a <em>name</em>.</h2>
-            <p>Build skills for agents? Point the CLI at your repo, scan, and push. If the evidence holds, you earn a named entry — your handle, in Honor Red.</p>
-            <div class="ab-contribute-actions">
-              <a class="ab-cta ab-cta-primary" href="index.html#paths">
-                <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#claim-arrow"/></svg>
-                Register your repo
-              </a>
-              <a class="ab-cta ab-cta-ghost" href="https://github.com/gaia-research/gaia-skill-tree" target="_blank" rel="noopener">
-                <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
-                View on GitHub
-              </a>
-              <a class="ab-cta ab-cta-ghost" href="codex.html">
-                <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#external-link"/></svg>
-                Read the curation process
-              </a>
-            </div>
-          </div>
-
-          <figure class="ab-contribute-shell" aria-label="Steps to contribute">
-            <figcaption class="ab-contribute-shell-head">
-              <span class="ab-contribute-shell-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>~/your-repo</span>
-            </figcaption>
-<pre><span class="comment"># install, then point it at your repo</span>
-<span class="prompt">$</span> <span class="cmd">gaia</span> <span class="arg">init</span> <span class="flag">--user</span> &lt;your-handle&gt;
-<span class="prompt">$</span> <span class="cmd">gaia</span> <span class="arg">scan</span>
-<span class="prompt">$</span> <span class="cmd">gaia</span> <span class="arg">appraise</span>
-<span class="prompt">$</span> <span class="cmd">gaia</span> <span class="arg">push</span>   <span class="comment"># opens a draft batch for review</span></pre>
-          </figure>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── PLATE VI — Timeline & Contact ─── -->
-    <section class="ab-timeline ab-animate" style="animation-delay: .55s" aria-labelledby="ab-timeline-h">
-      <div class="ab-page-wrap">
-        <header class="ab-timeline-head">
-          <p class="ab-plate-mark"><span class="pm-num">VI</span><span>How I Got Here</span></p>
-          <h2 class="ab-section-h" id="ab-timeline-h">A decade across IT, EdTech, and AI.</h2>
-          <p class="ab-timeline-lede">Mechanical engineer by training. Systems architect by trade. Currently reading for an M.Eng. in AI at UP Diliman, building Gaia in the open in between.</p>
-        </header>
-
-        <ol class="ab-timeline-list">
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">2013–2019</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">B.S. Mechanical Engineering, Cum Laude</h3>
-              <p class="ab-tl-org">University of the Philippines, Diliman</p>
-              <p class="ab-tl-blurb">University Scholar. Graduated with honors. Took the licensure exam in 2020 and registered as a Mechanical Engineer with the Philippine PRC.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">2020–2022</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">CTO, Academic Gateway EdTech</h3>
-              <p class="ab-tl-org">Quezon City, Philippines</p>
-              <p class="ab-tl-blurb">Stood up the EdTech division from zero through the COVID-19 pandemic. Migrated the LMS to the cloud with redundant backups; minimised downtime to 0%. Held pre-pandemic pricing while annual enrolment grew 10×.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">2022–2024</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">Chief Product Engineer, AG EdTech</h3>
-              <p class="ab-tl-org">Virtual Classroom Project</p>
-              <p class="ab-tl-blurb">Owned the LMS platform integrating Zoom, Google Classroom, EasyLMS, and Wistia. Automated infrastructure for live and async classes; streamlined ops by 60%, cut peak-season cost by 40%.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">2025</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">SAP Consultant, Apps &amp; Analytics</h3>
-              <p class="ab-tl-org">GECO Philippines · ServiceNow</p>
-              <p class="ab-tl-blurb">ITSM support for tools used by 50K+ sales executives across SAP CRM, Harmony, Gainsight, ONE360. Architected seven internal dashboards that improved SLA response times by up to 80%.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">2025–Now</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">M.Eng. in Artificial Intelligence</h3>
-              <p class="ab-tl-org">University of the Philippines, Diliman</p>
-              <p class="ab-tl-blurb">Research focus on interpretable ML for systems data. Co-authored an IEEE paper applying Random Forest with SHAP / LIME interpretability to 172K+ national agricultural inventory records (R²=0.916).</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">May 2026</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">Founded Gaia Skill Tree</h3>
-              <p class="ab-tl-org">gaiaskilltree.com · the record</p>
-              <p class="ab-tl-blurb">An evidence-backed atlas of agent capabilities, establishing the permanent public record of verified skills, origin contributors, and progression trails.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry">
-            <span class="ab-tl-year">Jul 2026</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">Founded Gaia Research Organization</h3>
-              <p class="ab-tl-org">research.gaiaskilltree.com · the laboratory</p>
-              <p class="ab-tl-blurb">Established the open laboratory to measure capability costs, token economics, and harness behavior — housing the Skill Tree as its permanent registry.</p>
-            </div>
-          </li>
-
-          <li class="ab-tl-entry is-now">
-            <span class="ab-tl-year is-present">Aug 2026</span>
-            <div class="ab-tl-body">
-              <h3 class="ab-tl-role">Launched Skill Heaven</h3>
-              <p class="ab-tl-org">gaia-research.github.io/gaia-skill-heaven · the runtime umbrella</p>
-              <p class="ab-tl-blurb">Released the runtime umbrella housing Skill Zero (clean launcher), on-demand <code>/summon</code>, and the unified skill entropy line. <strong>You're reading the record.</strong></p>
-            </div>
-          </li>
-
-        </ol>
-
-        <div class="ab-contact" aria-label="Get in touch">
-          <span class="ab-contact-label">Reach me</span>
-          <div class="ab-contact-list">
-            <a class="ab-contact-pill" href="https://www.linkedin.com/in/marcus-tiongson" target="_blank" rel="noopener">
-              <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67h-3.55V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-              LinkedIn
-              <span class="pill-handle">marcus-tiongson</span>
-            </a>
-            <a class="ab-contact-pill" href="https://github.com/mbtiongson1" target="_blank" rel="noopener">
-              <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
-              GitHub
-              <span class="pill-handle">@mbtiongson1</span>
-            </a>
-            <a class="ab-contact-pill" href="mailto:marco.tngsn@gmail.com">
-              <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              marco.tngsn@gmail.com
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── Closing colophon ─── -->
-    <div class="ab-close ab-animate" style="animation-delay: .65s">
-      <div class="ab-page-wrap">
-        <svg class="ico ab-close-seal" aria-hidden="true" focusable="false">
-          <use href="assets/icons.svg#seal-diamond"/>
-        </svg>
-        <div class="ab-close-rule" aria-hidden="true"></div>
-        <p>The record is open. Read it.</p>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- ─── FOOTER v2 ─── -->
+  </template>
   <div id="site-footer-mount"></div>
   <script src="js/site-footer.js?v=9.5.1"></script>
 
-  <script src="js/ui.js?v=9.5.1" defer></script>
-
-  <!-- Hydrate rank badges from the canonical component (no inline star markup). -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (typeof window.rankBadge !== 'function') return;
-      document.querySelectorAll('.rank-slot').forEach(function (el) {
-        el.outerHTML = window.rankBadge(el.dataset.level, {
-          variant: el.dataset.variant || 'full',
-          size: el.dataset.size || 'sm',
-          ariaLabel: el.dataset.aria || undefined,
-          tier: el.dataset.tier || undefined
-        });
-      });
-    });
-  </script>
-
+  <script src="js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="js/atlas-about.js?v=9.5.1" defer></script>
 </body>
 </html>

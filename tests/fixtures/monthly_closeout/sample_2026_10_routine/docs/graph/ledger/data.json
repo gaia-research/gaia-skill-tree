@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-10-31T23:50:00Z",
+  "summary": {
+    "total": 3,
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "ungraded": 0
+  },
+  "rows": [
+    {
+      "skillId": "carol/quality-suite",
+      "tm": 112.5,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "origin": true,
+      "branch": "suite"
+    },
+    {
+      "skillId": "bob/test-runner",
+      "tm": 78.25,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "alice/code-reviewer",
+      "tm": 46.0,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "origin": true,
+      "branch": "standard"
+    }
+  ],
+  "originStandings": {
+    "code-review": [
+      {
+        "id": "alice/code-reviewer",
+        "contributor": "alice",
+        "level": "2★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ],
+    "test-automation": [
+      {
+        "id": "bob/test-runner",
+        "contributor": "bob",
+        "level": "3★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ],
+    "ci-quality-pipeline": [
+      {
+        "id": "carol/quality-suite",
+        "contributor": "carol",
+        "level": "4★",
+        "status": "named",
+        "origin": true,
+        "redacted": false
+      }
+    ]
+  }
+}

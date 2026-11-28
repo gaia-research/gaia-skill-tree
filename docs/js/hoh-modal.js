@@ -32,6 +32,7 @@
     return false;
   }
   var lastFocused = null;
+  var lastOverflow = null;
   var inertedSiblings = [];
   var trapKeydownHandler = null;
   var idleTimer = null;
@@ -270,6 +271,8 @@
     for (var i = 0; i < children.length; i++) {
       var el = children[i];
       if (el === modalEl) continue;
+      // The toast is a polite live region; an inert subtree is never announced.
+      if (el.id === 'hohFsToast') continue;
       // Only flip elements we didn't already mark inert
       if (!el.inert) {
         el.inert = true;
@@ -411,7 +414,7 @@
 
   function closeHohFullscreenModal() {
     var modal = document.getElementById('hohFullscreenModal');
-    if (modal) {
+    if (modal && modal.classList.contains('is-active')) {
       // If we're currently in native fullscreen on this modal, exit first —
       // otherwise the browser stays in fullscreen mode showing the now
       // opacity:0 / pointer-events:none modal, which reads as a blank page.
@@ -439,8 +442,11 @@
     modal.classList.remove('is-idle');
     modal.classList.remove('is-fullscreen');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
+    if (lastOverflow) {
+      document.body.style.overflow = lastOverflow.body;
+      document.documentElement.style.overflow = lastOverflow.root;
+      lastOverflow = null;
+    }
 
     if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
 
@@ -475,7 +481,7 @@
 
   function openHohFullscreenModal(ns) {
     var modal = document.getElementById('hohFullscreenModal');
-    if (!modal) return;
+    if (!modal || modal.classList.contains('is-active') || window.GaiaTreeLens?.getWorld() === 'arbor') return;
 
     // Pre-named/demoted (≤1★) skills are not publicly named — they have no OG
     // card, badge, or shareable permalink. Refuse to open the share modal so
@@ -590,6 +596,33 @@
     }
     var markdown = '[![Gaia](' + badgeBase + ')](' + profileUrl + ')';
     if (codeBlock) codeBlock.textContent = markdown;
+    // Honest no-badge state: badges exist only from 2★ and only once generated.
+    // If the asset does not load, say so and offer no markdown to copy.
+    var badgeNote = document.getElementById('hohFsBadgeNote');
+    if (!badgeNote && codeBlock && codeBlock.parentNode && codeBlock.parentNode.parentNode) {
+      badgeNote = document.createElement('p');
+      badgeNote.id = 'hohFsBadgeNote';
+      badgeNote.className = 'hoh-fs-disclaimer';
+      badgeNote.style.display = 'none';
+      badgeNote.textContent = 'No badge has been issued for this skill yet. The plaque and its link still work.';
+      codeBlock.parentNode.parentNode.appendChild(badgeNote);
+    }
+    var badgeWrap = codeBlock && codeBlock.parentNode;
+    var badgeDisc = document.getElementById('hohFsDisclaimer');
+    function setBadgeMissing(missing) {
+      // Inline display, not [hidden]: the modal's own flex rules outrank the attribute.
+      var gone = missing ? 'none' : '';
+      if (badgePreview) badgePreview.style.display = gone;
+      if (badgeWrap) badgeWrap.style.display = gone;
+      if (badgeDisc) badgeDisc.style.display = gone;
+      if (badgesLink && badgesLink.parentNode) badgesLink.parentNode.style.display = gone;
+      if (badgeNote) badgeNote.style.display = missing ? '' : 'none';
+    }
+    setBadgeMissing(false);
+    if (badgePreview) {
+      badgePreview.onerror = function () { if (badgePreview.getAttribute('src')) setBadgeMissing(true); };
+      badgePreview.onload = function () { setBadgeMissing(false); };
+    }
     if (badgesLink) {
       var targetBadgesUrl = prefix + 'badges/?u=' + encodeURIComponent(ns.contributor) + '&s=' + encodeURIComponent(slug);
       badgesLink.href = isSafeUrl(targetBadgesUrl) ? targetBadgesUrl : '';
@@ -635,8 +668,10 @@
     });
 
     // Dynamic Permalinks & URLs
-    var permalink = 'https://gaiaskilltree.com/u/' + ns.contributor + '/#' + ns.id.replace('/', '-');
-    var fullOgUrl = 'https://gaiaskilltree.com/' + ns.ogPath;
+    // Canonical skill URL: the Explorer deep link, the same one the Hall and
+    // search use. (The profile page has no per-skill anchor to land on.)
+    var permalink = 'https://gaiaskilltree.com/named/#explorer/' + String(ns.id || '').split('/').map(encodeURIComponent).join('/');
+    var fullOgUrl = 'https://gaiaskilltree.com/' + (ns.ogPath || ('og/' + ns.contributor + '/' + slug + '.svg'));
 
     // Action: Download — popover bubble with PNG / SVG choices
     var downloadBtn = modal.querySelector('[data-fs-action="download"]');
@@ -812,11 +847,13 @@
     modal.classList.add('is-active');
     modal.setAttribute('aria-hidden', 'false');
     modal.setAttribute('aria-modal', 'true');
+    if (!modal.hasAttribute('aria-labelledby')) modal.setAttribute('aria-label', 'Share skill');
     if (!modal.getAttribute('role')) {
       modal.setAttribute('role', 'dialog');
     }
 
-    // Prevent body scroll when active
+    // Prevent body scroll without removing an underlying dialog's lock on close.
+    lastOverflow = { body: document.body.style.overflow, root: document.documentElement.style.overflow };
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 
@@ -932,14 +969,23 @@
 
     // Global Key Bindings
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        // Native fullscreen swallows the first Escape itself — only close the
-        // modal if we're not already inside fullscreen.
-        var inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        if (!inFs) {
-          closeHohFullscreenModal();
+      if (e.key !== 'Escape' || !modal.classList.contains('is-active')) return;
+      // Let the browser handle Escape from native fullscreen.
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      e.preventDefault();
+      var downloads = document.getElementById('hohDlPopover');
+      if (downloads && !downloads.hidden) {
+        downloads.hidden = true;
+        downloads.classList.remove('is-open');
+        var button = modal.querySelector('[data-fs-action="download"]');
+        if (button) {
+          button.setAttribute('aria-expanded', 'false');
+          button.classList.remove('is-active');
+          button.focus();
         }
+        return;
       }
+      closeHohFullscreenModal();
     });
 
     // Reflect native fullscreen state on the modal so the icon swaps.

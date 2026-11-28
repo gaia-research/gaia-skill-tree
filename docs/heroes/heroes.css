@@ -1058,6 +1058,31 @@ body:has(.heroes-gallery) {
   background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(var(--stage-accent-rgb), 0.04) 0%, transparent 65%);
 }
 
+/* A2 stage art: one swap point, with the portrait crop on narrow screens. */
+.hero-stage {
+  --hall-stage-art: url('../assets/skill-tree-redesign/st-redesign-a2-hall-stage-900x1200.webp');
+  background-image: linear-gradient(color-mix(in oklch, var(--heroes-bg-ink) 78%, transparent), color-mix(in oklch, var(--heroes-bg-ink) 88%, transparent)), var(--hall-stage-art);
+  background-size: cover;
+  background-position: center;
+}
+@media (min-width: 768px) {
+  .hero-stage { --hall-stage-art: url('../assets/skill-tree-redesign/st-redesign-a2-hall-stage-2560x1440.webp'); }
+}
+
+.heroes-arbor-notice { display: none; }
+html[data-world="arbor"] .heroes-gallery { display: none; }
+html[data-world="arbor"] .heroes-arbor-notice {
+  display: block;
+  min-height: 70vh;
+  padding: 5rem 1.5rem 3rem;
+  max-width: 48rem;
+  margin: auto;
+}
+.heroes-arbor-notice button { min-height: 44px; cursor: pointer; }
+@media (min-width: 768px) {
+  html[data-world="arbor"] .heroes-arbor-notice { padding-top: 8rem; }
+}
+
 /* Stage divider */
 .hero-stage::before {
   content: '';

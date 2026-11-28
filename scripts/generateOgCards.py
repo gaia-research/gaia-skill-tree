@@ -1,37 +1,16 @@
 #!/usr/bin/env python3
-"""Gaia Skill Tree — Hall Plate (OG share card) Generator.
+"""Gaia Skill Tree — share card (OG image) generator.
 
-For each named skill, generates a Hall Plate at:
-  docs/og/{handle}/{skillId}.svg   — SVG plate (always generated)
+For each named skill, writes its share card at:
+  docs/og/{handle}/{skillId}.svg   — the card (always generated)
   docs/og/{handle}/{skillId}.png   — raster render (if cairosvg or pillow available)
 
-The plates are rendered as entries in *Gaia's Celestial Atlas of Skills*: a
-two-column engraved catalogue leaf. LEFT column carries the type — plate class,
-slash-slug, discoverer's signature. RIGHT column carries the **subject**: the
-skill's own Ascension-Overdrive V4 medallion, the exact stamp its rank and
-branch earned elsewhere in the graph. One card, one cartographic style, one
-authoritative subject.
-
-  Class · APEX SUPERNOVA   (suite branch, 6★ — Apex)     → aov4-c6 medallion
-  Class · STELLAR          (suite branch, 4-5★)          → aov4-c4/c5 medallion
-  Class · SINGULARITY      (unique branch, 4-6★)         → aov4-d4/d5/d6 medallion
-  Class · FIELD BODY       (standard branch, 1-3★)       → aov4-c1/c2/c3 medallion
-
-The card composition, medallion asset, plate-class word, and rank label are ALL
-driven by the named-index build's emitted branch/rank fields — NEVER by a
-stored type/tier field or downstream resolver. Every graded skill lands a proper plate;
-no skill falls to a barren type-word fallback.
-
-Reference grammar (Bode's Uranographia, Hevelius's Firmamentum):
-  RA/Dec ticks at the top, plate-class number top-right, discoverer's signature
-  in gold above an engraved rule, marginal magnitude band at the foot of every
-  plate. The reader recognises the atlas; each plate is a unique entry within it.
-
-All plates share one ground (`INK_NIGHT`, the printed night sky) and one
-engraving colour (`CREAM_ENGRAVED`, warm cream linework + type). The single
-chromatic event is the medallion, embedded as a same-origin relative image
-(`/assets/ascension-overdrive/…-hero.webp`) so it renders when the SVG is
-served from Pages, inlined into the share modal, or opened directly on-site.
+The card is the Share board's composition (prototype Share.dc.html), the same one the site's
+share view draws: the crest, the rank in its own colour, the slash-slug, the title, the
+holder in Honor Red and the Trust Magnitude, inside a gold frame. Every value comes from the
+named index the build just wrote, so a link shared today previews the skill as it stands
+today. Rank word, branch and level are the build's emitted fields, never a stored type; a
+skill at one star or below gets no card.
 
 Usage:
     python scripts/generateOgCards.py [--named PATH] [--out-dir PATH]
@@ -46,6 +25,7 @@ import base64
 import html
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -538,110 +518,156 @@ def _medallion(branch: str, rank: int, sid: str, accent: str) -> str:
 
 # ─── Unified atlas plate ──────────────────────────────────────────────────────
 
+# The share card (prototype board Share.dc.html). The site's share view draws the same
+# composition in the browser with the holder's portrait in the crest; a card written at build
+# cannot fetch a portrait, so the skill's own medallion stands in the crest instead.
+CARD_GROUND_A = "#1c1915"   # oklch(0.19 0.01 75)
+CARD_GROUND_B = "#0d0b09"   # oklch(0.13 0.008 75)
+CARD_GOLD = "#e2b55f"       # oklch(0.80 0.115 82), the frame and crest ring
+CARD_INK = "#ece8df"        # oklch(0.93 0.012 85)
+CARD_INK_2 = "#c8c1b5"      # oklch(0.80 0.014 82)
+CARD_INK_3 = "#a59e92"      # oklch(0.68 0.016 80)
+CARD_HONOR_RED = "#ef4444"
+CARD_MONO = "'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace"
+CARD_SANS = "'Bricolage Grotesque','DejaVu Sans','Helvetica Neue',Arial,sans-serif"
+CREST_CX, CREST_CY, CREST_R = 300, 315, 170
+TEXT_X = 560
+TEXT_W = OG_W - TEXT_X - 70
+
+_TOKEN_RE = re.compile(r"^\s*--(rank-[0-6](?:-unique)?):\s*(#[0-9a-fA-F]{6});", re.M)
+_rank_colours: dict | None = None
+
+
+def card_rank_colour(rank: int, branch: str) -> str:
+    """The rank's own colour, read from the generated tokens (docs/css/tokens.css)."""
+    global _rank_colours
+    if _rank_colours is None:
+        tokens = (DOCS_DIR / "css" / "tokens.css").read_text(encoding="utf-8")
+        _rank_colours = dict(_TOKEN_RE.findall(tokens))
+    if rank <= 1:
+        return CARD_INK_3
+    if branch == "unique" and rank >= 4:
+        # The Unique ladder's fills are dark; lift them so the label reads on the card ground.
+        return {4: "#a78bfa", 5: "#d98a55", 6: "#f0a065"}[min(6, rank)]
+    return _rank_colours.get(f"rank-{min(6, rank)}", CARD_INK)
+
+
+_CSS_VAR_RE = re.compile(r"var\(\s*--([A-Za-z0-9_-]+)\s*(?:,\s*([^()]*?)\s*)?\)")
+_ANY_TOKEN_RE = re.compile(r"^\s*--([A-Za-z0-9_-]+):\s*(#[0-9a-fA-F]{3,8});", re.M)
+_token_colours: dict | None = None
+
+
+def _resolve_css_vars(svg: str) -> str:
+    """Replace every ``var(--name, fallback)`` with a plain colour.
+
+    A share card is a standalone file: nothing defines CSS variables for it, and
+    rasterizers (cairosvg) cannot parse ``var()`` at all, so a card that carries one
+    fails to render to PNG. Each variable becomes the token's value from
+    docs/css/tokens.css when the tokens define it as a hex colour, else its own
+    fallback, else the card's gold.
+    """
+    global _token_colours
+    if "var(" not in svg:
+        return svg
+    if _token_colours is None:
+        try:
+            _token_colours = dict(_ANY_TOKEN_RE.findall((DOCS_DIR / "css" / "tokens.css").read_text(encoding="utf-8")))
+        except OSError:
+            _token_colours = {}
+
+    def swap(match: re.Match) -> str:
+        return _token_colours.get(match.group(1)) or (match.group(2) or "").strip() or CARD_GOLD
+
+    return _CSS_VAR_RE.sub(swap, svg)
+
+
+def _origin_wreath() -> str:
+    """The Origin wreath, inlined around the crest so the card stands alone.
+
+    The asset itself keeps its CSS variables (the site styles it); the copy inlined
+    here has them resolved, because the card has no stylesheet.
+    """
+    source = _resolve_css_vars((DOCS_DIR / "assets" / "origin-wreath-gold.svg").read_text(encoding="utf-8"))
+    inner = source[source.index(">", source.index("<svg")) + 1: source.rindex("</svg>")]
+    size = 436
+    return (f'<svg x="{CREST_CX - size / 2:.0f}" y="{CREST_CY - size / 2:.0f}" width="{size}" height="{size}" '
+            f'viewBox="0 0 100 100">{inner}</svg>')
+
+
+def _crest(branch: str, rank: int, sid: str) -> str:
+    href = aov_medallion_href(branch, rank)
+    width = 2 * CREST_R / _AOV_DISC_FRAC
+    clip = f"crest-clip-{sid}"
+    return (
+        f'<defs><clipPath id="{clip}"><circle cx="{CREST_CX}" cy="{CREST_CY}" r="{CREST_R}"/></clipPath></defs>'
+        f'<image x="{CREST_CX - width / 2:.1f}" y="{CREST_CY - width / 2:.1f}" width="{width:.1f}" height="{width:.1f}" '
+        f'href="{href}" xlink:href="{href}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip})"/>'
+        f'<circle cx="{CREST_CX}" cy="{CREST_CY}" r="{CREST_R + 12}" fill="none" stroke="{CARD_GOLD}" '
+        f'stroke-opacity="0.6" stroke-width="2"/>'
+    )
+
+
 def build_plate(skill: dict) -> str:
-    """Render one catalogue leaf for any branch + rank.
+    """Render the share card for one named skill, any branch and rank.
 
-    Composition (Ygg-II /impeccable reshape):
-      LEFT column  — plate-class rule (RA/Dec ticks), slash-slug, italic title
-                     kicker, gold discoverer's signature, marginal magnitude band.
-      RIGHT column — the skill's own AOV4 medallion (`build_plate` never draws
-                     procedural line-art; the stamp its rank earned IS the art),
-                     seated under a branch-classed kicker.
-
-    Everything — medallion asset, plate-class word, top-right rank label, gutter
-    tint — is keyed on the build-emitted branch + star rank, never a
-    stored type/tier field (E1). Every graded skill lands a proper plate: a 5★
-    suite reads "Ultimate · 5★" over its gold apex-family medallion; a 4★ unique
-    reads "Unique · 4★" over its violet singularity stamp.
+    The composition is the Share board's: the crest on the left, then the kicker, the rank in
+    its own colour, the slash-slug, the title, the holder in Honor Red and the Trust Magnitude,
+    inside a gold frame. Rank word, branch and level are the named-index build's emitted
+    fields, never a stored type; Trust Magnitude and grade are the record's own.
     """
     contributor = skill.get("contributor", "")
-    title_text = skill.get("title") or skill.get("name") or ""
-    title = html.escape(truncate(title_text, 60))
+    title_raw = truncate(skill.get("title") or "", 40)
     slug_raw = slug_after_slash(skill)
-    slug = html.escape(slug_raw)
-    year = designation_year(skill)
     is_origin = bool(skill.get("origin"))
-    n_lvl = level_num(skill.get("level", ""))
+    rank = level_num(skill.get("level", ""))
     sid = (skill.get("id") or "unknown").replace("/", "-").replace(" ", "-")
-
     branch = og_branch(skill)
-    rank_word = og_rank_word(skill)
-    # Decorative accent (strokes, gutter rule, halo ring) — can be dark violet
-    accent = VIOLET_HALO if branch == "unique" else APEX_GOLD
-    # Text-fill for the plate-class kicker — must pass WCAG AA on INK_NIGHT
-    kicker_fill = VIOLET_KICKER if branch == "unique" else APEX_GOLD
-    rank_label = og_rank_label(n_lvl, rank_word)
-    plate_class = og_plate_class(n_lvl, branch)
+    rank_label = og_rank_label(rank, og_rank_word(skill))
+    magnitude, grade = resolveTrustData(skill, "—")
+    trust = magnitude + (" · " + grade.title() if grade else "")
+    kicker = "GAIA SKILL TREE · HALL OF HEROES" if rank >= 4 else "GAIA SKILL TREE · NAMED SKILL"
+    slug_size = autoscale_font("/" + slug_raw, default_px=92, available_w=TEXT_W, avg_glyph_ratio=0.42)
+    generic = truncate(str(skill.get("genericSkillRef") or "").replace("-", " ").title(), 26)
 
-    # LEFT column type block. Slug is vertically centred with the medallion so
-    # the two columns balance; the title kicker sits just below it.
-    slug_x = MARGIN + 12
-    slug_w = COL_SPLIT_X - slug_x - 40
-    # +1 char for the leading slash; 0.53 ratio matches PT Serif 600 better
-    # than the 0.46 default (which let long slugs overrun into the medallion).
-    slug_size = autoscale_font("/" + slug_raw, default_px=82,
-                               available_w=slug_w, avg_glyph_ratio=0.53)
-    slug_y = MEDALLION_CY - 8
-    prefix_y = slug_y - slug_size * 0.62 - 18
-    kicker_y = slug_y + 50
-
-    # Catalogue prefix above the slug — a mono designation echoing the plate
-    # class (SN for supernova, α for stellar, BH for singularity, GAIA field).
-    prefix_map = {"SINGULARITY": "BH", "APEX · SUPERNOVA": "SN", "STELLAR": "α"}
-    prefix = prefix_map.get(plate_class, "GAIA")
-
-    # Marginal magnitude band. Suite/standard count stars; unique reads its
-    # branch-forked rank word (no stars — a singularity emits no light) — only
-    # the valid Unique ladder words, never a banned legacy rank word (E2).
-    if branch == "unique":
-        stars_or_word = f"⊘ {rank_word.upper()}"
-        designation = f"BH {to_roman(max(1, n_lvl))} · {year}"
-        fallback_mag = "∞"
-    else:
-        stars_or_word = "★" * max(1, min(6, n_lvl))
-        if plate_class == "APEX · SUPERNOVA":
-            designation = f"α 6 OBS · {year}"
-        elif plate_class == "STELLAR":
-            designation = f"α {slug_raw[:16].upper()} · {year}"
-        else:
-            designation = f"GAIA · {year}"
-        fallback_mag = f"{n_lvl}.0" if n_lvl > 0 else "·"
-
-    mag_val, grade_val = resolveTrustData(skill, fallback_mag)
-
-    # Apex earns the atlas publisher's Diamond Seal in the top-left corner.
-    seal = _diamond_seal(MARGIN, MARGIN + 4, size=28) if n_lvl >= 6 else ""
+    y = 236
+    rows = []
+    if title_raw:
+        y += 50
+        rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{DISPLAY_FONT}" font-size="30" fill="{CARD_INK_2}">{html.escape(title_raw)}</text>')
+    y += 52
+    rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{CARD_SANS}" font-weight="600" font-size="28" fill="{CARD_HONOR_RED}">@{html.escape(contributor)}</text>')
+    y += 62
+    rows.append(f'<text x="{TEXT_X}" y="{y}" font-family="{CARD_MONO}" font-size="15" letter-spacing="1" fill="{CARD_INK_3}">TRUST MAGNITUDE</text>')
+    rows.append(f'<text x="{TEXT_X}" y="{y + 30}" font-family="{CARD_MONO}" font-size="22" fill="{CARD_INK}">{html.escape(trust)}</text>')
+    if is_origin and generic:
+        rows.append(f'<text x="{TEXT_X + 290}" y="{y}" font-family="{CARD_MONO}" font-size="15" letter-spacing="1" fill="{CARD_INK_3}">ORIGIN OF</text>')
+        # The value is set in a monospace face whose width differs by renderer and machine. Size
+        # it for a true monospace advance (0.6 em) so it stays inside the card's right margin.
+        generic_size = max(14, min(22, int((1130 - (TEXT_X + 290)) / (max(1, len(generic)) * 0.62))))
+        rows.append(f'<text x="{TEXT_X + 290}" y="{y + 30}" font-family="{CARD_MONO}" font-size="{generic_size}" fill="{CARD_INK}">{html.escape(generic)}</text>')
+    body = "\n  ".join(rows)
 
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   width="{OG_W}" height="{OG_H}" viewBox="0 0 {OG_W} {OG_H}"
-  class="plate plate--{branch}" data-branch="{branch}" data-level="{n_lvl}"
-  data-plate-class="{html.escape(plate_class)}"
-  aria-label="{html.escape(rank_label)} — {html.escape(plate_class)} plate for /{slug}">
-  {_shared_frame(rank_label)}
-  {_brand_lockup()}
-  {seal}
-  {_gutter_rule(accent)}
-
-  <!-- SUBJECT column: the skill's own AOV4 medallion -->
-  {_plate_class_kicker(plate_class, kicker_fill)}
-  {_medallion(branch, n_lvl, sid, accent)}
-
-  <!-- TYPE column: catalogue prefix + slash-slug + title kicker -->
-  <text x="{slug_x}" y="{prefix_y:.1f}" font-family="'Departure Mono','JetBrains Mono',ui-monospace,monospace"
-    font-size="26" letter-spacing="4.2" fill="{CREAM_ENGRAVED}" fill-opacity="0.65">{html.escape(prefix)}</text>
-
-  <text x="{slug_x}" y="{slug_y}" font-family="{DISPLAY_FONT}" font-weight="600"
-    font-size="{slug_size}" fill="{CREAM_ENGRAVED}" dominant-baseline="middle">/{slug}</text>
-
-  <text x="{slug_x}" y="{kicker_y}" font-family="{DISPLAY_FONT}" font-style="italic"
-    font-size="24" fill="{CREAM_ENGRAVED}" fill-opacity="0.6" dominant-baseline="middle">'{title}'</text>
-
-  <!-- Discoverer signature -->
-  {_catalog_signature(contributor, is_origin, year)}
-
-  <!-- Marginal magnitude band -->
-  {_magnitude_band(mag_val, grade_val, stars_or_word, designation)}
+  class="plate plate--{branch}" data-branch="{branch}" data-level="{rank}"
+  aria-label="Share card: /{html.escape(slug_raw)} by @{html.escape(contributor)}, {html.escape(rank_label)}, Trust Magnitude {html.escape(magnitude)}">
+  <defs>
+    <linearGradient id="card-ground-{sid}" x2="1" y2="1"><stop offset="0" stop-color="{CARD_GROUND_A}"/><stop offset="1" stop-color="{CARD_GROUND_B}"/></linearGradient>
+    <radialGradient id="card-glow-{sid}" cx="{CREST_CX}" cy="{CREST_CY}" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{CARD_GOLD}" stop-opacity="0.16"/><stop offset="1" stop-color="{CARD_GOLD}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="{OG_W}" height="{OG_H}" fill="url(#card-ground-{sid})"/>
+  <rect width="{OG_W}" height="{OG_H}" fill="url(#card-glow-{sid})"/>
+  <rect x="24.5" y="24.5" width="1151" height="581" rx="6" fill="none" stroke="{CARD_GOLD}" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="32.5" y="32.5" width="1135" height="565" rx="3" fill="none" stroke="{CARD_GOLD}" stroke-opacity="0.16" stroke-width="1"/>
+  {_crest(branch, rank, sid)}
+  {_origin_wreath() if is_origin else ""}
+  <text x="{TEXT_X}" y="112" font-family="{CARD_MONO}" font-size="18" letter-spacing="1.4" fill="{CARD_INK_3}">{kicker}</text>
+  <text x="{TEXT_X}" y="150" font-family="{CARD_MONO}" font-size="20" letter-spacing="1" fill="{card_rank_colour(rank, branch)}">{_svg_text(rank_label)}</text>
+  <text x="{TEXT_X - 4}" y="236" font-family="{DISPLAY_FONT}" font-style="italic" font-weight="500" font-size="{slug_size}" fill="{CARD_INK}">/{html.escape(slug_raw)}</text>
+  {body}
+  <text x="70" y="574" font-family="{CARD_MONO}" font-size="18" fill="{CARD_INK_3}">gaiaskilltree.com/u/{html.escape(contributor)}</text>
+  <text x="1130" y="574" text-anchor="end" font-family="{DISPLAY_FONT}" font-weight="600" font-size="24" fill="{CARD_GOLD}">Gaia</text>
 </svg>
 """
 

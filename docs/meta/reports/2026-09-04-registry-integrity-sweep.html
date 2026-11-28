@@ -8,12 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shell-lens.css">
+  <link rel="stylesheet" href="../../css/paper-shell.css">
   <style>
     :root {
       --paper-bg: #ffffff;
       --paper-text: #111111;
       --paper-muted: #666666;
-      --accent: #ef4444;
+      --paper-accent: #ef4444;
       --font-serif: 'EB Garamond', Georgia, serif;
       --font-sans: 'Bricolage Grotesque', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -102,7 +105,10 @@
 }
 </script>
 </head>
-<body>
+<body class="paper-page">
+  <nav id="site-nav"></nav>
+  <script src="../../js/mounts.js"></script>
+  <script src="../../js/site-nav.js"></script>
   <div class="paper">
     <div class="header">
       <h1>Whole-Registry Meta Sweep Report</h1>
@@ -692,5 +698,7 @@
       <li><strong>Refactor Brand Generics:</strong> Migrate vendor nodes (<code>firecrawl</code>, <code>supabase</code>) to capability nodes.</li>
     </ol>
   </div>
+  <div id="site-footer-mount"></div>
+  <script src="../../js/site-footer.js"></script>
 </body>
 </html>

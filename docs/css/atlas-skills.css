@@ -1,0 +1,119 @@
+/* Skills: Ledger, Specimens, By capability, Flow. Ported from the prototype board Skills.dc.html. */
+.atlas .sk-head { padding-block: clamp(3rem, 6vw, 5rem) 2rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; }
+@media (max-width: 860px) {
+  .atlas .sk-head { grid-template-columns: minmax(0, 1fr); }
+}
+.atlas .toolbar { position: sticky; top: var(--gaia-nav-height, 64px); z-index: var(--z-sticky); background: color-mix(in oklch, var(--ground) 94%, transparent); border-block: 1px solid var(--line); }
+.atlas .toolbar-in { display: flex; flex-direction: column; gap: .85rem; padding-block: 1rem; }
+.atlas .facets { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.atlas .facets .sep { width: 1px; height: 22px; background: var(--line); margin-inline: .35rem; }
+.atlas .count { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.25rem .5rem; }
+.atlas .rows { display: flex; flex-direction: column; }
+.atlas .srow { display: grid; grid-template-columns: 2.25rem minmax(0, 3.4fr) minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 2fr) 3.25rem; gap: 1.25rem; align-items: center; padding: .95rem .5rem; border-bottom: 1px solid var(--line); text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; width: 100%; color: inherit; transition: background .15s; }
+.atlas .srow:hover { background: var(--accent-wash); }
+.atlas .srow .gl { font-size: 1.15rem; text-align: center; }
+.atlas .srow .who { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.atlas .srow .who > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas .arow { grid-template-columns: 2.25rem minmax(0, 3.4fr) minmax(0, 2.4fr) minmax(0, 1.6fr) minmax(0, 2fr); }
+@media (max-width: 900px) {
+  .atlas .srow { grid-template-columns: 1.75rem minmax(0, 1fr) auto auto; gap: .75rem; }
+  .atlas .arow { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+  .atlas .srow .c3, .atlas .srow .c4 { display: none; }
+  .atlas .srow .meter { display: none; }
+}
+.atlas .plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 1rem; padding-top: 1rem; }
+.atlas .plate-card { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: left; color: inherit; transition: border-color .2s, transform .3s var(--ease); }
+.atlas .pc-open { position: absolute; inset: 0; z-index: 1; border: 0; background: none; cursor: pointer; border-radius: inherit; }
+.atlas .pc-av { position: relative; width: 84px; height: 84px; margin: .3rem 0 .2rem .3rem; }
+.atlas .pc-av .ph2 { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; display: block; background: var(--panel-2); box-shadow: 0 0 0 1px var(--line-2); }
+.atlas .pc-av .wr { position: absolute; inset: -14%; width: 128%; height: 128%; pointer-events: none; }
+.atlas .pc-av .md { position: absolute; right: -18px; bottom: -8px; width: 44px; height: 44px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+.atlas .pc-share { position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; padding: 0 .55rem; margin: -.2rem 0 -.4rem -.55rem; border: 0; border-radius: 6px; background: none; color: var(--apex-gold); font-weight: 600; font-size: .8125rem; cursor: pointer; }
+.atlas .pc-share:hover { background: var(--accent-wash); }
+.atlas .pc-share svg { width: 14px; height: 14px; }
+.atlas .lav { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; background: var(--panel-2); }
+.atlas .plate-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.atlas .plate-card .ph { width: 96px; height: 96px; display: grid; place-items: center; border: 1px dashed var(--line-2); border-radius: 50%; color: var(--ink-3); font-family: var(--f-hud); font-size: .6875rem; }
+.atlas .cap-group { padding-top: 1.5rem; }
+.atlas .cap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line-2); }
+.atlas .empty { padding: 4rem 1rem; text-align: center; display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+.atlas .flow { position: relative; overflow-x: clip; padding-top: .25rem; }
+.atlas .flow-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; padding-block: .25rem 1rem; }
+.atlas .lg { display: inline-flex; align-items: center; gap: .45rem; }
+.atlas .lg i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink-2); display: inline-block; box-sizing: border-box; }
+.atlas .lg i.d { border-style: dashed; border-width: 1.5px; opacity: .8; }
+.atlas .zone { position: relative; border-top: 1px solid var(--line); border-left: 2px solid color-mix(in oklch, var(--zc) 55%, transparent); padding: 1rem 0 1.25rem 1rem; background: linear-gradient(to bottom, color-mix(in oklch, var(--zc) 8%, transparent), transparent 75%); }
+.atlas .zone-h { display: flex; align-items: center; gap: .3rem .65rem; flex-wrap: wrap; position: relative; z-index: 3; width: fit-content; max-width: 100%; padding: .2rem .6rem .2rem .25rem; margin-left: -.25rem; border-radius: 6px; background: color-mix(in oklch, var(--ground) 84%, transparent); }
+.atlas .zone-h .zm { width: 24px; height: 24px; flex: none; }
+.atlas .zone-word { font-family: var(--f-hud); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--zc); }
+.atlas .zone-kind { font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; }
+.atlas .zone-nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); row-gap: 12px; padding-top: .5rem; }
+.atlas .orb { position: relative; z-index: 3; justify-self: center; width: 44px; height: 44px; margin-top: var(--sy, 0px); padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--oc); transition: opacity .25s; }
+.atlas .orb .o { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--oc); background: var(--ground); overflow: hidden; display: grid; place-items: center; font-family: var(--f-hud); font-size: .6875rem; color: var(--oc); box-sizing: border-box; transition: transform .25s var(--ease), box-shadow .25s; }
+.atlas .orb .o img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.atlas .orb.ghost .o { border-style: dashed; border-width: 1.5px; background: transparent; opacity: .8; }
+.atlas .orb:hover .o, .atlas .orb:focus-visible .o, .atlas .orb.cur .o { transform: scale(1.2); box-shadow: 0 0 0 4px color-mix(in oklch, var(--oc) 32%, transparent); }
+.atlas .orb:focus-visible { outline: none; }
+.atlas .orb .lab { position: absolute; top: 100%; left: 50%; margin-top: -8px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-hud); font-size: .6875rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; opacity: 0; pointer-events: none; z-index: 5; }
+.atlas .orb[data-live-edge="l"] .lab { left: 0; transform: none; }
+.atlas .orb[data-live-edge="r"] .lab { left: auto; right: 0; transform: none; }
+.atlas .orb:hover .lab, .atlas .orb:focus-visible .lab, .atlas .flow.focus .orb.rel .lab { opacity: 1; }
+.atlas .orb:hover, .atlas .orb:focus-visible, .atlas .orb.cur { z-index: 8; }
+.atlas .flow.focus .orb:not(.rel) { opacity: .28; }
+.atlas .flow-svg { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.atlas .flow-svg path { fill: none; stroke: var(--pc); stroke-width: 1.1; opacity: .42; transition: opacity .25s, stroke-width .25s; }
+.atlas .flow.focus .flow-svg path { opacity: .03; }
+.atlas .flow.focus .flow-svg path.on { opacity: .95; stroke-width: 1.75; }
+.atlas .flow-read { position: sticky; bottom: .75rem; z-index: 9; margin-top: 1rem; display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; padding: .75rem 1rem; border: 1px solid var(--line-2); border-radius: 12px; background: color-mix(in oklch, var(--panel) 97%, transparent); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.atlas .flow-read .fr-main { display: flex; flex-direction: column; gap: .1rem; min-width: 0; flex: 1 1 14rem; }
+.atlas .flow-read .fr-name { font-family: var(--f-display); font-style: italic; font-size: 1.15rem; color: var(--ink); overflow-wrap: anywhere; }
+:root[data-world="arbor"] .atlas .flow-read .fr-name { font-family: var(--f-hud); font-style: normal; font-size: .95rem; }
+.atlas .flow-read .btn { min-height: 44px; }
+.atlas .flow-read [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .atlas .orb, .atlas .orb .o, .atlas .flow-svg path { transition: none; }
+}
+@media (max-width: 600px) {
+  .atlas .zone { padding-left: .6rem; }
+  .atlas .flow-read { bottom: .5rem; }
+}
+
+/* ── Production additions ──────────────────────────────────────────────
+   Rows and cards are links to the dossier (the prototype used buttons); a skill whose
+   holder is withheld is a plain row. Inline styles from the board are classes here. */
+.atlas .sk-aside { align-items: flex-start; }
+.atlas .sk-search { min-width: 240px; position: relative; }
+.atlas .sk-body { padding-bottom: 5rem; }
+.atlas .toolbar { top: var(--gaia-nav-height, 64px); }
+.atlas a.srow, .atlas a.pc-open { text-decoration: none; }
+.atlas .srow.is-closed { cursor: default; }
+.atlas .srow.is-closed:hover { background: none; }
+.atlas .srow .tm { color: var(--ink); }
+.atlas .srow .pin { color: var(--ink-2); }
+.atlas .srow .gr { min-width: 2.6rem; }
+.atlas .plate-card .gr-sm { min-width: 2.4rem; }
+.atlas .withheld { color: var(--ink-3); font-family: var(--f-hud); font-size: .75rem; letter-spacing: .02em; }
+.atlas .lav-none { display: inline-block; border: 1px dashed var(--line-2); background: transparent; }
+.atlas .pc-av .lav-none { width: 84px; height: 84px; border-radius: 50%; }
+.atlas .cap-name { font-size: 1.3rem; font-weight: 400; line-height: 1.3; }
+.atlas .empty-note { max-width: 44ch; }
+/* the unclaimed sixth star: a grey seal on a dashed seat, as in the Hall */
+.atlas .apex-seat { max-width: 22rem; margin: 2.5rem 0 4rem; padding: 1.6rem 1.4rem 1.4rem; border-top: 1px dashed var(--line-2); display: flex; flex-direction: column; gap: 1rem; }
+.atlas .apex-seal { width: 148px; aspect-ratio: 1; }
+.atlas .apex-seal img { width: 100%; height: 100%; opacity: .2; filter: grayscale(1); display: block; }
+.atlas .apex-seat .apex-name { color: var(--ink-3); font-size: 1.25rem; }
+.atlas .apex-note { max-width: 34ch; }
+.atlas .apex-note .link { display: inline; min-height: 0; }
+.atlas .lg i.pin { border-color: var(--accent); }
+.atlas .flow-read .fr-open { border-color: var(--accent); }
+.atlas .pc-share.plaque__share-btn { width: auto; height: auto; min-height: 36px; padding: 0 .55rem; border: 0; justify-content: flex-start; color: var(--apex-gold); white-space: nowrap; }
+.atlas .pc-share.plaque__share-btn:hover { border: 0; color: var(--apex-gold); }
+/* styles.css has an unrelated .flow (a flex row); the board's Flow is a block. */
+.atlas .flow { display: block; margin-bottom: 0; }
+/* The sticky toolbar blurs what scrolls beneath it, so rows do not ghost through the filters.
+   At phone width it is too tall to pin and scrolls with the page. */
+.atlas .toolbar { background: color-mix(in oklch, var(--ground) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+@media (max-width: 700px) {
+  .atlas .toolbar { position: static; }
+  .atlas .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+}

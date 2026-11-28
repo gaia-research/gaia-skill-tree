@@ -135,3 +135,40 @@ def test_flowchart_renders_suite_components_side_panel():
     assert "max-height: 260px;" in css
     assert "@media (max-width: 1120px)" in css
     assert "@media (max-width: 760px)" in css
+
+
+def test_skill_explorer_share_entries_pass_branch_and_rank_word():
+    js = (ROOT / "docs" / "js" / "skill-explorer.js").read_text(encoding="utf-8")
+
+    # One share entry for the topbar, the Explorer plaque and Specimens tiles.
+    helper = js[js.index("function shareSkill(entry, fallback)"):]
+    helper = helper[: helper.index("function namedEntry(skillId)")]
+    assert "branch: data.branch || ''" in helper
+    assert "rankWord: data.rankWord || ''" in helper
+    assert js.count("window.openHohFullscreenModal({") == 1
+    # Specimens: the share control lives in plaque.js renderTile (2★+ only; 1★
+    # badges do not exist), not in a MutationObserver attached from the Explorer.
+    assert "MutationObserver" not in js
+    assert "attachSpecimenShare" not in js
+    plaque = (ROOT / "docs" / "js" / "plaque.js").read_text(encoding="utf-8")
+    assert "levelNum(ns.level) < 2" in plaque
+    assert "_fieldTileShare(ns)" in plaque
+    assert plaque.count("window.openHohFullscreenModal({") == 1
+    assert "branch: entry.branch || ''" in plaque
+    assert "rankWord: entry.rankWord || ''" in plaque
+
+
+def test_skill_graph_frame_loop_avoids_per_frame_style_reads_and_allocations():
+    js = (ROOT / "docs" / "js" / "skill-graph.js").read_text(encoding="utf-8")
+
+    # getComputedStyle for the hero centre var is resolved once per layout change.
+    assert "function heroCenterRatioNow()" in js
+    assert js.count("getPropertyValue('--hero-tree-center-x')") == 1  # only inside the cached resolver
+    assert "const mixRgbCache = new Map();" in js
+    assert "function _readVarMemo(name)" in js
+    # Pointer picking runs per event: no Object.entries allocation.
+    pick = js[js.index("function _pickNode(clientX, clientY)"):]
+    pick = pick[: pick.index("pointerTarget.addEventListener('mousemove'")]
+    assert "Object.entries" not in pick
+    # The decorative armature fades out in the explorer; only real edges stay.
+    assert "const drawSkeleton = treeAmount < 0.995;" in js

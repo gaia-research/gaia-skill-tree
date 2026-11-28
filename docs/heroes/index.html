@@ -4,32 +4,22 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hall of Heroes | Gaia Skill Tree</title>
-  <meta name="description" content="The registry's highest-achieving contributors, celebrated in a dark ceremonial gallery.">
-  <script>window.GAIA_VERSION = "9.5.1";</script>
+  <title>Hall of Heroes: every skill at four stars or more | Gaia Skill Tree</title>
+  <meta name="description" content="Every named implementation the Gaia registry ranks four stars or above, one plate each, with the person who made it, its Trust Magnitude and its Fusion Score.">
 
-  <!-- Fonts: EB Garamond (display), Bricolage Grotesque (body), Departure Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Design tokens + plaque base -->
-  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
   <link rel="stylesheet" href="../css/plaque.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-share.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-heroes.css?v=9.5.1">
 
-  <!-- Page styles -->
-  <link rel="stylesheet" href="heroes.css?v=9.5.1">
-
-  <!-- Plaque renderer (needed for renderOg) -->
-  <script src="../js/skill-semantics.js?v=9.5.1"></script>
-  <script src="../js/plaque.js?v=9.5.1"></script>
-  <script>
-    // gaiaIconBase for sub-page (depth=1)
-    window.gaiaIconBase = function() { return '../assets/icons.svg'; };
-  </script>
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -47,181 +37,1459 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
-  <!-- Site navigation -->
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
 
-  <!-- ═══ GALLERY SHELL ═══ -->
-  <main class="heroes-gallery" id="heroesGallery">
-    <!-- Header stage -->
-    <header class="heroes-header" id="heroesHeader">
-      <div class="heroes-header__inner">
-        <aside class="heroes-header__shift-banner" role="note" aria-label="Meta shift announcement">
-          <span class="heroes-header__shift-pill">Yggdrasil IV New Meta</span>
-          <span class="heroes-header__shift-text"><strong>Meta Shift:</strong> Challenge-driven, reversible trust. Held reviews never change standing.</span>
-          <a href="../meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="heroes-header__shift-link">Read report &rarr;</a>
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="heroes" data-root="../" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="hh world-ygg">
+      <div class="hh-astro" aria-hidden="true"><img src="../assets/ascension-overdrive/aov4-astrolabe-substrate.webp" alt="" width="1100" height="1100" decoding="async"></div>
+      <header class="wrap-narrow hh-intro">
+        
+        <aside class="shift" role="note" aria-label="Meta shift"><span class="shift-pill">Yggdrasil IV</span><span class="small"><b>Meta shift:</b> challenge-driven, reversible trust. Held reviews never change standing.</span><a class="lk" href="../meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html">Read the report →</a></aside>
+        <h1 class="hh-title" id="hall-title" tabindex="-1">Hall of Heroes</h1>
+        <p class="hh-motto">Skills are catalogued. Names are earned.</p>
+        <p class="lede">Every named implementation the registry ranks 4★ or above.</p>
+        <p class="small hh-fork">The ladder forks here. A <b data-b="suite">Suite</b> fuses named components into one capstone. A <b data-b="unique">Unique</b> reached the rank with nothing beneath it. Both carry a Fusion Score, and it reads very differently on each.</p>
+        <div class="tally" aria-label="Plates by branch"><span><span class="gl" data-b="unique" aria-hidden="true">◉</span> <b>36</b>Unique</span><span><span class="gl" data-b="suite" aria-hidden="true">◆</span> <b>13</b>Suite</span><span><b>49</b>plates</span></div>
+        <div class="hint hud"><span>Scroll to enter the ledger</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      </header>
+
+      <div class="mbar" aria-label="Hall ledger position">
+        <img src="https://avatars.githubusercontent.com/safishamsi?s=52" alt="" width="26" height="26" decoding="async">
+        <span class="sl">/graphify <span class="hud">· 01 / 49</span></span>
+        <button class="sq" type="button" data-act="prev" aria-label="Previous plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4 3.5 8.5 8 13M4.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button class="sq" type="button" data-act="next" aria-label="Next plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 4 4.5 4.5L8 13M3.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+
+      <div class="hh-body">
+        <aside class="rail" aria-label="Hall ledger">
+          <div class="rail-in">
+            <span class="rail-track" aria-hidden="true"><i style="height: 2.0%"></i></span>
+            <span class="hud">Hall ledger</span>
+            <strong class="rail-cur">/graphify</strong>
+            <span class="hud">Unique Ultimate · 5★ · Plate 01 / 49</span>
+            <ol class="rail-list" data-rail><li data-key="safishamsi/graphify"><a href="#plate-safishamsi-graphify" data-act="go" data-i="0" aria-current="true"><img src="https://avatars.githubusercontent.com/safishamsi?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="unique" aria-hidden="true">◉</span><span class="sl">/graphify</span></a></li><li data-key="garrytan/gstack"><a href="#plate-garrytan-gstack" data-act="go" data-i="1" aria-current="false"><img src="https://avatars.githubusercontent.com/garrytan?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="suite" aria-hidden="true">◆</span><span class="sl">/gstack</span></a></li><li data-key="mattpocock/skills"><a href="#plate-mattpocock-skills" data-act="go" data-i="2" aria-current="false"><img src="https://avatars.githubusercontent.com/mattpocock?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="suite" aria-hidden="true">◆</span><span class="sl">/skills</span></a></li><li data-key="nextlevelbuilder/ui-ux-pro-max"><a href="#plate-nextlevelbuilder-ui-ux-pro-max" data-act="go" data-i="3" aria-current="false"><img src="https://avatars.githubusercontent.com/nextlevelbuilder?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="unique" aria-hidden="true">◉</span><span class="sl">/ui-ux-pro-max</span></a></li><li data-key="dietrichgebert/ponytail"><a href="#plate-dietrichgebert-ponytail" data-act="go" data-i="4" aria-current="false"><img src="https://avatars.githubusercontent.com/dietrichgebert?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="unique" aria-hidden="true">◉</span><span class="sl">/ponytail</span></a></li><li data-key="mvanhorn/last30days"><a href="#plate-mvanhorn-last30days" data-act="go" data-i="5" aria-current="false"><img src="https://avatars.githubusercontent.com/mvanhorn?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="unique" aria-hidden="true">◉</span><span class="sl">/last30days</span></a></li><li data-key="addy-osmani/code-simplification"><a href="#plate-addy-osmani-code-simplification" data-act="go" data-i="6" aria-current="false"><img src="https://avatars.githubusercontent.com/addy-osmani?s=56" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="gl" data-b="unique" aria-hidden="true">◉</span><span class="sl">/code-simplification</span></a></li></ol>
+            <div class="rail-ctl">
+              <button class="sq" type="button" data-act="prev" aria-label="Previous plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4 3.5 8.5 8 13M4.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <button class="sq" type="button" data-act="next" aria-label="Next plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 4 4.5 4.5L8 13M3.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <button class="all" type="button" data-act="toggleAll" aria-expanded="false">All 49 plates</button>
+            </div>
+          </div>
         </aside>
-        <h1 class="heroes-header__title">Hall of Heroes</h1>
-        <p class="heroes-header__subtitle">Every named implementation the registry ranks 4&#9733; or above.</p>
-        <p class="heroes-header__fork">The ladder forks here. A <strong data-branch="suite">Suite</strong> fuses named components into one capstone. A <strong data-branch="unique">Unique</strong> reached the rank with nothing beneath it. Both carry a Fusion Score, and it reads very differently on each.</p>
-        <div class="heroes-header__tally" id="heroesHeaderTally" aria-label="Plates by branch" hidden></div>
-        <div class="heroes-header__scroll-hint" aria-hidden="true">
-          <span class="heroes-header__chevron">&#8964;</span>
+
+        <div class="stages">
+          <header class="tier" data-b="unique" data-l="5">
+        <span class="gl" data-b="unique" aria-hidden="true">◉</span>
+        <h2 class="tier-name">Unique Ultimate · 5★</h2>
+        <p class="small">Carried to this rank on its own, with no suite beneath it.</p>
+        <span class="hud">1 plate</span>
+      </header><article class="stage" id="plate-safishamsi-graphify" data-stage="0" data-b="unique" aria-label="Plate 1 of 49: /graphify by @safishamsi, Unique Ultimate · 5★">
+      <span class="hud plate-no">Plate 01 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/safishamsi?s=480" alt="@safishamsi on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d5-unique-ultimate-badge.webp" alt="Unique Ultimate · 5★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="5" data-b="unique">Unique Ultimate · 5★</span>
+        <h3 class="stage-slug" data-l="5" data-b="unique">/graphify</h3>
+        <p class="stage-title">The Structural Muse</p>
+        <div class="by small"><span>by <a class="handle" href="../u/safishamsi/">@safishamsi</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Knowledge Graph Construction</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>318.14 <span class="metal stat-metal" data-g="S">S</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=safishamsi%2Fgraphify">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="safishamsi/graphify" aria-label="Share the /graphify plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
         </div>
       </div>
-    </header>
-
-    <aside class="heroes-ledger-rail" id="heroesLedgerRail" aria-label="Hall of Heroes scroll ledger" hidden>
-      <div class="heroes-ledger-rail__plate">
-        <span class="heroes-ledger-rail__kicker">Hall Ledger</span>
-        <strong class="heroes-ledger-rail__current" id="heroesLedgerCurrent">Awaiting registry</strong>
-        <span class="heroes-ledger-rail__meta" id="heroesLedgerMeta">Evidence loading</span>
+    </article><header class="tier" data-b="suite" data-l="5">
+        <span class="gl" data-b="suite" aria-hidden="true">◆</span>
+        <h2 class="tier-name">Ultimate · 5★</h2>
+        <p class="small">Fused from named components into one capstone.</p>
+        <span class="hud">2 plates</span>
+      </header><article class="stage" id="plate-garrytan-gstack" data-stage="1" data-b="suite" aria-label="Plate 2 of 49: /gstack by @garrytan, Ultimate · 5★">
+      <span class="hud plate-no">Plate 02 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/garrytan?s=480" alt="@garrytan on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c5-suite-ultimate-badge.webp" alt="Ultimate · 5★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
       </div>
-      <div class="heroes-ledger-rail__track" aria-hidden="true">
-        <span class="heroes-ledger-rail__progress" id="heroesLedgerProgress"></span>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+        <h3 class="stage-slug" data-l="5" data-b="suite">/gstack</h3>
+        <p class="stage-title">Gstack — Garry Tan&#39;s Full-Stack Agent Suite</p>
+        <div class="by small"><span>by <a class="handle" href="../u/garrytan/">@garrytan</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Founder Mode</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>356.11 <span class="metal stat-metal" data-g="S">S</span></dd></div>
+          <div><dt>Named skills</dt><dd>117</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+392.87</span><span class="hud">103 nodes composed · 46 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 100%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=garrytan%2Fgstack">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="garrytan/gstack" aria-label="Share the /gstack plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
       </div>
-      <ol class="heroes-ledger-rail__list" id="heroesLedgerList"></ol>
-      <div class="heroes-ledger-rail__controls">
-        <button class="heroes-ledger-rail__nav" type="button" data-ledger-nav="prev" aria-label="Scroll to previous hero">
-          <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 4 3.5 8.5 8 13M4.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="heroes-ledger-rail__nav" type="button" data-ledger-nav="next" aria-label="Scroll to next hero">
-          <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="m8 4 4.5 4.5L8 13M3.5 8.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+    </article><article class="stage" id="plate-mattpocock-skills" data-stage="2" data-b="suite" aria-label="Plate 3 of 49: /skills by @mattpocock, Ultimate · 5★">
+      <span class="hud plate-no">Plate 03 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mattpocock?s=480" alt="@mattpocock on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c5-suite-ultimate-badge.webp" alt="Ultimate · 5★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
       </div>
-    </aside>
-
-    <!-- Dynamic stages injected here by heroes.js -->
-    <div id="heroesStages" class="heroes-stages"></div>
-
-    <!-- Footer -->
-    <footer class="heroes-footer">
-      <a href="../" class="heroes-footer__link">← Back to Registry</a>
-      <a href="../named/" class="heroes-footer__link">Browse Named Skills →</a>
-    </footer>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="5" data-b="suite">Ultimate · 5★</span>
+        <h3 class="stage-slug" data-l="5" data-b="suite">/skills</h3>
+        <p class="stage-title">The Matt Pocock Discipline</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mattpocock/">@mattpocock</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of mattpocock-skills</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>280.39 <span class="metal stat-metal" data-g="S">S</span></dd></div>
+          <div><dt>Named skills</dt><dd>40</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+364.92</span><span class="hud">78 nodes composed · 25 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 93%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mattpocock%2Fskills">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mattpocock/skills" aria-label="Share the /skills plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><header class="tier" data-b="unique" data-l="4">
+        <span class="gl" data-b="unique" aria-hidden="true">◉</span>
+        <h2 class="tier-name">Unique · 4★</h2>
+        <p class="small">Carried to this rank on its own, with no suite beneath it.</p>
+        <span class="hud">35 plates</span>
+      </header><article class="stage" id="plate-nextlevelbuilder-ui-ux-pro-max" data-stage="3" data-b="unique" aria-label="Plate 4 of 49: /ui-ux-pro-max by @nextlevelbuilder, Unique · 4★">
+      <span class="hud plate-no">Plate 04 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/nextlevelbuilder?s=480" alt="@nextlevelbuilder on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/ui-ux-pro-max</h3>
+        <p class="stage-title">UI/UX Pro Max</p>
+        <div class="by small"><span>by <a class="handle" href="../u/nextlevelbuilder/">@nextlevelbuilder</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of UX Audit</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>227.51 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=nextlevelbuilder%2Fui-ux-pro-max">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="nextlevelbuilder/ui-ux-pro-max" aria-label="Share the /ui-ux-pro-max plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-dietrichgebert-ponytail" data-stage="4" data-b="unique" aria-label="Plate 5 of 49: /ponytail by @dietrichgebert, Unique · 4★">
+      <span class="hud plate-no">Plate 05 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/dietrichgebert?s=480" alt="@dietrichgebert on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/ponytail</h3>
+        <p class="stage-title">Ponytail</p>
+        <div class="by small"><span>by <a class="handle" href="../u/dietrichgebert/">@dietrichgebert</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of implement-with-discernment</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>225.42 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=dietrichgebert%2Fponytail">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="dietrichgebert/ponytail" aria-label="Share the /ponytail plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-mvanhorn-last30days" data-stage="5" data-b="unique" aria-label="Plate 6 of 49: /last30days by @mvanhorn, Unique · 4★">
+      <span class="hud plate-no">Plate 06 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mvanhorn?s=480" alt="@mvanhorn on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/last30days</h3>
+        <p class="stage-title">Autonomous Web Research (Last 30 Days)</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mvanhorn/">@mvanhorn</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Autonomous Web Research</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>205.75 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>5</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+228.28</span><span class="hud">12 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mvanhorn%2Flast30days">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mvanhorn/last30days" aria-label="Share the /last30days plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-addy-osmani-code-simplification" data-stage="6" data-b="unique" aria-label="Plate 7 of 49: /code-simplification by @addy-osmani, Unique · 4★">
+      <span class="hud plate-no">Plate 07 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/addy-osmani?s=480" alt="@addy-osmani on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/code-simplification</h3>
+        <p class="stage-title">Code Simplification</p>
+        <div class="by small"><span>by <a class="handle" href="../u/addy-osmani/">@addy-osmani</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Refactor Code</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>189.90 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>25</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=addy-osmani%2Fcode-simplification">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="addy-osmani/code-simplification" aria-label="Share the /code-simplification plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-anthropics-brand-guidelines" data-stage="7" data-b="unique" aria-label="Plate 8 of 49: /brand-guidelines by @anthropics, Unique · 4★">
+      <span class="hud plate-no">Plate 08 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/anthropics?s=480" alt="@anthropics on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/brand-guidelines</h3>
+        <p class="stage-title">Brand Guidelines</p>
+        <div class="by small"><span>by <a class="handle" href="../u/anthropics/">@anthropics</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Brand Guideline Application</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>184.87 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>3</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=anthropics%2Fbrand-guidelines">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="anthropics/brand-guidelines" aria-label="Share the /brand-guidelines plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-pbakaus-impeccable" data-stage="8" data-b="unique" aria-label="Plate 9 of 49: /impeccable by @pbakaus, Unique · 4★">
+      <span class="hud plate-no">Plate 09 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/pbakaus?s=480" alt="@pbakaus on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/impeccable</h3>
+        <p class="stage-title">The Aesthetic Shield</p>
+        <div class="by small"><span>by <a class="handle" href="../u/pbakaus/">@pbakaus</a></span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>171.27 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+60</span><span class="hud">3 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=pbakaus%2Fimpeccable">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="pbakaus/impeccable" aria-label="Share the /impeccable plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-vercel-labs-vercel-react-best-practices" data-stage="9" data-b="unique" aria-label="Plate 10 of 49: /vercel-react-best-practices by @vercel-labs, Unique · 4★">
+      <span class="hud plate-no">Plate 10 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/vercel-labs?s=480" alt="@vercel-labs on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/vercel-react-best-practices</h3>
+        <p class="stage-title">Vercel React Best Practices</p>
+        <div class="by small"><span>by <a class="handle" href="../u/vercel-labs/">@vercel-labs</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of React Performance Optimization</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>163.19 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=vercel-labs%2Fvercel-react-best-practices">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="vercel-labs/vercel-react-best-practices" aria-label="Share the /vercel-react-best-practices plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-wheresryan22-anatomy" data-stage="10" data-b="unique" aria-label="Plate 11 of 49: /anatomy by @wheresryan22, Unique · 4★">
+      <span class="hud plate-no">Plate 11 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/wheresryan22?s=480" alt="@wheresryan22 on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/anatomy</h3>
+        <p class="stage-title">Anatomy</p>
+        <div class="by small"><span>by <a class="handle" href="../u/wheresryan22/">@wheresryan22</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Interactive Mechanism Illustration</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>157.48 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=wheresryan22%2Fanatomy">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="wheresryan22/anatomy" aria-label="Share the /anatomy plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-mksglu-context-mode" data-stage="11" data-b="unique" aria-label="Plate 12 of 49: /context-mode by @mksglu, Unique · 4★">
+      <span class="hud plate-no">Plate 12 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mksglu?s=480" alt="@mksglu on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/context-mode</h3>
+        <p class="stage-title">Context Mode</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mksglu/">@mksglu</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Context Safe Execution</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>154.71 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mksglu%2Fcontext-mode">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mksglu/context-mode" aria-label="Share the /context-mode plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-trailhq-graft" data-stage="12" data-b="unique" aria-label="Plate 13 of 49: /graft by @trailhq, Unique · 4★">
+      <span class="hud plate-no">Plate 13 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/trailhq?s=480" alt="@trailhq on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/graft</h3>
+        <p class="stage-title">Graft</p>
+        <div class="by small"><span>by <a class="handle" href="../u/trailhq/">@trailhq</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Codebase Graph Retrieval</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>145.16 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+100</span><span class="hud">5 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=trailhq%2Fgraft">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="trailhq/graft" aria-label="Share the /graft plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-latent-spaces-brag" data-stage="13" data-b="unique" aria-label="Plate 14 of 49: /brag by @latent-spaces, Unique · 4★">
+      <span class="hud plate-no">Plate 14 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/latent-spaces?s=480" alt="@latent-spaces on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/brag</h3>
+        <p class="stage-title">Project Launch Director</p>
+        <div class="by small"><span>by <a class="handle" href="../u/latent-spaces/">@latent-spaces</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Project Launch Video Production</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>144.54 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+200</span><span class="hud">10 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=latent-spaces%2Fbrag">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="latent-spaces/brag" aria-label="Share the /brag plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-leonxlnx-cook" data-stage="14" data-b="unique" aria-label="Plate 15 of 49: /cook by @leonxlnx, Unique · 4★">
+      <span class="hud plate-no">Plate 15 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/leonxlnx?s=480" alt="@leonxlnx on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/cook</h3>
+        <p class="stage-title">Cook</p>
+        <div class="by small"><span>by <a class="handle" href="../u/leonxlnx/">@leonxlnx</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Reference-Guided Visual Iteration</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>142.65 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+60</span><span class="hud">3 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=leonxlnx%2Fcook">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="leonxlnx/cook" aria-label="Share the /cook plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-cathrynlavery-diagram-design" data-stage="15" data-b="unique" aria-label="Plate 16 of 49: /diagram-design by @cathrynlavery, Unique · 4★">
+      <span class="hud plate-no">Plate 16 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/cathrynlavery?s=480" alt="@cathrynlavery on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/diagram-design</h3>
+        <p class="stage-title">Diagram Design</p>
+        <div class="by small"><span>by <a class="handle" href="../u/cathrynlavery/">@cathrynlavery</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Architecture Diagram</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>132.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+60</span><span class="hud">3 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=cathrynlavery%2Fdiagram-design">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="cathrynlavery/diagram-design" aria-label="Share the /diagram-design plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-nvidia-accelerated-computing-cudf" data-stage="16" data-b="unique" aria-label="Plate 17 of 49: /accelerated-computing-cudf by @nvidia, Unique · 4★">
+      <span class="hud plate-no">Plate 17 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/nvidia?s=480" alt="@nvidia on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/accelerated-computing-cudf</h3>
+        <p class="stage-title">Accelerated Computing cuDF</p>
+        <div class="by small"><span>by <a class="handle" href="../u/nvidia/">@nvidia</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of GPU DataFrame Acceleration</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>131.12 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=nvidia%2Faccelerated-computing-cudf">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="nvidia/accelerated-computing-cudf" aria-label="Share the /accelerated-computing-cudf plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-ayghri-i-have-adhd" data-stage="17" data-b="unique" aria-label="Plate 18 of 49: /i-have-adhd by @ayghri, Unique · 4★">
+      <span class="hud plate-no">Plate 18 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/ayghri?s=480" alt="@ayghri on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/i-have-adhd</h3>
+        <p class="stage-title">I Have ADHD</p>
+        <div class="by small"><span>by <a class="handle" href="../u/ayghri/">@ayghri</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Format Output</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>130.23 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>1</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=ayghri%2Fi-have-adhd">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="ayghri/i-have-adhd" aria-label="Share the /i-have-adhd plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-t3dotgg-council" data-stage="18" data-b="unique" aria-label="Plate 19 of 49: /council by @t3dotgg, Unique · 4★">
+      <span class="hud plate-no">Plate 19 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/t3dotgg?s=480" alt="@t3dotgg on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/council</h3>
+        <p class="stage-title">Council</p>
+        <div class="by small"><span>by <a class="handle" href="../u/t3dotgg/">@t3dotgg</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Multi-Agent Debate</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.90 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>10</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+60</span><span class="hud">3 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=t3dotgg%2Fcouncil">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="t3dotgg/council" aria-label="Share the /council plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-animate" data-stage="19" data-b="unique" aria-label="Plate 20 of 49: /animate by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 20 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/animate</h3>
+        <p class="stage-title">Animate</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of timeline-animation</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fanimate">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/animate" aria-label="Share the /animate plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-animate-expo" data-stage="20" data-b="unique" aria-label="Plate 21 of 49: /animate-expo by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 21 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/animate-expo</h3>
+        <p class="stage-title">Animate Expo</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of timeline-animation</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fanimate-expo">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/animate-expo" aria-label="Share the /animate-expo plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-animation-performance" data-stage="21" data-b="unique" aria-label="Plate 22 of 49: /animation-performance by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 22 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/animation-performance</h3>
+        <p class="stage-title">Animation Performance</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Animation Performance</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fanimation-performance">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/animation-performance" aria-label="Share the /animation-performance plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-break-ui" data-stage="22" data-b="unique" aria-label="Plate 23 of 49: /break-ui by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 23 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/break-ui</h3>
+        <p class="stage-title">Break Ui</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of UI Red Teaming</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+180</span><span class="hud">9 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fbreak-ui">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/break-ui" aria-label="Share the /break-ui plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-find-animation-opportunities" data-stage="23" data-b="unique" aria-label="Plate 24 of 49: /find-animation-opportunities by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 24 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/find-animation-opportunities</h3>
+        <p class="stage-title">Find Animation Opportunities</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of UI Audit</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Ffind-animation-opportunities">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/find-animation-opportunities" aria-label="Share the /find-animation-opportunities plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-improve-animations" data-stage="24" data-b="unique" aria-label="Plate 25 of 49: /improve-animations by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 25 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/improve-animations</h3>
+        <p class="stage-title">Improve Animations</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of UI Audit</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fimprove-animations">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/improve-animations" aria-label="Share the /improve-animations plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-mobile-native" data-stage="25" data-b="unique" aria-label="Plate 26 of 49: /mobile-native by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 26 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/mobile-native</h3>
+        <p class="stage-title">Mobile Native</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of web-best-practices</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+100</span><span class="hud">5 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fmobile-native">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/mobile-native" aria-label="Share the /mobile-native plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-prototype" data-stage="26" data-b="unique" aria-label="Plate 27 of 49: /prototype by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 27 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/prototype</h3>
+        <p class="stage-title">Prototype</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Design Review</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fprototype">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/prototype" aria-label="Share the /prototype plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-review-animations" data-stage="27" data-b="unique" aria-label="Plate 28 of 49: /review-animations by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 28 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/review-animations</h3>
+        <p class="stage-title">Review Animations</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of UI Audit</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Freview-animations">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/review-animations" aria-label="Share the /review-animations plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-emilkowalski-write-swift" data-stage="28" data-b="unique" aria-label="Plate 29 of 49: /write-swift by @emilkowalski, Unique · 4★">
+      <span class="hud plate-no">Plate 29 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/emilkowalski?s=480" alt="@emilkowalski on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/write-swift</h3>
+        <p class="stage-title">Write Swift</p>
+        <div class="by small"><span>by <a class="handle" href="../u/emilkowalski/">@emilkowalski</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Code Generation</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>129.67 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>12</dd></div>
+          <div><dt>Fused</dt><dd>0</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">0</span><span class="hud">composes no distinct structure</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=emilkowalski%2Fwrite-swift">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="emilkowalski/write-swift" aria-label="Share the /write-swift plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-anthropics-creating-financial-models" data-stage="29" data-b="unique" aria-label="Plate 30 of 49: /creating-financial-models by @anthropics, Unique · 4★">
+      <span class="hud plate-no">Plate 30 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/anthropics?s=480" alt="@anthropics on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/creating-financial-models</h3>
+        <p class="stage-title">Creating Financial Models</p>
+        <div class="by small"><span>by <a class="handle" href="../u/anthropics/">@anthropics</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Financial Modeling</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>127.83 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>3</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+100</span><span class="hud">5 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=anthropics%2Fcreating-financial-models">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="anthropics/creating-financial-models" aria-label="Share the /creating-financial-models plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-t3dotgg-full-send" data-stage="30" data-b="unique" aria-label="Plate 31 of 49: /full-send by @t3dotgg, Unique · 4★">
+      <span class="hud plate-no">Plate 31 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/t3dotgg?s=480" alt="@t3dotgg on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/full-send</h3>
+        <p class="stage-title">Full Send</p>
+        <div class="by small"><span>by <a class="handle" href="../u/t3dotgg/">@t3dotgg</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Autonomous PR Delivery</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>124.01 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>10</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+234.64</span><span class="hud">13 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=t3dotgg%2Ffull-send">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="t3dotgg/full-send" aria-label="Share the /full-send plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-t3dotgg-full-stop" data-stage="31" data-b="unique" aria-label="Plate 32 of 49: /full-stop by @t3dotgg, Unique · 4★">
+      <span class="hud plate-no">Plate 32 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/t3dotgg?s=480" alt="@t3dotgg on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/full-stop</h3>
+        <p class="stage-title">Full Stop</p>
+        <div class="by small"><span>by <a class="handle" href="../u/t3dotgg/">@t3dotgg</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Merge-Ready PR Delivery</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>124.01 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>10</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+234.64</span><span class="hud">13 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=t3dotgg%2Ffull-stop">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="t3dotgg/full-stop" aria-label="Share the /full-stop plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-t3dotgg-sol-loop" data-stage="32" data-b="unique" aria-label="Plate 33 of 49: /sol-loop by @t3dotgg, Unique · 4★">
+      <span class="hud plate-no">Plate 33 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/t3dotgg?s=480" alt="@t3dotgg on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/sol-loop</h3>
+        <p class="stage-title">Sol Loop</p>
+        <div class="by small"><span>by <a class="handle" href="../u/t3dotgg/">@t3dotgg</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Receiving Code Review</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>124.01 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>10</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+220</span><span class="hud">11 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=t3dotgg%2Fsol-loop">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="t3dotgg/sol-loop" aria-label="Share the /sol-loop plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-obra-subagent-driven-development" data-stage="33" data-b="unique" aria-label="Plate 34 of 49: /subagent-driven-development by @obra, Unique · 4★">
+      <span class="hud plate-no">Plate 34 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/obra?s=480" alt="@obra on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/subagent-driven-development</h3>
+        <p class="stage-title">The Swarm Architect</p>
+        <div class="by small"><span>by <a class="handle" href="../u/obra/">@obra</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Subagent-Driven Development</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>117.65 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+220</span><span class="hud">11 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=obra%2Fsubagent-driven-development">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="obra/subagent-driven-development" aria-label="Share the /subagent-driven-development plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-obra-using-git-worktrees" data-stage="34" data-b="unique" aria-label="Plate 35 of 49: /using-git-worktrees by @obra, Unique · 4★">
+      <span class="hud plate-no">Plate 35 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/obra?s=480" alt="@obra on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/using-git-worktrees</h3>
+        <p class="stage-title">The Isolated Workspace</p>
+        <div class="by small"><span>by <a class="handle" href="../u/obra/">@obra</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Using Git Worktrees</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>117.65 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=obra%2Fusing-git-worktrees">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="obra/using-git-worktrees" aria-label="Share the /using-git-worktrees plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-obra-brainstorming" data-stage="35" data-b="unique" aria-label="Plate 36 of 49: /brainstorming by @obra, Unique · 4★">
+      <span class="hud plate-no">Plate 36 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/obra?s=480" alt="@obra on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/brainstorming</h3>
+        <p class="stage-title">The Collaborative Blueprint</p>
+        <div class="by small"><span>by <a class="handle" href="../u/obra/">@obra</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Brainstorming</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>110.15 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=obra%2Fbrainstorming">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="obra/brainstorming" aria-label="Share the /brainstorming plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-obra-writing-plans" data-stage="36" data-b="unique" aria-label="Plate 37 of 49: /writing-plans by @obra, Unique · 4★">
+      <span class="hud plate-no">Plate 37 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/obra?s=480" alt="@obra on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/writing-plans</h3>
+        <p class="stage-title">The Blueprint Writer</p>
+        <div class="by small"><span>by <a class="handle" href="../u/obra/">@obra</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Writing Plans</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>110.15 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          <div><dt>Fused</dt><dd>2</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+40</span><span class="hud">2 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=obra%2Fwriting-plans">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="obra/writing-plans" aria-label="Share the /writing-plans plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-firecrawl-firecrawl-build-scrape" data-stage="37" data-b="unique" aria-label="Plate 38 of 49: /firecrawl-build-scrape by @firecrawl, Unique · 4★">
+      <span class="hud plate-no">Plate 38 / 49</span>
+      <div class="crest-wrap">
+        
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/firecrawl?s=480" alt="@firecrawl on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-d4-unique-badge.webp" alt="Unique · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="unique" aria-hidden="true">◉</span>Unique branch</span>
+        <span class="rk" data-l="4" data-b="unique">Unique · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="unique">/firecrawl-build-scrape</h3>
+        <p class="stage-title">Firecrawl Scrape</p>
+        <div class="by small"><span>by <a class="handle" href="../u/firecrawl/">@firecrawl</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Web Scrape</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>109.92 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>7</dd></div>
+          <div><dt>Fused</dt><dd>3</dd></div>
+        </dl>
+        <div class="fu" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+60</span><span class="hud">3 nodes composed</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=firecrawl%2Ffirecrawl-build-scrape">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="firecrawl/firecrawl-build-scrape" aria-label="Share the /firecrawl-build-scrape plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><header class="tier" data-b="suite" data-l="4">
+        <span class="gl" data-b="suite" aria-hidden="true">◆</span>
+        <h2 class="tier-name">Extra · 4★</h2>
+        <p class="small">Fused from named components into one capstone.</p>
+        <span class="hud">11 plates</span>
+      </header><article class="stage" id="plate-obra-superpowers" data-stage="38" data-b="suite" aria-label="Plate 39 of 49: /superpowers by @obra, Extra · 4★">
+      <span class="hud plate-no">Plate 39 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/obra?s=480" alt="@obra on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/superpowers</h3>
+        <p class="stage-title">The Complete Agentic Discipline</p>
+        <div class="by small"><span>by <a class="handle" href="../u/obra/">@obra</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Superpowers</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>221.52 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+300</span><span class="hud">35 nodes composed · 11 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 76%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=obra%2Fsuperpowers">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="obra/superpowers" aria-label="Share the /superpowers plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-mattpocock-misc" data-stage="39" data-b="suite" aria-label="Plate 40 of 49: /misc by @mattpocock, Extra · 4★">
+      <span class="hud plate-no">Plate 40 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mattpocock?s=480" alt="@mattpocock on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/misc</h3>
+        <p class="stage-title">The Matt Pocock Utility Belt</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mattpocock/">@mattpocock</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Matt Pocock Misc</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>220.87 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>40</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+228.28</span><span class="hud">12 nodes composed · 4 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 58%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mattpocock%2Fmisc">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mattpocock/misc" aria-label="Share the /misc plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-addy-osmani-agent-skills" data-stage="40" data-b="suite" aria-label="Plate 41 of 49: /agent-skills by @addy-osmani, Extra · 4★">
+      <span class="hud plate-no">Plate 41 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/addy-osmani?s=480" alt="@addy-osmani on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/agent-skills</h3>
+        <p class="stage-title">Agent Skills</p>
+        <div class="by small"><span>by <a class="handle" href="../u/addy-osmani/">@addy-osmani</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Git Ship Done Pipeline</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>176.04 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>25</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+284.85</span><span class="hud">28 nodes composed · 8 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 73%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=addy-osmani%2Fagent-skills">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="addy-osmani/agent-skills" aria-label="Share the /agent-skills plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-ruvnet-ruflo" data-stage="41" data-b="suite" aria-label="Plate 42 of 49: /ruflo by @ruvnet, Extra · 4★">
+      <span class="hud plate-no">Plate 42 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/ruvnet?s=480" alt="@ruvnet on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/ruflo</h3>
+        <p class="stage-title">The Agentic Sovereign</p>
+        <div class="by small"><span>by <a class="handle" href="../u/ruvnet/">@ruvnet</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Ruflo</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>175.34 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>48</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+389.74</span><span class="hud">100 nodes composed · 47 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 99%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=ruvnet%2Fruflo">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="ruvnet/ruflo" aria-label="Share the /ruflo plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-leonxlnx-taste-skill" data-stage="42" data-b="suite" aria-label="Plate 43 of 49: /taste-skill by @leonxlnx, Extra · 4★">
+      <span class="hud plate-no">Plate 43 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/leonxlnx?s=480" alt="@leonxlnx on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/taste-skill</h3>
+        <p class="stage-title">Taste Skill</p>
+        <div class="by small"><span>by <a class="handle" href="../u/leonxlnx/">@leonxlnx</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Design Generation</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>174.68 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>14</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+256.57</span><span class="hud">18 nodes composed · 11 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 65%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=leonxlnx%2Ftaste-skill">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="leonxlnx/taste-skill" aria-label="Share the /taste-skill plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-t3dotgg-tstack" data-stage="43" data-b="suite" aria-label="Plate 44 of 49: /tstack by @t3dotgg, Extra · 4★">
+      <span class="hud plate-no">Plate 44 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/t3dotgg?s=480" alt="@t3dotgg on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/tstack</h3>
+        <p class="stage-title">T-Stack (PR Lifecycle Suite)</p>
+        <div class="by small"><span>by <a class="handle" href="../u/t3dotgg/">@t3dotgg</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of PR Lifecycle Orchestration</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>172.41 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>10</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+307.70</span><span class="hud">39 nodes composed · 9 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 78%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=t3dotgg%2Ftstack">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="t3dotgg/tstack" aria-label="Share the /tstack plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-heygen-com-hyperframes" data-stage="44" data-b="suite" aria-label="Plate 45 of 49: /hyperframes by @heygen-com, Extra · 4★">
+      <span class="hud plate-no">Plate 45 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/heygen-com?s=480" alt="@heygen-com on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/hyperframes</h3>
+        <p class="stage-title">HyperFrames</p>
+        <div class="by small"><span>by <a class="handle" href="../u/heygen-com/">@heygen-com</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of Video Composition</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>171.92 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>20</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+280</span><span class="hud">26 nodes composed · 18 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 71%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=heygen-com%2Fhyperframes">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="heygen-com/hyperframes" aria-label="Share the /hyperframes plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-gsd-build-get-shit-done" data-stage="45" data-b="suite" aria-label="Plate 46 of 49: /get-shit-done by @gsd-build, Extra · 4★">
+      <span class="hud plate-no">Plate 46 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/gsd-build?s=480" alt="@gsd-build on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/get-shit-done</h3>
+        <p class="stage-title">Get Shit Done</p>
+        <div class="by small"><span>by <a class="handle" href="../u/gsd-build/">@gsd-build</a></span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>169.31 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>6</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+272.11</span><span class="hud">23 nodes composed · 5 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 69%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=gsd-build%2Fget-shit-done">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="gsd-build/get-shit-done" aria-label="Share the /get-shit-done plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-garrytan-gbrain" data-stage="46" data-b="suite" aria-label="Plate 47 of 49: /gbrain by @garrytan, Extra · 4★">
+      <span class="hud plate-no">Plate 47 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/garrytan?s=480" alt="@garrytan on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/gbrain</h3>
+        <p class="stage-title">GBrain — Knowledge Intelligence Suite</p>
+        <div class="by small"><span>by <a class="handle" href="../u/garrytan/">@garrytan</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of GBrain</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>121.94 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>117</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+228.28</span><span class="hud">12 nodes composed · 3 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 58%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=garrytan%2Fgbrain">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="garrytan/gbrain" aria-label="Share the /gbrain plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-mattpocock-engineering" data-stage="47" data-b="suite" aria-label="Plate 48 of 49: /engineering by @mattpocock, Extra · 4★">
+      <span class="hud plate-no">Plate 48 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mattpocock?s=480" alt="@mattpocock on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/engineering</h3>
+        <p class="stage-title">The Matt Pocock Engineering Discipline</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mattpocock/">@mattpocock</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of mattpocock-engineering</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>102.40 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>40</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+326.49</span><span class="hud">50 nodes composed · 14 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 83%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mattpocock%2Fengineering">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mattpocock/engineering" aria-label="Share the /engineering plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article><article class="stage" id="plate-mattpocock-productivity" data-stage="48" data-b="suite" aria-label="Plate 49 of 49: /productivity by @mattpocock, Extra · 4★">
+      <span class="hud plate-no">Plate 49 / 49</span>
+      <div class="crest-wrap">
+        <span class="diamond" aria-hidden="true"></span>
+        <span class="crest-av">
+          <span class="ring" aria-hidden="true"></span>
+          <img class="av-img" src="https://avatars.githubusercontent.com/mattpocock?s=480" alt="@mattpocock on GitHub" width="240" height="240" loading="lazy" decoding="async">
+          <img class="av-wreath" src="../assets/origin-wreath-gold.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="av-med" src="../assets/ascension-overdrive/aov4-c4-suite-extra-badge.webp" alt="Extra · 4★ medallion" width="96" height="96" loading="lazy" decoding="async">
+        </span>
+      </div>
+      <div class="txt">
+        <span class="branchmark"><span class="gl" data-b="suite" aria-hidden="true">◆</span>Suite branch</span>
+        <span class="rk" data-l="4" data-b="suite">Extra · 4★</span>
+        <h3 class="stage-slug" data-l="4" data-b="suite">/productivity</h3>
+        <p class="stage-title">The Matt Pocock Productivity Suite</p>
+        <div class="by small"><span>by <a class="handle" href="../u/mattpocock/">@mattpocock</a></span><span class="origin"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-3-3-4-7-2-11M17 19c3-3 4-7 2-11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Origin of mattpocock-productivity</span></div>
+        <dl class="stats">
+          <div><dt>Trust Magnitude · grade</dt><dd>102.40 <span class="metal stat-metal" data-g="A">A</span></dd></div>
+          <div><dt>Named skills</dt><dd>40</dd></div>
+          
+        </dl>
+        <div class="fu-s" title="Fusion Score: how much distinct structure this capability composes. A structural reading only, independent of Trust Magnitude. It grants no credit and gates no rank."><span class="hud">Fusion Score</span><span class="v">+272.11</span><span class="hud">23 nodes composed · 6 named components</span><span class="fu-bar" aria-hidden="true"><i style="width: 69%"></i></span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="../named/report.html?id=mattpocock%2Fproductivity">View skill entry</a>
+          <button class="btn btn-quiet btn-share plaque__share-btn" type="button" data-skill-id="mattpocock/productivity" aria-label="Share the /productivity plaque"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5 3.6 8.9a2.5 2.5 0 0 0 3.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 0 0-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Share plaque</button>
+        </div>
+      </div>
+    </article>
+          <footer class="hh-foot">
+            <a class="link" href="../index.html">← Back to the tree</a>
+            <a class="link" href="../named/">Browse every named skill →</a>
+          </footer>
+        </div>
+      </div>
+    </div>
+<!-- gaia:atlas-end -->
   </main>
 
-  <!-- ═══ SHARE MODAL (exact structure from homepage) ═══ -->
-  <div id="hohFullscreenModal" class="hoh-fs-modal" aria-hidden="true" tabindex="-1">
-    <div class="hoh-fs-parallax-bg" aria-hidden="true">
-      <img src="../assets/world-tree/yggdrasil-backdrop-941.webp" alt="">
-    </div>
-    <a class="hoh-fs-brand" href="../index.html" aria-label="Gaia Skill Tree home">
-      <svg class="hoh-fs-brand-seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 32 4 L 60 32 L 32 60 L 4 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/><text x="32" y="34" font-family="EB Garamond, Georgia, serif" font-weight="600" font-size="28" fill="currentColor" text-anchor="middle" dominant-baseline="central">G</text></svg>
-      <span class="hoh-fs-brand-word">Gaia Skill Tree</span>
-    </a>
-    <div class="hoh-fs-header">
-      <button class="hoh-fs-btn hoh-fs-btn--close" data-fs-action="close" title="Close modal" aria-label="Close modal">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
-      </button>
-    </div>
-
-    <div class="hoh-fs-stage" id="hohFsStage">
-      <!-- Renders plaque.renderOg() dynamically -->
-    </div>
-
-    <!-- Compact confirm pill -->
-    <div class="hoh-fs-confirm" id="hohFsConfirm" role="group" aria-label="Confirm contributor">
-      <span class="hoh-fs-confirm-text">Are you <span id="hohFsHandleText">@handle</span>?</span>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--yes" data-fs-action="confirm-yes" aria-label="Yes, this is me">Yes</button>
-      <button type="button" class="hoh-fs-confirm-btn hoh-fs-confirm-btn--no" data-fs-action="confirm-no" aria-label="No, dismiss notification">No</button>
-    </div>
-
-    <!-- Share/download actions -->
-    <div class="hoh-fs-footer">
-      <div class="hoh-dl-wrap" id="hohDlWrap">
-        <button class="hoh-fs-btn" data-fs-action="download" title="Download OG Image Card" aria-label="Download OG Image Card" aria-expanded="false" aria-controls="hohDlPopover">
-          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>
-        </button>
-        <div class="hoh-dl-popover" id="hohDlPopover" role="dialog" aria-label="Choose download format" hidden>
-          <div class="hoh-dl-popover-hint">1200&times;630px &middot; For social media sharing</div>
-          <button class="hoh-dl-choice" data-dl-format="png" type="button">
-            <span class="hoh-dl-choice-fmt">PNG</span>
-            <span class="hoh-dl-choice-sub">Recommended</span>
-          </button>
-          <button class="hoh-dl-choice" data-dl-format="svg" type="button">
-            <span class="hoh-dl-choice-fmt">SVG</span>
-            <span class="hoh-dl-choice-sub">Vector / lossless</span>
-          </button>
-        </div>
-      </div>
-      <button class="hoh-fs-btn" data-fs-action="copy" title="Copy Link" aria-label="Copy Link">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#link"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="x" title="Share on X" aria-label="Share on X">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
-      </button>
-      <button class="hoh-fs-btn" data-fs-action="instagram" title="Copy OG Link & Open Instagram" aria-label="Copy OG Link & Open Instagram">
-        <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#instagram"></use></svg>
-      </button>
-    </div>
-
-    <div class="hoh-fs-overlay" id="hohFsOverlay" hidden>
-      <div class="hoh-fs-overlay-header">
-        <div class="hoh-fs-overlay-title">Add to your README.md!</div>
-        <div class="hoh-fs-overlay-controls">
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-minimize" aria-label="Minimize" title="Minimize">
-            <svg class="ico" width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="hoh-fs-overlay-ctl" data-fs-action="overlay-close" aria-label="Close panel" title="Close panel">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#close-x"></use></svg>
-          </button>
-        </div>
-      </div>
-      <div class="hoh-fs-overlay-body">
-        <img id="hohFsBadgePreview" class="hoh-fs-badge-img" src="" alt="Gaia contributor badge">
-        <div class="hoh-fs-code-wrap">
-          <code id="hohFsCodeBlock" class="hoh-fs-code">[![Gaia](https://gaiaskilltree.com/badges/handle/handle.svg)](https://gaiaskilltree.com/u/handle/)</code>
-          <button id="hohFsCopyBtn" class="hoh-fs-copy-btn hoh-fs-copy-btn--icon" type="button" aria-label="Copy markdown" title="Copy markdown">
-            <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>
-          </button>
-        </div>
-      </div>
-      <p id="hohFsDisclaimer" class="hoh-fs-disclaimer">Are you <span class="hoh-fs-disclaimer-handle"></span>? This will only work on <span class="hoh-fs-disclaimer-handle"></span>&rsquo;s repo!</p>
-      <div>
-        <a id="hohFsBadgesLink" href="../badges/" class="hoh-fs-copy-btn" style="text-decoration:none;font-size:11px;">
-          <svg class="ico" width="12" height="12" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg> Get all your badges &rarr;
-        </a>
-      </div>
-    </div>
-
-    <!-- Minimized chip -->
-    <button type="button" class="hoh-fs-overlay-restore" id="hohFsOverlayRestore" data-fs-action="overlay-restore" aria-label="Show README panel" hidden>
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#seal-diamond"></use></svg>
-      <span>Add to README</span>
-    </button>
-
-    <!-- Fullscreen toggle -->
-    <button type="button" class="hoh-fs-fullscreen-btn" data-fs-action="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">
-      <svg class="ico hoh-fs-fullscreen-enter" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 6V2h4"/><path d="M14 6V2h-4"/>
-          <path d="M2 10v4h4"/><path d="M14 10v4h-4"/>
-        </g>
-      </svg>
-      <svg class="ico hoh-fs-fullscreen-exit" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2v4H2"/><path d="M10 2v4h4"/>
-          <path d="M6 14v-4H2"/><path d="M10 14v-4h4"/>
-        </g>
-      </svg>
-    </button>
-  </div>
-
-  <div id="hohFsToast" class="hoh-fs-toast" role="status" aria-live="polite">Permalink copied!</div>
-
-  <!-- Site footer -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
-
-  <!-- Share modal wiring -->
-  <script src="../js/hoh-modal.js?v=9.5.1"></script>
-
-  <!-- Heroes orchestrator + animations + share enhancements -->
-  <script src="heroes.js?v=9.5.1"></script>
-  <script src="hero-animations.js?v=9.5.1"></script>
-  <script src="hero-share.js?v=9.5.1"></script>
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-share.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-heroes.js?v=9.5.1" defer></script>
 </body>
 </html>

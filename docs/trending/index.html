@@ -1,32 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-icon-base="../assets/icons.svg">
-
+<html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trending Skills — Gaia</title>
-  <meta name="description" content="Skills gaining trust this week — ranked by evidence velocity, not hype. Discover what's rising in the registry.">
-  <meta name="keywords" content="trending skills, AI skills, evidence velocity, skill registry, gaia trending">
-  <!-- OG meta -->
+  <title>Trending: movement on the record | Gaia Skill Tree</title>
+  <meta name="description" content="The rolling window of the Gaia registry: each named skill that moved, with its change in Trust Magnitude. Movement on the record, never a popularity score.">
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trending Skills — Gaia">
   <meta property="og:description" content="Skills gaining trust this week — ranked by evidence velocity, not hype.">
   <meta property="og:url" content="https://gaiaskilltree.com/trending/">
-  <!-- RSS feed -->
-  <link rel="alternate" type="application/rss+xml" title="Gaia Trending Skills" href="../api/v1/trending/feed.xml">
-  <!-- Web fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="trending.css?v=9.5.1">
-  <!-- Icon sprite helper -->
-  <script src="../js/icons.js?v=9.5.1"></script>
+
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-reports.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -44,98 +40,28 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-
-<body class="trending-page">
-
-  <!-- ─── NAV ─── -->
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="../js/mounts.js?v=9.5.1"></script>
   <script src="../js/site-nav.js?v=9.5.1"></script>
 
-  <!-- ─── MAIN ─── -->
-  <main class="trending-main">
-
-    <!-- Back row -->
-    <div class="profile-back-row">
-      <a class="profile-back" href="../" aria-label="Back to Home" title="Back to Home">
-        <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#arrow-back"/></svg>
-        <span>Back</span>
-      </a>
-    </div>
-
-    <!-- Hero -->
-    <section class="process-hero trending-hero">
-      <p class="process-kicker">Discovery</p>
-      <h1>Trending Skills</h1>
-      <p class="process-lede">Skills gaining trust this week — ranked by evidence velocity, not hype.</p>
-    </section>
-
-    <!-- Bootstrap banner (shown by JS when firstRun=true) -->
-    <div id="trending-bootstrap-banner" class="trending-bootstrap-banner" hidden>
-      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg#info"/></svg>
-      <span>Trending data is bootstrapping — check back after the next registry update.</span>
-    </div>
-
-    <!-- Window toggle tabs -->
-    <div class="trending-tabs-row">
-      <div class="trending-tabs" role="tablist" aria-label="Time window">
-        <button class="trending-tab active" data-window="7d" role="tab" aria-selected="true">7 Days</button>
-        <button class="trending-tab" data-window="30d" role="tab" aria-selected="false">30 Days</button>
-      </div>
-      <a class="trending-rss-btn" href="../api/v1/trending/feed.xml" title="Subscribe to Gaia Trending RSS feed" aria-label="RSS feed">
-        <svg class="ico" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 11a9 9 0 0 1 9 9"/>
-          <path d="M4 4a16 16 0 0 1 16 16"/>
-          <circle cx="5" cy="19" r="1" fill="currentColor"/>
-        </svg>
-        <span>RSS</span>
-      </a>
-    </div>
-
-    <!-- Main trending list -->
-    <section id="trending-list" class="trending-list-section" aria-label="Trending skills">
-      <div class="trending-loading" id="trending-loading">
-        <span class="trending-spinner" aria-hidden="true"></span>
-        <span>Loading trending skills…</span>
-      </div>
-    </section>
-
-    <!-- Recently Ascended -->
-    <section class="trending-section" id="section-ascended">
-      <div class="trending-section-header">
-        <h2>Recently Ascended</h2>
-        <p class="trending-sublede">Skills that ranked up in the last 30 days.</p>
-      </div>
-      <div id="ascended-list" class="ascended-list">
-        <div class="trending-loading" id="ascended-loading">
-          <span class="trending-spinner" aria-hidden="true"></span>
-          <span>Loading…</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Most Contested -->
-    <section class="trending-section" id="section-contested">
-      <div class="trending-section-header">
-        <h2>Most Contested</h2>
-        <p class="trending-sublede">Generic skill buckets with multiple named implementations competing.</p>
-      </div>
-      <div id="contested-list" class="contested-list">
-        <div class="trending-loading" id="contested-loading">
-          <span class="trending-spinner" aria-hidden="true"></span>
-          <span>Loading…</span>
-        </div>
-      </div>
-    </section>
-
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="reports" data-root="../" data-atlas-arg="trending" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="wrap rh">
+        <div class="plate"><span class="pl-mark">Signals</span><i class="pl-sep"></i><span>The ledger, explained</span><i class="pl-sep"></i><span>A rolling window</span><i class="pl-rule"></i></div>
+        <h1 class="h1" id="reports-title" tabindex="-1">Reports</h1>
+        <p class="small rh-note">Reports explain a shift. The changelog lists every skill change behind them, newest first.</p>
+        <div><a class="btn btn-ghost" href="../changelog/">Full changelog of skills <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a></div>
+      </div><div class="wrap"><nav class="tabs" aria-label="Report families"><a href="../meta.html" aria-current="false">Meta reports</a><a href="../reports/" aria-current="false">Weekly</a><a href="../trending/" aria-current="page">Trending</a></nav><div class="trend-empty"><div class="stack gap-2"><h2 class="h3">Trending is a rolling window</h2><p class="small">Seven-day movement recomputes every day, so this page is read fresh each time it opens. Each row pairs a skill with its change in Trust Magnitude and new evidence, never a popularity score.</p></div><div class="stack gap-2"><span class="hud">Reading today&#39;s window</span><div class="spark" aria-hidden="true"></div><span class="fine">This appears once the page has loaded.</span></div></div></div>
+<!-- gaia:atlas-end -->
   </main>
 
-  <!-- ─── FOOTER ─── -->
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
 
-  <!-- ─── PAGE SCRIPT ─── -->
-  <script src="trending.js?v=9.5.1"></script>
-
+  <script src="../js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="../js/atlas-reports.js?v=9.5.1" defer></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+/**
+ * paper-shell.css — the site shell around a meta report.
+ *
+ * A meta report is a paper: a white sheet set in the report's own typography (the page's
+ * inline styles, written by scripts/add_post.py). This sheet stands the paper on the world's
+ * ground under the site nav and above the site footer, so a report is a page of the site and
+ * not a separate document. It loads with tokens.css and shell-lens.css only; the legacy
+ * styles.css would restyle the paper's own elements.
+ */
+/* The shell's type roles, as styles.css declares them for every other page. */
+:root {
+  --font-display: 'EB Garamond', Georgia, serif;
+  --font-body: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
+  --font-mono: 'Departure Mono', 'JetBrains Mono', ui-monospace, monospace;
+}
+body.paper-page #site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 198; }
+body.paper-page {
+  background: var(--ground);
+  padding: calc(var(--gaia-nav-height, 64px) + 4.5rem) 1rem 0;
+}
+body.paper-page .paper {
+  box-shadow: 0 30px 80px oklch(0 0 0 / 0.45);
+  margin-bottom: 5rem;
+}
+/* The report's own tools sit under the nav, not over it. */
+body.paper-page .floating-cluster {
+  position: absolute;
+  top: calc(var(--gaia-nav-height, 64px) + 1.25rem);
+  right: max(1rem, calc(50% - 410px));
+  z-index: 5;
+}
+body.paper-page .pja-btn {
+  background: var(--panel);
+  border-color: var(--line-2);
+  color: var(--ink-2);
+  border-radius: 6px;
+}
+body.paper-page .pja-btn:hover { color: var(--ink); border-color: var(--accent); }
+body.paper-page .floating-changelog-btn {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  box-shadow: none;
+}
+body.paper-page .floating-changelog-btn:hover { border-color: var(--accent); }
+body.paper-page #site-footer-mount { margin-inline: -1rem; font-family: var(--font-body); font-variant-numeric: normal; }
+body.paper-page #site-nav { font-family: var(--font-body); font-variant-numeric: normal; line-height: normal; }
+@media (max-width: 768px) {
+  body.paper-page { padding: calc(var(--gaia-nav-height, 64px) + 4rem) 0 0; }
+  body.paper-page .floating-cluster { right: .75rem; top: calc(var(--gaia-nav-height, 64px) + .75rem); }
+  body.paper-page #site-footer-mount { margin-inline: 0; }
+}
+@media print {
+  body.paper-page { background: none; padding: 0; }
+  body.paper-page #site-nav, body.paper-page #site-footer-mount, body.paper-page .floating-cluster { display: none; }
+  body.paper-page .paper { box-shadow: none; margin: 0; }
+}

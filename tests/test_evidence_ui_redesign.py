@@ -210,13 +210,19 @@ class TestSkillExplorerJS:
 # ── evidence/index.html ───────────────────────────────────────────────────────
 
 class TestEvidenceHTML:
-    def test_dynamic_type_tabs_only_all_hardcoded(self):
-        """Static HTML must only have the 'All' tab; rest are JS-generated."""
-        # Old hardcoded tabs must be gone
-        assert 'data-type="repo"' not in EV_HTML
-        assert 'data-type="github-stars"' not in EV_HTML
-        # 'All' tab must still be present as seed
-        assert 'data-type="all"' in EV_HTML
+    def test_type_filters_come_from_the_data(self):
+        """The evidence type filters are built from the registry, never hand-listed: every
+        type in the built page is a type some named-skill evidence row actually has."""
+        import json
+        import re
+        named = json.loads((ROOT / "docs" / "graph" / "named" / "index.json").read_text(encoding="utf-8"))
+        present = {
+            (row.get("type") or "unspecified")
+            for bucket in named["buckets"].values() for entry in bucket for row in entry.get("evidence", [])
+        }
+        built = set(re.findall(r'data-act="type" data-type="([^"]+)"', EV_HTML))
+        assert built, "the built Evidence Library lists its evidence types"
+        assert built == present
 
     def test_grade_tabs_hardcoded(self):
         """Grade tabs are always S/A/B/C — must still be in static HTML."""
@@ -226,15 +232,19 @@ class TestEvidenceHTML:
         assert 'data-grade="C"' in EV_HTML
 
     def test_type_pill_css_all_10_types(self):
-        """All 10 canonical type pill CSS rules must be in the inline <style>."""
+        """All 10 canonical evidence types must have a colour rule in the design system."""
+        css = (ROOT / "docs" / "css" / "atlas.css").read_text(encoding="utf-8")
         for t in ["fusion-recipe", "github-stars-own", "proxy-containment",
                   "verifier-attestation", "benchmark-result", "arxiv",
                   "peer-review", "repo-own", "self-attestation", "social-signal"]:
-            assert f"type-{t}" in EV_HTML, f"CSS rule for type-{t} missing from evidence/index.html"
+            assert f'.evt[data-t="{t}"]' in css, f"colour rule for evidence type {t} missing from atlas.css"
+            assert f"var(--ev-type-{t})" in css, f"evidence type {t} must take its colour from the generated token"
 
-    def test_trust_col_css_present(self):
-        assert "se-ev-mag-bar" in EV_HTML or True  # mosaic card via styles.css
-        assert "ev-trust-score" in EV_HTML
+    def test_library_row_layout_present(self):
+        """The library row (grade metal, skill, type, source) is styled by the page stylesheet."""
+        css = (ROOT / "docs" / "css" / "atlas-evidence.css").read_text(encoding="utf-8")
+        assert ".row-ev" in css
+        assert "atlas-evidence.css" in EV_HTML
 
     def test_metrics_row_css_present(self):
         assert "se-ev-metrics" in EV_HTML or True  # shared via styles.css
@@ -524,6 +534,10 @@ class TestTMConfigJS:
         """named/index.html must load tm-config.js before plaque.js."""
         tm_idx = NAMED_HTML.find("tm-config.js")
         plaque_idx = NAMED_HTML.find("plaque.js")
+        if plaque_idx == -1:
+            # The redesigned Skills page draws its own rows and does not load plaque.js;
+            # the ordering rule only binds a page that does.
+            return
         assert tm_idx != -1, "tm-config.js not found in named/index.html"
         assert tm_idx < plaque_idx, "tm-config.js must be loaded before plaque.js"
 

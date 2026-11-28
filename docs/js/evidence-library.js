@@ -14,6 +14,8 @@
   };
 
   // Keep track of user's explicit collapse overrides
+  const GROUP_PAGE = 40;
+  let groupLimit = GROUP_PAGE;
   const collapsedGroups = new Set();
   const expandedGroups = new Set();
 
@@ -83,6 +85,14 @@
 
       processData(gaia, named);
       buildTypeFilterTabs();
+      if (gradeTabs && !gradeTabs.querySelector('[data-grade="ungraded"]')) {
+        const ungraded = document.createElement('button');
+        ungraded.type = 'button';
+        ungraded.className = 'ev-tab';
+        ungraded.dataset.grade = 'ungraded';
+        ungraded.textContent = 'Ungraded';
+        gradeTabs.appendChild(ungraded);
+      }
       setupEventListeners();
       render();
     } catch (err) {
@@ -181,6 +191,7 @@
       clearTimeout(debounceTimeout);
       debounceTimeout = setTimeout(() => {
         currentFilters.search = e.target.value.trim().toLowerCase();
+        groupLimit = GROUP_PAGE;
         renderListOnly();
       }, 150);
     });
@@ -194,6 +205,7 @@
       tab.classList.add('active');
 
       currentFilters.type = tab.getAttribute('data-type');
+      groupLimit = GROUP_PAGE;
       renderListOnly();
     });
 
@@ -206,17 +218,29 @@
       tab.classList.add('active');
 
       currentFilters.grade = tab.getAttribute('data-grade');
+      groupLimit = GROUP_PAGE;
       renderListOnly();
     });
 
     // Sort select change
     sortSelect.addEventListener('change', function (e) {
       currentFilters.sort = e.target.value;
+      groupLimit = GROUP_PAGE;
       renderListOnly();
     });
 
     // Collapsible group click delegation
     evIndexEl.addEventListener('click', function (e) {
+      const more = e.target.closest('[data-ev-more]');
+      if (more) {
+        const shown = groupLimit;
+        groupLimit += GROUP_PAGE;
+        renderListOnly();
+        const nextGroup = evIndexEl.querySelectorAll('.ev-group')[shown];
+        const focusTarget = nextGroup && nextGroup.querySelector('.ev-group-header');
+        if (focusTarget) { focusTarget.setAttribute('tabindex', '-1'); focusTarget.focus(); }
+        return;
+      }
       const header = e.target.closest('.ev-group-header');
       if (!header) return;
 
@@ -379,7 +403,14 @@
     });
 
     // 4. Render Groups HTML
-    evIndexEl.innerHTML = groups.map(g => {
+    const totalGroups = groups.length;
+    const totalRows = filtered.length;
+    const visibleGroups = groups.slice(0, groupLimit);
+    const summaryHtml = `<p class="ev-list-summary" role="status">Showing ${visibleGroups.length} of ${totalGroups} skill${totalGroups === 1 ? '' : 's'} · ${totalRows} evidence row${totalRows === 1 ? '' : 's'} match the active filters.</p>`;
+    const moreHtml = totalGroups > visibleGroups.length
+      ? `<div class="ev-more-wrap"><button type="button" class="ev-tab ev-more" data-ev-more>Show ${Math.min(GROUP_PAGE, totalGroups - visibleGroups.length)} more skills</button></div>`
+      : '';
+    evIndexEl.innerHTML = summaryHtml + visibleGroups.map(g => {
       // Check collapse state — default collapse if > 5 entries, unless explicitly expanded
       let isCollapsed = g.entries.length > 5;
       if (collapsedGroups.has(g.skillId)) isCollapsed = true;
@@ -419,7 +450,7 @@
             </div>
           </div>
         </div>`;
-    }).join('');
+    }).join('') + moreHtml;
     if (window.GaiaEvidenceProvenance) window.GaiaEvidenceProvenance.bindTips(evIndexEl);
   }
 
@@ -591,7 +622,7 @@
 
     // Metrics chips — same as se-ev-card
     const chips = [];
-    if (ev.stars)     chips.push('<span class="se-ev-metric">★ ' + formatK(ev.stars) + '</span>');
+    if (ev.stars)     chips.push('<span class="se-ev-metric" title="GitHub stars" aria-label="' + formatK(ev.stars) + ' GitHub stars">★ ' + formatK(ev.stars) + '</span>');
     if (ev.views)     chips.push('<span class="se-ev-metric">👁 ' + formatK(ev.views) + '</span>');
     if (ev.citations) chips.push('<span class="se-ev-metric">📄 ' + ev.citations + ' cit.</span>');
     if (ev.reviewers) chips.push('<span class="se-ev-metric">' + ev.reviewers + ' reviewers</span>');

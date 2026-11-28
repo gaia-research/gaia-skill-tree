@@ -1,0 +1,136 @@
+{
+  "dispositions": {
+    "generic:code-review": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-code-review-2026-10",
+      "notes": "Generic node structure and evidence verified unchanged."
+    },
+    "generic:test-automation": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-test-automation-2026-10",
+      "notes": "Generic node structure and evidence verified unchanged."
+    },
+    "generic:ci-quality-pipeline": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-ci-quality-pipeline-2026-10",
+      "notes": "Fusion prerequisites and evidence verified unchanged."
+    },
+    "named:alice/code-reviewer": {
+      "disposition": "proposed-change",
+      "proof": "fixture-disposition-alice-code-reviewer-2026-10",
+      "notes": "Ratified rank-up 1★ -> 2★ Named reconciled against PR#2194-fixture-ratified."
+    },
+    "named:bob/test-runner": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-bob-test-runner-2026-10",
+      "notes": "Reviewed 3★ Evolved evidence and contested challenger without canonical penalty."
+    },
+    "named:carol/quality-suite": {
+      "disposition": "reviewed-no-change",
+      "proof": "fixture-disposition-carol-quality-suite-2026-10",
+      "notes": "Reviewed 4★ Extra suite components and evidence rows."
+    }
+  },
+  "metaSweep": {
+    "dimensionsRun": 13,
+    "receipt": "fixture-meta-sweep-13d-2026-10",
+    "independentVerifications": [
+      {
+        "findingId": "mf-alice-rank-up-2026-10",
+        "targetId": "alice/code-reviewer",
+        "verifier": "fixture-independent-audit",
+        "outcome": "verified",
+        "receipt": "fixture-audit-alice-code-reviewer-2026-10"
+      }
+    ]
+  },
+  "publicSurfaceVerification": {
+    "desktopCaptured": true,
+    "mobileCaptured": true,
+    "captureKind": "fixture-simulated",
+    "previewUrl": "http://127.0.0.1:4173/docs/ (fixture rehearsal)",
+    "limitation": "Simulated desktop/mobile capture flags for fixture testing; static JSON parity verified, no live browser rendering occurred.",
+    "receipt": "fixture-preview-desktop-mobile-2026-10"
+  },
+  "upstreamUpdates": [
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0",
+      "notes": "Upstream v1.4.0 release observed."
+    },
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/bob/test-runner/releases/tag/v1.4.0/",
+      "notes": "Upstream v1.4.0 release observed."
+    }
+  ],
+  "metaFindings": [
+    {
+      "findingId": "mf-alice-rank-up-2026-10",
+      "targetId": "alice/code-reviewer",
+      "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+      "verified": true,
+      "notes": "Verified Rank up eligibility to 2★ Named."
+    }
+  ],
+  "challengerLeads": [
+    {
+      "targetId": "bob/test-runner",
+      "url": "https://github.com/challenger/alt-runner/blob/main/fixture.skill.md",
+      "verified": false,
+      "notes": "Unverified external benchmark claim; held without canonical penalty."
+    }
+  ],
+  "intakeQueue": [
+    {
+      "kind": "rank-correction",
+      "targetId": "alice/code-reviewer",
+      "url": "https://github.com/alice/code-reviewer/blob/main/fixture.skill.md",
+      "fromLevel": "1★",
+      "toLevel": "2★",
+      "approvedBy": "mbtiongson1",
+      "approvalRef": "PR#2194-fixture-ratified"
+    },
+    {
+      "kind": "publish-request",
+      "targetId": "monthly-closeout-2026-10",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+      "boundary": "website-production-publish",
+      "notes": "Production site publish awaits founder approval."
+    }
+  ],
+  "issuesAndPrs": [],
+  "stewardReceipts": [],
+  "activitySources": {
+    "upstreamUpdates": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-upstream-updates-2026-10"
+    },
+    "challengerLeads": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-challenger-leads-2026-10"
+    },
+    "metaFindings": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-meta-findings-2026-10"
+    },
+    "intakeQueue": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-intake-queue-2026-10"
+    },
+    "issuesAndPrs": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-issues-prs-2026-10"
+    },
+    "stewardReceipts": {
+      "checked": true,
+      "checkedAtUtc": "2026-10-31T23:55:00Z",
+      "receipt": "fixture-activity-steward-receipts-2026-10"
+    }
+  }
+}

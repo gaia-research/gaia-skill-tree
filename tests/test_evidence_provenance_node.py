@@ -52,13 +52,17 @@ def test_every_skill_explorer_page_loads_the_provenance_renderer() -> None:
 def test_evidence_pages_load_the_provenance_renderer_first(page: str) -> None:
     names = scriptNames((DOCS / page).read_text(encoding="utf-8"))
     assert "evidence-provenance.js" in names, page
-    consumer = "evidence-library.js" if page.startswith("evidence/") else "ui.js"
+    # The views that draw the rows: the Evidence Library and the skill dossier.
+    consumer = "atlas-evidence.js" if page.startswith("evidence/") else "atlas-dossier.js"
     assert names.index("evidence-provenance.js") < names.index(consumer)
 
 
 def test_profile_generator_template_loads_the_provenance_renderer() -> None:
+    # Contributor pages are drawn by the profile view, which shows no evidence rows. Should
+    # the generator's shell ever load the Skill Explorer again, it must load the renderer too.
     source = (ROOT / "scripts" / "generateProfilePages.py").read_text(encoding="utf-8")
-    assert "evidence-provenance.js" in scriptNames(source)
+    names = scriptNames(source)
+    assert "skill-explorer.js" not in names or "evidence-provenance.js" in names
 
 
 @pytest.mark.parametrize("name", ["skill-explorer.js", "evidence-library.js"])
@@ -87,15 +91,16 @@ def test_evidence_index_is_cache_busted_by_the_docs_build() -> None:
 
 def test_duplicates_are_marked_on_every_surface() -> None:
     explorer = (DOCS / "js" / "skill-explorer.js").read_text(encoding="utf-8")
-    library = (DOCS / "js" / "evidence-library.js").read_text(encoding="utf-8")
-    report = (DOCS / "named" / "report.html").read_text(encoding="utf-8")
+    library = (DOCS / "js" / "atlas-evidence.js").read_text(encoding="utf-8")   # the Evidence Library view
+    dossier = (DOCS / "js" / "atlas-dossier.js").read_text(encoding="utf-8")    # the skill dossier view
     assert "_duplicate: true" in explorer
-    assert "_duplicate: true" in library
-    assert "markDuplicates(evidence)" in report and "renderDuplicate" in report
+    for view in (library, dossier):
+        assert "P.markDuplicates(" in view and "P.renderDuplicate(" in view
 
 
 def test_missing_type_is_not_defaulted_to_a_real_type_on_any_surface() -> None:
-    report = (DOCS / "named" / "report.html").read_text(encoding="utf-8")
-    library = (DOCS / "js" / "evidence-library.js").read_text(encoding="utf-8")
-    assert "ev['class']" not in report
-    assert "type: ev.typeRecorded" in library
+    library = (DOCS / "js" / "atlas-evidence.js").read_text(encoding="utf-8")   # the Evidence Library view
+    dossier = (DOCS / "js" / "atlas-dossier.js").read_text(encoding="utf-8")    # the skill dossier view
+    # Both views label a row's type through the shared renderer, from the type as recorded.
+    assert "['class']" not in dossier and "d.typeLabel" in dossier
+    assert "typeRecorded: e.type" in library and "P.typeLabel(e.typeRecorded)" in library

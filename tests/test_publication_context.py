@@ -307,10 +307,14 @@ def _fixture_source(root):
     for directory in ("scripts", "src"):
         shutil.copytree(REPO / directory, root / directory,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".gaia", "node_modules"))
-    for rel in ("pyproject.toml", "META.md", "GOVERNANCE.md", "registry/schema/meta.json", "docs/css/tokens.css"):
+    # docs/assets/origin-wreath-gold.svg: the OG card generator inlines the Origin wreath.
+    for rel in ("pyproject.toml", "META.md", "GOVERNANCE.md", "registry/schema/meta.json", "docs/css/tokens.css",
+                "docs/assets/origin-wreath-gold.svg"):
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / rel, path)
+    # The profile stage renders the contributor pages with the site's own views.
+    shutil.copytree(REPO / "docs/js", root / "docs/js")
     (root / "registry/nodes").mkdir(parents=True)
     (root / "registry/nodes/tool.json").write_text(json.dumps({"id": "tool", "name": "Tool", "type": "basic", "prerequisites": [], "description": "Synthetic fixture capability"}))
     (root / "registry/named/author").mkdir(parents=True)

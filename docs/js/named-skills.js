@@ -43,10 +43,20 @@
   var SUITE_LADDER = 'suite';
   function esc(str) {
     return String(str == null ? '' : str)
-      .replace(/\\/g,'\\\\').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      .replace(/\\/g,'\\\\').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
-  function nsClick(id) { return 'onclick="openSkillExplorer(\''+id.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')\"'; }
+  // Ghost DAG plaques open the "gaia propose" popup. The handler is a fixed
+  // string with no data in it: the id is read back from the node's escaped
+  // data-id attribute, so a hostile id cannot reach script context.
+  window.nsOpenGhost = function (el) {
+    var node = el && el.closest ? el.closest('.git-node') : null;
+    var id = node ? node.getAttribute('data-id') : '';
+    var sm = window._gaiaSkillMap || {};
+    var g = id ? sm[id] : null;
+    if (g && typeof window.openUnnamedPopup === 'function') window.openUnnamedPopup(g);
+  };
+
   function nsDisplayName(ns) { return ns.name || ns.id.split('/')[1] || ns.id; }
   // Phase 8d — atlas-helpers fallbacks if the helper script failed to load.
   function nsSlug(ns) {
@@ -206,7 +216,7 @@
       };
       if (isGhost) {
         // Ghost plaque click opens the "gaia propose" dialog so the user can claim the unnamed skill.
-        dagOpts.onclick = 'event.stopPropagation();(function(id){var sm=window._gaiaSkillMap||{};var g=sm[id];if(g&&typeof window.openUnnamedPopup===\'function\')window.openUnnamedPopup(g);})(\'' + String(id).replace(/\\/g,'\\\\').replace(/'/g,"\\'") + '\')';
+        dagOpts.onclick = 'event.stopPropagation();if(typeof window.nsOpenGhost===\'function\')window.nsOpenGhost(this);';
       }
       var miniHtml = (window.plaque && typeof window.plaque.renderMini === 'function')
         ? window.plaque.renderMini(miniNs, dagOpts)
@@ -229,9 +239,7 @@
         ? '<div class="dag-node-label">' + labelContribHtml + '<span style="color:var(--muted)">/</span><span class="dag-node-label-name">' + esc(labelName) + '</span></div>'
         : '<div class="dag-node-label"><span class="dag-node-label-name">' + esc(labelSource) + '</span></div>';
       return '<div class="git-node" data-id="' + esc(id) + '" data-type="' + esc(s.type) + '" data-level="' + esc(s.level || '') + '" data-ghost="' + isGhost + '" style="--staggerY:' + staggerY + 'px"' +
-              ' onclick="if(window.selectNodeTree)window.selectNodeTree(\''+esc(id)+'\')"' +
-              ' onmouseenter="if(!window._selectedTreeNode&&window.highlightPathsTree)window.highlightPathsTree(\''+esc(id)+'\')"' +
-              ' onmouseleave="if(!window._selectedTreeNode&&window.unhighlightPathsTree)window.unhighlightPathsTree()">' +
+              '>' +
               '<div class="git-commit-dot" style="--dot-color: ' + colorVar + '"></div>' +
               labelHtml +
               miniHtml +
@@ -479,6 +487,28 @@
         });
         window._nsDagClickHandlerAdded = true;
       }
+
+      // Node interaction is delegated from the container: the id is read from
+      // the node's escaped data-id attribute, never built into a handler string.
+      // (#nsDag is rebuilt on every render, so these bind once per container.)
+      function dagNodeId(e) {
+        var n = e.target && e.target.closest ? e.target.closest('.git-node') : null;
+        return n && container.contains(n) ? n.getAttribute('data-id') : null;
+      }
+      container.addEventListener('click', function(e) {
+        var id = dagNodeId(e);
+        if (id !== null && window.selectNodeTree) window.selectNodeTree(id);
+      });
+      // mouseenter/leave do not bubble; capture on the container still sees them.
+      container.addEventListener('mouseenter', function(e) {
+        if (!e.target.classList || !e.target.classList.contains('git-node')) return;
+        var id = e.target.getAttribute('data-id');
+        if (!window._selectedTreeNode && window.highlightPathsTree) window.highlightPathsTree(id);
+      }, true);
+      container.addEventListener('mouseleave', function(e) {
+        if (!e.target.classList || !e.target.classList.contains('git-node')) return;
+        if (!window._selectedTreeNode && window.unhighlightPathsTree) window.unhighlightPathsTree();
+      }, true);
 
       var cRect = container.getBoundingClientRect();
       svg.style.width = container.scrollWidth + 'px';
@@ -797,6 +827,57 @@
         if (viewMode === 'flow') {
           grid.className = 'ns-grid-flow';
           grid.innerHTML = renderFlowchartView(filtered, sortMode);
+          if (typeof window._wireTrustNotches === 'function') window._wireTrustNotches(grid);
+          return;
+        }
+
+        if (viewMode === 'cap') {
+          // By capability: every named implementation grouped under the generic
+          // capability it implements (genericSkillRef). Origin is read from the
+          // emitted `origin` flag on each entry — never computed here.
+          var capGroups = {};
+          filtered.forEach(function(ns) {
+            var ref = ns.genericSkillRef || '';
+            (capGroups[ref] || (capGroups[ref] = [])).push(ns);
+          });
+          var capRefs = Object.keys(capGroups);
+          var topLevel = function(ref) {
+            return capGroups[ref].reduce(function(m, ns){ return Math.max(m, levelNum(ns.level)); }, 0);
+          };
+          var capName = function(ref) {
+            var g = skillMap[ref];
+            return g ? (g.name || ref) : ref;
+          };
+          capRefs.sort(function(a, b) {
+            if (!a) return 1; if (!b) return -1;   // unclassified last
+            if (sortMode === 'name' || sortMode === 'creator') return capName(a).localeCompare(capName(b));
+            var d = sortMode === 'level-asc' ? topLevel(a) - topLevel(b) : topLevel(b) - topLevel(a);
+            if (d !== 0) return d;
+            return capName(a).localeCompare(capName(b));
+          });
+          var capBase = (typeof window.gaiaIconBase === 'function')
+            ? window.gaiaIconBase().replace(/assets\/icons\.svg(\?.*)?$/, '') : '';
+          var capHtml = '';
+          capRefs.forEach(function(ref) {
+            var items = withinGroupSort(capGroups[ref]);
+            var holders = items.filter(function(ns){ return !!ns.origin; });
+            var g = skillMap[ref];
+            var title = ref ? capName(ref) : 'Awaiting classification';
+            var glyph = g && g.type && TYPE_META_G[g.type] ? TYPE_META_G[g.type].glyph : '';
+            var originHtml = holders.length
+              ? '<span class="ns-group-origin"><img class="ns-group-origin-wreath" src="' + esc(capBase + 'assets/origin-wreath-gold.svg') + '" alt="" aria-hidden="true" width="16" height="16">' +
+                'Origin · ' + holders.map(function(ns){ return '@' + esc(ns.contributor || ''); }).join(', ') + '</span>'
+              : '';
+            capHtml += '<div class="ns-group-header ns-group-cap"' + (ref ? ' id="ns-group-cap-' + esc(ref) + '"' : '') + '>' +
+              (glyph ? '<span class="ns-group-glyph" aria-hidden="true">' + esc(glyph) + '</span>' : '') +
+              '<span class="ns-group-cap-name">' + esc(title) + '</span>' +
+              '<span class="ns-group-kind">' + items.length + (items.length === 1 ? ' implementation' : ' implementations') + '</span>' +
+              originHtml +
+            '</div>';
+            capHtml += items.map(function(ns){ return renderTile(ns); }).join('');
+          });
+          grid.className = 'ns-grid-tile ns-grid-cap';
+          grid.innerHTML = capHtml;
           if (typeof window._wireTrustNotches === 'function') window._wireTrustNotches(grid);
           return;
         }

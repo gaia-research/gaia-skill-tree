@@ -1,104 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meta Reports - Gaia</title>
-<meta name="description" content="Gaia Meta Reports: periodic analyses of the agent skill graph — capability trends, provenance quality, and the state of the evidence-backed registry.">
-<!-- Stage 1 — Web fonts (EB Garamond display, Bricolage body, JetBrains Mono fallback). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=9.5.1">
-<!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
-<script src="js/icons.js?v=9.5.1"></script>
-<!-- Stage 2 — shared rank-badge primitive. -->
-<script src="js/rank-badge.js?v=9.5.1"></script>
-<!-- Stage 3 — plaque component family. -->
-<script src="js/tm-config.js?v=9.5.1"></script>
-<script src="js/skill-semantics.js?v=9.5.1"></script>
-<script src="js/plaque.js?v=9.5.1"></script>
-<style>
-  .meta-report-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-  .meta-report-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0; /* Strictly Boxy */
-    padding: 1.5rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .meta-report-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--rank-5);
-  }
-  .meta-report-date {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .meta-report-title {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .meta-report-summary {
-    font-size: 0.95rem;
-    color: var(--text);
-    opacity: 0.9;
-    flex-grow: 1;
-  }
-  .meta-report-link {
-    align-self: flex-start;
-    margin-top: 0.5rem;
-  }
-  .meta-report-footer {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-  }
-  .meta-report-footer .meta-report-link {
-    margin-top: 0;
-    flex: 1;
-  }
-  .meta-report-action {
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 0;
-    color: var(--muted);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    transition: color 0.15s, border-color 0.15s;
-    flex-shrink: 0;
-  }
-  .meta-report-action:hover {
-    color: var(--text);
-    border-color: var(--text);
-  }
-  .meta-report-action.copied {
-    color: #34d399;
-    border-color: #34d399;
-  }
-</style>
-  <link rel="stylesheet" href="css/plaque.css?v=9.5.1">
+  <script>window.GAIA_VERSION = "9.5.1";</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta reports: the ledger, explained | Gaia Skill Tree</title>
+  <meta name="description" content="Meta reports explain each shift in the Gaia registry after it lands: what changed, why, and which records moved.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="assets/marks/diamond-seal.svg">
+  <link rel="stylesheet" href="css/styles.css?v=9.5.1">
+
+  <link rel="stylesheet" href="css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="css/atlas-reports.css?v=9.5.1">
+
 <script type="application/ld+json" data-injector="gaia-json-ld">
 {
   "@context": "https://schema.org",
@@ -116,378 +36,35 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body class="process-page">
-
+<body class="atlas-page">
   <nav id="site-nav"></nav>
   <script src="js/mounts.js?v=9.5.1"></script>
   <script src="js/site-nav.js?v=9.5.1"></script>
 
-<main>
-  <!-- ─── BACK ─── -->
-  <div class="profile-back-row">
-    <a class="profile-back" href="index.html" aria-label="Back" onclick="if(history.length>1){event.preventDefault();history.back();}">
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#arrow-back"/></svg>
-      <span>Back</span>
-    </a>
-  </div>
+  <!-- Built by `gaia dev docs` (scripts/atlas/prerender.mjs) from the current generated data,
+       using this page's own view; the browser hydrates it in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="reports" data-root="" data-atlas-arg="meta" data-snapshot="2026-11-24">
+<!-- gaia:atlas-start -->
+<div class="wrap rh">
+        <div class="plate"><span class="pl-mark">Signals</span><i class="pl-sep"></i><span>The ledger, explained</span><i class="pl-sep"></i><span>24 meta reports</span><i class="pl-rule"></i></div>
+        <h1 class="h1" id="reports-title" tabindex="-1">Reports</h1>
+        <p class="small rh-note">Reports explain a shift. The changelog lists every skill change behind them, newest first.</p>
+        <div><a class="btn btn-ghost" href="changelog/">Full changelog of skills <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a></div>
+      </div><div class="wrap"><nav class="tabs" aria-label="Report families"><a href="meta.html" aria-current="page">Meta reports</a><a href="reports/" aria-current="false">Weekly</a><a href="trending/" aria-current="false">Trending</a></nav><div>
+      <div class="feat">
+        <div class="stack gap-2"><span class="hud">31 Oct 2026 · featured</span><h2 class="feat-title"><a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html">Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover</a></h2><p class="body">Yggdrasil IV makes trust challenge-driven and reversible. Four real challenges ran in October and none was admitted. Explore every rating that moved, every skill that changed, and the audit behind it.</p></div>
+        <p class="small">Meta reports explain a shift in the registry after it lands: what changed, why, and which records moved. Each one links back to the timeline events it describes.</p>
+      </div>
+      <div class="list"><article><span class="hud">25 Sep 2026</span><h3><a href="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html">Discovery Is Not Admission: What 95 Agent-Skill Candidates Taught Us</a></h3><span class="fine">Engineering note</span></article><article><span class="hud">13 Sep 2026</span><h3><a href="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html">September Mid-Cycle Update: Frozen Ranks, Upstream Sync, and the Four-Tier Audit</a></h3><span class="fine">Registry Update</span></article><article><span class="hud">10 Sep 2026</span><h3><a href="meta/reports/2026-09-10-september-9-rank-calibration.html">September 9 Rank Calibration</a></h3><span class="fine">Registry Update</span></article><article><span class="hud">7 Sep 2026</span><h3><a href="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html">September 2026 Intake Wave: Evidence Before Promotion</a></h3><span class="fine">Curation Report</span></article><article><span class="hud">5 Sep 2026</span><h3><a href="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html">Yggdrasil III Meta Shift: Structural Provenance, Logarithmic Adoption, and the Full S-Grade &amp; Leaderboard Recalibration</a></h3><span class="fine">Yggdrasil III New Meta</span></article><article><span class="hud">29 Aug 2026</span><h3><a href="meta/reports/2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html">Yggdrasil III: Structural Provenance Is Not Trust</a></h3><span class="fine">Meta Shift</span></article><article><span class="hud">20 Aug 2026</span><h3><a href="meta/reports/2026-08-20-from-question-to-code-matt-pococks-skill-curation.html">From Question to Code: Matt Pocock&#39;s Skill Curation</a></h3><span class="fine">Suite Curation</span></article><article><span class="hud">10 Aug 2026</span><h3><a href="meta/reports/2026-08-10-98-out-of-100-arent-good-enough.html">98 Out of the Top 100 Installed Skills Aren&#39;t Good Enough</a></h3><span class="fine">Curation Report</span></article><article><span class="hud">6 Aug 2026</span><h3><a href="meta/reports/2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html">A Registry Correction on caveman, and Two Install Fixes</a></h3><span class="fine">Registry Correction</span></article><article><span class="hud">4 Aug 2026</span><h3><a href="meta/reports/2026-08-04-skill-tree-report-backlog-registry-changes.html">Skill Tree Report: Backlog Changes in /registry/</a></h3><span class="fine">Skill Tree Report</span></article><article><span class="hud">1 Aug 2026</span><h3><a href="meta/reports/2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html">Registry Audit Report: DeepMind Cluster Audit &amp; Release v7.3.3 Rank Calibrations</a></h3><span class="fine">Audit Report</span></article><article><span class="hud">30 Jul 2026</span><h3><a href="meta/reports/2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html">Intake Batch: 11 Named Skills Onboarded — ev-pipeline v2 Live</a></h3><span class="fine">Registry Update</span></article><article><span class="hud">26 Jul 2026</span><h3><a href="meta/reports/2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html">Yggdrasil II: Two Types, One Trust Gate, and a Branch Axis That Is Never Declared</a></h3><span class="fine">Meta Shift</span></article><article><span class="hud">13 Jul 2026</span><h3><a href="meta/reports/2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html">Firecrawl Suite Curation and Origin Recalibration</a></h3><span class="fine">Suite Curation</span></article><article><span class="hud">3 Jul 2026</span><h3><a href="meta/reports/2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html">Curation Report: Addy Osmani 7-Skill Suite Integration</a></h3><span class="fine">Curation</span></article><article><span class="hud">3 Jul 2026</span><h3><a href="meta/reports/2026-07-03-gsd-suite-curation.html">GSD Suite Curation</a></h3><span class="fine">Curation</span></article><article><span class="hud">20 Jun 2026</span><h3><a href="meta/reports/2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html">GAIA Trust Infrastructure: A June 2026 Retrospective</a></h3><span class="fine">Trust Model</span></article><article><span class="hud">17 Jun 2026</span><h3><a href="meta/reports/2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html">G7 Trust Magnitude Supersedes the 2026-06-15 Methodology</a></h3><span class="fine">Trust Model</span></article><article><span class="hud">15 Jun 2026</span><h3><a href="meta/reports/2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html">The GAIA Trust Methodology: Evidence Types, Grades, and Inherited Standing</a></h3><span class="fine">Trust Model</span></article><article><span class="hud">3 Jun 2026</span><h3><a href="meta/reports/2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html">Chained Curation: Thirteen Starless References and a Unique Reclassification</a></h3><span class="fine">Curation Pass</span></article><article><span class="hud">2 Jun 2026</span><h3><a href="meta/reports/2026-06-02-june-week-1-meta-update.html">June Week 1 Meta Update</a></h3><span class="fine">Registry Update</span></article><article><span class="hud">31 May 2026</span><h3><a href="meta/reports/2026-05-31-starless-skills-update.html">Starless Skills Update</a></h3><span class="fine">Schema Migration</span></article><article><span class="hud">25 May 2026</span><h3><a href="meta/reports/2026-05-25-programmatic-registry-audit.html">May 2026 Meta-Shift</a></h3><span class="fine">Latest Audit</span></article></div>
+      <p class="fine list-note">Each title opens the report's own page, which keeps its own layout.</p>
+    </div></div>
+<!-- gaia:atlas-end -->
+  </main>
 
-  <section class="process-hero">
-    <p class="process-kicker">Integrity, Evolution, and Governance</p>
-    <h1>Meta Reports</h1>
-    <p class="process-lede">
-      Dedicated assessments of Gaia Skill Tree's evolution. These reports document major shifts in nomenclature,
-      prestige rules, and structural audits executed via programmatic meta-shifts.
-    </p>
-    <div class="process-actions">
-      <a class="btn btn-primary" href="#reports">View Reports</a>
-      <a class="btn btn-ghost" href="codex.html">Governance Codex →</a>
-    </div>
-  </section>
-
-  <section class="process-section" id="reports">
-    <h2>Major Registry Assessments</h2>
-    <p class="section-sub">A living chronicle of how the graph matures and adapts to new evidence classes.</p>
-
-    <div class="meta-report-grid">
-      <!-- gaia-meta-cards-start -->
-      <article class="meta-report-card">
-        <div class="meta-report-date">October 31, 2026</div>
-        <h3 class="meta-report-title">Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover</h3>
-        <p class="meta-report-summary">Yggdrasil IV makes trust challenge-driven and reversible. Four real challenges ran in October and none was admitted. Explore every rating that moved, every skill that changed, and the audit behind it.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" data-report-title="Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" download="2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">September 25, 2026</div>
-        <h3 class="meta-report-title">Discovery Is Not Admission: What 95 Agent-Skill Candidates Taught Us</h3>
-        <p class="meta-report-summary">Five upstream release streams produced 95 candidate skills. A reviewed integration accepted 38, mapped 40 to existing capabilities, omitted 17, and deferred none.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" data-report-title="Discovery Is Not Admission: What 95 Agent-Skill Candidates Taught Us" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" download="2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-09-25-discovery-is-not-admission-what-95-agent-skill-candidates-taught-us.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">September 13, 2026</div>
-        <h3 class="meta-report-title">September Mid-Cycle Update: Frozen Ranks, Upstream Sync, and the Four-Tier Audit</h3>
-        <p class="meta-report-summary">What changed in the registry between v8.7 and v8.12: two new skills admitted (trailhq/graft at 4★), four skills disentangled from an unrelated purge and restored — Matt Pocock's trio to 3★ and rico-favor/implement-with-discernment to 1★ — six suites synchronized to upstream releases, 48 rank recalibrations, and the Four-Tier Audit Taxonomy that now governs how skills are evaluated.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" data-report-title="September Mid-Cycle Update: Frozen Ranks, Upstream Sync, and the Four-Tier Audit" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" download="2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-09-13-september-mid-cycle-update-frozen-ranks-upstream-sync-and-the-four-tier-audit.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">September 10, 2026</div>
-        <h3 class="meta-report-title">September 9 Rank Calibration</h3>
-        <p class="meta-report-summary">Updated named-skill ranks to match current Trust Magnitude grades and added Steward drift detection.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-09-10-september-9-rank-calibration.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-09-10-september-9-rank-calibration.html" data-report-title="September 9 Rank Calibration" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-09-10-september-9-rank-calibration.html" download="2026-09-10-september-9-rank-calibration.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-09-10-september-9-rank-calibration.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">September 7, 2026</div>
-        <h3 class="meta-report-title">September 2026 Intake Wave: Evidence Before Promotion</h3>
-        <p class="meta-report-summary">Seven intake issues resolved through one topology gate, evidence verification, bounded suite curation, and honest rejection.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html" data-report-title="September 2026 Intake Wave: Evidence Before Promotion" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html" download="2026-09-07-september-2026-intake-wave-evidence-before-promotion.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-09-07-september-2026-intake-wave-evidence-before-promotion.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">September 5, 2026</div>
-        <h3 class="meta-report-title">Yggdrasil III Meta Shift: Structural Provenance, Logarithmic Adoption, and the Full S-Grade & Leaderboard Recalibration</h3>
-        <p class="meta-report-summary">The definitive Yggdrasil III chronicle (August 25 – September 5, 2026): the foundational crisis ruling that structural provenance is not trust, the emergency repository-star recalibration, Fusion Score ratification, forensic audit of 339 named skills with 12 imposter purges, evidence lake decontamination of 35 DeepMind consortium rows and hijacked citations, logarithmic adoption curve capped at 175 TM, the Grade S witness gate, and the dramatic S-grade shifts culminating in only three authentic skills earning Grade S through verified independent witnesses.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html" data-report-title="Yggdrasil III Meta Shift: Structural Provenance, Logarithmic Adoption, and the Full S-Grade & Leaderboard Recalibration" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html" download="2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-09-03-yggdrasil-iii-update-63-skills-recalibrated-a-fusion-score-badge-and-nine-records-at-the-s-floor.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 29, 2026</div>
-        <h3 class="meta-report-title">Yggdrasil III: Structural Provenance Is Not Trust</h3>
-        <p class="meta-report-summary">Yggdrasil III separates structural provenance from trust and recalibrates repository-star adoption so every current 5-star skill remains above the 250 TM floor. Stored stars did not change.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html" data-report-title="Yggdrasil III: Structural Provenance Is Not Trust" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html" download="2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-29-yggdrasil-iii-structural-provenance-is-not-trust.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 20, 2026</div>
-        <h3 class="meta-report-title">From Question to Code: Matt Pocock's Skill Curation</h3>
-        <p class="meta-report-summary">Gaia's Matt Pocock curation maps a connected work loop—from shaping a problem to implementation, review, and handoff—while keeping suite structure, trust, and historical records visible.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-20-from-question-to-code-matt-pococks-skill-curation.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-20-from-question-to-code-matt-pococks-skill-curation.html" data-report-title="From Question to Code: Matt Pocock's Skill Curation" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-20-from-question-to-code-matt-pococks-skill-curation.html" download="2026-08-20-from-question-to-code-matt-pococks-skill-curation.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-20-from-question-to-code-matt-pococks-skill-curation.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 10, 2026</div>
-        <h3 class="meta-report-title">98 Out of the Top 100 Installed Skills Aren't Good Enough</h3>
-        <p class="meta-report-summary">We ran the skills.sh top-100 leaderboard through our curation pipeline. 73 of 100 entries are from two vendor clusters gaming install count. Here's what actually survived.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-10-98-out-of-100-arent-good-enough.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-10-98-out-of-100-arent-good-enough.html" data-report-title="98 Out of the Top 100 Installed Skills Aren't Good Enough" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-10-98-out-of-100-arent-good-enough.html" download="2026-08-10-98-out-of-100-arent-good-enough.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-10-98-out-of-100-arent-good-enough.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 6, 2026</div>
-        <h3 class="meta-report-title">A Registry Correction on caveman, and Two Install Fixes</h3>
-        <p class="meta-report-summary">mattpocock/caveman removed and replaced by its true original at an honest 1-star; two skills got clearer install slugs; several silent install failures now fail honestly.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html" data-report-title="A Registry Correction on caveman, and Two Install Fixes" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html" download="2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-06-a-registry-correction-on-caveman-and-two-install-fixes.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 4, 2026</div>
-        <h3 class="meta-report-title">Skill Tree Report: Backlog Changes in /registry/</h3>
-        <p class="meta-report-summary">A reader-facing report on the backlog-era /registry/ changes: new and refreshed named skill files, expanded generic skill nodes, benchmark-source trust infrastructure, and public surfaces that make those records easier to inspect.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-04-skill-tree-report-backlog-registry-changes.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-04-skill-tree-report-backlog-registry-changes.html" data-report-title="Skill Tree Report: Backlog Changes in /registry/" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-04-skill-tree-report-backlog-registry-changes.html" download="2026-08-04-skill-tree-report-backlog-registry-changes.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-04-skill-tree-report-backlog-registry-changes.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">August 1, 2026</div>
-        <h3 class="meta-report-title">Registry Audit Report: DeepMind Cluster Audit & Release v7.3.3 Rank Calibrations</h3>
-        <p class="meta-report-summary">Origin-gate enforcement across DeepMind cluster nodes, trust-ledger 1-star redactions, timeline backfills, and 12 new named-skill admissions in v7.3.3.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html" data-report-title="Registry Audit Report: DeepMind Cluster Audit & Release v7.3.3 Rank Calibrations" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html" download="2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-08-01-registry-audit-report-deepmind-cluster-audit-release-v733-rank-calibrations.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">July 30, 2026</div>
-        <h3 class="meta-report-title">Intake Batch: 11 Named Skills Onboarded — ev-pipeline v2 Live</h3>
-        <p class="meta-report-summary">Eleven named skills across seven contributors cleared the evidence pipeline and landed in the registry. ev-pipeline v2 ships deterministic append scripts and a three-hop intake label ladder.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html" data-report-title="Intake Batch: 11 Named Skills Onboarded — ev-pipeline v2 Live" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html" download="2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-07-30-intake-batch-11-named-skills-onboarded-ev-pipeline-v2-live.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">July 26, 2026</div>
-        <h3 class="meta-report-title">Yggdrasil II: Two Types, One Trust Gate, and a Branch Axis That Is Never Declared</h3>
-        <p class="meta-report-summary">The Yggdrasil I to II meta shift collapses three node types to two, derives the branch axis at read-time, and retires the Evidence Floor so Trust Magnitude is the sole promotion gate.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html" data-report-title="Yggdrasil II: Two Types, One Trust Gate, and a Branch Axis That Is Never Declared" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html" download="2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-07-26-yggdrasil-ii-two-types-one-trust-gate-and-a-branch-axis-that-is-never-declared.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">July 13, 2026</div>
-        <h3 class="meta-report-title">Firecrawl Suite Curation and Origin Recalibration</h3>
-        <p class="meta-report-summary">Five named Firecrawl components plus a capstone enter the registry; five buckets recalibrate to a single origin each; gaia dev fuse timeline bug fixed.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html" data-report-title="Firecrawl Suite Curation and Origin Recalibration" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html" download="2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-07-13-firecrawl-suite-curation-and-origin-recalibration.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">July 3, 2026</div>
-        <h3 class="meta-report-title">Curation Report: Addy Osmani 7-Skill Suite Integration</h3>
-        <p class="meta-report-summary">Gaia integrates Addy Osmani's 7-Skill developer suite and applies mothership discounting.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html" data-report-title="Curation Report: Addy Osmani 7-Skill Suite Integration" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html" download="2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-07-03-curation-report-addy-osmani-7-skill-suite-integration.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">July 3, 2026</div>
-        <h3 class="meta-report-title">GSD Suite Curation</h3>
-        <p class="meta-report-summary">Gaia adds the GSD pipeline as a named suite candidate and introduces stricter trust appraisal for high-star suite curation.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-07-03-gsd-suite-curation.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-07-03-gsd-suite-curation.html" data-report-title="GSD Suite Curation" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-07-03-gsd-suite-curation.html" download="2026-07-03-gsd-suite-curation.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-07-03-gsd-suite-curation.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">June 20, 2026</div>
-        <h3 class="meta-report-title">GAIA Trust Infrastructure: A June 2026 Retrospective</h3>
-        <p class="meta-report-summary">Phase 1 baseline through Phase 1.5 ratification — G7 RFC, Trust Magnitude formula, apex gate, public Trust Ledger. Now includes the Phase 1.5 closeout addendum on per-evidence grade calibration and the Trust Ledger May/June rollout.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html" data-report-title="GAIA Trust Infrastructure: A June 2026 Retrospective" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html" download="2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-06-20-gaia-trust-infrastructure-a-june-2026-retrospective.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">June 17, 2026</div>
-        <h3 class="meta-report-title">G7 Trust Magnitude Supersedes the 2026-06-15 Methodology</h3>
-        <p class="meta-report-summary">How GAIA's Trust Magnitude (S≥250 / A≥100 / B≥50 / C≥20) sits on top of per-row Evidence Grades, and why both currently-6★ skills demote at G7 cutover.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html" data-report-title="G7 Trust Magnitude Supersedes the 2026-06-15 Methodology" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html" download="2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-06-17-g7-trust-magnitude-supersedes-the-2026-06-15-methodology.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">June 15, 2026</div>
-        <h3 class="meta-report-title">The GAIA Trust Methodology: Evidence Types, Grades, and Inherited Standing</h3>
-        <p class="meta-report-summary">How GAIA replaced evidence classes and numeric scores with Types, Grades, and inherited standing.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html" data-report-title="The GAIA Trust Methodology: Evidence Types, Grades, and Inherited Standing" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html" download="2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-06-15-the-gaia-trust-methodology-evidence-types-grades-and-inherited-standing.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">June 3, 2026</div>
-        <h3 class="meta-report-title">Chained Curation: Thirteen Starless References and a Unique Reclassification</h3>
-        <p class="meta-report-summary">Gated chain adds 13 starless references; feed-monitoring reclassified from Unique to Basic.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html" data-report-title="Chained Curation: Thirteen Starless References and a Unique Reclassification" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html" download="2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-06-03-chained-curation-thirteen-starless-references-and-a-unique-reclassification.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">June 2, 2026</div>
-        <h3 class="meta-report-title">June Week 1 Meta Update</h3>
-        <p class="meta-report-summary">Origin reassignments, URL curation, and CLI enhancements — extended by a whole-registry automated meta sweep with adversarial verification and a before/after confusion matrix.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-06-02-june-week-1-meta-update.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-06-02-june-week-1-meta-update.html" data-report-title="June Week 1 Meta Update" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-06-02-june-week-1-meta-update.html" download="2026-06-02-june-week-1-meta-update.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-06-02-june-week-1-meta-update.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">May 31, 2026</div>
-        <h3 class="meta-report-title">Starless Skills Update</h3>
-        <p class="meta-report-summary">Generic skill taxonomy refactored as rank-free, with star-based prestige reserved for named implementations.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-05-31-starless-skills-update.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-05-31-starless-skills-update.html" data-report-title="Starless Skills Update" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-05-31-starless-skills-update.html" download="2026-05-31-starless-skills-update.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-05-31-starless-skills-update.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <article class="meta-report-card">
-        <div class="meta-report-date">May 25, 2026</div>
-        <h3 class="meta-report-title">May 2026 Meta-Shift</h3>
-        <p class="meta-report-summary">Enforcing prestige rules and star bar requirements.</p>
-        <div class="meta-report-footer">
-          <a href="meta/reports/2026-05-25-programmatic-registry-audit.html" class="btn btn-ghost meta-report-link">Read Full Report →</a>
-          <button type="button" class="meta-report-action" aria-label="Share report" data-report-url="meta/reports/2026-05-25-programmatic-registry-audit.html" data-report-title="May 2026 Meta-Shift" onclick="metaReportShare(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
-          <a href="meta/reports/2026-05-25-programmatic-registry-audit.html" download="2026-05-25-programmatic-registry-audit.html" class="meta-report-action" aria-label="Download report"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
-          <button type="button" class="meta-report-action" aria-label="Copy link" data-report-url="meta/reports/2026-05-25-programmatic-registry-audit.html" onclick="metaReportCopyLink(this)"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#link"/></svg></button>
-        </div>
-      </article>
-      <!-- gaia-meta-cards-end -->
-    </div>
-  </section>
-
-  <section class="process-section">
-    <h2>Meta Timeline</h2>
-    <p class="section-sub">The raw record of every rank-up, name claim, and fusion in the canonical registry.</p>
-    <div class="process-actions">
-      <a class="btn btn-ghost" href="index.html#meta-report-callout">Open Live Timeline →</a>
-    </div>
-  </section>
-</main>
-
-<!-- ─── FOOTER v2 ─── -->
   <div id="site-footer-mount"></div>
   <script src="js/site-footer.js?v=9.5.1"></script>
 
-  <!-- ─── TREE DIALOG ─── -->
-  <a id="tree" tabindex="-1" aria-hidden="true"></a>
-  <dialog id="treeDialog" class="tree-dialog" aria-labelledby="treeDialogTitle">
-    <div class="tree-dialog-inner">
-      <div class="tree-dialog-header">
-        <div id="treeDialogTitle" class="tree-dialog-title">Gaia Skill Tree</div>
-        <div class="tree-dialog-actions">
-          <button type="button" class="tree-act-btn" id="treeCopyBtn">Copy</button>
-          <button type="button" class="tree-act-btn" id="treeDownloadBtn">Download</button>
-          <button type="button" class="tree-close-x" id="treeCloseBtn" aria-label="Close tree">✕</button>
-        </div>
-      </div>
-      <div class="tree-dialog-body">
-        <pre id="treeDialogPre">Loading…</pre>
-      </div>
-    </div>
-  </dialog>
-
-  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-    <svg class="ico" width="20" height="20" aria-hidden="true"><use href="assets/icons.svg#arrow-up"/></svg>
-  </button>
-
-  <!-- ─── SCRIPTS ─── -->
-  <script src="js/evidence-provenance.js?v=9.5.1"></script>
-  <script src="js/atlas-helpers.js?v=9.5.1"></script>
-  <script src="js/trust-lifecycle.js?v=9.5.1"></script>
-  <script src="js/skill-explorer.js?v=9.5.1"></script>
-  <script src="js/ui.js?v=9.5.1"></script>
-  <script src="js/page-ia.js?v=9.5.1"></script>
-  <script>
-  function metaReportShare(btn) {
-    const rel = btn.dataset.reportUrl;
-    const title = btn.dataset.reportTitle || document.title;
-    const url = new URL(rel, location.href).href;
-    if (navigator.share) {
-      navigator.share({ title, url }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(url).then(() => {
-        btn.classList.add('copied');
-        setTimeout(() => btn.classList.remove('copied'), 1500);
-      });
-    }
-  }
-  function metaReportCopyLink(btn) {
-    const rel = btn.dataset.reportUrl;
-    const url = new URL(rel, location.href).href;
-    navigator.clipboard.writeText(url).then(() => {
-      btn.classList.add('copied');
-      const use = btn.querySelector('use');
-      if (use) use.setAttribute('href', 'assets/icons.svg#copy-check');
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        if (use) use.setAttribute('href', 'assets/icons.svg#link');
-      }, 1500);
-    });
-  }
-  </script>
-
+  <script src="js/atlas-core.js?v=9.5.1" defer></script>
+  <script src="js/atlas-reports.js?v=9.5.1" defer></script>
 </body>
 </html>
