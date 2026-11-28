@@ -62,6 +62,12 @@ After a side agent's note that the decision page only catches a repo rename or a
 
 Lead plan: (1) now, read-only and local: an upstream sensor run over every named skill with a `links.github` link that classifies repo renamed/moved/archived/deleted, folder or file renamed/moved (traced through upstream git history), deleted with a named replacement, and SKILL.md name changed; feed it into the decision page. (2) The in-repo sensor (watcher coverage) is scoped and shown to the founder before any code lands; no pushes to main.
 
+## Founder ruling 2026-11-28 ~18:50 PST (verbatim)
+
+"ubiquitous-language was superseded but it was frozen so dont touch it"
+
+Lead: `mattpocock/ubiquitous-language` stays untouched (frozen). The sensor and decision page show frozen skills as informational only, with no proposed action.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
