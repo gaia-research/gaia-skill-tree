@@ -33,8 +33,8 @@ from gaia_cli.arbor import (
     HH_ACCEPTANCE_SCHEMA,
     INTERPRETATION_SCHEMA,
     allSourceRecords,
+    behavioralDigest,
     canonicalSkillPath,
-    currentEndpointMatches,
     pairKey,
     readJson,
     replay,
@@ -178,6 +178,34 @@ def test_hell_heaven_lens_is_absent_without_an_acceptance_source(store):
             assert lens["sourceDigest"] is None
 
 
+APPLICABLE_INSTRUCTION = {"no-instruction-link", "immutable-ref", "baseline-observed"}
+
+
+def pinStillHolds(runtime: dict, store: dict) -> bool:
+    """Whether knowledge pinned to this subject still describes the current skill.
+
+    The pinned ``contentSha256`` is the immutable hash of the whole canonical file at
+    pin time. That file also carries prestige and history (evidence, timeline, level,
+    trust), so the projection does not compare bytes: it compares the behavioural
+    identity recorded in the pin with the same reduction of the current file
+    (registry/arbor/README.md, #2441). A prestige-only edit therefore keeps the pin;
+    a behavioural edit, a missing file or unknown instructions release it. Computed
+    here from the pin and the canonical file, not read back from the runtime.
+    """
+    subject = runtime["subject"]
+    try:
+        current = canonicalSkillPath(subject["id"], store["root"]).read_bytes()
+    except (ArborError, OSError):
+        return False
+    pinFile = store["arbor"] / "pins" / subject["id"] / f'{subject["contentSha256"]}.json'
+    if pinFile.exists():
+        same = behavioralDigest(subject["id"], current) == readJson(pinFile)["identity"]["behavioralSha256"]
+    else:
+        # Without a pin only the exact bytes can be trusted.
+        same = hashlib.sha256(current).hexdigest() == subject["contentSha256"]
+    return same and runtime["applicability"]["instruction"]["status"] in APPLICABLE_INSTRUCTION
+
+
 def test_every_edge_endpoint_sees_its_interaction_and_no_other(store):
     index = readJson(store["arbor"] / "edges.json")
     expected: dict[tuple[str, str], set[str]] = {}
@@ -194,7 +222,7 @@ def test_every_edge_endpoint_sees_its_interaction_and_no_other(store):
         lens = runtime["lenses"]["interactions"]
         keys = {edge["edgeKey"] for edge in lens["edges"]}
         wanted = expected.get(subject, set())
-        pinHolds = currentEndpointMatches(runtime["subject"], store["root"])
+        pinHolds = pinStillHolds(runtime, store)
         if wanted and pinHolds:
             # The lens may not silently drop a relation whose pin still holds.
             assert lens["status"] == "present", subject
