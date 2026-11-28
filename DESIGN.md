@@ -127,7 +127,7 @@ Node glyph encodes **structural class**, derived at read time from type + effect
 | Unique          | ◉ | `type === 'basic' && effRank ≥ 4★ && !suiteComponents` | `unique` |
 | Suite           | ◆ | `suiteComponents` present | `ultimate` |
 
-The ◉ mark tints with the Unique rank branch (`--rank-4-unique-symbol` at 4★, ramping to `--rank-6-unique`); the ◆ Suite mark tints with `--rank-N`. These glyphs match `META.md §1.2`. All meta-aware detection lives in `resolveSemantics` in `docs/js/world-tree-layout.js`; the render layer consumes the output contract's `glyph` field only.
+The ◉ mark tints with the Unique rank branch (`--rank-4-unique-symbol` at 4★, ramping to `--rank-6-unique`); the ◆ Suite mark tints with `--rank-N`. These glyphs match `META.md §1.2`. All meta-aware detection lives in `resolveSemantics` in `docs/js/world-tree-layout.js`; the render layer consumes the output contract's `glyph` field only. Tree renderers draw every node round (a Fusion node carries a fine inner ring instead of a diamond), and the glyphs `○ ◇ ◆ ◉` remain text marks in chips, legends, and plaques.
 
 ### Node radius
 
@@ -663,3 +663,17 @@ Branch derivation and rank vocabulary have ONE authority per runtime. No surface
 - Scripts (`generateBadges.py`, `generateOgCards.py`, `generateProfilePages.py`, …) import these — they MUST NOT re-declare a flat `rank → name` dict, which silently mislabels every unique-branch skill. Scripts under `scripts/` reach `src/gaia_cli` via `sys.path.insert(0, str(Path(__file__).parent.parent / "src"))`.
 
 The two resolvers are mirror implementations of one formula: the client reads the pre-shipped `type`/`suiteComponents`/`level` fields from `docs/graph/*.json` (browser data carries NO `branch` field — it is always derived), and Python reads the same shape from the registry. When the formula changes, both move together.
+
+---
+
+## Website redesign: founder rulings of 20 Nov 2026
+
+Design-intent documentation for the approved 20 Nov 2026 prototype lives in [`founder/website-design/`](founder/website-design/README.md). The seven founder rulings of 20 Nov 2026:
+
+1. **Tree nodes are round in tree renderers.** A Fusion node carries a fine inner ring instead of a diamond; text glyphs `○ ◇ ◆ ◉` stay in chips, legends, and plaques.
+2. **The 3D explorer keeps the live layout's positions and colours** and grows its links as curved wood, the way the hero shape does.
+3. **A Unique hangs as fruit from a skill it needs**, at most three to a bough.
+4. **The Origin wreath frames the avatar exactly as the live plaque does:** the photo is 82% of the frame and the wreath 112%, so the wreath is 1.366 times the photo, centred.
+5. **The vertical-bar Leaderboard** is a homepage section and a page, and Leaderboard is in the primary nav; **the Trust Ledger** sits beside the Evidence Library, under the Yggdrasil lens only.
+6. **Arbor weather changes cut the whole screen** with an impact frame and a glitch, and Ultra is golder and bolder; the safety rules in [`founder/website-design/ARBOR-WEATHER.md`](founder/website-design/ARBOR-WEATHER.md) apply.
+7. **The Hell-Heaven stamp artwork is a placeholder:** placement is approved, artwork is not ratified.

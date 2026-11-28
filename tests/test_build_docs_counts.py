@@ -77,9 +77,13 @@ def test_public_directory_counts_all_records_without_calling_them_named_skills(m
     page = profiles.build_directory_page(grouped)
 
     assert set(grouped) == {"classified", "awakened"}
-    assert "2 contributors · 2 skill records" in page
-    assert "2 skill records" in page
-    assert "2 named skills claimed" not in page
+    # The directory counts and lists only contributors who hold a named skill (two stars
+    # and above). A record that is not yet named is never called a named skill, and its
+    # holder is not listed on the public directory.
+    assert "The 1 contributors who hold a named skill" in page
+    assert 'href="classified/"' in page
+    assert "awakened" not in page
+    assert "named skills claimed" not in page
 
 
 def test_about_contributor_total_matches_directory_population(tmp_path, monkeypatch):
@@ -88,11 +92,17 @@ def test_about_contributor_total_matches_directory_population(tmp_path, monkeypa
     monkeypatch.setattr(build_docs, "_read_version", lambda: "test")
     _write_json(tmp_path / "registry/gaia.json", {"skills": [{"id": "one", "evidence": []}]})
     _write_json(tmp_path / "registry/named-skills.json", {
-        "buckets": {"one": [{"contributor": "classified"}]},
+        "buckets": {"one": [
+            {"contributor": "classified", "level": "2★"},
+            # Listed nowhere until one of their skills is named, so not counted.
+            {"contributor": "awakened-only", "level": "1★"},
+            {"contributor": "another-builder", "level": "1★"},
+            {"contributor": "another-builder", "level": "4★"},
+        ]},
         "byContributor": {
-            "classified": [{"id": "classified/one"}],
-            "awakened-only": [{"id": "awakened-only/two"}],
-            "another-builder": [{"id": "another-builder/three"}],
+            "classified": ["classified/one"],
+            "awakened-only": ["awakened-only/two"],
+            "another-builder": ["another-builder/three", "another-builder/four"],
         },
     })
     about = tmp_path / "docs/about.html"
@@ -106,5 +116,5 @@ def test_about_contributor_total_matches_directory_population(tmp_path, monkeypa
     rendered = about.read_text(encoding="utf-8")
     assert (
         '<dt class="ab-tally-label">Contributors</dt>\n'
-        '            <dd class="ab-tally-num">3</dd>'
+        '            <dd class="ab-tally-num">2</dd>'
     ) in rendered

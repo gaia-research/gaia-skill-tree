@@ -318,30 +318,21 @@ def test_write_user_badges_writes_the_unique_rung_not_the_standard_ladder(tmp_pa
 # ── Issue #1763 gap A: the contributor DIRECTORY page card chip ────────────
 
 def test_directory_page_rank_badge_call_passes_a_branch():
-    """build_directory_page()'s card-chip call site was a fourth instance of
-    the missing-branch defect: no `branch=` argument, so a Unique
-    contributor's card on /u/ carried no data-branch and fell through to
-    apex gold. Pin that the call site derives and passes one, and that it
-    resolves the branch the same fail-fast way every other call site in the
-    module does.
+    """Every rank chip on the contributor pages must carry its branch.
 
-    The original version of this guard swallowed skill_branch()'s ValueError
-    "so one bad record can't break the directory build". Sandbox review on
-    PR #1764 disproved that: generate_pages() builds the per-user pages
-    first, and _field_orb calls skill_branch() unguarded, so a bad record
-    aborts long before the directory is reached. The except bought a quieter
-    failure, not a survivable one — and a silently uncoloured rank chip is
-    the exact defect class this file exists to catch."""
-    src = _generate_profile_pages_source()
-    fn = src.split("def build_directory_page(", 1)[1].split("\ndef ", 1)[0]
-    assert "rank_badge_dir_html = rank_badge_html(" in fn
-    call_site = fn.split("rank_badge_dir_html = rank_badge_html(", 1)[1].split(")", 1)[0]
-    assert "branch=" in call_site, "directory card chip call site is missing branch="
-    assert "skill_branch(" in fn
-    assert "except ValueError" not in fn, (
-        "directory build must fail fast on a stale/invalid emitted branch, "
-        "matching _field_orb / _field_rank / _shell"
-    )
+    The contributor directory, spotlight and profile are drawn by
+    docs/js/atlas-contributors.js (the Python generator now writes only the page
+    shell). A rank chip without ``data-b`` falls through to the Suite colour, so a
+    Unique contributor's chip would read as apex gold: the defect this file exists
+    to catch (#1763). Pin that each chip in that view names a branch."""
+    import re
+
+    src = (ROOT / "docs" / "js" / "atlas-contributors.js").read_text(encoding="utf-8")
+    chips = re.findall(r'<span class="rk"[^>]*>', src)
+    assert chips, "the contributor views draw rank chips"
+    for chip in chips:
+        assert "data-b=" in chip, f"rank chip is missing its branch: {chip}"
+        assert "data-l=" in chip, f"rank chip is missing its level: {chip}"
 
 
 # ── PR #1764 review follow-up: execute BOTH emitters and compare bytes ──────

@@ -129,8 +129,8 @@
 }
 
 .btn-copy-all[data-copied="true"] {
-  border-color: #34d399;
-  color: #34d399;
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 /* ── Skill rows ───────────────────────────────────────────── */
@@ -250,8 +250,8 @@
 }
 
 .btn-copy-install[data-copied="true"] {
-  border-color: #34d399;
-  color: #34d399;
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 /* ── Empty / error states ─────────────────────────────────── */
@@ -403,3 +403,33 @@
     animation-duration: 1.5s;
   }
 }
+
+/* ── Check a bundle file (paste or upload) ────────────────── */
+
+.share-check {
+  border: 1px solid var(--line, var(--border));
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: block;
+}
+.share-check > * + * { margin-top: .75rem; }
+.share-check__h { font-family: var(--d-family, var(--font-display)); font-size: 1.1rem; margin: 0; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.share-loading[hidden], .share-check__result[hidden], .share-validation[hidden] { display: none; }
+.share-check__lede { color: var(--ink-2, var(--muted)); font-size: .9rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+.share-check__file, .share-check__paste { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3, var(--muted)); display: flex; flex-direction: column; gap: .35rem; }
+.share-check textarea {
+  width: 100%; font-family: var(--font-mono); font-size: .8rem; line-height: 1.5;
+  background: var(--ground-2, var(--surface)); color: var(--ink, var(--text));
+  border: 1px solid var(--line, var(--border)); border-radius: 8px; padding: .75rem; resize: vertical;
+}
+.share-check #share-check-btn { align-self: flex-start; min-height: 44px; }
+.share-check__result { margin: 0; padding: .7rem .9rem; border-left: 3px solid var(--honor-red); background: var(--panel, var(--surface)); color: var(--ink, var(--text)); font-size: .9rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
+.share-validation { margin: 0 0 1.25rem; font-size: .85rem; line-height: 1.6; color: var(--ink-2, var(--muted)); border-left: 3px solid var(--accent, var(--border)); padding-left: .8rem; }
+
+/* Arbor: no stars or rank colour on shared skills */
+:root[data-world="arbor"] .share-skill-row__stars { display: none; }
+:root[data-world="arbor"] .share-skill-row__name[data-level] { color: var(--ink); }
+:root[data-world="arbor"] .share-tree-block__pre .tree-skill[data-level] { color: var(--ink); }
+
+.share-skill-row__info { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; }

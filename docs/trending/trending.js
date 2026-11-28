@@ -35,6 +35,17 @@
   var contestedList   = document.getElementById('contested-list');
   var bootstrapBanner = document.getElementById('trending-bootstrap-banner');
   var tabs            = document.querySelectorAll('.trending-tab');
+  var yggLink         = document.getElementById('trending-ygg-link');
+
+  // Keep the current route, unrelated query parameters and fragment on switching.
+  function updateYggLink() {
+    var url = new URL(window.location.href);
+    url.searchParams.set('lens', 'yggdrasil');
+    yggLink.href = url.toString();
+  }
+  updateYggLink();
+  window.addEventListener('gaia:world-change', updateYggLink);
+  window.addEventListener('popstate', updateYggLink);
 
   /* ── Utilities ──────────────────────────────────────────────── */
 
@@ -98,6 +109,15 @@
 
     var result = state.data[window];
     var hasError = state.errors[window];
+    bootstrapBanner.hidden = !result || !result.firstRun;
+
+    if (!state.loaded[window]) {
+      var loading = document.createElement('p');
+      loading.className = 'trending-loading';
+      loading.textContent = 'Loading trending skills…';
+      trendingList.appendChild(loading);
+      return;
+    }
 
     if (hasError || !result) {
       trendingList.appendChild(unavailableCard(
@@ -106,9 +126,13 @@
       return;
     }
 
-    /* Bootstrap banner */
-    if (result.firstRun) {
-      bootstrapBanner.removeAttribute('hidden');
+    if (result.generatedAt) {
+      var freshness = document.createElement('p');
+      freshness.className = 'trending-count-line';
+      var when = new Date(result.generatedAt);
+      freshness.textContent = 'Rolling ' + window + ' window · updated ' + (isNaN(when) ? result.generatedAt :
+        when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+      trendingList.appendChild(freshness);
     }
 
     var skills = result.skills || [];
@@ -318,7 +342,7 @@
     tabs.forEach(function (tab) {
       var isActive = tab.dataset.window === win;
       tab.classList.toggle('active', isActive);
-      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     renderTrending(win);
   }
@@ -331,25 +355,12 @@
 
   /* ── Fetch all endpoints in parallel ───────────────────────── */
 
-  var fetches = Object.keys(ENDPOINTS).map(function (key) {
-    return fetchJSON(ENDPOINTS[key]).then(function (result) {
-      state.loaded[key] = true;
-      if (result.ok) {
-        state.data[key] = result.data;
-        state.errors[key] = false;
-      } else {
-        state.data[key] = null;
-        state.errors[key] = true;
-      }
-    });
-  });
-
   /* Render sections progressively as each fetch completes. */
   fetchJSON(ENDPOINTS['7d']).then(function (result) {
     state.loaded['7d'] = true;
     state.data['7d'] = result.ok ? result.data : null;
     state.errors['7d'] = !result.ok;
-    renderTrending('7d');
+    if (state.activeWindow === '7d') renderTrending('7d');
   });
 
   fetchJSON(ENDPOINTS['30d']).then(function (result) {
@@ -375,8 +386,5 @@
     state.errors.contested = !result.ok;
     renderContested();
   });
-
-  /* Suppress unused-variable lint on `fetches` — it's kept for reference. */
-  void fetches;
 
 })();

@@ -15,95 +15,10 @@
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
   <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
   <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="docs-en-shell.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg, #030712);
-      color: var(--text, #e2e8f0);
-      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* nav */
-    .docs-nav {
-      border-bottom: 1px solid var(--border, #1e293b);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      height: 52px;
-      position: sticky;
-      top: 0;
-      background: rgba(3, 7, 18, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-    .docs-nav-logo { font-family: 'EB Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; letter-spacing: .02em; }
-    .docs-nav-logo span { color: var(--rank-5); }
-    .docs-nav-sep { color: var(--muted, #64748b); font-size: 0.85rem; }
-    .docs-nav-link { font-size: 0.85rem; color: var(--muted, #64748b); transition: color 0.15s; }
-    .docs-nav-link:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .docs-nav-link.active { color: var(--tier-basic, #38bdf8); }
-    .docs-nav-spacer { flex: 1; }
-    .docs-nav-version {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted, #64748b);
-      padding: 0.2rem 0.55rem;
-      border: 1px solid var(--border, #1e293b);
-      border-radius: 4px;
-    }
-
-    /* layout */
-    .docs-layout {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 3.5rem 2rem 6rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      align-items: start;
-      min-width: 0;
-    }
-
-    /* sidebar */
-    .docs-sidebar {
-      position: sticky;
-      top: 68px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .sidebar-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--muted, #64748b);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      margin-top: 1.25rem;
-    }
-    .sidebar-label:first-child { margin-top: 0; }
-    .sidebar-link {
-      font-size: 0.82rem;
-      color: var(--muted, #64748b);
-      padding: 0.28rem 0.6rem;
-      border-left: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-      display: block;
-    }
-    .sidebar-link:hover { color: var(--text, #e2e8f0); text-decoration: none; }
-    .sidebar-link.active { color: var(--tier-basic, #38bdf8); border-left-color: var(--tier-basic, #38bdf8); }
-
-    /* content */
-    .docs-content {
-      min-width: 0;
-    }
+    *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     .docs-content h1 {
       font-family: 'EB Garamond', Georgia, serif;
       font-size: clamp(2rem, 4vw, 2.75rem);
@@ -113,7 +28,7 @@
     }
     .docs-content .lead {
       font-size: 1.05rem;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       max-width: 640px;
       line-height: 1.65;
       margin-bottom: 2.5rem;
@@ -125,7 +40,7 @@
       margin-top: 3rem;
       margin-bottom: 0.9rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border, #1e293b);
+      border-top: 1px solid var(--border, var(--line));
       scroll-margin-top: 80px;
     }
     .docs-content h2.no-rule { border-top: none; padding-top: 0; margin-top: 0; }
@@ -142,32 +57,29 @@
     .docs-content code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82em;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border, #1e293b);
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
+      border: 1px solid var(--border, var(--line));
       border-radius: 4px;
       padding: 0.1em 0.35em;
     }
 
-    /* code block */
-    .code-block { background: #08080a; border: 1px solid var(--border, #1e293b); border-radius: 8px; overflow: hidden; margin: 1.25rem 0; }
-    .code-block-header { display: flex; align-items: center; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border, #1e293b); background: rgba(255,255,255,0.02); }
-    .code-block-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted, #64748b); }
-    .code-block pre { padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.7; color: #c9d1d9; overflow-x: auto; }
-    .code-block pre .c  { color: var(--muted, #64748b); }
+    .code-block { background: var(--ground-2); border: 1px solid var(--border, var(--line)); border-radius: 8px; overflow: hidden; margin: 1.25rem 0; }
+    .code-block-header { display: flex; align-items: center; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border, var(--line)); background: color-mix(in oklch, var(--ink) 2%, transparent); }
+    .code-block-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted, var(--ink-3)); }
+    .code-block pre { padding: 1.1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.7; color: var(--ink); overflow-x: auto; }
+    .code-block pre .c { color: var(--muted, var(--ink-3)); }
     .code-block pre .cmd { color: #86efac; }
     .code-block pre .str { color: var(--rank-4); }
     .code-block pre .flag { color: #fbbf24; }
     .code-block pre .val { color: #f87171; }
 
-    /* callout */
     .callout { border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 0.9rem; line-height: 1.6; border-left: 3px solid; }
     .callout p:last-child { margin-bottom: 0; }
-    .callout.info  { background: rgba(56,189,248,0.07); border-color: var(--tier-basic,#38bdf8); color: #bae6fd; }
-    .callout.warn  { background: rgba(251,191,36,0.08); border-color: #fbbf24; color: #fde68a; }
-    .callout.danger{ background: rgba(239,68,68,0.08); border-color: #ef4444; color: #fca5a5; }
+    .callout.info { background: color-mix(in oklch, var(--accent) 7%, transparent); border-color: var(--tier-basic,var(--accent-ink)); color: var(--ink); }
+    .callout.warn { background: rgba(251,191,36,0.08); border-color: #fbbf24; color: #fde68a; }
+    .callout.danger { background: rgba(239,68,68,0.08); border-color: #ef4444; color: #fca5a5; }
     .callout strong { font-weight: 700; }
 
-    /* table */
     .docs-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
     .docs-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     .docs-table th {
@@ -177,15 +89,14 @@
       font-weight: 500;
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: var(--muted, #64748b);
+      color: var(--muted, var(--ink-3));
       padding: 0.6rem 1rem;
-      border-bottom: 1px solid var(--border, #1e293b);
+      border-bottom: 1px solid var(--border, var(--line));
     }
-    .docs-table td { padding: 0.65rem 1rem; border-bottom: 1px solid rgba(30,41,59,0.6); color: var(--text,#e2e8f0); vertical-align: top; }
+    .docs-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--line); color: var(--text,var(--ink)); vertical-align: top; }
     .docs-table tr:last-child td { border-bottom: none; }
-    .docs-table .muted { color: var(--muted,#64748b); }
+    .docs-table .muted { color: var(--muted,var(--ink-3)); }
 
-    /* grade badges */
     .grade {
       display: inline-flex; align-items: center; gap: 0.3rem;
       font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;
@@ -194,40 +105,37 @@
     .grade-S { background: rgba(251,191,36,0.12); border-color: #fbbf24; color: #fbbf24; }
     .grade-A { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.5); color: #fde68a; }
     .grade-B { background: rgba(192,132,252,0.1); border-color: rgba(192,132,252,0.5); color: #e9d5ff; }
-    .grade-C { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.4); color: #bae6fd; }
-    .grade-U { background: rgba(100,116,139,0.1); border-color: rgba(100,116,139,0.35); color: var(--muted,#64748b); }
+    .grade-C { background: color-mix(in oklch, var(--accent) 8%, transparent); border-color: color-mix(in oklch, var(--accent) 40%, transparent); color: var(--ink); }
+    .grade-U { background: rgba(100,116,139,0.1); border-color: rgba(100,116,139,0.35); color: var(--muted,var(--ink-3)); }
 
-    /* type pill */
     .type-pill {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
       padding: 0.1rem 0.5rem; border-radius: 3px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border,#1e293b);
-      color: var(--muted,#64748b);
+      background: color-mix(in oklch, var(--ink) 5%, transparent); border: 1px solid var(--border,var(--line));
+      color: var(--muted,var(--ink-3));
     }
 
-    /* deprecated banner */
     .deprecated-banner {
       display: flex; align-items: flex-start; gap: 0.75rem;
       background: rgba(100,116,139,0.08);
       border: 1px solid rgba(100,116,139,0.25);
       border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0;
-      font-size: 0.875rem; color: var(--muted,#64748b);
+      font-size: 0.875rem; color: var(--muted,var(--ink-3));
     }
-    .deprecated-banner strong { color: var(--text,#e2e8f0); }
+    .deprecated-banner strong { color: var(--text,var(--ink)); }
     .deprecated-banner p:last-child { margin-bottom: 0; }
 
-    /* trust meter — mobile-first: column stack on narrow viewports */
     .trust-meter {
       display: flex; flex-direction: column; gap: 0; align-items: stretch;
       margin: 1.25rem 0; border-radius: 6px; overflow: hidden;
-      border: 1px solid var(--border,#1e293b);
+      border: 1px solid var(--border,var(--line));
     }
     .trust-segment {
       flex: 1; text-align: center; padding: 0.5rem 1rem;
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700;
       display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 0.25rem;
-      border-right: none; border-bottom: 1px solid var(--border,#1e293b);
+      border-right: none; border-bottom: 1px solid var(--border,var(--line));
     }
     .trust-segment:last-child { border-bottom: none; }
     .trust-segment .seg-name { font-size: 0.65rem; font-weight: 400; opacity: 0.8; }
@@ -235,50 +143,44 @@
     .seg-S { background: rgba(251,191,36,0.14); color: #fbbf24; }
     .seg-A { background: rgba(251,191,36,0.08); color: #fde68a; }
     .seg-B { background: rgba(192,132,252,0.1); color: #e9d5ff; }
-    .seg-C { background: rgba(56,189,248,0.08); color: #bae6fd; }
-    .seg-U { background: rgba(100,116,139,0.08); color: var(--muted,#64748b); }
+    .seg-C { background: color-mix(in oklch, var(--accent) 8%, transparent); color: var(--ink); }
+    .seg-U { background: rgba(100,116,139,0.08); color: var(--muted,var(--ink-3)); }
 
-    /* verification chips */
     .verif-chips { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0; }
     .verif-chip {
       display: flex; flex-direction: column; gap: 0.35rem;
-      background: var(--surface,#0f172a); border: 1px solid var(--border,#1e293b);
+      background: var(--surface,var(--ground-2)); border: 1px solid var(--border,var(--line));
       border-radius: 8px; padding: 0.85rem 1.1rem; min-width: 150px; flex: 1;
     }
     .verif-chip .chip-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; }
-    .verif-chip .chip-flag { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--muted,#64748b); }
-    .verif-chip .chip-desc { font-size: 0.8rem; color: var(--muted,#64748b); margin-top: 0.1rem; }
-    .chip-default .chip-label { color: var(--muted,#64748b); }
+    .verif-chip .chip-flag { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--muted,var(--ink-3)); }
+    .verif-chip .chip-desc { font-size: 0.8rem; color: var(--muted,var(--ink-3)); margin-top: 0.1rem; }
+    .chip-default .chip-label { color: var(--muted,var(--ink-3)); }
     .chip-verified .chip-label { color: #4ade80; }
     .chip-verified { border-color: rgba(74,222,128,0.25); }
     .chip-disputed .chip-label { color: #f87171; }
     .chip-disputed { border-color: rgba(248,113,113,0.25); }
 
-    /* footer */
     .docs-footer-simple {
-      border-top: 1px solid var(--border,#1e293b);
+      border-top: 1px solid var(--border,var(--line));
       padding: 1.5rem 2rem;
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 0.75rem;
       max-width: 1100px; margin: 0 auto;
     }
-    .docs-footer-simple span { font-size: 0.8rem; color: var(--muted,#64748b); }
-    .docs-footer-simple a { font-size: 0.8rem; color: var(--muted,#64748b); transition: color .15s; }
-    .docs-footer-simple a:hover { color: var(--text,#e2e8f0); text-decoration: none; }
+    .docs-footer-simple span { font-size: 0.8rem; color: var(--muted,var(--ink-3)); }
+    .docs-footer-simple a { font-size: 0.8rem; color: var(--muted,var(--ink-3)); transition: color .15s; }
+    .docs-footer-simple a:hover { color: var(--text,var(--ink)); text-decoration: none; }
     .docs-footer-links { display: flex; gap: 1.5rem; }
 
     /* mobile-first: base layout handled by docs-en-shell.css */
     @media (min-width: 769px) {
-      .docs-layout { grid-template-columns: 220px 1fr; }
-      .docs-sidebar { display: flex; }
-      /* trust-meter: promote to side-by-side row on wide viewports */
       .trust-meter { flex-direction: row; }
-      .trust-segment { flex-direction: column; padding: 0.75rem 0.4rem; justify-content: center; border-right: 1px solid var(--border,#1e293b); border-bottom: none; }
+      .trust-segment { flex-direction: column; padding: 0.75rem 0.4rem; justify-content: center; border-right: 1px solid var(--border,var(--line)); border-bottom: none; }
       .trust-segment:last-child { border-right: none; border-bottom: none; }
     }
 
     @media (max-width: 480px) {
-      .docs-layout { padding: 2.5rem 0.75rem 4rem; }
       .docs-content h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
       .docs-content h2 { font-size: 1.35rem; }
       .docs-table-wrap { overflow-x: auto; margin: 1rem 0; }
@@ -290,12 +192,9 @@
       .verif-chip .chip-flag { overflow-wrap: break-word; word-break: break-word; }
       .deprecated-banner { padding: 0.8rem 1rem; gap: 0.5rem; }
       .callout { padding: 0.8rem 1rem; }
-      .docs-nav { padding: 0 1rem; gap: 0.5rem; }
-      .docs-nav-version { font-size: 0.65rem; padding: 0.15rem 0.35rem; }
     }
 
     @media (max-width: 360px) {
-      .docs-layout { padding: 2rem 0.5rem 3rem; }
       .docs-content h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); margin-bottom: 0.5rem; }
       .docs-content .lead { font-size: 0.95rem; margin-bottom: 1.5rem; }
       .docs-content h2 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.7rem; }
@@ -319,45 +218,6 @@
       .deprecated-banner { padding: 0.6rem 0.8rem; gap: 0.4rem; }
       .deprecated-banner p { margin-bottom: 0; }
       .callout { padding: 0.6rem 0.8rem; margin: 1rem 0; }
-      .docs-nav { padding: 0 0.75rem; gap: 0.3rem; }
-      .docs-nav-logo { font-size: 0.95rem; }
-      .docs-nav-sep { display: none; }
-      .docs-nav-link { font-size: 0.75rem; }
-    }
-
-    /* Mobile Navigation Fixes */
-    @media (max-width: 600px) {
-      .docs-nav {
-        padding: 0 1rem;
-        gap: 0.5rem;
-      }
-      .nav-logo, .docs-nav-logo {
-        font-size: 0.95rem;
-        flex-shrink: 0;
-      }
-      .nav-sep, .docs-nav-sep {
-        font-size: 0.7rem;
-        flex-shrink: 0;
-      }
-      .nav-version, .docs-nav-version,
-      .nav-spacer, .docs-nav-spacer {
-        display: none !important;
-      }
-      /* Hide intermediate "Docs" crumb and its subsequent separator */
-      .docs-nav a[href="index.html"]:not(.active),
-      .docs-nav a[href="index.html"]:not(.active) + span {
-        display: none !important;
-      }
-      /* Ensure the current page title is visible, does not wrap, and truncates cleanly if needed */
-      .docs-nav span.nav-crumb,
-      .docs-nav span.docs-nav-link {
-        font-size: 0.8rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex-shrink: 1;
-        min-width: 0;
-      }
     }
   </style>
 <script type="application/ld+json" data-injector="gaia-json-ld">
@@ -377,7 +237,7 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="atlas-page">
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
@@ -385,38 +245,29 @@
   <script src="../js/site-nav.js?v=9.5.1"></script>
   <script src="../js/ui.js?v=9.5.1"></script>
 
-
-
-  <!-- nav -->
-  <nav class="docs-nav">
-    <a href="../index.html" class="nav-logo">Gaia <span>◆</span></a>
-    <span class="nav-sep">/</span>
-    <a href="index.html" class="nav-crumb">Docs</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-crumb current">Evidence Classes</span>
-    <span class="nav-spacer"></span>
-    <span class="docs-nav-version" id="ver">v9.5.1</span>
-  </nav>
-
-  <div class="docs-layout">
-
-    <aside class="docs-sidebar" id="sidebar">
-      <span class="sidebar-label">On this page</span>
-      <a class="sidebar-link" href="#overview">Overview</a>
-      <a class="sidebar-link" href="#class-system">Deprecated: Class</a>
-      <a class="sidebar-link" href="#evidence-type">Evidence Type</a>
-      <a class="sidebar-link" href="#evidence-grade">Evidence Grade</a>
-      <a class="sidebar-link" href="#trust-number">Trust Number</a>
-      <a class="sidebar-link" href="#overall-trust">Overall Trust Grade</a>
-      <a class="sidebar-link" href="#verification">Verification states</a>
-      <span class="sidebar-label">Actions</span>
-      <a class="sidebar-link" href="#cli-evidence">Adding evidence via CLI</a>
-      <a class="sidebar-link" href="#migration">Migration guide</a>
-      <span class="sidebar-label">Reference</span>
-      <a class="sidebar-link" href="#pitfalls">Common pitfalls</a>
-    </aside>
-
-    <main class="docs-content">
+  <main class="atlas atlas-static docs-article" data-root="../">
+    <div class="wrap art">
+      <nav class="dnav" aria-label="Documentation">
+        <a href="./">Docs home</a>
+        <span class="grp">Start</span>
+        <a href="getting-started.html">Getting started</a>
+        <a href="cli-reference.html">CLI reference</a>
+        <a href="skill-hierarchy.html">Skill hierarchy</a>
+        <span class="grp">Contribute</span>
+        <a href="contributing.html">Contributing</a>
+        <a href="named-skills.html">Named skills and Origin</a>
+        <a href="manual-curation-pipeline.html">Manual curation pipeline</a>
+        <span class="grp">Trust</span>
+        <a href="evidence-classes.html" aria-current="page">Evidence and trust</a>
+        <a href="timeline-audit.html">Timeline audit and repair</a>
+        <span class="grp">Integrate</span>
+        <a href="mcp-server.html">MCP server</a>
+        <a href="share-bundles.html">Share bundles</a>
+        <a href="fusion.html">Skill fusion</a>
+        <span class="grp">Help</span>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <article class="prose docs-content">
 
       <h1>Evidence &amp; Trust</h1>
       <p class="lead">
@@ -780,30 +631,29 @@
 
       <h3>Passing <code>--grade</code> instead of <code>--trust</code></h3>
       <p><code>gaia dev evidence</code> has no <code>--grade</code> flag — Grade is always auto-derived from the <code>--trust</code> number you supply (see thresholds above). There is also no <code>--dry-run</code> mode for this subcommand; it writes directly to the registry node under Verifier authorization, so confirm the skill ID and URL before running it. Doc/graph rebuild is skipped by default — pass <code>--build</code> only when you need the rebuild in the same step.</p>
-
-    </main>
-  </div>
+        <nav class="pn" aria-label="More documentation"><a class="pv" href="manual-curation-pipeline.html"><span class="hud">Previous</span><b>Manual curation pipeline</b></a><a class="nx" href="timeline-audit.html"><span class="hud">Next</span><b>Timeline audit and repair</b></a></nav>
+      </article>
+      <nav class="otp" aria-label="On this page">
+        <span class="hud otp-h">On this page</span>
+        <a href="#overview">Overview</a>
+        <a href="#class-system">Deprecated: Class</a>
+        <a href="#evidence-type">Evidence Type</a>
+        <a href="#evidence-grade">Evidence Grade</a>
+        <a href="#trust-number">Trust Number</a>
+        <a href="#overall-trust">Overall Trust Grade</a>
+        <a href="#verification">Verification states</a>
+        <span class="grp">Actions</span>
+        <a href="#cli-evidence">Adding evidence via CLI</a>
+        <a href="#migration">Migration guide</a>
+        <span class="grp">Reference</span>
+        <a href="#pitfalls">Common pitfalls</a>
+      </nav>
+    </div>
+  </main>
 
   <div id="site-footer-mount"></div>
   <script src="../js/site-footer.js?v=9.5.1"></script>
-
-  <script>
-    (function () {
-      const verEl = document.getElementById('ver');
-      if (window.GAIA_VERSION && verEl) verEl.textContent = 'v' + window.GAIA_VERSION;
-
-      const links = document.querySelectorAll('.sidebar-link[href^="#"]');
-      const headings = Array.from(document.querySelectorAll('.docs-content h2[id], .docs-content h3[id]'));
-      function onScroll() {
-        const y = window.scrollY + 90;
-        let active = headings[0];
-        for (const h of headings) { if (h.offsetTop <= y) active = h; else break; }
-        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + (active && active.id)));
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
+  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
 
 </body>
 </html>

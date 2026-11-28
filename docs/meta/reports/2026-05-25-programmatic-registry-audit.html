@@ -9,12 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shell-lens.css">
+  <link rel="stylesheet" href="../../css/paper-shell.css">
   <style>
     :root {
       --paper-bg: #ffffff;
       --paper-text: #111111;
       --paper-muted: #666666;
-      --accent: #ef4444; /* Honor Red */
+      --paper-accent: #ef4444; /* Honor Red */
       --font-serif: 'EB Garamond', Georgia, serif;
       --font-sans: 'Bricolage Grotesque', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -284,7 +287,7 @@
     }
 
     .footer-nav a:hover {
-      border-color: var(--accent);
+      border-color: var(--paper-accent);
     }
 
     /* Floating action cluster — icon buttons + Changelog */
@@ -401,7 +404,10 @@
     gtag('config', 'G-TS7N9T92BM');
   </script>
 </head>
-<body>
+<body class="paper-page">
+  <nav id="site-nav"></nav>
+  <script src="../../js/mounts.js"></script>
+  <script src="../../js/site-nav.js"></script>
 
   <div class="floating-cluster">
     <button type="button" class="pja-btn" id="reportShareBtn" aria-label="Share report">
@@ -708,5 +714,7 @@
     setTimeout(() => btn.classList.remove('copied'), 1500);
   }
   </script>
+  <div id="site-footer-mount"></div>
+  <script src="../../js/site-footer.js"></script>
 </body>
 </html>

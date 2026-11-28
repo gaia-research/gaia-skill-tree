@@ -1058,3 +1058,116 @@ class TestDirectUrlAndShorthandInstall:
         assert remaining[0]["id"] == "bob/helper"
 
 
+
+
+class TestPathConfinement:
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "https://github.com/o/r/tree/main/../../etc",
+            "https://github.com/o/r/blob/main/../x/SKILL.md",
+            "https://github.com/o/r/tree/main/%2e%2e/%2e%2e/etc",
+            "https://github.com/o/r/blob/main/%2E%2E/x/SKILL.md",
+            "https://github.com/o/r/tree/main/%252e%252e/etc",
+            "https://github.com/o/r/blob/main/%25252e%25252e/x/SKILL.md",
+            "https://github.com/o/r/tree/main/a\\..\\b",
+            "https://github.com/o/r/blob/main/a%5c..%5cb/SKILL.md",
+            "https://github.com/o/r/tree/main/a/./b",
+            "https://github.com/o/r/tree/main/a%00b",
+            "https://github.com/o/r/tree/main/%2fetc",
+            "https://github.com/o/r/blob/main//etc/passwd",
+            "https://github.com/o/r/tree/%2e%2e/x",
+            "https://github.com/../r/tree/main/x",
+        ],
+    )
+    def test_traversal_urls_rejected(self, url):
+        with pytest.raises(ValueError):
+            _parse_github_url(url)
+
+    def test_normal_urls_still_parse(self):
+        assert _parse_github_url("https://github.com/o/r") == ("https://github.com/o/r.git", None, "")
+        assert _parse_github_url("https://github.com/o/r/tree/main/a/b") == (
+            "https://github.com/o/r.git", "main", "a/b")
+        assert _parse_github_url("https://github.com/o/r/blob/main/a/SKILL.md") == (
+            "https://github.com/o/r.git", "main", "a")
+        assert _parse_github_url("owner/repo@branch") == ("https://github.com/owner/repo.git", "branch", "")
+
+    def _setup(self, tmp_path, monkeypatch, github, populate):
+        monkeypatch.chdir(tmp_path)
+        cache = os.path.join(str(tmp_path), ".gaia", "skills")
+        monkeypatch.setattr("gaia_cli.install.get_global_cache_dir", lambda: cache)
+
+        def mock_run_git(args, cwd=None):
+            if args[0] == "clone":
+                os.makedirs(os.path.join(args[-1], ".git"), exist_ok=True)
+                populate(args[-1])
+            return True
+
+        monkeypatch.setattr("gaia_cli.install._run_git", mock_run_git)
+        from gaia_cli.install import _install_single
+        return _install_single("o/skill", {"links": {"github": github}}, str(tmp_path), set())
+
+    def test_traversal_bundle_entry_fails_cleanly(self, tmp_path, monkeypatch, capsys):
+        outside = tmp_path / "outside"
+        outside.mkdir()
+        (outside / "SKILL.md").write_text("x")
+        ok = self._setup(tmp_path, monkeypatch, "https://github.com/o/r/tree/main/../../../outside", lambda d: None)
+        assert ok is False
+        assert "unsafe source link" in capsys.readouterr().err
+
+    def test_symlinked_subdir_outside_clone_refused(self, tmp_path, monkeypatch, capsys):
+        outside = tmp_path / "outside"
+        outside.mkdir()
+        (outside / "SKILL.md").write_text("x")
+
+        def populate(clone):
+            os.symlink(str(outside), os.path.join(clone, "evil"))
+
+        ok = self._setup(tmp_path, monkeypatch, "https://github.com/o/r/tree/main/evil", populate)
+        assert ok is False
+        assert "outside the cloned repository" in capsys.readouterr().err
+
+    def test_symlinked_skill_md_outside_clone_refused(self, tmp_path, monkeypatch, capsys):
+        outside = tmp_path / "secret.md"
+        outside.write_text("x")
+
+        def populate(clone):
+            os.makedirs(os.path.join(clone, "s"))
+            os.symlink(str(outside), os.path.join(clone, "s", "SKILL.md"))
+
+        ok = self._setup(tmp_path, monkeypatch, "https://github.com/o/r/tree/main/s", populate)
+        assert ok is False
+        assert "outside the cloned repository" in capsys.readouterr().err
+
+    def test_resolve_direct_reference_rejects_traversal(self):
+        assert _resolve_direct_reference("https://github.com/o/r/tree/main/../x") == (None, None)
+
+    def _nested(self, tmp_path, monkeypatch, target_kind, fail_link):
+        outside = tmp_path / "secret.md"
+        outside.write_text("x")
+
+        def populate(clone):
+            os.makedirs(os.path.join(clone, "s", "sub"))
+            with open(os.path.join(clone, "s", "SKILL.md"), "w") as f:
+                f.write("ok")
+            with open(os.path.join(clone, "s", "real.txt"), "w") as f:
+                f.write("real")
+            if target_kind == "outside":
+                os.symlink(str(outside), os.path.join(clone, "s", "sub", "leak"))
+            else:
+                os.symlink(os.path.join(clone, "s", "real.txt"), os.path.join(clone, "s", "sub", "inner"))
+
+        if fail_link:
+            def boom(src, dst):
+                raise OSError("no links")
+            monkeypatch.setattr("gaia_cli.install.makeLink", boom)
+        return self._setup(tmp_path, monkeypatch, "https://github.com/o/r/tree/main/s", populate)
+
+    @pytest.mark.parametrize("fail_link", [False, True])
+    def test_nested_symlink_outside_clone_refused(self, tmp_path, monkeypatch, capsys, fail_link):
+        assert self._nested(tmp_path, monkeypatch, "outside", fail_link) is False
+        assert "symlink that resolves outside" in capsys.readouterr().err
+
+    @pytest.mark.parametrize("fail_link", [False, True])
+    def test_nested_symlink_inside_clone_allowed(self, tmp_path, monkeypatch, fail_link):
+        assert self._nested(tmp_path, monkeypatch, "inside", fail_link) is True

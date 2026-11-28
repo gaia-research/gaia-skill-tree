@@ -174,7 +174,7 @@ def rank_badge_html(level: str, variant: str = "stars", size: str = "md", label:
     if size not in ("sm", "md", "lg"):
         size = "md"
     chip_label = label if label is not None else f"{n}★"
-    aria = f"Rank {n} of 6"
+    aria = f"{n} star" if n == 1 else f"{n} stars"
 
     def _chip() -> str:
         return f'<span class="rank-badge__chip">{html.escape(chip_label)}</span>'
@@ -1100,154 +1100,120 @@ def build_hero_medallion(handle: str, skills: list) -> str:
     )
 
 
-def build_profile_page(handle: str, skills: list, named_index: dict | None = None) -> str:
-    """Build the full HTML for a contributor profile page."""
-    safe_handle = html.escape(handle)
-    skill_count = len(skills)
-    origin_count = sum(1 for s in skills if s.get("origin"))
-    max_level = max((level_num(s.get("level", "")) for s in skills), default=0)
-    highest_level = f"{max_level}★" if max_level else "—"
+ATLAS_FONTS = (
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800"
+    "&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap"
+)
+ATLAS_START = "<!-- gaia:atlas-start -->"
+ATLAS_END = "<!-- gaia:atlas-end -->"
 
-    plaques_html = "\n".join(build_plaque_card(s, handle) for s in skills)
 
-    # Load user's own skill tree for timeline/activity data
-    tree = _load_user_tree(handle)
+def _atlas_shell(*, page: str, root: str, title: str, description: str, head_extra: str = "",
+                 arg: str = "", fallback: str = "") -> str:
+    """The page shell every redesigned page shares (see docs/js/atlas-core.js).
 
-    # Build a named_index keyed by skillId for lookup in activity/timeline sections
-    if named_index is None:
-        named_index = _build_named_index_for_handle(skills)
-
-    timeline_section_html = _build_timeline_section(tree, named_index)
-    hoh_modal_html = _build_hoh_modal()
-    skill_explorer_modal_html = _build_skill_explorer_modal()
-    hero_medallion_html = build_hero_medallion(handle, skills)
-
-    # OG image tag (vector SVG for social crawlers). Pre-named/demoted skills
-    # have no OG card, so pick the first *named* (≥2★) skill; omit the tag
-    # entirely when the contributor has no public card yet.
-    _og_skill = next((s for s in skills if not is_redacted(s.get("level", ""))), None)
-    og_image_tags = (
-        f'  <meta property="og:image" content="../../og/{html.escape(handle)}/'
-        f'{html.escape(_og_skill["id"].split("/")[-1])}.png">'
-        if _og_skill else ""
-    )
-
-    page_title = f"@{safe_handle} — Gaia Skill Tree"
-    og_description = (
-        f"Contributor profile for @{safe_handle} on Gaia Skill Tree. "
-        f"{skill_count} named skill{'s' if skill_count != 1 else ''}, "
-        f"highest rank {highest_level}."
-    )
-
-    html_content = f"""<!DOCTYPE html>
-<html lang="en" data-icon-base="../../assets/icons.svg">
+    The shell carries the head, the nav and footer mounts and an empty
+    ``<main data-atlas-page>``. scripts/atlas/prerender.mjs then fills the
+    region between the gaia:atlas markers with the page's own view, rendered
+    from the current generated data; the browser hydrates it in place.
+    ``fallback`` is the plain content left there if that step cannot run.
+    """
+    arg_attr = f' data-atlas-arg="{html.escape(arg)}"' if arg else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{page_title}</title>
-  <meta name="description" content="{html.escape(og_description)}">
-  <!-- OG meta -->
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="{page_title}">
-  <meta property="og:description" content="{html.escape(og_description)}">
-  <meta property="og:url" content="https://gaiaskilltree.com/u/{html.escape(handle)}/">
-{og_image_tags}
-  <!-- Stage 1 — Web fonts (EB Garamond display, Bricolage body, JetBrains Mono fallback). -->
+  <title>{title}</title>
+  <meta name="description" content="{html.escape(description)}">
+{head_extra}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/plaque.css">
-  <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
-  <script src="../../js/icons.js"></script>
-  <!-- Stage 2 — rank-badge component, loaded after icons.js. -->
-  <script src="../../js/rank-badge.js"></script>
-  <!-- Stage 3 — TM config (single source of truth for formulas/RFC), before plaque. -->
-  <script src="../../js/tm-config.js"></script>
-  <!-- Stage 4 — plaque component family, loaded after tm-config.js. -->
-  <script src="../../js/plaque.js"></script>
-  <script src="../../js/ui.js" defer></script>
+  <link rel="stylesheet" href="{ATLAS_FONTS}">
+  <link rel="icon" type="image/svg+xml" href="{root}assets/marks/diamond-seal.svg">
+  <link rel="stylesheet" href="{root}css/styles.css">
+  <link rel="stylesheet" href="{root}css/atlas.css">
+  <link rel="stylesheet" href="{root}css/atlas-contributors.css">
 </head>
-<body class="profile-page">
+<body class="atlas-page">
+  <nav id="site-nav"></nav>
+  <script src="{root}js/mounts.js"></script>
+  <script src="{root}js/site-nav.js"></script>
 
-  {NAV_HTML}
+  <!-- Built by `gaia dev docs` (scripts/generateProfilePages.py, then scripts/atlas/prerender.mjs)
+       from the current generated data, using this page's own view; the browser hydrates it
+       in place. Do not edit between the markers. -->
+  <main class="atlas" data-atlas-page="{page}" data-root="{root}"{arg_attr}>
+{ATLAS_START}
+{fallback}
+{ATLAS_END}
+  </main>
 
-  <div class="profile-grid-container">
-    <main class="profile-main">
-      <!-- ─── PROFILE BACK ─── -->
-      <div class="profile-back-row">
-        <a class="profile-back" href="../" aria-label="Back" onclick="if(history.length>1){{event.preventDefault();history.back();}}">
-          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../../assets/icons.svg#arrow-back"/></svg>
-          <span>Back</span>
-        </a>
-        <a class="profile-back profile-back--alt" href="../" aria-label="View all named contributors">
-          <span>View all contributors</span>
-          <svg class="ico ico-flip-x" width="14" height="14" aria-hidden="true"><use href="../../assets/icons.svg#arrow-back"/></svg>
-        </a>
-      </div>
-
-      <!-- ─── PROFILE HERO ─── -->
-      <div class="profile-hero">
-        {hero_medallion_html}
-        <h1 class="profile-handle">{safe_handle}</h1>
-        <div class="profile-meta">
-          {skill_count} named skill{'s' if skill_count != 1 else ''} · highest rank {highest_level}
-        </div>
-      </div>
-
-      <!-- ─── PROGRESSION TIMELINE ─── -->
-      {timeline_section_html}
-
-      <!-- ─── SKILL PLAQUES ─── -->
-      <section class="profile-section">
-        <h2 class="profile-section-title">Named Skills</h2>
-        <p class="profile-section-sub">All named implementations attributed to @{safe_handle} in the registry.</p>
-        <div class="plaque-grid">
-          {plaques_html}
-        </div>
-      </section>
-
-      <!-- ─── ADD MORE SKILLS CTA ─── -->
-      <div class="profile-add-skills-cta">
-        <p>Want to add more skills?</p>
-        <a href="../../index.html#paths" class="profile-cta-link">Register your repo →</a>
-      </div>
-    </main>
-
-    {SIDEBAR_HTML}
-  </div>
-
-  {FOOTER_HTML}
-
-  <script src="../../js/plaque-reveal.js" defer></script>
-  <script src="../../js/profile-timeline.js" defer></script>
-  <script src="../../js/profile-filter.js" defer></script>
-  <script src="../../js/evidence-provenance.js" defer></script>
-  <script src="../../js/named-skills.js" defer></script>
-  <script src="../../js/trust-lifecycle.js" defer></script>
-  <script src="../../js/skill-explorer.js" defer></script>
-  <script src="../../js/hoh-modal.js" defer></script>
-
-  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-    <svg class="ico" width="20" height="20" aria-hidden="true"><use href="../../assets/icons.svg#arrow-up"/></svg>
-  </button>
-
-  <!-- Floating Mobile Filters Toggle -->
-  <div class="profile-sidebar-backdrop" id="sidebarBackdrop"></div>
-  <button class="profile-filter-toggle" id="mobileFilterToggle" aria-label="Toggle filters">
-    <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../../assets/icons.svg#filter"/></svg>
-    <span>Filter</span>
-  </button>
-
-  {hoh_modal_html}
-
-  {skill_explorer_modal_html}
-
+  <div id="site-footer-mount"></div>
+  <script src="{root}js/site-footer.js"></script>
+  <script src="{root}js/atlas-core.js" defer></script>
+  <script src="{root}js/atlas-contributors.js" defer></script>
 </body>
 </html>
 """
-    return _apply_cache_busting(html_content, _read_version())
+
+
+def top_public_skill(named: list) -> dict:
+    """Highest-ranked skill: published level, then Trust Magnitude, then id for stability."""
+    def merit(skill: dict) -> tuple:
+        try:
+            tm = float(skill.get("trustMagnitude") or 0)
+        except (TypeError, ValueError):
+            tm = 0.0
+        return (-level_num(skill.get("level", "")), -tm, str(skill.get("id", "")))
+    return min(named, key=merit)
+
+
+def build_profile_page(handle: str, skills: list, named_index: dict | None = None) -> str:
+    """Build the HTML shell for a contributor profile page (/u/<handle>/).
+
+    The page body is the Contributors board's Profile view (docs/js/atlas-contributors.js),
+    rendered into the shell by the prerender step. ``skills`` only feeds the head here:
+    the title, the description and the social image.
+    """
+    safe_handle = html.escape(handle)
+    named = [s for s in skills if not is_redacted(s.get("level", ""))]
+    skill_count = len(named)
+    max_level = max((level_num(s.get("level", "")) for s in named), default=0)
+    highest_level = f"{max_level}★" if max_level else "none yet"
+
+    # Pre-named and demoted skills have no OG card. Pick the contributor's top public skill
+    # (published level, then Trust Magnitude: the Origin merit order); omit the share-image
+    # tags entirely when the contributor has no public card yet. Social platforms need an
+    # absolute URL.
+    og_image_tags = ""
+    if named:
+        top = top_public_skill(named)
+        og_url = f"https://gaiaskilltree.com/og/{safe_handle}/{html.escape(top['id'].split('/')[-1])}.png"
+        og_image_tags = (
+            f'  <meta property="og:image" content="{og_url}">\n'
+            f'  <meta name="twitter:card" content="summary_large_image">\n'
+            f'  <meta name="twitter:image" content="{og_url}">'
+        )
+    page_title = f"@{safe_handle} — Gaia Skill Tree"
+    og_description = (
+        f"Contributor profile for @{handle} on Gaia Skill Tree. "
+        f"{skill_count} named skill{'s' if skill_count != 1 else ''}, "
+        f"highest rank {highest_level}."
+    )
+    head_extra = f"""  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{page_title}">
+  <meta property="og:description" content="{html.escape(og_description)}">
+  <meta property="og:url" content="https://gaiaskilltree.com/u/{safe_handle}/">
+{og_image_tags}"""
+    fallback = (
+        f'    <div class="wrap ch"><h1 class="h1">@{safe_handle}</h1>'
+        f'<p class="lede">{html.escape(og_description)}</p>'
+        f'<p class="small"><a class="link" href="../">All contributors</a></p></div>'
+    )
+    page = _atlas_shell(page="profile", root="../../", title=page_title, description=og_description,
+                        head_extra=head_extra, arg=handle, fallback=fallback)
+    return _apply_cache_busting(page, _read_version())
 
 
 def load_named_data(path: Path) -> dict:
@@ -1298,252 +1264,26 @@ def _peak_rank_to_tier(peak: int) -> tuple[int, str]:
 
 
 def build_directory_page(by_contributor: dict) -> str:
-    """Build the full HTML for the contributors directory page at docs/u/index.html.
+    """Build the HTML shell for the contributors directory at /u/.
 
-    Contributors are grouped into tier sections by their peak rank so visitors
-    see Apex/Originators/Builders/Foundations bands rather than a flat wall of
-    handles. Cards within each tier are sorted alphabetically by handle.
+    The page body is the Contributors board's Directory and Spotlight views
+    (docs/js/atlas-contributors.js), rendered into the shell by the prerender step.
     """
-    total_contributors = len(by_contributor)
-    total_skills = sum(len(skills) for skills in by_contributor.values())
-
-    # Group contributors by tier (derived from peak rank). Tier 4 = Apex (6★+),
-    # Tier 3 = Originators (5★), Tier 2 = Builders (3-4★), Tier 1 = Foundations (1-2★).
-    tier_buckets: dict[int, list[tuple[str, str]]] = {1: [], 2: [], 3: [], 4: []}
-    tier_titles: dict[int, str] = {}
-
-    # Sort contributors alphabetically by handle (stable secondary sort)
-    for handle, skills in sorted(by_contributor.items(), key=lambda x: x[0].lower()):
-        skill_count = len(skills)
-        s_suffix = "s" if skill_count != 1 else ""
-        origin_count = sum(1 for s in skills if s.get("origin"))
-        max_level = max((level_num(s.get("level", "")) for s in skills), default=0)
-        highest_level = f"{max_level}★" if max_level else "—"
-
-        # Origin badge HTML if they have any origin skills
-        origin_badge_html = ""
-        if origin_count > 0:
-            origin_badge_html = (
-                f'<span class="plaque__origin ns-origin" '
-                f'data-tooltip="Origin: Current highest-merit implementation (ties share Origin)" '
-                f'aria-label="Origin: Current highest-merit implementation (ties share Origin)">'
-                f'<svg class="ico" width="16" height="16" aria-hidden="true">'
-                f'<use href="../assets/icons.svg#origin-badge"></use></svg>'
-                f'</span>'
-            )
-
-        # Rank badge for highest rank reached. Derive the branch off the
-        # contributor's top-ranked skill the same way _field_rank does, so the
-        # directory card chip forks the same way the per-skill plaque does
-        # (rubric E1/E2). skill_branch() raises on a missing/invalid emitted
-        # branch, and that is deliberate here: this module fails fast on stale
-        # or unbuilt input at every other call site (_field_orb, _field_rank,
-        # _shell), and generate_pages() reaches all three before it ever gets
-        # to the directory. Swallowing the error here would only buy an
-        # uncoloured chip on a page the per-user pass has already refused to
-        # build — it would not make the build survivable, just quieter. A
-        # miscoloured rank is the exact class of defect this PR exists to fix,
-        # so surface the bad record instead of papering over it.
-        rank_badge_dir_html = ""
-        if max_level > 0:
-            top_skill = max(skills, key=lambda s: level_num(s.get("level", "")), default=None)
-            top_branch = skill_branch(top_skill) if top_skill is not None else None
-            rank_badge_dir_html = rank_badge_html(
-                f"{max_level}★", variant="chip", size="sm", branch=top_branch
-            )
-
-        # Top 3 skills preview
-        sorted_skills = sorted(skills, key=lambda s: level_num(s.get("level")), reverse=True)[:3]
-        skills_preview_parts = []
-        skills_list = []
-        for s in sorted_skills:
-            skill_id = s.get("id", "")
-            skill_id_short = skill_id.split("/")[-1] if "/" in skill_id else skill_id
-            level = s.get("level", "")
-            skills_list.append(skill_id_short)
-            
-            # Simple small chip
-            skills_preview_parts.append(
-                f'<span class="dir-skill-chip" data-level="{level_num(level)}">'
-                f'/{html.escape(skill_id_short)} {html.escape(level)}'
-                f'</span>'
-            )
-        
-        skills_preview_html = "".join(skills_preview_parts)
-        skills_list_str = " ".join(skills_list)
-
-        card_html = f"""
-    <article class="contributor-card plaque" data-handle="{html.escape(handle)}" data-skills="{html.escape(skills_list_str)}">
-      <div class="contributor-card-header">
-        <div class="contributor-card-handle-wrap">
-          <a class="contributor-card-handle" href="./{html.escape(handle)}/">@{html.escape(handle)}</a>
-          {origin_badge_html}
-        </div>
-        {rank_badge_dir_html}
-      </div>
-      
-      <div class="contributor-card-stats">
-        <span class="contributor-stat-item">
-          <svg class="ico" width="13" height="13" aria-hidden="true"><use href="../assets/icons.svg#view-tile"/></svg>
-          {skill_count} skill record{s_suffix}
-        </span>
-        <span class="contributor-stat-item contributor-stat-level">
-          Highest rank: {html.escape(highest_level)}
-        </span>
-      </div>
-
-      <div class="contributor-card-skills-preview">
-        {skills_preview_html}
-      </div>
-
-      <a class="contributor-card-link-btn" href="./{html.escape(handle)}/">
-        <span>View Profile</span>
-        <svg class="ico" width="12" height="12" aria-hidden="true" style="transform: rotate(180deg);"><use href="../assets/icons.svg#arrow-back"/></svg>
-      </a>
-    </article>"""
-        tier_idx, tier_title = _peak_rank_to_tier(max_level)
-        tier_buckets[tier_idx].append((handle, card_html))
-        tier_titles[tier_idx] = tier_title
-
-    # Render tier sections, top tier (Apex) first so visitors see the heaviest
-    # hitters before scrolling down to Foundations.
-    tier_sections = []
-    for tier_idx in (4, 3, 2, 1):
-        bucket = tier_buckets.get(tier_idx, [])
-        if not bucket:
-            continue
-        title = tier_titles.get(tier_idx, "")
-        cards_html = "\n".join(card for _handle, card in bucket)
-        tier_sections.append(
-            f'    <section class="directory-tier" data-tier="{tier_idx}">\n'
-            f'      <h2 class="directory-tier__title">{html.escape(title)}</h2>\n'
-            f'      <div class="plaque-grid">\n{cards_html}\n      </div>\n'
-            f'    </section>'
-        )
-
-    contributors_cards_html = "\n".join(tier_sections)
-
-    NAV_DIR_HTML = """<nav id="site-nav"></nav>
-<script src="../js/mounts.js"></script>
-<script src="../js/site-nav.js"></script>"""
-
-    FOOTER_DIR_HTML = """<!-- ─── FOOTER ─── -->
-<div id="site-footer-mount"></div>
-<script src="../js/site-footer.js"></script>"""
-
-    page_title = "Contributors Directory — Gaia Skill Tree"
-    og_description = (
-        f"Browse the contributors of Gaia Skill Tree. "
-        f"{total_contributors} contributors with {total_skills} skill records."
+    named_handles = sorted(
+        handle for handle, skills in by_contributor.items()
+        if any(not is_redacted(s.get("level", "")) for s in skills)
     )
-
-    html_content = f"""<!DOCTYPE html>
-<html lang="en" data-icon-base="../assets/icons.svg">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{page_title}</title>
-  <meta name="description" content="{html.escape(og_description)}">
-  <!-- OG meta -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{page_title}">
-  <meta property="og:description" content="{html.escape(og_description)}">
-  <meta property="og:url" content="https://gaiaskilltree.com/u/">
-  <!-- Stage 1 — Web fonts (EB Garamond display, Bricolage body, JetBrains Mono fallback). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/plaque.css">
-  <!-- Stage 1 — icon sprite helper, loaded BEFORE other UI scripts. -->
-  <script src="../js/icons.js"></script>
-  <!-- Stage 2 — rank-badge component, loaded after icons.js. -->
-  <script src="../js/rank-badge.js"></script>
-  <script src="../js/ui.js" defer></script>
-</head>
-<body class="profile-directory-page">
-
-  {NAV_DIR_HTML}
-
-  <!-- ─── PROFILE BACK ─── -->
-  <div class="profile-back-row">
-    <a class="profile-back" href="../" aria-label="Back" onclick="if(history.length>1){{event.preventDefault();history.back();}}">
-      <svg class="ico" width="14" height="14" aria-hidden="true"><use href="../assets/icons.svg#arrow-back"/></svg>
-      <span>Back</span>
-    </a>
-  </div>
-
-  <!-- ─── PROFILE HERO ─── -->
-  <div class="profile-hero">
-    <h1 class="profile-directory-title" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; color: var(--text); margin-bottom: 0.5rem;">Named Contributors</h1>
-    <div class="profile-meta">
-      {total_contributors} contributors · {total_skills} skill records
-    </div>
-  </div>
-
-  <!-- ─── CONTRIBUTORS GRID ─── -->
-  <section class="profile-section">
-    <div class="directory-controls" style="max-width: 600px; margin: 0 auto 2.5rem; position: relative;">
-      <input type="search" id="directorySearch" class="directory-search" aria-label="Search contributors by handle or skills" placeholder="Search contributors or skills…" autocomplete="off">
-    </div>
-
-    <div id="contributorGrid">
-{contributors_cards_html}
-    </div>
-  </section>
-
-  {FOOTER_DIR_HTML}
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {{
-      const searchInput = document.getElementById('directorySearch');
-      const cards = Array.from(document.querySelectorAll('.contributor-card'));
-      
-      if (searchInput) {{
-        searchInput.addEventListener('input', () => {{
-          const query = searchInput.value.toLowerCase().trim();
-          cards.forEach(card => {{
-            const handle = card.getAttribute('data-handle').toLowerCase();
-            const skills = card.getAttribute('data-skills').toLowerCase();
-            const match = handle.includes(query) || skills.includes(query);
-            if (match) {{
-              card.removeAttribute('hidden');
-            }} else {{
-              card.setAttribute('hidden', '');
-            }}
-          }});
-          // Hide tier sections whose cards are all filtered out
-          document.querySelectorAll('.directory-tier').forEach(section => {{
-            const visible = section.querySelectorAll('.contributor-card:not([hidden])').length;
-            if (visible === 0) {{
-              section.setAttribute('hidden', '');
-            }} else {{
-              section.removeAttribute('hidden');
-            }}
-          }});
-        }});
-      }}
-    }});
-  </script>
-
-</body>
-</html>
-"""
-    html_content = _apply_cache_busting(html_content, _read_version())
-    # The contributors directory intentionally opts BACK IN to the no-cache
-    # directives _apply_cache_busting strips from every other generated page
-    # (it treats them as legacy bfcache-breaking cruft) — this listing changes
-    # whenever a contributor's rank/skill count changes and must never be
-    # served stale from a shared/browser cache. Re-added post-cache-busting so
-    # regenerating this page is idempotent instead of silently dropping them.
-    no_cache_metas = (
-        '\n  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">'
-        '\n  <meta http-equiv="Pragma" content="no-cache">'
-        '\n  <meta http-equiv="Expires" content="0">'
+    description = (
+        f"The {len(named_handles)} contributors who hold a named skill in the Gaia registry: "
+        "their profiles, the skills they hold and the Origins they keep."
     )
-    html_content = html_content.replace("<head>", f"<head>{no_cache_metas}", 1)
-    return html_content
+    links = "".join(
+        f'<li><a class="link" href="{html.escape(handle)}/">@{html.escape(handle)}</a></li>'
+        for handle in named_handles
+    )
+    fallback = f'    <div class="wrap ch"><h1 class="h1">Contributors</h1><ul>{links}</ul></div>'
+    return _atlas_shell(page="contributors", root="../", title="Contributors — Gaia Skill Tree",
+                        description=description, fallback=fallback)
 
 
 def generate_pages(named_path: Path, out_dir: Path) -> int:
@@ -1575,7 +1315,67 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
         f.write(dir_html)
     print(f"  Generated: docs/u/index.html ({len(by_contributor)} contributor(s))")
 
+    prerender_pages(out_dir)
     return count
+
+
+def _atlas_region(text: str) -> str | None:
+    """The built markup between the gaia:atlas markers, or None when the page has none."""
+    if ATLAS_START not in text or ATLAS_END not in text:
+        return None
+    return text.split(ATLAS_START, 1)[1].split(ATLAS_END, 1)[0]
+
+
+def prerender_pages(out_dir: Path) -> bool:
+    """Fill every generated shell with its view, rendered from the current data.
+
+    Runs scripts/atlas/prerender.mjs over the generated tree. The data is always read
+    from the repository's docs/ (the pages may be written to a scratch directory), with
+    one exception: the graph. This step runs before the build copies the assembled graph
+    into docs/graph/gaia.json, so the pages read registry/gaia.json, which the assembly
+    step has already written. They then depend only on data produced at or before this
+    step, and are never one build behind.
+    Without Node the shells cannot be rendered; the last committed render is carried
+    over instead, so a build on such a machine does not blank or restamp the pages.
+    Returns True when the pages were rendered.
+    """
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    script = REPO_ROOT / "scripts" / "atlas" / "prerender.mjs"
+    if node and script.exists():
+        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name, "--data", str(DOCS_DIR)]
+        assembled = REPO_ROOT / "registry" / "gaia.json"
+        if assembled.exists():
+            command += ["--graph", str(assembled)]
+        res = subprocess.run(
+            command,
+            capture_output=True, text=True, check=False, encoding="utf-8", errors="replace",
+        )
+        if res.returncode != 0:
+            print(res.stdout + res.stderr, file=sys.stderr)
+            raise RuntimeError("atlas prerender failed for the contributor pages")
+        return True
+
+    print("WARNING: Node.js not found; keeping the last committed render of the contributor pages.",
+          file=sys.stderr)
+    for page in sorted(out_dir.rglob("index.html")):
+        committed = OUT_DIR / page.relative_to(out_dir)
+        if committed.resolve() == page.resolve() or not committed.exists():
+            continue
+        region = _atlas_region(committed.read_text(encoding="utf-8"))
+        text = page.read_text(encoding="utf-8")
+        if region is None or _atlas_region(text) is None:
+            continue
+        before, rest = text.split(ATLAS_START, 1)
+        after = rest.split(ATLAS_END, 1)[1]
+        # The render's snapshot stamp on <main> travels with the render it describes.
+        stamp = re.search(r'<main\b[^>]*?(\sdata-snapshot="[^"]*")', committed.read_text(encoding="utf-8"))
+        if stamp and "data-snapshot=" not in before:
+            before = re.sub(r'(<main\b[^>]*)>(?![\s\S]*<main\b)', lambda m: m.group(1) + stamp.group(1) + ">", before, count=1)
+        page.write_text(before + ATLAS_START + region + ATLAS_END + after, encoding="utf-8")
+    return False
 
 
 def main() -> None:

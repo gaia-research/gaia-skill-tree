@@ -1,15 +1,42 @@
 name: Auto-merge small PRs
 
-on:
-  pull_request:
-    types: [opened, reopened, labeled, ready_for_review]
+# Unattended landing is AUTHORIZED by policy, not inferred (issue #2175).
+#
+# Provenance (Jules/Codex body signatures, bot labels, the `auto-merge` label,
+# the PR author) never authorizes a merge, and there are no approver grants
+# (founder ruling 2026-11-27: "I dont like the idea of having approvers as I'm
+# the only maintainer"). The only authority is the DEFAULT branch's
+# .github/merge-authorization.json: a same-repo, non-draft PR whose every
+# changed path (incl. rename sources) is inside the unattended allowlist and
+# outside the protected list, within maxChangedFiles, against an allowed base
+# with a required-status-checks ruleset, lands once its checks are green.
+# Everything else waits for the founder's manual merge.
+#
+# The workflow DEFINITION, the gate code and the policy all come from the
+# DEFAULT branch, never from the pull request (PR #2539 review, finding 1):
+#   * `pull_request_target` runs the base branch's copy of this file, so a PR
+#     cannot edit the job that holds the write token. (`pull_request` and
+#     `pull_request_review` run the PR's own YAML and are not used.)
+#   * No step checks out, imports or executes pull-request code, and no
+#     PR-controlled text is interpolated into a `run:` script.
+# The gate runs twice: before waiting for checks, and again on a fresh
+# snapshot, with the policy re-read from the default branch through the API,
+# immediately before the merge write, which is pinned with --match-head-commit.
+# Drafts are never promoted. Any same-repo PR can still ADD a new workflow of
+# its own with a write token, so the base-branch ruleset, not this workflow, is
+# the last barrier (see the handoff).
 
-# Cancel any in-progress run for the same PR when a new one starts.
-# This prevents a queue of stale runs from piling up and spamming notifications.
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+# A new event for the same PR (a push, a draft toggle) supersedes a waiting run.
 concurrency:
   group: auto-merge-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+# Only this default-branch job holds write access; pull_request_target never
+# runs pull-request YAML.
 permissions:
   pull-requests: write
   contents: write
@@ -18,69 +45,80 @@ jobs:
   auto-merge:
     name: Auto-merge if eligible
     runs-on: ubuntu-latest
+    # Fork PRs never land unattended, so their events stop here.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      REPO: ${{ github.repository }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
-      # Only `git diff --name-only` is used: full history, no blobs, sparse tree.
-      - name: Checkout
+      # Trusted code only: the gate comes from the default branch. The policy
+      # is read from the default branch through the API on every evaluation.
+      - name: Checkout default branch gate
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          filter: blob:none
-          sparse-checkout: .github
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/pr_merge_authorization.py
+          sparse-checkout-cone-mode: false
 
-      - name: Check PR size and eligibility
+      - name: Check authorization
         id: check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.base_ref }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          BASE_REPO: ${{ github.repository }}
         run: |
-          # Fork PRs get a read-only token and can never be merged from here.
-          if [ "$HEAD_REPO" != "$BASE_REPO" ]; then
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR comes from a fork ($HEAD_REPO)"
-            exit 0
-          fi
-
-          # Count changed files against base branch
-          CHANGED_FILES=$(git diff --name-only "origin/$BASE_REF...HEAD" | wc -l)
-          echo "changed_files=$CHANGED_FILES" >> $GITHUB_OUTPUT
-
-          # Auto-merge is safe if:
-          # 1. PR has 'auto-merge' label OR is a bot PR (Jules/Codex)
-          # 2. Fewer than 20 files changed
-          # 3. Doesn't modify critical files (.github, pyproject.toml, package.json)
-
-          # Fetch labels and body to check for eligibility
-          PR_DATA=$(gh pr view "$PR_NUMBER" --json labels,body)
-          HAS_LABEL=$(echo "$PR_DATA" | jq -r '.labels[].name' | grep -qx "auto-merge" && echo "true" || echo "false")
-          IS_BOT=$(echo "$PR_DATA" | jq -r '.body' | grep -E '(jules\.google\.com/task|chatgpt\.com/codex)' > /dev/null && echo "true" || echo "false")
-
-          if [ "$HAS_LABEL" != "true" ] && [ "$IS_BOT" != "true" ]; then
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR lacks 'auto-merge' label and bot signature"
-            exit 0
-          fi
-
-          if [ "$CHANGED_FILES" -lt 20 ]; then
-            CRITICAL_FILES=$(git diff --name-only "origin/$BASE_REF...HEAD" | grep -E '(^\.github/|^pyproject\.toml|package\.json|package-lock\.json)' || true)
-            if [ -z "$CRITICAL_FILES" ]; then
-              echo "eligible=true" >> $GITHUB_OUTPUT
+          set -o pipefail
+          snapshot() {
+            # Raw API dumps; the gate assembles them from files, so large
+            # responses cannot hit the command-line argument-size limit. A
+            # failed read leaves an empty file, which the gate treats as
+            # unknown and refuses.
+            local dir="$1" base head baseSha
+            rm -rf "$dir" && mkdir -p "$dir"
+            # The policy as it is NOW on the default branch, not a copy from
+            # job start: a narrowed allowlist takes effect at the final check.
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$REPO/contents/.github/merge-authorization.json?ref=$DEFAULT_BRANCH" > "$dir/policy.json" || : > "$dir/policy.json"
+            # Metadata first: capture the exact head and base SHAs.
+            gh api "repos/$REPO/pulls/$PR_NUMBER" > "$dir/pr.json" || : > "$dir/pr.json"
+            head=$(jq -r '.head.sha // empty' "$dir/pr.json" 2>/dev/null || true)
+            baseSha=$(jq -r '.base.sha // empty' "$dir/pr.json" 2>/dev/null || true)
+            base=$(jq -r '.base.ref // empty' "$dir/pr.json" 2>/dev/null || true)
+            # The file list comes from those immutable SHAs, never from the
+            # PR's moving file listing (capped at 300 files; the gate refuses
+            # a list that reaches the cap).
+            if [[ "$head" =~ ^[0-9a-f]{40}$ && "$baseSha" =~ ^[0-9a-f]{40}$ ]]; then
+              gh api "repos/$REPO/compare/$baseSha...$head" > "$dir/compare.json" || : > "$dir/compare.json"
             else
-              echo "eligible=false" >> $GITHUB_OUTPUT
-              echo "Skipping auto-merge: PR modifies critical files"
+              : > "$dir/compare.json"
             fi
+            # Metadata again: a push or retarget during the snapshot refuses.
+            gh api "repos/$REPO/pulls/$PR_NUMBER" > "$dir/pr-after.json" || : > "$dir/pr-after.json"
+            if [ -n "$base" ]; then
+              gh api --paginate --slurp "repos/$REPO/rules/branches/$base" > "$dir/rules.json" || : > "$dir/rules.json"
+            else
+              : > "$dir/rules.json"
+            fi
+          }
+          snapshot "$RUNNER_TEMP/api-1"
+          if DECISION=$(python3 scripts/pr_merge_authorization.py \
+                --api-dir "$RUNNER_TEMP/api-1" --policy "$RUNNER_TEMP/api-1/policy.json"); then
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$(echo "$DECISION" | jq -r .headSha)" >> "$GITHUB_OUTPUT"
+            echo "base_ref=$(jq -r '.base.ref' "$RUNNER_TEMP/api-1/pr.json")" >> "$GITHUB_OUTPUT"
+            echo "Authorized by policy: $DECISION"
           else
-            echo "eligible=false" >> $GITHUB_OUTPUT
-            echo "Skipping auto-merge: PR changes $CHANGED_FILES files (limit: 20)"
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "Not eligible for unattended landing (waits for a manual merge): $DECISION"
           fi
+          # Keep the snapshot function for the pre-merge re-evaluation.
+          declare -f snapshot > "$RUNNER_TEMP/snapshot.sh"
 
-      - name: Wait for checks and update body
+      - name: Wait for checks
         if: steps.check.outputs.eligible == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
           # This job's own check stays pending while it waits; never count it.
           SELF_CHECK: Auto-merge if eligible
         run: |
@@ -131,30 +169,43 @@ jobs:
             exit 1
           fi
 
-          # Update PR body with [skip-gen] marker
+
+      - name: Merge PR
+        if: steps.check.outputs.eligible == 'true'
+        env:
+          AUTHORIZED_SHA: ${{ steps.check.outputs.head_sha }}
+          AUTHORIZED_BASE: ${{ steps.check.outputs.base_ref }}
+        run: |
+          set -o pipefail
+          # Update the PR body with the [skip-gen] marker FIRST, so no API write
+          # sits between the final snapshot and the merge. The marker alone
+          # never merges anything.
           BODY=$(gh pr view "$PR_NUMBER" --json body -q .body)
           if ! echo "$BODY" | grep -q "\[skip-gen\]"; then
             NEW_BODY="$(printf '%s\n\n[skip-gen]' "$BODY")"
             gh pr edit "$PR_NUMBER" --body "$NEW_BODY"
           fi
 
-      - name: Merge PR
-        if: steps.check.outputs.eligible == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          # If it's a draft, mark as ready first
-          IS_DRAFT=$(gh pr view "$PR_NUMBER" --json isDraft -q .isDraft)
-          if [ "$IS_DRAFT" = "true" ]; then
-            gh pr ready "$PR_NUMBER"
+          # Final evaluation on a fresh snapshot, taken immediately before the
+          # write: a new commit, a base change, a draft toggle, a file list that
+          # no longer passes, or a policy change on the default branch since
+          # the first evaluation refuses the merge. The merge is pinned to the
+          # head SHA whose diff the gate evaluated.
+          source "$RUNNER_TEMP/snapshot.sh"
+          snapshot "$RUNNER_TEMP/api-2"
+          if ! DECISION=$(python3 scripts/pr_merge_authorization.py \
+                --api-dir "$RUNNER_TEMP/api-2" --policy "$RUNNER_TEMP/api-2/policy.json" \
+                --expect-head "$AUTHORIZED_SHA" --expect-base "$AUTHORIZED_BASE"); then
+            echo "::error::PR #$PR_NUMBER is no longer eligible; not merged: $DECISION"
+            echo "Not merged: no longer eligible for unattended landing (see log)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
 
+          # Drafts are never promoted here: the gate refuses them outright.
           # Squash merges are disabled repo-wide (CLAUDE.md § Squash Merges), so
-          # this must be a merge commit. The repo deletes head branches on merge.
-          # A failure here (e.g. branch behind main under the strict ruleset) is
-          # reported, not swallowed.
-          if ! gh pr merge "$PR_NUMBER" --merge; then
+          # this must be a merge commit, pinned to the evaluated head SHA.
+          # Nothing runs between the final evaluation and this write.
+          if ! gh pr merge "$PR_NUMBER" --merge --match-head-commit "$AUTHORIZED_SHA"; then
             echo "::error::Merge blocked for PR #$PR_NUMBER — check that it is up to date with its base and that required checks passed."
             exit 1
           fi

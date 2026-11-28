@@ -1,0 +1,110 @@
+/* Leaderboard: vertical Trust Magnitude bars. Ported from the prototype board Leaderboard.dc.html. */
+.atlas .lbx { padding-block: clamp(3rem, 6vw, 5rem) 4rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.atlas .lbx.cmp { padding-block: 0; gap: 1rem; }
+.atlas .lbx-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.atlas .lbx-note { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.atlas .lbx-note p { max-width: 62ch; }
+.atlas .ctl { display: flex; flex-direction: column; gap: .9rem; }
+.atlas .ctl-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; min-width: 0; }
+.atlas .ctl .tabs { gap: 1.25rem; }
+.atlas .cnt { font-family: var(--f-hud); font-size: .75rem; color: var(--ink-3); letter-spacing: .02em; margin-inline-end: auto; }
+.atlas .cnt b { color: var(--ink); font-weight: 400; }
+.atlas .ctl .field { min-height: 44px; flex: 1 1 200px; max-width: 320px; }
+.atlas .ctl .field input { height: 42px; }
+.atlas .sel { min-height: 44px; padding: 0 .8rem; background: var(--ground-2); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: .875rem; }
+.atlas .sel:focus-visible { border-color: var(--accent); }
+.atlas .ms { position: relative; }
+.atlas .ms-t { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; background: var(--ground-2); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-size: .875rem; color: var(--ink-2); }
+.atlas .ms-t[aria-expanded="true"], .atlas .ms-t:hover { border-color: var(--accent); color: var(--ink); }
+.atlas .ms-d { position: absolute; z-index: var(--z-panel); top: calc(100% + 6px); left: 0; width: min(320px, calc(100vw - 2rem)); background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: .6rem; display: flex; flex-direction: column; gap: .5rem; box-shadow: 0 14px 40px oklch(0 0 0 / .4); }
+.atlas .ms-d .field { min-height: 40px; max-width: none; }
+.atlas .ms-d .field input { height: 38px; }
+.atlas .ms-l { display: flex; flex-direction: column; max-height: 240px; overflow-y: auto; }
+.atlas .ms-o { display: flex; align-items: center; gap: .6rem; min-height: 40px; padding: 0 .5rem; background: none; border: 0; border-radius: 6px; cursor: pointer; text-align: left; font-size: .875rem; color: var(--ink-2); }
+.atlas .ms-o:hover { background: var(--panel-2); color: var(--ink); }
+.atlas .ms-o .bx { width: 16px; height: 16px; border: 1px solid var(--line-2); border-radius: 4px; flex: none; display: grid; place-items: center; font-size: .7rem; line-height: 1; }
+.atlas .ms-o[aria-pressed="true"] .bx { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+.atlas .ms-o .n { margin-left: auto; font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-3); }
+.atlas .ms-f { display: flex; justify-content: space-between; align-items: center; }
+.atlas .dist { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.atlas .gchip { display: inline-flex; align-items: end; gap: .5rem; min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; cursor: pointer; color: var(--ink-2); font-size: .8125rem; font-weight: 600; }
+.atlas .gchip:hover { border-color: var(--line-2); color: var(--ink); }
+.atlas .gchip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+.atlas .gchip i { display: block; width: 6px; background: var(--ink-3); border-radius: 1px; }
+.atlas .gchip[aria-pressed="true"] i { background: var(--accent); }
+.atlas .gchip .gc { font-family: var(--f-hud); font-size: .75rem; font-weight: 400; color: var(--ink-3); }
+.atlas .leg { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+.atlas .leg span { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-3); }
+.atlas .leg i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.atlas .r0 { --c: var(--rank-0); --t: oklch(0.2 0.01 75); }
+.atlas .r1 { --c: var(--rank-1); --t: oklch(0.2 0.01 75); }
+.atlas .r2 { --c: var(--rank-2); --t: oklch(0.2 0.01 75); }
+.atlas .r3 { --c: var(--rank-3); --t: oklch(0.2 0.01 75); }
+.atlas .r4 { --c: var(--rank-4); --t: oklch(0.2 0.01 75); }
+.atlas .r5 { --c: var(--rank-5); --t: oklch(0.2 0.01 75); }
+.atlas .u4 { --c: var(--rank-4-unique); --t: oklch(0.97 0.01 85); }
+.atlas .u5 { --c: var(--rank-5-unique); --t: oklch(0.97 0.01 85); }
+.atlas .chart { position: relative; display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 1rem 0 1rem .25rem; }
+.atlas .yax { position: relative; flex: none; width: 46px; margin-top: 44px; }
+.atlas .yax b {font-weight: 400; line-height: 1; position: absolute; right: 8px; transform: translateY(50%); font-family: var(--f-hud); font-size: .6875rem; color: var(--ink-3); }
+.atlas .scr { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding-top: 44px; padding-right: 1rem; scrollbar-color: var(--line-2) transparent; }
+.atlas .plot { position: relative; display: flex; align-items: flex-end; gap: 7px; min-width: 100%; width: max-content; border-bottom: 1px solid var(--line-2); }
+.atlas .gl { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--line); pointer-events: none; }
+.atlas .bar { position: relative; flex: none; width: 34px; padding: 0; border: 0; background: linear-gradient(to top, color-mix(in oklab, var(--c) 72%, var(--ground)), var(--c)); border-radius: 4px 4px 0 0; cursor: pointer; transition: filter .2s, transform .2s var(--ease); display: block; }
+.atlas .bar:hover, .atlas .bar:focus-visible { filter: brightness(1.12); }
+.atlas .bar:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; z-index: 2; }
+.atlas .bar .av { position: absolute; left: 50%; top: 4px; width: 24px; height: 24px; margin-left: -12px; }
+.atlas .bar.sm .av { top: auto; bottom: 100%; margin-bottom: 5px; }
+.atlas .ph, .atlas .bar .av .ph { display: block; width: 100%; height: 100%; border-radius: 50%; background-color: var(--ground-2); background-repeat: no-repeat; object-fit: cover; box-shadow: 0 0 0 1.5px var(--ground); }
+.atlas .mono { display: grid; place-items: center; font-family: var(--f-hud); font-size: .6875rem; text-transform: uppercase; color: var(--ink-2); background: var(--panel-2); }
+.atlas .bar .nm { position: absolute; left: 0; right: 0; top: 34px; bottom: 6px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: end; margin: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .6875rem; font-weight: 600; color: var(--t); line-height: 34px; padding: 0; }
+.atlas .bar .gn { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-family: var(--f-hud); font-size: .625rem; color: var(--t); }
+.atlas .tip { position: absolute; z-index: var(--z-tip); top: 8px; width: 240px; pointer-events: none; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: .7rem .8rem; box-shadow: 0 12px 32px oklch(0 0 0 / .45); display: flex; flex-direction: column; gap: .25rem; }
+.atlas .tip b { font-size: .9375rem; font-weight: 600; }
+.atlas .tip .r { display: flex; justify-content: space-between; gap: 1rem; font-size: .8125rem; color: var(--ink-2); }
+.atlas .tip .r span:last-child { font-family: var(--f-hud); color: var(--ink); }
+.atlas .tip .or { color: var(--apex-gold); }
+.atlas .otip { display: flex; align-items: center; gap: .6rem; }
+.atlas .fx { display: flex; justify-content: center; }
+.atlas .tbl { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.atlas .tr { display: grid; grid-template-columns: 3rem minmax(0, 2.2fr) minmax(0, 1.4fr) 4rem 4rem 5rem 6rem; gap: .75rem; align-items: center; width: 100%; min-height: 52px; padding: .35rem 1rem; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; color: var(--ink); font-size: .875rem; }
+.atlas .tr:last-child { border-bottom: 0; }
+.atlas .trl:hover { background: var(--panel-2); }
+.atlas .th { min-height: 40px; cursor: default; font-family: var(--f-hud); font-size: .6875rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.atlas .tr .c { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas .tr .num { font-family: var(--f-hud); font-size: .8125rem; color: var(--ink-2); }
+.atlas .tr .who { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.atlas .tr .who .av { position: relative; flex: none; width: 28px; height: 28px; }
+.atlas .ori { color: var(--apex-gold); font-family: var(--f-hud); font-size: .75rem; }
+.atlas .stz { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-hud); font-size: .8125rem; }
+.atlas .stz i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+@media (max-width: 760px) {
+  /* Five cells stay visible at this width (rank, skill, stars, grade, TM); the board's four-column
+     grid dropped TM onto its own line. */
+  .atlas .tr { grid-template-columns: 1.5rem minmax(0, 1fr) 3rem 2rem 3.25rem; gap: .5rem; padding-inline: .75rem; }
+  .atlas .tr .hc { display: none; }
+  .atlas .ctl .field { max-width: none; flex-basis: 100%; }
+  .atlas .cnt { flex-basis: 100%; }
+  .atlas .ms, .atlas .ms-t { width: 100%; }
+  .atlas .ms-t { justify-content: space-between; }
+  .atlas .sel { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas .bar { transition: none; }
+}
+/* Bars and rows link to the dossier in production (the prototype used buttons). A row is a
+   plain element whose skill name is the link, stretched over the row, so a contested mark
+   can sit beside it as a link of its own. */
+.atlas a.bar { text-decoration: none; }
+.atlas .trl { position: relative; cursor: pointer; }
+.atlas .trl-link { color: var(--ink); text-decoration: none; }
+.atlas .trl-link::after { content: ''; position: absolute; inset: 0; }
+.atlas .trl-link:focus-visible { outline: none; }
+.atlas .trl:has(.trl-link:focus-visible) { outline: 2px solid var(--sel); outline-offset: -2px; }
+.atlas .lbx-rowmark { position: relative; z-index: 1; flex: none; margin-left: 0; }
+.atlas .lbx-barmark { position: absolute; z-index: 2; margin: 0; padding: .1rem .2rem; background: var(--ground); }
+.atlas .lbx-barmark .cs-rowmark__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Every bar carries its name (founder review, pass 1): inside when the bar is tall enough to
+   hold it, standing above the bar when it is not. */
+.atlas .bar .nm.out { top: auto; bottom: calc(100% + 6px); height: 112px; color: var(--ink-2); font-weight: 500; text-align: start; }
+.atlas .bar.sm .nm.out { bottom: calc(100% + 34px); }
