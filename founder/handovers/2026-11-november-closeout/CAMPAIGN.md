@@ -122,6 +122,8 @@ Lead finding (22:02): the gaia-research org, its repo and Pages all return 404 p
 
 Lead plan: a subagent deploys main's `docs/` at `cdc9c32ad` (what was live) with local wrangler to a SEPARATE Worker `gaia-skill-tree-backup` (temp config outside the repo; the preview Worker is untouched), routed for gaiaskilltree.com/* and www.gaiaskilltree.com/*. No GitHub calls, no repo change. Frozen: no redeploys until mbtiongson1 is reinstated; then the routes are removed and Pages resumes.
 
+- 22:12 gaiaskilltree.com restored as a FROZEN BACKUP: Cloudflare Worker `gaia-skill-tree-backup` serving main `cdc9c32ad` docs/ (3192 files; deployment `02de4e68-de9d-4401-a169-569bdc9c2249`, wrangler 4.95.0), Worker routes `gaiaskilltree.com/*` and `www.gaiaskilltree.com/*`; no DNS, zone-setting or repo change; no GitHub calls. Lead verified: /, /about, /named/, /graph/, gstack.png all 200; homepage rendered, 0 page errors. Differences from Pages: `.html` URLs 307 to extensionless paths; www serves directly. Receipt and rollback: `~/gaia-archive/november-closeout-2026-11/cloudflare-backup-receipt.md` (on reinstatement: `npx wrangler@4.95.0 delete --name gaia-skill-tree-backup`, purge cache). Frozen: no redeploys until mbtiongson1 is reinstated.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
