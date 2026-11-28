@@ -26,6 +26,15 @@ Founder, verbatim: "Continue with the closeout. I restarted the session. Queue y
 - 16:20 Lead merged main (`f7bb02cc3`) into `dev/november-2026-meta` → `d97750c3a` (clean).
 - 16:25 #2556 main CI at `d97750c3a`: (a) Schema check hard-failed on one stale profile page `docs/u/martin-stepanoski/index.html` (rest warn-only); (b) 4 `test_plan_badge_provisioning` tests failed. Cause of (b): #2558 did not update the test's pinned snapshot counts, so `main` itself is red (main push runs skip the Test job). Lead opened #2561 (test pins only: 44→59 repos, firecrawl 5→6, 9+ case moved to emilkowalski/skills). Lead decision: merge on green as completion of the founder-authorized badge landing.
 - 16:32 Pi lead report (draft #2542 at `31d1aa6ea`): HOLD-085 resolved via #2558 (`340ec39db`); main 0/348 badge rank mismatches, combined meta 4/348 (3 Phase II + #2524 Browser Harness), recorded for Phase II follow-through, no badges regenerated. Merged `d97750c3a` at `d04687545`; Class S repair `3bc5241b1` (profile metadata, fixes (a)); `build_docs.py --check`, six read-only checks and ledger validation exit 0; conductor pass-provisional, 483/483 named, 318/318 generic, 71 active holds, 0 approved consequences. Task 4: preview run 46125143443 deployed `d97750c3a`, 14 sampled files byte-identical, desktop+mobile captures (759 evidence rows, 347 graded leaderboard skills, 354 Trust Ledger records, 24 Browser Harness timeline events); preview `/about.html` 307→`/about` 200, production `/about.html` 200; branch-only share-card PNG 404 recorded. HOLD-079 still held (GH013). Receipt: `founder/reports/november-closeout-2026-11/meta/rendered-verification.md`.
+- 16:50 #2561 merged to main (`cdc9c32ad`) after one rerun: the only failure was an unrelated timing flake (filed #2562, tech-debt). "Auto-merge if eligible" red is non-required.
+- 16:52 Lead reviewed #2542 (records under founder/reports + lanes, one profile-tag fix matching the new generator) and merged it into meta (`45d96ea4d`); delete_branch_on_merge removed `docs/nov26-meta-appraisal`; Pi told how to recreate it and to stay idle. Main merged into meta → `8a257fdff`.
+- 17:51 #2556 (meta → main) all checks pass, CLEAN at `8a257fdff`. Still founder-gated: hold decisions (decision page re-rendered at `31d1aa6ea`, 71 holds / 18 groups), #2550, then the 2026-12-01T00:00Z `--resume` seal before landing.
+
+## RESUME HERE (17:52 PST)
+
+1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
+2. Waiting on founder: Phase II hold decisions (local page `~/gaia-archive/november-closeout-2026-11/founder-review/phase2-holds/index.html`), #2550.
+3. After 2026-12-01T00:00Z: conductor `--resume` to seal `final`; re-merge main into meta; land #2556 with founder go; Phase III; Major release via `/gaia-release` (changelog + PyPI), superseding #2554.
 
 ## Lead resumed 2026-11-28 10:03 PST (founder: "Continue. Compact pi team before starting it again later.")
 
