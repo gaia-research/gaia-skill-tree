@@ -38,11 +38,12 @@ Founder choices on HOLD-001..003 (source `31d1aa6ea`), verbatim JSON: `founder-c
 
 Lead disclosure: after the 08:55 ruling authorized the share-card landing, the Lead also merged #2561 (badge test pins, `cdc9c32ad`) to main on its own judgment and filed tech-debt issue #2562. Neither was named by the founder. Reported to the founder at 18:00; no further main merges or follow-up issues.
 
-## Founder ruling 2026-11-28 18:10 PST (verbatim)
+## Founder ruling 2026-11-28 ~18:25 PST (verbatim; received mid-turn, Lead first wrote an estimated 18:10, corrected after `date` read 18:27)
 
 "Update: pi lead will now use "shared" openai-codex provider moving forward when you use it. If you don't need it, archive the pane properly for cost analysis and open a pi-team slot."
 
 Lead decision: the Pi lead is not needed now (its Phase II work is merged into meta; the recalibration work waits for the founder's hold verdicts). Archive pane `w3F:pK` (session `01a21ef8-b613-7625-8984-22991cb1aef3`) to `sessions/` with a MANIFEST row, then open a fresh idle pi-team slot `nov-pi-meta` in `~/nov-wt/meta` on provider `openai-codex` (`gpt-6.2-sol`, thinking high; never xhigh).
+- 18:28 Done. Archive `sessions/P2-META__pi__01a21ef8-b613-7625-8984-22991cb1aef3/` (session jsonl 7.3 MB, pi-tasks, pane scrollback truncated by the 16:20 compaction) + MANIFEST row (final statusline ↑2.1M ↓172k R55M $8.855 sub). Pi exited, tab `w3F:tG` closed. New slot: tab `w3F:tJ`, pane `w3F:pP`, herdr name `nov-pi-meta`, `(openai-codex) gpt-6.2-sol • high`, fresh session, idle, no brief.
 
 ## RESUME HERE (17:52 PST)
 
