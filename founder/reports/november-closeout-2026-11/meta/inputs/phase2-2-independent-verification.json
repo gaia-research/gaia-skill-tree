@@ -1,0 +1,4225 @@
+{
+  "meta": {
+    "lane": "P2-META",
+    "phase": "2.2",
+    "executor": "Executor #5 (Gemini 4 Hydrogen High)",
+    "generatedAtUtc": "2026-11-27T16:09:51.795987Z",
+    "readOnly": true,
+    "baseBranch": "docs/nov26-meta-appraisal",
+    "pr2524OverlapList": [
+      "browser-use/browser-harness",
+      "gaiabot/gaia-triage",
+      "langgenius/backend-code-review",
+      "langgenius/e2e-cucumber-playwright",
+      "langgenius/frontend-code-review",
+      "langgenius/frontend-testing",
+      "martin-stepanoski/nielsen-heuristics-audit",
+      "mattpocock/tdd",
+      "panniantong/agent-reach",
+      "sickn33/ai-dev-jobs-mcp",
+      "sickn33/mcp-builder",
+      "sickn33/n8n-mcp-tools-expert",
+      "zhaoxuya520/reverse-skill"
+    ],
+    "inputs": [
+      "founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json",
+      "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json",
+      "founder/reports/november-closeout-2026-11/meta/inputs/inputs-2026-11.json",
+      "docs/graph/named/index.json",
+      "registry/named/**/*.md (483 files)",
+      "registry/nodes/**/*.json (318 files)"
+    ]
+  },
+  "summary": {
+    "totalMaterialFindingsVerified": 107,
+    "verdictCounts": {
+      "refuted": 5,
+      "upheld": 102
+    },
+    "stageCounts": {
+      "observation": 14,
+      "verified-finding": 50,
+      "proposed-canonical-action": 43
+    },
+    "dimensionCounts": {
+      "star-bar": 4,
+      "liveness": 17,
+      "unbacked-star": 5,
+      "brand-coupled": 4,
+      "testuser-timelines": 1,
+      "champion-cluster": 1,
+      "product-attribution": 10,
+      "benchmark-catalog-audit": 4,
+      "subjective-wording-notes": 15,
+      "adj-179-untyped-rows": 21,
+      "github-stars-own-consistency": 4,
+      "tolerated-calibration-drift": 21
+    },
+    "frozenFindingsCount": 7,
+    "overlapPr2524RecordCount": 8,
+    "overlapPr2524SkillsCoveredCount": 13,
+    "applyEligibleCount": 39,
+    "humanGatedHoldsCount": 77,
+    "humanGatedHoldsOverlapPr2524Count": 17
+  },
+  "independentVerificationRecords": [
+    {
+      "findingId": "VER-2026-11-001",
+      "targetId": "mattpocock/engineering",
+      "dimension": "star-bar",
+      "priority": "P1",
+      "verdict": "refuted",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Refuted as a Star Bar demotion: mattpocock/engineering is a suite capstone with 14 suiteComponents; 12/14 carry concrete SKILL.md blob URLs in links.github, while 2/14 (mattpocock/prototype, mattpocock/setup-matt-pocock-skills) have directory links.github URLs and carry their concrete SKILL.md blob URLs in evidence[0].source. Per META.md §2.4 suites with linked components are exempt from a capstone links.github (2/14 links.github path hygiene cleanup noted separately, not Star Bar demotion).",
+      "evidence": [
+        "registry/named/mattpocock/engineering.md#level=4★",
+        "suiteComponents=14: 12/14 links.github SKILL.md blob; 2/14 directory links.github with SKILL.md blob in evidence[0].source",
+        "META.md §2.4 (Suites exempt if components linked)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-002",
+      "targetId": "mattpocock/productivity",
+      "dimension": "star-bar",
+      "priority": "P1",
+      "verdict": "refuted",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Refuted as a Star Bar violation: mattpocock/productivity is a suite capstone with 6 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.",
+      "evidence": [
+        "registry/named/mattpocock/productivity.md#level=4★",
+        "suiteComponents=6, allComponentsHaveBlob=True",
+        "META.md §2.4 (Suites exempt if components linked)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-003",
+      "targetId": "mattpocock/misc",
+      "dimension": "star-bar",
+      "priority": "P1",
+      "verdict": "refuted",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Refuted as a Star Bar violation: mattpocock/misc is a suite capstone with 4 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh.",
+      "evidence": [
+        "registry/named/mattpocock/misc.md#level=4★",
+        "suiteComponents=4, allComponentsHaveBlob=True",
+        "META.md §2.4 (Suites exempt if components linked)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-004",
+      "targetId": "gsd-build/get-shit-done",
+      "dimension": "star-bar",
+      "priority": "P1",
+      "verdict": "refuted",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Refuted as a Star Bar violation: gsd-build/get-shit-done is a suite capstone with 5 suiteComponents, 100% of which carry concrete blob/ links.github URLs (blob_ok=True). Per META.md §2.4 and CLAUDE.md §Curation Guidelines, suites with linked components are exempt from individual links.github; scripts/run_meta_sweep.py line 268 failed to exempt is_suite_capstone on empty gh. Secondary observation: empty links.github causes upstream watcher skip until upstream.repo fallback (PLAN.md §A).",
+      "evidence": [
+        "registry/named/gsd-build/get-shit-done.md#level=4★",
+        "suiteComponents=5, allComponentsHaveBlob=True",
+        "META.md §2.4 (Suites exempt if components linked)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-005",
+      "targetId": "langgenius/frontend-code-review",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 on main and verified via GitHub tree API that langgenius/dify@main no longer contains .agents/skills/frontend-code-review/SKILL.md (remaining .agents/skills are backend-code-review, e2e-cucumber-playwright, frontend-testing, how-to-write-component). Tagged overlapPr2524: true; held pending PR #2524.",
+      "evidence": [
+        "registry/named/langgenius/frontend-code-review.md",
+        "probeUrl=https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=awakened, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-006",
+      "targetId": "mattpocock/ubiquitous-language",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md returns HTTP 404, but mattpocock/ubiquitous-language is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/mattpocock/ubiquitous-language.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=3★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-007",
+      "targetId": "mattpocock/obsidian-vault",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault returns HTTP 404, but mattpocock/obsidian-vault is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/mattpocock/obsidian-vault.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault (HTTP 404 in liveness/evidence-health.json)",
+        "level=3★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-008",
+      "targetId": "mattpocock/write-a-skill",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md returns HTTP 404, but mattpocock/write-a-skill is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/mattpocock/write-a-skill.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=2★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-009",
+      "targetId": "mattpocock/zoom-out",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md returns HTTP 404, but mattpocock/zoom-out is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/mattpocock/zoom-out.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-010",
+      "targetId": "mattpocock/resolving-merge-conflicts",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 on main; upstream mattpocock/skills@main tree shows skills/engineering/resolving-merge-conflicts/SKILL.md was moved/converted to docs/engineering/resolving-merge-conflicts.md. Requires Class C / Steward structural freeze-vs-repoint decision (no auto-demotion per Yggdrasil IV).",
+      "evidence": [
+        "registry/named/mattpocock/resolving-merge-conflicts.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=2★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-011",
+      "targetId": "mattpocock/edit-article",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md returns HTTP 404, but mattpocock/edit-article is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/mattpocock/edit-article.md",
+        "probeUrl=https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=3★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-012",
+      "targetId": "majiayu000/edge-model-compression",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 on ai-ml/edge-model-compression/SKILL.md in majiayu000/claude-skill-registry-data@main. Skill also sits at TM 0.00 (ungraded, stored 2★). Requires Class C / Steward freeze-or-relink verification; no auto-demotion.",
+      "evidence": [
+        "registry/named/majiayu000/edge-model-compression.md",
+        "probeUrl=https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=2★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-013",
+      "targetId": "mbtiongson1/gaia-wiki-sync",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404: .agents/skills/gaia-wiki-sync/SKILL.md was deprecated in #945 and deleted in commit b91e933ba (2026-07-12). Local 1★ skill; candidate for gaia dev freeze.",
+      "evidence": [
+        "registry/named/mbtiongson1/gaia-wiki-sync.md",
+        "probeUrl=https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-014",
+      "targetId": "mbtiongson1/gaia-integrity",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404: .agents/skills/gaia-integrity/SKILL.md was deleted in commit b91e933ba (2026-07-12). Local 1★ skill; candidate for gaia dev freeze.",
+      "evidence": [
+        "registry/named/mbtiongson1/gaia-integrity.md",
+        "probeUrl=https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-015",
+      "targetId": "leonxlnx/output-skill",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md returns HTTP 404, but leonxlnx/output-skill is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/leonxlnx/output-skill.md",
+        "probeUrl=https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=3★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-016",
+      "targetId": "yonatangross/rag-retrieval",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 at old path plugins/ork/skills/rag-retrieval/SKILL.md, and verified moved upstream path at https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md in yonatangross/orchestkit@main. Apply-eligible links.github repoint on 1★ awakened record (zero TM/level/grade change).",
+      "evidence": [
+        "registry/named/yonatangross/rag-retrieval.md",
+        "probeUrl=https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-017",
+      "targetId": "trailhq/graft",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 at trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md: upstream repo renamed/redirected to trailhq/Trail-Code and .claude/skills/graft/SKILL.md is absent on main (only test/fixtures/skills/graft/SKILL.md exists). 4★ Star Bar link requires human-gated relink-vs-freeze decision.",
+      "evidence": [
+        "registry/named/trailhq/graft.md",
+        "probeUrl=https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=4★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-018",
+      "targetId": "gooseworks/browser-automation-notte",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404: gooseworks-ai/goose-skills@main tree (truncated=False, 185 SKILL.md files) has zero matches for 'browser' or 'notte'. 1★ awakened skill; candidate for freeze or intake rejection.",
+      "evidence": [
+        "registry/named/gooseworks/browser-automation-notte.md",
+        "probeUrl=https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-019",
+      "targetId": "huggingface/huggingface-llm-trainer",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404: huggingface/skills@main tree (truncated=False, 20 SKILL.md files) no longer contains skills/huggingface-llm-trainer/SKILL.md (now has huggingface-vision-trainer and train-sentence-transformers). 1★ named skill; candidate for freeze.",
+      "evidence": [
+        "registry/named/huggingface/huggingface-llm-trainer.md",
+        "probeUrl=https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=1★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-020",
+      "targetId": "garrytan/cso",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Confirmed HTTP 404 on blob/main/cso/SKILL.md (removed on garrytan/gstack@main), HOWEVER cso/SKILL.md exists live at synced release tag v1.91.318.0 (https://github.com/garrytan/gstack/blob/v1.91.318.0/cso/SKILL.md). Held for upstream sync / #2276 freeze-vs-tag-pin decision.",
+      "evidence": [
+        "registry/named/garrytan/cso.md",
+        "probeUrl=https://github.com/garrytan/gstack/blob/main/cso/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=2★, status=named, frozen=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-021",
+      "targetId": "garrytan/investigate",
+      "dimension": "liveness",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": true,
+      "rationale": "Upheld as historical liveness observation only: https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md returns HTTP 404, but garrytan/investigate is FROZEN (frozen=True via gaia_cli.frozen.frozenIds). Per Yggdrasil IV and frozen.py, frozen skills keep their links, evidence, TM, and stars untouched.",
+      "evidence": [
+        "registry/named/garrytan/investigate.md",
+        "probeUrl=https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md (HTTP 404 in liveness/evidence-health.json)",
+        "level=3★, status=named, frozen=True"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-022",
+      "targetId": "majiayu000/edge-model-compression",
+      "dimension": "unbacked-star",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 0.00 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_evidence_gap (#2201). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).",
+      "evidence": [
+        "registry/named/majiayu000/edge-model-compression.md",
+        "storedLevel=2★, liveTM=0.00, liveGrade=ungraded",
+        "stewardSensor=trust_evidence_gap (#2201)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-023",
+      "targetId": "kishorkukreja/inventory-optimization",
+      "dimension": "unbacked-star",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 13.31 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).",
+      "evidence": [
+        "registry/named/kishorkukreja/inventory-optimization.md",
+        "storedLevel=2★, liveTM=13.31, liveGrade=ungraded",
+        "stewardSensor=trust_calibration_drift (ceiling-exceeded)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-024",
+      "targetId": "jpoutrin/create-plugin",
+      "dimension": "unbacked-star",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 7.14 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).",
+      "evidence": [
+        "registry/named/jpoutrin/create-plugin.md",
+        "storedLevel=2★, liveTM=7.14, liveGrade=ungraded",
+        "stewardSensor=trust_calibration_drift (ceiling-exceeded)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-025",
+      "targetId": "cis2042/product-design-harness",
+      "dimension": "unbacked-star",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 9.76 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_calibration_drift (ceiling-exceeded). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).",
+      "evidence": [
+        "registry/named/cis2042/product-design-harness.md",
+        "storedLevel=2★, liveTM=9.76, liveGrade=ungraded",
+        "stewardSensor=trust_calibration_drift (ceiling-exceeded)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-026",
+      "targetId": "yylo-dev/plan-ledger-tasks-yylo",
+      "dimension": "unbacked-star",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored level 2★ exceeds computed Trust Grade 'ungraded' ceiling (1★, TM 0.00 < 20.0 Grade C floor). Generic inherited pool adds 0.0 TM. Published index already clamps display to 1★. Steward sensor classifies as trust_evidence_gap (#2201). Demotion to 1★ requires Founder Class C approval (Yggdrasil IV / P2-META §3).",
+      "evidence": [
+        "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
+        "storedLevel=2★, liveTM=0.00, liveGrade=ungraded",
+        "stewardSensor=trust_evidence_gap (#2201)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-027",
+      "targetId": "firecrawl",
+      "dimension": "brand-coupled",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: generic node 'firecrawl' (fusion) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['firecrawl/firecrawl-skills']. Proposed vendor-neutral replacement: 'agentic-web-extraction'. Held for L4/Founder taxonomy ratification.",
+      "evidence": [
+        "registry/nodes/fusion/firecrawl.json",
+        "type=fusion, children=['firecrawl/firecrawl-skills']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-028",
+      "targetId": "postgres-best-practices",
+      "dimension": "brand-coupled",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: generic node 'postgres-best-practices' (basic) contains vendor/product brand token in violation of META §1. Affects 3 named child(ren): ['garrytan/db-repair', 'garrytan/postgres-adopt', 'supabase/supabase-postgres-best-practices']. Proposed vendor-neutral replacement: 'relational-database-optimization'. Held for L4/Founder taxonomy ratification.",
+      "evidence": [
+        "registry/nodes/basic/postgres-best-practices.json",
+        "type=basic, children=['garrytan/db-repair', 'garrytan/postgres-adopt', 'supabase/supabase-postgres-best-practices']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-029",
+      "targetId": "supabase",
+      "dimension": "brand-coupled",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: generic node 'supabase' (basic) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['supabase/supabase']. Proposed vendor-neutral replacement: 'managed-baas-platform'. Held for L4/Founder taxonomy ratification.",
+      "evidence": [
+        "registry/nodes/basic/supabase.json",
+        "type=basic, children=['supabase/supabase']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-030",
+      "targetId": "react-performance-optimization",
+      "dimension": "brand-coupled",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: generic node 'react-performance-optimization' (basic) contains vendor/product brand token in violation of META §1. Affects 1 named child(ren): ['vercel-labs/vercel-react-best-practices']. Proposed vendor-neutral replacement: 'component-ui-performance'. Held for L4/Founder taxonomy ratification.",
+      "evidence": [
+        "registry/nodes/basic/react-performance-optimization.json",
+        "type=basic, children=['vercel-labs/vercel-react-best-practices']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-031",
+      "targetId": "mbtiongson1/gaia-meta-audit",
+      "dimension": "testuser-timelines",
+      "priority": "P2",
+      "verdict": "refuted",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Refuted (false positive): 'testuser' appears in_fm=False, in_body=True. Verified on disk in registry/named/mbtiongson1/gaia-meta-audit.md: zero occurrences in YAML frontmatter (timeline, evaluator, contributor). The sole match is line 99 in the Markdown documentation body ('- **Placeholder bodies / `testuser` timelines** — common artifacts of intake automation.'), legitimately documenting what gaia-meta-audit detects. scripts/run_meta_sweep.py line 426 scanned the raw file instead of frontmatter.",
+      "evidence": [
+        "registry/named/mbtiongson1/gaia-meta-audit.md#L99 (Markdown body documentation)",
+        "frontmatterContainsTestuser=False"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-032",
+      "targetId": "framework-upgrade",
+      "dimension": "champion-cluster",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld as rank/Origin ordering review item (never write a champion field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) derives as Champion alphabetically over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.",
+      "evidence": [
+        "registry/named/garrytan/gbrain-upgrade.md (2★, TM 49.90, C, Origin)",
+        "registry/named/heygen-com/remotion-to-hyperframes.md (2★, TM 49.90, C, Origin tie)",
+        "registry/named/laravel/upgrade-laravel-v13.md (1★, TM 159.24, A, installable: false)",
+        "registry/named/remotion-dev/remotion-upgrade.md (1★, TM 0.00, ungraded)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-033",
+      "targetId": "google-deepmind/pymol",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=5728) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=awakened, TM=10.82, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/google-deepmind/pymol.md",
+        "Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
+        "level=1★, status=awakened, bodyLen=5728"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-034",
+      "targetId": "google-deepmind/uniprot-database",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=11918) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=awakened, TM=10.82, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/google-deepmind/uniprot-database.md",
+        "Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
+        "level=1★, status=awakened, bodyLen=11918"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-035",
+      "targetId": "k-dense-ai/rdkit",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=5.0, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/rdkit.md",
+        "Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-036",
+      "targetId": "k-dense-ai/deepchem",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=111.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/deepchem.md",
+        "Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-037",
+      "targetId": "k-dense-ai/pymc",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=120.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/pymc.md",
+        "Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-038",
+      "targetId": "k-dense-ai/pytorch-lightning",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=41.0, grade=C). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/pytorch-lightning.md",
+        "Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-039",
+      "targetId": "k-dense-ai/scanpy",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=50.0, grade=B). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/scanpy.md",
+        "Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-040",
+      "targetId": "k-dense-ai/scvi-tools",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=5.0, grade=ungraded). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/scvi-tools.md",
+        "Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-041",
+      "targetId": "k-dense-ai/stable-baselines3",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=50.0, grade=B). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/stable-baselines3.md",
+        "Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-042",
+      "targetId": "k-dense-ai/torch-geometric",
+      "dimension": "product-attribution",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that neither Markdown body (len=51) nor evidence notes credit the third-party tool maker. Skill is currently at 1★ (status=named, TM=111.0, grade=A). Held under Tier 4 Product-Coupled / #1801-#1803 attribution bar for maker credit, body enrichment, or reclassification.",
+      "evidence": [
+        "registry/named/k-dense-ai/torch-geometric.md",
+        "Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
+        "level=1★, status=named, bodyLen=51"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-043",
+      "targetId": "browser-use/browser-harness",
+      "dimension": "benchmark-catalog-audit",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: row 1 (type=benchmark-result, url=https://browser-use.com/posts/online-mind2web-benchmark) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Held due to PR #2524 overlap.",
+      "evidence": [
+        "registry/named/browser-use/browser-harness.md",
+        "rowIndex=1, reasons=['missing_benchmarkId']",
+        "source=https://browser-use.com/posts/online-mind2web-benchmark"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-044",
+      "targetId": "firecrawl/firecrawl-skills",
+      "dimension": "benchmark-catalog-audit",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: row 1 (type=benchmark-result, url=https://github.com/firecrawl/firecrawl) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (3★) and TM (72.86) unchanged.",
+      "evidence": [
+        "registry/named/firecrawl/firecrawl-skills.md",
+        "rowIndex=1, reasons=['missing_benchmarkId']",
+        "source=https://github.com/firecrawl/firecrawl"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-045",
+      "targetId": "ruvnet/ruflo",
+      "dimension": "benchmark-catalog-audit",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: row 3 (type=benchmark-result, url=https://github.com/ruvnet/ruflo) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (4★) and TM (175.34) unchanged.",
+      "evidence": [
+        "registry/named/ruvnet/ruflo.md",
+        "rowIndex=3, reasons=['missing_benchmarkId', 'vendor_claim_in_notes']",
+        "source=https://github.com/ruvnet/ruflo"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-046",
+      "targetId": "knowledge-graph-build",
+      "dimension": "benchmark-catalog-audit",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: row 2 (type=benchmark-result, url=https://arxiv.org/abs/2408.03910) lacks benchmarkId in registry/benchmark-sources.json and scores 0.0 TM. Apply-eligible under Lead Adjustment #3: removing/retyping leaves published level (generic) and TM (0.0) unchanged.",
+      "evidence": [
+        "registry/nodes/fusion/knowledge-graph-build.json",
+        "rowIndex=2, reasons=['missing_benchmarkId']",
+        "source=https://arxiv.org/abs/2408.03910"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-047",
+      "targetId": "pbakaus/impeccable",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['elite'] in named pbakaus/impeccable evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/named/pbakaus/impeccable.md",
+        "rowIndex=0, matchedTerms=['elite']",
+        "notesSnippet=Paul Bakaus /impeccable -- Elite design vocabulary and audit tool with 23 specialized polishing commands. (backfilled — class-to-type migrat"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-048",
+      "targetId": "code-explain",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic code-explain evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/code-explain.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=CodeT5 (Wang et al., 2021) -- unified pre-trained model for code understanding and generation; 73.7 BLEU on CodeSearchNet code summarization"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-049",
+      "targetId": "few-shot-learning",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic few-shot-learning evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/few-shot-learning.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=Brown et al. (2020) â€” Language Models are Few-Shot Learners (GPT-3); in-context learning from 1-100 examples achieves near-SOTA on SuperGL"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-050",
+      "targetId": "fine-tune",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['state-of-the-art'] in generic fine-tune evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/fine-tune.json",
+        "rowIndex=1, matchedTerms=['state-of-the-art']",
+        "notesSnippet=HuggingFace PEFT -- state-of-the-art LoRA/QLoRA/IA3 fine-tuning; 100k+ stars, CI, active maintenance. (backfilled — class-to-type migration)"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-051",
+      "targetId": "image-caption",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic image-caption evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/image-caption.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=BLIP-2 â€” bootstrapped language-image pre-training achieving SOTA on COCO Captions (CIDEr 145.8) and NoCaps benchmarks. (backfilled — class"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-052",
+      "targetId": "issue-triage",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['high-quality'] in generic issue-triage evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/issue-triage.json",
+        "rowIndex=1, matchedTerms=['high-quality']",
+        "notesSnippet=LLMs transform unstructured bug reports into high-quality structured formats; fine-tuned Qwen 2.5 achieves 77% CTQRS. (backfilled — class-to"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-053",
+      "targetId": "optical-character-recognition",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic optical-character-recognition evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/optical-character-recognition.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=TrOCR (Li et al., 2021) -- transformer-based OCR model achieving SOTA on IIIT-5K (97.9%), SVT (97.0%), and CUTE80 (97.9%) scene-text benchma"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-054",
+      "targetId": "sentiment-analysis",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/sentiment-analysis.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=BERT paper — achieves SOTA on SST-2 sentiment benchmark (93.5% accuracy), foundational evidence for LLM-based sentiment analysis. (backfille"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-055",
+      "targetId": "sentiment-analysis",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic sentiment-analysis evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/sentiment-analysis.json",
+        "rowIndex=1, matchedTerms=['sota']",
+        "notesSnippet=TimeLMs: Diachronic Language Models from Twitter (Barbieri et al., 2022) — 366 citations; Twitter-RoBERTa SOTA baseline for social-media SA."
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-056",
+      "targetId": "text-to-speech",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic text-to-speech evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/text-to-speech.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=VALL-E (Microsoft) â€” neural codec language model achieving SOTA speech synthesis with 3-second voice cloning on LibriSpeech. (backfilled —"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-057",
+      "targetId": "time-series-forecasting",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic time-series-forecasting evidence[1].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/time-series-forecasting.json",
+        "rowIndex=1, matchedTerms=['sota']",
+        "notesSnippet=Revisiting the Seasonal Trend Decomposition for Enhanced Time Series Forecasting (ICASSP 2026): component-specific normalization strategy; ~"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-058",
+      "targetId": "vision-qa",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['high-quality'] in generic vision-qa evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/basic/vision-qa.json",
+        "rowIndex=0, matchedTerms=['high-quality']",
+        "notesSnippet=AutoVQA-G (ICASSP 2026) — self-improving agentic framework for automated VQA and grounding annotation; uses Chain-of-Thought verification + "
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-059",
+      "targetId": "mcp-server-creation",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['high-quality'] in generic mcp-server-creation evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/fusion/mcp-server-creation.json",
+        "rowIndex=0, matchedTerms=['high-quality']",
+        "notesSnippet=Anthropic mcp-builder skill gives a reproducible guide for building high-quality MCP servers in Python FastMCP or the Node/TypeScript MCP SD"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-060",
+      "targetId": "ontology-alignment",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['gold standard'] in generic ontology-alignment evidence[2].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/fusion/ontology-alignment.json",
+        "rowIndex=2, matchedTerms=['gold standard']",
+        "notesSnippet=ontology-alignment-eval skill on SkillsMP — benchmarks semantic/lexical mapping of topic labels to 13 scientific ontologies, F1 vs 300-item "
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-061",
+      "targetId": "real-time-voice-assistant",
+      "dimension": "subjective-wording-notes",
+      "priority": "P3",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified verbatim terms ['sota'] in generic real-time-voice-assistant evidence[0].notes. Note cleanup (replacing promotional/unquantified terms with neutral factual phrasing) changes zero scoring inputs, zero TM, zero Trust Grade, and zero published star levels (apply-eligible under Lead Adjustment #3).",
+      "evidence": [
+        "registry/nodes/fusion/real-time-voice-assistant.json",
+        "rowIndex=0, matchedTerms=['sota']",
+        "notesSnippet=AudioPaLM (Google) â€” unified audio language model supporting real-time spoken dialogue; SOTA on ASR and speech translation, demonstrating "
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-062",
+      "targetId": "mattpocock/ask-matt",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/ask-matt.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-063",
+      "targetId": "mattpocock/codebase-design",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/codebase-design.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-064",
+      "targetId": "mattpocock/diagnosing-bugs",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/diagnosing-bugs.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-065",
+      "targetId": "mattpocock/domain-modeling",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/domain-modeling.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-066",
+      "targetId": "mattpocock/git-guardrails-claude-code",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/git-guardrails-claude-code.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-067",
+      "targetId": "mattpocock/grilling",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/grilling.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-068",
+      "targetId": "mattpocock/implement",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/implement.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-069",
+      "targetId": "mattpocock/migrate-to-shoehorn",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/migrate-to-shoehorn.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-070",
+      "targetId": "mattpocock/resolving-merge-conflicts",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/resolving-merge-conflicts.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-071",
+      "targetId": "mattpocock/scaffold-exercises",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/scaffold-exercises.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-072",
+      "targetId": "mattpocock/setup-pre-commit",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/setup-pre-commit.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-073",
+      "targetId": "mattpocock/tdd",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (B). Held due to PR #2524 overlap.",
+      "evidence": [
+        "registry/named/mattpocock/tdd.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=50.0, afterTM=50.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-074",
+      "targetId": "mattpocock/teach",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/teach.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=44.48, afterTM=44.48"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-075",
+      "targetId": "mattpocock/writing-for-agents",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] has type=None, grade=None, class=B, source=https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 2★ (C). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/mattpocock/writing-for-agents.md",
+        "rowIndex=0, class=B, type=None, grade=None",
+        "beforeTM=41.0, afterTM=41.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-076",
+      "targetId": "obra/brainstorming",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/brainstorming.md",
+        "rowIndex=4, class=None, type=None, grade=None",
+        "beforeTM=110.15, afterTM=110.15"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-077",
+      "targetId": "obra/executing-plans",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/executing-plans.md",
+        "rowIndex=4, class=None, type=None, grade=None",
+        "beforeTM=95.15, afterTM=95.15"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-078",
+      "targetId": "obra/subagent-driven-development",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/subagent-driven-development.md",
+        "rowIndex=6, class=None, type=None, grade=None",
+        "beforeTM=117.65, afterTM=117.65"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-079",
+      "targetId": "obra/systematic-debugging",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[3] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/systematic-debugging.md",
+        "rowIndex=3, class=None, type=None, grade=None",
+        "beforeTM=65.15, afterTM=65.15"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-080",
+      "targetId": "obra/using-git-worktrees",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[6] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/using-git-worktrees.md",
+        "rowIndex=6, class=None, type=None, grade=None",
+        "beforeTM=117.65, afterTM=117.65"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-081",
+      "targetId": "obra/verification-before-completion",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[4] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 3★ (B). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/verification-before-completion.md",
+        "rowIndex=4, class=None, type=None, grade=None",
+        "beforeTM=97.81, afterTM=97.81"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-082",
+      "targetId": "obra/writing-plans",
+      "dimension": "adj-179-untyped-rows",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "proposed-canonical-action",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[7] has type=None, grade=None, class=None, source=https://www.youtube.com/watch?v=6YltXh12W-g. Removing duplicate/untyped legacy row or typing without new metrics yields ΔTM = 0.0 and preserves stored/published 4★ (A). Apply-eligible under Lead Adjustment #3 (ΔTM = 0.0, grade & level unchanged).",
+      "evidence": [
+        "registry/named/obra/writing-plans.md",
+        "rowIndex=7, class=None, type=None, grade=None",
+        "beforeTM=110.15, afterTM=110.15"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-083",
+      "targetId": "hikari9/auto-office",
+      "dimension": "github-stars-own-consistency",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=88.97, grade=B, level=3★); observation only.",
+      "evidence": [
+        "registry/named/hikari9/auto-office.md",
+        "rowIndex=1, stars=1, storedLevel=3★, storedTM=88.97"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-084",
+      "targetId": "hikari9/office-submit",
+      "dimension": "github-stars-own-consistency",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "observation",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[1] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill retains valid repo-own scoring evidence (TM=24.34, grade=C, level=2★); observation only.",
+      "evidence": [
+        "registry/named/hikari9/office-submit.md",
+        "rowIndex=1, stars=1, storedLevel=2★, storedTM=24.34"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-085",
+      "targetId": "majiayu000/edge-model-compression",
+      "dimension": "github-stars-own-consistency",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] (github-stars-own) has stars=8 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).",
+      "evidence": [
+        "registry/named/majiayu000/edge-model-compression.md",
+        "rowIndex=0, stars=8, storedLevel=2★, storedTM=0.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-086",
+      "targetId": "yylo-dev/plan-ledger-tasks-yylo",
+      "dimension": "github-stars-own-consistency",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: verified on disk that evidence[0] (github-stars-own) has stars=1 (<= 10 floor) and evaluates to 0.0 TM under the #1705 logarithmic formula; grade field is omitted. Skill has TM=0.0 (ungraded) while stored at 2★, overlapping unbacked-star / trust_evidence_gap (held).",
+      "evidence": [
+        "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
+        "rowIndex=0, stars=1, storedLevel=2★, storedTM=0.0"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-087",
+      "targetId": "browser-use/browser-harness",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=118.59, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/browser-use/browser-harness.md",
+        "storedLevel=3★, targetLevel=4★, liveTM=118.59, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-088",
+      "targetId": "cis2042/product-design-harness",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=9.76, liveGrade=ungraded. Demotion requires Founder Class C approval.",
+      "evidence": [
+        "registry/named/cis2042/product-design-harness.md",
+        "storedLevel=2★, targetLevel=1★, liveTM=9.76, liveGrade=ungraded",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-089",
+      "targetId": "emilkowalski/apple-design",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=129.67, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-gate'].",
+      "evidence": [
+        "registry/named/emilkowalski/apple-design.md",
+        "storedLevel=2★, targetLevel=4★, liveTM=129.67, liveGrade=A",
+        "gatesUnmet=['star-gate']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-090",
+      "targetId": "emilkowalski/emil-design-eng",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=129.67, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-gate'].",
+      "evidence": [
+        "registry/named/emilkowalski/emil-design-eng.md",
+        "storedLevel=2★, targetLevel=4★, liveTM=129.67, liveGrade=A",
+        "gatesUnmet=['star-gate']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-091",
+      "targetId": "jpoutrin/create-plugin",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=7.14, liveGrade=ungraded. Demotion requires Founder Class C approval.",
+      "evidence": [
+        "registry/named/jpoutrin/create-plugin.md",
+        "storedLevel=2★, targetLevel=1★, liveTM=7.14, liveGrade=ungraded",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-092",
+      "targetId": "k-dense-ai/deepchem",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=111.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/deepchem.md",
+        "storedLevel=1★, targetLevel=4★, liveTM=111.00, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-093",
+      "targetId": "k-dense-ai/pymc",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=120.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/pymc.md",
+        "storedLevel=1★, targetLevel=4★, liveTM=120.00, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-094",
+      "targetId": "k-dense-ai/pytorch-lightning",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=41.00, liveGrade=C. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/pytorch-lightning.md",
+        "storedLevel=1★, targetLevel=2★, liveTM=41.00, liveGrade=C",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-095",
+      "targetId": "k-dense-ai/qiskit",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=48.96, liveGrade=C. Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/qiskit.md",
+        "storedLevel=1★, targetLevel=2★, liveTM=48.96, liveGrade=C",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-096",
+      "targetId": "k-dense-ai/scanpy",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/scanpy.md",
+        "storedLevel=1★, targetLevel=3★, liveTM=50.00, liveGrade=B",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-097",
+      "targetId": "k-dense-ai/stable-baselines3",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/stable-baselines3.md",
+        "storedLevel=1★, targetLevel=3★, liveTM=50.00, liveGrade=B",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-098",
+      "targetId": "k-dense-ai/torch-geometric",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=111.00, liveGrade=A. Also flagged for Tier 4 product-attribution and 51-char placeholder body; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/torch-geometric.md",
+        "storedLevel=1★, targetLevel=4★, liveTM=111.00, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-099",
+      "targetId": "k-dense-ai/transformers",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/k-dense-ai/transformers.md",
+        "storedLevel=1★, targetLevel=3★, liveTM=50.00, liveGrade=B",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-100",
+      "targetId": "kishorkukreja/inventory-optimization",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P1",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=1★ (ceiling-exceeded), liveTM=13.31, liveGrade=ungraded. Demotion requires Founder Class C approval.",
+      "evidence": [
+        "registry/named/kishorkukreja/inventory-optimization.md",
+        "storedLevel=2★, targetLevel=1★, liveTM=13.31, liveGrade=ungraded",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-101",
+      "targetId": "laravel/upgrade-laravel-v13",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=159.24, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-bar-blob-link'].",
+      "evidence": [
+        "registry/named/laravel/upgrade-laravel-v13.md",
+        "storedLevel=1★, targetLevel=4★, liveTM=159.24, liveGrade=A",
+        "gatesUnmet=['star-bar-blob-link']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-102",
+      "targetId": "martin-stepanoski/nielsen-heuristics-audit",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=31.93, liveGrade=C. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/martin-stepanoski/nielsen-heuristics-audit.md",
+        "storedLevel=1★, targetLevel=2★, liveTM=31.93, liveGrade=C",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-103",
+      "targetId": "mattpocock/tdd",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=3★ (promotion-candidate), liveTM=50.00, liveGrade=B. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/mattpocock/tdd.md",
+        "storedLevel=2★, targetLevel=3★, liveTM=50.00, liveGrade=B",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-104",
+      "targetId": "panniantong/agent-reach",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: stored=3★, target=4★ (promotion-candidate), liveTM=260.83, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/panniantong/agent-reach.md",
+        "storedLevel=3★, targetLevel=4★, liveTM=260.83, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-105",
+      "targetId": "pexp13/sentiment-analysis",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=4★ (promotion-candidate), liveTM=126.07, liveGrade=A. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['star-bar-blob-link', 'calibrate-status'].",
+      "evidence": [
+        "registry/named/pexp13/sentiment-analysis.md",
+        "storedLevel=1★, targetLevel=4★, liveTM=126.07, liveGrade=A",
+        "gatesUnmet=['star-bar-blob-link', 'calibrate-status']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-106",
+      "targetId": "xquik-dev/hermes-tweet",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": false,
+      "frozen": false,
+      "rationale": "Upheld: stored=1★, target=2★ (promotion-candidate), liveTM=42.47, liveGrade=C. Rank promotion is Founder/L4-gated per P2-META §3; Blocked by unmet preflight gate(s): ['calibrate-status'].",
+      "evidence": [
+        "registry/named/xquik-dev/hermes-tweet.md",
+        "storedLevel=1★, targetLevel=2★, liveTM=42.47, liveGrade=C",
+        "gatesUnmet=['calibrate-status']"
+      ]
+    },
+    {
+      "findingId": "VER-2026-11-107",
+      "targetId": "zhaoxuya520/reverse-skill",
+      "dimension": "tolerated-calibration-drift",
+      "priority": "P2",
+      "verdict": "upheld",
+      "stage": "verified-finding",
+      "overlapPr2524": true,
+      "frozen": false,
+      "rationale": "Upheld: stored=2★, target=4★ (promotion-candidate), liveTM=127.37, liveGrade=A. Overlaps PR #2524; Rank promotion is Founder/L4-gated per P2-META §3.",
+      "evidence": [
+        "registry/named/zhaoxuya520/reverse-skill.md",
+        "storedLevel=2★, targetLevel=4★, liveTM=127.37, liveGrade=A",
+        "gatesUnmet=[]"
+      ]
+    }
+  ],
+  "placeholderBodiesSummary": {
+    "totalCount": 184,
+    "frozenCount": 0,
+    "overlapPr2524Count": 1,
+    "overlapPr2524Targets": [
+      "zhaoxuya520/reverse-skill"
+    ],
+    "disposition": "Non-score-moving documentation debt (P3); zero automated mutations, 1 overlaps PR #2524 (zhaoxuya520/reverse-skill), 70 belong to garrytan/* (#2276), 8 belong to k-dense-ai/* (Tier 4 product-attribution)."
+  },
+  "originChampionAndStructuralEvaluation": {
+    "originStandings": {
+      "indexJsonStandingsCount": 244,
+      "liveDerivedBucketsCount": 244,
+      "mismatchesCount": 3,
+      "mismatches": [
+        {
+          "bucket": "edge-optimization",
+          "indexJson": [
+            "REDACTED(1★,named)"
+          ],
+          "liveOrigin": [
+            "majiayu000/edge-model-compression"
+          ]
+        },
+        {
+          "bucket": "product-design-review",
+          "indexJson": [
+            "REDACTED(1★,named)"
+          ],
+          "liveOrigin": [
+            "cis2042/product-design-harness"
+          ]
+        },
+        {
+          "bucket": "supply-chain-optimization",
+          "indexJson": [
+            "REDACTED(1★,named)"
+          ],
+          "liveOrigin": [
+            "kishorkukreja/inventory-optimization"
+          ]
+        }
+      ],
+      "tiedBucketsCount": 32,
+      "tiedBuckets": [
+        "adversarial-review",
+        "agent-memory-learning",
+        "automated-testing",
+        "clinical-data-retrieval",
+        "computational-biology-workflows",
+        "concept-synthesis",
+        "deployment-automation",
+        "design-system-extraction",
+        "document-analyst",
+        "evaluate-output",
+        "event-attendance-metrics",
+        "framework-upgrade",
+        "genomic-data-retrieval",
+        "grounding",
+        "image-generate",
+        "knowledge-harvest",
+        "knowledge-management",
+        "mcp-integration",
+        "molecular-databases",
+        "pathway-ontology-retrieval",
+        "postgres-best-practices",
+        "protein-structure-analysis",
+        "proteomic-data-retrieval",
+        "registry-curation",
+        "registry-entry-audit",
+        "research",
+        "route-intent",
+        "schema-design",
+        "scientific-literature-retrieval",
+        "timeline-animation",
+        "ui-audit",
+        "workflow-automation"
+      ],
+      "redactedOrLeq1StarBucketsCount": 58,
+      "frozenOriginBucketsCount": 11,
+      "frozenOriginBuckets": [
+        {
+          "bucket": "audio-mixing",
+          "holders": [
+            "heygen-com/hyperframes-audio"
+          ]
+        },
+        {
+          "bucket": "autonomous-debug",
+          "holders": [
+            "mattpocock/diagnose"
+          ]
+        },
+        {
+          "bucket": "code-explain",
+          "holders": [
+            "mattpocock/zoom-out"
+          ]
+        },
+        {
+          "bucket": "creative-direction",
+          "holders": [
+            "heygen-com/hyperframes-creative"
+          ]
+        },
+        {
+          "bucket": "document-editing",
+          "holders": [
+            "mattpocock/edit-article"
+          ]
+        },
+        {
+          "bucket": "personal",
+          "holders": [
+            "mattpocock/personal"
+          ]
+        },
+        {
+          "bucket": "personal-knowledge-management",
+          "holders": [
+            "mattpocock/obsidian-vault"
+          ]
+        },
+        {
+          "bucket": "tool-creation",
+          "holders": [
+            "mattpocock/write-a-skill"
+          ]
+        },
+        {
+          "bucket": "ubiquitous-language",
+          "holders": [
+            "mattpocock/ubiquitous-language"
+          ]
+        },
+        {
+          "bucket": "video-captions",
+          "holders": [
+            "heygen-com/embedded-captions"
+          ]
+        },
+        {
+          "bucket": "video-rendering",
+          "holders": [
+            "heygen-com/hyperframes-core"
+          ]
+        }
+      ],
+      "assessment": "UPHELD ZERO MISMATCHES: 244/244 buckets in docs/graph/named/index.json match live automatic merit-based Origin (gaia_cli.origin.registryOrigins). The 3 apparent diffs when comparing unredacted IDs (edge-optimization, product-design-review, supply-chain-optimization) are correctly redacted in index.json because their Origin holders are stored 2★ but clamped to 1★ (ungraded)."
+    },
+    "championCluster": {
+      "bucket": "framework-upgrade",
+      "membersCount": 4,
+      "members": [
+        {
+          "id": "garrytan/gbrain-upgrade",
+          "level": "2★",
+          "tm": 49.9,
+          "grade": "C",
+          "origin": true,
+          "derivedChampion": true
+        },
+        {
+          "id": "heygen-com/remotion-to-hyperframes",
+          "level": "2★",
+          "tm": 49.9,
+          "grade": "C",
+          "origin": true,
+          "derivedChampion": false
+        },
+        {
+          "id": "laravel/upgrade-laravel-v13",
+          "level": "1★",
+          "tm": 159.24,
+          "grade": "A",
+          "origin": false,
+          "installable": false,
+          "linksGithub": null
+        },
+        {
+          "id": "remotion-dev/remotion-upgrade",
+          "level": "1★",
+          "tm": 0.0,
+          "grade": "ungraded",
+          "origin": false,
+          "linksGithub": null
+        }
+      ],
+      "assessment": "UPHELD: Champion is derived (rank, Origin, id) and never stored. garrytan/gbrain-upgrade leads alphabetically over tied Origin heygen-com/remotion-to-hyperframes at 2★ (TM 49.90), while laravel/upgrade-laravel-v13 sits at 1★ despite TM 159.24 (A) due to missing links.github (evidence[0].source holds a Laravel Boost PHP blob URL) and installable: false."
+    },
+    "brandCoupledGenerics": {
+      "flaggedBySweepCount": 4,
+      "flaggedNodes": [
+        {
+          "id": "firecrawl",
+          "type": "fusion",
+          "proposedReplacement": "agentic-web-extraction"
+        },
+        {
+          "id": "postgres-best-practices",
+          "type": "basic",
+          "proposedReplacement": "relational-database-optimization"
+        },
+        {
+          "id": "supabase",
+          "type": "basic",
+          "proposedReplacement": "managed-baas-platform"
+        },
+        {
+          "id": "react-performance-optimization",
+          "type": "basic",
+          "proposedReplacement": "component-ui-performance"
+        }
+      ],
+      "unflaggedObservedCount": 5,
+      "unflaggedObservedNodes": [
+        {
+          "id": "google-workspace-automation",
+          "type": "basic",
+          "brandToken": "google",
+          "proposedReplacement": "cloud-productivity-suite"
+        },
+        {
+          "id": "mattpocock-misc",
+          "type": "fusion",
+          "brandToken": "mattpocock (contributor handle)",
+          "proposedReplacement": "developer-workflow-utilities"
+        },
+        {
+          "id": "transactional-email-resend",
+          "type": "basic",
+          "brandToken": "resend",
+          "proposedReplacement": "transactional-email-delivery"
+        },
+        {
+          "id": "x-twitter-automation",
+          "type": "fusion",
+          "brandToken": "x / twitter",
+          "proposedReplacement": "social-feed-automation"
+        },
+        {
+          "id": "agent-reach",
+          "type": "basic",
+          "brandToken": "agent-reach (skill-specific)",
+          "proposedReplacement": "multi-platform-social-retrieval"
+        }
+      ]
+    },
+    "issue2263SuiteCapImpact": {
+      "capValue": 49.9,
+      "totalComponentsAtCap": 128,
+      "suites": [
+        {
+          "suiteRef": "addy-osmani/agent-skills",
+          "totalComponents": 24,
+          "componentsAt49_9Cap": 19,
+          "sampleAtCap": [
+            "addy-osmani/api-and-interface-design",
+            "addy-osmani/browser-testing-with-devtools",
+            "addy-osmani/ci-cd-and-automation",
+            "addy-osmani/code-review-and-quality",
+            "addy-osmani/constraint-driven-development"
+          ]
+        },
+        {
+          "suiteRef": "disler/agent-fusion",
+          "totalComponents": 3,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "firecrawl/firecrawl-skills",
+          "totalComponents": 5,
+          "componentsAt49_9Cap": 3,
+          "sampleAtCap": [
+            "firecrawl/firecrawl-build-interact",
+            "firecrawl/firecrawl-build-onboarding",
+            "firecrawl/firecrawl-research-index"
+          ]
+        },
+        {
+          "suiteRef": "garrytan/gbrain",
+          "totalComponents": 69,
+          "componentsAt49_9Cap": 67,
+          "sampleAtCap": [
+            "garrytan/academic-verify",
+            "garrytan/archive-crawler",
+            "garrytan/article-enrichment",
+            "garrytan/ask-user",
+            "garrytan/blog-ingest"
+          ]
+        },
+        {
+          "suiteRef": "garrytan/gstack",
+          "totalComponents": 46,
+          "componentsAt49_9Cap": 15,
+          "sampleAtCap": [
+            "garrytan/benchmark",
+            "garrytan/canary",
+            "garrytan/cso",
+            "garrytan/design-consultation",
+            "garrytan/design-html"
+          ]
+        },
+        {
+          "suiteRef": "gsd-build/get-shit-done",
+          "totalComponents": 5,
+          "componentsAt49_9Cap": 4,
+          "sampleAtCap": [
+            "gsd-build/gsd-discuss-phase",
+            "gsd-build/gsd-execute-phase",
+            "gsd-build/gsd-plan-phase",
+            "gsd-build/gsd-ship"
+          ]
+        },
+        {
+          "suiteRef": "heygen-com/hyperframes",
+          "totalComponents": 18,
+          "componentsAt49_9Cap": 6,
+          "sampleAtCap": [
+            "heygen-com/figma",
+            "heygen-com/hyperframes-cli",
+            "heygen-com/hyperframes-registry",
+            "heygen-com/media-use",
+            "heygen-com/remotion-to-hyperframes"
+          ]
+        },
+        {
+          "suiteRef": "hikari9/auto-office",
+          "totalComponents": 1,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "leonxlnx/taste-skill",
+          "totalComponents": 11,
+          "componentsAt49_9Cap": 10,
+          "sampleAtCap": [
+            "leonxlnx/brandkit",
+            "leonxlnx/brutalist-skill",
+            "leonxlnx/gpt-tasteskill",
+            "leonxlnx/image-to-code-skill",
+            "leonxlnx/imagegen-frontend-mobile"
+          ]
+        },
+        {
+          "suiteRef": "mattpocock/misc",
+          "totalComponents": 4,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "mattpocock/skills",
+          "totalComponents": 25,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "obra/superpowers",
+          "totalComponents": 13,
+          "componentsAt49_9Cap": 2,
+          "sampleAtCap": [
+            "obra/dispatching-parallel-agents",
+            "obra/writing-skills"
+          ]
+        },
+        {
+          "suiteRef": "remotion-dev/remotion-best-practices",
+          "totalComponents": 11,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "ruvnet/ruflo",
+          "totalComponents": 47,
+          "componentsAt49_9Cap": 0,
+          "sampleAtCap": []
+        },
+        {
+          "suiteRef": "t3dotgg/tstack",
+          "totalComponents": 10,
+          "componentsAt49_9Cap": 2,
+          "sampleAtCap": [
+            "t3dotgg/file-pr",
+            "t3dotgg/leaving-pr-comments"
+          ]
+        }
+      ]
+    },
+    "issue2276GarrytanBreadth": {
+      "totalGarrytanSkills": 117,
+      "bySuiteRef": {
+        "garrytan/gbrain": 69,
+        "garrytan/gstack": 46,
+        "null": 2
+      },
+      "byLevel": {
+        "2★": 107,
+        "3★": 8,
+        "4★": 1,
+        "5★": 1
+      },
+      "genericBucketsSpanned": 61,
+      "multiSiblingBucketsCount": 30,
+      "multiSiblingBuckets": {
+        "automated-testing": [
+          "garrytan/health",
+          "garrytan/smoke-test",
+          "garrytan/testing"
+        ],
+        "browser-control": [
+          "garrytan/browse",
+          "garrytan/open-gstack-browser",
+          "garrytan/setup-browser-cookies"
+        ],
+        "code-review-pipeline": [
+          "garrytan/plan-eng-review",
+          "garrytan/review"
+        ],
+        "concept-synthesis": [
+          "garrytan/concept-synthesis",
+          "garrytan/idea-lineage"
+        ],
+        "context-compression": [
+          "garrytan/context-audit",
+          "garrytan/context-restore",
+          "garrytan/context-save"
+        ],
+        "deployment-automation": [
+          "garrytan/land-and-deploy",
+          "garrytan/setup-deploy"
+        ],
+        "document-analyst": [
+          "garrytan/article-enrichment",
+          "garrytan/book-mirror",
+          "garrytan/strategic-reading"
+        ],
+        "document-editing": [
+          "garrytan/document-generate",
+          "garrytan/document-release"
+        ],
+        "e2e-testing": [
+          "garrytan/qa",
+          "garrytan/qa-only"
+        ],
+        "evaluate-output": [
+          "garrytan/benchmark",
+          "garrytan/plan-ceo-review"
+        ],
+        "format-output": [
+          "garrytan/brain-pdf",
+          "garrytan/make-pdf"
+        ],
+        "grounding": [
+          "garrytan/academic-verify",
+          "garrytan/fact-check"
+        ],
+        "guardrails": [
+          "garrytan/careful",
+          "garrytan/data-loss-gate",
+          "garrytan/freeze",
+          "garrytan/guard",
+          "garrytan/resolve-before-asking",
+          "garrytan/unfreeze"
+        ],
+        "knowledge-harvest": [
+          "garrytan/archive-crawler",
+          "garrytan/blog-ingest",
+          "garrytan/bulk-ingestion",
+          "garrytan/cold-start",
+          "garrytan/idea-ingest",
+          "garrytan/media-ingest",
+          "garrytan/two-tier-extraction"
+        ],
+        "knowledge-management": [
+          "garrytan/brain-ingest-gate",
+          "garrytan/brain-link-discipline",
+          "garrytan/brain-ops",
+          "garrytan/brain-taxonomist",
+          "garrytan/eiirp",
+          "garrytan/repo-architecture",
+          "garrytan/setup-gbrain",
+          "garrytan/sync-gbrain"
+        ],
+        "mcp-integration": [
+          "garrytan/chat-connectors",
+          "garrytan/mcp-access",
+          "garrytan/pair-agent"
+        ],
+        "personal-knowledge-management": [
+          "garrytan/capture",
+          "garrytan/conversation-archive",
+          "garrytan/meeting-ingestion",
+          "garrytan/signal-detector"
+        ],
+        "postgres-best-practices": [
+          "garrytan/db-repair",
+          "garrytan/postgres-adopt"
+        ],
+        "project-management": [
+          "garrytan/daily-task-manager",
+          "garrytan/landing-report"
+        ],
+        "prompt-optimization": [
+          "garrytan/plan-tune",
+          "garrytan/skill-optimizer"
+        ],
+        "research": [
+          "garrytan/data-research",
+          "garrytan/perplexity-research",
+          "garrytan/research-compendium"
+        ],
+        "route-intent": [
+          "garrytan/functional-area-resolver",
+          "garrytan/ingest"
+        ],
+        "schema-design": [
+          "garrytan/schema-author",
+          "garrytan/schema-unify"
+        ],
+        "skill-authoring": [
+          "garrytan/skill-creator",
+          "garrytan/skillify",
+          "garrytan/skillpack-harvest"
+        ],
+        "skill-performance-benchmarking": [
+          "garrytan/benchmark-models",
+          "garrytan/skill-autobench"
+        ],
+        "systematic-debugging": [
+          "garrytan/investigate",
+          "garrytan/measure-before-you-fix"
+        ],
+        "ux-audit": [
+          "garrytan/devex-review",
+          "garrytan/plan-design-review",
+          "garrytan/plan-devex-review"
+        ],
+        "workflow-automation": [
+          "garrytan/cron-scheduler",
+          "garrytan/webhook-transforms"
+        ],
+        "workspace-automation": [
+          "garrytan/daily-task-prep",
+          "garrytan/gstack-upgrade"
+        ],
+        "write-report": [
+          "garrytan/briefing",
+          "garrytan/reports",
+          "garrytan/retro"
+        ]
+      },
+      "placeholderBodyStubsCount": 70
+    },
+    "structuralProposals": {
+      "groundedIn": "November 2026 801-record corpus (318 generic nodes, 483 named skills)",
+      "semanticFusionProposals": [
+        {
+          "proposedGenericId": "visual-design-quality-loop",
+          "proposedName": "Visual Design Quality Loop",
+          "type": "fusion",
+          "prerequisites": [
+            "design-generation",
+            "ui-audit",
+            "ux-audit"
+          ],
+          "rationale": "Addresses the single most crowded non-bio cluster in the November 2026 corpus: design-generation (10 implementations), ui-audit (5 implementations), and ux-audit (5 implementations). Composes generative frontend styling (pbakaus/impeccable, leonxlnx/cook) with heuristic & animation critique (martin-stepanoski/nielsen-heuristics-audit, emilkowalski/review-animations).",
+          "candidateNamedImplementations": [
+            "pbakaus/impeccable",
+            "leonxlnx/cook",
+            "emilkowalski/review-animations",
+            "martin-stepanoski/nielsen-heuristics-audit"
+          ],
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "multi-platform-agent-research",
+          "proposedName": "Multi-Platform Agent Research",
+          "type": "fusion",
+          "prerequisites": [
+            "web-search",
+            "web-scrape",
+            "browser-control",
+            "x-twitter-automation"
+          ],
+          "rationale": "Resolves the brand/implementation-coupled 'agent-reach' generic bucket (currently holding panniantong/agent-reach, 3★ TM 260.83 A) by composing web search/scraping, CDP browser control (browser-use/browser-harness), and social feed retrieval into one abstract fusion capability.",
+          "candidateNamedImplementations": [
+            "panniantong/agent-reach",
+            "firecrawl/firecrawl-skills",
+            "browser-use/browser-harness"
+          ],
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "automated-pr-quality-gate",
+          "proposedName": "Automated PR Quality Gate",
+          "type": "fusion",
+          "prerequisites": [
+            "code-review-pipeline",
+            "automated-testing",
+            "e2e-testing",
+            "security-audit"
+          ],
+          "rationale": "Bridges the November 2026 PR-lifecycle additions (t3dotgg/tstack 'pr-lifecycle-orchestration', langgenius/{backend-code-review,frontend-testing,e2e-cucumber-playwright} in PR #2524, garrytan/{review,qa,cso}) with pre-merge verification and security auditing.",
+          "candidateNamedImplementations": [
+            "t3dotgg/tstack",
+            "garrytan/review",
+            "langgenius/e2e-cucumber-playwright"
+          ],
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "scientific-target-discovery",
+          "proposedName": "Scientific Target Discovery",
+          "type": "fusion",
+          "prerequisites": [
+            "genomic-data-retrieval",
+            "proteomic-data-retrieval",
+            "clinical-data-retrieval",
+            "scientific-literature-retrieval"
+          ],
+          "rationale": "Consolidates the 35 google-deepmind/* awakened skills clustered across genomic-data-retrieval (9), scientific-literature-retrieval (5), clinical-data-retrieval (4), and proteomic-data-retrieval (4) with k-dense-ai/* bioinformatics modeling into a cohesive multi-database target-discovery workflow.",
+          "candidateNamedImplementations": [
+            "google-deepmind/opentargets-database",
+            "google-deepmind/alphafold-database-fetch-and-analyze",
+            "k-dense-ai/deepchem"
+          ],
+          "status": "held"
+        }
+      ],
+      "newGenericProposals": [
+        {
+          "proposedGenericId": "agentic-web-extraction",
+          "proposedName": "Agentic Web Extraction",
+          "type": "fusion",
+          "prerequisites": [
+            "web-scrape",
+            "web-search",
+            "browser-control",
+            "agent-environment-setup",
+            "literature-search"
+          ],
+          "replacesBrandCoupledNode": "firecrawl",
+          "rationale": "Vendor-neutral supersession of brand-coupled 'firecrawl' node (META §1), preserving its 5-prerequisite topology for firecrawl/firecrawl-skills.",
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "relational-database-optimization",
+          "proposedName": "Relational Database Optimization",
+          "type": "basic",
+          "prerequisites": [],
+          "replacesBrandCoupledNode": "postgres-best-practices",
+          "rationale": "Vendor-neutral supersession of brand-coupled 'postgres-best-practices' (META §1), covering garrytan/db-repair, garrytan/postgres-adopt, and supabase/supabase-postgres-best-practices.",
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "managed-baas-platform",
+          "proposedName": "Managed Backend-as-a-Service Platform",
+          "type": "basic",
+          "prerequisites": [],
+          "replacesBrandCoupledNode": "supabase",
+          "rationale": "Vendor-neutral supersession of brand-coupled 'supabase' node (META §1), covering supabase/supabase.",
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "component-ui-performance",
+          "proposedName": "Component UI Performance",
+          "type": "basic",
+          "prerequisites": [],
+          "replacesBrandCoupledNode": "react-performance-optimization",
+          "rationale": "Vendor-neutral supersession of brand-coupled 'react-performance-optimization' node (META §1), covering vercel-labs/vercel-react-best-practices.",
+          "status": "held"
+        },
+        {
+          "proposedGenericId": "developer-workflow-utilities",
+          "proposedName": "Developer Workflow Utilities",
+          "type": "fusion",
+          "prerequisites": [
+            "guardrails",
+            "refactor-code",
+            "skill-authoring"
+          ],
+          "replacesBrandCoupledNode": "mattpocock-misc",
+          "rationale": "Vendor/contributor-neutral supersession of unflagged contributor-coupled node 'mattpocock-misc' (META §1).",
+          "status": "held"
+        }
+      ]
+    }
+  },
+  "applyEligible": [
+    {
+      "id": "APPLY-ADJ-152",
+      "target": "ruvnet/ruflo",
+      "category": "deferred-2262-benchmark-cleanup",
+      "action": "Remove unregistered vendor-claim benchmark-result row 3 via `gaia dev rm-evidence ruvnet/ruflo --source ...` (re-add repo row 0 if same URL, or surgical row-3 removal via canonical CLI)",
+      "before": {
+        "tm": 175.34,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★"
+      },
+      "after": {
+        "tm": 175.34,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "note": "Warning: `gaia dev rm-evidence --source` removes ALL entries at a URL (CLAUDE.md §Curation Guidelines), and row 0 (repo) shares https://github.com/ruvnet/ruflo — use caution/re-ingest row 0 in same CLI transaction if using rm-evidence."
+    },
+    {
+      "id": "APPLY-ADJ-090",
+      "target": "knowledge-graph-build",
+      "category": "deferred-2262-generic-retype",
+      "action": "Retype row 2 (https://arxiv.org/abs/2408.03910) from benchmark-result to arxiv and correct note attribution",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "dependents": {
+          "garrytan/citation-graph-ingest": {
+            "tm": 49.9,
+            "grade": "C",
+            "level": "2★"
+          },
+          "safishamsi/graphify": {
+            "tm": 318.14,
+            "grade": "S",
+            "level": "5★"
+          }
+        }
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "dependents": {
+          "garrytan/citation-graph-ingest": {
+            "tm": 49.9,
+            "grade": "C",
+            "level": "2★"
+          },
+          "safishamsi/graphify": {
+            "tm": 318.14,
+            "grade": "S",
+            "level": "5★"
+          }
+        },
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__ask-matt",
+      "target": "mattpocock/ask-matt",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [0], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md shared across indices [(0, None), (1, 'repo-own'), (3, 'repo-own')]; url=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt shared across indices [(2, 'self-attestation'), (4, 'self-attestation')]).",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md shared across indices [(0, None), (1, 'repo-own'), (3, 'repo-own')]; url=https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt shared across indices [(2, 'self-attestation'), (4, 'self-attestation')]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__codebase-design",
+      "target": "mattpocock/codebase-design",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__diagnosing-bugs",
+      "target": "mattpocock/diagnosing-bugs",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__domain-modeling",
+      "target": "mattpocock/domain-modeling",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__git-guardrails-claude-code",
+      "target": "mattpocock/git-guardrails-claude-code",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__grilling",
+      "target": "mattpocock/grilling",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__implement",
+      "target": "mattpocock/implement",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__migrate-to-shoehorn",
+      "target": "mattpocock/migrate-to-shoehorn",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/misc/migrate-to-shoehorn/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__resolving-merge-conflicts",
+      "target": "mattpocock/resolving-merge-conflicts",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__scaffold-exercises",
+      "target": "mattpocock/scaffold-exercises",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/misc/scaffold-exercises/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__setup-pre-commit",
+      "target": "mattpocock/setup-pre-commit",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/misc/setup-pre-commit/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__teach",
+      "target": "mattpocock/teach",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 44.48,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 44.48,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-mattpocock__writing-for-agents",
+      "target": "mattpocock/writing-for-agents",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "Remove redundant untyped row 0 (https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md) or assign explicit non-scoring metadata; note mattpocock/* shares URL with repo-own row 1 so re-preserve row 1 if using rm-evidence",
+      "before": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★"
+      },
+      "after": {
+        "tm": 41.0,
+        "grade": "C",
+        "storedLevel": "2★",
+        "publishedLevel": "2★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-ADJ179-obra__brainstorming",
+      "target": "obra/brainstorming",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [4], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]).",
+      "before": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★"
+      },
+      "after": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__executing-plans",
+      "target": "obra/executing-plans",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [4], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]).",
+      "before": {
+        "tm": 95.15,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★"
+      },
+      "after": {
+        "tm": 95.15,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__subagent-driven-development",
+      "target": "obra/subagent-driven-development",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [6], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(5, 'social-signal'), (6, None)]).",
+      "before": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★"
+      },
+      "after": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(5, 'social-signal'), (6, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__systematic-debugging",
+      "target": "obra/systematic-debugging",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [3], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(2, 'social-signal'), (3, None)]).",
+      "before": {
+        "tm": 65.15,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★"
+      },
+      "after": {
+        "tm": 65.15,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(2, 'social-signal'), (3, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__using-git-worktrees",
+      "target": "obra/using-git-worktrees",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [6], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(5, 'social-signal'), (6, None)]).",
+      "before": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★"
+      },
+      "after": {
+        "tm": 117.65,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(5, 'social-signal'), (6, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__verification-before-completion",
+      "target": "obra/verification-before-completion",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [4], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]).",
+      "before": {
+        "tm": 97.81,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★"
+      },
+      "after": {
+        "tm": 97.81,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(3, 'social-signal'), (4, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-ADJ179-obra__writing-plans",
+      "target": "obra/writing-plans",
+      "category": "deferred-2262-untyped-row-cleanup",
+      "action": "MUST use index-targeted removal (`--index` on untyped index [7], NEVER `gaia dev rm-evidence --source`) and preserve/reappraise every sibling row sharing the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(6, 'social-signal'), (7, None)]).",
+      "before": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★"
+      },
+      "after": {
+        "tm": 110.15,
+        "grade": "A",
+        "storedLevel": "4★",
+        "publishedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "hazardNote": "CRITICAL CLI HAZARD (Terra F1): `gaia dev rm-evidence --source` deletes ALL entries matching the URL (url=https://www.youtube.com/watch?v=6YltXh12W-g shared across indices [(6, 'social-signal'), (7, None)]), which for obra/brainstorming would drop TM 110.15/A -> 81.00/B."
+    },
+    {
+      "id": "APPLY-BENCH-firecrawl__firecrawl-skills",
+      "target": "firecrawl/firecrawl-skills",
+      "category": "unregistered-benchmark-cleanup",
+      "action": "Remove unregistered benchmark-result row 1 via index-targeted removal (`--index 1`, zero TM change: 72.86 B -> 72.86 B, Δ 0.0). Do NOT retype to self-attestation in Phase 2.3 (retyping changes TM 72.86 -> 77.86, non-zero delta, separated as a distinct candidate).",
+      "before": {
+        "tm": 72.86,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★"
+      },
+      "after": {
+        "tm": 72.86,
+        "grade": "B",
+        "storedLevel": "3★",
+        "publishedLevel": "3★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "alternativeRetypeSelfAttestation": {
+        "tm": 77.86,
+        "grade": "B",
+        "tmDelta": 5.0,
+        "excludedFromZeroDeltaBatch": true
+      }
+    },
+    {
+      "id": "APPLY-NOTES-pbakaus__impeccable-r0",
+      "target": "pbakaus/impeccable",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['elite'] in named evidence[0].notes to neutral factual wording",
+      "before": {
+        "tm": 171.27,
+        "grade": "A",
+        "storedLevel": "4★"
+      },
+      "after": {
+        "tm": 171.27,
+        "grade": "A",
+        "storedLevel": "4★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-code-explain-r0",
+      "target": "code-explain",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-few-shot-learning-r0",
+      "target": "few-shot-learning",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-fine-tune-r1",
+      "target": "fine-tune",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['state-of-the-art'] in generic evidence[1].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-image-caption-r0",
+      "target": "image-caption",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-issue-triage-r1",
+      "target": "issue-triage",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['high-quality'] in generic evidence[1].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "indirectOverlapPr2524Dependents": [
+        "gaiabot/gaia-triage"
+      ],
+      "note": "Generic node note-only cleanup (Δ 0.0 TM/grade); indirect PR #2524 dependent gaiabot/gaia-triage unaffected in TM/grade."
+    },
+    {
+      "id": "APPLY-NOTES-optical-character-recognition-r0",
+      "target": "optical-character-recognition",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-sentiment-analysis-r0",
+      "target": "sentiment-analysis",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "publishedLevel": null
+      },
+      "after": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "publishedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-sentiment-analysis-r1",
+      "target": "sentiment-analysis",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[1].notes to neutral factual wording",
+      "before": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "publishedLevel": null
+      },
+      "after": {
+        "tm": 180.1,
+        "grade": "A",
+        "storedLevel": null,
+        "publishedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-text-to-speech-r0",
+      "target": "text-to-speech",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-time-series-forecasting-r1",
+      "target": "time-series-forecasting",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[1].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-vision-qa-r0",
+      "target": "vision-qa",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['high-quality'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-mcp-server-creation-r0",
+      "target": "mcp-server-creation",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['high-quality'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false,
+      "indirectOverlapPr2524Dependents": [
+        "sickn33/mcp-builder"
+      ],
+      "note": "Generic node note-only cleanup (Δ 0.0 TM/grade); indirect PR #2524 dependent sickn33/mcp-builder unaffected in TM/grade."
+    },
+    {
+      "id": "APPLY-NOTES-ontology-alignment-r2",
+      "target": "ontology-alignment",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['gold standard'] in generic evidence[2].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-NOTES-real-time-voice-assistant-r0",
+      "target": "real-time-voice-assistant",
+      "category": "subjective-wording-notes-hygiene",
+      "action": "Rephrase subjective terms ['sota'] in generic evidence[0].notes to neutral factual wording",
+      "before": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null
+      },
+      "after": {
+        "genericTm": 0.0,
+        "genericGrade": "ungraded",
+        "storedLevel": null,
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    },
+    {
+      "id": "APPLY-LINK-yonatangross__rag-retrieval",
+      "target": "yonatangross/rag-retrieval",
+      "category": "liveness-moved-upstream-repoint",
+      "action": "Update links.github via `gaia dev update-named yonatangross/rag-retrieval --github-link https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md`",
+      "before": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1★",
+        "publishedLevel": "1★"
+      },
+      "after": {
+        "tm": 0.0,
+        "grade": "ungraded",
+        "storedLevel": "1★",
+        "publishedLevel": "1★",
+        "tmDelta": 0.0
+      },
+      "frozen": false,
+      "overlapPr2524": false
+    }
+  ],
+  "humanGatedHolds": [
+    {
+      "id": "HOLD-001",
+      "target": "majiayu000/edge-model-compression",
+      "category": "unbacked-star-demotion",
+      "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": "registry/named/majiayu000/edge-model-compression.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-002",
+      "target": "kishorkukreja/inventory-optimization",
+      "category": "unbacked-star-demotion",
+      "current": "2★ stored (clamped 1★ published), TM 13.31 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": "registry/named/kishorkukreja/inventory-optimization.md: ceiling-exceeded calibration drift; TM 13.31 < 20.0 Grade C floor",
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-003",
+      "target": "jpoutrin/create-plugin",
+      "category": "unbacked-star-demotion",
+      "current": "2★ stored (clamped 1★ published), TM 7.14 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": "registry/named/jpoutrin/create-plugin.md: ceiling-exceeded calibration drift; TM 7.14 < 20.0 Grade C floor",
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-004",
+      "target": "cis2042/product-design-harness",
+      "category": "unbacked-star-demotion",
+      "current": "2★ stored (clamped 1★ published), TM 9.76 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": "registry/named/cis2042/product-design-harness.md: ceiling-exceeded calibration drift; TM 9.76 < 20.0 Grade C floor",
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-005",
+      "target": "yylo-dev/plan-ledger-tasks-yylo",
+      "category": "unbacked-star-demotion",
+      "current": "2★ stored (clamped 1★ published), TM 0.00 (ungraded)",
+      "proposed": "Demote stored level 2★ -> 1★ (or ingest independent evidence) after Class C review",
+      "evidence": "registry/named/yylo-dev/plan-ledger-tasks-yylo.md: trust_evidence_gap (#2201); TM 0.00 < 20.0 Grade C floor",
+      "whyHeld": "Yggdrasil IV & P2-META §3 forbid unapproved demotions; requires Founder Class C decision.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-006",
+      "target": "browser-use/browser-harness",
+      "category": "tolerated-promotion-candidate",
+      "current": "3★, TM 118.59 (A)",
+      "proposed": "Calibrate 3★ -> 4★",
+      "evidence": "registry/named/browser-use/browser-harness.md: TM 118.59, grade A",
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-007",
+      "target": "emilkowalski/apple-design",
+      "category": "tolerated-promotion-candidate",
+      "current": "2★, TM 129.67 (A)",
+      "proposed": "Calibrate 2★ -> 4★ (after resolving ['star-gate'])",
+      "evidence": "registry/named/emilkowalski/apple-design.md: TM 129.67, grade A; unmet gates: ['star-gate']",
+      "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-008",
+      "target": "emilkowalski/emil-design-eng",
+      "category": "tolerated-promotion-candidate",
+      "current": "2★, TM 129.67 (A)",
+      "proposed": "Calibrate 2★ -> 4★ (after resolving ['star-gate'])",
+      "evidence": "registry/named/emilkowalski/emil-design-eng.md: TM 129.67, grade A; unmet gates: ['star-gate']",
+      "whyHeld": "blocked by preflight gates ['star-gate']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-009",
+      "target": "k-dense-ai/deepchem",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 111.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": "registry/named/k-dense-ai/deepchem.md: TM 111.00, grade A",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-010",
+      "target": "k-dense-ai/pymc",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 120.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": "registry/named/k-dense-ai/pymc.md: TM 120.00, grade A",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-011",
+      "target": "k-dense-ai/pytorch-lightning",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 41.00 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": "registry/named/k-dense-ai/pytorch-lightning.md: TM 41.00, grade C",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-012",
+      "target": "k-dense-ai/qiskit",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 48.96 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": "registry/named/k-dense-ai/qiskit.md: TM 48.96, grade C",
+      "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-013",
+      "target": "k-dense-ai/scanpy",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": "registry/named/k-dense-ai/scanpy.md: TM 50.00, grade B",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-014",
+      "target": "k-dense-ai/stable-baselines3",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": "registry/named/k-dense-ai/stable-baselines3.md: TM 50.00, grade B",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-015",
+      "target": "k-dense-ai/torch-geometric",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 111.00 (A)",
+      "proposed": "Calibrate 1★ -> 4★",
+      "evidence": "registry/named/k-dense-ai/torch-geometric.md: TM 111.00, grade A",
+      "whyHeld": "held under Tier 4 product-attribution + 51-char placeholder body; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-016",
+      "target": "k-dense-ai/transformers",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 50.00 (B)",
+      "proposed": "Calibrate 1★ -> 3★",
+      "evidence": "registry/named/k-dense-ai/transformers.md: TM 50.00, grade B",
+      "whyHeld": "rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-017",
+      "target": "laravel/upgrade-laravel-v13",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 159.24 (A)",
+      "proposed": "Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link'])",
+      "evidence": "registry/named/laravel/upgrade-laravel-v13.md: TM 159.24, grade A; unmet gates: ['star-bar-blob-link']",
+      "whyHeld": "blocked by preflight gates ['star-bar-blob-link']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-018",
+      "target": "martin-stepanoski/nielsen-heuristics-audit",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 31.93 (C)",
+      "proposed": "Calibrate 1★ -> 2★",
+      "evidence": "registry/named/martin-stepanoski/nielsen-heuristics-audit.md: TM 31.93, grade C",
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-019",
+      "target": "mattpocock/tdd",
+      "category": "tolerated-promotion-candidate",
+      "current": "2★, TM 50.00 (B)",
+      "proposed": "Calibrate 2★ -> 3★",
+      "evidence": "registry/named/mattpocock/tdd.md: TM 50.00, grade B",
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-020",
+      "target": "panniantong/agent-reach",
+      "category": "tolerated-promotion-candidate",
+      "current": "3★, TM 260.83 (A)",
+      "proposed": "Calibrate 3★ -> 4★",
+      "evidence": "registry/named/panniantong/agent-reach.md: TM 260.83, grade A",
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-021",
+      "target": "pexp13/sentiment-analysis",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 126.07 (A)",
+      "proposed": "Calibrate 1★ -> 4★ (after resolving ['star-bar-blob-link', 'calibrate-status'])",
+      "evidence": "registry/named/pexp13/sentiment-analysis.md: TM 126.07, grade A; unmet gates: ['star-bar-blob-link', 'calibrate-status']",
+      "whyHeld": "blocked by preflight gates ['star-bar-blob-link', 'calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-022",
+      "target": "xquik-dev/hermes-tweet",
+      "category": "tolerated-promotion-candidate",
+      "current": "1★, TM 42.47 (C)",
+      "proposed": "Calibrate 1★ -> 2★ (after resolving ['calibrate-status'])",
+      "evidence": "registry/named/xquik-dev/hermes-tweet.md: TM 42.47, grade C; unmet gates: ['calibrate-status']",
+      "whyHeld": "blocked by preflight gates ['calibrate-status']; rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-023",
+      "target": "zhaoxuya520/reverse-skill",
+      "category": "tolerated-promotion-candidate",
+      "current": "2★, TM 127.37 (A)",
+      "proposed": "Calibrate 2★ -> 4★",
+      "evidence": "registry/named/zhaoxuya520/reverse-skill.md: TM 127.37, grade A",
+      "whyHeld": "overlaps PR #2524 (13-skill hold); rank promotions cross star gates and require Founder/L4 approval (Lead Adjustment #3)",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-024",
+      "target": "google-deepmind/pymol",
+      "category": "product-attribution",
+      "current": "1★ (awakened), TM 10.82, bodyLen=5728",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/google-deepmind/pymol.md: Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-025",
+      "target": "google-deepmind/uniprot-database",
+      "category": "product-attribution",
+      "current": "1★ (awakened), TM 10.82, bodyLen=11918",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/google-deepmind/uniprot-database.md: Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-026",
+      "target": "k-dense-ai/rdkit",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 5.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/rdkit.md: Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-027",
+      "target": "k-dense-ai/deepchem",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 111.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/deepchem.md: Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-028",
+      "target": "k-dense-ai/pymc",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 120.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/pymc.md: Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-029",
+      "target": "k-dense-ai/pytorch-lightning",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 41.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/pytorch-lightning.md: Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-030",
+      "target": "k-dense-ai/scanpy",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 50.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/scanpy.md: Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-031",
+      "target": "k-dense-ai/scvi-tools",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 5.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/scvi-tools.md: Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-032",
+      "target": "k-dense-ai/stable-baselines3",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 50.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/stable-baselines3.md: Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-033",
+      "target": "k-dense-ai/torch-geometric",
+      "category": "product-attribution",
+      "current": "1★ (named), TM 111.0, bodyLen=51",
+      "proposed": "Add maker attribution in body/evidence and enrich placeholder body, or reclassify/demote per #1766/#1801/#1803 bar",
+      "evidence": "registry/named/k-dense-ai/torch-geometric.md: Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
+      "whyHeld": "Tier 4 product-coupled attribution & reclassification/body authoring requires human/maintainer curation review.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-034",
+      "target": "mattpocock/engineering",
+      "category": "star-bar-suite-exemption",
+      "current": "4★ suite capstone (suiteComponents=14, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4); clean 2/14 directory links.github to SKILL.md blob; fix run_meta_sweep.py exemption",
+      "evidence": "registry/named/mattpocock/engineering.md: 12/14 suiteComponents have SKILL.md blob links.github; 2/14 (mattpocock/prototype, mattpocock/setup-matt-pocock-skills) have directory links.github with SKILL.md blob in evidence[0].source",
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-035",
+      "target": "mattpocock/productivity",
+      "category": "star-bar-suite-exemption",
+      "current": "4★ suite capstone (suiteComponents=6, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": "registry/named/mattpocock/productivity.md: all 6 suiteComponents carry blob/ links.github URLs",
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-036",
+      "target": "mattpocock/misc",
+      "category": "star-bar-suite-exemption",
+      "current": "4★ suite capstone (suiteComponents=4, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": "registry/named/mattpocock/misc.md: all 4 suiteComponents carry blob/ links.github URLs",
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-037",
+      "target": "gsd-build/get-shit-done",
+      "category": "star-bar-suite-exemption",
+      "current": "4★ suite capstone (suiteComponents=5, links.github=None)",
+      "proposed": "Retain 4★ with NO Star Bar demotion (META §2.4 exempts suites with linked components); fix run_meta_sweep.py exemption; for gsd-build/get-shit-done add upstream.repo watcher fallback",
+      "evidence": "registry/named/gsd-build/get-shit-done.md: all 5 suiteComponents carry blob/ links.github URLs",
+      "whyHeld": "Refuted as Star Bar violation; held to prevent automated false-positive demotion and route watcher fallback cleanly.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-038",
+      "target": "firecrawl",
+      "category": "brand-coupled-generic",
+      "current": "Generic node 'firecrawl' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'agentic-web-extraction' (META §1)",
+      "evidence": "registry/nodes/fusion/firecrawl.json: Generic skill node 'firecrawl' is brand-coupled to vendor/product 'firecrawl'",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-039",
+      "target": "postgres-best-practices",
+      "category": "brand-coupled-generic",
+      "current": "Generic node 'postgres-best-practices' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'relational-database-optimization' (META §1)",
+      "evidence": "registry/nodes/basic/postgres-best-practices.json: Generic skill node 'postgres-best-practices' is brand-coupled to vendor/product 'postgres'",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-040",
+      "target": "supabase",
+      "category": "brand-coupled-generic",
+      "current": "Generic node 'supabase' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'managed-baas-platform' (META §1)",
+      "evidence": "registry/nodes/basic/supabase.json: Generic skill node 'supabase' is brand-coupled to vendor/product 'supabase'",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-041",
+      "target": "react-performance-optimization",
+      "category": "brand-coupled-generic",
+      "current": "Generic node 'react-performance-optimization' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'component-ui-performance' (META §1)",
+      "evidence": "registry/nodes/basic/react-performance-optimization.json: Generic skill node 'react-performance-optimization' is brand-coupled to vendor/product 'react'",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-042",
+      "target": "google-workspace-automation",
+      "category": "brand-coupled-generic-unflagged",
+      "current": "Generic node 'google-workspace-automation' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'cloud-productivity-suite' (META §1)",
+      "evidence": "registry/nodes/basic/google-workspace-automation.json: brand/contributor token 'google' missed by run_meta_sweep.py allowlist",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-043",
+      "target": "mattpocock-misc",
+      "category": "brand-coupled-generic-unflagged",
+      "current": "Generic node 'mattpocock-misc' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'developer-workflow-utilities' (META §1)",
+      "evidence": "registry/nodes/basic/mattpocock-misc.json: brand/contributor token 'mattpocock (contributor handle)' missed by run_meta_sweep.py allowlist",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-044",
+      "target": "transactional-email-resend",
+      "category": "brand-coupled-generic-unflagged",
+      "current": "Generic node 'transactional-email-resend' (basic)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'transactional-email-delivery' (META §1)",
+      "evidence": "registry/nodes/basic/transactional-email-resend.json: brand/contributor token 'resend' missed by run_meta_sweep.py allowlist",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-045",
+      "target": "x-twitter-automation",
+      "category": "brand-coupled-generic-unflagged",
+      "current": "Generic node 'x-twitter-automation' (fusion)",
+      "proposed": "Rename/supersede with vendor-neutral capability 'social-feed-automation' (META §1)",
+      "evidence": "registry/nodes/fusion/x-twitter-automation.json: brand/contributor token 'x / twitter' missed by run_meta_sweep.py allowlist",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-046",
+      "target": "agent-reach",
+      "category": "brand-coupled-generic-unflagged",
+      "current": "Generic node 'agent-reach' (basic)",
+      "proposed": "Create vendor-neutral capability 'multi-platform-social-retrieval' (META §1); split generic creation from migrating child panniantong/agent-reach until PR #2524 lands",
+      "evidence": "registry/nodes/basic/agent-reach.json: brand/contributor token 'agent-reach (skill-specific)' missed by run_meta_sweep.py allowlist",
+      "whyHeld": "Generic taxonomy renames/supersessions require L4/Founder approval; child panniantong/agent-reach is one of 13 PR #2524 files (indirect #2524 dependency).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false,
+      "indirectOverlapPr2524": true
+    },
+    {
+      "id": "HOLD-047",
+      "target": "framework-upgrade",
+      "category": "champion-cluster",
+      "current": "Derived Champion: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "proposed": "Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit champion/origin",
+      "evidence": "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",
+      "whyHeld": "Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-048",
+      "target": "langgenius/frontend-code-review",
+      "category": "liveness-404-structural",
+      "current": "1★ awakened, links.github 404 (removed from langgenius/dify@main)",
+      "proposed": "Hold for PR #2524 resolution (freeze vs remove)",
+      "evidence": "registry/named/langgenius/frontend-code-review.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-049",
+      "target": "trailhq/graft",
+      "category": "liveness-404-structural",
+      "current": "4★ named, links.github 404 (repo renamed trailhq/Graft -> trailhq/Trail-Code; .claude/skills/graft/SKILL.md removed)",
+      "proposed": "Evaluate relink to Trail-Code fixture/successor vs freeze; 4★ Star Bar review",
+      "evidence": "registry/named/trailhq/graft.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-050",
+      "target": "garrytan/cso",
+      "category": "liveness-404-structural",
+      "current": "2★ named (suiteRef garrytan/gstack), blob/main/cso/SKILL.md 404 (exists at synced tag v1.91.318.0)",
+      "proposed": "Pin links.github to synced tag v1.91.318.0 or freeze on next gstack upstream sync",
+      "evidence": "registry/named/garrytan/cso.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-051",
+      "target": "mbtiongson1/gaia-wiki-sync",
+      "category": "liveness-404-structural",
+      "current": "1★ named, links.github 404 (deleted locally in b91e933ba)",
+      "proposed": "Freeze deprecated local skill via `gaia dev freeze`",
+      "evidence": "registry/named/mbtiongson1/gaia-wiki-sync.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-052",
+      "target": "mbtiongson1/gaia-integrity",
+      "category": "liveness-404-structural",
+      "current": "1★ named, links.github 404 (deleted locally in b91e933ba)",
+      "proposed": "Freeze removed local skill via `gaia dev freeze`",
+      "evidence": "registry/named/mbtiongson1/gaia-integrity.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-053",
+      "target": "mattpocock/resolving-merge-conflicts",
+      "category": "liveness-404-structural",
+      "current": "2★ named, links.github & evidence 404 (moved to docs/engineering/resolving-merge-conflicts.md)",
+      "proposed": "Freeze or repoint after confirming upstream deprecation",
+      "evidence": "registry/named/mattpocock/resolving-merge-conflicts.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-054",
+      "target": "gooseworks/browser-automation-notte",
+      "category": "liveness-404-structural",
+      "current": "1★ awakened, links.github 404 (absent in gooseworks-ai/goose-skills@main)",
+      "proposed": "Freeze or reject awakened intake candidate",
+      "evidence": "registry/named/gooseworks/browser-automation-notte.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-055",
+      "target": "huggingface/huggingface-llm-trainer",
+      "category": "liveness-404-structural",
+      "current": "1★ named, links.github 404 (absent in huggingface/skills@main)",
+      "proposed": "Freeze removed upstream skill via `gaia dev freeze`",
+      "evidence": "registry/named/huggingface/huggingface-llm-trainer.md: verified HTTP 404 in liveness/evidence-health.json + upstream GitHub tree check",
+      "whyHeld": "Freezing/reclassifying or resolving 4★ Star Bar requires Founder/Steward governance.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-056",
+      "target": "browser-use/browser-harness",
+      "category": "pr2524-overlap-benchmark-row",
+      "current": "3★ named, evidence[1] unregistered benchmark-result (BU Bench V1, 0.0 TM)",
+      "proposed": "Audit/retype unregistered benchmark-result row 1 after PR #2524 lands",
+      "evidence": "registry/named/browser-use/browser-harness.md#evidence[1]",
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-057",
+      "target": "mattpocock/tdd",
+      "category": "pr2524-overlap-adj179",
+      "current": "2★ named, evidence[0] untyped class=B row (0.0 TM)",
+      "proposed": "Remove redundant untyped row 0 (identical URL to repo-own row 1) after PR #2524 lands",
+      "evidence": "registry/named/mattpocock/tdd.md#evidence[0]",
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-058",
+      "target": "zhaoxuya520/reverse-skill",
+      "category": "pr2524-overlap-placeholder-body",
+      "current": "2★ named, 51-char placeholder body stub (and promotion-candidate to 4★)",
+      "proposed": "Author operational documentation and evaluate PR #2524 changes",
+      "evidence": "registry/named/zhaoxuya520/reverse-skill.md (bodyLen=51)",
+      "whyHeld": "Overlaps PR #2524 (13-skill hold); Phase 2.3 touches zero PR #2524 files.",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-059",
+      "target": "gaiabot/gaia-triage",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=issue-triage, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/gaiabot/gaia-triage.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-060",
+      "target": "langgenius/backend-code-review",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=code-review-pipeline, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/langgenius/backend-code-review.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-061",
+      "target": "langgenius/e2e-cucumber-playwright",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=e2e-testing, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/langgenius/e2e-cucumber-playwright.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-062",
+      "target": "langgenius/frontend-testing",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=automated-testing, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/langgenius/frontend-testing.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-063",
+      "target": "sickn33/ai-dev-jobs-mcp",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=mcp-integration, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/sickn33/ai-dev-jobs-mcp.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-064",
+      "target": "sickn33/mcp-builder",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=mcp-server-creation, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/sickn33/mcp-builder.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-065",
+      "target": "sickn33/n8n-mcp-tools-expert",
+      "category": "pr2524-overlap-custody",
+      "current": "1★ (awakened), gen=mcp-integration, ev=0",
+      "proposed": "Preserve custody for PR #2524 (dev/steward-continuation-2026-11-23)",
+      "evidence": "registry/named/sickn33/n8n-mcp-tools-expert.md: listed in PR #2524 13-skill overlap boundary",
+      "whyHeld": "PR #2524 Steward custody hold (Lead Adjustment #7).",
+      "overlapPr2524": true,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-066",
+      "target": "issue-2261-verified-contributor-intake",
+      "category": "deferred-2261-intake-policy",
+      "current": "46 awakened records on disk (35 google-deepmind/*, 5 langgenius/*, 3 sickn33/*, 1 gaiabot/*, 1 pexp13/*, 1 xquik-dev/*) + open intake backlog",
+      "proposed": "Ratify streamlined L4-by-exception & post-intake meta-audit cadence for verified upstream authors (#2261)",
+      "evidence": "docs/graph/named/index.json awaitingClassification=46; founder/reports/upstream-backlog-2026-11/PLAN.md P6",
+      "whyHeld": "Intake approval & L4 policy workflow (#2261) require Founder/L4 gate (P2-META §3).",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-067",
+      "target": "issue-2263-suite-cap-audit",
+      "category": "deferred-2263-suite-cap",
+      "current": "META §2.1a 49.9 TM SUITE_COMPONENT_REPOSITORY_CAP active; 292 suiteRef skills (21 frozen, 271 non-frozen); 128 components sit at 49.9 cap; simulating 50.0 all yields 128 non-frozen hypothetical changes + 14 frozen locked (142 total)",
+      "proposed": "Founder decision on whether to retain, adjust, or graduate the 49.9 TM shared-repository baseline cap (#2263)",
+      "evidence": "src/gaia_cli/trustMagnitude.py:96 SUITE_COMPONENT_REPOSITORY_CAP=49.9; META.md §2.1a; phase2-2-reconciliation.json (21 frozen suiteRef skills; vs 49.9 nonFrozenHypothetical/frozenLocked: 50.0 all=128/14, 50.0 canonical=135/14, 75.0=137/18, 100.0=141/18, uncapped=142/18)",
+      "whyHeld": "Any TM formula, cap, or threshold change requires explicit Founder ratification (P2-META §3).",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-068",
+      "target": "issue-2276-garrytan-suite-breadth-pruning",
+      "category": "deferred-2276-suite-pruning",
+      "current": "117 garrytan/* skills across 61 generic buckets (30 multi-sibling buckets; 70 placeholder body stubs; 69 in gbrain, 46 in gstack)",
+      "proposed": "Conduct Founder-gated suite pruning / merge-vs-split review for overlapping gbrain & gstack utility commands (#2276)",
+      "evidence": "structuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
+      "whyHeld": "Suite pruning merges/splits and GBrain methodology decisions require Founder/L4 gate (P2-META §3).",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-069",
+      "target": "visual-design-quality-loop",
+      "category": "structural-proposal-semantic-fusion",
+      "current": "No fused generic for prerequisites ['design-generation', 'ui-audit', 'ux-audit']",
+      "proposed": "Create fusion generic 'visual-design-quality-loop' (Visual Design Quality Loop)",
+      "evidence": "Addresses the single most crowded non-bio cluster in the November 2026 corpus: design-generation (10 implementations), ui-audit (5 implementations), and ux-audit (5 implementations). Composes generative frontend styling (pbakaus/impeccable, leonxlnx/cook) with heuristic & animation critique (martin-stepanoski/nielsen-heuristics-audit, emilkowalski/review-animations).",
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-070",
+      "target": "multi-platform-agent-research",
+      "category": "structural-proposal-semantic-fusion",
+      "current": "No fused generic for prerequisites ['web-search', 'web-scrape', 'browser-control', 'x-twitter-automation']",
+      "proposed": "Create fusion generic 'multi-platform-agent-research' (Multi-Platform Agent Research)",
+      "evidence": "Resolves the brand/implementation-coupled 'agent-reach' generic bucket (currently holding panniantong/agent-reach, 3★ TM 260.83 A) by composing web search/scraping, CDP browser control (browser-use/browser-harness), and social feed retrieval into one abstract fusion capability.",
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-071",
+      "target": "automated-pr-quality-gate",
+      "category": "structural-proposal-semantic-fusion",
+      "current": "No fused generic for prerequisites ['code-review-pipeline', 'automated-testing', 'e2e-testing', 'security-audit']",
+      "proposed": "Create fusion generic 'automated-pr-quality-gate' (Automated PR Quality Gate)",
+      "evidence": "Bridges the November 2026 PR-lifecycle additions (t3dotgg/tstack 'pr-lifecycle-orchestration', langgenius/{backend-code-review,frontend-testing,e2e-cucumber-playwright} in PR #2524, garrytan/{review,qa,cso}) with pre-merge verification and security auditing.",
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-072",
+      "target": "scientific-target-discovery",
+      "category": "structural-proposal-semantic-fusion",
+      "current": "No fused generic for prerequisites ['genomic-data-retrieval', 'proteomic-data-retrieval', 'clinical-data-retrieval', 'scientific-literature-retrieval']",
+      "proposed": "Create fusion generic 'scientific-target-discovery' (Scientific Target Discovery)",
+      "evidence": "Consolidates the 35 google-deepmind/* awakened skills clustered across genomic-data-retrieval (9), scientific-literature-retrieval (5), clinical-data-retrieval (4), and proteomic-data-retrieval (4) with k-dense-ai/* bioinformatics modeling into a cohesive multi-database target-discovery workflow.",
+      "whyHeld": "New generic/fusion taxonomy additions require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-073",
+      "target": "agentic-web-extraction",
+      "category": "structural-proposal-new-generic",
+      "current": "Brand/contributor-coupled generic 'firecrawl'",
+      "proposed": "Create vendor-neutral fusion generic 'agentic-web-extraction' and migrate children",
+      "evidence": "Vendor-neutral supersession of brand-coupled 'firecrawl' node (META §1), preserving its 5-prerequisite topology for firecrawl/firecrawl-skills.",
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-074",
+      "target": "relational-database-optimization",
+      "category": "structural-proposal-new-generic",
+      "current": "Brand/contributor-coupled generic 'postgres-best-practices'",
+      "proposed": "Create vendor-neutral basic generic 'relational-database-optimization' and migrate children",
+      "evidence": "Vendor-neutral supersession of brand-coupled 'postgres-best-practices' (META §1), covering garrytan/db-repair, garrytan/postgres-adopt, and supabase/supabase-postgres-best-practices.",
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-075",
+      "target": "managed-baas-platform",
+      "category": "structural-proposal-new-generic",
+      "current": "Brand/contributor-coupled generic 'supabase'",
+      "proposed": "Create vendor-neutral basic generic 'managed-baas-platform' and migrate children",
+      "evidence": "Vendor-neutral supersession of brand-coupled 'supabase' node (META §1), covering supabase/supabase.",
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-076",
+      "target": "component-ui-performance",
+      "category": "structural-proposal-new-generic",
+      "current": "Brand/contributor-coupled generic 'react-performance-optimization'",
+      "proposed": "Create vendor-neutral basic generic 'component-ui-performance' and migrate children",
+      "evidence": "Vendor-neutral supersession of brand-coupled 'react-performance-optimization' node (META §1), covering vercel-labs/vercel-react-best-practices.",
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    },
+    {
+      "id": "HOLD-077",
+      "target": "developer-workflow-utilities",
+      "category": "structural-proposal-new-generic",
+      "current": "Brand/contributor-coupled generic 'mattpocock-misc'",
+      "proposed": "Create vendor-neutral fusion generic 'developer-workflow-utilities' and migrate children",
+      "evidence": "Vendor/contributor-neutral supersession of unflagged contributor-coupled node 'mattpocock-misc' (META §1).",
+      "whyHeld": "New generic taxonomy additions & migrations require L4/Founder approval.",
+      "overlapPr2524": false,
+      "status": "held",
+      "autoApplied": false
+    }
+  ]
+}

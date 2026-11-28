@@ -1,0 +1,1119 @@
+{
+  "sourceCommit": "fda5d2723",
+  "checkoutCommit": "e3fbec3047f0f93ff9b0f97295fa9f4e9404cdf3",
+  "measuredAtUtc": "2026-11-27T22:35:03.585332Z",
+  "groupCounts": {
+    "unbacked-star-demotion": 5,
+    "tolerated-promotion-candidate-ready": 8,
+    "tolerated-promotion-candidate-gate-blocked": 5
+  },
+  "byHold": {
+    "HOLD-001": {
+      "id": "majiayu000/edge-model-compression",
+      "group": "unbacked-star-demotion",
+      "canonicalPath": "registry/named/majiayu000/edge-model-compression.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "edge-optimization",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 0.0,
+      "grade": "ungraded",
+      "storedTM": 0.0,
+      "storedGrade": "ungraded",
+      "status": "named",
+      "title": "Edge Model Compression",
+      "frozen": false,
+      "genericRef": "edge-optimization",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": null
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2505.01821",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
+          "type": "repo",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-002": {
+      "id": "kishorkukreja/inventory-optimization",
+      "group": "unbacked-star-demotion",
+      "canonicalPath": "registry/named/kishorkukreja/inventory-optimization.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "supply-chain-optimization",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 13.31,
+      "grade": "ungraded",
+      "storedTM": 13.31,
+      "storedGrade": "ungraded",
+      "status": "named",
+      "title": "Inventory Optimization",
+      "frozen": false,
+      "genericRef": "supply-chain-optimization",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": null
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2509.03673",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2503.14556",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
+          "type": "repo",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-003": {
+      "id": "jpoutrin/create-plugin",
+      "group": "unbacked-star-demotion",
+      "canonicalPath": "registry/named/jpoutrin/create-plugin.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "skill-authoring",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 7.14,
+      "grade": "ungraded",
+      "storedTM": 7.14,
+      "storedGrade": "ungraded",
+      "status": "named",
+      "title": "Create Plugin",
+      "frozen": false,
+      "genericRef": "skill-authoring",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": null
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2602.08004",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
+          "type": "repo",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-004": {
+      "id": "cis2042/product-design-harness",
+      "group": "unbacked-star-demotion",
+      "canonicalPath": "registry/named/cis2042/product-design-harness.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "product-design-review",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 9.76,
+      "grade": "ungraded",
+      "storedTM": 9.76,
+      "storedGrade": "ungraded",
+      "status": "named",
+      "title": "Product Design Harness",
+      "frozen": false,
+      "genericRef": "product-design-review",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": null
+        }
+      ]
+    },
+    "HOLD-005": {
+      "id": "yylo-dev/plan-ledger-tasks-yylo",
+      "group": "unbacked-star-demotion",
+      "canonicalPath": "registry/named/yylo-dev/plan-ledger-tasks-yylo.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "project-management",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 0.0,
+      "grade": "ungraded",
+      "storedTM": 0.0,
+      "storedGrade": "ungraded",
+      "status": "named",
+      "title": "Plan Ledger Tasks Yylo",
+      "frozen": false,
+      "genericRef": "project-management",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": null
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://hermes-agent.nousresearch.com/docs/skills",
+          "type": "repo",
+          "recordedGrade": "C"
+        }
+      ]
+    },
+    "HOLD-007": {
+      "id": "emilkowalski/apple-design",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "canonicalPath": "registry/named/emilkowalski/apple-design.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "design-generation",
+          "level": "2★",
+          "status": "named"
+        }
+      ],
+      "tm": 129.67,
+      "grade": "A",
+      "storedTM": 129.67,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "Apple Design",
+      "frozen": false,
+      "genericRef": "design-generation",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": "A"
+        }
+      ]
+    },
+    "HOLD-008": {
+      "id": "emilkowalski/emil-design-eng",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "canonicalPath": "registry/named/emilkowalski/emil-design-eng.md",
+      "storedLevel": "2★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "design-generation",
+          "level": "2★",
+          "status": "named"
+        }
+      ],
+      "tm": 129.67,
+      "grade": "A",
+      "storedTM": 129.67,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "Emil Design Eng",
+      "frozen": false,
+      "genericRef": "design-generation",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md",
+          "type": "github-stars-own",
+          "recordedGrade": "A"
+        }
+      ]
+    },
+    "HOLD-009": {
+      "id": "k-dense-ai/deepchem",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/deepchem.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "molecular-machine-learning",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 111.0,
+      "grade": "A",
+      "storedTM": 111.0,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "DeepChem Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "molecular-machine-learning",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/deepchem/deepchem",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/1703.00564",
+          "type": "arxiv",
+          "recordedGrade": null
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://doi.org/10.1039/c7sc02664a",
+          "type": "arxiv",
+          "recordedGrade": "S"
+        }
+      ]
+    },
+    "HOLD-010": {
+      "id": "k-dense-ai/pymc",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/pymc.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "probabilistic-programming",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 120.0,
+      "grade": "A",
+      "storedTM": 120.0,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "PyMC Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "probabilistic-programming",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2509.05877",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2407.04967",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md",
+          "type": "repo",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/pymc-devs/pymc",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://doi.org/10.7717/peerj-cs.1516",
+          "type": "peer-review",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/1111.4246",
+          "type": "arxiv",
+          "recordedGrade": "S"
+        }
+      ]
+    },
+    "HOLD-011": {
+      "id": "k-dense-ai/pytorch-lightning",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/pytorch-lightning.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "neural-training-orchestration",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 41.0,
+      "grade": "C",
+      "storedTM": 41.0,
+      "storedGrade": "C",
+      "status": "named",
+      "title": "PyTorch Lightning Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "neural-training-orchestration",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/Lightning-AI/pytorch-lightning",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-012": {
+      "id": "k-dense-ai/qiskit",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/qiskit.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "quantum-circuit-programming",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 48.96,
+      "grade": "C",
+      "storedTM": 48.96,
+      "storedGrade": "C",
+      "status": "named",
+      "title": "Qiskit Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "quantum-circuit-programming",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/1707.03429",
+          "type": "arxiv",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-013": {
+      "id": "k-dense-ai/scanpy",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/scanpy.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "single-cell-analysis",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 50.0,
+      "grade": "B",
+      "storedTM": 50.0,
+      "storedGrade": "B",
+      "status": "named",
+      "title": "Scanpy Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "single-cell-analysis",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/scverse/scanpy",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://doi.org/10.1186/s13059-017-1382-0",
+          "type": "peer-review",
+          "recordedGrade": "C"
+        }
+      ]
+    },
+    "HOLD-014": {
+      "id": "k-dense-ai/stable-baselines3",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/stable-baselines3.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "reinforcement-learning-training",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 50.0,
+      "grade": "B",
+      "storedTM": 50.0,
+      "storedGrade": "B",
+      "status": "named",
+      "title": "Stable Baselines3 Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "reinforcement-learning-training",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/DLR-RM/stable-baselines3",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://jmlr.org/papers/v22/20-1364.html",
+          "type": "peer-review",
+          "recordedGrade": "C"
+        }
+      ]
+    },
+    "HOLD-015": {
+      "id": "k-dense-ai/torch-geometric",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/torch-geometric.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "graph-neural-network-modeling",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 111.0,
+      "grade": "A",
+      "storedTM": 111.0,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "Torch Geometric Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "graph-neural-network-modeling",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/1903.02428",
+          "type": "arxiv",
+          "recordedGrade": "S"
+        }
+      ]
+    },
+    "HOLD-016": {
+      "id": "k-dense-ai/transformers",
+      "group": "tolerated-promotion-candidate-ready",
+      "canonicalPath": "registry/named/k-dense-ai/transformers.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "transformer-model-engineering",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 50.0,
+      "grade": "B",
+      "storedTM": 50.0,
+      "storedGrade": "B",
+      "status": "named",
+      "title": "Transformers Prompt Wrapper",
+      "frozen": false,
+      "genericRef": "transformer-model-engineering",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md",
+          "type": "self-attestation",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/huggingface/transformers",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://aclanthology.org/2020.emnlp-demos.6/",
+          "type": "peer-review",
+          "recordedGrade": "C"
+        }
+      ]
+    },
+    "HOLD-017": {
+      "id": "laravel/upgrade-laravel-v13",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "canonicalPath": "registry/named/laravel/upgrade-laravel-v13.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "buckets",
+          "bucket": "framework-upgrade",
+          "level": "1★",
+          "status": "named"
+        }
+      ],
+      "tm": 159.24,
+      "grade": "A",
+      "storedTM": 159.24,
+      "storedGrade": "A",
+      "status": "named",
+      "title": "The Versionist's Trial",
+      "frozen": false,
+      "genericRef": "framework-upgrade",
+      "genericFound": true,
+      "links": null,
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
+          "type": "github-stars-own",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "own",
+          "source": "https://github.com/laravel/boost",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "own",
+          "source": "https://www.youtube.com/watch?v=CH8y8nR_uTI",
+          "type": "social-signal",
+          "recordedGrade": "B"
+        }
+      ]
+    },
+    "HOLD-021": {
+      "id": "pexp13/sentiment-analysis",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "canonicalPath": "registry/named/pexp13/sentiment-analysis.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "awaitingClassification",
+          "level": "1★",
+          "status": "awakened"
+        }
+      ],
+      "tm": 126.07,
+      "grade": "A",
+      "storedTM": 126.07,
+      "storedGrade": "A",
+      "status": "awakened",
+      "title": null,
+      "frozen": false,
+      "genericRef": "sentiment-analysis",
+      "genericFound": true,
+      "links": null,
+      "rows": [
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/1810.04805",
+          "type": "arxiv",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2202.03829",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://aclanthology.org/S17-2088/",
+          "type": "arxiv",
+          "recordedGrade": "S"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://ojs.aaai.org/index.php/ICWSM/article/view/14550",
+          "type": "arxiv",
+          "recordedGrade": "S"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/declare-lab/conv-emotion",
+          "type": "repo-own",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://gluebenchmark.com/tasks",
+          "type": "arxiv",
+          "recordedGrade": "C"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://arxiv.org/abs/2203.01054",
+          "type": "arxiv",
+          "recordedGrade": "A"
+        },
+        {
+          "layer": "direct-generic",
+          "source": "https://github.com/declare-lab/awesome-sentiment-analysis",
+          "type": "repo-own",
+          "recordedGrade": "C"
+        }
+      ]
+    },
+    "HOLD-022": {
+      "id": "xquik-dev/hermes-tweet",
+      "group": "tolerated-promotion-candidate-gate-blocked",
+      "canonicalPath": "registry/named/xquik-dev/hermes-tweet.md",
+      "storedLevel": "1★",
+      "published": [
+        {
+          "location": "awaitingClassification",
+          "level": "1★",
+          "status": "awakened"
+        }
+      ],
+      "tm": 42.47,
+      "grade": "C",
+      "storedTM": 42.47,
+      "storedGrade": "C",
+      "status": "awakened",
+      "title": null,
+      "frozen": false,
+      "genericRef": "x-twitter-automation",
+      "genericFound": true,
+      "links": {
+        "github": "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
+        "docs": "https://docs.xquik.com/guides/hermes-tweet"
+      },
+      "rows": [
+        {
+          "layer": "own",
+          "source": "https://github.com/Xquik-dev/hermes-tweet",
+          "type": "repo",
+          "recordedGrade": "B"
+        },
+        {
+          "layer": "own",
+          "source": "https://www.youtube.com/watch?v=8VJKkftUY3M",
+          "type": "social-signal",
+          "recordedGrade": "B"
+        }
+      ]
+    }
+  },
+  "probes": {
+    "https://aclanthology.org/2020.emnlp-demos.6/": {
+      "measuredAtUtc": "2026-11-27T22:36:05.574111Z",
+      "response": 200,
+      "requestUrl": "https://aclanthology.org/2020.emnlp-demos.6/"
+    },
+    "https://aclanthology.org/S17-2088/": {
+      "measuredAtUtc": "2026-11-27T22:36:05.575146Z",
+      "response": 200,
+      "requestUrl": "https://aclanthology.org/S17-2088/"
+    },
+    "https://arxiv.org/abs/1111.4246": {
+      "measuredAtUtc": "2026-11-27T22:36:05.575572Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/1111.4246"
+    },
+    "https://arxiv.org/abs/1703.00564": {
+      "measuredAtUtc": "2026-11-27T22:36:05.683689Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/1703.00564"
+    },
+    "https://arxiv.org/abs/1707.03429": {
+      "measuredAtUtc": "2026-11-27T22:36:05.735138Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/1707.03429"
+    },
+    "https://arxiv.org/abs/1810.04805": {
+      "measuredAtUtc": "2026-11-27T22:36:05.793259Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/1810.04805"
+    },
+    "https://arxiv.org/abs/1903.02428": {
+      "measuredAtUtc": "2026-11-27T22:36:05.846042Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/1903.02428"
+    },
+    "https://arxiv.org/abs/2202.03829": {
+      "measuredAtUtc": "2026-11-27T22:36:05.892648Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2202.03829"
+    },
+    "https://arxiv.org/abs/2203.01054": {
+      "measuredAtUtc": "2026-11-27T22:36:05.954118Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2203.01054"
+    },
+    "https://arxiv.org/abs/2407.04967": {
+      "measuredAtUtc": "2026-11-27T22:36:06.006906Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2407.04967"
+    },
+    "https://arxiv.org/abs/2503.14556": {
+      "measuredAtUtc": "2026-11-27T22:36:06.090601Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2503.14556"
+    },
+    "https://arxiv.org/abs/2505.01821": {
+      "measuredAtUtc": "2026-11-27T22:36:06.142605Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2505.01821"
+    },
+    "https://arxiv.org/abs/2509.03673": {
+      "measuredAtUtc": "2026-11-27T22:36:06.192654Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2509.03673"
+    },
+    "https://arxiv.org/abs/2509.05877": {
+      "measuredAtUtc": "2026-11-27T22:36:06.244348Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2509.05877"
+    },
+    "https://arxiv.org/abs/2602.08004": {
+      "measuredAtUtc": "2026-11-27T22:36:06.294310Z",
+      "response": 200,
+      "requestUrl": "https://arxiv.org/abs/2602.08004"
+    },
+    "https://doi.org/10.1039/c7sc02664a": {
+      "measuredAtUtc": "2026-11-27T22:36:06.337198Z",
+      "response": 403,
+      "requestUrl": "https://doi.org/10.1039/c7sc02664a"
+    },
+    "https://doi.org/10.1186/s13059-017-1382-0": {
+      "measuredAtUtc": "2026-11-27T22:36:06.339067Z",
+      "response": 200,
+      "requestUrl": "https://doi.org/10.1186/s13059-017-1382-0"
+    },
+    "https://doi.org/10.7717/peerj-cs.1516": {
+      "measuredAtUtc": "2026-11-27T22:36:06.348583Z",
+      "response": 403,
+      "requestUrl": "https://doi.org/10.7717/peerj-cs.1516"
+    },
+    "https://github.com/DLR-RM/stable-baselines3": {
+      "measuredAtUtc": "2026-11-27T22:36:06.850369Z",
+      "response": 200,
+      "requestUrl": "https://github.com/DLR-RM/stable-baselines3"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:06.917326Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/deepchem/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pymc/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:07.257809Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/pymc/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/pytorch-lightning/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:07.578845Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/pytorch-lightning/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:07.628775Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/qiskit/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:07.889230Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scanpy/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:07.951466Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/stable-baselines3/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:08.204067Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/torch-geometric/SKILL.md"
+    },
+    "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/transformers/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:08.267463Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/transformers/SKILL.md"
+    },
+    "https://github.com/Lightning-AI/pytorch-lightning": {
+      "measuredAtUtc": "2026-11-27T22:36:08.524784Z",
+      "response": 200,
+      "requestUrl": "https://github.com/Lightning-AI/pytorch-lightning"
+    },
+    "https://github.com/Xquik-dev/hermes-tweet": {
+      "measuredAtUtc": "2026-11-27T22:36:08.573599Z",
+      "response": 200,
+      "requestUrl": "https://github.com/Xquik-dev/hermes-tweet"
+    },
+    "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:09.164511Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md"
+    },
+    "https://github.com/cis2042/ux3-product-design-harness/blob/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:09.276740Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/cis2042/ux3-product-design-harness/7f9f724c5e31813d1c35767f9f454fe9a1e96891/skills/product-design-harness/SKILL.md"
+    },
+    "https://github.com/declare-lab/awesome-sentiment-analysis": {
+      "measuredAtUtc": "2026-11-27T22:36:09.350549Z",
+      "response": 200,
+      "requestUrl": "https://github.com/declare-lab/awesome-sentiment-analysis"
+    },
+    "https://github.com/declare-lab/conv-emotion": {
+      "measuredAtUtc": "2026-11-27T22:36:09.460315Z",
+      "response": 200,
+      "requestUrl": "https://github.com/declare-lab/conv-emotion"
+    },
+    "https://github.com/deepchem/deepchem": {
+      "measuredAtUtc": "2026-11-27T22:36:09.588053Z",
+      "response": 200,
+      "requestUrl": "https://github.com/deepchem/deepchem"
+    },
+    "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:10.212505Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/apple-design/SKILL.md"
+    },
+    "https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:10.212827Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md"
+    },
+    "https://github.com/huggingface/transformers": {
+      "measuredAtUtc": "2026-11-27T22:36:10.231240Z",
+      "response": 200,
+      "requestUrl": "https://github.com/huggingface/transformers"
+    },
+    "https://github.com/jpoutrin/product-forge/blob/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:10.518725Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/jpoutrin/product-forge/main/plugins/claude-code-dev/skills/create-plugin/SKILL.md"
+    },
+    "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:10.524926Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/kishorkukreja/awesome-supply-chain/main/skills/inventory-optimization/SKILL.md"
+    },
+    "https://github.com/laravel/boost": {
+      "measuredAtUtc": "2026-11-27T22:36:10.826722Z",
+      "response": 200,
+      "requestUrl": "https://github.com/laravel/boost"
+    },
+    "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php": {
+      "measuredAtUtc": "2026-11-27T22:36:10.835957Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/laravel/boost/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php"
+    },
+    "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:10.855079Z",
+      "response": 404,
+      "requestUrl": "https://raw.githubusercontent.com/majiayu000/claude-skill-registry-data/main/ai-ml/edge-model-compression/SKILL.md"
+    },
+    "https://github.com/pyg-team/pytorch_geometric": {
+      "measuredAtUtc": "2026-11-27T22:36:11.151773Z",
+      "response": 200,
+      "requestUrl": "https://github.com/pyg-team/pytorch_geometric"
+    },
+    "https://github.com/pymc-devs/pymc": {
+      "measuredAtUtc": "2026-11-27T22:36:11.152073Z",
+      "response": 200,
+      "requestUrl": "https://github.com/pymc-devs/pymc"
+    },
+    "https://github.com/scverse/scanpy": {
+      "measuredAtUtc": "2026-11-27T22:36:11.488017Z",
+      "response": 200,
+      "requestUrl": "https://github.com/scverse/scanpy"
+    },
+    "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md": {
+      "measuredAtUtc": "2026-11-27T22:36:11.797943Z",
+      "response": 200,
+      "requestUrl": "https://raw.githubusercontent.com/yylo-dev/yylo-skills/main/skills/plan-ledger-tasks-yylo/SKILL.md"
+    },
+    "https://gluebenchmark.com/tasks": {
+      "measuredAtUtc": "2026-11-27T22:36:11.823285Z",
+      "response": 200,
+      "requestUrl": "https://gluebenchmark.com/tasks"
+    },
+    "https://hermes-agent.nousresearch.com/docs/skills": {
+      "measuredAtUtc": "2026-11-27T22:36:12.118077Z",
+      "response": 200,
+      "requestUrl": "https://hermes-agent.nousresearch.com/docs/skills"
+    },
+    "https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment": {
+      "measuredAtUtc": "2026-11-27T22:36:12.176206Z",
+      "response": 200,
+      "requestUrl": "https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment"
+    },
+    "https://jmlr.org/papers/v22/20-1364.html": {
+      "measuredAtUtc": "2026-11-27T22:36:12.550253Z",
+      "response": 200,
+      "requestUrl": "https://jmlr.org/papers/v22/20-1364.html"
+    },
+    "https://ojs.aaai.org/index.php/ICWSM/article/view/14550": {
+      "measuredAtUtc": "2026-11-27T22:36:12.939369Z",
+      "response": 200,
+      "requestUrl": "https://ojs.aaai.org/index.php/ICWSM/article/view/14550"
+    },
+    "https://www.youtube.com/watch?v=8VJKkftUY3M": {
+      "measuredAtUtc": "2026-11-27T22:36:13.079077Z",
+      "response": 200,
+      "requestUrl": "https://www.youtube.com/watch?v=8VJKkftUY3M"
+    },
+    "https://www.youtube.com/watch?v=CH8y8nR_uTI": {
+      "measuredAtUtc": "2026-11-27T22:36:13.191020Z",
+      "response": 200,
+      "requestUrl": "https://www.youtube.com/watch?v=CH8y8nR_uTI"
+    }
+  },
+  "limits": {
+    "method": "unauthenticated public GET, maximum concurrency 3, timeout 7 seconds per URL; GitHub blob URLs converted to raw URLs",
+    "httpLivenessOnly": true
+  },
+  "completedAtUtc": "2026-11-27T22:36:13.535253Z"
+}
