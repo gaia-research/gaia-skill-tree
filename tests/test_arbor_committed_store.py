@@ -181,7 +181,37 @@ def test_hell_heaven_lens_is_absent_without_an_acceptance_source(store):
 APPLICABLE_INSTRUCTION = {"no-instruction-link", "immutable-ref", "baseline-observed"}
 
 
-def pinStillHolds(runtime: dict, store: dict) -> bool:
+def expectedInstructionStatus(subject: dict, store: dict) -> str:
+    """The instruction status the committed inputs call for, worked out here.
+
+    Read from the same two inputs the projection reads and nothing it writes: the
+    pin (the kind of instruction link) and the committed instruction observations
+    for this subject version. The rule is the one in registry/arbor/README.md:
+    no link; a link that cannot be observed; an observation that could not fetch
+    the bytes; a drift check whose bytes differ from the baseline; a commit link;
+    a mutable link with a baseline; a mutable link nobody has observed.
+    """
+    pinFile = store["arbor"] / "pins" / subject["id"] / f'{subject["contentSha256"]}.json'
+    refKind = readJson(pinFile)["instruction"]["refKind"] if pinFile.exists() else "none"
+    directory = store["arbor"] / "instruction-observations" / subject["id"] / subject["contentSha256"]
+    observations = [readJson(path) for path in sorted(directory.glob("*.json"))] if directory.is_dir() else []
+    baselines = [item["observed"]["sha256"] for item in observations if item["purpose"] == "baseline"]
+    baseline = baselines[0] if baselines else None
+    drift = [item for item in observations if item["purpose"] == "drift-check"]
+    if refKind == "none":
+        return "no-instruction-link"
+    if refKind == "unobservable":
+        return "instruction-unobservable"
+    if any(item["observed"]["status"] == "unavailable" for item in drift):
+        return "instruction-unavailable"
+    if baseline is not None and any(item["observed"]["sha256"] != baseline for item in drift):
+        return "instruction-changed"
+    if refKind == "commit":
+        return "immutable-ref"
+    return "baseline-observed" if baseline is not None else "mutable-ref-unobserved"
+
+
+def pinStillHolds(subject: dict, store: dict) -> bool:
     """Whether knowledge pinned to this subject still describes the current skill.
 
     The pinned ``contentSha256`` is the immutable hash of the whole canonical file at
@@ -189,10 +219,11 @@ def pinStillHolds(runtime: dict, store: dict) -> bool:
     trust), so the projection does not compare bytes: it compares the behavioural
     identity recorded in the pin with the same reduction of the current file
     (registry/arbor/README.md, #2441). A prestige-only edit therefore keeps the pin;
-    a behavioural edit, a missing file or unknown instructions release it. Computed
-    here from the pin and the canonical file, not read back from the runtime.
+    a behavioural edit, a missing file or unknown instructions release it.
+
+    Nothing here is read back from the runtime under test: the answer comes from the
+    pin, the canonical file and the committed instruction observations.
     """
-    subject = runtime["subject"]
     try:
         current = canonicalSkillPath(subject["id"], store["root"]).read_bytes()
     except (ArborError, OSError):
@@ -203,7 +234,21 @@ def pinStillHolds(runtime: dict, store: dict) -> bool:
     else:
         # Without a pin only the exact bytes can be trusted.
         same = hashlib.sha256(current).hexdigest() == subject["contentSha256"]
-    return same and runtime["applicability"]["instruction"]["status"] in APPLICABLE_INSTRUCTION
+    return same and expectedInstructionStatus(subject, store) in APPLICABLE_INSTRUCTION
+
+
+def test_runtime_reports_the_instruction_status_its_inputs_call_for(store):
+    # The projection may not report an applicable instruction as unknown, nor the reverse:
+    # its status and its applicable flag must equal what the pin, the canonical file and
+    # the observations give when worked out independently.
+    seen = set()
+    for runtime in runtimes(store):
+        subject = runtime["subject"]
+        expected = expectedInstructionStatus(subject, store)
+        seen.add(expected)
+        assert runtime["applicability"]["instruction"]["status"] == expected, subject
+        assert runtime["applicability"]["applicable"] is pinStillHolds(subject, store), subject
+    assert seen & APPLICABLE_INSTRUCTION, "the committed store exercises an applicable instruction status"
 
 
 def test_every_edge_endpoint_sees_its_interaction_and_no_other(store):
@@ -222,7 +267,7 @@ def test_every_edge_endpoint_sees_its_interaction_and_no_other(store):
         lens = runtime["lenses"]["interactions"]
         keys = {edge["edgeKey"] for edge in lens["edges"]}
         wanted = expected.get(subject, set())
-        pinHolds = pinStillHolds(runtime, store)
+        pinHolds = pinStillHolds(runtime["subject"], store)
         if wanted and pinHolds:
             # The lens may not silently drop a relation whose pin still holds.
             assert lens["status"] == "present", subject
