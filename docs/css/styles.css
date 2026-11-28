@@ -546,7 +546,7 @@ body:has(> nav#site-nav) nav.docs-nav {
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   .nav-mobile-drawer {
     display: flex;
     position: fixed;
@@ -693,7 +693,7 @@ nav.docs-nav .nav-logo:focus-visible > span {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   .nav-mobile-list .nav-star-cta {
     display: inline-flex !important;
     width: auto;
