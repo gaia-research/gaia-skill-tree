@@ -56,6 +56,12 @@ Lead findings (read-only; registry at meta `8a257fdff`, upstream via GitHub API)
 - Freeze candidate: on the freeze policy (docs/agents/upstream-watcher.md, "freeze, don't delete" for components dropped upstream) the suite itself is not one; upstream is alive. Its component list is stale (one rename frozen as a removal, replacements and new skills not added).
 - Gap: only 17 of 483 named records carry an `upstream:` block (the big suites, incl. `mattpocock/skills`); sub-suites and standalone skills are not traced, renames are not distinguished from removals, and new upstream components are not proposed. Founder decides; nothing changed.
 
+## Founder direction 2026-11-28 ~18:40 PST (verbatim)
+
+After a side agent's note that the decision page only catches a repo rename or a same-name folder, so an in-repo folder rename (e.g. `diagnose` → `diagnosing-bugs`, `ubiquitous-language` → `domain-modeling`) shows only as a dead link: "I honestly think we need sensors for all scenarios where upstream things have changed. This includes renamed skill, renamed folder, renamed repo."
+
+Lead plan: (1) now, read-only and local: an upstream sensor run over every named skill with a `links.github` link that classifies repo renamed/moved/archived/deleted, folder or file renamed/moved (traced through upstream git history), deleted with a named replacement, and SKILL.md name changed; feed it into the decision page. (2) The in-repo sensor (watcher coverage) is scoped and shown to the founder before any code lands; no pushes to main.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
