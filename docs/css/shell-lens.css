@@ -1133,7 +1133,19 @@ nav#site-nav {
    Responsive Shell Breakpoints (1440px down to 390px)
    ========================================================================== */
 
-@media (max-width: 1240px) {
+/* The brand never yields to the links: below the desktop cap it keeps its
+   natural width, and the breakpoints below compact the links and tools in
+   steps so the row always fits before the hamburger takes over. */
+@media (min-width: 1101px) {
+  #site-nav .nav-left {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1340px) {
+  nav#site-nav ul.nav-primary {
+    gap: 1.25rem;
+  }
   .nav-search-trigger {
     width: auto;
     padding: 0 0.55rem;
@@ -1144,7 +1156,10 @@ nav#site-nav {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
+  nav#site-nav ul.nav-primary {
+    gap: 0.5rem;
+  }
   .nav-lens-sub {
     display: none;
   }
@@ -1155,8 +1170,8 @@ nav#site-nav {
   }
 }
 
-@media (max-width: 980px) {
-  #site-nav ul.nav-primary {
+@media (max-width: 1100px) {
+  nav#site-nav ul.nav-primary {
     display: none;
   }
   #site-nav .nav-menu-toggle {
