@@ -834,12 +834,36 @@
       "refresh badges via infra/badge-* PR for founder review",
       "defer"
     ],
-    "selected": null,
-    "authorization": "No regeneration, merge, or registry/site mutation authorized. Any refresh requires a human-reviewed infra/badge-* PR and founder review.",
+    "selected": "refresh badges via infra/badge-* PR for founder review",
+    "authorization": "Founder-directed PR #2558 merged to main at 340ec39db. No further badge regeneration, merge, or registry/site mutation is authorized for this lane.",
     "gates": [
       "CLAUDE.md §Known Frontend Issues — badges only via human-reviewed infra/badge-* PRs; auto-sync never touches docs/badges/.",
       "CLAUDE.md §Curation PR — Class S published graph artifacts are not to be regenerated/changed for this badge-only hold."
     ],
-    "receiptPath": "founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json"
+    "receiptPath": "founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json",
+    "status": "resolved-by-founder-ruling",
+    "resolvedInCommit": "340ec39db",
+    "approvalRef": "Campaign PR #2529, CAMPAIGN.md §Founder rulings, 2026-11-28 08:55 PST",
+    "pullRequest": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+    "autoApplied": false
+  },
+  "postRefreshComparison": {
+    "method": "Join all badge registry namedSkills by ID against published levels in named index buckets plus awaitingClassification at each pinned revision. Earlier counts and items above are the historical receipt.",
+    "mainAtRefresh": {"commit": "340ec39db", "contributors": 53, "compared": 348, "unmapped": 0, "mismatches": 0},
+    "mainAtShareCards": {"commit": "f7bb02cc3", "contributors": 53, "compared": 348, "unmapped": 0, "mismatches": 0},
+    "meta": {
+      "commit": "d97750c3ac5c812d45feba7ee1118e0a1e6e7587",
+      "contributors": 53,
+      "compared": 348,
+      "unmapped": 0,
+      "mismatches": 4,
+      "pairs": [
+        {"id": "browser-use/browser-harness", "badge": "3★", "published": "4★", "note": "Previously resolved #2524 custody overlap"},
+        {"id": "mattpocock/tdd", "badge": "2★", "published": "3★"},
+        {"id": "panniantong/agent-reach", "badge": "3★", "published": "4★"},
+        {"id": "zhaoxuya520/reverse-skill", "badge": "2★", "published": "4★"}
+      ],
+      "disposition": "Four branch-only mismatches including #2524; reevaluate the badge projection when Phase II lands through the same human-reviewed infra process, without reopening HOLD-085 or changing any rank."
+    }
   }
 }

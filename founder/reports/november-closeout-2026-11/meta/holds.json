@@ -570,14 +570,14 @@
     },
     {
       "group": "badge-rank-drift",
-      "title": "Published-rank badge discrepancies requiring human-reviewed infrastructure PR",
+      "title": "Published-rank badge discrepancies resolved by founder-reviewed PR #2558",
       "decisionType": "badge-artifact-remediation",
       "sharedRulingEligible": false,
       "count": 1,
       "holdIds": ["HOLD-085"],
       "recommendation": {
-        "action": "prepare_gated_badge_pr_or_defer",
-        "reason": "Prepare a gated PR for founder review only; no badge regeneration or merge is authorized now."
+        "action": "resolved_no_further_action",
+        "reason": "Founder ruling satisfied by #2558 (340ec39db); branch-only drift is Phase II follow-through."
       },
       "options": [
         {
@@ -591,8 +591,8 @@
           "effect": "Preserve current badge artifacts and hold; no regeneration, merge, or website production publish."
         }
       ],
-      "activeCount": 1,
-      "resolvedCount": 0
+      "activeCount": 0,
+      "resolvedCount": 1
     },
     {
       "group": "origin-awakened-contenders",
@@ -3300,6 +3300,8 @@
       "evidence": [
         "debt:workflow_hygiene:github-workflows-og-png-regen-yml:6a4f58e5855fcb87",
         "refs/heads/preserve/steward-november-2026/og-regen-attempt-2 (a676263380979c46d5de137fb8eab0f7da082c7d)",
+        "https://github.com/gaia-research/gaia-skill-tree/actions/runs/46086524595 — actual main push rejected by GH013 repository rules after #2537.",
+        "https://github.com/gaia-research/gaia-skill-tree/actions/runs/46096267622 — after #2559, successful no-op (Everything up-to-date); not proof the workflow can push changes.",
         "founder/handovers/2026-11-27-steward-closeout-pickup.md#L20-L30",
         "founder/handovers/2026-11-24-steward-campaign-continuation-handoff.md#L121",
         "Historical escalation only, not one of the two pending Wave 2A steps. Preserve custody; no old patch or execution. Fresh evidence and separate authorized governance disposition required."
@@ -3499,12 +3501,17 @@
       "group": "badge-rank-drift",
       "target": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
       "current": "Badge registry ranks differ from authoritative published levels: 50 mismatches at 2026-11-27; 47 at main commit 5eafdeb71; 3 at October snapshot 525f3c937.",
-      "proposed": "Prepare an infra/badge-* PR that refreshes badge ranks from the published index for founder review; defer remains available. No current regeneration, merge, or production publish.",
-      "evidence": ["founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json"],
-      "whyHeld": "Badge artifacts require a human-reviewed infrastructure PR. The snapshots establish counts only; they do not establish that most mismatches predate November.",
+      "proposed": "Resolved by founder ruling: the human-reviewed badge refresh landed on main in PR #2558.",
+      "evidence": [
+        "founder/reports/november-closeout-2026-11/meta/badge-rank-drift.json",
+        "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+        "https://github.com/gaia-research/gaia-skill-tree/commit/340ec39db",
+        "Campaign PR #2529, CAMPAIGN.md §Founder rulings, 2026-11-28 08:55 PST"
+      ],
+      "whyHeld": "Originally held for human-reviewed infra/badge-* remediation; the founder-directed main refresh closed this hold.",
       "recommendation": {
-        "action": "prepare_gated_badge_pr_or_defer",
-        "reason": "Only prepare the gated PR for founder review if selected; no current regeneration, merge, or website production publish."
+        "action": "resolved_no_further_action",
+        "reason": "Main has 0 mismatches across 348 badges after #2558. The combined meta snapshot has four branch-only mismatches, including the #2524 custody overlap, tracked for Phase II follow-through without reopening HOLD-085."
       },
       "options": [
         {
@@ -3519,8 +3526,10 @@
         }
       ],
       "overlapPr2524": false,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-founder-ruling",
+      "autoApplied": false,
+      "resolvedInCommit": "340ec39db",
+      "resolutionNote": "Resolved by founder ruling via PR #2558 (340ec39db), not auto-applied by this lane. No additional badge writes authorized."
     },
     {
       "id": "HOLD-086",
@@ -3562,7 +3571,7 @@
       "HOLD-058"
     ]
   },
-  "activeHoldsCount": 72,
+  "activeHoldsCount": 71,
   "resolvedByPr2524Count": 12,
   "pr2524MergeSha": "ab18be4d4",
   "sourceCommit": "fda5d2723",

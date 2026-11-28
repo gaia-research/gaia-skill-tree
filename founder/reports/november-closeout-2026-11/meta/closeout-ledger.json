@@ -9,25 +9,25 @@
     "monthEndUtc": "2026-12-01T00:00:00Z",
     "cutoffUtc": "2026-12-01T00:00:00Z",
     "requestedCutoffUtc": "2026-12-01T00:00:00Z",
-    "runAtUtc": "2026-11-27T23:09:48Z",
+    "runAtUtc": "2026-11-28T08:31:15Z",
     "cutoffStatus": "provisional",
     "cutoffOverrideApplied": false,
     "earlyCutoffOverride": false,
-    "actualWallClockUtc": "2026-11-27T23:09:48Z",
+    "actualWallClockUtc": "2026-11-28T08:31:15Z",
     "clockOverrideApplied": false,
     "reconciledFromProvisional": false
   },
   "sourceSnapshot": {
-    "sourceSha": "a7eaae19463873e93c24c729d8912a9a6e481829",
-    "headSha": "a7eaae19463873e93c24c729d8912a9a6e481829",
-    "headCommitAtUtc": "2026-11-27T23:05:50Z",
+    "sourceSha": "3bc5241b1f0a1f0d53cb43f15c0a5a4a2c8c9dcd",
+    "headSha": "3bc5241b1f0a1f0d53cb43f15c0a5a4a2c8c9dcd",
+    "headCommitAtUtc": "2026-11-28T08:30:34Z",
     "repoRoot": ".",
     "isGitRepo": true,
     "fixtureSnapshot": false,
     "dirtyCanonicalPaths": [],
     "snapshotVerified": true,
     "snapshotErrors": [],
-    "generatorRepoSha": "a7eaae19463873e93c24c729d8912a9a6e481829",
+    "generatorRepoSha": "3bc5241b1f0a1f0d53cb43f15c0a5a4a2c8c9dcd",
     "inventoryDigest": "5b18f860319c85eaaea84ff3ff31141bac24dd2383c474fea9971ff760a56248",
     "repoRootDisplay": ".",
     "outDirDisplay": "founder/reports/november-closeout-2026-11/meta",
@@ -39,16 +39,12 @@
   "auditCoverage": {
     "metaSweepComplete": true,
     "dimensionsRun": 13,
-    "publicSurfaceVerified": false,
-    "desktopCaptured": false,
-    "mobileCaptured": false,
+    "publicSurfaceVerified": true,
+    "desktopCaptured": true,
+    "mobileCaptured": true,
     "captureKind": "live-browser",
-    "complete": false,
-    "missing": [
-      "publicSurfaceVerification.desktopCaptured must be True",
-      "publicSurfaceVerification.mobileCaptured must be True",
-      "publicSurfaceVerification.receipt missing or empty"
-    ],
+    "complete": true,
+    "missing": [],
     "metaSweep": {
       "dimensionsRun": 13,
       "receipt": "p2-meta-sweep-13d-canonical-2026-11-27T15:57:00Z (receipts: founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json, founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json)",
@@ -805,10 +801,11 @@
       ]
     },
     "publicSurfaceVerification": {
-      "desktopCaptured": false,
-      "mobileCaptured": false,
+      "desktopCaptured": true,
+      "mobileCaptured": true,
       "captureKind": "live-browser",
-      "limitation": "Desktop and mobile live-browser captures not executed in P2-META read-only lane: (a) macOS host is missing Linux /proc/self/maps required by build_docs.py --publication-rehearsal; (b) dev/november-2026-cosmetics is unstamped and preview deploys are scheduled by the Lead on the shared Cloudflare slot."
+      "receipt": "founder/reports/november-closeout-2026-11/meta/rendered-verification.md",
+      "limitation": "Sampled combined preview d97750c3a (workflow run 46125143443), not a crawl of every route or asset. Four Phase II badge rank differences and a branch-only profile share-card PNG gap remain; preview About redirects differently from production. The calendar cutoff and post-cutoff reconciliation still apply."
     }
   },
   "coverage": {
@@ -25229,20 +25226,6 @@
         "canonicalPenaltyApplied": false
       },
       {
-        "kind": "badge-rank-drift",
-        "targetId": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
-        "boundary": "website-production-publish",
-        "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
-        "receipt": "hold-2026-11-HOLD-085",
-        "url": "",
-        "normalizedUrl": "",
-        "category": "intakeQueue",
-        "stage": "proposed-canonical-action",
-        "status": "held",
-        "autoApplied": false,
-        "canonicalPenaltyApplied": false
-      },
-      {
         "kind": "origin-awakened-contenders",
         "targetId": "src/gaia_cli/origin.py + META.md \u00a74.1",
         "boundary": "policy-change",
@@ -25255,6 +25238,54 @@
         "status": "held",
         "autoApplied": false,
         "canonicalPenaltyApplied": false
+      },
+      {
+        "kind": "merged-pr",
+        "targetId": "PR#2558",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+        "notes": "HOLD-085 resolved by founder ruling via human-reviewed main merge 340ec39db (campaign PR #2529, CAMPAIGN.md \u00a7Founder rulings). Main: 0/348 mismatches. Combined meta: 4/348 branch-only mismatches, including one #2524 custody overlap; Phase II follow-through, not a reopen or an authorization to regenerate.",
+        "receipt": "gh-pr-2558-HOLD-085-2026-11",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+        "category": "issuesAndPrs",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "kind": "open-issue",
+        "targetId": "Issue#2549",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2549",
+        "notes": "Site TM_CONFIG lacks npm-downloads and engagement despite the engine scoring those types. Open verification gap; do not alter the engine or site in this lane.",
+        "receipt": "gh-issue-2549-2026-11",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2549",
+        "category": "issuesAndPrs",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "kind": "open-issue",
+        "targetId": "Issue#2550",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2550",
+        "notes": "Awakened Origin code/META \u00a74.1 conflict remains tracked by unselected policy decision HOLD-086.",
+        "receipt": "gh-issue-2550-2026-11",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2550",
+        "category": "issuesAndPrs",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
+      },
+      {
+        "kind": "closed-issue",
+        "targetId": "Issue#2555",
+        "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2555",
+        "notes": "Profile og:image fixed by #2559 (f7bb02cc3); combined preview /u/garrytan/ emits absolute gstack.png and summary_large_image, and preview PNG bytes match the pinned branch.",
+        "receipt": "gh-issue-2555-2026-11",
+        "normalizedUrl": "https://github.com/gaia-research/gaia-skill-tree/issues/2555",
+        "category": "issuesAndPrs",
+        "stage": "observation",
+        "canonicalPenaltyApplied": false,
+        "autoApplied": false
       },
       {
         "kind": "open-pr",
@@ -27302,20 +27333,6 @@
         "canonicalPenaltyApplied": false
       },
       {
-        "kind": "badge-rank-drift",
-        "targetId": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
-        "boundary": "website-production-publish",
-        "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
-        "receipt": "hold-2026-11-HOLD-085",
-        "url": "",
-        "normalizedUrl": "",
-        "category": "intakeQueue",
-        "stage": "proposed-canonical-action",
-        "status": "held",
-        "autoApplied": false,
-        "canonicalPenaltyApplied": false
-      },
-      {
         "kind": "origin-awakened-contenders",
         "targetId": "src/gaia_cli/origin.py + META.md \u00a74.1",
         "boundary": "policy-change",
@@ -27336,7 +27353,7 @@
       "duplicateEvidenceCount": 7,
       "malformedEvidenceCount": 0,
       "missingCoverageCount": 0,
-      "holdsCount": 72,
+      "holdsCount": 71,
       "contestedChallengerCount": 2,
       "approvedConsequenceCount": 0,
       "preIngestGapTracked": 1353,
@@ -27345,7 +27362,7 @@
         "prLatencyHours": "not-observed",
         "repeatedWorkCount": 7,
         "failureHotspots": [
-          "human-gated-holds (72 held item(s))",
+          "human-gated-holds (71 held item(s))",
           "contested-challengers (2 isolated without penalty)"
         ],
         "agentFanoutCount": "not-observed",
@@ -27364,7 +27381,7 @@
           "priority": "P1",
           "category": "policy-or-schema-gate",
           "action": "Review and ratify or close held human-gated proposals",
-          "detail": "72 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.",
+          "detail": "71 proposal(s) remain held at human-gated boundaries; require explicit maintainer/founder approval and never automate boundary sign-off.",
           "humanGated": true
         },
         {
@@ -40992,20 +41009,6 @@
       "canonicalPenaltyApplied": false
     },
     {
-      "kind": "badge-rank-drift",
-      "targetId": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
-      "boundary": "website-production-publish",
-      "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
-      "receipt": "hold-2026-11-HOLD-085",
-      "url": "",
-      "normalizedUrl": "",
-      "category": "intakeQueue",
-      "stage": "proposed-canonical-action",
-      "status": "held",
-      "autoApplied": false,
-      "canonicalPenaltyApplied": false
-    },
-    {
       "kind": "origin-awakened-contenders",
       "targetId": "src/gaia_cli/origin.py + META.md \u00a74.1",
       "boundary": "policy-change",
@@ -41020,6 +41023,6 @@
       "canonicalPenaltyApplied": false
     }
   ],
-  "verdict": "fail",
+  "verdict": "pass-provisional",
   "priorRuns": []
 }

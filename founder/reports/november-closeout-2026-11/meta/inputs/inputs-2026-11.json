@@ -4762,10 +4762,11 @@
     ]
   },
   "publicSurfaceVerification": {
-    "desktopCaptured": false,
-    "mobileCaptured": false,
+    "desktopCaptured": true,
+    "mobileCaptured": true,
     "captureKind": "live-browser",
-    "limitation": "Desktop and mobile live-browser captures not executed in P2-META read-only lane: (a) macOS host is missing Linux /proc/self/maps required by build_docs.py --publication-rehearsal; (b) dev/november-2026-cosmetics is unstamped and preview deploys are scheduled by the Lead on the shared Cloudflare slot."
+    "receipt": "founder/reports/november-closeout-2026-11/meta/rendered-verification.md",
+    "limitation": "Sampled combined preview d97750c3a (workflow run 46125143443), not a crawl of every route or asset. Four Phase II badge rank differences and a branch-only profile share-card PNG gap remain; preview About redirects differently from production. The calendar cutoff and post-cutoff reconciliation still apply."
   },
   "upstreamUpdates": [
     {
@@ -6228,12 +6229,6 @@
       "boundary": "policy-change",
       "notes": "HOLD-084: Preserve hold and custody; pursue case-specific evidence and governance review only. | The July pairings are distinct or ambiguous, and the group is mixed; batch supersede would affect all three without occurrence-specific proof.",
       "receipt": "hold-2026-11-HOLD-084"
-    }    ,{
-      "kind": "badge-rank-drift",
-      "targetId": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
-      "boundary": "website-production-publish",
-      "notes": "HOLD-085: Prepare a gated infra/badge-* PR for founder review only; no current regeneration, merge, or website production publish. | Badge artifacts require a human-reviewed infrastructure PR; the snapshot counts do not establish that most mismatches predate November.",
-      "receipt": "hold-2026-11-HOLD-085"
     },
     {
       "kind": "origin-awakened-contenders",
@@ -6244,6 +6239,34 @@
     }
   ],
   "issuesAndPrs": [
+    {
+      "kind": "merged-pr",
+      "targetId": "PR#2558",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+      "notes": "HOLD-085 resolved by founder ruling via human-reviewed main merge 340ec39db (campaign PR #2529, CAMPAIGN.md §Founder rulings). Main: 0/348 mismatches. Combined meta: 4/348 branch-only mismatches, including one #2524 custody overlap; Phase II follow-through, not a reopen or an authorization to regenerate.",
+      "receipt": "gh-pr-2558-HOLD-085-2026-11"
+    },
+    {
+      "kind": "open-issue",
+      "targetId": "Issue#2549",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2549",
+      "notes": "Site TM_CONFIG lacks npm-downloads and engagement despite the engine scoring those types. Open verification gap; do not alter the engine or site in this lane.",
+      "receipt": "gh-issue-2549-2026-11"
+    },
+    {
+      "kind": "open-issue",
+      "targetId": "Issue#2550",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2550",
+      "notes": "Awakened Origin code/META §4.1 conflict remains tracked by unselected policy decision HOLD-086.",
+      "receipt": "gh-issue-2550-2026-11"
+    },
+    {
+      "kind": "closed-issue",
+      "targetId": "Issue#2555",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2555",
+      "notes": "Profile og:image fixed by #2559 (f7bb02cc3); combined preview /u/garrytan/ emits absolute gstack.png and summary_large_image, and preview PNG bytes match the pinned branch.",
+      "receipt": "gh-issue-2555-2026-11"
+    },
     {
       "kind": "open-pr",
       "targetId": "PR#2546",
