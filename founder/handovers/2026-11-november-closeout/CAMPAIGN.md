@@ -68,6 +68,12 @@ Lead plan: (1) now, read-only and local: an upstream sensor run over every named
 
 Lead: `mattpocock/ubiquitous-language` stays untouched (frozen). The sensor and decision page show frozen skills as informational only, with no proposed action.
 
+## Founder direction 2026-11-28 ~18:50 PST (verbatim)
+
+"ok while doing our november closeouts, im sure I wrote this in our closeout skill but make sure that our "learnings" can go into new features and possibly cleaning up tech debt that me or steward can pick up in the future. That means possible effective sensors, new engineering pipelines or mechanisms to make sure our skills stay healthy and calibrated well without tripping our safety checks."
+
+Lead finding: `gaia-monthly-closeout` (meta) has no learnings step; Steward appears only as an input (`stewardReceipts`). Lead action: (1) start `LEARNINGS.md` beside this file, a register of candidate features, sensors, pipelines and tech-debt cleanups, each with evidence, the safety checks it must respect, and a suggested owner (founder or Steward); it is a pickup list, not filed issues (founder 18:00: no follow-ups); (2) add a learnings-register step to `gaia-monthly-closeout` on a branch into `dev/november-2026-meta` (never main), validated with the skill gates.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
