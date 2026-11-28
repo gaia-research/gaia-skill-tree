@@ -116,7 +116,7 @@ Scout report (read-only; 22:0x): most likely trigger = the scraper-shaped automa
 
 Lead finding (22:02): the gaia-research org, its repo and Pages all return 404 publicly (org hidden/suspended with its owner), so a milim-gaia PR cannot restore the site. Domain DNS is on Cloudflare; local wrangler login exists. Appeal draft: `~/gaia-archive/november-closeout-2026-11/github-appeal-draft-2026-11-28.md`.
 
-## Founder decision 2026-11-28 ~22:10 PST (verbatim, answer to the Lead's route question)
+## Founder decision 2026-11-28 ~22:06 PST (verbatim, answer to the Lead's route question)
 
 "Cloudflare from main, but make this the backup. Keep it frozen until mbtiongson1 is reinstated."
 
