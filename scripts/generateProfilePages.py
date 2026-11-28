@@ -1158,6 +1158,17 @@ def _atlas_shell(*, page: str, root: str, title: str, description: str, head_ext
 """
 
 
+def top_public_skill(named: list) -> dict:
+    """Highest-ranked skill: published level, then Trust Magnitude, then id for stability."""
+    def merit(skill: dict) -> tuple:
+        try:
+            tm = float(skill.get("trustMagnitude") or 0)
+        except (TypeError, ValueError):
+            tm = 0.0
+        return (-level_num(skill.get("level", "")), -tm, str(skill.get("id", "")))
+    return min(named, key=merit)
+
+
 def build_profile_page(handle: str, skills: list, named_index: dict | None = None) -> str:
     """Build the HTML shell for a contributor profile page (/u/<handle>/).
 
@@ -1171,13 +1182,19 @@ def build_profile_page(handle: str, skills: list, named_index: dict | None = Non
     max_level = max((level_num(s.get("level", "")) for s in named), default=0)
     highest_level = f"{max_level}★" if max_level else "none yet"
 
-    # Pre-named and demoted skills have no OG card, so pick the first *named* (2★ and above)
-    # skill; omit the tag entirely when the contributor has no public card yet.
-    og_image_tags = (
-        f'  <meta property="og:image" content="../../og/{safe_handle}/'
-        f'{html.escape(named[0]["id"].split("/")[-1])}.png">'
-        if named else ""
-    )
+    # Pre-named and demoted skills have no OG card. Pick the contributor's top public skill
+    # (published level, then Trust Magnitude: the Origin merit order); omit the share-image
+    # tags entirely when the contributor has no public card yet. Social platforms need an
+    # absolute URL.
+    og_image_tags = ""
+    if named:
+        top = top_public_skill(named)
+        og_url = f"https://gaiaskilltree.com/og/{safe_handle}/{html.escape(top['id'].split('/')[-1])}.png"
+        og_image_tags = (
+            f'  <meta property="og:image" content="{og_url}">\n'
+            f'  <meta name="twitter:card" content="summary_large_image">\n'
+            f'  <meta name="twitter:image" content="{og_url}">'
+        )
     page_title = f"@{safe_handle} — Gaia Skill Tree"
     og_description = (
         f"Contributor profile for @{handle} on Gaia Skill Tree. "
