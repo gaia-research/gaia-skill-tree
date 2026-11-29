@@ -1,16 +1,11 @@
 """Origin is automatic: the highest-merit named implementation in each bucket.
 
-Founder rulings 2026-10-30 (EPIC #2189, ``founder/reports/yggdrasil-iv-october-2026/CAMPAIGN.md``):
-"Origin is highest merit", "Remove manual work on origins, make them
-automatic--only exceptions would be frozen contenders. Frozen skills lock the
-TM and grade, and they can beat live ones. Highest merit only." and "I have no
-rule about origins having a star requirement."
+The rule (META §4.1, including #2527 HOLD-086), computed at build time and
+never stored by hand:
 
-The rule, computed at build time and never stored by hand:
-
-1. **Bucket.** Every named-skill record (``status: named`` or ``awakened``, at
-   any star) competes in the bucket of its ``genericSkillRef``. Founder: "It is
-   still the origin, it is just not 'named'."
+1. **Eligibility.** An implementation competes in its ``genericSkillRef``
+   bucket only with ``status: named`` and a published level of at least 2★.
+   Awakened records and records published at 1★ or below cannot hold Origin.
 2. **Merit.** Contenders are ordered by ``(published level, Trust Magnitude)``,
    both descending. The published level is the stored level capped by the
    grade ceiling (S→6★, A→4★, B→3★, C→2★, ungraded→1★), exactly as the named
@@ -21,11 +16,9 @@ The rule, computed at build time and never stored by hand:
    stored stamps and the public named index use), through the one shared
    :func:`meritKey`. This is the merit order META §4.1 already used ("highest-rated named skill, ties
    broken by … Trust Score") and the one ``run_meta_sweep.py`` audited.
-3. **No star floor.** A 1★ skill can be Origin. "Named" starts at 2★; Origin
-   does not. (Redaction of ≤1★ handles is a separate display rule.)
-4. **Frozen contenders** compete with their locked TM and grade
-   (:mod:`gaia_cli.frozen`) and can beat live ones.
-5. **Ties.** Every contender that shares the top merit key holds Origin
+3. **Frozen contenders** compete with their locked TM and grade
+   (:mod:`gaia_cli.frozen`) and can beat live ones if otherwise eligible.
+4. **Ties.** Every contender that shares the top merit key holds Origin
    (founder, 2026-10-30: "origin ties mean two are origin. Very rare edge case
    since tm is a real number."). There is no incumbent rule and no vacancy: a
    bucket with at least one contender always has at least one Origin.
@@ -71,13 +64,19 @@ def meritKey(levelNumber: int, tm: float) -> tuple[int, float]:
     return (int(levelNumber), round(float(tm or 0.0), STAMP_TM_DECIMALS))
 
 
-def deriveBucketOrigins(contenders: Iterable[dict]) -> frozenset[str]:
-    """Return the ids holding Origin among ``contenders`` (empty only when there are none).
+def isOriginEligible(status: str, publishedLevel) -> bool:
+    """Only named implementations at a published 2★ or higher can hold Origin."""
+    return status == "named" and level_num(publishedLevel) >= 2
 
-    Each contender is ``{"id", "levelNumber", "tm"}``; ``levelNumber`` is already
-    the published level. Every contender tied at the top merit key holds Origin.
+
+def deriveBucketOrigins(contenders: Iterable[dict]) -> frozenset[str]:
+    """Return every eligible id tied at the top merit key (or none if vacant).
+
+    Each candidate provides ``id``, its published ``levelNumber``, ``tm`` and
+    optionally ``status`` (defaults to ``named`` for preselected named records).
     """
-    pool = [c for c in contenders if c.get("id")]
+    pool = [c for c in contenders if c.get("id")
+            and isOriginEligible(c.get("status", "named"), c.get("levelNumber"))]
     if not pool:
         return frozenset()
     keyed = [(meritKey(c.get("levelNumber", 0), c.get("tm", 0.0)), c["id"]) for c in pool]
@@ -94,52 +93,36 @@ def deriveOrigins(buckets: dict[str, list[dict]]) -> dict[str, frozenset[str]]:
 # Registry-level derivation (CLI gates, leaderboard, audits)
 # ---------------------------------------------------------------------------
 
-def publicOriginStandings(buckets: dict, awaiting: Iterable[dict] = ()) -> dict[str, list[dict]]:
-    """Publish every derived holder without exposing redacted/awakened identities.
-
-    This consumes a completed named-index projection, not legacy frontmatter.
-    Normal named lists remain classification/redaction-gated. Separate standings
-    make low-star and awakened Origin visible as a redacted fact, not an invented
-    named status, installable skill or rank award.
-    """
-    from gaia_cli.redaction import is_redacted
-
+def publicOriginStandings(buckets: dict) -> dict[str, list[dict]]:
+    """Publish eligible holders from a completed named index, not legacy flags."""
     result: dict[str, list[dict]] = {}
-    entries = [(ref, entry) for ref, group in buckets.items() for entry in group]
-    entries.extend((entry.get("genericSkillRef"), entry) for entry in awaiting)
-    for ref, entry in sorted(entries, key=lambda pair: (pair[0] or "", pair[1].get("id", ""))):
-        if not ref or not entry.get("origin"):
-            continue
-        status = entry.get("status", "named")
-        redacted = is_redacted(entry.get("level", "")) or status == "awakened"
-        holder = {"origin": True, "level": entry.get("level", ""),
-                  "status": status, "redacted": redacted}
-        if not redacted:
-            holder["id"] = entry["id"]
-            holder["contributor"] = entry.get("contributor") or entry["id"].split("/", 1)[0]
-        result.setdefault(ref, []).append(holder)
+    for ref in sorted(r for r in buckets if r and r != "__unknown__"):
+        for entry in sorted(buckets[ref], key=lambda e: e.get("id") or ""):
+            sid = entry.get("id")
+            status = entry.get("status", "named")
+            if not sid or not entry.get("origin") or not isOriginEligible(status, entry.get("level")):
+                continue
+            holder = {"origin": True, "level": entry["level"], "status": status, "redacted": False,
+                      "id": sid, "contributor": entry.get("contributor") or sid.split("/", 1)[0]}
+            result.setdefault(ref, []).append(holder)
     return result
 
 
-CONTENDER_STATUSES = ("named", "awakened")
-
-
 def _isContender(entry) -> bool:
-    """A named-skill record that competes for its bucket's Origin (any star, named or awakened)."""
+    """Select named records before their published level or override is evaluated."""
     return (
         isinstance(entry, dict)
         and bool(entry.get("genericSkillRef"))
         and bool(entry.get("contributor"))
-        and entry.get("status", "named") in CONTENDER_STATUSES
+        and entry.get("status", "named") == "named"
     )
 
 
 def awakenedRecords(registryPath=".") -> dict[str, dict]:
     """Awakened named-skill records, which ``buildMergedSkillMap`` leaves out.
 
-    They compete for Origin ("It is still the origin, it is just not 'named'"),
-    so registry-level callers add them to the contender pool with
-    :func:`contenderPool`. They are not added to the Trust Magnitude map.
+    Keep them for frozen-suite membership and lock validation, not for Origin
+    eligibility or Trust Magnitude inheritance.
     """
     from pathlib import Path
 
@@ -162,7 +145,7 @@ def awakenedRecords(registryPath=".") -> dict[str, dict]:
 
 
 def contenderPool(registryPath, mergedMap: dict) -> dict:
-    """``mergedMap`` plus the awakened records: every Origin contender in the registry."""
+    """``mergedMap`` plus awakened records for complete frozen-state context."""
     return {**awakenedRecords(registryPath), **(mergedMap or {})}
 
 
@@ -207,9 +190,9 @@ def bucketHolders(bucketRef: str, pool: dict, overrides: Optional[dict] = None,
                   frozen: Optional[set[str]] = None) -> frozenset[str]:
     """Derive the Origin holder(s) of ``bucketRef`` from a contender pool.
 
-    ``pool`` is a merged registry map (ideally :func:`contenderPool`, so awakened
-    records compete). ``overrides`` maps a skill id to a hypothetical level, so a
-    gate can ask who would hold Origin if the candidate sat at its target level.
+    ``pool`` includes the merged registry and preferably full frozen-state
+    context (:func:`contenderPool`). ``overrides`` maps an id to a hypothetical
+    level without changing the candidate's classification.
     """
     overrides = overrides or {}
     frozen = _frozenIn(pool) if frozen is None else frozen
@@ -231,7 +214,7 @@ def holdsBucketOrigin(named: dict, pool: Optional[dict] = None, level=None) -> b
     if not ref or not sid:
         return False
     pool = dict(pool or {})
-    pool[sid] = {**pool.get(sid, {}), **named, "status": "named"}
+    pool[sid] = {**pool.get(sid, {}), **named}
     overrides = {sid: level} if level is not None else None
     return sid in bucketHolders(ref, pool, overrides)
 

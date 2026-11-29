@@ -468,7 +468,7 @@ def run(out_dir: Path) -> int:
     # Build all endpoints
     build_health(out_dir, version, generated_at, len(visible_skills))
     from gaia_cli.origin import publicOriginStandings
-    standings = publicOriginStandings(data["buckets"], data.get("awaitingClassification", []))
+    standings = publicOriginStandings(data["buckets"])
     build_skills_pages(out_dir, visible_skills, standings)
     build_skill_detail_files(out_dir, visible_skills)
     build_contributors(out_dir, visible_skills)

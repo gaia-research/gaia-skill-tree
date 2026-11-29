@@ -432,8 +432,7 @@ def validate_and_group(named_skills, graph_data, skill_to_suite=None, suite_to_c
     # Order each bucket champion-first. Origin is not final here: it is derived
     # from merit in write_index() once Trust Magnitude is known (gaia_cli.origin),
     # and the bucket is re-sorted then. The frontmatter flag read here
-    # is ignored (it only mirrors the derived value). There is no star floor on Origin
-    # (founder ruling 2026-10-30); ≤1★ handles stay redacted by the display layer.
+    # is historical; the derived rule considers only named entries at published 2★+.
     for ref, entries in buckets.items():
         entries.sort(key=championSortKey)
 
@@ -702,79 +701,35 @@ def frozen_ids_for(buckets, awaiting_classification):
     return frozen
 
 
-def awaiting_merit(awaiting_classification, frozen, generic_skills_map, repo_root):
-    """(published level, TM) for awakened records, which compete for Origin too.
+def apply_derived_origins(buckets, awaiting_classification, frozen=frozenset()):
+    """Set derived Origin and bucket roles; historical frontmatter is ignored.
 
-    Computed live against the same Trust Magnitude map the leaderboard and gates
-    use (frozen records keep their lock). Nothing here is published; the
-    awakened entries keep their stored fields.
-    """
-    from gaia_cli.frozen import frozenLock
-    from gaia_cli.origin import publishedLevelNumber
-
-    tm_map = None
-    if generic_skills_map is not None:
-        from gaia_cli.registryMaps import buildMergedSkillMap
-        tm_map = buildMergedSkillMap(repo_root) if repo_root is not None else dict(generic_skills_map)
-    out = {}
-    for e in awaiting_classification:
-        lock = frozenLock(e) if e.get("id") in frozen else None
-        if lock is not None:
-            tm, grade = lock
-        elif tm_map is not None:
-            from gaia_cli.trustMagnitude import computeOverallTrustGradeFromSkill, computeTrustMagnitude
-            tm = float(computeTrustMagnitude(e, tm_map))
-            grade = computeOverallTrustGradeFromSkill(e, tm_map) or "ungraded"
-        else:
-            tm, grade = float(e.get("trustMagnitude") or 0.0), e.get("overallTrustGrade")
-        out[e.get("id")] = (publishedLevelNumber(e.get("level"), grade, frozen=e.get("id") in frozen), tm)
-    return out
-
-
-def apply_derived_origins(buckets, awaiting_classification, awaiting_merits=None):
-    """Set ``origin``/``role`` on every entry from the automatic Origin rule.
-
-    The holder of each bucket is the highest-merit entry by (published level,
-    Trust Magnitude); every entry tied at the top holds Origin. See
-    ``gaia_cli.origin``. Frozen entries already carry their locked TM/grade here.
-    The incoming frontmatter ``origin`` value is ignored. Awakened records
-    (``awaiting_classification``) compete too, using ``awaiting_merits``
-    ({id: (published level, TM)}); founder: "It is still the origin, it is just
-    not 'named'." Returns {bucket: frozenset of holder ids}.
+    Frozen entries carry their locked TM/grade. Their stored level bypasses the
+    grade ceiling but still has to meet the 2★ floor. Awakened entries never
+    compete. Returns {bucket: frozenset of holder ids}.
     """
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
-    awaiting_merits = awaiting_merits or {}
-    contenders = {}
+    holders = {}
     for ref, entries in buckets.items():
-        contenders[ref] = [
+        candidates = (
             {
                 "id": e.get("id"),
-                "levelNumber": publishedLevelNumber(e.get("level"), e.get("overallTrustGrade")),
+                "status": e.get("status", "named"),
+                "levelNumber": publishedLevelNumber(
+                    e.get("level"), e.get("overallTrustGrade"), frozen=e.get("id") in frozen,
+                ),
                 "tm": e.get("trustMagnitude") or 0.0,
             }
             for e in entries
-        ]
-    for e in awaiting_classification:
-        ref = e.get("genericSkillRef")
-        if not ref:
-            continue
-        level_number, tm = awaiting_merits.get(e.get("id"), (
-            publishedLevelNumber(e.get("level"), e.get("overallTrustGrade")),
-            float(e.get("trustMagnitude") or 0.0),
-        ))
-        contenders.setdefault(ref, []).append({"id": e.get("id"), "levelNumber": level_number, "tm": tm})
-
-    holders = {}
-    for ref, pool in contenders.items():
-        holders[ref] = frozenset() if ref == "__unknown__" else deriveBucketOrigins(pool)
-    for ref, entries in buckets.items():
+        )
+        holders[ref] = frozenset() if ref == "__unknown__" else deriveBucketOrigins(candidates)
         for e in entries:
             e["origin"] = e.get("id") in holders[ref]
             e["role"] = role_for_entry(e)
         entries.sort(key=championSortKey)
     for e in awaiting_classification:
-        e["origin"] = e.get("id") in holders.get(e.get("genericSkillRef"), frozenset())
+        e["origin"] = False
     return holders
 
 
@@ -806,10 +761,7 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
         # Structural lane, computed after and independently of the trust lane.
         _inject_fusion_scores(buckets, merged_map)
     # Origin is derived from merit now that TM, grade and level are final.
-    apply_derived_origins(
-        buckets, awaiting_classification,
-        awaiting_merit(awaiting_classification, frozen, generic_skills_map, repo_root),
-    )
+    apply_derived_origins(buckets, awaiting_classification, frozen=frozen)
     for entry in awaiting_classification:
         _inject_resolved_taxonomy(entry)
 
@@ -830,7 +782,7 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
     from gaia_cli.origin import publicOriginStandings
     index = {
         "generatedAt": today,
-        "originStandings": publicOriginStandings(buckets, awaiting_classification),
+        "originStandings": publicOriginStandings(buckets),
         "buckets": buckets,
         "awaitingClassification": awaiting_classification,
         "byContributor": by_contributor,

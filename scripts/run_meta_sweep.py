@@ -152,6 +152,7 @@ def championClusterFindings(named, tmById=None):
     map; if the engine is unavailable no cluster is flagged.
     """
     from generateNamedIndex import championSortKey
+    from gaia_cli.frozen import frozenIds, frozenLock
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
     clusters = collections.defaultdict(list)
@@ -177,16 +178,20 @@ def championClusterFindings(named, tmById=None):
             print(f"  champion-cluster skipped: Trust Magnitude unavailable ({exc})")
             return []
 
+    frozen = frozenIds(item["meta"] for item in named.values())
     out = []
     for gen in sorted(clusters):
         members = clusters[gen]
 
-        holders = deriveBucketOrigins([
-            {"id": meta["id"],
-             "levelNumber": publishedLevelNumber(meta.get("level"), meta.get("overallTrustGrade")),
-             "tm": tmById.get(meta["id"], 0.0)}
-            for meta, _path in members
-        ])
+        candidates = []
+        for meta, _path in members:
+            sid = meta["id"]
+            lock = frozenLock(meta) if sid in frozen else None
+            tm, grade = lock if lock is not None else (tmById.get(sid, 0.0), meta.get("overallTrustGrade"))
+            candidates.append({"id": sid, "levelNumber": publishedLevelNumber(
+                meta.get("level"), grade, frozen=sid in frozen,
+            ), "tm": tm})
+        holders = deriveBucketOrigins(candidates)
 
         def sortKey(member):
             entry = {**member[0], "origin": member[0]["id"] in holders}
