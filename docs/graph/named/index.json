@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28",
+  "generatedAt": "2026-11-29",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -64446,6 +64446,7 @@
       "status": "awakened",
       "level": "1★",
       "description": "Trigger when the user requests a review of frontend files.",
+      "installable": false,
       "links": {
         "github": "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md"
       },
@@ -64484,6 +64485,14 @@
           "action": "recalibrate_trust_magnitude",
           "contributor": "mbtiongson1",
           "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+        },
+        {
+          "timestamp": "2026-11-29T20:44:21Z",
+          "action": "upstream_deprecated",
+          "contributor": "mbtiongson1",
+          "previousValue": null,
+          "newValue": null,
+          "details": "Founder decision #2527 HOLD-048: freeze at the current 1★. The recorded frontend code-review skill is absent in current upstream (langgenius/dify at 3358a6858e1220c50809f8bfbf4b85fbd01cb500). No equivalent agent skill was found; frontend-testing explicitly excludes frontend code-review-only requests. Preserve the historical link and existing evidence; do not relabel the other Dify skills."
         }
       ],
       "trustMagnitude": 0.0,
