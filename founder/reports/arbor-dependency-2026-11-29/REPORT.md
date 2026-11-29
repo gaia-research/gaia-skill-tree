@@ -284,7 +284,7 @@ Each decision is asked one at a time on the Artifact and recorded verbatim in `D
 | H1 | Heaven | Vendored `gaia.arbor-operational/v1` reader + parity fixture; card shows requirements and readiness (read-only) | T1 |
 | H2 | Heaven | Consent UX (four options) + session-root-confined preparation + absolute-path exposure + receipts | Q3, Q4, Q6–Q8 |
 | S1 | Tree | Observation-only probe/installability sweep + undeclared-credential sensor | Q9 |
-| W1 | Tree | Website/API exposure of requirements and readiness (human-gated frontend) | T1 + founder frontend review |
+| W1 | Tree | Small dependencies section on the existing Arbor per-skill dossier (`docs/js/atlas-dossier.js` already loads `graph/arbor/runtime/` per skill), reading the operational projection. Rescoped by the founder's Q1 note. | T1 + founder frontend review |
 
 ### 8.1 Slice D1: applied in this PR
 
