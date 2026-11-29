@@ -130,6 +130,12 @@ Lead plan: a subagent deploys main's `docs/` at `cdc9c32ad` (what was live) with
 
 Lead (minimal setup): local-only git identity `milim-gaia` set in the repo's local config (shared by its worktrees); no global config change, no gh CLI, no pushes, no GitHub API. Deferred until reinstatement: all pushes, PRs, CI reads, the post-2026-12-01 seal, the release, and the Cloudflare rollback.
 
+**2026-11-29 ~11:05 PST — Founder directive (relayed verbatim by the Unraid git-failover pane at the founder's request):**
+
+"GitHub access appears restored. The GitHub connector successfully authenticated as `mbtiongson1` and verified private-repository permissions. GitHub `origin` remains our primary remote. Unraid will be maintained separately as a standby backup. You may resume GitHub-related repository operations within your previously authorized task scope after a single controlled authentication and push preflight. Push committed work to GitHub when safe, prioritizing preservation of existing local commits and branches. Do not perform mass API requests, automated repository-wide reconciliation, or aggressive retry loops. Do not interpret this authorization as permission to merge PRs, deploy production, or expand the original task scope. Report any remaining GitHub authentication or permission errors immediately."
+
+Lead (11:06–11:08 PST): one `gh auth status` (active account mbtiongson1), one `git push --dry-run` (fast-forward `ef8d08986..acc4c7ff8`), then one normal push of this branch. No errors, no force, no merges, no deploys. Still frozen pending founder word: the Cloudflare backup (rollback is a deploy action), the local `infra/upstream-change-sensor` branch (bundled), #2556, the release.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
