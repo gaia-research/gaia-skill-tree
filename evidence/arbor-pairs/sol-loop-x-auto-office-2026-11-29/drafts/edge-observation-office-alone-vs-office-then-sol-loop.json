@@ -1,0 +1,156 @@
+{
+  "schema": "gaia.arbor-edge-observation/v1",
+  "pair": {
+    "from": {
+      "id": "hikari9/auto-office",
+      "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332"
+    },
+    "to": {
+      "id": "t3dotgg/sol-loop",
+      "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb"
+    }
+  },
+  "target": {
+    "declarationSha256": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9",
+    "claimId": "sol-loop-after-office-review-overlaps"
+  },
+  "benchmark": {
+    "id": "arbor-pair.sol-loop-x-auto-office",
+    "version": "f2-v1"
+  },
+  "control": {
+    "definition": "Arm B (trial F2-B-r3): Auto Office alone; three lane reviews by codex gpt-6-luna high, all APPROVED in round 1.",
+    "environment": {
+      "model": "orchestrator claude-sonnet-5-5 (high); executors claude-haiku-5-5 and claude-sonnet-5-5 as routed by Auto Office; reviewers differ by arm and are stated in each arm definition",
+      "harness": "claude-code 2.1.332 + codex-cli 0.172.0 inside herdr 0.9.5; auto-office 3.31.23; workstation smoke evidence (B5)",
+      "artifacts": {
+        "taskSha256": "28a621122197dce09d70bf5fe951c2b42c76ff1e77e3a7132080746b2a560c4a",
+        "fixtureSha256": "facebda91255e5210f9b53442b19a779044ac1bbf5c683b0ea8d90855f138363",
+        "evaluatorSha256": "4d90b1ab22d59c4bc35ee71f81137d8f566a66f424ca8555126e587f7b69b973"
+      }
+    }
+  },
+  "treatment": {
+    "definition": "Arm D (trial F2-D-r2): the arm B output (integration commit b58050e) followed by original Sol Loop with GPT Sol (gpt-6.2-sol high) in a Herdr pane via the sol-delegate shim; 3 rounds, never APPROVED. Paired on the same Office run; counts include arm B's own.",
+    "environment": {
+      "model": "orchestrator claude-sonnet-5-5 (high); executors claude-haiku-5-5 and claude-sonnet-5-5 as routed by Auto Office; reviewers differ by arm and are stated in each arm definition",
+      "harness": "claude-code 2.1.332 + codex-cli 0.172.0 inside herdr 0.9.5; auto-office 3.31.23; workstation smoke evidence (B5)",
+      "artifacts": {
+        "taskSha256": "28a621122197dce09d70bf5fe951c2b42c76ff1e77e3a7132080746b2a560c4a",
+        "fixtureSha256": "facebda91255e5210f9b53442b19a779044ac1bbf5c683b0ea8d90855f138363",
+        "evaluatorSha256": "4d90b1ab22d59c4bc35ee71f81137d8f566a66f424ca8555126e587f7b69b973"
+      }
+    }
+  },
+  "provenance": {
+    "runner": "claude-sonnet-5-5 lead agent (Claude Code) with gaia-research scripts/arbor-pair-bench harness; one run per arm, workstation smoke evidence",
+    "observedAt": "2026-11-29T07:43:00Z",
+    "artifacts": [
+      {
+        "uri": "gaia-research/gaia-research#346:scripts/arbor-pair-bench/data/runs.jsonl",
+        "sha256": "3dca54ba28316e0c9ea3f84e5ac60828380a5ba8bbf9ba62472b63b6a75439a6"
+      },
+      {
+        "uri": "gaia-research/gaia-research#346:scripts/arbor-pair-bench/evidence/F2-B-r3/convergence.txt",
+        "sha256": "00a4f04428620eeb747ac896db7e097178f7207b11d065bf7b4523bae82cdca3"
+      },
+      {
+        "uri": "gaia-research/gaia-research#346:scripts/arbor-pair-bench/evidence/F2-D-r2/orchestrator-final-report.md",
+        "sha256": "a51dc58205a41a16c0df06b68a6cdf62adc4cca82766dfa896652fdeebc47703"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "metric": "reviewer-invocations",
+      "unit": "count",
+      "control": {
+        "value": 3,
+        "count": 1
+      },
+      "treatment": {
+        "value": 6,
+        "count": 1
+      },
+      "difference": 3
+    },
+    {
+      "metric": "seeded-defects-fixed-hidden-tests",
+      "unit": "count",
+      "control": {
+        "value": 9,
+        "count": 1
+      },
+      "treatment": {
+        "value": 9,
+        "count": 1
+      },
+      "difference": 0
+    },
+    {
+      "metric": "regressions-in-hidden-guards",
+      "unit": "count",
+      "control": {
+        "value": 0,
+        "count": 1
+      },
+      "treatment": {
+        "value": 0,
+        "count": 1
+      },
+      "difference": 0
+    },
+    {
+      "metric": "diff-lines-changed-vs-fixture-head",
+      "unit": "lines",
+      "control": {
+        "value": 565,
+        "count": 1
+      },
+      "treatment": {
+        "value": 583,
+        "count": 1
+      },
+      "difference": 18
+    },
+    {
+      "metric": "claude-output-tokens",
+      "unit": "tokens",
+      "control": {
+        "value": 222804,
+        "count": 1
+      },
+      "treatment": {
+        "value": 238858,
+        "count": 1
+      },
+      "difference": 16054
+    },
+    {
+      "metric": "external-reviewer-input-tokens",
+      "unit": "tokens",
+      "control": {
+        "value": 878863,
+        "count": 1
+      },
+      "treatment": {
+        "value": 1605733,
+        "count": 1
+      },
+      "difference": 726870
+    },
+    {
+      "metric": "sol-loop-rounds-without-approval",
+      "unit": "count",
+      "control": {
+        "value": 0,
+        "count": 1
+      },
+      "treatment": {
+        "value": 3,
+        "count": 1
+      },
+      "difference": 3
+    }
+  ]
+}
