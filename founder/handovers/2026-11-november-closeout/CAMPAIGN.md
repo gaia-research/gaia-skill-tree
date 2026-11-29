@@ -550,6 +550,12 @@ Lead reading, applied:
 
 Lead reading, applied: the Pi lead was started on `openai-codex/gpt-6.2-sol` (the shared pool), which was not authorized; the Lead's error in not checking the pane's provider before dispatch. Switched to `openai/gpt-6.2-sol` high and compacted. Sol, Terra-as-agent and Luna subagents use `openai`; only the shared `reviewer` uses `openai-codex`. Usage already spent on `openai-codex` by the Pi lead (03:26–04:04, about $4.10 notional; Codex weekly window rose from 89% to 98%) is recorded here. The Pi lead was interrupted mid-turn on `review/meta/nov30-clear-cli`, switched, compacted, and resumed at about 04:08.
 
+### Founder ruling 2026-11-30 05:10 PST — quota wait and solo hand-off (verbatim)
+
+> pi lead is idle. I compacted. Wait for 9:05 AM for quota to reset. Once that 5 hour is depleted, you alone will resume using your own roster: Opus and Sonnet and Haiku to replace Sol Terra Luna. pi-reviewer is still the reviewer of choice. Wait until sol is done. thanks.
+
+**Lead reading.** At 05:10 the Pi lead (`nov-pi-meta`, `openai/gpt-6.2-sol`) is idle: the `openai` 5h window is at 100% and resets Mon 09:05 PST; it stopped with "Subscription Sharing usage limit" and the founder compacted it. Draft #2570 (HOLD-048 1★ freeze) is held for a Lead decision; HOLD-054 awaits a Lead decision. Plan: no work on the Pi lane until 09:05; at 09:05 the Lead resumes the Pi lead on `openai` (provider checked first). When that 5h window is depleted, the Pi lane stops and the Lead continues the brief alone, using Claude subagents (Opus, Sonnet, Haiku) in place of Sol, Terra and Luna. The shared `pi-reviewer` stays the reviewer. No substitution before Sol's window is spent.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
