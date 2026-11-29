@@ -136,6 +136,12 @@ Lead (minimal setup): local-only git identity `milim-gaia` set in the repo's loc
 
 Lead (11:06–11:08 PST): one `gh auth status` (active account mbtiongson1), one `git push --dry-run` (fast-forward `ef8d08986..acc4c7ff8`), then one normal push of this branch. No errors, no force, no merges, no deploys. Still frozen pending founder word: the Cloudflare backup (rollback is a deploy action), the local `infra/upstream-change-sensor` branch (bundled), #2556, the release.
 
+**2026-11-29 ~11:10 PST — Founder:** "Restore pages to default github. Disable the backup site, but log the method so that in case something goes down, we already have the method."
+
+**2026-11-29 ~11:13 PST — Founder:** "Push infra local branches remotely even for learning sessions. For deferred items and json, create an online artifact so I can work on the decisions on my phone and send you the copy."
+
+Lead (11:15 PST): Pages verified built and serving from GitHub; both backup Worker routes deleted (Worker kept as standby); live site confirmed on GitHub Pages. Method logged in `founder/SITE_FAILOVER_RUNBOOK.md`. Pushing `infra/upstream-change-sensor` (branch only, no PR). Building an online decisions page for the deferred items and hold verdicts.
+
 ## RESUME HERE (17:52 PST)
 
 1. Nothing runs on the Lead's side. Pi lead idle (pane `w3F:pK`; herdr name lost).
