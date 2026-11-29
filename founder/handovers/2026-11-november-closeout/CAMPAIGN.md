@@ -542,7 +542,7 @@ Lead reading, applied:
 - **HOLD-047:** recover the "support skill" concept that dropped during Yggdrasil IV (git history), document it (META/CONTEXT), close any CLI gap, and apply "support skills cannot hold Origin". Approved as part of these updates.
 - **Roster:** one Pi lane only (herdr `nov-pi-meta`): Sol high lead, with Sol, Terra and Luna agents and the shared reviewer; no Hydrogen, Neon or Astra. The Pi lead distributes work with no ceremony and may solo. When the Pi quota is depleted, wait for the reset and continue; compact as needed. No substitution.
 
-- **03:35 PST, Lead actions:** P2-META update 3 brief (`lanes/P2-META.update-3.md`, `2834e92c4`) dispatched to `nov-pi-meta` (Sol high, fresh session); it is working. DEF-4: #2562 added as a sub-issue of epic #2527. HOLD-037 RFC filed as #2567 (Yggdrasil V, multi-repo evidence; Lead recommends diminishing returns plus canonical-identity dedup for renames). DEF-3 (Jev switch) and DEF-2 (sensor PR) are queued for the learnings phase.
+- **03:28 PST, Lead actions:** P2-META update 3 brief (`lanes/P2-META.update-3.md`, `2834e92c4`) dispatched to `nov-pi-meta` (Sol high, fresh session); it is working. DEF-4: #2562 added as a sub-issue of epic #2527. HOLD-037 RFC filed as #2567 (Yggdrasil V, multi-repo evidence; Lead recommends diminishing returns plus canonical-identity dedup for renames). DEF-3 (Jev switch) and DEF-2 (sensor PR) are queued for the learnings phase.
 
 ## Lane ledger
 

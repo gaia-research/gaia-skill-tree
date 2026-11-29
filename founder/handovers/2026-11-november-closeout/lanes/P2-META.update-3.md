@@ -1,6 +1,6 @@
 # P2-META update 3: execute the founder's 2026-11-30 decisions
 
-Lead → Pi lead (`nov-pi-meta`), 2026-11-30 ~03:35 PST.
+Lead → Pi lead (`nov-pi-meta`), 2026-11-30 03:26 PST.
 
 ## Objective
 
