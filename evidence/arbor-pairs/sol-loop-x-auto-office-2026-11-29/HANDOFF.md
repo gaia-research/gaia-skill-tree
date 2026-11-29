@@ -1,5 +1,7 @@
 # Arbor pair proposal: `t3dotgg/sol-loop` × `hikari9/auto-office` — handoff
 
+> **Round 2 (2026-11-29) supersedes parts of this handoff: read [section 8, Round 2 addendum](#8-round-2-addendum-2026-11-29) first.** Round-1 observation receipts below are **withdrawn as evidence** for either claim; the two proposed interpretations are withdrawn; nothing here is proposed for admission or interpretation.
+
 **Issue:** [#2564](https://github.com/gaia-research/gaia-skill-tree/issues/2564) · **Research and evidence:** [gaia-research#346](https://github.com/gaia-research/gaia-research/pull/346) · **Status:** ready for review. Not merged. No merge, import, stamp or schema change is authorized by this PR.
 
 ## 1. What this PR does
@@ -117,3 +119,20 @@ The three drafts here are the template for the next pair; the step-by-step runbo
 ## 7. For the founder
 
 Decide: whether to admit the edge declaration (Verifier action), whether to adopt either proposed interpretation, whether to refresh the Auto Office registry pin, and whether to send the third-party notes. Nothing needs a decision to keep this PR open.
+
+
+## 8. Round 2 addendum (2026-11-29)
+
+Round 2 (research PR [gaia-research#346](https://github.com/gaia-research/gaia-research/pull/346), report `content/reports/arbor-pair-bench/sol-loop-x-auto-office-v2.md`) repaired the benchmark method and tried to revalidate. Result: **no instrument with headroom was found; both claims remain untested hypotheses.** Two candidate fixtures, repair (R1) and build (R2), each failed a pre-registered admission gate because the no-skill anchors fixed everything in their single calibration runs. R2 did not meet its own design constraints, so the build construct is untested at the specified scale; the candidate budget is exhausted. The comparative matrix was not run.
+
+**Withdrawn.** Round-1 receipts (`drafts/edge-observation-*.json`) are withdrawn as evidence for *duplicates* or *conflicts*, and kept only as functional observations: activation, compliance with stop and no-substitution rules, routing behaviour. Reasons: both compare arms on saturated fixtures; Arm C had mixed reviewer routing and ran Office-launched Codex under the real `~/.codex` (environment contamination); "Sol Loop after Office found nothing seeded" is uninformative because Office had already fixed everything. The two *proposed interpretations* in section 3 are withdrawn with them. The declaration's claims stay as drafted: conditional hypotheses with stated conditions and falsifiers.
+
+**Not offered, deliberately:** any redundancy or conflict interpretation; any "native Codex supports sol-loop" capability edge; any effort-dependency edge. Functional facts from round 2 (activation on three routes with negative controls, the native `spawn_agent` route, the Office env allowlist) are research evidence in gaia-research, scoped to (skill, runtime, route); they are not Arbor edges.
+
+**Curator notes only (no action implied):**
+1. The registry's `t3dotgg/sol-loop` description ("addresses reviewer and review-bot feedback…", generic ref `receiving-code-review`) does not match the skill's own text (orchestrate an external GPT Sol reviewer in a bounded loop).
+2. Arbor's endpoint `contentSha256` for these skills is the sha256 of the registry *record* file, not of the upstream `SKILL.md` bytes (`1db1eb4c…` for Sol Loop at `11e37a7`); consumers should not conflate them.
+3. The Auto Office registry pin remains 1,065 commits behind what was exercised.
+4. Installability: pins and installed-copy checks in `pair-preflight` read the registry record and the installability projection; no competing dependency map was created.
+
+**Evidence classes (proposed axes, decide nothing):** live-real-runtime; environment integrity partially-isolated at best (native-configured for Office reviewers); strength functional-observation; claim support inconclusive. See `docs/research/evidence-classification-amendment-proposal.md` in gaia-research.
