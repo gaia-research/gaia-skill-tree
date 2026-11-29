@@ -140,7 +140,7 @@ Lead (11:06–11:08 PST): one `gh auth status` (active account mbtiongson1), one
 
 **2026-11-29 ~11:13 PST — Founder:** "Push infra local branches remotely even for learning sessions. For deferred items and json, create an online artifact so I can work on the decisions on my phone and send you the copy."
 
-Lead (11:15 PST): Pages verified built and serving from GitHub; both backup Worker routes deleted (Worker kept as standby); live site confirmed on GitHub Pages. Method logged in `founder/SITE_FAILOVER_RUNBOOK.md`. Pushing `infra/upstream-change-sensor` (branch only, no PR). Building an online decisions page for the deferred items and hold verdicts.
+Lead (11:15 PST): Pages verified built and serving from GitHub; both backup Worker routes deleted (Worker kept as standby); live site confirmed on GitHub Pages. Method logged in `founder/SITE_FAILOVER_RUNBOOK.md`. Pushing `infra/upstream-change-sensor` (branch only, no PR). Building an online decisions page for the deferred items and hold verdicts. Done (11:3x PST): online decisions doc "November closeout — founder decisions (phone)" (Claude Docs, https://claude.ai/artifact/CEFBdWbd7BnPUa1q14bSgj): Part A DEF-1..6 deferred items, Part B the 71 held cards (68 open; HOLD-001..003 marked answered), nothing pre-selected, answers by option id after each Choice line. Generator: `~/gaia-archive/november-closeout-2026-11/founder-review/phone-doc/render_doc.py`. Side-agent concern checked: the trace tool's retries count against the hard request limit since `6f95a5f32`; `test_retries_count_against_the_request_budget` passes on `0ecf190f1`.
 
 ## RESUME HERE (17:52 PST)
 
