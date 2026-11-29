@@ -1,0 +1,25 @@
+== variant A root=<mktemp> confined=no
+pip install graphifyy exit=0 secs=10
+npm install firecrawl-cli exit=0 secs=3
+probe graphify --help exit=0 (abs path, no activate)
+probe graphify --version exit=0 out=graphify 0.9.123 
+probe firecrawl --version exit=0 out=1.30.0 
+probe firecrawl scrape (no key) exit=0 out=Scrape ID: 01a22648-1aad-71b0-92db-5ba043d878f1 This domain is for use in documentation examples without needing permission. This is not a service; avoid relyin
+fakehome entries: ./.cache ./.cache/pip ./.cache/pip/http-v2 ./.npm ./.npm/_logs ./.npm/_logs/2026-11-29T07_49_45_302Z-debug-0.log ./.npm/_update-notifier-last-checked ./.npm/_cacache ./.npm/_cacache/content-v2 ./.npm/_cacache/tmp ./.npm/_cacache/index-v5 ./.config ./.config/firecrawl-cli ./.config/firecrawl-cli/interact-session.json 
+fakehome size: 63M  session size: 196M
+cleanup: root removed=yes
+== variant B root=<mktemp> confined=yes
+pip install graphifyy exit=0 secs=14
+npm install firecrawl-cli exit=0 secs=4
+probe graphify --help exit=0 (abs path, no activate)
+probe graphify --version exit=0 out=graphify 0.9.123 
+probe firecrawl --version exit=0 out=1.30.0 
+probe firecrawl scrape (no key) exit=0 out=Scrape ID: 01a22648-62e7-759b-81a9-a24938404f95 This domain is for use in documentation examples without needing permission. This is not a service; avoid relyin
+fakehome entries: ./.config ./.config/firecrawl-cli ./.config/firecrawl-cli/interact-session.json 
+fakehome size: 16K  session size: 286M
+cleanup: root removed=yes
+== files newer than marker outside pilot roots (real HOME, /usr/local, /etc, /tmp top-level):
+/tmp
+/tmp/claude-code-2857730744.diag.log
+/tmp/claude-preload.out
+== done
