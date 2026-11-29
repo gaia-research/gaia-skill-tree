@@ -533,6 +533,15 @@ Lead reading (founder may veto any):
 - **New policy items:** HOLD-037 asks for an RFC (not a follow-up) for Yggdrasil V on how multi-repo evidence scores; the Lead files it as a new issue and gives recommendations. HOLD-047 and HOLD-086 set Origin rules; see the conflict note below.
 - **Held for founder clarification before any change:** HOLD-086 chose **B** (keep the code: awakened records compete), but the note says a 1★ redacted record cannot be Origin, which is closer to A and also reverses META §4.1's ratified "a 1★ skill can be Origin" (2026-10-30). HOLD-047 "support skills cannot have origin" uses a term not defined in META or CONTEXT. "Champion" is defined in META §6.1 but not in CONTEXT.md. No Origin code, META or regeneration change is made until the founder confirms.
 
+**2026-11-30 03:22 PST, in session (founder):**
+
+> Yep HOLD-086 need that in code and meta. HOLD-047: support skill is a thing! Please find. It dropped during Ygg IV. Make sure its documented and we have no cli gaps--approved in the updates. Roster update: Pi-team enabled, Sol High Lead + Sol, terra, luna agents + reviewer-shared agents only. Once that is depleted, continue after usage limits allow--compact as necessary. One pi lane only, pi lead will decide how to distribute tasks EFFICIENTLY, possibly NO ceremony. This time I'm allowing Sol to solo it if it is actually better than orchestrating. Delegate now.
+
+Lead reading, applied:
+- **HOLD-086 confirmed:** Origin requires a named skill (2★+); 1★ redacted/awakened records do not hold Origin. Change META §4.1 and `src/gaia_cli/origin.py` together, regenerate, and report which buckets lose Origin. This supersedes the 2026-10-30 "no star floor" wording.
+- **HOLD-047:** recover the "support skill" concept that dropped during Yggdrasil IV (git history), document it (META/CONTEXT), close any CLI gap, and apply "support skills cannot hold Origin". Approved as part of these updates.
+- **Roster:** one Pi lane only (herdr `nov-pi-meta`): Sol high lead, with Sol, Terra and Luna agents and the shared reviewer; no Hydrogen, Neon or Astra. The Pi lead distributes work with no ceremony and may solo. When the Pi quota is depleted, wait for the reset and continue; compact as needed. No substitution.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
