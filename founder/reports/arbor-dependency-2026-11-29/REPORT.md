@@ -152,7 +152,13 @@ This is the smallest extension that fits existing Arbor machinery. It is offered
 
 ### 4.1 Pilot (disposable, real HOME untouched)
 
-Script: [`evidence/pilot/session-prep-pilot.sh`](evidence/pilot/session-prep-pilot.sh) (sha256 `703a1f8c…51fed42`). Log: [`evidence/pilot/pilot.log`](evidence/pilot/pilot.log).
+Script: [`evidence/pilot/session-prep-pilot.sh`](evidence/pilot/session-prep-pilot.sh). The log was produced by the as-run version (sha256 `703a1f8c…51fed42`, committed in `36194537`). The current revision, after `/code-review`:
+- checks venv creation
+- scans the caller's real `$HOME` instead of assuming `/root`
+- takes the CA bundle from the environment
+- runs the keyless Firecrawl scrape only with `PILOT_ALLOW_EGRESS=1`
+
+Log: [`evidence/pilot/pilot.log`](evidence/pilot/pilot.log). Host temp-file names and Firecrawl scrape IDs are redacted.
 
 Environment: Ubuntu 24.04.5, Linux 6.18 x86_64, Python 3.13.18, Node 22.23.5, npm 10.9.9, run from a Claude Code 2.1.332 Bash tool. Every write went to a `mktemp` root with `HOME` redirected to a fake home inside it.
 
@@ -192,7 +198,7 @@ What the pilot establishes:
 
 ## 5. Coverage denominators and gap ledger
 
-Denominators (verified by command at `cdc9c32a`):
+Denominators (verified by command at `cdc9c32a`, **before** slice D1). D1 in this PR (§8.1) changes three link rows: one 404 becomes live, and two directory links become `SKILL.md` links. After D1: 17 raw 404s and 1 directory link.
 
 | Measure | Value |
 |---|---|
@@ -216,7 +222,7 @@ About 15 representative records were audited against fetched upstream bytes. Ups
 | 3 | 186 placeholder install bodies | data, backfill only from upstream-declared text | after T1; never by guess |
 | 4 | `trailhq/graft`: link 404; upstream renamed (Trail-code, CLI `trail`, npm `@trailhq/trail-code`); no SKILL.md found | identity + data | curation decision; link fix only once a live entrypoint exists |
 | 5 | `safishamsi/graphify`: links to `graphify/__init__.py`. The skill body is `graphify/skill.md` (lowercase) shipped in PyPI `graphifyy` and registered by `graphify install` (CLI-managed). Owner `Graphify-Labs` vs id `safishamsi`. | identity + modelling | decision: how a **CLI-managed skill** is represented. Relinking alone would still fail `gaia install` (it requires an exact `SKILL.md`). |
-| 6 | 19 links return 404, including two Tree-hosted skills (`mbtiongson1/gaia-integrity`, `gaia-wiki-sync`) whose `.agents/skills/` dirs no longer exist | data | per-link triage. Only verified **moves** are data fixes (see §8, slice D1). |
+| 6 | 19 links return 404, including two Tree-hosted skills (`mbtiongson1/gaia-integrity`, `gaia-wiki-sync`) whose `.agents/skills/` dirs no longer exist | data / curation | Triaged in [`evidence/recon-deadlinks.md`](evidence/recon-deadlinks.md): 1 moved, 2 directory links, 7 renamed or deprecated upstream, 9 removed. **The 3 verified fixes are applied in D1 (§8.1).** The other 16 need curation decisions (freeze, retire or successor), not link edits. |
 | 7 | 63 non-SKILL link targets | mixed | triage; suites legitimately lack their own link |
 | 8 | Firecrawl ×6 + suite: credential and cost-bearing service declared upstream, absent in registry | schema-dependent | T1 data seeding (first pilot subject) |
 | 9 | `firecrawl/research-index`: credential need unknown | observe | stays `unknown`; never "none" |
@@ -271,7 +277,7 @@ Each decision is asked one at a time on the Artifact and recorded verbatim in `D
 
 | Slice | Repo | Content | Gate |
 |---|---|---|---|
-| D1 | Tree `review/meta/…` | Relink only verified **moved** dead links via the canonical CLI, then `gaia dev docs` | none beyond normal curation review |
+| D1 | Tree (this PR, see §8.1) | Relink only verified **moved** dead links via the canonical CLI, then `gaia dev docs` | normal curation review; **applied** |
 | T1 | Tree | Contracts §3.1 (schemas, import/check/replay, projection, `--check`), Python reader, fixture | Q1, Q2 + schema ratification |
 | T2 | Tree | `gaia install --plan` (pure, read-only preflight + environment fingerprint) | T1 |
 | T3 | Tree | `gaia install --apply <plan-digest>` for project/user scope; ownership ledger; receipts; rollback | Q3–Q6 |
@@ -279,6 +285,29 @@ Each decision is asked one at a time on the Artifact and recorded verbatim in `D
 | H2 | Heaven | Consent UX (four options) + session-root-confined preparation + absolute-path exposure + receipts | Q3, Q4, Q6–Q8 |
 | S1 | Tree | Observation-only probe/installability sweep + undeclared-credential sensor | Q9 |
 | W1 | Tree | Website/API exposure of requirements and readiness (human-gated frontend) | T1 + founder frontend review |
+
+### 8.1 Slice D1: applied in this PR
+
+This session may push only to `claude/arbor-dependency-heaven-integration-dp6s82`, so D1 shares the PR with this report as separate commits (`2e54b42c`, `3fdc8aba`). It can be split onto a `review/meta/` branch if the reviewer prefers. It contains:
+
+| Skill | Old link | New link | Evidence |
+|---|---|---|---|
+| `yonatangross/rag-retrieval` | `…/plugins/ork/skills/rag-retrieval/SKILL.md` (404) | `…/plugins/ork-extras/skills/rag-retrieval/SKILL.md` | raw 200, `name: rag-retrieval`, same description; sha256 `3967090b…`. The lead re-fetched it and the hash matched. |
+| `mattpocock/prototype` | directory blob link | `…/skills/engineering/prototype/SKILL.md` | raw 200, name matches; sha256 `714de632…` (re-fetched by the lead) |
+| `mattpocock/setup-matt-pocock-skills` | directory blob link | `…/skills/engineering/setup-matt-pocock-skills/SKILL.md` | raw 200, name matches; sha256 `b01e05bf…` (re-fetched by the lead) |
+
+How it was applied:
+- `gaia dev update-named <id> --github-link <url> --no-build`, with `GAIA_OPERATOR_OVERRIDE=1`, then `gaia dev docs`.
+- The verb wrote one `note` timeline event per skill. Nothing was hand-edited.
+- None of the three skills has an Arbor pin or declaration, so no Arbor claim changes applicability.
+
+Generated side effects (committed):
+- `docs/graph/named/index.json`, `docs/graph/arbor/skill-index.json` and `docs/graph/installability/index.json` pick up the new routes. In the skill index the two mattpocock skills become `installable: true`, because the link now names a `SKILL.md`.
+- The API files and ledger/leaderboard timestamps change.
+- Because `updatedAt` moved to 2026-11-29, so did the snapshot date and activity feeds on 79 profile pages and 18 atlas pages.
+- `scripts/build_docs.py --check` exits 0 on the branch. It also exits 0 on unmodified `main`, so the drift came from this slice and is now committed. Trending, OG, `skill-trees/*` and timestamp-only graph files were left out (warn-only or unflagged).
+
+**Accepted residual:** the three timeline events carry `contributor: unknown`. `_get_contributor()` found no `.gaia/config.json` user, no `GITHUB_ACTOR` and no GitHub noreply email in this environment. Timeline entries are CLI-only, so this is not hand-corrected, and the lead does not guess a person's login.
 
 ## 9. Verification notes and limits
 
