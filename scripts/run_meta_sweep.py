@@ -152,7 +152,7 @@ def championClusterFindings(named, tmById=None):
     map; if the engine is unavailable no cluster is flagged.
     """
     from generateNamedIndex import championSortKey
-    from gaia_cli.frozen import frozenIds, frozenLock
+    from gaia_cli.frozen import frozenIds, frozenLock, requireFrozenLocks
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
     clusters = collections.defaultdict(list)
@@ -165,6 +165,10 @@ def championClusterFindings(named, tmById=None):
     if not clusters:
         return []
 
+    metas = [item["meta"] for item in named.values()]
+    frozen = frozenIds(metas)
+    requireFrozenLocks(metas, frozen)
+
     if tmById is None:
         try:
             from gaia_cli.registryMaps import buildMergedSkillMap
@@ -173,35 +177,38 @@ def championClusterFindings(named, tmById=None):
             tmById = {
                 meta["id"]: round(float(computeTrustMagnitude(merged.get(meta["id"], meta), merged)), 2)
                 for members in clusters.values() for meta, _ in members
+                if meta["id"] not in frozen
             }
         except Exception as exc:  # engine unavailable -> never guess a champion
             print(f"  champion-cluster skipped: Trust Magnitude unavailable ({exc})")
             return []
 
-    frozen = frozenIds(item["meta"] for item in named.values())
     out = []
     for gen in sorted(clusters):
         members = clusters[gen]
 
-        candidates = []
+        candidates = {}
         for meta, _path in members:
             sid = meta["id"]
-            lock = frozenLock(meta) if sid in frozen else None
-            tm, grade = lock if lock is not None else (tmById.get(sid, 0.0), meta.get("overallTrustGrade"))
-            candidates.append({"id": sid, "levelNumber": publishedLevelNumber(
-                meta.get("level"), grade, frozen=sid in frozen,
-            ), "tm": tm})
-        holders = deriveBucketOrigins(candidates)
+            if sid in frozen:
+                tm, grade = frozenLock(meta)  # validated above; do not fall back to live data
+            else:
+                tm, grade = tmById.get(sid, 0.0), meta.get("overallTrustGrade")
+            level = publishedLevelNumber(meta.get("level"), grade, frozen=sid in frozen)
+            candidates[sid] = {"id": sid, "levelNumber": level, "tm": tm}
+        holders = deriveBucketOrigins(candidates.values())
 
         def sortKey(member):
-            entry = {**member[0], "origin": member[0]["id"] in holders}
-            return championSortKey(entry)
+            sid = member[0]["id"]
+            return championSortKey({"id": sid, "level": candidates[sid]["levelNumber"], "origin": sid in holders})
 
-        ordered = sorted(members, key=sortKey)
-        champ, champPath = ordered[0]
-        best = max(members, key=lambda m: (tmById.get(m[0]["id"], 0.0), m[0]["id"]))
-        champTm = tmById.get(champ["id"], 0.0)
-        bestTm = tmById.get(best[0]["id"], 0.0)
+        def meritTm(member):
+            return candidates[member[0]["id"]]["tm"]
+
+        champ, champPath = min(members, key=sortKey)
+        best = max(members, key=lambda m: (meritTm(m), m[0]["id"]))
+        champTm = candidates[champ["id"]]["tm"]
+        bestTm = meritTm(best)
         if champTm < bestTm:
             out.append({
                 "target": gen,
