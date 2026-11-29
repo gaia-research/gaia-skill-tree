@@ -544,6 +544,12 @@ Lead reading, applied:
 
 - **03:28 PST, Lead actions:** P2-META update 3 brief (`lanes/P2-META.update-3.md`, `2834e92c4`) dispatched to `nov-pi-meta` (Sol high, fresh session); it is working. DEF-4: #2562 added as a sub-issue of epic #2527. HOLD-037 RFC filed as #2567 (Yggdrasil V, multi-repo evidence; Lead recommends diminishing returns plus canonical-identity dedup for renames). DEF-3 (Jev switch) and DEF-2 (sensor PR) are queued for the learnings phase.
 
+**2026-11-30 04:04 PST, in session (founder):**
+
+> Switch pi-lead to "openai" provider only. I haven't authorized "openai-codex" which is the "shared" sol. Compact while at it. Note: "openai" is the default, "openai-codex" is the shared roster and only reviewer uses it
+
+Lead reading, applied: the Pi lead was started on `openai-codex/gpt-6.2-sol` (the shared pool), which was not authorized; the Lead's error in not checking the pane's provider before dispatch. Switched to `openai/gpt-6.2-sol` high and compacted. Sol, Terra-as-agent and Luna subagents use `openai`; only the shared `reviewer` uses `openai-codex`. Usage already spent on `openai-codex` by the Pi lead (03:26–04:04, about $4.10 notional; Codex weekly window rose from 89% to 98%) is recorded here. The Pi lead was interrupted mid-turn on `review/meta/nov30-clear-cli`, switched, compacted, and resumed at about 04:08.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
