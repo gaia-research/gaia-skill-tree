@@ -24,7 +24,7 @@ def entry(sid, ref, level="3★", tm=70.0, grade="B", **extra):
             "trustMagnitude": tm, "overallTrustGrade": grade, **extra}
 
 
-def test_low_star_awakened_origin_is_public_as_redacted_standing_not_a_named_row(tmp_path):
+def test_awakened_and_low_star_origins_do_not_publish_even_as_redacted_rows(tmp_path):
     from scripts.buildApiProjection import build_skills_pages
 
     buckets = {"shared": [entry("a/tool", "shared"), entry("b/tool", "shared")]}
@@ -34,11 +34,11 @@ def test_low_star_awakened_origin_is_public_as_redacted_standing_not_a_named_row
     index = json.loads(path.read_text())
     standings = index["originStandings"]
     assert {row["id"] for row in standings["shared"]} == {"a/tool", "b/tool"}
-    assert standings["social"] == [{"origin": True, "level": "1★", "status": "awakened", "redacted": True}]
+    assert "social" not in standings
     assert "private/hermes" not in json.dumps(standings)
     assert index["awaitingClassification"][0]["status"] == "awakened"
     assert index["awaitingClassification"][0]["level"] == "1★"
-    assert index["awaitingClassification"][0]["origin"] is True
+    assert index["awaitingClassification"][0]["origin"] is False
     assert "social" not in index["buckets"]
 
     build_skills_pages(tmp_path / "api", buckets["shared"], standings)
@@ -54,7 +54,10 @@ def test_ledger_and_leaderboard_preserve_same_origin_snapshot(tmp_path, monkeypa
     assert sys.stdout is stdout  # inspector import must not close pytest/the caller\'s stream
     from scripts.buildApiProjection import build_leaderboard
 
-    named = {"buckets": {}, "awaitingClassification": [
+    named = {"buckets": {
+        "shared": [entry("a/tool", "shared", origin=True)],
+        "social": [entry("low/tool", "social", "1★", 12.0, "ungraded", origin=True)],
+    }, "awaitingClassification": [
         entry("private/hermes", "social", "1★", 42.47, "C", status="awakened", origin=True)
     ]}
     named_path = tmp_path / "registry/named-skills.json"
@@ -69,7 +72,8 @@ def test_ledger_and_leaderboard_preserve_same_origin_snapshot(tmp_path, monkeypa
     monkeypatch.setattr(ledger, "readGaiaVersion", lambda: "8.29.1")
     monkeypatch.setattr(sys, "argv", ["generateLeaderboardData.py", "--out", str(output)])
     assert ledger.main() == 0
-    expected = publicOriginStandings(named["buckets"], named["awaitingClassification"])
+    expected = publicOriginStandings(named["buckets"])
+    assert set(expected) == {"shared"}
     data = json.loads(output.read_text())
     assert data["originStandings"] == expected
     assert data["rows"] == []  # no invented named row/rank to expose the holder
@@ -111,8 +115,8 @@ def test_sweep_checks_public_derived_holders_not_legacy_source_flags():
 
     projection = {"buckets": {"shared": [
         entry("a/tool", "shared", origin=True), entry("b/tool", "shared", origin=True),
-    ]}, "awaitingClassification": [entry("private/hermes", "social", "1★", status="awakened", origin=True)]}
-    holders = {"shared": {"a/tool", "b/tool"}, "social": {"private/hermes"}}
+    ]}, "awaitingClassification": [entry("private/hermes", "social", "1★", status="awakened", origin=False)]}
+    holders = {"shared": {"a/tool", "b/tool"}}
     assert originProjectionFindings(projection, holders) == []
     projection["buckets"]["shared"][1]["origin"] = False
     findings = originProjectionFindings(projection, holders)

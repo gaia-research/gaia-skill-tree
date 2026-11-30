@@ -21,16 +21,16 @@ from gaia_cli.commands.dev.helpers import (
 
 
 def _preflight_no_manual_origin(args) -> None:
-    """Origin is automatic (founder rulings 2026-10-30); refuse a manual flag."""
+    """Origin is automatic (META §4.1); refuse a manual flag."""
     if getattr(args, "origin", None) is None:
         return
     from gaia_cli.commands.dev.helpers import _fail_dev_preflight
 
     _fail_dev_preflight(
         "--origin is retired: Origin is automatic. Each generic bucket's Origin is its "
-        "highest-merit named implementation (published level, then Trust Magnitude); "
-        "tied top contenders all hold it, frozen skills compete with their locked TM/grade, "
-        "and there is no star floor. Nothing was written.",
+        "highest-merit eligible named implementation (published 2★ or above; "
+        "published level, then Trust Magnitude). All ties at the top hold it; "
+        "a bucket without an eligible implementation has no Origin. Nothing was written.",
         fix=(
             "Change the skill's merit instead (evidence via `gaia dev evidence`, level via "
             "`gaia dev calibrate`), then run `gaia dev docs`; the build derives Origin. "

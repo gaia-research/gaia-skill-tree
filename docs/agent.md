@@ -115,7 +115,7 @@ A named skill enters the Suite branch at 4★ when its generic parent carries `s
 1. **TM ≥ 100** (Grade A); 4★ Extra does not require component Origin.
 2. At **5★ Ultimate**, require Grade S, ≥5 suite components and contributor-held automatic Origin on at least one component (META.md §4.2).
 
-Origin has no star floor. Frozen records and frozen-suite members retain their locked TM and grade and remain eligible; never mutate their canonical bytes. Historical source Origin flags do not control current standing.
+Only named records published at 2★ or above can hold Origin. Frozen records and frozen-suite members use their stored level and locked TM and grade, subject to the same eligibility rule; never mutate their canonical bytes. Historical source Origin flags do not control current standing.
 
 ---
 
