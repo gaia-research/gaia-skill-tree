@@ -2777,20 +2777,22 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-11-28T00:14:02Z",
+  "generatedAt": "2026-11-30T07:33:08Z",
   "summary": {
-    "total": 354,
+    "total": 355,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 238,
+    "C": 239,
     "ungraded": 7,
     "floor": 0,
     "up": 2
@@ -7182,6 +7184,24 @@
       "typeBreakdown": {
         "arxiv": 0.4,
         "social-signal": 43.12
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "xquik-dev/hermes-tweet",
+      "tm": 42.47,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "4★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 6.12,
+        "social-signal": 36.35
       },
       "origin": true,
       "branch": "standard"

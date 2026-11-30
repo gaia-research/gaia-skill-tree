@@ -9361,7 +9361,7 @@
         "entrypoint": "skills/hermes-tweet/SKILL.md",
         "installSubpath": "skills/hermes-tweet"
       },
-      "currentSkillContentSha256": "9e33f4acf3a3ac9004ba6465067dc323bb7c5698d2c8858991f17c0531db9b1b",
+      "currentSkillContentSha256": "40f63554ff3eddd0b92a62a11387ff5419ef62cd59db2c8b8be9569771ccecda",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

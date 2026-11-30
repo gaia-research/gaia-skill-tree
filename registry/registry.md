@@ -278,7 +278,7 @@
 | · [garrytan](../docs/u/garrytan/)/daily-task-prep | Fusion | 2★ | `/workspace-automation` |
 | ○ [garrytan](../docs/u/garrytan/)/retro | Basic | 3★ | `/write-report` |
 | · [obra](../docs/u/obra/)/writing-plans | Fusion | 4★ | `/writing-plans` |
-| · /x-twitter-automation | Fusion | — | `/x-twitter-automation` |
+| · [xquik-dev](../docs/u/xquik-dev/)/hermes-tweet | Fusion | 2★ | `/x-twitter-automation` |
 
 ## Uniques
 
