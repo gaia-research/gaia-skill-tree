@@ -222,7 +222,7 @@ def main() -> int:
     # cannot appear as named leaderboard rows (e.g. awakened 1★ Origins).
     from gaia_cli.origin import publicOriginStandings
     named_index = json.loads((REPO_ROOT / "registry" / "named-skills.json").read_text(encoding="utf-8"))
-    standings = publicOriginStandings(named_index.get("buckets", {}), named_index.get("awaitingClassification", []))
+    standings = publicOriginStandings(named_index.get("buckets", {}))
     payload = {
         "originStandings": standings,
         "version":     readGaiaVersion(),
