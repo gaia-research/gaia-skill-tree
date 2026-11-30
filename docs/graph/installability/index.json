@@ -5909,7 +5909,7 @@
         "entrypoint": ".agents/skills/frontend-code-review/SKILL.md",
         "installSubpath": ".agents/skills/frontend-code-review"
       },
-      "currentSkillContentSha256": "a00bea7756a193c72a837cf37b7608bda1b06ca8635a014eba30f53dc6ee35d1",
+      "currentSkillContentSha256": "04fe9b7168d0b75296412af68b7446602ef712cab2cfaca7bcb732799114f0a3",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

@@ -34,6 +34,16 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-29T20:44:21Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  previousValue: null
+  newValue: null
+  details: 'Founder decision #2527 HOLD-048: freeze at the current 1★. The recorded
+    frontend code-review skill is absent in current upstream (langgenius/dify at 3358a6858e1220c50809f8bfbf4b85fbd01cb500).
+    No equivalent agent skill was found; frontend-testing explicitly excludes frontend
+    code-review-only requests. Preserve the historical link and existing evidence;
+    do not relabel the other Dify skills.'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -46,6 +56,7 @@ apexGateStatus:
   crossOrgVerifier: null
   systemWideCap: null
 trustMagnitudeInputHash: 19b2b0358e953a9af5dc11a7d3c17310cb6aa4cb3112e57888bcf515a8226d00
+installable: false
 ---
 
 ## Installation
