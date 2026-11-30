@@ -53,6 +53,29 @@ def isSelfFrozen(meta: dict) -> bool:
     return not activeCapstone
 
 
+def _flattenThroughMissing(
+    edges: Mapping[str, Iterable[str]], byId: Mapping[str, dict],
+) -> dict[str, tuple[str, ...]]:
+    """Resolve each manifest edge to named records, walking through unresolved ids."""
+    graph = {sid: tuple(components) for sid, components in edges.items()}
+    flat: dict[str, tuple[str, ...]] = {}
+    for sid in graph:
+        found: list[str] = []
+        seen = {sid}
+        stack = list(graph[sid])
+        while stack:
+            component = stack.pop()
+            if not isinstance(component, str) or component in seen:
+                continue
+            seen.add(component)
+            if component in byId:
+                found.append(component)
+            else:
+                stack.extend(graph.get(component, ()))
+        flat[sid] = tuple(found)
+    return flat
+
+
 def frozenIds(
     metas: Iterable[dict], *, extraComponents: Optional[Mapping[str, Iterable[str]]] = None,
 ) -> set[str]:
@@ -62,7 +85,7 @@ def frozenIds(
         if isinstance(meta, dict) and meta.get("id"):
             byId[meta["id"]] = meta
     frozen = {sid for sid, meta in byId.items() if isSelfFrozen(meta)}
-    extra = {sid: tuple(components) for sid, components in (extraComponents or {}).items()}
+    extra = _flattenThroughMissing(extraComponents or {}, byId)
     changed = True
     while changed:
         changed = False

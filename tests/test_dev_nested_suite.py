@@ -149,6 +149,18 @@ def test_frozen_outer_capstone_propagates_over_manifest_only_edge(registry, caps
     assert _bytes(root) == snapshot
 
 
+def test_frozen_custody_propagates_through_a_manifest_without_named_record(registry, capsys):
+    root, _ = registry
+    _named(root, "alice/outer", frozen=True)
+    _manifest(root, "alice/outer", standalones=["alice/ghost"])
+    _manifest(root, "alice/ghost", standalones=[PARENT])
+    snapshot = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "Frozen named skills" in capsys.readouterr().err
+    assert _bytes(root) == snapshot
+
+
 def test_active_capstone_removal_event_does_not_freeze_the_suite(registry):
     root, _ = registry
     _named(root, NESTED, suiteComponents=[FROZEN], timeline=[{"action": "upstream_deprecated"}])
