@@ -27,7 +27,8 @@ Every batch tool that skips frozen skills must call :func:`frozenIds` or
 from __future__ import annotations
 
 import math
-from typing import Iterable, Optional
+from itertools import chain
+from typing import Iterable, Mapping, Optional
 
 
 _VALID_GRADES = frozenset({"S", "A", "B", "C", "ungraded"})
@@ -52,13 +53,16 @@ def isSelfFrozen(meta: dict) -> bool:
     return not activeCapstone
 
 
-def frozenIds(metas: Iterable[dict]) -> set[str]:
-    """Return the ids of every frozen skill among ``metas`` (self or via a frozen suite)."""
+def frozenIds(
+    metas: Iterable[dict], *, extraComponents: Optional[Mapping[str, Iterable[str]]] = None,
+) -> set[str]:
+    """Resolve frozen closure; optional manifest edges never change self-freeze detection."""
     byId: dict[str, dict] = {}
     for meta in metas:
         if isinstance(meta, dict) and meta.get("id"):
             byId[meta["id"]] = meta
     frozen = {sid for sid, meta in byId.items() if isSelfFrozen(meta)}
+    extra = {sid: tuple(components) for sid, components in (extraComponents or {}).items()}
     changed = True
     while changed:
         changed = False
@@ -69,7 +73,7 @@ def frozenIds(metas: Iterable[dict]) -> set[str]:
                 frozen.add(sid)
                 changed = True
         for sid in list(frozen):
-            for component in byId.get(sid, {}).get("suiteComponents") or []:
+            for component in chain(byId[sid].get("suiteComponents") or (), extra.get(sid, ())):
                 if isinstance(component, str) and component in byId and component not in frozen:
                     frozen.add(component)
                     changed = True

@@ -7,12 +7,13 @@ import os
 import re
 import stat
 import tempfile
+from contextlib import nullcontext
 from pathlib import Path
 
 import jsonschema
 import yaml
 
-from gaia_cli.canonicalTransaction import TransactionError, canonicalTransactionLock
+from gaia_cli.canonicalTransaction import TransactionError, assertNoPendingTransaction, canonicalTransactionLock
 from gaia_cli.commands.dev.helpers import _fail_dev_preflight, _parse_md, _run_dev_preflights
 from gaia_cli.frozen import frozenIds
 from gaia_cli.registry import named_skills_dir, registry_schema_dir
@@ -40,15 +41,18 @@ def _unique_object(pairs):
 
 def _read_named(root: Path) -> dict:
     rows = {}
-    for path in Path(named_skills_dir(root)).rglob("*.md"):
+    named = Path(named_skills_dir(root))
+    for path in named.rglob("*.md"):
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError(f"Named record must be a regular non-symlink path: {path}")
         row, _ = _parse_md(path)
         if not isinstance(row, dict):
             raise ValueError(f"Malformed named record: {path}")
         sid = row.get("id")
         if not sid:
             continue
-        if not isinstance(sid, str):
-            raise ValueError(f"Malformed named record ID: {path}")
+        if not isinstance(sid, str) or path != named / f"{sid}.md":
+            raise ValueError(f"Named record path does not match its declared ID: {path}")
         if sid in rows:
             raise ValueError(f"Duplicate canonical named record {sid!r}.")
         rows[sid] = row
@@ -99,9 +103,14 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
             raise ValueError(f"{sid!r} is not an existing Named skill of {owner!r}.")
     if rows[nested].get("suiteRef") not in (None, parent):
         raise ValueError(f"{nested!r} has a different stored parent suiteRef.")
-    # Combine stored and manifest edges in memory: stale frontmatter alone can
-    # miss a member protected through a frozen parent or nested fusion.
-    edges = {sid: set(row.get("suiteComponents") or []) for sid, row in rows.items()}
+    requested = set(members)
+    stored = {sid: set(row.get("suiteComponents") or []) for sid, row in rows.items()}
+    for sid, components in stored.items():
+        if sid not in (parent, nested) and (conflict := sorted(requested & components)):
+            raise ValueError(f"Stored component refs in {sid!r} already own: {', '.join(conflict)}.")
+    # Manifest-only relationships propagate frozen custody without altering
+    # whether the original canonical record counts as self-frozen.
+    edges: dict[str, set[str]] = {}
     for manifest_id, other in documents.items():
         constituents = list(other.get("standalones", []))
         for group in other["suites"]:
@@ -113,16 +122,16 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
         if manifest_id == parent and (len(constituents) != len(set(constituents)) or parent in constituents):
             raise ValueError(f"Parent {parent!r} already has duplicate members or a suite self-reference.")
         other_members = set(constituents) - set(entry["members"]) if manifest_id == parent else set(constituents)
-        if conflict := sorted(set(members) & other_members):
+        if conflict := sorted(requested & other_members):
             raise ValueError(f"Members already assigned outside {nested!r}: {', '.join(conflict)}.")
         if manifest_id != parent and nested in constituents:
             raise ValueError(f"Nested fusion {nested!r} already belongs to {manifest_id!r}.")
 
-    frozen = frozenIds({**row, "suiteComponents": sorted(edges[sid])} for sid, row in rows.items())
+    frozen = frozenIds(rows.values(), extraComponents=edges)
     if protected := sorted(frozen.intersection([parent, nested, *members])):
         raise ValueError(f"Frozen named skills cannot be modified or added: {', '.join(protected)}.")
     for sid in members:
-        if sid in documents or edges[sid]:
+        if sid in documents or stored[sid] or edges.get(sid):
             raise ValueError(f"{sid!r} is a suite, not a leaf.")
         if rows[sid].get("suiteRef") not in (None, parent):
             raise ValueError(f"{sid!r} has a different stored suiteRef.")
@@ -153,7 +162,9 @@ def _replace_manifest(manifest: Path, payload: bytes) -> None:
 def addNestedSuiteMembersCommand(args) -> int:
     root = Path(args.registry).resolve()
     try:
-        with canonicalTransactionLock(root):
+        with (nullcontext() if args.dry_run else canonicalTransactionLock(root)):
+            if args.dry_run:
+                assertNoPendingTransaction(root)
             manifest, original, document, additions = _stage(root, args.parent_id, args.nested_id, args.members)
             if not additions:
                 print(f"No membership changes for {args.nested_id}.")
@@ -167,7 +178,8 @@ def addNestedSuiteMembersCommand(args) -> int:
                 print(f"Added {', '.join(additions)} to {args.nested_id} in {manifest.relative_to(root)}.")
                 print("Regenerate with gaia dev docs after reviewing the membership change.")
     except (OSError, ValueError, yaml.YAMLError, jsonschema.ValidationError, TransactionError) as exc:
+        message = str(exc)
         _run_dev_preflights([
-            lambda: _fail_dev_preflight(str(exc), fix="Use a mutable parent and nested fusion, and unassigned mutable Named leaves."),
+            lambda: _fail_dev_preflight(message, fix="Use a mutable parent and nested fusion, and unassigned mutable Named leaves."),
         ])
     return 0

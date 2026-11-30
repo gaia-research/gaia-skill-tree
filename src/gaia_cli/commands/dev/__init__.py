@@ -1288,6 +1288,10 @@ class DevCommand(Command):
                 f"dev arbor {args.arbor_command}" if dev_cmd == "arbor" else f"dev {dev_cmd}"
             )
             require_operator(operation, args.registry)
+            # This command takes its own lock only on apply; dry runs must not
+            # create the canonical lock state on the selected checkout.
+            if dev_cmd == "add-nested-suite-members":
+                return self._dispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
                 with canonicalTransactionLock(args.registry):

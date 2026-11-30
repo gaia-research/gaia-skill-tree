@@ -61,10 +61,12 @@ def _bytes(root):
 def test_dry_run_apply_and_replay_only_change_the_selected_manifest(registry, capsys):
     root, manifest = registry
     before = _bytes(root)
+    initial_tree = sorted(root.rglob("*"))
     args = _args(root, "alice/b", "alice/a", dry_run=True)
     assert addNestedSuiteMembersCommand(args) == 0
     assert "would append alice/b, alice/a" in capsys.readouterr().out
     assert _bytes(root) == before
+    assert sorted(root.rglob("*")) == initial_tree
 
     args.dry_run = False
     assert addNestedSuiteMembersCommand(args) == 0
@@ -125,6 +127,64 @@ def test_refuses_competing_manifest_for_nested_fusion(registry):
     assert _bytes(root) == snapshot
 
 
+@pytest.mark.parametrize("protected", [PARENT, NESTED])
+def test_manifest_edges_do_not_reclassify_a_self_frozen_record(registry, protected, capsys):
+    root, _ = registry
+    _named(root, protected, timeline=[{"action": "upstream_deprecated"}])
+    snapshot = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "Frozen named skills" in capsys.readouterr().err
+    assert _bytes(root) == snapshot
+
+
+def test_frozen_outer_capstone_propagates_over_manifest_only_edge(registry, capsys):
+    root, _ = registry
+    _named(root, "alice/outer", frozen=True)
+    _manifest(root, "alice/outer", standalones=[PARENT])
+    snapshot = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "Frozen named skills" in capsys.readouterr().err
+    assert _bytes(root) == snapshot
+
+
+def test_active_capstone_removal_event_does_not_freeze_the_suite(registry):
+    root, _ = registry
+    _named(root, NESTED, suiteComponents=[FROZEN], timeline=[{"action": "upstream_deprecated"}])
+    assert addNestedSuiteMembersCommand(_args(root, "alice/a", dry_run=True)) == 0
+
+
+def test_refuses_existing_reverse_stored_membership(registry, capsys):
+    root, _ = registry
+    _named(root, "alice/other-capstone", suiteComponents=["alice/a"])
+    snapshot = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "Stored component refs" in capsys.readouterr().err
+    assert _bytes(root) == snapshot
+
+
+@pytest.mark.parametrize("alias", ["wrong-path", "symlink"])
+def test_refuses_alias_named_record_paths(registry, alias, capsys):
+    root, _ = registry
+    canonical = root / "registry/named/alice/a.md"
+    if alias == "wrong-path":
+        canonical.rename(canonical.with_name("wrong-name.md"))
+    else:
+        outside = root / "a.md"
+        canonical.rename(outside)
+        try:
+            canonical.symlink_to(outside)
+        except OSError:
+            pytest.skip("host cannot create symlinks")
+    snapshot = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "path" in capsys.readouterr().err
+    assert _bytes(root) == snapshot
+
+
 def test_refuses_stale_manifest_between_preflight_and_write(registry, monkeypatch):
     from gaia_cli.commands.dev import nestedSuite
 
@@ -163,6 +223,12 @@ def test_both_entrypoints_require_verifier_and_dispatch(registry, monkeypatch, e
     assert _bytes(root) == snapshot
 
     monkeypatch.setattr("gaia_cli.authz.require_operator", lambda *args: calls.append(args))
+    initial_tree = sorted(root.rglob("*"))
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--dry-run"])
     main()
-    assert calls and calls[0][0] == f"dev {command}"
+    assert sorted(root.rglob("*")) == initial_tree
+    assert _bytes(root) == snapshot
+    monkeypatch.setattr(sys, "argv", sys.argv[:-1])
+    main()
+    assert [call[0] for call in calls] == [f"dev {command}"] * 2
     assert json.loads(manifest.read_text())["suites"][0]["members"] == [FROZEN, "alice/a"]
