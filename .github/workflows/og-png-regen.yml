@@ -47,6 +47,8 @@ jobs:
             exit 1
           fi
 
+  # Dispatch before opening a PR: pushes with GITHUB_TOKEN do not start ordinary CI.
+  # For an open PR, a contributor should render locally and push through the normal route.
   regen:
     name: Commit generated PNGs to the selected feature branch
     if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main' && !github.ref_protected
@@ -84,3 +86,8 @@ jobs:
               -c user.email='github-actions[bot]@users.noreply.github.com' \
               commit -m 'chore(og): regen PNG cards from SVGs [skip-gen]'
           git push origin "HEAD:$GITHUB_REF"
+          {
+            printf 'Generated PNG head: `%s`\n\n' "$(git rev-parse HEAD)"
+            echo 'This bot push does not start normal PR checks. Open the PR as a contributor after this run and verify all required checks on its exact head SHA.'
+            echo 'If a PR is already open, do not merge until its current head has all required checks. Prefer a contributor-run local render and normal push for updates to open PRs.'
+          } >> "$GITHUB_STEP_SUMMARY"
