@@ -605,6 +605,16 @@ The Pi lead stopped at about 09:24 for Lead decisions, with its `openai` window 
 - **Merge sequencing:** the Sonnet chain (#2581 → #2569 → #2582) first, then #2577 → #2572 → #2578, then #2579 regenerated on the final tip.
 - **For the founder:** `.agents/skills/gaia-meta-audit` and `gaia-meta-sweep` (and their `.claude/skills` mirrors) still say "no star floor" for Origin. That drift is a direct consequence of this sprint, but fixing it means staging `.claude/skills/*`, which the standing rule forbids, so it waits for a founder OK.
 
+### Founder decision needed 2026-11-30 18:30 PST — adjudication tool mis-wiring (blocks the merge queue)
+
+#2581's smoke fails in `tests/test_adjudication_approvals.py` (candidates 180→179, superseded 88→86). The Sonnet implementer traced the cause to a pre-existing defect in `founder/reports/yggdrasil-iv-october-2026/adjudication/tools/build_adjudication.py`, not to count drift.
+- Candidate ids are positional (`ADJ-001…`), and founder rulings match by id before target. On today's integration tip, ADJ-090/126/152/177/179 already land on the wrong skills: deferred and held are inflated, and approved is off by one.
+- Any change that adds or removes a candidate shifts every later id. HOLD-004 removes ADJ-016, which flips four skills' statuses. HOLD-086 (#2579) will shift them again.
+- Target-first matching gives tip 180 / 19 approved / 5 held / 3 deferred / 64 proposed / 89 superseded; #2581 gives 179 / 18 / 5 / 3 / 64 / 89. Deferred then equals exactly the three `november-hold-2262` targets.
+- The committed October `adjudication/ledger.json` (190) is not touched by either option.
+
+Options: (1) fix the tool to match by target first and derive the test expectations from the ruling file (edits a tool inside the October founder report, `dev/` branch); (2) test-only, re-pin today's mis-wired counts (not recommended: locks in wrong statuses); (3) accept red smoke (not recommended). **Lead recommends (1).** Held for the founder because it edits a sealed campaign's tool and changes generated ledger statuses. The remaining merges (#2581, #2569, #2582, then the Origin stack) wait on this.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
