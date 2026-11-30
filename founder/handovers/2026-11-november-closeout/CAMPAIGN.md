@@ -563,6 +563,22 @@ Lead reading, applied: the Pi lead was started on `openai-codex/gpt-6.2-sol` (th
 - **HOLD-054 (Notte), Lead decision:** no relink from Gooseworks to nottelabs, because that would move contributor credit without provenance. Freeze the Gooseworks record at 1★ per the founder card, and note the first-party `nottelabs/notte-skills` browser skill in the rationale as a separate candidate (no intake in this closeout). The card said Awakened; the record is Named 1★, and the report will say so.
 - Told the Pi lead to stop cleanly when the 5h window runs out: push to the PR branches and write a per-HOLD handoff note. The Lead then continues alone with Claude subagents, per the 05:10 ruling.
 
+### Lead decisions 2026-11-30 14:15 PST — on the P2-META handoff
+
+Timezone note: campaign times are Philippine Standard Time (UTC+8).
+
+The Pi lead stopped at about 09:24 for Lead decisions, with its `openai` window only 25% used. The Lead's background wait timed out without firing, so these decisions came about 4.5h late. That is a Lead miss: the 05:10 ruling hands off only when Sol's window is spent, and it was not. From now on the Lead polls the pane instead of relying on `herdr agent wait`.
+
+- **#2570 HOLD-048 Dify:** merged into `dev/november-2026-meta` with a merge commit (CI 16 pass / 4 skip; static PASS; only the target record changed).
+- **#2571 HOLD-054 Notte:** approved, but it conflicts after #2570. Pi lead to rebase, regenerate and push; the Lead merges on green.
+- **Branch-scope routes for HOLD-086, the clear CLI batch and HOLD-022:** no `skip-scope-check`, no bypass. Split each into a `cli/` PR (code, tests, `*.md` policy text), then a `review/meta/` PR on top with the regenerated registry and docs. Both go into `dev/november-2026-meta`, where red CI between the two merges is allowed (CLAUDE.md integration-branch rule). For HOLD-022, the test-only corpus-count fix goes on `cli/`, and the promotion stays.
+- **HOLD-047 support skills:** the concept is the October support-only installer component. Support skills cannot hold Origin. Existing ranks are preserved; marking a skill support does not demote it (no arbitrary demotions). Apply to the three confirmed non-Laravel children. Laravel stays untouched per the founder's HOLD-017 deferral. Document it in META, CONTEXT and CLAUDE.md, and close any CLI gap so the flag can be set and read. Whether support skills should be unranked going forward is a founder question, logged here and not acted on.
+- **HOLD-079 OG PNG:** prepare the fix (main parity check read-only; only generated PNGs staged on the feature branch) as a draft `infra/` PR. Because it governs the OG images, it is founder-gated before merge.
+- **HOLD-005 yylo:** write the verified containment evidence through the CLI on a `review/meta/` PR. It needs a static review, and the Lead checks the TM and level before merge.
+- **DEF-1 / HOLD-034..036:** the guarded nested-suite CLI is this sprint's gap. Build it on `cli/`, then refresh on `review/meta/`. Frozen components untouched.
+- **HOLD-055:** no write. A Hugging Face docs link would need a schema change, which is not authorized; the record stays as it is.
+- **HOLD-037, 049, 083, 084:** accepted as reported; HOLD-037 goes to the founder before any migration.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
