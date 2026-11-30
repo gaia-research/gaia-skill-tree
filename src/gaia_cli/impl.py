@@ -3867,6 +3867,10 @@ def get_parser():
     dev_update_named.add_argument("--status", help="New status (e.g. awakened, named)")
     dev_update_named.add_argument("--description", help="New named skill description (at least 10 characters)")
     dev_update_named.add_argument(
+        "--notes",
+        help="Rationale appended to timeline events logged by this update",
+    )
+    dev_update_named.add_argument(
         "--title",
         help="Display title (lore title) for the named skill — required by schema when status=named",
     )
