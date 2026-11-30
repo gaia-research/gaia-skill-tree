@@ -10,9 +10,6 @@ import tempfile
 from contextlib import nullcontext
 from pathlib import Path
 
-import jsonschema
-import yaml
-
 from gaia_cli.canonicalTransaction import TransactionError, assertNoPendingTransaction, canonicalTransactionLock
 from gaia_cli.commands.dev.helpers import _fail_dev_preflight, _parse_md, _run_dev_preflights
 from gaia_cli.frozen import frozenIds
@@ -70,6 +67,8 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
     manifest = suites / f"{parent}.json"
     if manifest.resolve() != manifest or not manifest.is_file():
         raise ValueError(f"No regular canonical manifest for {parent!r}; this command never creates one.")
+    import jsonschema  # runtime dependency, imported lazily so `gaia --help` never needs it
+
     schema = json.loads((Path(registry_schema_dir(root)) / "skillSuite.schema.json").read_text(encoding="utf-8"))
     validator = jsonschema.Draft7Validator(schema, format_checker=jsonschema.Draft7Validator.FORMAT_CHECKER)
     original = manifest.read_bytes()
@@ -160,6 +159,9 @@ def _replace_manifest(manifest: Path, payload: bytes) -> None:
 
 
 def addNestedSuiteMembersCommand(args) -> int:
+    import jsonschema
+    import yaml
+
     root = Path(args.registry).resolve()
     try:
         with (nullcontext() if args.dry_run else canonicalTransactionLock(root)):

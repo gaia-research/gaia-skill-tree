@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
 import sys
 from importlib import import_module
 from pathlib import Path
@@ -255,3 +257,20 @@ def test_both_entrypoints_require_verifier_and_dispatch(registry, monkeypatch, e
     main()
     assert [call[0] for call in calls] == [f"dev {command}"] * 2
     assert json.loads(manifest.read_text())["suites"][0]["members"] == [FROZEN, "alice/a"]
+
+
+def test_help_surface_imports_without_third_party_dependencies():
+    # The wheel smoke test installs with --no-deps; command discovery imports every
+    # module, so a top-level jsonschema/yaml import would break `gaia --help`.
+    code = (
+        "import sys; sys.modules['jsonschema'] = None; sys.modules['yaml'] = None\n"
+        "import argparse\n"
+        "from gaia_cli.commands.dev.nestedSuite import configureNestedSuiteMembers\n"
+        "parser = argparse.ArgumentParser(); sub = parser.add_subparsers()\n"
+        "configureNestedSuiteMembers(sub)\n"
+        "print('ok')\n"
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                            env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "ok"
