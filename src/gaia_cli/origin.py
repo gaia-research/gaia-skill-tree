@@ -20,8 +20,8 @@ never stored by hand:
    (:mod:`gaia_cli.frozen`) and can beat live ones if otherwise eligible.
 4. **Ties.** Every contender that shares the top merit key holds Origin
    (founder, 2026-10-30: "origin ties mean two are origin. Very rare edge case
-   since tm is a real number."). There is no incumbent rule and no vacancy: a
-   bucket with at least one contender always has at least one Origin.
+   since tm is a real number."). There is no incumbent rule: a bucket has an
+   Origin if and only if it has at least one eligible contender.
 
 ``origin`` in frontmatter is historical, non-authoritative attribution, never
 an input to current standing. Builds derive the public projection without
