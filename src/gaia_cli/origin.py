@@ -6,6 +6,8 @@ never stored by hand:
 1. **Eligibility.** An implementation competes in its ``genericSkillRef``
    bucket only with ``status: named`` and a published level of at least 2★.
    Awakened records and records published at 1★ or below cannot hold Origin.
+   A **support skill** (``supportSkill: true``, #2527 HOLD-047) never holds
+   Origin either; it keeps its stored rank and simply drops out of the pool.
 2. **Merit.** Contenders are ordered by ``(published level, Trust Magnitude)``,
    both descending. The published level is the stored level capped by the
    grade ceiling (S→6★, A→4★, B→3★, C→2★, ungraded→1★), exactly as the named
@@ -64,19 +66,25 @@ def meritKey(levelNumber: int, tm: float) -> tuple[int, float]:
     return (int(levelNumber), round(float(tm or 0.0), STAMP_TM_DECIMALS))
 
 
-def isOriginEligible(status: str, publishedLevel) -> bool:
-    """Only named implementations at a published 2★ or higher can hold Origin."""
-    return status == "named" and level_num(publishedLevel) >= 2
+def isSupportSkill(entry) -> bool:
+    """True when a record carries the support-skill mark (``supportSkill: true``)."""
+    return isinstance(entry, dict) and entry.get("supportSkill") is True
+
+
+def isOriginEligible(status: str, publishedLevel, supportSkill: bool = False) -> bool:
+    """Only non-support named implementations at a published 2★+ can hold Origin."""
+    return status == "named" and not supportSkill and level_num(publishedLevel) >= 2
 
 
 def deriveBucketOrigins(contenders: Iterable[dict]) -> frozenset[str]:
     """Return every eligible id tied at the top merit key (or none if vacant).
 
     Each candidate provides ``id``, its published ``levelNumber``, ``tm`` and
-    optionally ``status`` (defaults to ``named`` for preselected named records).
+    optionally ``status`` (defaults to ``named`` for preselected named records)
+    and ``supportSkill`` (support skills never hold Origin).
     """
     pool = [c for c in contenders if c.get("id")
-            and isOriginEligible(c.get("status", "named"), c.get("levelNumber"))]
+            and isOriginEligible(c.get("status", "named"), c.get("levelNumber"), isSupportSkill(c))]
     if not pool:
         return frozenset()
     keyed = [(meritKey(c.get("levelNumber", 0), c.get("tm", 0.0)), c["id"]) for c in pool]
@@ -104,7 +112,8 @@ def publicOriginStandings(buckets: dict, awaiting: Iterable[dict] = ()) -> dict[
         for entry in sorted(buckets[ref], key=lambda e: e.get("id") or ""):
             sid = entry.get("id")
             status = entry.get("status", "named")
-            if not sid or not entry.get("origin") or not isOriginEligible(status, entry.get("level")):
+            if (not sid or not entry.get("origin")
+                    or not isOriginEligible(status, entry.get("level"), isSupportSkill(entry))):
                 continue
             holder = {"origin": True, "level": entry["level"], "status": status, "redacted": False,
                       "id": sid, "contributor": entry.get("contributor") or sid.split("/", 1)[0]}
@@ -204,7 +213,8 @@ def bucketHolders(bucketRef: str, pool: dict, overrides: Optional[dict] = None,
     contenders = []
     for entry in bucketContenders(bucketRef, pool):
         levelNumber, tm = contenderMerit(entry, tmMap, frozen, overrides.get(entry.get("id")))
-        contenders.append({"id": entry["id"], "levelNumber": levelNumber, "tm": tm})
+        contenders.append({"id": entry["id"], "levelNumber": levelNumber, "tm": tm,
+                           "supportSkill": isSupportSkill(entry)})
     return deriveBucketOrigins(contenders)
 
 

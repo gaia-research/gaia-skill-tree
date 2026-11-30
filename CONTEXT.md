@@ -197,6 +197,9 @@ _Avoid_: claimed skill, owned skill.
 The contributor whose qualified Named Skill holds current Origin in a generic bucket. Origin is **automatic** (`META.md` §4.1): only Named Skills published at **2★+** compete, by published level then Trust Magnitude, never by chronology or by hand (`gaia dev update-named --origin` refuses). Every eligible contender tied at the top holds Origin; if none qualifies the bucket has no Origin. Frozen skills use their stored level and locked Trust Magnitude and grade without bypassing eligibility. A challenge alone never transfers or vacates Origin; eligibility or merit must change. Historical attribution remains permanent as **source attribution**: frontmatter `origin` is historical, non-authoritative attribution of where a skill came from, and builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 _Avoid_: owner, author, creator.
 
+**Support Skill**:
+A Named Skill that only supports other skills (for example an installer or framework-upgrade helper), marked `supportSkill: true` with `gaia dev update-named <id> --support-skill true`. It keeps its rank, Trust Magnitude and grade but can never hold Origin (`META.md` §4.1, founder ruling 2026-11-30, #2527 HOLD-047). Not to be confused with the unranked installer support components (`src/gaia_cli/support.py`, `supportComponent.schema.json`), which are pinned installer assets and not Named Skills at all.
+
 **Named Contributors**:
 The collective noun for contributors who hold one or more Named Skills — used as a page-level heading (e.g. on the Hunter's Atlas) and in product copy when referring to the cohort. Per-skill attribution remains **Origin Contributor**; one Origin Contributor per skill, many Named Contributors across the registry.
 _Avoid_: claimers, owners list, top namers, leaderboard.

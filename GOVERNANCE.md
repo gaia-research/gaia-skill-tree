@@ -46,6 +46,7 @@ Decisions are made through Pull Requests. Most PRs require one Maintainer approv
 
 ### Naming Rights
 - Origin is **automatic** (`META.md` §4.1). The build considers only named implementations published at 2★ or above, ranked by published level and then Trust Magnitude. Origin is never set by hand (`gaia dev update-named --origin` refuses) or by earliest claim.
+- **Support skills cannot hold Origin.** A named implementation marked as a support skill (`gaia dev update-named --support-skill true`) keeps its rank but never competes for Origin.
 - **Every eligible contender tied at the top merit holds Origin.** With no eligible contender, the bucket has no Origin. Frozen skills use their stored level and locked Trust Magnitude and grade but do not bypass eligibility. A challenge alone cannot vacate Origin; eligibility or merit must change.
 - **Historical attribution remains permanent as source attribution.** Frontmatter `origin` is historical, non-authoritative attribution of where a skill came from; builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 

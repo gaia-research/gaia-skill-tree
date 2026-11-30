@@ -3672,6 +3672,11 @@ def get_parser():
     )
     dev_list.add_argument("--named", action="store_true", help="Include named skills")
     dev_list.add_argument(
+        "--support-skills",
+        action="store_true",
+        help="With --named, list only support skills (rank kept, never Origin; META.md §4.1)",
+    )
+    dev_list.add_argument(
         "--description", action="store_true", help="Include skill descriptions"
     )
     dev_list.add_argument("--level", action="store_true", help="Include skill level")
@@ -3899,6 +3904,12 @@ def get_parser():
         "--installable",
         choices=["true", "false"],
         help="Set the installable flag to true or false",
+    )
+    dev_update_named.add_argument(
+        "--support-skill",
+        choices=["true", "false"],
+        help="Mark (true) or clear (false) a support skill: it keeps its rank but cannot hold "
+             "Origin (META.md §4.1)",
     )
     dev_update_named.add_argument(
         "--no-build",

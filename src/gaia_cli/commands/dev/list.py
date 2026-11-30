@@ -44,14 +44,20 @@ def meta_list_command(args):
         if os.path.exists(named_index_path):
             with open(named_index_path, "r", encoding="utf-8") as f:
                 named_data = json.load(f)
+            supportOnly = getattr(args, "support_skills", False)
             for bucket_id, bucket_items in named_data.get("buckets", {}).items():
                 for skill in bucket_items:
+                    isSupport = skill.get("supportSkill") is True
+                    if supportOnly and not isSupport:
+                        continue
                     item = {
                         "id": skill["id"],
                         "name": skill.get("name"),
                         "kind": "named",
                         "genericSkillRef": bucket_id,
                     }
+                    if isSupport:
+                        item["supportSkill"] = True
                     if getattr(args, "description", False):
                         item["description"] = skill.get("description")
                     if getattr(args, "level", False):
@@ -82,6 +88,8 @@ def meta_list_command(args):
                 line += f" by {item['contributor']}"
             if "evidence_count" in item:
                 line += f" [{item['evidence_count']} evidence]"
+            if item.get("supportSkill"):
+                line += " [support skill: never Origin]"
 
             if "description" in item:
                 line += f"\n    {item['description']}"

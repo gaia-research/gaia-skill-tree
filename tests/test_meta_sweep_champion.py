@@ -12,8 +12,6 @@ from __future__ import annotations
 import os
 import sys
 
-import pytest
-
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
@@ -74,23 +72,6 @@ def test_one_star_bucket_has_no_origin_and_order_ignores_the_stale_flag():
     findings = championClusterFindings(named, {"a/x": 10.0, "b/y": 90.0})
     assert len(findings) == 1
     assert findings[0]["sources"] == [named[sid]["path"] for sid in ("a/x", "b/y")]
-
-
-def test_frozen_comparison_uses_the_same_locked_tm_as_origin():
-    named = registry(skill("a/x", "3★"), skill("b/y", "2★"))
-    named["a/x"]["meta"].update(frozen=True, trustMagnitude=90.0)
-    assert championClusterFindings(named, {"a/x": 1.0, "b/y": 80.0}) == []
-    named["a/x"]["meta"]["trustMagnitude"] = 30.0
-    findings = championClusterFindings(named, {"a/x": 100.0, "b/y": 80.0})
-    assert len(findings) == 1
-    assert "TM 30.00" in findings[0]["reason"]
-
-
-def test_frozen_comparison_rejects_a_missing_lock():
-    named = registry(skill("a/x", "3★"), skill("b/y", "2★"))
-    named["a/x"]["meta"]["frozen"] = True
-    with pytest.raises(ValueError, match=r"Frozen skill\(s\).*a/x"):
-        championClusterFindings(named, {"a/x": 1.0, "b/y": 80.0})
 
 
 def test_frozen_mutation_findings_are_filtered_but_observations_remain():

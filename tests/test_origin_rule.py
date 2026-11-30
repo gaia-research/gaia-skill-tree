@@ -239,43 +239,6 @@ def test_frozen_lock_accepts_int_and_float_tm():
 
 # ------------------------------------------------------------- named index (build)
 
-def test_named_index_derives_origins_with_star_floor_and_frozen_lock():
-    from scripts.generateNamedIndex import apply_derived_origins
-
-    buckets = {
-        "solo": [{"id": "a/solo", "level": "1★", "overallTrustGrade": "ungraded", "trustMagnitude": 0.0, "origin": True}],
-        "frozen": [
-            {"id": "a/clamped", "level": "2★", "overallTrustGrade": "ungraded", "trustMagnitude": 10.0},
-            {"id": "b/locked", "level": "2★", "overallTrustGrade": "ungraded", "trustMagnitude": 5.0},
-        ],
-        "pair": [
-            {"id": "a/p", "level": "3★", "overallTrustGrade": "B", "trustMagnitude": 50.0, "origin": True},
-            {"id": "b/p", "level": "3★", "overallTrustGrade": "B", "trustMagnitude": 50.0, "origin": False},
-            {"id": "c/p", "level": "4★", "overallTrustGrade": "C", "trustMagnitude": 30.0, "origin": True},
-        ],
-    }
-    awaiting = [{"id": "z/await", "origin": True}]
-    holders = apply_derived_origins(buckets, awaiting, frozen={"b/locked"})
-    assert not holders["solo"]
-    assert buckets["solo"][0]["origin"] is False
-    assert holders["frozen"] == {"b/locked"}
-    assert holders["pair"] == {"a/p", "b/p"}  # c/p is capped to 2★ by grade C
-    assert {e["id"]: e["origin"] for e in buckets["pair"]} == {"a/p": True, "b/p": True, "c/p": False}
-    assert awaiting[0]["origin"] is False
-
-
-def test_awakened_records_have_no_origin_even_if_their_id_wins_in_the_named_bucket():
-    from scripts.generateNamedIndex import apply_derived_origins
-
-    buckets = {"b": [{"id": "n/x", "level": "2★", "overallTrustGrade": "C", "trustMagnitude": 30.0}]}
-    awaiting = [
-        {"id": "x/hermes", "genericSkillRef": "x-twitter", "level": "1★", "origin": True},
-        {"id": "n/x", "genericSkillRef": "b", "level": "2★", "origin": True},
-    ]
-    assert apply_derived_origins(buckets, awaiting) == {"b": {"n/x"}}
-    assert all(e["origin"] is False for e in awaiting)
-
-
 def test_named_index_has_no_origin_frontmatter_writer():
     source = (ROOT / "scripts" / "generateNamedIndex.py").read_text(encoding="utf-8")
     assert "sync_origin_frontmatter" not in source

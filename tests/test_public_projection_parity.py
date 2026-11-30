@@ -334,7 +334,7 @@ def test_api_detail_evidence_equals_named_index_evidence(apiDetails, bucketedEnt
         assert detail.get("evidence", []) == bucketedEntries[skillId].get("evidence", []), skillId
 
 
-# --- (f) Automatic Origin, including shared ties and vacant buckets ----------
+# --- (f) Automatic Origin, including shared ties and redacted holders --------
 
 
 def test_bucket_entries_reference_their_own_generic(namedIndex):
@@ -357,11 +357,10 @@ def test_public_origin_holders_match_automatic_rule_including_all_ties(namedInde
     }
 
 
-def test_origin_standings_agree_across_public_indexes(namedIndex):
+def test_redacted_origin_standings_agree_across_public_indexes(namedIndex):
     from gaia_cli.origin import publicOriginStandings
 
-    expected = publicOriginStandings(namedIndex["buckets"])
-    assert all(not row["redacted"] for group in expected.values() for row in group)
+    expected = publicOriginStandings(namedIndex["buckets"], namedIndex["awaitingClassification"])
     assert namedIndex["originStandings"] == expected
     assert load(DOCS / "graph/ledger/data.json")["originStandings"] == expected
     assert load(API / "leaderboard.json")["originStandings"] == expected
