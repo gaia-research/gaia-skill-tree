@@ -25,7 +25,7 @@
   },
   "title": "Gbrain Upgrade",
   "genericSkillRef": "framework-upgrade",
-  "origin": true,
+  "origin": false,
   "description": "Keep gbrain current. When a `gbrain` invocation prints an `UPGRADE_AVAILABLE <old> <new>` marker (or `gbrain self-upgrade --check-only` reports an update), apply it per the configured self_upgrade.mode: notify (prompt the operator with a 4-option question + snooze) or auto (apply silently). The action is always the hardcoded `gbrain self-upgrade` — never a command read from the marker.",
   "apexGateStatus": {
     "aGradedOriginsGte5": false,
@@ -78,6 +78,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-30T07:17:54Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Marked as a support skill: rank 2★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
     }
   ],
   "links": {
