@@ -1,6 +1,23 @@
 {
   "skills": [
     {
+      "id": "mbtiongson1/graphify-triage",
+      "name": "Graphify Triage",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "mbtiongson1",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mbtiongson1/graphify-triage.json"
+      },
+      "genericSkillRef": "graph-driven-issue-triage"
+    },
+    {
       "id": "nexu-io/open-design",
       "name": "Open Design",
       "level": "2★",
@@ -870,7 +887,7 @@
   ],
   "page": 7,
   "totalPages": 7,
-  "totalSkills": 349,
+  "totalSkills": 350,
   "_links": {
     "self": "/api/v1/skills/page-7.json",
     "prev": "/api/v1/skills/page-6.json"

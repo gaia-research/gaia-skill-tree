@@ -853,7 +853,7 @@
   ],
   "page": 5,
   "totalPages": 7,
-  "totalSkills": 349,
+  "totalSkills": 350,
   "_links": {
     "self": "/api/v1/skills/page-5.json",
     "prev": "/api/v1/skills/page-4.json",

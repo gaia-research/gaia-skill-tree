@@ -9421,7 +9421,7 @@
         "entrypoint": "skills/plan-ledger-tasks-yylo/SKILL.md",
         "installSubpath": "skills/plan-ledger-tasks-yylo"
       },
-      "currentSkillContentSha256": "fa0eec171da49a8aec8c1d4815137047f7c5adf2954bd0aa62afdceae398c9f4",
+      "currentSkillContentSha256": "35d3758d2c2d101a0d4712ef906f25383b4f02612101be102dd6c36b1b7b554a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

@@ -32527,6 +32527,96 @@
         }
       },
       {
+        "id": "yylo-dev/plan-ledger-tasks-yylo",
+        "name": "plan-ledger-tasks-yylo",
+        "contributor": "yylo-dev",
+        "origin": false,
+        "genericSkillRef": "project-management",
+        "status": "named",
+        "level": "2★",
+        "description": "Create a concise Product Development Requirement and one or more implementation-sized YYLO Ledger tasks when the user explicitly asks to plan or register work.",
+        "title": "Plan Ledger Tasks Yylo",
+        "links": {
+          "github": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-11-03",
+            "type": "github-stars-own",
+            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
+            "stars": 1
+          },
+          {
+            "source": "https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-11-30",
+            "type": "proxy-containment",
+            "notes": "Founder #2527 HOLD-005; external collection contains the credited yylo-dev v2.0.1 planning workflow. 50,557 repository stars observed 2026-11-29 UTC; inclusion, not demonstrated skill usage.",
+            "externalStars": 50557,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-11-03",
+        "updatedAt": "2026-11-30",
+        "timeline": [
+          {
+            "timestamp": "2026-11-02T21:55:10Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill yylo-dev/plan-ledger-tasks-yylo"
+          },
+          {
+            "timestamp": "2026-11-02T22:02:31Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-11-02T22:16:28Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-30T07:38:58Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md (type: proxy-containment)"
+          }
+        ],
+        "trustMagnitude": 40.45,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "b843657051e7f1edcaa566c9fcb784e4f5db4cdf604e0ca8dd7da14b7462c0e7",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "ruvnet/github-project-management",
         "name": "GitHub Project Management",
         "contributor": "ruvnet",
@@ -32600,81 +32690,6 @@
         },
         "type": "fusion",
         "role": "variant",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "yylo-dev/plan-ledger-tasks-yylo",
-        "name": "plan-ledger-tasks-yylo",
-        "contributor": "yylo-dev",
-        "origin": false,
-        "genericSkillRef": "project-management",
-        "status": "named",
-        "level": "1★",
-        "description": "Create a concise Product Development Requirement and one or more implementation-sized YYLO Ledger tasks when the user explicitly asks to plan or register work.",
-        "title": "Plan Ledger Tasks Yylo",
-        "links": {
-          "github": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
-            "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 1
-          }
-        ],
-        "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
-        "timeline": [
-          {
-            "timestamp": "2026-11-02T21:55:10Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill yylo-dev/plan-ledger-tasks-yylo"
-          },
-          {
-            "timestamp": "2026-11-02T22:02:31Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-11-02T22:16:28Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "b843657051e7f1edcaa566c9fcb784e4f5db4cdf604e0ca8dd7da14b7462c0e7",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",

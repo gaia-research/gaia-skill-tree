@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-27T20:55:19Z",
+  "generatedAt": "2026-11-30T07:39:28Z",
   "distribution": {
     "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 238,
-    "ungraded": 7,
+    "C": 239,
+    "ungraded": 6,
     "floor": 0,
     "up": 2
   },
@@ -3355,6 +3355,18 @@
       "branch": "standard"
     },
     {
+      "id": "yylo-dev/plan-ledger-tasks-yylo",
+      "trustMagnitude": 40.45,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "proxy-containment": 40.45
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "id": "firecrawl/firecrawl-build",
       "trustMagnitude": 39.9,
       "grade": "C",
@@ -4493,16 +4505,6 @@
       "typeBreakdown": {},
       "origin": true,
       "branch": "suite"
-    },
-    {
-      "id": "yylo-dev/plan-ledger-tasks-yylo",
-      "trustMagnitude": 0.0,
-      "grade": "ungraded",
-      "level": "1★",
-      "storedStars": "2★",
-      "typeBreakdown": {},
-      "origin": false,
-      "branch": "standard"
     }
   ],
   "originStandings": {
