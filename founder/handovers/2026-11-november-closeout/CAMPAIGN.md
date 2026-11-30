@@ -579,6 +579,14 @@ The Pi lead stopped at about 09:24 for Lead decisions, with its `openai` window 
 - **HOLD-055:** no write. A Hugging Face docs link would need a schema change, which is not authorized; the record stays as it is.
 - **HOLD-037, 049, 083, 084:** accepted as reported; HOLD-037 goes to the founder before any migration.
 
+### Lead actions 2026-11-30 15:00–15:20 PST — Sol depleted, Lead solo
+
+- About 15:00 the Pi lead's `openai` 5h window hit 100% (resets 19:09) mid-task. Its yylo appraisal task died on quota. Per the 05:10 ruling, the Pi lane stops here and the Lead continues alone with Claude subagents: Opus in place of Sol, Sonnet in place of Terra, Haiku in place of Luna. The shared reviewer is `reviewer-shared` (`openai-codex/gpt-6.1-terra:high`), the only authorized use of `openai-codex`.
+- Merged #2571 (HOLD-054 Notte) after its rebase: 15 pass / 3 skip, static PASS.
+- Dispatched **Opus**: HOLD-086 and HOLD-047. Fix #2572 CI; add the `infra/` scripts PR, a minimal `schema/` support field (one optional field, per the founder's "approved in the updates"), and the stacked `review/meta/` regeneration that marks gbrain-upgrade, remotion-to-hyperframes and remotion-upgrade as support (ranks preserved, Laravel untouched); close #2568 as superseded.
+- Dispatched **Sonnet**: #2576 lint fix plus the DEF-1 mattpocock engineering refresh; the clear CLI child on #2575; the #2569 rebase after #2574; HOLD-005 yylo evidence via CLI (the Lead checks TM and level).
+- Pending Lead merges: #2574 and #2575, smoke tests still running. #2573 (OG PNG) is founder-gated and waits for the founder.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
