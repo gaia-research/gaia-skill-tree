@@ -4737,7 +4737,7 @@
         "entrypoint": "skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
         "installSubpath": "skills/research-tools/capabilities/browser-automation-notte"
       },
-      "currentSkillContentSha256": "102125dac9066533609ee953cc0885e706d0f27df6f8786023f76b63d7129c3b",
+      "currentSkillContentSha256": "008bb73555fd319e32eca4b16262396ecff0369d68dba4d0c3512abe20b84b8b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
