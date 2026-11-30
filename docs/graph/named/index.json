@@ -4393,6 +4393,7 @@
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12",
@@ -9554,6 +9555,7 @@
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "812fabd43bd53ff4fba81753a0f78adf3ccf7e006cc7ae70f6b01dbebb2193a8",
@@ -13517,6 +13519,7 @@
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4",
@@ -17522,6 +17525,7 @@
             "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 50.0,
         "overallTrustGrade": "B",
         "trustMagnitudeInputHash": "34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8",
@@ -35168,6 +35172,7 @@
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700",
@@ -47587,6 +47592,7 @@
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           }
         ],
+        "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "529df5e64dba07c888f0a47d78ad18d732cda7cfb3a3414ae520c44aa052d315",
@@ -47844,13 +47850,19 @@
         ],
         "suiteRef": "mattpocock/skills",
         "suiteComponents": [
+          "mattpocock/ask-matt",
           "mattpocock/code-review",
+          "mattpocock/codebase-design",
           "mattpocock/diagnose",
+          "mattpocock/diagnosing-bugs",
+          "mattpocock/domain-modeling",
           "mattpocock/grill-with-docs",
+          "mattpocock/implement",
           "mattpocock/improve-codebase-architecture",
           "mattpocock/prototype",
           "mattpocock/research",
           "mattpocock/setup-matt-pocock-skills",
+          "mattpocock/tdd",
           "mattpocock/to-spec",
           "mattpocock/to-tickets",
           "mattpocock/triage",
@@ -47884,11 +47896,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 326.49,
+        "fusionScore": 338.56,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 28,
-          "transitiveCount": 50,
+          "directCount": 34,
+          "transitiveCount": 58,
           "maxDepth": 3,
           "nestedSuiteCount": 0
         }
@@ -49191,13 +49203,18 @@
           }
         ],
         "suiteComponents": [
+          "mattpocock/ask-matt",
           "mattpocock/code-review",
+          "mattpocock/codebase-design",
           "mattpocock/diagnose",
+          "mattpocock/diagnosing-bugs",
+          "mattpocock/domain-modeling",
           "mattpocock/edit-article",
           "mattpocock/engineering",
           "mattpocock/grill-me",
           "mattpocock/grill-with-docs",
           "mattpocock/handoff",
+          "mattpocock/implement",
           "mattpocock/improve-codebase-architecture",
           "mattpocock/obsidian-vault",
           "mattpocock/personal",
@@ -49205,6 +49222,7 @@
           "mattpocock/prototype",
           "mattpocock/research",
           "mattpocock/setup-matt-pocock-skills",
+          "mattpocock/tdd",
           "mattpocock/teach",
           "mattpocock/to-questionnaire",
           "mattpocock/to-spec",
@@ -49242,11 +49260,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 364.92,
+        "fusionScore": 374.36,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 30,
-          "transitiveCount": 78,
+          "directCount": 36,
+          "transitiveCount": 86,
           "maxDepth": 3,
           "nestedSuiteCount": 3
         }

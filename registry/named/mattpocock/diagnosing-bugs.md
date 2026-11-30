@@ -128,6 +128,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: 812fabd43bd53ff4fba81753a0f78adf3ccf7e006cc7ae70f6b01dbebb2193a8
 title: Diagnosing Bugs
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation
