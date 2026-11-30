@@ -724,6 +724,7 @@ class DevCommand(Command):
         )
         dev_update_named.add_argument("skill_id", help="Named skill ID (e.g. author/skill)")
         dev_update_named.add_argument("--status", help="New status (e.g. awakened, named)")
+        dev_update_named.add_argument("--description", help="New named skill description (at least 10 characters)")
         dev_update_named.add_argument(
             "--name",
             help="Human-readable name of the skill (frontmatter 'name' field)",
