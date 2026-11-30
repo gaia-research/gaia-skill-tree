@@ -857,7 +857,7 @@
         "entrypoint": "skills/product-design-harness/SKILL.md",
         "installSubpath": "skills/product-design-harness"
       },
-      "currentSkillContentSha256": "a001727a3287f02ce6e3b37cba6ee00e72e74bd86c5dff06bac389b5097b06bb",
+      "currentSkillContentSha256": "4f86d4b5736150e8b3cdb353de1b17b512632ecf7a52c57e276e5db107cdef3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2309,15 +2309,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md",
+        "url": "https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md",
         "owner": "garrytan",
         "repo": "gstack",
-        "ref": "main",
+        "ref": "1bd2330350a6aa978f5c91de3c0be97004d0617b",
         "subpath": "cso",
         "entrypoint": "cso/SKILL.md",
         "installSubpath": "cso"
       },
-      "currentSkillContentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+      "currentSkillContentSha256": "3df27d7bb6eb0c7385e704728e895d4e1d6bf3cf2e71e58ad8a29eed8c842f46",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6701,15 +6701,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
+        "url": "https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md",
         "owner": "mattpocock",
         "repo": "skills",
-        "ref": "main",
+        "ref": "153fc1b93de6584562765cdce299324e1ff9e661",
         "subpath": "skills/engineering/resolving-merge-conflicts",
         "entrypoint": "skills/engineering/resolving-merge-conflicts/SKILL.md",
         "installSubpath": "skills/engineering/resolving-merge-conflicts"
       },
-      "currentSkillContentSha256": "6c1e50e5c2251b039a6a659c2f06a344e3b344ed2dc60720c2d567b82bf41f3b",
+      "currentSkillContentSha256": "fb974c35714a97791685e09ce54f960e3fe48d54f1d021a4de903dd393d88eca",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7175,26 +7175,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "mbtiongson1/gaia-integrity": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md",
-        "owner": "gaia-research",
-        "repo": "gaia-skill-tree",
-        "ref": "main",
-        "subpath": ".agents/skills/gaia-integrity",
-        "entrypoint": ".agents/skills/gaia-integrity/SKILL.md",
-        "installSubpath": ".agents/skills/gaia-integrity"
-      },
-      "currentSkillContentSha256": "afb6a1adb995bd9034fc9f0d05f8cb2d290a135f5b50c9d6463297c46d2702cf",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "mbtiongson1/gaia-meta-audit": {
       "state": "unknown",
       "reason": "not-observed",
@@ -7250,26 +7230,6 @@
         "installSubpath": ".agents/skills/gaia-triage"
       },
       "currentSkillContentSha256": "80d1d5722419c551b463bbcceff643579086d586948ac50b51c20cb3231f13db",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "mbtiongson1/gaia-wiki-sync": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md",
-        "owner": "gaia-research",
-        "repo": "gaia-skill-tree",
-        "ref": "main",
-        "subpath": ".agents/skills/gaia-wiki-sync",
-        "entrypoint": ".agents/skills/gaia-wiki-sync/SKILL.md",
-        "installSubpath": ".agents/skills/gaia-wiki-sync"
-      },
-      "currentSkillContentSha256": "22d6eb0d5f6f42e6c15443ebf4ebfedf730eefeb7e3428abfcd15d22f153e0c4",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

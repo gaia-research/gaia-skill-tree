@@ -8460,19 +8460,30 @@
     "trustMagnitude": 41.0,
     "branch": "standard",
     "tokens": [
-      "automated",
+      "0",
+      "3",
+      "archived",
       "both",
       "checks",
       "conflicts",
       "git",
+      "installab",
       "integration",
       "intents",
       "merge",
+      "not",
+      "plugin",
       "preserving",
       "progress",
+      "project",
       "rebase",
-      "resolve",
-      "resolving"
+      "reference",
+      "removed",
+      "resolving",
+      "running",
+      "upstream",
+      "v1",
+      "while"
     ]
   },
   {

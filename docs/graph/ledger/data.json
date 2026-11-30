@@ -1986,18 +1986,6 @@
         "level": "1★",
         "status": "named",
         "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "registry-entry-audit": [
@@ -2784,14 +2772,14 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-11-30T08:53:04Z",
+  "generatedAt": "2026-11-30T09:22:50Z",
   "summary": {
-    "total": 354,
+    "total": 353,
     "S": 3,
     "A": 51,
     "B": 55,
     "C": 238,
-    "ungraded": 7,
+    "ungraded": 6,
     "floor": 0,
     "up": 2
   },
@@ -8988,23 +8976,6 @@
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 13.31
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
-      "skillId": "cis2042/product-design-harness",
-      "tm": 9.76,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 9.76
       },
       "origin": true,
       "branch": "standard"
