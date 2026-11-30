@@ -140,21 +140,6 @@ timeline:
     #1600)'
 suiteRef: mattpocock/skills
 trustMagnitudeInputHash: a48ad461e783a92f5de7bd7a37d311a35ae26914889e164f043630c2f8a054ad
-suiteComponents:
-- mattpocock/code-review
-- mattpocock/diagnose
-- mattpocock/grill-with-docs
-- mattpocock/improve-codebase-architecture
-- mattpocock/prototype
-- mattpocock/research
-- mattpocock/setup-matt-pocock-skills
-- mattpocock/to-spec
-- mattpocock/to-tickets
-- mattpocock/triage
-- mattpocock/ubiquitous-language
-- mattpocock/wayfinder
-- mattpocock/wizard
-- mattpocock/zoom-out
 evidence:
 - source: https://github.com/mattpocock/skills
   updatedAt: '2026-10-01'
@@ -212,6 +197,27 @@ evidence:
   grade: C
 verification:
   firstEvidenceAt: '2026-09-06T09:50:13Z'
+suiteComponents:
+  - mattpocock/ask-matt
+  - mattpocock/code-review
+  - mattpocock/codebase-design
+  - mattpocock/diagnose
+  - mattpocock/diagnosing-bugs
+  - mattpocock/domain-modeling
+  - mattpocock/grill-with-docs
+  - mattpocock/implement
+  - mattpocock/improve-codebase-architecture
+  - mattpocock/prototype
+  - mattpocock/research
+  - mattpocock/setup-matt-pocock-skills
+  - mattpocock/tdd
+  - mattpocock/to-spec
+  - mattpocock/to-tickets
+  - mattpocock/triage
+  - mattpocock/ubiquitous-language
+  - mattpocock/wayfinder
+  - mattpocock/wizard
+  - mattpocock/zoom-out
 ---
 ## Overview
 

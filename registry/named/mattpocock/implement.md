@@ -128,6 +128,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: 52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4
 title: Implement
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation

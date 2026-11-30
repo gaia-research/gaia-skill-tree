@@ -177,7 +177,7 @@
       "id": "huggingface/huggingface-vision-trainer"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "02c126392d9f7f3a1278a85465874c4cf900cda2529b460bda19b722840184cd",
       "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
       "id": "mattpocock/diagnosing-bugs"
