@@ -163,7 +163,7 @@ def _full_projection(entry: dict) -> dict:
     result["fusionScore"] = entry.get("fusionScore", 0)
     for key in ("fusionScoreVersion", "fusionBreakdown",
                 "title", "genericSkillRef", "origin", "description", "tags",
-                "apexGateStatus", "evidence", "timeline", "links"):
+                "apexGateStatus", "evidence", "timeline", "links", "supportSkill"):
         if key in entry:
             result[key] = entry[key]
 

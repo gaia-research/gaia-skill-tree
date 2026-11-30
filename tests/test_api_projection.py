@@ -368,3 +368,10 @@ def test_no_version_key_in_skills_output(tmp_path):
         "skills/index.json must not carry a top-level 'version' key "
         "(CLAUDE.md: decorative assets must not carry version metadata)"
     )
+
+
+def test_full_projection_exposes_the_support_skill_mark_only_when_set():
+    marked = {**_make_skill("a/x", "X"), "supportSkill": True}
+    plain = _make_skill("b/y", "Y")
+    assert bap._full_projection(marked)["supportSkill"] is True
+    assert "supportSkill" not in bap._full_projection(plain)
