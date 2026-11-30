@@ -597,6 +597,14 @@ The Pi lead stopped at about 09:24 for Lead decisions, with its `openai` window 
 - Disclosure: the Sonnet implementer ran CLI writes with `GAIA_OPERATOR_OVERRIDE=1` (no local verifier config), every write recorded as `mbtiongson1`. It also once looped gh status calls across PRs, against the rule; it has been corrected.
 - Merge order: #2576 → #2584 → #2580 → #2581 → #2569 → #2582, with a rebase and regeneration between each.
 
+### Lead actions 2026-11-30 17:30 PST — merges and the Origin stack
+
+- Merged #2576 (nested-suite CLI, lazy-import fix read by the Lead), #2584 (Arbor exception) and #2580 (DEF-1 mattpocock engineering refresh: six components join `mattpocock/engineering`, ranks/TM/grade/Origin unchanged, frozen 26/26 identical).
+- Opus finished HOLD-086 and HOLD-047 as stacked drafts: #2577 (schema: one optional `supportSkill` boolean), #2572 (Origin rule, `update-named --support-skill`, `list --support-skills`, plus META/CONTEXT/CLAUDE/GOVERNANCE text), #2578 (scripts: index/API carry the mark) and #2579 (curation: marks gbrain-upgrade, remotion-to-hyperframes and remotion-upgrade; Laravel untouched). #2568 is closed as superseded. The Lead read `origin.py`: eligibility = `status: named` AND published ≥2★ AND not support; frozen skills still compete, ties still share.
+- **Origin impact:** Origin buckets 230→185, holders 271→218. 45 buckets vacated (44 by the 2★ floor, all former holders published at 1★; `framework-upgrade` by HOLD-047). No Origin gained or transferred, no published level changed; frozen 26/26 identical. The full table is in #2579.
+- **Merge sequencing:** the Sonnet chain (#2581 → #2569 → #2582) first, then #2577 → #2572 → #2578, then #2579 regenerated on the final tip.
+- **For the founder:** `.agents/skills/gaia-meta-audit` and `gaia-meta-sweep` (and their `.claude/skills` mirrors) still say "no star floor" for Origin. That drift is a direct consequence of this sprint, but fixing it means staging `.claude/skills/*`, which the standing rule forbids, so it waits for a founder OK.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
