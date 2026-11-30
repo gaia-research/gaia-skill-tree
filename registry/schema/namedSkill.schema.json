@@ -259,6 +259,10 @@
       "type": "boolean",
       "description": "Whether installation is enabled. Canonical freeze and update-named writers persist this independently of rank."
     },
+    "supportSkill": {
+      "type": "boolean",
+      "description": "Support skill (META.md section 4.1, #2527 HOLD-047): a support-only implementation that keeps its rank but can never hold its bucket's Origin. Absent means false. Written only by `gaia dev update-named --support-skill`."
+    },
     "attribution": {
       "type": "object",
       "additionalProperties": false,
