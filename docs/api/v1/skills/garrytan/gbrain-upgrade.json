@@ -88,5 +88,6 @@
   ],
   "links": {
     "github": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md"
-  }
+  },
+  "supportSkill": true
 }

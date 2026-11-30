@@ -151,5 +151,6 @@
   ],
   "links": {
     "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md"
-  }
+  },
+  "supportSkill": true
 }
