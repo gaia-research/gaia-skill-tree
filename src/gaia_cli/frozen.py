@@ -27,7 +27,6 @@ Every batch tool that skips frozen skills must call :func:`frozenIds` or
 from __future__ import annotations
 
 import math
-from itertools import chain
 from typing import Iterable, Mapping, Optional
 
 
