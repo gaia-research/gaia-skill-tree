@@ -33,6 +33,11 @@ timeline:
   contributor: mbtiongson1
   details: 'Added evidence from https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md
     (type: proxy-containment)'
+- timestamp: '2026-11-30T07:54:41Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 0.0 -> 40.45, grade ungraded -> C (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md
   evaluator: mbtiongson1
@@ -51,9 +56,9 @@ evidence:
   grade: B
 verification:
   firstEvidenceAt: '2026-11-02T22:02:30Z'
-trustMagnitude: 0.0
-overallTrustGrade: ungraded
-trustMagnitudeInputHash: b843657051e7f1edcaa566c9fcb784e4f5db4cdf604e0ca8dd7da14b7462c0e7
+trustMagnitude: 40.45
+overallTrustGrade: C
+trustMagnitudeInputHash: 4c36b6ee20542e3cc07f9dd1b58880d274c94d52df1f6ab3cb860ed23f9df7ec
 ---
 
 ## Installation

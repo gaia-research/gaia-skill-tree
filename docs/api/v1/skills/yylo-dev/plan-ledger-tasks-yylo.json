@@ -80,6 +80,12 @@
       "action": "evidence_added",
       "contributor": "mbtiongson1",
       "details": "Added evidence from https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md (type: proxy-containment)"
+    },
+    {
+      "timestamp": "2026-11-30T07:54:41Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 0.0 -> 40.45, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
     }
   ],
   "links": {
