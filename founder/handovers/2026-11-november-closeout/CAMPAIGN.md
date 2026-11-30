@@ -556,6 +556,13 @@ Lead reading, applied: the Pi lead was started on `openai-codex/gpt-6.2-sol` (th
 
 **Lead reading.** At 05:10 the Pi lead (`nov-pi-meta`, `openai/gpt-6.2-sol`) is idle: the `openai` 5h window is at 100% and resets Mon 09:05 PST; it stopped with "Subscription Sharing usage limit" and the founder compacted it. Draft #2570 (HOLD-048 1★ freeze) is held for a Lead decision; HOLD-054 awaits a Lead decision. Plan: no work on the Pi lane until 09:05; at 09:05 the Lead resumes the Pi lead on `openai` (provider checked first). When that 5h window is depleted, the Pi lane stops and the Lead continues the brief alone, using Claude subagents (Opus, Sonnet, Haiku) in place of Sol, Terra and Luna. The shared `pi-reviewer` stays the reviewer. No substitution before Sol's window is spent.
 
+### Lead actions 2026-11-30 09:06 PST — Pi lane resumed
+
+- Pane checked before the prompt: `(openai) gpt-6.2-sol • high`. Resumed the Pi lead on the brief; it is working.
+- **HOLD-048 (Dify), Lead decision:** the upstream RADAR GitHub review instructions are not a drop-in agent skill and exclude the coding agent, so they are not an "alternative". Proceed with the 1★ freeze in #2570 and record the RADAR finding in its rationale.
+- **HOLD-054 (Notte), Lead decision:** no relink from Gooseworks to nottelabs, because that would move contributor credit without provenance. Freeze the Gooseworks record at 1★ per the founder card, and note the first-party `nottelabs/notte-skills` browser skill in the rationale as a separate candidate (no intake in this closeout). The card said Awakened; the record is Named 1★, and the report will say so.
+- Told the Pi lead to stop cleanly when the 5h window runs out: push to the PR branches and write a per-HOLD handoff note. The Lead then continues alone with Claude subagents, per the 05:10 ruling.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
