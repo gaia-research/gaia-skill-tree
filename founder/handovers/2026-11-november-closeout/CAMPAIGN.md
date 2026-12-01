@@ -659,6 +659,19 @@ Options: (1) fix the tool to match by target first and derive the test expectati
     - Correction: HOLD-007/008 wait on the team's clarification, not on the founder (the 11:40 line was wrong).
   - **No action:** the timeline review queue (10 of 11 resolved in #2545; `ruvnet/dual-mode` held by HOLD-084). The closeout report and Phase III copy use "Origin", never "Champion".
 
+### Founder ruling 2026-12-01 ~12:30 PST — cutoff extended (verbatim)
+
+Given in reply to a side-agent note that the final November report could only be sealed from a pre-2026-12-01 snapshot, so today's merges would miss it:
+
+> Cutoff extended just so we can post cleanly.
+
+**Lead reading.** The November Phase II seal includes the November rulings executed today. The conductor already supports a late override (`effectiveCutoffUtc = max(cutoffOverride, monthEndUtc)`; `cutoffOverrideApplied: true` is recorded in the ledger), so no tool or policy change is needed. Plan:
+- the seal runs once, on the final integration tip, after the merge queue (#2581 → #2569 → #2582 → #2577 → #2572 → #2578 → #2579) and the follow-through PRs have landed;
+- `--cutoff` is set to a recorded instant after that tip's commit time and before the seal run, written into the report and this record;
+- captures are of a preview of that tip, and the inputs are refreshed through the extended cutoff.
+
+The `dfcc9ce74` seal lane is superseded and stopped. Its refreshed inputs and capture method are reused, and no `dfcc9ce74` seal PR is opened. The "post-cutoff addendum" plan from 12:21 is no longer needed: the executed rulings are inside the sealed window. The report still dates each execution.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
