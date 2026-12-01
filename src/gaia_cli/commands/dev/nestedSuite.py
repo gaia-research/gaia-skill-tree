@@ -241,19 +241,38 @@ def _replace_manifest(manifest: Path, payload: bytes) -> None:
         staged.unlink(missing_ok=True)
 
 
+def _restoreBytes(path: Path, original: bytes) -> bool:
+    """Put ``original`` back at ``path``; fall back to an in-place write when no temp file fits."""
+    try:
+        _replace_manifest(path, original)
+        return True
+    except OSError:
+        pass
+    try:
+        path.write_bytes(original)
+        return path.read_bytes() == original
+    except OSError:
+        return False
+
+
 def _writeAllOrRestore(writes) -> None:
-    """Atomically write ``(path, originalBytes, newBytes)`` rows; restore every attempted path if one fails."""
+    """Atomically write ``(path, originalBytes, newBytes)`` rows; restore every attempted path if one fails.
+
+    A rollback that cannot restore a path (for example on a full disk) is never silent: the
+    command fails with every unrestored path and the git command that recovers it.
+    """
     written = []
     try:
         for path, original, payload in writes:
             written.append((path, original))
             _replace_manifest(path, payload)
-    except BaseException:
-        for path, original in reversed(written):
-            try:
-                _replace_manifest(path, original)
-            except OSError:
-                pass
+    except BaseException as exc:
+        unrestored = [str(path) for path, original in reversed(written) if not _restoreBytes(path, original)]
+        if unrestored:
+            raise OSError(
+                f"Write failed ({exc}) and the rollback is INCOMPLETE for: {', '.join(unrestored)}. "
+                f"These files are tracked in git; restore them with: git checkout -- {' '.join(unrestored)}"
+            ) from exc
         raise
 
 

@@ -270,6 +270,41 @@ def test_write_failure_restores_every_file_and_leaves_no_timeline_note(registry,
     assert not list(root.rglob("*.tmp"))
 
 
+def test_incomplete_rollback_is_reported_with_every_unrestored_path(registry, monkeypatch, capsys):
+    from gaia_cli.commands.dev import nestedSuite
+
+    root, manifest = registry
+    first = writeNamed(root, "alice/a", suiteRef=PARENT)
+    second = writeNamed(root, "alice/b", suiteRef=PARENT)
+    real = nestedSuite._replace_manifest
+    calls = []
+
+    def flaky(path, payload):
+        calls.append(path)
+        if len(calls) >= 3:  # the manifest write and every later atomic restore fail
+            raise OSError("injected write failure")
+        real(path, payload)
+
+    monkeypatch.setattr(nestedSuite, "_replace_manifest", flaky)
+    realWrite = Path.write_bytes
+
+    def stuck(self, data):
+        if self == first:
+            raise OSError("disk full")
+        return realWrite(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", stuck)
+    with pytest.raises(SystemExit):
+        removeNestedSuiteMembersCommand(removeArgs(root, "alice/a", "alice/b"))
+    out = capsys.readouterr()
+    report = out.out + out.err
+    assert "rollback is INCOMPLETE" in report
+    assert str(first) in report and "git checkout --" in report
+    # The second record was restored in place; only the first is reported.
+    assert str(second) not in report.split("INCOMPLETE for:")[1].split("These files")[0]
+    assert b"cleared stored suiteRef" not in second.read_bytes()
+
+
 def test_happy_path_writes_records_before_the_manifest(registry, monkeypatch):
     from gaia_cli.commands.dev import nestedSuite
 
