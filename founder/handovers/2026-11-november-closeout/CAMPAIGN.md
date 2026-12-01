@@ -902,6 +902,11 @@ On the design page (stored byte-for-byte as `founder-choices-2026-12-01-design.j
 
 #2596 FAIL (3 warnings), #2601 round 2 FAIL (2 critical: self-referential `suiteRef` on `t3dotgg/tstack`; suiteRef-only components such as `addy-osmani/idea-refine` escaping lineage propagation; 1 warning), #2600 round 2 FAIL (1 critical: rename not held under the canonical transaction lock, so rollback can discard a concurrent write; 2 warnings). Lead accepts all nine; ledger: `lead-ledger-2026-12-01-review-r2.md`. One fresh agent fixes them in order #2600 → #2601 → #2596 (concurrency 2 with the #2602 data agent).
 
+### Lead decisions 2026-12-01 ~18:35 PST — round-2 fixes landed
+
+Fixes pushed: #2600 `bba8fecfb` (whole rename under the re-entrant canonical lock; bracket-safe GitHub URL spans; rollback contract excludes `.gaia/canonical-transactions/`), #2601 `1cc889df5` (+#2598 `0ed28c272`; self-`suiteRef` capstones accepted, e.g. t3dotgg/tstack; components = union of suiteComponents, manifest incl. nested suites, and suiteRef pointers; saturated shadow rows keep the higher star row), #2596 `6fee67fc4` (`--installable false` always drops `links.github`; star-bar refusal for non-suite 3★+; malformed URL preflight). Zero-diff proof and gsd replay unchanged.
+**Lead refinement of own ledger L2:** refusing one-sided membership would block lineage on garrytan/gbrain (66 records), addy-osmani/agent-skills (16) and obra/superpowers (2) with no safety gain, since the union already propagates to every member. Changed to: propagate to the union, note one-sided records, refuse only real contradictions (a member whose `suiteRef` names a different suite, or unreadable frontmatter). Sent back to the same agent. Round-3 shared reviews follow when a slot frees.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
