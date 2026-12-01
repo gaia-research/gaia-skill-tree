@@ -193,3 +193,19 @@ def test_omitted_maps_are_recomputed_live_and_ignore_the_stored_cache(monkeypatc
     named = registry(skill("a/x", "3★"), skill("b/y", "3★"))
     named["a/x"]["meta"]["overallTrustGrade"] = "C"  # stale cache
     assert championClusterFindings(named) == []
+
+
+def test_a_higher_rank_support_skill_is_never_the_champion_in_a_finding():
+    # Rank sorts before Origin, so a 3★ support skill would sort first; it must not
+    # be chosen as Champion and then flagged against the 2★ Origin holder.
+    named = registry(skill("a/x", "3★"), skill("b/y", "2★"))
+    named["a/x"]["meta"]["supportSkill"] = True
+    assert sweep(named, {"a/x": 40.0, "b/y": 80.0}) == []
+
+    # With a real non-support rival, the finding is between non-support members only.
+    named = registry(skill("a/x", "3★"), skill("b/y", "2★"), skill("c/z", "1★"))
+    named["a/x"]["meta"]["supportSkill"] = True
+    findings = sweep(named, {"a/x": 40.0, "b/y": 80.0, "c/z": 90.0})
+    assert len(findings) == 1
+    assert findings[0]["reason"].startswith("Derived Champion 'b/y'")
+    assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
