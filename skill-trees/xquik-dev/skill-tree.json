@@ -4,7 +4,7 @@
   "unlockedSkills": [
     {
       "skillId": "xquik-dev/hermes-tweet",
-      "level": "1★",
+      "level": "2★",
       "unlockedAt": "2026-05-25T00:00:00Z",
       "unlockedIn": "xquik-dev/gaia-skill-tree",
       "combinedFrom": [],
@@ -28,6 +28,11 @@
           "level": "1★",
           "achievedAt": "2026-06-21T00:00:01Z",
           "source": "demote"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-11-29T20:19:43Z",
+          "source": "promotion"
         }
       ]
     }
@@ -63,6 +68,14 @@
       "previousValue": "3★",
       "newValue": "1★",
       "details": "Reconciled to current registry level 1★ (registry-side recalibration; no source event recorded).",
+      "skillId": "xquik-dev/hermes-tweet"
+    },
+    {
+      "timestamp": "2026-11-29T20:19:43Z",
+      "action": "rank_up",
+      "previousValue": "1★",
+      "newValue": "2★",
+      "details": "Calibrated level from 1★ to 2★",
       "skillId": "xquik-dev/hermes-tweet"
     }
   ],

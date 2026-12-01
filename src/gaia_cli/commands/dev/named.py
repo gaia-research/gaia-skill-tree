@@ -13,6 +13,7 @@ from gaia_cli.commands.dev.helpers import (
     _run_docs_build,
     _run_dev_preflights,
     _preflight_named_status_identity,
+    _fail_dev_preflight,
     preflightNamedSkillMutable,
     preflightSuiteComponents,
     preflightGithubLink,
@@ -54,11 +55,22 @@ def meta_update_named_command(args):
     prior_status = meta.get("status")
     changed = False
     status_promoted_to_named = False
+    description = getattr(args, "description", None)
+    if description is not None:
+        description = description.strip()
+
+    def check_description():
+        if description is not None and len(description) < 10:
+            _fail_dev_preflight(
+                "--description must be at least 10 characters (named skill schema requirement).",
+                fix="Provide a fuller description or omit --description.",
+            )
 
     _run_dev_preflights([
         lambda: preflightNamedSkillMutable(registry_path, skill_id),
         lambda: _preflight_no_manual_origin(args),
         lambda: _preflight_named_status_identity(skill_id, meta, args),
+        check_description,
         lambda: preflightSuiteComponents(registry_path, getattr(args, "suite_components", None)),
         lambda: preflightGithubLink(getattr(args, "github_link", None)),
     ])
@@ -72,6 +84,11 @@ def meta_update_named_command(args):
 
     if getattr(args, "name", None):
         meta["name"] = args.name
+        changed = True
+
+    description_changed = description is not None and description != meta.get("description")
+    if description_changed:
+        meta["description"] = description
         changed = True
 
     if getattr(args, "title", None):
@@ -156,6 +173,14 @@ def meta_update_named_command(args):
                 "name",
                 contributor,
                 f"Promoted from {prior_status or 'unknown'} to named." + notesSuffix,
+                registry_path=registry_path,
+            )
+        if description_changed:
+            append_skill_event(
+                skill_id,
+                "note",
+                contributor,
+                "Updated the named skill description." + notesSuffix,
                 registry_path=registry_path,
             )
         if getattr(args, "suite_ref", None):

@@ -27,7 +27,7 @@ Every batch tool that skips frozen skills must call :func:`frozenIds` or
 from __future__ import annotations
 
 import math
-from typing import Iterable, Optional
+from typing import Iterable, Mapping, Optional
 
 
 _VALID_GRADES = frozenset({"S", "A", "B", "C", "ungraded"})
@@ -52,13 +52,34 @@ def isSelfFrozen(meta: dict) -> bool:
     return not activeCapstone
 
 
-def frozenIds(metas: Iterable[dict]) -> set[str]:
-    """Return the ids of every frozen skill among ``metas`` (self or via a frozen suite)."""
+def frozenIds(
+    metas: Iterable[dict], *, extraComponents: Optional[Mapping[str, Iterable[str]]] = None,
+) -> set[str]:
+    """Resolve frozen closure; optional manifest edges never change self-freeze detection."""
     byId: dict[str, dict] = {}
     for meta in metas:
         if isinstance(meta, dict) and meta.get("id"):
             byId[meta["id"]] = meta
     frozen = {sid for sid, meta in byId.items() if isSelfFrozen(meta)}
+    extra = {sid: tuple(components) for sid, components in (extraComponents or {}).items()}
+
+    def edges(sid: str) -> tuple:
+        stored = byId[sid].get("suiteComponents") or () if sid in byId else ()
+        return (*stored, *extra.get(sid, ()))
+
+    def reached(start: str) -> set[str]:
+        # Walk stored and manifest edges, passing through ids with no named record.
+        seen: set[str] = set()
+        stack = list(edges(start))
+        while stack:
+            component = stack.pop()
+            if not isinstance(component, str) or component in seen or component == start:
+                continue
+            seen.add(component)
+            if component not in byId:
+                stack.extend(edges(component))
+        return seen
+
     changed = True
     while changed:
         changed = False
@@ -69,8 +90,8 @@ def frozenIds(metas: Iterable[dict]) -> set[str]:
                 frozen.add(sid)
                 changed = True
         for sid in list(frozen):
-            for component in byId.get(sid, {}).get("suiteComponents") or []:
-                if isinstance(component, str) and component in byId and component not in frozen:
+            for component in reached(sid):
+                if component in byId and component not in frozen:
                     frozen.add(component)
                     changed = True
     return frozen
