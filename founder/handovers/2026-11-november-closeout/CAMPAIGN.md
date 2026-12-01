@@ -615,6 +615,12 @@ The Pi lead stopped at about 09:24 for Lead decisions, with its `openai` window 
 
 Options: (1) fix the tool to match by target first and derive the test expectations from the ruling file (edits a tool inside the October founder report, `dev/` branch); (2) test-only, re-pin today's mis-wired counts (not recommended: locks in wrong statuses); (3) accept red smoke (not recommended). **Lead recommends (1).** Held for the founder because it edits a sealed campaign's tool and changes generated ledger statuses. The remaining merges (#2581, #2569, #2582, then the Origin stack) wait on this.
 
+### Founder ruling 2026-12-01 ~11:40 PST — adjudication tool option 1 (verbatim)
+
+> Well its a one-time tool before but its fine if you want to use it. Approved. Continue end-to-end until closeout since its December 1 now. Use ultracode as needed.
+
+**Lead reading.** Option 1 approved: fix `build_adjudication.py` to match by target first and derive the test expectations from the ruling file, as one `dev/` PR into `dev/november-2026-meta`, reviewed by `reviewer-shared`. The committed October `ledger.json` stays untouched. "Continue end-to-end until closeout" authorizes the Lead to run the rest of the queue without stopping for another go-ahead: merge queue (adjudication fix → #2581 → #2569 → #2582 → #2577 → #2572 → #2578 → #2579 regenerated on the final tip), the #2584 tightening, the learnings items (DEF-2 sensor PR, DEF-3 Jev switch), the closeout report and seal, and the draft integration → `main` PR made green. Unchanged gates: no push to `main`, no merge of the integration → `main` PR, no #2554 release and no #2556; #2573 (OG), the `.claude/skills` Origin wording, whether support skills become unranked, HOLD-037 and HOLD-007/008 still wait for the founder. "Ultracode" permits multi-agent workflows where they help (parallel review and completeness checks); merges stay serial and Lead-only.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
