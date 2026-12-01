@@ -406,7 +406,8 @@
       "_links": {
         "self": "/api/v1/skills/garrytan/gbrain-upgrade.json"
       },
-      "genericSkillRef": "framework-upgrade"
+      "genericSkillRef": "framework-upgrade",
+      "supportSkill": true
     },
     {
       "id": "garrytan/google-loops",

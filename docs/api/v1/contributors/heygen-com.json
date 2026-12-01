@@ -325,7 +325,8 @@
       "_links": {
         "self": "/api/v1/skills/heygen-com/remotion-to-hyperframes.json"
       },
-      "genericSkillRef": "framework-upgrade"
+      "genericSkillRef": "framework-upgrade",
+      "supportSkill": true
     },
     {
       "id": "heygen-com/slideshow",
