@@ -189,3 +189,45 @@ def test_list_support_skills_reads_the_named_index(tmp_path, capsys):
     meta_list_command(args)
     rows = json.loads(capsys.readouterr().out)
     assert [(r["id"], r["supportSkill"]) for r in rows] == [("a/x", True)]
+
+
+# ----------------------------------------------------------- the calibrate gate
+
+
+def _gatePool(monkeypatch, support):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: 150.0)
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: "A")
+    extra = {"supportSkill": True} if support else {}
+    skill = _named("alice/helper", "g", "3★", 150.0, "A", **extra)
+    return skill, {"alice/helper": skill}
+
+
+def test_unique_gate_names_the_support_mark_instead_of_asking_for_evidence(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    skill, pool = _gatePool(monkeypatch, support=False)
+    _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+
+    skill, pool = _gatePool(monkeypatch, support=True)
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "support skill" in error.message
+    assert "support skills never hold Origin" in error.message
+    assert "Unique 4★+ path is closed" in error.message
+    assert "Add the missing evidence" not in error.fix
+    assert "Evidence cannot change this" in error.fix
+    assert "--support-skill false" in error.fix
+
+
+def test_a_support_skill_already_at_4_stars_keeps_its_rank_with_a_warning(monkeypatch, capsys):
+    from gaia_cli.commands.dev.helpers import _preflight_star_gate
+
+    skill, pool = _gatePool(monkeypatch, support=True)
+    skill["level"] = "4★"
+    _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+    err = capsys.readouterr().err
+    assert "Re-calibrating at the same level anyway" in err
+    assert "support skills never hold Origin" in err
