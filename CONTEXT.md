@@ -198,7 +198,7 @@ The contributor whose qualified Named Skill holds current Origin in a generic bu
 _Avoid_: owner, author, creator.
 
 **Support Skill**:
-A Named Skill that only supports other skills (for example an installer or framework-upgrade helper), marked `supportSkill: true` with `gaia dev update-named <id> --support-skill true`. It keeps its rank, Trust Magnitude and grade but can never hold Origin (`META.md` §4.1, founder ruling 2026-11-30, #2527 HOLD-047). Not to be confused with the unranked installer support components (`src/gaia_cli/support.py`, `supportComponent.schema.json`), which are pinned installer assets and not Named Skills at all.
+A Named Skill record that exists to support other skills (for example an installer or framework-upgrade helper), marked `supportSkill: true` with `gaia dev update-named <id> --support-skill true` (`false` clears it). It keeps its stored rank, Trust Magnitude and grade (marking never demotes it) but can never hold Origin, so a Unique-branch support skill cannot be raised to 4★ or 5★ (`META.md` §4.1, founder ruling 2026-11-30, #2527 HOLD-047). `gaia dev list --support-skills` lists marked records of any status. Not to be confused with the unranked installer support components (`src/gaia_cli/support.py`, `supportComponent.schema.json`): those are pinned installer assets, not Named Skills, carry no rank and never compete for Origin, and `support.py` never reads `supportSkill`.
 
 **Named Contributors**:
 The collective noun for contributors who hold one or more Named Skills — used as a page-level heading (e.g. on the Hunter's Atlas) and in product copy when referring to the cohort. Per-skill attribution remains **Origin Contributor**; one Origin Contributor per skill, many Named Contributors across the registry.
