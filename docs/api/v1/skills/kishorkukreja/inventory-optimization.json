@@ -1,0 +1,86 @@
+{
+  "id": "kishorkukreja/inventory-optimization",
+  "name": "inventory-optimization",
+  "contributor": "kishorkukreja",
+  "level": "2★",
+  "type": "fusion",
+  "status": "named",
+  "trustMagnitude": 35.3,
+  "overallTrustGrade": "C",
+  "branch": "standard",
+  "rankWord": "Named",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/kishorkukreja/inventory-optimization.json",
+    "contributor": "/api/v1/contributors/kishorkukreja.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 160.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 3,
+    "transitiveCount": 8,
+    "maxDepth": 2,
+    "nestedSuiteCount": 0
+  },
+  "title": "Inventory Optimization",
+  "genericSkillRef": "supply-chain-optimization",
+  "origin": true,
+  "description": "Optimizes multi-echelon inventory levels, safety stocks, and replenishment policies using demand modeling and supply chain heuristics.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-12-01",
+      "type": "github-stars-own",
+      "notes": "Stage-1 github-stars-own refresh (HOLD-002): 102 stargazers verified 2026-12-01T07:46:01Z via GitHub REST repos/kishorkukreja/awesome-supply-chain stargazers_count; repo not renamed (owner id 16728318); main @ 397d95172e374225574f1fb580c1a77376fff836; SKILL.md blob de8502e1 unchanged at this path since 11ce2ddb (2026-01-26)",
+      "stars": 102,
+      "grade": "B"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-11-02T21:53:34Z",
+      "action": "add",
+      "contributor": "mbtiongson1",
+      "details": "Added named skill kishorkukreja/inventory-optimization"
+    },
+    {
+      "timestamp": "2026-11-02T21:55:17Z",
+      "action": "evidence_added",
+      "contributor": "mbtiongson1",
+      "details": "Added evidence from https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-11-02T22:16:21Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 13.31, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-01T07:46:17Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md; changed date, grade, notes, stars (grade: ungraded → B)"
+    },
+    {
+      "timestamp": "2026-12-01T07:46:50Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 13.31 -> 35.3, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md"
+  }
+}

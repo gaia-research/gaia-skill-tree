@@ -1748,18 +1748,29 @@
     "trustMagnitude": 102.4,
     "branch": "suite",
     "tokens": [
-      "0",
-      "1",
-      "category",
+      "(grill",
+      "(implement",
+      "building",
+      "code",
+      "covers",
+      "daily",
       "discipline",
+      "docs",
       "engineering",
       "matt",
       "mattpocock",
-      "pocock's",
-      "removed",
+      "planning",
+      "pocock",
+      "pro",
       "skills",
+      "spec",
+      "specs",
       "suite",
-      "v1"
+      "tdd",
+      "tickets",
+      "uses",
+      "wayfinder)",
+      "work"
     ]
   },
   {
@@ -3564,6 +3575,86 @@
       "titles",
       "video",
       "—"
+    ]
+  },
+  {
+    "id": "k-dense-ai/scanpy",
+    "name": "Scanpy Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "B",
+    "trustMagnitude": 50.0,
+    "branch": "standard",
+    "tokens": [
+      "analysis",
+      "cell",
+      "clustering",
+      "differential",
+      "expression",
+      "prompt",
+      "qc",
+      "rna",
+      "run",
+      "scanpy",
+      "seq",
+      "single",
+      "standard",
+      "visualization",
+      "wrapper"
+    ]
+  },
+  {
+    "id": "k-dense-ai/stable-baselines3",
+    "name": "Stable Baselines3 Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "B",
+    "trustMagnitude": 50.0,
+    "branch": "standard",
+    "tokens": [
+      "agents",
+      "algorithms",
+      "baselines3",
+      "dqn",
+      "learning",
+      "ppo",
+      "prompt",
+      "reinforcement",
+      "related",
+      "sac",
+      "stable",
+      "td3",
+      "train",
+      "training",
+      "using",
+      "wrapper"
+    ]
+  },
+  {
+    "id": "k-dense-ai/transformers",
+    "name": "Transformers Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "B",
+    "trustMagnitude": 50.0,
+    "branch": "standard",
+    "tokens": [
+      "engineering",
+      "face",
+      "fine",
+      "generation",
+      "hugging",
+      "inference",
+      "loading",
+      "model",
+      "pipeline",
+      "prompt",
+      "trainer",
+      "transformer",
+      "transformers",
+      "tuning",
+      "work",
+      "wrapper"
     ]
   },
   {
@@ -7977,6 +8068,30 @@
     ]
   },
   {
+    "id": "k-dense-ai/qiskit",
+    "name": "Qiskit Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "2★",
+    "grade": "C",
+    "trustMagnitude": 48.96,
+    "branch": "standard",
+    "tokens": [
+      "build",
+      "circuit",
+      "circuits",
+      "execute",
+      "ibm",
+      "programming",
+      "prompt",
+      "qiskit",
+      "quantum",
+      "runtime",
+      "simulate",
+      "transpile",
+      "wrapper"
+    ]
+  },
+  {
     "id": "aj-geddes/causal-inference",
     "name": "causal-inference",
     "contributor": "aj-geddes",
@@ -8300,6 +8415,31 @@
       "time",
       "versus",
       "work"
+    ]
+  },
+  {
+    "id": "k-dense-ai/pytorch-lightning",
+    "name": "PyTorch Lightning Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "2★",
+    "grade": "C",
+    "trustMagnitude": 41.0,
+    "branch": "standard",
+    "tokens": [
+      "callbacks",
+      "distributed",
+      "execution",
+      "lightning",
+      "modules",
+      "neural",
+      "orchestrate",
+      "orchestration",
+      "prompt",
+      "pytorch",
+      "scalable",
+      "trainers",
+      "training",
+      "wrapper"
     ]
   },
   {
@@ -11003,6 +11143,33 @@
       "skill",
       "skills",
       "surface"
+    ]
+  },
+  {
+    "id": "kishorkukreja/inventory-optimization",
+    "name": "inventory-optimization",
+    "contributor": "kishorkukreja",
+    "level": "2★",
+    "grade": "C",
+    "trustMagnitude": 35.3,
+    "branch": "standard",
+    "tokens": [
+      "chain",
+      "demand",
+      "echelon",
+      "heuristics",
+      "inventory",
+      "levels",
+      "modeling",
+      "multi",
+      "optimization",
+      "optimizes",
+      "policies",
+      "replenishment",
+      "safety",
+      "stocks",
+      "supply",
+      "using"
     ]
   },
   {

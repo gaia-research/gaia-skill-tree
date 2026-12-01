@@ -1,0 +1,105 @@
+{
+  "handle": "k-dense-ai",
+  "namedSkills": [
+    {
+      "id": "k-dense-ai/scanpy",
+      "name": "Scanpy Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/scanpy.json"
+      },
+      "genericSkillRef": "single-cell-analysis"
+    },
+    {
+      "id": "k-dense-ai/stable-baselines3",
+      "name": "Stable Baselines3 Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "fusionScore": 220.0,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/stable-baselines3.json"
+      },
+      "genericSkillRef": "reinforcement-learning-training"
+    },
+    {
+      "id": "k-dense-ai/transformers",
+      "name": "Transformers Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "fusionScore": 228.28,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/transformers.json"
+      },
+      "genericSkillRef": "transformer-model-engineering"
+    },
+    {
+      "id": "k-dense-ai/qiskit",
+      "name": "Qiskit Prompt Wrapper",
+      "level": "2★",
+      "trustMagnitude": 48.96,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
+      },
+      "genericSkillRef": "quantum-circuit-programming"
+    },
+    {
+      "id": "k-dense-ai/pytorch-lightning",
+      "name": "PyTorch Lightning Prompt Wrapper",
+      "level": "2★",
+      "trustMagnitude": 41.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 248.99,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pytorch-lightning.json"
+      },
+      "genericSkillRef": "neural-training-orchestration"
+    }
+  ],
+  "namedSkillsCount": 5,
+  "topSkill": {
+    "id": "k-dense-ai/scanpy",
+    "level": "3★",
+    "trustMagnitude": 50.0
+  },
+  "prestigeScore": 239.96,
+  "gradeDistribution": {
+    "B": 3,
+    "C": 2
+  },
+  "_links": {
+    "self": "/api/v1/contributors/k-dense-ai.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}

@@ -76,7 +76,7 @@
 | ○ [mattpocock](../docs/u/mattpocock/)/domain-modeling | Basic | 2★ | `/domain-modeling` |
 | · [ruvnet](../docs/u/ruvnet/)/dual-mode | Fusion | 2★ | `/dual-mode` |
 | · [garrytan](../docs/u/garrytan/)/qa | Fusion | 2★ | `/e2e-testing` |
-| · ████████/edge-model-compression | Fusion | — | `/edge-optimization` |
+| · /edge-optimization | Fusion | — | `/edge-optimization` |
 | ○ /embed-text | Basic | — | `/embed-text` |
 | · [mattpocock](../docs/u/mattpocock/)/engineering | Fusion | 4★ | `/engineering-discipline` |
 | ○ [garrytan](../docs/u/garrytan/)/correction-pipeline | Basic | 2★ | `/error-interpretation` |
@@ -149,7 +149,7 @@
 | ○ [ruvnet](../docs/u/ruvnet/)/github-multi-repo | Basic | 2★ | `/multi-repo-coordination` |
 | · [ruvnet](../docs/u/ruvnet/)/ruflo | Fusion | 4★ | `/multi-topology-orchestration` |
 | · ████████/transformers-js | Fusion | — | `/multimodal-reasoning` |
-| · ████████/pytorch-lightning | Fusion | — | `/neural-training-orchestration` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/pytorch-lightning | Fusion | 2★ | `/neural-training-orchestration` |
 | · /ontology-alignment | Fusion | — | `/ontology-alignment` |
 | ○ [disler](../docs/u/disler/)/opinion | Basic | 2★ | `/opinion` |
 | ○ /optical-character-recognition | Basic | — | `/optical-character-recognition` |
@@ -196,7 +196,7 @@
 | · [mbtiongson1](../docs/u/mbtiongson1/)/gaia-audit | Fusion | 2★ | `/registry-entry-audit` |
 | · [mbtiongson1](../docs/u/mbtiongson1/)/gaia-meta-audit | Fusion | 2★ | `/registry-health-scan` |
 | · [dralgorhythm](../docs/u/dralgorhythm/)/compliance | Fusion | 2★ | `/regulatory-compliance-mapping` |
-| · ████████/stable-baselines3 | Fusion | — | `/reinforcement-learning-training` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/stable-baselines3 | Fusion | 3★ | `/reinforcement-learning-training` |
 | · ████████/release | Fusion | — | `/release-automation` |
 | · [obra](../docs/u/obra/)/requesting-code-review | Fusion | 2★ | `/requesting-code-review` |
 | ○ ████████/requirements-engineer | Basic | — | `/requirements-analysis` |
@@ -229,7 +229,7 @@
 | · [obra](../docs/u/obra/)/subagent-driven-development | Fusion | 4★ | `/subagent-driven-development` |
 | ○ /summarize | Basic | — | `/summarize` |
 | · [obra](../docs/u/obra/)/superpowers | Fusion | 4★ | `/superpowers` |
-| · ████████/inventory-optimization | Fusion | — | `/supply-chain-optimization` |
+| · [kishorkukreja](../docs/u/kishorkukreja/)/inventory-optimization | Fusion | 2★ | `/supply-chain-optimization` |
 | ○ [ruvnet](../docs/u/ruvnet/)/swarm-orchestration | Basic | 2★ | `/swarm-topology-management` |
 | ○ [ruvnet](../docs/u/ruvnet/)/v3-integration-deep | Basic | 2★ | `/system-integration` |
 | · [obra](../docs/u/obra/)/systematic-debugging | Fusion | 3★ | `/systematic-debugging` |
@@ -243,7 +243,7 @@
 | · [mattpocock](../docs/u/mattpocock/)/write-a-skill | Fusion | 2★ | `/tool-creation` |
 | ○ /tool-select | Basic | — | `/tool-select` |
 | ○ /tool-use | Basic | — | `/tool-use` |
-| · ████████/transformers | Fusion | — | `/transformer-model-engineering` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/transformers | Fusion | 3★ | `/transformer-model-engineering` |
 | ○ /translate | Basic | — | `/translate` |
 | · /translation-pipeline | Fusion | — | `/translation-pipeline` |
 | · /tree-of-thought | Fusion | — | `/tree-of-thought` |
@@ -355,14 +355,14 @@
 | ○ Pathway Ontology Retrieval | Intrinsic Skill | — | `/pathway-ontology-retrieval` |
 | ○ postgres-best-practices | Intrinsic Skill | 3★ | `/postgres-best-practices` |
 | ○ Prompt Caching | Intrinsic Skill | — | `/prompt-caching` |
-| ○ Quantum Circuit Programming | Intrinsic Skill | — | `/quantum-circuit-programming` |
+| ○ Quantum Circuit Programming | Intrinsic Skill | 2★ | `/quantum-circuit-programming` |
 | ○ Scroll-Driven Web Design | Intrinsic Skill | 3★ | `/scroll-driven-web-design` |
 | ○ Scroll World | Intrinsic Skill | 3★ | `/scroll-world` |
 | ○ Self-Consistency | Intrinsic Skill | — | `/self-consistency` |
 | ○ Semantic Cache | Intrinsic Skill | — | `/semantic-cache` |
 | ○ Sequential Agent Pipeline | Intrinsic Skill | 2★ | `/sequential-agent-pipeline` |
 | ○ Session Journaling | Intrinsic Skill | 2★ | `/session-journaling` |
-| ○ Single-Cell Analysis | Intrinsic Skill | — | `/single-cell-analysis` |
+| ○ Single-Cell Analysis | Intrinsic Skill | 3★ | `/single-cell-analysis` |
 | ○ Software Design | Intrinsic Skill | 2★ | `/software-design` |
 | ○ Static Artwork Design | Intrinsic Skill | 2★ | `/static-artwork-design` |
 | ○ supabase | Intrinsic Skill | — | `/supabase` |

@@ -1068,7 +1068,7 @@
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 351,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -2308,6 +2308,16 @@
         "contributor": "ruvnet"
       }
     ],
+    "neural-training-orchestration": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "observability-instrumentation": [
       {
         "origin": true,
@@ -2496,6 +2506,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "quantum-circuit-programming": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "question-answer": [
       {
         "origin": true,
@@ -2602,6 +2622,16 @@
         "redacted": false,
         "id": "dralgorhythm/compliance",
         "contributor": "dralgorhythm"
+      }
+    ],
+    "reinforcement-learning-training": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -2736,6 +2766,16 @@
         "contributor": "aplaceforallmystuff"
       }
     ],
+    "single-cell-analysis": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "skill-authoring": [
       {
         "origin": true,
@@ -2836,6 +2876,16 @@
         "contributor": "obra"
       }
     ],
+    "supply-chain-optimization": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
+      }
+    ],
     "swarm-topology-management": [
       {
         "origin": true,
@@ -2922,6 +2972,16 @@
         "redacted": false,
         "id": "mattpocock/write-a-skill",
         "contributor": "mattpocock"
+      }
+    ],
+    "transformer-model-engineering": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [

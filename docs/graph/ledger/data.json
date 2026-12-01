@@ -1234,6 +1234,16 @@
         "contributor": "ruvnet"
       }
     ],
+    "neural-training-orchestration": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "observability-instrumentation": [
       {
         "origin": true,
@@ -1422,6 +1432,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "quantum-circuit-programming": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "question-answer": [
       {
         "origin": true,
@@ -1528,6 +1548,16 @@
         "redacted": false,
         "id": "dralgorhythm/compliance",
         "contributor": "dralgorhythm"
+      }
+    ],
+    "reinforcement-learning-training": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -1662,6 +1692,16 @@
         "contributor": "aplaceforallmystuff"
       }
     ],
+    "single-cell-analysis": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "skill-authoring": [
       {
         "origin": true,
@@ -1762,6 +1802,16 @@
         "contributor": "obra"
       }
     ],
+    "supply-chain-optimization": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
+      }
+    ],
     "swarm-topology-management": [
       {
         "origin": true,
@@ -1848,6 +1898,16 @@
         "redacted": false,
         "id": "mattpocock/write-a-skill",
         "contributor": "mattpocock"
+      }
+    ],
+    "transformer-model-engineering": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
@@ -2126,14 +2186,14 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-01T07:21:15Z",
+  "generatedAt": "2026-12-01T07:49:56Z",
   "summary": {
-    "total": 354,
+    "total": 358,
     "S": 3,
     "A": 51,
-    "B": 55,
-    "C": 240,
-    "ungraded": 5,
+    "B": 58,
+    "C": 243,
+    "ungraded": 3,
     "floor": 0,
     "up": 2
   },
@@ -4128,6 +4188,63 @@
         "repo-own": 10.76
       },
       "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/scanpy",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/stable-baselines3",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/transformers",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
       "branch": "standard"
     },
     {
@@ -6424,6 +6541,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "k-dense-ai/qiskit",
+      "tm": 48.96,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "arxiv": 43.96
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "aj-geddes/causal-inference",
       "tm": 48.62,
       "grade": "C",
@@ -6596,6 +6731,24 @@
       "typeBreakdown": {
         "repo-own": 36.0,
         "self-attestation": 5.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/pytorch-lightning",
+      "tm": 41.0,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0
       },
       "origin": true,
       "branch": "standard"
@@ -8112,6 +8265,23 @@
       "branch": "standard"
     },
     {
+      "skillId": "kishorkukreja/inventory-optimization",
+      "tm": 35.3,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 35.3
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "dralgorhythm/compliance",
       "tm": 34.38,
       "grade": "C",
@@ -8353,23 +8523,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "kishorkukreja/inventory-optimization",
-      "tm": 13.31,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 13.31
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "skillId": "jpoutrin/create-plugin",
       "tm": 7.14,
       "grade": "ungraded",
@@ -8394,21 +8547,6 @@
       "storedStars": "2★",
       "mayStars": "2★",
       "juneStars": "2★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {},
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "majiayu000/edge-model-compression",
-      "tm": 0.0,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
       "g7Stars": "1★",
       "flag": "",
       "apexResults": null,

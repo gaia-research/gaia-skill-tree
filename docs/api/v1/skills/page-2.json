@@ -904,7 +904,7 @@
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 351,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

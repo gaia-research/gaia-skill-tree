@@ -57,7 +57,7 @@
       "id": "firecrawl/firecrawl-build-onboarding"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "0747f490923c43ce84f9f697a310445f8af6d0cfcf29ff88125db43a7f1ac4cf",
       "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
       "id": "gaiabot/gaia-triage"

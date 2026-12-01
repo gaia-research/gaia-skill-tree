@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T07:21:15Z",
+  "generatedAt": "2026-12-01T07:49:56Z",
   "distribution": {
-    "total": 354,
+    "total": 358,
     "S": 3,
     "A": 51,
-    "B": 55,
-    "C": 240,
-    "ungraded": 5,
+    "B": 58,
+    "C": 243,
+    "ungraded": 3,
     "floor": 0,
     "up": 2
   },
@@ -1439,6 +1439,48 @@
         "repo-own": 10.76
       },
       "origin": false,
+      "branch": "standard"
+    },
+    {
+      "id": "k-dense-ai/scanpy",
+      "trustMagnitude": 50.0,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "k-dense-ai/stable-baselines3",
+      "trustMagnitude": 50.0,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "k-dense-ai/transformers",
+      "trustMagnitude": 50.0,
+      "grade": "B",
+      "level": "3★",
+      "storedStars": "3★",
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
       "branch": "standard"
     },
     {
@@ -3085,6 +3127,19 @@
       "branch": "standard"
     },
     {
+      "id": "k-dense-ai/qiskit",
+      "trustMagnitude": 48.96,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "arxiv": 43.96
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "id": "aj-geddes/causal-inference",
       "trustMagnitude": 48.62,
       "grade": "C",
@@ -3207,6 +3262,19 @@
       "typeBreakdown": {
         "repo-own": 36.0,
         "self-attestation": 5.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "k-dense-ai/pytorch-lightning",
+      "trustMagnitude": 41.0,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0
       },
       "origin": true,
       "branch": "standard"
@@ -4283,6 +4351,18 @@
       "branch": "standard"
     },
     {
+      "id": "kishorkukreja/inventory-optimization",
+      "trustMagnitude": 35.3,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "github-stars-own": 35.3
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "id": "dralgorhythm/compliance",
       "trustMagnitude": 34.38,
       "grade": "C",
@@ -4454,18 +4534,6 @@
       "branch": "standard"
     },
     {
-      "id": "kishorkukreja/inventory-optimization",
-      "trustMagnitude": 13.31,
-      "grade": "ungraded",
-      "level": "1★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 13.31
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "id": "jpoutrin/create-plugin",
       "trustMagnitude": 7.14,
       "grade": "ungraded",
@@ -4482,16 +4550,6 @@
       "trustMagnitude": 0.0,
       "grade": "ungraded",
       "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {},
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "majiayu000/edge-model-compression",
-      "trustMagnitude": 0.0,
-      "grade": "ungraded",
-      "level": "1★",
       "storedStars": "2★",
       "typeBreakdown": {},
       "origin": false,
@@ -5743,6 +5801,16 @@
         "contributor": "ruvnet"
       }
     ],
+    "neural-training-orchestration": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "observability-instrumentation": [
       {
         "origin": true,
@@ -5931,6 +5999,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "quantum-circuit-programming": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "question-answer": [
       {
         "origin": true,
@@ -6037,6 +6115,16 @@
         "redacted": false,
         "id": "dralgorhythm/compliance",
         "contributor": "dralgorhythm"
+      }
+    ],
+    "reinforcement-learning-training": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -6171,6 +6259,16 @@
         "contributor": "aplaceforallmystuff"
       }
     ],
+    "single-cell-analysis": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "skill-authoring": [
       {
         "origin": true,
@@ -6271,6 +6369,16 @@
         "contributor": "obra"
       }
     ],
+    "supply-chain-optimization": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
+      }
+    ],
     "swarm-topology-management": [
       {
         "origin": true,
@@ -6357,6 +6465,16 @@
         "redacted": false,
         "id": "mattpocock/write-a-skill",
         "contributor": "mattpocock"
+      }
+    ],
+    "transformer-model-engineering": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
