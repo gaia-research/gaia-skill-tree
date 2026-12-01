@@ -257,3 +257,21 @@ def test_the_base_engine_really_differs_on_a_declared_record(tmp_path):
     assert base.computeTrustMagnitude(component(), None, evaluationAtUTC=FIXED) > 100.0
     assert tm.computeTrustMagnitude(component(), None, evaluationAtUTC=FIXED) == pytest.approx(
         tm.SUITE_COMPONENT_REPOSITORY_CAP)
+
+
+# ------------------------------------------------- review round 2 (#2601, L3)
+
+
+@pytest.mark.parametrize("shadow", [False, True])
+@pytest.mark.parametrize("archiveFirst", [True, False])
+def test_saturated_lineage_rows_keep_the_higher_star_row(shadow, archiveFirst):
+    """Both rows saturate the star score; the higher star count still wins in both modes."""
+    archive = stars(f"https://github.com/{ARCHIVE}/stargazers", 1_000_000_000)
+    successor = stars(f"https://github.com/{ACTIVE}/stargazers", 1_000_000)
+    skill = capstone()
+    skill["evidence"] = [archive, successor] if archiveFirst else [successor, archive]
+    rows = tm._scoredEvidenceRows(skill, None, evaluationAtUTC=FIXED, shadowCorrections=shadow)
+    kept = [row for row, _score in rows if row["type"] == "github-stars-own"]
+    assert len(kept) == 1
+    assert kept[0]["stars"] == 1_000_000_000
+    assert ARCHIVE in kept[0]["source"]

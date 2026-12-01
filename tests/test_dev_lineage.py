@@ -214,3 +214,80 @@ def test_a_capstone_listed_in_its_own_manifest_standalones_is_not_a_component(re
     # A real member of that manifest is still refused as a direct target.
     with pytest.raises(SystemExit):
         lineageCommand(args(registry, skill="gsd-build/gsd-ship", predecessorRepo="gsd-build/older"))
+
+
+# ----------------------------------------------- review round 2 (#2601, L1, L2)
+
+CAPSTONE = "gsd-build/get-shit-done"
+
+
+def writeRecord(root, sid, **kw):
+    path = root / "registry" / "named" / f"{sid}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(record(sid, **kw), encoding="utf-8")
+
+
+def writeManifest(root, members):
+    manifest = root / "registry" / "suites" / "gsd-build" / "get-shit-done.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps({"id": CAPSTONE, "capstone": CAPSTONE, "suites": [],
+                                    "standalones": list(members)}), encoding="utf-8")
+
+
+def test_a_capstone_whose_suiteref_is_itself_is_not_a_component(registry):
+    """registry/named/t3dotgg/tstack.md shape: suiteRef equals the capstone's own id."""
+    writeRecord(registry, CAPSTONE, components=COMPONENTS, suiteRef=CAPSTONE)
+    assert lineageCommand(args(registry)) == 0
+    for sid in [CAPSTONE, *COMPONENTS]:
+        assert meta(registry, sid)["repositoryLineage"]["repo"] == "open-gsd/gsd-core"
+
+
+def test_a_capstone_inside_a_different_suite_is_still_refused(registry, capsys):
+    writeRecord(registry, CAPSTONE, components=COMPONENTS, suiteRef="gsd-build/umbrella")
+    before = snapshot(registry)
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry))
+    assert snapshot(registry) == before
+    assert "is a component of suite 'gsd-build/umbrella'" in capsys.readouterr().err
+
+
+def test_a_component_known_only_by_suiteref_refuses_with_the_inconsistent_records(registry, capsys):
+    """addy-osmani/idea-refine shape: suiteRef points at the capstone, which does not list it."""
+    writeRecord(registry, "gsd-build/gsd-extra", suiteRef=CAPSTONE)
+    before = snapshot(registry)
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry))
+    assert snapshot(registry) == before, "an inconsistent topology writes nothing"
+    err = capsys.readouterr().err
+    assert "inconsistent topology" in err
+    assert "gsd-build/gsd-extra (missing from suiteComponents)" in err
+    assert f"gaia dev update-named {CAPSTONE} --suite-components" in err
+
+
+def test_a_manifest_member_missing_elsewhere_refuses(registry, capsys):
+    writeManifest(registry, [*COMPONENTS, "gsd-build/gsd-extra"])
+    writeRecord(registry, "gsd-build/gsd-extra")
+    before = snapshot(registry)
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry))
+    assert snapshot(registry) == before
+    assert "gsd-build/gsd-extra (missing from suiteComponents, suiteRef)" in capsys.readouterr().err
+
+
+def test_a_listed_component_without_its_suiteref_refuses(registry, capsys):
+    writeRecord(registry, COMPONENTS[0])
+    before = snapshot(registry)
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry))
+    assert snapshot(registry) == before
+    assert f"{COMPONENTS[0]} (missing from suiteRef)" in capsys.readouterr().err
+
+
+def test_consistent_sources_propagate_to_every_component(registry):
+    extra = "gsd-build/gsd-extra"
+    writeRecord(registry, CAPSTONE, components=[*COMPONENTS, extra])
+    writeRecord(registry, extra, suiteRef=CAPSTONE)
+    writeManifest(registry, [CAPSTONE, *COMPONENTS, extra])
+    assert lineageCommand(args(registry)) == 0
+    for sid in [CAPSTONE, *COMPONENTS, extra]:
+        assert meta(registry, sid)["repositoryLineage"]["repo"] == "open-gsd/gsd-core"

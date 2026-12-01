@@ -13,8 +13,13 @@ at declaration time. There is no star threshold and no network call.
 
 Scope: a standalone named skill, or a suite capstone. A capstone declaration is
 written to the capstone and to every direct component in one pass, because each
-component's cap reads the lineage from its own record. Components are refused
-as direct targets (declare on the capstone) and nested suites are refused.
+component's cap reads the lineage from its own record. A capstone's components
+are the union of its ``suiteComponents``, its suite manifest's members and the
+records whose ``suiteRef`` points at it; when those sources disagree the verb
+refuses and lists the inconsistent records rather than omit any. A capstone
+whose own ``suiteRef`` is its id is self-reference, not membership. Components
+are refused as direct targets (declare on the capstone) and nested suites are
+refused.
 
 Pre-flight (CLAUDE.md CLI Pre-Flight Rule), all before any write:
   1. The target and every component exist; no record in scope is frozen.
@@ -69,10 +74,24 @@ def normalizeRepo(value):
     return text if REPO_PATTERN.match(text) else None
 
 
-def suiteManifestCapstone(registryPath, skillId):
-    """The capstone whose suite manifest lists ``skillId`` as a member, if any."""
+def manifestMembers(data: dict) -> set:
+    """Every named id a suite manifest lists: standalones, nested suite capstones and their members."""
+    members = set()
+    for entry in list(data.get("standalones") or []) + list(data.get("suites") or []):
+        if isinstance(entry, str):
+            members.add(entry)
+        elif isinstance(entry, dict):
+            if isinstance(entry.get("fusion"), str):
+                members.add(entry["fusion"])
+            members.update(m for m in entry.get("members") or [] if isinstance(m, str))
+    return members
+
+
+def suiteManifests(registryPath) -> dict:
+    """Map each manifest capstone to the ids its manifest lists (itself excluded)."""
     from gaia_cli.registry import registry_dir
 
+    found = {}
     for manifest in sorted(Path(registry_dir(registryPath), "suites").rglob("*.json")):
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -81,12 +100,47 @@ def suiteManifestCapstone(registryPath, skillId):
         if not isinstance(data, dict):
             continue
         capstone = data.get("capstone") or data.get("id")
-        if skillId == capstone:
-            continue  # some manifests list their own capstone among standalones
-        members = list(data.get("standalones") or []) + list(data.get("suites") or [])
-        if skillId in members:
+        if isinstance(capstone, str):
+            # Some manifests list their own capstone among standalones; that is not membership.
+            found[capstone] = manifestMembers(data) - {capstone}
+    return found
+
+
+def suiteManifestCapstone(registryPath, skillId):
+    """The capstone whose suite manifest lists ``skillId`` as a member, if any."""
+    for capstone, members in suiteManifests(registryPath).items():
+        if skillId != capstone and skillId in members:
             return capstone
     return None
+
+
+def suiteTopology(registryPath, namedDir: Path, skillId: str, targetMeta: dict):
+    """The three sources that name a capstone's components, and their union.
+
+    Returns ``(declared, manifest, referencing, union, unreadable)``: the capstone's own
+    ``suiteComponents``, the ids its suite manifest lists (``None`` when it
+    has no manifest) and the records whose ``suiteRef`` points at it. The
+    capstone itself is never its own component (a self ``suiteRef`` such as
+    ``t3dotgg/tstack`` is self-reference, not membership). ``unreadable``
+    lists named records whose frontmatter could not be parsed.
+    """
+    import yaml
+
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    declared = {c for c in targetMeta.get("suiteComponents") or [] if isinstance(c, str)} - {skillId}
+    manifest = suiteManifests(registryPath).get(skillId)
+    referencing, unreadable = set(), []
+    for path in sorted(namedDir.rglob("*.md")):
+        try:
+            meta, _body = _parse_md(path)
+        except (OSError, ValueError, yaml.YAMLError):
+            unreadable.append(str(path))
+            continue
+        if isinstance(meta, dict) and meta.get("suiteRef") == skillId and meta.get("id") and meta.get("id") != skillId:
+            referencing.add(meta["id"])
+    union = declared | (manifest or set()) | referencing
+    return declared, manifest, referencing, union, unreadable
 
 
 def lineageCommand(args):
@@ -164,18 +218,46 @@ def lineageCommand(args):
             )
 
     def checkScope():
-        capstone = targetMeta.get("suiteRef") or suiteManifestCapstone(registryPath, skillId)
+        ownSuiteRef = targetMeta.get("suiteRef")
+        capstone = (ownSuiteRef if ownSuiteRef and ownSuiteRef != skillId else None) \
+            or suiteManifestCapstone(registryPath, skillId)
         if capstone:
             _fail_dev_preflight(
                 f"'{skillId}' is a component of suite '{capstone}'. Nothing was written.",
                 fix=f"Declare the lineage on the capstone: gaia dev lineage {capstone} ...; it is written to every component.",
             )
-        for componentId in targetMeta.get("suiteComponents") or []:
-            if componentId == skillId:
-                continue
+        declared, manifest, referencing, union, unreadable = suiteTopology(registryPath, namedDir, skillId, targetMeta)
+        if unreadable:
+            _fail_dev_preflight(
+                f"Cannot read the frontmatter of {len(unreadable)} named record(s), so the suite topology of "
+                f"'{skillId}' is unknown: {', '.join(unreadable)}. Nothing was written.",
+            )
+            return
+        # Every source must name the same components, or a component the lineage
+        # misses keeps predecessor evidence outside the shared cap. Refuse; never omit.
+        inconsistent = []
+        for componentId in sorted(union):
+            missing = [label for label, members in (("suiteComponents", declared),
+                                                    ("suiteRef", referencing),
+                                                    ("suite manifest", manifest))
+                       if members is not None and componentId not in members]
+            if missing:
+                inconsistent.append(f"{componentId} (missing from {', '.join(missing)})")
+        if inconsistent:
+            _fail_dev_preflight(
+                f"Suite '{skillId}' has inconsistent topology: its suiteComponents, its components' suiteRef "
+                f"and its suite manifest disagree on {len(inconsistent)} record(s): {'; '.join(inconsistent)}. "
+                "A lineage must reach every component. Nothing was written.",
+                fix=(f"Reconcile the topology first: `gaia dev update-named {skillId} --suite-components a,b,c` "
+                     f"for the capstone list, `gaia dev update-named <component> --suite-ref {skillId}` for each "
+                     f"component, and `gaia dev fuse <generic> --named-capstone {skillId} --suite-components a,b,c` "
+                     "for the manifest; then re-run gaia dev lineage."),
+            )
+        for componentId in sorted(union):
             componentFile = _find_named_file(namedDir, componentId)
             if not componentFile:
                 _fail_dev_preflight(f"Suite component '{componentId}' of '{skillId}' has no named record. Nothing was written.")
+                continue
             meta, body = _parse_md(componentFile)
             if meta.get("suiteComponents"):
                 _fail_dev_preflight(

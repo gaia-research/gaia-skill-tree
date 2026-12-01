@@ -783,11 +783,17 @@ def _shadowDeduplicate(rows: list[dict], scoreFn=None, lineageRepos: frozenset =
     winners = list(unkeyed)
     for key in sorted(groups):
         choices = groups[key]
-        def rank(row):
+        lineageGroup = key[1] == "repository-lineage"
+        def rank(row, lineageGroup=lineageGroup):
             score = scoreFn(row) if scoreFn is not None else _rowComparableMagnitude(row)
             # Stable canonical tie-break: equal scoring magnitude cannot depend
             # on evidence input order. Invalid values are never a valid winner.
             canonical = json.dumps(row, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+            if lineageGroup:
+                # A declared lineage keeps the higher star row, as legacy dedup does:
+                # after eligibility, star count decides before the (possibly
+                # saturated) final score (HOLD-037, 2026-12-01).
+                return (score is not None, _rowComparableMagnitude(row), float(score or 0.0), canonical)
             return (score is not None, float(score or 0.0), canonical)
         winners.append(max(choices, key=rank))
     return winners
