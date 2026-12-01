@@ -229,3 +229,35 @@ test('the Skills filter offers six stars', async () => {
   const text = typeof page === 'string' ? page : Object.values(page).join('');
   assert.ok(/data-[a-z-]*="l6"/.test(text) && text.includes('6★'), 'a 6★ chip is drawn');
 });
+
+// META §6.1, founder ruling 2026-12-01: By capability lists a capability's Origin holders first,
+// then rank, Trust Magnitude and id. A support skill ranked above the Origin holder would lead
+// the bucket on rank alone; it must not here. The Ledger keeps the registry's ranked order.
+test('By capability lists Origin holders first; the Ledger keeps rank order', async () => {
+  const named = { buckets: { one: [
+    { id: 'support/high', contributor: 'support', level: '4★', genericSkillRef: 'one', overallTrustGrade: 'A', trustMagnitude: 120, origin: false, role: 'variant' },
+    { id: 'origin/low', contributor: 'origin', level: '3★', genericSkillRef: 'one', overallTrustGrade: 'B', trustMagnitude: 60, origin: true, role: 'origin' },
+    { id: 'other/three', contributor: 'other', level: '3★', genericSkillRef: 'one', overallTrustGrade: 'B', trustMagnitude: 90, origin: false, role: 'variant' },
+  ] } };
+  const sandbox = fixture(['atlas-core.js'], Object.assign({}, FILES, { 'graph/named/index.json': named, 'graph/arbor/runtime/index.json': { subjects: [] }, 'graph/arbor/edges.json': { edges: [] } }));
+  const A = sandbox.GaiaAtlas;
+  // Keep the Skills page definition so it can be drawn with a chosen view.
+  let skills = null;
+  sandbox.GaiaAtlas = Object.assign({}, A, { define: (name, view) => { if (name === 'skills') skills = view; A.define(name, view); } });
+  vm.runInContext(fs.readFileSync(path.join('docs/js', 'atlas-skills.js'), 'utf8'), sandbox, { filename: 'atlas-skills.js' });
+  sandbox.GaiaAtlas = A;
+  const drawn = async (view) => {
+    A.define('skills-' + view, Object.assign({}, skills, { state: (data) => Object.assign(skills.state(data), { view }) }));
+    const out = await A.renderStatic('skills-' + view, '');
+    return typeof out === 'string' ? out : Object.values(out).join('');
+  };
+  const order = (markup) => ['support/high', 'origin/low', 'other/three']
+    .map((id) => [id, markup.indexOf('/' + id.split('/')[1])])
+    .filter((pair) => pair[1] >= 0).sort((a, b) => a[1] - b[1]).map((pair) => pair[0]);
+  const capText = await drawn('cap');
+  const groupStart = capText.indexOf('class="cap-group"');
+  assert.ok(groupStart >= 0, 'the By capability view is drawn');
+  assert.deepEqual(order(capText.slice(groupStart)), ['origin/low', 'support/high', 'other/three']);
+  const ledgerText = await drawn('ledger');
+  assert.deepEqual(order(ledgerText.slice(ledgerText.indexOf('class="rows"'))), ['support/high', 'other/three', 'origin/low']);
+});
