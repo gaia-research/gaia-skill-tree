@@ -870,6 +870,26 @@ Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host r
 - **Stale TM stamps (Lead investigation on `c3184a6ce`):** 26 stale, of which 19 are frozen (locked TM; expected, untouched). The other 7 are hash-only (TM and grade unchanged): six `mattpocock/*` components of `mattpocock/engineering` (from #2580's DEF-1 refresh) and `xquik-dev/hermes-tweet` (HOLD-022). Fix: `calibrate-trust-magnitude --skill` on each in the next `review/meta/` PR, with the hermes-tweet retrieval re-stamp. `check_trust_magnitude_consistency.py` passes on the tip.
 - **Design PRs (founder-gated):** #2604 graph mouse controls (measured: no code inversion vs Yggdrasil 3D; the flat, low-angle Tree Explorer makes the near side read as the far side; both drag axes reversed on `/graph/` only, wheel uses the Yggdrasil 3D zoom curve). #2605 By capability Origin-first (no live change today; demo evidence). Preview deployed from #2604 (run 46620780695), Lead checked: new helpers served, canvas renders, no console errors. Founder page `http://127.0.0.1:8765/design.html`.
 
+### Founder messages 2026-12-01 ~17:56–18:00 PST (verbatim)
+
+On a side-agent note that pinning Graft's link to the last commit that had its SKILL.md may leave the 4★ record uninstallable (the installer fetches a branch, not a commit):
+
+> simply redirect to the newest install
+
+On the design page (stored byte-for-byte as `founder-choices-2026-12-01-design.json`):
+
+```json
+{ "pr2604": { "choice": "approve", "note": "" }, "pr2605": { "choice": "approve", "note": "double-check why garrytan is not origin here. Set as origin if truly origin, otherwise keep." } }
+```
+
+> Start fresh agents.
+
+**Lead reading.**
+- **HOLD-049 (supersedes "Pin last known file"):** `trailhq/graft`'s `links.github` is pointed at the current, installable SKILL.md in the renamed repo (`trailhq/trail-code`, branch blob), via `gaia dev update-named --github-link`, then the rename runs as approved. If the new repo has no SKILL.md on its default branch, it comes back to the founder.
+- **#2604, #2605:** approved; merge into integration after green CI (re-synced first).
+- **#2605 note:** verify from data why `garrytan/citation-graph-ingest` does not hold Origin of its bucket (the PR demo lifted it artificially in the browser only). Origin is automatic (META §4.1): if the build's computation is correct, keep; if it is wrong, fix the computation, never set it by hand. Result reported to the founder.
+- **Agents:** paused/rate-limited agents are replaced by fresh ones; concurrency cap 2 still applies.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
