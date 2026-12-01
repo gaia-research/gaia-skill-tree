@@ -96,16 +96,19 @@ INDEX_SKILL_FIELDS = [
 
 
 def originFirstSortKey(entry):
-    """Order key that puts a bucket's derived Origin holder first (META §6.1).
+    """Order key that puts a bucket's derived Origin holders first (META §6.1).
 
-    The featured entry is never a stored field: each bucket is ordered rank
-    descending, Origin first, then id, and every consumer takes the first
-    entry. This is the single definition; ``scripts/run_meta_sweep.py``
-    (origin-cluster) imports it rather than restating the rule.
+    The featured entry is never a stored field: each bucket lists its Origin
+    holders first, then the rest; within each group, rank descending, then
+    id. Every consumer takes the first entry, so a non-Origin entry with a
+    higher stored rank (a support skill, or a rank above its Trust Grade
+    ceiling) never leads a bucket that has an Origin holder. This is the
+    single definition; ``scripts/run_meta_sweep.py`` (origin-cluster)
+    imports it rather than restating the rule.
     """
     return (
-        -level_num(entry.get("level", "")),
         0 if entry.get("origin") else 1,
+        -level_num(entry.get("level", "")),
         entry.get("id", ""),
     )
 

@@ -2187,8 +2187,8 @@
       {
         "target": "framework-upgrade",
         "priority": "P3",
-        "reason": "Highest-merit implementation 'garrytan/gbrain-upgrade' (2★, TM 49.90) has lower Trust Magnitude than 'laravel/upgrade-laravel-v13' (1★, TM 159.24) among 4 implementations of 'framework-upgrade'",
-        "suggestedAction": "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation is derived from rank, Origin and id; do not write an ordering field into registry/nodes.",
+        "reason": "First-listed implementation 'garrytan/gbrain-upgrade' (2★, TM 49.90) has lower Trust Magnitude than 'laravel/upgrade-laravel-v13' (1★, TM 159.24) among 4 implementations of 'framework-upgrade'",
+        "suggestedAction": "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation is derived from Origin, rank and id; do not write an ordering field into registry/nodes.",
         "sources": [
           "registry/named/garrytan/gbrain-upgrade.md",
           "registry/named/laravel/upgrade-laravel-v13.md"

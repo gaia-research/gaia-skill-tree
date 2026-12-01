@@ -1928,7 +1928,7 @@
           "tm": 49.9,
           "grade": "C",
           "origin": true,
-          "derivedHighestMerit": true
+          "listedFirst": true
         },
         {
           "id": "heygen-com/remotion-to-hyperframes",
@@ -1936,7 +1936,7 @@
           "tm": 49.9,
           "grade": "C",
           "origin": true,
-          "derivedHighestMerit": false
+          "listedFirst": false
         },
         {
           "id": "laravel/upgrade-laravel-v13",
@@ -3853,7 +3853,7 @@
       "id": "HOLD-047",
       "target": "framework-upgrade",
       "category": "origin-cluster",
-      "current": "Highest-merit implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "current": "First-listed implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
       "proposed": "Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit Origin or bucket order",
       "evidence": "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",
       "whyHeld": "Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).",

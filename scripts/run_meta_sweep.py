@@ -11,7 +11,7 @@ Runs 13 parallel/concurrent audit dimensions:
   7. installability     — 3★+ non-suite skills with installable: false or missing install
   8. placeholder-bodies — named skills with stub ## Installation only
   9. testuser-timelines — testuser mock fixtures in timelines/evaluators
- 10. origin-cluster     — the bucket's first entry (rank, Origin, id; META §6.1) has lower
+ 10. origin-cluster     — the bucket's first entry (Origin, rank, id; META §6.1) has lower
                            Trust Magnitude than another implementation of the same generic
  11. unique-isolation   — unique branch validation
  12. grade-mismatch     — evidence row declared grade vs calculated score
@@ -139,10 +139,10 @@ def originClusterFindings(named, tmById=None, gradeById=None):
     carries no such field and the old "none designated" check flagged every
     multi-child cluster (ADJ-180 / F73). The featured implementation of a generic
     is the first entry of its named bucket under
-    ``generateNamedIndex.originFirstSortKey`` (rank descending, Origin first, id),
-    over ``status: named`` skills: its highest-merit implementation.
+    ``generateNamedIndex.originFirstSortKey`` (Origin first, then rank descending,
+    id), over ``status: named`` skills: its first-listed implementation.
 
-    A cluster is only flagged when that highest-merit implementation's Trust
+    A cluster is only flagged when that first-listed implementation's Trust
     Magnitude is LOWER than another implementation's. Support skills never hold
     Origin, so for this audit they take no part on either side: the first entry
     is chosen among the non-support members and compared with them only. A
@@ -236,13 +236,13 @@ def originClusterFindings(named, tmById=None, gradeById=None):
                 "target": gen,
                 "priority": "P3",
                 "reason": (
-                    f"Highest-merit implementation '{lead['id']}' ({lead.get('level')}, TM {leadTm:.2f}) has lower Trust "
+                    f"First-listed implementation '{lead['id']}' ({lead.get('level')}, TM {leadTm:.2f}) has lower Trust "
                     f"Magnitude than '{best[0]['id']}' ({best[0].get('level')}, TM {bestTm:.2f}) among "
                     f"{len(members)} implementations of '{gen}'"
                 ),
                 "suggestedAction": (
                     "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation "
-                    "is derived from rank, Origin and id; do not write an ordering field into registry/nodes."
+                    "is derived from Origin, rank and id; do not write an ordering field into registry/nodes."
                 ),
                 "sources": [leadPath, best[1]],
             })

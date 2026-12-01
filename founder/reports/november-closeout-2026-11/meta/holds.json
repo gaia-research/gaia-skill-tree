@@ -2250,7 +2250,7 @@
       "id": "HOLD-047",
       "group": "origin-cluster",
       "target": "framework-upgrade",
-      "current": "Highest-merit implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "current": "First-listed implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
       "proposed": "Retain derived Origin and bucket order; investigate Laravel missing install link without calibration.",
       "evidence": [
         "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",

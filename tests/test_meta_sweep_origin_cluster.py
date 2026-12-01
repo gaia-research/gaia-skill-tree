@@ -1,9 +1,9 @@
 """Regression for ADJ-180 / F73: the meta-sweep origin-cluster check.
 
-A bucket's featured implementation is a DERIVED, display-only ordering (rank
-desc, Origin first, id in ``generateNamedIndex.originFirstSortKey``), never a
+A bucket's featured implementation is a DERIVED, display-only ordering (Origin
+first, then rank desc, id in ``generateNamedIndex.originFirstSortKey``), never a
 stored field. The old check flagged every multi-implementation generic as
-"none designated"; it must now flag only a highest-merit implementation whose
+"none designated"; it must now flag only a first-listed implementation whose
 Trust Magnitude is lower than another implementation's (META.md section 6.1).
 """
 
@@ -124,7 +124,7 @@ def test_non_named_status_is_excluded():
     assert sweep(named, {"a/x": 1.0, "b/y": 99.0}) == []
 
 
-def test_sort_key_is_rank_desc_origin_first_id():
+def test_sort_key_is_origin_first_then_rank_desc_then_id():
     entries = [
         {"id": "c", "level": "2★"},
         {"id": "b", "level": "3★"},
@@ -132,6 +132,34 @@ def test_sort_key_is_rank_desc_origin_first_id():
         {"id": "d", "level": "3★"},
     ]
     assert [e["id"] for e in sorted(entries, key=originFirstSortKey)] == ["a", "b", "d", "c"]
+    # Tied Origin holders: rank descending, then id.
+    tied = [{"id": "z", "level": "2★", "origin": True}, {"id": "y", "level": "2★", "origin": True}]
+    assert [e["id"] for e in sorted(tied, key=originFirstSortKey)] == ["y", "z"]
+
+
+def test_a_higher_ranked_support_skill_never_sorts_before_the_origin_holder():
+    # META §6.1: a 3★ support skill (never Origin) must not lead a bucket whose
+    # Origin holder is 2★; neither may a non-Origin rank above its grade ceiling.
+    entries = [
+        {"id": "a/support", "level": "3★", "supportSkill": True},
+        {"id": "b/capped", "level": "4★"},
+        {"id": "c/origin", "level": "2★", "origin": True},
+    ]
+    assert [e["id"] for e in sorted(entries, key=originFirstSortKey)] == ["c/origin", "b/capped", "a/support"]
+
+
+def test_committed_named_index_is_already_origin_first():
+    # Regenerate-free check: the committed index is unchanged by the Origin-first
+    # key, and every bucket with an Origin holder lists one first.
+    import json
+    path = os.path.join(REPO_ROOT, "docs", "graph", "named", "index.json")
+    with open(path, encoding="utf-8") as fh:
+        buckets = json.load(fh)["buckets"]
+    for ref, entries in buckets.items():
+        ids = [e["id"] for e in entries]
+        assert ids == [e["id"] for e in sorted(entries, key=originFirstSortKey)], ref
+        if any(e.get("origin") for e in entries):
+            assert entries[0].get("origin") is True, ref
 
 
 def test_a_support_skill_out_scoring_the_origin_is_not_flagged():
@@ -147,7 +175,7 @@ def test_a_non_support_rival_is_still_flagged_and_the_support_skill_is_never_fir
     named["a/x"]["meta"]["supportSkill"] = True
     findings = sweep(named, {"a/x": 80.0, "b/y": 40.0, "c/z": 60.0})
     assert len(findings) == 1
-    assert findings[0]["reason"].startswith("Highest-merit implementation 'b/y'")
+    assert findings[0]["reason"].startswith("First-listed implementation 'b/y'")
     assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
 
 
@@ -168,7 +196,7 @@ def test_live_grade_decides_the_published_level_not_a_stale_stored_grade():
     named["a/x"]["meta"]["overallTrustGrade"] = "A"
     found = sweep(named, {"a/x": 60.0, "b/y": 50.0}, {"a/x": "ungraded", "b/y": "B"})
     assert len(found) == 1
-    assert found[0]["reason"].startswith("Highest-merit implementation 'b/y'")
+    assert found[0]["reason"].startswith("First-listed implementation 'b/y'")
 
 
 def test_a_missing_stored_grade_does_not_cap_the_level():
@@ -179,7 +207,7 @@ def test_a_missing_stored_grade_does_not_cap_the_level():
     # A missing live grade is ungraded (1★), exactly as origin.contenderMerit treats it.
     found = sweep(named, {"a/x": 60.0, "b/y": 50.0}, {"b/y": "C"})
     assert len(found) == 1
-    assert found[0]["reason"].startswith("Highest-merit implementation 'b/y'")
+    assert found[0]["reason"].startswith("First-listed implementation 'b/y'")
 
 
 def test_omitted_maps_are_recomputed_live_and_ignore_the_stored_cache(monkeypatch):
@@ -207,5 +235,5 @@ def test_a_higher_rank_support_skill_is_never_first_in_a_finding():
     named["a/x"]["meta"]["supportSkill"] = True
     findings = sweep(named, {"a/x": 40.0, "b/y": 80.0, "c/z": 90.0})
     assert len(findings) == 1
-    assert findings[0]["reason"].startswith("Highest-merit implementation 'b/y'")
+    assert findings[0]["reason"].startswith("First-listed implementation 'b/y'")
     assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
