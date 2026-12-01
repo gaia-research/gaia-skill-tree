@@ -925,6 +925,22 @@ Fixes pushed: #2600 `bba8fecfb` (whole rename under the re-entrant canonical loc
 
 #2603 schema (`4475cd314`), #2609 cli (`36bcf3b9c`, stacked on #2603), #2610 infra meta-guard + CLI reference card (`f3cad0f1e`; the card is a gated page change). Temp-copy proof: both migrations run, validate passes, `gaia skills install garrytan/gbrain` installs `gbrain-upgrade` with its marker. Found and fixed: every commit-pinned `links.github` failed to install (`git clone -b <sha>`). New data finding: `garrytan/gbrain`'s own `links.github` points at README.md, so the GBrain root itself cannot install. `heygen-com/hyperframes` is not frozen under `frozen.py` (its components are), so the migration is allowed. Shared review pending.
 
+### Founder ruling 2026-12-01 ~20:15 PST — 4★ live-usage gate (verbatim, question tool)
+
+Q: "Live-usage gate for 4★ and above (META §2.4: "4★+ skills MUST have live, verifiable usage evidence"). Which rule should calibrate and the drift check enforce? Today both options affect none of the 52 non-frozen 4★+ records; each blocks only deepchem, pymc and torch-geometric. Lowering a level and frozen skills are never gated."
+A: **"Adoption row (Recommended)"**, with preview:
+
+```
+4★+ passes live-usage iff the named record has ≥1 OWN evidence row:
+  type ∈ {github-stars-own, repo-own, social-signal,
+           npm-downloads, proxy-containment, benchmark-result}
+  AND source not in the Gaia repo
+Inherited (generic / suite) rows never count.
+Self-attestation, repo, peer-review, arxiv: don't count.
+```
+
+**Lead plan.** One cli/ PR: a single predicate used by the calibrate pre-flight (4★+ raise refused with the evidence command to run) and the Steward drift sensor's target (a grade-A/S record failing it targets 3★, so K-Dense is not drift); META §2.4 and the dev-calibrate playbook document it; impact proof (0 of 52 non-frozen 4★+ affected; K-Dense targets 3★). #2606's "narrowed" tolerance stays as a general rule.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
