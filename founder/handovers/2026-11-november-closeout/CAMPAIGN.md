@@ -854,6 +854,15 @@ Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host r
 
 **Lead actions.** Concurrency capped at 2 agents. Running: #2602 data lane (review fixes, K-Dense A → 3★, remotion-upgrade removal) and #2600 rename fixes. Paused (work kept, resumable): design lane (graph mouse controls, By capability; its local server on 8781 stopped), support Option A build (was starting the schema change), seven-candidate research. Disk cleanup (Sonnet, regenerable caches only) finished: 2.7 → 9.2 GB free. #2601 lineage fixes landed (`b25b33623`), re-review pending. #2579: the post-regen re-check was interrupted by the founder; not merged.
 
+### Lead decisions 2026-12-01 17:10–17:35 PST
+
+- **#2600** rename fixes (round-1 FAIL: planned-map collisions, suiteRef-only ownership, non-transactional restamp guard, GitHub URL spans) all fixed at `85881d2f3`; scratch-copy check: HOLD-049 rename succeeds with TM unchanged (145.16 A); HOLD-037 waits for the lineage rule. Round-2 shared review queued.
+- **#2601/#2598** lineage fixes at `b25b33623`/`57635048f` (critical cap escape fixed; capstone-in-own-standalones fixed; compatibility test now compares against the base engine loaded from `6361c62c4`); replay unchanged. Round-2 shared review queued.
+- **#2579** re-synced with integration (`62ca8825e`, after #2597); `build_docs --check` 0 (ledger and graph drift timestamp-only, discarded); parity 26 passed; CI pending, then merge.
+- **#2602** at `8d2bb74b4`: review blocker fixed (October adjudication builder marks records removed after the sweep `removed-after-adjudication`, outputs byte-identical for existing records); deepchem, pymc, torch-geometric 1★→3★ (founder "three-star"; each now Origin of its bucket); `remotion-dev/remotion-upgrade` removed (founder Q-A); retrieval expansions refreshed with the documented tool (engineering re-stamped; orphans dropped). Independent review round 2: **PASS**. Lead accepts the agent's notes (frozen `resolving-merge-conflicts` expansion left stale by the frozen rule; float-noise vectors; manifest CRLF→LF). Process note: the reviewer verified three SKILL.md files through the GitHub contents API instead of a clone (three single calls, not bulk); briefs now forbid it explicitly.
+- **Sprint remainder found:** 26 named skills carry stale TM stamps (heygen-com/hyperframes components plus some mattpocock, garrytan, leonxlnx, xquik-dev records), not caused by #2602; and `xquik-dev/hermes-tweet`'s retrieval expansion is stale since HOLD-022. Both are fixed in the next `review/meta/` PR before the seal (cause first: likely this sprint's support marks or Origin changes).
+- Design lane resumed (concurrency: design agent + pi reviewer).
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
