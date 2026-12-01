@@ -761,3 +761,30 @@ def test_api_health_count_change_blocks_but_stamp_is_routine(tmp_path: Path):
     is_material, blocking, _ = _api_eval(tmp_path / "bad", {"health.json": base}, {"health.json": count})
     assert is_material
     assert any("namedSkillsCount" in b for b in blocking)
+
+
+def test_support_skill_mark_blocks_in_named_index_and_api_detail_alike(tmp_path: Path):
+    # The mark decides Origin eligibility, so neither public carrier may treat a
+    # changed mark as routine drift, even when ``origin`` itself does not move.
+    entry = {
+        "id": "contributor/skill", "name": "skill", "genericSkillRef": "generic-a",
+        "level": "2★", "origin": False, "status": "named", "title": "Skill Title",
+    }
+    comm = {"buckets": {"generic-a": [entry]}}
+    marked = json.loads(json.dumps(comm))
+    marked["buckets"]["generic-a"][0]["supportSkill"] = True
+    marked["buckets"]["generic-a"][0]["timeline"] = [{"action": "note"}]
+    # Setting the mark and clearing it both block.
+    for before, after in ((comm, marked), (marked, comm)):
+        is_material, blocking, _ = evaluateNamedIndexFreshness(before, after)
+        assert is_material
+        assert any("structural field 'supportSkill' changed" in b for b in blocking)
+
+    base = {"id": "c/a", "name": "a", "contributor": "c", "trustMagnitude": 30.0,
+            "overallTrustGrade": "C", "origin": False}
+    support = dict(base, supportSkill=True)
+    is_material, blocking, _ = _api_eval(
+        tmp_path / "api", {"skills/c/a.json": base}, {"skills/c/a.json": support}
+    )
+    assert is_material
+    assert any("structural field 'supportSkill' changed" in b for b in blocking)
