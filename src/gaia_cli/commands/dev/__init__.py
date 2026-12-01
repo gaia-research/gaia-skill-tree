@@ -1263,6 +1263,7 @@ class DevCommand(Command):
             "reclassify",
             "update-named",
             "add-nested-suite-members",
+            "remove-nested-suite-members",
             "timeline",
             "timeline-resort",
             "rm",
@@ -1302,7 +1303,7 @@ class DevCommand(Command):
             require_operator(operation, args.registry)
             # This command takes its own lock only on apply; dry runs must not
             # create the canonical lock state on the selected checkout.
-            if dev_cmd == "add-nested-suite-members":
+            if dev_cmd in {"add-nested-suite-members", "remove-nested-suite-members"}:
                 return self._dispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
@@ -1381,6 +1382,9 @@ class DevCommand(Command):
         elif dev_cmd == "add-nested-suite-members":
             from gaia_cli.commands.dev.nestedSuite import addNestedSuiteMembersCommand
             return addNestedSuiteMembersCommand(args)
+        elif dev_cmd == "remove-nested-suite-members":
+            from gaia_cli.commands.dev.nestedSuite import removeNestedSuiteMembersCommand
+            return removeNestedSuiteMembersCommand(args)
         elif dev_cmd == "timeline":
             from gaia_cli.commands.dev.timeline import meta_timeline_command
             meta_timeline_command(args)

@@ -1,4 +1,10 @@
-"""Add existing leaves to one nested suite without rewriting named records."""
+"""Add or remove leaves of one nested suite in its parent manifest.
+
+The add verb never rewrites named records: ``gaia dev docs`` syncs ``suiteRef``
+onto new members from the manifest. The build cannot unset that field, so the
+remove verb clears a removed leaf's stored ``suiteRef`` when it names the parent,
+with a timeline note, to keep it the exact inverse of add plus regeneration.
+"""
 from __future__ import annotations
 
 import datetime
@@ -11,11 +17,18 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from gaia_cli.canonicalTransaction import TransactionError, assertNoPendingTransaction, canonicalTransactionLock
-from gaia_cli.commands.dev.helpers import _fail_dev_preflight, _parse_md, _run_dev_preflights
+from gaia_cli.commands.dev.helpers import (
+    _fail_dev_preflight,
+    _get_contributor,
+    _parse_md,
+    _run_dev_preflights,
+    serializeMarkdown,
+)
 from gaia_cli.frozen import frozenIds
 from gaia_cli.registry import named_skills_dir, registry_schema_dir
 
 _COMMAND = "add-nested-suite-members"
+REMOVECOMMAND = "remove-nested-suite-members"
 _ID = re.compile(r"[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*")
 
 
@@ -25,6 +38,11 @@ def configureNestedSuiteMembers(dev_sub) -> None:
     parser.add_argument("nested_id", help="Existing nested fusion ID, e.g. owner/engineering")
     parser.add_argument("members", nargs="+", help="Existing named skill IDs, in append order")
     parser.add_argument("--dry-run", action="store_true", help="Report the proposed membership without writing")
+    remover = dev_sub.add_parser(REMOVECOMMAND, help="Remove leaves from an existing nested suite manifest")
+    remover.add_argument("parent_id", help="Existing parent suite ID, e.g. owner/skills")
+    remover.add_argument("nested_id", help="Existing nested fusion ID, e.g. owner/engineering")
+    remover.add_argument("members", nargs="+", help="Current members of the nested fusion to remove")
+    remover.add_argument("--dry-run", action="store_true", help="Report the proposed removal without writing")
 
 
 def _unique_object(pairs):
@@ -56,7 +74,8 @@ def _read_named(root: Path) -> dict:
     return rows
 
 
-def _stage(root: Path, parent: str, nested: str, members: list[str]):
+def loadNestedSuite(root: Path, parent: str, nested: str, members: list[str]):
+    """Shared add/remove preflight: IDs, every manifest's schema and identity, named records."""
     owner = parent.split("/", 1)[0]
     if any(not _ID.fullmatch(sid) or sid.split("/", 1)[0] != owner for sid in [parent, nested, *members]):
         raise ValueError("Parent, nested fusion and members must be valid IDs under the same contributor.")
@@ -102,6 +121,33 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
             raise ValueError(f"{sid!r} is not an existing Named skill of {owner!r}.")
     if rows[nested].get("suiteRef") not in (None, parent):
         raise ValueError(f"{nested!r} has a different stored parent suiteRef.")
+    return owner, manifest, original, validator, documents, document, entry, rows
+
+
+def suiteConstituents(document: dict) -> list[str]:
+    """Every ID one manifest lists: standalones, group members and group fusions."""
+    constituents = list(document.get("standalones", []))
+    for group in document["suites"]:
+        constituents.extend(group["members"])
+        if fusion := group.get("fusion"):
+            constituents.append(fusion)
+    return constituents
+
+
+def custodyEdges(documents: dict) -> dict[str, set[str]]:
+    """Manifest-only parent-to-child edges, so frozen custody covers unsynced members."""
+    edges: dict[str, set[str]] = {}
+    for manifestId, other in documents.items():
+        for group in other["suites"]:
+            if fusion := group.get("fusion"):
+                edges.setdefault(fusion, set()).update(group["members"])
+        edges.setdefault(manifestId, set()).update(suiteConstituents(other))
+    return edges
+
+
+def _stage(root: Path, parent: str, nested: str, members: list[str]):
+    owner, manifest, original, validator, documents, document, entry, rows = loadNestedSuite(
+        root, parent, nested, members)
     requested = set(members)
     stored = {sid: set(row.get("suiteComponents") or []) for sid, row in rows.items()}
     for sid, components in stored.items():
@@ -109,15 +155,9 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
             raise ValueError(f"Stored component refs in {sid!r} already own: {', '.join(conflict)}.")
     # Manifest-only relationships propagate frozen custody without altering
     # whether the original canonical record counts as self-frozen.
-    edges: dict[str, set[str]] = {}
+    edges = custodyEdges(documents)
     for manifest_id, other in documents.items():
-        constituents = list(other.get("standalones", []))
-        for group in other["suites"]:
-            constituents.extend(group["members"])
-            if fusion := group.get("fusion"):
-                constituents.append(fusion)
-                edges.setdefault(fusion, set()).update(group["members"])
-        edges.setdefault(manifest_id, set()).update(constituents)
+        constituents = suiteConstituents(other)
         if manifest_id == parent and (len(constituents) != len(set(constituents)) or parent in constituents):
             raise ValueError(f"Parent {parent!r} already has duplicate members or a suite self-reference.")
         other_members = set(constituents) - set(entry["members"]) if manifest_id == parent else set(constituents)
@@ -141,6 +181,49 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
         document["updatedAt"] = datetime.date.today().isoformat()
         validator.validate(document)
     return manifest, original, document, additions
+
+
+def stageRemoval(root: Path, parent: str, nested: str, members: list[str]):
+    """Preflight the inverse of ``_stage``; returns the new manifest and the records to clear."""
+    owner, manifest, original, validator, documents, document, entry, rows = loadNestedSuite(
+        root, parent, nested, members)
+    if absent := [sid for sid in members if sid not in entry["members"]]:
+        raise ValueError(f"Not current members of {nested!r} in {parent!r}: {', '.join(absent)}. Nothing was removed.")
+    edges = custodyEdges(documents)
+    elsewhere: set[str] = set()
+    for manifestId, other in documents.items():
+        constituents = suiteConstituents(other)
+        if manifestId == parent and (len(constituents) != len(set(constituents)) or parent in constituents):
+            raise ValueError(f"Parent {parent!r} already has duplicate members or a suite self-reference.")
+        if manifestId != parent:
+            if nested in constituents:
+                raise ValueError(f"Nested fusion {nested!r} already belongs to {manifestId!r}.")
+            elsewhere.update(constituents)
+
+    frozen = frozenIds(rows.values(), extraComponents=edges)
+    if protected := sorted(frozen.intersection([parent, nested, *members])):
+        raise ValueError(f"Frozen named skills cannot be modified or removed: {', '.join(protected)}.")
+    for sid in members:
+        if sid in documents or rows[sid].get("suiteComponents") or edges.get(sid):
+            raise ValueError(f"{sid!r} is a suite, not a leaf.")
+        if rows[sid].get("suiteRef") not in (None, parent):
+            raise ValueError(f"{sid!r} has a different stored suiteRef.")
+
+    remaining = [sid for sid in entry["members"] if sid not in set(members)]
+    if not remaining:
+        raise ValueError(f"Refusing to empty nested fusion {nested!r}; the suite schema needs at least one member.")
+    entry["members"] = remaining
+    document["updatedAt"] = datetime.date.today().isoformat()
+    validator.validate(document)
+    # `gaia dev docs` set suiteRef from the manifest and cannot unset it, so the
+    # inverse clears it here; a member another manifest still lists keeps it.
+    named = Path(named_skills_dir(root))
+    cleared = {}
+    for sid in members:
+        if rows[sid].get("suiteRef") == parent and sid not in elsewhere:
+            record = named / f"{sid}.md"
+            cleared[sid] = (record, record.read_bytes())
+    return manifest, original, document, list(members), cleared
 
 
 def _replace_manifest(manifest: Path, payload: bytes) -> None:
@@ -183,5 +266,60 @@ def addNestedSuiteMembersCommand(args) -> int:
         message = str(exc)
         _run_dev_preflights([
             lambda: _fail_dev_preflight(message, fix="Use a mutable parent and nested fusion, and unassigned mutable Named leaves."),
+        ])
+    return 0
+
+
+def removeNestedSuiteMembersCommand(args) -> int:
+    import jsonschema
+    import yaml
+
+    root = Path(args.registry).resolve()
+    parent, nested = args.parent_id, args.nested_id
+    try:
+        with (nullcontext() if args.dry_run else canonicalTransactionLock(root)):
+            if args.dry_run:
+                assertNoPendingTransaction(root)
+            manifest, original, document, removals, cleared = stageRemoval(root, parent, nested, args.members)
+            where = manifest.relative_to(root)
+            if args.dry_run:
+                print(f"Dry run: would remove {', '.join(removals)} from {nested} in {where}.")
+                if cleared:
+                    print(f"Dry run: would clear stored suiteRef {parent} on {', '.join(cleared)}, "
+                          "each with a timeline note.")
+                return 0
+            if (manifest.resolve() != manifest or manifest.read_bytes() != original
+                    or any(record.read_bytes() != raw for record, raw in cleared.values())):
+                raise ValueError("The suite manifest or a member record changed during preflight; "
+                                 "run again on the current state.")
+            from gaia_cli.timeline import get_utc_now_iso
+
+            contributor = _get_contributor()
+            today = datetime.date.today().isoformat()
+            # Records first: if the manifest write then fails, the member is still
+            # listed, the next build restores its suiteRef, and a rerun completes.
+            for record, _ in cleared.values():
+                meta, body = _parse_md(record)
+                meta.pop("suiteRef", None)
+                meta["updatedAt"] = today
+                meta["timeline"] = [*(meta.get("timeline") or []), {
+                    "timestamp": get_utc_now_iso(),
+                    "action": "note",
+                    "contributor": contributor,
+                    "details": f"Removed from nested suite {nested} in {parent} "
+                               f"(gaia dev {REMOVECOMMAND}); cleared stored suiteRef {parent}.",
+                }]
+                _replace_manifest(record, serializeMarkdown(meta, body).encode("utf-8"))
+            payload = (json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+            _replace_manifest(manifest, payload)
+            print(f"Removed {', '.join(removals)} from {nested} in {where}.")
+            if cleared:
+                print(f"Cleared stored suiteRef {parent} on {', '.join(cleared)}, each with a timeline note.")
+            print("Regenerate with gaia dev docs after reviewing the membership change.")
+    except (OSError, ValueError, yaml.YAMLError, jsonschema.ValidationError, TransactionError) as exc:
+        message = str(exc)
+        _run_dev_preflights([
+            lambda: _fail_dev_preflight(message, fix="Name current members of a mutable nested fusion; "
+                                                     "frozen suites and members are never edited."),
         ])
     return 0
