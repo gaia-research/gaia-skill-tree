@@ -5,11 +5,11 @@ contributor: k-dense-ai
 origin: false
 genericSkillRef: reinforcement-learning-training
 status: named
-level: 1★
+level: 3★
 description: Train reinforcement learning agents with Stable-Baselines3 using PPO,
   SAC, DQN, TD3, and related algorithms.
 createdAt: '2026-07-31'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-01'
 title: Stable Baselines3 Prompt Wrapper
 links:
   github: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md
@@ -58,6 +58,10 @@ timeline:
   contributor: unknown
   details: 'TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-01T07:45:07Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 3★
 evidence:
 - source: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/stable-baselines3/SKILL.md
   evaluator: mbtiongson1

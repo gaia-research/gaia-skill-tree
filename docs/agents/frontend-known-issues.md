@@ -28,14 +28,16 @@ When auditing a "stale dir" complaint, first ask: are the underlying skills actu
 
 ## Known Skill Explorer Issues
 
-`docs/js/skill-explorer.js` is split into **two IIFEs** (lines 1–1862 and 1864–end). They do **not** share lexical scope — bindings in IIFE #2 are invisible to IIFE #1 and vice versa. Anything that needs to be shared has to be re-declared in each IIFE or hung off `window`.
+**Current state (December 2026):** `/named/` renders from `docs/js/atlas-skills.js` (with `atlas-core.js`). A skill row, and the legacy `#explorer/<id>` deep link, open the dossier at `/named/report.html?id=<id>` (`docs/js/atlas-dossier.js`). `skill-explorer.js` is still loaded on the home, codex, starless, badges and privacy pages, but no page carries the `named-explorer-page` body class, so `openSkillExplorer()` redirects to `/named/#explorer/<id>` instead of opening its modal (in the Arbor world, where the home page defines `GaiaArborHome`, it calls `GaiaArborHome.select(id)` instead); `/named/` then forwards that link to the dossier unless the id is unknown or the skill is redacted (≤1★); those stay on the Skills page. The rules below still apply to the modal code that remains in the file.
+
+`docs/js/skill-explorer.js` is split into **two IIFEs** (lines 1–3306 and 3309–end). They do **not** share lexical scope — bindings in IIFE #2 are invisible to IIFE #1 and vice versa. Anything that needs to be shared has to be re-declared in each IIFE or hung off `window`.
 
 **The cross-IIFE bugs caught in PR #714 (2026-06-17):**
 
 | Bug | Symptom | Fix |
 |---|---|---|
 | `renderDocs` (IIFE #1, line ~619) called `getRootPath()` defined only in IIFE #2 (line ~1982) | "Docs section unavailable" when the modal opened, or — worse — entire render chain dead because the throw cascaded into `renderFlowchart` and `renderTimeline` | Duplicated `function getRootPath()` inside IIFE #1 (right after `findGeneric`). Comment links back to this CLAUDE.md note. |
-| `openTreeDialog` (IIFE #2, line ~1949) referenced an **undeclared** `version` identifier | Skill Tree dialog opened blank or never opened (silent ReferenceError from the click handler) | Added `var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';` mirroring the helper at `docs/js/named-skills.js:468` |
+| `openTreeDialog` (IIFE #2, line ~1949) referenced an **undeclared** `version` identifier | Skill Tree dialog opened blank or never opened (silent ReferenceError from the click handler) | Added `var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';` mirroring the version helper of the retired `docs/js/named-skills.js` |
 | Snapshot `_seBodyOriginalHTML` lazy-captured the live `.se-body` markup once, then restored it on every subsequent open | Subsequent modal opens missing `#se-docs` / `#se-upgrade` / `#se-changelog` mounts when the captured snapshot was already mid-mutation | Replaced with a constant `SE_BODY_SKELETON` template literal at IIFE #1 top |
 | Render call chain at `openExplorer:1601-1607` had no try/catch | One render throwing (e.g. ReferenceError above) silently aborted every subsequent section so only Hero + Install showed | Wrapped each call in `_safeRender(name, mountId, fn)`. On throw, the affected section shows a 1-line "Section unavailable" notice and DevTools console gets the underlying error. Sibling sections continue to render. |
 
@@ -46,7 +48,7 @@ When auditing a "stale dir" complaint, first ask: are the underlying skills actu
 3. **Render functions in `openExplorer` must remain wrapped in `_safeRender`.** A throw in any of `renderInstall` / `renderDocs` / `renderFlowchart` / `renderTimeline` must not cascade. If you add a sixth section, wrap it.
 4. **Don't snapshot live DOM into a module-level cache and assume it's the original.** Either rebuild from a constant template (preferred) or re-capture every modal open.
 
-**Verification rule:** after any edit to `docs/js/skill-explorer.js` or `docs/named/index.html`, manually open `https://gaiaskilltree.com/named/` (or local equivalent), click any 2★+ skill, and confirm all five sections render: **Hero, Installation, Documentation, Upgrade Path, Evolution Changelog**. Click the topbar **Skill.md**, **Repo**, **Report**, and **Skill Tree** (in nav) buttons — each must open. Watch the DevTools console for `[skill-explorer]` warnings.
+**Verification rule:** after any edit to `docs/js/atlas-skills.js`, `docs/js/atlas-dossier.js`, `docs/js/skill-explorer.js` or `docs/named/`, open `https://gaiaskilltree.com/named/` (or local equivalent), click any 2★+ skill, and confirm it lands on `/named/report.html?id=<id>` and the dossier renders: **Trust assay, Evidence, The journey, Classification**, plus **Other implementations** when the bucket has siblings. Also open `/named/#explorer/<id>` for a 2★+ skill and confirm it redirects to the same dossier. Watch the DevTools console for errors.
 
 ## Nav / Footer — Adding a New Section
 

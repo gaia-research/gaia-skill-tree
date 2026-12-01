@@ -2,8 +2,7 @@
  *
  * SINGLE SOURCE OF TRUTH for read-time branch derivation on the client.
  * Mirrors docs/js/world-tree-layout.js resolveSemantics() (L356-413) so every
- * consumer (plaque.js, heroes.js, named-skills.js, leaderboard.js,
- * skill-explorer.js) derives branch + rank vocabulary identically.
+ * consumer (plaque.js, heroes.js, leaderboard.js, skill-explorer.js) derives branch + rank vocabulary identically.
  *
  * §Ygg-II rubric E1: branch MUST be derived at read-time — NEVER from
  * skill.type === 'ultimate'|'unique'|'extra' and NEVER from a stored
@@ -36,7 +35,7 @@
  *     medallion(branch, rank),        // ◇ | ◉ | ◆ from a RESOLVED branch
  *   }
  *
- * Load BEFORE every consumer (plaque.js, heroes.js, named-skills.js, …).
+ * Load BEFORE every consumer (plaque.js, heroes.js, …).
  */
 (function () {
   'use strict';

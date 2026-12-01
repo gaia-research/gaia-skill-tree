@@ -176,6 +176,14 @@
   }
 
   // ── By capability ──────────────────────────────────────────────────────
+  // Within a capability its Origin holders lead, then rank, Trust Magnitude and id (META §6.1, the
+  // same order as originFirstSortKey in scripts/generateNamedIndex.py). Only this view reorders:
+  // the Ledger, Specimens and Flow keep the registry's ranked order. Arbor has no rank and keeps its own.
+  function isOrigin(s) { return s.o === true || !!(s.entry && s.entry.role === 'origin'); }
+  function originFirst(a, b) {
+    return (isOrigin(b) - isOrigin(a)) || (b.lv - a.lv) || ((b.tm || 0) - (a.tm || 0)) || a.id.localeCompare(b.id);
+  }
+
   function byCapability(rows, arbor) {
     const groups = {};
     rows.forEach(function (s) {
@@ -183,6 +191,7 @@
       g.items.push(s);
       g.top = Math.max(g.top, s.lv);
     });
+    if (!arbor) Object.keys(groups).forEach(function (key) { groups[key].items.sort(originFirst); });
     const order = Object.keys(groups).sort(function (a, b) {
       return (arbor ? 0 : groups[b].top - groups[a].top) || groups[b].items.length - groups[a].items.length || groups[a].name.localeCompare(groups[b].name);
     });

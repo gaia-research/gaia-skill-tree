@@ -1,0 +1,36 @@
+{
+  "handle": "kishorkukreja",
+  "namedSkills": [
+    {
+      "id": "kishorkukreja/inventory-optimization",
+      "name": "inventory-optimization",
+      "level": "2★",
+      "trustMagnitude": 35.3,
+      "overallTrustGrade": "C",
+      "fusionScore": 160.0,
+      "contributor": "kishorkukreja",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/kishorkukreja/inventory-optimization.json"
+      },
+      "genericSkillRef": "supply-chain-optimization"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "kishorkukreja/inventory-optimization",
+    "level": "2★",
+    "trustMagnitude": 35.3
+  },
+  "prestigeScore": 35.3,
+  "gradeDistribution": {
+    "C": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/kishorkukreja.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
