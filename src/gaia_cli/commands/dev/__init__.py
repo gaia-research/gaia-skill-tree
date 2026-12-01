@@ -769,6 +769,8 @@ class DevCommand(Command):
             help="Set the installable flag to true or false",
         )
         _add_build_flags(dev_update_named, "updating")
+        from gaia_cli.commands.dev.nestedSuite import configureNestedSuiteMembers
+        configureNestedSuiteMembers(dev_sub)
 
         dev_timeline = dev_sub.add_parser(
             "timeline",
@@ -1249,6 +1251,7 @@ class DevCommand(Command):
             "link",
             "reclassify",
             "update-named",
+            "add-nested-suite-members",
             "timeline",
             "timeline-resort",
             "rm",
@@ -1286,6 +1289,10 @@ class DevCommand(Command):
                 f"dev arbor {args.arbor_command}" if dev_cmd == "arbor" else f"dev {dev_cmd}"
             )
             require_operator(operation, args.registry)
+            # This command takes its own lock only on apply; dry runs must not
+            # create the canonical lock state on the selected checkout.
+            if dev_cmd == "add-nested-suite-members":
+                return self._dispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
                 with canonicalTransactionLock(args.registry):
@@ -1360,6 +1367,9 @@ class DevCommand(Command):
         elif dev_cmd == "update-named":
             from gaia_cli.commands.dev.named import meta_update_named_command
             meta_update_named_command(args)
+        elif dev_cmd == "add-nested-suite-members":
+            from gaia_cli.commands.dev.nestedSuite import addNestedSuiteMembersCommand
+            return addNestedSuiteMembersCommand(args)
         elif dev_cmd == "timeline":
             from gaia_cli.commands.dev.timeline import meta_timeline_command
             meta_timeline_command(args)
