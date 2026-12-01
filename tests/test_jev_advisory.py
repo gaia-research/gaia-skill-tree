@@ -1123,6 +1123,21 @@ def _run_upstream(tmp_path: Path, monkeypatch, *, live: bool, status: int = 200,
     return report, sent, stateDir
 
 
+def test_upstream_switch_off_ignores_cache_left_by_a_live_run(tmp_path: Path, monkeypatch):
+    liveReport, liveSent, stateDir = _run_upstream(tmp_path, monkeypatch, live=True)
+    assert len(liveSent) == 1
+    assert liveReport["items"][0]["status"] == "advisory"
+    assert (stateDir / "cache.json").is_file()
+
+    offReport, offSent, _ = _run_upstream(tmp_path, monkeypatch, live=False)
+    item = offReport["items"][0]
+    assert offSent == []
+    assert item["status"] == "fallback"
+    assert item["reason"] == "dry_run"
+    assert item["advisoryResult"] is None
+    assert item["fallback"]["agent"] == "worker-luna"
+
+
 def test_upstream_switch_off_is_the_normal_route(tmp_path: Path, monkeypatch):
     report, sent, stateDir = _run_upstream(tmp_path, monkeypatch, live=False)
     item = report["items"][0]

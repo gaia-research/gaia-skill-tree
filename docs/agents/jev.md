@@ -77,9 +77,23 @@ Live Jev advice is **use Jev or don't**. Each surface has one on/off switch. Off
 | Surface | On (use Jev) | Off (normal route, default) |
 |---|---|---|
 | Advisory runner, all six modes incl. `upstream` (`scripts/jev_advisory.py`) | `--live` | omit `--live` |
-| Curation assessment (`gaia dev assess`) | `--jev live` | `--jev off` (or `--jev offline`: cached answers only) |
+| Curation assessment (`gaia dev assess`) | `--jev live` | `--jev off` |
 | CI, scheduled runs (`jev-advisory.yml`) | repository variable `GAIA_JEV_ENABLED=true` | variable unset or not `true` |
 | CI, manual run (`jev-advisory.yml`) | `live: true` input | `live: false` input |
+
+### Modes
+
+Three modes exist, and only the first two are the switch:
+
+| Mode | Live call | Cached Jev answer | Where |
+|---|---|---|---|
+| Off (default) | never | never | `JevClient(live=False)`, runner without `--live`, `gaia dev assess --jev off`, CI with the switch off |
+| Live (on) | yes, within the per-run call ceiling | only after the key and ceiling checks pass, to avoid repeat calls for an identical question | `JevClient(live=True)`, `--live`, `--jev live` |
+| Cache-only replay | never | yes; a miss falls back with reason `cache_miss` | `JevClient(cacheOnly=True)`, `gaia dev assess --jev offline` |
+
+Off means no Jev advice at all: not a live call, and not a cached answer left by an earlier live run. Live mode with `TYPESAFE_API_KEY` unset (`missing_api_key`) or the per-run call ceiling reached (`max_calls_exceeded`) is likewise the normal fallback with no cached answer. Cache-only replay is an explicit, separately named mode for re-reading previously cached advice without any network call or ledger write; `cacheOnly` and `live` cannot be combined. The advisory runner and CI have no cache-only mode and do not restore a Jev cache.
+
+The per-run call ceiling is enforced inside the same critical section that increments the call counter, so concurrent evaluations on one client cannot exceed it.
 
 When the switch is off, or Jev is unavailable or fails (no `TYPESAFE_API_KEY`, network or HTTP error, invalid or low-confidence answer, call ceiling reached, run ceiling reached in CI), the normal route runs unchanged: the runner emits its `worker-luna` fallback packet and `gaia dev assess` keeps its semantic principles `unknown`. Jev stays advisory either way. It never decides L4 topology, evidence, Trust Magnitude, rank or Origin, and every human and founder gate is unchanged.
 

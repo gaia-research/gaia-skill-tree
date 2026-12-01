@@ -436,6 +436,7 @@ class JevClient:
         stateDir: Union[str, Path],
         *,
         live: bool = False,
+        cacheOnly: bool = False,
         maxCalls: int = DEFAULT_MAX_CALLS,
         transport: Optional[Any] = None,
     ):
@@ -446,6 +447,15 @@ class JevClient:
         if not isinstance(live, bool):
             raise TypeError(f"live must be boolean, got {type(live).__name__}")
         self.live = live
+
+        # Off means no Jev advice at all: no live call and no cached Jev answer.
+        # cacheOnly is the separate, explicit replay mode: cached answers only,
+        # never a network call, never a ledger write.
+        if not isinstance(cacheOnly, bool):
+            raise TypeError(f"cacheOnly must be boolean, got {type(cacheOnly).__name__}")
+        if cacheOnly and live:
+            raise ValueError("cacheOnly and live are mutually exclusive")
+        self.cacheOnly = cacheOnly
 
         if type(maxCalls) is not int or not (0 <= maxCalls <= MAX_ALLOWED_CALLS):
             raise ValueError(f"maxCalls must be an integer between 0 and {MAX_ALLOWED_CALLS}, got {maxCalls!r}")
@@ -620,11 +630,18 @@ class JevClient:
             )
 
         cache_key = _compute_cache_key(state, questions)
-        cached_result = self._read_cache(cache_key, questions)
-        if cached_result is not None:
-            return cached_result
 
         if not self.live:
+            if self.cacheOnly:
+                replay = self._read_cache(cache_key, questions)
+                if replay is not None:
+                    return replay
+                return _fallback_result(
+                    reason="cache_miss",
+                    instruction="Evaluate state with questions using worker-luna reasoning (cache-only mode found no cached answer).",
+                    reserved_usd=0.0,
+                )
+            # Switch off: the normal route. No live call and no cached Jev answer.
             return _fallback_result(
                 reason="dry_run",
                 instruction="Evaluate state with questions using worker-luna reasoning (dry run mode active).",
@@ -639,15 +656,19 @@ class JevClient:
                 reserved_usd=0.0,
             )
 
-        # Per-run call ceiling (runaway guard). Early refusal before any ledger
-        # write; the check inside the critical section below is the
-        # authoritative one. The switch alone decides whether Jev is used.
+        # Per-run call ceiling (runaway guard). Early refusal before any cache
+        # read or ledger write; the check inside the critical section below is
+        # the authoritative one. The switch alone decides whether Jev is used.
         if self._process_calls >= self.maxCalls:
             return _fallback_result(
                 reason="max_calls_exceeded",
                 instruction=f"Evaluate state with questions using worker-luna reasoning (process call limit of {self.maxCalls} reached).",
                 reserved_usd=0.0,
             )
+
+        cached_result = self._read_cache(cache_key, questions)
+        if cached_result is not None:
+            return cached_result
 
         # Usage accounting BEFORE the HTTP call. The ledger records attempts
         # and estimated cost; it is not a spending cap. The current month's

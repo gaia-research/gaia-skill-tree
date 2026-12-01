@@ -872,18 +872,18 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "harmless",
       "originalSourceSha256": "08f8f6661918abd99e262781e593715d2e93f13ce57a19e07f9b692dbf4c9e3a",
-      "reviewedSourceSha256": "4e79104e10b22dc5cd5d1d49d0564312e01d51d7185d8195ce5063633e787a19",
+      "reviewedSourceSha256": "5e952ec3fe0121f110e7ae503c0ddf12087ddbb3f8f14f51fc8a283d7891f479",
       "findings": [
         {
           "fingerprint": "b17e86ead565",
-          "line": 635,
+          "line": 652,
           "pattern": "credential-assignment",
           "status": "harmless",
           "reason": "Generic regex crosses an if-not-api_key branch colon/newline into return; key is read from TYPESAFE_API_KEY, not source bytes."
         }
       ],
       "callerAndProvenanceEvidence": [
-        "JevClient.evaluate reads env only in live mode after validation/cache/offline checks, then budget reservation; curation.assessment and jev_advisory are callers."
+        "JevClient.evaluate reads env only in live mode after validation and the off/cache-only checks, then the call-ceiling and cache checks, then usage reservation; curation.assessment and jev_advisory are callers."
       ],
       "repairAndVerification": "test_jev.py and test_curation_assessment.py use injected transports; no advice/model calls.",
       "remainingRisk": "Classification applies only to exact original matches, not whole-file or runtime safety. Any changed source requires re-review; no rotation asserted."
@@ -1302,7 +1302,7 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "c638be0dae76277bd2b35c5c0e7a36856c9ffdf1eb1da494bb81061af2f3b19c",
-      "reviewedSourceSha256": "e87d6c8dfafd73e39e82406304bf05edf9909e773c83d5c49ec53bbd87ae5d6d",
+      "reviewedSourceSha256": "32303999992c88900434de99ad629c6fba4a53641499764bfc7a7f1aa8e56031",
       "findings": [
         {
           "fingerprint": "5a3ec2abc81e",
@@ -1392,7 +1392,7 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "dd7d454cf39f5beae4959cef751e44123d19bf1c0c6d8cfc0bb0f9c45d72ac5a",
-      "reviewedSourceSha256": "62413608fcd92d0c4f7bb29e28165f8040a46eb6cdc4ce6abcee1dea9c352a91",
+      "reviewedSourceSha256": "548a3972b6394f5495684058aacc4ff6658f9e06d5a16dd46b049b5ea1c74a80",
       "findings": [
         {
           "fingerprint": "be6e8e2fecc9",

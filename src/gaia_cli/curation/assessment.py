@@ -382,7 +382,7 @@ def assessCommand(args):
         mode = getattr(args, "jev", "off")
         stateDir = getattr(args, "state_dir", ".gaia/jev")
         validate_paths(str(packetPath), output, repo_root=str(Path(root).resolve()), state_dir=stateDir if mode != "off" else None)
-        client = JevClient(stateDir, live=(mode == "live"), maxCalls=2) if mode != "off" else None
+        client = JevClient(stateDir, live=(mode == "live"), cacheOnly=(mode == "offline"), maxCalls=2) if mode != "off" else None
         receipt = buildAssessment(packet, root, client)
         from gaia_cli.curation.submission import advisoryLock
         with advisoryLock(f"{output}.lock"):

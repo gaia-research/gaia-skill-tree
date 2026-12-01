@@ -827,6 +827,45 @@ class TestAssessCommandCLI:
             unmodified_packet = json.load(f)
         assert "l4Resolution" not in unmodified_packet
 
+    def test_assess_off_ignores_cache_and_offline_replays_it(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        reg = _make_test_registry(tmp_path)
+        packet = _make_test_packet(candidate_id="alice/graph-tool")
+        packet_path = tmp_path / "packet.json"
+        packet_path.write_text(json.dumps(packet), encoding="utf-8")
+        state_dir = tmp_path / ".gaia" / "jev"
+        monkeypatch.setenv("TYPESAFE_API_KEY", "synthetic-test-token-123")
+
+        choice_map = {
+            "target": "graph-traversal", "relation": "narrower", "shape": "single",
+            "transferability": "yes", "distinction": "material", "atomicity": "basic",
+        }
+        seeder = JevClient(
+            state_dir, live=True, maxCalls=10,
+            transport=lambda url, headers, body, timeout: _make_transport_response(body, choice_map=choice_map),
+        )
+        seeded = buildAssessment(packet, registryPath=reg, client=seeder)
+        assert seeded["jevAdvice"]["status"] == "advisory"
+        monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+
+        def run(mode, name):
+            output = tmp_path / name
+            args = type("Args", (), {
+                "packet_path": str(packet_path), "output": str(output), "jev": mode,
+                "state_dir": str(state_dir), "registry": reg,
+            })()
+            assert assessCommand(args) == 0
+            return json.loads(output.read_text(encoding="utf-8"))
+
+        off = run("off", "off.assessment.json")
+        assert off["jevAdvice"]["status"] == "skipped"
+        assert off["jevAdvice"]["reason"] == "jev_off"
+        assert off["jevAdvice"]["answers"] == {}
+
+        replay = run("offline", "offline.assessment.json")
+        assert replay["jevAdvice"]["status"] == "advisory"
+        assert all(call["cached"] is True for call in replay["jevAdvice"]["calls"])
+
     def test_assess_command_custom_output(self, tmp_path):
         reg = _make_test_registry(tmp_path)
         packet = _make_test_packet(candidate_id="alice/graph-tool")

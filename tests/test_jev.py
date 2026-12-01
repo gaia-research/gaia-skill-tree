@@ -596,13 +596,22 @@ def test_evaluate_caching_and_offline_replay(
     assert res2["usage"] == res1["usage"]
     assert transport_call_count == 1  # No extra HTTP call!
 
-    # Offline replay: client with live=False also returns cached advisory
-    offline_client = JevClient(tmp_path, live=False)
-    res_offline = offline_client.evaluate(state, sample_question)
-    assert res_offline["status"] == "advisory"
-    assert res_offline["cached"] is True
-    assert res_offline["estimatedCostUsd"] == 0.0
-    assert res_offline["answers"] == res1["answers"]
+    # Cache-only replay (explicit mode): returns the cached advisory, no network
+    replay_client = JevClient(tmp_path, cacheOnly=True)
+    res_replay = replay_client.evaluate(state, sample_question)
+    assert res_replay["status"] == "advisory"
+    assert res_replay["cached"] is True
+    assert res_replay["estimatedCostUsd"] == 0.0
+    assert res_replay["answers"] == res1["answers"]
+    assert transport_call_count == 1
+
+    # Off (live=False, no cacheOnly) is the normal route: no cached Jev answer
+    off_client = JevClient(tmp_path, live=False)
+    res_off = off_client.evaluate(state, sample_question)
+    assert res_off["status"] == "fallback"
+    assert res_off["reason"] == "dry_run"
+    assert res_off["cached"] is False
+    assert res_off["answers"] == {}
 
     # Verify persisted cache does NOT leak state or prompt texts
     cache_file = tmp_path / "cache.json"
@@ -617,14 +626,99 @@ def test_evaluate_caching_and_offline_replay(
 
 
 def test_corrupt_cache_fails_safely_as_miss(tmp_path: Path, sample_question: dict):
-    client = JevClient(tmp_path, live=False)
+    client = JevClient(tmp_path, cacheOnly=True)
     cache_file = tmp_path / "cache.json"
     cache_file.write_text("{ corrupt cache content", encoding="utf-8")
 
-    # Corrupt cache does NOT crash; fails safely to cache miss (dry_run fallback)
+    # Corrupt cache does NOT crash; fails safely to a cache miss fallback
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "cache_miss"
+
+
+def populateCache(tmp_path: Path, state, question: dict, payload: dict, monkeypatch) -> dict:
+    """Run one live call through a fake transport so the cache holds a real Jev answer."""
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    seeder = JevClient(
+        tmp_path,
+        live=True,
+        transport=lambda url, headers, body, timeout: (200, json.dumps(payload).encode("utf-8")),
+    )
+    seeded = seeder.evaluate(state, question)
+    assert seeded["status"] == "advisory"
+    assert (tmp_path / "cache.json").is_file()
+    return seeded
+
+
+def noTransport(url, headers, body, timeout):
+    raise AssertionError("transport must not be called")
+
+
+def test_off_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=False, transport=noTransport)
     result = client.evaluate("state", sample_question)
     assert result["status"] == "fallback"
     assert result["reason"] == "dry_run"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+    assert result["fallback"]["agent"] == "worker-luna"
+
+
+def test_missing_key_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+    client = JevClient(tmp_path, live=True, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "missing_api_key"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+
+
+def test_ceiling_reached_ignores_populated_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=True, maxCalls=0, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "max_calls_exceeded"
+    assert result["cached"] is False
+    assert result["answers"] == {}
+
+
+def test_live_with_key_still_dedups_through_cache(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    seeded = populateCache(tmp_path, "state", sample_question, sample_response_payload, monkeypatch)
+    client = JevClient(tmp_path, live=True, transport=noTransport)
+    result = client.evaluate("state", sample_question)
+    assert result["status"] == "advisory"
+    assert result["cached"] is True
+    assert result["answers"] == seeded["answers"]
+
+
+def test_cache_only_and_live_are_mutually_exclusive(tmp_path: Path):
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        JevClient(tmp_path, live=True, cacheOnly=True)
+    with pytest.raises(TypeError, match="cacheOnly must be boolean"):
+        JevClient(tmp_path, cacheOnly="yes")  # type: ignore
+
+
+def test_cache_only_miss_falls_back_without_network_or_ledger(
+    tmp_path: Path, sample_question: dict, monkeypatch
+):
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    client = JevClient(tmp_path, cacheOnly=True, transport=noTransport)
+    result = client.evaluate("never-seen", sample_question)
+    assert result["status"] == "fallback"
+    assert result["reason"] == "cache_miss"
+    assert not (tmp_path / "budget.json").exists()
 
 
 # =========================================================================
