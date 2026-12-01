@@ -1068,7 +1068,7 @@
   ],
   "page": 1,
   "totalPages": 7,
-  "totalSkills": 349,
+  "totalSkills": 350,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -3839,9 +3839,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   }

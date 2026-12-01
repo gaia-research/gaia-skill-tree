@@ -4,8 +4,8 @@ name: Hermes Tweet
 contributor: xquik-dev
 origin: true
 genericSkillRef: x-twitter-automation
-status: awakened
-level: 1★
+status: named
+level: 2★
 description: Installable Hermes Agent skill and plugin for X/Twitter search, reply
   reading, user lookup, monitoring, follower export, and approval-gated write actions.
 links:
@@ -18,7 +18,7 @@ tags:
 - hermes-agent
 - monitoring
 createdAt: '2026-05-15'
-updatedAt: '2026-06-21'
+updatedAt: '2026-11-30'
 evidence:
 - class: B
   source: https://github.com/Xquik-dev/hermes-tweet
@@ -81,9 +81,20 @@ timeline:
 - timestamp: '2026-09-05T00:00:00Z'
   action: demote
   author: mbtiongson1
-  notes: "Demoted from 3★ to 1★ Awakened (status is awakened; 2★+ requires status: named per CONTEXT.md) (#1699)"
+  notes: 'Demoted from 3★ to 1★ Awakened (status is awakened; 2★+ requires status:
+    named per CONTEXT.md) (#1699)'
   previousValue: 3★
   newValue: 1★
+- timestamp: '2026-11-29T20:19:29Z'
+  action: name
+  contributor: mbtiongson1
+  details: 'Promoted from awakened to named. Founder decision #2527 HOLD-022: restore
+    the verified skill as Named with xquik-dev attribution; the prior demotion in
+    #1699 corrected Awakened status, not upstream liveness.'
+- timestamp: '2026-11-29T20:19:43Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 2★
 trustMagnitude: 42.47
 overallTrustGrade: C
 apexGateStatus:
@@ -98,6 +109,7 @@ apexGateStatus:
 trustMagnitudeInputHash: 82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74
 verification:
   firstEvidenceAt: '2026-06-19T16:59:34Z'
+title: Hermes Tweet
 ---
 
 ## Overview

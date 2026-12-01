@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-30T09:22:50Z",
+  "generatedAt": "2026-12-01T04:54:16Z",
   "distribution": {
-    "total": 353,
+    "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 238,
+    "C": 239,
     "ungraded": 6,
     "floor": 0,
     "up": 2
@@ -3155,6 +3155,19 @@
       "typeBreakdown": {
         "arxiv": 0.4,
         "social-signal": 43.12
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "id": "xquik-dev/hermes-tweet",
+      "trustMagnitude": 42.47,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "repo-own": 6.12,
+        "social-signal": 36.35
       },
       "origin": true,
       "branch": "standard"
@@ -7259,9 +7272,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   },
