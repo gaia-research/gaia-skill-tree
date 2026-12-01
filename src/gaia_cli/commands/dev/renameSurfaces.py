@@ -38,8 +38,18 @@ JSONSURFACES = (
 
 
 def idPattern(skillId: str) -> re.Pattern:
-    """Whole-token matcher: `skill-old` must not match `skill-older`."""
-    return re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(skillId) + r"(?![A-Za-z0-9_-])")
+    """Whole-token matcher: `skill-old` must not match `skill-older`.
+
+    A GitHub URL path (`github.com/<owner>/<repo>`) is not a Gaia id even
+    when it spells one: named ids routinely mirror the upstream owner/repo,
+    and a cross-namespace rename must not repoint evidence or install URLs
+    at a repository that may not exist (#2592).
+    """
+    return re.compile(
+        r"(?<![A-Za-z0-9_-])(?<!github\.com/)(?<!githubusercontent\.com/)"
+        + re.escape(skillId)
+        + r"(?![A-Za-z0-9_-])"
+    )
 
 
 def replaceRefsDeep(node, oldId: str, newId: str, *, skipKeys=frozenset(), proseKeys=()):

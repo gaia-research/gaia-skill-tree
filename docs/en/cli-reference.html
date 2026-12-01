@@ -2476,7 +2476,7 @@
         <div class="cmd-card" id="dev-rename">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev rename</span>
-            <span class="cmd-signature">&lt;old-id&gt; &lt;new-id&gt;</span>
+            <span class="cmd-signature">&lt;old-id&gt; &lt;new-id&gt; [--notes &lt;text&gt;] [--keep-name] [--with-suite]</span>
             <span class="gate-badge verifier">◇ verifier</span>
           </div>
           <div class="cmd-body">
@@ -2488,8 +2488,19 @@
               <li>Rewrites prose references (install commands, cross-links) but leaves changelog/history sections
                 untouched — they record what the skill was called at the time.</li>
               <li>Logs a <code>rename</code> timeline event automatically. No separate
-                <code>gaia dev timeline</code> call needed.</li>
-              <li>Fails if <code>new-id</code> already exists in the registry.</li>
+                <code>gaia dev timeline</code> call needed; <code>--notes</code> adds your rationale to it.</li>
+              <li>A Named Skill moved to another contributor gets its <code>contributor</code> rewritten. Its
+                name and title follow a changed slug only while they still mirror the old one;
+                <code>--keep-name</code> keeps them, and a same-slug move never changes them.</li>
+              <li><code>--with-suite</code> moves a suite capstone to a new contributor together with every
+                same-namespace component (each keeps its slug) and the suite manifest. A rename that would split a
+                suite across contributors is refused.</li>
+              <li>Refreshes each stamped Trust Magnitude through <code>gaia dev calibrate-trust-magnitude</code>
+                (the stamp hash covers the id). Refuses before writing when the rename would move any computed
+                Trust Magnitude or grade, or when the stamp is already stale.</li>
+              <li>Fails if <code>new-id</code> already exists, if a touched skill is frozen, or if a renamed record
+                would gain a schema violation. Prints the follow-ups it does not do itself
+                (<code>gaia dev embed</code>, Arbor, user trees).</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
@@ -2497,7 +2508,10 @@
 <span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">web-search web-search-and-retrieval</span>
 
 <span class="c"># Rename a Named Skill</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">marco/old-slug marco/new-slug</span></pre>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">marco/old-slug marco/new-slug</span>
+
+<span class="c"># Move a suite to its new contributor, with the rationale on each timeline event</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">alice/kit bob/kit --with-suite --notes "Upstream moved to bob."</span></pre>
             </div>
           </div>
         </div>
