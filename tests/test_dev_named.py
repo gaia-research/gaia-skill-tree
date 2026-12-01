@@ -47,6 +47,7 @@ def _args(root: str, skill_id: str = "alice/test-skill", **kw) -> SimpleNamespac
         registry=root,
         skill_id=skill_id,
         status=None,
+        description=None,
         title=None,
         catalog_ref=None,
         generic_ref=None,
@@ -72,6 +73,56 @@ def _patches(monkeypatch):
 # ---------------------------------------------------------------------------
 # Happy path
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("parser_module", ["gaia_cli.main", "gaia_cli.impl"])
+def test_update_named_updates_description_once_with_rationale(tmp_path, monkeypatch, parser_module):
+    from importlib import import_module
+
+    from gaia_cli.commands.dev.helpers import _parse_md
+    from gaia_cli.timeline import append_skill_event
+
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry/named/alice/test-skill.md"
+    description = "Retained for historical reference; upstream now publishes a guide."
+    monkeypatch.setattr("gaia_cli.commands.dev.named.append_skill_event", append_skill_event)
+    parser, _ = import_module(parser_module).get_parser()
+    args = parser.parse_args([
+        "--registry", root, "dev", "update-named", "alice/test-skill",
+        "--description", f"  {description}  ", "--notes", "Verified the upstream guide.", "--no-build",
+    ])
+    meta_update_named_command(args)
+    meta, _ = _parse_md(path)
+    assert meta["description"] == description
+    event, = meta["timeline"]
+    assert event["action"] == "note"
+    assert event["contributor"] == "tester"
+    assert event["details"] == "Updated the named skill description. Verified the upstream guide."
+    snapshot = path.read_bytes()
+    meta_update_named_command(args)
+    assert path.read_bytes() == snapshot
+
+
+@pytest.mark.parametrize("description", ["", "    short   "])
+def test_update_named_rejects_invalid_description_before_other_writes(tmp_path, description):
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry/named/alice/test-skill.md"
+    snapshot = path.read_bytes()
+    with pytest.raises(SystemExit):
+        meta_update_named_command(_args(root, description=description, title="Other Title"))
+    assert path.read_bytes() == snapshot
+
+
+def test_update_named_does_not_change_frozen_description(tmp_path):
+    root = _make_registry(tmp_path)
+    path = Path(root) / "registry/named/alice/test-skill.md"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "origin: true\n", "origin: true\nfrozen: true\n",
+    ), encoding="utf-8")
+    snapshot = path.read_bytes()
+    with pytest.raises(SystemExit):
+        meta_update_named_command(_args(root, description="Some valid replacement description."))
+    assert path.read_bytes() == snapshot
 
 
 def test_update_named_sets_status(tmp_path):

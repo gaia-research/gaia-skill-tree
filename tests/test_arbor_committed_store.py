@@ -288,12 +288,37 @@ def test_committed_runtime_and_edges_match_a_fresh_replay(store):
     assert fresh == store["committedGenerated"]
 
 
+# Explicit exceptions to the strict "every pinned subject stays applicable" rule.
+# Arbor fails closed (registry/arbor/README.md, "Behavioural identity and
+# applicability"): a pinned subject whose canonical bytes changed behaviourally
+# becomes inapplicable, and its claims return only through a future governed
+# declaration. These two changes were ruled in #2527 and are the honest state:
+#   garrytan/cso                  HOLD-050: links.github pinned to a historical
+#                                 blob and the skill frozen.
+#   mattpocock/diagnosing-bugs    DEF-1: joined the engineering nested suite,
+#                                 so the build injects suiteRef.
+# Keyed on the old pinned contentSha256 so no other subject or version slips in.
+BEHAVIOR_CHANGED_SUBJECTS = frozenset({
+    ("garrytan/cso", "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc"),
+    ("mattpocock/diagnosing-bugs", "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"),
+})
+
+
 def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
     pins = {path.parent.relative_to(store["arbor"] / "pins").as_posix() for path in (store["arbor"] / "pins").rglob("*.json")}
     assert subjects(store["sources"]) <= pins
     for runtime in runtimes(store):
         applicability = runtime["applicability"]
-        if runtime["subject"]["id"] != "obra/receiving-code-review":
+        subject = (runtime["subject"]["id"], runtime["subject"]["contentSha256"])
+        if subject in BEHAVIOR_CHANGED_SUBJECTS:
+            # Either side of the landing order is a valid state: still equivalent
+            # (the ruled change is not on this tree yet) or, once it lands,
+            # exactly inapplicable and behavior-changed. Nothing else passes.
+            assert (applicability["applicable"], applicability["canonical"]) in {
+                (True, "behavior-equivalent"),
+                (False, "behavior-changed"),
+            }, runtime["subject"]
+        elif runtime["subject"]["id"] != "obra/receiving-code-review":
             assert applicability["applicable"] is True, runtime["subject"]
             expectedStatus = (
                 "immutable-ref"

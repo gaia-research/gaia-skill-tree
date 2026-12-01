@@ -392,18 +392,15 @@ def test_cli_shadow_command_writes_into_scratch(tmp_path: Path) -> None:
     # Verify JSON content
     loaded = json.loads(written["json"].read_text(encoding="utf-8"))
     assert loaded["metadata"]["engineVersion"] == shadow.SHADOW_ENGINE_VERSION
-    # 46, not 48: founder ruling 2026-10-30 FD-11 promoted
-    # google-deepmind/workflow-skill-creator from awakened to named, and founder
-    # ruling 2026-11-06 (#2283) removed gaiabot/repo-docs-before-pr (not a skill),
-    # so two fewer awakened skills remain in the corpus.
-    assert loaded["summary"]["targetSkillsCount"] == 46
+    # The independent YAML census keeps this assertion valid as skills change status.
+    expected = independentCorpusCounts()
+    assert loaded["summary"]["targetSkillsCount"] == expected["statuses"].get("awakened", 0)
     assert loaded["summary"]["manifestVerification"]["clean"] is True
 
     # Verify summary text
     summaryText = written["summary"].read_text(encoding="utf-8")
     assert "GAIA YGGDRASIL IV TRUST MAGNITUDE" in summaryText
-    expectedNamed = independentCorpusCounts()["named"]
-    assert f"Total Named Records       : {expectedNamed}" in summaryText
+    assert f"Total Named Records       : {expected['named']}" in summaryText
 
 
 # ---------------------------------------------------------------------------

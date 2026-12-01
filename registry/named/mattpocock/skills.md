@@ -259,31 +259,37 @@ upstream:
   syncedAt: '2026-11-02T22:17:11Z'
   version: v1.3.2
 suiteComponents:
-- mattpocock/code-review
-- mattpocock/diagnose
-- mattpocock/edit-article
-- mattpocock/engineering
-- mattpocock/grill-me
-- mattpocock/grill-with-docs
-- mattpocock/handoff
-- mattpocock/improve-codebase-architecture
-- mattpocock/obsidian-vault
-- mattpocock/personal
-- mattpocock/productivity
-- mattpocock/prototype
-- mattpocock/research
-- mattpocock/setup-matt-pocock-skills
-- mattpocock/teach
-- mattpocock/to-questionnaire
-- mattpocock/to-spec
-- mattpocock/to-tickets
-- mattpocock/triage
-- mattpocock/ubiquitous-language
-- mattpocock/wait-what
-- mattpocock/wayfinder
-- mattpocock/wizard
-- mattpocock/write-a-skill
-- mattpocock/zoom-out
+  - mattpocock/ask-matt
+  - mattpocock/code-review
+  - mattpocock/codebase-design
+  - mattpocock/diagnose
+  - mattpocock/diagnosing-bugs
+  - mattpocock/domain-modeling
+  - mattpocock/edit-article
+  - mattpocock/engineering
+  - mattpocock/grill-me
+  - mattpocock/grill-with-docs
+  - mattpocock/handoff
+  - mattpocock/implement
+  - mattpocock/improve-codebase-architecture
+  - mattpocock/obsidian-vault
+  - mattpocock/personal
+  - mattpocock/productivity
+  - mattpocock/prototype
+  - mattpocock/research
+  - mattpocock/setup-matt-pocock-skills
+  - mattpocock/tdd
+  - mattpocock/teach
+  - mattpocock/to-questionnaire
+  - mattpocock/to-spec
+  - mattpocock/to-tickets
+  - mattpocock/triage
+  - mattpocock/ubiquitous-language
+  - mattpocock/wait-what
+  - mattpocock/wayfinder
+  - mattpocock/wizard
+  - mattpocock/write-a-skill
+  - mattpocock/zoom-out
 ---
 
 ## Installation
