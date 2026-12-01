@@ -19,6 +19,7 @@ from gaia_cli.commands.dev.helpers import (
     preflightGithubLink,
     preflightDocsLink,
     preflightInstallableLinks,
+    preflightStarBarLinkRemoval,
     parseCommaSeparatedIds,
 )
 
@@ -77,6 +78,8 @@ def meta_update_named_command(args):
         lambda: preflightGithubLink(getattr(args, "github_link", None)),
         lambda: preflightDocsLink(registry_path, getattr(args, "docs_link", None)),
         lambda: preflightInstallableLinks(getattr(args, "installable", None), getattr(args, "github_link", None)),
+        lambda: preflightStarBarLinkRemoval(skill_id, meta, getattr(args, "installable", None),
+                                            getattr(args, "github_link", None)),
     ])
 
     if getattr(args, "status", None):
@@ -169,6 +172,7 @@ def meta_update_named_command(args):
 
     installable_val = getattr(args, "installable", None)
     installableChanged = False
+    installableValueChanged = False
     droppedGithubLink = None
     if installable_val is not None:
         target_val = (installable_val.lower() == "true")
@@ -176,14 +180,19 @@ def meta_update_named_command(args):
             meta["installable"] = target_val
             changed = True
             installableChanged = True
-            # Registry-only (CONTRIBUTING.md §12) drops only the installer-read
-            # links.github; provenance links (docs, agentskills, canonicalRepo)
-            # stay so the record still points at its source (#2593).
-            links = meta.get("links")
-            if not target_val and isinstance(links, dict) and "github" in links:
-                droppedGithubLink = links.pop("github")
-                if not links:
-                    meta.pop("links")
+            installableValueChanged = True
+        # Registry-only (CONTRIBUTING.md §12) drops only the installer-read
+        # links.github; provenance links (docs, agentskills, canonicalRepo)
+        # stay so the record still points at its source (#2593). Applied on
+        # every `--installable false`, even when the flag was already false,
+        # so a link added later by --github-link is removed too.
+        links = meta.get("links")
+        if not target_val and isinstance(links, dict) and "github" in links:
+            droppedGithubLink = links.pop("github")
+            if not links:
+                meta.pop("links")
+            changed = True
+            installableChanged = True
 
     notesText = (getattr(args, "notes", None) or "").strip()
     notesSuffix = f" {notesText}" if notesText else ""
@@ -274,7 +283,8 @@ def meta_update_named_command(args):
                 registry_path=registry_path,
             )
         if installableChanged:
-            installableDetail = f"Set installable to {args.installable}"
+            installableDetail = (f"Set installable to {args.installable}" if installableValueChanged
+                                 else f"installable was already {args.installable}")
             if droppedGithubLink:
                 installableDetail += (
                     f". Removed links.github {droppedGithubLink} (registry-only records carry no "

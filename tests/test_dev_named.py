@@ -494,3 +494,82 @@ def test_installer_ignores_links_docs(tmp_path, capsys):
     meta = {"id": "alice/test-skill", "links": {"docs": DOCS_URL}}
     assert _install_single("alice/test-skill", meta, str(tmp_path), set()) is False
     assert "has no source repository link" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# Review round 2 (#2596): D1 always drop links.github, D2 Star Bar, D3 bad URL
+# ---------------------------------------------------------------------------
+
+
+def test_installable_false_removes_github_link_even_when_already_false(tmp_path, monkeypatch):
+    """D1: a link added after the record went registry-only is removed by a repeat --installable false."""
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="1★", status="awakened")
+    path = _named_path(root)
+    meta_update_named_command(_args(root, installable="false"))
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    _real_timeline(monkeypatch)
+    meta_update_named_command(_args(root, installable="false"))
+    meta, _ = _parse_md(path)
+    assert meta["installable"] is False
+    assert "links" not in meta
+    event, = meta["timeline"]
+    assert event["details"] == (
+        f"installable was already false. Removed links.github {GITHUB_URL} (registry-only records "
+        "carry no installer link); other links are kept."
+    )
+    snapshot = path.read_bytes()
+    meta_update_named_command(_args(root, installable="false"))  # nothing left to change: no write
+    assert path.read_bytes() == snapshot
+
+
+@pytest.mark.parametrize("level", ["3★", "4★", "5★"])
+@pytest.mark.parametrize("removal", [{"installable": "false"}, {"github_link": ""}])
+def test_removing_github_link_from_a_three_star_plus_non_suite_skill_is_refused(tmp_path, capsys, level, removal):
+    """D2: the Star Bar (META §2.4) needs links.github at 3★+; refuse, file unchanged, point at calibration."""
+    root = _make_registry(tmp_path, level=level)
+    path = _named_path(root)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "title: The Test Skill\n", f"title: The Test Skill\nlinks:\n  github: {GITHUB_URL}\n",
+    ), encoding="utf-8")
+    before = path.read_bytes()
+    with pytest.raises(SystemExit) as exc:
+        meta_update_named_command(_args(root, **removal))
+    assert exc.value.code != 0
+    assert path.read_bytes() == before
+    err = capsys.readouterr().err
+    assert "Star Bar" in err and "gaia dev calibrate alice/test-skill" in err and "dev-calibrate" in err
+
+
+def test_star_bar_refusal_spares_suites_and_lower_ranks(tmp_path):
+    """D2 scope: suite capstones (suiteComponents) and 2★ skills may still drop links.github."""
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="2★")
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta_update_named_command(_args(root, github_link=""))
+    assert "links" not in _parse_md(_named_path(root))[0]
+
+    suiteRoot = _make_registry(tmp_path / "suite", level="4★")
+    path = _named_path(suiteRoot)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "title: The Test Skill\n",
+        f"title: The Test Skill\nsuiteComponents:\n- alice/a\n- alice/b\nlinks:\n  github: {GITHUB_URL}\n",
+    ), encoding="utf-8")
+    meta_update_named_command(_args(suiteRoot, installable="false"))
+    meta, _ = _parse_md(path)
+    assert meta["installable"] is False and "links" not in meta
+
+
+@pytest.mark.parametrize("badLink", ["https://[bad", "https://[::1/skill.md"])
+def test_update_named_docs_link_reports_malformed_url_as_preflight_error(tmp_path, capsys, badLink):
+    """D3: urlparse ValueError becomes an actionable preflight error, not a traceback."""
+    root = _make_registry(tmp_path)
+    path = _named_path(root)
+    before = path.read_bytes()
+    with pytest.raises(SystemExit) as exc:
+        meta_update_named_command(_args(root, docs_link=badLink))
+    assert exc.value.code != 0
+    assert path.read_bytes() == before
+    assert "Documentation link is not a valid URL" in capsys.readouterr().err
