@@ -5,11 +5,11 @@ contributor: k-dense-ai
 origin: false
 genericSkillRef: molecular-machine-learning
 status: named
-level: 1★
+level: 3★
 description: Run molecular machine learning workflows with DeepChem for property prediction,
   featurization, and benchmarked datasets.
 createdAt: '2026-07-31'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-01'
 title: DeepChem Prompt Wrapper
 links:
   github: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md
@@ -54,6 +54,10 @@ timeline:
   contributor: unknown
   details: 'TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-01T09:09:01Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 3★
 evidence:
 - source: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/deepchem/SKILL.md
   evaluator: mbtiongson1

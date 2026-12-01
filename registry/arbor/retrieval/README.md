@@ -111,3 +111,25 @@ exactly. Against the current Tree it changes three rows and nothing else:
 expansion are out of this sprint by founder decision A4 = B (2026-11-23: "no its
 not, file backlog"). They are backlog, tracked in #2517; until then they stay
 indexed on their original fields only.
+
+**Refresh, 2026-12-01 (#2527, December 1 packet).** The same command (Skill
+Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`, run with
+`tsx@4.23.1`, `named-projection.json` replaced by the Tree's fresh
+`generateNamedIndex.py` candidate under the original snapshot header) changes:
+
+- `mattpocock/engineering`: `expandedFrom` re-stamped after its DEF-1
+  description refresh. The six phrasings were reviewed against the new text
+  (the Engineering suite of mattpocock/skills, for code work) and kept.
+- Five rows dropped because their named records are gone:
+  `gaiabot/gaia-triage`, `laravel/upgrade-laravel-v13` and
+  `remotion-dev/remotion-upgrade` (removed by founder rulings on 2026-12-01), and
+  `mbtiongson1/gaia-integrity` and `mbtiongson1/gaia-wiki-sync` (removed
+  earlier; the filter skips every unknown ID). Their rows stay in
+  `expansions.raw.jsonl`.
+- The tool also re-stamps `mattpocock/resolving-merge-conflicts` (a frozen
+  skill) and `xquik-dev/hermes-tweet`. Both were already stale before this
+  packet and their phrasings were not reviewed, so those two rows were kept as
+  committed and stay stale.
+
+`expansions.json` now holds 394 skills. `plan` reports corpus 477, current 392,
+missing 83, stale 2, orphaned 0.
