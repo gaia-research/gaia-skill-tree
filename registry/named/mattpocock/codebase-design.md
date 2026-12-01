@@ -128,6 +128,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: 2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12
 title: Codebase Design
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation

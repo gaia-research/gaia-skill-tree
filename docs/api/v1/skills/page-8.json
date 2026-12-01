@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "id": "mattpocock/personal",
+      "name": "Personal",
+      "level": "3★",
+      "trustMagnitude": 0.0,
+      "overallTrustGrade": "ungraded",
+      "fusionScore": 120.0,
+      "contributor": "mattpocock",
+      "type": "fusion",
+      "branch": "suite",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mattpocock/personal.json"
+      },
+      "genericSkillRef": "personal",
+      "suiteComponents": [
+        "mattpocock/edit-article",
+        "mattpocock/obsidian-vault"
+      ]
+    }
+  ],
+  "page": 8,
+  "totalPages": 8,
+  "totalSkills": 351,
+  "_links": {
+    "self": "/api/v1/skills/page-8.json",
+    "prev": "/api/v1/skills/page-7.json"
+  }
+}

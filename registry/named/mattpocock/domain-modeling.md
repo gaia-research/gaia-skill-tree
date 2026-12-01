@@ -128,6 +128,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: 529df5e64dba07c888f0a47d78ad18d732cda7cfb3a3414ae520c44aa052d315
 title: Domain Modeling
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation

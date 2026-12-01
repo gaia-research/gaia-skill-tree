@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-11-30T07:39:06Z",
+  "generatedAt": "2026-12-01T05:31:21Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -25007,7 +25007,12 @@
           0.2615075174586829,
           0.05609939486901335
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★"
     }
   ],
   "edges": [

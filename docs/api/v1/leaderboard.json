@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T07:55:05Z",
+  "generatedAt": "2026-12-01T05:31:44Z",
   "distribution": {
     "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 239,
-    "ungraded": 6,
+    "C": 240,
+    "ungraded": 5,
     "floor": 0,
     "up": 2
   },
@@ -3160,6 +3160,19 @@
       "branch": "standard"
     },
     {
+      "id": "xquik-dev/hermes-tweet",
+      "trustMagnitude": 42.47,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "repo-own": 6.12,
+        "social-signal": 36.35
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "id": "gaia-research/fuse",
       "trustMagnitude": 41.62,
       "grade": "C",
@@ -4448,18 +4461,6 @@
       "storedStars": "2★",
       "typeBreakdown": {
         "github-stars-own": 13.31
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
-      "id": "cis2042/product-design-harness",
-      "trustMagnitude": 9.76,
-      "grade": "ungraded",
-      "level": "1★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 9.76
       },
       "origin": true,
       "branch": "standard"
@@ -6494,18 +6495,6 @@
         "level": "1★",
         "status": "named",
         "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "registry-entry-audit": [
@@ -7285,9 +7274,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   },
