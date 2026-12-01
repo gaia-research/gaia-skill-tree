@@ -17,6 +17,30 @@ import adjcore as ac  # noqa: E402
 import build_adjudication as ba  # noqa: E402
 
 
+def expectedFd16Superseded(candidates):
+    """Independently derive the FD-16 candidates the blanket ruling supersedes.
+
+    FD-16 ("automatic Origin from now on") is a packet-wide ruling. A candidate in
+    that packet keeps its own status only when approvals.json names it by candidate
+    id or target in an individual ruling. Derived from the ruling file and the built
+    candidates, so it follows the live corpus without pinning a count.
+    """
+    decisions = json.loads(APPROVALS_PATH.read_text(encoding="utf-8"))["decisions"]
+    ruledIds, ruledTargets = set(), set()
+    for decision in decisions:
+        # Candidate ids are positional; they only identify rulings that list no targets.
+        if not decision.get("targets"):
+            ruledIds.update(decision.get("candidate_ids", []))
+        ruledTargets.update(decision.get("targets", []))
+    return {
+        cd["id"]
+        for cd in candidates
+        if cd["requiredDecision"]["packet"] == "FD-16"
+        and cd["id"] not in ruledIds
+        and cd["target"] not in ruledTargets
+    }
+
+
 class TestFallbackOriginExactFloatTM:
     """Requirement 1: _FallbackOrigin must use exact float(tm), not round(tm, 4)."""
 
@@ -220,13 +244,40 @@ class TestCandidateApprovalsWiring:
     def test_total_counts(self, rendered_ledger):
         doc, by_tgt, by_id = rendered_ledger
         cnts = doc["counts"]
-        assert cnts["candidates"] == 180
-        assert cnts["approved"] == 18
-        assert cnts["superseded"] == 88
-        assert cnts["proposed"] == 62
-        assert cnts["held"] == 6
-        assert cnts["deferred"] == 6
-        assert sum(cnts["byStatus"].values()) == 180
+        total = len(by_id)
+        # Live-corpus totals follow the built candidates; they are not pinned.
+        assert cnts["candidates"] == total
+        assert sum(cnts["byStatus"].values()) == total
+        for status in ("approved", "held", "deferred", "superseded", "proposed"):
+            assert cnts[status] == sum(1 for cd in by_id.values() if cd["status"] == status), status
+        # A ruling that lists targets applies to those targets only. Candidate ids are
+        # positional and shift with the corpus, so they must never decide the status.
+        decisions = json.loads(APPROVALS_PATH.read_text(encoding="utf-8"))["decisions"]
+        for decision in decisions:
+            listed = set(decision.get("targets", []))
+            if not listed:
+                continue
+            for cd in by_id.values():
+                if cd.get("decision", {}).get("id") == decision["decision"]:
+                    assert cd["target"] in listed, (decision["decision"], cd["id"], cd["target"])
+        # Reverse direction: every candidate whose target a ruling lists (and does not
+        # exempt) carries the first such ruling, whatever its positional id is.
+        expectedByTarget = {}
+        for decision in decisions:
+            exempt = set((decision.get("constraints") or {}).get("exemptTargets", []))
+            for target in decision.get("targets", []):
+                if target not in exempt:
+                    expectedByTarget.setdefault(target, decision["decision"])
+        for cd in by_id.values():
+            if cd["target"] in expectedByTarget:
+                assert cd.get("decision", {}).get("id") == expectedByTarget[cd["target"]], (cd["id"], cd["target"])
+        deferredTargets = {
+            t for d in decisions if d.get("status") == "deferred" for t in d.get("targets", [])
+        }
+        assert cnts["deferred"] == sum(1 for cd in by_id.values() if cd["target"] in deferredTargets)
+        # The blanket FD-16 ruling supersedes every FD-16 candidate without its own ruling.
+        assert cnts["superseded"] == len(expectedFd16Superseded(by_id.values()))
+        assert cnts["proposed"] == total - cnts["approved"] - cnts["held"] - cnts["deferred"] - cnts["superseded"]
 
     def test_key_approved_targets(self, rendered_ledger):
         _, by_tgt, _ = rendered_ledger
@@ -263,21 +314,16 @@ class TestCandidateApprovalsWiring:
         assert by_tgt["laravel/upgrade-laravel-v13"]["status"] == "held"
         assert by_tgt["martin-stepanoski/nielsen-heuristics-audit"]["status"] == "held"
 
-        # Deferred targets (issue #2262)
-        assert by_id["ADJ-090"]["status"] == "deferred"
-        assert by_id["ADJ-090"]["decision"]["issue"] == 2262
-
-        assert by_id["ADJ-152"]["status"] == "deferred"
-        assert by_id["ADJ-152"]["decision"]["issue"] == 2262
-
-        assert by_id["ADJ-179"]["status"] == "deferred"
-        assert by_id["ADJ-179"]["decision"]["issue"] == 2262
+        # Deferred targets (issue #2262), matched by target: candidate ids are positional.
+        for target in ("knowledge-graph-build", "ruvnet/ruflo", "systemic:rows-missing-type-and-or-grade"):
+            assert by_tgt[target]["status"] == "deferred", target
+            assert by_tgt[target]["decision"]["issue"] == 2262, target
 
     def test_superseded_origin_candidates(self, rendered_ledger):
         _, _, by_id = rendered_ledger
         # Candidates in packet FD-16 without individual rulings are superseded by automatic Origin
         superseded = [cd for cd in by_id.values() if cd["status"] == "superseded"]
-        assert len(superseded) == 88
+        assert {cd["id"] for cd in superseded} == expectedFd16Superseded(by_id.values())
         for cd in superseded:
             assert cd["requiredDecision"]["packet"] == "FD-16"
             assert cd["decision"]["action"] == "automatic_origin"
@@ -345,8 +391,10 @@ class TestTempdirBuildAndCheck:
 
         # 3. Verify ledger.json content
         ledger = json.loads((tmp_path / "ledger.json").read_text())
-        assert ledger["counts"]["candidates"] == 180
-        assert ledger["counts"]["approved"] == 18
+        assert ledger["counts"]["candidates"] == len(ledger["candidates"])
+        assert ledger["counts"]["approved"] == sum(
+            1 for cd in ledger["candidates"] if cd["status"] == "approved"
+        )
 
         # 4. Run --check on the tempdir (must succeed with 0 drift)
         res_check = subprocess.run(
@@ -568,3 +616,62 @@ class TestFrozenLocksSurviveRegistryMutation:
                              "level": "3★", "frozen": True, "trustMagnitude": "broken", "overallTrustGrade": "B"}}
         with pytest.raises(ValueError, match="x/frozen"):
             ac._FallbackOrigin.bucketHolders("g", pool)
+
+
+class StubRegistry:
+    generic = {}
+    named = {}
+
+
+class StubCtx:
+    d6 = set()
+    reg = StubRegistry()
+
+
+def stubCandidate(cid, target):
+    return {"id": cid, "target": target, "requiredDecision": {"packet": "L4"}}
+
+
+def test_target_ruling_wins_over_id_only_ruling():
+    """A positional id that now points at another skill must not override a target ruling."""
+    approvals = {"decisions": [
+        {"decision": "id-only", "candidate_ids": ["ADJ-007"], "status": "deferred"},
+        {"decision": "by-target", "targets": ["owner/skill"], "status": "approved", "action": "keep"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "by-target"
+    assert cd["status"] == "approved"
+
+
+def test_id_only_ruling_is_the_fallback():
+    approvals = {"decisions": [
+        {"decision": "id-only", "candidate_ids": ["ADJ-007"], "status": "deferred"},
+        {"decision": "by-target", "targets": ["other/skill"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "id-only"
+    assert cd["status"] == "deferred"
+
+
+def test_id_listed_on_a_target_ruling_does_not_map_another_skill():
+    approvals = {"decisions": [
+        {"decision": "by-target", "targets": ["other/skill"], "candidate_ids": ["ADJ-007"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["status"] == "held"
+    assert "decision" not in cd
+
+
+def test_first_target_ruling_wins_and_exemptions_skip():
+    approvals = {"decisions": [
+        {"decision": "exempting", "targets": ["owner/skill"], "status": "approved",
+         "constraints": {"exemptTargets": ["owner/skill"]}},
+        {"decision": "first", "targets": ["owner/skill"], "status": "held"},
+        {"decision": "second", "targets": ["owner/skill"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-001", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "first"

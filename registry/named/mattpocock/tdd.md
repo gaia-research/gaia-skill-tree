@@ -136,6 +136,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: 34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8
 title: Test-Driven Development
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation

@@ -458,7 +458,9 @@ def _field_origin_star(ns: dict) -> str:
     # SVG sprite-driven origin badge shown inline beside @handle
     return (
         '<span class="plaque__origin ns-origin"'
-        ' data-tooltip="Origin: Current highest-merit implementation (ties share Origin)"'
+        ' data-tooltip="Origin: the highest-merit eligible implementation of its generic skill'
+        ' (named, 2★ or above, not a support skill). Ties share Origin; a generic skill with no'
+        ' eligible implementation has none."'
         ' aria-label="Origin contributor">'
         f'<svg class="ico" width="14" height="14" aria-hidden="true">'
         f'<use href="{ICON_SPRITE_REL}#origin-badge"></use></svg>'

@@ -901,6 +901,8 @@ NONBEHAVIORAL_NAMED_KEYS = frozenset(
         "provisional",
         "provisionalUntil",
         "status",
+        # Origin eligibility only (META §4.1, #2527 HOLD-047): standing, not behaviour.
+        "supportSkill",
         "tags",
         "timeline",
         "title",

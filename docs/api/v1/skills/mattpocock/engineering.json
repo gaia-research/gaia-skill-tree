@@ -15,11 +15,11 @@
     "contributor": "/api/v1/contributors/mattpocock.json",
     "list": "/api/v1/skills/index.json"
   },
-  "fusionScore": 326.49,
+  "fusionScore": 338.56,
   "fusionScoreVersion": "yggdrasil-iii-v1",
   "fusionBreakdown": {
-    "directCount": 28,
-    "transitiveCount": 50,
+    "directCount": 34,
+    "transitiveCount": 58,
     "maxDepth": 3,
     "nestedSuiteCount": 0
   },
@@ -249,13 +249,19 @@
     }
   ],
   "suiteComponents": [
+    "mattpocock/ask-matt",
     "mattpocock/code-review",
+    "mattpocock/codebase-design",
     "mattpocock/diagnose",
+    "mattpocock/diagnosing-bugs",
+    "mattpocock/domain-modeling",
     "mattpocock/grill-with-docs",
+    "mattpocock/implement",
     "mattpocock/improve-codebase-architecture",
     "mattpocock/prototype",
     "mattpocock/research",
     "mattpocock/setup-matt-pocock-skills",
+    "mattpocock/tdd",
     "mattpocock/to-spec",
     "mattpocock/to-tickets",
     "mattpocock/triage",

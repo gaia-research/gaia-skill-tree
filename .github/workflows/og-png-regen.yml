@@ -5,18 +5,57 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/og-png-regen.yml'
       - 'docs/og/**/*.svg'
+      - 'docs/og/**/*.png'
+      - 'docs/assets/ascension-overdrive/aov4-*-hero.webp'
       - 'scripts/regen_og_pngs.js'
       - 'scripts/generateOgCards.py'
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  SHARP_VERSION: '0.35.5'
 
 jobs:
-  regen:
-    name: Convert OG SVGs to PNGs (sequential)
+  parity:
+    name: Check OG PNG parity on main (read only)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip-gen]')"
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install sharp
+        run: npm install --no-save "sharp@$SHARP_VERSION"
+
+      - name: Render and check PNG parity
+        shell: bash
+        run: |
+          node scripts/regen_og_pngs.js
+          changes=$(git status --porcelain --untracked-files=all -- ':(top,glob)docs/og/**/*.png')
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            echo '::error::OG PNGs are out of date. Run this workflow on an unprotected feature branch and land the PNGs through a PR.'
+            exit 1
+          fi
+
+  # Dispatch before opening a PR: pushes with GITHUB_TOKEN do not start ordinary CI.
+  # For an open PR, a contributor should render locally and push through the normal route.
+  regen:
+    name: Commit generated PNGs to the selected feature branch
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref != 'refs/heads/main' && !github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -25,14 +64,30 @@ jobs:
           node-version: '20'
 
       - name: Install sharp
-        run: npm install --no-save sharp
+        run: npm install --no-save "sharp@$SHARP_VERSION"
 
       - name: Regen PNGs
         run: node scripts/regen_og_pngs.js
 
       - name: Commit PNGs
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add 'docs/og'
-          git diff --cached --quiet || git commit -m "chore(og): regen PNG cards from SVGs [skip-gen]" && git push
+          case "$GITHUB_REF" in
+            refs/heads/main) echo 'Refusing to write to main.' >&2; exit 1 ;;
+            refs/heads/*) ;;
+            *) echo 'Select a feature branch, not a tag.' >&2; exit 1 ;;
+          esac
+          git add -A -- ':(top,glob)docs/og/**/*.png'
+          if git diff --cached --quiet; then
+            echo 'OG PNGs are already up to date.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(og): regen PNG cards from SVGs [skip-gen]'
+          git push origin "HEAD:$GITHUB_REF"
+          {
+            printf 'Generated PNG head: `%s`\n\n' "$(git rev-parse HEAD)"
+            echo 'This bot push does not start normal PR checks. Open the PR as a contributor after this run and verify all required checks on its exact head SHA.'
+            echo 'If a PR is already open, do not merge until its current head has all required checks. Prefer a contributor-run local render and normal push for updates to open PRs.'
+          } >> "$GITHUB_STEP_SUMMARY"

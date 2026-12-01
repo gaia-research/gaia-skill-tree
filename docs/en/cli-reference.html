@@ -803,6 +803,8 @@
             <li><a href="#dev-link"><code>dev link</code> — Link prerequisite edges</a></li>
             <li><a href="#dev-reclassify"><code>dev reclassify</code> — Reclassify structural type</a></li>
             <li><a href="#dev-update-named"><code>dev update-named</code> — Update named frontmatter</a></li>
+            <li><a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code> — Add nested suite members</a></li>
+            <li><a href="#dev-remove-nested-suite-members"><code>dev remove-nested-suite-members</code> — Remove nested suite members</a></li>
             <li><a href="#dev-timeline"><code>dev timeline</code> — Add timeline log</a></li>
             <li><a href="#dev-timeline-resort"><code>dev timeline-resort</code> — Re-sort timeline</a></li>
             <li><a href="#dev-prefill"><code>dev prefill</code> — Prefill a discovery packet</a></li>
@@ -2660,8 +2662,9 @@
           <div class="cmd-body">
             <ul class="cmd-desc">
               <li>Updates frontmatter properties of an existing Named Skill (<code>registry/named/&lt;contributor&gt;/&lt;slug&gt;.md</code>).</li>
-              <li>Supports updating title, status, genericRef, suiteRef, suiteComponents, origin, github-link, and installable flags.</li>
-              <li>Logs an update timeline event automatically.</li>
+              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, installable and support-skill flags.</li>
+              <li>Logs an update timeline event automatically; <code>--notes</code> adds your rationale to it.</li>
+              <li>Origin is automatic and never set here: <code>--origin</code> refuses and writes nothing (META.md §4.1).</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -2688,6 +2691,11 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--description &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Replace the named skill description (at least 10 characters). Logs a timeline note.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
                   <td>--generic-ref &lt;id&gt;</td>
                   <td style="max-width: 420px;">Generic skill reference ID fulfilled by this implementation.</td>
                   <td>—</td>
@@ -2699,12 +2707,22 @@
                 </tr>
                 <tr>
                   <td>--origin {true,false}</td>
-                  <td style="max-width: 420px;">Set whether this implementation is the canonical Origin.</td>
+                  <td style="max-width: 420px;">Retired; refuses and writes nothing. Origin is automatic: the build derives it from merit (META.md §4.1). Change evidence or level, then run <code>gaia dev docs</code>.</td>
                   <td>—</td>
                 </tr>
                 <tr>
                   <td>--installable {true,false}</td>
                   <td style="max-width: 420px;">Set installability status in share bundles and manifests.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--support-skill {true,false}</td>
+                  <td style="max-width: 420px;">Mark (<code>true</code>) or clear (<code>false</code>) a support skill. It keeps its rank but cannot hold Origin (META.md §4.1). Logs a timeline note.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--notes &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Rationale appended to the timeline events this update logs.</td>
                   <td>—</td>
                 </tr>
                 <tr>
@@ -2716,8 +2734,117 @@
             </table>
             <div class="example-block">
               <div class="example-label">examples</div>
-              <pre><span class="c"># Update generic reference and origin flag</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --origin true</span></pre>
+              <pre><span class="c"># Update the generic reference and record why</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --notes "bucket correction after review"</span>
+
+<span class="c"># Mark a support skill: rank kept, never Origin</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">alice/upgrade-helper --support-skill true</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev add-nested-suite-members -->
+        <div class="cmd-card" id="dev-add-nested-suite-members">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev add-nested-suite-members</span>
+            <span class="cmd-signature">&lt;parent-id&gt; &lt;nested-id&gt; &lt;members...&gt; [--dry-run]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Appends existing Named leaves to one nested fusion in its parent suite manifest (<code>registry/suites/&lt;contributor&gt;/&lt;slug&gt;.json</code>). Never creates a manifest.</li>
+              <li>Refuses frozen suites and frozen members, members assigned elsewhere, other contributors and suites as members. Validates the manifest schema before writing.</li>
+              <li>Writes only the manifest. <code>gaia dev docs</code> then syncs <code>suiteRef</code> and <code>suiteComponents</code>. Members already present are skipped.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;parent-id&gt;</td>
+                  <td style="max-width: 420px;">Existing parent suite ID, such as <code>mattpocock/skills</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;nested-id&gt;</td>
+                  <td style="max-width: 420px;">Existing nested fusion ID inside that parent, such as <code>mattpocock/engineering</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;members...&gt;</td>
+                  <td style="max-width: 420px;">Named skill IDs of the same contributor, appended in order.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Report the proposed membership without writing.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then append two leaves to a nested suite</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev add-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd alice/implement --dry-run</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev add-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd alice/implement</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev remove-nested-suite-members -->
+        <div class="cmd-card" id="dev-remove-nested-suite-members">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev remove-nested-suite-members</span>
+            <span class="cmd-signature">&lt;parent-id&gt; &lt;nested-id&gt; &lt;members...&gt; [--dry-run]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>The inverse of <a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code></a>: removes current members from one nested fusion in its parent suite manifest.</li>
+              <li>Errors if a named member is not currently in that nested fusion, and refuses to empty it. Refuses frozen suites and frozen members. Validates the manifest schema before writing.</li>
+              <li>Clears a removed member's stored <code>suiteRef</code> when it names the parent, with a timeline note; <code>gaia dev docs</code> cannot unset it. Then run <code>gaia dev docs</code>.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;parent-id&gt;</td>
+                  <td style="max-width: 420px;">Existing parent suite ID, such as <code>mattpocock/skills</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;nested-id&gt;</td>
+                  <td style="max-width: 420px;">Existing nested fusion ID inside that parent, such as <code>mattpocock/engineering</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;members...&gt;</td>
+                  <td style="max-width: 420px;">Current members of that nested fusion to remove.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Report the proposed removal and any <code>suiteRef</code> clear without writing.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then remove a wrongly added leaf</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev remove-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd --dry-run</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev remove-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd</span></pre>
             </div>
           </div>
         </div>
@@ -2986,7 +3113,7 @@
         <div class="cmd-card" id="dev-list">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev list</span>
-            <span class="cmd-signature">[--generic] [--named] [--description] [--json] ...</span>
+            <span class="cmd-signature">[--generic] [--named] [--support-skills] [--description] [--json] ...</span>
             <span class="gate-badge open">● open</span>
           </div>
           <div class="cmd-body">
@@ -2994,6 +3121,7 @@
               <li>Lists all skills registered in the database.</li>
               <li>Projects custom metadata fields for scripting and automation.</li>
               <li>Combines flags to retrieve different skill tiers simultaneously.</li>
+              <li><code>--support-skills</code> lists only support skills (rank kept, never Origin), whatever their status, including awakened records; it implies <code>--named</code>. Every listing marks them.</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
@@ -3001,7 +3129,10 @@
 <span class="cmd">gaia dev list</span> <span class="arg">--generic --description</span>
 
 <span class="c"># List named skills with contributor info as JSON</span>
-<span class="cmd">gaia dev list</span> <span class="arg">--named --contributor --json</span></pre>
+<span class="cmd">gaia dev list</span> <span class="arg">--named --contributor --json</span>
+
+<span class="c"># List only support skills (implies --named)</span>
+<span class="cmd">gaia dev list</span> <span class="arg">--support-skills</span></pre>
             </div>
           </div>
         </div>
@@ -3364,6 +3495,8 @@
         <a href="#dev-link"><code>dev link</code></a>
         <a href="#dev-reclassify"><code>dev reclassify</code></a>
         <a href="#dev-update-named"><code>dev update-named</code></a>
+        <a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code></a>
+        <a href="#dev-remove-nested-suite-members"><code>dev remove-nested-suite-members</code></a>
         <a href="#dev-timeline"><code>dev timeline</code></a>
         <a href="#dev-timeline-resort"><code>dev timeline-resort</code></a>
         <a href="#dev-prefill"><code>dev prefill</code></a>

@@ -99,10 +99,13 @@ evidence pointing to a concrete implementation file (The Star Bar, `META.md` §2
 
 However, **Origin requirements fork by branch**:
 - **Unique branch** (standalone skill, no `suiteComponents`): 4★ Unique and 5★ Unique
-  Ultimate require only that the skill is its own bucket's **Origin**, which is automatic:
-  the highest-merit implementation (published level, then TM; ties all hold it; no star
-  floor; `META.md` §4.1). There is no fusion-prerequisite Origin requirement. Before
-  proposing 4★ Unique, check the bucket: `grep -rl "genericSkillRef: <slug>$" registry/named/`.
+  Ultimate require only that the skill is its own bucket's **Origin**, which is automatic
+  (`META.md` §4.1): among named implementations published at 2★ or above that are not
+  support skills, the highest merit holds it (published level, then TM; ties all hold it);
+  a bucket with no eligible implementation has no Origin. A support skill never holds
+  Origin, so it cannot be raised to 4★ Unique. There is no fusion-prerequisite Origin
+  requirement. Before proposing 4★ Unique, check the bucket:
+  `grep -rl "genericSkillRef: <slug>$" registry/named/`.
   If a higher-merit skill holds the bucket, the A-grade skill caps at 3★; `gaia dev calibrate`
   reports this. Origin cannot be set by hand.
 - **Suite branch** (suite capstone carrying `suiteComponents`): 4★ Extra does **NOT**

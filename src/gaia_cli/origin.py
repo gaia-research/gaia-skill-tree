@@ -254,6 +254,28 @@ def contributorHoldsOriginIn(contributor: Optional[str], nodeIds, pool: dict) ->
     return False
 
 
+def contributorComponentContenders(contributor: Optional[str], nodeIds, pool: dict) -> list[dict]:
+    """The proposer's named records that :func:`contributorHoldsOriginIn` checks.
+
+    A named id counts when it belongs to ``contributor``; a generic id
+    contributes ``contributor``'s named implementations of that bucket. Support
+    skills are kept in the result so a caller can explain why they never count.
+    """
+    if not contributor or not nodeIds or not pool:
+        return []
+    found: dict[str, dict] = {}
+    for nodeId in nodeIds:
+        node = pool.get(nodeId) or {}
+        if _isContender(node):
+            if node.get("contributor") == contributor:
+                found[nodeId] = node
+            continue
+        for entry in bucketContenders(nodeId, pool):
+            if entry.get("contributor") == contributor:
+                found[entry["id"]] = entry
+    return list(found.values())
+
+
 def registryOrigins(pool: dict) -> dict[str, frozenset[str]]:
     """Derive every bucket's holder(s) from a contender pool (see :func:`contenderPool`)."""
     frozen = _frozenIn(pool)

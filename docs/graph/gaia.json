@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-11-30T07:18:09Z",
+  "generatedAt": "2026-12-01T05:31:21Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -862,7 +862,12 @@
           0.8647317057868651,
           -0.5475377018403534
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "agent-memory-platform",
@@ -1080,7 +1085,12 @@
           0.33655769790762574,
           0.1872936690173598
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "animation-performance",
@@ -1202,7 +1212,12 @@
           0.05075365542343383,
           0.0026904338528410724
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "architecture-diagram",
@@ -2814,7 +2829,12 @@
           0.8012008918788205,
           -0.00016184804923203563
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "chunk-document",
@@ -3526,6 +3546,11 @@
           0.1426785659830464
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -4681,7 +4706,12 @@
           -0.25373831449204876,
           -0.21427880679864553
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "cultural-localization",
@@ -4866,7 +4896,12 @@
           -0.4397150123861416,
           -0.05430913111444323
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "data-visualize",
@@ -6265,7 +6300,12 @@
           0.5771384512714238,
           0.06866471635512636
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "embed-text",
@@ -6690,7 +6730,12 @@
           -0.10957359403723306,
           -0.286252158158961
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "event-attendee-management",
@@ -6733,7 +6778,12 @@
           -0.002348389497957208,
           -0.120921184724043
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "event-support-triage",
@@ -6776,7 +6826,12 @@
           -0.04088818286417153,
           -0.28716756706243673
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "event-ticket-transfer",
@@ -6819,7 +6874,12 @@
           0.08073193532108651,
           -0.21917798971154348
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "evidence-attestation",
@@ -6977,6 +7037,11 @@
           -0.7203424832615944
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "C"
     },
     {
@@ -7651,6 +7716,11 @@
           -0.22670940449838672
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -8041,7 +8111,12 @@
           -0.1878870976080898,
           -0.20147861359281008
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★"
     },
     {
       "id": "full-stack-developer",
@@ -8589,7 +8664,12 @@
           0.17850434464234255,
           0.5717283582139261
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "genomic-data-retrieval",
@@ -9132,7 +9212,12 @@
           -0.31228831851166755,
           -0.15268085572805026
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "graph-driven-issue-triage",
@@ -9300,6 +9385,11 @@
           -0.0007057001701448479
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "S"
     },
     {
@@ -9821,7 +9911,12 @@
           0.11581546888821492,
           -0.2830003726938186
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "hybrid-workflow-coordination",
@@ -11062,7 +11157,12 @@
           -0.24005079382437755,
           -0.1428455833673016
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "literature-search",
@@ -11272,7 +11372,12 @@
           0.09256902734854897,
           0.0009784820397139378
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "math-reason",
@@ -12398,6 +12503,11 @@
           -0.00019545985712331762
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "S"
     },
     {
@@ -12956,7 +13066,12 @@
           0.49339971004292027,
           0.12271866098946872
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "neural-training-orchestration",
@@ -13031,6 +13146,11 @@
           -0.0008514807742216108
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -13111,7 +13231,12 @@
           0.3074856961310853,
           -0.04507953553954901
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "observability-instrumentation",
@@ -13469,7 +13594,12 @@
           0.4525782876757408,
           0.2797076213776793
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "parse-html",
@@ -14861,6 +14991,11 @@
           -0.08775109531603253
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "S"
     },
     {
@@ -14913,7 +15048,12 @@
           -0.21386637352940618,
           0.00034676218712290894
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "productivity",
@@ -15895,6 +16035,11 @@
           0.0010059991219128824
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -16139,7 +16284,12 @@
           0.1525840845167694,
           0.3008321732960758
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "rank",
@@ -16953,7 +17103,12 @@
           -0.26055174569333117,
           -0.4697422256933536
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "registry-entry-audit",
@@ -17324,6 +17479,11 @@
           -1.0710233164818385e-05
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -17382,7 +17542,12 @@
           -0.4783566079575269,
           0.16274659427560767
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "requesting-code-review",
@@ -17504,7 +17669,12 @@
           -0.5929418532006522,
           -0.0671066342880021
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "research",
@@ -19265,6 +19435,11 @@
           -0.0006807140210239522
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -19318,7 +19493,12 @@
           -0.5522221286654821,
           -0.0006019932295668812
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "skill-authoring",
@@ -20604,6 +20784,11 @@
           0.0008340128187314282
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "C"
     },
     {
@@ -20810,7 +20995,12 @@
           -0.10015286674756455,
           -0.1725615961111476
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "swarm-topology-management",
@@ -21760,7 +21950,12 @@
           0.057632593937970086,
           -0.17624239471615308
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "tokenize",
@@ -22201,7 +22396,12 @@
           -0.023216625826420582,
           -0.17980706523820347
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "transformer-model-engineering",
@@ -22292,6 +22492,11 @@
           7.365886391551182e-05
         ]
       },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★",
       "overallTrustGrade": "B"
     },
     {
@@ -23384,7 +23589,12 @@
           -0.8905778838015574,
           -0.0010157592877882001
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "video-preview",
@@ -23427,7 +23637,12 @@
           -0.8969619546531816,
           -0.0010152651791477474
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "video-rendering",
@@ -23518,7 +23733,12 @@
           -0.9097300963564295,
           -0.0009840022254393053
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "video-scaffolding",
@@ -24322,7 +24542,12 @@
           0.012770790189308635,
           -0.13530174137351475
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 1,
+      "rankWord": "Awakened",
+      "medallion": "◇",
+      "namedMaxLevel": "1★"
     },
     {
       "id": "worker-agent-dispatch",
@@ -24782,7 +25007,12 @@
           0.2615075174586829,
           0.05609939486901335
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★"
     }
   ],
   "edges": [

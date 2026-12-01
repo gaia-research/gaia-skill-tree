@@ -132,7 +132,7 @@ def is_skill_frozen(data: dict) -> bool:
         return data.get("id") in _FROZEN_IDS
     return isSelfFrozen(data)
 
-def championClusterFindings(named, tmById=None):
+def championClusterFindings(named, tmById=None, gradeById=None):
     """Champion review findings for multi-implementation generics (META §6.1).
 
     Champion is DERIVED, never stored: ``registry/nodes/**`` carries no
@@ -142,14 +142,21 @@ def championClusterFindings(named, tmById=None):
     (rank descending, Origin first, id), over ``status: named`` skills.
 
     A cluster is only flagged when that derived Champion's Trust Magnitude is
-    LOWER than another implementation's, i.e. the display ordering disagrees
+    LOWER than another implementation's. Support skills never hold Origin, so for
+    this audit they take no part on either side: the Champion is chosen among
+    the non-support members and compared with them only, i.e. the display ordering disagrees
     with META §6.1's "highest trust" definition. The finding is a review item
     (rank / Origin ordering), not a missing field: never write a champion
     field into registry/nodes (programmatic-first policy).
 
-    ``tmById`` maps named skill id -> Trust Magnitude. When omitted it is
-    recomputed live with the Trust Magnitude engine over the merged registry
-    map; if the engine is unavailable no cluster is flagged.
+    ``tmById`` and ``gradeById`` map named skill id -> live Trust Magnitude and
+    live Overall Trust Grade. An omitted map is recomputed with the Trust
+    Magnitude engine over the merged registry map, exactly as
+    ``gaia_cli.origin.contenderMerit`` does, so the published level and Origin
+    eligibility here match ``origin.py`` and the named index. The stored
+    ``overallTrustGrade`` cache is never read: a stale or missing cache would
+    pick a different Origin. Frozen skills use their locked TM and grade. If the
+    engine is unavailable no cluster is flagged.
     """
     from generateNamedIndex import championSortKey
     from gaia_cli.frozen import frozenIds, frozenLock, requireFrozenLocks
@@ -169,16 +176,22 @@ def championClusterFindings(named, tmById=None):
     frozen = frozenIds(metas)
     requireFrozenLocks(metas, frozen)
 
-    if tmById is None:
+    if tmById is None or gradeById is None:
         try:
             from gaia_cli.registryMaps import buildMergedSkillMap
-            from gaia_cli.trustMagnitude import computeTrustMagnitude
+            from gaia_cli.trustMagnitude import computeOverallTrustGradeFromSkill, computeTrustMagnitude
             merged = buildMergedSkillMap(REPO_ROOT)
-            tmById = {
-                meta["id"]: round(float(computeTrustMagnitude(merged.get(meta["id"], meta), merged)), 2)
-                for members in clusters.values() for meta, _ in members
-                if meta["id"] not in frozen
-            }
+            live = [meta for members in clusters.values() for meta, _ in members if meta["id"] not in frozen]
+            if tmById is None:
+                tmById = {
+                    meta["id"]: round(float(computeTrustMagnitude(merged.get(meta["id"], meta), merged)), 2)
+                    for meta in live
+                }
+            if gradeById is None:
+                gradeById = {
+                    meta["id"]: computeOverallTrustGradeFromSkill(merged.get(meta["id"], meta), merged) or "ungraded"
+                    for meta in live
+                }
         except Exception as exc:  # engine unavailable -> never guess a champion
             print(f"  champion-cluster skipped: Trust Magnitude unavailable ({exc})")
             return []
@@ -193,7 +206,7 @@ def championClusterFindings(named, tmById=None):
             if sid in frozen:
                 tm, grade = frozenLock(meta)  # validated above; do not fall back to live data
             else:
-                tm, grade = tmById.get(sid, 0.0), meta.get("overallTrustGrade")
+                tm, grade = tmById.get(sid, 0.0), gradeById.get(sid) or "ungraded"
             level = publishedLevelNumber(meta.get("level"), grade, frozen=sid in frozen)
             candidates[sid] = {"id": sid, "levelNumber": level, "tm": tm,
                                "supportSkill": meta.get("supportSkill") is True}
@@ -206,8 +219,15 @@ def championClusterFindings(named, tmById=None):
         def meritTm(member):
             return candidates[member[0]["id"]]["tm"]
 
-        champ, champPath = min(members, key=sortKey)
-        best = max(members, key=lambda m: (meritTm(m), m[0]["id"]))
+        # A support skill never holds Origin (META §4.1, #2527 HOLD-047). Its standing
+        # (a higher TM, or a higher rank that would sort it first) is that deliberate
+        # exclusion, not a rank / Origin ordering to review, so support skills are
+        # left out of both sides of the comparison and never named in a finding.
+        rivals = [m for m in members if not candidates[m[0]["id"]]["supportSkill"]]
+        if not rivals:
+            continue
+        champ, champPath = min(rivals, key=sortKey)
+        best = max(rivals, key=lambda m: (meritTm(m), m[0]["id"]))
         champTm = candidates[champ["id"]]["tm"]
         bestTm = meritTm(best)
         if champTm < bestTm:

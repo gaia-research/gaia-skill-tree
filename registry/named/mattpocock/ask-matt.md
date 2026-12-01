@@ -168,6 +168,7 @@ apexGateStatus:
   systemWideCap: null
 trustMagnitudeInputHash: ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700
 title: Ask Matt
+suiteRef: "mattpocock/skills"
 ---
 
 ## Installation
