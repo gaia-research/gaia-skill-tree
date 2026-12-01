@@ -898,6 +898,10 @@ On the design page (stored byte-for-byte as `founder-choices-2026-12-01-design.j
 - Pi shared reviews restarted serially (#2596, #2601 r2, #2600 r2); the earlier queue died with the previous session.
 - Concurrency: fresh data agent + pi reviewer. Support Option A build (schema branch pushed `ce18d5638`; cli work uncommitted in `~/nov-wt/claude-support`) and the seven-candidate research wait for a slot.
 
+### Lead decisions 2026-12-01 ~18:10 PST — shared reviews
+
+#2596 FAIL (3 warnings), #2601 round 2 FAIL (2 critical: self-referential `suiteRef` on `t3dotgg/tstack`; suiteRef-only components such as `addy-osmani/idea-refine` escaping lineage propagation; 1 warning), #2600 round 2 FAIL (1 critical: rename not held under the canonical transaction lock, so rollback can discard a concurrent write; 2 warnings). Lead accepts all nine; ledger: `lead-ledger-2026-12-01-review-r2.md`. One fresh agent fixes them in order #2600 → #2601 → #2596 (concurrency 2 with the #2602 data agent).
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
