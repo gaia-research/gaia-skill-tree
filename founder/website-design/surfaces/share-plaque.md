@@ -1,7 +1,7 @@
 # Surface: Share Plaque
 
 **Prototype board:** `founder/handovers/2026-11-20-skill-tree-redesign/prototype/project/Share.dc.html` (hosted by `Main.dc.html`)
-**Live routes today:** Fullscreen modal (`#hohFullscreenModal`) on `/`, `/heroes/`, `/named/`, and `/u/<handle>/` (`docs/js/hoh-modal.js`, `docs/js/plaque.js`, `docs/js/plaque-reveal.js`, `docs/heroes/hero-share.js`, `docs/js/profile-share.js`, and `docs/og/<handle>/<slug>.{svg,png}` via `scripts/generateOgCards.py`)
+**Live routes today:** Fullscreen modal (`#hohFullscreenModal`) on `/`, `/heroes/`, `/named/`, and `/u/<handle>/` (`docs/js/hoh-modal.js`, `docs/js/plaque.js`, `docs/heroes/hero-share.js`, `docs/js/profile-share.js`, and `docs/og/<handle>/<slug>.{svg,png}` via `scripts/generateOgCards.py`)
 **Related issues:** None directly assigned (`design-docs-agy.md` L79; `1★` redaction invariant in `docs/agents/frontend-known-issues.md` L13)
 **Status:** Design-intent specification for the approved **20 Nov 2026** prototype (`17 Nov 2026` data snapshot). **Docs only; no production wiring is authorized here.**
 
@@ -15,7 +15,7 @@ Contributors and visitors open the **Share plaque** modal from any qualifying (`
 
 ## 2. Today
 
-- **Live modal (`docs/js/hoh-modal.js`, `docs/js/plaque.js` `renderOg()`, `docs/js/plaque-reveal.js`, `DESIGN.md` § Hall share modal):** Shared `#hohFullscreenModal` across `docs/index.html`, `docs/heroes/index.html`, `docs/named/index.html`, and `docs/u/<handle>/index.html`. Renders `plaque.renderOg()` immediately, then swaps in the pre-generated `docs/og/<handle>/<slug>.svg` (inlining `.aov` artwork) or falls back to `.png`. *(Note: `docs/share/index.html` is the separate `gaia share` bundle page and is not the Share plaque modal.)*
+- **Live modal (`docs/js/hoh-modal.js`, `docs/js/plaque.js` `renderOg()`, `DESIGN.md` § Hall share modal; the naming-reveal script `docs/js/plaque-reveal.js` was never loaded by a live page and was removed in #2599):** Shared `#hohFullscreenModal` across `docs/index.html`, `docs/heroes/index.html`, `docs/named/index.html`, and `docs/u/<handle>/index.html`. Renders `plaque.renderOg()` immediately, then swaps in the pre-generated `docs/og/<handle>/<slug>.svg` (inlining `.aov` artwork) or falls back to `.png`. *(Note: `docs/share/index.html` is the separate `gaia share` bundle page and is not the Share plaque modal.)*
 - **Controls today (`docs/js/hoh-modal.js` L476–785):** Includes `"Are you @handle?"` confirm pill, optional `Add to your README.md!` panel (fetching `docs/badges/registry.json` for `?repo=` and `docs/badges/_assets/<handle>/<slug>.svg`), Download PNG/SVG popover, Copy permalink, Share on X, Share on Instagram, fullscreen toggle, `2000 ms` idle chrome fade, cursor parallax (`±25px`), and `3000 ms` toast (`#hohFsToast`).
 - **What is dated (`Brief.dc.html` L83, `scripts/generateOgCards.py`):** Same flow and controls, but `hoh-modal.js`, `plaque.js`, and `generateOgCards.py` render the older `INK_NIGHT` (`#0e0d20`) two-column engraved card and legacy `.hoh-fs-*` modal chrome rather than the warm-obsidian `.atlas` design system.
 
@@ -116,7 +116,7 @@ No new `A1`–`A5` or `R1`–`R3` requests target this surface (`Handoff.dc.html
 
 1. **Wreath framing reconciliation:** `Share.dc.html` `.og-crest .wr` (`436px` over `340px` = `128.2%` at `-48px` inset, L43, L242, L269) must be reconciled to the canonical `136.6%` (`82%` photo / `112%` wreath, `-18.3%` inset) framing (`atlas.css` L169–171, `design-docs-agy.md` L60) in both the DOM preview and `scripts/generateOgCards.py`.
 2. **Honesty Mode & `?repo=` badge snippet resolution:** Reconciling live `hoh-modal.js` (`badges/registry.json` `?repo=` lookup) with `Share.dc.html` L287 direct `/badges/_assets/<handle>/<slug>.svg` URLs.
-3. **Live fullscreen & naming-reveal continuity:** Confirming whether `hoh-modal.js` native fullscreen toggle and `plaque-reveal.js` naming-reveal handoff stay wired into the redesigned modal shell.
+3. **Live fullscreen & naming-reveal continuity:** Confirming whether `hoh-modal.js` native fullscreen toggle stays wired into the redesigned modal shell. There is no live naming-reveal handoff: `plaque-reveal.js` was unloaded before the redesign and was removed in #2599.
 
 ---
 

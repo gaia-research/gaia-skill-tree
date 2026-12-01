@@ -8,7 +8,7 @@ status: named
 level: 1★
 description: remotion-dev named skill for remotion-best-practices
 createdAt: '2026-08-10'
-updatedAt: '2026-09-10'
+updatedAt: '2026-12-01'
 title: Remotion Best Practices
 timeline:
 - timestamp: '2026-08-10T14:48:24Z'
@@ -33,6 +33,12 @@ timeline:
   action: demote
   contributor: mbtiongson1
   details: Calibrated level from 2★ to 1★
+- timestamp: '2026-12-01T09:10:24Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component remotion-dev/remotion-upgrade permanently removed (not frozen)
+    from this suite: Founder ruling 2026-12-01 (#2527 support-skills Q-A, choice remove):
+    support skill with nothing to support; removed entirely.'
 suiteComponents:
 - remotion-dev/remotion-captions
 - remotion-dev/remotion-create
@@ -44,7 +50,6 @@ suiteComponents:
 - remotion-dev/remotion-render
 - remotion-dev/remotion-saas
 - remotion-dev/remotion-studio
-- remotion-dev/remotion-upgrade
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 trustMagnitudeInputHash: 3ab1301895028e3ccee4324051e0bf4343ede64a0e4232e05ff2aac3fd75dadd

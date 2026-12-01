@@ -69,20 +69,6 @@
         "contributor": "mattpocock"
       }
     ],
-    "agent-memory-learning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "agent-memory-platform": [
       {
         "origin": true,
@@ -103,14 +89,6 @@
         "contributor": "panniantong"
       }
     ],
-    "agentic-workflow-design": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "animation-performance": [
       {
         "origin": true,
@@ -119,14 +97,6 @@
         "redacted": false,
         "id": "emilkowalski/animation-performance",
         "contributor": "emilkowalski"
-      }
-    ],
-    "api-call": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "architecture-diagram": [
@@ -217,14 +187,6 @@
         "contributor": "mvanhorn"
       }
     ],
-    "bioinformatic-sequence-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "brain-publishing": [
       {
         "origin": true,
@@ -295,14 +257,6 @@
         "contributor": "aj-geddes"
       }
     ],
-    "cheminformatics-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "ci-churn-analysis": [
       {
         "origin": true,
@@ -333,32 +287,6 @@
         "contributor": "ruvnet"
       }
     ],
-    "clinical-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "cloud-platform-management": [
       {
         "origin": true,
@@ -367,14 +295,6 @@
         "redacted": false,
         "id": "ruvnet/flow-nexus-platform",
         "contributor": "ruvnet"
-      }
-    ],
-    "code-explain": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "code-generation": [
@@ -415,34 +335,6 @@
         "redacted": false,
         "id": "garrytan/company-brainify",
         "contributor": "garrytan"
-      }
-    ],
-    "computational-biology-workflows": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "computational-science-platform": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "concept-synthesis": [
@@ -501,22 +393,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-creative",
         "contributor": "heygen-com"
-      }
-    ],
-    "crm-data-cleanup": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "data-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "decision-ticket-planning": [
@@ -721,14 +597,6 @@
         "contributor": "garrytan"
       }
     ],
-    "edge-optimization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "engineering-discipline": [
       {
         "origin": true,
@@ -767,52 +635,6 @@
         "contributor": "garrytan"
       }
     ],
-    "event-attendance-metrics": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-attendee-management": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-support-triage": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-ticket-transfer": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "evidence-attestation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "executing-plans": [
       {
         "origin": true,
@@ -841,14 +663,6 @@
         "redacted": false,
         "id": "anthropics/creating-financial-models",
         "contributor": "anthropics"
-      }
-    ],
-    "fine-tune": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "finishing-a-development-branch": [
@@ -891,24 +705,6 @@
         "contributor": "garrytan"
       }
     ],
-    "framework-upgrade": [
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "garrytan/gbrain-upgrade",
-        "contributor": "garrytan"
-      },
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "heygen-com/remotion-to-hyperframes",
-        "contributor": "heygen-com"
-      }
-    ],
     "gbrain": [
       {
         "origin": true,
@@ -927,70 +723,6 @@
         "redacted": false,
         "id": "upsonic/unittest-generator",
         "contributor": "upsonic"
-      }
-    ],
-    "generative-media": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "genomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "ghostwrite": [
@@ -1053,14 +785,6 @@
         "contributor": "nvidia"
       }
     ],
-    "grant-application-processing": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "graph-driven-issue-triage": [
       {
         "origin": true,
@@ -1074,9 +798,11 @@
     "graph-neural-network-modeling": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
       }
     ],
     "grill-with-docs": [
@@ -1153,14 +879,6 @@
         "redacted": false,
         "id": "ruvnet/dual-spawn",
         "contributor": "ruvnet"
-      }
-    ],
-    "humanize-prose": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "hybrid-workflow-coordination": [
@@ -1389,14 +1107,6 @@
         "contributor": "garrytan"
       }
     ],
-    "literature-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "literature-search": [
       {
         "origin": true,
@@ -1405,14 +1115,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-research-index",
         "contributor": "firecrawl"
-      }
-    ],
-    "map-animation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "mattpocock-misc": [
@@ -1441,14 +1143,6 @@
         "redacted": false,
         "id": "garrytan/mcp-access",
         "contributor": "garrytan"
-      }
-    ],
-    "mcp-server-creation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "mcp-server-deployment": [
@@ -1501,34 +1195,14 @@
         "contributor": "t3dotgg"
       }
     ],
-    "molecular-databases": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "molecular-machine-learning": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "molecular-visualization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
       }
     ],
     "multi-agent-debate": [
@@ -1581,28 +1255,14 @@
         "contributor": "ruvnet"
       }
     ],
-    "multimodal-reasoning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "neural-training-orchestration": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "object-detection": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
       }
     ],
     "observability-instrumentation": [
@@ -1623,34 +1283,6 @@
         "redacted": false,
         "id": "disler/opinion",
         "contributor": "disler"
-      }
-    ],
-    "parallel-execution": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "pathway-ontology-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "performance-tuning": [
@@ -1764,17 +1396,11 @@
     "probabilistic-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "product-design-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
       }
     ],
     "productivity": [
@@ -1817,46 +1443,6 @@
         "contributor": "garrytan"
       }
     ],
-    "protein-structure-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "proteomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "prototype": [
       {
         "origin": true,
@@ -1880,9 +1466,11 @@
     "quantum-circuit-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
       }
     ],
     "question-answer": [
@@ -1903,14 +1491,6 @@
         "redacted": false,
         "id": "garrytan/ask-user",
         "contributor": "garrytan"
-      }
-    ],
-    "rag-pipeline": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "react-performance-optimization": [
@@ -1963,32 +1543,6 @@
         "contributor": "leonxlnx"
       }
     ],
-    "registry-curation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "registry-entry-audit": [
       {
         "origin": true,
@@ -2030,17 +1584,11 @@
     "reinforcement-learning-training": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "release-automation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -2051,14 +1599,6 @@
         "redacted": false,
         "id": "obra/requesting-code-review",
         "contributor": "obra"
-      }
-    ],
-    "requirements-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "research": [
@@ -2133,38 +1673,6 @@
         "contributor": "garrytan"
       }
     ],
-    "scientific-literature-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "scroll-driven-web-design": [
       {
         "origin": true,
@@ -2195,14 +1703,6 @@
         "contributor": "zhaoxuya520"
       }
     ],
-    "sentiment-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "sequential-agent-pipeline": [
       {
         "origin": true,
@@ -2226,17 +1726,11 @@
     "single-cell-analysis": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "single-cell-omics-modeling": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
       }
     ],
     "skill-authoring": [
@@ -2329,14 +1823,6 @@
         "contributor": "obra"
       }
     ],
-    "supabase": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "superpowers": [
       {
         "origin": true,
@@ -2350,9 +1836,11 @@
     "supply-chain-optimization": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
       }
     ],
     "swarm-topology-management": [
@@ -2433,14 +1921,6 @@
         "contributor": "emilkowalski"
       }
     ],
-    "token-observability": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "tool-creation": [
       {
         "origin": true,
@@ -2451,20 +1931,14 @@
         "contributor": "mattpocock"
       }
     ],
-    "transactional-email-resend": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "transformer-model-engineering": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
@@ -2603,22 +2077,6 @@
         "contributor": "bradautomates"
       }
     ],
-    "video-interactivity": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "video-preview": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "video-rendering": [
       {
         "origin": true,
@@ -2627,14 +2085,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-core",
         "contributor": "heygen-com"
-      }
-    ],
-    "video-saas": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "video-scaffolding": [
@@ -2695,14 +2145,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-build-search",
         "contributor": "firecrawl"
-      }
-    ],
-    "wiki-search": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "worker-agent-dispatch": [
@@ -20813,7 +20255,7 @@
         "id": "caioribeiroclw-pixel/evidence-attestation",
         "name": "evidence-attestation",
         "contributor": "caioribeiroclw-pixel",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "evidence-attestation",
         "status": "named",
         "level": "1★",
@@ -20884,7 +20326,7 @@
         "trustMagnitudeInputHash": "249050d940ce8a9e2237a958fdb46f1b25f6e3cd2e5ae09f81a5a34e5146f85a",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -21003,7 +20445,7 @@
         "id": "cis2042/product-design-harness",
         "name": "product-design-harness",
         "contributor": "cis2042",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "product-design-review",
         "status": "named",
         "level": "1★",
@@ -21055,7 +20497,7 @@
         "trustMagnitudeInputHash": "2ee953770c18f63cd6cd129eec666060d976898a8b71a00e1f846b1b8eaef123",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -23962,7 +23404,7 @@
         "id": "favorchurch/attendees",
         "name": "Attendees",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "event-attendance-metrics",
         "status": "named",
         "level": "1★",
@@ -24020,7 +23462,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "35881f74d6e753594e32540dfdc4fd18050803e7767610d2e3d7e0a8b6c437a6",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24049,7 +23491,7 @@
         "id": "favorchurch/count-checkin-by-church",
         "name": "Count Check-in by Church",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "event-attendance-metrics",
         "status": "named",
         "level": "1★",
@@ -24101,7 +23543,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "73e42cb2832748b6ec24a5dbc713290e036638edaa220e86bba11d72a780faac",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24132,7 +23574,7 @@
         "id": "favorchurch/export-attendees",
         "name": "Export Attendees",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "event-attendee-management",
         "status": "named",
         "level": "1★",
@@ -24184,7 +23626,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "7e6d25d28e7043eb96f1e10afaba9a1e8adefd0cb72a62210b0d3b5683fc702a",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24215,7 +23657,7 @@
         "id": "favorchurch/financial-assistance",
         "name": "Financial Assistance",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "grant-application-processing",
         "status": "named",
         "level": "1★",
@@ -24267,7 +23709,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "bb747e0a54f08acae231b0cc5d71c85532eb466084ac43b5ed0bc6727cfd896e",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24298,7 +23740,7 @@
         "id": "favorchurch/resend-conference-emails-carefully-with-smtp",
         "name": "Resend Conference Emails Carefully with SMTP",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "transactional-email-resend",
         "status": "named",
         "level": "1★",
@@ -24350,7 +23792,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "6b4927b09319dfcf4be423cb74867aa0376afc1212474a189b6c0c6d27c292eb",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24381,7 +23823,7 @@
         "id": "favorchurch/speak-like-favor",
         "name": "Speak Like Favor",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "humanize-prose",
         "status": "named",
         "level": "1★",
@@ -24456,7 +23898,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "604c99dc811f4862c8de83749630d6015163c49ab0271ecc5fcf4353165e4b56",
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24487,7 +23929,7 @@
         "id": "favorchurch/ticket-transfer",
         "name": "Ticket Transfer",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "event-ticket-transfer",
         "status": "named",
         "level": "1★",
@@ -24539,7 +23981,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "fe7f79bbe146efa50b91949dc0ed0291a78f4048c93cc0f762e9413d6924f06f",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24570,7 +24012,7 @@
         "id": "favorchurch/triage-conference",
         "name": "Triage Conference",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "event-support-triage",
         "status": "named",
         "level": "1★",
@@ -24622,7 +24064,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "374401e9b707ebef948e5e38d8eda90d1bf9e6d6687c6b92cde72fe808b40d1b",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -24653,7 +24095,7 @@
         "id": "favorchurch/update-unique-churches",
         "name": "Update Unique Churches",
         "contributor": "favorchurch",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "crm-data-cleanup",
         "status": "named",
         "level": "1★",
@@ -24705,7 +24147,7 @@
         "overallTrustGrade": "ungraded",
         "trustMagnitudeInputHash": "b9684b1a10f4a292196614f7fd6afc436ebebf1455fc7a1d56d3a22028661533",
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -25718,7 +25160,7 @@
         "id": "gaia-research/cost",
         "name": "Cost",
         "contributor": "gaia-research",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "token-observability",
         "status": "named",
         "level": "1★",
@@ -25793,7 +25235,7 @@
         "trustMagnitudeInputHash": "e0e0c85af22fe0d72a8aeefe6b7dfbef3fefd188bef9985bca6407912f95e1fd",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -35268,7 +34710,7 @@
         "id": "garrytan/gbrain-upgrade",
         "name": "gbrain-upgrade",
         "contributor": "garrytan",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "framework-upgrade",
         "status": "named",
         "level": "2★",
@@ -35289,7 +34731,7 @@
           }
         ],
         "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-11-30",
         "timeline": [
           {
             "timestamp": "2026-11-02T21:54:37Z",
@@ -35320,15 +34762,22 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-30T07:17:54Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Marked as a support skill: rank 2★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
           }
         ],
         "suiteRef": "garrytan/gbrain",
+        "supportSkill": true,
         "trustMagnitude": 49.9,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "72e0a6d657e2f5f6ac00cf61856a15f29e64817965f59fa70db5139d747018e6",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -35357,7 +34806,7 @@
         "id": "heygen-com/remotion-to-hyperframes",
         "name": "Remotion To Hyperframes",
         "contributor": "heygen-com",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "framework-upgrade",
         "status": "named",
         "level": "2★",
@@ -35393,7 +34842,7 @@
           }
         ],
         "createdAt": "2026-09-07",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-11-30",
         "timeline": [
           {
             "timestamp": "2026-09-06T17:23:08Z",
@@ -35472,15 +34921,22 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-30T07:17:58Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Marked as a support skill: rank 2★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
           }
         ],
         "suiteRef": "heygen-com/hyperframes",
+        "supportSkill": true,
         "trustMagnitude": 49.9,
         "overallTrustGrade": "C",
         "trustMagnitudeInputHash": "3ffb6411d1d61e36d61220294597ce842a212c7a60ae759347fd56c4b7135389",
         "type": "basic",
         "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update remotion-to-hyperframes\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md).",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": true,
@@ -35494,223 +34950,6 @@
         "branch": "standard",
         "rank": 2,
         "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "laravel/upgrade-laravel-v13",
-        "name": "Upgrade Laravel v13",
-        "contributor": "laravel",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "1★",
-        "description": "Guides an AI agent through upgrading a Laravel 12 application to Laravel 13 safely, covering breaking changes, dependency updates, config migrations, and post-upgrade test validation.",
-        "title": "The Versionist's Trial",
-        "catalogRef": "laravel-upgrade-laravel-v13",
-        "installable": false,
-        "tags": [
-          "laravel",
-          "php",
-          "framework-upgrade",
-          "migration"
-        ],
-        "evidence": [
-          {
-            "source": "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "github-stars-own",
-            "notes": "Source of the /upgrade-laravel-v13 prompt (name = 'upgrade-laravel-v13') in the first-party laravel/boost MCP server, one of 10 prompts under src/Mcp/Prompts; blob URL verified HTTP 200. Stars: GitHub REST stargazers_count of laravel/boost at 2026-10-29. Also referenced by the official Laravel 13 upgrade guide (laravel/docs upgrade.md). Founder ruling 2026-10-30 FD-14.",
-            "stars": 3670,
-            "skillCountInRepo": 10,
-            "sourceStartedAt": "2025-07-15",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/laravel/boost",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "repo-own",
-            "notes": "GitHub REST default-branch commit count and contributor count of laravel/boost at 2026-10-29; host-repository maintenance, not independent quality evidence. Founder ruling 2026-10-30 FD-14.",
-            "commits": 1125,
-            "contributors": 140,
-            "sourceStartedAt": "2025-07-15",
-            "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=CH8y8nR_uTI",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "social-signal",
-            "notes": "Laravel Daily (independent creator) hands-on test of the Laravel Boost /upgrade command (upgrade-laravel-v13) against Laravel Shift; 5,094 views and 115 likes retrieved via firecrawl scrape 2026-10-29, uploaded 2026-03-23. Founder ruling 2026-10-30 FD-14.",
-            "views": 5094,
-            "likes": 115,
-            "sourceStartedAt": "2026-03-23",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-04-30",
-        "updatedAt": "2026-10-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:42Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/laravel/boost/issues/698 as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:18Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:52:12Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:40Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-06T04:54:18Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to false"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:51Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:07Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          },
-          {
-            "timestamp": "2026-10-29T16:57:43Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-10-29T16:57:44Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/laravel/boost (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-10-29T16:58:47Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://www.youtube.com/watch?v=CH8y8nR_uTI (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-10-29T16:59:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 0.0 -> 159.24, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 159.24,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "5ff51c677b6a29221af9a24ca8410f23cf2b79804bdaca356ed5a0f3455069f6",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "basic",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "remotion-dev/remotion-upgrade",
-        "name": "Remotion Upgrade",
-        "contributor": "remotion-dev",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "1★",
-        "description": "remotion-dev named skill for remotion-upgrade",
-        "title": "Remotion Upgrade",
-        "createdAt": "2026-08-10",
-        "updatedAt": "2026-09-10",
-        "timeline": [
-          {
-            "timestamp": "2026-08-10T14:48:07Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill remotion-dev/remotion-upgrade"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:19Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          }
-        ],
-        "suiteRef": "remotion-dev/remotion-best-practices",
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "17b5e80201454812ce0baf7c193213ff568cdb7ecb04da34ed66a1b7f3d635cf",
-        "type": "basic",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -42321,7 +41560,7 @@
         "description": "remotion-dev named skill for remotion-best-practices",
         "title": "Remotion Best Practices",
         "createdAt": "2026-08-10",
-        "updatedAt": "2026-09-10",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-08-10T14:48:24Z",
@@ -42352,6 +41591,12 @@
             "action": "demote",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 2★ to 1★"
+          },
+          {
+            "timestamp": "2026-12-01T09:10:24Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component remotion-dev/remotion-upgrade permanently removed (not frozen) from this suite: Founder ruling 2026-12-01 (#2527 support-skills Q-A, choice remove): support skill with nothing to support; removed entirely."
           }
         ],
         "suiteComponents": [
@@ -42364,8 +41609,7 @@
           "remotion-dev/remotion-multimedia",
           "remotion-dev/remotion-render",
           "remotion-dev/remotion-saas",
-          "remotion-dev/remotion-studio",
-          "remotion-dev/remotion-upgrade"
+          "remotion-dev/remotion-studio"
         ],
         "trustMagnitude": 0.0,
         "overallTrustGrade": "ungraded",
@@ -42392,11 +41636,11 @@
           "passes": false,
           "reason": "only 0/3 components carry graded evidence"
         },
-        "fusionScore": 274.83,
+        "fusionScore": 272.11,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 19,
-          "transitiveCount": 24,
+          "directCount": 18,
+          "transitiveCount": 23,
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
@@ -43913,7 +43157,7 @@
         "id": "huggingface/hf-cli",
         "name": "HF CLI",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "api-call",
         "status": "named",
         "level": "1★",
@@ -43975,7 +43219,7 @@
           "systemWideCap": null
         },
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -43996,7 +43240,7 @@
         "id": "huggingface/huggingface-datasets",
         "name": "Hugging Face Datasets",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "data-analysis",
         "status": "named",
         "level": "1★",
@@ -44058,7 +43302,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44079,7 +43323,7 @@
         "id": "huggingface/huggingface-llm-trainer",
         "name": "Hugging Face LLM Trainer",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "fine-tune",
         "status": "named",
         "level": "1★",
@@ -44141,7 +43385,7 @@
           "systemWideCap": null
         },
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44162,7 +43406,7 @@
         "id": "huggingface/huggingface-papers",
         "name": "Hugging Face Papers",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "literature-review",
         "status": "named",
         "level": "1★",
@@ -44224,7 +43468,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44245,7 +43489,7 @@
         "id": "huggingface/huggingface-vision-trainer",
         "name": "Hugging Face Vision Trainer",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "object-detection",
         "status": "named",
         "level": "1★",
@@ -44307,7 +43551,7 @@
           "systemWideCap": null
         },
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44328,7 +43572,7 @@
         "id": "huggingface/transformers-js",
         "name": "Transformers.js",
         "contributor": "huggingface",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "multimodal-reasoning",
         "status": "named",
         "level": "1★",
@@ -44390,7 +43634,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44411,7 +43655,7 @@
         "id": "intelligentcode-ai/parallel-execution",
         "name": "Parallel Execution",
         "contributor": "intelligentcode-ai",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "parallel-execution",
         "status": "named",
         "level": "1★",
@@ -44527,7 +43771,7 @@
           "systemWideCap": null
         },
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44548,7 +43792,7 @@
         "id": "intelligentcode-ai/release",
         "name": "Release",
         "contributor": "intelligentcode-ai",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "release-automation",
         "status": "named",
         "level": "1★",
@@ -44666,7 +43910,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44775,7 +44019,7 @@
         "id": "intelligentcode-ai/requirements-engineer",
         "name": "Requirements Engineer",
         "contributor": "intelligentcode-ai",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "requirements-analysis",
         "status": "named",
         "level": "1★",
@@ -44892,7 +44136,7 @@
           "systemWideCap": null
         },
         "type": "basic",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -44916,7 +44160,7 @@
         "origin": true,
         "genericSkillRef": "molecular-machine-learning",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Run molecular machine learning workflows with DeepChem for property prediction, featurization, and benchmarked datasets.",
         "title": "DeepChem Prompt Wrapper",
         "links": {
@@ -44933,7 +44177,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:39Z",
@@ -44984,6 +44228,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:01Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 111.0,
@@ -45003,8 +44253,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -45025,7 +44275,7 @@
         "origin": true,
         "genericSkillRef": "probabilistic-programming",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Build Bayesian models with PyMC using hierarchical models, MCMC, variational inference, and posterior checks.",
         "title": "PyMC Prompt Wrapper",
         "links": {
@@ -45042,7 +44292,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:35Z",
@@ -45093,6 +44343,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 120.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:10Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 120.0,
@@ -45112,8 +44368,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -45134,7 +44390,7 @@
         "origin": true,
         "genericSkillRef": "neural-training-orchestration",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Orchestrate scalable PyTorch training with Lightning modules, trainers, callbacks, and distributed execution.",
         "title": "PyTorch Lightning Prompt Wrapper",
         "links": {
@@ -45151,7 +44407,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:38Z",
@@ -45208,6 +44464,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 41.0, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:38Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
           }
         ],
         "trustMagnitude": 41.0,
@@ -45227,8 +44489,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 248.99,
@@ -45249,7 +44511,7 @@
         "origin": true,
         "genericSkillRef": "quantum-circuit-programming",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Build, simulate, transpile, and execute quantum circuits with Qiskit and IBM Quantum Runtime.",
         "title": "Qiskit Prompt Wrapper",
         "links": {
@@ -45266,7 +44528,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:34Z",
@@ -45323,6 +44585,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 48.96, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:47Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
           }
         ],
         "trustMagnitude": 48.96,
@@ -45342,8 +44610,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -45361,7 +44629,7 @@
         "id": "k-dense-ai/rdkit",
         "name": "RDKit Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "cheminformatics-analysis",
         "status": "named",
         "level": "1★",
@@ -45433,7 +44701,7 @@
         "trustMagnitudeInputHash": "48ddb8e162326ee6341b073c7cf403f400016c418553eb8096420c49bb342c77",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -45467,7 +44735,7 @@
         "origin": true,
         "genericSkillRef": "single-cell-analysis",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Run standard single-cell RNA-seq analysis with Scanpy for QC, clustering, visualization, and differential expression.",
         "title": "Scanpy Prompt Wrapper",
         "links": {
@@ -45484,7 +44752,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:40Z",
@@ -45541,6 +44809,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:58Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -45560,8 +44834,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -45579,7 +44853,7 @@
         "id": "k-dense-ai/scvi-tools",
         "name": "scvi-tools Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "single-cell-omics-modeling",
         "status": "named",
         "level": "1★",
@@ -45651,7 +44925,7 @@
         "trustMagnitudeInputHash": "2183eb5be55f60611f44c78538d9192eb871a6c00a84af8d2007e1bea905387b",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -45685,7 +44959,7 @@
         "origin": true,
         "genericSkillRef": "reinforcement-learning-training",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Train reinforcement learning agents with Stable-Baselines3 using PPO, SAC, DQN, TD3, and related algorithms.",
         "title": "Stable Baselines3 Prompt Wrapper",
         "links": {
@@ -45702,7 +44976,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:43Z",
@@ -45759,6 +45033,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:45:07Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -45778,8 +45058,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -45800,7 +45080,7 @@
         "origin": true,
         "genericSkillRef": "graph-neural-network-modeling",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Build graph neural network workflows with PyTorch Geometric for node, link, and graph prediction.",
         "title": "Torch Geometric Prompt Wrapper",
         "links": {
@@ -45817,7 +45097,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:36Z",
@@ -45868,6 +45148,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:20Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 111.0,
@@ -45887,8 +45173,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -45909,7 +45195,7 @@
         "origin": true,
         "genericSkillRef": "transformer-model-engineering",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Work with Hugging Face Transformers for model loading, pipeline inference, generation, and trainer fine-tuning.",
         "title": "Transformers Prompt Wrapper",
         "links": {
@@ -45926,7 +45212,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:42Z",
@@ -45983,6 +45269,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:45:15Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -46002,8 +45294,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 228.28,
@@ -46024,7 +45316,7 @@
         "origin": true,
         "genericSkillRef": "supply-chain-optimization",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Optimizes multi-echelon inventory levels, safety stocks, and replenishment policies using demand modeling and supply chain heuristics.",
         "title": "Inventory Optimization",
         "links": {
@@ -46034,14 +45326,15 @@
           {
             "source": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
             "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
+            "date": "2026-12-01",
             "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 24
+            "notes": "Stage-1 github-stars-own refresh (HOLD-002): 102 stargazers verified 2026-12-01T07:46:01Z via GitHub REST repos/kishorkukreja/awesome-supply-chain stargazers_count; repo not renamed (owner id 16728318); main @ 397d95172e374225574f1fb580c1a77376fff836; SKILL.md blob de8502e1 unchanged at this path since 11ce2ddb (2026-01-26)",
+            "stars": 102,
+            "grade": "B"
           }
         ],
         "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-11-02T21:53:34Z",
@@ -46060,11 +45353,23 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 13.31, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:46:17Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Updated evidence #0 from https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md; changed date, grade, notes, stars (grade: ungraded → B)"
+          },
+          {
+            "timestamp": "2026-12-01T07:46:50Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 13.31 -> 35.3, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
-        "trustMagnitude": 13.31,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "b0422c26075e3e3ef3fbda8dc68f71f6ff24e5331a13141a6cf89caa3213901f",
+        "trustMagnitude": 35.3,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "f871576270726b35808f2083f82935cfef8a14dde9faf88b29af184618c661b4",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "origin",
@@ -46079,8 +45384,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 160.0,
@@ -47025,83 +46330,6 @@
         }
       }
     ],
-    "edge-optimization": [
-      {
-        "id": "majiayu000/edge-model-compression",
-        "name": "edge-model-compression",
-        "contributor": "majiayu000",
-        "origin": true,
-        "genericSkillRef": "edge-optimization",
-        "status": "named",
-        "level": "1★",
-        "description": "Applies pruning, quantization, distillation, and architecture search to optimize models for edge deployment.",
-        "title": "Edge Model Compression",
-        "links": {
-          "github": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
-            "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 8
-          }
-        ],
-        "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
-        "timeline": [
-          {
-            "timestamp": "2026-11-02T21:53:39Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill majiayu000/edge-model-compression"
-          },
-          {
-            "timestamp": "2026-11-02T21:55:30Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-11-02T22:16:22Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "fd0ee9e7eea3ec48ae610b6baf746523ad6009d87c49c49c3c8af6443a0f539d",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "origin",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "requesting-code-review": [
       {
         "id": "obra/requesting-code-review",
@@ -47692,7 +46920,7 @@
         "genericSkillRef": "engineering-discipline",
         "status": "named",
         "level": "4★",
-        "description": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+        "description": "Engineering suite from mattpocock/skills: the skills Matt Pocock uses daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets, wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase design and review (codebase-design, domain-modeling, improve-codebase-architecture, code-review), issue triage, research, repository setup, routing between skills (ask-matt) and generated setup wizards (wizard).",
         "title": "The Matt Pocock Engineering Discipline",
         "evidence": [
           {
@@ -47749,7 +46977,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -47905,6 +47133,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 102.5 -> 102.4, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:48:25Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description. DEF-1 (#2527): description refreshed from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30) after six members joined in #2580; replaces the stale 'Removed from mattpocock/skills suite in v1.0.1' text. No rank, evidence or component change."
           }
         ],
         "suiteRef": "mattpocock/skills",
@@ -50164,7 +49398,7 @@
         "id": "mattpocock/zoom-out",
         "name": "Zoom Out",
         "contributor": "mattpocock",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "code-explain",
         "status": "named",
         "level": "1★",
@@ -50243,7 +49477,7 @@
         },
         "type": "basic",
         "installBody": "This skill is included in the Matt Pocock skills suite. It is highly recommended to install the full suite to enable cross-skill context sharing.\n\n```bash\nnpx skills@latest add mattpocock/skills\n```\n\nNo additional setup required beyond the main suite installation.",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -50491,7 +49725,7 @@
         "id": "mbtiongson1/gaia-bot-curate",
         "name": "Gaia Bot Curate",
         "contributor": "mbtiongson1",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "registry-curation",
         "status": "named",
         "level": "1★",
@@ -50562,7 +49796,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -50581,7 +49815,7 @@
         "id": "mbtiongson1/gaia-curate",
         "name": "Gaia Curate",
         "contributor": "mbtiongson1",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "registry-curation",
         "status": "named",
         "level": "1★",
@@ -50654,7 +49888,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -50673,7 +49907,7 @@
         "id": "mbtiongson1/gaia-docs-sync",
         "name": "Gaia Docs Sync",
         "contributor": "mbtiongson1",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "registry-curation",
         "status": "named",
         "level": "1★",
@@ -50738,7 +49972,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -50757,7 +49991,7 @@
         "id": "mbtiongson1/gaia-draft-curate",
         "name": "Gaia Draft Curate",
         "contributor": "mbtiongson1",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "registry-curation",
         "status": "named",
         "level": "1★",
@@ -50828,7 +50062,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -53029,7 +52263,7 @@
         "id": "remotion-dev/remotion-docs",
         "name": "Remotion Docs",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "wiki-search",
         "status": "named",
         "level": "1★",
@@ -53063,7 +52297,7 @@
         "trustMagnitudeInputHash": "499be2b45437fa8fc716c2c68fdd1690c5e6cb9d9090e81fda565400164b64c6",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53094,7 +52328,7 @@
         "id": "remotion-dev/remotion-interactivity",
         "name": "Remotion Interactivity",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "video-interactivity",
         "status": "named",
         "level": "1★",
@@ -53134,7 +52368,7 @@
         "trustMagnitudeInputHash": "5607feb8586bdcce12db5a3f3abd63edbbe990b9eae9d523e10c8df5c80fc1ca",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53165,7 +52399,7 @@
         "id": "remotion-dev/remotion-maps",
         "name": "Remotion Maps",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "map-animation",
         "status": "named",
         "level": "1★",
@@ -53205,7 +52439,7 @@
         "trustMagnitudeInputHash": "0d0dd97c2061ed18e96de101078b96a1c73a6b9889d557bed0eb70a724ffd624",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53236,7 +52470,7 @@
         "id": "remotion-dev/remotion-multimedia",
         "name": "Remotion Multimedia",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "generative-media",
         "status": "named",
         "level": "1★",
@@ -53270,7 +52504,7 @@
         "trustMagnitudeInputHash": "8afb4acb79806517cf1e624be3d0508cc2d954fa8a3144f3f9caa607d9f35c48",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53301,7 +52535,7 @@
         "id": "remotion-dev/remotion-saas",
         "name": "Remotion SaaS",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "video-saas",
         "status": "named",
         "level": "1★",
@@ -53341,7 +52575,7 @@
         "trustMagnitudeInputHash": "f80571b1f434b26bd0be432b3d0e5ddbf4b23a2dda6684886f3a0179733b1217",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53372,7 +52606,7 @@
         "id": "remotion-dev/remotion-studio",
         "name": "Remotion Studio",
         "contributor": "remotion-dev",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "video-preview",
         "status": "named",
         "level": "1★",
@@ -53412,7 +52646,7 @@
         "trustMagnitudeInputHash": "e74dad7bfa4c6a1465476df351e6bfc500efc19d88482a9db4da894479db90d3",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -53564,7 +52798,7 @@
         "id": "ruvnet/agentdb-learning",
         "name": "AgentDB Learning",
         "contributor": "ruvnet",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "agent-memory-learning",
         "status": "named",
         "level": "1★",
@@ -53632,7 +52866,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -53651,7 +52885,7 @@
         "id": "ruvnet/reasoningbank-agentdb",
         "name": "ReasoningBank AgentDB",
         "contributor": "ruvnet",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "agent-memory-learning",
         "status": "named",
         "level": "1★",
@@ -53719,7 +52953,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -56517,7 +55751,7 @@
         "id": "ruvnet/sparc-methodology",
         "name": "SPARC Methodology",
         "contributor": "ruvnet",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "agentic-workflow-design",
         "status": "named",
         "level": "1★",
@@ -56581,7 +55815,7 @@
         },
         "type": "fusion",
         "installBody": "This skill is part of the Ruflo orchestration platform.\n\n```bash\nnpx ruflo@latest init\n```\n\nSee the [Ruflo (ruvnet/ruflo)](../ruvnet/ruflo.md) capstone for full multi-topology installation options.",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -57489,7 +56723,7 @@
         "id": "supabase/supabase",
         "name": "Supabase",
         "contributor": "supabase",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "supabase",
         "status": "named",
         "level": "1★",
@@ -57522,7 +56756,7 @@
         "trustMagnitudeInputHash": "5bb46832b99086c5d99d016ff7427553cb21696b4320729f5ae2023b09978e83",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "origin",
+        "role": "variant",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -59373,7 +58607,7 @@
         "id": "yonatangross/rag-retrieval",
         "name": "RAG Retrieval",
         "contributor": "yonatangross",
-        "origin": true,
+        "origin": false,
         "genericSkillRef": "rag-pipeline",
         "status": "named",
         "level": "1★",
@@ -59461,7 +58695,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "role": "origin",
+        "role": "variant",
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -59480,80 +58714,10 @@
   },
   "awaitingClassification": [
     {
-      "id": "gaiabot/gaia-triage",
-      "name": "Gaia Triage (Internal)",
-      "contributor": "gaiabot",
-      "origin": false,
-      "genericSkillRef": "issue-triage",
-      "status": "awakened",
-      "level": "1★",
-      "description": "Automates repository triage for the Gaia Skill Tree, including fixing documentation drift, managing build dependencies (build, setuptools, wheel), and synchronizing generated graph projections and GEXF exports.",
-      "tags": [
-        "maintenance",
-        "triage",
-        "automation",
-        "ci-fix",
-        "packaging"
-      ],
-      "links": {
-        "github": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md"
-      },
-      "createdAt": "2026-05-10",
-      "updatedAt": "2026-11-24",
-      "timeline": [
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-18T11:27:14Z",
-          "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:19:37Z",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:26:36Z",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "timestamp": "2026-06-20T06:31:20Z",
-          "action": "demote",
-          "contributor": "mbtiongson1",
-          "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
-        },
-        {
-          "timestamp": "2026-11-24T10:28:24Z",
-          "action": "recalibrate_trust_magnitude",
-          "contributor": "mbtiongson1",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-        }
-      ],
-      "trustMagnitude": 0.0,
-      "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3",
-      "apexGateStatus": {
-        "aGradedOriginsGte5": false,
-        "sourceTenureDaysGte180AorS": false,
-        "directNestedSuiteGte1": false,
-        "depth2OnlyReachableGte1": false,
-        "overallGradeS": false,
-        "apexPromotionPrSigned": false,
-        "crossOrgVerifier": null,
-        "systemWideCap": null
-      },
-      "type": "basic",
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "contractVersion": "gaia-public-v1"
-    },
-    {
       "id": "google-deepmind/alphafold-database-fetch-and-analyze",
       "name": "Alphafold-Database-Fetch-And-Analyze",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "computational-biology-workflows",
       "status": "awakened",
       "level": "1★",
@@ -59679,7 +58843,7 @@
       "id": "google-deepmind/alphagenome-single-variant-analysis",
       "name": "Alphagenome-Single-Variant-Analysis",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "computational-biology-workflows",
       "status": "awakened",
       "level": "1★",
@@ -59827,7 +58991,7 @@
       "id": "google-deepmind/chembl-database",
       "name": "Chembl-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "molecular-databases",
       "status": "awakened",
       "level": "1★",
@@ -59939,7 +59103,7 @@
       "id": "google-deepmind/clinical-trials-database",
       "name": "Clinical-Trials-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "clinical-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60051,7 +59215,7 @@
       "id": "google-deepmind/clinvar-database",
       "name": "Clinvar-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "clinical-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60163,7 +59327,7 @@
       "id": "google-deepmind/dbsnp-database",
       "name": "Dbsnp-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60275,7 +59439,7 @@
       "id": "google-deepmind/embl-ebi-ols",
       "name": "Embl-Ebi-Ols",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "pathway-ontology-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60424,7 +59588,7 @@
       "id": "google-deepmind/encode-ccres-database",
       "name": "Encode-Ccres-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60573,7 +59737,7 @@
       "id": "google-deepmind/ensembl-database",
       "name": "Ensembl-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -60716,7 +59880,7 @@
       "id": "google-deepmind/foldseek-structural-search",
       "name": "Foldseek-Structural-Search",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "protein-structure-analysis",
       "status": "awakened",
       "level": "1★",
@@ -60865,7 +60029,7 @@
       "id": "google-deepmind/gnomad-database",
       "name": "Gnomad-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61013,7 +60177,7 @@
       "id": "google-deepmind/gtex-database",
       "name": "Gtex-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61161,7 +60325,7 @@
       "id": "google-deepmind/human-protein-atlas-database",
       "name": "Human-Protein-Atlas-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "proteomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61310,7 +60474,7 @@
       "id": "google-deepmind/interpro-database",
       "name": "Interpro-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "proteomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61459,7 +60623,7 @@
       "id": "google-deepmind/jaspar-database",
       "name": "Jaspar-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61608,7 +60772,7 @@
       "id": "google-deepmind/literature-search-arxiv",
       "name": "Literature-Search-Arxiv",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "scientific-literature-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61720,7 +60884,7 @@
       "id": "google-deepmind/literature-search-biorxiv",
       "name": "Literature-Search-Biorxiv",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "scientific-literature-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61832,7 +60996,7 @@
       "id": "google-deepmind/literature-search-europepmc",
       "name": "Literature-Search-Europepmc",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "scientific-literature-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -61981,7 +61145,7 @@
       "id": "google-deepmind/literature-search-openalex",
       "name": "Literature-Search-Openalex",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "scientific-literature-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -62110,7 +61274,7 @@
       "id": "google-deepmind/ncbi-sequence-fetch",
       "name": "Ncbi-Sequence-Fetch",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -62259,7 +61423,7 @@
       "id": "google-deepmind/openfda-database",
       "name": "Openfda-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "clinical-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -62408,7 +61572,7 @@
       "id": "google-deepmind/opentargets-database",
       "name": "Opentargets-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "clinical-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -62557,7 +61721,7 @@
       "id": "google-deepmind/pdb-database",
       "name": "Pdb-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "protein-structure-analysis",
       "status": "awakened",
       "level": "1★",
@@ -62669,7 +61833,7 @@
       "id": "google-deepmind/protein-sequence-msa",
       "name": "Protein-Sequence-Msa",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "computational-biology-workflows",
       "status": "awakened",
       "level": "1★",
@@ -62775,7 +61939,7 @@
       "id": "google-deepmind/protein-sequence-similarity-search",
       "name": "Protein-Sequence-Similarity-Search",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "bioinformatic-sequence-analysis",
       "status": "awakened",
       "level": "1★",
@@ -62933,7 +62097,7 @@
       "id": "google-deepmind/pubchem-database",
       "name": "Pubchem-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "molecular-databases",
       "status": "awakened",
       "level": "1★",
@@ -63076,7 +62240,7 @@
       "id": "google-deepmind/pubmed-database",
       "name": "Pubmed-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "scientific-literature-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -63200,7 +62364,7 @@
       "id": "google-deepmind/pymol",
       "name": "Pymol",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "molecular-visualization",
       "status": "awakened",
       "level": "1★",
@@ -63337,7 +62501,7 @@
       "id": "google-deepmind/quickgo-database",
       "name": "Quickgo-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "pathway-ontology-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -63486,7 +62650,7 @@
       "id": "google-deepmind/reactome-database",
       "name": "Reactome-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "pathway-ontology-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -63629,7 +62793,7 @@
       "id": "google-deepmind/string-database",
       "name": "String-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "proteomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -63741,7 +62905,7 @@
       "id": "google-deepmind/ucsc-conservation-and-tfbs",
       "name": "Ucsc-Conservation-And-Tfbs",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -63890,7 +63054,7 @@
       "id": "google-deepmind/unibind-database",
       "name": "Unibind-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "genomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -64039,7 +63203,7 @@
       "id": "google-deepmind/uniprot-database",
       "name": "Uniprot-Database",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "proteomic-data-retrieval",
       "status": "awakened",
       "level": "1★",
@@ -64151,7 +63315,7 @@
       "id": "google-deepmind/uv",
       "name": "Uv",
       "contributor": "google-deepmind",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "computational-science-platform",
       "status": "awakened",
       "level": "1★",
@@ -64650,7 +63814,7 @@
       "id": "pexp13/sentiment-analysis",
       "name": "Sentiment Analysis",
       "contributor": "pexp13",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "sentiment-analysis",
       "status": "awakened",
       "level": "1★",
@@ -64849,7 +64013,7 @@
       "id": "sickn33/mcp-builder",
       "name": "sickn33 MCP Builder",
       "contributor": "sickn33",
-      "origin": true,
+      "origin": false,
       "genericSkillRef": "mcp-server-creation",
       "status": "awakened",
       "level": "1★",
@@ -65111,9 +64275,6 @@
       "gaia-research/cost",
       "gaia-research/fuse"
     ],
-    "gaiabot": [
-      "gaiabot/gaia-triage"
-    ],
     "garrytan": [
       "garrytan/academic-verify",
       "garrytan/archive-crawler",
@@ -65357,9 +64518,6 @@
       "langgenius/frontend-code-review",
       "langgenius/frontend-testing"
     ],
-    "laravel": [
-      "laravel/upgrade-laravel-v13"
-    ],
     "latent-spaces": [
       "latent-spaces/brag"
     ],
@@ -65378,9 +64536,6 @@
       "leonxlnx/stitch-skill",
       "leonxlnx/taste-skill",
       "leonxlnx/unlazy"
-    ],
-    "majiayu000": [
-      "majiayu000/edge-model-compression"
     ],
     "martin-stepanoski": [
       "martin-stepanoski/nielsen-heuristics-audit"
@@ -65502,8 +64657,7 @@
       "remotion-dev/remotion-multimedia",
       "remotion-dev/remotion-render",
       "remotion-dev/remotion-saas",
-      "remotion-dev/remotion-studio",
-      "remotion-dev/remotion-upgrade"
+      "remotion-dev/remotion-studio"
     ],
     "rico-favor": [
       "rico-favor/implement-with-discernment"

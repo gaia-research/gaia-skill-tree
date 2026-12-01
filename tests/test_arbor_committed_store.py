@@ -303,11 +303,22 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
     ("mattpocock/diagnosing-bugs", "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"),
 })
 
+# Pinned subjects whose canonical record was removed by a founder ruling. The
+# Arbor store is immutable history, so removal keeps the declaration, pin and
+# observations; replay projects the subject as canonical "missing" and
+# inapplicable. Nothing is deleted from the store.
+#   gaiabot/gaia-triage           HOLD-082 (#2527): `gaia dev rm`, not a skill;
+#                                 mbtiongson1/gaia-triage stays.
+REMOVED_SUBJECTS = frozenset({
+    ("gaiabot/gaia-triage", "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9"),
+})
+
 
 def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
     pins = {path.parent.relative_to(store["arbor"] / "pins").as_posix() for path in (store["arbor"] / "pins").rglob("*.json")}
     assert subjects(store["sources"]) <= pins
     seenChanged = set()
+    seenRemoved = set()
     for runtime in runtimes(store):
         applicability = runtime["applicability"]
         subject = (runtime["subject"]["id"], runtime["subject"]["contentSha256"])
@@ -319,6 +330,14 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
                 False,
                 "behavior-changed",
             ), runtime["subject"]
+        elif subject in REMOVED_SUBJECTS:
+            seenRemoved.add(subject)
+            with pytest.raises(ArborError):
+                canonicalSkillPath(subject[0], REPO)
+            assert (applicability["applicable"], applicability["canonical"]) == (
+                False,
+                "missing",
+            ), runtime["subject"]
         elif runtime["subject"]["id"] != "obra/receiving-code-review":
             assert applicability["applicable"] is True, runtime["subject"]
             expectedStatus = (
@@ -328,3 +347,4 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
             )
             assert applicability["instruction"]["status"] == expectedStatus, runtime["subject"]
     assert seenChanged == BEHAVIOR_CHANGED_SUBJECTS
+    assert seenRemoved == REMOVED_SUBJECTS

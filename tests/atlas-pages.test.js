@@ -120,6 +120,28 @@ test('Home is built from live data and withholds subjects that are not yet named
   hidden.forEach((id) => assert.ok(!(out.top + out.bottom).includes(id), id + ' must not be shown'));
 });
 
+// Founder ruling 2026-12-01: the Tree Explorer's drag turns the tree the way Yggdrasil in 3D reads,
+// and its wheel zooms on the 3D view's curve. The dossier's small tree keeps the older turn.
+test('the Tree Explorer drag and wheel follow Yggdrasil in 3D', () => {
+  const S = context(['atlas-scene.js']).GaiaAtlasScene;
+  const start = { yaw: 0, pitch: 0.08 };
+  const right = S.dragPose('explore', start, 100, 0);
+  const down = S.dragPose('explore', start, 0, 50);
+  assert.ok(right.yaw < 0, 'explore: dragging right turns the yaw negative');
+  assert.strictEqual(right.pitch, 0.08, 'a level drag leaves the pitch alone');
+  assert.ok(down.pitch > 0.08, 'explore: dragging down raises the pitch');
+  assert.strictEqual(S.dragPose('explore', start, 0, 5000).pitch, 0.5, 'pitch stays inside its range');
+  assert.strictEqual(S.dragPose('explore', start, 0, -5000).pitch, -0.35);
+  const mini = S.dragPose('mini', start, 100, 50);
+  assert.ok(mini.yaw > 0 && mini.pitch < 0.08, 'the dossier tree keeps the previous turn');
+  // Wheel: down moves away, up moves closer, in proportion to the delta, inside 0.6 to 3.
+  assert.ok(S.wheelZoom(1, 100) < 1 && S.wheelZoom(1, -100) > 1);
+  assert.ok(Math.abs(S.wheelZoom(1, 4) - 1) < Math.abs(S.wheelZoom(1, 40) - 1), 'a small delta zooms less');
+  assert.strictEqual(S.wheelZoom(1, 60), S.wheelZoom(1, 600), 'one event moves at most one step');
+  assert.strictEqual(S.wheelZoom(0.61, 1000), 0.6);
+  assert.strictEqual(S.wheelZoom(2.99, -1000), 3);
+});
+
 test('the committed pages match a fresh build', () => {
   const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/atlas/prerender.mjs'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(result.status, 0, result.stdout + result.stderr);

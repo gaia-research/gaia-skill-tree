@@ -26,7 +26,7 @@
   "title": "The Matt Pocock Engineering Discipline",
   "genericSkillRef": "engineering-discipline",
   "origin": true,
-  "description": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+  "description": "Engineering suite from mattpocock/skills: the skills Matt Pocock uses daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets, wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase design and review (codebase-design, domain-modeling, improve-codebase-architecture, code-review), issue triage, research, repository setup, routing between skills (ask-matt) and generated setup wizards (wizard).",
   "apexGateStatus": {
     "aGradedOriginsGte5": false,
     "sourceTenureDaysGte180AorS": true,
@@ -246,6 +246,12 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 102.5 -> 102.4, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-01T07:48:25Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Updated the named skill description. DEF-1 (#2527): description refreshed from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30) after six members joined in #2580; replaces the stale 'Removed from mattpocock/skills suite in v1.0.1' text. No rank, evidence or component change."
     }
   ],
   "suiteComponents": [
