@@ -302,6 +302,7 @@ _DOC_GLOBS = [
 ]
 _FORBIDDEN = [
     r"no star floor on Origin",
+    r"no star floor",
     r"a 1★ skill can be Origin",
     r"origins? counted in \*{0,2}fusion structure",
     r"Unique gates count origins in fusion structure",

@@ -119,8 +119,7 @@ For each component:
      ```bash
      grep -rl "genericSkillRef: <generic-id>$" registry/named/
      ```
-   - If bucket has no implementations, the incoming component will be its Origin once built.
-   - If bucket has implementations, Origin goes automatically to the highest merit (published level, then TM; ties all hold it). Do not set `origin` yourself.
+   - Origin is automatic (META.md §4.1). Only a named implementation published at 2★ or above that is not a support skill is eligible; among those, the highest merit holds it (published level, then TM; ties all hold it). A bucket with no eligible implementation has no Origin, so an incoming component below 2★ or marked as a support skill does not take it. Do not set `origin` yourself.
 3. If no matching generic capability exists:
    - Create a starless generic `basic` node:
      ```bash
