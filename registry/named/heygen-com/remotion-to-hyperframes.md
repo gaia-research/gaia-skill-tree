@@ -11,7 +11,7 @@ description: Port an existing Remotion (React) composition's source to HyperFram
   — one-way, Remotion-only. A passing Remotion mention, reference-only code, or "make
   something like my Remotion video" is a fresh build (/general-video). Unclear → /hyperframes.
 createdAt: '2026-09-07'
-updatedAt: '2026-11-09'
+updatedAt: '2026-11-30'
 title: The Framework Migrator
 timeline:
 - timestamp: '2026-09-06T17:23:08Z'
@@ -70,6 +70,12 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-30T07:17:58Z'
+  action: note
+  contributor: mbtiongson1
+  details: 'Marked as a support skill: rank 2★ is kept, but it can no longer hold
+    Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead
+    decision 2026-11-30 14:15 (#2527); rank preserved.'
 links:
   github: https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md
 evidence:
@@ -99,6 +105,7 @@ suiteRef: heygen-com/hyperframes
 trustMagnitude: 49.9
 overallTrustGrade: C
 trustMagnitudeInputHash: 3ffb6411d1d61e36d61220294597ce842a212c7a60ae759347fd56c4b7135389
+supportSkill: true
 ---
 
 ## Installation
