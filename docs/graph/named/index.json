@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -1987,18 +1987,6 @@
         "level": "1★",
         "status": "named",
         "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "registry-entry-audit": [
@@ -2778,9 +2766,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   },
@@ -12150,10 +12140,11 @@
         "genericSkillRef": "git-integration",
         "status": "named",
         "level": "2★",
-        "description": "Resolve in-progress git merge and rebase conflicts preserving both intents with automated checks.",
+        "description": "Archived upstream reference for resolving in-progress Git merge and rebase conflicts while preserving both intents and running project checks. Removed from the upstream plugin in v1.3.0; not installable as a skill.",
         "title": "Resolving Merge Conflicts",
+        "installable": false,
         "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md"
+          "github": "https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md"
         },
         "evidence": [
           {
@@ -12187,7 +12178,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-11-30",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:01:24Z",
@@ -12288,6 +12279,32 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-11-30T07:51:25Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-30T07:51:28Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description. Founder decision #2527 HOLD-053: upstream now keeps an archived document only. Historical source retained: the GitHub link is pinned to the last verified upstream SKILL.md (commit 153fc1b93, immediately before the v1.3.0 removal in daa01d8aa)."
+          },
+          {
+            "timestamp": "2026-11-30T07:51:31Z",
+            "action": "installation_updated",
+            "contributor": "mbtiongson1",
+            "details": "Replaced ## Installation section from /tmp/claude-rev/rmc-install.md Founder decision #2527 HOLD-053: upstream now keeps an archived document only. Historical source retained: the GitHub link is pinned to the last verified upstream SKILL.md (commit 153fc1b93, immediately before the v1.3.0 removal in daa01d8aa)."
+          },
+          {
+            "timestamp": "2026-11-30T07:51:33Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "Founder decision #2527 HOLD-053: freeze at 2★, historical source retained. Upstream removed the plugin skill in v1.3.0 and retains an archived reference guide, not an installable replacement: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/docs/engineering/resolving-merge-conflicts.md"
           }
         ],
         "trustMagnitude": 41.0,
@@ -12304,7 +12321,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "installBody": "This skill is included in the Matt Pocock skills suite. It is highly recommended to install the full suite to enable cross-skill context sharing.\n\n```bash\nnpx skills@latest add mattpocock/skills\n```\n\nNo additional setup required beyond the main suite installation.",
+        "installBody": "This registry entry is frozen and is not installable as a skill. Upstream removed the skill from the plugin in v1.3.0 and keeps an [archived reference guide](https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/docs/engineering/resolving-merge-conflicts.md) for the historical merge and rebase conflict workflow.",
         "role": "variant",
         "branch": "standard",
         "rank": 2,
@@ -15230,6 +15247,7 @@
         "description": "Infrastructure-first security audit focusing on secrets archaeology, dependency supply chain, and CI/CD security. Includes OWASP Top 10, STRIDE threat modeling, and active verification with daily (zero-noise) and monthly (comprehensive) scan modes.",
         "title": "Chief Security Officer Mode",
         "catalogRef": "garrytan-cso",
+        "installable": false,
         "tags": [
           "security",
           "infrastructure",
@@ -15238,7 +15256,7 @@
           "cso"
         ],
         "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md"
+          "github": "https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md"
         },
         "evidence": [
           {
@@ -15268,7 +15286,7 @@
           }
         ],
         "createdAt": "2026-05-12",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-11-30",
         "timeline": [
           {
             "timestamp": "2026-06-03T05:51:31Z",
@@ -15372,6 +15390,20 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-29T19:50:41Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md"
+          },
+          {
+            "timestamp": "2026-11-29T19:51:19Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "previousValue": null,
+            "newValue": null,
+            "details": "Founder decision #2527 HOLD-050: freeze at 2★ on the last verified upstream copy in gstack v1.91.318.0 (skill v3.0.0). The recorded main path is gone; retain https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md as historical source."
           }
         ],
         "suiteRef": "garrytan/gstack",
@@ -20991,7 +21023,7 @@
           }
         ],
         "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-11-30",
         "timeline": [
           {
             "timestamp": "2026-11-02T21:53:49Z",
@@ -21010,6 +21042,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 9.76, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-29T19:48:51Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 2★ to 1★"
           }
         ],
         "trustMagnitude": 9.76,
@@ -32531,6 +32569,102 @@
         }
       },
       {
+        "id": "yylo-dev/plan-ledger-tasks-yylo",
+        "name": "plan-ledger-tasks-yylo",
+        "contributor": "yylo-dev",
+        "origin": false,
+        "genericSkillRef": "project-management",
+        "status": "named",
+        "level": "2★",
+        "description": "Create a concise Product Development Requirement and one or more implementation-sized YYLO Ledger tasks when the user explicitly asks to plan or register work.",
+        "title": "Plan Ledger Tasks Yylo",
+        "links": {
+          "github": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-11-03",
+            "type": "github-stars-own",
+            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
+            "stars": 1
+          },
+          {
+            "source": "https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-11-30",
+            "type": "proxy-containment",
+            "notes": "Founder #2527 HOLD-005; external collection contains the credited yylo-dev v2.0.1 planning workflow. 50,557 repository stars observed 2026-11-29 UTC; inclusion, not demonstrated skill usage.",
+            "externalStars": 50557,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-11-03",
+        "updatedAt": "2026-11-30",
+        "timeline": [
+          {
+            "timestamp": "2026-11-02T21:55:10Z",
+            "action": "add",
+            "contributor": "mbtiongson1",
+            "details": "Added named skill yylo-dev/plan-ledger-tasks-yylo"
+          },
+          {
+            "timestamp": "2026-11-02T22:02:31Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-11-02T22:16:28Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-30T07:38:58Z",
+            "action": "evidence_added",
+            "contributor": "mbtiongson1",
+            "details": "Added evidence from https://github.com/sickn33/agentic-awesome-skills/blob/ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b/skills/plan-ledger-tasks-yylo/SKILL.md (type: proxy-containment)"
+          },
+          {
+            "timestamp": "2026-11-30T07:54:41Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 0.0 -> 40.45, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "trustMagnitude": 40.45,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "4c36b6ee20542e3cc07f9dd1b58880d274c94d52df1f6ab3cb860ed23f9df7ec",
+        "type": "fusion",
+        "installBody": "Add installation instructions here.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
         "id": "ruvnet/github-project-management",
         "name": "GitHub Project Management",
         "contributor": "ruvnet",
@@ -32604,81 +32738,6 @@
         },
         "type": "fusion",
         "role": "variant",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "yylo-dev/plan-ledger-tasks-yylo",
-        "name": "plan-ledger-tasks-yylo",
-        "contributor": "yylo-dev",
-        "origin": false,
-        "genericSkillRef": "project-management",
-        "status": "named",
-        "level": "1★",
-        "description": "Create a concise Product Development Requirement and one or more implementation-sized YYLO Ledger tasks when the user explicitly asks to plan or register work.",
-        "title": "Plan Ledger Tasks Yylo",
-        "links": {
-          "github": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
-            "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 1
-          }
-        ],
-        "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
-        "timeline": [
-          {
-            "timestamp": "2026-11-02T21:55:10Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill yylo-dev/plan-ledger-tasks-yylo"
-          },
-          {
-            "timestamp": "2026-11-02T22:02:31Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/yylo-dev/yylo-skills/blob/main/skills/plan-ledger-tasks-yylo/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-11-02T22:16:28Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "b843657051e7f1edcaa566c9fcb784e4f5db4cdf604e0ca8dd7da14b7462c0e7",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
         "branch": "standard",
         "rank": 1,
         "rankWord": "Awakened",
@@ -50783,181 +50842,6 @@
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
-      },
-      {
-        "id": "mbtiongson1/gaia-integrity",
-        "name": "Gaia Integrity",
-        "contributor": "mbtiongson1",
-        "origin": true,
-        "genericSkillRef": "registry-curation",
-        "status": "named",
-        "level": "1★",
-        "description": "Validates the structural integrity of the registry — checking schema compliance, detecting duplicate IDs, verifying cross-references, and reporting any inconsistencies that would break build or generation.",
-        "title": "The Schema Sentinel",
-        "tags": [
-          "registry-curation",
-          "integrity",
-          "validation",
-          "schema"
-        ],
-        "links": {
-          "github": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md"
-        },
-        "createdAt": "2026-05-27",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-05-26T16:37:00Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill mbtiongson1/gaia-integrity"
-          },
-          {
-            "timestamp": "2026-06-01T15:13:08Z",
-            "action": "demote",
-            "contributor": "unknown",
-            "details": "Calibrated level from 3★ to 2★"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:42Z",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-20T06:31:34Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
-          },
-          {
-            "timestamp": "2026-08-29T17:15:55Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "345367cc1e231782d259170040976560761f75ff2e5e6eae68c0f6a93b36d9be",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "origin",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 120.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 6,
-          "maxDepth": 2,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "mbtiongson1/gaia-wiki-sync",
-        "name": "Gaia Wiki Sync",
-        "contributor": "mbtiongson1",
-        "origin": true,
-        "genericSkillRef": "registry-curation",
-        "status": "named",
-        "level": "1★",
-        "description": "Synchronizes the Gaia project wiki with the current registry state — updating skill pages, contributor profiles, and changelog entries to reflect the latest approved changes.",
-        "title": "The Wiki Keeper",
-        "tags": [
-          "documentation",
-          "wiki",
-          "sync"
-        ],
-        "links": {
-          "github": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md"
-        },
-        "createdAt": "2026-05-27",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-05-26T16:36:59Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill mbtiongson1/gaia-wiki-sync"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:42Z",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-20T06:31:34Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
-          },
-          {
-            "timestamp": "2026-08-29T17:15:55Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "5863c950576648c1bbaedbc5e11936d88a45449679d65f66eb3ebd9f9b733eea",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "origin",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 120.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 6,
-          "maxDepth": 2,
-          "nestedSuiteCount": 0
-        }
       }
     ],
     "registry-health-scan": [
@@ -59335,6 +59219,155 @@
         }
       }
     ],
+    "x-twitter-automation": [
+      {
+        "id": "xquik-dev/hermes-tweet",
+        "name": "Hermes Tweet",
+        "contributor": "xquik-dev",
+        "origin": true,
+        "genericSkillRef": "x-twitter-automation",
+        "status": "named",
+        "level": "2★",
+        "description": "Installable Hermes Agent skill and plugin for X/Twitter search, reply reading, user lookup, monitoring, follower export, and approval-gated write actions.",
+        "title": "Hermes Tweet",
+        "tags": [
+          "x-twitter",
+          "twitter",
+          "social-automation",
+          "hermes-agent",
+          "monitoring"
+        ],
+        "links": {
+          "github": "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
+          "docs": "https://docs.xquik.com/guides/hermes-tweet"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/Xquik-dev/hermes-tweet",
+            "evaluator": "kriptoburak",
+            "date": "2026-05-15",
+            "notes": "Hermes Tweet provides an installable Hermes Agent X/Twitter skill and plugin for searching tweets, reading replies, looking up users, monitoring tweets, exporting followers, and gating post, reply, and DM actions. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
+            "type": "repo",
+            "commits": 439,
+            "contributors": 2,
+            "trustNumber": 70.0
+          },
+          {
+            "source": "https://www.youtube.com/watch?v=8VJKkftUY3M",
+            "evaluator": "unknown",
+            "date": "2026-06-20",
+            "type": "social-signal",
+            "trustNumber": 78.0,
+            "grade": "B",
+            "notes": "I Gave an AI Agent Full Control of My Twitter — Nick Puru AI Automation, 35K views; covers Hermes Agent + Twitter/X automation using the hermes-tweet plugin pattern (verified 2026-06-20)",
+            "views": 35000,
+            "sourceStartedAt": "2025-01-01"
+          }
+        ],
+        "createdAt": "2026-05-15",
+        "updatedAt": "2026-11-30",
+        "timeline": [
+          {
+            "timestamp": "2026-06-14T12:33:03Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/Xquik-dev/hermes-tweet as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:21Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T10:36:26Z",
+            "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:39Z",
+            "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:45Z",
+            "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T16:59:34Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=8VJKkftUY3M (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T16:59:34Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Graded evidence from https://www.youtube.com/watch?v=8VJKkftUY3M as B (trustNumber: 78.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T17:13:04Z",
+            "details": "TM 6.12 -> 42.47, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-20T06:31:38Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Level updated from 4★ to 3★ per G7 final rankings calibration."
+          },
+          {
+            "timestamp": "2026-09-05T00:00:00Z",
+            "action": "demote",
+            "author": "mbtiongson1",
+            "notes": "Demoted from 3★ to 1★ Awakened (status is awakened; 2★+ requires status: named per CONTEXT.md) (#1699)",
+            "previousValue": "3★",
+            "newValue": "1★"
+          },
+          {
+            "timestamp": "2026-11-29T20:19:29Z",
+            "action": "name",
+            "contributor": "mbtiongson1",
+            "details": "Promoted from awakened to named. Founder decision #2527 HOLD-022: restore the verified skill as Named with xquik-dev attribution; the prior demotion in #1699 corrected Awakened status, not upstream liveness."
+          },
+          {
+            "timestamp": "2026-11-29T20:19:43Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
+          }
+        ],
+        "trustMagnitude": 42.47,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "role": "origin",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 200.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 10,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "rag-pipeline": [
       {
         "id": "yonatangross/rag-retrieval",
@@ -64946,131 +64979,6 @@
       "rankWord": "Awakened",
       "medallion": "◇",
       "contractVersion": "gaia-public-v1"
-    },
-    {
-      "id": "xquik-dev/hermes-tweet",
-      "name": "Hermes Tweet",
-      "contributor": "xquik-dev",
-      "origin": true,
-      "genericSkillRef": "x-twitter-automation",
-      "status": "awakened",
-      "level": "1★",
-      "description": "Installable Hermes Agent skill and plugin for X/Twitter search, reply reading, user lookup, monitoring, follower export, and approval-gated write actions.",
-      "tags": [
-        "x-twitter",
-        "twitter",
-        "social-automation",
-        "hermes-agent",
-        "monitoring"
-      ],
-      "links": {
-        "github": "https://github.com/Xquik-dev/hermes-tweet/blob/master/skills/hermes-tweet/SKILL.md",
-        "docs": "https://docs.xquik.com/guides/hermes-tweet"
-      },
-      "evidence": [
-        {
-          "class": "B",
-          "source": "https://github.com/Xquik-dev/hermes-tweet",
-          "evaluator": "kriptoburak",
-          "date": "2026-05-15",
-          "notes": "Hermes Tweet provides an installable Hermes Agent X/Twitter skill and plugin for searching tweets, reading replies, looking up users, monitoring tweets, exporting followers, and gating post, reply, and DM actions. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-          "type": "repo",
-          "commits": 439,
-          "contributors": 2,
-          "trustNumber": 70.0
-        },
-        {
-          "source": "https://www.youtube.com/watch?v=8VJKkftUY3M",
-          "evaluator": "unknown",
-          "date": "2026-06-20",
-          "type": "social-signal",
-          "trustNumber": 78.0,
-          "grade": "B",
-          "notes": "I Gave an AI Agent Full Control of My Twitter — Nick Puru AI Automation, 35K views; covers Hermes Agent + Twitter/X automation using the hermes-tweet plugin pattern (verified 2026-06-20)",
-          "views": 35000,
-          "sourceStartedAt": "2025-01-01"
-        }
-      ],
-      "createdAt": "2026-05-15",
-      "updatedAt": "2026-06-21",
-      "timeline": [
-        {
-          "timestamp": "2026-06-14T12:33:03Z",
-          "action": "evidence_graded",
-          "contributor": "unknown",
-          "details": "Re-graded evidence from https://github.com/Xquik-dev/hermes-tweet as B (trustNumber: 70.0)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-18T11:27:21Z",
-          "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T10:36:26Z",
-          "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:19:39Z",
-          "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:26:45Z",
-          "details": "TM 0.0 -> 6.12, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "timestamp": "2026-06-19T16:59:34Z",
-          "action": "evidence_added",
-          "contributor": "unknown",
-          "details": "Added evidence from https://www.youtube.com/watch?v=8VJKkftUY3M (type: social-signal)"
-        },
-        {
-          "timestamp": "2026-06-19T16:59:34Z",
-          "action": "evidence_graded",
-          "contributor": "unknown",
-          "details": "Graded evidence from https://www.youtube.com/watch?v=8VJKkftUY3M as B (trustNumber: 78.0)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T17:13:04Z",
-          "details": "TM 6.12 -> 42.47, grade ungraded -> C (direct edit -- CLI gap)"
-        },
-        {
-          "timestamp": "2026-06-20T06:31:38Z",
-          "action": "demote",
-          "contributor": "mbtiongson1",
-          "details": "Level updated from 4★ to 3★ per G7 final rankings calibration."
-        },
-        {
-          "timestamp": "2026-09-05T00:00:00Z",
-          "action": "demote",
-          "author": "mbtiongson1",
-          "notes": "Demoted from 3★ to 1★ Awakened (status is awakened; 2★+ requires status: named per CONTEXT.md) (#1699)",
-          "previousValue": "3★",
-          "newValue": "1★"
-        }
-      ],
-      "trustMagnitude": 42.47,
-      "overallTrustGrade": "C",
-      "trustMagnitudeInputHash": "82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74",
-      "apexGateStatus": {
-        "aGradedOriginsGte5": false,
-        "sourceTenureDaysGte180AorS": false,
-        "directNestedSuiteGte1": false,
-        "depth2OnlyReachableGte1": false,
-        "overallGradeS": false,
-        "apexPromotionPrSigned": false,
-        "crossOrgVerifier": null,
-        "systemWideCap": null
-      },
-      "type": "fusion",
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "contractVersion": "gaia-public-v1"
     }
   ],
   "byContributor": {
@@ -65526,11 +65434,9 @@
       "mbtiongson1/gaia-curation-review",
       "mbtiongson1/gaia-docs-sync",
       "mbtiongson1/gaia-draft-curate",
-      "mbtiongson1/gaia-integrity",
       "mbtiongson1/gaia-meta-audit",
       "mbtiongson1/gaia-preview",
       "mbtiongson1/gaia-triage",
-      "mbtiongson1/gaia-wiki-sync",
       "mbtiongson1/graphify-triage"
     ],
     "mksglu": [

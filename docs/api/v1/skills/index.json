@@ -1067,8 +1067,8 @@
     }
   ],
   "page": 1,
-  "totalPages": 7,
-  "totalSkills": 349,
+  "totalPages": 8,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -3060,18 +3060,6 @@
         "level": "1★",
         "status": "named",
         "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "registry-entry-audit": [
@@ -3851,9 +3839,11 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   }

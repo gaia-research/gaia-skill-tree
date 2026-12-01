@@ -189,3 +189,142 @@ def test_list_support_skills_reads_the_named_index(tmp_path, capsys):
     meta_list_command(args)
     rows = json.loads(capsys.readouterr().out)
     assert [(r["id"], r["supportSkill"]) for r in rows] == [("a/x", True)]
+
+
+# ----------------------------------------------------------- the calibrate gate
+
+
+def _gatePool(monkeypatch, support):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: 150.0)
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: "A")
+    extra = {"supportSkill": True} if support else {}
+    skill = _named("alice/helper", "g", "3★", 150.0, "A", **extra)
+    return skill, {"alice/helper": skill}
+
+
+def test_unique_gate_names_the_support_mark_instead_of_asking_for_evidence(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    skill, pool = _gatePool(monkeypatch, support=False)
+    _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+
+    skill, pool = _gatePool(monkeypatch, support=True)
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "support skill" in error.message
+    assert "support skills never hold Origin" in error.message
+    assert "Unique 4★+ path is closed" in error.message
+    assert "Add the missing evidence" not in error.fix
+    assert "Evidence cannot change this" in error.fix
+    assert "--support-skill false" in error.fix
+
+
+def test_a_support_skill_already_at_4_stars_keeps_its_rank_with_a_warning(monkeypatch, capsys):
+    from gaia_cli.commands.dev.helpers import _preflight_star_gate
+
+    skill, pool = _gatePool(monkeypatch, support=True)
+    skill["level"] = "4★"
+    _preflight_star_gate("alice/helper", skill, "4★", ".", mergedMap=pool, originPool=pool)
+    err = capsys.readouterr().err
+    assert "Re-calibrating at the same level anyway" in err
+    assert "support skills never hold Origin" in err
+
+
+def test_support_skills_filter_implies_named_and_lists_every_status(tmp_path, capsys):
+    registry = tmp_path / "registry"
+    (registry / "nodes").mkdir(parents=True)
+    (registry / "nodes" / "g.json").write_text(json.dumps({"id": "g", "name": "G"}), encoding="utf-8")
+    (registry / "named-skills.json").write_text(json.dumps({
+        "buckets": {"g": [
+            {"id": "a/x", "name": "X", "level": "2★", "status": "named", "supportSkill": True},
+            {"id": "b/y", "name": "Y", "level": "2★", "status": "named"},
+        ]},
+        "awaitingClassification": [
+            {"id": "c/z", "name": "Z", "level": "1★", "status": "awakened",
+             "genericSkillRef": "g", "supportSkill": True},
+            {"id": "d/w", "name": "W", "level": "1★", "status": "awakened", "genericSkillRef": "g"},
+        ],
+    }), encoding="utf-8")
+
+    def listed(**kw):
+        base = dict(registry=str(tmp_path), named=False, generic=False, support_skills=True,
+                    json=True, description=False, level=False, contributor=False,
+                    evidence=False, extra=None)
+        base.update(kw)
+        meta_list_command(SimpleNamespace(**base))
+        return json.loads(capsys.readouterr().out)
+
+    expected = [("a/x", "named", "g"), ("c/z", "awakened", "g")]
+    # Without --named the filter used to fall through to the whole generic catalog.
+    for kw in ({}, {"named": True}, {"generic": True}):
+        rows = listed(**kw)
+        assert [(r["id"], r["status"], r["genericSkillRef"]) for r in rows] == expected, kw
+        assert all(r["kind"] == "named" and r["supportSkill"] is True for r in rows)
+
+    meta_list_command(SimpleNamespace(registry=str(tmp_path), named=False, generic=False,
+                                      support_skills=True, json=False, description=False,
+                                      level=False, contributor=False, evidence=False, extra=None))
+    out = capsys.readouterr().out
+    assert "/c/z - Z [support skill: never Origin] [awakened]" in out
+
+    # Without the filter, --named keeps listing only the bucketed records.
+    rows = listed(named=True, support_skills=False)
+    assert [r["id"] for r in rows] == ["a/x", "b/y"]
+
+
+def test_a_new_named_skill_body_states_the_origin_eligibility_rule(tmp_path):
+    from gaia_cli.name import promote_to_named
+
+    skill = {"id": "framework-upgrade", "name": "Helper", "description": "Upgrades a framework in place."}
+    text = Path(promote_to_named(skill, "alice", "helper", str(tmp_path))).read_text(encoding="utf-8")
+    assert "highest-merit eligible implementation" in text
+    assert "not a support skill" in text and "has no Origin" in text
+
+
+def _suitePool(monkeypatch, *records):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: s.get("trustMagnitude", 0.0))
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: s.get("overallTrustGrade"))
+    suite = _named("alice/suite", "suite-g", "4★", 300.0, "S", suiteComponents=["alice/helper", "g2"])
+    pool = {r["id"]: r for r in (suite, *records)}
+    return suite, pool
+
+
+def test_suite_ultimate_gate_says_support_components_never_hold_origin(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    helper = _named("alice/helper", "g", "3★", 80.0, "B")
+    suite, pool = _suitePool(monkeypatch, helper)
+    # Unmarked, alice/helper holds Origin in g and the 5★ Ultimate gate passes.
+    _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+
+    helper["supportSkill"] = True
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "alice/helper is a support component" in error.message
+    assert "support components never hold Origin, so they cannot satisfy this requirement" in error.message
+    assert "only a non-support suiteComponent of the proposer that holds its bucket's Origin can" in error.message
+    assert "Add the missing evidence" not in error.fix
+    assert "Evidence on a support component cannot meet the component-Origin requirement" in error.fix
+    assert "--support-skill false" in error.fix
+
+
+def test_suite_gate_with_a_non_support_candidate_points_at_it(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    helper = _named("alice/helper", "g", "3★", 80.0, "B", supportSkill=True)
+    # alice's implementation of generic component g2 is not support, but bob outranks it.
+    other = _named("alice/other", "g2", "2★", 30.0, "C")
+    rival = _named("bob/better", "g2", "3★", 90.0, "B")
+    suite, pool = _suitePool(monkeypatch, helper, other, rival)
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "alice/helper is a support component" in error.message
+    assert error.fix.startswith("Support components never count.")
+    assert "non-support suiteComponents" in error.fix

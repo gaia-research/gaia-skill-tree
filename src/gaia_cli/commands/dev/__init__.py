@@ -142,7 +142,8 @@ class DevCommand(Command):
         dev_list.add_argument(
             "--support-skills",
             action="store_true",
-            help="With --named, list only support skills (rank kept, never Origin; META.md §4.1)",
+            help="List only support skills, whatever their status (implies --named; rank kept, never "
+            "Origin; META.md §4.1)",
         )
         dev_list.add_argument(
             "--description", action="store_true", help="Include skill descriptions"

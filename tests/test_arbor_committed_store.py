@@ -307,17 +307,18 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
 def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
     pins = {path.parent.relative_to(store["arbor"] / "pins").as_posix() for path in (store["arbor"] / "pins").rglob("*.json")}
     assert subjects(store["sources"]) <= pins
+    seenChanged = set()
     for runtime in runtimes(store):
         applicability = runtime["applicability"]
         subject = (runtime["subject"]["id"], runtime["subject"]["contentSha256"])
         if subject in BEHAVIOR_CHANGED_SUBJECTS:
-            # Either side of the landing order is a valid state: still equivalent
-            # (the ruled change is not on this tree yet) or, once it lands,
+            seenChanged.add(subject)
+            # Both ruled changes have landed (#2580, #2581): the old pins are
             # exactly inapplicable and behavior-changed. Nothing else passes.
-            assert (applicability["applicable"], applicability["canonical"]) in {
-                (True, "behavior-equivalent"),
-                (False, "behavior-changed"),
-            }, runtime["subject"]
+            assert (applicability["applicable"], applicability["canonical"]) == (
+                False,
+                "behavior-changed",
+            ), runtime["subject"]
         elif runtime["subject"]["id"] != "obra/receiving-code-review":
             assert applicability["applicable"] is True, runtime["subject"]
             expectedStatus = (
@@ -326,3 +327,4 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
                 else "baseline-observed"
             )
             assert applicability["instruction"]["status"] == expectedStatus, runtime["subject"]
+    assert seenChanged == BEHAVIOR_CHANGED_SUBJECTS
