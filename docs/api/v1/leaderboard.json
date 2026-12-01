@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T08:53:04Z",
+  "generatedAt": "2026-11-30T09:22:50Z",
   "distribution": {
-    "total": 354,
+    "total": 353,
     "S": 3,
     "A": 51,
     "B": 55,
     "C": 238,
-    "ungraded": 7,
+    "ungraded": 6,
     "floor": 0,
     "up": 2
   },
@@ -4441,18 +4441,6 @@
       "branch": "standard"
     },
     {
-      "id": "cis2042/product-design-harness",
-      "trustMagnitude": 9.76,
-      "grade": "ungraded",
-      "level": "1★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 9.76
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
       "id": "jpoutrin/create-plugin",
       "trustMagnitude": 7.14,
       "grade": "ungraded",
@@ -6469,18 +6457,6 @@
       }
     ],
     "registry-curation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
       {
         "origin": true,
         "level": "1★",

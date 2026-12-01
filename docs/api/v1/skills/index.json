@@ -3060,18 +3060,6 @@
         "level": "1★",
         "status": "named",
         "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "registry-entry-audit": [
