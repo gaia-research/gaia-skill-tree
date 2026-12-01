@@ -810,6 +810,15 @@ Frozen skills are checked before every write and refused if frozen.
 - **#2600** rename (closes #2592): accepted. Its TM-equality refusal blocks the gsd move until the lineage declaration lands, which is correct. Arbor: only `gsd-build/gsd-ship` is pinned among this sprint's rename targets (trailhq/graft and jpoutrin are not); re-pinning under the new id via `gaia dev arbor pin` is decided at execution. `skill-trees/gsd-build/` handling decided at execution.
 - pi queue: #2601 (with #2598), then #2600, after #2596.
 
+### Lead decisions 2026-12-01 16:00–16:20 PST — #2602, #2597 review, #2599
+
+- **#2602** `review/meta/dec01-packet-dispositions` (stacked on #2579, head `b19016a01`): HOLD-017, HOLD-082, HOLD-001 removed (`gaia dev rm`, 58ce323de method; `docs/u/{gaiabot,laravel,majiayu000}` dropped by the generator; Arbor `gaiabot/gaia-triage` runtime now "missing", history kept, `arbor check` passes); K-Dense: pytorch-lightning, qiskit 1★→2★ (C); scanpy, stable-baselines3, transformers 1★→3★ (B, blobs verified @4c84072); rdkit, scvi-tools stay 1★; HOLD-002 executed (102 stars, TM 13.31→35.3 C, stored 2★ unchanged); DEF-1 description refreshed. `build_docs --check` 0, parity 26 passed, validate passed, 28 frozen identical. The agent hit the 5-hour usage limit mid-run; the Lead waited for the reset (16:10) and resumed it (no quota circumvention).
+  - **Held for the founder:** deepchem, pymc, torch-geometric (grade A) fail the META §2.4 usage gate for 4★; the card named no fallback, and the dev-calibrate playbook sends a failed 4★ gate to the review packet. They stay 1★. Card on `http://127.0.0.1:8765/followups.html`.
+  - Accepted: full `registry/embeddings.json` regeneration (catches older drift; unchanged vectors byte-identical; whichever rename PR lands later re-runs `gaia dev embed`). `registry/real-skills.json` (tracked despite being Class P/gitignored) keeps a dangling `promotedNamedSkillId` for the removed Laravel record; nothing reads it; left.
+- **#2597** review (independent Claude, FAIL): F1 page claim refuted (it read the unloaded `named-skills.js`); F1 generator edge accepted and fixed (`originFirstSortKey` = Origin first, then rank, id; no committed bucket reorders); F2 renamed to `listedFirst*`; F3 moot; F4, F6 fixed; F5 refuted (ruling at `3469dda8f`), citation now names the CAMPAIGN section; F7 filename kept. §6.1 scoped to the index and Flow view: the By capability view can diverge only in latent cases; making it Origin-first changes visible behaviour, so it is a founder card on `followups.html`. Re-review running.
+- **#2599** now removes `named-skills.js`, `plaque-reveal.js` (both unloaded) and their test, and rewrites the stale Skill Explorer guidance in CLAUDE.md § Known Frontend Issues, `docs/agents/frontend-known-issues.md` and the skills surface spec. No rendered diff. Under independent review.
+- pi on #2596 running since 15:29 with no output; restart if still empty at ~16:30.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
