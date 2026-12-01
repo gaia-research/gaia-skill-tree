@@ -621,11 +621,14 @@ def install_suite(suite_id: str, registry_path: str, visited: set[str] | None = 
     if meta.get("links", {}).get("github"):
         root_attempted = True
         root_ok = _install_single(sid, meta, registry_path, visited, location=location)
-        if root_ok:
-            from gaia_cli.support import install_support_components
-            root_ok = install_support_components(sid, registry_path, location=location)
         if not root_ok:
             failed.append(sid)
+    # Support pieces attach to the suite root itself (HOLD-047), so they install
+    # even when the capstone has no installable source of its own.
+    if root_ok:
+        from gaia_cli.support import install_support_components
+        if not install_support_components(sid, registry_path, location=location):
+            failed.append(f"{sid} (support pieces)")
 
     total = len(components) + (1 if root_attempted else 0)
     achieved = success_count + (1 if root_attempted and root_ok else 0)
@@ -686,6 +689,11 @@ def uninstall_skill(skill_id):
     ]
 
     if not matches:
+        # A suite root with no source of its own has no manifest entry, but its
+        # support pieces (HOLD-047) still hold a receipt naming it as a target.
+        if "/" in skill_id and releaseSupportOnly(skill_id):
+            print(f"Uninstalled support pieces for: {skill_id}")
+            return True
         print(f"Skill {skill_id} is not installed.")
         return False
 
@@ -722,6 +730,22 @@ def uninstall_skill(skill_id):
         print(f"Warning: could not clean up support components for {target_id}: {exc}", file=sys.stderr)
     print(f"Uninstalled: {target_id}")
     return True
+
+
+def releaseSupportOnly(targetId: str) -> bool:
+    """Release ``targetId``'s support receipts in every location; True if any held it."""
+    from gaia_cli.support import _read_receipts, _support_receipt_path, uninstall_target_support
+    released = False
+    for location in ("local", "global"):
+        try:
+            if not _support_receipt_path(location).exists():
+                continue
+            if any(targetId in entry.get("targets", []) for entry in _read_receipts(location)["installed"]):
+                uninstall_target_support(targetId, location=location)
+                released = True
+        except (OSError, ValueError) as exc:
+            print(f"Warning: could not clean up support components for {targetId}: {exc}", file=sys.stderr)
+    return released
 
 
 def list_available(registry_path):

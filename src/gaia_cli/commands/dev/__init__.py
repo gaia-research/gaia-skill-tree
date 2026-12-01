@@ -75,7 +75,7 @@ Registry development commands (requires Verifier authorization):
   gaia dev split <source> <target1> <target2>... [--yes]
   gaia dev rename <old_id> <new_id>
   gaia dev calibrate <skill_id> <level>
-  gaia dev rm <skill_id> [--yes]
+  gaia dev rm <skill_id> [--with-support] [--yes]
   gaia dev link <target> <prereqs> [--reset]
   gaia dev reclassify <skill_id> <new_type>
   gaia dev update-named <skill_id> [--status <status>] [--generic-ref <ref>]
@@ -92,6 +92,9 @@ Registry development commands (requires Verifier authorization):
   gaia dev arbor pin <skill_id> [--content-sha256 HEX] [--from-git REV]
   gaia dev arbor observe-instruction <skill_id> --content-sha256 HEX --commit SHA [--expect-sha256 HEX]
   gaia dev arbor upstream-check --record
+  gaia dev support migrate <named_id> --supports a,b [--pin URL] --reason ... [--yes]
+  gaia dev support add <piece_id> --name ... --supports a,b --pin URL --reason ... [--yes]
+  gaia dev support rm <piece_id> --reason ... [--yes]
 
 Read-only (no Verifier required):
   gaia dev list
@@ -100,6 +103,7 @@ Read-only (no Verifier required):
   gaia dev validate [--intake] [--meta-sync] [--allow-missing-index]
   gaia dev arbor check [record.json]
   gaia dev arbor upstream-check          # report-only; network
+  gaia dev support list [--target <named_id>] [--json]
   gaia dev frontier match --lead <lead.json> [--top N] [--repo-root <dir>]
   gaia dev frontier dedupe --lead <lead.json> [--repo-root <dir>] [--fail-on-duplicate]
   gaia dev frontier meta-validate --record <record.json> --receipt <receipt.json> [--request <request.json>] [--artifact-root <dir>]
@@ -462,6 +466,9 @@ class DevCommand(Command):
             help="ISO 8601 date-time for the stage event (defaults to now)",
         )
 
+        from gaia_cli.commands.dev.supportCmd import addSupportParser
+        addSupportParser(dev_sub)
+
         dev_arbor = dev_sub.add_parser(
             "arbor",
             help="Import, validate, and replay declaration-first Arbor sidecar records",
@@ -697,6 +704,12 @@ class DevCommand(Command):
         _add_build_flags(dev_rm, "removing")
         dev_rm.add_argument(
             "--yes", "-y", "--y", action="store_true", help="Skip confirmation prompt"
+        )
+        dev_rm.add_argument(
+            "--with-support",
+            action="store_true",
+            help="Named-skill removal only: also remove support pieces whose only "
+                 "supported skill is this one (otherwise the removal is refused)",
         )
 
         dev_link = dev_sub.add_parser("link", help="Link skills by adding prerequisites")
@@ -1296,10 +1309,16 @@ class DevCommand(Command):
                     )
                 )
             )
+            or (
+                dev_cmd == "support"
+                and getattr(args, "support_command", None) in {"migrate", "add", "rm"}
+            )
         ):
             from gaia_cli.authz import require_operator
             operation = (
-                f"dev arbor {args.arbor_command}" if dev_cmd == "arbor" else f"dev {dev_cmd}"
+                f"dev arbor {args.arbor_command}" if dev_cmd == "arbor"
+                else f"dev support {args.support_command}" if dev_cmd == "support"
+                else f"dev {dev_cmd}"
             )
             require_operator(operation, args.registry)
             # This command takes its own lock only on apply; dry runs must not
@@ -1341,6 +1360,9 @@ class DevCommand(Command):
         elif dev_cmd == "arbor":
             from gaia_cli.commands.dev.arborCmd import arborCommand
             return arborCommand(args)
+        elif dev_cmd == "support":
+            from gaia_cli.commands.dev.supportCmd import supportCommand
+            return supportCommand(args)
         elif dev_cmd == "merge":
             from gaia_cli.commands.dev.merge import meta_merge_command
             meta_merge_command(args)

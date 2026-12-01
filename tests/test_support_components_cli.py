@@ -1,0 +1,379 @@
+"""`gaia dev support migrate|add|rm|list`, the `gaia dev rm` support cascade,
+rename repointing, and the installer fixes for unranked support pieces (HOLD-047).
+
+Network is never touched: pinned sources are shallow-fetched from a local git
+repository served over file://, so the real shallow/sparse fetch path runs.
+"""
+
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+import gaia_cli.commands.dev.supportCmd as supportCmd
+import gaia_cli.support as support
+from gaia_cli.commands.dev.build import meta_remove_command
+from gaia_cli.commands.dev.renameSurfaces import rewriteJsonSurfaces
+from gaia_cli.support import readSupportManifestRaw, shallowFetchPinned, validate_support_manifest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SKILLTEXT = "---\nname: upgrade-thing\n---\nKeep the thing current.\n"
+MITTEXT = "MIT License\n\nCopyright (c) Example Author\n"
+SKILLSHA = hashlib.sha256(SKILLTEXT.encode()).hexdigest()
+MITSHA = hashlib.sha256(MITTEXT.encode()).hexdigest()
+
+
+def git(*args, cwd):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def upstream(tmp_path):
+    """A local 'example/tools' repository with a pinned SKILL.md, a licence and unrelated payload."""
+    repo = tmp_path / "upstream" / "example" / "tools.git"
+    (repo / "skills" / "upgrade-thing").mkdir(parents=True)
+    (repo / "skills" / "upgrade-thing" / "SKILL.md").write_text(SKILLTEXT, encoding="utf-8")
+    (repo / "LICENSE").write_text(MITTEXT, encoding="utf-8")
+    (repo / "packages" / "huge").mkdir(parents=True)
+    (repo / "packages" / "huge" / "blob.bin").write_bytes(b"x" * 4096)
+    git("init", "-q", cwd=repo)
+    git("config", "user.email", "t@example.com", cwd=repo)
+    git("config", "user.name", "t", cwd=repo)
+    git("config", "uploadpack.allowFilter", "true", cwd=repo)
+    git("config", "uploadpack.allowAnySHA1InWant", "true", cwd=repo)
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "first", cwd=repo)
+    first = git("rev-parse", "HEAD", cwd=repo)
+    (repo / "NOTES.md").write_text("later\n", encoding="utf-8")
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "second", cwd=repo)
+    return SimpleNamespace(repo=repo, commit=first, fileUrl=f"file://{repo.parent / 'tools'}")
+
+
+@pytest.fixture
+def redirect(monkeypatch, upstream):
+    """Serve https://github.com/example/tools from the local upstream fixture."""
+    real = shallowFetchPinned
+
+    def fake(repository, commit, paths, dest):
+        assert repository == "https://github.com/example/tools"
+        return real(upstream.fileUrl, commit, paths, dest)
+
+    monkeypatch.setattr(supportCmd, "shallowFetchPinned", fake)
+    monkeypatch.setattr(support, "shallowFetchPinned", fake)
+    return upstream
+
+
+def writeNamed(root: Path, skillId: str, **fields) -> Path:
+    contributor, slug = skillId.split("/", 1)
+    path = root / "registry" / "named" / contributor / f"{slug}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    meta = {"id": skillId, "name": slug.replace("-", " ").title(), "status": "named", "level": "2★",
+            "contributor": contributor, "timeline": []}
+    meta.update(fields)
+    path.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False) + "---\n\nBody.\n", encoding="utf-8")
+    return path
+
+
+def readMeta(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8").split("---", 2)[1])
+
+
+@pytest.fixture
+def registry(tmp_path, upstream):
+    root = tmp_path / "repo"
+    pin = f"https://github.com/example/tools/blob/{upstream.commit}/skills/upgrade-thing/SKILL.md"
+    writeNamed(root, "example/suite", level="4★", suiteComponents=["example/member", "example/upgrade-thing"])
+    writeNamed(root, "example/member", suiteRef="example/suite")
+    writeNamed(root, "example/upgrade-thing", suiteRef="example/suite", links={"github": pin},
+               trustMagnitude=49.9, overallTrustGrade="C")
+    writeNamed(root, "example/other")
+    writeNamed(root, "example/iced", frozen=True)
+    suites = root / "registry" / "suites" / "example"
+    suites.mkdir(parents=True)
+    (suites / "suite.json").write_text(json.dumps(
+        {"id": "example/suite", "capstone": "example/suite",
+         "standalones": ["example/member", "example/upgrade-thing"]}, indent=2) + "\n", encoding="utf-8")
+    return SimpleNamespace(root=root, pin=pin)
+
+
+def migrateArgs(root, namedId="example/upgrade-thing", **kw):
+    base = dict(registry=str(root), named_id=namedId, supports="example/suite", pin=None, piece_id=None,
+                name=None, license_path=None, license=None, upstream_author=None,
+                expect_skill_sha256=None, expect_license_sha256=None, reason="HOLD-047 test",
+                dry_run=False, yes=True, no_build=True, support_command="migrate")
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+def addArgs(root, pieceId="upgrade-thing", **kw):
+    base = dict(registry=str(root), piece_id=pieceId, name="Upgrade Thing", supports="example/suite",
+                pin=None, license_path=None, license=None, upstream_author=None,
+                expect_skill_sha256=None, expect_license_sha256=None, reason="HOLD-047 test",
+                dry_run=False, yes=True, support_command="add")
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+def manifestPath(root: Path) -> Path:
+    return root / "registry" / "support" / "components.json"
+
+
+# ---------------------------------------------------------------------------
+# migrate: pre-flight refusals write nothing
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("change, message", [
+    (dict(supports=""), "must name the skill it supports"),
+    (dict(supports="example/ghost"), "not a registered Named Skill"),
+    (dict(supports="example/upgrade-thing"), "cannot support itself"),
+    (dict(supports="example/iced"), "is frozen"),
+    (dict(named_id="example/iced"), "is frozen"),
+    (dict(named_id="example/suite", supports="example/other"), "suite capstone"),
+    (dict(pin="https://github.com/example/tools/blob/main/skills/upgrade-thing/SKILL.md"), "not a commit-pinned"),
+    (dict(pin="https://github.com/example/tools/blob/" + "c" * 40 + "/skills/upgrade-thing/README.md"), "not a commit-pinned"),
+    (dict(expect_skill_sha256="0" * 64), "SKILL.md sha256"),
+    (dict(expect_license_sha256="0" * 64), "Licence sha256"),
+    (dict(license_path="COPYING"), "No licence file"),
+    (dict(reason="  "), "--reason must not be empty"),
+])
+def test_migrate_preflight_refuses_and_writes_nothing(registry, redirect, capsys, change, message):
+    target = registry.root / "registry" / "named" / "example" / "upgrade-thing.md"
+    before = target.read_bytes()
+    suiteBefore = (registry.root / "registry" / "named" / "example" / "suite.md").read_bytes()
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(registry.root, **change))
+    assert message in capsys.readouterr().err
+    assert not manifestPath(registry.root).exists()
+    assert target.read_bytes() == before
+    assert (registry.root / "registry" / "named" / "example" / "suite.md").read_bytes() == suiteBefore
+
+
+def test_migrate_refuses_duplicate_piece_id(registry, redirect, capsys):
+    supportCmd.supportAddCommand(addArgs(registry.root, pieceId="upgrade-thing", pin=registry.pin,
+                                         supports="example/other"))
+    before = manifestPath(registry.root).read_bytes()
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(registry.root))
+    assert "already exists" in capsys.readouterr().err
+    assert manifestPath(registry.root).read_bytes() == before
+
+
+def test_migrate_refuses_record_that_is_itself_supported(registry, redirect, capsys):
+    supportCmd.supportAddCommand(addArgs(registry.root, pieceId="helper", pin=registry.pin,
+                                         supports="example/upgrade-thing"))
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(registry.root))
+    assert "would orphan them" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# migrate: success
+# ---------------------------------------------------------------------------
+
+def test_migrate_moves_record_to_unranked_support_piece(registry, redirect):
+    root = registry.root
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+
+    manifest = json.loads(manifestPath(root).read_text(encoding="utf-8"))
+    [piece] = manifest["components"]
+    assert piece["id"] == "upgrade-thing"
+    assert piece["supports"] == ["example/suite"]
+    assert piece["formerNamedId"] == "example/upgrade-thing"
+    assert piece["license"] == "MIT"
+    assert piece["source"] == {
+        "repository": "https://github.com/example/tools",
+        "commit": redirect.commit,
+        "path": "skills/upgrade-thing",
+        "pinnedBlobUrl": registry.pin,
+        "skillSha256": SKILLSHA,
+        "licensePath": "LICENSE",
+        "licenseSha256": MITSHA,
+    }
+    for rankField in ("level", "trustMagnitude", "overallTrustGrade", "evidence"):
+        assert rankField not in piece
+    assert validate_support_manifest(manifest, REPO_ROOT / "registry/schema/supportComponent.schema.json") == []
+
+    named = root / "registry" / "named" / "example"
+    assert not (named / "upgrade-thing.md").exists()
+    suite = readMeta(named / "suite.md")
+    assert suite["suiteComponents"] == ["example/member"]
+    notes = [event for event in suite["timeline"] if event["action"] == "note"]
+    assert len(notes) == 1 and "Support piece 'upgrade-thing' attached" in notes[0]["details"]
+    assert "formerly named skill example/upgrade-thing, last rank 2★" in notes[0]["details"]
+    assert any("permanently removed (not frozen)" in event["details"] for event in suite["timeline"])
+    standalones = json.loads((root / "registry/suites/example/suite.json").read_text())["standalones"]
+    assert standalones == ["example/member"]
+
+    record = json.loads((root / "registry/support/migrations/example/upgrade-thing.json").read_text())
+    assert record["lastRank"] == "2★" and record["lastTrustMagnitude"] == 49.9
+    assert record["lastOverallTrustGrade"] == "C" and record["supportId"] == "upgrade-thing"
+
+
+def test_migrate_dry_run_writes_nothing(registry, redirect, capsys):
+    assert supportCmd.supportMigrateCommand(migrateArgs(registry.root, dry_run=True)) == 0
+    assert "Dry run" in capsys.readouterr().out
+    assert not manifestPath(registry.root).exists()
+    assert (registry.root / "registry/named/example/upgrade-thing.md").exists()
+
+
+def test_migrate_restores_every_file_when_a_late_step_fails(registry, redirect, monkeypatch):
+    root = registry.root
+    suiteBefore = (root / "registry/named/example/suite.md").read_bytes()
+    manifestBefore = (root / "registry/suites/example/suite.json").read_bytes()
+
+    def boom(*_args, **_kwargs):
+        raise RuntimeError("timeline write failed")
+
+    monkeypatch.setattr(supportCmd, "append_skill_event", boom)
+    with pytest.raises(RuntimeError):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert (root / "registry/named/example/upgrade-thing.md").exists()
+    assert (root / "registry/named/example/suite.md").read_bytes() == suiteBefore
+    assert (root / "registry/suites/example/suite.json").read_bytes() == manifestBefore
+    assert not manifestPath(root).exists()
+    assert not (root / "registry/support/migrations/example/upgrade-thing.json").exists()
+
+
+# ---------------------------------------------------------------------------
+# add / rm / list
+# ---------------------------------------------------------------------------
+
+def test_add_list_and_rm_round_trip(registry, redirect, capsys):
+    root = registry.root
+    assert supportCmd.supportAddCommand(addArgs(root, pin=registry.pin, supports="example/suite,example/other")) == 0
+    [piece] = readSupportManifestRaw(str(root))["components"]
+    assert piece["supports"] == ["example/suite", "example/other"] and "formerNamedId" not in piece
+    capsys.readouterr()
+    supportCmd.supportListCommand(SimpleNamespace(registry=str(root), target="example/other", json=False))
+    assert "upgrade-thing  supports example/suite, example/other" in capsys.readouterr().out
+
+    rmArgs = SimpleNamespace(registry=str(root), piece_id="upgrade-thing", reason="retired", dry_run=False, yes=True)
+    assert supportCmd.supportRmCommand(rmArgs) == 0
+    assert readSupportManifestRaw(str(root))["components"] == []
+    other = readMeta(root / "registry/named/example/other.md")
+    assert [event["details"] for event in other["timeline"]][-1].startswith("Support piece 'upgrade-thing' detached")
+
+
+def test_add_refuses_frozen_target_and_bad_id(registry, redirect, capsys):
+    with pytest.raises(SystemExit):
+        supportCmd.supportAddCommand(addArgs(registry.root, pieceId="Bad_Id", pin=registry.pin, supports="example/iced"))
+    err = capsys.readouterr().err
+    assert "is frozen" in err and "kebab-case" in err
+    assert not manifestPath(registry.root).exists()
+
+
+# ---------------------------------------------------------------------------
+# gaia dev rm cascade
+# ---------------------------------------------------------------------------
+
+def rmArgs(root, skillId, **kw):
+    base = dict(registry=str(root), skill_id=skillId, reason="gone", yes=True, no_build=True, with_support=False)
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+def test_rm_refuses_when_a_piece_supports_only_the_removed_skill(registry, redirect, capsys):
+    root = registry.root
+    supportCmd.supportAddCommand(addArgs(root, pin=registry.pin, supports="example/other"))
+    with pytest.raises(SystemExit):
+        meta_remove_command(rmArgs(root, "example/other"))
+    assert "--with-support" in capsys.readouterr().err
+    assert (root / "registry/named/example/other.md").exists()
+
+    meta_remove_command(rmArgs(root, "example/other", with_support=True))
+    assert not (root / "registry/named/example/other.md").exists()
+    assert readSupportManifestRaw(str(root))["components"] == []
+
+
+def test_rm_drops_target_from_multi_target_piece(registry, redirect):
+    root = registry.root
+    supportCmd.supportAddCommand(addArgs(root, pin=registry.pin, supports="example/suite,example/other"))
+    meta_remove_command(rmArgs(root, "example/other"))
+    [piece] = readSupportManifestRaw(str(root))["components"]
+    assert piece["supports"] == ["example/suite"]
+
+
+# ---------------------------------------------------------------------------
+# rename repoint
+# ---------------------------------------------------------------------------
+
+def test_rename_repoints_supports_but_not_history_or_distribution(tmp_path):
+    root = tmp_path
+    manifest = {"schemaVersion": 1, "components": [{
+        "id": "helper", "name": "Helper", "distribution": "example/suite",
+        "source": {"repository": "https://github.com/example/suite", "commit": "a" * 40,
+                   "path": "skills/helper",
+                   "pinnedBlobUrl": "https://github.com/example/suite/blob/" + "a" * 40 + "/skills/helper/SKILL.md",
+                   "skillSha256": "b" * 64, "licensePath": "LICENSE", "licenseSha256": "c" * 64},
+        "upstreamAuthor": "example", "license": "MIT",
+        "supports": ["example/suite", "example/other"], "formerNamedId": "example/suite",
+    }]}
+    manifestPath(root).parent.mkdir(parents=True)
+    manifestPath(root).write_text(json.dumps(manifest), encoding="utf-8")
+    messages = rewriteJsonSurfaces(str(root), "example/suite", "example/renamed")
+    assert any("Repointed support piece(s) helper" in message for message in messages)
+    [piece] = readSupportManifestRaw(str(root))["components"]
+    assert piece["supports"] == ["example/renamed", "example/other"]
+    assert piece["formerNamedId"] == "example/suite"
+    assert piece["distribution"] == "example/suite"
+
+
+# ---------------------------------------------------------------------------
+# installer: shallow pinned fetch and linkless suite roots
+# ---------------------------------------------------------------------------
+
+def test_shallow_pinned_fetch_gets_one_commit_and_only_requested_paths(upstream, tmp_path):
+    dest = tmp_path / "cache" / "example" / f"tools-{upstream.commit}"
+    assert shallowFetchPinned(upstream.fileUrl, upstream.commit, ["skills/upgrade-thing", "LICENSE"], dest)
+    assert git("rev-parse", "HEAD", cwd=dest) == upstream.commit
+    assert git("rev-parse", "--is-shallow-repository", cwd=dest) == "true"
+    assert git("rev-list", "--count", "HEAD", cwd=dest) == "1"
+    assert (dest / "skills/upgrade-thing/SKILL.md").read_text(encoding="utf-8") == SKILLTEXT
+    assert (dest / "LICENSE").is_file()
+    assert not (dest / "packages").exists()
+    assert not (dest / "NOTES.md").exists()  # from the later, unpinned commit
+
+
+def test_installer_verifies_a_migrated_piece_from_a_shallow_fetch(registry, redirect, tmp_path):
+    supportCmd.supportMigrateCommand(migrateArgs(registry.root))
+    [piece] = readSupportManifestRaw(str(registry.root))["components"]
+    result = support._fetch_pinned_source(piece, tmp_path / "installcache")
+    assert result is not None
+    skillDir, licenseFile = result
+    assert (skillDir / "SKILL.md").read_text(encoding="utf-8") == SKILLTEXT
+    assert licenseFile.name == "LICENSE"
+
+
+def test_suite_root_without_own_link_still_installs_its_support_pieces(tmp_path, monkeypatch):
+    import gaia_cli.install as install
+
+    calls = []
+    monkeypatch.setattr(install, "resolve_named_skill_reference", lambda sid, _registry: (
+        sid, {"suiteComponents": ["example/member"], "links": {}} if sid == "example/suite" else {"links": {}}))
+    monkeypatch.setattr(install, "install_skill", lambda sid, *_args, **_kwargs: calls.append(("skill", sid)) or True)
+    monkeypatch.setattr(install, "_install_single", lambda *_args, **_kwargs: pytest.fail("root has no link"))
+    monkeypatch.setattr(support, "install_support_components",
+                        lambda sid, *_args, **_kwargs: calls.append(("support", sid)) or True)
+    assert install.install_suite("example/suite", str(tmp_path)) is True
+    assert calls == [("skill", "example/member"), ("support", "example/suite")]
+
+
+def test_formerNamedId_is_optional_and_pattern_checked():
+    schema = REPO_ROOT / "registry/schema/supportComponent.schema.json"
+    piece = {
+        "id": "helper", "name": "Helper", "distribution": "example/tools",
+        "source": {"repository": "https://github.com/example/tools", "commit": "a" * 40, "path": "skills/helper",
+                   "pinnedBlobUrl": "https://github.com/example/tools/blob/" + "a" * 40 + "/skills/helper/SKILL.md",
+                   "skillSha256": "b" * 64, "licensePath": "LICENSE", "licenseSha256": "c" * 64},
+        "upstreamAuthor": "example", "license": "MIT", "supports": ["example/suite"],
+    }
+    assert validate_support_manifest({"schemaVersion": 1, "components": [piece]}, schema) == []
+    piece["formerNamedId"] = "example/helper"
+    assert validate_support_manifest({"schemaVersion": 1, "components": [piece]}, schema) == []
+    piece["formerNamedId"] = "Not A Named Id"
+    assert validate_support_manifest({"schemaVersion": 1, "components": [piece]}, schema)
