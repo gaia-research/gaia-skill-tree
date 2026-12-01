@@ -6249,7 +6249,7 @@
         "entrypoint": "skills/engineering/ask-matt/SKILL.md",
         "installSubpath": "skills/engineering/ask-matt"
       },
-      "currentSkillContentSha256": "04603d79f601594487442a2aef4e7ecccc3787da5f095ff9b5f66b0a5e59f1f3",
+      "currentSkillContentSha256": "30e9bdb4b581f90476ee5044c3cb44cc035d668679d7c8bb27c75fdaeb4c8135",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6289,7 +6289,7 @@
         "entrypoint": "skills/engineering/codebase-design/SKILL.md",
         "installSubpath": "skills/engineering/codebase-design"
       },
-      "currentSkillContentSha256": "2e27dbb5676feb0d1a77e1db48079d1b928266c670b26ae1fb0dea92c7ad1fc2",
+      "currentSkillContentSha256": "c63b09c3eb71f7a3606f2d6069e6160a4efbc54b860b2460ea45ff19749577dc",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6329,7 +6329,7 @@
         "entrypoint": "skills/engineering/diagnosing-bugs/SKILL.md",
         "installSubpath": "skills/engineering/diagnosing-bugs"
       },
-      "currentSkillContentSha256": "a47b29441b9f11036208caf1752baef473aaa2e7c9105a9d352466e9672ecc06",
+      "currentSkillContentSha256": "776034cb27168bc4a2c2a51beafe8fb9489c232ee886e135826daf331dd4112b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6349,7 +6349,7 @@
         "entrypoint": "skills/engineering/domain-modeling/SKILL.md",
         "installSubpath": "skills/engineering/domain-modeling"
       },
-      "currentSkillContentSha256": "4beeda23644955b6114baf60359306f5be5aa1d77be3d984de8612c95424a24f",
+      "currentSkillContentSha256": "55cf53e75343306cacc2c0d3a49a20d6a853028d7a92704e760f55b0e828cffe",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6501,7 +6501,7 @@
         "entrypoint": "skills/engineering/implement/SKILL.md",
         "installSubpath": "skills/engineering/implement"
       },
-      "currentSkillContentSha256": "e16be7978123ea45b60db0a6a58e61d52e82db8ec38220b3b1b441b94630db76",
+      "currentSkillContentSha256": "5b8f5c29c3fd4d7b8ae92da1b711bbdbdd7ef33f755f9d1b2c52a51466763a01",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -6757,7 +6757,7 @@
         "entrypoint": "skills/engineering/tdd/SKILL.md",
         "installSubpath": "skills/engineering/tdd"
       },
-      "currentSkillContentSha256": "93ced87efe0bd65cc516a4f8dfe7e525323430a2c103b0c4731d97f9b530d83a",
+      "currentSkillContentSha256": "312a2886d1b4a2c7cd70845bb1cf58897aa515b712c24b796930b6edeb4827b6",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9157,15 +9157,15 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": {
-        "url": "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md",
+        "url": "https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md",
         "owner": "trailhq",
-        "repo": "Graft",
+        "repo": "trail-code",
         "ref": "main",
-        "subpath": ".claude/skills/graft",
-        "entrypoint": ".claude/skills/graft/SKILL.md",
-        "installSubpath": ".claude/skills/graft"
+        "subpath": "test/fixtures/skills/graft",
+        "entrypoint": "test/fixtures/skills/graft/SKILL.md",
+        "installSubpath": "test/fixtures/skills/graft"
       },
-      "currentSkillContentSha256": "a76d12056cba501f32b86dbeb0870dc7b0e8cee80045c30289219e60b0e19890",
+      "currentSkillContentSha256": "b694bd9bb718372d6d85ab06db946562ed4c6a88780501e3695a09cb65b2c61c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -9257,7 +9257,7 @@
         "entrypoint": "skills/hermes-tweet/SKILL.md",
         "installSubpath": "skills/hermes-tweet"
       },
-      "currentSkillContentSha256": "40f63554ff3eddd0b92a62a11387ff5419ef62cd59db2c8b8be9569771ccecda",
+      "currentSkillContentSha256": "3ddc7b2f7f6201bf569c9026f7a5e2884ea4fc12f319849deca1e71642a26da3",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

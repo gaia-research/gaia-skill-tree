@@ -18,7 +18,7 @@ tags:
 - hermes-agent
 - monitoring
 createdAt: '2026-05-15'
-updatedAt: '2026-11-30'
+updatedAt: '2026-12-01'
 evidence:
 - class: B
   source: https://github.com/Xquik-dev/hermes-tweet
@@ -95,6 +95,11 @@ timeline:
   action: rank_up
   contributor: mbtiongson1
   details: Calibrated level from 1★ to 2★
+- timestamp: '2026-12-01T10:13:00Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 42.47 -> 42.47, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 trustMagnitude: 42.47
 overallTrustGrade: C
 apexGateStatus:
@@ -106,7 +111,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74
+trustMagnitudeInputHash: b873e04eef3b482bc2d1c39f3b3f863180a499b52b53376318e2257786e98c87
 verification:
   firstEvidenceAt: '2026-06-19T16:59:34Z'
 title: Hermes Tweet

@@ -11,7 +11,7 @@ level: 2★
 description: Implement a piece of work based on a PRD or issues using TDD at pre-agreed
   seams.
 createdAt: '2026-06-19'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T13:00:19Z'
   action: add
@@ -89,6 +89,11 @@ timeline:
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:57Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
   evaluator: mbtiongson1
@@ -126,9 +131,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4
+trustMagnitudeInputHash: d8e9597fdfa4402792ce066901893c3b438de8b637bb5db712b985e56b6a7f22
 title: Implement
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation
