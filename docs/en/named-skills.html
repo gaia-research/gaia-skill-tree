@@ -539,7 +539,7 @@
       <section class="section" id="origin-bucket">
         <h2 class="section-title">Origin &amp; variants</h2>
         <div class="section-body">
-          <p>Each generic reference can have multiple Named Skill implementations — this is the "bucket." The bucket's <strong>Origin</strong> is the implementation with the highest published level, then the highest Trust Magnitude. Tied top contenders all hold it. All others are <strong>variants</strong>.</p>
+          <p>Each generic reference can have multiple Named Skill implementations — this is the "bucket." The bucket's <strong>Origin</strong> is the highest-merit eligible implementation: a named skill published at 2★ or above, ranked by published level, then Trust Magnitude. Support skills are excluded. Tied top contenders all hold it, and a bucket with no eligible implementation has no Origin. All others are <strong>variants</strong>.</p>
           <p>Origin is derived by the build, not set by hand. The frontmatter <code>origin</code> key is a legacy boolean: historical, non-authoritative source attribution on older skills, initialized to <code>false</code> by the CLI for new ones. Never hand-edit it; the build never uses it to assign Origin. The ★ origin badge in the example below comes from the build, not from this key. To change who holds Origin, raise merit (evidence and level), then run <code>gaia dev docs</code>. The CLI and the UI both surface the role distinction.</p>
         </div>
 
