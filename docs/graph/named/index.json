@@ -3722,7 +3722,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:38Z",
@@ -3823,12 +3823,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:53Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12",
+        "trustMagnitudeInputHash": "e8fc97a091ee548266401e4d9afc3e2a8dec387ebe36d68adc9f571056df199f",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -8884,7 +8890,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:59Z",
@@ -8985,12 +8991,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:54Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "812fabd43bd53ff4fba81753a0f78adf3ccf7e006cc7ae70f6b01dbebb2193a8",
+        "trustMagnitudeInputHash": "999f7bbea677ef46c5e3738dcb313dd312e42f1f9003199ad5bee4ea95909947",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12875,7 +12887,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:00:19Z",
@@ -12976,12 +12988,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4",
+        "trustMagnitudeInputHash": "d8e9597fdfa4402792ce066901893c3b438de8b637bb5db712b985e56b6a7f22",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -16884,7 +16902,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:02:23Z",
@@ -16997,12 +17015,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:59Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 50.0,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8",
+        "trustMagnitudeInputHash": "c4399162539216dd0ad64c967db8a9afdfc92244fa94211978272b8fdb64ecaf",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -34540,7 +34564,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:22Z",
@@ -34671,12 +34695,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:51Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700",
+        "trustMagnitudeInputHash": "1aacf9e3772c39447b42a530cfdf18ea08583e97812fafee4da4c9a096e64ab0",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -46776,7 +46806,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:59:14Z",
@@ -46877,12 +46907,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "529df5e64dba07c888f0a47d78ad18d732cda7cfb3a3414ae520c44aa052d315",
+        "trustMagnitudeInputHash": "db77260ec8fa81a33deab4e837c1b7b18c7d60bfe7c8bc39441cd8e5d382bd7c",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -57750,7 +57786,7 @@
         "description": "This repo is indexed by graft/. For ANY task here, whether understanding how something works, finding where code lives, tracing what calls a symbol or what a change breaks, or scoping an edit, get your context from graft before grepping or reading source files.",
         "title": "Graft",
         "links": {
-          "github": "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md"
+          "github": "https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
         },
         "evidence": [
           {
@@ -57796,7 +57832,7 @@
           }
         ],
         "createdAt": "2026-09-10",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-09-10T15:53:00Z",
@@ -57851,6 +57887,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 145.16, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T10:16:07Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
           }
         ],
         "trustMagnitude": 145.16,
@@ -58500,7 +58542,7 @@
           }
         ],
         "createdAt": "2026-05-15",
-        "updatedAt": "2026-11-30",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:03Z",
@@ -58570,11 +58612,17 @@
             "action": "rank_up",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-01T10:13:00Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 42.47 -> 42.47, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "trustMagnitude": 42.47,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74",
+        "trustMagnitudeInputHash": "b873e04eef3b482bc2d1c39f3b3f863180a499b52b53376318e2257786e98c87",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,

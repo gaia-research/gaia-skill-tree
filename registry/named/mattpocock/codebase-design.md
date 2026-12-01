@@ -11,7 +11,7 @@ level: 2★
 description: Design deep modules with small interfaces and large implementations for
   better testability.
 createdAt: '2026-06-19'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T12:58:38Z'
   action: add
@@ -89,6 +89,11 @@ timeline:
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:53Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md
   evaluator: mbtiongson1
@@ -126,9 +131,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12
+trustMagnitudeInputHash: e8fc97a091ee548266401e4d9afc3e2a8dec387ebe36d68adc9f571056df199f
 title: Codebase Design
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

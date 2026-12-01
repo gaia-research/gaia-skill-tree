@@ -134,9 +134,15 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM (none) -> 145.16, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-01T10:16:07Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
     }
   ],
   "links": {
-    "github": "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md"
+    "github": "https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
   }
 }

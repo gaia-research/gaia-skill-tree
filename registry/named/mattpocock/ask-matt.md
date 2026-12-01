@@ -11,7 +11,7 @@ level: 2★
 description: Productivity skill for routing questions to the right expert or skill
   in a workspace.
 createdAt: '2026-06-19'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T12:58:22Z'
   action: add
@@ -113,6 +113,11 @@ timeline:
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:51Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/mattpocock/skills/blob/main/skills/productivity/ask-matt/SKILL.md
   evaluator: mbtiongson1
@@ -166,9 +171,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700
+trustMagnitudeInputHash: 1aacf9e3772c39447b42a530cfdf18ea08583e97812fafee4da4c9a096e64ab0
 title: Ask Matt
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

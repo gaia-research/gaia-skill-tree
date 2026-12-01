@@ -11,7 +11,7 @@ description: This repo is indexed by graft/. For ANY task here, whether understa
   a change breaks, or scoping an edit, get your context from graft before grepping
   or reading source files.
 createdAt: '2026-09-10'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-01'
 title: Graft
 timeline:
 - timestamp: '2026-09-10T15:53:00Z'
@@ -54,8 +54,12 @@ timeline:
   contributor: mbtiongson1
   details: 'TM (none) -> 145.16, grade (none) -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-01T10:16:07Z'
+  action: note
+  contributor: mbtiongson1
+  details: Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md
 links:
-  github: https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md
+  github: https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md
 evidence:
 - source: https://github.com/trailhq/Graft
   evaluator: unknown
