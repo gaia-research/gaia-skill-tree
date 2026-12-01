@@ -243,6 +243,50 @@ def test_clears_a_synced_suite_ref_with_a_timeline_note(registry, capsys):
     assert text.endswith("---\nBody text.\n")
 
 
+@pytest.mark.parametrize("failAt", [2, 3])
+def test_write_failure_restores_every_file_and_leaves_no_timeline_note(registry, monkeypatch, failAt):
+    from gaia_cli.commands.dev import nestedSuite
+
+    root, manifest = registry
+    first = writeNamed(root, "alice/a", suiteRef=PARENT)
+    second = writeNamed(root, "alice/b", suiteRef=PARENT)
+    before = snapshotBytes(root)
+    real = nestedSuite._replace_manifest
+    calls = []
+
+    def flaky(path, payload):
+        calls.append(path)
+        if len(calls) == failAt:
+            raise OSError("injected write failure")
+        real(path, payload)
+
+    monkeypatch.setattr(nestedSuite, "_replace_manifest", flaky)
+    with pytest.raises(SystemExit):
+        removeNestedSuiteMembersCommand(removeArgs(root, "alice/a", "alice/b"))
+    # failAt 2 fails the second record; failAt 3 fails the manifest after both records landed.
+    assert calls[:failAt] == ([first, second] if failAt == 2 else [first, second, manifest])
+    assert snapshotBytes(root) == before
+    assert b"cleared stored suiteRef" not in first.read_bytes() + second.read_bytes()
+    assert not list(root.rglob("*.tmp"))
+
+
+def test_happy_path_writes_records_before_the_manifest(registry, monkeypatch):
+    from gaia_cli.commands.dev import nestedSuite
+
+    root, manifest = registry
+    first = writeNamed(root, "alice/a", suiteRef=PARENT)
+    second = writeNamed(root, "alice/b", suiteRef=PARENT)
+    real = nestedSuite._replace_manifest
+    calls = []
+    monkeypatch.setattr(nestedSuite, "_replace_manifest", lambda path, payload: (calls.append(path), real(path, payload))[1])
+    assert removeNestedSuiteMembersCommand(removeArgs(root, "alice/a", "alice/b")) == 0
+    assert calls == [first, second, manifest]
+    for record in (first, second):
+        assert "suiteRef" not in yaml.safe_load(record.read_text(encoding="utf-8").split("---", 2)[1])
+        assert record.read_text(encoding="utf-8").count("cleared stored suiteRef") == 1
+    assert json.loads(manifest.read_text())["suites"][0]["members"] == [FROZEN]
+
+
 def test_keeps_suite_ref_when_another_manifest_still_lists_the_member(registry, capsys):
     root, _ = registry
     writeNamed(root, "alice/a", suiteRef=PARENT)

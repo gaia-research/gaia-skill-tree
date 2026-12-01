@@ -241,6 +241,22 @@ def _replace_manifest(manifest: Path, payload: bytes) -> None:
         staged.unlink(missing_ok=True)
 
 
+def _writeAllOrRestore(writes) -> None:
+    """Atomically write ``(path, originalBytes, newBytes)`` rows; restore every attempted path if one fails."""
+    written = []
+    try:
+        for path, original, payload in writes:
+            written.append((path, original))
+            _replace_manifest(path, payload)
+    except BaseException:
+        for path, original in reversed(written):
+            try:
+                _replace_manifest(path, original)
+            except OSError:
+                pass
+        raise
+
+
 def addNestedSuiteMembersCommand(args) -> int:
     import jsonschema
     import yaml
@@ -296,9 +312,11 @@ def removeNestedSuiteMembersCommand(args) -> int:
 
             contributor = _get_contributor()
             today = datetime.date.today().isoformat()
-            # Records first: if the manifest write then fails, the member is still
-            # listed, the next build restores its suiteRef, and a rerun completes.
-            for record, _ in cleared.values():
+            # All-or-nothing: build and validate every payload before any write,
+            # keep each touched file's original bytes, and on any write failure
+            # restore every file already written before re-raising.
+            writes = []
+            for record, raw in cleared.values():
                 meta, body = _parse_md(record)
                 meta.pop("suiteRef", None)
                 meta["updatedAt"] = today
@@ -309,9 +327,10 @@ def removeNestedSuiteMembersCommand(args) -> int:
                     "details": f"Removed from nested suite {nested} in {parent} "
                                f"(gaia dev {REMOVECOMMAND}); cleared stored suiteRef {parent}.",
                 }]
-                _replace_manifest(record, serializeMarkdown(meta, body).encode("utf-8"))
+                writes.append((record, raw, serializeMarkdown(meta, body).encode("utf-8")))
             payload = (json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
-            _replace_manifest(manifest, payload)
+            writes.append((manifest, original, payload))
+            _writeAllOrRestore(writes)
             print(f"Removed {', '.join(removals)} from {nested} in {where}.")
             if cleared:
                 print(f"Cleared stored suiteRef {parent} on {', '.join(cleared)}, each with a timeline note.")
