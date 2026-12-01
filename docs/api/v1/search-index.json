@@ -8595,6 +8595,38 @@
     ]
   },
   {
+    "id": "yylo-dev/plan-ledger-tasks-yylo",
+    "name": "plan-ledger-tasks-yylo",
+    "contributor": "yylo-dev",
+    "level": "2★",
+    "grade": "C",
+    "trustMagnitude": 40.45,
+    "branch": "standard",
+    "tokens": [
+      "asks",
+      "concise",
+      "create",
+      "development",
+      "explicitly",
+      "implementation",
+      "ledger",
+      "management",
+      "more",
+      "one",
+      "plan",
+      "product",
+      "project",
+      "register",
+      "requirement",
+      "sized",
+      "tasks",
+      "user",
+      "when",
+      "work",
+      "yylo"
+    ]
+  },
+  {
     "id": "firecrawl/firecrawl-build",
     "name": "firecrawl-build",
     "contributor": "firecrawl",

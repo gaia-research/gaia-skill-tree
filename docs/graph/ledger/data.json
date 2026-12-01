@@ -2774,14 +2774,14 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-01T04:54:16Z",
+  "generatedAt": "2026-12-01T05:31:44Z",
   "summary": {
     "total": 354,
     "S": 3,
     "A": 51,
     "B": 55,
-    "C": 239,
-    "ungraded": 6,
+    "C": 240,
+    "ungraded": 5,
     "floor": 0,
     "up": 2
   },
@@ -7465,6 +7465,23 @@
       "branch": "standard"
     },
     {
+      "skillId": "yylo-dev/plan-ledger-tasks-yylo",
+      "tm": 40.45,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "proxy-containment": 40.45
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "skillId": "firecrawl/firecrawl-build",
       "tm": 39.9,
       "grade": "C",
@@ -9061,21 +9078,6 @@
       "typeBreakdown": {},
       "origin": true,
       "branch": "suite"
-    },
-    {
-      "skillId": "yylo-dev/plan-ledger-tasks-yylo",
-      "tm": 0.0,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {},
-      "origin": false,
-      "branch": "standard"
     }
   ]
 }
