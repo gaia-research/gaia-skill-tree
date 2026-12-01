@@ -685,6 +685,31 @@ The `dfcc9ce74` seal lane is superseded and stopped. Its refreshed inputs and ca
 - **Correction (HOLD-055):** the 2026-11-30 14:15 line "a Hugging Face docs link would need a schema change" is wrong. `namedSkill.schema.json:99` already allows `links.docs`, and two records use it. The gap is the CLI (`update-named` accepts GitHub links only, `helpers.py:1286`). This is now card 5 in the packet.
 - **Correction (HOLD-007/008):** they wait on the team's clarification (now card 1), not on the founder.
 
+### Lead actions 2026-12-01 12:50–13:50 PST — merges, disk, Origin-stack review
+
+- **#2588 r2:** the remaining reviewer warning was that rollback errors were silently ignored. Fixed by the Lead (`89cfc21c6`): a failed restore falls back to an in-place write, and any path still unrestored fails the command with the git recovery command. The new test fails on the previous commit; 138 tests pass. Per the Lead's rule this is the last round on this item: the fix is Lead-verified, with no further reviewer round.
+- **Merged into `dev/november-2026-meta`:**
+  - #2581 (12:53, `af303bd79`; CI all green, smoke included);
+  - #2590 (13:26, `909378e8d`; the #2584 tightening: both ruled Arbor subjects must be exactly `false`/`behavior-changed` and must both be present; reviewer PASS);
+  - #2569 (13:30, `1732a1f9b`; HOLD-022 Hermes; marked ready from draft, 15 pass, earlier static PASS; the curation change is byte-identical after regeneration).
+- **Frozen-set check:** the implementer's ad-hoc set dropped `langgenius/component-refactoring`. The Lead checked: it has no self-freeze marker, no suite manifest names it, and nothing about it changed between `dfcc9ce74` and `af303bd79`. The earlier list's method was wrong; no record was unfrozen.
+- **Disk:** free space fell to 348 MB at 12:55, and the HOLD-001..003 investigation stopped correctly at its 400 MB floor. The Lead removed its own clean, pushed worktrees (`claude-jev`, `claude-seal`). Then, **with the founder's explicit selection** (13:2x), the Lead deleted these caches: `~/.npm/_cacache`, `~/.npm/_npx`, the pip, Homebrew, node-gyp and Electron caches, Citro Labs, `~/.cache/codex-runtimes` and dotslash. Free space is now 5.3 GB. A few files in use (ego browser) and read-only signed files (dotslash, 258 MB) remain. HOLD-001..003 relaunched (`wf_adb9b3de-d43`).
+- **#2582 (HOLD-005 yylo) Lead check:** the record's TM was recomputed with the engine's own `computeTrustMagnitude`: **40.45** (stored 40.45, grade C); stored and published level 2★; not Origin (`garrytan/daily-task-manager` holds `project-management` at 49.9). `gaia trust explain` crashes on `load_registry`, a pre-existing defect already filed as #2516. CI running.
+- **Origin stack (#2577 → #2572 → #2578):** it had no shared-reviewer record at its current heads, so the Lead ran pi-reviewer (FAIL, 3 warnings) and an ultracode lens review (`wf_f658bd46-54c`: rule, CLI/schema/text and projection lenses, each finding adversarially verified). The rule logic is confirmed correct: published level is used, ties are shared, frozen skills compete locked, vacant buckets get no fallback, the index and registry paths agree on the real registry (0 diffs), and the 5★ suites and Unique ranks are unaffected. Lead decisions:
+  - **Fix in #2572:**
+    - `supportSkill` is classified as a behavioural Arbor field, so marking a pinned skill would invalidate its Arbor knowledge; it is metadata, so it goes on the non-behavioural list;
+    - the calibrate message for a Unique support skill says "add evidence";
+    - `list --support-skills` silently ignores the filter without `--named`;
+    - META and CONTEXT disagree on what a Support Skill is;
+    - `trustFreshness` treats `supportSkill` inconsistently.
+  - **Fix in #2578:**
+    - the meta sweep uses the stored grade instead of the live one;
+    - the slim API projection lacks `supportSkill`;
+    - the champion-cluster check flags support skills;
+    - the profile-page Origin copy and the OpenAPI contract are out of date.
+  - **Tolerance (by design):** the committed projections are stale and two parity tests fail at the stack head until the #2579 regeneration; red CI between these stacked merges is allowed on the integration branch. The regeneration also stops stamping rank on the 44 vacated generic graph nodes, which changes what the graph renders. **The Lead looks at it in the preview before #2579 merges**, and the founder sees it in the #2556 review.
+  - One Opus implementer is on the fixes, followed by a narrow re-review.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
