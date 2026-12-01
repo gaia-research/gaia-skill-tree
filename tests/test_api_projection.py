@@ -375,3 +375,19 @@ def test_full_projection_exposes_the_support_skill_mark_only_when_set():
     plain = _make_skill("b/y", "Y")
     assert bap._full_projection(marked)["supportSkill"] is True
     assert "supportSkill" not in bap._full_projection(plain)
+
+
+def test_slim_projection_and_list_pages_carry_the_support_skill_mark(tmp_path):
+    marked = {**_make_skill("a/x", "X"), "supportSkill": True}
+    plain = _make_skill("b/y", "Y")
+    assert bap._slim_projection(marked)["supportSkill"] is True
+    assert "supportSkill" not in bap._slim_projection(plain)
+
+    out_dir = _run_projection(tmp_path, [marked, plain])
+    listed = {s["id"]: s for s in json.loads((out_dir / "skills" / "index.json").read_text())["skills"]}
+    assert listed["a/x"]["supportSkill"] is True
+    assert "supportSkill" not in listed["b/y"]
+    detail = json.loads((out_dir / "skills" / "a" / "x.json").read_text())
+    assert detail["supportSkill"] is True
+    contributor = json.loads((out_dir / "contributors" / "a.json").read_text())
+    assert [s.get("supportSkill") for s in contributor["namedSkills"]] == [True]
