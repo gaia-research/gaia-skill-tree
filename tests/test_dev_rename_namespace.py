@@ -441,3 +441,128 @@ def test_embeddings_and_user_tree_follow_ups_are_printed(tmp_path, capsys):
     assert "Run `gaia dev embed` to regenerate it" in out
     assert "skill-trees/alice/skill-tree.json belongs to user 'alice'" in out
     assert json.loads(tree.read_text(encoding="utf-8"))["unlockedSkills"][0]["skillId"] == "bob/x-tool"
+
+
+# ---------------------------------------------------------------------------
+# Review round 1 (#2600): plan collisions, suiteRef ownership, rollback, URL spans
+# ---------------------------------------------------------------------------
+
+
+def stateOf(root: Path) -> tuple[dict[str, str], list[str]]:
+    """Every file's text and every directory, ignoring the canonical writer's lock state."""
+    files = {k: v for k, v in snapshot(root).items() if not k.startswith(".gaia")}
+    dirs = sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_dir() and ".gaia" not in p.parts)
+    return files, dirs
+
+
+def test_with_suite_refuses_a_capstone_target_that_a_component_also_takes(tmp_path, capsys):
+    """acme/kit -> newco/kit-a would also map acme/kit-a -> newco/kit-a: one write would delete the other."""
+    root = suiteRegistry(tmp_path)
+    before = stateOf(root)
+    with pytest.raises(SystemExit) as exc:
+        meta_rename_command(args(root, "acme/kit", "newco/kit-a", with_suite=True))
+    assert exc.value.code != 0
+    assert stateOf(root) == before
+    err = capsys.readouterr().err
+    assert "collides with itself" in err and "both map to newco/kit-a" in err
+
+
+def suiteRefOnlyRegistry(tmp_path: Path) -> Path:
+    """A capstone that does not list its components; only their suiteRef links them. No manifest."""
+    root = registryRoot(tmp_path)
+    writeNamed(root, "acme/kit", level="3★")
+    writeNamed(root, "acme/kit-a", suiteRef="acme/kit")
+    return root
+
+
+def test_component_with_only_a_suiteref_cannot_leave_its_capstone(tmp_path, capsys):
+    root = suiteRefOnlyRegistry(tmp_path)
+    err = refuses(root, capsys, args(root, "acme/kit-a", "newco/kit-a"), "split a single-contributor suite")
+    assert "acme/kit-a" in err
+
+
+def test_capstone_referenced_only_by_suiteref_cannot_leave_its_component(tmp_path, capsys):
+    root = suiteRefOnlyRegistry(tmp_path)
+    err = refuses(root, capsys, args(root, "acme/kit", "newco/kit"), "split a single-contributor suite")
+    assert "acme/kit-a" in err
+
+
+def test_restamp_failure_rolls_back_every_write(tmp_path, monkeypatch, capsys):
+    root = suiteRegistry(tmp_path)
+    before = stateOf(root)
+
+    def failingCalibrate(calibrateArgs):
+        # Write one stamp first, so the failure lands mid-restamp.
+        target = namedPath(root, calibrateArgs.skill[0])
+        target.write_text(target.read_text(encoding="utf-8") + "\npartial\n", encoding="utf-8")
+        raise RuntimeError("injected restamp failure")
+
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.calibrate_trust_magnitude_command", failingCalibrate)
+    with pytest.raises(SystemExit) as exc:
+        meta_rename_command(args(root, "acme/kit", "newco/kit", with_suite=True, notes="Moving."))
+
+    assert exc.value.code != 0
+    assert stateOf(root) == before, "records, manifest, timeline and new directories are all rolled back"
+    err = capsys.readouterr().err
+    assert "injected restamp failure" in err and "every touched file was restored" in err
+
+
+def test_restamp_that_moves_stored_trust_is_rolled_back(tmp_path, monkeypatch, capsys):
+    root = registryRoot(tmp_path)
+    writeNamed(root, "trailhq/graft", evidence=list(NEUTRALEVIDENCE))
+    stampAll(root)
+    before = stateOf(root)
+
+    def driftingCalibrate(calibrateArgs):
+        for skillId in calibrateArgs.skill:
+            path = namedPath(root, skillId)
+            meta = frontmatter(path)
+            meta["trustMagnitude"] = 1.0
+            path.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False) + "---\n", encoding="utf-8")
+
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.calibrate_trust_magnitude_command", driftingCalibrate)
+    with pytest.raises(SystemExit):
+        meta_rename_command(args(root, "trailhq/graft", "trailhq/trail-code"))
+
+    assert stateOf(root) == before
+    assert "stored TM/grade" in capsys.readouterr().err
+
+
+def test_named_rename_keeps_github_urls_at_any_depth(tmp_path):
+    root = registryRoot(tmp_path)
+    writeNamed(root, "acme/x-tool", body=(
+        "\nSource: https://github.com/org/repo/blob/main/acme/x-tool/SKILL.md\n"
+        "Raw: https://raw.githubusercontent.com/org/repo/main/acme/x-tool/SKILL.md\n"
+        "Install: `gaia install acme/x-tool`\n"
+    ))
+
+    meta_rename_command(args(root, "acme/x-tool", "acme/y-tool"))
+
+    body = namedPath(root, "acme/y-tool").read_text(encoding="utf-8")
+    assert "https://github.com/org/repo/blob/main/acme/x-tool/SKILL.md" in body
+    assert "https://raw.githubusercontent.com/org/repo/main/acme/x-tool/SKILL.md" in body
+    assert "`gaia install acme/y-tool`" in body
+
+
+def test_generic_rename_keeps_github_repo_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr("gaia_cli.commands.dev.rename.append_skill_event", lambda *a, **kw: None)
+    nodes = tmp_path / "registry" / "nodes" / "basic"
+    nodes.mkdir(parents=True)
+    (nodes / "kit.json").write_text(json.dumps({
+        "id": "kit", "name": "Kit", "type": "basic", "level": "1★", "status": "provisional",
+        "description": "Generic kit skill.", "prerequisites": [], "derivatives": [], "evidence": [],
+        "timeline": [],
+    }), encoding="utf-8")
+    writeNamed(tmp_path, "acme/kit-impl", genericSkillRef="kit", body=(
+        "\nImplements the `kit` bucket. Repo: https://github.com/acme/kit and "
+        "[docs](https://github.com/acme/tools/tree/main/kit).\n"
+    ))
+
+    meta_rename_command(args(tmp_path, "kit", "toolkit"))
+
+    path = namedPath(tmp_path, "acme/kit-impl")
+    assert frontmatter(path)["genericSkillRef"] == "toolkit"
+    body = path.read_text(encoding="utf-8")
+    assert "the `toolkit` bucket" in body
+    assert "https://github.com/acme/kit and" in body
+    assert "(https://github.com/acme/tools/tree/main/kit)" in body

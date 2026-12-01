@@ -124,6 +124,47 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
         for sid, record in plan.records.items()
     }
 
+    snapshot = takeSnapshot(registry_path, plan)
+    try:
+        applyNamedRename(args, plan, notes, storedTrust)
+    except BaseException as exc:  # noqa: BLE001 - every failure, SystemExit included, rolls back
+        unrestored = restoreSnapshot(snapshot)
+        reason = exc.code if isinstance(exc, SystemExit) else exc
+        if unrestored:
+            print(
+                f"Error: the rename failed ({reason}) and the rollback is INCOMPLETE for: {', '.join(unrestored)}. "
+                f"These files are tracked in git; restore them with: git checkout -- {' '.join(unrestored)}",
+                file=sys.stderr,
+            )
+        else:
+            print(f"Error: the rename failed ({reason}); every touched file was restored. Nothing was changed.",
+                  file=sys.stderr)
+        if isinstance(exc, KeyboardInterrupt):
+            raise
+        sys.exit(1)
+
+    # Only after the whole rename committed: drop contributor directories it emptied.
+    for emptied in sorted(snapshot.sourceDirs):
+        if emptied.is_dir() and not any(emptied.iterdir()):
+            emptied.rmdir()
+
+    for old, new in renames.items():
+        reportStaleRefs(registry_path, old, new)
+
+    printFollowUps(registry_path, renames)
+
+    if not getattr(args, "no_build", True):
+        print("Regenerating registry and documentation...")
+        _run_docs_build(args.registry)
+    print(f"Successfully renamed '{old_id}' to '{new_id}'"
+          + (f" with {len(renames) - 1} suite component(s)." if len(renames) > 1 else "."))
+
+
+def applyNamedRename(args, plan, notes: str, storedTrust: dict) -> None:
+    """Every write of a named rename, in order. Any exception rolls all of it back."""
+    registry_path = args.registry
+    renames = plan.renames
+
     # Records: renamed ones move; the rest only get their references repointed.
     for sid, record in plan.records.items():
         body = record.body
@@ -149,12 +190,6 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
         else:
             print(f"Updated references in {manifest.path}")
 
-    # A contributor directory the rename emptied would otherwise linger on disk.
-    for emptied in {r.path.parent for r in plan.records.values() if r.newPath != r.path} | {
-            m.path.parent for m in plan.manifests if m.newPath != m.path}:
-        if emptied.is_dir() and not any(emptied.iterdir()):
-            emptied.rmdir()
-
     # User trees (suite manifests are already current, so that surface is a no-op).
     for old, new in renames.items():
         for message in rewriteJsonSurfaces(registry_path, old, new):
@@ -172,16 +207,72 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
 
     restampAfterRename(args, plan, storedTrust)
 
-    for old, new in renames.items():
-        reportStaleRefs(registry_path, old, new)
 
-    printFollowUps(registry_path, renames)
+class RenameSnapshot:
+    """Pre-write bytes of every file a named rename can touch (None = did not exist)."""
 
-    if not getattr(args, "no_build", True):
-        print("Regenerating registry and documentation...")
-        _run_docs_build(args.registry)
-    print(f"Successfully renamed '{old_id}' to '{new_id}'"
-          + (f" with {len(renames) - 1} suite component(s)." if len(renames) > 1 else "."))
+    def __init__(self):
+        self.files: dict[Path, bytes | None] = {}
+        self.createdDirs: list[Path] = []
+        self.sourceDirs: set[Path] = set()
+
+
+def takeSnapshot(registry_path, plan) -> RenameSnapshot:
+    """Record every path the rename may write, move, or create, before the first write.
+
+    Records and manifests (old and new paths), and every user tree (the
+    tree rewrite scans them all). The timeline append and the stamp refresh
+    write only into the renamed records, which are already covered.
+    """
+    snapshot = RenameSnapshot()
+    paths = set()
+    for record in plan.records.values():
+        paths.update((record.path, record.newPath))
+        if record.newPath != record.path:
+            snapshot.sourceDirs.add(record.path.parent)
+    for manifest in plan.manifests:
+        paths.update((manifest.path, manifest.newPath))
+        if manifest.newPath != manifest.path:
+            snapshot.sourceDirs.add(manifest.path.parent)
+    trees = Path(registry_path) / "skill-trees"
+    if trees.exists():
+        paths.update(trees.glob("*/skill-tree.json"))
+    for path in sorted(paths):
+        snapshot.files[path] = path.read_bytes() if path.is_file() else None
+        # Directories the rename would create, outermost first, so a rollback can remove them.
+        missing = []
+        parent = path.parent
+        while not parent.exists():
+            missing.append(parent)
+            parent = parent.parent
+        for directory in reversed(missing):
+            if directory not in snapshot.createdDirs:
+                snapshot.createdDirs.append(directory)
+    return snapshot
+
+
+def restoreSnapshot(snapshot: RenameSnapshot) -> list[str]:
+    """Put every snapshotted file back; return the paths that could not be restored."""
+    unrestored = []
+    for path, original in snapshot.files.items():
+        try:
+            if original is None:
+                if path.exists():
+                    path.unlink()
+            elif not path.is_file() or path.read_bytes() != original:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(original)
+                if path.read_bytes() != original:
+                    unrestored.append(str(path))
+        except OSError:
+            unrestored.append(str(path))
+    for directory in reversed(snapshot.createdDirs):
+        try:
+            if directory.is_dir() and not any(directory.iterdir()):
+                directory.rmdir()
+        except OSError:
+            pass
+    return unrestored
 
 
 def restampAfterRename(args, plan, storedTrust) -> None:
@@ -202,17 +293,20 @@ def restampAfterRename(args, plan, storedTrust) -> None:
         registry=args.registry, skill=list(plan.restampTargets), all=False, dry_run=False,
         yes=True, no_build=True, refresh_apex=False, recomputation_only=False,
     ))
+    from gaia_cli.trustMagnitude import computeTrustMagnitudeInputHash
+
     namedDir = Path(named_skills_dir(args.registry))
-    moved = []
+    problems = []
     for skill_id in plan.restampTargets:
         path = _find_named_file(namedDir, skill_id)
         meta = _parse_md(path)[0] if path else {}
         now = (meta.get("trustMagnitude"), meta.get("overallTrustGrade"))
         if now != storedTrust.get(skill_id):
-            moved.append(f"{skill_id}: {storedTrust.get(skill_id)} -> {now}")
-    if moved:
-        print("Error: the stamp refresh moved stored Trust Magnitude: " + "; ".join(moved), file=sys.stderr)
-        sys.exit(1)
+            problems.append(f"{skill_id}: stored TM/grade {storedTrust.get(skill_id)} -> {now}")
+        elif meta.get("trustMagnitudeInputHash") != computeTrustMagnitudeInputHash(meta):
+            problems.append(f"{skill_id}: stamp hash still stale")
+    if problems:
+        raise RuntimeError("the stamp refresh did not leave a TM-preserving fresh stamp: " + "; ".join(problems))
 
 
 def printFollowUps(registry_path, renames: dict) -> None:

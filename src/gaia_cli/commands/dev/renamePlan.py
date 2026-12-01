@@ -224,7 +224,43 @@ def buildNamedRenamePlan(registryPath, oldId: str, newId: str, *, withSuite: boo
                 newPath = suitesDir / f"{newManifestId}.json"
         after["updatedAt"] = today
         plan.manifests.append(ManifestPlan(path=path, newPath=newPath, before=document, after=after))
+    preflightPlannedDestinations(plan)
     return plan
+
+
+def preflightPlannedDestinations(plan: NamedRenamePlan) -> None:
+    """Refuse a plan whose own writes collide, before any other check reads it.
+
+    Every target must be distinct: no two records (or manifests) may land on
+    the same id or path, and no target may be another planned source (a chain
+    or swap). The on-disk existence check cannot see these, because none of
+    the targets exists yet. Paths are compared case-insensitively, as a
+    case-insensitive filesystem would.
+    """
+    problems = []
+    seen: dict[str, str] = {}
+    for old, new in plan.renames.items():
+        if new in seen:
+            problems.append(f"{seen[new]} and {old} both map to {new}")
+        seen[new] = old
+        if new in plan.renames and new != old:
+            problems.append(f"{old} -> {new}, but {new} is itself being renamed")
+    for label, items in (
+        ("record", [(str(r.path), r.newPath) for r in plan.records.values()]),
+        ("suite manifest", [(str(m.path), m.newPath) for m in plan.manifests]),
+    ):
+        claimed: dict[str, str] = {}
+        for source, target in items:
+            key = str(target).casefold()
+            if key in claimed and claimed[key] != source:
+                problems.append(f"{label}s {claimed[key]} and {source} both write {target}")
+            claimed[key] = source
+    if problems:
+        _fail_dev_preflight(
+            "This rename plan collides with itself: " + "; ".join(sorted(set(problems))) + ". Nothing was written.",
+            fix="Choose a new capstone id that no moved component also takes (with --with-suite each component "
+                "keeps its slug under the new contributor).",
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -245,23 +281,28 @@ def suiteOwners(capstoneId: str, componentIds) -> set[str]:
     return {ownerOf(capstoneId), *(ownerOf(c) for c in componentIds if isinstance(c, str) and "/" in c)}
 
 
+def suiteNeighbourhood(sid: str, meta: dict, renames: dict[str, str] | None = None) -> set[str]:
+    """Contributors of a record and every suite edge it carries (suiteComponents and suiteRef)."""
+    renames = renames or {}
+    ids = [sid, *(meta.get("suiteComponents") or [])]
+    if isinstance(meta.get("suiteRef"), str):
+        ids.append(meta["suiteRef"])
+    return {ownerOf(renames.get(i, i)) for i in ids if isinstance(i, str) and "/" in i}
+
+
 def preflightSuiteOwnership(plan: NamedRenamePlan) -> None:
-    """Refuse a rename that splits a single-contributor suite across contributors."""
+    """Refuse a rename that splits a single-contributor suite across contributors.
+
+    Every suite edge counts, in both directions: a capstone's suiteComponents, a
+    component's suiteRef (even when the capstone does not list it back), and a
+    manifest's constituents.
+    """
     splits = []
-    for sid, record in plan.records.items():
-        before = record.before.get("suiteComponents")
-        if isinstance(before, list) and before:
-            ownersBefore = suiteOwners(sid, before)
-            ownersAfter = suiteOwners(record.after["id"], record.after.get("suiteComponents") or [])
-            if len(ownersBefore) == 1 and len(ownersAfter) > 1:
-                splits.append(f"{sid} -> {sorted(ownersAfter)}")
     for sid, meta in plan.allMetas.items():
-        components = meta.get("suiteComponents")
-        if sid in plan.records or not isinstance(components, list):
-            continue
-        newComponents = [plan.renames.get(c, c) for c in components]
-        if len(suiteOwners(sid, components)) == 1 and len(suiteOwners(sid, newComponents)) > 1:
-            splits.append(f"{sid} -> {sorted(suiteOwners(sid, newComponents))}")
+        ownersBefore = suiteNeighbourhood(sid, meta)
+        ownersAfter = suiteNeighbourhood(sid, meta, plan.renames)
+        if len(ownersBefore) == 1 and len(ownersAfter) > 1:
+            splits.append(f"{sid} -> {sorted(ownersAfter)}")
     for manifest in plan.manifests:
         before = manifest.before
         after = manifest.after

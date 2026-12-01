@@ -37,19 +37,41 @@ JSONSURFACES = (
 )
 
 
+# A GitHub URL (any depth: owner, repo, blob path, query) is never a Gaia id,
+# even when part of it spells one. Named ids routinely mirror the upstream
+# owner/repo and generic slugs routinely equal a repo name, so a rename must not
+# repoint evidence, install or link URLs at a repository that may not exist (#2592).
+GITHUBURL = re.compile(
+    r"(?:https?://)?(?:[A-Za-z0-9-]+\.)*(?:github\.com|githubusercontent\.com)/[^\s<>()\[\]\"'`]*",
+    re.IGNORECASE,
+)
+
+
 def idPattern(skillId: str) -> re.Pattern:
     """Whole-token matcher: `skill-old` must not match `skill-older`.
 
-    A GitHub URL path (`github.com/<owner>/<repo>`) is not a Gaia id even
-    when it spells one: named ids routinely mirror the upstream owner/repo,
-    and a cross-namespace rename must not repoint evidence or install URLs
-    at a repository that may not exist (#2592).
+    Callers go through :func:`replaceIdRefs` / :func:`countIdRefs`, which skip
+    GitHub URL spans entirely.
     """
-    return re.compile(
-        r"(?<![A-Za-z0-9_-])(?<!github\.com/)(?<!githubusercontent\.com/)"
-        + re.escape(skillId)
-        + r"(?![A-Za-z0-9_-])"
-    )
+    return re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(skillId) + r"(?![A-Za-z0-9_-])")
+
+
+def replaceIdRefs(text: str, oldId: str, newId: str, pattern: re.Pattern | None = None) -> tuple[str, int]:
+    """Replace whole-token `oldId` references outside GitHub URL spans. Returns `(text, count)`."""
+    pattern = pattern or idPattern(oldId)
+    out, count, last = [], 0, 0
+    for url in GITHUBURL.finditer(text):
+        segment, hits = pattern.subn(newId, text[last:url.start()])
+        out.extend((segment, url.group(0)))
+        count += hits
+        last = url.end()
+    segment, hits = pattern.subn(newId, text[last:])
+    out.append(segment)
+    return "".join(out), count + hits
+
+
+def countIdRefs(text: str, oldId: str, pattern: re.Pattern | None = None) -> int:
+    return replaceIdRefs(text, oldId, oldId, pattern)[1]
 
 
 def replaceRefsDeep(node, oldId: str, newId: str, *, skipKeys=frozenset(), proseKeys=()):
@@ -79,7 +101,7 @@ def replaceRefsDeep(node, oldId: str, newId: str, *, skipKeys=frozenset(), prose
                 out[key] = value
             elif key in proseKeys and isinstance(value, str):
                 pattern = pattern or idPattern(oldId)
-                rewritten = pattern.sub(newId, value)
+                rewritten, _hits = replaceIdRefs(value, oldId, newId, pattern)
                 out[key] = rewritten
                 changed = changed or (rewritten != value)
             else:
@@ -107,12 +129,12 @@ def rewriteProseRefs(text: str, oldId: str, newId: str):
                 inChangelog, changelogDepth = True, depth
             elif inChangelog and depth <= changelogDepth:
                 inChangelog = False
-        hits = len(pattern.findall(line))
+        hits = countIdRefs(line, oldId, pattern)
         if hits and inChangelog:
             changelogHits += hits
             out.append(line)
         elif hits:
-            out.append(pattern.sub(newId, line))
+            out.append(replaceIdRefs(line, oldId, newId, pattern)[0])
             rewritten += hits
         else:
             out.append(line)
@@ -201,7 +223,7 @@ def reportStaleRefs(registryPath, oldId: str, newId: str, *, limit: int = 40) ->
         if oldId not in text:
             continue
         for lineNumber, line in enumerate(text.split("\n"), 1):
-            if pattern.search(line):
+            if countIdRefs(line, oldId, pattern):
                 hits.append((rel, lineNumber, line.strip()))
 
     print(f"\nStale-reference report for '{oldId}' (now '{newId}'):")
