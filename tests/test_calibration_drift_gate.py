@@ -46,9 +46,30 @@ def test_evaluate_ratchets_only_new_drift() -> None:
         ("a/new", "1★", "2★"): _state("2★"),        # F1 below-ceiling promotion: new
         ("a/frozen", "5★", "2★"): _state("2★", frozen=True),
     }
-    new, tolerated, resolved, frozen = gate.evaluate(base, head)
+    new, tolerated, narrowed, resolved, frozen = gate.evaluate(base, head)
     assert [key[0] for key, _ in new] == ["a/moved", "a/new"]
-    assert (tolerated, resolved, frozen) == (1, 2, 1)
+    assert (tolerated, narrowed, resolved, frozen) == (1, 0, 2, 1)
+
+
+def test_evaluate_tolerates_a_move_strictly_toward_the_same_target() -> None:
+    base = {
+        ("k/up", "1★", "4★"): _state("4★"),        # partial promotion 1★ -> 3★: narrowed
+        ("k/down", "5★", "2★"): _state("2★"),      # partial demotion 5★ -> 3★: narrowed
+        ("k/over", "1★", "3★"): _state("3★"),      # overshoot 1★ -> 4★: new
+        ("k/away", "2★", "3★"): _state("3★"),      # moved away 2★ -> 1★: new
+        ("k/retarget", "1★", "4★"): _state("4★"),  # target changed as well: new
+    }
+    head = {
+        ("k/up", "3★", "4★"): _state("4★"),
+        ("k/down", "3★", "2★"): _state("2★"),
+        ("k/over", "4★", "3★"): _state("3★"),
+        ("k/away", "1★", "3★"): _state("3★"),
+        ("k/retarget", "2★", "3★"): _state("3★"),
+    }
+    new, tolerated, narrowed, resolved, frozen = gate.evaluate(base, head)
+    assert [key[0] for key, _ in new] == ["k/away", "k/over", "k/retarget"]
+    # A narrowed base drift is carried forward, not counted as resolved.
+    assert (tolerated, narrowed, resolved, frozen) == (0, 2, 3, 0)
 
 
 # --- synthetic base/head pair through the real sensor ----------------------------------
@@ -170,6 +191,21 @@ def test_new_drift_fails_with_the_calibrate_command(pair, capsys, level, directi
     assert "New drift:            1" in out and "Tolerated (at base):  1" in out
     assert f"stored {level}" in err and direction in err
     assert "Run in this PR: gaia dev calibrate arcmira/find-quotes 2★" in err
+
+
+def test_partial_calibration_toward_the_target_is_narrowed_not_new(pair, capsys) -> None:
+    root, head = pair
+    # Base: 4★ against a 2★ grade ceiling. Head: 3★, still above but closer.
+    _set_level(root, CAUSAL, "4★")
+    head("base drift two levels wide")
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=root, check=True)
+    _set_level(root, CAUSAL, "3★")
+    head("partial calibration")
+    code, out, err = _run(capsys)
+    assert code == 0, err
+    assert "New drift:            0" in out
+    assert "Narrowed (toward the same target): 1" in out
+    assert "Resolved since base:  0" in out
 
 
 def test_recalibrating_base_drift_shrinks_the_set(pair, capsys) -> None:
