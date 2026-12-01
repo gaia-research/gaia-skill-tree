@@ -33,30 +33,11 @@
         "plan-decompose",
         "tool-select"
       ]
-    },
-    {
-      "skillId": "gaiabot/gaia-triage",
-      "level": "1★",
-      "unlockedAt": "2026-05-25T00:00:00Z",
-      "unlockedIn": "gaiabot/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-25T00:00:00Z",
-          "source": "promotion"
-        },
-        {
-          "level": "1★",
-          "achievedAt": "2026-06-20T06:31:20Z",
-          "source": "demote"
-        }
-      ]
     }
   ],
   "pendingCombinations": [],
   "stats": {
-    "totalUnlocked": 5,
+    "totalUnlocked": 4,
     "deepestLineage": 1
   },
   "timeline": [
@@ -142,6 +123,13 @@
       "skillId": "gaiabot/repo-docs-before-pr",
       "previousValue": "1★",
       "details": "Removed from the skill tree by founder ruling 2026-11-06 (relayed for #2283, steward decision steward-remove-gaiabot-repo-docs-before-pr): not a skill. Unlocked entry withdrawn from this tree; prior register and demote history preserved."
+    },
+    {
+      "timestamp": "2026-12-01T07:41:43Z",
+      "action": "demote",
+      "skillId": "gaiabot/gaia-triage",
+      "previousValue": "1★",
+      "details": "Removed from the skill tree by founder ruling 2026-12-01 (#2527 HOLD-082, choice remove-triage): DELETE gaiabot, not a skill. Awakened duplicate of this repository's internal gaia-triage agent skill; mbtiongson1/gaia-triage and .agents/skills/gaia-triage/ are unaffected. Unlocked entry withdrawn from this tree; prior history preserved."
     }
   ]
 }
