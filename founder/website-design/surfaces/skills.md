@@ -1,7 +1,7 @@
 # Surface: Skills (`Ledger`, `Specimens`, `By capability`, `Flow`)
 
 **Prototype board:** `founder/handovers/2026-11-20-skill-tree-redesign/prototype/project/Skills.dc.html` (with Flow data in `BLOBS.md` / `tools/build-local-flow.py` and coverage notes in `Brief.dc.html`)
-**Live route today:** `/named/` (`docs/named/index.html`, `docs/js/named-skills.js`, `docs/js/skill-explorer.js`)
+**Live route today:** `/named/` (`docs/named/index.html`, `docs/js/atlas-core.js`, `docs/js/atlas-skills.js`); skill rows open the dossier `/named/report.html?id=<id>` (`docs/js/atlas-dossier.js`). The prototype-era route used the now-retired `docs/js/named-skills.js` with `docs/js/skill-explorer.js`.
 **Related issues:** `#1231`
 **Status:** Design-intent specification for the approved **20 Nov 2026** prototype (`17 Nov 2026` data snapshot). **Docs only; no production wiring is authorized here.**
 

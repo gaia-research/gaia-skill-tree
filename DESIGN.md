@@ -75,7 +75,7 @@ Rank sequence (branch-aware at 4★+):
 
 Branch forks at 4★: Suite branch applies when the generic parent carries `suiteComponents`; Unique branch applies when it does not. Branch is derived at read-time — never declared on a node. The color sequence mirrors an RPG rarity ramp: neutral → cold → teal → violet → pink → gold, with the Apex level doubling its background opacity.
 
-> **Class column deprecated.** The legacy letter suffixes (D / C / B / A / S / SS) are retained in old code paths only. Generated surfaces no longer emit them — see `plaque-reveal.js`, `generateProfilePages.py`, `generateOgCards.py`. Evidence `class` is fully deprecated per the ratified G7 Trust Taxonomy RFC (`META.md §2.1`); new evidence carries `type` + `grade` instead. The visitor-facing label is **rank name + star count** (e.g. "Extra · 4★" on the Suite branch, "Unique · 4★" on the Unique branch).
+> **Class column deprecated.** The legacy letter suffixes (D / C / B / A / S / SS) are retained in old code paths only. Generated surfaces no longer emit them — see `generateProfilePages.py`, `generateOgCards.py`. Evidence `class` is fully deprecated per the ratified G7 Trust Taxonomy RFC (`META.md §2.1`); new evidence carries `type` + `grade` instead. The visitor-facing label is **rank name + star count** (e.g. "Extra · 4★" on the Suite branch, "Unique · 4★" on the Unique branch).
 
 ---
 
