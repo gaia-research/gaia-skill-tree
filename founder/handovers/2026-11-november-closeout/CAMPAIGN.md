@@ -945,6 +945,24 @@ Self-attestation, repo, peer-review, arxiv: don't count.
 
 Side-agent note (forwarded by the founder): commit-pinned skills fail to install; consider splitting the installer fix out of #2609. Lead verified on `origin/main`: `_clone_repo` passes the ref to `git clone -b`, which accepts only branches/tags; **54 named records on main are commit-pinned** (heygen-com 19, emilkowalski 12, t3dotgg 10, garrytan 4, …) and cannot install. Lead also found a defect in #2609's version: it shares one checkout per repository, and `garrytan/gbrain` (4 pinned, 66 branch) and `heygen-com/hyperframes` (19 pinned, 1 branch) mix both styles, so a pinned install would detach the checkout and break the next branch-linked `git pull`. Hotfix **#2611** (draft, base `main`, merge is the founder's call): pinned links shallow-fetch into their own `<owner>/<repo>@<sha12>` folder, never pulled; real-git regression tests fail on main and pass with the fix; install suites 124 passed. #2609 will be aligned to this design after its review. Pi review of #2611 queued.
 
+## Live-usage gate delivered — PR #2612 (2026-12-01)
+
+Draft PR #2612 (`cli/dec01-live-usage-gate`, head `bbd97c053`) encodes the founder's "Adoption row" rule (META §2.4). `src/gaia_cli/liveUsage.py` holds the check. It is wired into `gaia dev calibrate` (refuses a raise to 4★+), into `gaia dev add --named`, and into the Steward sensor (a non-frozen grade A/S record that fails it targets 3★).
+
+Results on the live registry:
+- 0 of 52 non-frozen 4★+ records fail the check.
+- Drift findings drop from 7 to 4; the K-Dense three (deepchem, pymc, torch-geometric) are now aligned at 3★.
+- Tests: 88 new tests pass. 409 tests in the related suites pass. With the wiring reverted, 14 of the new tests fail.
+
+Lead decisions on the agent's open points:
+1. Accepted. The former repo `mbtiongson1/gaia-skill-tree` and the site `gaiaskilltree.com` count as "in the Gaia repo". Forks and `research.gaiaskilltree.com` do not.
+2. Accepted. The check applies at 6★ too.
+3. Accepted. Frozen records are never capped by the sensor (FD-7).
+4. Accepted. The `scripts/` docstring edit is out of scope for a `cli/` branch, so the branch-scope check will be red on this PR. That is allowed on the integration branch.
+5. Noted. The commit uses this session's attribution.
+
+Next: pi review (queue 7, after #2600, #2601, #2596, #2609 and #2611), then merge if it passes.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
