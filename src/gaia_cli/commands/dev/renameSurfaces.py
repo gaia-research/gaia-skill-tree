@@ -41,8 +41,13 @@ JSONSURFACES = (
 # even when part of it spells one. Named ids routinely mirror the upstream
 # owner/repo and generic slugs routinely equal a repo name, so a rename must not
 # repoint evidence, install or link URLs at a repository that may not exist (#2592).
+# The span covers the whole URL: balanced ( ) and [ ] inside the path (e.g.
+# `docs/(kit)/SKILL.md`) belong to it, while an unbalanced closer — the `)` of
+# a markdown link `[x](https://github.com/...)` — ends it.
+URLCHAR = r"[^\s<>()\[\]\"'`]"
 GITHUBURL = re.compile(
-    r"(?:https?://)?(?:[A-Za-z0-9-]+\.)*(?:github\.com|githubusercontent\.com)/[^\s<>()\[\]\"'`]*",
+    r"(?:https?://)?(?:[A-Za-z0-9-]+\.)*(?:github\.com|githubusercontent\.com)/"
+    rf"(?:{URLCHAR}|\({URLCHAR}*\)|\[{URLCHAR}*\])*",
     re.IGNORECASE,
 )
 

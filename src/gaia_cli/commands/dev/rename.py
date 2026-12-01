@@ -91,6 +91,43 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
     withSuite = bool(getattr(args, "with_suite", False))
     notes = (getattr(args, "notes", None) or "").strip()
 
+    from gaia_cli.canonicalTransaction import TransactionError, canonicalTransactionLock
+
+    # One canonical lock spans planning, preflights, snapshot, apply and rollback, so no
+    # cooperating writer (timeline, calibrate, user-tree save) can land between the snapshot and
+    # a rollback and be silently undone by it; a concurrent writer waits for the rename instead.
+    # The lock is re-entrant per thread, so the nested timeline and calibrate writers inside the
+    # apply pass straight through. The docs build below runs after the lock is released.
+    try:
+        with canonicalTransactionLock(registry_path):
+            renames = lockedNamedRename(args, old_id, new_id, keepName=keepName, withSuite=withSuite, notes=notes)
+    except TransactionError as exc:
+        print(f"Error: the canonical registry lock is unavailable ({exc}). Nothing was changed.", file=sys.stderr)
+        sys.exit(1)
+
+    for old, new in renames.items():
+        reportStaleRefs(registry_path, old, new)
+
+    printFollowUps(registry_path, renames)
+
+    if not getattr(args, "no_build", True):
+        print("Regenerating registry and documentation...")
+        _run_docs_build(args.registry)
+    print(f"Successfully renamed '{old_id}' to '{new_id}'"
+          + (f" with {len(renames) - 1} suite component(s)." if len(renames) > 1 else "."))
+
+
+def lockedNamedRename(args, old_id: str, new_id: str, *, keepName: bool, withSuite: bool, notes: str) -> dict:
+    """Plan, preflight, snapshot and apply a named rename; roll it all back on any failure.
+
+    Runs only under the caller's canonical transaction lock. Rollback contract:
+    every registry record, suite manifest, user tree and directory the rename
+    can touch returns to its pre-rename bytes. The one exclusion is the
+    operational lock state under ``.gaia/canonical-transactions/`` (the shared
+    ``.lock`` file the writers create on first use): it is not registry data,
+    other writers rely on it, and a rollback never removes it.
+    """
+    registry_path = args.registry
     holder = {}
 
     def buildPlan():
@@ -147,17 +184,7 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
     for emptied in sorted(snapshot.sourceDirs):
         if emptied.is_dir() and not any(emptied.iterdir()):
             emptied.rmdir()
-
-    for old, new in renames.items():
-        reportStaleRefs(registry_path, old, new)
-
-    printFollowUps(registry_path, renames)
-
-    if not getattr(args, "no_build", True):
-        print("Regenerating registry and documentation...")
-        _run_docs_build(args.registry)
-    print(f"Successfully renamed '{old_id}' to '{new_id}'"
-          + (f" with {len(renames) - 1} suite component(s)." if len(renames) > 1 else "."))
+    return renames
 
 
 def applyNamedRename(args, plan, notes: str, storedTrust: dict) -> None:

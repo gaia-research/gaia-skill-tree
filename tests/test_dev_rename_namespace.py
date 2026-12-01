@@ -108,12 +108,17 @@ def snapshot(root: Path) -> dict[str, str]:
     }
 
 
+def registryState(root: Path) -> dict[str, str]:
+    """Every file except the canonical writers' operational lock state (.gaia/canonical-transactions/)."""
+    return {k: v for k, v in snapshot(root).items() if not k.startswith(".gaia/canonical-transactions/")}
+
+
 def refuses(root: Path, capsys, renameArgs, needle: str) -> str:
-    before = snapshot(root)
+    before = registryState(root)
     with pytest.raises(SystemExit) as exc:
         meta_rename_command(renameArgs)
     assert exc.value.code != 0
-    assert snapshot(root) == before, "a refused rename must write nothing"
+    assert registryState(root) == before, "a refused rename must write nothing"
     err = capsys.readouterr().err
     assert needle in err
     return err
@@ -566,3 +571,121 @@ def test_generic_rename_keeps_github_repo_paths(tmp_path, monkeypatch):
     assert "the `toolkit` bucket" in body
     assert "https://github.com/acme/kit and" in body
     assert "(https://github.com/acme/tools/tree/main/kit)" in body
+
+
+# ---------------------------------------------------------------------------
+# Review round 2 (#2600): one canonical lock, full URL spans, rollback contract
+# ---------------------------------------------------------------------------
+
+
+def writeUserTree(root: Path, user: str) -> Path:
+    tree = root / "skill-trees" / user / "skill-tree.json"
+    tree.parent.mkdir(parents=True, exist_ok=True)
+    tree.write_text(json.dumps({
+        "userId": user, "updatedAt": "2026-06-01", "timeline": [], "stats": {}, "pendingCombinations": [],
+        "unlockedSkills": [],
+    }, indent=2) + "\n", encoding="utf-8")
+    return tree
+
+
+def test_concurrent_writer_waits_for_the_rename_and_survives_its_rollback(tmp_path, monkeypatch, capsys):
+    """A cooperating writer that starts mid-rename is blocked, then lands; the rollback never undoes it."""
+    import threading
+    import time
+
+    from gaia_cli.timeline import append_skill_tree_event
+
+    root = suiteRegistry(tmp_path)
+    tree = writeUserTree(root, "carol")
+    seen = {}
+
+    def concurrentWriter():
+        append_skill_tree_event("carol", "carol/notes", "note", "written while a rename was running",
+                                registry_path=str(root))
+        seen["finishedAt"] = time.monotonic()
+
+    def failingCalibrate(calibrateArgs):
+        writer = threading.Thread(target=concurrentWriter)
+        writer.start()
+        seen["writer"] = writer
+        writer.join(timeout=0.5)
+        seen["blocked"] = writer.is_alive()
+        seen["failedAt"] = time.monotonic()
+        raise RuntimeError("injected restamp failure")
+
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.calibrate_trust_magnitude_command", failingCalibrate)
+    with pytest.raises(SystemExit):
+        meta_rename_command(args(root, "acme/kit", "newco/kit", with_suite=True))
+    seen["writer"].join(timeout=10)
+
+    assert seen["blocked"], "the concurrent writer must wait for the rename's lock"
+    assert seen["finishedAt"] > seen["failedAt"], "the writer lands only after the rollback finished"
+    events = json.loads(tree.read_text(encoding="utf-8"))["timeline"]
+    assert [e.get("details") for e in events] == ["written while a rename was running"], \
+        "the rollback must not overwrite the concurrent writer's update"
+    assert "every touched file was restored" in capsys.readouterr().err
+
+
+def bytesOf(root: Path) -> dict[str, bytes]:
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def test_rollback_is_byte_identical_except_the_lock_state_which_it_keeps(tmp_path, monkeypatch, capsys):
+    """Rollback contract: everything but .gaia/canonical-transactions/ is byte-identical; the lock stays."""
+    root = suiteRegistry(tmp_path)
+    writeUserTree(root, "carol")
+    lockFile = root / ".gaia" / "canonical-transactions" / ".lock"
+    assert not lockFile.exists(), "fresh registry: no transaction state yet"
+    before = bytesOf(root)
+    beforeDirs = sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_dir())
+
+    def failingCalibrate(calibrateArgs):
+        raise RuntimeError("injected restamp failure")
+
+    monkeypatch.setattr("gaia_cli.commands.dev.calibrate.calibrate_trust_magnitude_command", failingCalibrate)
+    with pytest.raises(SystemExit):
+        meta_rename_command(args(root, "acme/kit", "newco/kit", with_suite=True, notes="Moving."))
+
+    excluded = ".gaia/canonical-transactions"
+    after = {k: v for k, v in bytesOf(root).items() if not k.startswith(excluded)}
+    afterDirs = sorted(str(p.relative_to(root)) for p in root.rglob("*")
+                       if p.is_dir() and not str(p.relative_to(root)).startswith((".gaia",)))
+    assert after == before
+    assert afterDirs == beforeDirs
+    assert lockFile.is_file(), "the shared lock file is never removed by a rollback"
+    assert {p.name for p in lockFile.parent.iterdir()} == {".lock"}, "no other transaction state is left"
+
+
+def test_named_rename_keeps_github_urls_with_brackets_in_the_path(tmp_path):
+    root = registryRoot(tmp_path)
+    writeNamed(root, "acme/x-tool", body=(
+        "\nSource: https://github.com/org/repo/blob/main/docs/(acme/x-tool)/SKILL.md\n"
+        "Kit: [kit](https://github.com/org/repo/blob/main/[acme/x-tool]/SKILL.md) for acme/x-tool\n"
+    ))
+
+    meta_rename_command(args(root, "acme/x-tool", "acme/y-tool"))
+
+    body = namedPath(root, "acme/y-tool").read_text(encoding="utf-8")
+    assert "https://github.com/org/repo/blob/main/docs/(acme/x-tool)/SKILL.md" in body
+    assert "(https://github.com/org/repo/blob/main/[acme/x-tool]/SKILL.md) for acme/y-tool" in body
+
+
+def test_generic_rename_keeps_github_urls_with_brackets_in_the_path(tmp_path, monkeypatch):
+    monkeypatch.setattr("gaia_cli.commands.dev.rename.append_skill_event", lambda *a, **kw: None)
+    nodes = tmp_path / "registry" / "nodes" / "basic"
+    nodes.mkdir(parents=True)
+    (nodes / "kit.json").write_text(json.dumps({
+        "id": "kit", "name": "Kit", "type": "basic", "level": "1★", "status": "provisional",
+        "description": "Generic kit skill.", "prerequisites": [], "derivatives": [], "evidence": [],
+        "timeline": [],
+    }), encoding="utf-8")
+    writeNamed(tmp_path, "acme/kit-impl", genericSkillRef="kit", body=(
+        "\nSee https://github.com/acme/repo/blob/main/docs/(kit)/SKILL.md and "
+        "[docs](https://github.com/acme/repo/blob/main/[kit]/README.md) for kit.\n"
+    ))
+
+    meta_rename_command(args(tmp_path, "kit", "toolkit"))
+
+    body = namedPath(tmp_path, "acme/kit-impl").read_text(encoding="utf-8")
+    assert "https://github.com/acme/repo/blob/main/docs/(kit)/SKILL.md and" in body
+    assert "(https://github.com/acme/repo/blob/main/[kit]/README.md) for toolkit." in body
