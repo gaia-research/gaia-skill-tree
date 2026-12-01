@@ -500,16 +500,20 @@ def mapApproval(cd, approvals: dict, c: Ctx):
     decisions = approvals.get("decisions", [])
     matched_dec = None
 
+    # Candidate ids are positional (ADJ-001...) and shift whenever the corpus gains
+    # or loses a candidate, so a ruling that names targets matches by target only,
+    # and a target match always wins over an id. candidate_ids are a fallback that
+    # maps only rulings carrying no target list.
     for d in decisions:
-        if cid in d.get("candidate_ids", []):
+        targets = d.get("targets", [])
+        exempt = (d.get("constraints") or {}).get("exemptTargets", [])
+        if tgt in targets and tgt not in exempt:
             matched_dec = d
             break
 
     if not matched_dec:
         for d in decisions:
-            targets = d.get("targets", [])
-            exempt = (d.get("constraints") or {}).get("exemptTargets", [])
-            if tgt in targets and tgt not in exempt:
+            if cid in d.get("candidate_ids", []) and not d.get("targets"):
                 matched_dec = d
                 break
 
