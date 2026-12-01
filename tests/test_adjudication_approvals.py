@@ -260,6 +260,17 @@ class TestCandidateApprovalsWiring:
             for cd in by_id.values():
                 if cd.get("decision", {}).get("id") == decision["decision"]:
                     assert cd["target"] in listed, (decision["decision"], cd["id"], cd["target"])
+        # Reverse direction: every candidate whose target a ruling lists (and does not
+        # exempt) carries the first such ruling, whatever its positional id is.
+        expectedByTarget = {}
+        for decision in decisions:
+            exempt = set((decision.get("constraints") or {}).get("exemptTargets", []))
+            for target in decision.get("targets", []):
+                if target not in exempt:
+                    expectedByTarget.setdefault(target, decision["decision"])
+        for cd in by_id.values():
+            if cd["target"] in expectedByTarget:
+                assert cd.get("decision", {}).get("id") == expectedByTarget[cd["target"]], (cd["id"], cd["target"])
         deferredTargets = {
             t for d in decisions if d.get("status") == "deferred" for t in d.get("targets", [])
         }
@@ -605,3 +616,62 @@ class TestFrozenLocksSurviveRegistryMutation:
                              "level": "3★", "frozen": True, "trustMagnitude": "broken", "overallTrustGrade": "B"}}
         with pytest.raises(ValueError, match="x/frozen"):
             ac._FallbackOrigin.bucketHolders("g", pool)
+
+
+class StubRegistry:
+    generic = {}
+    named = {}
+
+
+class StubCtx:
+    d6 = set()
+    reg = StubRegistry()
+
+
+def stubCandidate(cid, target):
+    return {"id": cid, "target": target, "requiredDecision": {"packet": "L4"}}
+
+
+def test_target_ruling_wins_over_id_only_ruling():
+    """A positional id that now points at another skill must not override a target ruling."""
+    approvals = {"decisions": [
+        {"decision": "id-only", "candidate_ids": ["ADJ-007"], "status": "deferred"},
+        {"decision": "by-target", "targets": ["owner/skill"], "status": "approved", "action": "keep"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "by-target"
+    assert cd["status"] == "approved"
+
+
+def test_id_only_ruling_is_the_fallback():
+    approvals = {"decisions": [
+        {"decision": "id-only", "candidate_ids": ["ADJ-007"], "status": "deferred"},
+        {"decision": "by-target", "targets": ["other/skill"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "id-only"
+    assert cd["status"] == "deferred"
+
+
+def test_id_listed_on_a_target_ruling_does_not_map_another_skill():
+    approvals = {"decisions": [
+        {"decision": "by-target", "targets": ["other/skill"], "candidate_ids": ["ADJ-007"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-007", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["status"] == "held"
+    assert "decision" not in cd
+
+
+def test_first_target_ruling_wins_and_exemptions_skip():
+    approvals = {"decisions": [
+        {"decision": "exempting", "targets": ["owner/skill"], "status": "approved",
+         "constraints": {"exemptTargets": ["owner/skill"]}},
+        {"decision": "first", "targets": ["owner/skill"], "status": "held"},
+        {"decision": "second", "targets": ["owner/skill"], "status": "approved"},
+    ]}
+    cd = stubCandidate("ADJ-001", "owner/skill")
+    ba.mapApproval(cd, approvals, StubCtx())
+    assert cd["decision"]["id"] == "first"
