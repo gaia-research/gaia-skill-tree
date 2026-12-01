@@ -142,7 +142,8 @@ def championClusterFindings(named, tmById=None, gradeById=None):
     (rank descending, Origin first, id), over ``status: named`` skills.
 
     A cluster is only flagged when that derived Champion's Trust Magnitude is
-    LOWER than another implementation's, i.e. the display ordering disagrees
+    LOWER than another non-support implementation's (a support skill never holds
+    Origin, so out-scoring the Champion is expected), i.e. the display ordering disagrees
     with META §6.1's "highest trust" definition. The finding is a review item
     (rank / Origin ordering), not a missing field: never write a champion
     field into registry/nodes (programmatic-first policy).
@@ -218,7 +219,12 @@ def championClusterFindings(named, tmById=None, gradeById=None):
             return candidates[member[0]["id"]]["tm"]
 
         champ, champPath = min(members, key=sortKey)
-        best = max(members, key=lambda m: (meritTm(m), m[0]["id"]))
+        # A support skill never holds Origin (META §4.1, #2527 HOLD-047): its higher TM
+        # is that deliberate exclusion, not a rank / Origin ordering to review.
+        rivals = [m for m in members if not candidates[m[0]["id"]]["supportSkill"]]
+        if not rivals:
+            continue
+        best = max(rivals, key=lambda m: (meritTm(m), m[0]["id"]))
         champTm = candidates[champ["id"]]["tm"]
         bestTm = meritTm(best)
         if champTm < bestTm:

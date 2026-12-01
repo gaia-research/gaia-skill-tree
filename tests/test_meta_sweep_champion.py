@@ -134,12 +134,28 @@ def test_sort_key_is_rank_desc_origin_first_id():
     assert [e["id"] for e in sorted(entries, key=championSortKey)] == ["a", "b", "d", "c"]
 
 
-def test_support_skill_never_becomes_the_derived_origin_champion():
+def test_a_support_skill_out_scoring_the_origin_is_not_flagged():
     named = registry(skill("a/x", "2★"), skill("b/y", "2★"))
     named["a/x"]["meta"]["supportSkill"] = True
-    findings = sweep(named, {"a/x": 80.0, "b/y": 40.0})
+    # b/y holds Origin and is Champion; a/x can never hold Origin, so its higher TM
+    # is the deliberate exclusion, not an ordering to review.
+    assert sweep(named, {"a/x": 80.0, "b/y": 40.0}) == []
+
+
+def test_a_non_support_rival_is_still_flagged_and_the_support_skill_is_never_champion():
+    named = registry(skill("a/x", "2★"), skill("b/y", "2★"), skill("c/z", "1★"))
+    named["a/x"]["meta"]["supportSkill"] = True
+    findings = sweep(named, {"a/x": 80.0, "b/y": 40.0, "c/z": 60.0})
     assert len(findings) == 1
     assert findings[0]["reason"].startswith("Derived Champion 'b/y'")
+    assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
+
+
+def test_a_cluster_of_only_support_skills_is_not_flagged():
+    named = registry(skill("a/x", "2★"), skill("b/y", "2★"))
+    for sid in named:
+        named[sid]["meta"]["supportSkill"] = True
+    assert sweep(named, {"a/x": 80.0, "b/y": 40.0}) == []
 
 
 def test_live_grade_decides_the_published_level_not_a_stale_stored_grade():
