@@ -47,7 +47,7 @@
       "unbacked-star": 5,
       "brand-coupled": 4,
       "testuser-timelines": 1,
-      "champion-cluster": 1,
+      "origin-cluster": 1,
       "product-attribution": 10,
       "benchmark-catalog-audit": 4,
       "subjective-wording-notes": 15,
@@ -557,13 +557,13 @@
     {
       "findingId": "VER-2026-11-032",
       "targetId": "framework-upgrade",
-      "dimension": "champion-cluster",
+      "dimension": "origin-cluster",
       "priority": "P3",
       "verdict": "upheld",
       "stage": "verified-finding",
       "overlapPr2524": false,
       "frozen": false,
-      "rationale": "Upheld as rank/Origin ordering review item (never write a champion field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) derives as Champion alphabetically over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.",
+      "rationale": "Upheld as rank/Origin ordering review item (never write an ordering field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) is listed first (id order among tied Origin holders) over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.",
       "evidence": [
         "registry/named/garrytan/gbrain-upgrade.md (2★, TM 49.90, C, Origin)",
         "registry/named/heygen-com/remotion-to-hyperframes.md (2★, TM 49.90, C, Origin tie)",
@@ -1777,7 +1777,7 @@
     ],
     "disposition": "Non-score-moving documentation debt (P3); zero automated mutations, 1 overlaps PR #2524 (zhaoxuya520/reverse-skill), 70 belong to garrytan/* (#2276), 8 belong to k-dense-ai/* (Tier 4 product-attribution)."
   },
-  "originChampionAndStructuralEvaluation": {
+  "originAndStructuralEvaluation": {
     "originStandings": {
       "indexJsonStandingsCount": 244,
       "liveDerivedBucketsCount": 244,
@@ -1918,7 +1918,7 @@
       ],
       "assessment": "UPHELD ZERO MISMATCHES: 244/244 buckets in docs/graph/named/index.json match live automatic merit-based Origin (gaia_cli.origin.registryOrigins). The 3 apparent diffs when comparing unredacted IDs (edge-optimization, product-design-review, supply-chain-optimization) are correctly redacted in index.json because their Origin holders are stored 2★ but clamped to 1★ (ungraded)."
     },
-    "championCluster": {
+    "originCluster": {
       "bucket": "framework-upgrade",
       "membersCount": 4,
       "members": [
@@ -1928,7 +1928,7 @@
           "tm": 49.9,
           "grade": "C",
           "origin": true,
-          "derivedChampion": true
+          "listedFirst": true
         },
         {
           "id": "heygen-com/remotion-to-hyperframes",
@@ -1936,7 +1936,7 @@
           "tm": 49.9,
           "grade": "C",
           "origin": true,
-          "derivedChampion": false
+          "listedFirst": false
         },
         {
           "id": "laravel/upgrade-laravel-v13",
@@ -1956,7 +1956,7 @@
           "linksGithub": null
         }
       ],
-      "assessment": "UPHELD: Champion is derived (rank, Origin, id) and never stored. garrytan/gbrain-upgrade leads alphabetically over tied Origin heygen-com/remotion-to-hyperframes at 2★ (TM 49.90), while laravel/upgrade-laravel-v13 sits at 1★ despite TM 159.24 (A) due to missing links.github (evidence[0].source holds a Laravel Boost PHP blob URL) and installable: false."
+      "assessment": "UPHELD: the bucket order is derived (rank, Origin, id) and never stored. garrytan/gbrain-upgrade leads alphabetically over tied Origin heygen-com/remotion-to-hyperframes at 2★ (TM 49.90), while laravel/upgrade-laravel-v13 sits at 1★ despite TM 159.24 (A) due to missing links.github (evidence[0].source holds a Laravel Boost PHP blob URL) and installable: false."
     },
     "brandCoupledGenerics": {
       "flaggedBySweepCount": 4,
@@ -3852,9 +3852,9 @@
     {
       "id": "HOLD-047",
       "target": "framework-upgrade",
-      "category": "champion-cluster",
-      "current": "Derived Champion: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
-      "proposed": "Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit champion/origin",
+      "category": "origin-cluster",
+      "current": "First-listed implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "proposed": "Review laravel/upgrade-laravel-v13 links.github (blob URL in evidence[0].source) and installability before any calibration; never manually edit Origin or bucket order",
       "evidence": "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",
       "whyHeld": "Resolving laravel/upgrade-laravel-v13 installable/links.github status and 4★ calibration crosses Star Bar and rank gates (Founder/L4 gated).",
       "overlapPr2524": false,

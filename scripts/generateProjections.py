@@ -158,7 +158,7 @@ def _build_skill_display(skill_id, skill_type, named_map=None, handle_rel=None,
     # Redact based on the RESOLVED named entry's OWN level — not the bucket's
     # effective (top) star. A 1★ entry that happens to sit in a bucket with a
     # 2★+ sibling must still be redacted (and should never have been chosen as
-    # the representative; see generateNamedIndex champion ordering). Monospace
+    # the representative; see generateNamedIndex Origin-first ordering). Monospace
     # markdown uses the shared block bar; suppress the profile link too.
     if named_id and named_entry_level is not None:
         if is_redacted(named_entry_level.get(named_id)):
@@ -375,7 +375,7 @@ def main():
             nidx = json.load(nf)
         for _sid, entries in nidx.get("buckets", {}).items():
             if entries:
-                # Buckets are champion-first (generateNamedIndex sort); prefer a
+                # Buckets are Origin-first (generateNamedIndex sort); prefer a
                 # named origin, else the top-ranked entry. The representative may
                 # still be ≤1★ if the whole bucket is pre-named — redaction keys
                 # on the entry's own level, so that case is handled downstream.
