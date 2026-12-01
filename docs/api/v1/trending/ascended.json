@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T04:26:23Z",
+  "generatedAt": "2026-12-01T06:17:08Z",
   "skills": [
     {
       "id": "t3dotgg/modernize",
@@ -325,67 +325,6 @@
         "self": "/api/v1/skills/cathrynlavery/diagram-design.json"
       },
       "previousLevel": "2★"
-    },
-    {
-      "id": "latent-spaces/brag",
-      "name": "brag",
-      "level": "4★",
-      "contributor": "latent-spaces",
-      "trustMagnitude": 144.54,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:39:48Z",
-      "_links": {
-        "self": "/api/v1/skills/latent-spaces/brag.json"
-      },
-      "previousLevel": "3★"
-    },
-    {
-      "id": "dietrichgebert/ponytail",
-      "name": "Ponytail",
-      "level": "4★",
-      "contributor": "dietrichgebert",
-      "trustMagnitude": 225.42,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:54Z",
-      "_links": {
-        "self": "/api/v1/skills/dietrichgebert/ponytail.json"
-      }
-    },
-    {
-      "id": "ayghri/i-have-adhd",
-      "name": "I Have ADHD",
-      "level": "4★",
-      "contributor": "ayghri",
-      "trustMagnitude": 130.23,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:52Z",
-      "_links": {
-        "self": "/api/v1/skills/ayghri/i-have-adhd.json"
-      }
-    },
-    {
-      "id": "addy-osmani/code-simplification",
-      "name": "Code Simplification",
-      "level": "4★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 189.9,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:49Z",
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/code-simplification.json"
-      }
-    },
-    {
-      "id": "vercel-labs/vercel-react-best-practices",
-      "name": "Vercel React Best Practices",
-      "level": "4★",
-      "contributor": "vercel-labs",
-      "trustMagnitude": 163.19,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:47Z",
-      "_links": {
-        "self": "/api/v1/skills/vercel-labs/vercel-react-best-practices.json"
-      }
     }
   ],
   "_links": {

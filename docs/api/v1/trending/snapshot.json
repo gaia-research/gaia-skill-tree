@@ -1,2093 +1,2093 @@
 {
-  "generatedAt": "2026-11-24T04:26:23Z",
+  "generatedAt": "2026-12-01T06:17:08Z",
   "skills": {
     "garrytan/gstack": {
       "tm": 356.11,
       "grade": "S",
       "level": "5★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "safishamsi/graphify": {
       "tm": 318.14,
       "grade": "S",
       "level": "5★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/skills": {
       "tm": 280.39,
       "grade": "S",
       "level": "5★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "panniantong/agent-reach": {
       "tm": 260.83,
       "grade": "A",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "nextlevelbuilder/ui-ux-pro-max": {
       "tm": 227.51,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "dietrichgebert/ponytail": {
       "tm": 225.42,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/superpowers": {
       "tm": 221.52,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/misc": {
       "tm": 220.87,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mvanhorn/last30days": {
       "tm": 205.75,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/code-simplification": {
       "tm": 189.9,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "anthropics/brand-guidelines": {
       "tm": 184.87,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/agent-skills": {
       "tm": 176.04,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/ruflo": {
       "tm": 175.34,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/taste-skill": {
       "tm": 174.68,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/tstack": {
       "tm": 172.41,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes": {
       "tm": 171.92,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "pbakaus/impeccable": {
       "tm": 171.27,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/get-shit-done": {
       "tm": 169.31,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "vercel-labs/vercel-react-best-practices": {
       "tm": 163.19,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "wheresryan22/anatomy": {
       "tm": 157.48,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mksglu/context-mode": {
       "tm": 154.71,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "trailhq/graft": {
       "tm": 145.16,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "latent-spaces/brag": {
       "tm": 144.54,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/cook": {
       "tm": 142.65,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "cathrynlavery/diagram-design": {
       "tm": 132.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "nvidia/accelerated-computing-cudf": {
       "tm": 131.12,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ayghri/i-have-adhd": {
       "tm": 130.23,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/council": {
       "tm": 129.9,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/animate": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/animate-expo": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/animation-performance": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/apple-design": {
       "tm": 129.67,
       "grade": "A",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/break-ui": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/emil-design-eng": {
       "tm": 129.67,
       "grade": "A",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/find-animation-opportunities": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/improve-animations": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/mobile-native": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/prototype": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/review-animations": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "emilkowalski/write-swift": {
       "tm": 129.67,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "anthropics/creating-financial-models": {
       "tm": 127.83,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "zhaoxuya520/reverse-skill": {
       "tm": 127.37,
       "grade": "A",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/full-send": {
       "tm": 124.01,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/full-stop": {
       "tm": 124.01,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/sol-loop": {
       "tm": 124.01,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/gbrain": {
       "tm": 121.94,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "browser-use/browser-harness": {
       "tm": 118.59,
       "grade": "A",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/subagent-driven-development": {
       "tm": 117.65,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/using-git-worktrees": {
       "tm": 117.65,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/brainstorming": {
       "tm": 110.15,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/writing-plans": {
       "tm": 110.15,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-build-scrape": {
       "tm": 109.92,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/engineering": {
       "tm": 102.4,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/productivity": {
       "tm": 102.4,
       "grade": "A",
       "level": "4★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/verification-before-completion": {
       "tm": 97.81,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/executing-plans": {
       "tm": 95.15,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/diagnose": {
       "tm": 94.92,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/edit-article": {
       "tm": 94.92,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/obsidian-vault": {
       "tm": 94.92,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/ubiquitous-language": {
       "tm": 94.92,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/hive-mind": {
       "tm": 94.92,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/incremental-implementation": {
       "tm": 94.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/planning-and-task-breakdown": {
       "tm": 94.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/to-tickets": {
       "tm": 94.82,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/takeover": {
       "tm": 92.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "nateherkai/scroll-craft": {
       "tm": 92.38,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/unlazy": {
       "tm": 91.46,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "hikari9/auto-office": {
       "tm": 88.97,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/browse": {
       "tm": 88.5,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/reasoningbank": {
       "tm": 88.5,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/modernize": {
       "tm": 83.83,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-build-search": {
       "tm": 83.52,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/babysit-pr": {
       "tm": 81.01,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/retro": {
       "tm": 81.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentdb": {
       "tm": 81.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/spec-driven-development": {
       "tm": 79.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-skills": {
       "tm": 72.86,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/careful": {
       "tm": 66.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/office-hours": {
       "tm": 66.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/plan-eng-review": {
       "tm": 66.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/systematic-debugging": {
       "tm": 65.15,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/grill-me": {
       "tm": 63.71,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/grill-with-docs": {
       "tm": 63.71,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/handoff": {
       "tm": 63.71,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/to-spec": {
       "tm": 63.71,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "oso95/scroll-world": {
       "tm": 60.98,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "theqtcompanyrnd/qt-qml-review": {
       "tm": 59.74,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "google-deepmind/workflow-skill-creator": {
       "tm": 59.65,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/test-driven-development": {
       "tm": 58.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/setup-matt-pocock-skills": {
       "tm": 56.21,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/triage": {
       "tm": 56.21,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/db-repair": {
       "tm": 54.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/postgres-adopt": {
       "tm": 54.9,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/gsd-verify-work": {
       "tm": 52.56,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/investigate": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/embedded-captions": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/faceless-explainer": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-animation": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-audio": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-core": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-creative": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-keyframes": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/motion-graphics": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/music-to-video": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/pr-to-video": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/product-launch-video": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/talking-head-recut": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/output-skill": {
       "tm": 50.0,
       "grade": "B",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/tdd": {
       "tm": 50.0,
       "grade": "B",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/api-and-interface-design": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/browser-testing-with-devtools": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/ci-cd-and-automation": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/code-review-and-quality": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/constraint-driven-development": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/context-engineering": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/debugging-and-error-recovery": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/deprecation-and-migration": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/documentation-and-adrs": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/doubt-driven-development": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/frontend-ui-engineering": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/git-workflow-and-versioning": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/idea-refine": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/interview-me": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/observability-and-instrumentation": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/performance-optimization": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/security-and-hardening": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/shipping-and-launch": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/source-driven-development": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-build-interact": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-build-onboarding": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-research-index": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/academic-verify": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/archive-crawler": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/article-enrichment": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/ask-user": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/benchmark": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/blog-ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/book-mirror": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/brain-ingest-gate": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/brain-link-discipline": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/brain-ops": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/brain-pdf": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/brain-taxonomist": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/briefing": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/bulk-ingestion": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/canary": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/capture": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/chat-connectors": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/citation-fixer": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/citation-graph-ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/cold-start": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/company-brainify": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/concept-synthesis": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/context-audit": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/conversation-archive": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/correction-pipeline": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/cron-scheduler": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/cross-modal-review": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/cso": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/daily-task-manager": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/daily-task-prep": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/data-loss-gate": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/data-research": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/design-consultation": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/design-html": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/design-shotgun": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/document-generate": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/draft-in-voice": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/eiirp": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/enrich": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/fact-check": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/frontmatter-guard": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/functional-area-resolver": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/gbrain-upgrade": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/google-loops": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/idea-ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/idea-lineage": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/land-and-deploy": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/mcp-access": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/measure-before-you-fix": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/media-ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/meeting-ingestion": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/minion-orchestrator": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/perplexity-research": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/plan-ceo-review": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/plan-design-review": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/plan-devex-review": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/publish": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/qa": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/query": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/remote-mcp": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/repo-architecture": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/reports": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/research-compendium": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/resolve-before-asking": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/review": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/schema-author": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/schema-unify": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/ship": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/signal-detector": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/skill-autobench": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/skill-creator": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/skill-optimizer": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/skillify": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/skillpack-harvest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/smoke-test": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/soul-audit": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/strategic-reading": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/testing": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/two-tier-extraction": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/voice-note-ingest": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/webhook-transforms": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/gsd-discuss-phase": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/gsd-execute-phase": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/gsd-plan-phase": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gsd-build/gsd-ship": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/figma": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-cli": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/hyperframes-registry": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/media-use": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/remotion-to-hyperframes": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/slideshow": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/brandkit": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/brutalist-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/gpt-tasteskill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/image-to-code-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/imagegen-frontend-mobile": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/imagegen-frontend-web": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/minimalist-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/redesign-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/soft-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "leonxlnx/stitch-skill": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/dispatching-parallel-agents": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/writing-skills": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/file-pr": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "t3dotgg/leaving-pr-comments": {
       "tm": 49.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "aj-geddes/causal-inference": {
       "tm": 48.62,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "addy-osmani/test-driven-development": {
       "tm": 45.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/improve-codebase-architecture": {
       "tm": 45.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/write-a-skill": {
       "tm": 45.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/teach": {
       "tm": 44.48,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "anthropics/canvas-design": {
       "tm": 43.52,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gaia-research/fuse": {
       "tm": 41.62,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/prototype": {
       "tm": 41.21,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "gaia-research/ci-churn": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/ask-matt": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/codebase-design": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/diagnosing-bugs": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/domain-modeling": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/git-guardrails-claude-code": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/grilling": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/implement": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/migrate-to-shoehorn": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/resolving-merge-conflicts": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/scaffold-exercises": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/setup-pre-commit": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/writing-for-agents": {
       "tm": 41.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "firecrawl/firecrawl-build": {
       "tm": 39.9,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/verification-quality": {
       "tm": 38.66,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "disler/agent-fusion": {
       "tm": 37.54,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "bradautomates/watch": {
       "tm": 37.47,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "yylo-dev/ledger-tasks-yylo": {
       "tm": 36.6,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "disler/auto-review": {
       "tm": 36.34,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "disler/opinion": {
       "tm": 36.34,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "disler/plan-synthesis": {
       "tm": 36.34,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "Manavarya09/design-extract": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "anthropic/pptx": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "balukosuri/autoresearch-universal": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "citrolabs/ego-browser": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/benchmark-models": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/codex": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/context-restore": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/context-save": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/design-review": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/devex-review": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/document-release": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/freeze": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/garrytan": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/gstack-upgrade": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/guard": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/health": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/landing-report": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/learn": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/make-pdf": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/open-gstack-browser": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/pair-agent": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/plan-tune": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/qa-only": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/scrape": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/setup-browser-cookies": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/setup-deploy": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/setup-gbrain": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/sync-gbrain": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "garrytan/unfreeze": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mbtiongson1/gaia-audit": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mbtiongson1/gaia-curation-review": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mbtiongson1/gaia-meta-audit": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mbtiongson1/gaia-preview": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mbtiongson1/graphify-triage": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "nexu-io/open-design": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "nousresearch/feed-monitoring": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/finishing-a-development-branch": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/receiving-code-review": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "obra/requesting-code-review": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentdb-advanced": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentdb-memory-patterns": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentdb-optimization": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentdb-vector-search": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/agentic-jujutsu": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/dual-collect": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/dual-coordinate": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/dual-mode": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/dual-spawn": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/flow-nexus": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/flow-nexus-neural": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/flow-nexus-platform": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/github-multi-repo": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/github-suite": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/pair-programming": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/reasoningbank-intelligence": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/ruflo-v3": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/stream-chain": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/swarm-advanced": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/swarm-orchestration": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/v3-cli-modernization": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/v3-core-implementation": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/v3-ddd-architecture": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/v3-integration-deep": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "ruvnet/worker-integration": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "santifer/career-ops": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "spring-ai/readme-generate": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "vercel/find-skills": {
       "tm": 36.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "dralgorhythm/compliance": {
       "tm": 34.38,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "omer-metin/synthetic-data": {
       "tm": 33.06,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "arcmira/find-quotes": {
       "tm": 30.83,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "anthropic/skill-creator": {
       "tm": 30.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "upsonic/unittest-generator": {
       "tm": 30.0,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "hikari9/office-submit": {
       "tm": 24.34,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "aplaceforallmystuff/log-to-daily": {
       "tm": 22.67,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/code-review": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/research": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/to-questionnaire": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/wait-what": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/wayfinder": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/wizard": {
       "tm": 20.77,
       "grade": "C",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "heygen-com/general-video": {
       "tm": 0.0,
       "grade": "ungraded",
       "level": "2★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     },
     "mattpocock/personal": {
       "tm": 0.0,
       "grade": "ungraded",
       "level": "3★",
-      "updatedAt": "2026-11-24T04:26:23Z"
+      "updatedAt": "2026-12-01T06:17:08Z"
     }
   }
 }
