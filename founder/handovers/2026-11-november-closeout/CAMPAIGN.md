@@ -791,7 +791,7 @@ Two clarifications, asked by the Lead and answered by the founder (2026-12-01 ~1
 
 Frozen skills are checked before every write and refused if frozen.
 
-### Lead actions and decisions 2026-12-01 15:15–16:15 PST — after the packet
+### Lead actions and decisions 2026-12-01 15:12–15:29 PST — after the packet
 
 - Removed six merged-PR Lead worktrees (claude-schema, -curate, -infra, -origin, -hermes, -yylo; all clean and pushed): free disk 3.6 → 5.3 GB.
 - **#2588 merged** → integration `19d01abc4`. CI showed only the expected red (two parity tests, stale Origin projections) plus one new red: the PR-guards `html-sink --check-baseline-growth` step cannot resolve a `dev/*` base ref ("Cannot resolve CI PR base ref 'dev/november-2026-meta'"). Lead: pre-existing CI gap for non-main bases; does not affect #2556 (base `main`); logged as tolerance.
