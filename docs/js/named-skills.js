@@ -57,6 +57,23 @@
     if (g && typeof window.openUnnamedPopup === 'function') window.openUnnamedPopup(g);
   };
 
+  // META §6.1: a bucket features its Origin holder first. Origin holders sort
+  // ahead of the rest in the generateNamedIndex bucket order (rank
+  // descending, then id); a bucket with no Origin keeps the trust-score order.
+  function featuredOrder(a, b, scoreOf) {
+    var ao = !!a.origin, bo = !!b.origin;
+    if (ao !== bo) return ao ? -1 : 1;
+    if (!ao) return scoreOf(b) - scoreOf(a);
+    var rankOf = function(ns) {
+      var n = parseInt(String(ns.level || '').replace(/\D+/g, ''), 10);
+      return isNaN(n) ? 0 : n;
+    };
+    var d = rankOf(b) - rankOf(a);
+    if (d) return d;
+    var ai = String(a.id || ''), bi = String(b.id || '');
+    return ai < bi ? -1 : ai > bi ? 1 : 0;
+  }
+
   function nsDisplayName(ns) { return ns.name || ns.id.split('/')[1] || ns.id; }
   // Phase 8d — atlas-helpers fallbacks if the helper script failed to load.
   function nsSlug(ns) {
@@ -882,7 +899,9 @@
           return;
         }
 
-        // Champion System: Group by genericSkillRef to featured the highest trust implementation
+        // Group by genericSkillRef and feature one implementation per bucket: its
+        // Origin holder (META §6.1, featuredOrder), else the highest trustScore,
+        // with the rest attached as variants.
         var buckets = {};
         filtered.forEach(function(ns) {
           var ref = ns.genericSkillRef || ns.id;
@@ -890,15 +909,15 @@
           buckets[ref].push(ns);
         });
 
-        var champions = [];
+        var featured = [];
         Object.keys(buckets).forEach(function(ref) {
           var items = buckets[ref];
           items.sort(function(a, b) {
-            return trustScore(b) - trustScore(a);
+            return featuredOrder(a, b, trustScore);
           });
-          var champ = items[0];
-          champ.variants = items.slice(1);
-          champions.push(champ);
+          var top = items[0];
+          top.variants = items.slice(1);
+          featured.push(top);
         });
 
         var renderItem = (viewMode === 'list')
@@ -912,7 +931,7 @@
             ? function(ns){ return firstLetterOf(ns.contributor); }
             : function(ns){ return firstLetterOf(nsDisplayName(ns)); };
           var azGroups = {};
-          champions.forEach(function(ns){ var L = keyOf(ns); (azGroups[L] || (azGroups[L] = [])).push(ns); });
+          featured.forEach(function(ns){ var L = keyOf(ns); (azGroups[L] || (azGroups[L] = [])).push(ns); });
           var letters = Object.keys(azGroups).sort(function(a, b){
             if (a === '#') return 1; if (b === '#') return -1; return a < b ? -1 : a > b ? 1 : 0;
           });
@@ -933,7 +952,7 @@
           // emitted field via GaiaSemantics.branchOf; the plaque shell's
           // data-branch still drives the gold/dark plaque skin per skill.
           var rankGroups = {};
-          champions.forEach(function(ns) {
+          featured.forEach(function(ns) {
             var rn = levelNum(ns.level) || 2;
             if (!rankGroups[rn]) rankGroups[rn] = [];
             rankGroups[rn].push(ns);
