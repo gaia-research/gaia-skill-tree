@@ -244,7 +244,7 @@
           ${tip}
         </div>
         ${state.loaded && bars.length === 0 ? html`<p class="small">No skills match these filters.</p>` : ''}
-        <div class="otip"><img src="${A.wreath()}" alt="" width="28" height="28" style="width:28px;height:28px;flex:none"><p class="fine"><b style="color:var(--ink-2)">Origin skills</b> are the current highest-merit implementation of a generic skill, chosen automatically. Tied top contenders share Origin. They carry the golden wreath on the avatar.</p></div>
+        <div class="otip"><img src="${A.wreath()}" alt="" width="28" height="28" style="width:28px;height:28px;flex:none"><p class="fine"><b style="color:var(--ink-2)">Origin skills</b> are the highest-merit eligible implementation of a generic skill, chosen automatically. Only named skills published at 2★ or above that are not support skills are eligible, so a generic skill can have no Origin. Tied top contenders share Origin. They carry the golden wreath on the avatar.</p></div>
         ${table}
       </div>`;
     }
