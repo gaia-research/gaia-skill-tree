@@ -11,8 +11,8 @@ Runs 13 parallel/concurrent audit dimensions:
   7. installability     — 3★+ non-suite skills with installable: false or missing install
   8. placeholder-bodies — named skills with stub ## Installation only
   9. testuser-timelines — testuser mock fixtures in timelines/evaluators
- 10. champion-cluster   — derived Champion (rank, Origin, id) has lower Trust Magnitude
-                           than another implementation of the same generic (META §6.1)
+ 10. origin-cluster     — the bucket's first entry (Origin, rank, id; META §6.1) has lower
+                           Trust Magnitude than another implementation of the same generic
  11. unique-isolation   — unique branch validation
  12. grade-mismatch     — evidence row declared grade vs calculated score
  13. product-attribution — named skill body documents a specific third-party
@@ -132,22 +132,23 @@ def is_skill_frozen(data: dict) -> bool:
         return data.get("id") in _FROZEN_IDS
     return isSelfFrozen(data)
 
-def championClusterFindings(named, tmById=None, gradeById=None):
-    """Champion review findings for multi-implementation generics (META §6.1).
+def originClusterFindings(named, tmById=None, gradeById=None):
+    """Origin-ordering review findings for multi-implementation generics (META §6.1).
 
-    Champion is DERIVED, never stored: ``registry/nodes/**`` carries no
-    ``champion`` field and the old "no Champion designated" check flagged every
-    multi-child cluster (ADJ-180 / F73). The Champion of a generic is the first
-    entry of its named bucket under ``generateNamedIndex.championSortKey``
-    (rank descending, Origin first, id), over ``status: named`` skills.
+    The featured implementation is DERIVED, never stored: ``registry/nodes/**``
+    carries no such field and the old "none designated" check flagged every
+    multi-child cluster (ADJ-180 / F73). The featured implementation of a generic
+    is the first entry of its named bucket under
+    ``generateNamedIndex.originFirstSortKey`` (Origin first, then rank descending,
+    id), over ``status: named`` skills: its first-listed implementation.
 
-    A cluster is only flagged when that derived Champion's Trust Magnitude is
-    LOWER than another implementation's. Support skills never hold Origin, so for
-    this audit they take no part on either side: the Champion is chosen among
-    the non-support members and compared with them only, i.e. the display ordering disagrees
-    with META §6.1's "highest trust" definition. The finding is a review item
-    (rank / Origin ordering), not a missing field: never write a champion
-    field into registry/nodes (programmatic-first policy).
+    A cluster is only flagged when that first-listed implementation's Trust
+    Magnitude is LOWER than another implementation's. Support skills never hold
+    Origin, so for this audit they take no part on either side: the first entry
+    is chosen among the non-support members and compared with them only. A
+    finding means rank outweighs a higher Trust Magnitude in the display order.
+    It is a review item (rank / Origin ordering), not a missing field: never
+    write an ordering field into registry/nodes (programmatic-first policy).
 
     ``tmById`` and ``gradeById`` map named skill id -> live Trust Magnitude and
     live Overall Trust Grade. An omitted map is recomputed with the Trust
@@ -158,7 +159,7 @@ def championClusterFindings(named, tmById=None, gradeById=None):
     pick a different Origin. Frozen skills use their locked TM and grade. If the
     engine is unavailable no cluster is flagged.
     """
-    from generateNamedIndex import championSortKey
+    from generateNamedIndex import originFirstSortKey
     from gaia_cli.frozen import frozenIds, frozenLock, requireFrozenLocks
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
@@ -192,8 +193,8 @@ def championClusterFindings(named, tmById=None, gradeById=None):
                     meta["id"]: computeOverallTrustGradeFromSkill(merged.get(meta["id"], meta), merged) or "ungraded"
                     for meta in live
                 }
-        except Exception as exc:  # engine unavailable -> never guess a champion
-            print(f"  champion-cluster skipped: Trust Magnitude unavailable ({exc})")
+        except Exception as exc:  # engine unavailable -> never guess an ordering
+            print(f"  origin-cluster skipped: Trust Magnitude unavailable ({exc})")
             return []
 
     out = []
@@ -214,7 +215,7 @@ def championClusterFindings(named, tmById=None, gradeById=None):
 
         def sortKey(member):
             sid = member[0]["id"]
-            return championSortKey({"id": sid, "level": candidates[sid]["levelNumber"], "origin": sid in holders})
+            return originFirstSortKey({"id": sid, "level": candidates[sid]["levelNumber"], "origin": sid in holders})
 
         def meritTm(member):
             return candidates[member[0]["id"]]["tm"]
@@ -226,24 +227,24 @@ def championClusterFindings(named, tmById=None, gradeById=None):
         rivals = [m for m in members if not candidates[m[0]["id"]]["supportSkill"]]
         if not rivals:
             continue
-        champ, champPath = min(rivals, key=sortKey)
+        lead, leadPath = min(rivals, key=sortKey)
         best = max(rivals, key=lambda m: (meritTm(m), m[0]["id"]))
-        champTm = candidates[champ["id"]]["tm"]
+        leadTm = candidates[lead["id"]]["tm"]
         bestTm = meritTm(best)
-        if champTm < bestTm:
+        if leadTm < bestTm:
             out.append({
                 "target": gen,
                 "priority": "P3",
                 "reason": (
-                    f"Derived Champion '{champ['id']}' ({champ.get('level')}, TM {champTm:.2f}) has lower Trust "
+                    f"First-listed implementation '{lead['id']}' ({lead.get('level')}, TM {leadTm:.2f}) has lower Trust "
                     f"Magnitude than '{best[0]['id']}' ({best[0].get('level')}, TM {bestTm:.2f}) among "
                     f"{len(members)} implementations of '{gen}'"
                 ),
                 "suggestedAction": (
-                    "Review rank / Origin ordering for this bucket (META §6.1). Champion is derived from "
-                    "rank, Origin and id; do not write a champion field into registry/nodes."
+                    "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation "
+                    "is derived from Origin, rank and id; do not write an ordering field into registry/nodes."
                 ),
-                "sources": [champPath, best[1]],
+                "sources": [leadPath, best[1]],
             })
     return out
 
@@ -465,10 +466,10 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
-    # 10. Champion Clusters (META §6.1)
-    print("Dimension 10: Champion Clusters...")
-    for finding in championClusterFindings(named):
-        findings["champion-cluster"].append(finding)
+    # 10. Origin Clusters (META §6.1)
+    print("Dimension 10: Origin Clusters...")
+    for finding in originClusterFindings(named):
+        findings["origin-cluster"].append(finding)
 
     # 11. Unique Isolation (META §1.2)
     print("Dimension 11: Unique Isolation...")
@@ -664,7 +665,7 @@ def get_meta_ref(dim):
         "installability": "§2.4",
         "placeholder-bodies": "§4.1",
         "testuser-timelines": "§5",
-        "champion-cluster": "§6.1",
+        "origin-cluster": "§6.1",
         "unique-isolation": "§1.2",
         "grade-mismatch": "§2.1b/§2.1c",
         "product-attribution": "§2.4",
