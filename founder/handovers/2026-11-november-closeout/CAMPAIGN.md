@@ -626,6 +626,39 @@ Options: (1) fix the tool to match by target first and derive the test expectati
 - **#2585** (`dev/nov30-adjudication-target-first`): the two patches applied as one commit `d72902dfb`, 47/47. `reviewer-shared` r1 **FAIL**, two warnings: (1) id-only rulings were still matched before target rulings; (2) the ledger test checked one direction only. Lead decision: fix both, one narrow re-review, no further rounds. `78b78da17`: target match first, `candidate_ids` only as the fallback; reverse-direction assertion; four stub tests (id fallback, id-vs-target collision, duplicate-target precedence, exemptions). The collision test fails on `d72902dfb`. 51/51. Re-review **PASS** (`/tmp/claude-rev/review-2585-r2.md`). CI running.
 - **Ultracode workflow `wf_379f7f47-da6`** (founder: "Use ultracode as needed"), in parallel with the serial merge queue: the post-cutoff seal (`--resume` to `final` on the last pre-cutoff integration commit, draft `dev/` PR; stops rather than inventing inputs), DEF-2 sensor PR (draft into `main`, held for the learnings phase; the shared reviewer rules LAND or DROP on GitHub-terms distance), DEF-3 Jev switch (draft into `main`; no paid calls), and a read-only completeness critic. Shared-reviewer runs stay serial (Pi settings-corruption risk).
 
+### Lead decisions 2026-12-01 12:20–12:45 PST — workflow `wf_379f7f47-da6` results
+
+- **#2585 merged** (12:17) into `dev/november-2026-meta` → `26a20bf7c` after green CI including smoke (51/51 adjudication tests, reviewer r2 PASS).
+- **Disk full (ENOSPC)** at about 12:18 stopped the #2581 refresh and the DEF-3 review. The Lead removed only its own clean, merged worktrees (`claude-adj`, `claude-eng`, `claude-arbor`, and `claude-sensor` after DEF-2 was dropped): free space went from 622 MB to 1.8 GB. No user data, caches or archives were deleted. The volume is 228 GB with 186 GB used. Told the founder.
+- **Seal: the stop is accepted.** The `--resume` run on `dfcc9ce74` (last pre-cutoff integration commit, 2026-11-30T09:21:39Z) sealed `final` with exit 0 and `validate-ledger` VALID, but every input was reconciled for the 11-28 provisional snapshot: the captures are of the `d97750c3a` preview; activity is checked only to 2026-11-27; the HOLD-048/054/034 rulings already executed still read `held` with 0 approved consequences; the dispositions predate the 11-30 changes. Committing it would have been a silent substitution. Nothing was committed; the attempt is kept at `/tmp/claude-seal-attempt-20261201T035459Z/`. Plan: refresh `inputs-2026-11.json` for `dfcc9ce74` (Nov 28–30 activity, rulings carried with `approvedBy`/`approvalRef`, dispositions for changed records), capture desktop and mobile/focus of a `dfcc9ce74` preview deployment, re-run the same `--resume` command, and add a "post-cutoff execution of November rulings" addendum to the Phase III report (merges after 2026-12-01T00:00Z, each with SHA and effect). No re-seal on a post-cutoff head. Tooling gap noted for the learnings phase: the conductor does not bind captures or activity sources to `sourceSha` or the cutoff window, and the printed reproduction command omits `--resume`.
+- **DEF-2: DROPPED** under the founder's rule ("Reviewer will decide … If it is near, drop."). The shared reviewer ruled DROP / code FAIL at `0ecf190f1` (critical: rate-limited responses are retried on fixed waits and the run keeps requesting up to the budget; search retries bypass pacing and the cap; uncounted `/rate_limit` read; no identifying User-Agent). PR #2586 closed with the findings; branch and bundle kept. The Lead does not fix and re-review: the founder made the reviewer's verdict final.
+- **DEF-3:** draft PR #2587 (`cli/dec01-jev-switch` @ `53fa1fffe`, into `main`, learnings phase). Switch: `--live` / `--jev live` / repo variable `GAIA_JEV_ENABLED=true`; off by default; the fallback route is unchanged; the monthly dollar envelope is removed; count-based ceilings (20 calls per run, 60 CI runs per month) are kept as loop guards; 162 focused tests pass offline. Its first review died on ENOSPC; rerun under way. Known: the branch-scope check will be red (`cli/` does not cover `scripts/` or `.github/`), and four `.claude/skills` mirrors need the same edit.
+- **`.claude/skills` staging, Lead rule narrowed (not a founder ruling).** The "never stage `.claude/*`" rule was the Lead's own brief rule, written to keep local settings out of commits; it is not in `_COMMON.md` or any founder decision. CLAUDE.md requires byte-identical skill mirrors, and `validate.yml` enforces it. From now on, explicit `.claude/skills/<skill>/SKILL.md` paths produced by `scripts/sync_agent_skill_mirror.py` may be staged; `.claude/settings*.json`, helpers and everything else under `.claude/` stay unstaged. This supersedes the 17:30 "waits for a founder OK" line: the Origin "no star floor" skill wording is now sprint work.
+- **Completeness critic: Lead triage** (read-only pass, 18 items):
+  - **Do in this sprint (no gate):**
+    - DEF-1 engineering suite description refresh (`update-named --description`);
+    - HOLD-001..003: execute the founder's 11-28 notes (re-probe pointers by clone, relink or calibrate via playbook; a HOLD-003 identity rename goes to the founder);
+    - 3D explorer vacant-bucket copy (factual);
+    - Origin doc drift in `docs/en` pages, plus a superseding note under the Yggdrasil IV ratification line 49, following the 2026-10-30 precedent;
+    - "no star floor" in three agent skills and their mirrors, plus a test guard;
+    - CLI reference, DEV.md and CLAUDE.md entries for the new verbs and flags;
+    - `remove-nested-suite-members` (the inverse of the verb this sprint added);
+    - #2562 flaky test fix (DEF-4);
+    - #2584 tightening after #2581;
+    - a dispositions ledger for DEF-1..6 and HOLD-001..086, with the dossiers copied into `founder/reports/november-closeout-2026-11/meta/`, and the README updated;
+    - #2529 (this record) merged into the integration before #2556 is made ready;
+    - regenerate generated files on every rebase; never hand-resolve generated JSON.
+  - **Founder-gated, prepared for review:**
+    - OG cards for the two new 2★ skills (hermes-tweet, plan-ledger-tasks-yylo);
+    - badge refresh (`infra/badge-*`);
+    - one local-HTML packet covering:
+      - the clarifications the founder asked for (HOLD-007/008 suite question, HOLD-066);
+      - findings that ran contrary to the founder's notes (HOLD-017 Laravel, HOLD-049, HOLD-055, the K-Dense authorship, HOLD-082 `gaiabot/gaia-triage`);
+      - "Champion" ratify or retire;
+      - HOLD-068 as the last item.
+    - Correction: HOLD-007/008 wait on the team's clarification, not on the founder (the 11:40 line was wrong).
+  - **No action:** the timeline review queue (10 of 11 resolved in #2545; `ruvnet/dual-mode` held by HOLD-084). The closeout report and Phase III copy use "Origin", never "Champion".
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
