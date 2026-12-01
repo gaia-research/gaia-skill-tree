@@ -282,3 +282,49 @@ def test_a_new_named_skill_body_states_the_origin_eligibility_rule(tmp_path):
     text = Path(promote_to_named(skill, "alice", "helper", str(tmp_path))).read_text(encoding="utf-8")
     assert "highest-merit eligible implementation" in text
     assert "not a support skill" in text and "has no Origin" in text
+
+
+def _suitePool(monkeypatch, *records):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: s.get("trustMagnitude", 0.0))
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: s.get("overallTrustGrade"))
+    suite = _named("alice/suite", "suite-g", "4★", 300.0, "S", suiteComponents=["alice/helper", "g2"])
+    pool = {r["id"]: r for r in (suite, *records)}
+    return suite, pool
+
+
+def test_suite_ultimate_gate_says_support_components_never_hold_origin(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    helper = _named("alice/helper", "g", "3★", 80.0, "B")
+    suite, pool = _suitePool(monkeypatch, helper)
+    # Unmarked, alice/helper holds Origin in g and the 5★ Ultimate gate passes.
+    _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+
+    helper["supportSkill"] = True
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "alice/helper is a support component" in error.message
+    assert "support components never hold Origin, so they cannot satisfy this requirement" in error.message
+    assert "only a non-support suiteComponent of the proposer that holds its bucket's Origin can" in error.message
+    assert "Add the missing evidence" not in error.fix
+    assert "Evidence on a support component cannot meet the component-Origin requirement" in error.fix
+    assert "--support-skill false" in error.fix
+
+
+def test_suite_gate_with_a_non_support_candidate_points_at_it(monkeypatch):
+    from gaia_cli.commands.dev.helpers import DevPreflightError, _preflight_star_gate
+
+    helper = _named("alice/helper", "g", "3★", 80.0, "B", supportSkill=True)
+    # alice's implementation of generic component g2 is not support, but bob outranks it.
+    other = _named("alice/other", "g2", "2★", 30.0, "C")
+    rival = _named("bob/better", "g2", "3★", 90.0, "B")
+    suite, pool = _suitePool(monkeypatch, helper, other, rival)
+    with pytest.raises(DevPreflightError) as raised:
+        _preflight_star_gate("alice/suite", suite, "5★", ".", mergedMap=pool, originPool=pool)
+    error = raised.value
+    assert "alice/helper is a support component" in error.message
+    assert error.fix.startswith("Support components never count.")
+    assert "non-support suiteComponents" in error.fix
