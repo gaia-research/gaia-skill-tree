@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-01T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:2972c9214254bb24c593ffeadbbb2462ddf68d2dc145a09539494c3aad6f9f77",
-  "sourceRevision": "sha256:2972c9214254bb24c593ffeadbbb2462ddf68d2dc145a09539494c3aad6f9f77",
+  "sourceDigest": "sha256:d38fc4d2635d2a37fb4f81560f1ad4d06343eb3ce9338104609b3eb274ffe9b8",
+  "sourceRevision": "sha256:d38fc4d2635d2a37fb4f81560f1ad4d06343eb3ce9338104609b3eb274ffe9b8",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -11255,9 +11255,7 @@
       "genericSkillRef": "gbrain",
       "description": "The installable GBrain router and capstone for knowledge capture, operations, and concept synthesis.",
       "tags": [],
-      "links": {
-        "github": "https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md"
-      },
+      "links": {},
       "installable": false,
       "suiteComponents": [
         "garrytan/brain-ops",

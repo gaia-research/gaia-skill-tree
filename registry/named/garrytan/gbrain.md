@@ -9,10 +9,8 @@ level: 4★
 description: The installable GBrain router and capstone for knowledge capture, operations,
   and concept synthesis.
 createdAt: '2026-09-07'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-01'
 title: GBrain — Knowledge Intelligence Suite
-links:
-  github: https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md
 timeline:
 - timestamp: '2026-09-06T17:51:46Z'
   action: add
@@ -61,6 +59,10 @@ timeline:
   previousValue: v0.60.474.0
   newValue: v0.60.531.0
   details: synced from https://github.com/garrytan/gbrain/releases/tag/v0.60.531.0
+- timestamp: '2026-12-01T14:26:01Z'
+  action: note
+  contributor: mbtiongson1
+  details: Cleared GitHub link.
 suiteComponents:
 - garrytan/brain-ops
 - garrytan/capture
