@@ -20,11 +20,11 @@ A run is not a completed `/gaia-meta-sweep` unless all of the following are true
 
 1. **Whole-tree coverage:** every in-scope post-ingest named skill and generic node is accounted for. Default `scope=all` means the complete canonical tree.
 2. **All 13 deterministic audit dimensions ran:** no Jev or model pass substitutes for these checks.
-3. **Evidence / Trust / rank appraisal ran:** current evidence inventories are re-appraised with Gaia's deterministic Trust Magnitude machinery; current rank is compared with evidence-backed eligibility; Origin / Champion implications are surfaced.
-4. **Semantic review ran where meaning matters:** use Jev as the cheap semantic reviewer for evidence relevance, generic scope, mapping coherence, and structural hypotheses. Low-confidence, exhausted-budget, or consequential cases go to Luna. Semantic models never set TM, grades, stars, Origin, or Champion directly.
+3. **Evidence / Trust / rank appraisal ran:** current evidence inventories are re-appraised with Gaia's deterministic Trust Magnitude machinery; current rank is compared with evidence-backed eligibility; Origin implications are surfaced.
+4. **Semantic review ran where meaning matters:** use Jev as the cheap semantic reviewer for evidence relevance, generic scope, mapping coherence, and structural hypotheses. Low-confidence, exhausted-budget, or consequential cases go to Luna. Semantic models never set TM, grades, stars, or Origin directly.
 5. **Structural delta was considered:** inspect fusion candidates, overly broad / narrow generics, missing generic anchors, and stale mappings.
 6. **Findings were adversarially verified:** the verification phase must receive the complete deduplicated finding set.
-7. **Coverage is reported:** the final artifact states named-skill count, generic-node count, evidence rows appraised, Jev calls / fallbacks, findings by dimension, and proposed rank / Origin / Champion / structural deltas.
+7. **Coverage is reported:** the final artifact states named-skill count, generic-node count, evidence rows appraised, Jev calls / fallbacks, findings by dimension, and proposed rank / Origin / structural deltas.
 
 The following are useful adjacent tasks but **do not count as a meta sweep**: issue backlog triage, upstream-release triage, intake candidate mapping, a Jev demo, or a review of a handful of generic nodes. Discovery→ingest coverage remains deferred under RFC3 §3.7 / GAP9 unless that policy changes.
 
@@ -49,7 +49,7 @@ Ask the user (or infer from context) before kicking off. These four parameters g
    - §2 Evidence Methodology + §2.3 Specialist Path Rubric + §2.4 Meta-Audit Standards
    - §3 Demerits
    - §4 Governance & Promotion (Origin rule)
-   - §6 Master Skill Fusion & Pruning (Champion + Semantic Fusion)
+   - §6 Master Skill Fusion & Pruning (Origin First + Semantic Fusion)
 
 3. Snapshot today's registry counts so Phase 5 can include a before/after distribution table:
 
@@ -103,7 +103,7 @@ Dimensions:
 7. `installability` — 3★+ non-suite skills with `installable: false` or no GitHub link (META §2.4 Star Bar)
 8. `placeholder-bodies` — named markdown with stub `## Installation` only (no `## Overview`)
 9. `testuser-timelines` — `contributor: testuser` survivors that were never cleaned up
-10. `champion-cluster` — generics with 2+ named implementations whose **derived** Champion (rank desc, Origin first, id — `championSortKey` in `scripts/generateNamedIndex.py`) has lower Trust Magnitude than a sibling implementation (META §6.1). Champion is never a stored field, so "no Champion set" is not a defect and `registry/nodes/**` must never gain a `champion` key; a finding is a rank / Origin ordering review item (ADJ-180)
+10. `origin-cluster` — generics with 2+ named implementations whose **derived** first-listed implementation (Origin first, then rank desc, id — `originFirstSortKey` in `scripts/generateNamedIndex.py`) has lower Trust Magnitude than a sibling implementation (META §6.1). The featured implementation is never a stored field, so "none designated" is not a defect and `registry/nodes/**` must never gain an ordering key; a finding is a rank / Origin ordering review item (ADJ-180)
 11. `unique-isolation` — named skills on the Unique branch (no `suiteComponents`, rank ≥ 4★) that fail a Unique-branch gate — e.g. top named star below 4★ despite Unique labeling, or a Unique skill carrying `suiteComponents` (which would make it Suite branch) (META §1.2 — Unique branch = no suiteComponents AND rank ≥ 4; NOT a prerequisite-count rule)
 12. `grade-mismatch` — evidence whose declared Evidence Grade (S/A/B/C, §2.1b) is unsupported by its Evidence Type/trustNumber, or Trust Magnitude that does not clear the claimed star's TM gate (§2.1c)
 13. `product-attribution` — named skill body documents a specific third-party tool's own commands/API with no credit to that tool's actual maker anywhere in body or evidence notes. Driven by the curated `TOOL_MAKER_MAP` in `scripts/check_product_attribution.py` — a skill id not in that map is never flagged (no blind NLP heuristic; extend the map as new instances surface, e.g. from a `/gaia-triage` audit like #1801) (META §2.4)
@@ -142,7 +142,7 @@ For each named skill:
 3. Compare computed TM / grade and META.md gates with the skill's current star level. Record `currentLevel`, `computedTm`, `computedGrade`, `eligibleLevel` (or the bounded set of eligible levels when another non-TM gate remains), and the exact gate causing any mismatch.
 4. Feed evidence rows that require **semantic** judgment into Jev `--mode evidence`: relevance to the claimed capability, methodology mismatch, suspiciously broad claims, or evidence that appears duplicative in meaning. Jev is not the liveness checker and does not calculate TM.
 5. Jev emits a fallback packet; it does not launch Luna. The orchestrator may hand routine uncertainty to `worker-luna`, conflicting evidence or ambiguous taxonomy to `worker-luna-high`, and deep architectural or contested-policy questions to `worker-luna-xhigh`. Record a fallback as covered only after Luna actually reviews the packet.
-6. Origin follows rank / TM automatically at build time (META §4.1); report the resulting Origin deltas, and flag Champion review when the implementation landscape materially changed. Nobody, model or human, designates Origin by hand.
+6. Origin follows rank / TM automatically at build time (META §4.1); report the resulting Origin deltas, and flag Origin-ordering review when the implementation landscape materially changed. Nobody, model or human, designates Origin by hand.
 
 For generic nodes, use Jev `--mode meta --collect-repo` in bounded pages to review abstraction scope and vendor neutrality. Combine those semantic hints with the deterministic Survey findings and the observed named-skill landscape.
 
@@ -168,7 +168,7 @@ For generic nodes, use Jev `--mode meta --collect-repo` in bounded pages to revi
     }
   ],
   "originReview": [],
-  "championReview": [],
+  "originClusterReview": [],
   "semanticFindings": []
 }
 ```
@@ -218,7 +218,7 @@ Spawn one agent that reads `registry/schema/meta.json` plus the Phase-1 findings
 
 ### Phase 5 — Verify (adversarial)
 
-For every finding or proposed delta from Phases 1–4, spawn **3 independent skeptic agents** prompted to *refute* it. Rank, Origin, Champion, fusion, and generic-node changes are findings too and receive the same challenge. Use diverse lenses (correctness / evidence-strength / META-rule-precedent). A finding survives only if ≥2 of 3 agree it is real. This prevents false positives from polluting the report and eroding reviewer trust in future sweeps.
+For every finding or proposed delta from Phases 1–4, spawn **3 independent skeptic agents** prompted to *refute* it. Rank, Origin, fusion, and generic-node changes are findings too and receive the same challenge. Use diverse lenses (correctness / evidence-strength / META-rule-precedent). A finding survives only if ≥2 of 3 agree it is real. This prevents false positives from polluting the report and eroding reviewer trust in future sweeps.
 
 ```javascript
 const votes = await parallel(Array.from({length: 3}, () => () =>
@@ -233,7 +233,7 @@ const survives = votes.filter(Boolean).filter(v => !v.refuted).length >= 2
 
 ### Phase 6 — Report (synthesis)
 
-A single synthesis agent receives all surviving audit findings, evidence / TM / rank deltas, Origin / Champion review items, fusion candidates, and new-generic proposals and produces three artifacts:
+A single synthesis agent receives all surviving audit findings, evidence / TM / rank deltas, Origin review items, fusion candidates, and new-generic proposals and produces three artifacts:
 
 1. **`docs/meta/reports/<slug>.html`** — Copy the structure of `docs/meta/reports/2026-05-25-programmatic-registry-audit.html` (LaTeX-style journal layout: abstract, executive summary, sections per dimension, references). Title: `Registry Audit Report: <Month YYYY> Meta Sweep`. Author: from `git config user.name` or `gaia` config.
 
@@ -281,7 +281,7 @@ Report back:
 - Path to the HTML report and timeline JSON
 - Counts: findings by priority, fusion candidates, new generic proposals, surviving after Verify
 - Coverage receipt: named skills, generic nodes, evidence rows, dimensions completed, Jev calls / fallbacks
-- Evidence / Trust / rank delta summary, including Origin / Champion review triggered by those deltas
+- Evidence / Trust / rank delta summary, including Origin review triggered by those deltas
 - Any mutations applied (or "none — read-only run")
 - Validation status (`gaia dev validate` exit code if mutations were applied)
 - Suggested follow-ups: which P0/P1 findings should be routed to `/gaia-audit` for source-level correction
@@ -337,7 +337,7 @@ Add `--live` only when credentials and the budget ledger permit it. A semantic l
 - Deterministic Gaia code owns URL/liveness checks, evidence arithmetic, Trust Magnitude, Overall Trust Grade, star-gate eligibility, and rule enforcement.
 - Jev judges bounded semantic questions such as evidence-to-capability relevance, abstraction scope, mapping coherence, and whether a structural hypothesis merits deeper review.
 - Jev's fallback packet is not a Luna result: the orchestrator routes routine uncertainty to `worker-luna`, conflicting evidence/ambiguous taxonomy to `worker-luna-high`, and deep architecture or contested policy to `worker-luna-xhigh`.
-- L4 / human review owns ratification. No model response is itself a promotion, demotion, Origin change, Champion change, fusion, split, or admission.
+- L4 / human review owns ratification. No model response is itself a promotion, demotion, Origin change, fusion, split, or admission.
 
 Every worker must keep this hierarchy intact: **Jev judges meaning; Gaia computes authority.**
 
