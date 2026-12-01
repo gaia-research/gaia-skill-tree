@@ -863,6 +863,13 @@ Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host r
 - **Sprint remainder found:** 26 named skills carry stale TM stamps (heygen-com/hyperframes components plus some mattpocock, garrytan, leonxlnx, xquik-dev records), not caused by #2602; and `xquik-dev/hermes-tweet`'s retrieval expansion is stale since HOLD-022. Both are fixed in the next `review/meta/` PR before the seal (cause first: likely this sprint's support marks or Origin changes).
 - Design lane resumed (concurrency: design agent + pi reviewer).
 
+### Lead actions 2026-12-01 17:40–17:55 PST
+
+- **#2579 merged** (green at exact head `62ca8825e`) → integration `018cc3835`. **#2599 merged** → `c3184a6ce` (Schema+DAG red was the stale projections #2579 fixes; branch-scope red is naming-only on a `design/` branch; main CI is the gate).
+- **#2602** re-synced with integration (clean merge, timestamp-only regen drift), `build_docs --check` 0, parity 26 passed, pushed `15f96c7c7`; CI pending, then merge.
+- **Stale TM stamps (Lead investigation on `c3184a6ce`):** 26 stale, of which 19 are frozen (locked TM; expected, untouched). The other 7 are hash-only (TM and grade unchanged): six `mattpocock/*` components of `mattpocock/engineering` (from #2580's DEF-1 refresh) and `xquik-dev/hermes-tweet` (HOLD-022). Fix: `calibrate-trust-magnitude --skill` on each in the next `review/meta/` PR, with the hermes-tweet retrieval re-stamp. `check_trust_magnitude_consistency.py` passes on the tip.
+- **Design PRs (founder-gated):** #2604 graph mouse controls (measured: no code inversion vs Yggdrasil 3D; the flat, low-angle Tree Explorer makes the near side read as the far side; both drag axes reversed on `/graph/` only, wheel uses the Yggdrasil 3D zoom curve). #2605 By capability Origin-first (no live change today; demo evidence). Preview deployed from #2604 (run 46620780695), Lead checked: new helpers served, canvas renders, no console errors. Founder page `http://127.0.0.1:8765/design.html`.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
