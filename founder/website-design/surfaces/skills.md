@@ -15,14 +15,11 @@ Visitors come to **Skills** to search, filter, and browse every contributor-name
 
 ## 2. Today
 
-- **Live route & files (`docs/named/index.html`, `docs/js/named-skills.js`, `docs/js/skill-explorer.js`, `docs/js/plaque.js`):**
-  - Renders `/named/` with a centered hero (`.named-hero`), sticky search + filter bar (`.ns-controls--sticky`), `All` / `Fusion` / `Basic` tabs, three view toggles (**`Tile`**, **`List`**, **`Flow`**), sort `<select>`, and click-through to the `#skillExplorer` overlay (`docs/js/skill-explorer.js`) or `#unnamedSkillPopup` for ghost nodes.
-- **What is dated (`Brief.dc.html` L77, L111):**
-  - Centered hero and legacy `Tile` / `List` mode naming instead of `Specimens` / `Ledger` and `By capability`.
-  - No sticky rank/branch facet chips, no starless generic group headers, and no Arbor column/facet projection without stars.
-- **Load-bearing live invariants (`docs/agents/frontend-known-issues.md` L29–49):**
-  - `docs/js/skill-explorer.js` is split into **two IIFEs** (lines 1–1862 and 1864–end) with separate lexical scopes; shared helpers (such as `getRootPath()` and `version`) cannot be referenced across IIFEs without duplication or `window` attachment.
-  - Any edit to `docs/named/index.html` or `docs/js/skill-explorer.js` requires verifying `/named/` opens 2★+ skills with all five sections (`Hero`, `Installation`, `Documentation`, `Upgrade Path`, `Evolution Changelog`) and working topbar actions (`SKILL.md`, `Repo`, `Report`, `Skill Tree`) with zero `[skill-explorer]` console warnings.
+- **Live route & files (`docs/named/index.html`, `docs/js/atlas-core.js`, `docs/js/atlas-share.js`, `docs/js/atlas-skills.js`):**
+  - Renders `/named/` with search, rank/branch/Origin facet chips and four views: **`Ledger`**, **`Specimens`**, **`By capability`** and **`Flow`** (the Arbor world swaps in its own facets).
+  - A skill row opens the dossier at `/named/report.html?id=<id>` (`docs/js/atlas-dossier.js`).
+  - The legacy `#explorer/<id>` deep link forwards to that dossier unless the id is unknown or the skill is redacted (≤1★); those stay on `/named/`.
+- **Retired:** the pre-redesign Tile / List / Flow page (`docs/js/named-skills.js`, removed in #2599) and its in-page `#skillExplorer` modal. `docs/js/skill-explorer.js` is still loaded on other pages, but `openSkillExplorer()` now sends visitors to `/named/#explorer/<id>`. The current check is in `docs/agents/frontend-known-issues.md` § Known Skill Explorer Issues.
 
 ---
 

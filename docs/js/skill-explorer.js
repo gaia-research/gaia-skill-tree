@@ -459,9 +459,9 @@
 
   // ── DATA RESOLUTION ──────────────────────────────────────────
   function waitForData(cb) {
-    // Waits for window._gaiaSkillMap / _gaiaNamedBuckets. The retired
-    // named-skills.js set them; on current pages only the samples/explorer.html
-    // harness does, so elsewhere this times out and the caller's fallback runs.
+    // Waits for window._gaiaSkillMap / _gaiaNamedBuckets. Only the retired
+    // named-skills.js set them alongside this file; no page that loads this
+    // file sets them now, so this times out and the caller's fallback runs.
     var tries = 0;
     function check() {
       if (window._gaiaSkillMap && window._gaiaNamedBuckets) { cb(); return; }
