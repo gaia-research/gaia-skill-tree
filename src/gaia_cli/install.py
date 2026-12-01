@@ -287,9 +287,37 @@ def _run_git(args: list[str], cwd: str | None = None) -> bool:
         return False
 
 
+def isCommitPin(ref: str | None) -> bool:
+    """True when a links.github ref is a full 40-hex commit, not a branch or tag."""
+    return bool(ref) and re.fullmatch(r"[0-9a-f]{40}", ref) is not None
+
+
+def pinnedCacheName(repoName: str, commit: str) -> str:
+    """Cache folder for one pinned commit, kept apart from the repo's branch checkout."""
+    return f"{repoName}@{commit[:12]}"
+
+
+def fetchPinnedCommit(repo_url: str, commit: str, dest: str) -> bool:
+    """Shallow-fetch exactly ``commit`` into dest (`git clone -b` accepts only branches and tags)."""
+    os.makedirs(dest, exist_ok=True)
+    steps = (
+        ["init", "-q", dest],
+        ["-C", dest, "remote", "add", "origin", repo_url],
+        ["-C", dest, "fetch", "-q", "--depth", "1", "origin", commit],
+        ["-C", dest, "-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit],
+    )
+    for step in steps:
+        if not _run_git(list(step)):
+            shutil.rmtree(dest, ignore_errors=True)
+            return False
+    return True
+
+
 def _clone_repo(repo_url: str, branch: str | None, dest: str) -> bool:
     """Clone repo_url into dest, creating parent dirs as needed."""
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    if isCommitPin(branch):
+        return fetchPinnedCommit(repo_url, branch, dest)
     args = ["clone", "--single-branch", "--depth", "1"]
     if branch:
         if branch.startswith("-"):
@@ -369,8 +397,12 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Error: Skill '{sid}' has an unsafe source link: {e}", file=sys.stderr)
         return False
 
-    # 1. Clone/Fetch to global cache
-    global_cache = os.path.join(get_global_cache_dir(), owner, repo_name)
+    # 1. Clone/Fetch to global cache. A commit-pinned link gets its own folder
+    # (never pulled: a pin does not move), so it cannot detach the branch checkout
+    # that other skills from the same repository share.
+    pinned = isCommitPin(branch)
+    cacheName = pinnedCacheName(repo_name, branch) if pinned else repo_name
+    global_cache = os.path.join(get_global_cache_dir(), owner, cacheName)
     cache_is_valid_repo = os.path.isdir(os.path.join(global_cache, ".git"))
     if os.path.exists(global_cache) and not cache_is_valid_repo:
         print(
@@ -384,6 +416,8 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Cloning {repo_url}...")
         if not _clone_repo(repo_url, branch, global_cache):
             return False
+    elif pinned:
+        print(f"Using {repo_name} at pinned commit {branch[:12]}.")
     else:
         print(f"Updating {repo_name}...")
         if not _run_git(["pull"], cwd=global_cache):
