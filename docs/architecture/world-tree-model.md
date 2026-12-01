@@ -3,7 +3,7 @@
 **Status:** Ratified 2026-07-12 — implementation handover for PR #1125.
 **Spec:** `founder/handovers/design-v6.1.1-world-tree-semantic-topology.md`
 **Target branch:** `design/homepage-gaia-tree-hero`
-**Cross-refs:** `DESIGN.md` §World Tree Color and Glyph Re-axis, `META.md §1.1` (rank names), `docs/js/world-tree-layout.js` (layout engine), `docs/js/skill-graph.js` (render integration), `docs/js/named-skills.js` (rank join load path)
+**Cross-refs:** `DESIGN.md` §World Tree Color and Glyph Re-axis, `META.md §1.1` (rank names), `docs/js/world-tree-layout.js` (layout engine), `docs/js/skill-graph.js` (render integration), `docs/js/atlas-core.js` (named index load path; replaced the retired `named-skills.js`)
 
 ---
 
@@ -114,7 +114,7 @@ Join mechanics:
 
 - `docs/graph/named/index.json` has a `buckets` object keyed by `genericSkillRef`; each bucket lists named children with `"level": "N★"` strings.
 - **Effective rank = max star among a node's named children** (parse the `N★` string; 0 if no named children or all ≤1★).
-- The named index is **already fetched** by `named-skills.js` — reuse that load path. Do not add a new fetch. The join augments each node with `effectiveRank` before it is passed to `world-tree-layout.js`.
+- The named index is **already fetched** by the page's existing loader (originally `named-skills.js`, retired 2026-12; the Skills page now loads it through `atlas-core.js`) — reuse that load path. Do not add a new fetch. The join augments each node with `effectiveRank` before it is passed to `world-tree-layout.js`.
 - Redaction: 0–1★ → coreness 0 (outer surface). The colored rank ramp starts at **2★ Named**, respecting the existing redaction cutline.
 
 ---
@@ -145,5 +145,5 @@ The pure-function design enables a single-user tree (12–50 skills) to run the 
 - `META.md §1.1` — rank names and star counts
 - `docs/js/world-tree-layout.js` — layout engine (Agent 1 deliverable; `resolveSemantics` lives here)
 - `docs/js/skill-graph.js` — render integration (Agent 2 deliverable; rank join and re-axis)
-- `docs/js/named-skills.js` — named index load path; rank join is piggybacked here
+- `docs/js/atlas-core.js` — named index load path (replaced the retired `docs/js/named-skills.js`)
 - `docs/architecture/benchmark-framework.md` — companion architecture note (evidence methodology)

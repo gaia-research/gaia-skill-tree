@@ -655,7 +655,7 @@ Branch derivation and rank vocabulary have ONE authority per runtime. No surface
 - `computeBranch(node, effRank)` → `'standard' | 'suite' | 'unique'`
 - `rankWord(level, branch)` → the branch-forked rank word
 - `rankLabel(level, branch)` → the full display label
-- Extracted from `world-tree-layout.js resolveSemantics()` (the original correct resolver); imported by `plaque.js`, `heroes.js`, `named-skills.js`, `leaderboard.js`, `skill-explorer.js`. Star GLYPHS remain the province of `rank-badge.js` (the clean chip/star authority); rank WORDS route through `rankWord`.
+- Extracted from `world-tree-layout.js resolveSemantics()` (the original correct resolver); imported by `plaque.js`, `heroes.js`, `leaderboard.js`, `skill-explorer.js`. Star GLYPHS remain the province of `rank-badge.js` (the clean chip/star authority); rank WORDS route through `rankWord`.
 
 **Python (CLI + generators):** `gaia_cli`
 - `gaia_cli.trustMagnitude.computeBranch(named, genericSkillMap)` → `'standard' | 'suite' | 'unique'` (never consults `type`)

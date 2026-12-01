@@ -459,7 +459,9 @@
 
   // ── DATA RESOLUTION ──────────────────────────────────────────
   function waitForData(cb) {
-    // The named-skills IIFE exposes data on window after init
+    // Waits for window._gaiaSkillMap / _gaiaNamedBuckets. The retired
+    // named-skills.js set them; on current pages only the samples/explorer.html
+    // harness does, so elsewhere this times out and the caller's fallback runs.
     var tries = 0;
     function check() {
       if (window._gaiaSkillMap && window._gaiaNamedBuckets) { cb(); return; }
@@ -2891,9 +2893,10 @@
       // Data is ready — restore the original .se-body skeleton so the
       // child ids (#seHero, #se-install, etc.) exist for render functions.
       if (explorerEl) _restoreSeBody(explorerEl);
-      // Stage 4 — meta source-of-truth is registry/gaia.json.meta (loaded
-      // by named-skills.js into window._gaiaMeta). No local fallback dicts;
-      // if meta is missing, the open is a no-op + console error.
+      // Stage 4 — meta source-of-truth is registry/gaia.json.meta, read from
+      // window._gaiaMeta (set by the retired named-skills.js; no current page
+      // sets it). No local fallback dicts; if meta is missing, the open is a
+      // no-op + console error.
       _initMeta(window._gaiaMeta);
       if (!LEVEL_META_SE) {
         // eslint-disable-next-line no-console
@@ -3395,7 +3398,7 @@
       treeDialogPre.classList.add('tree-skeleton');
       var prefix = getRootPath();
       // Cache-bust on the page's GAIA_VERSION so a new tree.md ships with the
-      // release. Mirrors the version helper in named-skills.js:468. Was an
+      // release. Same helper the retired named-skills.js used. Was an
       // undeclared identifier before — would throw ReferenceError silently
       // from this onclick handler and the dialog stayed empty.
       var version = window.GAIA_VERSION ? '?v=' + window.GAIA_VERSION : '';

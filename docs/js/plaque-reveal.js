@@ -6,13 +6,15 @@
 (function () {
   'use strict';
 
-  /* ── Shared data registry (populated by named-skills.js / page-ia.js) ── */
+  /* ── Shared data registry: window._gaiaNamedBuckets, set only by the retired
+     named-skills.js. No current page sets it (or loads this file), so the
+     lookups below fall back to their empty results. ── */
   var _namedByIdCache = null;
 
   function getNamedById() {
     if (_namedByIdCache) return _namedByIdCache;
     _namedByIdCache = {};
-    // named-skills.js exposes buckets as window._gaiaNamedBuckets
+    // window._gaiaNamedBuckets: see the note above
     var source = window._gaiaNamedBuckets || null;
     if (!source) return _namedByIdCache;
     Object.keys(source).forEach(function (bucket) {
