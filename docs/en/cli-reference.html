@@ -3121,7 +3121,7 @@
               <li>Lists all skills registered in the database.</li>
               <li>Projects custom metadata fields for scripting and automation.</li>
               <li>Combines flags to retrieve different skill tiers simultaneously.</li>
-              <li>With <code>--named</code>, <code>--support-skills</code> lists only support skills (rank kept, never Origin). Every listing marks them.</li>
+              <li><code>--support-skills</code> lists only support skills (rank kept, never Origin), whatever their status, including awakened records; it implies <code>--named</code>. Every listing marks them.</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
@@ -3131,8 +3131,8 @@
 <span class="c"># List named skills with contributor info as JSON</span>
 <span class="cmd">gaia dev list</span> <span class="arg">--named --contributor --json</span>
 
-<span class="c"># List only support skills</span>
-<span class="cmd">gaia dev list</span> <span class="arg">--named --support-skills</span></pre>
+<span class="c"># List only support skills (implies --named)</span>
+<span class="cmd">gaia dev list</span> <span class="arg">--support-skills</span></pre>
             </div>
           </div>
         </div>

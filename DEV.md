@@ -143,7 +143,7 @@ Every row's universal fallback is `python -m gaia_cli dev <cmd> …`. The **Dire
 
 | `gaia dev` command | Mut? | Direct `scripts/*.py` alternative | Notes |
 |---|---|---|---|
-| `list` | – | — | Read-only, ungated. Default (no `--generic`/`--named`) lists generic only. `--named --support-skills` lists only support skills (rank kept, never Origin); every named listing marks them. |
+| `list` | – | — | Read-only, ungated. Default (no `--generic`/`--named`) lists generic only. `--support-skills` lists only support skills (rank kept, never Origin) of any status, awakened included, and implies `--named`; every named listing marks them. |
 | `audit` | – | — | Read-only linter over `registry/nodes/`. Optional `--level N` threshold. |
 | `diff [ref]` | – | — | Read-only; shells out to **git** (needs git on PATH). `git fetch origin` first; bare `diff` on `main`/HEAD errors — pass a branch ref. |
 | `validate` | – | `python scripts/validate_intake.py` (for `--intake` only) | Default chains `validate.py` + `validate_redaction.py` + `validate_timelines.py` and OR's their exit codes — **prefer the CLI** to preserve the combined exit code; no single-script equivalent. |
