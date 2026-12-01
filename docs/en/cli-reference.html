@@ -2717,7 +2717,7 @@
                 </tr>
                 <tr>
                   <td>--installable {true,false}</td>
-                  <td style="max-width: 420px;">Set installability status in share bundles and manifests. <code>false</code> removes only <code>links.github</code> (logged in the timeline note) and keeps <code>links.docs</code> and other provenance links; it cannot be combined with a non-empty <code>--github-link</code>.</td>
+                  <td style="max-width: 420px;">Set installability status in share bundles and manifests. <code>false</code> removes only <code>links.github</code> (logged in the timeline note, even when the flag was already false) and keeps <code>links.docs</code> and other provenance links; it cannot be combined with a non-empty <code>--github-link</code>. Removing <code>links.github</code> from a non-suite 3★+ skill is refused (Star Bar, META.md §2.4); change the rank with <code>gaia dev calibrate</code> first.</td>
                   <td>—</td>
                 </tr>
                 <tr>
