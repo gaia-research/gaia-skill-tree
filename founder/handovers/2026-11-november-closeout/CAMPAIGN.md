@@ -907,6 +907,13 @@ On the design page (stored byte-for-byte as `founder-choices-2026-12-01-design.j
 Fixes pushed: #2600 `bba8fecfb` (whole rename under the re-entrant canonical lock; bracket-safe GitHub URL spans; rollback contract excludes `.gaia/canonical-transactions/`), #2601 `1cc889df5` (+#2598 `0ed28c272`; self-`suiteRef` capstones accepted, e.g. t3dotgg/tstack; components = union of suiteComponents, manifest incl. nested suites, and suiteRef pointers; saturated shadow rows keep the higher star row), #2596 `6fee67fc4` (`--installable false` always drops `links.github`; star-bar refusal for non-suite 3★+; malformed URL preflight). Zero-diff proof and gsd replay unchanged.
 **Lead refinement of own ledger L2:** refusing one-sided membership would block lineage on garrytan/gbrain (66 records), addy-osmani/agent-skills (16) and obra/superpowers (2) with no safety gain, since the union already propagates to every member. Changed to: propagate to the union, note one-sided records, refuse only real contradictions (a member whose `suiteRef` names a different suite, or unreadable frontmatter). Sent back to the same agent. Round-3 shared reviews follow when a slot frees.
 
+### Lead actions 2026-12-01 ~19:10 PST
+
+- **#2602 merged** (`235d0cc8f`) after **#2606 merged** (`e7c2edef2`). #2602's Arbor-store failure was the test, not the store (Arbor history is immutable; the removed `gaiabot/gaia-triage` replays as canonical "missing"); fixed with an exact removed-subject exemption. #2606: the calibrate pre-flight does not encode META §2.4 live usage, so the drift gate now tolerates a same-skill move strictly toward the same target ("narrowed"); K-Dense stays 3★ per the founder; 0 new drift against both integration and main. Open founder question: should META §2.4 live usage become a machine gate?
+- **#2607** (retargeted to integration): 7 hash-only stamps refreshed (TM/grade unchanged; 20 frozen stale stamps untouched, not 19); hermes-tweet expansion re-stamped, phrasings kept; **HOLD-049 redirect**: `trailhq/trail-code` main has no top-level SKILL.md (Trail writes skill files at init); the only graft SKILL.md is `test/fixtures/skills/graft/SKILL.md`, which upstream's test keeps byte-equal to what `graft init` installs → `links.github` set to that blob (pre-flight passed, install smoke test passed, stays 4★). Surfaced to the founder because a 4★ Origin record now points at a test-fixture path.
+- Tech-debt filed: #2608 (malformed named record crashes dev verbs).
+- Concurrency: pi round-3 reviews (#2600, #2601, #2596) + fresh support Option A build agent.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
