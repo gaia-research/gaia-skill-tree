@@ -370,6 +370,51 @@ def test_call_ceiling_checked_before_ledger_write(tmp_path: Path, sample_questio
     assert not (state_dir / "budget.json").exists()
 
 
+def test_concurrent_evaluations_respect_call_ceiling(
+    tmp_path: Path, sample_question: dict, sample_response_payload: dict, monkeypatch
+):
+    """The ceiling check and counter increment share one critical section: maxCalls=1 allows one transport call."""
+    import threading
+    import time
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
+    lock = threading.Lock()
+    calls = []
+
+    def transport(url, headers, body, timeout):
+        with lock:
+            calls.append(url)
+        time.sleep(0.05)
+        return 200, json.dumps(sample_response_payload).encode("utf-8")
+
+    client = JevClient(tmp_path, live=True, maxCalls=1, transport=transport)
+    threadCount = 8
+    start = threading.Event()
+    results = []
+
+    def worker(index):
+        start.wait()
+        outcome = client.evaluate(f"state-{index}", sample_question)
+        with lock:
+            results.append(outcome)
+
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(threadCount)]
+    for thread in threads:
+        thread.start()
+    start.set()
+    for thread in threads:
+        thread.join(timeout=30)
+
+    assert len(results) == threadCount
+    assert len(calls) == 1
+    advisories = [r for r in results if r["status"] == "advisory"]
+    refused = [r for r in results if r["reason"] == "max_calls_exceeded"]
+    assert len(advisories) == 1
+    assert len(refused) == threadCount - 1
+    persisted = json.loads((tmp_path / "budget.json").read_text(encoding="utf-8"))
+    assert persisted[_current_utc_month()]["attempts"] == 1
+
+
 def test_evaluate_corrupt_budget_fails_closed(tmp_path: Path, sample_question: dict, monkeypatch):
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-key-mock")
     budget_file = tmp_path / "budget.json"

@@ -20,6 +20,7 @@ import math
 import os
 from pathlib import Path
 import ssl
+import threading
 import time
 import urllib.parse
 from typing import Any, Optional, Tuple, Union
@@ -454,6 +455,7 @@ class JevClient:
             raise TypeError("transport must be callable or None")
         self.transport = transport
         self._process_calls = 0
+        self._callLock = threading.Lock()
 
     def initializeBudget(self) -> dict:
         """Create the current UTC-month entry in the usage ledger if it is missing.
@@ -637,8 +639,9 @@ class JevClient:
                 reserved_usd=0.0,
             )
 
-        # Per-run call ceiling (runaway guard). The switch alone decides whether
-        # Jev is used; this only stops one run from making unbounded calls.
+        # Per-run call ceiling (runaway guard). Early refusal before any ledger
+        # write; the check inside the critical section below is the
+        # authoritative one. The switch alone decides whether Jev is used.
         if self._process_calls >= self.maxCalls:
             return _fallback_result(
                 reason="max_calls_exceeded",
@@ -654,7 +657,16 @@ class JevClient:
         month_key = _current_utc_month()
 
         try:
-            with _FileLock(lock_file):
+            # One critical section: the authoritative ceiling check and the
+            # counter increment are atomic with respect to other evaluations on
+            # this client (threads) and other processes (file lock).
+            with self._callLock, _FileLock(lock_file):
+                if self._process_calls >= self.maxCalls:
+                    return _fallback_result(
+                        reason="max_calls_exceeded",
+                        instruction=f"Evaluate state with questions using worker-luna reasoning (process call limit of {self.maxCalls} reached).",
+                        reserved_usd=0.0,
+                    )
                 if budget_file.exists():
                     try:
                         budget_data = _read_bounded_json(budget_file, MAX_BUDGET_FILE_BYTES)
