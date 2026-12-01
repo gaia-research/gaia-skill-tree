@@ -1,6 +1,57 @@
 {
   "skills": [
     {
+      "id": "garrytan/setup-browser-cookies",
+      "name": "Setup Browser Cookies",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/setup-browser-cookies.json"
+      },
+      "genericSkillRef": "browser-control"
+    },
+    {
+      "id": "garrytan/setup-deploy",
+      "name": "Setup Deploy",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 100.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/setup-deploy.json"
+      },
+      "genericSkillRef": "deployment-automation"
+    },
+    {
+      "id": "garrytan/setup-gbrain",
+      "name": "Setup GBrain",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/setup-gbrain.json"
+      },
+      "genericSkillRef": "knowledge-management"
+    },
+    {
       "id": "garrytan/sync-gbrain",
       "name": "Sync GBrain",
       "level": "2★",
@@ -828,62 +879,11 @@
         "self": "/api/v1/skills/upsonic/unittest-generator.json"
       },
       "genericSkillRef": "generate-test"
-    },
-    {
-      "id": "hikari9/office-submit",
-      "name": "Office Submit",
-      "level": "2★",
-      "trustMagnitude": 24.34,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "hikari9",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/hikari9/office-submit.json"
-      },
-      "genericSkillRef": "verification-before-completion"
-    },
-    {
-      "id": "aplaceforallmystuff/log-to-daily",
-      "name": "Log To Daily",
-      "level": "2★",
-      "trustMagnitude": 22.67,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "aplaceforallmystuff",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/aplaceforallmystuff/log-to-daily.json"
-      },
-      "genericSkillRef": "session-journaling"
-    },
-    {
-      "id": "mattpocock/code-review",
-      "name": "Code Review",
-      "level": "2★",
-      "trustMagnitude": 20.77,
-      "overallTrustGrade": "C",
-      "fusionScore": 140.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/code-review.json"
-      },
-      "genericSkillRef": "requesting-code-review"
     }
   ],
   "page": 7,
   "totalPages": 8,
-  "totalSkills": 357,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/page-7.json",
     "prev": "/api/v1/skills/page-6.json",

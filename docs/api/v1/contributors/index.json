@@ -118,6 +118,19 @@
       }
     },
     {
+      "handle": "k-dense-ai",
+      "namedSkills": 8,
+      "topSkill": {
+        "id": "k-dense-ai/pymc",
+        "level": "3★",
+        "trustMagnitude": 120.0
+      },
+      "prestigeScore": 581.96,
+      "_links": {
+        "self": "/api/v1/contributors/k-dense-ai.json"
+      }
+    },
+    {
       "handle": "firecrawl",
       "namedSkills": 7,
       "topSkill": {
@@ -180,19 +193,6 @@
       "prestigeScore": 260.83,
       "_links": {
         "self": "/api/v1/contributors/panniantong.json"
-      }
-    },
-    {
-      "handle": "k-dense-ai",
-      "namedSkills": 5,
-      "topSkill": {
-        "id": "k-dense-ai/scanpy",
-        "level": "3★",
-        "trustMagnitude": 50.0
-      },
-      "prestigeScore": 239.96,
-      "_links": {
-        "self": "/api/v1/contributors/k-dense-ai.json"
       }
     },
     {

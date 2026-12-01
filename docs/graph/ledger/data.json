@@ -794,6 +794,16 @@
         "contributor": "mbtiongson1"
       }
     ],
+    "graph-neural-network-modeling": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "grill-with-docs": [
       {
         "origin": true,
@@ -1184,6 +1194,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "molecular-machine-learning": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "multi-agent-debate": [
       {
         "origin": true,
@@ -1370,6 +1390,16 @@
         "redacted": false,
         "id": "addy-osmani/spec-driven-development",
         "contributor": "addy-osmani"
+      }
+    ],
+    "probabilistic-programming": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
       }
     ],
     "productivity": [
@@ -2186,16 +2216,16 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-01T07:49:56Z",
+  "generatedAt": "2026-12-01T09:12:24Z",
   "summary": {
-    "total": 358,
+    "total": 361,
     "S": 3,
-    "A": 51,
+    "A": 54,
     "B": 58,
     "C": 243,
     "ungraded": 3,
     "floor": 0,
-    "up": 2
+    "up": 5
   },
   "rows": [
     {
@@ -3067,6 +3097,26 @@
       "branch": "suite"
     },
     {
+      "skillId": "k-dense-ai/pymc",
+      "tm": 120.0,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "arxiv": 70.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "browser-use/browser-harness",
       "tm": 118.59,
       "grade": "A",
@@ -3122,6 +3172,44 @@
       },
       "origin": true,
       "branch": "unique"
+    },
+    {
+      "skillId": "k-dense-ai/deepchem",
+      "tm": 111.0,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "arxiv": 70.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/torch-geometric",
+      "tm": 111.0,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "arxiv": 70.0
+      },
+      "origin": true,
+      "branch": "standard"
     },
     {
       "skillId": "obra/brainstorming",

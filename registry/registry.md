@@ -105,7 +105,7 @@
 | · [addy-osmani](../docs/u/addy-osmani/)/agent-skills | Fusion | 4★ | `/git-ship-done-pipeline` |
 | ○ [nvidia](../docs/u/nvidia/)/accelerated-computing-cudf | Basic | 4★ | `/gpu-dataframe-acceleration` |
 | · [mbtiongson1](../docs/u/mbtiongson1/)/graphify-triage | Fusion | 2★ | `/graph-driven-issue-triage` |
-| · ████████/torch-geometric | Fusion | — | `/graph-neural-network-modeling` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/torch-geometric | Fusion | 3★ | `/graph-neural-network-modeling` |
 | · [mattpocock](../docs/u/mattpocock/)/grill-with-docs | Fusion | 3★ | `/grill-with-docs` |
 | · [addy-osmani](../docs/u/addy-osmani/)/source-driven-development | Fusion | 2★ | `/grounding` |
 | · [garrytan](../docs/u/garrytan/)/careful | Fusion | 3★ | `/guardrails` |
@@ -141,7 +141,7 @@
 | · /ml-artifact-management | Fusion | — | `/ml-artifact-management` |
 | · /ml-pipeline | Fusion | — | `/ml-pipeline` |
 | ○ /molecular-databases | Basic | — | `/molecular-databases` |
-| · ████████/deepchem | Fusion | — | `/molecular-machine-learning` |
+| · [k-dense-ai](../docs/u/k-dense-ai/)/deepchem | Fusion | 3★ | `/molecular-machine-learning` |
 | · /molecular-visualization | Fusion | — | `/molecular-visualization` |
 | · [t3dotgg](../docs/u/t3dotgg/)/council | Fusion | 4★ | `/multi-agent-debate` |
 | · [garrytan](../docs/u/garrytan/)/minion-orchestrator | Fusion | 2★ | `/multi-agent-orchestration-v` |
@@ -169,7 +169,7 @@
 | · [t3dotgg](../docs/u/t3dotgg/)/tstack | Fusion | 4★ | `/pr-lifecycle-orchestration` |
 | · [addy-osmani](../docs/u/addy-osmani/)/spec-driven-development | Fusion | 3★ | `/prd-generation` |
 | · /prediction-market-analysis | Fusion | — | `/prediction-market-analysis` |
-| ○ ████████/pymc | Basic | — | `/probabilistic-programming` |
+| ○ [k-dense-ai](../docs/u/k-dense-ai/)/pymc | Basic | 3★ | `/probabilistic-programming` |
 | · ████████/product-design-harness | Fusion | — | `/product-design-review` |
 | · [mattpocock](../docs/u/mattpocock/)/productivity | Fusion | 4★ | `/productivity` |
 | · [latent-spaces](../docs/u/latent-spaces/)/brag | Fusion | 4★ | `/project-launch-video-production` |

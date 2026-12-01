@@ -998,6 +998,23 @@
       ]
     },
     {
+      "id": "k-dense-ai/pymc",
+      "name": "PyMC Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 120.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+      },
+      "genericSkillRef": "probabilistic-programming"
+    },
+    {
       "id": "browser-use/browser-harness",
       "name": "Browser Harness",
       "level": "4★",
@@ -1047,28 +1064,11 @@
         "self": "/api/v1/skills/obra/using-git-worktrees.json"
       },
       "genericSkillRef": "using-git-worktrees"
-    },
-    {
-      "id": "obra/brainstorming",
-      "name": "Brainstorming",
-      "level": "4★",
-      "trustMagnitude": 110.15,
-      "overallTrustGrade": "A",
-      "fusionScore": 40.0,
-      "contributor": "obra",
-      "type": "fusion",
-      "branch": "unique",
-      "rankWord": "Unique",
-      "medallion": "◉",
-      "_links": {
-        "self": "/api/v1/skills/obra/brainstorming.json"
-      },
-      "genericSkillRef": "brainstorming"
     }
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 357,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1868,6 +1868,16 @@
         "contributor": "mbtiongson1"
       }
     ],
+    "graph-neural-network-modeling": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "grill-with-docs": [
       {
         "origin": true,
@@ -2258,6 +2268,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "molecular-machine-learning": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "multi-agent-debate": [
       {
         "origin": true,
@@ -2444,6 +2464,16 @@
         "redacted": false,
         "id": "addy-osmani/spec-driven-development",
         "contributor": "addy-osmani"
+      }
+    ],
+    "probabilistic-programming": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
       }
     ],
     "productivity": [

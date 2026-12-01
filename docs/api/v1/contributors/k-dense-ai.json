@@ -2,6 +2,57 @@
   "handle": "k-dense-ai",
   "namedSkills": [
     {
+      "id": "k-dense-ai/pymc",
+      "name": "PyMC Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 120.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+      },
+      "genericSkillRef": "probabilistic-programming"
+    },
+    {
+      "id": "k-dense-ai/deepchem",
+      "name": "DeepChem Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 220.0,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/deepchem.json"
+      },
+      "genericSkillRef": "molecular-machine-learning"
+    },
+    {
+      "id": "k-dense-ai/torch-geometric",
+      "name": "Torch Geometric Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 220.0,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
+      },
+      "genericSkillRef": "graph-neural-network-modeling"
+    },
+    {
       "id": "k-dense-ai/scanpy",
       "name": "Scanpy Prompt Wrapper",
       "level": "3★",
@@ -87,14 +138,15 @@
       "genericSkillRef": "neural-training-orchestration"
     }
   ],
-  "namedSkillsCount": 5,
+  "namedSkillsCount": 8,
   "topSkill": {
-    "id": "k-dense-ai/scanpy",
+    "id": "k-dense-ai/pymc",
     "level": "3★",
-    "trustMagnitude": 50.0
+    "trustMagnitude": 120.0
   },
-  "prestigeScore": 239.96,
+  "prestigeScore": 581.96,
   "gradeDistribution": {
+    "A": 3,
     "B": 3,
     "C": 2
   },

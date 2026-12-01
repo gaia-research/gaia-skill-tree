@@ -1550,6 +1550,32 @@
     ]
   },
   {
+    "id": "k-dense-ai/pymc",
+    "name": "PyMC Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "A",
+    "trustMagnitude": 120.0,
+    "branch": "standard",
+    "tokens": [
+      "bayesian",
+      "build",
+      "checks",
+      "hierarchical",
+      "inference",
+      "mcmc",
+      "models",
+      "posterior",
+      "probabilistic",
+      "programming",
+      "prompt",
+      "pymc",
+      "using",
+      "variational",
+      "wrapper"
+    ]
+  },
+  {
     "id": "browser-use/browser-harness",
     "name": "Browser Harness",
     "contributor": "browser-use",
@@ -1647,6 +1673,55 @@
       "worktree",
       "worktrees",
       "—"
+    ]
+  },
+  {
+    "id": "k-dense-ai/deepchem",
+    "name": "DeepChem Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "A",
+    "trustMagnitude": 111.0,
+    "branch": "standard",
+    "tokens": [
+      "benchmarked",
+      "datasets",
+      "deepchem",
+      "featurization",
+      "learning",
+      "machine",
+      "molecular",
+      "prediction",
+      "prompt",
+      "property",
+      "run",
+      "workflows",
+      "wrapper"
+    ]
+  },
+  {
+    "id": "k-dense-ai/torch-geometric",
+    "name": "Torch Geometric Prompt Wrapper",
+    "contributor": "k-dense-ai",
+    "level": "3★",
+    "grade": "A",
+    "trustMagnitude": 111.0,
+    "branch": "standard",
+    "tokens": [
+      "build",
+      "geometric",
+      "graph",
+      "link",
+      "modeling",
+      "network",
+      "neural",
+      "node",
+      "prediction",
+      "prompt",
+      "pytorch",
+      "torch",
+      "workflows",
+      "wrapper"
     ]
   },
   {
