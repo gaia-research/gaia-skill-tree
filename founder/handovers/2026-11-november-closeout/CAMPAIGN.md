@@ -890,6 +890,14 @@ On the design page (stored byte-for-byte as `founder-choices-2026-12-01-design.j
 - **#2605 note:** verify from data why `garrytan/citation-graph-ingest` does not hold Origin of its bucket (the PR demo lifted it artificially in the browser only). Origin is automatic (META §4.1): if the build's computation is correct, keep; if it is wrong, fix the computation, never set it by hand. Result reported to the founder.
 - **Agents:** paused/rate-limited agents are replaced by fresh ones; concurrency cap 2 still applies.
 
+### Lead actions 2026-12-01 ~18:00–18:10 PST
+
+- **#2605 garrytan check:** `garrytan/citation-graph-ingest` (bucket `knowledge-graph-build`) is 2★ / TM 49.9 (suite-component cap); the bucket's Origin `safishamsi/graphify` is 5★ / 318.14. The build's Origin is correct → **kept** (the PR's demo lifted garrytan in the browser only).
+- **#2604 merged** (`242a2fce3`), **#2605 merged** (`2c20b3c62`); only red check was the naming-only branch scope.
+- **#2602 CI red, two real causes:** (a) Arbor store test: removed `gaiabot/gaia-triage` still pinned as an Arbor subject; (b) calibration drift gate flags deepchem/pymc/torch-geometric 3★ vs a 4★ target. The founder's "three-star" stands (the card stated 4★ fails the META §2.4 live-usage gate); the drift sensor's target ignores that gate → gate/sensor fix this sprint, no recalibration. Fresh agent assigned (fix #2602, then the stamp/hermes-tweet/HOLD-049 redirect data PR; the Graft rename waits for #2600).
+- Pi shared reviews restarted serially (#2596, #2601 r2, #2600 r2); the earlier queue died with the previous session.
+- Concurrency: fresh data agent + pi reviewer. Support Option A build (schema branch pushed `ce18d5638`; cli work uncommitted in `~/nov-wt/claude-support`) and the seven-candidate research wait for a slot.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
