@@ -810,7 +810,7 @@ Frozen skills are checked before every write and refused if frozen.
 - **#2600** rename (closes #2592): accepted. Its TM-equality refusal blocks the gsd move until the lineage declaration lands, which is correct. Arbor: only `gsd-build/gsd-ship` is pinned among this sprint's rename targets (trailhq/graft and jpoutrin are not); re-pinning under the new id via `gaia dev arbor pin` is decided at execution. `skill-trees/gsd-build/` handling decided at execution.
 - pi queue: #2601 (with #2598), then #2600, after #2596.
 
-### Lead decisions 2026-12-01 16:00–16:20 PST — #2602, #2597 review, #2599
+### Lead decisions 2026-12-01 16:00–16:17 PST — #2602, #2597 review, #2599
 
 - **#2602** `review/meta/dec01-packet-dispositions` (stacked on #2579, head `b19016a01`): HOLD-017, HOLD-082, HOLD-001 removed (`gaia dev rm`, 58ce323de method; `docs/u/{gaiabot,laravel,majiayu000}` dropped by the generator; Arbor `gaiabot/gaia-triage` runtime now "missing", history kept, `arbor check` passes); K-Dense: pytorch-lightning, qiskit 1★→2★ (C); scanpy, stable-baselines3, transformers 1★→3★ (B, blobs verified @4c84072); rdkit, scvi-tools stay 1★; HOLD-002 executed (102 stars, TM 13.31→35.3 C, stored 2★ unchanged); DEF-1 description refreshed. `build_docs --check` 0, parity 26 passed, validate passed, 28 frozen identical. The agent hit the 5-hour usage limit mid-run; the Lead waited for the reset (16:10) and resumed it (no quota circumvention).
   - **Held for the founder:** deepchem, pymc, torch-geometric (grade A) fail the META §2.4 usage gate for 4★; the card named no fallback, and the dev-calibrate playbook sends a failed 4★ gate to the review packet. They stay 1★. Card on `http://127.0.0.1:8765/followups.html`.
