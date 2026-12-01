@@ -129,7 +129,7 @@ For each component:
        --type basic \
        --no-build
      ```
-   - The incoming component is the sole implementation and therefore becomes the Origin automatically.
+   - The incoming component is the bucket's only implementation. It holds Origin automatically once it is a named implementation published at 2★ or above that is not a support skill (`META.md` §4.1); until then the bucket has no Origin.
 
 ---
 
