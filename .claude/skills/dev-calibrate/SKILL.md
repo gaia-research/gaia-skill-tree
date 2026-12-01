@@ -38,7 +38,14 @@ steps:
       Target level is the G7 star mapping of overallTrustGrade (S=5★, A=4★,
       B=3★, C=2★, ungraded=1★), held at the skill's historical rank floor
       (§10.10) if it previously reached 4★+. NO_CHANGE when current level already
-      matches the mapping. BLOCKED_MISSING_EVIDENCE when the skill has zero
+      matches the mapping. A grade A/S target (4★+) also needs live, verifiable
+      usage evidence (META.md §2.4, founder ruling 2026-12-01): at least one OWN
+      evidence row of type github-stars-own, repo-own, social-signal,
+      npm-downloads, proxy-containment or benchmark-result whose source is
+      outside the Gaia repo (gaia_cli.liveUsage.passesLiveUsageGate; inherited
+      generic/suite rows never count). Without one the target is 3★, the
+      level the Steward drift sensor also targets. Frozen skills are never
+      calibrated. BLOCKED_MISSING_EVIDENCE when the skill has zero
       evidence rows and zero suiteComponents driving its Trust Magnitude — the
       grade is not a real signal to act on until evidence is sourced.
   - id: calibrate
@@ -63,7 +70,7 @@ steps:
     proves: exit 0 — the committed artifact set has no undeclared drift beyond the documented warn-only categories
 stopConditions:
   - decide resolves BLOCKED_MISSING_EVIDENCE — land in the review packet for sourced-evidence follow-up, do not force a level change
-  - the calibrate step's pre-flight rejects the target (missing verified links.github blob for a 3★+ promotion, or a 4★+ target whose Trust Magnitude / Unique-vs-Suite branch gate fails — lowering a level is never gated) — land in the review packet, the fix is evidence work, not a retry
+  - the calibrate step's pre-flight rejects the target (missing verified links.github blob for a 3★+ promotion, or a 4★+ target whose Trust Magnitude / Unique-vs-Suite branch gate or META.md §2.4 live-usage gate fails — lowering a level is never gated) — land in the review packet, the fix is evidence work (`gaia dev evidence {skill_id} <url-outside-gaia-repo> --type <live-usage type>`), not a retry
   - verify-landed shows the stored level still does not equal target_level after calibrate ran clean — escalate to the founder queue, do not re-run blindly
 proof:
   - snapshot-target and verify-landed both ran, and verify-landed's stored level equals decide's target_level

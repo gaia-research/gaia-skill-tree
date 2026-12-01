@@ -1688,6 +1688,24 @@ class TrustCalibrationDriftSensor:
     # step is 0.046, so 0.02 separates rounding noise from real movement.
     _STAMP_TOLERANCE = sensorStampTolerance
 
+    @classmethod
+    def _targetFor(cls, grade: str, skill: dict, frozen: bool) -> tuple[str, bool]:
+        """The calibration target for ``grade`` and whether the live-usage gate capped it.
+
+        META.md 2.4 / founder ruling 2026-12-01: a 4★+ level needs at least one own
+        live-usage evidence row whose source is outside the Gaia repo
+        (``gaia_cli.liveUsage``). A grade A/S record without one targets at most 3★,
+        since ``gaia dev calibrate`` would refuse the raise. Frozen records are never
+        gated, so their target stays the grade's.
+        """
+
+        from gaia_cli.liveUsage import liveUsageRequired, passesLiveUsageGate
+
+        target = cls._TARGET_LEVEL[grade]
+        if liveUsageRequired(target) and not frozen and not passesLiveUsageGate(skill):
+            return "3★", True
+        return target, False
+
     @staticmethod
     def _evidenceGap(skill: dict, context: dict, catalog: dict | None = None) -> dict[str, Any] | None:
         """Describe an effective evidence pool that cannot support any rating.
@@ -1745,6 +1763,8 @@ class TrustCalibrationDriftSensor:
         gates: "_CalibrationGateProbe",
         context: dict,
         catalog: dict | None = None,
+        *,
+        liveUsageCapped: bool = False,
     ) -> dict[str, Any]:
         """The observed state of one ``trust_calibration_drift`` finding."""
 
@@ -1776,6 +1796,10 @@ class TrustCalibrationDriftSensor:
             "frozen": gates.frozen(skill_id),
             "capOnlySuiteComponent": self._capOnlySuiteComponent(skill, context, catalog),
         }
+        if liveUsageCapped:
+            # The grade alone would publish 4★+, but the record has no own live-usage
+            # evidence (META.md 2.4, founder ruling 2026-12-01), so the target is 3★.
+            state["liveUsageCapped"] = True
         # Founder ruling F1 makes below-ceiling promotions an executable route;
         # every finding that route may never carry is marked here, stays open
         # and visible, and never holds a lane slot (calibrationroute).
@@ -1823,15 +1847,16 @@ class TrustCalibrationDriftSensor:
             return current_level, None
         if current_level not in cls._TARGET_LEVEL.values():
             return current_level, None
-        target_level = cls._TARGET_LEVEL[grade]
+        gates = _CalibrationGateProbe(repo_root, context, None)
+        target_level, capped = cls._targetFor(grade, skill, gates.frozen(skill_id))
         if current_level == target_level:
             return current_level, None
         gap = cls._evidenceGap(skill, context, catalog)
         if gap is not None and cls._LEVEL_ORDER[target_level] < cls._LEVEL_ORDER[current_level]:
             return current_level, None
-        gates = _CalibrationGateProbe(repo_root, context, None)
         return current_level, sensor._driftState(
-            skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog
+            skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
+            liveUsageCapped=capped,
         )
 
     def scan(self, repo_root: Path, observed_at: str) -> list[Observation]:
@@ -1977,7 +2002,7 @@ class TrustCalibrationDriftSensor:
                 continue
             if current_level not in self._TARGET_LEVEL.values():
                 continue
-            target_level = self._TARGET_LEVEL[grade]
+            target_level, capped = self._targetFor(grade, skill, gates.frozen(skill_id))
             if current_level == target_level:
                 continue
             gap = self._evidenceGap(skill, context, catalog)
@@ -2015,7 +2040,8 @@ class TrustCalibrationDriftSensor:
                 status="drift",
                 current_state={"level": current_level},
                 observed_state=self._driftState(
-                    skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog
+                    skill_id, skill, current_level, target_level, tm, grade, timeline, gates, context, catalog,
+                    liveUsageCapped=capped,
                 ),
                 confidence=1.0,
                 provenance={"path": relative},

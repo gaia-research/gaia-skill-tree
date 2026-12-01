@@ -200,6 +200,9 @@ def _gatePool(monkeypatch, support):
     monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: 150.0)
     monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: "A")
     extra = {"supportSkill": True} if support else {}
+    # META.md 2.4 live-usage gate (founder ruling 2026-12-01) satisfied, so only the
+    # support/Origin behaviour is under test.
+    extra["evidence"] = [{"type": "repo-own", "source": "https://github.com/alice/helper"}]
     skill = _named("alice/helper", "g", "3★", 150.0, "A", **extra)
     return skill, {"alice/helper": skill}
 
@@ -289,7 +292,8 @@ def _suitePool(monkeypatch, *records):
 
     monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: s.get("trustMagnitude", 0.0))
     monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda s, *a, **k: s.get("overallTrustGrade"))
-    suite = _named("alice/suite", "suite-g", "4★", 300.0, "S", suiteComponents=["alice/helper", "g2"])
+    suite = _named("alice/suite", "suite-g", "4★", 300.0, "S", suiteComponents=["alice/helper", "g2"],
+                   evidence=[{"type": "repo-own", "source": "https://github.com/alice/suite"}])
     pool = {r["id"]: r for r in (suite, *records)}
     return suite, pool
 

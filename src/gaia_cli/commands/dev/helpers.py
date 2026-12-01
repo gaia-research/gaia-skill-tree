@@ -170,8 +170,12 @@ def _preflight_star_gate(
     ``promotion.checkUniqueBranchGate``. Suite branch: 4★ Extra needs Grade A
     (TM >= 100), 5★+ Ultimate needs Grade S (TM >= 250) plus the derived Origin on >=1
     ``suiteComponents`` (META.md section 4.2), held by the proposing contributor; no bucket-level
-    Origin is required. Unique 4★/5★ need only to be their bucket's derived Origin. Scope: 4★/5★ are fully gated; a 6★ target only
-    enforces the Grade S floor -- `checkUniqueImpossibleGate` / `passesSuiteApexGate`
+    Origin is required. Unique 4★/5★ need only to be their bucket's derived Origin. Every 4★+
+    target, on either branch, also needs the META.md 2.4 live-usage evidence
+    (``gaia_cli.liveUsage.passesLiveUsageGate``, founder ruling 2026-12-01): at least one
+    OWN evidence row of a live-usage type whose source is outside the Gaia repo.
+    Scope: 4★/5★ are fully gated; a 6★ target only enforces the Grade S floor and the
+    live-usage gate -- `checkUniqueImpossibleGate` / `passesSuiteApexGate`
     are NOT enforced here.
 
     ``mergedMap`` / ``originPool`` let a read-only caller that already built the
@@ -195,6 +199,19 @@ def _preflight_star_gate(
     problems = []
     if _STAR_GRADE_ORDER.get(grade, 0) < _STAR_GRADE_ORDER[required]:
         problems.append(f"Overall Trust Grade {grade} (TM {tm}) is below the required Grade {required}")
+
+    # META.md 2.4 live-usage gate (founder ruling 2026-12-01): >=1 OWN evidence row of a
+    # live-usage type whose source is outside the Gaia repo. Own rows only; inherited
+    # generic/suite rows never count. One predicate: gaia_cli.liveUsage.
+    from gaia_cli.liveUsage import liveUsageFix, passesLiveUsageGate
+
+    liveUsageMissing = not passesLiveUsageGate(skill_data)
+    if liveUsageMissing:
+        problems.append(
+            f"{level} requires live, verifiable usage evidence (META.md 2.4): {skill_id} has no own "
+            "github-stars-own / repo-own / social-signal / npm-downloads / proxy-containment / "
+            "benchmark-result evidence row whose source is outside the Gaia repo"
+        )
 
     if originPool is None:
         from gaia_cli.origin import contenderPool
@@ -293,6 +310,10 @@ def _preflight_star_gate(
                 "Add the missing evidence through the matching `gaia dev` verb (Origin follows merit "
                 "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
             )
+        if liveUsageMissing and len(problems) == 1:
+            fix = liveUsageFix(skill_id)
+        elif liveUsageMissing:
+            fix += " Live-usage gate: " + liveUsageFix(skill_id)
         _fail_dev_preflight(
             f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
             fix=fix,
@@ -1364,6 +1385,42 @@ def preflightGithubLink(githubLink: str | None) -> None:
         )
 
 
+def preflightAddLiveUsage(fullId: str, levelVal: str, extraFieldsStr) -> None:
+    """Refuse creating a named record at 4★+ without META.md 2.4 live-usage evidence.
+
+    `gaia dev add --named` writes the record exactly as given (``--extra-fields``
+    overrides ``--level`` and may carry ``evidence``), so the prospective record is
+    judged here by the same predicate as `gaia dev calibrate` (founder ruling
+    2026-12-01). A prospective record that is itself frozen is never gated.
+    """
+    import json
+
+    from gaia_cli.frozen import isSelfFrozen
+    from gaia_cli.liveUsage import liveUsageFix, liveUsageRequired, passesLiveUsageGate
+
+    prospective = {"id": fullId, "level": levelVal}
+    if extraFieldsStr:
+        try:
+            extra = json.loads(extraFieldsStr)
+        except json.JSONDecodeError:
+            extra = None
+        if isinstance(extra, dict):
+            prospective.update({k: v for k, v in extra.items() if v is not None and k != "origin"})
+    level = prospective.get("level")
+    if not liveUsageRequired(level) or isSelfFrozen(prospective):
+        return
+    if passesLiveUsageGate(prospective):
+        return
+    _fail_dev_preflight(
+        f"Cannot add {fullId} at {level}: 4★+ requires live, verifiable usage evidence (META.md 2.4), "
+        "and the new record has no own live-usage evidence row whose source is outside the Gaia repo.",
+        fix=(
+            "Add it at 3★ or lower (`--level 3★`), add the evidence, then raise it with "
+            f"`gaia dev calibrate {fullId} {level}`. {liveUsageFix(fullId)}"
+        ),
+    )
+
+
 def preflightAddCommand(args) -> None:
     """Validate arguments for the add command."""
     import re
@@ -1443,6 +1500,7 @@ def preflightAddCommand(args) -> None:
                 f"status='named' requires 'title' or 'catalogRef' on {fullId}.",
                 fix="Pass --title '<lore title>' or include catalogRef in --extra-fields."
             )
+        preflightAddLiveUsage(fullId, levelVal, extraFieldsStr)
         genericRef = getattr(args, "generic_ref", "unknown")
         if genericRef is None:
             genericRef = "unknown"
