@@ -59,7 +59,7 @@
         </div>
         <div class="stack gap-1">
           <span class="hud">On the record</span>
-          <p class="small"><span class="num bh-n">${state.rows}</span> benchmark-result rows across named skills · <span class="num bh-n">0</span> Hell-Heaven stamps issued · <span class="num bh-n">${state.pairs}</span> Arbor pairs evaluated</p>
+          <p class="small"><span class="num bh-n">${state.rows}</span> benchmark-result rows across named skills · <span class="num bh-n">0</span> Hell-Heaven stamps issued · <span class="num bh-n">${state.pairs}</span> ${state.pairs === 1 ? 'Arbor pair evaluated' : 'Arbor pairs evaluated'}</p>
         </div>
       </div>
 

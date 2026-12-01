@@ -57,6 +57,23 @@
     return typeof from === 'string' && from && typeof to === 'string' && to ? { from: from, to: to } : null;
   }
 
+  /**
+   * What is on record behind an Arbor edge, read only from the published projection:
+   * how many observations it has, whether a governed interpretation exists, a short
+   * label for the pair, and where the interpretation record can be read.
+   */
+  function edgeEvidence(edge) {
+    const obs = edge && Array.isArray(edge.observationSources) ? edge.observationSources.length : 0;
+    const source = edge && typeof edge.interpretationSource === 'string' && /^[a-f0-9]{64}$/.test(edge.interpretationSource) ? edge.interpretationSource : '';
+    const label = obs ? obs + (obs === 1 ? ' observation' : ' observations') + (source ? ' · governed reading' : ' · not yet interpreted') : 'unmeasured';
+    return {
+      obs: obs,
+      read: !!source,
+      label: label,
+      href: source ? 'https://github.com/gaia-research/gaia-skill-tree/blob/main/registry/arbor/sources/edge-interpretations/' + source + '.json' : '',
+    };
+  }
+
   // ── Escaped templating ─────────────────────────────────────────────────
   function Raw(text) { this.text = text; }
   function raw(text) { return new Raw(text == null ? '' : String(text)); }
@@ -691,6 +708,7 @@
     raw: raw,
     esc: esc,
     edgeEnds: edgeEnds,
+    edgeEvidence: edgeEvidence,
     copyButton: copyButton,
     heaven: heaven,
     morph: morph,
