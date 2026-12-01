@@ -210,8 +210,8 @@
       "resolvedCount": 0
     },
     {
-      "group": "champion-cluster",
-      "title": "Champion Cluster Review: framework-upgrade",
+      "group": "origin-cluster",
+      "title": "Origin Cluster Review: framework-upgrade",
       "decisionType": "cluster-liveness-installability-review",
       "sharedRulingEligible": false,
       "count": 1,
@@ -219,14 +219,14 @@
         "HOLD-047"
       ],
       "recommendation": {
-        "action": "retain_derived_champion_and_origin_investigate_link",
-        "reason": "Retain the derived Champion and Origin; investigate the missing Laravel install link and its evidence-only URL without presuming installability or authorizing calibration. META.md §§4.1, 6.1; registry/named/laravel/upgrade-laravel-v13.md and docs/graph/named/index.json."
+        "action": "retain_derived_origin_investigate_link",
+        "reason": "Retain the derived Origin and bucket order; investigate the missing Laravel install link and its evidence-only URL without presuming installability or authorizing calibration. META.md §§4.1, 6.1; registry/named/laravel/upgrade-laravel-v13.md and docs/graph/named/index.json."
       },
       "options": [
         {
           "id": "prepare_individual_dossiers",
           "label": "Investigate Laravel install link",
-          "effect": "Review the evidence-only URL and installation suitability; preserve derived Champion and Origin."
+          "effect": "Review the evidence-only URL and installation suitability; preserve derived Origin and bucket order."
         },
         {
           "id": "defer_review",
@@ -2248,10 +2248,10 @@
     },
     {
       "id": "HOLD-047",
-      "group": "champion-cluster",
+      "group": "origin-cluster",
       "target": "framework-upgrade",
-      "current": "Derived Champion: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
-      "proposed": "Retain derived Champion and Origin; investigate Laravel missing install link without calibration.",
+      "current": "Highest-merit implementation: garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false)",
+      "proposed": "Retain derived Origin and bucket order; investigate Laravel missing install link without calibration.",
       "evidence": [
         "registry/named/garrytan/gbrain-upgrade.md, registry/named/laravel/upgrade-laravel-v13.md",
         "registry/nodes/basic/framework-upgrade.json",
@@ -2269,16 +2269,16 @@
         "registry/named/laravel/upgrade-laravel-v13.md: evidence-only URL, no links.github; lead-reported UTC GET 200 is not installation proof",
         "META.md §§4.1, 6.1; docs/graph/named/index.json"
       ],
-      "whyHeld": "Champion and Origin are derived; a reachable evidence URL is not an install link or promotion authorization.",
+      "whyHeld": "Origin and bucket order are derived; a reachable evidence URL is not an install link or promotion authorization.",
       "recommendation": {
-        "action": "retain_derived_champion_and_origin_investigate_link",
+        "action": "retain_derived_origin_investigate_link",
         "reason": "Investigate the missing Laravel install link; leave derived outcomes intact."
       },
       "options": [
         {
           "id": "prepare_individual_dossiers",
           "label": "Investigate Laravel install link",
-          "effect": "Review the evidence-only URL and installation suitability; preserve derived Champion and Origin."
+          "effect": "Review the evidence-only URL and installation suitability; preserve derived Origin and bucket order."
         },
         {
           "id": "defer_review",
@@ -2943,7 +2943,7 @@
       "current": "117 garrytan/* skills across 61 generic buckets (30 multi-sibling buckets; 70 placeholder body stubs; 69 in gbrain, 46 in gstack)",
       "proposed": "Preserve hold and custody; pursue case-specific evidence and governance review only.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.issue2276GarrytanBreadth: knowledge-management (8), knowledge-harvest (7), guardrails (6), personal-knowledge-management (4)",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-reconciliation.json#reconciliations.issue2276_garrytanSuiteBreadth",
         "https://github.com/gaia-research/gaia-skill-tree/issues/2276",
         "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#humanGatedHolds.HOLD-068",
@@ -2978,7 +2978,7 @@
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
         "Addresses the single most crowded non-bio cluster in the November 2026 corpus: design-generation (10 implementations), ui-audit (5 implementations), and ux-audit (5 implementations). Composes generative frontend styling (pbakaus/impeccable, leonxlnx/cook) with heuristic & animation critique (martin-stepanoski/nielsen-heuristics-audit, emilkowalski/review-animations).",
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "Compare design-generation, ui-audit and ux-audit to the nearest existing generics; cluster counts alone do not establish a composition."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
@@ -3009,7 +3009,7 @@
       "current": "No fused generic for prerequisites ['web-search', 'web-scrape', 'browser-control', 'x-twitter-automation']",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "Compare HOLD-046 agent-reach and the read/write distinction; panniantong/agent-reach is 4★ after #2524."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
@@ -3041,7 +3041,7 @@
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
         "Bridges the November 2026 PR-lifecycle additions (t3dotgg/tstack 'pr-lifecycle-orchestration', langgenius/{backend-code-review,frontend-testing,e2e-cucumber-playwright} in PR #2524, garrytan/{review,qa,cso}) with pre-merge verification and security auditing.",
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "Compare against existing pr-lifecycle-orchestration; do not provide operational security workflows."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
@@ -3073,7 +3073,7 @@
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
         "Consolidates the 35 google-deepmind/* awakened skills clustered across genomic-data-retrieval (9), scientific-literature-retrieval (5), clinical-data-retrieval (4), and proteomic-data-retrieval (4) with k-dense-ai/* bioinformatics modeling into a cohesive multi-database target-discovery workflow.",
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "Compare against existing computational-biology-workflows; do not provide operational biological workflows."
       ],
       "whyHeld": "Scope and structural proof remain unresolved; this is not an approval or execution decision.",
@@ -3104,7 +3104,7 @@
       "current": "Brand/contributor-coupled generic 'firecrawl'",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "registry/nodes/fusion/firecrawl.json",
         "Paired with HOLD-038 as one unresolved question: Firecrawl Fusion has five prerequisites and one child; compare full scope including setup and literature."
       ],
@@ -3136,7 +3136,7 @@
       "current": "Brand/contributor-coupled generic 'postgres-best-practices'",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/postgres-best-practices.json",
         "Paired with HOLD-039 as one unresolved question: Postgres Basic has three children spanning schema and security beyond optimization."
       ],
@@ -3168,7 +3168,7 @@
       "current": "Brand/contributor-coupled generic 'supabase'",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/supabase.json",
         "Paired with HOLD-040 as one unresolved question: Supabase Basic has one child, insufficient alone to establish transferable scope."
       ],
@@ -3200,7 +3200,7 @@
       "current": "Brand/contributor-coupled generic 'react-performance-optimization'",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/react-performance-optimization.json",
         "Paired with HOLD-041 as one unresolved question: compare React performance scope with performance-tuning."
       ],
@@ -3232,7 +3232,7 @@
       "current": "Brand/contributor-coupled generic 'mattpocock-misc'",
       "proposed": "Research and compare this taxonomy question; no creation, migration or ratification.",
       "evidence": [
-        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originChampionAndStructuralEvaluation.structuralProposals",
+        "founder/reports/november-closeout-2026-11/meta/inputs/phase2-2-independent-verification.json#originAndStructuralEvaluation.structuralProposals",
         "registry/nodes/basic/mattpocock-misc.json",
         "Paired with HOLD-043 as one unresolved question: mattpocock-misc is declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow."
       ],

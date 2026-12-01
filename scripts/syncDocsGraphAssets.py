@@ -37,7 +37,7 @@ def _bucket_origins(root: Path) -> dict:
 
     Current Origin flags are derived upstream from merit, not declared manually.
     Tied top contenders may share Origin. For the generic node\'s single set of
-    taxonomy display fields, use the first holder in stable champion order;
+    taxonomy display fields, use the first holder in stable Origin-first order;
     this representative never revokes the other holders\' Origin standing.
 
     Buckets with zero origins are simply absent from the returned map: the
@@ -53,7 +53,7 @@ def _bucket_origins(root: Path) -> dict:
         origins = [e for e in entries if e.get("origin") is True]
         if origins:
             # Usually one; tied top contenders all hold Origin (gaia_cli.origin).
-            # The bucket is champion-ordered, so the first is the representative.
+            # The bucket is Origin-first ordered, so the first is the representative.
             out[ref] = origins[0]
     return out
 

@@ -313,10 +313,8 @@ The following `action` values are defined in `registry/schema/skill.schema.json`
 
 To maintain high prestige and avoid "Vendor Bloat," Gaia employs a proactive pruning strategy.
 
-### 6.1 Champion System
-- Multiple implementations of the same `genericSkillRef` are grouped together.
-- The implementation with the highest **Trust Score** (social proof + liveness) is featured as the **Champion**.
-- Other implementations remain accessible as variants but do not clutter the primary graph view.
+### 6.1 Origin First
+Implementations that share a `genericSkillRef` form one bucket, and each bucket features its Origin holder (§4.1) first and lists the other implementations as variants. Tied Origin holders follow in id order, and a bucket with no Origin lists its implementations by rank *(founder ruling 2026-12-01, #2527)*.
 
 ### 6.2 Semantic Fusion
 - When multiple distinct named skills represent specialized capabilities that can be orchestrated in a single high-level workflow, they are fused into a new **`fusion`-type** generic skill. Fusion is composition/provenance/rank structure, not scoring evidence.

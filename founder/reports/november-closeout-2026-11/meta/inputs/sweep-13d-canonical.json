@@ -11,7 +11,7 @@
     "installability": 0,
     "placeholder-bodies": 184,
     "testuser-timelines": 1,
-    "champion-cluster": 1,
+    "origin-cluster": 1,
     "unique-isolation": 0,
     "grade-mismatch": 0,
     "product-attribution": 10
@@ -2183,12 +2183,12 @@
         "overlapPr2524": false
       }
     ],
-    "champion-cluster": [
+    "origin-cluster": [
       {
         "target": "framework-upgrade",
         "priority": "P3",
-        "reason": "Derived Champion 'garrytan/gbrain-upgrade' (2★, TM 49.90) has lower Trust Magnitude than 'laravel/upgrade-laravel-v13' (1★, TM 159.24) among 4 implementations of 'framework-upgrade'",
-        "suggestedAction": "Review rank / Origin ordering for this bucket (META §6.1). Champion is derived from rank, Origin and id; do not write a champion field into registry/nodes.",
+        "reason": "Highest-merit implementation 'garrytan/gbrain-upgrade' (2★, TM 49.90) has lower Trust Magnitude than 'laravel/upgrade-laravel-v13' (1★, TM 159.24) among 4 implementations of 'framework-upgrade'",
+        "suggestedAction": "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation is derived from rank, Origin and id; do not write an ordering field into registry/nodes.",
         "sources": [
           "registry/named/garrytan/gbrain-upgrade.md",
           "registry/named/laravel/upgrade-laravel-v13.md"

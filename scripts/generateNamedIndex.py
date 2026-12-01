@@ -95,13 +95,13 @@ INDEX_SKILL_FIELDS = [
 ]
 
 
-def championSortKey(entry):
-    """Order key that makes a bucket's first entry its (derived) Champion.
+def originFirstSortKey(entry):
+    """Order key that puts a bucket's derived Origin holder first (META §6.1).
 
-    Champion is never a stored field: each bucket is ordered rank descending,
-    Origin first, then id, and every consumer takes the first entry. This is
-    the single definition; ``scripts/run_meta_sweep.py`` (champion-cluster)
-    imports it rather than restating the rule.
+    The featured entry is never a stored field: each bucket is ordered rank
+    descending, Origin first, then id, and every consumer takes the first
+    entry. This is the single definition; ``scripts/run_meta_sweep.py``
+    (origin-cluster) imports it rather than restating the rule.
     """
     return (
         -level_num(entry.get("level", "")),
@@ -431,12 +431,12 @@ def validate_and_group(named_skills, graph_data, skill_to_suite=None, suite_to_c
                 by_contributor[contributor] = []
             by_contributor[contributor].append(skill_id_fm)
 
-    # Order each bucket champion-first. Origin is not final here: it is derived
+    # Order each bucket Origin-first. Origin is not final here: it is derived
     # from merit in write_index() once Trust Magnitude is known (gaia_cli.origin),
     # and the bucket is re-sorted then. The frontmatter flag read here
     # is historical; the derived rule considers only named entries at published 2★+.
     for ref, entries in buckets.items():
-        entries.sort(key=championSortKey)
+        entries.sort(key=originFirstSortKey)
 
     # No Origin-uniqueness check: Origin is derived later, and tied top
     # contenders all hold it (founder ruling 2026-10-30).
@@ -536,11 +536,11 @@ def _inject_trust_grades(buckets, generic_skills_map, gate_config, repo_root=Non
     #
     # Strip the display-only `role` key ("origin"/"variant", injected by
     # role_for_entry() in validate_and_group() to mark which bucket entry is
-    # the champion shown first in the UI) before storing. _gradedOriginCount
+    # the Origin holder shown first in the UI) before storing. _gradedOriginCount
     # (RFC §C-2) also reads a `role` field, but its "variant" there means
     # something unrelated (a reclassified/redirected duplicate skill, not
-    # "not this bucket's champion") — leaking the display role through this
-    # map silently zeroed out every non-champion suiteComponents origin's
+    # "not this bucket's Origin holder") — leaking the display role through this
+    # map silently zeroed out every non-first suiteComponents origin's
     # contribution to the graded-origin count, undercounting fusion recipes
     # with many components down to a fraction of their real Trust Magnitude.
     # See PR retro 2026-08-18 (Hall of Heroes TM drift investigation).
@@ -731,7 +731,7 @@ def apply_derived_origins(buckets, awaiting_classification, frozen=frozenset()):
         for e in entries:
             e["origin"] = e.get("id") in holders[ref]
             e["role"] = role_for_entry(e)
-        entries.sort(key=championSortKey)
+        entries.sort(key=originFirstSortKey)
     for e in awaiting_classification:
         e["origin"] = False
     return holders
