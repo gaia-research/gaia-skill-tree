@@ -82,6 +82,9 @@ INDEX_SKILL_FIELDS = [
     "suiteComponents",
     # Support skill mark (META §4.1, #2527 HOLD-047): rank kept, never Origin.
     "supportSkill",
+    # Declared repository lineage (META §2.1c, HOLD-037): TM reads it for
+    # same-source dedup and the suite-component cap, so the index carries it.
+    "repositoryLineage",
     # G7 trust fields — frontmatter values are canonical (written by the migration
     # with full named-skill-map context); the index propagates them as-is.
     # Including them here means _inject_trust_grades() reads them via fm_tm/fm_grade
