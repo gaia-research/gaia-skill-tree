@@ -710,6 +710,25 @@ The `dfcc9ce74` seal lane is superseded and stopped. Its refreshed inputs and ca
   - **Tolerance (by design):** the committed projections are stale and two parity tests fail at the stack head until the #2579 regeneration; red CI between these stacked merges is allowed on the integration branch. The regeneration also stops stamping rank on the 44 vacated generic graph nodes, which changes what the graph renders. **The Lead looks at it in the preview before #2579 merges**, and the founder sees it in the #2556 review.
   - One Opus implementer is on the fixes, followed by a narrow re-review.
 
+### Lead decisions 2026-12-01 13:50–13:58 PST — HOLD-001..003 (founder notes of 2026-11-28)
+
+Investigated read-only (`wf_adb9b3de-d43`: one agent per HOLD, each plan adversarially verified). The founder chose "retain" on all three (phone doc). Notes, verbatim from `founder-choices-2026-11-28-1800.json`:
+- HOLD-001: "npx -y skills add majiayu000/claude-skill-registry --skill edge-model-compression --agent claude-code\n\n-> skill exists, maybe repo renamed. retain the skill name, find the correct pointer, and fix the TM. Then the actual TM should be recalibrated, whether 2 star or anything. Good chance as well to find additional evidence and run a tight /ev-pipeline."
+- HOLD-002: "Possibly renamed https://github.com/kishorkukreja -> find the actual skill based on description. If renamed, rename the actual skill slug, then recalibrate. If under 2 star, calibrate to 1 star."
+- HOLD-003: "I think the name is https://github.com/jpoutrin/product-forge, not create-plugin."
+
+Lead decisions:
+- **HOLD-002 `kishorkukreja/inventory-optimization`: execute** (verifier: sound). Not renamed: repo, owner id and path have been unchanged since 2026-01-26. The `github-stars-own` row is refreshed in place (24 → 102, re-verified), and `calibrate-trust-magnitude` takes TM 13.31 → 35.3, ungraded → C. Stored 2★ is unchanged (NO_CHANGE); published goes 1★ → 2★; it keeps Origin as the bucket's only contender. Runs after #2579, in one `review/meta/` PR with the DEF-1 description refresh. The optional description rewrite is not in the note and is not done.
+- **HOLD-003 `jpoutrin/create-plugin`: retain, no mutation.** The SKILL.md declares `name: create-plugin`. `product-forge` is the 115-skill host repo. The founder's rename note is a founder decision (packet card 15).
+- **HOLD-001 `majiayu000/edge-model-compression`: everything held for the founder** (packet card 14). The repo was not renamed. `majiayu000` runs a mirror. The real author's repo (AmnadTaowsoam/CerebraSkills) is deleted or private. The only surviving content is a licence-restricted snapshot at `claude-skill-registry-data@a21980a5`. The findable evidence (arXiv 2505.01821 with 165 OpenAlex citations on the generic node) would lift TM 0 → 23.10 C and published 1★ → 2★, which would un-redact a contributor who is not the author. So nothing is applied until the founder decides the link (registry-only recommended) and the identity.
+- **CLI gaps found (pre-existing; to file as backlog issues, deduplicated):**
+  1. `update-named --github-link` accepts a commit SHA in the branch slot, which the installer cannot clone.
+  2. `gaia dev rename` never updates `contributor`, so re-attribution has no verb.
+  3. `update-named --installable false` deletes the whole links block, leaving no provenance link.
+  4. `registry/schema/meta.json` cites a nonexistent `gaia refresh-stars` verb.
+  5. `gaia dev rename` has no `--notes` flag.
+- **Packet:** two cards were added (14 HOLD-001 with three decisions, 15 HOLD-003 rename). Existing card ids are unchanged. Lead looked at it.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
