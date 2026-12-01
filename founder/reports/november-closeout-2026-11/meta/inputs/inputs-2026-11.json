@@ -5047,7 +5047,7 @@
       "targetId": "framework-upgrade",
       "stage": "verified-finding",
       "verified": true,
-      "notes": "[champion-cluster][P3] Upheld as rank/Origin ordering review item (never write a champion field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) derives as Champion alphabetically over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.",
+      "notes": "[origin-cluster][P3] Upheld as rank/Origin ordering review item (never write an ordering field): among 4 implementations of 'framework-upgrade', garrytan/gbrain-upgrade (2★, TM 49.90, C, tied Origin with heygen-com/remotion-to-hyperframes 2★ TM 49.90) is listed first (id order among tied Origin holders) over laravel/upgrade-laravel-v13 (1★, TM 159.24, A, installable: false, missing links.github despite blob URL in evidence[0].source). Held for Founder/L4 review of laravel/upgrade-laravel-v13 Star Bar / installability standing.",
       "receipt": "meta-finding-VER-2026-11-032"
     },
     {
@@ -6028,10 +6028,10 @@
       "receipt": "hold-2026-11-HOLD-046"
     },
     {
-      "kind": "champion-cluster",
+      "kind": "origin-cluster",
       "targetId": "framework-upgrade",
       "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-047: Retain derived Champion and Origin; investigate Laravel missing install link without calibration. | Champion and Origin are derived; a reachable evidence URL is not an install link or promotion authorization.",
+      "notes": "HOLD-047: Retain derived Origin and bucket order; investigate Laravel missing install link without calibration. | Origin and bucket order are derived; a reachable evidence URL is not an install link or promotion authorization.",
       "receipt": "hold-2026-11-HOLD-047"
     },
     {

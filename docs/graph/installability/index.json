@@ -2757,7 +2757,7 @@
         "entrypoint": "skills/gbrain-upgrade/SKILL.md",
         "installSubpath": "skills/gbrain-upgrade"
       },
-      "currentSkillContentSha256": "68c3af4692d2d418d140b8b7ffde1b79cba85ca34a3e11b34aa83dc970a0c5e2",
+      "currentSkillContentSha256": "9e5e0b0d5dcff6d9f890aa0af162203538b1bba9a0ed904b32d43acca130057c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5209,7 +5209,7 @@
         "entrypoint": "skills/remotion-to-hyperframes/SKILL.md",
         "installSubpath": "skills/remotion-to-hyperframes"
       },
-      "currentSkillContentSha256": "c02c6342dd3b8dd7bad8eb8ac7576c10b1c530e5c1ee13148cf580e5fcb52db5",
+      "currentSkillContentSha256": "c23f917991d32420112ce6364ae4054b72520ed9cf48cad933ee4ce0e5879d9e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -7897,7 +7897,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "9e202aabfe6e4e08def69bd2d3178f016e5ca074aecf5919a9a6f806c6a1f0b2",
+      "currentSkillContentSha256": "13707dfe7eac6ff283c2045a356baf91bc03d5886f3ee0070b9397de53b671d5",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

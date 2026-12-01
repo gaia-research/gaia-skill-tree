@@ -44,7 +44,7 @@ def buildMergedSkillMap(registryPath: str | Path = ".") -> dict[str, dict[str, A
     marks a suite component that must be EXCLUDED from the graded-origin
     count in fusion-recipe Trust Magnitude scoring (`_gradedOriginCount` in
     `trustMagnitude.py` reads it for exactly this). It must NOT be confused
-    with the unrelated, display-only "champion vs variant" UI role that
+    with the unrelated, display-only "origin vs variant" UI role that
     `generateNamedIndex.py::role_for_entry()` injects into its own in-memory
     bucket entries (`entry["role"] = "origin" | "variant"`) to pick which
     named skill a bucket shows first — that UI role is never read from

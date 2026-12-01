@@ -455,7 +455,7 @@ git checkout -b review/meta/<YYYY-MM>-meta-sweep
 
 The skill orchestrates a 5-phase Workflow:
 
-1. **Survey** — 12 parallel agents, one per audit dimension from META.md §2.4 + §3 (Star Bar, Liveness Heartbeat, Origin attribution, level overshoot, brand-coupled IDs, missing demerits, installability, placeholder bodies, `testuser` timelines, Champion clusters, Unique isolation, evidence Class mismatch).
+1. **Survey** — 12 parallel agents, one per audit dimension from META.md §2.4 + §3 (Star Bar, Liveness Heartbeat, Origin attribution, level overshoot, brand-coupled IDs, missing demerits, installability, placeholder bodies, `testuser` timelines, Origin clusters, Unique isolation, evidence Class mismatch).
 2. **Fuse** — surface Semantic Fusion candidates per META §6.2. Full-suite capstone fusions are **not** in scope here — route those to `/gaia-fuse-full-suite`.
 3. **Propose** — propose new generic skill IDs for the schema where repeated named skills lack a canonical generic to map to.
 4. **Verify** — adversarial 3-skeptic pass per finding; only findings ≥2/3 of skeptics agree are real survive.
