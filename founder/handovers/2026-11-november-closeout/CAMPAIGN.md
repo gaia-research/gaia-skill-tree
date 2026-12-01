@@ -819,6 +819,35 @@ Frozen skills are checked before every write and refused if frozen.
 - **#2599** now removes `named-skills.js`, `plaque-reveal.js` (both unloaded) and their test, and rewrites the stale Skill Explorer guidance in CLAUDE.md § Known Frontend Issues, `docs/agents/frontend-known-issues.md` and the skills surface spec. No rendered diff. Under independent review.
 - pi on #2596 running since 15:29 with no output; restart if still empty at ~16:30.
 
+### Founder messages 2026-12-01 ~16:55 PST (verbatim)
+
+On the #2579 graph preview, the support-skill plan page and the follow-ups page:
+
+> Graph Preview: make sure that the mouse control is similar to how yggdrasil's are (it feels inverted now...) Support Skill Plan:
+
+```json
+{ "plan": { "choice": "option-a", "note": "" }, "q-a": { "choice": "remove", "note": "" }, "q-b": { "choice": "support", "note": "" }, "q-c": { "choice": "this-sprint", "note": "" } }
+```
+
+> 2 choices:
+
+```json
+{ "kdense-a": { "choice": "three-star", "note": "" }, "bycap": { "choice": "fix", "note": "" } }
+```
+
+(Stored byte-for-byte as `founder-choices-2026-12-01-support-plan.json` and `founder-choices-2026-12-01-followups.json`.)
+
+Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host repo while the record installs only `create-plugin`:
+
+> ok fine lets revert to the create-plugin one
+
+**Lead reading.**
+- **#2579 graph preview:** the founder looked; the only remark is the graph's mouse control, which "feels inverted" compared with Yggdrasil's. That is the graph page's interaction code, not #2579's data, so #2579 proceeds to merge (after re-syncing with integration), and the mouse control is aligned with the Yggdrasil view in a founder-gated `design/` PR with a preview.
+- **Support skills:** option A (October installer model, plan steps 0–7). Q-A **remove** `remotion-dev/remotion-upgrade` entirely (`gaia dev rm`). Q-B `heygen-com/remotion-to-hyperframes` **is** a support skill (migrates to a support piece of `heygen-com/hyperframes`). `garrytan/gbrain-upgrade` migrates to a support piece of `garrytan/gbrain` (covered by option A). Q-C: the seven candidates are reviewed **this sprint** as a second packet (one card each, read-only research first, nothing written before the founder answers).
+- **K-Dense A-grade:** deepchem, pymc, torch-geometric → **3★** via dev-calibrate (blob verified; 3★ has no usage gate).
+- **By capability:** **fix** — a `design/` PR makes the view list Origin holders first (then level, TM, id), with before/after renders for the founder; founder-gated.
+- **HOLD-003:** the founder withdraws the rename: `jpoutrin/create-plugin` **keeps its id and name** (the packet's "keep"). The rename never ran, so nothing is undone. The earlier product-forge note stays on record as a clarification.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
