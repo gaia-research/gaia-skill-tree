@@ -800,6 +800,7 @@
             <li><a href="#dev-split"><code>dev split</code> — Split node</a></li>
             <li><a href="#dev-rename"><code>dev rename</code> — Rename a skill</a></li>
             <li><a href="#dev-rm"><code>dev rm</code> — Remove a skill</a></li>
+            <li><a href="#dev-support"><code>dev support</code> — Manage unranked support pieces</a></li>
             <li><a href="#dev-link"><code>dev link</code> — Link prerequisite edges</a></li>
             <li><a href="#dev-reclassify"><code>dev reclassify</code> — Reclassify structural type</a></li>
             <li><a href="#dev-update-named"><code>dev update-named</code> — Update named frontmatter</a></li>
@@ -2506,7 +2507,7 @@
         <div class="cmd-card" id="dev-rm">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev rm</span>
-            <span class="cmd-signature">&lt;skill-id&gt; [--reason &lt;text&gt;] [--yes] [--build]</span>
+            <span class="cmd-signature">&lt;skill-id&gt; [--reason &lt;text&gt;] [--with-support] [--yes] [--build]</span>
             <span class="gate-badge verifier">◇ verifier</span>
           </div>
           <div class="cmd-body">
@@ -2514,6 +2515,7 @@
               <li>Removes a generic skill node or a Named Skill (<code>contributor/slug</code>) from the registry.</li>
               <li>Cleans up prerequisite and derivative links across adjacent nodes automatically.</li>
               <li>Logs a removal timeline event. For named skills, <code>--reason</code> is recorded in the timeline.</li>
+              <li>Refuses a named skill while a support piece names it as its only supported skill; <code>--with-support</code> removes those pieces too.</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -2535,6 +2537,11 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--with-support</td>
+                  <td style="max-width: 420px;">Named skills only: also remove support pieces whose only supported skill is this one. A piece with other targets just drops this one.</td>
+                  <td>false</td>
+                </tr>
+                <tr>
                   <td>--yes, -y</td>
                   <td style="max-width: 420px;">Skip interactive confirmation prompt.</td>
                   <td>false</td>
@@ -2550,6 +2557,89 @@
               <div class="example-label">examples</div>
               <pre><span class="c"># Remove a deprecated named skill</span>
 <span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rm</span> <span class="arg">contributor/old-skill --reason "Replaced by new upstream suite" --yes</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev support -->
+        <div class="cmd-card" id="dev-support">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev support</span>
+            <span class="cmd-signature">migrate | add | rm | list</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Manages unranked support pieces in <code>registry/support/components.json</code>. A support piece has no stars, Trust Magnitude, grade, Origin or badge, and must name at least one registered Named Skill it supports.</li>
+              <li><code>gaia skills install &lt;supported skill&gt;</code> installs its support pieces, pinned to one upstream commit with SKILL.md and licence hashes checked.</li>
+              <li><code>list</code> is read-only; <code>migrate</code>, <code>add</code> and <code>rm</code> need verifier authorization and log a timeline note on each supported skill.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Subcommand / flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>migrate &lt;named-id&gt;</td>
+                  <td style="max-width: 420px;">Turns a Named Skill into a support piece in one step: writes the manifest entry and a migration record, then removes the Named Skill and its suite references. Refuses frozen records, suite capstones and unpinned sources; restores every file if a step fails.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>add &lt;piece-id&gt; --name &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Adds a new support piece with no Named Skill record.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>rm &lt;piece-id&gt;</td>
+                  <td style="max-width: 420px;">Removes a support piece.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>list [--target &lt;id&gt;] [--json]</td>
+                  <td style="max-width: 420px;">Lists support pieces, optionally only those supporting one skill.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--supports &lt;a,b&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: the registered, non-frozen Named Skill(s) the piece supports. Required.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--pin &lt;url&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/blob/&lt;40-hex commit&gt;/&lt;dir&gt;/SKILL.md</code>. migrate defaults to the record's <code>links.github</code> when it is already commit-pinned.</td>
+                  <td>required for add</td>
+                </tr>
+                <tr>
+                  <td>--license-path / --license</td>
+                  <td style="max-width: 420px;">Licence file at the repository root and its name. The name is detected for MIT and Apache-2.0.</td>
+                  <td>LICENSE…</td>
+                </tr>
+                <tr>
+                  <td>--expect-skill-sha256 / --expect-license-sha256</td>
+                  <td style="max-width: 420px;">Refuse unless the pinned files have these hashes.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reason &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Rationale logged on each supported skill's timeline. Required for migrate, add and rm.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run / --yes</td>
+                  <td style="max-width: 420px;">Print the plan and write nothing / skip the confirmation prompt.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Move an upgrade helper under the suite it keeps current</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev support migrate</span> <span class="arg">contributor/tool-upgrade --supports contributor/tool --pin https://github.com/contributor/tool/blob/&lt;commit&gt;/skills/tool-upgrade/SKILL.md --reason "Support skills are unranked" --yes</span>
+<span class="cmd">gaia dev support list</span></pre>
             </div>
           </div>
         </div>
