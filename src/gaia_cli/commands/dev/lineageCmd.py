@@ -80,9 +80,12 @@ def suiteManifestCapstone(registryPath, skillId):
             continue
         if not isinstance(data, dict):
             continue
+        capstone = data.get("capstone") or data.get("id")
+        if skillId == capstone:
+            continue  # some manifests list their own capstone among standalones
         members = list(data.get("standalones") or []) + list(data.get("suites") or [])
         if skillId in members:
-            return data.get("capstone") or data.get("id")
+            return capstone
     return None
 
 
@@ -168,6 +171,8 @@ def lineageCommand(args):
                 fix=f"Declare the lineage on the capstone: gaia dev lineage {capstone} ...; it is written to every component.",
             )
         for componentId in targetMeta.get("suiteComponents") or []:
+            if componentId == skillId:
+                continue
             componentFile = _find_named_file(namedDir, componentId)
             if not componentFile:
                 _fail_dev_preflight(f"Suite component '{componentId}' of '{skillId}' has no named record. Nothing was written.")

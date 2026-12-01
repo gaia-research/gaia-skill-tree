@@ -128,6 +128,24 @@ def test_component_cap_applies_across_the_lineage_after_a_rename():
     assert escaped > 100.0
 
 
+@pytest.mark.parametrize("rowType", ["github-stars-own", "repo-own"])
+def test_component_named_like_a_lineage_repo_cannot_escape_the_cap(rowType):
+    """Review finding: the own-repository exemption must not beat the lineage."""
+    lineage = {"repo": "new/project", "predecessors": [{"repo": "old/project"}]}
+    archive = (stars("https://github.com/old/project/stargazers", 90000) if rowType == "github-stars-own"
+               else repoOwn("https://github.com/old/project"))
+    successor = (stars("https://github.com/new/project/stargazers", 50000) if rowType == "github-stars-own"
+                 else repoOwn("https://github.com/new/project"))
+    skill = {"id": "new/project", "suiteRef": "new/suite", "repositoryLineage": lineage,
+             "evidence": [archive, successor]}
+    assert all(tm._isSuiteRootRepositoryEvidence(row, skill) for row in skill["evidence"])
+    assert tm.computeTrustMagnitude(skill, None, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.SUITE_COMPONENT_REPOSITORY_CAP)
+    # Undeclared, the existing own-repository exemption still applies to the id's own repo.
+    undeclared = {k: v for k, v in skill.items() if k != "repositoryLineage"}
+    assert not tm._isSuiteRootRepositoryEvidence(successor, undeclared)
+
+
 def test_lineage_cap_does_not_touch_rows_outside_the_lineage():
     skill = component()
     third = {**repoOwn("https://github.com/third/party"), "commits": 200, "contributors": 3}
@@ -166,60 +184,76 @@ def test_explain_names_the_lineage():
 
 # ------------------------------------- undeclared records score exactly as before
 
+# The integration tip the lineage change was built on (pre-lineage engine). The
+# test loads trustMagnitude.py from this revision as a separate module and
+# scores the live registry with both engines.
+LINEAGE_BASE = "6361c62c4e37ecec259008d621a9adc3efb2cdf4"
+ENGINE_PATH = "src/gaia_cli/trustMagnitude.py"
 
-def legacyDedupeSameSource(rows, lineageRepos=frozenset()):
-    """The pre-lineage implementation, verbatim apart from the ignored parameter."""
-    if not rows:
-        return []
-    seen = {}
-    out = []
-    for row in rows:
-        url = (
-            tm._canonicalUrl(row.get("source"))
-            or tm._canonicalUrl(row.get("url"))
-            or tm._canonicalUrl(row.get("sourceUrl"))
-        )
-        if url is None:
-            out.append(row)
-            continue
-        key = (tm._typeOf(row) or "", url)
-        if key in seen:
-            existingIdx = seen[key]
-            existing = out[existingIdx]
-            if tm._rowComparableMagnitude(row) > tm._rowComparableMagnitude(existing):
-                merged = dict(row)
-                sources = list(existing.get("_collapsedSources") or [])
-                src = existing.get("source") or existing.get("url")
-                if src:
-                    sources.append(src)
-                merged["_collapsedSources"] = sources
-                out[existingIdx] = merged
-        else:
-            out.append(row)
-            seen[key] = len(out) - 1
+
+def git(*argv):
+    import subprocess
+
+    return subprocess.run(["git", *argv], cwd=ROOT, capture_output=True, text=True)
+
+
+def baseEngine(tmp_path):
+    """trustMagnitude.py at LINEAGE_BASE, imported beside the live package."""
+    import importlib.util
+
+    shown = git("show", f"{LINEAGE_BASE}:{ENGINE_PATH}")
+    if shown.returncode != 0:
+        pytest.skip(f"base revision {LINEAGE_BASE[:9]} is not in this clone (shallow checkout)")
+    later = git("log", "--no-merges", "--format=%s", f"{LINEAGE_BASE}..HEAD", "--", ENGINE_PATH)
+    foreign = [subject for subject in later.stdout.splitlines() if "HOLD-037" not in subject]
+    if later.returncode != 0 or foreign:
+        pytest.skip("trustMagnitude.py changed after the lineage work; this proof covers HOLD-037 only")
+    path = tmp_path / "trustMagnitudeBase.py"
+    path.write_text(shown.stdout, encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("trustMagnitudeBase", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def scores(engine, skill, skillMap):
+    out = {}
+    for shadow in (False, True):
+        out[f"tm-shadow={shadow}"] = engine.computeTrustMagnitude(
+            skill, skillMap, evaluationAtUTC=FIXED, shadowCorrections=shadow)
+        out[f"tenure-shadow={shadow}"] = engine.checkSourceTenureDaysGte180AorS(
+            skill, evaluationAtUTC=FIXED, shadowCorrections=shadow)
+    out["grade"] = engine.computeOverallTrustGradeFromSkill(skill, skillMap)
+    out["byType"] = engine.computeTrustMagnitudeByType(skill, skillMap, evaluationAtUTC=FIXED)
+    out["inputHash"] = engine.computeTrustMagnitudeInputHash(skill)
+    out["explain"] = engine.explainTrustMagnitude(skill, skillMap)
     return out
 
 
-def test_every_undeclared_registry_record_scores_as_before(monkeypatch):
+@pytest.mark.parametrize("projected", [False, True], ids=["frontmatter", "suite-manifest"])
+def test_every_undeclared_registry_record_scores_as_the_base_revision(tmp_path, projected):
     from gaia_cli.registryMaps import buildMergedSkillMap
 
+    base = baseEngine(tmp_path)
     skillMap = buildMergedSkillMap(ROOT)
-    named = {sid: s for sid, s in skillMap.items() if "/" in sid}
-    assert len(named) > 100
-    undeclared = {sid: s for sid, s in named.items() if not tm.lineageRepositories(s)}
+    if projected:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from publication_context import project_suite_metadata
 
-    def snapshot():
-        return {
-            sid: (
-                tm.computeTrustMagnitude(s, skillMap, evaluationAtUTC=FIXED),
-                tm.computeOverallTrustGradeFromSkill(s, skillMap),
-                tm.computeTrustMagnitudeInputHash(s),
-                tm.explainTrustMagnitude(s, skillMap),
-            )
-            for sid, s in undeclared.items()
-        }
+        skillMap = project_suite_metadata(skillMap, ROOT)
+    undeclared = {sid: s for sid, s in skillMap.items() if "/" in sid and not tm.lineageRepositories(s)}
+    assert len(undeclared) > 100
+    differences = [
+        sid for sid, skill in sorted(undeclared.items())
+        if scores(tm, skill, skillMap) != scores(base, skill, skillMap)
+    ]
+    assert differences == []
 
-    current = snapshot()
-    monkeypatch.setattr(tm, "_dedupeSameSource", legacyDedupeSameSource)
-    monkeypatch.setattr(tm, "lineageRepositories", lambda skill: frozenset())
-    assert snapshot() == current
+
+def test_the_base_engine_really_differs_on_a_declared_record(tmp_path):
+    """Guards the comparison itself: the base revision has no lineage rule."""
+    base = baseEngine(tmp_path)
+    assert not hasattr(base, "lineageRepositories")
+    assert base.computeTrustMagnitude(component(), None, evaluationAtUTC=FIXED) > 100.0
+    assert tm.computeTrustMagnitude(component(), None, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.SUITE_COMPONENT_REPOSITORY_CAP)

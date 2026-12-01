@@ -380,14 +380,15 @@ def _isSuiteRootRepositoryEvidence(row: dict, skill: dict) -> bool:
     if not rowRepo:
         return False
     rowRepo = rowRepo.strip().lower()
+    # A declared repository lineage is one suite root: archive and successor
+    # rows stay under the shared cap after a rename (HOLD-037, 2026-12-01).
+    # Checked before the own-repository exemption, so a component whose id
+    # happens to equal a lineage repository cannot escape the cap.
+    if rowRepo in lineageRepositories(skill):
+        return True
     skillId = (skill.get("id") or "").strip().lower()
     if skillId and rowRepo == skillId:
         return False
-
-    # A declared repository lineage is one suite root: archive and successor
-    # rows stay under the shared cap after a rename (HOLD-037, 2026-12-01).
-    if rowRepo in lineageRepositories(skill):
-        return True
 
     suiteRefLower = suiteRef.strip().lower()
     if rowRepo == suiteRefLower:

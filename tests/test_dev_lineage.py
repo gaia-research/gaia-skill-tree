@@ -195,3 +195,22 @@ def test_end_to_end_through_the_cli_with_restamp(registry, monkeypatch):
         assert exc.code in (0, None)
     for sid in ["gsd-build/get-shit-done", *COMPONENTS]:
         assert meta(registry, sid)["repositoryLineage"]["repo"] == "open-gsd/gsd-core"
+
+
+def test_a_capstone_listed_in_its_own_manifest_standalones_is_not_a_component(registry):
+    """registry/suites/remotion-dev/remotion-best-practices.json shape (review finding)."""
+    manifest = registry / "registry" / "suites" / "gsd-build" / "get-shit-done.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({
+        "id": "gsd-build/get-shit-done", "capstone": "gsd-build/get-shit-done", "suites": [],
+        "standalones": ["gsd-build/get-shit-done", *COMPONENTS],
+    }), encoding="utf-8")
+    assert lineageCommand(args(registry)) == 0
+    for sid in ["gsd-build/get-shit-done", *COMPONENTS]:
+        assert meta(registry, sid)["repositoryLineage"]["repo"] == "open-gsd/gsd-core"
+    # The capstone still writes one event on itself, not a second one as its own component.
+    events = [e for e in meta(registry, "gsd-build/get-shit-done")["timeline"] if e.get("decisionRef")]
+    assert len(events) == 1
+    # A real member of that manifest is still refused as a direct target.
+    with pytest.raises(SystemExit):
+        lineageCommand(args(registry, skill="gsd-build/gsd-ship", predecessorRepo="gsd-build/older"))
