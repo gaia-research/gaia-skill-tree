@@ -89,10 +89,10 @@ def _suite_components(entry: dict) -> list | None:
 def _slim_projection(entry: dict) -> dict:
     """Return the slim fields used in list/pagination responses.
 
-    `suiteComponents` and `genericSkillRef` are carried here (not only in the
-    full per-skill record) so list consumers never have to fan out to N detail
-    files just to read one field.  Both follow the full projection's
-    convention: omitted entirely when absent, never emitted as null.
+    `suiteComponents`, `genericSkillRef` and `supportSkill` are carried here
+    (not only in the full per-skill record) so list consumers never have to fan
+    out to N detail files just to read one field.  All follow the full
+    projection's convention: omitted entirely when absent, never emitted as null.
     """
     contributor, slug = _slug_from_id(entry.get("id", ""))
     result = {
@@ -119,6 +119,10 @@ def _slim_projection(entry: dict) -> dict:
 
     if "genericSkillRef" in entry:
         result["genericSkillRef"] = entry["genericSkillRef"]
+
+    # Support skill mark (META §4.1, #2527 HOLD-047): rank kept, never Origin.
+    if "supportSkill" in entry:
+        result["supportSkill"] = entry["supportSkill"]
 
     suite_components = _suite_components(entry)
     if suite_components is not None:
@@ -163,7 +167,7 @@ def _full_projection(entry: dict) -> dict:
     result["fusionScore"] = entry.get("fusionScore", 0)
     for key in ("fusionScoreVersion", "fusionBreakdown",
                 "title", "genericSkillRef", "origin", "description", "tags",
-                "apexGateStatus", "evidence", "timeline", "links"):
+                "apexGateStatus", "evidence", "timeline", "links", "supportSkill"):
         if key in entry:
             result[key] = entry[key]
 
@@ -468,7 +472,7 @@ def run(out_dir: Path) -> int:
     # Build all endpoints
     build_health(out_dir, version, generated_at, len(visible_skills))
     from gaia_cli.origin import publicOriginStandings
-    standings = publicOriginStandings(data["buckets"], data.get("awaitingClassification", []))
+    standings = publicOriginStandings(data["buckets"])
     build_skills_pages(out_dir, visible_skills, standings)
     build_skill_detail_files(out_dir, visible_skills)
     build_contributors(out_dir, visible_skills)
