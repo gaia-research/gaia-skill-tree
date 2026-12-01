@@ -201,6 +201,8 @@ def _preflight_star_gate(
         originPool = contenderPool(registry_path, mergedMap)
 
     components = skill_data.get("suiteComponents") or []
+    from gaia_cli.origin import isSupportSkill
+    supportBlocked = False
     if components:
         branch = "Suite"
         if target >= 5:
@@ -217,10 +219,20 @@ def _preflight_star_gate(
         if target in (4, 5):
             result = checkUniqueBranchGate(skill_data, level, mergedMap, mergedMap, originPool=originPool)
             if not result.get("originPresent"):
-                problems.append(
-                    f"{level} Unique requires being the Origin of its own generic bucket "
-                    "(the highest-merit implementation by level, then TM; Origin is automatic)"
-                )
+                if isSupportSkill(skill_data):
+                    # A support skill never holds Origin (META.md 4.1, #2527 HOLD-047), so no
+                    # merit can satisfy this gate: say so instead of asking for evidence.
+                    supportBlocked = True
+                    problems.append(
+                        f"{level} Unique requires being the Origin of its own generic bucket, and "
+                        f"{skill_id} is a support skill (supportSkill: true); support skills never hold "
+                        "Origin (META.md 4.1), so the Unique 4★+ path is closed to it"
+                    )
+                else:
+                    problems.append(
+                        f"{level} Unique requires being the Origin of its own generic bucket "
+                        "(the highest-merit implementation by level, then TM; Origin is automatic)"
+                    )
             if result.get("branch") not in (None, "unique") and not problems:
                 problems.append(f"skill resolves to branch '{result.get('branch')}' at {level}, not Unique")
 
@@ -232,12 +244,21 @@ def _preflight_star_gate(
         )
         return
     if problems:
-        _fail_dev_preflight(
-            f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
-            fix=(
+        if supportBlocked:
+            fix = (
+                "Evidence cannot change this: a support skill keeps the rank it already holds but cannot "
+                "be raised to 4★ Unique or 5★ Unique Ultimate. Keep its current level or calibrate to 3★ "
+                "or lower (lowering a level is always permitted). Only if the support mark itself is wrong, "
+                f"clear it first with `gaia dev update-named {skill_id} --support-skill false`."
+            )
+        else:
+            fix = (
                 "Add the missing evidence through the matching `gaia dev` verb (Origin follows merit "
                 "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
-            ),
+            )
+        _fail_dev_preflight(
+            f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
+            fix=fix,
         )
 
 

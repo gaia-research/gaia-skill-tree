@@ -146,7 +146,7 @@ separately:
   are published once per pinned subject: by `import` at admission, or by the
   `pin` backfill verb, always from bytes verified to hash to the pin. Each records the *behavioural identity digest*
   (`gaia.arbor-behavioral-identity/v1`): the canonical record with standing and
-  history removed (`level`, `status`, `origin`, `evidence`, `timeline`,
+  history removed (`level`, `status`, `origin`, `supportSkill`, `evidence`, `timeline`,
   `trustMagnitude`, `overallTrustGrade`, `verification`, `apexGateStatus`,
   timestamps, display name/title/tags, `upstream.syncedAt`, and for generic
   nodes `derivatives` and `knownAgents`). Every other field, including any
