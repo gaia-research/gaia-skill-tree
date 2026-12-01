@@ -1,7 +1,7 @@
-"""Origin is automatic: highest merit per bucket (founder rulings 2026-10-30, EPIC #2189).
+"""Origin is automatic: highest merit among eligible named implementations.
 
-Regression guards: these fail if a fusion-prerequisite Origin requirement for
-Uniques, an Origin star floor, a manual Origin flag, or a tie vacancy returns.
+Guards cover the published 2★ floor, frozen standings, ties, and the rules
+against manual assignment and a fusion-prerequisite requirement for Uniques.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from gaia_cli.origin import (  # noqa: E402
     bucketHolders,
     contributorHoldsOriginIn,
     deriveBucketOrigins,
+    holdsBucketOrigin,
     STAMP_TM_DECIMALS,
     meritKey,
     publishedLevelNumber,
@@ -94,8 +95,11 @@ def test_ties_all_hold_origin_and_there_is_no_vacancy():
     assert deriveBucketOrigins([{**c("a", 3, 50.0), "incumbent": True}, c("b", 3, 50.0)]) == {"a", "b"}
 
 
-def test_one_star_can_be_origin_no_star_floor():
-    assert deriveBucketOrigins([c("solo", 1, 0.0)]) == {"solo"}
+def test_only_named_entries_above_the_redaction_floor_compete():
+    ineligible = [c("zero", 0, 200.0), c("one", 1, 100.0),
+                  {**c("awakened", 4, 100.0), "status": "awakened"}]
+    assert not deriveBucketOrigins(ineligible)
+    assert deriveBucketOrigins([*ineligible, c("two", 2, 20.0)]) == {"two"}
 
 
 def test_published_level_is_capped_by_grade():
@@ -157,6 +161,30 @@ def test_frozen_contender_competes_at_its_stored_level_not_the_clamp(monkeypatch
     assert bucketHolders("g", merged) == {"old/x"}
 
 
+def test_hypothetical_rank_does_not_rename_an_awakened_candidate(monkeypatch):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda *a, **k: 120.0)
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda *a, **k: "A")
+    skill = _named("a/x", "g", "1★", 120.0, "A")
+    assert not holdsBucketOrigin(skill)
+    assert holdsBucketOrigin(skill, level="4★")
+    assert not holdsBucketOrigin({**skill, "status": "awakened"}, level="4★")
+
+
+def test_live_grade_clamp_and_frozen_star_floor(monkeypatch):
+    import gaia_cli.trustMagnitude as tmm
+
+    monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda *a, **k: 10.0)
+    monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda *a, **k: "ungraded")
+    clamped = _named("live/x", "g", "4★", 10.0, "ungraded")
+    frozen_at_one = _named("old/one", "g", "1★", 105.0, "A", frozen=True)
+    frozen_at_two = _named("old/two", "g", "2★", 9.0, "ungraded", frozen=True)
+    pool = {entry["id"]: entry for entry in [clamped, frozen_at_one]}
+    assert not bucketHolders("g", pool)
+    assert bucketHolders("g", {**pool, frozen_at_two["id"]: frozen_at_two}) == {"old/two"}
+
+
 def test_stored_origin_flag_is_ignored(monkeypatch):
     import gaia_cli.trustMagnitude as tmm
     monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda s, *a, **k: s["_tm"])
@@ -210,41 +238,6 @@ def test_frozen_lock_accepts_int_and_float_tm():
 
 
 # ------------------------------------------------------------- named index (build)
-
-def test_named_index_derives_origin_and_ignores_star_floor():
-    from scripts.generateNamedIndex import apply_derived_origins
-
-    buckets = {
-        "solo": [{"id": "a/solo", "level": "1★", "overallTrustGrade": "ungraded", "trustMagnitude": 0.0, "origin": False}],
-        "pair": [
-            {"id": "a/p", "level": "3★", "overallTrustGrade": "B", "trustMagnitude": 50.0, "origin": True},
-            {"id": "b/p", "level": "3★", "overallTrustGrade": "B", "trustMagnitude": 50.0, "origin": False},
-            {"id": "c/p", "level": "4★", "overallTrustGrade": "C", "trustMagnitude": 30.0, "origin": True},
-        ],
-    }
-    awaiting = [{"id": "z/await", "origin": True}]
-    holders = apply_derived_origins(buckets, awaiting)
-    assert holders["solo"] == {"a/solo"}
-    assert holders["pair"] == {"a/p", "b/p"}  # c/p is capped to 2★ by grade C
-    assert {e["id"]: e["origin"] for e in buckets["pair"]} == {"a/p": True, "b/p": True, "c/p": False}
-    assert awaiting[0]["origin"] is False
-
-
-def test_awakened_record_competes_for_origin():
-    """Founder: "It is still the origin, it is just not 'named'." (r2-hermes)."""
-    from scripts.generateNamedIndex import apply_derived_origins
-
-    buckets = {"b": [{"id": "n/x", "level": "2★", "overallTrustGrade": "C", "trustMagnitude": 30.0}]}
-    awaiting = [
-        {"id": "x/hermes", "genericSkillRef": "x-twitter", "level": "1★"},
-        {"id": "a/strong", "genericSkillRef": "b", "level": "1★"},
-    ]
-    holders = apply_derived_origins(buckets, awaiting, {"x/hermes": (1, 42.47), "a/strong": (1, 99.0)})
-    assert holders["x-twitter"] == {"x/hermes"}
-    assert awaiting[0]["origin"] is True
-    assert holders["b"] == {"n/x"}  # level ranks before TM
-    assert awaiting[1]["origin"] is False
-
 
 def test_named_index_has_no_origin_frontmatter_writer():
     source = (ROOT / "scripts" / "generateNamedIndex.py").read_text(encoding="utf-8")
@@ -302,20 +295,14 @@ def test_unique_gate_has_no_fusion_prerequisite_origin():
     assert not hasattr(promotion, "_contributor_holds_origin_in")
 
 
-def test_named_index_has_no_origin_star_floor():
-    text = (ROOT / "scripts" / "generateNamedIndex.py").read_text(encoding="utf-8")
-    assert not re.search(r"origin.{0,80}is_redacted|is_redacted.{0,80}origin", text)
-
-
 _DOC_GLOBS = [
     "META.md", "CONTEXT.md", "CLAUDE.md", "GOVERNANCE.md", "AGENTS.md",
     "docs/agents/*.md", ".agents/skills/**/*.md", ".claude/skills/**/*.md",
     "docs/index.html", "docs/trust/leaderboard/index.html",
 ]
 _FORBIDDEN = [
-    r"cannot hold Origin",
-    r"≤1★ cannot hold Origin",
-    r"<=1★ forbidden",
+    r"no star floor on Origin",
+    r"a 1★ skill can be Origin",
     r"origins? counted in \*{0,2}fusion structure",
     r"Unique gates count origins in fusion structure",
     r"Origin on a node in the generic parent's prerequisites",

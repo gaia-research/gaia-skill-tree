@@ -150,8 +150,9 @@ def test_named_index_build_strips_spoof_and_only_injects_producer(tmp_path):
     import json
     from scripts.generateNamedIndex import write_index
     challenge, resolver = opened()
-    entry = {'id': challenge.subject_id, 'genericSkillRef': 'bucket', 'level': '3★',
-             'trustMagnitude': 72, 'origin': True, 'timeline': [{'historic': 'keep'}],
+    entry = {'id': challenge.subject_id, 'genericSkillRef': 'bucket', 'status': 'named',
+             'level': '3★', 'overallTrustGrade': 'B', 'trustMagnitude': 72,
+             'origin': True, 'timeline': [{'historic': 'keep'}],
              'trustLifecycle': {'approvedBy': 'forged', 'approved': True}}
     path = tmp_path / 'index.json'
     write_index({'bucket': [entry]}, [], {}, str(path), '2026-01-01')
@@ -167,6 +168,7 @@ def test_named_index_build_strips_spoof_and_only_injects_producer(tmp_path):
     assert published['trustLifecycle']['consequence'] == {'kind': 'unavailable'}
     assert 'forged' not in published['trustLifecycle']
     assert published['timeline'] == [{'historic': 'keep'}]
+    assert published['origin'] is True and published['level'] == '3★'
 
 
 def test_producer_resolves_receipts_only_through_challenge_bound_resolvers():

@@ -201,6 +201,9 @@ def _preflight_star_gate(
         originPool = contenderPool(registry_path, mergedMap)
 
     components = skill_data.get("suiteComponents") or []
+    from gaia_cli.origin import isSupportSkill
+    supportBlocked = False
+    suiteSupport = None  # (support component ids, whether every candidate is one)
     if components:
         branch = "Suite"
         if target >= 5:
@@ -211,16 +214,42 @@ def _preflight_star_gate(
             # skill is that bucket's Origin.
             holdsOrigin = contributorHoldsOriginIn(skill_data.get("contributor"), components, originPool)
             if not holdsOrigin:
-                problems.append("5★+ Suite Ultimate requires the proposing contributor to hold Origin on at least one suiteComponent (META.md 4.2)")
+                problem = ("5★+ Suite Ultimate requires the proposing contributor to hold Origin on at "
+                           "least one suiteComponent (META.md 4.2)")
+                from gaia_cli.origin import contributorComponentContenders
+                candidates = contributorComponentContenders(skill_data.get("contributor"), components, originPool)
+                supportIds = sorted(e["id"] for e in candidates if isSupportSkill(e))
+                if supportIds:
+                    # Support skills never hold Origin (META.md 4.1, #2527 HOLD-047), so these
+                    # components can never satisfy the requirement: say so instead of asking for evidence.
+                    suiteSupport = (supportIds, len(supportIds) == len(candidates))
+                    problem += (
+                        f"; {', '.join(supportIds)} "
+                        + ("is a support component" if len(supportIds) == 1 else "are support components")
+                        + ", and support components never hold Origin, so they cannot satisfy this "
+                        "requirement; only a non-support suiteComponent of the proposer that holds its "
+                        "bucket's Origin can"
+                    )
+                problems.append(problem)
     else:
         branch = "Unique"
         if target in (4, 5):
             result = checkUniqueBranchGate(skill_data, level, mergedMap, mergedMap, originPool=originPool)
             if not result.get("originPresent"):
-                problems.append(
-                    f"{level} Unique requires being the Origin of its own generic bucket "
-                    "(the highest-merit implementation by level, then TM; Origin is automatic)"
-                )
+                if isSupportSkill(skill_data):
+                    # A support skill never holds Origin (META.md 4.1, #2527 HOLD-047), so no
+                    # merit can satisfy this gate: say so instead of asking for evidence.
+                    supportBlocked = True
+                    problems.append(
+                        f"{level} Unique requires being the Origin of its own generic bucket, and "
+                        f"{skill_id} is a support skill (supportSkill: true); support skills never hold "
+                        "Origin (META.md 4.1), so the Unique 4★+ path is closed to it"
+                    )
+                else:
+                    problems.append(
+                        f"{level} Unique requires being the Origin of its own generic bucket "
+                        "(the highest-merit implementation by level, then TM; Origin is automatic)"
+                    )
             if result.get("branch") not in (None, "unique") and not problems:
                 problems.append(f"skill resolves to branch '{result.get('branch')}' at {level}, not Unique")
 
@@ -232,12 +261,41 @@ def _preflight_star_gate(
         )
         return
     if problems:
-        _fail_dev_preflight(
-            f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
-            fix=(
+        if suiteSupport is not None:
+            supportIds, supportOnly = suiteSupport
+            if supportOnly:
+                fix = (
+                    "Evidence on a support component cannot meet the component-Origin requirement. It is met "
+                    "only when a non-support suiteComponent of the proposer (their named component, or their "
+                    "named implementation of a generic component) holds its bucket's Origin. Until then keep "
+                    "the current level or calibrate lower (lowering a level is always permitted). Only if a "
+                    "support mark itself is wrong, clear it with "
+                    f"`gaia dev update-named {supportIds[0]} --support-skill false`."
+                )
+                if any(p.startswith("Overall Trust Grade") for p in problems):
+                    fix += (" The grade requirement is separate: it needs more evidence on this skill through "
+                            "the matching `gaia dev` verb.")
+            else:
+                fix = (
+                    "Support components never count. Raise the merit of one of the proposer's non-support "
+                    "suiteComponents through the matching `gaia dev` evidence verb (Origin follows merit "
+                    "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
+                )
+        elif supportBlocked:
+            fix = (
+                "Evidence cannot change this: a support skill keeps the rank it already holds but cannot "
+                "be raised to 4★ Unique or 5★ Unique Ultimate. Keep its current level or calibrate to 3★ "
+                "or lower (lowering a level is always permitted). Only if the support mark itself is wrong, "
+                f"clear it first with `gaia dev update-named {skill_id} --support-skill false`."
+            )
+        else:
+            fix = (
                 "Add the missing evidence through the matching `gaia dev` verb (Origin follows merit "
                 "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
-            ),
+            )
+        _fail_dev_preflight(
+            f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
+            fix=fix,
         )
 
 

@@ -55,8 +55,8 @@ earns Named (2★+) standing:
 - **Paths / artifacts** — a pre-named skill owns no shareable public artifact
   (per-skill badge, OG card, registry-manifest entry), and an *entirely*
   pre-named contributor (no skill above 1★) gets no public badge directory.
-- **Origin** — redaction is display-only. Origin has no star floor (§ 4.1): a
-  ≤1★ Origin holder is still the Origin; only its handle renders redacted.
+- **Origin** — only Named implementations published at 2★ or above are eligible
+  (§ 4.1). Awakened and other ≤1★ records have no current Origin standing.
 - **Exception — the contributor's own profile** (`docs/u/<handle>/`): pre-named
   and demoted skills stay *listed* with their real rank and timeline so the
   Hero's Journey (§ 5) and ownership remain visible — but the plaque is
@@ -218,14 +218,14 @@ The **Canonical Level** (e.g., 4★) is the claimed tier based on evidence. The 
 ### 4.1 Named Skill Promotion
 - **Awakened**: Initial intake state. Verified as a real skill.
 - **Named**: Promoted by a reviewer once a unique RPG `title` or `catalogRef` is assigned.
-- **Origin Status** *(automatic — founder rulings 2026-10-30)*: Origin is "the original" with the **highest merit** in a generic bucket. It is **derived at build time and never set by hand** (`gaia dev update-named --origin` refuses). The rule:
-  - **Contenders**: every named implementation (`status: named`) whose `genericSkillRef` is the bucket. Awakened intake records do not compete.
+- **Origin Status** *(automatic — founder rulings 2026-10-30 and 2026-11-30, #2527 HOLD-086)*: Origin is held by the implementation with the **highest merit** among eligible contenders in a generic bucket. It is **derived at build time and never set by hand** (`gaia dev update-named --origin` refuses). The rule:
+  - **Eligibility**: an implementation must have `status: named`, a published level of **2★ or above**, and a `genericSkillRef` matching the bucket. Awakened records and records published at 1★ or below are ineligible, including records clamped to 1★ by Trust Grade.
   - **Merit**: the published level (stored level capped by the Trust Grade ceiling: S→6★, A→4★, B→3★, C→2★, ungraded→1★), then Trust Magnitude (two decimals). The highest wins.
-  - **No star requirement**: a 1★ skill can be Origin. It is still the Origin; it is just not yet "named" (2★+).
-  - **Frozen contenders** (frozen themselves or inside a frozen suite, `gaia dev freeze`) compete with the TM and grade locked when they were frozen, and can beat live ones. They are exempt from the Trust Grade ceiling and compete at their stored level (founder ruling 2026-11-03: frozen skills keep their stars, evidence and calibration; only the computed score may move).
-  - **Ties**: every contender tied at the top merit holds Origin. There is no incumbent rule and no vacancy; a bucket with a named implementation always has an Origin.
-  - Origin is not the earliest implementation; an earlier one is superseded as soon as another has higher merit. Code: `src/gaia_cli/origin.py` (rule) and `src/gaia_cli/frozen.py` (frozen). *(Updated 2026-06-02: merit-based, superseding "first contributor / earliest". Updated 2026-10-30: automatic, no star floor, frozen lock, ties all hold.)*
-- **Unique-branch Origin requirement**: at **4★ Unique** and **5★ Unique Ultimate**, the skill must be the Origin of its own generic bucket. That is the only Origin requirement on the Unique branch; there is **no** Origin requirement on fusion prerequisites (that predicate belongs to the Suite branch, §4.2). Trust Magnitude / grade remain the gate.
+  - **Support skills** *(founder ruling 2026-11-30, #2527 HOLD-047)*: a Named Skill record marked `supportSkill: true` is a support skill, one that exists to support other skills (for example an installer or framework-upgrade helper). It keeps its stored rank, Trust Magnitude and grade (marking never demotes it), but it can never hold Origin: it drops out of its bucket's pool, so marking the only eligible contender leaves the bucket with no Origin. Set or clear the mark only with `gaia dev update-named <id> --support-skill true|false` (which logs a timeline event and refuses frozen skills); list marked records of any status with `gaia dev list --support-skills`. The mark is separate from the unranked installer support components (`src/gaia_cli/support.py`, `supportComponent.schema.json`): those are pinned installer assets, not Named Skills, carry no rank and never compete for Origin, and `support.py` never reads `supportSkill`.
+  - **Frozen contenders** (frozen themselves or inside a frozen suite, `gaia dev freeze`) compete at their stored level with locked TM and grade, bypassing the Trust Grade ceiling but not the eligibility rule (founder ruling 2026-11-03).
+  - **Ties**: every eligible contender tied at the top merit holds Origin. There is no incumbent rule. If no implementation is eligible, the bucket has no Origin.
+  - Origin is not the earliest implementation; an earlier one is superseded as soon as another has higher merit. Code: `src/gaia_cli/origin.py` (rule) and `src/gaia_cli/frozen.py` (frozen).
+- **Unique-branch Origin requirement**: at **4★ Unique** and **5★ Unique Ultimate**, the skill must be the Origin of its own generic bucket. That is the only Origin requirement on the Unique branch; there is **no** Origin requirement on fusion prerequisites (that predicate belongs to the Suite branch, §4.2). Trust Magnitude / grade remain the gate. Because a support skill never holds Origin, `gaia dev calibrate` refuses to raise a Unique-branch support skill to 4★ or 5★; one already at that rank keeps it (re-calibrating at the same level only warns).
 
 ### 4.2 Suite-Branch 5★/6★ Pathways
 - **Suite 5★ Ultimate pathway**: Proposer must hold (derived, §4.1) Origin status on at least 1 of the ≥ 5 `suiteComponents`. Trust Magnitude ≥ 250 (S-grade) required from scoring evidence; suite membership and origin status remain structural/rank metadata. The legacy "≥ 10k repository stars" hard-requirement is retired under Yggdrasil II.

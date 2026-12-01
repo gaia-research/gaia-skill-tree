@@ -22,16 +22,16 @@ from gaia_cli.commands.dev.helpers import (
 
 
 def _preflight_no_manual_origin(args) -> None:
-    """Origin is automatic (founder rulings 2026-10-30); refuse a manual flag."""
+    """Origin is automatic (META §4.1); refuse a manual flag."""
     if getattr(args, "origin", None) is None:
         return
     from gaia_cli.commands.dev.helpers import _fail_dev_preflight
 
     _fail_dev_preflight(
         "--origin is retired: Origin is automatic. Each generic bucket's Origin is its "
-        "highest-merit named implementation (published level, then Trust Magnitude); "
-        "tied top contenders all hold it, frozen skills compete with their locked TM/grade, "
-        "and there is no star floor. Nothing was written.",
+        "highest-merit eligible named implementation (published 2★ or above; "
+        "published level, then Trust Magnitude). All ties at the top hold it; "
+        "a bucket without an eligible implementation has no Origin. Nothing was written.",
         fix=(
             "Change the skill's merit instead (evidence via `gaia dev evidence`, level via "
             "`gaia dev calibrate`), then run `gaia dev docs`; the build derives Origin. "
@@ -132,6 +132,20 @@ def meta_update_named_command(args):
             meta.setdefault("links", {})["github"] = args.github_link
             changed = True
 
+    support_val = getattr(args, "support_skill", None)
+    support_changed = False
+    if support_val is not None:
+        # Support skill (META §4.1, #2527 HOLD-047): Origin-ineligible, rank kept.
+        # ``true`` writes the mark; ``false`` removes it (absent means false).
+        want_support = support_val.lower() == "true"
+        if (meta.get("supportSkill") is True) != want_support:
+            if want_support:
+                meta["supportSkill"] = True
+            else:
+                meta.pop("supportSkill", None)
+            changed = True
+            support_changed = True
+
     installable_val = getattr(args, "installable", None)
     if installable_val is not None:
         target_val = (installable_val.lower() == "true")
@@ -202,6 +216,21 @@ def meta_update_named_command(args):
                     f"Updated GitHub link to {args.github_link}",
                     registry_path=registry_path,
                 )
+        if support_changed:
+            bucket = meta.get("genericSkillRef") or "its generic bucket"
+            if meta.get("supportSkill") is True:
+                detail = (f"Marked as a support skill: rank {meta.get('level', 'unchanged')} is kept, "
+                          f"but it can no longer hold Origin in {bucket}.")
+            else:
+                detail = f"Cleared the support skill mark: it competes for Origin in {bucket} again."
+            append_skill_event(
+                skill_id,
+                "note",
+                contributor,
+                detail + notesSuffix,
+                registry_path=registry_path,
+            )
+            print(f"{detail} Run `gaia dev docs` to re-derive Origin.")
         if getattr(args, "installable", None) is not None:
             append_skill_event(
                 skill_id,

@@ -67,9 +67,11 @@ def test_automatic_origin_ignores_stale_stored_flag():
     assert championClusterFindings(named, {"a/x": 40.0, "b/y": 80.0}) == []
 
 
-def test_one_star_origin_is_derived_without_a_star_floor():
+def test_one_star_bucket_has_no_origin_and_order_ignores_the_stale_flag():
     named = registry(skill("a/x", "1★"), skill("b/y", "1★", origin=True))
-    assert championClusterFindings(named, {"a/x": 10.0, "b/y": 90.0}) == []
+    findings = championClusterFindings(named, {"a/x": 10.0, "b/y": 90.0})
+    assert len(findings) == 1
+    assert findings[0]["sources"] == [named[sid]["path"] for sid in ("a/x", "b/y")]
 
 
 def test_frozen_mutation_findings_are_filtered_but_observations_remain():
