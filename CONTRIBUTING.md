@@ -512,7 +512,7 @@ name: Skill Name
 status: named
 level: "2★"
 installable: false   # No public source repo — registry-only
-# No links: block
+# No links.github. An optional links.docs (documentation or landing page) may stay.
 ---
 ```
 
@@ -525,8 +525,10 @@ This field is a curator signal. The install pipeline already rejects skills with
 # 2. Demote via CLI
 gaia dev calibrate contributor/skill-name "2★"
 
-# 3. Add installable: false flag via direct frontmatter edit
-# registry/named/contributor/skill-name.md → add `installable: false`
+# 3. Mark it registry-only (removes links.github, keeps links.docs; logs a timeline note)
+gaia dev update-named contributor/skill-name --installable false --no-build
+#    Optional: keep a documentation or landing page for provenance
+gaia dev update-named contributor/skill-name --docs-link https://example.com/docs --no-build
 
 # 4. Regenerate index
 python scripts/generateNamedIndex.py
@@ -544,7 +546,7 @@ The following conditions auto-reject a named skill submission or trigger a manda
 | `links.github` missing and proposed level ≥ 3★ | **Rejected** — downgrade to 2★ required before merge |
 | `links.github` present but URL is a bare repo root (no `/blob/branch/subpath`) | **Flagged** — reviewer must verify subpath or skill is undiscoverable |
 | `origin: <URL>` (URL in boolean field) | **Rejected** — move URL to `links.github:`, set `origin: false` |
-| `links.repo`, `links.docs`, `links.arxiv` (wrong key) | **Rejected** — only `links.github` is read by the installer |
+| `links.repo`, `links.docs`, `links.arxiv` used in place of `links.github` (wrong key) | **Rejected** — only `links.github` is read by the installer (`links.docs` is fine alongside it, or alone on a registry-only record, as a documentation or landing page) |
 | Suite component listed in `suiteComponents` with no `links.github` | **Flagged** — install will partially fail; must resolve before promotion |
 | Model weight references containing pickle formats (`.pkl`, `.pickle`) | **Rejected** — only safe weight formats (`safetensors`, `GGUF`, `ONNX`) are allowed |
 

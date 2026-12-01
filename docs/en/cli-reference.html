@@ -2662,7 +2662,7 @@
           <div class="cmd-body">
             <ul class="cmd-desc">
               <li>Updates frontmatter properties of an existing Named Skill (<code>registry/named/&lt;contributor&gt;/&lt;slug&gt;.md</code>).</li>
-              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, installable and support-skill flags.</li>
+              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, docs-link, installable and support-skill flags.</li>
               <li>Logs an update timeline event automatically; <code>--notes</code> adds your rationale to it.</li>
               <li>Origin is automatic and never set here: <code>--origin</code> refuses and writes nothing (META.md §4.1).</li>
             </ul>
@@ -2706,13 +2706,18 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--docs-link &lt;url&gt;</td>
+                  <td style="max-width: 420px;">Documentation or landing page URL, written to <code>links.docs</code> (<code>https://</code> only). Provenance only: the installer never reads it, so it never makes a skill installable. Pass <code>''</code> to clear it. Refused on frozen skills. Logs a timeline note.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
                   <td>--origin {true,false}</td>
                   <td style="max-width: 420px;">Retired; refuses and writes nothing. Origin is automatic: the build derives it from merit (META.md §4.1). Change evidence or level, then run <code>gaia dev docs</code>.</td>
                   <td>—</td>
                 </tr>
                 <tr>
                   <td>--installable {true,false}</td>
-                  <td style="max-width: 420px;">Set installability status in share bundles and manifests.</td>
+                  <td style="max-width: 420px;">Set installability status in share bundles and manifests. <code>false</code> removes only <code>links.github</code> (logged in the timeline note) and keeps <code>links.docs</code> and other provenance links; it cannot be combined with a non-empty <code>--github-link</code>.</td>
                   <td>—</td>
                 </tr>
                 <tr>

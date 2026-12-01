@@ -56,6 +56,7 @@ def _args(root: str, skill_id: str = "alice/test-skill", **kw) -> SimpleNamespac
         installation_file=None,
         origin=None,
         github_link=None,
+        docs_link=None,
         installable=None,
         no_build=True,
     )
@@ -302,3 +303,194 @@ def test_update_named_github_link_empty_no_op_when_absent(tmp_path):
     meta_update_named_command(_args(root, github_link=""))
     # File should be unchanged (no links.github to remove → no write).
     assert path.read_text(encoding="utf-8") == before
+
+
+# ---------------------------------------------------------------------------
+# --docs-link (links.docs) and --installable false keeping it (HOLD-055, #2593)
+# ---------------------------------------------------------------------------
+
+DOCS_URL = (
+    "https://huggingface.co/spaces/hf-skills/llm-trainer/blob/"
+    "020f3b46f46f3c8bb4a534ee33076a0b942cbd56/SKILL.md"
+)
+GITHUB_URL = "https://github.com/alice/repo/blob/main/skills/test-skill/SKILL.md"
+REPO_SCHEMA = Path(__file__).resolve().parents[1] / "registry" / "schema" / "namedSkill.schema.json"
+
+
+def _named_path(root: str) -> Path:
+    return Path(root) / "registry" / "named" / "alice" / "test-skill.md"
+
+
+def _real_timeline(monkeypatch):
+    from gaia_cli.timeline import append_skill_event
+
+    monkeypatch.setattr("gaia_cli.commands.dev.named.append_skill_event", append_skill_event)
+
+
+@pytest.mark.parametrize("parser_module", ["gaia_cli.main", "gaia_cli.impl"])
+def test_update_named_docs_link_sets_links_docs_and_logs_timeline(tmp_path, monkeypatch, parser_module):
+    from importlib import import_module
+
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="1★", status="awakened")
+    path = _named_path(root)
+    _real_timeline(monkeypatch)
+    parser, _ = import_module(parser_module).get_parser()
+    args = parser.parse_args([
+        "--registry", root, "dev", "update-named", "alice/test-skill",
+        "--docs-link", DOCS_URL, "--notes", "Upstream landing page.", "--no-build",
+    ])
+    meta_update_named_command(args)
+    meta, _ = _parse_md(path)
+    assert meta["links"] == {"docs": DOCS_URL}
+    assert "installable" not in meta  # links.docs never makes a record installable
+    event, = meta["timeline"]
+    assert event["action"] == "note"
+    assert event["contributor"] == "tester"
+    assert event["details"] == f"Set documentation link (links.docs) to {DOCS_URL}. Upstream landing page."
+
+    snapshot = path.read_bytes()
+    meta_update_named_command(args)  # same value again: no write, no second event
+    assert path.read_bytes() == snapshot
+
+
+@pytest.mark.parametrize("badLink", [
+    "http://huggingface.co/spaces/hf-skills/llm-trainer",
+    "ftp://example.com/skill.md",
+    "huggingface.co/spaces/hf-skills/llm-trainer",
+    "https://",
+    "https://example.com/has space.md",
+])
+def test_update_named_docs_link_rejects_non_https_before_write(tmp_path, capsys, badLink):
+    root = _make_registry(tmp_path)
+    path = _named_path(root)
+    before = path.read_bytes()
+    with pytest.raises(SystemExit) as exc:
+        meta_update_named_command(_args(root, docs_link=badLink, title="Other Title"))
+    assert exc.value.code != 0
+    assert path.read_bytes() == before
+    assert "Documentation link" in capsys.readouterr().err
+
+
+def test_update_named_docs_link_refuses_frozen_skill(tmp_path, monkeypatch):
+    root = _make_registry(tmp_path)
+    path = _named_path(root)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "origin: true\n", "origin: true\nfrozen: true\n",
+    ), encoding="utf-8")
+    _real_timeline(monkeypatch)
+    snapshot = path.read_bytes()
+    with pytest.raises(SystemExit):
+        meta_update_named_command(_args(root, docs_link=DOCS_URL))
+    assert path.read_bytes() == snapshot
+
+
+def test_update_named_docs_link_empty_clears_and_logs(tmp_path, monkeypatch):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path)
+    path = _named_path(root)
+    _real_timeline(monkeypatch)
+    meta_update_named_command(_args(root, docs_link=DOCS_URL))
+    meta_update_named_command(_args(root, docs_link=""))
+    meta, _ = _parse_md(path)
+    assert "links" not in meta  # emptied links block is pruned
+    assert [event["details"] for event in meta["timeline"]] == [
+        f"Set documentation link (links.docs) to {DOCS_URL}.",
+        "Cleared documentation link (links.docs).",
+    ]
+    snapshot = path.read_bytes()
+    meta_update_named_command(_args(root, docs_link=""))  # nothing to clear: no write
+    assert path.read_bytes() == snapshot
+
+
+def test_update_named_docs_link_keeps_github_link(tmp_path):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path)
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta_update_named_command(_args(root, docs_link=DOCS_URL))
+    meta, _ = _parse_md(_named_path(root))
+    assert meta["links"] == {"github": GITHUB_URL, "docs": DOCS_URL}
+
+
+def test_update_named_installable_false_keeps_links_docs(tmp_path, monkeypatch):
+    """#2593: registry-only drops the installer link but keeps provenance links."""
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="1★", status="awakened")
+    path = _named_path(root)
+    meta_update_named_command(_args(root, github_link=GITHUB_URL, docs_link=DOCS_URL))
+    _real_timeline(monkeypatch)
+    meta_update_named_command(_args(root, installable="false", notes="Source gone."))
+    meta, _ = _parse_md(path)
+    assert meta["installable"] is False
+    assert meta["links"] == {"docs": DOCS_URL}
+    event, = meta["timeline"]
+    assert event["details"] == (
+        f"Set installable to false. Removed links.github {GITHUB_URL} (registry-only records "
+        "carry no installer link); other links are kept. Source gone."
+    )
+
+
+def test_update_named_installable_false_with_docs_link_in_one_call(tmp_path):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="1★", status="awakened")
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta_update_named_command(_args(root, installable="false", docs_link=DOCS_URL))
+    meta, _ = _parse_md(_named_path(root))
+    assert meta["installable"] is False
+    assert meta["links"] == {"docs": DOCS_URL}
+
+
+def test_update_named_installable_false_drops_links_block_when_only_github(tmp_path):
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path)
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta_update_named_command(_args(root, installable="false"))
+    meta, _ = _parse_md(_named_path(root))
+    assert meta["installable"] is False
+    assert "links" not in meta
+
+
+def test_update_named_installable_false_refuses_new_github_link(tmp_path, capsys):
+    root = _make_registry(tmp_path)
+    path = _named_path(root)
+    before = path.read_bytes()
+    with pytest.raises(SystemExit):
+        meta_update_named_command(_args(root, installable="false", github_link=GITHUB_URL))
+    assert path.read_bytes() == before
+    assert "--installable false cannot be combined with a non-empty --github-link" in capsys.readouterr().err
+
+
+def test_registry_only_record_with_links_docs_is_schema_valid(tmp_path):
+    """installable: false + links.docs (the huggingface-llm-trainer shape) passes the real schema."""
+    from jsonschema import Draft7Validator, FormatChecker
+
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root = _make_registry(tmp_path, level="1★", status="awakened")
+    path = _named_path(root)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "title: The Test Skill\n",
+        "title: The Test Skill\ncreatedAt: '2026-11-01'\nupdatedAt: '2026-11-01'\n",
+    ), encoding="utf-8")
+    meta_update_named_command(_args(root, github_link=GITHUB_URL))
+    meta_update_named_command(_args(root, installable="false", docs_link=DOCS_URL))
+    meta, _ = _parse_md(path)
+    schema = json.loads(REPO_SCHEMA.read_text(encoding="utf-8"))
+    errors = list(Draft7Validator(schema, format_checker=FormatChecker()).iter_errors(meta))
+    assert errors == []
+    assert meta["installable"] is False and meta["links"] == {"docs": DOCS_URL}
+
+
+def test_installer_ignores_links_docs(tmp_path, capsys):
+    """links.docs is provenance only: a docs-only record never installs."""
+    from gaia_cli.install import _install_single
+
+    meta = {"id": "alice/test-skill", "links": {"docs": DOCS_URL}}
+    assert _install_single("alice/test-skill", meta, str(tmp_path), set()) is False
+    assert "has no source repository link" in capsys.readouterr().err
