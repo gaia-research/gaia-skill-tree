@@ -914,6 +914,17 @@ Fixes pushed: #2600 `bba8fecfb` (whole rename under the re-entrant canonical loc
 - Tech-debt filed: #2608 (malformed named record crashes dev verbs).
 - Concurrency: pi round-3 reviews (#2600, #2601, #2596) + fresh support Option A build agent.
 
+### Founder answers 2026-12-01 ~19:15 PST (verbatim, question tool)
+
+- Q "Graft (HOLD-049): ... The 4★ Graft record now links there (PR #2607); install works and it stays 4★. Keep it?" → **"Keep fixture link (Recommended)"**: "It is exactly what installs today and upstream's test keeps it current. #2607 merges as is; the rename to trail-code follows once #2600 passes review."
+- Q "... META §2.4's live-usage requirement for 4★ isn't a machine check anywhere ... Should live usage become an enforced gate?" → **"Encode it this sprint"**: "I draft the rule (which evidence counts as live usage) for your approval, then add it to the calibrate pre-flight and the drift sensor before the seal."
+
+**Lead reading.** #2607 merges as is after green CI. Live-usage gate: Lead drafts the rule text (from META §2.4, the dev-calibrate playbook and current evidence types) as a founder card first; nothing is encoded until the founder approves the rule.
+
+### Support Option A build delivered 2026-12-01 ~20:00 PST
+
+#2603 schema (`4475cd314`), #2609 cli (`36bcf3b9c`, stacked on #2603), #2610 infra meta-guard + CLI reference card (`f3cad0f1e`; the card is a gated page change). Temp-copy proof: both migrations run, validate passes, `gaia skills install garrytan/gbrain` installs `gbrain-upgrade` with its marker. Found and fixed: every commit-pinned `links.github` failed to install (`git clone -b <sha>`). New data finding: `garrytan/gbrain`'s own `links.github` points at README.md, so the GBrain root itself cannot install. `heygen-com/hyperframes` is not frozen under `frozen.py` (its components are), so the migration is allowed. Shared review pending.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
