@@ -273,3 +273,12 @@ def test_support_skills_filter_implies_named_and_lists_every_status(tmp_path, ca
     # Without the filter, --named keeps listing only the bucketed records.
     rows = listed(named=True, support_skills=False)
     assert [r["id"] for r in rows] == ["a/x", "b/y"]
+
+
+def test_a_new_named_skill_body_states_the_origin_eligibility_rule(tmp_path):
+    from gaia_cli.name import promote_to_named
+
+    skill = {"id": "framework-upgrade", "name": "Helper", "description": "Upgrades a framework in place."}
+    text = Path(promote_to_named(skill, "alice", "helper", str(tmp_path))).read_text(encoding="utf-8")
+    assert "highest-merit eligible implementation" in text
+    assert "not a support skill" in text and "has no Origin" in text
