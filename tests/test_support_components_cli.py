@@ -377,3 +377,46 @@ def test_formerNamedId_is_optional_and_pattern_checked():
     assert validate_support_manifest({"schemaVersion": 1, "components": [piece]}, schema) == []
     piece["formerNamedId"] = "Not A Named Id"
     assert validate_support_manifest({"schemaVersion": 1, "components": [piece]}, schema)
+
+
+def test_suite_root_whose_own_link_fails_still_installs_support_pieces(tmp_path, monkeypatch):
+    import gaia_cli.install as install
+
+    calls = []
+    monkeypatch.setattr(install, "resolve_named_skill_reference", lambda sid, _registry: (
+        sid, {"suiteComponents": ["example/member"],
+              "links": {"github": "https://github.com/example/suite/blob/main/README.md"}}))
+    monkeypatch.setattr(install, "install_skill", lambda *_args, **_kwargs: True)
+    monkeypatch.setattr(install, "_install_single", lambda *_args, **_kwargs: False)
+    monkeypatch.setattr(support, "install_support_components",
+                        lambda sid, *_args, **_kwargs: calls.append(sid) or True)
+    assert install.install_suite("example/suite", str(tmp_path)) is False  # the root failure is still reported
+    assert calls == ["example/suite"]
+
+
+def test_named_install_clone_accepts_a_commit_pinned_link(upstream, tmp_path):
+    from gaia_cli.install import _clone_repo, isCommitPin
+
+    assert isCommitPin(upstream.commit) and not isCommitPin("main") and not isCommitPin("v1.2.3")
+    dest = tmp_path / "cache" / "example" / "tools"
+    assert _clone_repo(f"file://{upstream.repo}", upstream.commit, str(dest))
+    assert git("rev-parse", "HEAD", cwd=dest) == upstream.commit
+    assert git("rev-parse", "--is-shallow-repository", cwd=dest) == "true"
+    assert (dest / "skills/upgrade-thing/SKILL.md").is_file() and not (dest / "NOTES.md").exists()
+
+
+def test_uninstalling_a_linkless_root_releases_its_support_pieces(tmp_path, monkeypatch):
+    import gaia_cli.install as install
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+    monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+    root = Path(support._support_root("local"))
+    piece = root / "helper"
+    piece.mkdir(parents=True)
+    (piece / ".gaia-support-component").write_text("support-only\n", encoding="utf-8")
+    support._write_receipts("local", {"installed": [
+        {"id": "helper", "localPath": str(piece.resolve()), "targets": ["example/suite"]}]})
+    assert install.uninstall_skill("example/suite") is True
+    assert not piece.exists()
+    assert install.uninstall_skill("example/never") is False
