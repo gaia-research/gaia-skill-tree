@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 from types import ModuleType
@@ -146,7 +147,12 @@ def test_scheduled_cli_matches_production_legacy_writer(production, offline, mon
         monkeypatch.setattr(module, "_poll_suite", poll)
         report = tmp_path / f"{module.__name__}.json"
         code = module.main(["--child-mode", "fanout", "--apply", "--report", str(report), *extra])
-        result.append((code, json.loads(report.read_text()), list(events)))
+        written = json.loads(report.read_text())
+        # generatedAt is the wall clock at second resolution, so the two runs differ
+        # whenever they straddle a second boundary (#2562). Check its shape, then
+        # compare every other field.
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", written.pop("generatedAt"))
+        result.append((code, written, list(events)))
     assert result[0] == result[1]
     code, report, effects = result[1]
     assert code == (0 if case in {"create", "update"} else 3)
