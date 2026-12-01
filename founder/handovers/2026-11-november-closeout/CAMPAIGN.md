@@ -791,6 +791,16 @@ Two clarifications, asked by the Lead and answered by the founder (2026-12-01 ~1
 
 Frozen skills are checked before every write and refused if frozen.
 
+### Lead actions and decisions 2026-12-01 15:15–16:15 PST — after the packet
+
+- Removed six merged-PR Lead worktrees (claude-schema, -curate, -infra, -origin, -hermes, -yylo; all clean and pushed): free disk 3.6 → 5.3 GB.
+- **#2588 merged** → integration `19d01abc4`. CI showed only the expected red (two parity tests, stale Origin projections) plus one new red: the PR-guards `html-sink --check-baseline-growth` step cannot resolve a `dev/*` base ref ("Cannot resolve CI PR base ref 'dev/november-2026-meta'"). Lead: pre-existing CI gap for non-main bases; does not affect #2556 (base `main`); logged as tolerance.
+- **#2573 merged** (founder approve; green at exact head `d643c7a5f`) → integration `56d990d9d`.
+- **HOLD-017 re-check:** laravel/boost HEAD `5d88075` still ships the v13 upgrade only as an MCP prompt (`src/Mcp/Prompts/UpgradeLaravelv13/`), no upgrade SKILL.md → not a skill → removal (founder's rule).
+- **#2579 regenerated** on `56d990d9d`: 54 conflicts, all generated, integration side taken, `gaia dev docs` re-run, head `8557b2cd1`; `build_docs --check` 0; parity 26 passed; 45 vacated buckets (same list as the PR body); 28 frozen ids by `frozenIds` closure, all byte-identical; one frozen projection change: `mattpocock/zoom-out` loses Origin of `code-explain` (published 1★). Shared reviewer: no defects, verdict inconclusive (it skipped `--check` because of a leftover `generatedAt`-only change, which the Lead discarded, and it had no PR body); Lead accepts on its own `--check` run at the commit. Preview deployed from `8557b2cd1` (run 46598251725) and checked by the Lead (graph renders; preview data 186/231 buckets with Origin, framework-upgrade vacant, zoom-out variant). **Held unmerged for the founder's preview look.**
+- Lanes dispatched (Opus subagents): `cli/dec01-docs-link` (→ #2596, open, under shared review), `cli/dec01-rename-namespace`, lineage `schema/`+`cli/dec01-evidence-lineage`, `dev/dec01-retire-champion`, the read-only support-unranked plan, and `review/meta/dec01-packet-dispositions` (stacked on #2579: HOLD-017/082/001 removals, K-Dense recalibration, HOLD-002, DEF-1).
+- **Lead decision (HOLD-055):** the record is still installable with a dead `links.github` (the card assumed non-installable). The card's stated end state is "stays 1★ and non-installable", and CONTRIBUTING §12 prescribes registry-only for ≤2★ with no live source, so the data step runs `update-named --installable false --docs-link <pinned Space SKILL.md>` in one call; the removed GitHub URL is kept in the timeline note.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
