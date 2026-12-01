@@ -761,11 +761,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "harmless",
       "originalSourceSha256": "4c94eefdab1a6fe402333a6059c2bf563e621c1171252d29635cd4348cc80c02",
-      "reviewedSourceSha256": "4c94eefdab1a6fe402333a6059c2bf563e621c1171252d29635cd4348cc80c02",
+      "reviewedSourceSha256": "1b35440198edff213133ba920eb5975cab59769d7e293dde5f291c2cb710d403",
       "findings": [
         {
           "fingerprint": "98d5d12ef43f",
-          "line": 387,
+          "line": 381,
           "pattern": "credential-assignment",
           "status": "harmless",
           "reason": "Generic assignment regex crosses the if-token colon/newline into return; this is a branch, not a literal assignment."
@@ -872,11 +872,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "harmless",
       "originalSourceSha256": "08f8f6661918abd99e262781e593715d2e93f13ce57a19e07f9b692dbf4c9e3a",
-      "reviewedSourceSha256": "08f8f6661918abd99e262781e593715d2e93f13ce57a19e07f9b692dbf4c9e3a",
+      "reviewedSourceSha256": "2208aecb4804ea18a61214c5ff834c396618a913e13fd91c233924b5bb18a1cf",
       "findings": [
         {
           "fingerprint": "b17e86ead565",
-          "line": 634,
+          "line": 633,
           "pattern": "credential-assignment",
           "status": "harmless",
           "reason": "Generic regex crosses an if-not-api_key branch colon/newline into return; key is read from TYPESAFE_API_KEY, not source bytes."
@@ -1302,11 +1302,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "c638be0dae76277bd2b35c5c0e7a36856c9ffdf1eb1da494bb81061af2f3b19c",
-      "reviewedSourceSha256": "8a4477dfe35bda8995f3b382e3ea63c99e61bedbc306ea980584e12a247d6d90",
+      "reviewedSourceSha256": "e87d6c8dfafd73e39e82406304bf05edf9909e773c83d5c49ec53bbd87ae5d6d",
       "findings": [
         {
           "fingerprint": "5a3ec2abc81e",
-          "line": 433,
+          "line": 437,
           "pattern": "bearer-token",
           "status": "fixture",
           "reason": "Injected transport asserts the explicitly monkeypatched synthetic TYPESAFE_API_KEY sentinel."
@@ -1392,11 +1392,11 @@
       "ledgerDisposition": "unchanged; parent-owned",
       "status": "fixture",
       "originalSourceSha256": "dd7d454cf39f5beae4959cef751e44123d19bf1c0c6d8cfc0bb0f9c45d72ac5a",
-      "reviewedSourceSha256": "af7e194bb7777f7fe1120884eb6b2b14ed6a196ba539f62c3b71a07d46e281f5",
+      "reviewedSourceSha256": "96b4244956b744342b6727ab84ae4ab6a8a55813c6a4a257c3bfbcf7e46f149a",
       "findings": [
         {
           "fingerprint": "be6e8e2fecc9",
-          "line": 438,
+          "line": 502,
           "pattern": "bearer-token",
           "status": "fixture",
           "reason": "Mock transport header assertion matches monkeypatch.setenv synthetic TYPESAFE_API_KEY."

@@ -1,4 +1,4 @@
-# Budgeted Jev Advisory Lane
+# Jev Advisory Lane
 
 A bounded, read-only semantic advisory sidecar for Gaia workflows, backed by TypeSafe AI's System One (`jev-1.13.0`) and grounded by an actionable fallback to `worker-luna`.
 
@@ -13,8 +13,8 @@ Jev operates strictly as a non-authoritative read-only sidecar. It assists with 
 - **Zero Registry Mutation:** Jev never modifies files under `registry/`, never re-ranks or overrides deterministic prefill outputs, and never sets stars.
 - **Zero Authority Expansion:** All human ratification gates (L4 curation review, PR review, issue assignment) remain mandatory.
 - **No Replacement of Deterministic Systems:** Jev advisory does NOT replace Gaia Steward sensors or runtime reconciliation, does NOT replace HTTP liveness checks or `validate_sources.py`, does NOT replace Phase 2B benchmark verification, and does NOT replace deterministic prefill or Trust Magnitude math.
-- **Strict Budget Bounding:** Enforces local and CI spend limits against a \$5.00/month account envelope.
-- **Real Luna Handoff:** If confidence is below 0.75, an outcome is uncertain, the budget is exhausted, or credentials are unset, the runner outputs a structured fallback packet for `worker-luna`. Luna is an actual reasoning agent; a fallback is a bounded handoff packet for Luna, never a fake assertion that Luna ran.
+- **One Switch, No Dollar Cap:** Live Jev advice is allowed, including for upstream decisions (founder ruling 2026-11-30, DEF-3: "use jev or dont"). One on/off switch per surface decides whether Jev is used; there is no monthly dollar envelope. See [The switch](#the-switch).
+- **Real Luna Handoff:** If confidence is below 0.75, an outcome is uncertain, the per-run call ceiling is reached, Jev fails, or credentials are unset, the runner outputs a structured fallback packet for `worker-luna`. Luna is an actual reasoning agent; a fallback is a bounded handoff packet for Luna, never a fake assertion that Luna ran.
 
 ## One-Minute Quickstart (Offline / $0 Spend)
 
@@ -28,7 +28,7 @@ This writes an evaluation report to `generated-output/jev/report.json`.
 
 ### Consuming the Luna Handoff
 
-The advisory runner does NOT launch an agent, invoke external processes, or spawn sub-agents. When running offline (default), or when live confidence falls below 0.75, or budget/Flash quota is exhausted, each evaluated item includes an actionable handoff under `.fallback`:
+The advisory runner does NOT launch an agent, invoke external processes, or spawn sub-agents. When running offline (default), or when live confidence falls below 0.75, or the per-run call ceiling is reached, or Jev is unavailable, each evaluated item includes an actionable handoff under `.fallback`:
 
 ```json
 {
@@ -65,32 +65,49 @@ Data from official TypeSafe System One documentation (`https://api.typesafe.ai/v
 - **Model:** Pinned to `jev-1.13.0`.
 - **Pricing:** \$0.042 per million input tokens; output tokens are free.
 - **Context Maximum:** 64,000 input tokens per request.
-- **Reservation Floor:** \$0.003 reserved atomically per attempt (conservative upper bound covering the 64k token ceiling).
+- **Per-Attempt Estimate:** \$0.003 recorded atomically in the local usage ledger per attempt (conservative upper bound covering the 64k token ceiling). Accounting only, not a cap.
 - **Request Bounds:** Size <= 12,000 UTF-8 bytes; at most 3 Choice questions per request; response <= 128 KB; ~10-second timeout.
 - **Deterministic Explanations:** Only routing rationale and probabilities are emitted; no invented generic names or synthetic evidence rows.
 - *Note:* Official docs and pricing numbers represent snapshot estimates, not measured cost savings.
 
-## Budget Allocation & Spend Controls
+## The switch
 
-The \$5.00/month provider envelope is allocated across two distinct lanes:
+Live Jev advice is **use Jev or don't**. Each surface has one on/off switch. Off is the default, so live advice stays opt-in. Live use is allowed by the founder ruling above; turning it on needs no init step and is not limited by any dollar budget.
 
-| Lane | Monthly Budget | Cap Mechanic | Max Calls |
-|---|---|---|---|
-| **CI (GitHub Actions)** | \$3.60 / month | Run-history gate (max 60 runs/month) | 20 calls / run (\$0.06 limit) |
-| **Local Developer** | \$0.50 / month | Local state ledger (`.gaia/jev`) | 20 calls / run |
-| **Unallocated Buffer** | \$0.90 / month | Margin against provider-side drift | — |
+| Surface | On (use Jev) | Off (normal route, default) |
+|---|---|---|
+| Advisory runner, all six modes incl. `upstream` (`scripts/jev_advisory.py`) | `--live` | omit `--live` |
+| Curation assessment (`gaia dev assess`) | `--jev live` | `--jev off` (or `--jev offline`: cached answers only) |
+| CI, scheduled runs (`jev-advisory.yml`) | repository variable `GAIA_JEV_ENABLED=true` | variable unset or not `true` |
+| CI, manual run (`jev-advisory.yml`) | `live: true` input | `live: false` input |
 
-### CI Budget Gate (`scripts/jev_ci_budget.py`)
-- CI spend is bounded by GitHub Actions workflow run history, **not** cache keys.
-- Fails closed on any API error, malformed JSON, missing current run, or month mismatch.
-- Re-runs (`run_attempt > 1`) are strictly forbidden from paid execution.
+When the switch is off, or Jev is unavailable or fails (no `TYPESAFE_API_KEY`, network or HTTP error, invalid or low-confidence answer, call ceiling reached, run ceiling reached in CI), the normal route runs unchanged: the runner emits its `worker-luna` fallback packet and `gaia dev assess` keeps its semantic principles `unknown`. Jev stays advisory either way. It never decides L4 topology, evidence, Trust Magnitude, rank or Origin, and every human and founder gate is unchanged.
+
+## Call bounds (runaway guards)
+
+There is no monthly dollar envelope. These count-based bounds remain only to stop a runaway loop:
+
+| Bound | Where | Value |
+|---|---|---|
+| Per-run call ceiling | `JevClient(maxCalls=...)`, runner `--max-calls` | at most 20 calls per process (CI: 10 per advisory step; `gaia dev assess`: 2) |
+| CI run ceiling | `scripts/jev_ci_budget.py` | more than 60 workflow runs in a UTC month fall back to dry-run (the weekly schedule uses about 5) |
+| No live CI reruns | `scripts/jev_ci_budget.py` | `run_attempt > 1` never calls Jev live |
+| Request and response limits | `src/gaia_cli/jev.py` | 12,000-byte requests, 3 questions, 128 KB responses, ~10 s timeout |
+
+### Usage ledger
+
+Live calls record attempts, successes, and estimated cost per UTC month in `<state-dir>/budget.json` (default `.gaia/jev`). The ledger is accounting, not a cap: no amount recorded in it stops a call, and a live call creates the current month's entry itself (`--init-budget` remains as an optional way to pre-create it). One integrity rule stays: a corrupt ledger is never overwritten, so live calls fall back with reason `budget_corrupt` until an operator repairs or removes it.
+
+### CI run ceiling (`scripts/jev_ci_budget.py`)
+- The run count comes from GitHub Actions workflow run history, **not** cache keys.
+- Fails closed (dry-run) on any API error, malformed JSON, missing current run, or month mismatch.
+- Re-runs (`run_attempt > 1`) never make live calls.
 - Workflows serialize globally (`concurrency: group: jev-advisory-lane, cancel-in-progress: false`).
 - Default-branch only (`main`); no pull request triggers.
 
-### Known Spend Limitations
-- **External usage:** Spend on the same API key from third-party tools or separate repositories cannot be observed by this repository's run history. We have not inspected provider hard-limit documentation; configure account spend caps in your provider account settings if supported by the provider, rather than assuming provider dashboard hard enforcement.
+### Known limitations
 - **Run-history deletion:** Deleting workflow run history in GitHub Actions resets the run counter. Enforce strict repository administrative permissions.
-- **Multiple Local Ledgers / Worktrees:** Separate git checkouts or worktrees maintain independent local state directories (`.gaia/jev`) by default and do not automatically aggregate spend counters. Operators working across multiple worktrees should specify a single shared directory using `--state-dir` (for example, `--state-dir ~/.gaia/jev`) to maintain a unified local budget ledger.
+- **Multiple Local Ledgers / Worktrees:** Separate git checkouts or worktrees keep independent usage ledgers (`.gaia/jev`) by default. To see combined usage across worktrees, point them at one shared directory with `--state-dir` (for example, `--state-dir ~/.gaia/jev`).
 
 ## Setup and Credentials
 
@@ -101,8 +118,8 @@ The \$5.00/month provider envelope is allocated across two distinct lanes:
    - Name: `TYPESAFE_API_KEY`.
    - Value: Paste the API key.
    - *Via GitHub CLI:* `gh secret set TYPESAFE_API_KEY` (reads key securely from stdin; never pass secrets in shell arguments or commit them).
-2. **Repository Variable (Optional for Scheduled Runs):**
-   - In **Settings** > **Secrets and variables** > **Actions** > **Variables**, add `GAIA_JEV_ENABLED=true` to enable weekly scheduled live runs. By default, scheduled runs execute in dry-run mode.
+2. **Repository Variable (the CI switch for scheduled runs):**
+   - In **Settings** > **Secrets and variables** > **Actions** > **Variables**, add `GAIA_JEV_ENABLED=true` to use Jev in weekly scheduled runs. Remove it (or set any other value) to switch back to the normal dry-run route. By default, scheduled runs execute in dry-run mode.
 3. **Manual Trigger:**
    - Under GitHub Actions, select the **Jev Advisory Lane** workflow.
    - Click **Run workflow**, set `live: true`, and launch on `main`.
@@ -118,16 +135,13 @@ set +x; source .gaia/jev/local.env  # In bash
 # Alternatively, prompt securely without saving secrets into your shell history:
 read -rs TYPESAFE_API_KEY; export TYPESAFE_API_KEY
 
-# 1. Initialize the monthly budget ledger (required before first live call)
-python scripts/jev_advisory.py --mode mapping --init-budget
-
-# 2. Run advisory in offline/dry-run mode (default, $0 spend)
+# 1. Run advisory in offline/dry-run mode (default, $0 spend): the normal route
 python scripts/jev_advisory.py --mode mapping --input tests/fixtures/discovery-packet-v2-valid.json
 
-# 3. Run advisory in live mode (requires initialized budget and key; add --live)
+# 2. Use Jev: add --live (requires the key)
 python scripts/jev_advisory.py --mode mapping --input tests/fixtures/discovery-packet-v2-valid.json --live
 ```
-By default, all commands execute in offline / dry-run mode ($0 spend). No network calls occur unless `--live` is explicitly passed, `TYPESAFE_API_KEY` is present in the environment, and a valid budget ledger exists. The runner does not automatically load credential files; operators must explicitly export or source their credentials into the process environment.
+By default, all commands execute in offline / dry-run mode ($0 spend). No network calls occur unless `--live` is explicitly passed and `TYPESAFE_API_KEY` is present in the environment. The runner does not automatically load credential files; operators must explicitly export or source their credentials into the process environment.
 
 ## Integration Matrix: 6 Modes & 8 Skills
 
@@ -144,7 +158,7 @@ The advisory runner provides 6 operational modes integrated across 8 Gaia skills
 
 ## Runner Modes & Commands
 
-All commands run offline by default ($0 spend). To enable live TypeSafe API calls, add `--live` (requires `TYPESAFE_API_KEY` and initialized budget).
+All commands run offline by default ($0 spend). To use Jev, add `--live` (requires `TYPESAFE_API_KEY`).
 
 ```bash
 # 1. Mapping — Evaluate candidate against generic shortlist (offline default)

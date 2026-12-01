@@ -1,7 +1,12 @@
 """Shared safe Jev HTTP client implementation for TypeSafe System One evaluation.
 
-Pinned to model `jev-1.13.0` with conservative budget reservation, atomic local
-ledgers, offline-safe operations, and strict validation.
+Pinned to model `jev-1.13.0` with a per-run call ceiling, an atomic local usage
+ledger, offline-safe operations, and strict validation.
+
+Live use is one switch: ``live=True`` uses Jev, ``live=False`` (the default)
+does not. There is no monthly dollar cap (founder ruling 2026-11-30, DEF-3:
+"use jev or dont"). Whenever Jev is off, unavailable, or fails, ``evaluate``
+returns a fallback packet so the caller's normal non-Jev route runs.
 """
 
 from __future__ import annotations
@@ -35,10 +40,12 @@ PINNED_MODEL = "jev-1.13.0"
 DEFAULT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 
 PRICE_PER_INPUT_TOKEN = 0.042 / 1_000_000  # $0.000000042 per input token
-RESERVATION_AMOUNT_USD = 0.003             # Conservative per-attempt envelope
+# Conservative per-attempt cost estimate recorded in the usage ledger.
+# Accounting only: it never blocks a call.
+RESERVATION_AMOUNT_USD = 0.003
 
-DEFAULT_MONTHLY_LIMIT_USD = 0.5
-MAX_MONTHLY_LIMIT_USD = 5.0
+# Per-run call ceiling (runaway guard): one JevClient makes at most this many
+# HTTP attempts. Kept on purpose; it is a call count, not a dollar envelope.
 DEFAULT_MAX_CALLS = 20
 MAX_ALLOWED_CALLS = 20
 
@@ -74,7 +81,7 @@ def _isValidMonthKey(monthKey: Any) -> bool:
 
 
 def _validateBudgetEntry(entry: Any) -> Tuple[bool, Optional[str]]:
-    """Validate a single month entry in the budget ledger strictly."""
+    """Validate a single month entry in the usage ledger strictly."""
     if not isinstance(entry, dict):
         return False, "budget entry must be a dictionary"
     if set(entry.keys()) != set(REQUIRED_BUDGET_KEYS):
@@ -128,7 +135,7 @@ def _validateBudgetEntry(entry: Any) -> Tuple[bool, Optional[str]]:
 
 
 def _validateBudgetLedger(data: Any) -> Tuple[bool, Optional[str]]:
-    """Validate all entries in the budget ledger dictionary."""
+    """Validate all entries in the usage ledger dictionary."""
     if not isinstance(data, dict):
         return False, "budget ledger must be a dictionary"
     for mKey, entry in data.items():
@@ -429,7 +436,6 @@ class JevClient:
         *,
         live: bool = False,
         maxCalls: int = DEFAULT_MAX_CALLS,
-        monthlyLimitUsd: float = DEFAULT_MONTHLY_LIMIT_USD,
         transport: Optional[Any] = None,
     ):
         if not isinstance(stateDir, (str, Path)):
@@ -444,24 +450,17 @@ class JevClient:
             raise ValueError(f"maxCalls must be an integer between 0 and {MAX_ALLOWED_CALLS}, got {maxCalls!r}")
         self.maxCalls = maxCalls
 
-        if isinstance(monthlyLimitUsd, bool) or not isinstance(monthlyLimitUsd, (int, float)):
-            raise ValueError(
-                f"monthlyLimitUsd must be a finite number between 0.0 and {MAX_MONTHLY_LIMIT_USD}, got {monthlyLimitUsd!r}"
-            )
-        monthly_limit_float = float(monthlyLimitUsd)
-        if not math.isfinite(monthly_limit_float) or not (0.0 <= monthly_limit_float <= MAX_MONTHLY_LIMIT_USD):
-            raise ValueError(
-                f"monthlyLimitUsd must be a finite number between 0.0 and {MAX_MONTHLY_LIMIT_USD}, got {monthlyLimitUsd!r}"
-            )
-        self.monthlyLimitUsd = monthly_limit_float
-
         if transport is not None and not callable(transport):
             raise TypeError("transport must be callable or None")
         self.transport = transport
         self._process_calls = 0
 
     def initializeBudget(self) -> dict:
-        """Create missing current UTC-month entry ONLY in ledger. Safe offline, never overwrite corrupt ledger."""
+        """Create the current UTC-month entry in the usage ledger if it is missing.
+
+        Optional: a live call creates the entry itself. Kept for the
+        ``--init-budget`` flag. Safe offline; never overwrites a corrupt ledger.
+        """
         self.state_dir.mkdir(parents=True, exist_ok=True)
         budget_file = self.state_dir / "budget.json"
         lock_file = self.state_dir / "jev.lock"
@@ -638,61 +637,50 @@ class JevClient:
                 reserved_usd=0.0,
             )
 
-        # Budget verification & atomic reservation BEFORE HTTP call
+        # Per-run call ceiling (runaway guard). The switch alone decides whether
+        # Jev is used; this only stops one run from making unbounded calls.
+        if self._process_calls >= self.maxCalls:
+            return _fallback_result(
+                reason="max_calls_exceeded",
+                instruction=f"Evaluate state with questions using worker-luna reasoning (process call limit of {self.maxCalls} reached).",
+                reserved_usd=0.0,
+            )
+
+        # Usage accounting BEFORE the HTTP call. The ledger records attempts
+        # and estimated cost; it is not a spending cap. The current month's
+        # entry is created on first use, so no separate init step is needed.
         budget_file = self.state_dir / "budget.json"
         lock_file = self.state_dir / "jev.lock"
         month_key = _current_utc_month()
 
         try:
             with _FileLock(lock_file):
-                if not budget_file.exists():
-                    return _fallback_result(
-                        reason="budget_uninitialized",
-                        instruction="Evaluate state with questions using worker-luna reasoning (budget ledger uninitialized).",
-                        reserved_usd=0.0,
-                    )
+                if budget_file.exists():
+                    try:
+                        budget_data = _read_bounded_json(budget_file, MAX_BUDGET_FILE_BYTES)
+                    except Exception:
+                        return _fallback_result(
+                            reason="budget_corrupt",
+                            instruction="Evaluate state with questions using worker-luna reasoning (usage ledger is corrupt).",
+                            reserved_usd=0.0,
+                        )
 
-                try:
-                    budget_data = _read_bounded_json(budget_file, MAX_BUDGET_FILE_BYTES)
-                except Exception:
-                    return _fallback_result(
-                        reason="budget_corrupt",
-                        instruction="Evaluate state with questions using worker-luna reasoning (budget ledger is corrupt).",
-                        reserved_usd=0.0,
-                    )
+                    valid_ledger, _ = _validateBudgetLedger(budget_data)
+                    if not valid_ledger:
+                        return _fallback_result(
+                            reason="budget_corrupt",
+                            instruction="Evaluate state with questions using worker-luna reasoning (usage ledger is corrupt).",
+                            reserved_usd=0.0,
+                        )
+                else:
+                    budget_data = {}
 
-                valid_ledger, _ = _validateBudgetLedger(budget_data)
-                if not valid_ledger:
-                    return _fallback_result(
-                        reason="budget_corrupt",
-                        instruction="Evaluate state with questions using worker-luna reasoning (budget ledger is corrupt).",
-                        reserved_usd=0.0,
-                    )
-
-                if month_key not in budget_data:
-                    return _fallback_result(
-                        reason="budget_uninitialized",
-                        instruction=f"Evaluate state with questions using worker-luna reasoning (budget missing for '{month_key}').",
-                        reserved_usd=0.0,
-                    )
-
-                entry = budget_data[month_key]
+                entry = budget_data.setdefault(
+                    month_key,
+                    {"reserved_usd": 0.0, "spent_usd": 0.0, "attempts": 0, "successes": 0},
+                )
                 current_reserved = float(entry["reserved_usd"])
                 current_attempts = int(entry["attempts"])
-
-                if current_reserved + RESERVATION_AMOUNT_USD > self.monthlyLimitUsd + 1e-9:
-                    return _fallback_result(
-                        reason="budget_exceeded",
-                        instruction="Evaluate state with questions using worker-luna reasoning (monthly envelope reached).",
-                        reserved_usd=0.0,
-                    )
-
-                if self._process_calls >= self.maxCalls:
-                    return _fallback_result(
-                        reason="max_calls_exceeded",
-                        instruction=f"Evaluate state with questions using worker-luna reasoning (process call limit of {self.maxCalls} reached).",
-                        reserved_usd=0.0,
-                    )
 
                 entry["reserved_usd"] = round(current_reserved + RESERVATION_AMOUNT_USD, 6)
                 entry["attempts"] = current_attempts + 1
@@ -702,7 +690,7 @@ class JevClient:
                 except (OSError, PermissionError):
                     return _fallback_result(
                         reason="budget_write_failed",
-                        instruction="Evaluate state with questions using worker-luna reasoning (budget ledger write failed).",
+                        instruction="Evaluate state with questions using worker-luna reasoning (usage ledger write failed).",
                         reserved_usd=0.0,
                     )
                 self._process_calls += 1

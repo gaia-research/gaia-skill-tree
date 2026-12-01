@@ -21,7 +21,7 @@ A run is not a completed `/gaia-meta-sweep` unless all of the following are true
 1. **Whole-tree coverage:** every in-scope post-ingest named skill and generic node is accounted for. Default `scope=all` means the complete canonical tree.
 2. **All 13 deterministic audit dimensions ran:** no Jev or model pass substitutes for these checks.
 3. **Evidence / Trust / rank appraisal ran:** current evidence inventories are re-appraised with Gaia's deterministic Trust Magnitude machinery; current rank is compared with evidence-backed eligibility; Origin / Champion implications are surfaced.
-4. **Semantic review ran where meaning matters:** use Jev as the cheap semantic reviewer for evidence relevance, generic scope, mapping coherence, and structural hypotheses. Low-confidence, exhausted-budget, or consequential cases go to Luna. Semantic models never set TM, grades, stars, Origin, or Champion directly.
+4. **Semantic review ran where meaning matters:** use Jev as the cheap semantic reviewer for evidence relevance, generic scope, mapping coherence, and structural hypotheses. Low-confidence, call-ceiling, or consequential cases go to Luna. Semantic models never set TM, grades, stars, Origin, or Champion directly.
 5. **Structural delta was considered:** inspect fusion candidates, overly broad / narrow generics, missing generic anchors, and stale mappings.
 6. **Findings were adversarially verified:** the verification phase must receive the complete deduplicated finding set.
 7. **Coverage is reported:** the final artifact states named-skill count, generic-node count, evidence rows appraised, Jev calls / fallbacks, findings by dimension, and proposed rank / Origin / Champion / structural deltas.
@@ -330,7 +330,7 @@ python scripts/jev_advisory.py --mode meta --collect-repo --offset 0
 python scripts/jev_advisory.py --mode evidence --input <evidence-shard.json>
 ```
 
-Add `--live` only when credentials and the budget ledger permit it. A semantic lane that falls back counts as covered only after Luna actually reviews the emitted packet.
+Add `--live` to use Jev (allowed; needs `TYPESAFE_API_KEY`); omit it for the normal fallback route. There is no monthly dollar cap. A semantic lane that falls back counts as covered only after Luna actually reviews the emitted packet.
 
 **Division of authority:**
 
