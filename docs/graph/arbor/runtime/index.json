@@ -271,6 +271,12 @@
       "behavioralSha256": "adcfd7878624974bbef37fc9aa1fb6383c05622fdda9bc1bb20360d5f4dfd57f",
       "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
       "id": "obra/verification-before-completion"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "c6ebc07986206479c7f01430eb0f05200e6df9ee7b65792635a661ece50e4553",
+      "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+      "id": "t3dotgg/sol-loop"
     }
   ]
 }

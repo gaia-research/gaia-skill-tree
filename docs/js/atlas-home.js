@@ -64,7 +64,8 @@
         const from = edge.pair.from.id;
         const to = edge.pair.to.id;
         const safe = open(from) && open(to);
-        return { from: from, to: to, fromOpen: open(from), toOpen: open(to), rel: edge.relation, claim: edge.support || '', cond: safe ? (edge.conditions || '') : 'Conditions withheld: one of these subjects is not yet named.' };
+        const ev = A.edgeEvidence(edge);
+        return { obs: ev.obs, evidence: ev.label, from: from, to: to, fromOpen: open(from), toOpen: open(to), rel: edge.relation, claim: edge.support || '', cond: safe ? (edge.conditions || '') : 'Conditions withheld: one of these subjects is not yet named.' };
       });
       const coverage = parts[3].coverage || {};
       // The skill both lenses are shown reading: the first named subject of a declared relation.
@@ -73,6 +74,7 @@
         reg: reg,
         subjects: subjects,
         relations: relations,
+        relationsObserved: relations.filter(function (r) { return r.obs > 0; }).length,
         pairsEvaluated: coverage.pairsEvaluated || 0,
         example: exampleId ? reg.byId[exampleId] || null : null,
         exampleRelations: relations.filter(function (r) { return r.from === exampleId || r.to === exampleId; }).length,
@@ -309,9 +311,9 @@
           <div class="section-head">
             <div>
               <h2 class="h2" id="rel-h">Declared relations</h2>
-              <p class="body">A declared relation is a source-backed hypothesis with stated conditions. It is not an observation and it never earns a stamp. ${state.relations.length === 1 ? 'There is one on record.' : 'There are ' + state.relations.length + ' on record.'}</p>
+              <p class="body">A declared relation is a source-backed hypothesis with stated conditions. It is not an observation and it never earns a stamp. ${state.relations.length === 1 ? 'There is one on record.' : 'There are ' + state.relations.length + ' on record.'}${state.relationsObserved ? ' ' + state.relationsObserved + (state.relationsObserved === 1 ? ' has' : ' have') + ' been observed and read under governance.' : ''}</p>
             </div>
-            <span class="proto-tag">Real records · expert-declared · unmeasured</span>
+            <span class="proto-tag">${state.relationsObserved ? 'Real records · expert-declared · ' + state.relationsObserved + ' observed' : 'Real records · expert-declared · unmeasured'}</span>
           </div>
           <div>${state.relations.map(function (r) {
             return html`<div class="rel-row">
@@ -321,7 +323,7 @@
                 <span class="hud rel-kind">${r.rel}</span>
               </div>
               ${subjectName(r.to, r.toOpen)}
-              <div class="stack gap-1"><p class="small">${r.cond}</p><span class="hud">claim · ${r.claim}</span></div>
+              <div class="stack gap-1"><p class="small">${r.cond}</p><span class="hud">claim · ${r.claim}${r.obs ? ' · ' + r.evidence : ''}</span></div>
             </div>`;
           })}</div>
         </div>

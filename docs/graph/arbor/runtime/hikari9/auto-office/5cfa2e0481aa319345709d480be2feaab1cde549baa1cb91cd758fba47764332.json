@@ -10,7 +10,7 @@
       "status": "immutable-ref"
     }
   },
-  "inputDigest": "44b48cf22e771b96d264002e83f8a064e83ce2ec591d3c90f82689b18a734470",
+  "inputDigest": "ef37f3a0978ebe72d287697f5a057c67617dc73a51a6c4547f528b31f058c6c4",
   "lenses": {
     "claims": {
       "profile": {
@@ -55,9 +55,73 @@
       "status": "absent-no-accepted-record"
     },
     "interactions": {
-      "edges": [],
-      "sourceDigest": null,
-      "status": "absent-no-accepted-record"
+      "edges": [
+        {
+          "authority": {
+            "actor": "hikari9 and t3dotgg - canonical skill owners (primary attribution). Supporting author: Claude Sonnet 5.5 (claude-sonnet-5-5, high effort), Claude Code session 01Pf3WXzMJsQnvPjAD7ohayj, who read both skills and drafted the claims and wording. Project governance (the founder) is named separately and did not write or review the wording.",
+            "basis": "Evidence tier: source-declared (projected support: expert-declared); not benchmark-observed; not governed-interpreted. Read t3dotgg/tstack@11e37a74d0a6868c121cd0910ab2b3bd9873b92a:skills/sol-loop/SKILL.md lines 12-13, 15-25, 82-90 (sha256 1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10) and Hikari9/auto-office@68f42782e5a4c6a5ab4877c23bc46563a980b0b4:docs/review-convergence.md lines 45 and 212 (sha256 4de8cc08bbeff8db7158549caa5d9fd19631d2fbe53ba2119fa3f489bf3c545c) and SKILL.md line 24 (sha256 037076865f0e7e77cf0514b728b8aaa6c31445888a63b75427c6a6fc9efd6677). Note: the canonical link for hikari9/auto-office pins da6aa9a93dbab98c03d2fbb3593f994acf85d7a7, 1,065 commits older than the bytes read here. The hypotheses were pre-registered (H4 and H1) in gaia-research PR 346, scripts/arbor-pair-bench/protocol/PROTOCOL.md, before any trial; this record formalizes them after the observations, so declaration-first ordering is not met in record time and is flagged for the curator."
+          },
+          "conditions": "A person runs an Auto Office lifecycle on a small local branch with a written spec and the default 3-round convergence cap, and pins GPT Sol (codex gpt-6.2-sol, high) as the lane reviewer. Not claimed for other reviewers, other caps, security-sensitive lanes, or end states that merge.",
+          "declarationSource": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9",
+          "edgeKey": "218cfffcd6cd41caf86c51e154bee55d511c78a692aa92a864fb5ec46b27479d",
+          "interpretationSource": null,
+          "observationSources": [],
+          "pair": {
+            "from": {
+              "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+              "id": "hikari9/auto-office"
+            },
+            "to": {
+              "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+              "id": "t3dotgg/sol-loop"
+            }
+          },
+          "pairApplicable": true,
+          "relation": "conflicts",
+          "schema": "gaia.arbor-edge/v1",
+          "structuralOverlap": "not-evaluated",
+          "support": "expert-declared",
+          "target": {
+            "claimId": "sol-as-office-lane-reviewer-conflicts",
+            "declarationSha256": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9"
+          }
+        },
+        {
+          "authority": {
+            "actor": "project owner (mbtiongson1)",
+            "basis": "Human curator ruling of 2026-12-01 (local date), given in the Claude Code session that ran the independent benchmark, after the owner read its frozen conclusions (gaia-research pull request 348). In the owner's words: \"Accepted as Tie + tiny gain, unproven and honestly not worth it. Keep Auto Office as is, no need for a fuse with sol loop.\" and \"post the interesting findings in Arbor, and additional analysis discovered during runs for future studies.\" The text of this record was prepared by an agent (Claude Fable 5.2) from that ruling and from the pre-registered decision rule; the agent is not the interpreting authority. The support value is the one the pre-registered rule selects; no threshold was chosen after any result existed. The owner reviews this record at the pull-request preview gate before it reaches main."
+          },
+          "conditions": "Auto Office has already run its single independent convergence review to APPROVED on a local branch, and Sol Loop then reviews the composed diff against the same written spec. Not claimed for changes touching security, permissions, auth, data loss or state/concurrency, where Sol Loop extends its own budget.",
+          "declarationSource": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9",
+          "edgeKey": "768744ac65cb507b089220508247a9d28247c1ab06dc29dabbd10c321ea5aeb8",
+          "interpretationSource": "96b55bbb08e6d74b23f7178b01534e7499e32f27bcce2ac56398ff4cfbb8d5b5",
+          "observationSources": [
+            "2b6bb9607ac00856dff02f370de4af62d12adfd092d8581c14ec382b3f1ec549",
+            "6c33947233004ed76aa5002f59ee34bca8c1e94f6a871128059da47ac224459c"
+          ],
+          "pair": {
+            "from": {
+              "contentSha256": "5cfa2e0481aa319345709d480be2feaab1cde549baa1cb91cd758fba47764332",
+              "id": "hikari9/auto-office"
+            },
+            "to": {
+              "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+              "id": "t3dotgg/sol-loop"
+            }
+          },
+          "pairApplicable": true,
+          "relation": "duplicates",
+          "schema": "gaia.arbor-edge/v1",
+          "structuralOverlap": "not-evaluated",
+          "support": "inconclusive",
+          "target": {
+            "claimId": "sol-loop-after-office-review-overlaps",
+            "declarationSha256": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9"
+          }
+        }
+      ],
+      "sourceDigest": "367f912334e366a15108d47c55baa02c4988155506094a65460b0ed4fcdab0a8",
+      "status": "present"
     }
   },
   "schema": "gaia.arbor-runtime/v1",

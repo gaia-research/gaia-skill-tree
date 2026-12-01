@@ -65,7 +65,9 @@
         const other = edge.pair.from.id === id ? edge.pair.to.id : edge.pair.from.id;
         const otherSkill = reg.byId[other];
         const open = !!otherSkill && !otherSkill.redacted;
+        const ev = A.edgeEvidence(edge);
         return {
+          obs: ev.obs, evidence: ev.label, readHref: open ? ev.href : '',
           from: edge.pair.from.id === id || open ? edge.pair.from.id : 'Classified subject',
           to: edge.pair.to.id === id || open ? edge.pair.to.id : 'Classified subject',
           rel: edge.relation, claim: edge.support || '',
@@ -287,6 +289,7 @@
     const instruction = applicability.instruction || {};
     const claims = lensState(lenses.claims) ? ((lenses.claims.profile || {}).claims || []).length : 0;
     const relations = state.relations;
+    const observed = relations.filter(function (r) { return r.obs > 0; }).length;
     const row = function (name, present, word, note) {
       return html`<div><span>${name}</span><span class="state ${present ? 'present' : ''}">${word}</span><span class="${note.mono ? 'hud lens-mono' : 'fine'}">${note.text}</span></div>`;
     };
@@ -299,17 +302,18 @@
             ${row('Instruction baseline', !!instruction.status, String(instruction.status || 'unknown').replace(/-/g, ' '), { text: instruction.status ? 'The instructions have a recorded baseline.' : 'No baseline is recorded.' })}
             ${row('Claims', claims > 0, claims > 0 ? 'present' : 'absent', { text: claims > 0 ? claims + (claims === 1 ? ' source-declared claim, unmeasured.' : ' source-declared claims, unmeasured.') : 'No accepted claims record.' })}
             ${row('Hell-Heaven', lensState(lenses.hellHeaven), lensState(lenses.hellHeaven) ? 'present' : 'absent', { text: lensState(lenses.hellHeaven) ? 'An accepted record exists.' : 'No accepted record. Not measured, which is not the same as safe.' })}
-            ${row('Interactions', relations.length > 0, relations.length ? 'present' : 'none', { text: relations.length ? relations.length + (relations.length === 1 ? ' declared relation, unmeasured' : ' declared relations, unmeasured') : 'No relation declared.' })}
+            ${row('Interactions', relations.length > 0, relations.length ? 'present' : 'none', { text: relations.length ? relations.length + (relations.length === 1 ? ' declared relation, ' : ' declared relations, ') + (observed ? observed + ' observed' : 'unmeasured') : 'No relation declared.' })}
           </div>
         </section>
 
         <section class="blk" aria-labelledby="rel-h">
-          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">expert-declared · unmeasured</span></div>
+          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">${observed ? 'expert-declared · ' + observed + ' observed' : 'expert-declared · unmeasured'}</span></div>
           ${relations.length ? html`<div class="stack gap-2">${relations.map(function (r) {
             return html`<div class="rel-card">
               <div class="row gap-2 wrapx"><span class="slug">${r.from}</span><span class="state">${r.rel}</span><span class="slug">${r.to}</span></div>
               <p class="small">${r.cond}</p>
-              <span class="hud">claim · ${r.claim} · never grants a stamp</span>
+              <span class="hud">claim · ${r.claim} · ${r.evidence} · never grants a stamp</span>
+              ${r.readHref ? html`<a class="fine" href="${r.readHref}" rel="noopener">Read the governed interpretation and what was measured</a>` : ''}
             </div>`;
           })}</div>` : html`<p class="small">No relation is declared for this skill. Absence means not evaluated.</p>`}
         </section>
