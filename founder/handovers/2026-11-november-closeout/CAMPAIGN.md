@@ -941,6 +941,10 @@ Self-attestation, repo, peer-review, arxiv: don't count.
 
 **Lead plan.** One cli/ PR: a single predicate used by the calibrate pre-flight (4★+ raise refused with the evidence command to run) and the Steward drift sensor's target (a grade-A/S record failing it targets 3★, so K-Dense is not drift); META §2.4 and the dev-calibrate playbook document it; impact proof (0 of 52 non-frozen 4★+ affected; K-Dense targets 3★). #2606's "narrowed" tolerance stays as a general rule.
 
+### Lead action 2026-12-01 ~20:35 PST — commit-pinned install hotfix
+
+Side-agent note (forwarded by the founder): commit-pinned skills fail to install; consider splitting the installer fix out of #2609. Lead verified on `origin/main`: `_clone_repo` passes the ref to `git clone -b`, which accepts only branches/tags; **54 named records on main are commit-pinned** (heygen-com 19, emilkowalski 12, t3dotgg 10, garrytan 4, …) and cannot install. Lead also found a defect in #2609's version: it shares one checkout per repository, and `garrytan/gbrain` (4 pinned, 66 branch) and `heygen-com/hyperframes` (19 pinned, 1 branch) mix both styles, so a pinned install would detach the checkout and break the next branch-linked `git pull`. Hotfix **#2611** (draft, base `main`, merge is the founder's call): pinned links shallow-fetch into their own `<owner>/<repo>@<sha12>` folder, never pulled; real-git regression tests fail on main and pass with the fix; install suites 124 passed. #2609 will be aligned to this design after its review. Pi review of #2611 queued.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
