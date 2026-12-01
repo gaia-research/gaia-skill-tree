@@ -267,6 +267,7 @@ MUTATING_DEV_COMMANDS = frozenset(
         "reclassify",
         "update-named",
         "add-nested-suite-members",
+        "remove-nested-suite-members",
         "timeline",
         "rm",
         "verify",
@@ -4405,6 +4406,9 @@ def main():
         elif dev_cmd == "add-nested-suite-members":
             from gaia_cli.commands.dev.nestedSuite import addNestedSuiteMembersCommand
             return addNestedSuiteMembersCommand(args)
+        elif dev_cmd == "remove-nested-suite-members":
+            from gaia_cli.commands.dev.nestedSuite import removeNestedSuiteMembersCommand
+            return removeNestedSuiteMembersCommand(args)
         elif dev_cmd == "timeline":
             meta_timeline_command(args)
         elif dev_cmd == "evidence":

@@ -52,7 +52,7 @@ def test_steward_keeps_complete_reference_behind_short_overviews():
 
 def test_disclosure_enhances_all_tables_without_inferred_commands():
     html, _ = steward_rows()
-    assert len(re.findall(r'<table class="flag-table"', html)) == 31
+    assert len(re.findall(r'<table class="flag-table"', html)) == 33
     assert "document.querySelectorAll('.flag-table').forEach" in html
     assert "document.createElement('details')" in html
     assert "document.createElement('summary')" in html
