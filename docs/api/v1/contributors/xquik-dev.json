@@ -1,0 +1,36 @@
+{
+  "handle": "xquik-dev",
+  "namedSkills": [
+    {
+      "id": "xquik-dev/hermes-tweet",
+      "name": "Hermes Tweet",
+      "level": "2★",
+      "trustMagnitude": 42.47,
+      "overallTrustGrade": "C",
+      "fusionScore": 200.0,
+      "contributor": "xquik-dev",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
+      },
+      "genericSkillRef": "x-twitter-automation"
+    }
+  ],
+  "namedSkillsCount": 1,
+  "topSkill": {
+    "id": "xquik-dev/hermes-tweet",
+    "level": "2★",
+    "trustMagnitude": 42.47
+  },
+  "prestigeScore": 42.47,
+  "gradeDistribution": {
+    "C": 1
+  },
+  "_links": {
+    "self": "/api/v1/contributors/xquik-dev.json",
+    "list": "/api/v1/contributors/index.json"
+  }
+}
