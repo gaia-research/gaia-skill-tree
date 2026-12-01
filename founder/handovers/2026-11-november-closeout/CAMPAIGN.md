@@ -741,6 +741,56 @@ Then:
 
 **Lead reading.** Before #2579 merges, the founder gets a preview link of the regenerated graph; the Lead also looks at it. Work is paused cleanly at the state below.
 
+### Founder ruling 2026-12-01 ~15:05 PST — December 1 packet answers (verbatim)
+
+The founder pasted the packet export after resuming. Stored byte-for-byte in `founder-choices-2026-12-01-packet.json` (this folder). The HOLD-068 page carried no choices.
+
+```json
+{
+  "hold007-008": { "choice": "retain", "note": "" },
+  "hold066": { "choice": "page", "note": "" },
+  "hold017": { "choice": null, "note": "Remove. This is not a skill, its an MCP. Unless it is a skill. If it is a skill, keep at 1 star as a support. If it is not a skill, remove from the repo." },
+  "hold049": { "choice": "rename", "note": "rename, keep history" },
+  "hold055": { "choice": "cli-docs-link", "note": "" },
+  "kdense": { "choice": "recalibrate", "note": "" },
+  "hold082": { "choice": "remove-triage", "note": "" },
+  "champion": { "choice": "retire", "note": "" },
+  "support-skills": { "choice": "unranked", "note": "Support skills hold no ranks, but requires a skill that it supports. Otherwise, remove the skill entirely" },
+  "hold037": { "choice": "rename-keep-archive", "note": "special case, ratify rfc now. Very rare but lineage is accepted if public archive is still reachable (and very high stars in history)" },
+  "pr2573": { "choice": "approve", "note": "" },
+  "def3": { "choice": "ci-on", "note": "" },
+  "hold-001": { "choice": { "A": "registry-only", "B": "remove-record", "C": "apply-now" }, "note": "REMOVE the record" },
+  "hold-003-rename": { "choice": "rename", "note": "" }
+}
+```
+
+Two clarifications, asked by the Lead and answered by the founder (2026-12-01 ~15:10 PST, verbatim option labels chosen):
+
+- On HOLD-037, "What exactly is ratified?" → **"Lineage rule only (Recommended)"**: "A declared rename/successor whose public archive is still reachable counts as ONE source with the archive (higher row kept). The 49.9 suite-component cap applies across the lineage, so obra keeps Origin of verification-before-completion. Capstone ≈169.24 A / 4★. Nothing else in the RFC changes; the rest stays open for Yggdrasil V."
+- On HOLD-049, "How should the link be handled?" → **"Pin last known file (Recommended)"**: "Deeper clone of trailhq/Graft, find the last commit that still had .claude/skills/graft/SKILL.md, set links.github to that pinned blob. Keeps 4★ on a verified concrete file. If no such commit exists, it comes back to you."
+
+**Lead reading (what each answer authorizes; nothing beyond the card text).**
+
+| Card | Authorized action | Route |
+|---|---|---|
+| HOLD-007/008 | No change; both stay 2★ standalone | close the holds |
+| HOLD-066 | No code change. The 46 Awakened records go on the next L4 page, not this closeout; #2261 closes with the epic | close with epic |
+| HOLD-017 | The packet found an MCP prompt in `laravel/boost`, not a SKILL.md. The Lead re-checks upstream HEAD once more; if still no skill file, `gaia dev rm laravel/upgrade-laravel-v13`. If a skill file now exists: keep 1★ and mark support | `review/meta/` |
+| HOLD-049 | Pin the last known Graft SKILL.md blob (`update-named --github-link`), then `gaia dev rename trailhq/graft trailhq/trail-code` with history kept; TM stamp refresh. No commit with the file → back to the founder | `review/meta/` |
+| HOLD-055 | `cli/` PR: `update-named --docs-link` (preflight, timeline, tests). Then `review/meta/` sets `links.docs` to the pinned Space SKILL.md | `cli/` then `review/meta/` |
+| K-Dense | `dev-calibrate` playbook per skill on current TM (C → 2★; B → 3★ only with a verified blob; A → 4★ only if the Unique Origin and usage gates pass; ungraded stays 1★); independent verification | `review/meta/` |
+| HOLD-082 | `gaia dev rm gaiabot/gaia-triage`; regenerate docs and Arbor; show the gaiabot tree and profile result; `mbtiongson1/gaia-triage` and the agent skill stay | `review/meta/` |
+| Champion | Retire META §6.1 (features the Origin holder first, others as variants); rename the term in code comments and in this closeout's report outputs | docs PR |
+| Support skills | Design pass only: a plan listing every affected record (which skill each supports, or removal if none) comes back to the founder **before any write**. The merged ranked/Origin-ineligible state stands until then | plan → founder |
+| HOLD-037 | Lineage rule only (RFC #2567 partly ratified as above). Needs: (1) `cli/` cross-namespace rename fix (contributor, manifest owner; #2592), (2) engine support for a declared lineage with the component cap across it, (3) rename all six to `open-gsd/` with historical attribution and archive evidence kept. Rest of RFC #2567 stays open | `cli/`, then `review/meta/` |
+| #2573 | Lead merges into integration after green CI at the exact head; new 2★ card PNGs then rendered by feature-branch dispatch before #2556 | merge |
+| DEF-3 | #2587 lands as is (learnings phase); **the founder sets the repo variable `GAIA_JEV_ENABLED=true`** | founder action |
+| HOLD-001 | The note "REMOVE the record" governs: `gaia dev rm majiayu000/edge-model-compression`. Decisions A and C fall away with the record; the generic `edge-optimization` evidence is not touched | `review/meta/` |
+| HOLD-003 | Literal rename `jpoutrin/create-plugin` → `jpoutrin/product-forge`: rename, timeline note, `calibrate-trust-magnitude --skill` stamp refresh, regenerated docs and embeddings | `review/meta/` |
+| HOLD-068 | No choices on its page: stays held | — |
+
+Frozen skills are checked before every write and refused if frozen.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
@@ -778,7 +828,7 @@ Expected red on the integration branch until #2579: two `test_public_projection_
 7. Merge #2529 (this record) into the integration; merge main into the integration; run the full suite plus `build_docs --check`; make #2556 green and ready. **#2556 is not merged without the founder.**
 8. **Learnings phase** after the founder lands #2556: DEF-3 #2587 (Jev switch, reviewer PASS, draft into `main`); close #2562 with the epic. Then the Major release via `/gaia-release` (supersedes #2554).
 
-**Waiting on the founder:** the decision packet (`http://127.0.0.1:8765/`, 14 cards plus HOLD-068), the #2579 graph preview, #2573 OG workflow, and #2556.
+**Waiting on the founder:** ~~the decision packet~~ (answered 15:05, recorded above), ~~#2573~~ (approved), the #2579 graph preview, the support-skill unranked plan, the `GAIA_JEV_ENABLED` repo variable, and #2556.
 
 ## Lane ledger
 
