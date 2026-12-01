@@ -672,7 +672,7 @@ Given in reply to a side-agent note that the final November report could only be
 
 The `dfcc9ce74` seal lane is superseded and stopped. Its refreshed inputs and capture method are reused, and no `dfcc9ce74` seal PR is opened. The "post-cutoff addendum" plan from 12:21 is no longer needed: the executed rulings are inside the sealed window. The report still dates each execution.
 
-### Lead actions 2026-12-01 12:30–12:50 PST
+### Lead actions 2026-12-01 12:30–12:47 PST
 
 - **Seal lane stopped** after the cutoff extension (agent stopped alone; its workflow `wf_184fd0d3-a7f` continued). Before it stopped it had pushed `dev/nov-closeout-seal-final` (exactly `dfcc9ce74`, no new commits) and run Cloudflare preview 46576270001 (success). It wrote no inputs and took no captures, so nothing is undone. Its scratch tools in `/tmp/claude-seal-final/` are kept for the final seal.
 - **DEF-3 #2587:** the shared reviewer r2 found two warnings: (1) the call-ceiling check sat outside the lock, a regression from this PR; (2) cached Jev advice was returned when off, a pre-existing defect that contradicts the switch contract. Lead decision: fix both. Sonnet `4ef8c4d94` (ceiling inside the critical section; an 8-thread regression test) and `d771986bd` (off, missing key and ceiling reached never return cached advice; explicit cache-only replay is `gaia dev assess --jev offline`). The Lead synced the four `.claude/skills` mirrors (`08160af78`, explicit SKILL.md paths, under the narrowed rule). Re-review **PASS** (171 tests). Held as a draft into `main` for the learnings phase.
