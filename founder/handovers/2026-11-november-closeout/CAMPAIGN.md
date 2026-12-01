@@ -672,6 +672,19 @@ Given in reply to a side-agent note that the final November report could only be
 
 The `dfcc9ce74` seal lane is superseded and stopped. Its refreshed inputs and capture method are reused, and no `dfcc9ce74` seal PR is opened. The "post-cutoff addendum" plan from 12:21 is no longer needed: the executed rulings are inside the sealed window. The report still dates each execution.
 
+### Lead actions 2026-12-01 12:30–12:50 PST
+
+- **Seal lane stopped** after the cutoff extension (agent stopped alone; its workflow `wf_184fd0d3-a7f` continued). Before it stopped it had pushed `dev/nov-closeout-seal-final` (exactly `dfcc9ce74`, no new commits) and run Cloudflare preview 46576270001 (success). It wrote no inputs and took no captures, so nothing is undone. Its scratch tools in `/tmp/claude-seal-final/` are kept for the final seal.
+- **DEF-3 #2587:** the shared reviewer r2 found two warnings: (1) the call-ceiling check sat outside the lock, a regression from this PR; (2) cached Jev advice was returned when off, a pre-existing defect that contradicts the switch contract. Lead decision: fix both. Sonnet `4ef8c4d94` (ceiling inside the critical section; an 8-thread regression test) and `d771986bd` (off, missing key and ceiling reached never return cached advice; explicit cache-only replay is `gaia dev assess --jev offline`). The Lead synced the four `.claude/skills` mirrors (`08160af78`, explicit SKILL.md paths, under the narrowed rule). Re-review **PASS** (171 tests). Held as a draft into `main` for the learnings phase.
+- **Follow-through #2588** (`dev/dec01-sprint-followthrough`, stacked on #2572; it merged the integration tip in to get #2576):
+  - commits: `remove-nested-suite-members` (guarded; also clears a stale stored `suiteRef`, which the build never removes); CLI reference, DEV.md and CLAUDE.md authorization entries; Origin wording in the 3D explorer and three `docs/en` pages; a superseding note under the Yggdrasil IV ratification; "no star floor" removed from three skills and their mirrors, with a test guard; the #2562 flake fix (`Refs #2562`).
+  - Reviewer **FAIL**, three warnings. Lead decisions: (1) the remover's multi-file write was not atomic → fix; (2) the vacancy copy ignored the support exclusion → fix; (3) `?v=` keys not bumped → **accepted tolerance**, because CLAUDE.md forbids hand-patching `?v=` and the version-driven bump comes with the closeout's major release (the same ruling as pass 3 T1).
+  - Sonnet `aaf6190be` (all-or-restore writes; two failure-injection tests fail on the old code) and `6205d96d4` (copy). Narrow re-review running.
+  - The two new `cli-reference` cards are a structural addition to a docs page; the Lead looks at them in the preview before merging.
+- **Founder packet:** `~/gaia-archive/november-closeout-2026-11/founder-review/dec01-packet/index.html` (+ `hold068.html`), served at `http://127.0.0.1:8765/`. It has 12 decision cards, the DEF-2 information card and the HOLD-068 page (30 multi-skill garrytan buckets). Nothing is pre-selected, there are no external assets, and the Lead looked at it. Handed to the founder at 12:46.
+- **Correction (HOLD-055):** the 2026-11-30 14:15 line "a Hugging Face docs link would need a schema change" is wrong. `namedSkill.schema.json:99` already allows `links.docs`, and two records use it. The gap is the CLI (`update-named` accepts GitHub links only, `helpers.py:1286`). This is now card 5 in the packet.
+- **Correction (HOLD-007/008):** they wait on the team's clarification (now card 1), not on the founder.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
