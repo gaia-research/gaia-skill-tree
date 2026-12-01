@@ -848,7 +848,7 @@ Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host r
 - **By capability:** **fix** — a `design/` PR makes the view list Origin holders first (then level, TM, id), with before/after renders for the founder; founder-gated.
 - **HOLD-003:** the founder withdraws the rename: `jpoutrin/create-plugin` **keeps its id and name** (the packet's "keep"). The rename never ran, so nothing is undone. The earlier product-forge note stays on record as a clarification.
 
-### Founder instruction 2026-12-01 ~17:10 PST (verbatim)
+### Founder instruction 2026-12-01 ~17:03 PST (verbatim)
 
 > I think we are using too many agents. Pause a few, concurrency 2
 
