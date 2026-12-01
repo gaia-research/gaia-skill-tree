@@ -729,6 +729,57 @@ Lead decisions:
   5. `gaia dev rename` has no `--notes` flag.
 - **Packet:** two cards were added (14 HOLD-001 with three decisions, 15 HOLD-003 rename). Existing card ids are unchanged. Lead looked at it.
 
+### Founder messages 2026-12-01 ~14:45 PST (verbatim)
+
+On the side-agent note that #2579 changes how the public skill graph looks (44 vacated generic nodes stop showing rank and medallion):
+
+> Well... preview link so I can just breeze through it. Not worried about it tho
+
+Then:
+
+> Pause gracefully, i'm switching accounts and compacting
+
+**Lead reading.** Before #2579 merges, the founder gets a preview link of the regenerated graph; the Lead also looks at it. Work is paused cleanly at the state below.
+
+## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
+
+**Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
+- #2585 (adjudication target-first, founder option 1);
+- #2581 (clear CLI: HOLD-004, 050–053);
+- #2590 (Arbor exception tightened);
+- #2569 (HOLD-022 Hermes);
+- #2582 (HOLD-005 yylo, Lead TM check 40.45 C);
+- #2577 (schema `supportSkill`);
+- #2572 (Origin rule + support-skill CLI);
+- #2578 (scripts/API projections).
+
+Expected red on the integration branch until #2579: two `test_public_projection_parity` tests and the `build_docs --check` diffs (stale Origin projections; logged tolerance).
+
+**Nothing is running.** No agents, workflows or CI polls are live. The founder packet server is still up at `http://127.0.0.1:8765/` (python http.server; restart with `cd ~/gaia-archive/november-closeout-2026-11/founder-review/dec01-packet && python3 -m http.server 8765 --bind 127.0.0.1`). A throwaway docs server on 8766 (from `~/nov-wt/claude-follow/docs`) can be killed.
+
+**Next, in order:**
+1. **#2588** (`dev/dec01-sprint-followthrough` @ `7d84f61a0`), draft. The Lead's visual check of the CLI-reference cards found two defects, both fixed in `7d84f61a0` and re-checked locally (54 TOC links, 0 overlaps; argument text no longer truncated). The TOC CSS line (`flex-shrink: 0` in `docs/css/atlas-docs.css`) is a styling fix: show it to the founder with the preview. Then: wait for CI (only the two parity tests and the build_docs diff may fail), mark ready, merge.
+2. **#2579 regeneration** on the final tip after #2588:
+   - merge integration into `review/meta/nov30-origin-regen` (worktree `~/nov-wt/claude-regen`); never hand-resolve generated files; keep the three CLI support marks (`garrytan/gbrain-upgrade`, `heygen-com/remotion-to-hyperframes`, `remotion-dev/remotion-upgrade`); Laravel untouched;
+   - `gaia dev docs`; commit the deterministic set; `build_docs --check` 0; parity tests green;
+   - frozen records byte-identical;
+   - the PR body table lists every vacated bucket and every frozen skill whose projection changes (for example `mattpocock/personal`);
+   - dispatch a gaia-preview of the branch, give the founder the graph link, and the Lead looks too; shared review; merge.
+3. **One `review/meta/` PR:**
+   - HOLD-002 (stars 24→102, `calibrate-trust-magnitude` → 35.3 C, stored 2★ unchanged; exact commands in `/tmp/claude-rev/hold001-003.txt`, re-check the star count and `--date` on the run day);
+   - the DEF-1 `mattpocock/engineering` description refresh (`update-named --description`, from upstream text);
+   - regenerate and review.
+4. **OG cards and badges** for the new 2★ skills (hermes-tweet, plan-ledger-tasks-yylo, inventory-optimization), founder-gated.
+5. **Dispositions ledger** (`meta/founder-decisions-2026-11-30-dispositions.json`, every DEF/HOLD → PR/SHA, no-op or founder gate), dossiers copied in, README table refreshed.
+6. **Seal** on the final tip:
+   - late `--cutoff` per the founder's extension; refresh the inputs (activity through the cutoff, executed rulings carried with approvedBy/approvalRef, dispositions);
+   - live-browser captures of a preview of that tip; reuse `/tmp/claude-seal-final/` tools;
+   - draft `dev/` PR.
+7. Merge #2529 (this record) into the integration; merge main into the integration; run the full suite plus `build_docs --check`; make #2556 green and ready. **#2556 is not merged without the founder.**
+8. **Learnings phase** after the founder lands #2556: DEF-3 #2587 (Jev switch, reviewer PASS, draft into `main`); close #2562 with the epic. Then the Major release via `/gaia-release` (supersedes #2554).
+
+**Waiting on the founder:** the decision packet (`http://127.0.0.1:8765/`, 14 cards plus HOLD-068), the #2579 graph preview, #2573 OG workflow, and #2556.
+
 ## Lane ledger
 
 Status: `queued` · `dispatched` · `ready-for-review` · `merged` · `blocked` · `waived`.
