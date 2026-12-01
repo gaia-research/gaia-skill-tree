@@ -307,13 +307,13 @@
         </section>
 
         <section class="blk" aria-labelledby="rel-h">
-          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">${observed ? 'expert-declared · ' + observed + ' observed' : 'expert-declared · unmeasured'}</span></div>
+          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">${observed ? observed + ' of ' + relations.length + ' observed' + (observed < relations.length ? ' · rest unmeasured' : '') : 'expert-declared · unmeasured'}</span></div>
           ${relations.length ? html`<div class="stack gap-2">${relations.map(function (r) {
             return html`<div class="rel-card">
               <div class="row gap-2 wrapx"><span class="slug">${r.from}</span><span class="state">${r.rel}</span><span class="slug">${r.to}</span></div>
               <p class="small">${r.cond}</p>
               <span class="hud">claim · ${r.claim} · ${r.evidence} · never grants a stamp</span>
-              ${r.readHref ? html`<a class="fine" href="${r.readHref}" rel="noopener">Read the governed interpretation and what was measured</a>` : ''}
+              ${r.readHref ? html`<a class="fine" href="${r.readHref}" rel="noopener">Read the governed interpretation record</a>` : ''}
             </div>`;
           })}</div>` : html`<p class="small">No relation is declared for this skill. Absence means not evaluated.</p>`}
         </section>

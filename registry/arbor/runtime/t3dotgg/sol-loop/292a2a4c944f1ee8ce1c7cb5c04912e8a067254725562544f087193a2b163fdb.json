@@ -10,7 +10,7 @@
       "status": "immutable-ref"
     }
   },
-  "inputDigest": "367f912334e366a15108d47c55baa02c4988155506094a65460b0ed4fcdab0a8",
+  "inputDigest": "91cae21a921937b79302133adecb8c462cbc207556d676c16cbe4ebe00daccd2",
   "lenses": {
     "claims": {
       "profile": null,
@@ -57,15 +57,15 @@
         {
           "authority": {
             "actor": "project owner (mbtiongson1)",
-            "basis": "Human curator ruling of 2026-12-01 (local date), given in the Claude Code session that ran the independent benchmark, after the owner read its frozen conclusions (gaia-research pull request 348). In the owner's words: \"Accepted as Tie + tiny gain, unproven and honestly not worth it. Keep Auto Office as is, no need for a fuse with sol loop.\" and \"post the interesting findings in Arbor, and additional analysis discovered during runs for future studies.\" The text of this record was prepared by an agent (Claude Fable 5.2) from that ruling and from the pre-registered decision rule; the agent is not the interpreting authority. The support value is the one the pre-registered rule selects; no threshold was chosen after any result existed. The owner reviews this record at the pull-request preview gate before it reaches main."
+            "basis": "Human curator ruling of 2026-12-01 (local date), given in the Claude Code session that ran the independent benchmark, after the owner read its frozen conclusions (gaia-research pull request 348). In the owner's words: \"Accepted as Tie + tiny gain, unproven and honestly not worth it. Keep Auto Office as is, no need for a fuse with sol loop.\" and \"post the interesting findings in Arbor, and additional analysis discovered during runs for future studies.\" The text of this record was prepared by an agent (Claude Fable 5.2) from that ruling and from the pre-registered decision rule; the agent is not the interpreting authority. The support value is the one the pre-registered rule selects; no threshold was chosen after any result existed. The owner approved the pull-request preview carrying an earlier draft of this record on 2026-12-01; this text was then corrected after an independent pre-merge review, without changing the support value."
           },
           "conditions": "Auto Office has already run its single independent convergence review to APPROVED on a local branch, and Sol Loop then reviews the composed diff against the same written spec. Not claimed for changes touching security, permissions, auth, data loss or state/concurrency, where Sol Loop extends its own budget.",
           "declarationSource": "dc13f6b5220861fca6a440673159ddb39f62bdd17e00deee8160234cfc6959e9",
           "edgeKey": "768744ac65cb507b089220508247a9d28247c1ab06dc29dabbd10c321ea5aeb8",
-          "interpretationSource": "96b55bbb08e6d74b23f7178b01534e7499e32f27bcce2ac56398ff4cfbb8d5b5",
+          "interpretationSource": "c1ac3c98741fe05ab36c55498dad50b9904da4eca8a002123432d80eef0a2836",
           "observationSources": [
-            "2b6bb9607ac00856dff02f370de4af62d12adfd092d8581c14ec382b3f1ec549",
-            "6c33947233004ed76aa5002f59ee34bca8c1e94f6a871128059da47ac224459c"
+            "0597b8fe96ec0ab5ec8aec16ce68bf38c8cb1844184bb6da7f17e1910feea308",
+            "67b13b72830eb30b5993d7193c21248320e3794d4c014b2d7dd37c82b6ddcd3a"
           ],
           "pair": {
             "from": {
@@ -88,7 +88,7 @@
           }
         }
       ],
-      "sourceDigest": "367f912334e366a15108d47c55baa02c4988155506094a65460b0ed4fcdab0a8",
+      "sourceDigest": "91cae21a921937b79302133adecb8c462cbc207556d676c16cbe4ebe00daccd2",
       "status": "present"
     }
   },

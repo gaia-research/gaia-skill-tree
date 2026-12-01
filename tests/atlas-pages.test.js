@@ -124,3 +124,25 @@ test('the committed pages match a fresh build', () => {
   const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/atlas/prerender.mjs'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(result.status, 0, result.stdout + result.stderr);
 });
+
+test('edgeEvidence reads observations and the governed reading from the projection only', () => {
+  const A = context(['atlas-core.js']).GaiaAtlas;
+  const sha = 'a'.repeat(64);
+  // An edge with no observation reads "unmeasured" and offers no link.
+  for (const edge of [undefined, null, {}, { observationSources: [] }, { observationSources: 'x', interpretationSource: sha }]) {
+    const ev = A.edgeEvidence(edge);
+    assert.strictEqual(ev.obs, 0);
+    assert.strictEqual(ev.label, 'unmeasured');
+  }
+  // Observed but not yet interpreted: never described as read under governance.
+  const pending = A.edgeEvidence({ observationSources: [sha], interpretationSource: null });
+  assert.deepStrictEqual([pending.obs, pending.read, pending.href], [1, false, '']);
+  assert.strictEqual(pending.label, '1 observation · not yet interpreted');
+  // Observed and interpreted: the link is a fixed prefix plus a validated digest.
+  const read = A.edgeEvidence({ observationSources: [sha, 'b'.repeat(64)], interpretationSource: sha });
+  assert.strictEqual(read.label, '2 observations · governed reading');
+  assert.ok(read.read && read.href.endsWith('/registry/arbor/sources/edge-interpretations/' + sha + '.json'));
+  // A malformed digest never reaches an href.
+  const hostile = A.edgeEvidence({ observationSources: [sha], interpretationSource: 'javascript:alert(1)' });
+  assert.deepStrictEqual([hostile.read, hostile.href], [false, '']);
+});
