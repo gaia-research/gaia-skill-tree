@@ -132,9 +132,9 @@
   function renderFlowchartView(filteredNamed, sortMode) {
     var skillMap = window._gaiaSkillMap || {};
     var namedIds = {};
-    // Pick each bucket's CHAMPION (origin, else highest level) as its
+    // Pick each bucket's ORIGIN holder (else highest level) as its
     // representative — not last-wins, which could surface a ≤1★ sibling over a
-    // real 2★+ champion and wrongly redact the node.
+    // real 2★+ Origin holder and wrongly redact the node.
     filteredNamed.forEach(function(ns) {
       var key = ns.genericSkillRef || ns.id;
       var cur = namedIds[key];
@@ -882,7 +882,9 @@
           return;
         }
 
-        // Champion System: Group by genericSkillRef to featured the highest trust implementation
+        // Group by genericSkillRef and feature one implementation per bucket: the
+        // highest trustScore (level, then Origin, then evidence class), with the
+        // rest attached as variants.
         var buckets = {};
         filtered.forEach(function(ns) {
           var ref = ns.genericSkillRef || ns.id;
@@ -890,15 +892,15 @@
           buckets[ref].push(ns);
         });
 
-        var champions = [];
+        var featured = [];
         Object.keys(buckets).forEach(function(ref) {
           var items = buckets[ref];
           items.sort(function(a, b) {
             return trustScore(b) - trustScore(a);
           });
-          var champ = items[0];
-          champ.variants = items.slice(1);
-          champions.push(champ);
+          var top = items[0];
+          top.variants = items.slice(1);
+          featured.push(top);
         });
 
         var renderItem = (viewMode === 'list')
@@ -912,7 +914,7 @@
             ? function(ns){ return firstLetterOf(ns.contributor); }
             : function(ns){ return firstLetterOf(nsDisplayName(ns)); };
           var azGroups = {};
-          champions.forEach(function(ns){ var L = keyOf(ns); (azGroups[L] || (azGroups[L] = [])).push(ns); });
+          featured.forEach(function(ns){ var L = keyOf(ns); (azGroups[L] || (azGroups[L] = [])).push(ns); });
           var letters = Object.keys(azGroups).sort(function(a, b){
             if (a === '#') return 1; if (b === '#') return -1; return a < b ? -1 : a > b ? 1 : 0;
           });
@@ -933,7 +935,7 @@
           // emitted field via GaiaSemantics.branchOf; the plaque shell's
           // data-branch still drives the gold/dark plaque skin per skill.
           var rankGroups = {};
-          champions.forEach(function(ns) {
+          featured.forEach(function(ns) {
             var rn = levelNum(ns.level) || 2;
             if (!rankGroups[rn]) rankGroups[rn] = [];
             rankGroups[rn].push(ns);
