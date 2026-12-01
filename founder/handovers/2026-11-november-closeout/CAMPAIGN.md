@@ -848,6 +848,12 @@ Then, on a side-agent note that `jpoutrin/product-forge` is the 115-skill host r
 - **By capability:** **fix** — a `design/` PR makes the view list Origin holders first (then level, TM, id), with before/after renders for the founder; founder-gated.
 - **HOLD-003:** the founder withdraws the rename: `jpoutrin/create-plugin` **keeps its id and name** (the packet's "keep"). The rename never ran, so nothing is undone. The earlier product-forge note stays on record as a clarification.
 
+### Founder instruction 2026-12-01 ~17:10 PST (verbatim)
+
+> I think we are using too many agents. Pause a few, concurrency 2
+
+**Lead actions.** Concurrency capped at 2 agents. Running: #2602 data lane (review fixes, K-Dense A → 3★, remotion-upgrade removal) and #2600 rename fixes. Paused (work kept, resumable): design lane (graph mouse controls, By capability; its local server on 8781 stopped), support Option A build (was starting the schema change), seven-candidate research. Disk cleanup (Sonnet, regenerable caches only) finished: 2.7 → 9.2 GB free. #2601 lineage fixes landed (`b25b33623`), re-review pending. #2579: the post-regen re-check was interrupted by the founder; not merged.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
