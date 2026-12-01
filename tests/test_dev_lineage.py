@@ -251,36 +251,54 @@ def test_a_capstone_inside_a_different_suite_is_still_refused(registry, capsys):
     assert "is a component of suite 'gsd-build/umbrella'" in capsys.readouterr().err
 
 
-def test_a_component_known_only_by_suiteref_refuses_with_the_inconsistent_records(registry, capsys):
+def lineaged(root, sids):
+    return all(meta(root, sid).get("repositoryLineage", {}).get("repo") == "open-gsd/gsd-core" for sid in sids)
+
+
+def test_a_component_known_only_by_suiteref_propagates_with_a_note(registry, capsys):
     """addy-osmani/idea-refine shape: suiteRef points at the capstone, which does not list it."""
     writeRecord(registry, "gsd-build/gsd-extra", suiteRef=CAPSTONE)
-    before = snapshot(registry)
-    with pytest.raises(SystemExit):
-        lineageCommand(args(registry))
-    assert snapshot(registry) == before, "an inconsistent topology writes nothing"
+    assert lineageCommand(args(registry)) == 0
+    assert lineaged(registry, [CAPSTONE, *COMPONENTS, "gsd-build/gsd-extra"])
     err = capsys.readouterr().err
-    assert "inconsistent topology" in err
     assert "gsd-build/gsd-extra (missing from suiteComponents)" in err
     assert f"gaia dev update-named {CAPSTONE} --suite-components" in err
 
 
-def test_a_manifest_member_missing_elsewhere_refuses(registry, capsys):
+def test_a_manifest_member_missing_elsewhere_propagates_with_a_note(registry, capsys):
     writeManifest(registry, [*COMPONENTS, "gsd-build/gsd-extra"])
     writeRecord(registry, "gsd-build/gsd-extra")
-    before = snapshot(registry)
-    with pytest.raises(SystemExit):
-        lineageCommand(args(registry))
-    assert snapshot(registry) == before
+    assert lineageCommand(args(registry)) == 0
+    assert lineaged(registry, [CAPSTONE, *COMPONENTS, "gsd-build/gsd-extra"])
     assert "gsd-build/gsd-extra (missing from suiteComponents, suiteRef)" in capsys.readouterr().err
 
 
-def test_a_listed_component_without_its_suiteref_refuses(registry, capsys):
+def test_a_listed_component_without_its_suiteref_propagates_with_a_note(registry, capsys):
     writeRecord(registry, COMPONENTS[0])
+    assert lineageCommand(args(registry)) == 0
+    assert lineaged(registry, [CAPSTONE, *COMPONENTS])
+    assert f"{COMPONENTS[0]} (missing from suiteRef)" in capsys.readouterr().err
+
+
+def test_a_member_whose_suiteref_names_another_suite_refuses(registry, capsys):
+    """A genuine contradiction: listed by this capstone, but its suiteRef claims a different suite."""
+    writeRecord(registry, COMPONENTS[0], suiteRef="gsd-build/other-suite")
     before = snapshot(registry)
     with pytest.raises(SystemExit):
         lineageCommand(args(registry))
     assert snapshot(registry) == before
-    assert f"{COMPONENTS[0]} (missing from suiteRef)" in capsys.readouterr().err
+    assert f"Component '{COMPONENTS[0]}' has suiteRef 'gsd-build/other-suite'" in capsys.readouterr().err
+
+
+def test_unreadable_frontmatter_is_reported_by_the_topology_scan(registry):
+    """An unreadable record leaves the topology unknown; checkScope refuses on this list."""
+    from gaia_cli.commands.dev.lineageCmd import suiteTopology
+
+    bad = registry / "registry" / "named" / "gsd-build" / "broken.md"
+    bad.write_text("---\nid: [unclosed\n---\n", encoding="utf-8")
+    *_sources, unreadable = suiteTopology(str(registry), registry / "registry" / "named", CAPSTONE,
+                                          meta(registry, CAPSTONE))
+    assert unreadable == [str(bad)]
 
 
 def test_consistent_sources_propagate_to_every_component(registry):

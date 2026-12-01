@@ -15,8 +15,9 @@ Scope: a standalone named skill, or a suite capstone. A capstone declaration is
 written to the capstone and to every direct component in one pass, because each
 component's cap reads the lineage from its own record. A capstone's components
 are the union of its ``suiteComponents``, its suite manifest's members and the
-records whose ``suiteRef`` points at it; when those sources disagree the verb
-refuses and lists the inconsistent records rather than omit any. A capstone
+records whose ``suiteRef`` points at it, and the lineage is written to all of
+them; one-sided membership is reported as a note. A member whose ``suiteRef``
+names a different suite is a contradiction and is refused. A capstone
 whose own ``suiteRef`` is its id is self-reference, not membership. Components
 are refused as direct targets (declare on the capstone) and nested suites are
 refused.
@@ -233,25 +234,26 @@ def lineageCommand(args):
                 f"'{skillId}' is unknown: {', '.join(unreadable)}. Nothing was written.",
             )
             return
-        # Every source must name the same components, or a component the lineage
-        # misses keeps predecessor evidence outside the shared cap. Refuse; never omit.
-        inconsistent = []
+        # The lineage propagates to the union of all three sources, so no
+        # component escapes it. One-sided membership is reported, not refused;
+        # a genuine contradiction (a member whose suiteRef names a different
+        # suite) is refused below.
+        oneSided = []
         for componentId in sorted(union):
             missing = [label for label, members in (("suiteComponents", declared),
                                                     ("suiteRef", referencing),
                                                     ("suite manifest", manifest))
                        if members is not None and componentId not in members]
             if missing:
-                inconsistent.append(f"{componentId} (missing from {', '.join(missing)})")
-        if inconsistent:
-            _fail_dev_preflight(
-                f"Suite '{skillId}' has inconsistent topology: its suiteComponents, its components' suiteRef "
-                f"and its suite manifest disagree on {len(inconsistent)} record(s): {'; '.join(inconsistent)}. "
-                "A lineage must reach every component. Nothing was written.",
-                fix=(f"Reconcile the topology first: `gaia dev update-named {skillId} --suite-components a,b,c` "
-                     f"for the capstone list, `gaia dev update-named <component> --suite-ref {skillId}` for each "
-                     f"component, and `gaia dev fuse <generic> --named-capstone {skillId} --suite-components a,b,c` "
-                     "for the manifest; then re-run gaia dev lineage."),
+                oneSided.append(f"{componentId} (missing from {', '.join(missing)})")
+        if oneSided:
+            print(
+                f"Note: suite '{skillId}' names {len(oneSided)} component(s) in only some of its topology sources; "
+                f"the lineage is written to all of them: {'; '.join(oneSided)}. To reconcile the topology: "
+                f"`gaia dev update-named {skillId} --suite-components a,b,c`, "
+                f"`gaia dev update-named <component> --suite-ref {skillId}`, and "
+                f"`gaia dev fuse <generic> --named-capstone {skillId} --suite-components a,b,c` for the manifest.",
+                file=sys.stderr,
             )
         for componentId in sorted(union):
             componentFile = _find_named_file(namedDir, componentId)
