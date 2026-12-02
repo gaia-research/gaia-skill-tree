@@ -777,11 +777,20 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
 
     # Old ids a rename left behind resolve to the current record (review N1). Frozen review
     # records keep the subject id they were written with; they join through this map.
-    from gaia_cli.identityAliases import buildAliases
+    # A reused id (renamed away, then taken by another record) is ambiguous: its reviews attach
+    # to neither record, and the build says so.
+    from gaia_cli.identityAliases import buildAliases, reusedIds
     entries = [item for group in buckets.values() for item in group] + list(awaiting_classification)
     aliases = buildAliases(entries)
+    reused = reusedIds(entries)
     reviewsByCurrent: dict = {}
     for subject, reviews in sorted((challenge_reviews or {}).items()):
+        if subject in reused:
+            cases = ", ".join(sorted(str(review.get("caseId", "?")) for review in reviews))
+            print(f"Warning: {len(reviews)} challenge review(s) filed under reused id {subject} "
+                  f"({cases}) withheld: the id was renamed away and now names another record.",
+                  file=sys.stderr)
+            continue
         reviewsByCurrent.setdefault(aliases.get(subject, subject), []).extend(reviews)
     for reviews in reviewsByCurrent.values():
         reviews.sort(key=lambda review: str(review.get("caseId", "")))
@@ -810,6 +819,8 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
     }
     if aliases:
         index["aliases"] = aliases
+    if reused:
+        index["reusedIds"] = reused
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2, ensure_ascii=False)
