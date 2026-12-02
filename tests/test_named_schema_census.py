@@ -6,6 +6,7 @@ The schema's only id exception is the frozen record Manavarya09/design-extract
 
 import datetime
 import json
+import re
 from pathlib import Path
 
 import jsonschema
@@ -67,3 +68,34 @@ def testOtherUppercaseIdsAreRejected(candidate):
     assert list(idCheck.iter_errors(candidate))
     assert not list(idCheck.iter_errors(EXCEPTION_ID))
     assert not list(idCheck.iter_errors("manavarya09/design-extract"))
+
+
+def testFrozenRecordTreeMatchesTheSkillTreeSchema():
+    schema = json.loads((ROOT / "registry" / "schema" / "skillTree.schema.json").read_text(encoding="utf-8"))
+    tree = json.loads((ROOT / "skill-trees" / "Manavarya09" / "skill-tree.json").read_text(encoding="utf-8"))
+    errors = [error.message for error in jsonschema.Draft7Validator(schema).iter_errors(tree)]
+    assert not errors, errors
+
+
+def patternsNaming(node, name):
+    if isinstance(node, dict):
+        value = node.get("pattern")
+        if isinstance(value, str) and name in value:
+            yield value
+        for item in node.values():
+            yield from patternsNaming(item, name)
+    elif isinstance(node, list):
+        for item in node:
+            yield from patternsNaming(item, name)
+
+
+def testSkillTreeExceptionAdmitsNoOtherUppercaseId():
+    schema = json.loads((ROOT / "registry" / "schema" / "skillTree.schema.json").read_text(encoding="utf-8"))
+    patterns = list(patternsNaming(schema, EXCEPTION_ID))
+    assert len(patterns) == 3
+    for raw in patterns:
+        rule = re.compile(raw)
+        assert rule.match(EXCEPTION_ID)
+        assert rule.match("manavarya09/design-extract")
+        for candidate in ("Manavarya09/other-skill", "SomeUser/design-extract", "manavarya09/Design-Extract"):
+            assert not rule.match(candidate), (raw, candidate)
