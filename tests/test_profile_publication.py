@@ -35,9 +35,16 @@ def test_profile_generation_and_sitemap_withhold_a_demoted_contributor(tmp_path,
     output = docs / "sitemap.xml"
     output.write_text(sitemap.render_sitemap(urls), encoding="utf-8")
     assert profileRedactionViolations(docs, {"alice"}) == []
+    stale.parent.mkdir()
     stale.write_text("Unexpected stale output.", encoding="utf-8")
     output.write_text(sitemap.render_sitemap([*urls, ("/u/bob/", 0.7)]), encoding="utf-8")
     assert profileRedactionViolations(docs, {"alice"}) == [
         "[profile] non-public contributor @bob has a generated page",
         "[sitemap] non-public contributor @bob has a profile URL",
     ]
+
+    # A disappeared handle must not survive even if the next snapshot is empty.
+    index.write_text('{"buckets": {}}', encoding="utf-8")
+    assert profiles.generate_pages(index, docs / "u") == 0
+    assert not public.parent.exists()
+    assert not stale.parent.exists()

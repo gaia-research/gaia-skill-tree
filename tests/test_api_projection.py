@@ -309,6 +309,7 @@ def test_leaderboard_only_contains_public_skill_detail_rows(tmp_path):
             {"skillId": clamped, "currentStars": "1★", "grade": "ungraded"},
         ],
         "summary": {"total": 3},
+        "originStandings": {"named": [{"id": private, "contributor": "bob"}]},
     }), encoding="utf-8")
     outDir = _run_projection(tmp_path, [_make_skill(public, "Public"),
                                        _make_skill(private, "Private", level="1★"),
@@ -318,6 +319,7 @@ def test_leaderboard_only_contains_public_skill_detail_rows(tmp_path):
     assert (outDir / "skills" / f"{public}.json").is_file()
     assert data["distribution"]["total"] == 1
     assert data["distribution"]["B"] == 1
+    assert private not in json.dumps(data["originStandings"])
 
 
 # 15. Evidence types output has 'types' array

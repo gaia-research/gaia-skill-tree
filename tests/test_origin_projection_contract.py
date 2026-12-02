@@ -77,7 +77,7 @@ def test_ledger_and_leaderboard_preserve_same_origin_snapshot(tmp_path, monkeypa
     data = json.loads(output.read_text())
     assert data["originStandings"] == expected
     assert data["rows"] == []  # no invented named row/rank to expose the holder
-    build_leaderboard(tmp_path / "api", output, {"a/tool"})
+    build_leaderboard(tmp_path / "api", output, {"a/tool"}, expected)
     api = json.loads((tmp_path / "api/leaderboard.json").read_text())
     assert api["originStandings"] == expected
     assert api["rows"] == []

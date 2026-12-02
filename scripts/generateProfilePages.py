@@ -1290,26 +1290,28 @@ def build_directory_page(by_contributor: dict) -> str:
 
 def generate_pages(named_path: Path, out_dir: Path) -> int:
     """Generate all profile pages. Returns number of pages written."""
-    data = load_named_data(named_path)
-    by_contributor = collect_by_contributor(data)
-
-    if not by_contributor:
-        print("No contributors found in named-skills.json — no pages generated.")
-        return 0
-
     from gaia_cli.redaction import publicProfileHandles
 
+    data = load_named_data(named_path)
+    if not isinstance(data.get("buckets"), dict):
+        raise ValueError("Named-index snapshot must contain a buckets object")
+    by_contributor = collect_by_contributor(data)
     publicHandles = publicProfileHandles(data)
     out_dir.mkdir(parents=True, exist_ok=True)
-    count = 0
 
-    for handle, skills in sorted(by_contributor.items()):
+    # Standalone runs write into the live output tree, not a staging directory.
+    # Revoke old pages when a contributor is demoted or disappears from the index.
+    for page in out_dir.glob("*/index.html"):
+        handleDir = page.parent
+        if handleDir.name not in publicHandles and not handleDir.is_symlink():
+            page.unlink()
+            if not any(handleDir.iterdir()):
+                handleDir.rmdir()
+
+    count = 0
+    for handle in sorted(publicHandles):
+        skills = by_contributor[handle]
         handle_dir = out_dir / handle
-        if handle not in publicHandles:
-            # A direct regeneration into docs/u must also revoke a demoted
-            # contributor's previously generated page, not just skip new writes.
-            (handle_dir / "index.html").unlink(missing_ok=True)
-            continue
         handle_dir.mkdir(parents=True, exist_ok=True)
         page_html = build_profile_page(handle, skills)
         out_file = handle_dir / "index.html"

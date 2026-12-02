@@ -337,13 +337,14 @@ def build_contributors(out_dir: Path, skills: list[dict]) -> None:
         _write_json(contribs_dir / f"{handle}.json", detail)
 
 
-def build_leaderboard(out_dir: Path, ledger_path: Path, visibleIds: set[str]) -> None:
+def build_leaderboard(out_dir: Path, ledger_path: Path, visibleIds: set[str], originStandings: dict | None = None) -> None:
     """Reshape the ledger, withholding anything without a public skill detail."""
     if not ledger_path.exists():
         _write_json(out_dir / "leaderboard.json", {
             "generatedAt": "",
             "distribution": {},
             "rows": [],
+            "originStandings": originStandings or {},
             "_links": {"self": "/api/v1/leaderboard.json"},
         })
         return
@@ -385,7 +386,7 @@ def build_leaderboard(out_dir: Path, ledger_path: Path, visibleIds: set[str]) ->
         "generatedAt": ledger.get("generatedAt", ""),
         "distribution": distribution,
         "rows": rows,
-        "originStandings": ledger.get("originStandings", {}),
+        "originStandings": originStandings or {},
         "_links": {"self": "/api/v1/leaderboard.json"},
     })
 
@@ -480,7 +481,7 @@ def run(out_dir: Path) -> int:
     build_contributors(out_dir, visible_skills)
     build_leaderboard(
         out_dir, ROOT / "docs" / "graph" / "ledger" / "data.json",
-        {entry["id"] for entry in visible_skills},
+        {entry["id"] for entry in visible_skills}, standings,
     )
     build_evidence_types(out_dir, ROOT / "registry" / "schema" / "meta.json")
     build_search_index(out_dir, visible_skills)
