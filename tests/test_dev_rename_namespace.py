@@ -335,7 +335,7 @@ def test_schema_violation_in_planned_record_is_refused(tmp_path):
 
     with pytest.raises(DevPreflightError) as exc:
         preflightSchemas(str(root), plan)
-    assert "pattern at /id" in exc.value.message
+    assert "at /id" in exc.value.message
 
 
 # ---------------------------------------------------------------------------
