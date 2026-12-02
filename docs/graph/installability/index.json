@@ -1463,26 +1463,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "firecrawl/firecrawl-build-onboarding": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/firecrawl/skills/blob/main/skills/build/firecrawl-build-onboarding/SKILL.md",
-        "owner": "firecrawl",
-        "repo": "skills",
-        "ref": "main",
-        "subpath": "skills/build/firecrawl-build-onboarding",
-        "entrypoint": "skills/build/firecrawl-build-onboarding/SKILL.md",
-        "installSubpath": "skills/build/firecrawl-build-onboarding"
-      },
-      "currentSkillContentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "firecrawl/firecrawl-build-scrape": {
       "state": "unknown",
       "reason": "not-observed",
@@ -1557,7 +1537,7 @@
         "entrypoint": "",
         "installSubpath": ""
       },
-      "currentSkillContentSha256": "1533eb97bd64310f070171e9cc8d4dfc1a0c2e2ef5e5d31e555f4913e3e5de5d",
+      "currentSkillContentSha256": "f20979ca2b398dcf9c081a27b078f8a011c7bf24dafe40d76fc020d85cf5564c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -2709,27 +2689,7 @@
       "observationDigest": null,
       "observedAt": null,
       "currentSourceRoute": null,
-      "currentSkillContentSha256": "3950b04f335a8f2ab77e23a5c86635bc6b602d0834421529cd57d69df7d7285c",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "garrytan/gbrain-upgrade": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md",
-        "owner": "garrytan",
-        "repo": "gbrain",
-        "ref": "v0.60.474.0",
-        "subpath": "skills/gbrain-upgrade",
-        "entrypoint": "skills/gbrain-upgrade/SKILL.md",
-        "installSubpath": "skills/gbrain-upgrade"
-      },
-      "currentSkillContentSha256": "9e5e0b0d5dcff6d9f890aa0af162203538b1bba9a0ed904b32d43acca130057c",
+      "currentSkillContentSha256": "69e45767a072a3d972a4a45ceeb4e9ba67fe36e4779b3a8773b1f16f964f48fd",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -4921,7 +4881,7 @@
         "entrypoint": "skills/hyperframes/SKILL.md",
         "installSubpath": "skills/hyperframes"
       },
-      "currentSkillContentSha256": "6158e2e728a2e0e3655894c639766e6b81310061620070e68ee705c8b78167f6",
+      "currentSkillContentSha256": "1c6fe3b212502e9440a1823cb770caf7f42f95266111d71d50576c678bc09632",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5162,26 +5122,6 @@
         "installSubpath": "skills/product-launch-video"
       },
       "currentSkillContentSha256": "077167aa40a31af2510b63370c8cb28affa52ca64c449623aa982e06148e9508",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "heygen-com/remotion-to-hyperframes": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
-        "owner": "heygen-com",
-        "repo": "hyperframes",
-        "ref": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
-        "subpath": "skills/remotion-to-hyperframes",
-        "entrypoint": "skills/remotion-to-hyperframes/SKILL.md",
-        "installSubpath": "skills/remotion-to-hyperframes"
-      },
-      "currentSkillContentSha256": "c23f917991d32420112ce6364ae4054b72520ed9cf48cad933ee4ce0e5879d9e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

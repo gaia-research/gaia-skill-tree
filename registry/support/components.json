@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "firecrawl-build-onboarding",
+      "name": "Firecrawl Onboarding",
+      "distribution": "firecrawl/skills",
+      "source": {
+        "repository": "https://github.com/firecrawl/skills",
+        "commit": "1d4b0728d0f448cafef2eb8370c907fde7cb6f42",
+        "path": "skills/build/firecrawl-build-onboarding",
+        "pinnedBlobUrl": "https://github.com/firecrawl/skills/blob/1d4b0728d0f448cafef2eb8370c907fde7cb6f42/skills/build/firecrawl-build-onboarding/SKILL.md",
+        "skillSha256": "49858ccd6ec157c8b5ece3b7dbefdb4cb7b5f31378dab041eac77088cf3058aa",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8db975b9d59274cd37f19d3f7fec9ce0f2d96daf71e0c69d48dc5358f55dd691"
+      },
+      "upstreamAuthor": "firecrawl",
+      "license": "ISC",
+      "supports": [
+        "firecrawl/firecrawl-skills"
+      ],
+      "formerNamedId": "firecrawl/firecrawl-build-onboarding"
+    },
+    {
+      "id": "gbrain-upgrade",
+      "name": "gbrain-upgrade",
+      "distribution": "garrytan/gbrain",
+      "source": {
+        "repository": "https://github.com/garrytan/gbrain",
+        "commit": "d458d8dc2cb7384476bacad5379bf48c3f44e0a1",
+        "path": "skills/gbrain-upgrade",
+        "pinnedBlobUrl": "https://github.com/garrytan/gbrain/blob/d458d8dc2cb7384476bacad5379bf48c3f44e0a1/skills/gbrain-upgrade/SKILL.md",
+        "skillSha256": "c68187b205ed2f5d097c62cb05b0a80ec70a2cdbd9fe3ca09fc6bc3cc73d4d34",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/gbrain"
+      ],
+      "formerNamedId": "garrytan/gbrain-upgrade"
+    },
+    {
+      "id": "remotion-to-hyperframes",
+      "name": "Remotion To Hyperframes",
+      "distribution": "heygen-com/hyperframes",
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "commit": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+        "path": "skills/remotion-to-hyperframes",
+        "pinnedBlobUrl": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
+        "skillSha256": "d19ed15fa329954f35cff7b412cb2d5f12c34589794ecceb8e00ca9e0295c24a",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+      },
+      "upstreamAuthor": "heygen-com",
+      "license": "Apache-2.0",
+      "supports": [
+        "heygen-com/hyperframes"
+      ],
+      "formerNamedId": "heygen-com/remotion-to-hyperframes"
+    }
+  ]
+}

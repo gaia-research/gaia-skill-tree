@@ -444,7 +444,7 @@
       "level": "4★",
       "trustMagnitude": 171.92,
       "overallTrustGrade": "A",
-      "fusionScore": 280.0,
+      "fusionScore": 277.46,
       "contributor": "heygen-com",
       "type": "fusion",
       "branch": "suite",
@@ -470,7 +470,6 @@
         "heygen-com/music-to-video",
         "heygen-com/pr-to-video",
         "heygen-com/product-launch-video",
-        "heygen-com/remotion-to-hyperframes",
         "heygen-com/slideshow",
         "heygen-com/talking-head-recut"
       ]
@@ -1068,7 +1067,7 @@
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"

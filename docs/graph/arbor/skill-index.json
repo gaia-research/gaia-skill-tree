@@ -1,30 +1,30 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "generatedAt": "2026-12-02T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:d38fc4d2635d2a37fb4f81560f1ad4d06343eb3ce9338104609b3eb274ffe9b8",
-  "sourceRevision": "sha256:d38fc4d2635d2a37fb4f81560f1ad4d06343eb3ce9338104609b3eb274ffe9b8",
+  "sourceDigest": "sha256:3497e3f3e1fb8b592f786012be99d989ca6c72cae2eb6ed4c23d95c68e0b70db",
+  "sourceRevision": "sha256:3497e3f3e1fb8b592f786012be99d989ca6c72cae2eb6ed4c23d95c68e0b70db",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
     "expansion": "generated"
   },
   "stats": {
-    "docs": 477,
+    "docs": 474,
     "awaitingClassification": 44,
     "unreachable": 94,
-    "missingTags": 309,
-    "expandedDocs": 393,
+    "missingTags": 306,
+    "expandedDocs": 391,
     "staleExpansions": 1,
     "avgFieldLen": {
-      "name": 2.2369,
-      "id": 3.4654,
-      "title": 2.673,
-      "tags": 2.2914,
-      "genericSkillRef": 2.3543,
-      "expansions": 64.2306,
-      "terms": 52.1111,
-      "description": 32.8386
+      "name": 2.2363,
+      "id": 3.462,
+      "title": 2.6751,
+      "tags": 2.3059,
+      "genericSkillRef": 2.3544,
+      "expansions": 64.3502,
+      "terms": 52.2532,
+      "description": 32.7911
     }
   },
   "docs": [
@@ -6095,85 +6095,6 @@
       }
     },
     {
-      "id": "firecrawl/firecrawl-build-onboarding",
-      "name": "Firecrawl Onboarding",
-      "title": "Firecrawl Onboarding",
-      "contributor": "firecrawl",
-      "genericSkillRef": "agent-environment-setup",
-      "catalogRef": "firecrawl-firecrawl-build-onboarding",
-      "description": "Configure Firecrawl credentials and client setup for agent tools.",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/firecrawl/skills/blob/main/skills/build/firecrawl-build-onboarding/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "2★",
-      "trust": {
-        "level": "2★",
-        "grade": "C",
-        "trustNumber": 49.9
-      },
-      "retrieval": {
-        "expansions": [
-          "how do I set up API keys and credentials for a web-scraping agent tool",
-          "need to configure client auth before an agent can start crawling pages",
-          "get my Firecrawl account and environment wired up for the first time",
-          "onboarding steps to connect a scraping service to my agent setup",
-          "first-time setup so a coding agent can call a scraping API",
-          "walk me through authenticating a new web-extraction tool for my agent"
-        ],
-        "terms": [
-          "firecrawl",
-          "onboarding",
-          "agent",
-          "environment",
-          "setup",
-          "configure",
-          "credentials",
-          "and",
-          "client",
-          "for",
-          "tools",
-          "how",
-          "set",
-          "api",
-          "keys",
-          "web",
-          "scraping",
-          "tool",
-          "need",
-          "auth",
-          "before",
-          "can",
-          "start",
-          "crawling",
-          "pages",
-          "get",
-          "account",
-          "wired",
-          "the",
-          "first",
-          "time",
-          "steps",
-          "connect",
-          "service",
-          "coding",
-          "call",
-          "walk",
-          "through",
-          "authenticating",
-          "new",
-          "extraction"
-        ],
-        "vector": null,
-        "expandedBy": "skill-index-builder/0.1.0",
-        "expandedFrom": "sha256:b72486f40eae"
-      }
-    },
-    {
       "id": "firecrawl/firecrawl-build-scrape",
       "name": "Firecrawl Scrape",
       "title": "Firecrawl Scrape",
@@ -6440,7 +6361,6 @@
       "installable": false,
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",
-        "firecrawl/firecrawl-build-onboarding",
         "firecrawl/firecrawl-build-scrape",
         "firecrawl/firecrawl-build-search",
         "firecrawl/firecrawl-research-index"
@@ -11322,33 +11242,6 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:d5b4e4a2f15d"
-      }
-    },
-    {
-      "id": "garrytan/gbrain-upgrade",
-      "name": "gbrain-upgrade",
-      "title": "Gbrain Upgrade",
-      "contributor": "garrytan",
-      "genericSkillRef": "framework-upgrade",
-      "description": "Keep gbrain current. When a `gbrain` invocation prints an `UPGRADE_AVAILABLE <old> <new>` marker (or `gbrain self-upgrade --check-only` reports an update), apply it per the configured self_upgrade.mode: notify (prompt the operator with a 4-option question + snooze) or auto (apply silently). The action is always the hardcoded `gbrain self-upgrade` — never a command read from the marker.",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "2★",
-      "trust": {
-        "level": "2★",
-        "grade": "C",
-        "trustNumber": 49.9
-      },
-      "retrieval": {
-        "expansions": [],
-        "terms": [],
-        "vector": null
       }
     },
     {
@@ -21397,7 +21290,6 @@
         "heygen-com/music-to-video",
         "heygen-com/pr-to-video",
         "heygen-com/product-launch-video",
-        "heygen-com/remotion-to-hyperframes",
         "heygen-com/slideshow",
         "heygen-com/talking-head-recut"
       ],
@@ -22673,92 +22565,6 @@
         "vector": null,
         "expandedBy": "skill-index-builder/0.1.0",
         "expandedFrom": "sha256:277683b1c94f"
-      }
-    },
-    {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "name": "Remotion To Hyperframes",
-      "title": "The Framework Migrator",
-      "contributor": "heygen-com",
-      "genericSkillRef": "framework-upgrade",
-      "description": "Port an existing Remotion (React) composition's source to HyperFrames HTML. Use ONLY on an explicit ask to port/convert/migrate/translate a Remotion source — one-way, Remotion-only. A passing Remotion mention, reference-only code, or \"make something like my Remotion video\" is a fresh build (/general-video). Unclear → /hyperframes.",
-      "tags": [],
-      "links": {
-        "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md"
-      },
-      "installable": true,
-      "suiteComponents": [],
-      "registryOnly": false,
-      "classified": true,
-      "level": "2★",
-      "trust": {
-        "level": "2★",
-        "grade": "C",
-        "trustNumber": 49.9
-      },
-      "retrieval": {
-        "expansions": [
-          "migrate an existing Remotion React composition to HyperFrames HTML",
-          "port this Remotion source into a HyperFrames project",
-          "convert a Remotion video component to HTML and CSS",
-          "translate my Remotion composition into the HyperFrames framework",
-          "move a Remotion codebase to a browser-based HyperFrames render",
-          "perform a one-way migration from Remotion to HyperFrames",
-          "rewrite this explicit Remotion source as a HyperFrames composition"
-        ],
-        "terms": [
-          "remotion",
-          "hyperframes",
-          "the",
-          "framework",
-          "migrator",
-          "upgrade",
-          "port",
-          "existing",
-          "react",
-          "composition",
-          "source",
-          "html",
-          "use",
-          "only",
-          "explicit",
-          "ask",
-          "convert",
-          "migrate",
-          "translate",
-          "one",
-          "way",
-          "passing",
-          "mention",
-          "reference",
-          "code",
-          "make",
-          "something",
-          "like",
-          "video",
-          "fresh",
-          "build",
-          "general",
-          "unclear",
-          "this",
-          "into",
-          "project",
-          "component",
-          "and",
-          "css",
-          "move",
-          "codebase",
-          "browser",
-          "based",
-          "render",
-          "perform",
-          "migration",
-          "from",
-          "rewrite"
-        ],
-        "vector": null,
-        "expandedBy": "skill-index-builder/0.1.0",
-        "expandedFrom": "sha256:3ec2071fc9c1"
       }
     },
     {

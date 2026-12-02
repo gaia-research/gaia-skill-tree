@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T14:26:43Z",
+  "generatedAt": "2026-12-02T03:23:43Z",
   "distribution": {
-    "total": 361,
+    "total": 358,
     "S": 3,
     "A": 54,
     "B": 58,
-    "C": 243,
+    "C": 240,
     "ungraded": 3,
     "floor": 0,
     "up": 5
@@ -1810,19 +1810,6 @@
       "branch": "standard"
     },
     {
-      "id": "firecrawl/firecrawl-build-onboarding",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 24.66,
-        "github-stars-own": 25.24
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "id": "firecrawl/firecrawl-research-index",
       "trustMagnitude": 49.9,
       "grade": "C",
@@ -2356,18 +2343,6 @@
         "repo-own": 11.34
       },
       "origin": true,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/gbrain-upgrade",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 49.9
-      },
-      "origin": false,
       "branch": "standard"
     },
     {
@@ -2959,19 +2934,6 @@
         "repo-own": 10.76
       },
       "origin": true,
-      "branch": "standard"
-    },
-    {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.14,
-        "repo-own": 10.76
-      },
-      "origin": false,
       "branch": "standard"
     },
     {

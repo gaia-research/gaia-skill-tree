@@ -543,7 +543,7 @@
       "level": "3★",
       "trustMagnitude": 72.86,
       "overallTrustGrade": "B",
-      "fusionScore": 240.0,
+      "fusionScore": 234.64,
       "contributor": "firecrawl",
       "type": "fusion",
       "branch": "suite",
@@ -555,7 +555,6 @@
       "genericSkillRef": "firecrawl",
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",
-        "firecrawl/firecrawl-build-onboarding",
         "firecrawl/firecrawl-build-scrape",
         "firecrawl/firecrawl-build-search",
         "firecrawl/firecrawl-research-index"
@@ -904,7 +903,7 @@
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

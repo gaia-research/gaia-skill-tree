@@ -1,40 +1,6 @@
 {
   "skills": [
     {
-      "id": "garrytan/research-compendium",
-      "name": "research-compendium",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/research-compendium.json"
-      },
-      "genericSkillRef": "research"
-    },
-    {
-      "id": "garrytan/resolve-before-asking",
-      "name": "resolve-before-asking",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 60.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/resolve-before-asking.json"
-      },
-      "genericSkillRef": "guardrails"
-    },
-    {
       "id": "garrytan/review",
       "name": "Review",
       "level": "2★",
@@ -460,24 +426,6 @@
       "genericSkillRef": "media-asset-orchestration"
     },
     {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "name": "Remotion To Hyperframes",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/remotion-to-hyperframes.json"
-      },
-      "genericSkillRef": "framework-upgrade",
-      "supportSkill": true
-    },
-    {
       "id": "heygen-com/slideshow",
       "name": "Slideshow",
       "level": "2★",
@@ -850,11 +798,62 @@
         "self": "/api/v1/skills/anthropics/canvas-design.json"
       },
       "genericSkillRef": "static-artwork-design"
+    },
+    {
+      "id": "xquik-dev/hermes-tweet",
+      "name": "Hermes Tweet",
+      "level": "2★",
+      "trustMagnitude": 42.47,
+      "overallTrustGrade": "C",
+      "fusionScore": 200.0,
+      "contributor": "xquik-dev",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
+      },
+      "genericSkillRef": "x-twitter-automation"
+    },
+    {
+      "id": "gaia-research/fuse",
+      "name": "Fuse",
+      "level": "2★",
+      "trustMagnitude": 41.62,
+      "overallTrustGrade": "C",
+      "fusionScore": 200.0,
+      "contributor": "gaia-research",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/gaia-research/fuse.json"
+      },
+      "genericSkillRef": "skill-fusion"
+    },
+    {
+      "id": "mattpocock/prototype",
+      "name": "Prototype",
+      "level": "2★",
+      "trustMagnitude": 41.21,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "mattpocock",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mattpocock/prototype.json"
+      },
+      "genericSkillRef": "prototype"
     }
   ],
   "page": 5,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-5.json",
     "prev": "/api/v1/skills/page-4.json",

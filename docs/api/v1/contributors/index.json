@@ -2,13 +2,13 @@
   "contributors": [
     {
       "handle": "garrytan",
-      "namedSkills": 117,
+      "namedSkills": 116,
       "topSkill": {
         "id": "garrytan/gstack",
         "level": "5★",
         "trustMagnitude": 356.11
       },
-      "prestigeScore": 5997.15,
+      "prestigeScore": 5947.25,
       "_links": {
         "self": "/api/v1/contributors/garrytan.json"
       }
@@ -79,19 +79,6 @@
       }
     },
     {
-      "handle": "heygen-com",
-      "namedSkills": 20,
-      "topSkill": {
-        "id": "heygen-com/hyperframes",
-        "level": "4★",
-        "trustMagnitude": 171.92
-      },
-      "prestigeScore": 1071.32,
-      "_links": {
-        "self": "/api/v1/contributors/heygen-com.json"
-      }
-    },
-    {
       "handle": "t3dotgg",
       "namedSkills": 10,
       "topSkill": {
@@ -102,6 +89,19 @@
       "prestigeScore": 1031.88,
       "_links": {
         "self": "/api/v1/contributors/t3dotgg.json"
+      }
+    },
+    {
+      "handle": "heygen-com",
+      "namedSkills": 19,
+      "topSkill": {
+        "id": "heygen-com/hyperframes",
+        "level": "4★",
+        "trustMagnitude": 171.92
+      },
+      "prestigeScore": 1021.42,
+      "_links": {
+        "self": "/api/v1/contributors/heygen-com.json"
       }
     },
     {
@@ -131,19 +131,6 @@
       }
     },
     {
-      "handle": "firecrawl",
-      "namedSkills": 7,
-      "topSkill": {
-        "id": "firecrawl/firecrawl-build-scrape",
-        "level": "4★",
-        "trustMagnitude": 109.92
-      },
-      "prestigeScore": 455.9,
-      "_links": {
-        "self": "/api/v1/contributors/firecrawl.json"
-      }
-    },
-    {
       "handle": "gsd-build",
       "namedSkills": 6,
       "topSkill": {
@@ -154,6 +141,19 @@
       "prestigeScore": 421.47,
       "_links": {
         "self": "/api/v1/contributors/gsd-build.json"
+      }
+    },
+    {
+      "handle": "firecrawl",
+      "namedSkills": 6,
+      "topSkill": {
+        "id": "firecrawl/firecrawl-build-scrape",
+        "level": "4★",
+        "trustMagnitude": 109.92
+      },
+      "prestigeScore": 406.0,
+      "_links": {
+        "self": "/api/v1/contributors/firecrawl.json"
       }
     },
     {

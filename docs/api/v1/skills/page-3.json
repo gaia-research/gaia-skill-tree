@@ -596,23 +596,6 @@
       "genericSkillRef": "browser-control"
     },
     {
-      "id": "firecrawl/firecrawl-build-onboarding",
-      "name": "Firecrawl Onboarding",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "firecrawl",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/firecrawl/firecrawl-build-onboarding.json"
-      },
-      "genericSkillRef": "agent-environment-setup"
-    },
-    {
       "id": "firecrawl/firecrawl-research-index",
       "name": "Firecrawl Research Index",
       "level": "2★",
@@ -849,11 +832,28 @@
         "self": "/api/v1/skills/garrytan/briefing.json"
       },
       "genericSkillRef": "write-report"
+    },
+    {
+      "id": "garrytan/bulk-ingestion",
+      "name": "bulk-ingestion",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 100.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/bulk-ingestion.json"
+      },
+      "genericSkillRef": "knowledge-harvest"
     }
   ],
   "page": 3,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 357,
   "_links": {
     "self": "/api/v1/skills/page-3.json",
     "prev": "/api/v1/skills/page-2.json",

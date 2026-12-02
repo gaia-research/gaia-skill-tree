@@ -20,7 +20,7 @@ tags:
 - extraction
 - crawler
 createdAt: '2026-05-17'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-02'
 timeline:
 - timestamp: '2026-06-02T23:33:01Z'
   action: demote
@@ -117,6 +117,20 @@ timeline:
   details: 'TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-02T03:22:55Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component firecrawl/firecrawl-build-onboarding permanently removed (not
+    frozen) from this suite: migrated to unranked support piece ''firecrawl-build-onboarding''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
+- timestamp: '2026-12-02T03:22:58Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'firecrawl-build-onboarding' attached (unranked; formerly
+    named skill firecrawl/firecrawl-build-onboarding, last rank 2★). Founder ruling
+    2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02
+    support candidates
 evidence:
 - class: B
   source: https://github.com/firecrawl/firecrawl
@@ -154,7 +168,6 @@ verification:
 trustMagnitudeInputHash: 934c14b135d9169f0c6fe060e1e0bcdefda3e80220a5b07f4fe270f25223ed5e
 suiteComponents:
 - firecrawl/firecrawl-build-interact
-- firecrawl/firecrawl-build-onboarding
 - firecrawl/firecrawl-build-scrape
 - firecrawl/firecrawl-build-search
 - firecrawl/firecrawl-research-index

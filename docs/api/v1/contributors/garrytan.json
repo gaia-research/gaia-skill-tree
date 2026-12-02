@@ -939,24 +939,6 @@
       "genericSkillRef": "route-intent"
     },
     {
-      "id": "garrytan/gbrain-upgrade",
-      "name": "gbrain-upgrade",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gbrain-upgrade.json"
-      },
-      "genericSkillRef": "framework-upgrade",
-      "supportSkill": true
-    },
-    {
       "id": "garrytan/google-loops",
       "name": "google-loops",
       "level": "2★",
@@ -2051,18 +2033,18 @@
       "genericSkillRef": "guardrails"
     }
   ],
-  "namedSkillsCount": 117,
+  "namedSkillsCount": 116,
   "topSkill": {
     "id": "garrytan/gstack",
     "level": "5★",
     "trustMagnitude": 356.11
   },
-  "prestigeScore": 5997.15,
+  "prestigeScore": 5947.25,
   "gradeDistribution": {
     "S": 1,
     "A": 1,
     "B": 8,
-    "C": 107
+    "C": 106
   },
   "_links": {
     "self": "/api/v1/contributors/garrytan.json",

@@ -63,6 +63,12 @@ timeline:
   action: note
   contributor: mbtiongson1
   details: Cleared GitHub link.
+- timestamp: '2026-12-02T03:19:56Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'gbrain-upgrade' attached (unranked; formerly named skill
+    garrytan/gbrain-upgrade, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option
+    A (support skills are unranked) + founder ruling 2026-12-02 support candidates
 suiteComponents:
 - garrytan/brain-ops
 - garrytan/capture

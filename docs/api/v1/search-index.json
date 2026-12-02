@@ -4456,26 +4456,6 @@
     ]
   },
   {
-    "id": "firecrawl/firecrawl-build-onboarding",
-    "name": "Firecrawl Onboarding",
-    "contributor": "firecrawl",
-    "level": "2★",
-    "grade": "C",
-    "trustMagnitude": 49.9,
-    "branch": "standard",
-    "tokens": [
-      "agent",
-      "client",
-      "configure",
-      "credentials",
-      "environment",
-      "firecrawl",
-      "onboarding",
-      "setup",
-      "tools"
-    ]
-  },
-  {
     "id": "firecrawl/firecrawl-research-index",
     "name": "Firecrawl Research Index",
     "contributor": "firecrawl",
@@ -5994,42 +5974,6 @@
       "skills",
       "sub",
       "tables"
-    ]
-  },
-  {
-    "id": "garrytan/gbrain-upgrade",
-    "name": "gbrain-upgrade",
-    "contributor": "garrytan",
-    "level": "2★",
-    "grade": "C",
-    "trustMagnitude": 49.9,
-    "branch": "standard",
-    "tokens": [
-      "(or",
-      "<new>`",
-      "<old>",
-      "`gbrain",
-      "`gbrain`",
-      "`upgrade",
-      "apply",
-      "available",
-      "check",
-      "configured",
-      "current",
-      "framework",
-      "gbrain",
-      "invocation",
-      "keep",
-      "marker",
-      "mod",
-      "only`",
-      "per",
-      "prints",
-      "reports",
-      "self",
-      "update)",
-      "upgrade",
-      "when"
     ]
   },
   {
@@ -7676,38 +7620,6 @@
       "skill",
       "use",
       "voice"
-    ]
-  },
-  {
-    "id": "heygen-com/remotion-to-hyperframes",
-    "name": "Remotion To Hyperframes",
-    "contributor": "heygen-com",
-    "level": "2★",
-    "grade": "C",
-    "trustMagnitude": 49.9,
-    "branch": "standard",
-    "tokens": [
-      "(react)",
-      "ask",
-      "composition's",
-      "convert",
-      "existing",
-      "explicit",
-      "framework",
-      "html",
-      "hyperframes",
-      "migrate",
-      "one",
-      "only",
-      "passing",
-      "port",
-      "remotion",
-      "source",
-      "translate",
-      "upgrade",
-      "use",
-      "way",
-      "—"
     ]
   },
   {
