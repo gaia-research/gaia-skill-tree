@@ -103,7 +103,23 @@ Skill Heaven (PR #307, issue #306): one test file, no source change.
 
 ## Founder rulings
 
-None yet. Paste the page's copied JSON here verbatim, with the date, before acting.
+No ruling on the 14 review decisions yet. Paste the page's copied JSON here verbatim, with the date,
+before acting.
+
+**Founder instruction relayed after close (recorded 2026-12-03 07:44, before acting on it).** Source:
+the founder's own queued message in the November Closeout session (Claude session
+`4dd5d72e-b62c-4a72-906a-5f65ff853811`, recorded 2026-12-02T17:15:30Z, which is 01:15 Asia/Manila on
+2026-12-03). The closeout lead relayed it to this session at 07:41; the lead then read the original
+in that session's record before acting. Verbatim:
+
+> Hi. Message "Arbor Full Pipeline" tab who is in Fable using herdr once you are done with the
+> November Closeout so it can just pick up from your latest commits and update itself/rebase. Then
+> have it close your session. Thanks!
+
+Acted on as two things and nothing more: (1) final main (`0e3320886`) merged into this branch by a
+merge commit (the repository's rule; a pushed branch is not rebased); (2) the closeout session's
+pane (`w3F:p1`) closed after its last screen was saved to
+`~/arbor-wt/state/november-closeout-final-pane.txt`. It approves none of the review decisions.
 
 ## Quota (account `favor`, read-only with `cswap list`; no account, provider or model was switched)
 
