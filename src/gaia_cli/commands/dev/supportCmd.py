@@ -97,7 +97,10 @@ def addSupportParser(devSub) -> None:
         description=(
             "Writes the manifest entry (with formerNamedId) and a migration record under "
             "registry/support/migrations/, removes the Named Skill through the `gaia dev rm` path "
-            "(stripping suite references), and logs a note on each supported skill."
+            "(stripping suite references), and logs a note on each supported skill. Refuses before "
+            "writing if the record, a target or any parent suite listing it is frozen. "
+            "--build is not part of the transaction: the migration is committed first, and if the "
+            "rebuild then fails the command exits non-zero and asks you to run `gaia dev docs`."
         ),
     )
     migrate.add_argument("named_id", help="Named Skill id (contributor/slug) to migrate")
@@ -141,6 +144,51 @@ def loadNamedRecords(registryPath) -> dict[str, tuple[Path, dict]]:
         if isinstance(meta, dict) and isinstance(meta.get("id"), str):
             records[meta["id"]] = (path, meta)
     return records
+
+
+def frozenParentSuites(registryPath, namedId: str, named: dict) -> list[str]:
+    """Frozen suites that list ``namedId`` and would be rewritten by its removal.
+
+    Parents are named records whose ``suiteComponents`` list it and suite
+    manifests (registry/suites/**/*.json) whose members list it. Frozen custody
+    is resolved with the manifest edges too, which the plain named-record frozen
+    set does not see, so a manifest-only frozen parent is still caught.
+    """
+    from gaia_cli.frozen import frozenIds, isSelfFrozen
+
+    metas = {sid: meta for sid, (_path, meta) in named.items()}
+    parents = {sid for sid, meta in metas.items() if namedId in (meta.get("suiteComponents") or [])}
+    edges: dict[str, set[str]] = {}
+    suitesDir = Path(registry_dir(registryPath)) / "suites"
+    for path in sorted(suitesDir.glob("**/*.json")) if suitesDir.exists() else []:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        owners = {path.relative_to(suitesDir).with_suffix("").as_posix()}
+        owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
+        constituents = set()
+        for key in ("standalones", "components"):
+            constituents |= {item for item in data.get(key) or [] if isinstance(item, str)}
+        for group in data.get("suites") or []:
+            if not isinstance(group, dict):
+                continue
+            members = {item for item in group.get("members") or [] if isinstance(item, str)}
+            constituents |= members
+            fusion = group.get("fusion")
+            if isinstance(fusion, str):
+                edges.setdefault(fusion, set()).update(members)
+                if namedId in members:
+                    parents.add(fusion)
+        for owner in owners:
+            edges.setdefault(owner, set()).update(constituents)
+        if namedId in constituents:
+            parents |= owners
+    frozen = frozenIds(metas.values(), extraComponents=edges)
+    return sorted(parent for parent in parents
+                  if parent != namedId and (parent in frozen or isSelfFrozen(metas.get(parent, {}))))
 
 
 def parseSupportsFlag(raw: str) -> list[str]:
@@ -315,7 +363,14 @@ def supportMigrateCommand(args) -> int:
                 f"Named skill '{namedId}' not found in registry/named/.",
                 fix="Check the id with `gaia dev list --named`; use `gaia dev support add` for a new piece.",
             )
-        if namedId in frozen:
+        frozenParents = frozenParentSuites(registryPath, namedId, named)
+        if frozenParents:
+            _fail_dev_preflight(
+                f"'{namedId}' is listed by frozen parent suite(s) {', '.join(frozenParents)}; "
+                "migrating it would rewrite them. Nothing was written.",
+                fix="Never migrate or remove a component of a frozen suite.",
+            )
+        elif namedId in frozen:
             _fail_dev_preflight(f"Named skill '{namedId}' is frozen. Nothing was written.",
                                 fix="Never migrate or remove frozen skills.")
         suiteManifest = Path(registry_dir(registryPath)) / "suites" / f"{namedId}.json"
@@ -443,10 +498,19 @@ def supportMigrateCommand(args) -> int:
 
     print(f"Wrote support piece '{pieceId}' to {support_manifest_path(registryPath)}")
     print(f"Wrote migration record {migrationRecordPath(registryPath, namedId)}")
+    print(f"Successfully migrated '{namedId}' to support piece '{pieceId}'.")
+    # The migration transaction ends above; the rebuild is not part of it.
     if not getattr(args, "no_build", True):
         print("Regenerating registry and documentation...")
-        _run_docs_build(registryPath)
-    print(f"Successfully migrated '{namedId}' to support piece '{pieceId}'.")
+        try:
+            _run_docs_build(registryPath)
+        except (Exception, SystemExit) as exc:
+            print(
+                f"Error: the migration is committed, but the docs build failed ({exc}). "
+                "Run `gaia dev docs`.",
+                file=sys.stderr,
+            )
+            return 1
     return 0
 
 

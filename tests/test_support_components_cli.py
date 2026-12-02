@@ -154,6 +154,49 @@ def test_migrate_preflight_refuses_and_writes_nothing(registry, redirect, capsys
     assert (registry.root / "registry" / "named" / "example" / "suite.md").read_bytes() == suiteBefore
 
 
+def treeBytes(root: Path) -> dict[str, bytes]:
+    return {str(path.relative_to(root)): path.read_bytes() for path in sorted(root.rglob("*")) if path.is_file()}
+
+
+def test_migrate_refuses_when_a_named_parent_suite_is_frozen(registry, redirect, capsys):
+    """S2: a parent suite listing the source in suiteComponents is frozen."""
+    root = registry.root
+    writeNamed(root, "example/suite", level="4★", frozen=True,
+               suiteComponents=["example/member", "example/upgrade-thing"])
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root, supports="example/other"))
+    assert "frozen parent suite(s) example/suite" in capsys.readouterr().err
+    assert treeBytes(root) == before
+
+
+def test_migrate_refuses_when_a_manifest_only_parent_suite_is_frozen(registry, redirect, capsys):
+    """S2: the frozen parent lists the source only in its suite manifest."""
+    root = registry.root
+    writeNamed(root, "example/bundle", frozen=True)
+    (root / "registry" / "suites" / "example" / "bundle.json").write_text(json.dumps(
+        {"id": "example/bundle", "capstone": "example/bundle",
+         "components": ["example/upgrade-thing"]}, indent=2) + "\n", encoding="utf-8")
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert "frozen parent suite(s) example/bundle" in capsys.readouterr().err
+    assert treeBytes(root) == before
+
+
+def test_migrate_refuses_when_a_nested_fusion_parent_is_frozen(registry, redirect, capsys):
+    root = registry.root
+    writeNamed(root, "example/nest", frozen=True)
+    (root / "registry" / "suites" / "example" / "grouped.json").write_text(json.dumps(
+        {"id": "example/grouped", "suites": [{"fusion": "example/nest", "members": ["example/upgrade-thing"]}]},
+        indent=2) + "\n", encoding="utf-8")
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert "example/nest" in capsys.readouterr().err
+    assert treeBytes(root) == before
+
+
 def test_migrate_refuses_duplicate_piece_id(registry, redirect, capsys):
     supportCmd.supportAddCommand(addArgs(registry.root, pieceId="upgrade-thing", pin=registry.pin,
                                          supports="example/other"))
@@ -175,6 +218,32 @@ def test_migrate_refuses_record_that_is_itself_supported(registry, redirect, cap
 # ---------------------------------------------------------------------------
 # migrate: success
 # ---------------------------------------------------------------------------
+
+def test_migrate_build_failure_keeps_the_committed_migration_and_exits_nonzero(registry, redirect, monkeypatch, capsys):
+    """S4: --build runs after the transaction; its failure does not roll the migration back."""
+    root = registry.root
+
+    def failingBuild(_registryPath):
+        raise subprocess.CalledProcessError(2, ["gaia", "dev", "docs"])
+
+    monkeypatch.setattr(supportCmd, "_run_docs_build", failingBuild)
+    assert supportCmd.supportMigrateCommand(migrateArgs(root, no_build=False)) == 1
+    err = capsys.readouterr().err
+    assert "the migration is committed" in err and "Run `gaia dev docs`" in err
+    assert "every touched file was restored" not in err
+    [piece] = readSupportManifestRaw(str(root))["components"]
+    assert piece["formerNamedId"] == "example/upgrade-thing"
+    assert not (root / "registry" / "named" / "example" / "upgrade-thing.md").exists()
+
+
+def test_migrate_help_says_build_is_outside_the_transaction():
+    import argparse
+    parser = argparse.ArgumentParser()
+    supportCmd.addSupportParser(parser.add_subparsers(dest="dev_command"))
+    migrate = parser._subparsers._group_actions[0].choices["support"]._subparsers._group_actions[0].choices["migrate"]
+    assert "not part of the transaction" in migrate.description
+    assert "gaia dev docs" in migrate.description
+
 
 def test_migrate_moves_record_to_unranked_support_piece(registry, redirect):
     root = registry.root
@@ -439,3 +508,51 @@ def test_uninstalling_a_linkless_root_releases_its_support_pieces(tmp_path, monk
     assert install.uninstall_skill("example/suite") is True
     assert not piece.exists()
     assert install.uninstall_skill("example/never") is False
+
+
+def receiptsWith(tmp_path, monkeypatch, pieces):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+    monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+    root = Path(support._support_root("local"))
+    rows = []
+    for pieceId, targets in pieces:
+        piece = root / pieceId
+        piece.mkdir(parents=True)
+        (piece / ".gaia-support-component").write_text("support-only\n", encoding="utf-8")
+        rows.append({"id": pieceId, "localPath": str(piece.resolve()), "targets": targets})
+    support._write_receipts("local", {"installed": rows})
+    return root
+
+
+def test_uninstalling_a_linkless_root_by_bare_slug_releases_its_support_pieces(tmp_path, monkeypatch):
+    """S5: `gaia skills uninstall gbrain` for a root with no manifest entry of its own."""
+    import gaia_cli.install as install
+
+    root = receiptsWith(tmp_path, monkeypatch, [("helper", ["garrytan/gbrain"])])
+    assert install.uninstall_skill("gbrain") is True
+    assert not (root / "helper").exists()
+    assert support._read_receipts("local")["installed"] == []
+
+
+def test_bare_slug_matching_two_linkless_roots_is_ambiguous_and_releases_nothing(tmp_path, monkeypatch, capsys):
+    import gaia_cli.install as install
+
+    root = receiptsWith(tmp_path, monkeypatch, [("helper", ["alice/kit"]), ("other", ["bob/kit"])])
+    assert install.uninstall_skill("kit") is False
+    assert "Ambiguous bare slug 'kit'" in capsys.readouterr().err
+    assert (root / "helper").exists() and (root / "other").exists()
+    assert install.uninstall_skill("alice/kit") is True
+    assert not (root / "helper").exists() and (root / "other").exists()
+
+
+def test_bare_slug_matching_an_installed_skill_and_a_linkless_root_is_ambiguous(tmp_path, monkeypatch, capsys):
+    import gaia_cli.install as install
+
+    root = receiptsWith(tmp_path, monkeypatch, [("helper", ["bob/kit"])])
+    installed = tmp_path / "skills" / "kit"
+    installed.mkdir(parents=True)
+    install.save_manifest({"installed": [{"id": "alice/kit", "localPath": str(installed), "location": "local"}]})
+    assert install.uninstall_skill("kit") is False
+    assert "Ambiguous bare slug 'kit'" in capsys.readouterr().err
+    assert installed.exists() and (root / "helper").exists()

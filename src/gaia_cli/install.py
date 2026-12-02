@@ -779,11 +779,28 @@ def uninstall_skill(skill_id):
         if s["id"] == skill_id or s["id"].split("/", 1)[-1] == skill_id
     ]
 
+    # A suite root with no source of its own has no manifest entry, but its
+    # support pieces (HOLD-047) still hold a receipt naming it as a target, so a
+    # bare slug resolves against those targets too, under the same ambiguity rule.
+    supportOnly = sorted(
+        target for target in supportTargetIds()
+        if (target == skill_id or ("/" not in skill_id and target.split("/", 1)[-1] == skill_id))
+        and target not in {s["id"] for s in matches}
+    )
+    candidates = sorted({s["id"] for s in matches} | set(supportOnly))
+
+    if len(candidates) > 1:
+        matched_ids = ", ".join(candidates)
+        print(
+            f"Error: Ambiguous bare slug '{skill_id}' matches multiple installed skills: {matched_ids}. "
+            "Please specify the full ID (owner/slug) to uninstall.",
+            file=sys.stderr,
+        )
+        return False
+
     if not matches:
-        # A suite root with no source of its own has no manifest entry, but its
-        # support pieces (HOLD-047) still hold a receipt naming it as a target.
-        if "/" in skill_id and releaseSupportOnly(skill_id):
-            print(f"Uninstalled support pieces for: {skill_id}")
+        if supportOnly and releaseSupportOnly(supportOnly[0]):
+            print(f"Uninstalled support pieces for: {supportOnly[0]}")
             return True
         print(f"Skill {skill_id} is not installed.")
         return False
@@ -821,6 +838,21 @@ def uninstall_skill(skill_id):
         print(f"Warning: could not clean up support components for {target_id}: {exc}", file=sys.stderr)
     print(f"Uninstalled: {target_id}")
     return True
+
+
+def supportTargetIds() -> set[str]:
+    """Every skill id a support receipt (local or global) names as a target."""
+    from gaia_cli.support import _read_receipts, _support_receipt_path
+    targets: set[str] = set()
+    for location in ("local", "global"):
+        try:
+            if not _support_receipt_path(location).exists():
+                continue
+            for entry in _read_receipts(location)["installed"]:
+                targets.update(item for item in entry.get("targets", []) if isinstance(item, str))
+        except (OSError, ValueError) as exc:
+            print(f"Warning: could not read support receipts ({location}): {exc}", file=sys.stderr)
+    return targets
 
 
 def releaseSupportOnly(targetId: str) -> bool:
