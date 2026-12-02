@@ -648,6 +648,18 @@
 
       const byId = {};
       skills.forEach(function (skill) { byId[skill.id] = skill; });
+      // Ids a rename left behind (named index `aliases`, derived from rename events). Only an
+      // alias whose target is a current record is kept, so a link never resolves to nothing.
+      const aliases = {};
+      const published = named.aliases && typeof named.aliases === 'object' ? named.aliases : {};
+      Object.keys(published).forEach(function (old) {
+        const target = published[old];
+        if (typeof target === 'string' && Object.prototype.hasOwnProperty.call(byId, target) && !byId[old]) aliases[old] = target;
+      });
+      // The current id for an id that may be old (a published link, a frozen review record).
+      function resolveId(id) {
+        return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
+      }
       const levels = {};
       skills.forEach(function (skill) { levels[skill.lv] = (levels[skill.lv] || 0) + 1; });
       const contributors = {};
@@ -665,6 +677,8 @@
         generics: generics,
         skills: skills,
         byId: byId,
+        aliases: aliases,
+        resolveId: resolveId,
         ranked: ranked,
         plates: ranked.filter(function (skill) { return skill.lv >= 4; }),
         counts: {

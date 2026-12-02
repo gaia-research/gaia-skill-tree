@@ -775,9 +775,20 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
     for entry in awaiting_classification:
         _inject_resolved_taxonomy(entry)
 
+    # Old ids a rename left behind resolve to the current record (review N1). Frozen review
+    # records keep the subject id they were written with; they join through this map.
+    from gaia_cli.identityAliases import buildAliases
+    entries = [item for group in buckets.values() for item in group] + list(awaiting_classification)
+    aliases = buildAliases(entries)
+    reviewsByCurrent: dict = {}
+    for subject, reviews in sorted((challenge_reviews or {}).items()):
+        reviewsByCurrent.setdefault(aliases.get(subject, subject), []).extend(reviews)
+    for reviews in reviewsByCurrent.values():
+        reviews.sort(key=lambda review: str(review.get("caseId", "")))
+
     # Never publish contributor-supplied lifecycle metadata. The only optional
     # source is the explicitly injected in-process producer boundary.
-    for entry in [item for group in buckets.values() for item in group] + list(awaiting_classification):
+    for entry in entries:
         entry.pop("trustLifecycle", None)
         entry.pop("challengeReviews", None)
         lifecycle = produce_lifecycle(entry, lifecycle_ports)
@@ -785,7 +796,7 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
             entry["trustLifecycle"] = lifecycle
         # Held admissions travel ONLY on this separate channel (gaia-challenge-review/v1);
         # they never feed trustLifecycle, and no numeric field depends on them.
-        reviews = (challenge_reviews or {}).get(entry.get("id"))
+        reviews = reviewsByCurrent.get(entry.get("id"))
         if reviews:
             entry["challengeReviews"] = reviews
 
@@ -797,6 +808,8 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
         "awaitingClassification": awaiting_classification,
         "byContributor": by_contributor,
     }
+    if aliases:
+        index["aliases"] = aliases
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2, ensure_ascii=False)

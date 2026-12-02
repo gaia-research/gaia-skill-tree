@@ -48,9 +48,11 @@
 
   // ── Data ───────────────────────────────────────────────────────────────
   function load() {
-    const id = requestedId();
+    const requested = requestedId();
     return Promise.all([A.registry(), A.load('leaderboard'), A.load('arborRuntime'), A.load('arborEdges')]).then(function (parts) {
       const reg = parts[0];
+      // A link published before a rename names the old id: the dossier is the current record's.
+      const id = requested && reg.resolveId ? reg.resolveId(requested) : requested;
       const skill = id ? reg.byId[id] : null;
       const shown = skill && !skill.redacted ? skill : null;
       const base = { id: id, reg: reg, skill: shown, hall: reg.plates, total: reg.counts.named, snapshot: reg.counts.snapshot };

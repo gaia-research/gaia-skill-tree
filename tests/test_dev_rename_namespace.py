@@ -445,8 +445,12 @@ def test_embeddings_and_user_tree_follow_ups_are_printed(tmp_path, capsys):
 
     out = capsys.readouterr().out
     assert "Run `gaia dev embed` to regenerate it" in out
-    assert "skill-trees/alice/skill-tree.json belongs to user 'alice'" in out
-    assert json.loads(tree.read_text(encoding="utf-8"))["unlockedSkills"][0]["skillId"] == "bob/x-tool"
+    # The unlock follows the skill to its new owner's tree (review N5); nothing is left behind.
+    assert "Moved the unlock of alice/x-tool from skill-trees/alice/ to skill-trees/bob/ as bob/x-tool" in out
+    assert "belongs to user 'alice'" not in out
+    assert json.loads(tree.read_text(encoding="utf-8"))["unlockedSkills"] == []
+    moved = json.loads((root / "skill-trees" / "bob" / "skill-tree.json").read_text(encoding="utf-8"))
+    assert moved["unlockedSkills"][0]["skillId"] == "bob/x-tool"
 
 
 # ---------------------------------------------------------------------------

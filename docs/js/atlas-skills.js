@@ -77,6 +77,7 @@
 
       return {
         skills: skills,
+        resolveId: reg.resolveId,
         total: reg.counts.named,
         flow: { g: generics.map(function (g) { return { id: g.id, name: g.name || g.id, fusion: g.type === 'fusion' }; }), index: index, par: par, chi: chi, depth: depth, edges: edges },
       };
@@ -529,6 +530,8 @@
       if (legacy) {
         let id = '';
         try { id = decodeURIComponent(legacy[1]); } catch (error) { id = ''; }
+        // A link published before a rename names the old id: follow it to the current record.
+        if (api.state.resolveId) id = api.state.resolveId(id);
         const skill = api.state.skills.filter(function (s) { return s.id === id; })[0];
         if (skill && !skill.redacted) { window.location.replace(A.href('dossier', { id: id })); return; }
       }
