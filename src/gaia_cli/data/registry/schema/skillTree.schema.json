@@ -72,9 +72,10 @@
             "2\u2605",
             "3\u2605",
             "4\u2605",
-            "5\u2605"
+            "5\u2605",
+            "6\u2605"
           ],
-          "description": "The level at which this skill was unlocked."
+          "description": "The skill's current level, updated by rank-up and demotion events."
         },
         "unlockedAt": {
           "type": "string",
@@ -113,7 +114,8 @@
                   "2★",
                   "3★",
                   "4★",
-                  "5★"
+                  "5★",
+                  "6★"
                 ]
               },
               "achievedAt": {
@@ -125,7 +127,8 @@
                 "enum": [
                   "evidence",
                   "fusion",
-                  "promotion"
+                  "promotion",
+                  "demote"
                 ]
               }
             }
