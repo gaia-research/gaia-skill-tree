@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-11-29",
   "originStandings": {
     "adaptive-pattern-learning": [
       {
@@ -8415,7 +8415,7 @@
         "description": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
         "title": "The Environment Scaffolder",
         "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills"
+          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md"
         },
         "evidence": [
           {
@@ -8450,7 +8450,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-11-29",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:43Z",
@@ -8506,6 +8506,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 56.21 -> 56.21, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-29T07:58:26Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md"
           }
         ],
         "suiteRef": "mattpocock/skills",
@@ -48607,7 +48613,7 @@
         "description": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
         "title": "The Prototyping Engine",
         "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
         },
         "evidence": [
           {
@@ -48633,7 +48639,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-11-29",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:43Z",
@@ -48689,6 +48695,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 41.21 -> 41.21, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-29T07:58:21Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
           }
         ],
         "suiteRef": "mattpocock/skills",
@@ -59132,10 +59144,10 @@
           "agentic-rag"
         ],
         "links": {
-          "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md"
+          "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
         },
         "createdAt": "2026-04-30",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-11-29",
         "timeline": [
           {
             "timestamp": "2026-06-02T23:48:24Z",
@@ -59181,6 +59193,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-29T07:58:16Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
           }
         ],
         "trustMagnitude": 0.0,

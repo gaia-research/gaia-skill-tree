@@ -115,9 +115,15 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "unknown",
       "details": "TM 41.21 -> 41.21, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-11-29T07:58:21Z",
+      "action": "note",
+      "contributor": "unknown",
+      "details": "Updated GitHub link to https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
     }
   ],
   "links": {
-    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+    "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
   }
 }

@@ -1,9 +1,9 @@
 {
   "schema": "gaia.skill-index/v2",
-  "generatedAt": "2026-11-24T00:00:00.000Z",
+  "generatedAt": "2026-11-29T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:9effb99e70030eb7abe69a2f93aa4bbc968daba8fd4b085dbc30f1413c2a4399",
-  "sourceRevision": "sha256:9effb99e70030eb7abe69a2f93aa4bbc968daba8fd4b085dbc30f1413c2a4399",
+  "sourceDigest": "sha256:d5567bbb67f5b17a77cedf5c521d65b83ac776d3e471af487c212516fa626d19",
+  "sourceRevision": "sha256:d5567bbb67f5b17a77cedf5c521d65b83ac776d3e471af487c212516fa626d19",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -12,7 +12,7 @@
   "stats": {
     "docs": 483,
     "awaitingClassification": 46,
-    "unreachable": 92,
+    "unreachable": 90,
     "missingTags": 311,
     "expandedDocs": 399,
     "staleExpansions": 0,
@@ -29776,9 +29776,9 @@
       "description": "Build throwaway prototypes to answer specific design or logic questions before committing to production code.",
       "tags": [],
       "links": {
-        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype"
+        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -30177,9 +30177,9 @@
       "description": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
       "tags": [],
       "links": {
-        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills"
+        "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md"
       },
-      "installable": false,
+      "installable": true,
       "suiteComponents": [],
       "registryOnly": false,
       "classified": true,
@@ -43651,7 +43651,7 @@
         "agentic-rag"
       ],
       "links": {
-        "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md"
+        "github": "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork-extras/skills/rag-retrieval/SKILL.md"
       },
       "installable": true,
       "suiteComponents": [],
