@@ -271,6 +271,12 @@
       "behavioralSha256": "adcfd7878624974bbef37fc9aa1fb6383c05622fdda9bc1bb20360d5f4dfd57f",
       "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
       "id": "obra/verification-before-completion"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "9d93ea9558dec5e65f7eaeb9d7182753c7a1fceea1fcdfefe973ad64a547f5b9",
+      "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+      "id": "open-gsd/gsd-ship"
     }
   ]
 }
