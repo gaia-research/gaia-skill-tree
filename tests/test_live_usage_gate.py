@@ -278,7 +278,7 @@ def _addArgs(root: str, level: str, extra: dict | None = None) -> SimpleNamespac
     return SimpleNamespace(
         registry=root, name="New Skill", id="new-skill", named=True, contributor="alice",
         description="A new named skill for the live-usage gate.", level=level, status="named",
-        title="New Skill", generic_ref=None, extra_fields=json.dumps(extra) if extra else None,
+        title="New Skill", generic_ref=None, extra_fields=json.dumps(extra) if extra else None, no_build=True,
     )
 
 
@@ -317,8 +317,10 @@ def test_add_and_calibrate_refuse_the_same_target(tmp_path, monkeypatch, capsys,
     nodes = tmp_path / "registry/nodes/basic"
     nodes.mkdir(parents=True)
     (nodes / "g.json").write_text('{"id":"g","type":"basic"}')
-    monkeypatch.setattr("gaia_cli.trustMagnitude.computeTrustMagnitude", lambda *a, **kw: 260.0)
-    monkeypatch.setattr("gaia_cli.trustMagnitude.computeOverallTrustGradeFromSkill", lambda *a, **kw: grade)
+    monkeypatch.setattr("gaia_cli.trustMagnitude.computeTrustMagnitude",
+                        lambda skill, *a, **kw: 320.0 if skill["id"] == "bob/other" else 260.0)
+    monkeypatch.setattr("gaia_cli.trustMagnitude.computeOverallTrustGradeFromSkill",
+                        lambda skill, *a, **kw: "S" if skill["id"] == "bob/other" else grade)
     extra = {"links": {"github": BLOB}, "evidence": [{"type": "repo-own", "source": EXTERNAL}], **overrides}
     path = tmp_path / "registry/named/alice/new-skill.md"
     with pytest.raises(SystemExit):
@@ -346,7 +348,6 @@ def test_add_writes_a_valid_prospective_origin(tmp_path, gradeA):
     (nodes / "g.json").write_text('{"id":"g","type":"basic"}')
     args = _addArgs(root, "2★", {"level": "4★", "links": {"github": BLOB}, "genericSkillRef": "g",
                                  "evidence": [{"type": "repo-own", "source": EXTERNAL}]})
-    args.no_build = True
     meta_add_command(args)
 
     record, _ = _parse_md(tmp_path / "registry/named/alice/new-skill.md")
