@@ -382,6 +382,21 @@ def test_pinned_refetch_is_byte_identical_and_proves_the_latest_sample(checkout:
     assert sum(1 for call in same.calls if call[0] == "run") == 1
 
 
+def test_pinned_refetch_reuses_the_run_list_head_shas(checkout: Path, tmp_path: Path, capsys) -> None:
+    """Steward F3: the verifier's run list already carries headSha; no per-run lookup."""
+    gh = _many(120)
+    pins = gh.runs[:wh.RUN_SAMPLE]
+    assert _fetch(checkout, tmp_path / "a.json", gh, "--run-ids", _pins(pins)) == 0, capsys.readouterr().out
+    perRun = [call for call in gh.calls
+              if call[0] == "api" and "/attempts/" not in call[1] and "/contents/" not in call[1]]
+    assert perRun == []
+    assert sum(1 for call in gh.calls if call[0] == "run") == 1
+    # A build without the verified shas still looks each pinned run up, as before.
+    direct = _many(3)
+    wh.build_document(WF, WORKFLOW, "backfill", pins=direct.runs, gh=direct)
+    assert sum(1 for call in direct.calls if call[0] == "api" and call[1].endswith(("/runs/1000", "/runs/999", "/runs/998"))) == 3
+
+
 def test_a_newer_run_after_the_build_stops_the_recompute(checkout: Path, tmp_path: Path, capsys) -> None:
     """The pinned sample is no longer the latest one: stop and resample, never accept a stale set."""
     assert _fetch(checkout, tmp_path / "b.json", _renamed_gh()) == 0
