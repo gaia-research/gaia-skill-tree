@@ -31,9 +31,8 @@ from gaia_cli.commands.dev.helpers import (
     _run_dev_preflights,
     _run_docs_build,
     namedFrozenIds,
-    preflightRemoveNamedCommand,
 )
-from gaia_cli.registry import named_skills_dir, registry_dir
+from gaia_cli.registry import named_skills_dir, registry_dir, skill_trees_dir
 from gaia_cli.install import fetchPinnedCommit, pinnedCacheName
 from gaia_cli.support import (
     LICENSECANDIDATES,
@@ -46,7 +45,8 @@ from gaia_cli.support import (
     support_manifest_path,
     writeSupportManifest,
 )
-from gaia_cli.timeline import append_skill_event
+from gaia_cli.timeline import append_skill_event, append_skill_tree_event
+from gaia_cli.treeManager import load_tree, save_tree
 
 PIECEIDPATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHAPATTERN = re.compile(r"^[a-f0-9]{64}$")
@@ -97,8 +97,11 @@ def addSupportParser(devSub) -> None:
         description=(
             "Writes the manifest entry (with formerNamedId) and a migration record under "
             "registry/support/migrations/, removes the Named Skill through the `gaia dev rm` path "
-            "(stripping suite references), and logs a note on each supported skill. Refuses before "
-            "writing if the record, a target or any parent suite listing it is frozen. "
+            "(stripping suite references), and logs a note on each supported skill. If a user's "
+            "skill-trees/<user>/skill-tree.json still unlocks the record, the entry is removed and a "
+            "`demote` event is logged on that tree, inside the same transaction. Refuses before "
+            "writing if the record, a target or any parent suite listing it is frozen, or if a user "
+            "tree cannot be read. "
             "--build is not part of the transaction: the migration is committed first, and if the "
             "rebuild then fails the command exits non-zero and asks you to run `gaia dev docs`."
         ),
@@ -189,6 +192,47 @@ def frozenParentSuites(registryPath, namedId: str, named: dict) -> list[str]:
     frozen = frozenIds(metas.values(), extraComponents=edges)
     return sorted(parent for parent in parents
                   if parent != namedId and (parent in frozen or isSelfFrozen(metas.get(parent, {}))))
+
+
+def unlockedInTrees(registryPath, namedId: str) -> list[tuple[str, Path]]:
+    """Users whose ``skill-trees/<user>/skill-tree.json`` still unlocks ``namedId``.
+
+    An unreadable tree refuses (preflight): migrate must not leave a tree that
+    may still unlock the retired id, and must not guess at its contents.
+    """
+    treesDir = Path(skill_trees_dir(registryPath))
+    found = []
+    for treeFile in sorted(treesDir.glob("*/skill-tree.json")) if treesDir.exists() else []:
+        try:
+            treeData = json.loads(treeFile.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            _fail_dev_preflight(
+                f"Cannot read skill-trees/{treeFile.parent.name}/skill-tree.json ({exc}); "
+                "it may still unlock the record. Nothing was written.",
+                fix="Repair that tree file, then retry.",
+            )
+        unlocked = treeData.get("unlockedSkills") if isinstance(treeData, dict) else None
+        if any(isinstance(entry, dict) and entry.get("skillId") == namedId for entry in unlocked or []):
+            found.append((treeFile.parent.name, treeFile))
+    return found
+
+
+def dropUnlockedEntry(registryPath, user: str, namedId: str, details: str) -> None:
+    """Remove ``namedId`` from a user's unlockedSkills and log the ``demote`` event.
+
+    The event goes through ``append_skill_tree_event``, the writer behind
+    ``gaia dev timeline <id> --user <user> --action demote``.
+    """
+    treeData = load_tree(user, registryPath)
+    before = treeData.get("unlockedSkills") or []
+    treeData["unlockedSkills"] = [entry for entry in before
+                                  if not (isinstance(entry, dict) and entry.get("skillId") == namedId)]
+    removed = len(before) - len(treeData["unlockedSkills"])
+    stats = treeData.get("stats")
+    if isinstance(stats, dict) and isinstance(stats.get("totalUnlocked"), int):
+        stats["totalUnlocked"] = max(0, stats["totalUnlocked"] - removed)
+    save_tree(user, treeData, registryPath)
+    append_skill_tree_event(user, namedId, "demote", details, registry_path=registryPath)
 
 
 def parseSupportsFlag(raw: str) -> list[str]:
@@ -342,9 +386,89 @@ def supportMigrateCommand(args) -> int:
     registryPath = args.registry
     namedId = args.named_id.lstrip("/")
     targets = parseSupportsFlag(args.supports)
+    pieceId = args.piece_id or namedId.split("/", 1)[-1]
+
+    # The preview below is advisory. The same checks and the authoritative
+    # user-tree scan run again under the canonical transaction lock, which then
+    # spans the snapshot, every write and any rollback (lockedSupportMigrate).
+    plan = migrationPreflight(args, registryPath, namedId, targets, pieceId)
+    meta, trees, pin = plan["meta"], plan["trees"], plan["pin"]
+    with tempfile.TemporaryDirectory(prefix="gaia-support-pin-") as tempRoot:
+        resolved: dict = {}
+
+        def fetchSource():
+            resolved.update(resolvePinnedSource(args, pin, pieceId, Path(tempRoot)))
+        runChecks([fetchSource])
+    component = {
+        "id": pieceId,
+        "name": args.name or meta.get("name") or pieceId,
+        "distribution": pin["distribution"],
+        "source": resolved["source"],
+        "upstreamAuthor": args.upstream_author or pin["distribution"].split("/", 1)[0],
+        "license": resolved["license"],
+        "supports": targets,
+        "formerNamedId": namedId,
+    }
+    checkMigratedManifest(plan, component)
+
+    lastRank = meta.get("level")
+    print(f"Plan: migrate '{namedId}' (last rank {lastRank}, TM {meta.get('trustMagnitude')}, "
+          f"grade {meta.get('overallTrustGrade')}) to unranked support piece '{pieceId}'")
+    print(f"  supports: {', '.join(targets)}")
+    print(f"  pinned:   {pin['pinnedBlobUrl']}")
+    print(f"  SKILL.md sha256 {resolved['source']['skillSha256']}")
+    print(f"  licence   {resolved['source']['licensePath']} ({resolved['license']}) sha256 {resolved['source']['licenseSha256']}")
+    for user, _treeFile in trees:
+        print(f"  unlocked: skill-trees/{user}/skill-tree.json (entry removed, `demote` event logged)")
+    if args.dry_run:
+        print("Dry run: nothing was written.")
+        return 0
+    _confirm_destructive(
+        f"Migrate '{namedId}' to support piece '{pieceId}' and remove the Named Skill record? "
+        "Its rank, TM and evidence retire with it.",
+        args,
+    )
+
+    from gaia_cli.canonicalTransaction import TransactionError, canonicalTransactionLock
+    # One canonical lock spans the authoritative re-check and tree scan, the snapshot, every
+    # write and the rollback, so no cooperating writer (timeline, user-tree save, calibrate)
+    # can unlock the record or land a write that a rollback would silently undo. The lock is
+    # re-entrant per thread, so the nested timeline and tree writers pass straight through.
+    # The docs build below runs after the lock is released.
+    try:
+        with canonicalTransactionLock(registryPath):
+            lockedSupportMigrate(args, registryPath, namedId, targets, pieceId, pin, component)
+    except TransactionError as exc:
+        print(f"Error: the canonical registry lock is unavailable ({exc}). Nothing was changed.", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"Wrote support piece '{pieceId}' to {support_manifest_path(registryPath)}")
+    print(f"Wrote migration record {migrationRecordPath(registryPath, namedId)}")
+    print(f"Successfully migrated '{namedId}' to support piece '{pieceId}'.")
+    # The migration transaction ends above; the rebuild is not part of it.
+    if not getattr(args, "no_build", True):
+        print("Regenerating registry and documentation...")
+        try:
+            _run_docs_build(registryPath)
+        except (Exception, SystemExit) as exc:
+            print(
+                f"Error: the migration is committed, but the docs build failed ({exc}). "
+                "Run `gaia dev docs`.",
+                file=sys.stderr,
+            )
+            return 1
+    return 0
+
+
+def migrationPreflight(args, registryPath, namedId: str, targets: list, pieceId: str) -> dict:
+    """Load the registry state a migration depends on and run every pre-flight on it.
+
+    Called twice: once for the preview and once under the canonical lock, where its
+    result (including the user-tree scan) is authoritative. Refuses before any write.
+    """
     named = loadNamedRecords(registryPath)
     frozen = namedFrozenIds(registryPath)
-    state: dict = {}
+    state: dict = {"named": named, "frozen": frozen}
 
     def loadManifest():
         try:
@@ -355,7 +479,7 @@ def supportMigrateCommand(args) -> int:
     runChecks([loadManifest])
     manifest = state["manifest"]
     recordPath, meta = named.get(namedId, (None, {}))
-    pieceId = args.piece_id or namedId.split("/", 1)[-1]
+    state["recordPath"], state["meta"] = recordPath, meta
 
     def checkRecord():
         if recordPath is None:
@@ -397,63 +521,61 @@ def supportMigrateCommand(args) -> int:
                 fix="Pass --pin with the commit-pinned blob URL of the upstream SKILL.md.",
             )
 
-    checks = [
+    def checkTrees():
+        # Runs after checkRecord, so a frozen record or frozen parent suite has
+        # already refused and no tree is ever touched for it.
+        state["trees"] = unlockedInTrees(registryPath, namedId)
+
+    runChecks([
         checkRecord,
         lambda: checkSupportTargets(targets, named, frozen, manifest, selfId=namedId),
         lambda: checkPieceId(pieceId, manifest),
         checkPin,
         lambda: checkExpectedHashes(args),
         lambda: (args.reason or "").strip() or _fail_dev_preflight("--reason must not be empty."),
-    ]
-    if recordPath is not None:
-        checks.append(lambda: preflightRemoveNamedCommand(SimpleNamespace(registry=registryPath, skill_id=namedId)))
-    runChecks(checks)
+        checkTrees,
+    ])
+    return state
 
-    pin = state["pin"]
-    with tempfile.TemporaryDirectory(prefix="gaia-support-pin-") as tempRoot:
-        def fetchSource():
-            state["resolved"] = resolvePinnedSource(args, pin, pieceId, Path(tempRoot))
-        runChecks([fetchSource])
-    resolved = state["resolved"]
-    component = {
-        "id": pieceId,
-        "name": args.name or meta.get("name") or pieceId,
-        "distribution": pin["distribution"],
-        "source": resolved["source"],
-        "upstreamAuthor": args.upstream_author or pin["distribution"].split("/", 1)[0],
-        "license": resolved["license"],
-        "supports": targets,
-        "formerNamedId": namedId,
-    }
-    newManifest = {**manifest, "components": [*manifest["components"], component]}
-    remainingIds = set(named) - {namedId}
+
+def checkMigratedManifest(plan: dict, component: dict) -> dict:
+    """Return the support manifest with ``component`` added, refusing if it would be invalid."""
+    from gaia_cli.support import validate_support_manifest
+    newManifest = {**plan["manifest"], "components": [*plan["manifest"]["components"], component]}
+    remainingIds = set(plan["named"]) - {component["formerNamedId"]}
 
     def validateManifest():
-        from gaia_cli.support import validate_support_manifest
         errors = validate_support_manifest(newManifest, named_ids=remainingIds)
         if errors:
             _fail_dev_preflight("support manifest would be invalid: " + "; ".join(errors))
     runChecks([validateManifest])
+    return newManifest
 
+
+def lockedSupportMigrate(args, registryPath, namedId: str, targets: list, pieceId: str,
+                         pin: dict, component: dict) -> None:
+    """Re-check, scan, snapshot and apply a migration; roll every touched file back on failure.
+
+    Runs only under the caller's canonical transaction lock. The pre-flight and the
+    user-tree scan are repeated here because the registry may have changed since the
+    preview (a concurrent unlock, removal or pin change); this pass is authoritative.
+    """
+    plan = migrationPreflight(args, registryPath, namedId, targets, pieceId)
+    if plan["pin"] != pin:
+        _fail_dev_preflight(
+            f"'{namedId}' changed its pinned source since the preview "
+            f"({pin['pinnedBlobUrl']} -> {plan['pin']['pinnedBlobUrl']}). Nothing was written.",
+            fix="Rerun the migration.",
+        )
+    newManifest = checkMigratedManifest(plan, component)
+    named, meta, recordPath, trees = plan["named"], plan["meta"], plan["recordPath"], plan["trees"]
+    remainingIds = set(named) - {namedId}
     lastRank = meta.get("level")
-    print(f"Plan: migrate '{namedId}' (last rank {lastRank}, TM {meta.get('trustMagnitude')}, "
-          f"grade {meta.get('overallTrustGrade')}) to unranked support piece '{pieceId}'")
-    print(f"  supports: {', '.join(targets)}")
-    print(f"  pinned:   {pin['pinnedBlobUrl']}")
-    print(f"  SKILL.md sha256 {resolved['source']['skillSha256']}")
-    print(f"  licence   {resolved['source']['licensePath']} ({resolved['license']}) sha256 {resolved['source']['licenseSha256']}")
-    if args.dry_run:
-        print("Dry run: nothing was written.")
-        return 0
-    _confirm_destructive(
-        f"Migrate '{namedId}' to support piece '{pieceId}' and remove the Named Skill record? "
-        "Its rank, TM and evidence retire with it.",
-        args,
-    )
 
     namedDir = Path(named_skills_dir(registryPath))
     suitesDir = Path(registry_dir(registryPath)) / "suites"
     touched = {recordPath, support_manifest_path(registryPath), migrationRecordPath(registryPath, namedId)}
+    touched |= {treeFile for _user, treeFile in trees}
     touched |= {named[target][0] for target in targets}
     touched |= {path for path in namedDir.glob("**/*.md") if namedId in path.read_text(encoding="utf-8")}
     if suitesDir.exists():
@@ -478,8 +600,14 @@ def supportMigrateCommand(args) -> int:
             "body": _parse_md(recordPath)[1],
         }, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
         writeSupportManifest(registryPath, newManifest, namedIds=remainingIds)
-        from gaia_cli.commands.dev.build import _remove_named_skill
-        _remove_named_skill(SimpleNamespace(
+        for user, _treeFile in trees:
+            dropUnlockedEntry(
+                registryPath, user, namedId,
+                f"Retired from the registry: migrated to unranked support piece '{pieceId}' "
+                f"(last rank {lastRank}). {args.reason.strip()}",
+            )
+        from gaia_cli.commands.dev import build
+        build._remove_named_skill(SimpleNamespace(
             registry=registryPath, skill_id=namedId, yes=True, no_build=True,
             reason=f"migrated to unranked support piece '{pieceId}'. {args.reason.strip()}",
         ))
@@ -495,23 +623,6 @@ def supportMigrateCommand(args) -> int:
         restoreFiles(snapshot)
         print("Error: migration failed; every touched file was restored.", file=sys.stderr)
         raise
-
-    print(f"Wrote support piece '{pieceId}' to {support_manifest_path(registryPath)}")
-    print(f"Wrote migration record {migrationRecordPath(registryPath, namedId)}")
-    print(f"Successfully migrated '{namedId}' to support piece '{pieceId}'.")
-    # The migration transaction ends above; the rebuild is not part of it.
-    if not getattr(args, "no_build", True):
-        print("Regenerating registry and documentation...")
-        try:
-            _run_docs_build(registryPath)
-        except (Exception, SystemExit) as exc:
-            print(
-                f"Error: the migration is committed, but the docs build failed ({exc}). "
-                "Run `gaia dev docs`.",
-                file=sys.stderr,
-            )
-            return 1
-    return 0
 
 
 def supportAddCommand(args) -> int:

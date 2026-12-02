@@ -15,11 +15,11 @@
     "contributor": "/api/v1/contributors/heygen-com.json",
     "list": "/api/v1/skills/index.json"
   },
-  "fusionScore": 280.0,
+  "fusionScore": 277.46,
   "fusionScoreVersion": "yggdrasil-iii-v1",
   "fusionBreakdown": {
-    "directCount": 26,
-    "transitiveCount": 26,
+    "directCount": 25,
+    "transitiveCount": 25,
     "maxDepth": 1,
     "nestedSuiteCount": 0
   },
@@ -192,6 +192,18 @@
       "previousValue": "v0.8.209",
       "newValue": "v0.8.225",
       "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225"
+    },
+    {
+      "timestamp": "2026-12-02T03:22:47Z",
+      "action": "upstream_deprecated",
+      "contributor": "mbtiongson1",
+      "details": "Component heygen-com/remotion-to-hyperframes permanently removed (not frozen) from this suite: migrated to unranked support piece 'remotion-to-hyperframes'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+    },
+    {
+      "timestamp": "2026-12-02T03:22:50Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Support piece 'remotion-to-hyperframes' attached (unranked; formerly named skill heygen-com/remotion-to-hyperframes, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
     }
   ],
   "links": {
@@ -213,7 +225,6 @@
     "heygen-com/music-to-video",
     "heygen-com/pr-to-video",
     "heygen-com/product-launch-video",
-    "heygen-com/remotion-to-hyperframes",
     "heygen-com/slideshow",
     "heygen-com/talking-head-recut"
   ]

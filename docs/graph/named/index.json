@@ -42,11 +42,11 @@
     "agent-environment-setup": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "2★",
         "status": "named",
         "redacted": false,
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "contributor": "mattpocock"
+        "id": "addy-osmani/context-engineering",
+        "contributor": "addy-osmani"
       }
     ],
     "agent-fusion": [
@@ -4282,6 +4282,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 88.5 -> 88.5, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:17Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-browser-cookies' attached (unranked; formerly named skill garrytan/setup-browser-cookies, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteRef": "garrytan/gstack",
@@ -4771,111 +4777,6 @@
           "maxDepth": 0,
           "nestedSuiteCount": 0
         }
-      },
-      {
-        "id": "garrytan/setup-browser-cookies",
-        "name": "Setup Browser Cookies",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "browser-control",
-        "status": "named",
-        "level": "2★",
-        "description": "Injects pre-authenticated session cookies into the browser context so subsequent automation steps can access gated pages without a manual login flow.",
-        "title": "Gstack Setup Browser Cookies — Auth Cookie Injection",
-        "catalogRef": "garrytan-setup-browser-cookies",
-        "tags": [
-          "browser-control",
-          "auth",
-          "setup"
-        ],
-        "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-03",
-            "notes": "Public SKILL.md in the garrytan/gstack suite repo (verified live). Injects pre-authenticated session cookies into the browser context so subsequent automation steps can access gated pages without a manual login flow. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-            "type": "repo",
-            "commits": 323,
-            "contributors": 9,
-            "trustNumber": 70.0,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-03T05:51:28Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:25Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:15Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T10:36:26Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "garrytan/gstack",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "91933e7a61b1abf5268042f1611ac0903366e5168a3388c65e067a5cbacef4e9",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "basic",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
       }
     ],
     "deployment-automation": [
@@ -5145,6 +5046,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:57Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-deploy' attached (unranked; formerly named skill garrytan/setup-deploy, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteRef": "garrytan/gstack",
@@ -5163,111 +5070,6 @@
         },
         "type": "fusion",
         "role": "origin",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 100.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 5,
-          "maxDepth": 2,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "garrytan/setup-deploy",
-        "name": "Setup Deploy",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "deployment-automation",
-        "status": "named",
-        "level": "2★",
-        "description": "Provisions the deployment environment by creating secrets, configuring environment variables, and running infrastructure-as-code init steps before the first deploy.",
-        "title": "Gstack Setup Deploy — Deployment Environment Init",
-        "catalogRef": "garrytan-setup-deploy",
-        "tags": [
-          "deployment-automation",
-          "setup",
-          "infrastructure"
-        ],
-        "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-03",
-            "notes": "Public SKILL.md in the garrytan/gstack suite repo (verified live). Provisions the deployment environment by creating secrets, configuring environment variables, and running infrastructure-as-code init steps before… (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-            "type": "repo",
-            "commits": 323,
-            "contributors": 9,
-            "trustNumber": 70.0,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-03T05:51:34Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:26Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:15Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T10:36:26Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "garrytan/gstack",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "8ce6db1bf735b61246334401d42e40f8a492078515faabf59e042a71dc84248b",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "variant",
         "branch": "standard",
         "rank": 2,
         "rankWord": "Named",
@@ -7881,145 +7683,10 @@
     ],
     "agent-environment-setup": [
       {
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "name": "Setup Matt Pocock Skills",
-        "contributor": "mattpocock",
-        "origin": true,
-        "genericSkillRef": "agent-environment-setup",
-        "status": "named",
-        "level": "3★",
-        "description": "Scaffolds per-repo configuration for other engineering skills (like triage, tdd, diagnose).",
-        "title": "The Environment Scaffolder",
-        "links": {
-          "github": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-05-22",
-            "notes": "Scaffolding skill for Matt Pocock's engineering workspace. (backfilled —\" class-to-type migration) (CLI gap: --commits/--contributors not supported by gaia dev evidence)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 137,
-            "contributors": 3,
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/issues/177",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "GitHub issue about setup-matt-pocock-skills skill feature request.",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/mattpocock/skills/issues/220",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "GitHub issue about setup-matt-pocock-skills skill feature request.",
-            "grade": "C"
-          }
-        ],
-        "createdAt": "2026-05-21",
-        "updatedAt": "2026-09-04",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:43Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:18Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:52:12Z",
-            "details": "TM 0.0 -> 11.21, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T12:36:01Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/mattpocock/skills/issues/177 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:36:18Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/mattpocock/skills/issues/220 (type: peer-review)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T12:53:50Z",
-            "details": "TM 11.21 -> 56.21, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 56.21, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:41Z",
-            "details": "TM 0.0 -> 56.21, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:53Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 56.21 -> 56.21, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:45Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 56.21 -> 56.21, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "mattpocock/skills",
-        "trustMagnitude": 56.21,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "8fb173313bff59a85ff6508d74740cdff5fc837407665d547e4b1f7b1d83043b",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "This skill is included in the Matt Pocock skills suite. It is highly recommended to install the full suite to enable cross-skill context sharing.\n\n```bash\nnpx skills@latest add mattpocock/skills\n```\n\nNo additional setup required beyond the main suite installation.",
-        "role": "origin",
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
         "id": "addy-osmani/context-engineering",
         "name": "context-engineering",
         "contributor": "addy-osmani",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "agent-environment-setup",
         "status": "named",
         "level": "2★",
@@ -8116,159 +7783,10 @@
         "trustMagnitudeInputHash": "8fba615ff9338577c26d101bee33983a07b06635eb89b9c876adcbc0be45d7a3",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "firecrawl/firecrawl-build-onboarding",
-        "name": "Firecrawl Onboarding",
-        "contributor": "firecrawl",
-        "origin": false,
-        "genericSkillRef": "agent-environment-setup",
-        "status": "named",
-        "level": "2★",
-        "description": "Configure Firecrawl credentials and client setup for agent tools.",
-        "title": "Firecrawl Onboarding",
-        "catalogRef": "firecrawl-firecrawl-build-onboarding",
-        "links": {
-          "github": "https://github.com/firecrawl/skills/blob/main/skills/build/firecrawl-build-onboarding/SKILL.md"
-        },
-        "evidence": [
-          {
-            "type": "repo-own",
-            "source": "https://github.com/firecrawl/firecrawl",
-            "commits": 5714,
-            "contributors": 155,
-            "grade": "B",
-            "evaluator": "mbtiongson1",
-            "date": "2026-07-13",
-            "sourceStartedAt": "2023-08-01"
-          },
-          {
-            "source": "https://github.com/firecrawl/skills/stargazers",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-07-31",
-            "type": "github-stars-own",
-            "stars": 113,
-            "skillCountInRepo": 6,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-07-13",
-        "updatedAt": "2026-11-09",
-        "timeline": [
-          {
-            "timestamp": "2026-07-13T06:22:18Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill firecrawl/agent-environment-auth"
-          },
-          {
-            "timestamp": "2026-07-13T06:22:36Z",
-            "action": "suite_ref_set",
-            "contributor": "unknown",
-            "details": "Set suiteRef to firecrawl/firecrawl"
-          },
-          {
-            "timestamp": "2026-07-13T09:08:46Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Renamed from firecrawl/agent-environment-auth to firecrawl/firecrawl-build-onboarding — aligned to official firecrawl/skills repo naming"
-          },
-          {
-            "timestamp": "2026-07-30T22:15:50Z",
-            "action": "evidence_removed",
-            "contributor": "marcotiongson",
-            "details": "Removed dead/invalid evidence: https://github.com/firecrawl/skills/blob/main/skills/firecrawl-build-onboarding/SKILL.md"
-          },
-          {
-            "timestamp": "2026-07-30T22:15:50Z",
-            "action": "evidence_added",
-            "contributor": "marcotiongson",
-            "details": "Added evidence from https://github.com/firecrawl/firecrawl/stargazers (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-07-30T22:36:54Z",
-            "action": "rank_up",
-            "contributor": "marcotiongson",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:44Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 286.0, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-02T15:11:16Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 3★ to 4★"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:44Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 70.69 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:02Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 4★ to 3★"
-          },
-          {
-            "timestamp": "2026-10-30T04:58:32Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T09:24:11Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 2★"
-          },
-          {
-            "timestamp": "2026-11-08T18:16:33Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "firecrawl/firecrawl-skills",
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "a4f5d4271661c5eb60f210be685d854fdad496d044f4527145f592391c04b911",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
           "directNestedSuiteGte1": false,
           "depth2OnlyReachableGte1": false,
           "overallGradeS": false,
@@ -25014,6 +24532,18 @@
             "details": "TM 72.86 -> 72.86, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
           },
           {
+            "timestamp": "2026-12-02T03:22:55Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component firecrawl/firecrawl-build-onboarding permanently removed (not frozen) from this suite: migrated to unranked support piece 'firecrawl-build-onboarding'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T03:22:58Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'firecrawl-build-onboarding' attached (unranked; formerly named skill firecrawl/firecrawl-build-onboarding, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
             "timestamp": "2026-12-02T05:29:27Z",
             "action": "note",
             "contributor": "mbtiongson1",
@@ -25022,7 +24552,6 @@
         ],
         "suiteComponents": [
           "firecrawl/firecrawl-build-interact",
-          "firecrawl/firecrawl-build-onboarding",
           "firecrawl/firecrawl-build-scrape",
           "firecrawl/firecrawl-build-search",
           "firecrawl/firecrawl-research-index"
@@ -25051,11 +24580,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 240.0,
+        "fusionScore": 234.64,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 10,
-          "transitiveCount": 14,
+          "directCount": 9,
+          "transitiveCount": 13,
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
@@ -27912,216 +27441,6 @@
           "crossOrgVerifier": null,
           "systemWideCap": null
         },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "garrytan/setup-gbrain",
-        "name": "Setup GBrain",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "knowledge-management",
-        "status": "named",
-        "level": "2★",
-        "description": "Bootstraps the GBrain knowledge store for a new project: creates the index structure, ingests seed documents, and validates retrieval with a sample query.",
-        "title": "Gstack Setup GBrain — Knowledge Base Initialisation",
-        "catalogRef": "garrytan-setup-gbrain",
-        "tags": [
-          "knowledge-management",
-          "setup",
-          "gbrain"
-        ],
-        "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-03",
-            "notes": "Public SKILL.md in the garrytan/gstack suite repo (verified live). Bootstraps the GBrain knowledge store for a new project: creates the index structure, ingests seed documents, and validates retrieval with a… (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-            "type": "repo",
-            "commits": 323,
-            "contributors": 9,
-            "trustNumber": 70.0,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-03T05:51:36Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:26Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:15Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T10:36:26Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "garrytan/gstack",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "18eed9c69c084ddcd0196f554daf5e6c803ba87e7f791913dd34aba0622c5968",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "garrytan/sync-gbrain",
-        "name": "Sync GBrain",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "knowledge-management",
-        "status": "named",
-        "level": "2★",
-        "description": "Incrementally syncs new documents and updated pages into the GBrain index, deduplicates embeddings, and reports ingestion counts and any errors.",
-        "title": "Gstack Sync GBrain — Knowledge Base Sync",
-        "catalogRef": "garrytan-sync-gbrain",
-        "tags": [
-          "knowledge-management",
-          "sync",
-          "gbrain"
-        ],
-        "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-03",
-            "notes": "Public SKILL.md in the garrytan/gstack suite repo (verified live). Incrementally syncs new documents and updated pages into the GBrain index, deduplicates embeddings, and reports ingestion counts and any errors. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 323,
-            "contributors": 9,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-03T05:51:37Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:26Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:16Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:57Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "garrytan/gstack",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "97434bc31b7e68b729dc168b56aa01b8f5d5ea68b629888b88cbf6f0df094fea",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "variant",
         "branch": "standard",
         "rank": 2,
         "rankWord": "Named",
@@ -32313,111 +31632,6 @@
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
-      },
-      {
-        "id": "garrytan/gstack-upgrade",
-        "name": "GStack Upgrade",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "workspace-automation",
-        "status": "named",
-        "level": "2★",
-        "description": "Scans the workspace for outdated dependencies, runs upgrades within semver-compatible bounds, re-runs tests, and commits a clean dependency bump PR.",
-        "title": "Gstack Upgrade — Workspace Dependency Upgrade",
-        "catalogRef": "garrytan-gstack-upgrade",
-        "tags": [
-          "workspace-automation",
-          "dependencies",
-          "maintenance"
-        ],
-        "links": {
-          "github": "https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-03",
-            "notes": "Public SKILL.md in the garrytan/gstack suite repo (verified live). Scans the workspace for outdated dependencies, runs upgrades within semver-compatible bounds, re-runs tests, and commits a clean dependency bump PR. (backfilled — class-to-type migration) (CLI gap: commits+contributors not writable via gaia dev evidence)",
-            "type": "repo",
-            "commits": 323,
-            "contributors": 9,
-            "trustNumber": 70.0,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-03T05:51:33Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:21Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:15Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T10:36:26Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:37Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:46Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "garrytan/gstack",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "3ed11f262f77ba953280ef02b73961a730b2d56491df3854f4a91bef747f0c24",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
       }
     ],
     "research": [
@@ -34740,263 +33954,6 @@
         }
       }
     ],
-    "framework-upgrade": [
-      {
-        "id": "garrytan/gbrain-upgrade",
-        "name": "gbrain-upgrade",
-        "contributor": "garrytan",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "2★",
-        "description": "Keep gbrain current. When a `gbrain` invocation prints an `UPGRADE_AVAILABLE <old> <new>` marker (or `gbrain self-upgrade --check-only` reports an update), apply it per the configured self_upgrade.mode: notify (prompt the operator with a 4-option question + snooze) or auto (apply silently). The action is always the hardcoded `gbrain self-upgrade` — never a command read from the marker.",
-        "title": "Gbrain Upgrade",
-        "links": {
-          "github": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
-            "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag (subject to 50.0 TM suite sibling cap per META §2.1a)",
-            "stars": 31276,
-            "grade": "A"
-          }
-        ],
-        "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-30",
-        "timeline": [
-          {
-            "timestamp": "2026-11-02T21:54:37Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill garrytan/gbrain-upgrade"
-          },
-          {
-            "timestamp": "2026-11-02T21:59:31Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to garrytan/gbrain"
-          },
-          {
-            "timestamp": "2026-11-02T21:59:35Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-11-02T22:15:46Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T18:17:42Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-30T07:17:54Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Marked as a support skill: rank 2★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
-          }
-        ],
-        "suiteRef": "garrytan/gbrain",
-        "supportSkill": true,
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "72e0a6d657e2f5f6ac00cf61856a15f29e64817965f59fa70db5139d747018e6",
-        "type": "basic",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "heygen-com/remotion-to-hyperframes",
-        "name": "Remotion To Hyperframes",
-        "contributor": "heygen-com",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "2★",
-        "description": "Port an existing Remotion (React) composition's source to HyperFrames HTML. Use ONLY on an explicit ask to port/convert/migrate/translate a Remotion source — one-way, Remotion-only. A passing Remotion mention, reference-only code, or \"make something like my Remotion video\" is a fresh build (/general-video). Unclear → /hyperframes.",
-        "title": "The Framework Migrator",
-        "links": {
-          "github": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "github-stars-own",
-            "notes": "Host repository stars for heygen-com/hyperframes",
-            "stars": 55019,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/heygen-com/hyperframes",
-            "evaluator": "mbtiongson1",
-            "date": "2026-09-07",
-            "type": "repo-own",
-            "notes": "Host repository metrics for heygen-com/hyperframes",
-            "commits": 4199,
-            "contributors": 57,
-            "skillCountInRepo": 20,
-            "sourceStartedAt": "2025-06-16",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-09-07",
-        "updatedAt": "2026-11-30",
-        "timeline": [
-          {
-            "timestamp": "2026-09-06T17:23:08Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill heygen-com/remotion-to-hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:09Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Updated GitHub link to https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:46Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:23:47Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/heygen-com/hyperframes (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-09-06T17:25:15Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to true."
-          },
-          {
-            "timestamp": "2026-09-06T17:25:15Z",
-            "action": "suite_ref_set",
-            "contributor": "mbtiongson1",
-            "details": "Set suiteRef to heygen-com/hyperframes"
-          },
-          {
-            "timestamp": "2026-09-06T17:28:16Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-09-06T17:43:28Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Origin status set to false."
-          },
-          {
-            "timestamp": "2026-09-06T17:47:27Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 50.0, grade (none) -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-06T18:00:33Z",
-            "action": "installation_updated",
-            "contributor": "mbtiongson1",
-            "details": "Replaced ## Installation section from /data/data/com.termux/files/usr/tmp/hyperframes-install.j4kT8q/remotion-to-hyperframes.md"
-          },
-          {
-            "timestamp": "2026-10-30T04:58:33Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T09:27:55Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 2★"
-          },
-          {
-            "timestamp": "2026-11-08T18:18:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-30T07:17:58Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Marked as a support skill: rank 2★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
-          }
-        ],
-        "suiteRef": "heygen-com/hyperframes",
-        "supportSkill": true,
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "3ffb6411d1d61e36d61220294597ce842a212c7a60ae759347fd56c4b7135389",
-        "type": "basic",
-        "installBody": "Install or update this workflow with the HyperFrames CLI:\n\n```bash\nnpx hyperframes skills update remotion-to-hyperframes\n```\n\nThe workflow is documented in the pinned upstream [SKILL.md](https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md).",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "gbrain": [
       {
         "id": "garrytan/gbrain",
@@ -35092,6 +34049,24 @@
             "action": "note",
             "contributor": "mbtiongson1",
             "details": "Cleared GitHub link."
+          },
+          {
+            "timestamp": "2026-12-02T03:19:56Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'gbrain-upgrade' attached (unranked; formerly named skill garrytan/gbrain-upgrade, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:36:42Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-gbrain' attached (unranked; formerly named skill garrytan/setup-gbrain, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:37:04Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'sync-gbrain' attached (unranked; formerly named skill garrytan/sync-gbrain, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteComponents": [
@@ -35304,7 +34279,7 @@
           }
         ],
         "createdAt": "2026-05-18",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:22Z",
@@ -35433,6 +34408,66 @@
             "previousValue": "v1.91.242.0",
             "newValue": "v1.91.318.0",
             "details": "synced from https://github.com/garrytan/gstack/releases/tag/v1.91.318.0"
+          },
+          {
+            "timestamp": "2026-12-02T04:36:05Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component garrytan/gstack-upgrade permanently removed (not frozen) from this suite: migrated to unranked support piece 'gstack-upgrade'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:36:09Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'gstack-upgrade' attached (unranked; formerly named skill garrytan/gstack-upgrade, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:36:36Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component garrytan/setup-gbrain permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-gbrain'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:36:45Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-gbrain' attached (unranked; formerly named skill garrytan/setup-gbrain, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:37:00Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component garrytan/sync-gbrain permanently removed (not frozen) from this suite: migrated to unranked support piece 'sync-gbrain'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:37:05Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'sync-gbrain' attached (unranked; formerly named skill garrytan/sync-gbrain, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:14Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component garrytan/setup-browser-cookies permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-browser-cookies'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:18Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-browser-cookies' attached (unranked; formerly named skill garrytan/setup-browser-cookies, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:54Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component garrytan/setup-deploy permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-deploy'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:38:59Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-deploy' attached (unranked; formerly named skill garrytan/setup-deploy, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteComponents": [
@@ -35454,7 +34489,6 @@
           "garrytan/document-release",
           "garrytan/freeze",
           "garrytan/garrytan",
-          "garrytan/gstack-upgrade",
           "garrytan/guard",
           "garrytan/health",
           "garrytan/investigate",
@@ -35475,12 +34509,8 @@
           "garrytan/retro",
           "garrytan/review",
           "garrytan/scrape",
-          "garrytan/setup-browser-cookies",
-          "garrytan/setup-deploy",
-          "garrytan/setup-gbrain",
           "garrytan/ship",
           "garrytan/skillify",
-          "garrytan/sync-gbrain",
           "garrytan/unfreeze"
         ],
         "trustMagnitude": 356.11,
@@ -35508,11 +34538,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 392.87,
+        "fusionScore": 387.62,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 77,
-          "transitiveCount": 103,
+          "directCount": 72,
+          "transitiveCount": 98,
           "maxDepth": 3,
           "nestedSuiteCount": 1
         }
@@ -40631,7 +39661,7 @@
           }
         ],
         "createdAt": "2026-09-06",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-09-06T15:29:17Z",
@@ -40754,6 +39784,18 @@
             "previousValue": "v0.8.209",
             "newValue": "v0.8.225",
             "details": "synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225"
+          },
+          {
+            "timestamp": "2026-12-02T03:22:47Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component heygen-com/remotion-to-hyperframes permanently removed (not frozen) from this suite: migrated to unranked support piece 'remotion-to-hyperframes'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T03:22:50Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'remotion-to-hyperframes' attached (unranked; formerly named skill heygen-com/remotion-to-hyperframes, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteComponents": [
@@ -40772,7 +39814,6 @@
           "heygen-com/music-to-video",
           "heygen-com/pr-to-video",
           "heygen-com/product-launch-video",
-          "heygen-com/remotion-to-hyperframes",
           "heygen-com/slideshow",
           "heygen-com/talking-head-recut"
         ],
@@ -40801,11 +39842,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 280.0,
+        "fusionScore": 277.46,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 26,
-          "transitiveCount": 26,
+          "directCount": 25,
+          "transitiveCount": 25,
           "maxDepth": 1,
           "nestedSuiteCount": 0
         }
@@ -47021,7 +46062,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-12-01",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -47183,6 +46224,18 @@
             "action": "note",
             "contributor": "mbtiongson1",
             "details": "Updated the named skill description. DEF-1 (#2527): description refreshed from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30) after six members joined in #2580; replaces the stale 'Removed from mattpocock/skills suite in v1.0.1' text. No rank, evidence or component change."
+          },
+          {
+            "timestamp": "2026-12-02T04:39:03Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component mattpocock/setup-matt-pocock-skills permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-matt-pocock-skills'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+          },
+          {
+            "timestamp": "2026-12-02T04:39:06Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Support piece 'setup-matt-pocock-skills' attached (unranked; formerly named skill mattpocock/setup-matt-pocock-skills, last rank 3★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteRef": "mattpocock/skills",
@@ -47198,7 +46251,6 @@
           "mattpocock/improve-codebase-architecture",
           "mattpocock/prototype",
           "mattpocock/research",
-          "mattpocock/setup-matt-pocock-skills",
           "mattpocock/tdd",
           "mattpocock/to-spec",
           "mattpocock/to-tickets",
@@ -47233,11 +46285,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 338.56,
+        "fusionScore": 337.11,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 34,
-          "transitiveCount": 58,
+          "directCount": 33,
+          "transitiveCount": 57,
           "maxDepth": 3,
           "nestedSuiteCount": 0
         }
@@ -48334,7 +47386,7 @@
           }
         ],
         "createdAt": "2026-05-22",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -48537,6 +47589,12 @@
             "previousValue": "v1.3.1",
             "newValue": "v1.3.2",
             "details": "synced from https://github.com/mattpocock/skills/releases/tag/v1.3.2"
+          },
+          {
+            "timestamp": "2026-12-02T04:39:03Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component mattpocock/setup-matt-pocock-skills permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-matt-pocock-skills'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
           }
         ],
         "suiteComponents": [
@@ -48558,7 +47616,6 @@
           "mattpocock/productivity",
           "mattpocock/prototype",
           "mattpocock/research",
-          "mattpocock/setup-matt-pocock-skills",
           "mattpocock/tdd",
           "mattpocock/teach",
           "mattpocock/to-questionnaire",
@@ -48597,11 +47654,11 @@
           "passes": false,
           "reason": "need ≥1 component(s) graded S+, have 0"
         },
-        "fusionScore": 374.36,
+        "fusionScore": 373.21,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 36,
-          "transitiveCount": 86,
+          "directCount": 35,
+          "transitiveCount": 85,
           "maxDepth": 3,
           "nestedSuiteCount": 3
         }
@@ -64319,7 +63376,6 @@
     ],
     "firecrawl": [
       "firecrawl/firecrawl-build-interact",
-      "firecrawl/firecrawl-build-onboarding",
       "firecrawl/firecrawl-build-scrape",
       "firecrawl/firecrawl-build-search",
       "firecrawl/firecrawl-build",
@@ -64386,10 +63442,8 @@
       "garrytan/frontmatter-guard",
       "garrytan/functional-area-resolver",
       "garrytan/garrytan",
-      "garrytan/gbrain-upgrade",
       "garrytan/gbrain",
       "garrytan/google-loops",
-      "garrytan/gstack-upgrade",
       "garrytan/gstack",
       "garrytan/guard",
       "garrytan/health",
@@ -64430,9 +63484,6 @@
       "garrytan/schema-author",
       "garrytan/schema-unify",
       "garrytan/scrape",
-      "garrytan/setup-browser-cookies",
-      "garrytan/setup-deploy",
-      "garrytan/setup-gbrain",
       "garrytan/ship",
       "garrytan/signal-detector",
       "garrytan/skill-autobench",
@@ -64443,7 +63494,6 @@
       "garrytan/smoke-test",
       "garrytan/soul-audit",
       "garrytan/strategic-reading",
-      "garrytan/sync-gbrain",
       "garrytan/testing",
       "garrytan/two-tier-extraction",
       "garrytan/unfreeze",
@@ -64520,7 +63570,6 @@
       "heygen-com/music-to-video",
       "heygen-com/pr-to-video",
       "heygen-com/product-launch-video",
-      "heygen-com/remotion-to-hyperframes",
       "heygen-com/slideshow",
       "heygen-com/talking-head-recut"
     ],
@@ -64621,7 +63670,6 @@
       "mattpocock/research",
       "mattpocock/resolving-merge-conflicts",
       "mattpocock/scaffold-exercises",
-      "mattpocock/setup-matt-pocock-skills",
       "mattpocock/setup-pre-commit",
       "mattpocock/skills",
       "mattpocock/tdd",

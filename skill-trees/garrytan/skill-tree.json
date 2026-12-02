@@ -405,20 +405,6 @@
       ]
     },
     {
-      "skillId": "garrytan/gstack-upgrade",
-      "level": "2★",
-      "unlockedAt": "2026-05-18T00:00:00Z",
-      "unlockedIn": "garrytan/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-18T00:00:00Z",
-          "source": "promotion"
-        }
-      ]
-    },
-    {
       "skillId": "garrytan/gstack",
       "level": "5★",
       "unlockedAt": "2026-05-18T00:00:00Z",
@@ -828,48 +814,6 @@
       ]
     },
     {
-      "skillId": "garrytan/setup-browser-cookies",
-      "level": "2★",
-      "unlockedAt": "2026-05-18T00:00:00Z",
-      "unlockedIn": "garrytan/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-18T00:00:00Z",
-          "source": "promotion"
-        }
-      ]
-    },
-    {
-      "skillId": "garrytan/setup-deploy",
-      "level": "2★",
-      "unlockedAt": "2026-05-18T00:00:00Z",
-      "unlockedIn": "garrytan/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-18T00:00:00Z",
-          "source": "promotion"
-        }
-      ]
-    },
-    {
-      "skillId": "garrytan/setup-gbrain",
-      "level": "2★",
-      "unlockedAt": "2026-05-18T00:00:00Z",
-      "unlockedIn": "garrytan/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-18T00:00:00Z",
-          "source": "promotion"
-        }
-      ]
-    },
-    {
       "skillId": "garrytan/ship",
       "level": "2★",
       "unlockedAt": "2026-05-18T00:00:00Z",
@@ -914,20 +858,6 @@
           "level": "2★",
           "achievedAt": "2026-11-08T09:26:36Z",
           "source": "demote"
-        }
-      ]
-    },
-    {
-      "skillId": "garrytan/sync-gbrain",
-      "level": "2★",
-      "unlockedAt": "2026-05-18T00:00:00Z",
-      "unlockedIn": "garrytan/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "2★",
-          "achievedAt": "2026-05-18T00:00:00Z",
-          "source": "promotion"
         }
       ]
     },
@@ -1778,10 +1708,40 @@
       "newValue": "2★",
       "details": "Calibrated level from 3★ to 2★",
       "skillId": "garrytan/skillify"
+    },
+    {
+      "timestamp": "2026-12-02T04:36:04Z",
+      "action": "demote",
+      "skillId": "garrytan/gstack-upgrade",
+      "details": "Retired from the registry: migrated to unranked support piece 'gstack-upgrade' (last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+    },
+    {
+      "timestamp": "2026-12-02T04:36:34Z",
+      "action": "demote",
+      "skillId": "garrytan/setup-gbrain",
+      "details": "Retired from the registry: migrated to unranked support piece 'setup-gbrain' (last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+    },
+    {
+      "timestamp": "2026-12-02T04:36:58Z",
+      "action": "demote",
+      "skillId": "garrytan/sync-gbrain",
+      "details": "Retired from the registry: migrated to unranked support piece 'sync-gbrain' (last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+    },
+    {
+      "timestamp": "2026-12-02T04:38:13Z",
+      "action": "demote",
+      "skillId": "garrytan/setup-browser-cookies",
+      "details": "Retired from the registry: migrated to unranked support piece 'setup-browser-cookies' (last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
+    },
+    {
+      "timestamp": "2026-12-02T04:38:53Z",
+      "action": "demote",
+      "skillId": "garrytan/setup-deploy",
+      "details": "Retired from the registry: migrated to unranked support piece 'setup-deploy' (last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
     }
   ],
   "stats": {
-    "totalUnlocked": 47,
+    "totalUnlocked": 42,
     "deepestLineage": 1
   },
   "pendingCombinations": []

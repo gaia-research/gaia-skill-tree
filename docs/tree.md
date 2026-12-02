@@ -2,7 +2,7 @@
 
 ```
 ══════════════════════════════════════════════════════════════════════
-GAIA SKILL TREE  ·  generated 2026-12-01
+GAIA SKILL TREE  ·  generated 2026-12-02
 ══════════════════════════════════════════════════════════════════════
 ◆ Suite (4★ Extra · 5★ Ultimate · 6★ Apex) · ◉ Unique (4★ · 5★ Unique Ultimate · 6★ Unique Impossible) · ○ Basic   ·   · = fusion (requires component skills)   ·   [N★] = top named-variant stars (blank = no named implementation yet) · (↑ see above) = shared prerequisite
 Shared prerequisites marked (↑ see above) on second occurrence.
@@ -102,7 +102,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 ─────────────────────────────────────────────────────────────────
   ├─ ○ mattpocock/domain-modeling  [2★]
   ├─ · mattpocock/engineering  [4★]
-  │  ├─ · mattpocock/setup-matt-pocock-skills  [3★]
+  │  ├─ · addy-osmani/context-engineering  [2★]
   │  │  ├─ ○ mattpocock/edit-article  [3★]
   │  │  └─ ○ /tool-use
   │  ├─ · mattpocock/diagnose  [3★]
@@ -391,7 +391,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ ○ /extract-entities
   ├─ ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   ├─ ○ browser-use/browser-harness  [4★]
-  ├─ · mattpocock/setup-matt-pocock-skills  [3★]
+  ├─ · addy-osmani/context-engineering  [2★]
   │  ├─ ○ mattpocock/edit-article  [3★]
   │  └─ ○ /tool-use
   └─ ○ firecrawl/firecrawl-research-index  [2★]
@@ -584,7 +584,7 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ ████████/ticket-transfer
   ○ ████████/evidence-attestation
   ○ /few-shot-learning
-  ○ garrytan/gbrain-upgrade  [2★]
+  ○ /framework-upgrade
   ○ garrytan/google-loops  [2★]
   ○ ████████/financial-assistance
   ○ leonxlnx/imagegen-frontend-mobile  [2★]
@@ -615,4 +615,4 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ ████████/resend-conference-emails-carefully-with-smtp
 ```
 
-*Generated from gaia.json on 2026-12-01. Do not edit directly.*
+*Generated from gaia.json on 2026-12-02. Do not edit directly.*

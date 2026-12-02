@@ -14,7 +14,7 @@ description: 'Engineering suite from mattpocock/skills: the skills Matt Pocock u
   code-review), issue triage, research, repository setup, routing between skills (ask-matt)
   and generated setup wizards (wizard).'
 createdAt: '2026-05-21'
-updatedAt: '2026-12-01'
+updatedAt: '2026-12-02'
 trustMagnitude: 102.4
 overallTrustGrade: A
 apexGateStatus:
@@ -149,6 +149,20 @@ timeline:
     from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30)
     after six members joined in #2580; replaces the stale ''Removed from mattpocock/skills
     suite in v1.0.1'' text. No rank, evidence or component change.'
+- timestamp: '2026-12-02T04:39:03Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component mattpocock/setup-matt-pocock-skills permanently removed (not
+    frozen) from this suite: migrated to unranked support piece ''setup-matt-pocock-skills''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
+- timestamp: '2026-12-02T04:39:06Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-matt-pocock-skills' attached (unranked; formerly named
+    skill mattpocock/setup-matt-pocock-skills, last rank 3★). Founder ruling 2026-12-01
+    HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support
+    candidates
 suiteRef: mattpocock/skills
 trustMagnitudeInputHash: a48ad461e783a92f5de7bd7a37d311a35ae26914889e164f043630c2f8a054ad
 evidence:
@@ -220,7 +234,6 @@ suiteComponents:
 - mattpocock/improve-codebase-architecture
 - mattpocock/prototype
 - mattpocock/research
-- mattpocock/setup-matt-pocock-skills
 - mattpocock/tdd
 - mattpocock/to-spec
 - mattpocock/to-tickets

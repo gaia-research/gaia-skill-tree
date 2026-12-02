@@ -143,9 +143,7 @@ def originClusterFindings(named, tmById=None, gradeById=None):
     id), over ``status: named`` skills: its first-listed implementation.
 
     A cluster is only flagged when that first-listed implementation's Trust
-    Magnitude is LOWER than another implementation's. Support skills never hold
-    Origin, so for this audit they take no part on either side: the first entry
-    is chosen among the non-support members and compared with them only. A
+    Magnitude is LOWER than another implementation's. A
     finding means rank outweighs a higher Trust Magnitude in the display order.
     It is a review item (rank / Origin ordering), not a missing field: never
     write an ordering field into registry/nodes (programmatic-first policy).
@@ -209,8 +207,7 @@ def originClusterFindings(named, tmById=None, gradeById=None):
             else:
                 tm, grade = tmById.get(sid, 0.0), gradeById.get(sid) or "ungraded"
             level = publishedLevelNumber(meta.get("level"), grade, frozen=sid in frozen)
-            candidates[sid] = {"id": sid, "levelNumber": level, "tm": tm,
-                               "supportSkill": meta.get("supportSkill") is True}
+            candidates[sid] = {"id": sid, "levelNumber": level, "tm": tm}
         holders = deriveBucketOrigins(candidates.values())
 
         def sortKey(member):
@@ -220,15 +217,8 @@ def originClusterFindings(named, tmById=None, gradeById=None):
         def meritTm(member):
             return candidates[member[0]["id"]]["tm"]
 
-        # A support skill never holds Origin (META §4.1, #2527 HOLD-047). Its standing
-        # (a higher TM, or a higher rank that would sort it first) is that deliberate
-        # exclusion, not a rank / Origin ordering to review, so support skills are
-        # left out of both sides of the comparison and never named in a finding.
-        rivals = [m for m in members if not candidates[m[0]["id"]]["supportSkill"]]
-        if not rivals:
-            continue
-        lead, leadPath = min(rivals, key=sortKey)
-        best = max(rivals, key=lambda m: (meritTm(m), m[0]["id"]))
+        lead, leadPath = min(members, key=sortKey)
+        best = max(members, key=lambda m: (meritTm(m), m[0]["id"]))
         leadTm = candidates[lead["id"]]["tm"]
         bestTm = meritTm(best)
         if leadTm < bestTm:
