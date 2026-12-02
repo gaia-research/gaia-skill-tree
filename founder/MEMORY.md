@@ -39,7 +39,7 @@ Covers everything since the previous snapshot (2026-11-26, Phase I paused). Noth
 | Renames and lineage (HOLD-037, 049) | ✅ Six to `open-gsd`, one to `trail-code`; 69 aliases in the named index; `gaia skills install` follows them (#2640, #2642) |
 | Live-usage gate | ✅ #2612 (`gaia dev calibrate` refuses a 4★+ raise without it) |
 | Post-seal changes | ✅ Only #2634 (seal), #2637 (main's #2589 Arbor pair), #2638 (lint baseline); no registry source or sealed figure changed. Record: `POST-SEAL-ADDENDUM-2026-12-02.md` |
-| Final code review | <<LEAD: final review verdict and ledger path>> |
+| Final code review | ✅ No finding is unresolved at critical or high severity; 30 findings triaged, and the delta review found 3, all fixed (#2647). Ledger: `founder/reports/november-closeout-2026-11/final-review/FINAL-REVIEW.md` |
 | Release | ✅ 10.0.0 approved; merge pre-stamped by the founder 2026-12-02 once Phases A to C finish |
 | November Meta report | ✅ Approved and published on the integration branch (#2639, #2643); live after the merge |
 | Founder records | ✅ Close-out record, archive marker, this snapshot, cost entry, reference fixes drafted for the integration branch |
