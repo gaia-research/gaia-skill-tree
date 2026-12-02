@@ -75,7 +75,7 @@ DEFAULT_CAMPAIGN_AUTHORS = ("mbtiongson1",)
 # Founder holds: repo (normalized, incl. known renames) -> tracking issue. Held repos are
 # never recommended for approval and never pass the pre-dispatch gate.
 # Mirrors plan_badge_provisioning.REPO_MIGRATIONS (lowercased) so old names still resolve.
-KNOWN_MIGRATIONS = {"safishamsi/graphify": "graphify-labs/graphify"}
+KNOWN_MIGRATIONS = {"safishamsi/graphify": "graphify-labs/graphify", "trailhq/graft": "trailhq/trail-code"}
 CAMPAIGN_HOLDS = {
     "safishamsi/graphify": "#2067",
     "graphify-labs/graphify": "#2067",

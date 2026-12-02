@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   width="1200" height="630" viewBox="0 0 1200 630"
-  class="plate plate--standard" data-branch="standard" data-level="3"
-  aria-label="Share card: /browser-harness by @browser-use, Evolved · 3★, Trust Magnitude 118.6">
+  class="plate plate--unique" data-branch="unique" data-level="4"
+  aria-label="Share card: /browser-harness by @browser-use, Unique · 4★, Trust Magnitude 118.6">
   <defs>
     <linearGradient id="card-ground-browser-use-browser-harness" x2="1" y2="1"><stop offset="0" stop-color="#1c1915"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
     <radialGradient id="card-glow-browser-use-browser-harness" cx="300" cy="315" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2b55f" stop-opacity="0.16"/><stop offset="1" stop-color="#e2b55f" stop-opacity="0"/></radialGradient>
@@ -11,7 +11,7 @@
   <rect width="1200" height="630" fill="url(#card-glow-browser-use-browser-harness)"/>
   <rect x="24.5" y="24.5" width="1151" height="581" rx="6" fill="none" stroke="#e2b55f" stroke-opacity="0.5" stroke-width="1.5"/>
   <rect x="32.5" y="32.5" width="1135" height="565" rx="3" fill="none" stroke="#e2b55f" stroke-opacity="0.16" stroke-width="1"/>
-  <defs><clipPath id="crest-clip-browser-use-browser-harness"><circle cx="300" cy="315" r="170"/></clipPath></defs><image x="81.2" y="96.2" width="437.6" height="437.6" href="/assets/ascension-overdrive/aov4-c3-suite-evolved-hero.webp" xlink:href="/assets/ascension-overdrive/aov4-c3-suite-evolved-hero.webp" preserveAspectRatio="xMidYMid slice" clip-path="url(#crest-clip-browser-use-browser-harness)"/><circle cx="300" cy="315" r="182" fill="none" stroke="#e2b55f" stroke-opacity="0.6" stroke-width="2"/>
+  <defs><clipPath id="crest-clip-browser-use-browser-harness"><circle cx="300" cy="315" r="170"/></clipPath></defs><image x="81.2" y="96.2" width="437.6" height="437.6" href="/assets/ascension-overdrive/aov4-d4-unique-hero.webp" xlink:href="/assets/ascension-overdrive/aov4-d4-unique-hero.webp" preserveAspectRatio="xMidYMid slice" clip-path="url(#crest-clip-browser-use-browser-harness)"/><circle cx="300" cy="315" r="182" fill="none" stroke="#e2b55f" stroke-opacity="0.6" stroke-width="2"/>
   <svg x="82" y="97" width="436" height="436" viewBox="0 0 100 100">
   <!--
     Gaia origin wreath — GOLD avatar frame (Yggdrasil II).
@@ -85,8 +85,8 @@
     <circle cx="54.4" cy="86.2" r="1.7"/>
   </g>
 </svg>
-  <text x="560" y="112" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="18" letter-spacing="1.4" fill="#a59e92">GAIA SKILL TREE · NAMED SKILL</text>
-  <text x="560" y="150" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="20" letter-spacing="1" fill="#a78bfa">Evolved · 3<tspan font-family="'Apple Symbols','Arial Unicode MS','Noto Sans Symbols 2',sans-serif">★</tspan></text>
+  <text x="560" y="112" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="18" letter-spacing="1.4" fill="#a59e92">GAIA SKILL TREE · HALL OF HEROES</text>
+  <text x="560" y="150" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="20" letter-spacing="1" fill="#a78bfa">Unique · 4<tspan font-family="'Apple Symbols','Arial Unicode MS','Noto Sans Symbols 2',sans-serif">★</tspan></text>
   <text x="556" y="236" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-style="italic" font-weight="500" font-size="64" fill="#ece8df">/browser-harness</text>
   <text x="560" y="286" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-size="30" fill="#c8c1b5">The Dom Whispering</text>
   <text x="560" y="338" font-family="'Bricolage Grotesque','DejaVu Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="28" fill="#ef4444">@browser-use</text>
