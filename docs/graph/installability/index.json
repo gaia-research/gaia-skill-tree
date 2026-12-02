@@ -5032,16 +5032,8 @@
       "reason": "not-observed",
       "observationDigest": null,
       "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md",
-        "owner": "huggingface",
-        "repo": "skills",
-        "ref": "main",
-        "subpath": "skills/huggingface-llm-trainer",
-        "entrypoint": "skills/huggingface-llm-trainer/SKILL.md",
-        "installSubpath": "skills/huggingface-llm-trainer"
-      },
-      "currentSkillContentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "309cdfb41c7ba58a96607c729c1118e786ae4d4ee59c5d42bcf20c9f12ef8d6a",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
