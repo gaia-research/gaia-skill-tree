@@ -1037,6 +1037,12 @@ Lead application:
 
 - Q "PR #2610 adds the `gaia dev support` card to the CLI reference ... merge it into the integration branch?" → **"Approve, merge"**: "Merge #2610 into dev/november-2026-meta as shown."
 
+## Founder answer 2026-12-02 — #2623 badges and OG cards (verbatim, question tool)
+
+- Q "PR #2623 is the November badge and OG card pass, with before/after previews at http://127.0.0.1:8768/index.html. It removes 9 support-piece badges, updates 5 counts and 18 rank changes, and adds 34 new contributors, 2 new skills and 35 renames. Things to know: (1) trailhq/Trail-Code#581 embeds badges/_assets/trailhq/graft.svg. That file will 404 after this goes live, so its URL needs to change to trail-code.svg. (2) addy-osmani/context-engineering's OG card gains the Origin wreath, because the other two holders of its generic became support pieces. (3) trail-code's display name still reads 'graft'. (4) mbtiongson1's skill count goes from 12 to 10. (5) Six OG folders have PNGs with no matching SVG; this was already the case before. If you approve, I'll merge #2623 into dev/november-2026-meta. It goes live only when that branch merges to main. Approve it?" → **"Approve, merge"**: "Merge #2623 into the integration branch as shown. I'll note the Trail-Code#581 URL fix for you to make in that repo."
+
+**Lead reading:** merge #2623 (head `78ce3dfbf`) into integration. The Trail-Code#581 embed URL fix belongs to the founder in that repo; it is not a Tree change.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
