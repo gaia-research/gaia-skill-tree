@@ -1,5 +1,5 @@
 {
-  "id": "trailhq/graft",
+  "id": "trailhq/trail-code",
   "name": "graft",
   "contributor": "trailhq",
   "level": "4★",
@@ -11,7 +11,7 @@
   "rankWord": "Unique",
   "medallion": "◉",
   "_links": {
-    "self": "/api/v1/skills/trailhq/graft.json",
+    "self": "/api/v1/skills/trailhq/trail-code.json",
     "contributor": "/api/v1/contributors/trailhq.json",
     "list": "/api/v1/skills/index.json"
   },
@@ -140,6 +140,18 @@
       "action": "note",
       "contributor": "mbtiongson1",
       "details": "Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
+    },
+    {
+      "timestamp": "2026-12-02T05:37:24Z",
+      "action": "rename",
+      "contributor": "mbtiongson1",
+      "details": "Renamed named skill from trailhq/graft to trailhq/trail-code. HOLD-049: upstream repository renamed trailhq/Graft -> trailhq/trail-code; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-049 'Keep fixture link'). Name, history and evidence kept."
+    },
+    {
+      "timestamp": "2026-12-02T05:37:41Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 145.16 -> 145.16, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
     }
   ],
   "links": {

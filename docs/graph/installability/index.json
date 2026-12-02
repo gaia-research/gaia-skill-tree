@@ -8955,7 +8955,7 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "trailhq/graft": {
+    "trailhq/trail-code": {
       "state": "unknown",
       "reason": "not-observed",
       "observationDigest": null,
@@ -8969,7 +8969,7 @@
         "entrypoint": "test/fixtures/skills/graft/SKILL.md",
         "installSubpath": "test/fixtures/skills/graft"
       },
-      "currentSkillContentSha256": "b694bd9bb718372d6d85ab06db946562ed4c6a88780501e3695a09cb65b2c61c",
+      "currentSkillContentSha256": "3b5eb51b84ec98f6017019a8638c09ba67de173c182ef399b532a9db7feb0c3b",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

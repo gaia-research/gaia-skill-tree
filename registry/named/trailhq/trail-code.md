@@ -1,5 +1,5 @@
 ---
-id: trailhq/graft
+id: trailhq/trail-code
 name: graft
 contributor: trailhq
 origin: true
@@ -11,7 +11,7 @@ description: This repo is indexed by graft/. For ANY task here, whether understa
   a change breaks, or scoping an edit, get your context from graft before grepping
   or reading source files.
 createdAt: '2026-09-10'
-updatedAt: '2026-12-01'
+updatedAt: '2026-12-02'
 title: Graft
 timeline:
 - timestamp: '2026-09-10T15:53:00Z'
@@ -58,6 +58,18 @@ timeline:
   action: note
   contributor: mbtiongson1
   details: Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md
+- timestamp: '2026-12-02T05:37:24Z'
+  action: rename
+  contributor: mbtiongson1
+  details: 'Renamed named skill from trailhq/graft to trailhq/trail-code. HOLD-049:
+    upstream repository renamed trailhq/Graft -> trailhq/trail-code; founder ruling
+    2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-049 ''Keep fixture link'').
+    Name, history and evidence kept.'
+- timestamp: '2026-12-02T05:37:41Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 145.16 -> 145.16, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 links:
   github: https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md
 evidence:
@@ -101,7 +113,7 @@ verification:
   firstEvidenceAt: '2026-09-10T15:53:10Z'
 trustMagnitude: 145.16
 overallTrustGrade: A
-trustMagnitudeInputHash: feaa6e87a760dd603490203b4e1a5c20e28ad3abfadf84c331ed19387ea9c244
+trustMagnitudeInputHash: e0f7ac56a59c343780648b5bc10e41a67d3aeac634ae85e2158b8dcafb2939ad
 ---
 
 ## Installation

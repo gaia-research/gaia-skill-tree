@@ -323,7 +323,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
@@ -57063,7 +57063,7 @@
     ],
     "codebase-graph-retrieval": [
       {
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "name": "graft",
         "contributor": "trailhq",
         "origin": true,
@@ -57119,7 +57119,7 @@
           }
         ],
         "createdAt": "2026-09-10",
-        "updatedAt": "2026-12-01",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-09-10T15:53:00Z",
@@ -57180,11 +57180,23 @@
             "action": "note",
             "contributor": "mbtiongson1",
             "details": "Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
+          },
+          {
+            "timestamp": "2026-12-02T05:37:24Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from trailhq/graft to trailhq/trail-code. HOLD-049: upstream repository renamed trailhq/Graft -> trailhq/trail-code; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-049 'Keep fixture link'). Name, history and evidence kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:37:41Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 145.16 -> 145.16, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "trustMagnitude": 145.16,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "feaa6e87a760dd603490203b4e1a5c20e28ad3abfadf84c331ed19387ea9c244",
+        "trustMagnitudeInputHash": "e0f7ac56a59c343780648b5bc10e41a67d3aeac634ae85e2158b8dcafb2939ad",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
         "role": "origin",
@@ -64072,7 +64084,7 @@
       "theqtcompanyrnd/qt-qml-review"
     ],
     "trailhq": [
-      "trailhq/graft"
+      "trailhq/trail-code"
     ],
     "upsonic": [
       "upsonic/unittest-generator"
@@ -64161,6 +64173,7 @@
     "mattpocock/writing-great-skills": "mattpocock/writing-for-agents",
     "nextlevelbuilder/ux-audit": "nextlevelbuilder/ui-ux-pro-max",
     "ruvnet/hive-mind-coordination": "ruvnet/hive-mind",
+    "trailhq/graft": "trailhq/trail-code",
     "vercel-labs/react-best-practices": "vercel-labs/vercel-react-best-practices",
     "vercel-labs/react-performance-optimization": "vercel-labs/vercel-react-best-practices",
     "yonatangross/orchestkit-rag": "yonatangross/rag-retrieval"

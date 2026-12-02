@@ -322,7 +322,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
@@ -2216,7 +2216,7 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-02T06:27:07Z",
+  "generatedAt": "2026-12-02T06:32:18Z",
   "summary": {
     "total": 352,
     "S": 3,
@@ -2656,7 +2656,7 @@
       "branch": "unique"
     },
     {
-      "skillId": "trailhq/graft",
+      "skillId": "trailhq/trail-code",
       "tm": 145.16,
       "grade": "A",
       "currentStars": "4★",
