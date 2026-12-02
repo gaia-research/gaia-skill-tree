@@ -1500,3 +1500,13 @@ Lead reading:
 - The Lead judges whether a review finding blocks the release.
 - The tech-debt issues filed from the final review (#2644, #2645, #2646) are reported to the founder now. The founder may finish them independently before the final merge stamp, because the epic takes no follow-ups.
 - Phases A to C continue to the gate, but the #2556 merge waits for the founder's word on those issues.
+
+### Founder ruling 2026-12-03 (Manila), verbatim — S5-F3 and S8-4
+
+> Redact please. 1 stars = redact default
+
+Lead reading:
+- **S5-F3:** the 18 handles whose skills are all at 1★ or below lose their public `/u/<handle>/` pages and their sitemap entries.
+- **S8-4:** the 1★ leaderboard row (`jpoutrin/create-plugin`) is withheld, as the skills API already withholds it.
+- The default for 1★ on every public surface is redaction (META §1).
+- Implemented under issue #2645 by the Sol lane. Each change gets independent review before it is integrated into #2556.
