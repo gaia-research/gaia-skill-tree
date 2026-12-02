@@ -189,7 +189,7 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "5fe605e2b6410cfd604aac21e40d86937943a7c9c1a4f741ec8cbf26cfd015f2",
+    "sha256": "0983f7f59428eb54e6f2be0b2b0d0d481a031ad1e637607fd5d1003f48582637",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/analysis/summary-claude-haiku-5-5.json"
    },
    {

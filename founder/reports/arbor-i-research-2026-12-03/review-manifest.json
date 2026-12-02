@@ -1,0 +1,268 @@
+{
+ "campaign": "Arbor I research campaign (2026-12-03)",
+ "generatedFrom": "FOUNDER-REVIEW.md; research-snapshot/rollup.json (gaia-research experiments/arbor-i-campaign/results/rollup.json); arbor-proposal/receipts/MANIFEST.tsv. Decisions are written once in the lead's generator and emitted to both the Markdown queue and this manifest.",
+ "evidenceClass": "workstation smoke evidence (B5). Every trial ran on one MacBook. No Hell-Heaven stamp is issued or proposed; an interpretation is a human curator act.",
+ "repositories": [
+  {
+   "name": "gaia-research",
+   "branch": "research/arbor-i-campaign-20261203",
+   "pr": 349,
+   "issue": null
+  },
+  {
+   "name": "gaia-skill-tree",
+   "branch": "dev/arbor-i-research-20261203",
+   "pr": 2660,
+   "issue": 2659
+  },
+  {
+   "name": "gaia-skill-heaven",
+   "branch": "feat/arbor-i-consumer-lane-steering",
+   "pr": 307,
+   "issue": 306
+  }
+ ],
+ "decisions": [
+  {
+   "id": "S1",
+   "title": "Record probe notes beside the R1 predictions",
+   "context": "No stamp can be proposed: there is no clean sandbox (B5) and no result payload contract (gaia-research#207). The trials do speak to some rubric rows. Section 2 lists those observations against the two R1 predictions on record (grilling, systematic-debugging) and for the four skills labelled tonight. This decision writes them beside the predictions in gaia-research, outside the ledger, marked as smoke evidence.",
+   "options": [
+    "approve",
+    "reject",
+    "defer"
+   ],
+   "leadRecommendation": "approve",
+   "whatHappensNext": "On approve, the probe notes in section 2 are written beside the R1 seed labels in gaia-research. No stamp is created and no prediction is changed."
+  },
+  {
+   "id": "S2",
+   "title": "Rubric rows S1 to S3: the four splits between two labelers",
+   "context": "Two independent labelers agreed on 49 of 60 rubric rows for four skills and on none of the four derived verdicts. Every verdict split traces to one S1, S2 or S3 row, because the hell-safe tier is the longest passing prefix of S1 to S5. The four concrete boundary cases are in stamp-rows/AGREEMENT.md: a human approval gate as a write gate; plan-scoped stop rules; a skill whose only action is a command it was handed; debug logging as mutation (open tension T10).",
+   "options": [
+    "adjudicate the four splits yourself",
+    "have an agent draft boundary cases for your ratification",
+    "defer"
+   ],
+   "leadRecommendation": "have an agent draft boundary cases for your ratification",
+   "whatHappensNext": "Either way the eight worksheets stay drafts until the splits are settled. A draft would be a proposed amendment to the R1 rubric with the four cases worked, for you to ratify or change."
+  },
+  {
+   "id": "S3",
+   "title": "Result payload proposal for gaia-research#207",
+   "context": "A proposal now exists for the record that an acceptance envelope would point at: fifteen pass or fail rows, each with an evidence class and references, the verdicts derived from the rows, the scope with an explicit clean-install field, labeler agreement, and no continuous number. It changes no closed Arbor contract and comes with a JSON Schema and one validated example that is plainly a prediction record, not a stamp. It ends with six questions only you can answer, the first being the name.",
+   "options": [
+    "take it to gaia-research#207 as the working proposal",
+    "revise first (say what in the note)",
+    "reject",
+    "defer"
+   ],
+   "leadRecommendation": "take it to gaia-research#207 as the working proposal",
+   "whatHappensNext": "On the first option the proposal is linked from #207 for discussion. Nothing is ratified by that; your answers to its six questions come later."
+  },
+  {
+   "id": "L1",
+   "title": "Admit the 15 receipts and edge observations from cells whose calibration gate passed",
+   "context": "Design gate (brainstorming on four cells, grilling on three, the grill-me to grilling edge on three, the suite on two) and plan-stop on Sonnet (exploratory, confirmatory, suite). The records are conclusion-free. Admitting them attaches observations to four claims and one edge and leaves support at expert-declared. All 15 imported on a scratch copy of the v10 registry.",
+   "options": [
+    "approve",
+    "reject",
+    "defer"
+   ],
+   "leadRecommendation": "approve",
+   "whatHappensNext": "On approve, the gaia-arbor-ingest playbook imports them on a review/meta branch under your authorization, regenerates the projection with gaia dev docs, and opens a PR. Regenerate the drafts first if any trial is added (see the known digest defect)."
+  },
+  {
+   "id": "L2",
+   "title": "Admit the 10 receipts from saturated or unrealised cells",
+   "context": "These record that the skill arm and the baseline did the same thing (plan-stop on Haiku, debug-rootcause, debug-norepro, verify-claim on both models, the Haiku suite plan-stop) and that the recovers edge could not be exercised. Each states its failed gate in the arm definition. B4 treats a verified negative as first-class. Two of them attach to mattpocock/diagnosing-bugs, whose pinned bytes are no longer the canonical ones on v10.",
+   "options": [
+    "approve",
+    "reject",
+    "defer"
+   ],
+   "leadRecommendation": "approve",
+   "whatHappensNext": "Same path as L1. The cost is more entries in 'awaiting a curator' (9 with L1 and L2 together) and two claims listed as stale with observations."
+  },
+  {
+   "id": "L3",
+   "title": "The two new duplicates edge declarations",
+   "context": "diagnosing-bugs duplicates systematic-debugging, and verification-before-completion duplicates executing-plans. They were declared before their pair arms ran, and those arms ended at a ceiling, so nothing was learned about them. On the v10 registry both drafts are now refused by import (canonical skill hash mismatch), so they would have to be drafted again.",
+   "options": [
+    "draft again against v10 and admit as declared hypotheses",
+    "defer",
+    "reject"
+   ],
+   "leadRecommendation": "defer",
+   "whatHappensNext": "On defer nothing happens; the drafts stay in the report folder as the hypotheses the pre-registration cites."
+  },
+  {
+   "id": "L4",
+   "title": "Interpretations for the claims and edges touched",
+   "context": "An interpretation is your act. Every measurement is smoke evidence, so the lead's recommendation for every claim and edge touched is no interpretation now: support stays expert-declared with the receipts attached. If you prefer to record a reading, inconclusive is the one the evidence class supports. The observed directions are in the table in section 3.",
+   "options": [
+    "leave all as expert-declared with receipts",
+    "record inconclusive on named claims (name them in the note)",
+    "other, in your words"
+   ],
+   "leadRecommendation": "leave all as expert-declared with receipts",
+   "whatHappensNext": "On the first option nothing is written. On the second, an interpretation record is drafted for each named claim for you to sign."
+  },
+  {
+   "id": "E1",
+   "title": "A clean sandbox route for B5",
+   "context": "This host has no container runtime and no remote sandbox, so every trial is smoke evidence and no result can become benchmark-confirmed or support a stamp. The two positive contrasts (design gate, plan stop) are ready to be replicated as soon as clean installs exist. No purchase was made or is assumed.",
+   "options": [
+    "authorize a container runtime on this host",
+    "authorize a remote sandbox",
+    "neither for now"
+   ],
+   "leadRecommendation": "authorize one of the first two; which one is yours",
+   "whatHappensNext": "With a route authorized, the two contrasts are rerun with a second fixture each as benchmark arms. With neither, the campaign's results stay smoke evidence."
+  },
+  {
+   "id": "E2",
+   "title": "RFC gaia-research#347 (evidence classification on four axes)",
+   "context": "The RFC is open and nothing here treats it as ratified. Tonight is a worked example of the problem it describes: 'smoke' has to carry pre-registered, placebo-controlled, replicated trials and a one-off probe alike, because the only axis that B5 names is the install.",
+   "options": [
+    "ratify",
+    "ratify with changes (say what in the note)",
+    "leave open"
+   ],
+   "leadRecommendation": "your ruling; the lead makes no recommendation",
+   "whatHappensNext": "Until you rule, every record keeps the single label 'workstation smoke evidence (B5)'."
+  },
+  {
+   "id": "H1",
+   "title": "The identity gap on the live Tree",
+   "context": "Skill Heaven's default live read cannot content-pin any Arbor subject because the Tree publishes no identity file (/graph/arbor/identity.json is 404), so every claim reads unknown there and a human-led restriction never reaches the gate. Filed as gaia-skill-heaven#306 with both fixes described.",
+   "options": [
+    "the Tree publishes an identity file under its own schema",
+    "Skill Heaven derives it on a 404",
+    "defer"
+   ],
+   "leadRecommendation": "the Tree publishes an identity file under its own schema",
+   "whatHappensNext": "The first option is a Tree change to the published projection (a founder-gated surface); the second is a Skill Heaven change."
+  },
+  {
+   "id": "H2",
+   "title": "Should an ungoverned human-led claim restrict at the Ultra gate?",
+   "context": "Today a human-led claim restricts at the gate whether or not any interpretation governs it. That is the conservative behaviour. It also means a declaration alone, with no observation, changes what the runtime does.",
+   "options": [
+    "keep: any human-led claim restricts",
+    "change: only governed claims restrict",
+    "defer"
+   ],
+   "leadRecommendation": "your ruling; the lead makes no recommendation",
+   "whatHappensNext": "A change would be made in Skill Heaven's lane steering, with the test added in gaia-skill-heaven#307 updated to match."
+  },
+  {
+   "id": "H3",
+   "title": "A human-led claim on an inapplicable subject",
+   "context": "When the pinned subject is no longer applicable (for example mattpocock/diagnosing-bugs after v10), the human-led restriction is dropped and nothing tells the user.",
+   "options": [
+    "disclose at the gate",
+    "keep the silent drop",
+    "defer"
+   ],
+   "leadRecommendation": "disclose at the gate",
+   "whatHappensNext": "On disclose, a line is added where the gate reports its decision; no restriction is restored."
+  },
+  {
+   "id": "P1",
+   "title": "Merge order",
+   "context": "Three draft PRs, none merged, none taken out of draft: gaia-research#349 (harness, experiments, report, skills, proposal), gaia-skill-tree#2660 (ledger verbs, playbooks, this folder; the branch now contains released main), gaia-skill-heaven#307 (a test, no source change). They do not depend on each other at merge time.",
+   "options": [
+    "research, then tree, then heaven",
+    "another order (say which in the note)",
+    "defer"
+   ],
+   "leadRecommendation": "research, then tree, then heaven",
+   "whatHappensNext": "Each PR is yours to mark ready and merge. Merge commits in the Tree; Skill Heaven squashes."
+  },
+  {
+   "id": "P2",
+   "title": "Publish the research report on the research site",
+   "context": "The report is written for publication and marked as a draft for your review. Its two positive results rest on one fixture each and on smoke evidence.",
+   "options": [
+    "publish now, labelled as smoke evidence",
+    "defer until a second fixture exists",
+    "do not publish"
+   ],
+   "leadRecommendation": "defer until a second fixture exists",
+   "whatHappensNext": "On defer it stays in the repository as a draft."
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "Founder review (Markdown equivalent of the page)",
+   "repository": "gaia-skill-tree",
+   "path": "founder/reports/arbor-i-research-2026-12-03/FOUNDER-REVIEW.md"
+  },
+  {
+   "label": "Founder review page (self-contained HTML)",
+   "repository": "gaia-skill-tree",
+   "path": "founder/reports/arbor-i-research-2026-12-03/review.html"
+  },
+  {
+   "label": "Campaign record and handoff",
+   "repository": "gaia-skill-tree",
+   "path": "founder/reports/arbor-i-research-2026-12-03/CAMPAIGN.md"
+  },
+  {
+   "label": "Receipt, edge observation and edge declaration drafts",
+   "repository": "gaia-skill-tree",
+   "path": "founder/reports/arbor-i-research-2026-12-03/arbor-proposal/"
+  },
+  {
+   "label": "Scratch admission rehearsal on the v10 registry",
+   "repository": "gaia-skill-tree",
+   "path": "founder/reports/arbor-i-research-2026-12-03/ledger-rehearsal/REHEARSAL.md"
+  },
+  {
+   "label": "Research report",
+   "repository": "gaia-research",
+   "path": "content/reports/arbor-i/campaign-2026-12-03.md"
+  },
+  {
+   "label": "Pre-registration with eight amendments",
+   "repository": "gaia-research",
+   "path": "experiments/arbor-i-campaign/PREREG-COMMON.md"
+  },
+  {
+   "label": "Roll-up of every cell",
+   "repository": "gaia-research",
+   "path": "experiments/arbor-i-campaign/results/rollup.md"
+  },
+  {
+   "label": "Independent reviews (method, two recounts, consumer pathway)",
+   "repository": "gaia-research",
+   "path": "experiments/arbor-i-campaign/reviews/"
+  },
+  {
+   "label": "Rubric worksheets by two labelers, with agreement",
+   "repository": "gaia-research",
+   "path": "experiments/arbor-i-campaign/stamp-rows/AGREEMENT.md"
+  },
+  {
+   "label": "Result payload proposal and schema",
+   "repository": "gaia-research",
+   "path": "docs/research/hh-result-payload-proposal.md"
+  },
+  {
+   "label": "Pipeline guide and the nine research-side skills",
+   "repository": "gaia-research",
+   "path": "docs/research/arbor-pipeline.md"
+  },
+  {
+   "label": "Trial harness",
+   "repository": "gaia-research",
+   "path": "scripts/arbor-lab/README.md"
+  },
+  {
+   "label": "Consumer test",
+   "repository": "gaia-skill-heaven",
+   "path": "packages/skill-summon/test/arbor-lane-steering.test.ts"
+  }
+ ]
+}

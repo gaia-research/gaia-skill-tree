@@ -1,16 +1,16 @@
 {
   "awaitingCurator": [],
   "declarations": {
-    "claims": 51,
+    "claims": 52,
     "claimsByFacet": {
-      "human-led": 38,
+      "human-led": 39,
       "model-led": 13
     },
     "claimsBySupport": {
-      "expert-declared": 50,
+      "expert-declared": 51,
       "inconclusive": 1
     },
-    "count": 44
+    "count": 45
   },
   "edges": {
     "byRelation": {
@@ -33,7 +33,7 @@
   "receipts": 1,
   "report": "gaia.arbor-status/v1",
   "researchBacklog": {
-    "count": 54,
+    "count": 55,
     "items": [
       {
         "claimId": "documentation-grounded-implementation",
@@ -636,6 +636,18 @@
         "support": "expert-declared"
       },
       {
+        "claimId": "push-branch-and-open-pull-request",
+        "declarationSource": "c9ff48c5fceb6489b92eec334d79d7c0f0960eafd65a3e92cf7a9b5d7e6cf0a7",
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+          "id": "open-gsd/gsd-ship"
+        },
+        "support": "expert-declared"
+      },
+      {
         "claimId": "redirect-carries-no-separate-behaviour",
         "declarationSource": "84143e10c1aacff724885b3541187ba39f0c2ccda2008e4b0668698d1213fe71",
         "edgeKey": "16b9586c7de948b37be37feabf5b048e54d2dbe4830bd29ef219d4ffe27232e9",
@@ -744,12 +756,240 @@
         "support": "inconclusive"
       }
     ],
-    "withoutObservations": []
+    "withoutObservations": [
+      {
+        "claimId": "provision-key-in-connected-project",
+        "declarationSource": "e6071169a5d64c1e7fc55203da484c450f5ddd81102425cb1a0d92c412831099",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+            "id": "firecrawl/firecrawl-build-onboarding",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+          "id": "firecrawl/firecrawl-build-onboarding"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "post-evidence-backed-issue-triage",
+        "declarationSource": "672f0b4a94df606dc94bd8916d4d6f62c3036797f36993b1196c082b29457645",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+            "id": "gaiabot/gaia-triage",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+          "id": "gaiabot/gaia-triage"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "static-audit-through-trusted-launcher",
+        "declarationSource": "ffb531d369b9e9e0fdc124c32232b2e2c6559111d92b4ce01d8a1926ee74e616",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+            "id": "garrytan/cso",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+          "id": "garrytan/cso"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "drain-opted-in-artifact-queue",
+        "declarationSource": "e36cacd2518c90a8f62ac0a118688cf14fbb952fd97869ec646ba0821196243f",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+            "id": "garrytan/gstack",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+          "id": "garrytan/gstack"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "rename-artifact-repository-with-standing-opt-in",
+        "declarationSource": "5de52b3bf5e7e0621ce74fa7400622c5dcb233422f023ee158d305b7dadb21bc",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+            "id": "garrytan/gstack-upgrade",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+          "id": "garrytan/gstack-upgrade"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "push-branch-and-open-pull-request",
+        "declarationSource": "5abc4065b586e42708d1d89e770e2c91e1486fabbb62d164de575668f53c5926",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+            "id": "gsd-build/gsd-ship",
+            "reason": "missing"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+          "id": "gsd-build/gsd-ship"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "submit-hosted-training-and-enable-persistence",
+        "declarationSource": "6e356f4dff21ecf4f8c2eb61211070d69e2dd0ddf5ca4def284293b10dafd501",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+            "id": "huggingface/huggingface-llm-trainer",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+          "id": "huggingface/huggingface-llm-trainer"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "feedback-loop-before-hypothesis",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+            "id": "mattpocock/diagnosing-bugs",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      },
+      {
+        "claimId": "stop-and-ask-when-no-loop-can-be-built",
+        "declarationSource": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905",
+        "inapplicableSubjects": [
+          {
+            "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+            "id": "mattpocock/diagnosing-bugs",
+            "reason": "behavior-changed"
+          }
+        ],
+        "interpretationSource": null,
+        "kind": "claim",
+        "observationSources": [],
+        "subject": {
+          "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+          "id": "mattpocock/diagnosing-bugs"
+        },
+        "support": "expert-declared"
+      }
+    ]
   },
   "subjects": {
-    "applicable": 45,
-    "evaluated": 46,
+    "applicable": 38,
+    "evaluated": 47,
     "inapplicable": [
+      {
+        "canonical": "missing",
+        "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
+        "id": "firecrawl/firecrawl-build-onboarding",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
+        "id": "gaiabot/gaia-triage",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
+        "id": "garrytan/cso",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
+        "id": "garrytan/gstack",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
+        "id": "garrytan/gstack-upgrade",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "missing",
+        "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
+        "id": "gsd-build/gsd-ship",
+        "instructionStatus": "baseline-observed",
+        "reason": "missing"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
+        "id": "huggingface/huggingface-llm-trainer",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
+      {
+        "canonical": "behavior-changed",
+        "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
+        "id": "mattpocock/diagnosing-bugs",
+        "instructionStatus": "baseline-observed",
+        "reason": "behavior-changed"
+      },
       {
         "canonical": "behavior-equivalent",
         "contentSha256": "4c59202e1d414d1b1c274e6b350032e538c9b05807125a5bfd383b134fc8250a",
@@ -758,6 +998,6 @@
         "reason": "mutable-ref-unobserved"
       }
     ],
-    "pinned": 46
+    "pinned": 47
   }
 }
