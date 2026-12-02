@@ -1262,6 +1262,21 @@ def test_report_rejects_invalid_dates_before_writing(tmp_path, monkeypatch, date
     assert {p: p.read_bytes() for p in docs.rglob("*") if p.is_file()} == before
 
 
+@pytest.mark.parametrize("frontmatter", ["date: [2026-12-02\n---", "date: 2026-12-02", "[2026-12-02]\n---"])
+def test_report_fails_closed_on_unreadable_frontmatter(tmp_path, monkeypatch, frontmatter):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, [])
+    source = tmp_path / "report.md"
+    source.write_text(f"---\n{frontmatter}\n\nBody.\n", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["add_post.py", "report", "Closeout", "S", "--source", str(source)])
+    before = {p: p.read_bytes() for p in docs.rglob("*") if p.is_file()}
+
+    with pytest.raises(SystemExit, match="invalid report frontmatter"):
+        module.main()
+
+    assert {p: p.read_bytes() for p in docs.rglob("*") if p.is_file()} == before
+
+
 def test_report_rejects_linked_output_before_writing(tmp_path, monkeypatch):
     module = _load_add_post()
     docs = _isolatedMain(module, tmp_path, monkeypatch, [])

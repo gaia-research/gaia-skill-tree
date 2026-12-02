@@ -673,25 +673,31 @@ def md_to_html(md: str) -> str:
 
 
 def parse_frontmatter(text: str) -> tuple[dict, str]:
+    opening = re.match(r"\A---[ \t]*(?:\r?\n|\Z)", text)
+    if opening is None:
+        return {}, text
+    remaining = text[opening.end():]
+    closing = re.search(r"^---[ \t]*(?:\r?\n|\Z)", remaining, re.MULTILINE)
+    if closing is None:
+        raise ValueError("missing closing --- delimiter")
     try:
         import yaml
-    except ImportError:
-        return {}, text
+    except ImportError as exc:
+        raise ValueError("PyYAML is required to parse report frontmatter") from exc
+
     class ReportLoader(yaml.SafeLoader):
         pass
 
-    # Preserve the input spelling for date validation. SafeLoader's timestamp
-    # constructor raises on impossible dates, hiding them in the fallback below.
+    # Preserve the input spelling: the report date validator checks both
+    # ISO format and calendar validity (including impossible dates).
     ReportLoader.add_constructor("tag:yaml.org,2002:timestamp", ReportLoader.construct_scalar)
-    if text.startswith("---"):
-        end = text.find("\n---", 3)
-        if end != -1:
-            try:
-                meta = yaml.load(text[3:end].strip(), Loader=ReportLoader) or {}
-                return meta, text[end + 4:].strip()
-            except Exception:
-                pass
-    return {}, text
+    try:
+        meta = yaml.load(remaining[:closing.start()], Loader=ReportLoader)
+    except (yaml.YAMLError, ValueError) as exc:
+        raise ValueError("invalid YAML") from exc
+    if meta is not None and not isinstance(meta, dict):
+        raise ValueError("expected a YAML mapping")
+    return meta or {}, remaining[closing.end():].strip()
 
 
 # ---------------------------------------------------------------------------
@@ -1148,7 +1154,10 @@ def create_report(args) -> dict:
         sys.exit(f"error: source file not found: {source_path}")
 
     raw = source_path.read_text(encoding="utf-8")
-    fm, body_md = parse_frontmatter(raw)
+    try:
+        fm, body_md = parse_frontmatter(raw)
+    except ValueError as exc:
+        sys.exit(f"error: invalid report frontmatter: {exc}")
 
     post_date = args.date if args.date is not None else fm.get("date", date.today().isoformat())
     if not isinstance(post_date, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", post_date):
