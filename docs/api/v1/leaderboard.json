@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-02T05:38:56Z",
+  "generatedAt": "2026-12-02T06:17:00Z",
   "distribution": {
-    "total": 361,
+    "total": 352,
     "S": 3,
     "A": 54,
-    "B": 58,
-    "C": 243,
+    "B": 57,
+    "C": 235,
     "ungraded": 3,
     "floor": 0,
     "up": 5
@@ -1250,19 +1250,6 @@
       "branch": "standard"
     },
     {
-      "id": "mattpocock/setup-matt-pocock-skills",
-      "trustMagnitude": 56.21,
-      "grade": "B",
-      "level": "3★",
-      "storedStars": "3★",
-      "typeBreakdown": {
-        "repo-own": 11.21,
-        "peer-review": 45.0
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
       "id": "mattpocock/triage",
       "trustMagnitude": 56.21,
       "grade": "B",
@@ -1628,7 +1615,7 @@
         "github-stars-own": 39.79,
         "repo-own": 10.11
       },
-      "origin": false,
+      "origin": true,
       "branch": "standard"
     },
     {
@@ -1798,19 +1785,6 @@
     },
     {
       "id": "firecrawl/firecrawl-build-interact",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 24.66,
-        "github-stars-own": 25.24
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "firecrawl/firecrawl-build-onboarding",
       "trustMagnitude": 49.9,
       "grade": "C",
       "level": "2★",
@@ -2356,18 +2330,6 @@
         "repo-own": 11.34
       },
       "origin": true,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/gbrain-upgrade",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 49.9
-      },
-      "origin": false,
       "branch": "standard"
     },
     {
@@ -2959,19 +2921,6 @@
         "repo-own": 10.76
       },
       "origin": true,
-      "branch": "standard"
-    },
-    {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.14,
-        "repo-own": 10.76
-      },
-      "origin": false,
       "branch": "standard"
     },
     {
@@ -3746,18 +3695,6 @@
       "branch": "suite"
     },
     {
-      "id": "garrytan/gstack-upgrade",
-      "trustMagnitude": 36.0,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "id": "garrytan/guard",
       "trustMagnitude": 36.0,
       "grade": "C",
@@ -3867,54 +3804,6 @@
     },
     {
       "id": "garrytan/scrape",
-      "trustMagnitude": 36.0,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/setup-browser-cookies",
-      "trustMagnitude": 36.0,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/setup-deploy",
-      "trustMagnitude": 36.0,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/setup-gbrain",
-      "trustMagnitude": 36.0,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "garrytan/sync-gbrain",
       "trustMagnitude": 36.0,
       "grade": "C",
       "level": "2★",
@@ -4651,11 +4540,11 @@
     "agent-environment-setup": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "2★",
         "status": "named",
         "redacted": false,
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "contributor": "mattpocock"
+        "id": "addy-osmani/context-engineering",
+        "contributor": "addy-osmani"
       }
     ],
     "agent-fusion": [
