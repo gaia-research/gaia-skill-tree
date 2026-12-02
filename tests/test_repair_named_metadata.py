@@ -1,6 +1,7 @@
 """Narrow legacy heals must prove provenance and never touch frozen bytes."""
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -84,6 +85,29 @@ def test_tenure_normalization_preserves_every_other_row_field(tmp_path, named):
     meta, _ = _parse_md(named)
     assert meta["evidence"] == [{**row, "sourceStartedAt": "2025-05-01"}]
     assert "stored dates unchanged" in meta["timeline"][-1]["details"]
+
+
+def test_dispatch_refuses_repair_by_a_non_verifier_in_a_gated_registry(tmp_path, named, monkeypatch, capsys):
+    from gaia_cli import authz
+    from gaia_cli.commands.dev import DevCommand
+
+    row = {"type": "repo-own", "source": "https://github.com/alice/example", "grade": "B",
+           "commits": 30, "contributors": 2, "evaluator": "operator", "date": "2026-01-10",
+           "source_started_at": "2025-05-01"}
+    writeRecord(named, {**META, "createdAt": "2026-01-01", "evidence": [row]})
+    index = tmp_path / "registry/named-skills.json"
+    index.write_text(json.dumps({"buckets": {"example": [{"contributor": "verifier", "level": "4★"}]}}))
+    monkeypatch.delenv(authz.OPERATOR_OVERRIDE_ENV, raising=False)
+    monkeypatch.setattr(authz, "current_operator", lambda *_: "nonverifier")
+    cliArgs = args(tmp_path)
+    cliArgs.dev_command = "repair-named-metadata"
+    before = named.read_bytes()
+
+    with pytest.raises(SystemExit):
+        DevCommand().execute(cliArgs)
+
+    assert "requires Verifier authorization" in capsys.readouterr().err
+    assert named.read_bytes() == before
 
 
 @pytest.mark.parametrize("freeze,tenure,error", [
