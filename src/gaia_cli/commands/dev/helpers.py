@@ -1123,6 +1123,48 @@ def preflightSplitCommand(args) -> None:
             )
 
 
+def preflightNamedRenamePair(registryPath, oldId: str, newId: str) -> None:
+    """Refuse one named-skill rename pair whose target is invalid or taken.
+
+    Shared by the single rename and every pair of a suite rename (#2592).
+    """
+    if oldId == newId:
+        _fail_dev_preflight(
+            f"Cannot rename skill '{oldId}' to itself.",
+            fix="Choose a distinct new ID.",
+        )
+    contributorError = validateContributor(newId.partition("/")[0])
+    if contributorError:
+        _fail_dev_preflight(contributorError)
+    if not _valid_named_id(newId):
+        _fail_dev_preflight(
+            f"New named skill ID '{newId}' is invalid.",
+            fix="Use a valid 'contributor/slug' id (contributor and slug must be lowercase).",
+        )
+    namedDir = Path(named_skills_dir(registryPath))
+    if _find_named_file(namedDir, oldId) is None:
+        _fail_dev_preflight(f"Named skill '{oldId}' not found.")
+    if _find_named_file(namedDir, newId) is not None:
+        _fail_dev_preflight(
+            f"Named skill with id '{newId}' already exists in registry."
+        )
+    newContributor, newSlug = newId.split("/", 1)
+    # Exclude only the exact source; legacy directory-case collisions remain
+    # protected and cannot be bypassed by a rename.
+    collision = identityProblem(registryPath, newContributor, newSlug, ignoreIds=(oldId,))
+    if collision:
+        _fail_dev_preflight(
+            f"New named skill ID '{newId}' collides with an existing identity: {collision}.",
+            fix=COLLISION_FIX,
+        )
+    newPath = namedDir / newContributor / f"{newSlug}.md"
+    if newPath.exists():
+        _fail_dev_preflight(
+            f"'{newId}' already exists on disk at {newPath}.",
+            fix="Choose a new ID or remove the stale file before renaming.",
+        )
+
+
 def preflightRenameCommand(args) -> None:
     registryPath = args.registry
     oldId = args.old_id.lstrip("/")
@@ -1136,36 +1178,7 @@ def preflightRenameCommand(args) -> None:
     # Named-skill rename (contributor/slug). Named skills live as .md files in
     # registry/named/; the generic-node walk below does not apply to them.
     if "/" in oldId:
-        contributorError = validateContributor(newId.partition("/")[0])
-        if contributorError:
-            _fail_dev_preflight(contributorError)
-        if not _valid_named_id(newId):
-            _fail_dev_preflight(
-                f"New named skill ID '{newId}' is invalid.",
-                fix="Use a valid 'contributor/slug' id (contributor and slug must be lowercase).",
-            )
-        namedDir = Path(named_skills_dir(registryPath))
-        if _find_named_file(namedDir, oldId) is None:
-            _fail_dev_preflight(f"Named skill '{oldId}' not found.")
-        if _find_named_file(namedDir, newId) is not None:
-            _fail_dev_preflight(
-                f"Named skill with id '{newId}' already exists in registry."
-            )
-        newContributor, newSlug = newId.split("/", 1)
-        # Exclude only the exact source; legacy directory-case collisions remain
-        # protected and cannot be bypassed by a rename.
-        collision = identityProblem(registryPath, newContributor, newSlug, ignoreIds=(oldId,))
-        if collision:
-            _fail_dev_preflight(
-                f"New named skill ID '{newId}' collides with an existing identity: {collision}.",
-                fix=COLLISION_FIX,
-            )
-        newPath = namedDir / newContributor / f"{newSlug}.md"
-        if newPath.exists():
-            _fail_dev_preflight(
-                f"'{newId}' already exists on disk at {newPath}.",
-                fix="Choose a new ID or remove the stale file before renaming.",
-            )
+        preflightNamedRenamePair(registryPath, oldId, newId)
         return
 
     if not _valid_generic_id(newId):
