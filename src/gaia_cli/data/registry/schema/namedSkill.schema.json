@@ -20,8 +20,11 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*$",
-      "description": "Unique identifier in contributor/skill-name format."
+      "anyOf": [
+        {"pattern": "^[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*$"},
+        {"const": "Manavarya09/design-extract", "description": "Exception by founder ruling 2026-12-03 (#2645): this frozen record keeps its uppercase id; frozen skills are never edited. No other id may use uppercase."}
+      ],
+      "description": "Unique identifier in contributor/skill-name format, lowercase. The one exception is the frozen record Manavarya09/design-extract."
     },
     "name": {
       "type": "string",
