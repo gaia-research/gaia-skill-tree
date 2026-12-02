@@ -56,3 +56,15 @@ Two merge conflicts with the integration branch were resolved by the Lead, keepi
 The Lead accepts the S1 trade-off: support pieces do a full shallow checkout instead of a sparse one, so they can share the `<repo>@<sha12>` folder with named installs. Focused pi re-reviews are in queue 9.
 
 **Started:** the Graft rename (HOLD-049) and the GSD lineage and rename to `open-gsd` (HOLD-037), now that #2600 and #2601 have landed.
+
+## Round closing: #2611 and #2609 (2026-12-02)
+
+- **#2609 r2 PASS.** #2609 was merged into the #2603 branch, and #2603 into the integration branch at `b86da4b5f`.
+- **#2611 r2 FAIL**, two new warnings. The Lead declines both and closes the review rounds; #2611 is ready for the founder's merge to `main`:
+  - **Symlink at the pinned-cache path.** Declined as not realistic. Only gaia creates that folder, so this needs a hand-planted symlink inside `~/.gaia`.
+  - **Untracked files counted as "clean".** Declined by design. Installed skills are symlinks into the cache, so files a user adds to an installed skill live there. Treating them as dirty would wipe the user's additions on every reinstall. Tracked (pinned) content is still verified: HEAD equals the pin and there are no tracked modifications.
+- **#2610** (meta-guard plus the CLI-reference card) still needs a pi review and the founder's look. It is queued for the next free slot.
+- **Dispatched:**
+  - The renames agent continues under the founder's config-copy authorization.
+  - The support-migration agent: plan step 4 covers the 9 moves plus removing `remotion-upgrade`; steps 6 and 7 retire the `supportSkill` mark and close HOLD-047.
+  - Step 5 (badges) stays with the Lead and is founder-gated.
