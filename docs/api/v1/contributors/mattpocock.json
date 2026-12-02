@@ -7,7 +7,7 @@
       "level": "5★",
       "trustMagnitude": 280.39,
       "overallTrustGrade": "S",
-      "fusionScore": 374.36,
+      "fusionScore": 373.21,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -36,7 +36,6 @@
         "mattpocock/productivity",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
         "mattpocock/tdd",
         "mattpocock/teach",
         "mattpocock/to-questionnaire",
@@ -80,7 +79,7 @@
       "level": "4★",
       "trustMagnitude": 102.4,
       "overallTrustGrade": "A",
-      "fusionScore": 338.56,
+      "fusionScore": 337.11,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -102,7 +101,6 @@
         "mattpocock/improve-codebase-architecture",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
         "mattpocock/tdd",
         "mattpocock/to-spec",
         "mattpocock/to-tickets",
@@ -290,23 +288,6 @@
         "self": "/api/v1/skills/mattpocock/to-spec.json"
       },
       "genericSkillRef": "prd-generation"
-    },
-    {
-      "id": "mattpocock/setup-matt-pocock-skills",
-      "name": "Setup Matt Pocock Skills",
-      "level": "3★",
-      "trustMagnitude": 56.21,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/setup-matt-pocock-skills.json"
-      },
-      "genericSkillRef": "agent-environment-setup"
     },
     {
       "id": "mattpocock/triage",
@@ -738,17 +719,17 @@
       ]
     }
   ],
-  "namedSkillsCount": 39,
+  "namedSkillsCount": 38,
   "topSkill": {
     "id": "mattpocock/skills",
     "level": "5★",
     "trustMagnitude": 280.39
   },
-  "prestigeScore": 2390.13,
+  "prestigeScore": 2333.92,
   "gradeDistribution": {
     "S": 1,
     "A": 3,
-    "B": 12,
+    "B": 11,
     "C": 22,
     "ungraded": 1
   },

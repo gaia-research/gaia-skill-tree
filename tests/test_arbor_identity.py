@@ -221,9 +221,8 @@ def resolveTo(commit: str):
             {"source": "https://example.com/review", "type": "blog"},
         ]},
         {"level": "3★"},
-        {"extra": "supportSkill: true"},
     ],
-    ids=["timeline-only", "evidence-only", "level-only", "support-skill-mark"],
+    ids=["timeline-only", "evidence-only", "level-only"],
 )
 def test_prestige_only_edit_keeps_knowledge_and_projection_bytes(tmp_path, edit):
     root = store(tmp_path)

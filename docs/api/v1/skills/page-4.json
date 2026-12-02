@@ -1,40 +1,6 @@
 {
   "skills": [
     {
-      "id": "garrytan/bulk-ingestion",
-      "name": "bulk-ingestion",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 100.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/bulk-ingestion.json"
-      },
-      "genericSkillRef": "knowledge-harvest"
-    },
-    {
-      "id": "garrytan/canary",
-      "name": "Canary",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/canary.json"
-      },
-      "genericSkillRef": "detect-anomaly"
-    },
-    {
       "id": "garrytan/capture",
       "name": "Capture",
       "level": "2★",
@@ -494,24 +460,6 @@
       "genericSkillRef": "route-intent"
     },
     {
-      "id": "garrytan/gbrain-upgrade",
-      "name": "gbrain-upgrade",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gbrain-upgrade.json"
-      },
-      "genericSkillRef": "framework-upgrade",
-      "supportSkill": true
-    },
-    {
       "id": "garrytan/google-loops",
       "name": "google-loops",
       "level": "2★",
@@ -850,11 +798,62 @@
         "self": "/api/v1/skills/garrytan/reports.json"
       },
       "genericSkillRef": "write-report"
+    },
+    {
+      "id": "garrytan/research-compendium",
+      "name": "research-compendium",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/research-compendium.json"
+      },
+      "genericSkillRef": "research"
+    },
+    {
+      "id": "garrytan/resolve-before-asking",
+      "name": "resolve-before-asking",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/resolve-before-asking.json"
+      },
+      "genericSkillRef": "guardrails"
+    },
+    {
+      "id": "garrytan/review",
+      "name": "Review",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/review.json"
+      },
+      "genericSkillRef": "code-review-pipeline"
     }
   ],
   "page": 4,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-4.json",
     "prev": "/api/v1/skills/page-3.json",

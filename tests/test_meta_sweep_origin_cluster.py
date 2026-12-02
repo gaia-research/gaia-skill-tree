@@ -137,11 +137,11 @@ def test_sort_key_is_origin_first_then_rank_desc_then_id():
     assert [e["id"] for e in sorted(tied, key=originFirstSortKey)] == ["y", "z"]
 
 
-def test_a_higher_ranked_support_skill_never_sorts_before_the_origin_holder():
-    # META §6.1: a 3★ support skill (never Origin) must not lead a bucket whose
-    # Origin holder is 2★; neither may a non-Origin rank above its grade ceiling.
+def test_a_higher_ranked_non_origin_never_sorts_before_the_origin_holder():
+    # META §6.1: a non-Origin entry with a higher stored rank (for example one
+    # above its grade ceiling) must not lead a bucket whose Origin holder is 2★.
     entries = [
-        {"id": "a/support", "level": "3★", "supportSkill": True},
+        {"id": "a/support", "level": "3★"},
         {"id": "b/capped", "level": "4★"},
         {"id": "c/origin", "level": "2★", "origin": True},
     ]
@@ -160,30 +160,6 @@ def test_committed_named_index_is_already_origin_first():
         assert ids == [e["id"] for e in sorted(entries, key=originFirstSortKey)], ref
         if any(e.get("origin") for e in entries):
             assert entries[0].get("origin") is True, ref
-
-
-def test_a_support_skill_out_scoring_the_origin_is_not_flagged():
-    named = registry(skill("a/x", "2★"), skill("b/y", "2★"))
-    named["a/x"]["meta"]["supportSkill"] = True
-    # b/y holds Origin and sorts first; a/x can never hold Origin, so its higher TM
-    # is the deliberate exclusion, not an ordering to review.
-    assert sweep(named, {"a/x": 80.0, "b/y": 40.0}) == []
-
-
-def test_a_non_support_rival_is_still_flagged_and_the_support_skill_is_never_first():
-    named = registry(skill("a/x", "2★"), skill("b/y", "2★"), skill("c/z", "1★"))
-    named["a/x"]["meta"]["supportSkill"] = True
-    findings = sweep(named, {"a/x": 80.0, "b/y": 40.0, "c/z": 60.0})
-    assert len(findings) == 1
-    assert findings[0]["reason"].startswith("First-listed implementation 'b/y'")
-    assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
-
-
-def test_a_cluster_of_only_support_skills_is_not_flagged():
-    named = registry(skill("a/x", "2★"), skill("b/y", "2★"))
-    for sid in named:
-        named[sid]["meta"]["supportSkill"] = True
-    assert sweep(named, {"a/x": 80.0, "b/y": 40.0}) == []
 
 
 def test_live_grade_decides_the_published_level_not_a_stale_stored_grade():
@@ -221,19 +197,3 @@ def test_omitted_maps_are_recomputed_live_and_ignore_the_stored_cache(monkeypatc
     named = registry(skill("a/x", "3★"), skill("b/y", "3★"))
     named["a/x"]["meta"]["overallTrustGrade"] = "C"  # stale cache
     assert originClusterFindings(named) == []
-
-
-def test_a_higher_rank_support_skill_is_never_first_in_a_finding():
-    # Rank sorts before Origin, so a 3★ support skill would sort first; it must not
-    # be chosen as the first entry and then flagged against the 2★ Origin holder.
-    named = registry(skill("a/x", "3★"), skill("b/y", "2★"))
-    named["a/x"]["meta"]["supportSkill"] = True
-    assert sweep(named, {"a/x": 40.0, "b/y": 80.0}) == []
-
-    # With a real non-support rival, the finding is between non-support members only.
-    named = registry(skill("a/x", "3★"), skill("b/y", "2★"), skill("c/z", "1★"))
-    named["a/x"]["meta"]["supportSkill"] = True
-    findings = sweep(named, {"a/x": 40.0, "b/y": 80.0, "c/z": 90.0})
-    assert len(findings) == 1
-    assert findings[0]["reason"].startswith("First-listed implementation 'b/y'")
-    assert "'c/z'" in findings[0]["reason"] and "a/x" not in findings[0]["reason"]
