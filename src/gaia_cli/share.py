@@ -391,14 +391,22 @@ def _install_entry(entry, registry_path, location):
 
     Returns "installed", "failed", or "unresolved".
     """
+    import sys
+
     from gaia_cli.install import (
+        SupportPieceIdError,
         _install_single,
         install_skill,
         resolve_named_skill_reference,
     )
 
     sid = entry.get("id")
-    resolved_id, _meta = resolve_named_skill_reference(sid, registry_path)
+    try:
+        resolved_id, _meta = resolve_named_skill_reference(sid, registry_path)
+    except SupportPieceIdError as exc:
+        # Never fall back to the bundle's own link for a retired named id.
+        print(f"Error: {exc}", file=sys.stderr)
+        return "failed"
     if resolved_id:
         return "installed" if install_skill(resolved_id, registry_path, location=location) else "failed"
 

@@ -376,3 +376,100 @@ class TestBundleInstallFlow:
         out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
         assert out["unresolved"] == ["z/ghost"]
         assert out["installed"] == []
+
+
+class TestBundleSupportPieceProtection:
+    def test_bundle_fallback_does_not_replace_support_piece(self, tmp_path, monkeypatch, capsys):
+        """S4-F2: an old bundle entry whose github link lands on an installed
+        support piece's slug fails instead of deleting the pinned payload."""
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+        _write_registry(tmp_path, [], [])
+        _mock_git(monkeypatch, tmp_path, subpaths=("setup-deploy",))
+        piece = tmp_path / ".agents" / "skills" / "setup-deploy"
+        piece.mkdir(parents=True)
+        (piece / "SKILL.md").write_text("pinned payload\n", encoding="utf-8")
+        (piece / ".gaia-support-component").write_text("support-only\n", encoding="utf-8")
+
+        bundle = {
+            "kind": BUNDLE_KIND,
+            "bundleVersion": BUNDLE_VERSION,
+            "sharer": "z",
+            "skillMeta": {"someone/setup-deploy": {"name": "Setup", "level": "2★", "type": "basic", "named": True, "prereqs": []}},
+            "install": [{"id": "someone/setup-deploy", "name": "Setup", "level": "2★", "type": "basic",
+                         "github": "https://github.com/someone/gstack/blob/main/setup-deploy/SKILL.md"}],
+        }
+        out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
+
+        assert out["failed"] == ["someone/setup-deploy"]
+        assert not piece.is_symlink()
+        assert (piece / ".gaia-support-component").is_file()
+        assert "support piece 'setup-deploy'" in capsys.readouterr().err
+
+
+class TestBundleOldIds:
+    """S4-F3: bundles written before a rename or a support migration."""
+
+    def _world(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+        _write_registry(tmp_path, [], [{
+            "id": "dan/one-new", "name": "One",
+            "links": {"github": "https://github.com/dan/repo-one/blob/main/one/SKILL.md"},
+        }, {"id": "garrytan/gstack", "name": "gstack"}])
+        indexPath = tmp_path / "registry" / "named-skills.json"
+        index = json.loads(indexPath.read_text(encoding="utf-8"))
+        index["aliases"] = {"dan/one": "dan/one-new"}
+        indexPath.write_text(json.dumps(index), encoding="utf-8")
+        (tmp_path / "registry" / "support").mkdir()
+        (tmp_path / "registry" / "support" / "components.json").write_text(json.dumps({
+            "schemaVersion": 1,
+            "components": [{
+                "id": "setup-deploy",
+                "name": "Setup deploy",
+                "distribution": "garrytan/gstack",
+                "source": {
+                    "repository": "https://github.com/garrytan/gstack",
+                    "commit": "a" * 40,
+                    "path": "setup-deploy",
+                    "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/" + "a" * 40 + "/setup-deploy/SKILL.md",
+                    "skillSha256": "b" * 64,
+                    "licensePath": "LICENSE",
+                    "licenseSha256": "c" * 64,
+                },
+                "upstreamAuthor": "garrytan",
+                "license": "MIT",
+                "supports": ["garrytan/gstack"],
+                "formerNamedId": "garrytan/setup-deploy",
+            }],
+        }), encoding="utf-8")
+        _mock_git(monkeypatch, tmp_path, subpaths=("one", "setup-deploy"))
+
+    def _bundle(self, entries):
+        return {
+            "kind": BUNDLE_KIND,
+            "bundleVersion": BUNDLE_VERSION,
+            "sharer": "dan",
+            "skillMeta": {e["id"]: {"name": e["id"], "level": "2★", "type": "basic", "named": True, "prereqs": []} for e in entries},
+            "install": [dict(e, name=e["id"], level="2★", type="basic") for e in entries],
+        }
+
+    def test_renamed_bundle_entry_installs_current_id(self, tmp_path, monkeypatch, capsys):
+        self._world(tmp_path, monkeypatch)
+        bundle = self._bundle([{"id": "dan/one", "github": "https://github.com/dan/old-repo/blob/main/one/SKILL.md"}])
+        out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
+        assert out["installed"] == ["dan/one"]
+        assert [e["id"] for e in load_manifest()["installed"]] == ["dan/one-new"]
+        assert "dan/one was renamed to dan/one-new" in capsys.readouterr().err
+
+    def test_support_former_id_bundle_entry_is_refused(self, tmp_path, monkeypatch, capsys):
+        self._world(tmp_path, monkeypatch)
+        bundle = self._bundle([{"id": "garrytan/setup-deploy",
+                                "github": "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"}])
+        out = install_bundle(bundle, str(tmp_path), auto="all", out=lambda *a: None)
+        assert out["failed"] == ["garrytan/setup-deploy"]
+        assert load_manifest()["installed"] == []
+        assert not os.path.lexists(tmp_path / ".agents" / "skills" / "setup-deploy")
+        assert "now a support piece of garrytan/gstack" in capsys.readouterr().err

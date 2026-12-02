@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime, timezone
 from urllib.parse import unquote
 
-from gaia_cli.registry import named_skills_dir
+from gaia_cli.registry import named_skills_dir, named_skills_index_path
 from gaia_cli.formatting import _fg, _reset, get_harness_color
 from gaia_cli.windowsLinks import makeLink, isLinkOrJunction
 
@@ -368,8 +368,48 @@ def _clone_repo(repo_url: str, branch: str | None, dest: str) -> bool:
     return _run_git(args)
 
 
+class SupportPieceIdError(ValueError):
+    """The id of a retired Named Skill that now ships only as a support piece."""
+
+
+def namedAliases(registry_path) -> dict[str, str]:
+    """The published ``aliases`` map (old named id -> current id) of the named index."""
+    candidates = [os.path.join(registry_path, "registry", "named-skills.json"), named_skills_index_path(registry_path)]
+    for candidate in dict.fromkeys(candidates):
+        if not os.path.isfile(candidate):
+            continue
+        try:
+            with open(candidate, "r", encoding="utf-8") as f:
+                aliases = json.load(f).get("aliases")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(aliases, dict):
+            return {old: new for old, new in aliases.items() if isinstance(old, str) and isinstance(new, str)}
+        return {}
+    return {}
+
+
+def supportFormerIds(registry_path) -> dict[str, list[str]]:
+    """``formerNamedId`` -> supported skill ids, for every support piece migrated from a Named Skill."""
+    from gaia_cli.support import readSupportManifestRaw
+    try:
+        components = readSupportManifestRaw(registry_path)["components"]
+    except (OSError, ValueError):
+        return {}
+    former: dict[str, list[str]] = {}
+    for component in components:
+        if isinstance(component, dict) and isinstance(component.get("formerNamedId"), str):
+            supports = component.get("supports") if isinstance(component.get("supports"), list) else []
+            former[component["formerNamedId"]] = sorted(item for item in supports if isinstance(item, str))
+    return former
+
+
 def resolve_named_skill_reference(skill_ref, registry_path):
-    """Resolve an install reference to (canonical_id, meta_dict)."""
+    """Resolve an install reference to (canonical_id, meta_dict).
+
+    Raises SupportPieceIdError for the old id of a Named Skill that is now a
+    support piece, so it is never cloned from github.com/<old id>.
+    """
     skill_ref = skill_ref.lstrip("/")
     available = list_available(registry_path)
     
@@ -377,6 +417,21 @@ def resolve_named_skill_reference(skill_ref, registry_path):
     for sid, meta in available:
         if sid == skill_ref:
             return sid, meta
+
+    # 1b. An old id renamed by `gaia dev rename` (the published aliases map).
+    if "/" in skill_ref:
+        current = namedAliases(registry_path).get(skill_ref)
+        currentMeta = next((meta for sid, meta in available if sid == current), None) if current else None
+        if currentMeta is not None:
+            print(f"Note: {skill_ref} was renamed to {current}.", file=sys.stderr)
+            return current, currentMeta
+        supports = supportFormerIds(registry_path).get(skill_ref)
+        if supports is not None:
+            owners = ", ".join(supports) if supports else "no current skill"
+            raise SupportPieceIdError(
+                f"'{skill_ref}' is now a support piece of {owners}; install one of those "
+                "(the piece is installed with them)."
+            )
 
     # 2. catalogRef match
     catalog_matches = [(sid, meta) for sid, meta in available if meta.get("catalogRef") == skill_ref]
@@ -391,6 +446,52 @@ def resolve_named_skill_reference(skill_ref, registry_path):
         raise ValueError(f"Ambiguous bare name '{skill_ref}' matches multiple skills.")
 
     return None, None
+
+
+def supportPieceRefusal(localPath: str, location: str) -> str | None:
+    """Why ``localPath`` must not be replaced, when it holds an installed support piece.
+
+    A support piece is a pinned, hash-checked copy owned by the support install
+    receipt, not a named install, so a named or direct install at the same slug
+    must not delete it. Ownership is decided without following a link at
+    ``localPath``: a receipt names the path lexically (its parent resolved), and
+    the marker file is only read inside a real directory.
+    """
+    from gaia_cli.support import _read_receipts, _support_receipt_path
+
+    pieceId = os.path.basename(localPath)
+    candidate = os.path.normcase(os.path.join(os.path.realpath(os.path.dirname(localPath)), pieceId))
+    isLink = os.path.islink(localPath) or isLinkOrJunction(localPath)
+    receipt = None
+    try:
+        if _support_receipt_path(location).exists():
+            receipt = next(
+                (entry for entry in _read_receipts(location)["installed"]
+                 if os.path.normcase(os.path.abspath(entry["localPath"])) == candidate),
+                None,
+            )
+    except (OSError, ValueError) as exc:
+        print(f"Warning: could not read support receipts ({location}): {exc}", file=sys.stderr)
+    if receipt is not None:
+        pieceId = receipt["id"]
+        targets = sorted(receipt.get("targets", []))
+        owner = ", ".join(targets) if targets else "no skill (stale receipt)"
+        commit = receipt.get("commit")
+        pin = f" pinned to {commit[:12]}" if isinstance(commit, str) and commit else ""
+        remedy = (
+            f" Uninstall {owner} first (`gaia skills uninstall <id>`) to release it."
+            if targets else ""
+        )
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}'{pin}, "
+            f"installed for {owner}.{remedy}"
+        )
+    if not isLink and os.path.isdir(localPath) and os.path.isfile(os.path.join(localPath, ".gaia-support-component")):
+        return (
+            f"refusing to replace {localPath}: it is the support piece '{pieceId}' "
+            "(marked .gaia-support-component), managed by the support install of the skill it supports."
+        )
+    return None
 
 
 def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str], location: str = "local") -> bool:
@@ -541,6 +642,10 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         return False
 
     if os.path.exists(local_skill_path) or os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
+        refusal = supportPieceRefusal(local_skill_path, location)
+        if refusal:
+            print(f"Error: {refusal}", file=sys.stderr)
+            return False
         if os.path.islink(local_skill_path) or isLinkOrJunction(local_skill_path):
             try:
                 os.remove(local_skill_path)
