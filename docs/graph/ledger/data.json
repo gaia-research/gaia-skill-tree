@@ -2216,14 +2216,14 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-02T06:32:18Z",
+  "generatedAt": "2026-12-02T16:38:19Z",
   "summary": {
-    "total": 352,
+    "total": 351,
     "S": 3,
     "A": 54,
     "B": 57,
     "C": 235,
-    "ungraded": 3,
+    "ungraded": 2,
     "floor": 0,
     "up": 5
   },
@@ -8452,23 +8452,6 @@
         "repo-own": 20.77
       },
       "origin": true,
-      "branch": "standard"
-    },
-    {
-      "skillId": "jpoutrin/create-plugin",
-      "tm": 7.14,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 7.14
-      },
-      "origin": false,
       "branch": "standard"
     },
     {
