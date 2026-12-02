@@ -450,7 +450,12 @@ def _sanitize_figure_block(figure_lines: list[str]) -> Optional[str]:
 
 
 def md_to_html(md: str) -> str:
-    """Convert markdown body to inner HTML for the academic paper template."""
+    """Convert a maintainer-authored Markdown body to report HTML.
+
+    ``{{include: path}}`` is a trusted-only directive: it inlines the fragment
+    verbatim (including scripts) without HTML sanitization. Both the source and
+    its fragments must be trusted. Path confinement is not content validation.
+    """
     lines = md.splitlines()
     out: list[str] = []
     i = 0
@@ -672,11 +677,17 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
         import yaml
     except ImportError:
         return {}, text
+    class ReportLoader(yaml.SafeLoader):
+        pass
+
+    # Preserve the input spelling for date validation. SafeLoader's timestamp
+    # constructor raises on impossible dates, hiding them in the fallback below.
+    ReportLoader.add_constructor("tag:yaml.org,2002:timestamp", ReportLoader.construct_scalar)
     if text.startswith("---"):
         end = text.find("\n---", 3)
         if end != -1:
             try:
-                meta = yaml.safe_load(text[3:end].strip()) or {}
+                meta = yaml.load(text[3:end].strip(), Loader=ReportLoader) or {}
                 return meta, text[end + 4:].strip()
             except Exception:
                 pass
@@ -1139,8 +1150,13 @@ def create_report(args) -> dict:
     raw = source_path.read_text(encoding="utf-8")
     fm, body_md = parse_frontmatter(raw)
 
-    post_date = args.date or fm.get("date") or str(date.today())
-    post_date = str(post_date)  # yaml may parse dates as date objects
+    post_date = args.date if args.date is not None else fm.get("date", date.today().isoformat())
+    if not isinstance(post_date, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", post_date):
+        sys.exit("error: report date must be a valid YYYY-MM-DD date")
+    try:
+        date.fromisoformat(post_date)
+    except ValueError:
+        sys.exit("error: report date must be a valid YYYY-MM-DD date")
 
     title = args.title or fm.get("title", "Untitled Report")
     summary = args.summary or fm.get("summary", "")
@@ -1152,6 +1168,8 @@ def create_report(args) -> dict:
     slug = slugify(title)
     filename = f"{post_date}-{slug}.html"
     out_path = REPORTS_DIR / filename
+    if out_path.is_symlink() or out_path.resolve().parent != REPORTS_DIR.resolve():
+        sys.exit("error: report output must be a direct file inside the reports directory")
     rel_url = f"meta/reports/{filename}"
 
     global INCLUDE_BASE

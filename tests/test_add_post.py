@@ -83,17 +83,15 @@ def test_report_html_has_no_trailing_whitespace_without_chart():
     assert all(line == line.rstrip() for line in rendered.splitlines())
 
 
-def test_include_directive_inlines_a_fragment_as_a_block(tmp_path):
-    (tmp_path / "figures.frag").write_text('<script id="fig-data">{"a":1}</script>\n', encoding="utf-8")
+def test_include_directive_inlines_only_the_trusted_fragment_verbatim(tmp_path):
+    fragment = '<script id="fig-data">{"a":1}</script>'
+    (tmp_path / "figures.frag").write_text(fragment, encoding="utf-8")
     module = _load_add_post()
     module.INCLUDE_BASE = tmp_path
 
-    rendered = module.md_to_html("Before.\n\n{{include: figures.frag}}\n\nAfter.")
+    rendered = module.md_to_html(f"{fragment}\n\n{{{{include: figures.frag}}}}\n\nAfter.")
 
-    assert '<script id="fig-data">{"a":1}</script>' in rendered
-    assert "<p><script" not in rendered
-    assert "<p>Before.</p>" in rendered
-    assert "<p>After.</p>" in rendered
+    assert rendered == f'<p>&lt;script id="fig-data"&gt;{{"a":1}}&lt;/script&gt;</p>\n{fragment}\n<p>After.</p>'
 
 
 def test_include_directive_cannot_escape_the_source_directory(tmp_path):
@@ -1242,6 +1240,45 @@ def test_main_report_gets_json_ld(tmp_path, monkeypatch):
     page = docs / "meta" / "reports" / "2026-12-02-closeout.html"
     assert page.exists()
     assert 'data-injector="gaia-json-ld"' in page.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("dateFlag", [False, True], ids=["frontmatter", "cli"])
+@pytest.mark.parametrize("invalidDate", ["2026/12/02", "2026-12-02T00:00:00Z", "2026-02-29", "2026-2-01"])
+def test_report_rejects_invalid_dates_before_writing(tmp_path, monkeypatch, dateFlag, invalidDate):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, [])
+    source = tmp_path / "report.md"
+    source.write_text(f"---\ndate: {invalidDate}\n---\n\nBody.\n", encoding="utf-8")
+    args = ["add_post.py", "report", "Closeout", "Summary", "--source", str(source)]
+    if dateFlag:
+        source.write_text("---\ndate: 2026-12-02\n---\n\nBody.\n", encoding="utf-8")
+        args += ["--date", invalidDate]
+    monkeypatch.setattr("sys.argv", args)
+    before = {p: p.read_bytes() for p in docs.rglob("*") if p.is_file()}
+
+    with pytest.raises(SystemExit, match="report date must be a valid YYYY-MM-DD date"):
+        module.main()
+
+    assert {p: p.read_bytes() for p in docs.rglob("*") if p.is_file()} == before
+
+
+def test_report_rejects_linked_output_before_writing(tmp_path, monkeypatch):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, [])
+    source = tmp_path / "report.md"
+    source.write_text("---\ndate: 2026-12-02\n---\n\nBody.\n", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["add_post.py", "report", "Closeout", "S", "--source", str(source)])
+    outside = tmp_path / "other.html"
+    outside.write_text("unchanged", encoding="utf-8")
+    output = docs / "meta" / "reports" / "2026-12-02-closeout.html"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.symlink_to(outside)
+
+    with pytest.raises(SystemExit, match="report output must be a direct file"):
+        module.main()
+
+    assert output.is_symlink()
+    assert outside.read_text(encoding="utf-8") == "unchanged"
 
 
 def test_inject_structured_data_stays_inside_docs(tmp_path, monkeypatch, capsys):
