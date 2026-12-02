@@ -641,3 +641,95 @@ def test_an_unreadable_user_tree_refuses_before_writing(registry, redirect, caps
         supportCmd.supportMigrateCommand(migrateArgs(root))
     assert "skill-trees/alice/skill-tree.json" in capsys.readouterr().err
     assert treeBytes(root) == before
+
+
+# ---------------------------------------------------------------------------
+# migrate: one canonical lock spans the authoritative scan, snapshot, writes and rollback
+# ---------------------------------------------------------------------------
+
+def lockHeld(root: Path) -> bool:
+    import gaia_cli.canonicalTransaction as tx
+    return str(tx._root(root)) in getattr(tx._heldLocks, "roots", set())
+
+
+def test_a_tree_unlocked_after_the_preview_is_still_retired(registry, redirect, monkeypatch):
+    # A concurrent writer unlocks the record after the advisory scan, before
+    # the transaction: the authoritative scan inside the lock must see it.
+    root = registry.root
+    original = supportCmd._confirm_destructive
+
+    def confirmThenRace(*a, **kw):
+        original(*a, **kw)
+        writeTree(root, "carol", ["example/upgrade-thing"])
+
+    monkeypatch.setattr(supportCmd, "_confirm_destructive", confirmThenRace)
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+    tree = json.loads((root / "skill-trees/carol/skill-tree.json").read_text(encoding="utf-8"))
+    assert tree["unlockedSkills"] == []
+    assert [e["action"] for e in tree["timeline"]] == ["demote"]
+
+
+def test_the_canonical_lock_spans_the_tree_scan_snapshot_and_every_write(registry, redirect, monkeypatch):
+    root = registry.root
+    writeTree(root, "alice", ["example/upgrade-thing"])
+    seen: dict[str, list[bool]] = {}
+    import gaia_cli.commands.dev.build as build
+
+    def spy(module, name):
+        real = getattr(module, name)
+
+        def wrapper(*a, **kw):
+            seen.setdefault(name, []).append(lockHeld(root))
+            return real(*a, **kw)
+        monkeypatch.setattr(module, name, wrapper)
+
+    for name in ["unlockedInTrees", "snapshotFiles", "writeSupportManifest", "dropUnlockedEntry",
+                 "append_skill_event"]:
+        spy(supportCmd, name)
+    spy(build, "_remove_named_skill")
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+    # The last tree scan is the authoritative one and runs under the lock.
+    assert seen["unlockedInTrees"][-1] is True
+    for name in ["snapshotFiles", "writeSupportManifest", "dropUnlockedEntry",
+                 "_remove_named_skill", "append_skill_event"]:
+        assert seen[name] and all(seen[name]), (name, seen)
+    assert not lockHeld(root)
+
+
+def test_rollback_runs_under_the_canonical_lock(registry, redirect, monkeypatch):
+    root = registry.root
+    writeTree(root, "alice", ["example/upgrade-thing"])
+    held = []
+    realRestore = supportCmd.restoreFiles
+
+    def restore(snapshot):
+        held.append(lockHeld(root))
+        return realRestore(snapshot)
+
+    def boom(*_a, **_kw):
+        raise RuntimeError("late write failed")
+
+    monkeypatch.setattr(supportCmd, "restoreFiles", restore)
+    monkeypatch.setattr(supportCmd, "append_skill_event", boom)
+    with pytest.raises(RuntimeError):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert held == [True]
+
+
+def test_a_record_removed_after_the_preview_refuses_inside_the_lock(registry, redirect, monkeypatch, capsys):
+    root = registry.root
+    original = supportCmd._confirm_destructive
+
+    def confirmThenRace(*a, **kw):
+        original(*a, **kw)
+        (root / "registry/named/example/upgrade-thing.md").unlink()
+
+    monkeypatch.setattr(supportCmd, "_confirm_destructive", confirmThenRace)
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert "not found" in capsys.readouterr().err
+    # Only the concurrent removal itself shows; the migration wrote nothing.
+    del before["registry/named/example/upgrade-thing.md"]
+    after = treeBytes(root)
+    assert {k: v for k, v in after.items() if not k.startswith(".gaia/")} == before
