@@ -1,0 +1,27 @@
+{
+  "schema": "gaia.arbor-edge-declaration/v1",
+  "declarationId": "arbor-i-research.edge.verification-before-completion-duplicates-executing-plans.v1",
+  "declaredAt": "2026-12-02T18:18:20Z",
+  "pair": {
+    "from": {
+      "id": "obra/verification-before-completion",
+      "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326"
+    },
+    "to": {
+      "id": "obra/executing-plans",
+      "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a"
+    }
+  },
+  "claims": [
+    {
+      "id": "fresh-verification-duty-already-in-plan-execution",
+      "relation": "duplicates",
+      "conditions": "Plan execution under the 'to' skill, triggered by naming only the 'to' skill, with the 'from' skill installed and available to load, on a plan whose steps carry Expected: lines and name a test command. The claim says nothing about the 'from' skill used outside plan execution.",
+      "rationale": "The 'to' skill already states the verification duty the 'from' skill states. The 'from' skill: 'NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE' (from line 17), 'If you haven't run the verification command in this message, you cannot claim it passes' (from line 20), and the gate steps 'RUN: Execute the FULL command (fresh, complete)' and 'READ: Full output, check exit code, count failures' (from lines 28-29). The 'to' skill: 'run every verification, read every output' (to line 75), 'Every step that runs a command has an Expected: line. Run the command, read its output, and compare' (to lines 193-194), and a completion contract that holds 'with evidence in this session - not inferred from the diff looking right' (to lines 211-212), including 'Every Expected: line in the brief was compared against real output' (to line 218); it also says '\"Should\" is not evidence' (to line 319). Read this way, an executor that follows the 'to' skill already runs and reads each verification and meets a completion contract before it records a task as done, which is the duty the 'from' skill states, so making the 'from' skill available should not change whether the plan's tests pass. The texts leave this unresolved: the 'to' skill names the 'from' skill itself, 'REQUIRED SUB-SKILL: superpowers:verification-before-completion governs the claim' (to lines 221-222), which can be read as a dependency rather than a duplicate; whether the 'to' skill's own text carries the duty when the named skill is absent is what the pre-registered contrast tests. The scope also differs: the 'from' skill asks for evidence 'in this message' (from line 20) and applies to 'ANY positive statement about work state' (from line 111), while the 'to' skill's contract is per task and asks for evidence in this session (to line 212). No run has observed this. Falsified if, in the pre-registered experiment arbor-i-plan-fault, the plan arm with the 'from' skill installed (ep-named-vbc-installed) differs from the plan arm without it (ep-named) on the primary metric plan-tests-passing by the pre-registered margin (marginBoolean 0.3, judged with the protocol's 90% percentile bootstrap interval); hypothesis H3 also predicts that the arm's cost (turns, output tokens) is not lower, and a lower cost would contradict it as well.",
+      "authority": {
+        "actor": "obra - owner of both canonical skills, whose instructions are what this relation reads (primary attribution). Supporting author: Claude (Anthropic AI agent), Claude Code session session_01HtvGHmpw3iEUn2zGYEVn3i, which named the relation and wrote its conditions and caveats.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read from the two skills' instructions (lines: from 17-20, 27-33, 108-120; to 75, 193-198, 209-222, 319) - from: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/verification-before-completion/SKILL.md (sha256 2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3; the canonical record links ref 'main'); to: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md (sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5; the canonical record links ref 'main'). The classification, the conditions and the wording are the supporting author's reading of those instructions; the skill owner did not write, review or endorse them. Not benchmark-observed: no receipt, telemetry or runtime observation exists. Not governed-interpreted: no curator interpretation exists. Governance: the project owner (mbtiongson1) authorized the overnight research campaign of 2026-12-03 and set this attribution pattern in the review dated 2026-11-11; neither ratifies this claim's text. The hypothesis was pre-registered in gaia-research experiments/arbor-i-plan-fault/protocol.json (hypothesis H3; preregisteredAt 2026-12-02T17:53:48Z) before any run. The pair's order records which skill the experiment treats as the added one and asserts no direction. Quotations were checked against the cited bytes after normalising punctuation and markdown emphasis. Record: founder/reports/arbor-i-research-2026-12-03/."
+      }
+    }
+  ]
+}

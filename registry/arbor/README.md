@@ -233,7 +233,24 @@ gaia dev arbor check
 gaia dev arbor pin obra/receiving-code-review --from-git <rev>   # legacy backfill
 gaia dev arbor observe-instruction <id> --content-sha256 <pin> --commit <sha> --expect-sha256 <cited>
 gaia dev arbor upstream-check            # report-only; --record writes drift
+gaia dev arbor status [--json] [--subject <skill id>]   # read-only view of the ledger
+gaia dev arbor lint <record.json> [--json] [--strict]   # read-only advisory lint
 ```
+
+`status` and `lint` never write and are not operator-gated. `status` reports
+totals, the claims and edges awaiting a curator (observed, no active
+interpretation), the research backlog (no observations), and the claims and edges
+whose subject is not applicable, split by whether they carry observations. Its
+JSON carries `"report": "gaia.arbor-status/v1"`; that is a CLI report, not a
+ledger contract, and no contract file backs it. `lint` first runs the contract
+validation (errors, exit 1), then prints advisory warnings with JSON paths: a
+`difference` that is not treatment minus control, `count` on one arm only, an
+`observedAt` earlier than the target declaration's `declaredAt`, conclusion-style
+words in a conclusion-free record, duplicate artifact `uri` or `sha256`, a claim
+`authority.basis` with no `<owner>/<repo>@<40-hex>:<path> (sha256 <64-hex>)`
+source, and an interpretation actor that reads as an agent. Warnings exit 0
+unless `--strict`. Neither verb replaces the human review of an admission, and an
+interpretation stays a curator act.
 
 `import` validates and canonicalizes JSON, computes its SHA-256, then atomically
 publishes it under:
