@@ -158,7 +158,7 @@ def originClusterFindings(named, tmById=None, gradeById=None):
     engine is unavailable no cluster is flagged.
     """
     from generateNamedIndex import originFirstSortKey
-    from gaia_cli.frozen import frozenIds, frozenLock, requireFrozenLocks
+    from gaia_cli.frozen import frozenLock, registryFrozenIds, requireFrozenLocks
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
     clusters = collections.defaultdict(list)
@@ -172,7 +172,7 @@ def originClusterFindings(named, tmById=None, gradeById=None):
         return []
 
     metas = [item["meta"] for item in named.values()]
-    frozen = frozenIds(metas)
+    frozen = registryFrozenIds(metas, REPO_ROOT)
     requireFrozenLocks(metas, frozen)
 
     if tmById is None or gradeById is None:
@@ -273,8 +273,8 @@ def run_meta_sweep():
     nodes, named = load_registry()
     print(f"Loaded {len(nodes)} generic nodes and {len(named)} named skills.")
     global _FROZEN_IDS
-    from gaia_cli.frozen import frozenIds
-    _FROZEN_IDS = frozenIds(item["meta"] for item in named.values())
+    from gaia_cli.frozen import registryFrozenIds
+    _FROZEN_IDS = registryFrozenIds((item["meta"] for item in named.values()), REPO_ROOT)
 
     findings = collections.defaultdict(list)
 
