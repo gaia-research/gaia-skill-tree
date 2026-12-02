@@ -275,3 +275,84 @@ def test_saturated_lineage_rows_keep_the_higher_star_row(shadow, archiveFirst):
     assert len(kept) == 1
     assert kept[0]["stars"] == 1_000_000_000
     assert ARCHIVE in kept[0]["source"]
+
+
+# ------------------------------------------- review round 3 (#2601, L4 and L5)
+
+CAPSTONE_ID = "open-gsd/get-shit-done"
+
+
+def oneSidedComponent():
+    """A lineage-bearing component with no suiteRef: membership comes from elsewhere."""
+    skill = component()
+    del skill["suiteRef"]
+    return skill
+
+
+def mergedMap(*records, manifests=None):
+    from gaia_cli.registryMaps import MergedSkillMap
+
+    skillMap = MergedSkillMap({r["id"]: r for r in records})
+    skillMap.suiteManifests = manifests or {}
+    return skillMap
+
+
+def test_member_named_only_by_suite_components_is_capped():
+    member = oneSidedComponent()
+    head = {**capstone(), "suiteComponents": [member["id"]]}
+    skillMap = mergedMap(head, member)
+    assert tm.computeTrustMagnitude(member, skillMap, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.SUITE_COMPONENT_REPOSITORY_CAP)
+    # The capstone itself is not capped by listing its members.
+    assert tm.computeTrustMagnitude(head, skillMap, evaluationAtUTC=FIXED) > 100.0
+
+
+def test_member_named_only_by_the_suite_manifest_is_capped():
+    member = oneSidedComponent()
+    skillMap = mergedMap(capstone(), member, manifests={CAPSTONE_ID: {member["id"]}})
+    assert tm.computeTrustMagnitude(member, skillMap, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.SUITE_COMPONENT_REPOSITORY_CAP)
+    assert tm.computeOverallTrustGradeFromSkill(member, skillMap) == "C"
+
+
+def test_merged_map_from_disk_carries_manifest_membership(tmp_path):
+    import json
+    from gaia_cli.registryMaps import buildMergedSkillMap
+
+    suites = tmp_path / "registry" / "suites"
+    suites.mkdir(parents=True)
+    (suites / "gsd.json").write_text(json.dumps(
+        {"id": CAPSTONE_ID, "capstone": CAPSTONE_ID, "standalones": ["open-gsd/gsd-ship"]}), encoding="utf-8")
+    skillMap = buildMergedSkillMap(tmp_path)
+    assert skillMap.suiteManifests == {CAPSTONE_ID: {"open-gsd/gsd-ship"}}
+    member = oneSidedComponent()
+    skillMap[member["id"]] = member
+    assert tm.computeTrustMagnitude(member, skillMap, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.SUITE_COMPONENT_REPOSITORY_CAP)
+
+
+def test_one_sided_lineage_record_outside_any_suite_stays_uncapped():
+    standalone = oneSidedComponent()
+    skillMap = mergedMap(capstone(), standalone)
+    assert tm.componentSuiteRef(standalone, skillMap) is None
+    assert tm.computeTrustMagnitude(standalone, skillMap, evaluationAtUTC=FIXED) > 100.0
+
+
+def test_self_referential_capstone_is_not_capped_as_its_own_component():
+    head = {**capstone(), "suiteRef": CAPSTONE_ID, "suiteComponents": ["open-gsd/gsd-ship"]}
+    assert tm.componentSuiteRef(head) is None
+    expected = tm.computeTrustMagnitude(capstone(), None, evaluationAtUTC=FIXED)
+    assert tm.computeTrustMagnitude(head, None, evaluationAtUTC=FIXED) == pytest.approx(expected)
+    assert expected > 100.0
+    assert not any(tm._isSuiteRootRepositoryEvidence(row, head) for row in head["evidence"])
+
+
+def test_undeclared_one_sided_member_keeps_the_legacy_rule():
+    """No lineage: membership resolution never runs, so the record scores as before."""
+    member = oneSidedComponent()
+    del member["repositoryLineage"]
+    head = {**capstone(False), "suiteComponents": [member["id"]]}
+    skillMap = mergedMap(head, member, manifests={CAPSTONE_ID: {member["id"]}})
+    assert tm.componentSuiteRef(member, skillMap) is None
+    assert tm.computeTrustMagnitude(member, skillMap, evaluationAtUTC=FIXED) == pytest.approx(
+        tm.computeTrustMagnitude(member, None, evaluationAtUTC=FIXED))

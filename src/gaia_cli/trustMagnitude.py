@@ -362,16 +362,47 @@ CANONICAL_ROOT_SUITES: dict[str, str] = {
 }
 
 
-def _isSuiteRootRepositoryEvidence(row: dict, skill: dict) -> bool:
+def componentSuiteRef(skill: dict, skillMap: Optional[dict] = None) -> Optional[str]:
+    """The capstone whose suite-component cap applies to ``skill``, or None.
+
+    - A ``suiteRef`` naming another record is the capstone, as before.
+    - A ``suiteRef`` equal to the skill's own id is self-reference, not
+      membership: a capstone is never capped as its own component (#2601 L5).
+    - A record with a declared repository lineage but no ``suiteRef`` is a
+      component when the union membership that ``gaia dev lineage`` writes to
+      (``gaia_cli.suiteMembership``: the capstone's ``suiteComponents``, its
+      suite manifest and ``suiteRef`` references) names it, so a one-sided
+      member cannot escape the cap (#2601 L4). ``skillMap`` is the merged
+      skill map; manifests come from its ``suiteManifests`` attribute.
+
+    Records without a lineage keep the plain ``suiteRef`` rule unchanged.
+    """
+    skillId = (skill or {}).get("id")
+    suiteRef = (skill or {}).get("suiteRef")
+    if isinstance(suiteRef, str) and suiteRef and suiteRef != skillId:
+        return suiteRef
+    if not lineageRepositories(skill) or not isinstance(skillId, str) or not skillMap:
+        return None
+    from gaia_cli.suiteMembership import suiteCapstonesOf
+
+    capstones = suiteCapstonesOf(
+        skillId, skillMap, getattr(skillMap, "suiteManifests", None), record=skill,
+    )
+    return capstones[0] if capstones else None
+
+
+def _isSuiteRootRepositoryEvidence(row: dict, skill: dict, suiteRef: Optional[str] = None) -> bool:
     """Whether a component row is shared own-repository evidence from suiteRef.
 
     Sub-suites and intermediate categories cannot evade the 49.9 TM component
     cap: if a row is from the suite repository or if the repository owner
     matches the suiteRef owner (or canonical root suite), it is properly capped.
     A component's own specific repository evidence (matching skill.id) remains
-    uncapped.
+    uncapped. ``suiteRef`` is the capstone from :func:`componentSuiteRef`;
+    when omitted it is resolved from the record alone.
     """
-    suiteRef = skill.get("suiteRef")
+    if suiteRef is None:
+        suiteRef = componentSuiteRef(skill)
     if not isinstance(suiteRef, str) or "/" not in suiteRef:
         return False
     if _typeOf(row) not in {"github-stars-own", "repo-own"}:
@@ -906,6 +937,7 @@ def _applyPlateauAndCreatorDedup(
 def _applySuiteComponentRepositoryCap(
     rowsWithScores: list[tuple[dict, Optional[float]]],
     skill: dict,
+    skillMap: Optional[dict] = None,
 ) -> list[tuple[dict, Optional[float]]]:
     """Bound shared suite-root own-repository evidence to 50 TM per component.
 
@@ -916,12 +948,15 @@ def _applySuiteComponentRepositoryCap(
     cap, preserve their relative final contributions for row and by-type
     reporting.
     """
+    suiteRef = componentSuiteRef(skill, skillMap)
+    if suiteRef is None:
+        return rowsWithScores
     cappedIndices = [
         index
         for index, (row, score) in enumerate(rowsWithScores)
         if score is not None
         and score > 0.0
-        and _isSuiteRootRepositoryEvidence(row, skill)
+        and _isSuiteRootRepositoryEvidence(row, skill, suiteRef)
     ]
     sharedTotal = sum(rowsWithScores[index][1] or 0.0 for index in cappedIndices)
     if sharedTotal <= SUITE_COMPONENT_REPOSITORY_CAP:
@@ -992,7 +1027,7 @@ def _scoredEvidenceRows(
         )
         rowsWithScores.append((row, score))
     rowsWithScores = _applyPlateauAndCreatorDedup(rowsWithScores)
-    return _applySuiteComponentRepositoryCap(rowsWithScores, skill)
+    return _applySuiteComponentRepositoryCap(rowsWithScores, skill, genericSkillMap)
 
 
 # ---------------------------------------------------------------------------
@@ -1906,10 +1941,11 @@ def explainTrustMagnitude(
         lines.append(f"  [social-signal A-cap applied: {socialTotal:.2f} -> 80.00]")
         lines.append("")
 
+    capstoneRef = componentSuiteRef(skill, genericSkillMap)
     suiteRepositoryTotal = sum(
         score or 0.0
         for row, score in rowsWithScores
-        if _isSuiteRootRepositoryEvidence(row, skill)
+        if capstoneRef is not None and _isSuiteRootRepositoryEvidence(row, skill, capstoneRef)
     )
     if suiteRepositoryTotal > 0.0:
         lines.append(
@@ -1957,4 +1993,5 @@ __all__ = [
     "LINEAGE_SOURCE_TYPES",
     "lineageRepositories",
     "sourceKey",
+    "componentSuiteRef",
 ]

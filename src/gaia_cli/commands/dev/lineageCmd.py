@@ -40,10 +40,11 @@ from __future__ import annotations
 
 import copy
 import datetime
-import json
 import re
 import sys
 from pathlib import Path
+
+from gaia_cli.suiteMembership import manifestMembers, suiteManifests, suiteSources  # noqa: F401  (re-exported)
 
 RECEIPT_MAX_AGE_DAYS = 30
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$")
@@ -75,38 +76,6 @@ def normalizeRepo(value):
     return text if REPO_PATTERN.match(text) else None
 
 
-def manifestMembers(data: dict) -> set:
-    """Every named id a suite manifest lists: standalones, nested suite capstones and their members."""
-    members = set()
-    for entry in list(data.get("standalones") or []) + list(data.get("suites") or []):
-        if isinstance(entry, str):
-            members.add(entry)
-        elif isinstance(entry, dict):
-            if isinstance(entry.get("fusion"), str):
-                members.add(entry["fusion"])
-            members.update(m for m in entry.get("members") or [] if isinstance(m, str))
-    return members
-
-
-def suiteManifests(registryPath) -> dict:
-    """Map each manifest capstone to the ids its manifest lists (itself excluded)."""
-    from gaia_cli.registry import registry_dir
-
-    found = {}
-    for manifest in sorted(Path(registry_dir(registryPath), "suites").rglob("*.json")):
-        try:
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if not isinstance(data, dict):
-            continue
-        capstone = data.get("capstone") or data.get("id")
-        if isinstance(capstone, str):
-            # Some manifests list their own capstone among standalones; that is not membership.
-            found[capstone] = manifestMembers(data) - {capstone}
-    return found
-
-
 def suiteManifestCapstone(registryPath, skillId):
     """The capstone whose suite manifest lists ``skillId`` as a member, if any."""
     for capstone, members in suiteManifests(registryPath).items():
@@ -129,18 +98,17 @@ def suiteTopology(registryPath, namedDir: Path, skillId: str, targetMeta: dict):
 
     from gaia_cli.commands.dev.helpers import _parse_md
 
-    declared = {c for c in targetMeta.get("suiteComponents") or [] if isinstance(c, str)} - {skillId}
-    manifest = suiteManifests(registryPath).get(skillId)
-    referencing, unreadable = set(), []
+    records, unreadable = [], []
     for path in sorted(namedDir.rglob("*.md")):
         try:
             meta, _body = _parse_md(path)
         except (OSError, ValueError, yaml.YAMLError):
             unreadable.append(str(path))
             continue
-        if isinstance(meta, dict) and meta.get("suiteRef") == skillId and meta.get("id") and meta.get("id") != skillId:
-            referencing.add(meta["id"])
-    union = declared | (manifest or set()) | referencing
+        if isinstance(meta, dict):
+            records.append(meta)
+    declared, manifest, referencing, union = suiteSources(
+        skillId, targetMeta, suiteManifests(registryPath), records)
     return declared, manifest, referencing, union, unreadable
 
 
