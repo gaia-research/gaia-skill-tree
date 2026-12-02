@@ -10,7 +10,7 @@ description: 'Suite orchestrator and router for HyperFrames: programmatic video 
   framework compiling HTML, CSS, JavaScript, WebGL, WebGPU, and Canvas into production
   videos.'
 createdAt: '2026-09-06'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-02'
 title: HyperFrames
 links:
   github: https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md
@@ -111,6 +111,20 @@ timeline:
   previousValue: v0.8.209
   newValue: v0.8.225
   details: synced from https://github.com/heygen-com/hyperframes/releases/tag/v0.8.225
+- timestamp: '2026-12-02T03:22:47Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component heygen-com/remotion-to-hyperframes permanently removed (not
+    frozen) from this suite: migrated to unranked support piece ''remotion-to-hyperframes''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
+- timestamp: '2026-12-02T03:22:50Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'remotion-to-hyperframes' attached (unranked; formerly named
+    skill heygen-com/remotion-to-hyperframes, last rank 2★). Founder ruling 2026-12-01
+    HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support
+    candidates
 evidence:
 - source: https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/hyperframes/SKILL.md
   updatedAt: '2026-10-01'
@@ -155,7 +169,6 @@ suiteComponents:
 - heygen-com/music-to-video
 - heygen-com/pr-to-video
 - heygen-com/product-launch-video
-- heygen-com/remotion-to-hyperframes
 - heygen-com/slideshow
 - heygen-com/talking-head-recut
 trustMagnitude: 171.92

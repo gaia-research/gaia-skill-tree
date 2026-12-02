@@ -11,7 +11,7 @@ level: 3★
 description: Test-driven development with red-green-refactor, verifying behavior through
   public interfaces.
 createdAt: '2026-06-19'
-updatedAt: '2026-11-28'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T13:02:23Z'
   action: add
@@ -97,6 +97,11 @@ timeline:
   details: 'TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
     level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:59Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md
   evaluator: mbtiongson1
@@ -134,9 +139,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8
+trustMagnitudeInputHash: c4399162539216dd0ad64c967db8a9afdfc92244fa94211978272b8fdb64ecaf
 title: Test-Driven Development
-suiteRef: "mattpocock/skills"
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

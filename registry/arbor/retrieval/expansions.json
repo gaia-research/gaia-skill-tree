@@ -5125,7 +5125,7 @@
       "post a tweet after I confirm it"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:08c082d6b357"
+    "expandedFrom": "sha256:cd83b8360dcf"
   },
   "yonatangross/rag-retrieval": {
     "expansions": [

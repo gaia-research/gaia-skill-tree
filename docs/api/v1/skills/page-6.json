@@ -1,74 +1,6 @@
 {
   "skills": [
     {
-      "id": "xquik-dev/hermes-tweet",
-      "name": "Hermes Tweet",
-      "level": "2★",
-      "trustMagnitude": 42.47,
-      "overallTrustGrade": "C",
-      "fusionScore": 200.0,
-      "contributor": "xquik-dev",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
-      },
-      "genericSkillRef": "x-twitter-automation"
-    },
-    {
-      "id": "gaia-research/fuse",
-      "name": "Fuse",
-      "level": "2★",
-      "trustMagnitude": 41.62,
-      "overallTrustGrade": "C",
-      "fusionScore": 200.0,
-      "contributor": "gaia-research",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gaia-research/fuse.json"
-      },
-      "genericSkillRef": "skill-fusion"
-    },
-    {
-      "id": "mattpocock/prototype",
-      "name": "Prototype",
-      "level": "2★",
-      "trustMagnitude": 41.21,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/prototype.json"
-      },
-      "genericSkillRef": "prototype"
-    },
-    {
-      "id": "gaia-research/ci-churn",
-      "name": "CI Churn",
-      "level": "2★",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "gaia-research",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gaia-research/ci-churn.json"
-      },
-      "genericSkillRef": "ci-churn-analysis"
-    },
-    {
       "id": "k-dense-ai/pytorch-lightning",
       "name": "PyTorch Lightning Prompt Wrapper",
       "level": "2★",
@@ -675,23 +607,6 @@
       ]
     },
     {
-      "id": "garrytan/gstack-upgrade",
-      "name": "GStack Upgrade",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gstack-upgrade.json"
-      },
-      "genericSkillRef": "workspace-automation"
-    },
-    {
       "id": "garrytan/guard",
       "name": "Guard",
       "level": "2★",
@@ -860,11 +775,96 @@
         "self": "/api/v1/skills/garrytan/scrape.json"
       },
       "genericSkillRef": "web-scrape"
+    },
+    {
+      "id": "garrytan/unfreeze",
+      "name": "Unfreeze",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/unfreeze.json"
+      },
+      "genericSkillRef": "guardrails"
+    },
+    {
+      "id": "mbtiongson1/gaia-audit",
+      "name": "Gaia Audit",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "mbtiongson1",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mbtiongson1/gaia-audit.json"
+      },
+      "genericSkillRef": "registry-entry-audit"
+    },
+    {
+      "id": "mbtiongson1/gaia-curation-review",
+      "name": "Gaia Curation Review",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 60.0,
+      "contributor": "mbtiongson1",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mbtiongson1/gaia-curation-review.json"
+      },
+      "genericSkillRef": "registry-entry-audit"
+    },
+    {
+      "id": "mbtiongson1/gaia-meta-audit",
+      "name": "Gaia Meta Audit",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 228.28,
+      "contributor": "mbtiongson1",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mbtiongson1/gaia-meta-audit.json"
+      },
+      "genericSkillRef": "registry-health-scan"
+    },
+    {
+      "id": "mbtiongson1/gaia-preview",
+      "name": "Gaia Preview",
+      "level": "2★",
+      "trustMagnitude": 36.0,
+      "overallTrustGrade": "C",
+      "fusionScore": 100.0,
+      "contributor": "mbtiongson1",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/mbtiongson1/gaia-preview.json"
+      },
+      "genericSkillRef": "deployment-automation"
     }
   ],
   "page": 6,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-6.json",
     "prev": "/api/v1/skills/page-5.json",

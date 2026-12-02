@@ -11,7 +11,15 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gaia_cli.install import _run_git, get_gaia_home
+from gaia_cli.install import (
+    _run_git,
+    fetchPinnedCommit,
+    get_gaia_home,
+    get_global_cache_dir,
+    isCommitPin,
+    pinnedCacheName,
+    pinnedCacheReady,
+)
 
 
 _SCHEMA_NAME = "supportComponent.schema.json"
@@ -197,30 +205,17 @@ def _fetch_pinned_source(record: dict, cache_root: Path) -> tuple[Path, Path] | 
     if len(repo_parts) != 2 or any(part in ("", ".", "..") for part in repo_parts):
         return None
     owner, repo_name = repo_parts
-    cache = cache_root / owner / f"{repo_name}-{source['commit']}"
-    if not (cache / ".git").is_dir():
-        if cache.exists():
-            shutil.rmtree(cache)
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        if not _run_git(["clone", "--no-checkout", "--", source["repository"] + ".git", str(cache)]):
-            return None
-        if not _run_git(["checkout", "--detach", source["commit"]], cwd=str(cache)):
-            return None
-    else:
-        # Never pull/update a support checkout: the record pins its exact commit.
-        result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-        )
-        if result.returncode != 0:
-            return None
-        head = result.stdout.strip()
-        if head != source["commit"] and not _run_git(["checkout", "--detach", source["commit"]], cwd=str(cache)):
-            return None
-    result = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-    )
-    if result.returncode != 0 or result.stdout.strip() != source["commit"]:
+    if not isCommitPin(source["commit"]):
         return None
+    # The same <repo>@<sha12> folder a commit-pinned named skill installs from
+    # (install.pinnedCacheName): reused only when it is a complete checkout of the
+    # pin, otherwise rebuilt; never pulled.
+    cache = cache_root / owner / pinnedCacheName(repo_name, source["commit"])
+    if not pinnedCacheReady(str(cache), source["commit"]):
+        if os.path.lexists(cache):
+            shutil.rmtree(cache, ignore_errors=True)
+        if not fetchPinnedCommit(source["repository"] + ".git", source["commit"], str(cache)):
+            return None
     skill_dir = cache / source["path"]
     skill_file = skill_dir / "SKILL.md"
     license_file = cache / source["licensePath"]
@@ -263,7 +258,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
     if not records:
         return True
     root = _support_root(location)
-    cache = Path(get_gaia_home()) / "support-sources"
+    cache = Path(get_global_cache_dir())
     try:
         receipts = _read_receipts(location)
     except (OSError, ValueError) as exc:
@@ -405,3 +400,141 @@ def uninstall_target_support(target_id: str, location: str = "local") -> None:
                 path.unlink()
         except OSError as exc:
             print(f"Warning: could not remove support payload {path}: {exc}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------------------
+# Manifest authoring (gaia dev support ...). The manifest is the only writer
+# surface for support pieces; every write is schema-validated first.
+# ---------------------------------------------------------------------------
+
+PINNEDBLOBPATTERN = re.compile(
+    r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/blob/([a-f0-9]{40})/"
+    r"((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+)/SKILL\.md$"
+)
+LICENSECANDIDATES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
+
+
+def parsePinnedBlobUrl(url: str) -> dict:
+    """Split a commit-pinned SKILL.md blob URL into manifest source fields."""
+    match = PINNEDBLOBPATTERN.match(url or "")
+    if not match:
+        raise ValueError(
+            f"'{url}' is not a commit-pinned blob URL: expected "
+            "https://github.com/<owner>/<repo>/blob/<40-hex commit>/<dir>/SKILL.md"
+        )
+    owner, repo, commit, path = match.groups()
+    if any(part in (".", "..") for part in [owner, repo, *path.split("/")]):
+        raise ValueError(f"'{url}' contains a relative path segment")
+    return {
+        "distribution": f"{owner}/{repo}",
+        "repository": f"https://github.com/{owner}/{repo}",
+        "commit": commit,
+        "path": path,
+        "pinnedBlobUrl": url,
+    }
+
+
+def detectLicenseName(text: str) -> str | None:
+    """Recognise a few unambiguous licence headers; anything else needs --license."""
+    head = text[:600]
+    if re.search(r"^\s*MIT License", head, re.IGNORECASE):
+        return "MIT"
+    if "Apache License" in head and "Version 2.0" in head:
+        return "Apache-2.0"
+    return None
+
+
+def readSupportManifestRaw(registryPath: str) -> dict:
+    """Read the manifest without catalog checks; a missing file is an empty manifest."""
+    path = support_manifest_path(registryPath)
+    if not path.exists():
+        return {"schemaVersion": 1, "components": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Invalid support manifest {path}: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("components"), list):
+        raise ValueError(f"Invalid support manifest {path}: missing components list")
+    return data
+
+
+def writeSupportManifest(registryPath: str, data: dict, namedIds: set[str] | None = None) -> Path:
+    """Validate then atomically replace registry/support/components.json."""
+    from gaia_cli.registry import registry_dir
+
+    schemaPath = Path(registry_dir(registryPath)) / "schema" / _SCHEMA_NAME
+    errors = validate_support_manifest(
+        data, schemaPath if schemaPath.is_file() else None, named_ids=namedIds
+    )
+    if errors:
+        raise ValueError("support manifest would be invalid: " + "; ".join(errors))
+    path = support_manifest_path(registryPath)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data["components"] = sorted(data["components"], key=lambda item: item["id"])
+    fd, tempName = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as temp:
+            temp.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        Path(tempName).replace(path)
+    finally:
+        Path(tempName).unlink(missing_ok=True)
+    return path
+
+
+def pieceIdsTargeting(registryPath: str, skillId: str) -> tuple[list[str], list[str]]:
+    """Support pieces naming ``skillId``: (only target, one of several targets)."""
+    sole, shared = [], []
+    for component in readSupportManifestRaw(registryPath)["components"]:
+        supports = component.get("supports") or []
+        if skillId in supports:
+            (sole if len(supports) == 1 else shared).append(component["id"])
+    return sole, shared
+
+
+def dropSupportTarget(registryPath: str, skillId: str, removeSole: bool) -> list[str]:
+    """Apply the rm cascade: drop ``skillId`` from shared pieces, remove sole-target pieces.
+
+    Callers run the refusal preflight first; with ``removeSole`` False a
+    sole-target piece is a programming error, not a silent orphan.
+    """
+    data = readSupportManifestRaw(registryPath)
+    messages, kept = [], []
+    for component in data["components"]:
+        supports = component.get("supports") or []
+        if skillId not in supports:
+            kept.append(component)
+        elif len(supports) == 1:
+            if not removeSole:
+                raise ValueError(f"support piece '{component['id']}' would be left with no supported skill")
+            messages.append(f"Removed support piece '{component['id']}' (its only supported skill was removed)")
+        else:
+            component["supports"] = [item for item in supports if item != skillId]
+            kept.append(component)
+            messages.append(f"Dropped '{skillId}' from support piece '{component['id']}' supports")
+    if messages:
+        data["components"] = kept
+        writeSupportManifest(registryPath, data)
+    return messages
+
+
+def repointSupportTargets(registryPath: str, oldId: str, newId: str) -> list[str]:
+    """Rename hook: repoint ``supports`` only. ``formerNamedId`` is history and stays."""
+    path = support_manifest_path(registryPath)
+    if "/" not in oldId or not path.exists():
+        return []
+    data = readSupportManifestRaw(registryPath)
+    changed = []
+    for component in data["components"]:
+        supports = component.get("supports") or []
+        if oldId in supports:
+            repointed = []
+            for item in supports:
+                value = newId if item == oldId else item
+                if value not in repointed:
+                    repointed.append(value)
+            component["supports"] = repointed
+            changed.append(component["id"])
+    if not changed:
+        return []
+    writeSupportManifest(registryPath, data)
+    return [f"Repointed support piece(s) {', '.join(changed)} from {oldId} to {newId} in {path}"]

@@ -242,6 +242,15 @@ def _remove_named_skill(args) -> None:
                 )
                 print(f"Removed suite manifest reference in {p}")
 
+    # Support pieces (registry/support/components.json) must name a skill they
+    # support (HOLD-047): drop this id from shared pieces; sole-target pieces were
+    # refused by preflightRemoveSupportTargets unless --with-support was passed.
+    from gaia_cli.support import dropSupportTarget
+    for message in dropSupportTarget(
+        registry_path, skill_id, removeSole=bool(getattr(args, "with_support", False))
+    ):
+        print(message)
+
     if not getattr(args, "no_build", False):
         print("Regenerating registry and documentation...")
         _run_docs_build(args.registry)
@@ -259,8 +268,10 @@ def meta_remove_command(args):
     # own removal path -- the generic-node walk below only ever looks at
     # registry/nodes/, so it can never find (or safely remove) one.
     if "/" in skill_id:
+        from gaia_cli.commands.dev.supportCmd import preflightRemoveSupportTargets
         _run_dev_preflights([
             lambda: preflightRemoveNamedCommand(args),
+            lambda: preflightRemoveSupportTargets(args),
         ])
         _remove_named_skill(args)
         return

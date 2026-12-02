@@ -17,6 +17,15 @@ calibrate automatically. Other ways to do this is through me, the verifier, or
 through a full monthly meta audit/closeout. So yes, it is technically a ceiling,
 but steward is now allowed to do this fully."
 
+The target is the grade's G7 level (S=5★, A=4★, B=3★, C=2★, ungraded=1★),
+except that a non-frozen grade A/S record without META.md §2.4 live-usage
+evidence (founder ruling 2026-12-01: at least one OWN `github-stars-own`,
+`repo-own`, `social-signal`, `npm-downloads`, `proxy-containment` or
+`benchmark-result` row whose source is outside the Gaia repo;
+`gaia_cli.liveUsage`) targets 3★, because `gaia dev calibrate` refuses the
+4★+ raise. Such a finding carries `liveUsageCapped: true`; a record already at
+3★ in that state is aligned, not drift.
+
 ## What a packet may carry (enforced in code, `calibrationroute.py`)
 
 The sensor marks every finding the route may never carry `laneEligible: false`

@@ -170,8 +170,12 @@ def _preflight_star_gate(
     ``promotion.checkUniqueBranchGate``. Suite branch: 4★ Extra needs Grade A
     (TM >= 100), 5★+ Ultimate needs Grade S (TM >= 250) plus the derived Origin on >=1
     ``suiteComponents`` (META.md section 4.2), held by the proposing contributor; no bucket-level
-    Origin is required. Unique 4★/5★ need only to be their bucket's derived Origin. Scope: 4★/5★ are fully gated; a 6★ target only
-    enforces the Grade S floor -- `checkUniqueImpossibleGate` / `passesSuiteApexGate`
+    Origin is required. Unique 4★/5★ need only to be their bucket's derived Origin. Every 4★+
+    target, on either branch, also needs the META.md 2.4 live-usage evidence
+    (``gaia_cli.liveUsage.passesLiveUsageGate``, founder ruling 2026-12-01): at least one
+    OWN evidence row of a live-usage type whose source is outside the Gaia repo.
+    Scope: 4★/5★ are fully gated; a 6★ target only enforces the Grade S floor and the
+    live-usage gate -- `checkUniqueImpossibleGate` / `passesSuiteApexGate`
     are NOT enforced here.
 
     ``mergedMap`` / ``originPool`` let a read-only caller that already built the
@@ -196,14 +200,24 @@ def _preflight_star_gate(
     if _STAR_GRADE_ORDER.get(grade, 0) < _STAR_GRADE_ORDER[required]:
         problems.append(f"Overall Trust Grade {grade} (TM {tm}) is below the required Grade {required}")
 
+    # META.md 2.4 live-usage gate (founder ruling 2026-12-01): >=1 OWN evidence row of a
+    # live-usage type whose source is outside the Gaia repo. Own rows only; inherited
+    # generic/suite rows never count. One predicate: gaia_cli.liveUsage.
+    from gaia_cli.liveUsage import liveUsageFix, passesLiveUsageGate
+
+    liveUsageMissing = not passesLiveUsageGate(skill_data)
+    if liveUsageMissing:
+        problems.append(
+            f"{level} requires live, verifiable usage evidence (META.md 2.4): {skill_id} has no own "
+            "github-stars-own / repo-own / social-signal / npm-downloads / proxy-containment / "
+            "benchmark-result evidence row whose source is outside the Gaia repo"
+        )
+
     if originPool is None:
         from gaia_cli.origin import contenderPool
         originPool = contenderPool(registry_path, mergedMap)
 
     components = skill_data.get("suiteComponents") or []
-    from gaia_cli.origin import isSupportSkill
-    supportBlocked = False
-    suiteSupport = None  # (support component ids, whether every candidate is one)
     if components:
         branch = "Suite"
         if target >= 5:
@@ -214,42 +228,17 @@ def _preflight_star_gate(
             # skill is that bucket's Origin.
             holdsOrigin = contributorHoldsOriginIn(skill_data.get("contributor"), components, originPool)
             if not holdsOrigin:
-                problem = ("5★+ Suite Ultimate requires the proposing contributor to hold Origin on at "
-                           "least one suiteComponent (META.md 4.2)")
-                from gaia_cli.origin import contributorComponentContenders
-                candidates = contributorComponentContenders(skill_data.get("contributor"), components, originPool)
-                supportIds = sorted(e["id"] for e in candidates if isSupportSkill(e))
-                if supportIds:
-                    # Support skills never hold Origin (META.md 4.1, #2527 HOLD-047), so these
-                    # components can never satisfy the requirement: say so instead of asking for evidence.
-                    suiteSupport = (supportIds, len(supportIds) == len(candidates))
-                    problem += (
-                        f"; {', '.join(supportIds)} "
-                        + ("is a support component" if len(supportIds) == 1 else "are support components")
-                        + ", and support components never hold Origin, so they cannot satisfy this "
-                        "requirement; only a non-support suiteComponent of the proposer that holds its "
-                        "bucket's Origin can"
-                    )
-                problems.append(problem)
+                problems.append("5★+ Suite Ultimate requires the proposing contributor to hold Origin on at "
+                                "least one suiteComponent (META.md 4.2)")
     else:
         branch = "Unique"
         if target in (4, 5):
             result = checkUniqueBranchGate(skill_data, level, mergedMap, mergedMap, originPool=originPool)
             if not result.get("originPresent"):
-                if isSupportSkill(skill_data):
-                    # A support skill never holds Origin (META.md 4.1, #2527 HOLD-047), so no
-                    # merit can satisfy this gate: say so instead of asking for evidence.
-                    supportBlocked = True
-                    problems.append(
-                        f"{level} Unique requires being the Origin of its own generic bucket, and "
-                        f"{skill_id} is a support skill (supportSkill: true); support skills never hold "
-                        "Origin (META.md 4.1), so the Unique 4★+ path is closed to it"
-                    )
-                else:
-                    problems.append(
-                        f"{level} Unique requires being the Origin of its own generic bucket "
-                        "(the highest-merit implementation by level, then TM; Origin is automatic)"
-                    )
+                problems.append(
+                    f"{level} Unique requires being the Origin of its own generic bucket "
+                    "(the highest-merit implementation by level, then TM; Origin is automatic)"
+                )
             if result.get("branch") not in (None, "unique") and not problems:
                 problems.append(f"skill resolves to branch '{result.get('branch')}' at {level}, not Unique")
 
@@ -261,38 +250,14 @@ def _preflight_star_gate(
         )
         return
     if problems:
-        if suiteSupport is not None:
-            supportIds, supportOnly = suiteSupport
-            if supportOnly:
-                fix = (
-                    "Evidence on a support component cannot meet the component-Origin requirement. It is met "
-                    "only when a non-support suiteComponent of the proposer (their named component, or their "
-                    "named implementation of a generic component) holds its bucket's Origin. Until then keep "
-                    "the current level or calibrate lower (lowering a level is always permitted). Only if a "
-                    "support mark itself is wrong, clear it with "
-                    f"`gaia dev update-named {supportIds[0]} --support-skill false`."
-                )
-                if any(p.startswith("Overall Trust Grade") for p in problems):
-                    fix += (" The grade requirement is separate: it needs more evidence on this skill through "
-                            "the matching `gaia dev` verb.")
-            else:
-                fix = (
-                    "Support components never count. Raise the merit of one of the proposer's non-support "
-                    "suiteComponents through the matching `gaia dev` evidence verb (Origin follows merit "
-                    "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
-                )
-        elif supportBlocked:
-            fix = (
-                "Evidence cannot change this: a support skill keeps the rank it already holds but cannot "
-                "be raised to 4★ Unique or 5★ Unique Ultimate. Keep its current level or calibrate to 3★ "
-                "or lower (lowering a level is always permitted). Only if the support mark itself is wrong, "
-                f"clear it first with `gaia dev update-named {skill_id} --support-skill false`."
-            )
-        else:
-            fix = (
-                "Add the missing evidence through the matching `gaia dev` verb (Origin follows merit "
-                "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
-            )
+        fix = (
+            "Add the missing evidence through the matching `gaia dev` verb (Origin follows merit "
+            "automatically), or calibrate to a level the gate allows. Lowering a level is always permitted."
+        )
+        if liveUsageMissing and len(problems) == 1:
+            fix = liveUsageFix(skill_id)
+        elif liveUsageMissing:
+            fix += " Live-usage gate: " + liveUsageFix(skill_id)
         _fail_dev_preflight(
             f"Cannot set {skill_id} to {level} ({branch} branch): " + "; ".join(problems) + ".",
             fix=fix,
@@ -1123,6 +1088,48 @@ def preflightSplitCommand(args) -> None:
             )
 
 
+def preflightNamedRenamePair(registryPath, oldId: str, newId: str) -> None:
+    """Refuse one named-skill rename pair whose target is invalid or taken.
+
+    Shared by the single rename and every pair of a suite rename (#2592).
+    """
+    if oldId == newId:
+        _fail_dev_preflight(
+            f"Cannot rename skill '{oldId}' to itself.",
+            fix="Choose a distinct new ID.",
+        )
+    contributorError = validateContributor(newId.partition("/")[0])
+    if contributorError:
+        _fail_dev_preflight(contributorError)
+    if not _valid_named_id(newId):
+        _fail_dev_preflight(
+            f"New named skill ID '{newId}' is invalid.",
+            fix="Use a valid 'contributor/slug' id (contributor and slug must be lowercase).",
+        )
+    namedDir = Path(named_skills_dir(registryPath))
+    if _find_named_file(namedDir, oldId) is None:
+        _fail_dev_preflight(f"Named skill '{oldId}' not found.")
+    if _find_named_file(namedDir, newId) is not None:
+        _fail_dev_preflight(
+            f"Named skill with id '{newId}' already exists in registry."
+        )
+    newContributor, newSlug = newId.split("/", 1)
+    # Exclude only the exact source; legacy directory-case collisions remain
+    # protected and cannot be bypassed by a rename.
+    collision = identityProblem(registryPath, newContributor, newSlug, ignoreIds=(oldId,))
+    if collision:
+        _fail_dev_preflight(
+            f"New named skill ID '{newId}' collides with an existing identity: {collision}.",
+            fix=COLLISION_FIX,
+        )
+    newPath = namedDir / newContributor / f"{newSlug}.md"
+    if newPath.exists():
+        _fail_dev_preflight(
+            f"'{newId}' already exists on disk at {newPath}.",
+            fix="Choose a new ID or remove the stale file before renaming.",
+        )
+
+
 def preflightRenameCommand(args) -> None:
     registryPath = args.registry
     oldId = args.old_id.lstrip("/")
@@ -1136,36 +1143,7 @@ def preflightRenameCommand(args) -> None:
     # Named-skill rename (contributor/slug). Named skills live as .md files in
     # registry/named/; the generic-node walk below does not apply to them.
     if "/" in oldId:
-        contributorError = validateContributor(newId.partition("/")[0])
-        if contributorError:
-            _fail_dev_preflight(contributorError)
-        if not _valid_named_id(newId):
-            _fail_dev_preflight(
-                f"New named skill ID '{newId}' is invalid.",
-                fix="Use a valid 'contributor/slug' id (contributor and slug must be lowercase).",
-            )
-        namedDir = Path(named_skills_dir(registryPath))
-        if _find_named_file(namedDir, oldId) is None:
-            _fail_dev_preflight(f"Named skill '{oldId}' not found.")
-        if _find_named_file(namedDir, newId) is not None:
-            _fail_dev_preflight(
-                f"Named skill with id '{newId}' already exists in registry."
-            )
-        newContributor, newSlug = newId.split("/", 1)
-        # Exclude only the exact source; legacy directory-case collisions remain
-        # protected and cannot be bypassed by a rename.
-        collision = identityProblem(registryPath, newContributor, newSlug, ignoreIds=(oldId,))
-        if collision:
-            _fail_dev_preflight(
-                f"New named skill ID '{newId}' collides with an existing identity: {collision}.",
-                fix=COLLISION_FIX,
-            )
-        newPath = namedDir / newContributor / f"{newSlug}.md"
-        if newPath.exists():
-            _fail_dev_preflight(
-                f"'{newId}' already exists on disk at {newPath}.",
-                fix="Choose a new ID or remove the stale file before renaming.",
-            )
+        preflightNamedRenamePair(registryPath, oldId, newId)
         return
 
     if not _valid_generic_id(newId):
@@ -1364,6 +1342,153 @@ def preflightGithubLink(githubLink: str | None) -> None:
         )
 
 
+def preflightAddLiveUsage(fullId: str, levelVal: str, extraFieldsStr) -> None:
+    """Refuse creating a named record at 4★+ without META.md 2.4 live-usage evidence.
+
+    `gaia dev add --named` writes the record exactly as given (``--extra-fields``
+    overrides ``--level`` and may carry ``evidence``), so the prospective record is
+    judged here by the same predicate as `gaia dev calibrate` (founder ruling
+    2026-12-01). A prospective record that is itself frozen is never gated.
+    """
+    import json
+
+    from gaia_cli.frozen import isSelfFrozen
+    from gaia_cli.liveUsage import liveUsageFix, liveUsageRequired, passesLiveUsageGate
+
+    prospective = {"id": fullId, "level": levelVal}
+    if extraFieldsStr:
+        try:
+            extra = json.loads(extraFieldsStr)
+        except json.JSONDecodeError:
+            extra = None
+        if isinstance(extra, dict):
+            prospective.update({k: v for k, v in extra.items() if v is not None and k != "origin"})
+    level = prospective.get("level")
+    if not liveUsageRequired(level) or isSelfFrozen(prospective):
+        return
+    if passesLiveUsageGate(prospective):
+        return
+    _fail_dev_preflight(
+        f"Cannot add {fullId} at {level}: 4★+ requires live, verifiable usage evidence (META.md 2.4), "
+        "and the new record has no own live-usage evidence row whose source is outside the Gaia repo.",
+        fix=(
+            "Add it at 3★ or lower (`--level 3★`), add the evidence, then raise it with "
+            f"`gaia dev calibrate {fullId} {level}`. {liveUsageFix(fullId)}"
+        ),
+    )
+
+
+def namedSkillLinksSchema(registryPath) -> dict:
+    """Return the ``links`` sub-schema of namedSkill.schema.json.
+
+    Reads the registry's own schema when present, else the bundled copy that
+    ships in the wheel (schema/ PRs keep the two byte-identical).
+    """
+    from gaia_cli.registry import registry_schema_dir
+    candidates = [
+        Path(registry_schema_dir(registryPath)) / "namedSkill.schema.json",
+        Path(__file__).resolve().parents[2] / "data" / "registry" / "schema" / "namedSkill.schema.json",
+    ]
+    for schemaPath in candidates:
+        if schemaPath.is_file():
+            schema = json.loads(schemaPath.read_text(encoding="utf-8"))
+            return schema.get("properties", {}).get("links", {})
+    return {}
+
+
+def preflightDocsLink(registryPath, docsLink: str | None) -> None:
+    """Validate a ``links.docs`` value before update-named writes it.
+
+    ``links.docs`` is a documentation or landing-page URL kept for provenance.
+    The installer never reads it, so it never makes a record installable. An
+    empty string is the explicit clear (same convention as ``--github-link ''``).
+    """
+    if docsLink is None or docsLink == "":
+        return
+    if any(ch.isspace() or ord(ch) < 32 for ch in docsLink):
+        _fail_dev_preflight(
+            f"Documentation link must not contain whitespace or control characters; got {docsLink!r}.",
+            fix="Pass a single https:// URL with no spaces (percent-encode them as %20).",
+        )
+    try:
+        parsed = urlparse(docsLink)
+        host = parsed.hostname
+    except ValueError as error:
+        _fail_dev_preflight(
+            f"Documentation link is not a valid URL ({error}): {docsLink!r}.",
+            fix="Pass a complete https:// URL; check brackets around any IPv6 host.",
+        )
+        return
+    if parsed.scheme != "https":
+        _fail_dev_preflight(
+            f"Documentation link must be an https:// URL; got {docsLink!r}.",
+            fix="Use the https:// form of the documentation or landing page URL.",
+        )
+    if not host:
+        _fail_dev_preflight(
+            f"Documentation link has no host: {docsLink!r}.",
+            fix="Use a complete URL such as https://example.com/docs/skill.",
+        )
+    linksSchema = namedSkillLinksSchema(registryPath)
+    if "docs" not in linksSchema.get("properties", {}):
+        _fail_dev_preflight(
+            "The named skill schema does not declare links.docs. Nothing was written.",
+            fix="links.docs must exist in registry/schema/namedSkill.schema.json before it can be set.",
+        )
+    from jsonschema import Draft7Validator, FormatChecker
+    validator = Draft7Validator(linksSchema, format_checker=FormatChecker())
+    errors = list(validator.iter_errors({"docs": docsLink}))
+    if errors:
+        _fail_dev_preflight(
+            f"Documentation link fails the named skill schema: {errors[0].message}",
+            fix="Provide a valid absolute https:// URL.",
+        )
+
+
+def preflightInstallableLinks(installable: str | None, githubLink: str | None) -> None:
+    """Refuse ``--installable false`` together with a new ``--github-link``.
+
+    Registry-only records (CONTRIBUTING.md §12) carry no installer link, so
+    setting both would write a link that the same command then removes.
+    """
+    if installable is None or installable.lower() != "false" or not githubLink:
+        return
+    _fail_dev_preflight(
+        "--installable false cannot be combined with a non-empty --github-link: "
+        "registry-only records carry no links.github. Nothing was written.",
+        fix="Drop --github-link, or use --docs-link to keep a documentation or landing page URL.",
+    )
+
+
+def preflightStarBarLinkRemoval(skillId: str, meta: dict, installable: str | None,
+                                githubLink: str | None) -> None:
+    """Refuse removing ``links.github`` from a non-suite named skill at 3★+.
+
+    The Star Bar (META.md §2.4) requires a verified GitHub blob URL for 3★+
+    skills; suite capstones (``suiteComponents``) are exempt, as in
+    ``_preflight_starbar_blob_link``. ``--installable false`` and
+    ``--github-link ''`` both remove the link, so either is refused until the
+    rank itself is changed through the calibration workflow.
+    """
+    links = meta.get("links") if isinstance(meta.get("links"), dict) else {}
+    if not links.get("github"):
+        return
+    removing = (installable is not None and installable.lower() == "false") or githubLink == ""
+    level = meta.get("level")
+    if not removing or level not in {"3★", "4★", "5★", "6★"} or meta.get("suiteComponents"):
+        return
+    flag = "--installable false" if installable is not None and installable.lower() == "false" else "--github-link ''"
+    _fail_dev_preflight(
+        f"{flag} would remove links.github from {skillId}, a {level} non-suite named skill. The Star Bar "
+        "(META.md §2.4) requires a verified GitHub blob URL at 3★+. Nothing was written.",
+        fix=(
+            "Change the rank first through the calibration workflow (the dev-calibrate playbook, "
+            f"`gaia dev calibrate {skillId} <level>` to 2★ or below), then remove the link; or keep the "
+            "link and add --docs-link for a documentation page."
+        ),
+    )
+
+
 def preflightAddCommand(args) -> None:
     """Validate arguments for the add command."""
     import re
@@ -1443,6 +1568,7 @@ def preflightAddCommand(args) -> None:
                 f"status='named' requires 'title' or 'catalogRef' on {fullId}.",
                 fix="Pass --title '<lore title>' or include catalogRef in --extra-fields."
             )
+        preflightAddLiveUsage(fullId, levelVal, extraFieldsStr)
         genericRef = getattr(args, "generic_ref", "unknown")
         if genericRef is None:
             genericRef = "unknown"

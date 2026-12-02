@@ -133,3 +133,15 @@ Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`, run with
 
 `expansions.json` now holds 394 skills. `plan` reports corpus 477, current 392,
 missing 83, stale 2, orphaned 0.
+
+**Re-stamp, 2026-12-01 (#2527, `xquik-dev/hermes-tweet`).** The same command
+(Skill Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`, run with
+`tsx@4.23.1` against the Tree's fresh `generateNamedIndex.py` candidate under
+the original snapshot header) was rerun. Its output differs from the committed
+file in exactly two `expandedFrom` values and no phrasings. Only
+`xquik-dev/hermes-tweet` is taken (`sha256:08c082d6b357` → `sha256:cd83b8360dcf`;
+stale since its HOLD-022 restore to Named 2★, 09ccf4f64). Its eight phrasings
+were reviewed against the current description (X/Twitter search, reply reading,
+user lookup, monitoring, follower export and approval-gated write actions) and
+kept. `mattpocock/resolving-merge-conflicts` is frozen and stays stale. `plan`
+reports corpus 477, current 393, missing 83, stale 1, orphaned 0.
