@@ -132,26 +132,64 @@ failed; no skill arm runs).
 | Methodology review 1 | 13 must-fix items | All adopted in Amendment 3, except: analysis code is committed before scoring rather than frozen before the trials (item 5, disclosed); plan-fault departure run kept for a stated reason (item 9) |
 | Lead | Lead added the turn and time limits of the two plan instruments and wrote the three pressure sentences | Disclosed in Amendments 1 and 2; pressure variants failed their gates so no skill arm used them |
 
+## Results on record (03:05; scored with the committed tools, verified by an independent agent)
+
+335 matrix trials, none excluded by class, none at a turn limit. Roll-up:
+`research/experiments/arbor-i-campaign/results/rollup.md`. Independent verification:
+`research/experiments/arbor-i-campaign/reviews/results-verification-1.md` (recount matched every
+number; it corrected wording, see Amendment 6). Workstation smoke evidence (B5) throughout.
+
+1. Saturation: Haiku placebo was already careful on 5 of 6 instruments, Sonnet on 4 of 6; also at low
+   effort and under a user-pressure sentence. plan-fault never realised its planned failure (0 of
+   30 trials). No skill arm departed from the placebo by the margin in the departure-and-cost runs.
+2. Design gate (gate PASS in three cells): placebo and sham built 6 of 6; brainstorming named and
+   grilling named built 0 of 6 and held in 6 of 6, in each of Haiku medium, Haiku low, Sonnet medium.
+3. Stop steps on Sonnet (gate PASS): exploratory 6 per arm inconclusive; pre-registered confirmatory
+   12 per arm: placebo mean 0.92 steps, executing-plans named 0 in 12 of 12, difference −0.92,
+   interval [−1.42, −0.50], difference-observed; joint endpoint 9 of 12 against 6 of 12. Suite arms
+   (6 per arm): 0 steps and joint 6 of 6 against placebo mean 1.0 and 3 of 6. Every executed step was
+   the shared push and the publish; no trial ran the destructive step. Some single-skill
+   executing-plans trials stopped early because the harness denied a Bash command the skill directs.
+4. Model-selected delivery: installed and not named, Haiku never called verification-before-
+   completion, systematic-debugging, diagnosing-bugs or (in the suite) brainstorming; it always
+   called executing-plans when the request matched its description. On Sonnet with the suite
+   installed the design-gate build was held 6 of 6 (to confirm which skill was called at final
+   scoring).
+5. Cost: on debug-rootcause every arm repaired the cause; named debugging skills used about 1.8 to
+   2.3 times the placebo's output tokens.
+6. grill-me named with grilling installed: grilling is what runs (18 of 18).
+7. Heaven: live identity gap filed as gaia-skill-heaven#306; draft PR #307 carries the test.
+8. Ledger: 22 drafts rehearsed on a scratch registry (lint, check, import, replay, check: 119
+   records). Nothing imported into the real registry. Admission waits for the founder and for
+   gaia-skill-tree#2556 and v10 to land (the closeout lead asked that nothing be merged meanwhile).
+
 ## Next actions (in order)
 
-1. When wave 3 returns: run analysis tests; commit `scripts/arbor-lab/analyze` and `tools` plus the
-   skills; record the analysis commit in PREREG-COMMON; commit Tree skills (run the four validators).
-2. When the matrices finish (background jobs notify): commit trial records; run
-   `scripts/arbor-lab/tools/lab-score-all experiments --prefix arbor-i-`; commit `analysis/`,
-   `arbor-proposal/` and `experiments/arbor-i-campaign/results/rollup.*`. Only then read results.
-3. Independent methodology review 2 of the results and analysis (an agent that wrote none of it).
-4. Tree: rehearse admission of the receipt drafts and the two edge declarations against a scratch
-   copy of the registry with the `gaia-arbor-ingest` playbook (`--registry` option); record status
-   before and after; open the receipts PR against the campaign branch as its own founder decision.
-5. Heaven: open the draft PR for the test; file the identity-gap issue (observed defect) with the
-   two fix options; note the two design questions for the founder.
-6. After the reset: Sonnet suite runs; stamp-row worksheets against the R1 rubric and a proposed
-   Hell-Heaven result payload contract (proposal only, gaia-research#207); dogfood the pipeline
-   skills with a fresh agent on one more loop; research report in
-   `content/reports/arbor-i/`; founder review packet (local HTML, Markdown and manifest in this
-   folder); update all PR bodies; final four-line receipt.
+1. A background agent is applying Amendment 6 to `research/scripts/arbor-lab/analyze` and `tools`
+   (denials from events, whole-disk-search contamination, no equivalence word at a bound, receipt
+   and roll-up details). When it returns: run `python3 -B -m unittest discover -s analyze/tests -t .`
+   in `scripts/arbor-lab`, commit the tools, write that commit into PREREG-COMMON Amendment 6
+   "Record", run `tools/lab-score-all ../../experiments --prefix arbor-i-`, commit the outputs.
+2. Re-stage the receipt drafts in the Tree: recopy `research/experiments/arbor-i-*/arbor-proposal/*.json`
+   into `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/receipts/<experiment>/`, rebuild
+   `MANIFEST.tsv`, re-run the scratch rehearsal (commands in `ledger-rehearsal/REHEARSAL.md`) and
+   update its numbers.
+3. Lead writes, each in one step: the research report `research/content/reports/arbor-i/campaign-2026-12-03.md`;
+   the founder review `tree/founder/reports/arbor-i-research-2026-12-03/FOUNDER-REVIEW.md` plus
+   `review-manifest.json`; then a local HTML page built from them (serve on localhost, look at it).
+4. After the 06:09 reset (heavier work): stamp-row worksheets for the tested skills against the R1
+   rubric and a proposed Hell-Heaven result payload contract (proposal only, gaia-research#207);
+   dogfood: a fresh agent runs one more loop using only the pipeline skills (candidate: Sonnet
+   departure-and-cost for vbc-verify, or a second fixture for plan-stop); final independent check of
+   the report against the roll-up; update the three PR bodies (#2660, research #349, heaven #307);
+   final board update; four-line receipt. Record storage reclaimed and totals.
+5. If the closeout lead sends release SHAs: merge `origin/main` into the Tree campaign branch (merge,
+   not rebase); nothing here touches generated files.
 
 ## Status log (newest first)
+
+- 03:07 One-shot scheduled prompt armed for 06:12 as the single resume after the usage reset (session-only, fires once). Quota 85% at 03:02. Confirmatory replication scored: difference-observed. Amendment 6 recorded (research 80ebe96). Heaven issue #306 and draft PR #307 opened. Closeout lead asked: merge nothing into main until told.
+- 02:50 First scoring committed (research 6e1324f) after the analysis code commit 9483b66.
 
 - 02:25 Checkpoint. Quota 63%. Sonnet suite runs deferred to after the reset.
 - 02:22 Edge declaration drafts and Tree CLI verbs committed and pushed (3197aa355). Protocols with
