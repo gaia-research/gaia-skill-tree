@@ -9,7 +9,7 @@ level: 2★
 description: Captures implementation decisions and tradeoffs before planning so the
   agent begins with explicit shared context.
 createdAt: '2026-07-03'
-updatedAt: '2026-11-09'
+updatedAt: '2026-12-02'
 timeline:
 - timestamp: '2026-07-02T18:04:47Z'
   action: add
@@ -104,6 +104,21 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-02T05:19:10Z'
+  action: note
+  contributor: mbtiongson1
+  details: 'Declared repository lineage: gsd-build/get-shit-done (publicly reachable
+    2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage
+    count as one source and the suite-component cap spans it (META.md section 2.1c);
+    declared on suite capstone gsd-build/get-shit-done.'
+  decisionRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+- timestamp: '2026-12-02T05:20:19Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev lineage, recomputation only, star level
+    unchanged; Issue #1642)'
 evidence:
 - source: https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/discuss-phase.md
   updatedAt: '2026-10-01'
@@ -135,9 +150,21 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 6c22c9310d8e545afa50df1c478e3a18df2e56adfd3403eb509e603f77f421b1
+trustMagnitudeInputHash: 8d504d4574eb4957eda70816bb1247d5cb8e0cad39cf00a8dfffddc456ac815c
 links:
   github: https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md
+repositoryLineage:
+  repo: open-gsd/gsd-core
+  predecessors:
+  - repo: gsd-build/get-shit-done
+    reachableAt: '2026-12-02'
+    reachabilityRef: 'git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done
+      HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31,
+      1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core
+      HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)'
+  approvalRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+  declaredAt: '2026-12-02'
 ---
 
 ## Installation
