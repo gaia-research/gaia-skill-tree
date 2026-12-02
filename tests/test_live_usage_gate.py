@@ -304,6 +304,7 @@ def test_add_accepts_valid_lower_levels(tmp_path, level, extra):
 
 @pytest.mark.parametrize("level,overrides,grade,problem", [
     ("3★", {"links": {"github": EXTERNAL}}, "A", "missing or not a `blob/` URL"),
+    ("3★", {"status": "awakened"}, "A", "must have status='named'"),
     ("4★", {}, "B", "below the required Grade A"),
     ("5★", {}, "A", "below the required Grade S"),
     ("4★", {"genericSkillRef": "g"}, "A", "Origin of its own generic bucket"),

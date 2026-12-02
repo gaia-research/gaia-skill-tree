@@ -1581,9 +1581,10 @@ def preflightAddCommand(args) -> dict | None:
                     fix="Ensure the generic skill exists before referencing it as genericSkillRef."
                 )
         preflightNamedSkillMutable(registryPath, fullId, knownFrozen=namedFrozenIds(registryPath, prospective=prospective))
-        _preflight_starbar_blob_link(fullId, prospective, levelVal)
-        _preflight_calibrate_status(fullId, prospective, levelVal)
-        _preflight_star_gate(fullId, prospective, levelVal, registryPath, creating=True)
+        if _starNumber(levelVal) >= 3:
+            _preflight_starbar_blob_link(fullId, prospective, levelVal)
+            _preflight_calibrate_status(fullId, prospective, levelVal)
+            _preflight_star_gate(fullId, prospective, levelVal, registryPath, creating=True)
         return prospective
     else:
         if not re.match(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$", skillId):
