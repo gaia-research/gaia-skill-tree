@@ -91,7 +91,7 @@
       "level": "4★",
       "trustMagnitude": 102.4,
       "overallTrustGrade": "A",
-      "fusionScore": 338.56,
+      "fusionScore": 337.11,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -113,7 +113,6 @@
         "mattpocock/improve-codebase-architecture",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
         "mattpocock/tdd",
         "mattpocock/to-spec",
         "mattpocock/to-tickets",
@@ -543,7 +542,7 @@
       "level": "3★",
       "trustMagnitude": 72.86,
       "overallTrustGrade": "B",
-      "fusionScore": 240.0,
+      "fusionScore": 234.64,
       "contributor": "firecrawl",
       "type": "fusion",
       "branch": "suite",
@@ -555,7 +554,6 @@
       "genericSkillRef": "firecrawl",
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",
-        "firecrawl/firecrawl-build-onboarding",
         "firecrawl/firecrawl-build-scrape",
         "firecrawl/firecrawl-build-search",
         "firecrawl/firecrawl-research-index"
@@ -766,23 +764,6 @@
       "genericSkillRef": "test-driven-development"
     },
     {
-      "id": "mattpocock/setup-matt-pocock-skills",
-      "name": "Setup Matt Pocock Skills",
-      "level": "3★",
-      "trustMagnitude": 56.21,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/setup-matt-pocock-skills.json"
-      },
-      "genericSkillRef": "agent-environment-setup"
-    },
-    {
       "id": "mattpocock/triage",
       "name": "Triage",
       "level": "3★",
@@ -900,11 +881,28 @@
         "self": "/api/v1/skills/heygen-com/faceless-explainer.json"
       },
       "genericSkillRef": "video-composition"
+    },
+    {
+      "id": "heygen-com/hyperframes-animation",
+      "name": "HyperFrames Animation",
+      "level": "3★",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "fusionScore": 0.0,
+      "contributor": "heygen-com",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/heygen-com/hyperframes-animation.json"
+      },
+      "genericSkillRef": "timeline-animation"
     }
   ],
   "page": 2,
   "totalPages": 8,
-  "totalSkills": 360,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

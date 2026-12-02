@@ -211,7 +211,7 @@
     },
     {
       "group": "origin-cluster",
-      "title": "Origin Cluster Review: framework-upgrade",
+      "title": "Origin Cluster Review: framework-upgrade (resolved by founder ruling, option A)",
       "decisionType": "cluster-liveness-installability-review",
       "sharedRulingEligible": false,
       "count": 1,
@@ -219,8 +219,8 @@
         "HOLD-047"
       ],
       "recommendation": {
-        "action": "retain_derived_origin_investigate_link",
-        "reason": "Retain the derived Origin and bucket order; investigate the missing Laravel install link and its evidence-only URL without presuming installability or authorizing calibration. META.md §§4.1, 6.1; registry/named/laravel/upgrade-laravel-v13.md and docs/graph/named/index.json."
+        "action": "resolved_no_further_action",
+        "reason": "Founder ruling 2026-12-01 (option A) and 2026-12-02 (support candidates): support skills hold no rank. All rows left framework-upgrade: the support skills became unranked support pieces (#2614) and laravel/upgrade-laravel-v13 and remotion-dev/remotion-upgrade were removed (#2602)."
       },
       "options": [
         {
@@ -234,8 +234,8 @@
           "effect": "Retains existing status and rank; no registry action authorized."
         }
       ],
-      "activeCount": 1,
-      "resolvedCount": 0
+      "activeCount": 0,
+      "resolvedCount": 1
     },
     {
       "group": "liveness-404-structural",
@@ -2269,10 +2269,10 @@
         "registry/named/laravel/upgrade-laravel-v13.md: evidence-only URL, no links.github; lead-reported UTC GET 200 is not installation proof",
         "META.md §§4.1, 6.1; docs/graph/named/index.json"
       ],
-      "whyHeld": "Origin and bucket order are derived; a reachable evidence URL is not an install link or promotion authorization.",
+      "whyHeld": "Originally held because Origin and bucket order are derived and a reachable evidence URL is not an install link. Closed by founder ruling: support skills are unranked support pieces (HOLD-047 option A).",
       "recommendation": {
-        "action": "retain_derived_origin_investigate_link",
-        "reason": "Investigate the missing Laravel install link; leave derived outcomes intact."
+        "action": "resolved_no_further_action",
+        "reason": "framework-upgrade now has no named implementations; Origin stays derived (none to hold). No calibration, Origin or rank write was made by hand."
       },
       "options": [
         {
@@ -2287,8 +2287,10 @@
         }
       ],
       "overlapPr2524": false,
-      "status": "held",
-      "autoApplied": false
+      "status": "resolved-by-founder-ruling",
+      "autoApplied": false,
+      "resolvedInCommit": "da2704b8c",
+      "resolutionNote": "Resolved by founder ruling 2026-12-01 HOLD-047 option A ({plan: option-a, q-a: remove, q-b: support}) and 2026-12-02 support candidates (all seven: support), recorded verbatim in founder/handovers/2026-11-november-closeout/CAMPAIGN.md on docs/november-closeout-campaign (#2529). Executed by CLI: remotion-dev/remotion-upgrade and laravel/upgrade-laravel-v13 removed with gaia dev rm in #2602 (a5906f75c, 84b44db71); nine support skills (garrytan/gbrain-upgrade, heygen-com/remotion-to-hyperframes, firecrawl/firecrawl-build-onboarding, garrytan/gstack-upgrade, garrytan/setup-gbrain, garrytan/sync-gbrain, garrytan/setup-browser-cookies, garrytan/setup-deploy, mattpocock/setup-matt-pocock-skills) migrated to unranked support pieces with gaia dev support migrate in #2614 (da2704b8c, after the CLI gap closed in #2616); the supportSkill mark retired in the stacked step-6 PR. Record: founder/reports/november-closeout-2026-11/meta/support-unranked/. Origin was re-derived by the build, never set by hand: agent-environment-setup moved to addy-osmani/context-engineering; framework-upgrade has no named implementations."
     },
     {
       "id": "HOLD-048",
@@ -3571,7 +3573,7 @@
       "HOLD-058"
     ]
   },
-  "activeHoldsCount": 71,
+  "activeHoldsCount": 70,
   "resolvedByPr2524Count": 12,
   "pr2524MergeSha": "ab18be4d4",
   "sourceCommit": "fda5d2723",

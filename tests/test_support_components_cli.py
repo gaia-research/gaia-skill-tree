@@ -556,3 +556,180 @@ def test_bare_slug_matching_an_installed_skill_and_a_linkless_root_is_ambiguous(
     assert install.uninstall_skill("kit") is False
     assert "Ambiguous bare slug 'kit'" in capsys.readouterr().err
     assert installed.exists() and (root / "helper").exists()
+
+
+# ---------------------------------------------------------------------------
+# migrate: a source record still unlocked in a user skill tree
+# ---------------------------------------------------------------------------
+
+def writeTree(root: Path, user: str, skillIds) -> Path:
+    path = root / "skill-trees" / user / "skill-tree.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    unlocked = [{"skillId": sid, "level": "2★", "unlockedAt": "2026-05-18T00:00:00Z",
+                 "unlockedIn": f"{user}/repo", "combinedFrom": [],
+                 "levelHistory": [{"level": "2★", "achievedAt": "2026-05-18T00:00:00Z", "source": "promotion"}]}
+                for sid in skillIds]
+    path.write_text(json.dumps({"userId": user, "updatedAt": "2026-05-18T00:00:00Z", "unlockedSkills": unlocked,
+                                "timeline": [], "stats": {"totalUnlocked": len(unlocked), "deepestLineage": 1},
+                                "pendingCombinations": []}, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def test_migrate_drops_the_unlocked_entry_and_logs_a_demote_event(registry, redirect):
+    root = registry.root
+    alice = writeTree(root, "alice", ["example/upgrade-thing", "example/member"])
+    bob = writeTree(root, "bob", ["example/member"])
+    bobBefore = bob.read_bytes()
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+
+    tree = json.loads(alice.read_text(encoding="utf-8"))
+    assert [entry["skillId"] for entry in tree["unlockedSkills"]] == ["example/member"]
+    assert tree["stats"]["totalUnlocked"] == 1
+    [event] = tree["timeline"]
+    assert event["action"] == "demote" and event["skillId"] == "example/upgrade-thing"
+    assert "support piece 'upgrade-thing'" in event["details"] and "HOLD-047 test" in event["details"]
+    assert bob.read_bytes() == bobBefore
+    assert not (root / "registry/named/example/upgrade-thing.md").exists()
+
+
+def test_migrate_dry_run_names_the_trees_and_writes_nothing(registry, redirect, capsys):
+    root = registry.root
+    alice = writeTree(root, "alice", ["example/upgrade-thing"])
+    before = alice.read_bytes()
+    assert supportCmd.supportMigrateCommand(migrateArgs(root, dry_run=True)) == 0
+    assert "skill-trees/alice/skill-tree.json" in capsys.readouterr().out
+    assert alice.read_bytes() == before
+
+
+@pytest.mark.parametrize("failing", ["append_skill_event", "append_skill_tree_event"])
+def test_a_late_failure_leaves_the_user_tree_byte_identical(registry, redirect, monkeypatch, failing):
+    root = registry.root
+    alice = writeTree(root, "alice", ["example/upgrade-thing", "example/member"])
+    before = treeBytes(root)
+
+    def boom(*_args, **_kwargs):
+        raise RuntimeError("late write failed")
+
+    monkeypatch.setattr(supportCmd, failing, boom)
+    with pytest.raises(RuntimeError):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert alice.read_bytes() == before[str(alice.relative_to(root))]
+    # Everything but the transaction lock file (gitignored .gaia/) is restored.
+    after = treeBytes(root)
+    assert {k: v for k, v in after.items() if not k.startswith(".gaia/")} == before
+
+
+def test_frozen_parent_refusal_holds_for_an_unlocked_record_and_writes_nothing(registry, redirect, capsys):
+    root = registry.root
+    writeNamed(root, "example/suite", level="4★", frozen=True,
+               suiteComponents=["example/member", "example/upgrade-thing"])
+    writeTree(root, "alice", ["example/upgrade-thing"])
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root, supports="example/other"))
+    assert "frozen parent suite(s) example/suite" in capsys.readouterr().err
+    assert treeBytes(root) == before
+
+
+def test_an_unreadable_user_tree_refuses_before_writing(registry, redirect, capsys):
+    root = registry.root
+    broken = root / "skill-trees" / "alice" / "skill-tree.json"
+    broken.parent.mkdir(parents=True)
+    broken.write_text("{not json", encoding="utf-8")
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert "skill-trees/alice/skill-tree.json" in capsys.readouterr().err
+    assert treeBytes(root) == before
+
+
+# ---------------------------------------------------------------------------
+# migrate: one canonical lock spans the authoritative scan, snapshot, writes and rollback
+# ---------------------------------------------------------------------------
+
+def lockHeld(root: Path) -> bool:
+    import gaia_cli.canonicalTransaction as tx
+    return str(tx._root(root)) in getattr(tx._heldLocks, "roots", set())
+
+
+def test_a_tree_unlocked_after_the_preview_is_still_retired(registry, redirect, monkeypatch):
+    # A concurrent writer unlocks the record after the advisory scan, before
+    # the transaction: the authoritative scan inside the lock must see it.
+    root = registry.root
+    original = supportCmd._confirm_destructive
+
+    def confirmThenRace(*a, **kw):
+        original(*a, **kw)
+        writeTree(root, "carol", ["example/upgrade-thing"])
+
+    monkeypatch.setattr(supportCmd, "_confirm_destructive", confirmThenRace)
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+    tree = json.loads((root / "skill-trees/carol/skill-tree.json").read_text(encoding="utf-8"))
+    assert tree["unlockedSkills"] == []
+    assert [e["action"] for e in tree["timeline"]] == ["demote"]
+
+
+def test_the_canonical_lock_spans_the_tree_scan_snapshot_and_every_write(registry, redirect, monkeypatch):
+    root = registry.root
+    writeTree(root, "alice", ["example/upgrade-thing"])
+    seen: dict[str, list[bool]] = {}
+    import gaia_cli.commands.dev.build as build
+
+    def spy(module, name):
+        real = getattr(module, name)
+
+        def wrapper(*a, **kw):
+            seen.setdefault(name, []).append(lockHeld(root))
+            return real(*a, **kw)
+        monkeypatch.setattr(module, name, wrapper)
+
+    for name in ["unlockedInTrees", "snapshotFiles", "writeSupportManifest", "dropUnlockedEntry",
+                 "append_skill_event"]:
+        spy(supportCmd, name)
+    spy(build, "_remove_named_skill")
+    assert supportCmd.supportMigrateCommand(migrateArgs(root)) == 0
+    # The last tree scan is the authoritative one and runs under the lock.
+    assert seen["unlockedInTrees"][-1] is True
+    for name in ["snapshotFiles", "writeSupportManifest", "dropUnlockedEntry",
+                 "_remove_named_skill", "append_skill_event"]:
+        assert seen[name] and all(seen[name]), (name, seen)
+    assert not lockHeld(root)
+
+
+def test_rollback_runs_under_the_canonical_lock(registry, redirect, monkeypatch):
+    root = registry.root
+    writeTree(root, "alice", ["example/upgrade-thing"])
+    held = []
+    realRestore = supportCmd.restoreFiles
+
+    def restore(snapshot):
+        held.append(lockHeld(root))
+        return realRestore(snapshot)
+
+    def boom(*_a, **_kw):
+        raise RuntimeError("late write failed")
+
+    monkeypatch.setattr(supportCmd, "restoreFiles", restore)
+    monkeypatch.setattr(supportCmd, "append_skill_event", boom)
+    with pytest.raises(RuntimeError):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert held == [True]
+
+
+def test_a_record_removed_after_the_preview_refuses_inside_the_lock(registry, redirect, monkeypatch, capsys):
+    root = registry.root
+    original = supportCmd._confirm_destructive
+
+    def confirmThenRace(*a, **kw):
+        original(*a, **kw)
+        (root / "registry/named/example/upgrade-thing.md").unlink()
+
+    monkeypatch.setattr(supportCmd, "_confirm_destructive", confirmThenRace)
+    before = treeBytes(root)
+    with pytest.raises(SystemExit):
+        supportCmd.supportMigrateCommand(migrateArgs(root))
+    assert "not found" in capsys.readouterr().err
+    # Only the concurrent removal itself shows; the migration wrote nothing.
+    del before["registry/named/example/upgrade-thing.md"]
+    after = treeBytes(root)
+    assert {k: v for k, v in after.items() if not k.startswith(".gaia/")} == before

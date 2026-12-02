@@ -1,0 +1,62 @@
+{
+  "hold007-008": {
+    "choice": "retain",
+    "note": ""
+  },
+  "hold066": {
+    "choice": "page",
+    "note": ""
+  },
+  "hold017": {
+    "choice": null,
+    "note": "Remove. This is not a skill, its an MCP. Unless it is a skill. If it is a skill, keep at 1 star as a support. If it is not a skill, remove from the repo."
+  },
+  "hold049": {
+    "choice": "rename",
+    "note": "rename, keep history"
+  },
+  "hold055": {
+    "choice": "cli-docs-link",
+    "note": ""
+  },
+  "kdense": {
+    "choice": "recalibrate",
+    "note": ""
+  },
+  "hold082": {
+    "choice": "remove-triage",
+    "note": ""
+  },
+  "champion": {
+    "choice": "retire",
+    "note": ""
+  },
+  "support-skills": {
+    "choice": "unranked",
+    "note": "Support skills hold no ranks, but requires a skill that it supports. Otherwise, remove the skill entirely"
+  },
+  "hold037": {
+    "choice": "rename-keep-archive",
+    "note": "special case, ratify rfc now. Very rare but lineage is accepted if public archive is still reachable (and very high stars in history)"
+  },
+  "pr2573": {
+    "choice": "approve",
+    "note": ""
+  },
+  "def3": {
+    "choice": "ci-on",
+    "note": ""
+  },
+  "hold-001": {
+    "choice": {
+      "A": "registry-only",
+      "B": "remove-record",
+      "C": "apply-now"
+    },
+    "note": "REMOVE the record"
+  },
+  "hold-003-rename": {
+    "choice": "rename",
+    "note": ""
+  }
+}

@@ -6028,13 +6028,6 @@
       "receipt": "hold-2026-11-HOLD-046"
     },
     {
-      "kind": "origin-cluster",
-      "targetId": "framework-upgrade",
-      "boundary": "canonical-rank-mutation",
-      "notes": "HOLD-047: Retain derived Origin and bucket order; investigate Laravel missing install link without calibration. | Origin and bucket order are derived; a reachable evidence URL is not an install link or promotion authorization.",
-      "receipt": "hold-2026-11-HOLD-047"
-    },
-    {
       "kind": "liveness-404-structural",
       "targetId": "langgenius/frontend-code-review",
       "boundary": "canonical-evidence-mutation",
@@ -6239,6 +6232,13 @@
     }
   ],
   "issuesAndPrs": [
+    {
+      "kind": "open-pr",
+      "targetId": "PR#2614",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2614",
+      "notes": "HOLD-047 resolved by founder ruling 2026-12-01 option A and 2026-12-02 support candidates (campaign PR #2529, CAMPAIGN.md §Founder rulings): nine support skills migrated to unranked support pieces by gaia dev support migrate (CLI gap closed in #2616); remotion-dev/remotion-upgrade and laravel/upgrade-laravel-v13 removed in #2602. framework-upgrade has no named implementations; Origin re-derived by the build. Pending merge into dev/november-2026-meta.",
+      "receipt": "gh-pr-2614-HOLD-047-2026-11"
+    },
     {
       "kind": "merged-pr",
       "targetId": "PR#2558",

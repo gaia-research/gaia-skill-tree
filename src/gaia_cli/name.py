@@ -105,7 +105,7 @@ def promote_to_named(skill_data, contributor, skill_name, registry_path):
         "\n"
         f"Implementation by @{contributor} for the \"{skill_data['id']}\" skill bucket. "
         "Origin is assigned automatically to the bucket's highest-merit eligible implementation "
-        "(named, published at 2★ or above, not a support skill; ties all hold it; a bucket with no "
+        "(named, published at 2★ or above; ties all hold it; a bucket with no "
         "eligible implementation has no Origin).\n"
     )
 

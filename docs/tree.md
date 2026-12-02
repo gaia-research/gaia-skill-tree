@@ -102,7 +102,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 ─────────────────────────────────────────────────────────────────
   ├─ ○ mattpocock/domain-modeling  [2★]
   ├─ · mattpocock/engineering  [4★]
-  │  ├─ · mattpocock/setup-matt-pocock-skills  [3★]
+  │  ├─ · addy-osmani/context-engineering  [2★]
   │  │  ├─ ○ mattpocock/edit-article  [3★]
   │  │  └─ ○ /tool-use
   │  ├─ · mattpocock/diagnose  [3★]
@@ -391,7 +391,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ ○ /extract-entities
   ├─ ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   ├─ ○ browser-use/browser-harness  [4★]
-  ├─ · mattpocock/setup-matt-pocock-skills  [3★]
+  ├─ · addy-osmani/context-engineering  [2★]
   │  ├─ ○ mattpocock/edit-article  [3★]
   │  └─ ○ /tool-use
   └─ ○ firecrawl/firecrawl-research-index  [2★]
@@ -584,7 +584,7 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ ████████/ticket-transfer
   ○ ████████/evidence-attestation
   ○ /few-shot-learning
-  ○ garrytan/gbrain-upgrade  [2★]
+  ○ /framework-upgrade
   ○ garrytan/google-loops  [2★]
   ○ ████████/financial-assistance
   ○ leonxlnx/imagegen-frontend-mobile  [2★]

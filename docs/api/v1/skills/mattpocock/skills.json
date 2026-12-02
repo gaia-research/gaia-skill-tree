@@ -15,11 +15,11 @@
     "contributor": "/api/v1/contributors/mattpocock.json",
     "list": "/api/v1/skills/index.json"
   },
-  "fusionScore": 374.36,
+  "fusionScore": 373.21,
   "fusionScoreVersion": "yggdrasil-iii-v1",
   "fusionBreakdown": {
-    "directCount": 36,
-    "transitiveCount": 86,
+    "directCount": 35,
+    "transitiveCount": 85,
     "maxDepth": 3,
     "nestedSuiteCount": 3
   },
@@ -300,6 +300,12 @@
       "previousValue": "v1.3.1",
       "newValue": "v1.3.2",
       "details": "synced from https://github.com/mattpocock/skills/releases/tag/v1.3.2"
+    },
+    {
+      "timestamp": "2026-12-02T04:39:03Z",
+      "action": "upstream_deprecated",
+      "contributor": "mbtiongson1",
+      "details": "Component mattpocock/setup-matt-pocock-skills permanently removed (not frozen) from this suite: migrated to unranked support piece 'setup-matt-pocock-skills'. Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
     }
   ],
   "links": {
@@ -324,7 +330,6 @@
     "mattpocock/productivity",
     "mattpocock/prototype",
     "mattpocock/research",
-    "mattpocock/setup-matt-pocock-skills",
     "mattpocock/tdd",
     "mattpocock/teach",
     "mattpocock/to-questionnaire",

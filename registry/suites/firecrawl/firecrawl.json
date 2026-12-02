@@ -10,7 +10,6 @@
     "firecrawl/firecrawl-build-scrape",
     "firecrawl/firecrawl-build-search",
     "firecrawl/firecrawl-build-interact",
-    "firecrawl/firecrawl-build-onboarding",
     "firecrawl/firecrawl-research-index"
   ],
   "createdAt": "2026-07-13",

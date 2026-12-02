@@ -7,7 +7,7 @@
       "level": "4★",
       "trustMagnitude": 171.92,
       "overallTrustGrade": "A",
-      "fusionScore": 280.0,
+      "fusionScore": 277.46,
       "contributor": "heygen-com",
       "type": "fusion",
       "branch": "suite",
@@ -33,7 +33,6 @@
         "heygen-com/music-to-video",
         "heygen-com/pr-to-video",
         "heygen-com/product-launch-video",
-        "heygen-com/remotion-to-hyperframes",
         "heygen-com/slideshow",
         "heygen-com/talking-head-recut"
       ]
@@ -311,24 +310,6 @@
       "genericSkillRef": "media-asset-orchestration"
     },
     {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "name": "Remotion To Hyperframes",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/remotion-to-hyperframes.json"
-      },
-      "genericSkillRef": "framework-upgrade",
-      "supportSkill": true
-    },
-    {
       "id": "heygen-com/slideshow",
       "name": "Slideshow",
       "level": "2★",
@@ -363,17 +344,17 @@
       "genericSkillRef": "video-composition"
     }
   ],
-  "namedSkillsCount": 20,
+  "namedSkillsCount": 19,
   "topSkill": {
     "id": "heygen-com/hyperframes",
     "level": "4★",
     "trustMagnitude": 171.92
   },
-  "prestigeScore": 1071.32,
+  "prestigeScore": 1021.42,
   "gradeDistribution": {
     "A": 1,
     "B": 12,
-    "C": 6,
+    "C": 5,
     "ungraded": 1
   },
   "_links": {

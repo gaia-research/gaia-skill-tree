@@ -292,15 +292,19 @@ def test_committed_runtime_and_edges_match_a_fresh_replay(store):
 # Arbor fails closed (registry/arbor/README.md, "Behavioural identity and
 # applicability"): a pinned subject whose canonical bytes changed behaviourally
 # becomes inapplicable, and its claims return only through a future governed
-# declaration. These two changes were ruled in #2527 and are the honest state:
+# declaration. These changes were ruled in #2527 and are the honest state:
 #   garrytan/cso                  HOLD-050: links.github pinned to a historical
 #                                 blob and the skill frozen.
 #   mattpocock/diagnosing-bugs    DEF-1: joined the engineering nested suite,
 #                                 so the build injects suiteRef.
+#   garrytan/gstack               HOLD-047 (founder ruling 2026-12-02): five
+#                                 components became unranked support pieces, so
+#                                 suiteComponents changed.
 # Keyed on the old pinned contentSha256 so no other subject or version slips in.
 BEHAVIOR_CHANGED_SUBJECTS = frozenset({
     ("garrytan/cso", "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc"),
     ("mattpocock/diagnosing-bugs", "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"),
+    ("garrytan/gstack", "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694"),
 })
 
 # Pinned subjects whose canonical record was removed by a founder ruling. The
@@ -309,11 +313,18 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
 # inapplicable. Nothing is deleted from the store.
 #   gaiabot/gaia-triage           HOLD-082 (#2527): `gaia dev rm`, not a skill;
 #                                 mbtiongson1/gaia-triage stays.
+#   firecrawl/firecrawl-build-onboarding
+#                                 HOLD-047 (#2527, founder ruling 2026-12-02):
+#                                 migrated to an unranked support piece of
+#                                 firecrawl/firecrawl-skills (`gaia dev support migrate`).
+#   garrytan/gstack-upgrade       HOLD-047: same, support piece of garrytan/gstack.
 #   gsd-build/gsd-ship            HOLD-037: `gaia dev rename` to open-gsd/gsd-ship.
 #                                 Declarations bind the exact old id; carrying the
 #                                 guidance needs a new declaration for the new id.
 REMOVED_SUBJECTS = frozenset({
     ("gaiabot/gaia-triage", "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9"),
+    ("firecrawl/firecrawl-build-onboarding", "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577"),
+    ("garrytan/gstack-upgrade", "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6"),
     ("gsd-build/gsd-ship", "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8"),
 })
 
@@ -328,7 +339,7 @@ def test_every_subject_is_pinned_and_seeded_subjects_have_a_baseline(store):
         subject = (runtime["subject"]["id"], runtime["subject"]["contentSha256"])
         if subject in BEHAVIOR_CHANGED_SUBJECTS:
             seenChanged.add(subject)
-            # Both ruled changes have landed (#2580, #2581): the old pins are
+            # The ruled changes have landed (#2580, #2581, HOLD-047): the old pins are
             # exactly inapplicable and behavior-changed. Nothing else passes.
             assert (applicability["applicable"], applicability["canonical"]) == (
                 False,
