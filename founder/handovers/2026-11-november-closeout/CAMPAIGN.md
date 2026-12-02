@@ -1534,3 +1534,18 @@ Lead reading: implemented in #2656 (`tests/fixtures/skillTreeLegacySchemaExcepti
 ### Tech-debt lane landed, 2026-12-03
 
 Sol implemented #2644, #2645 and #2646 in six child PRs; the Pi `reviewer` (Terra) reviewed each clean at its exact head, and the Lead merged them into `dev/november-2026-meta` with `--match-head-commit`: #2649 `b34b67603`, #2650 `503dd5f84`, #2651 `ba8257889`, #2652 `32618f0cf`, #2653 `ebdd7c575`, #2654 `f82d64473`. The Lead looked at the #2654 renders (contributor directory, Trust Ledger at 351, leaderboard at 349 graded): no layout change. #2644 and #2646 close when the release reaches `main`. #2645 stays open for the frozen `Manavarya09/design-extract` id and 13 legacy user-tree errors, which need the founder's approval to change. Ledger: `../../reports/november-closeout-2026-11/final-review/FINAL-REVIEW.md` § Tech-debt lane.
+
+### Founder message 2026-12-03 (Manila), verbatim — merge and release
+
+> I'll be afk. Continue with what I've directeed you to do end to end--no more questions, no more gates. Merge and deploy, full send, pypi release major /gaia-release and full closeout as mentioned in the initial brief.
+
+And, earlier the same day:
+
+> Message "Arbor Full Pipeline" tab who is in Fable using herdr once you are done with the November Closeout so it can just pick up from your latest commits and update itself/rebase. Then have it close your session. Thanks!
+
+### Phase D landed, 2026-12-02 UTC (2026-12-03 Manila)
+
+- #2556 merged to `main` at 20:40:53Z as `0f9042949` (`feat!:`, final head `abe32503d`, after #2663 fixed the one failing main-suite test). #2644, #2645 and #2646 closed by the merge message.
+- v10.0.0: release PR #2664 merged as `b2dffb8d7`; tag `v10.0.0` on `main`; GitHub Release Latest with `gaia-artifacts.tar.gz`; `gaia-cli` 10.0.0 on PyPI with a fresh bundled snapshot; manifests in lockstep; production verified (health 10.0.0, 351 named skills, 351 ledger rows, the 21 removed profile pages return 404).
+- DEF-3 landed through #2665 (superseding #2587) as `f8cab4a33`; patch release v10.0.1 (#2666, `7061a8db3`) is a canary prerelease, not on PyPI by convention. `GAIA_JEV_ENABLED=true` remains the founder's to set.
+- #1957 stays open for the founder (issue-hygiene writes are off). Detail: `../archive/EPIC2527_CLOSEOUT_2026-12-02.md`, section "Phase D: merge, release and production"; cost: section 8 of the cost report.

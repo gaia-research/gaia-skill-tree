@@ -23,9 +23,11 @@ How to read the figures: all usage was on flat-rate subscriptions or shared plan
 | Pre-merge: Pi lanes (lead, planner, worker, reviewer) | 3,075 | 12,314,403 | 994,710 | 389,075,726 | 0 | $68.29 (Pi logged $69.08) |
 | Pre-merge: Antigravity lanes | 1,235 | 23,091,913 | 2,074,029 | 213,942,190 | 0 | $70.81 (+6 unpriced steps) |
 | Pre-merge: Codex | 0 | | | | | $0.00 |
-| Final integration and review, from 2026-12-02T12:07:01Z (read at 13:38:35Z, still open, so a floor) | 2,288 | 4,590 | 2,027,061 | 395,906,899 | 10,694,171 | $131.18 |
-| Post-merge closeout | added after the merge | | | | | |
-| **Campaign-core total at the snapshot** | **16,804** | **35,432,448** | **12,094,274** | **3,133,454,943** | **44,318,707** | **$1,039.20** |
+| Final integration and review, from 2026-12-02T12:07:01Z, as read at 13:38:35Z (superseded below) | 2,288 | 4,590 | 2,027,061 | 395,906,899 | 10,694,171 | $131.18 |
+| Campaign-core total at the pre-merge snapshot (superseded below) | 16,804 | 35,432,448 | 12,094,274 | 3,133,454,943 | 44,318,707 | $1,039.20 |
+| Final integration and review, closed at the #2556 merge 2026-12-02T20:40:53Z (rerun snapshot 23:32:19Z) | 3,152 | 438,770 | 2,699,610 | 562,241,991 | 13,327,260 | $189.16 |
+| Post-merge closeout: merge, v10.0.0 and v10.0.1, production checks, DEF-3 (to 23:32:19Z, a floor) | 80 | 178 | 29,958 | 11,798,094 | 74,372 | $3.55 |
+| **Campaign-core total at the final snapshot** (1,111.77 with the tech-debt lane lead, Pi `01a23786`, 11.05, unattributed by the build) | **17,748** | **35,866,806** | **12,796,781** | **3,311,588,129** | **47,026,168** | **$1,100.72** |
 
 **Notes:**
 - **Coverage.** 1,529 transcript units were read across Claude Code, Pi, Antigravity and Codex, from 2026-11-01. Every call in that window is classed:

@@ -15,6 +15,24 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 > [Frontier ruling](GAIA_FRONTIER_RULING_2026-10-26.md), and the orchestrator rules.
 > **New pause/resume/recovery documents go in `founder/handovers/<initiative>/`.**
 
+## State Snapshot (2026-12-02 UTC, November 2026 Closeout — CLOSEOUT COMPLETE, v10.0.0 released)
+
+Supersedes the "TLDR" of the snapshot below: #2556 is merged and 10.0.0 is released.
+
+### TLDR
+- **#2556 merged** to `main` at 2026-12-02T20:40:53Z as `0f9042949` (`feat!:` message; final head `abe32503d`). #2644, #2645 and #2646 closed by the message.
+- **v10.0.0 released:** release PR #2664 merged as `b2dffb8d7`; tag `v10.0.0` on `main`; GitHub Release Latest with `gaia-artifacts.tar.gz`; `gaia-cli` 10.0.0 on PyPI with a fresh bundled snapshot (includes `support/components.json`); lockstep at 10.0.0; production verified.
+- **DEF-3 landed** through #2665 (superseding #2587), `f8cab4a33`; its patch release v10.0.1 (#2666) is a canary prerelease and not on PyPI, by the pipeline's patch convention.
+- **Founder actions left:** set `GAIA_JEV_ENABLED=true` when wanted; close #1957 (issue-hygiene writes are off); `trailhq/Trail-Code#581` old badge URL; the other open questions in `handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md`.
+- **Cost:** campaign-core 1,100.72 USD public-rate equivalent at the 23:32:19Z rerun (1,111.77 with the tech-debt lane lead); not a bill. `reports/november-closeout-2026-11/cost/COST-REPORT.md` section 8.
+- **Next orchestrator:** EPIC #2527 is closed. The Arbor I research campaign (#2660, draft into `main`) continues in its own session from `main` at or after `7061a8db3`.
+
+### Hazards learned in Phase D
+- A PR opened by the workflow token (the auto-release PR) starts no workflows; its required checks stay missing (`BLOCKED`) until a person closes and reopens it.
+- Pushes to a long-lived integration branch may not start `pull_request` runs on its PR to `main`; close and reopen the PR.
+- Finalize runs on the release PR's `closed` event, attached to the PR head SHA, not the merge SHA; the push run on the merge commit shows Finalize as skipped.
+- Every merge to `main` opens a release proposal. A default merge message makes a patch, and patch releases are canary prereleases with no PyPI publish.
+
 ## State Snapshot (2026-12-02, November 2026 Closeout — final integration ready for founder merge gate)
 
 Covers everything since the previous snapshot (2026-11-26, Phase I paused). Nothing below says PR #2556 is merged; the merge, the version and the release are the founder's decision.
