@@ -1722,16 +1722,17 @@ class TrustCalibrationDriftSensor:
         else; founder ruling F2 says it never earns an automatic 3★.
         """
 
-        from gaia_cli.trustMagnitude import _isSuiteRootRepositoryEvidence
+        from gaia_cli.trustMagnitude import _isSuiteRootRepositoryEvidence, componentSuiteRef
 
-        if not isinstance(skill.get("suiteRef"), str):
+        suiteRef = componentSuiteRef(skill, context)
+        if suiteRef is None:
             return False
         scoring = [
             row
             for row, score in computeRowArtifactScores(skill, context, benchmarkCatalog=catalog)
             if not row.get("_autoDerived") and score > 0
         ]
-        return bool(scoring) and all(_isSuiteRootRepositoryEvidence(row, skill) for row in scoring)
+        return bool(scoring) and all(_isSuiteRootRepositoryEvidence(row, skill, suiteRef) for row in scoring)
 
     def _driftState(
         self,
