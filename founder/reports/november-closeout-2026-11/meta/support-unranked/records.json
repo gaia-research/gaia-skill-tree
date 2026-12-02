@@ -1,0 +1,122 @@
+[
+  {
+    "id": "garrytan/gbrain-upgrade",
+    "level": "2★",
+    "trustMagnitude": 49.9,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "framework-upgrade",
+    "suiteRef": "garrytan/gbrain",
+    "supportSkill": true,
+    "evidenceRows": 1,
+    "timelineEvents": 6,
+    "linksGithub": "https://github.com/garrytan/gbrain/blob/v0.60.474.0/skills/gbrain-upgrade/SKILL.md"
+  },
+  {
+    "id": "heygen-com/remotion-to-hyperframes",
+    "level": "2★",
+    "trustMagnitude": 49.9,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "framework-upgrade",
+    "suiteRef": "heygen-com/hyperframes",
+    "supportSkill": true,
+    "evidenceRows": 2,
+    "timelineEvents": 14,
+    "linksGithub": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md"
+  },
+  {
+    "id": "garrytan/gstack-upgrade",
+    "level": "2★",
+    "trustMagnitude": 36.0,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "workspace-automation",
+    "suiteRef": "garrytan/gstack",
+    "supportSkill": false,
+    "evidenceRows": 1,
+    "timelineEvents": 7,
+    "linksGithub": "https://github.com/garrytan/gstack/blob/main/gstack-upgrade/SKILL.md"
+  },
+  {
+    "id": "garrytan/setup-gbrain",
+    "level": "2★",
+    "trustMagnitude": 36.0,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "knowledge-management",
+    "suiteRef": "garrytan/gstack",
+    "supportSkill": false,
+    "evidenceRows": 1,
+    "timelineEvents": 7,
+    "linksGithub": "https://github.com/garrytan/gstack/blob/main/setup-gbrain/SKILL.md"
+  },
+  {
+    "id": "garrytan/sync-gbrain",
+    "level": "2★",
+    "trustMagnitude": 36.0,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "knowledge-management",
+    "suiteRef": "garrytan/gstack",
+    "supportSkill": false,
+    "evidenceRows": 1,
+    "timelineEvents": 7,
+    "linksGithub": "https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md"
+  },
+  {
+    "id": "garrytan/setup-browser-cookies",
+    "level": "2★",
+    "trustMagnitude": 36.0,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "browser-control",
+    "suiteRef": "garrytan/gstack",
+    "supportSkill": false,
+    "evidenceRows": 1,
+    "timelineEvents": 7,
+    "linksGithub": "https://github.com/garrytan/gstack/blob/main/setup-browser-cookies/SKILL.md"
+  },
+  {
+    "id": "garrytan/setup-deploy",
+    "level": "2★",
+    "trustMagnitude": 36.0,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "deployment-automation",
+    "suiteRef": "garrytan/gstack",
+    "supportSkill": false,
+    "evidenceRows": 1,
+    "timelineEvents": 7,
+    "linksGithub": "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
+  },
+  {
+    "id": "mattpocock/setup-matt-pocock-skills",
+    "level": "3★",
+    "trustMagnitude": 56.21,
+    "overallTrustGrade": "B",
+    "genericSkillRef": "agent-environment-setup",
+    "suiteRef": "mattpocock/skills",
+    "supportSkill": false,
+    "evidenceRows": 3,
+    "timelineEvents": 10,
+    "linksGithub": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills"
+  },
+  {
+    "id": "firecrawl/firecrawl-build-onboarding",
+    "level": "2★",
+    "trustMagnitude": 49.9,
+    "overallTrustGrade": "C",
+    "genericSkillRef": "agent-environment-setup",
+    "suiteRef": "firecrawl/firecrawl-skills",
+    "supportSkill": false,
+    "evidenceRows": 2,
+    "timelineEvents": 13,
+    "linksGithub": "https://github.com/firecrawl/skills/blob/main/skills/build/firecrawl-build-onboarding/SKILL.md"
+  },
+  {
+    "id": "remotion-dev/remotion-upgrade",
+    "level": "1★",
+    "trustMagnitude": 0.0,
+    "overallTrustGrade": "ungraded",
+    "genericSkillRef": "framework-upgrade",
+    "suiteRef": "remotion-dev/remotion-best-practices",
+    "supportSkill": true,
+    "evidenceRows": 0,
+    "timelineEvents": 4,
+    "linksGithub": null
+  }
+]

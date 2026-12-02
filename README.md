@@ -58,7 +58,7 @@ So that means, its the developers who make skills maintaining this. I have a tho
 ◆ mattpocock/skills  [5★]
   ├─ ○ mattpocock/domain-modeling  [2★]
   ├─ · mattpocock/engineering  [4★]
-  │  ├─ · mattpocock/setup-matt-pocock-skills  [3★]
+  │  ├─ · addy-osmani/context-engineering  [2★]
   │  │  ├─ ○ mattpocock/edit-article  [3★]
   │  │  └─ ○ /tool-use
   │  ├─ · mattpocock/diagnose  [3★]

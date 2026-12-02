@@ -115,6 +115,12 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-02T04:38:57Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-deploy' attached (unranked; formerly named skill garrytan/setup-deploy,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
 trustMagnitude: 49.9
 overallTrustGrade: C
 apexGateStatus:
