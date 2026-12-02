@@ -1,6 +1,188 @@
 {
-  "generatedAt": "2026-11-24T04:26:23Z",
+  "generatedAt": "2026-12-02T20:42:48Z",
   "skills": [
+    {
+      "id": "k-dense-ai/torch-geometric",
+      "name": "Torch Geometric Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-01T09:09:20Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/pymc",
+      "name": "PyMC Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 120.0,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-01T09:09:10Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/deepchem",
+      "name": "DeepChem Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-12-01T09:09:01Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/deepchem.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/transformers",
+      "name": "Transformers Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-01T07:45:15Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/transformers.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/stable-baselines3",
+      "name": "Stable Baselines3 Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-01T07:45:07Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/stable-baselines3.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/scanpy",
+      "name": "Scanpy Prompt Wrapper",
+      "level": "3★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-12-01T07:44:58Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/scanpy.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/qiskit",
+      "name": "Qiskit Prompt Wrapper",
+      "level": "2★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 48.96,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-01T07:44:47Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "k-dense-ai/pytorch-lightning",
+      "name": "PyTorch Lightning Prompt Wrapper",
+      "level": "2★",
+      "contributor": "k-dense-ai",
+      "trustMagnitude": 41.0,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-12-01T07:44:38Z",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pytorch-lightning.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "xquik-dev/hermes-tweet",
+      "name": "Hermes Tweet",
+      "level": "2★",
+      "contributor": "xquik-dev",
+      "trustMagnitude": 42.47,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-11-29T20:19:43Z",
+      "_links": {
+        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "martin-stepanoski/nielsen-heuristics-audit",
+      "name": "Nielsen Heuristics Audit",
+      "level": "2★",
+      "contributor": "martin-stepanoski",
+      "trustMagnitude": 31.93,
+      "overallTrustGrade": "C",
+      "ascendedAt": "2026-11-24T10:30:38Z",
+      "_links": {
+        "self": "/api/v1/skills/martin-stepanoski/nielsen-heuristics-audit.json"
+      },
+      "previousLevel": "1★"
+    },
+    {
+      "id": "mattpocock/tdd",
+      "name": "TDD",
+      "level": "3★",
+      "contributor": "mattpocock",
+      "trustMagnitude": 50.0,
+      "overallTrustGrade": "B",
+      "ascendedAt": "2026-11-24T10:30:24Z",
+      "_links": {
+        "self": "/api/v1/skills/mattpocock/tdd.json"
+      },
+      "previousLevel": "2★"
+    },
+    {
+      "id": "browser-use/browser-harness",
+      "name": "Browser Harness",
+      "level": "4★",
+      "contributor": "browser-use",
+      "trustMagnitude": 118.59,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-11-24T10:30:10Z",
+      "_links": {
+        "self": "/api/v1/skills/browser-use/browser-harness.json"
+      },
+      "previousLevel": "3★"
+    },
+    {
+      "id": "zhaoxuya520/reverse-skill",
+      "name": "reverse-skill-router",
+      "level": "4★",
+      "contributor": "zhaoxuya520",
+      "trustMagnitude": 127.37,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-11-24T10:29:49Z",
+      "_links": {
+        "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
+      },
+      "previousLevel": "2★"
+    },
+    {
+      "id": "panniantong/agent-reach",
+      "name": "Agent Reach",
+      "level": "4★",
+      "contributor": "panniantong",
+      "trustMagnitude": 260.83,
+      "overallTrustGrade": "A",
+      "ascendedAt": "2026-11-24T10:29:23Z",
+      "_links": {
+        "self": "/api/v1/skills/panniantong/agent-reach.json"
+      },
+      "previousLevel": "3★"
+    },
     {
       "id": "t3dotgg/modernize",
       "name": "modernize",
@@ -208,184 +390,6 @@
         "self": "/api/v1/skills/emilkowalski/prototype.json"
       },
       "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/mobile-native",
-      "name": "mobile-native",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T08:20:23Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/mobile-native.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/break-ui",
-      "name": "break-ui",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T08:20:10Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/break-ui.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/animation-performance",
-      "name": "animation-performance",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T07:17:59Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animation-performance.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "anthropics/creating-financial-models",
-      "name": "creating-financial-models",
-      "level": "4★",
-      "contributor": "anthropics",
-      "trustMagnitude": 127.83,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-08T07:17:47Z",
-      "_links": {
-        "self": "/api/v1/skills/anthropics/creating-financial-models.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/improve-animations",
-      "name": "improve-animations",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-07T20:29:22Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/improve-animations.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/find-animation-opportunities",
-      "name": "find-animation-opportunities",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-07T20:28:41Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/find-animation-opportunities.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/animate",
-      "name": "animate",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-07T20:28:29Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animate.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "emilkowalski/animate-expo",
-      "name": "animate-expo",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-07T20:27:29Z",
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animate-expo.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "cathrynlavery/diagram-design",
-      "name": "diagram-design",
-      "level": "4★",
-      "contributor": "cathrynlavery",
-      "trustMagnitude": 132.67,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-11-07T20:27:24Z",
-      "_links": {
-        "self": "/api/v1/skills/cathrynlavery/diagram-design.json"
-      },
-      "previousLevel": "2★"
-    },
-    {
-      "id": "latent-spaces/brag",
-      "name": "brag",
-      "level": "4★",
-      "contributor": "latent-spaces",
-      "trustMagnitude": 144.54,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:39:48Z",
-      "_links": {
-        "self": "/api/v1/skills/latent-spaces/brag.json"
-      },
-      "previousLevel": "3★"
-    },
-    {
-      "id": "dietrichgebert/ponytail",
-      "name": "Ponytail",
-      "level": "4★",
-      "contributor": "dietrichgebert",
-      "trustMagnitude": 225.42,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:54Z",
-      "_links": {
-        "self": "/api/v1/skills/dietrichgebert/ponytail.json"
-      }
-    },
-    {
-      "id": "ayghri/i-have-adhd",
-      "name": "I Have ADHD",
-      "level": "4★",
-      "contributor": "ayghri",
-      "trustMagnitude": 130.23,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:52Z",
-      "_links": {
-        "self": "/api/v1/skills/ayghri/i-have-adhd.json"
-      }
-    },
-    {
-      "id": "addy-osmani/code-simplification",
-      "name": "Code Simplification",
-      "level": "4★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 189.9,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:49Z",
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/code-simplification.json"
-      }
-    },
-    {
-      "id": "vercel-labs/vercel-react-best-practices",
-      "name": "Vercel React Best Practices",
-      "level": "4★",
-      "contributor": "vercel-labs",
-      "trustMagnitude": 163.19,
-      "overallTrustGrade": "A",
-      "ascendedAt": "2026-10-29T16:34:47Z",
-      "_links": {
-        "self": "/api/v1/skills/vercel-labs/vercel-react-best-practices.json"
-      }
     }
   ],
   "_links": {

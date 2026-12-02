@@ -4,7 +4,7 @@ title: "Knowledge Graph Construction"
 description: "Extracts entities and relations from unstructured text, resolves co-references, and assembles them into a queryable graph structure with typed edges."
 resource: "https://gaiaskilltree.com/codex.html#knowledge-graph-build"
 tags: ["gaia-skill-tree", "fusion-skill"]
-timestamp: "2026-07-16T00:00:00Z"
+timestamp: "2026-11-28T00:00:00Z"
 ---
 
 # Knowledge Graph Construction
