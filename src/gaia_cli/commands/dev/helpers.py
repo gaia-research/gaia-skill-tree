@@ -849,8 +849,12 @@ def _find_named_file(named_dir, skill_id):
 
 
 def namedFrozenIds(registry_path) -> frozenset[str]:
-    """Every frozen named skill id, by the one suite-aware frozen definition."""
-    from gaia_cli.frozen import frozenIds
+    """Every frozen named skill id, by the one suite-aware frozen definition.
+
+    Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
+    a member frozen only through a manifest is refused here too (S1-F2).
+    """
+    from gaia_cli.frozen import registryFrozenIds
 
     named_dir = Path(named_skills_dir(registry_path))
     metas = []
@@ -861,7 +865,7 @@ def namedFrozenIds(registry_path) -> frozenset[str]:
             continue
         if isinstance(meta, dict) and meta.get("id"):
             metas.append(meta)
-    return frozenset(frozenIds(metas))
+    return frozenset(registryFrozenIds(metas, registry_path))
 
 
 def preflightNamedSkillMutable(registry_path, skill_id: str, *, knownFrozen: frozenset[str] | None = None) -> None:

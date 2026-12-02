@@ -327,7 +327,8 @@ All commands default to **local-first** output (user's own skill levels, detecte
 
 All mutating `gaia dev` subcommands (add, merge, split, rename, calibrate, evidence,
 rm-evidence, link, reclassify, update-named, add-nested-suite-members, remove-nested-suite-members,
-lineage, timeline, timeline-resort, rm, verify, challenge, build) require
+lineage, support migrate, support add, support rm, timeline, timeline-resort, rm, verify, challenge,
+build) require
 **Verifier authorization**.  Read-only subcommands (`list`, `audit`, `diff`) and all
 player-facing commands (`gaia fuse`, `gaia scan`, `gaia push`) are
 **never** gated.

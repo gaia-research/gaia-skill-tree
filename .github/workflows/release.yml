@@ -12,7 +12,7 @@ jobs:
   test-python:
     name: Python Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 

@@ -33,7 +33,7 @@ SRC = REPO_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from gaia_cli.frozen import frozenIds, frozenLock  # noqa: E402
+from gaia_cli.frozen import frozenLock, registryFrozenIds  # noqa: E402
 from gaia_cli.fusionScore import fusionScoreProjection  # noqa: E402
 from gaia_cli.registryMaps import buildMergedSkillMap  # noqa: E402
 from gaia_cli.trustMagnitude import (  # noqa: E402
@@ -291,7 +291,8 @@ def appraise_skill(
             # Frozen skills publish their locked TM/grade (gaia_cli.frozen); the
             # fresh recomputation is reported alongside, never as the standing.
             frozenFields: dict[str, Any] = {}
-            if named_dict.get("id") in frozenIds([*named_map.values(), named_dict]):
+            # Manifest custody edges count, as in the generated index (S1-F2).
+            if named_dict.get("id") in registryFrozenIds([*named_map.values(), named_dict], REPO_ROOT):
                 lock = frozenLock(named_dict)
                 if lock is None:
                     return {

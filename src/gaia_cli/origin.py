@@ -152,9 +152,36 @@ def awakenedRecords(registryPath=".") -> dict[str, dict]:
     return out
 
 
+def carryManifests(source, entries: dict) -> dict:
+    """``entries`` as a map that keeps ``source``'s suite manifests and custody edges.
+
+    The Trust Magnitude engine finds manifest-only suite components through the
+    ``suiteManifests`` attribute of ``registryMaps.MergedSkillMap``; a plain dict
+    copy drops it and lets such a component escape the 49.9 cap on the Origin
+    path (S1-F1). ``custodyEdges`` carries the manifest frozen custody (S1-F2).
+    """
+    from gaia_cli.registryMaps import MergedSkillMap
+
+    carried = MergedSkillMap(entries)
+    carried.suiteManifests = getattr(source, "suiteManifests", None) or {}
+    edges = getattr(source, "custodyEdges", None)
+    if edges is not None:
+        carried.custodyEdges = edges
+    return carried
+
+
 def contenderPool(registryPath, mergedMap: dict) -> dict:
-    """``mergedMap`` plus awakened records for complete frozen-state context."""
-    return {**awakenedRecords(registryPath), **(mergedMap or {})}
+    """``mergedMap`` plus awakened records for complete frozen-state context.
+
+    The pool keeps ``mergedMap``'s suite manifests and carries the registry's
+    manifest custody edges, so Origin sees the same capped TM and the same
+    frozen set as the index.
+    """
+    from gaia_cli.frozen import manifestCustodyEdges
+
+    pool = carryManifests(mergedMap, {**awakenedRecords(registryPath), **(mergedMap or {})})
+    pool.custodyEdges = manifestCustodyEdges(registryPath)
+    return pool
 
 
 def contenderMerit(entry: dict, mergedMap: dict, frozen: set[str], level=None) -> tuple[int, float]:
@@ -175,7 +202,9 @@ def contenderMerit(entry: dict, mergedMap: dict, frozen: set[str], level=None) -
 
 def _trustMap(pool: dict) -> dict:
     """The Trust Magnitude map: the pool without awakened records (as buildMergedSkillMap)."""
-    return {k: v for k, v in (pool or {}).items() if not (isinstance(v, dict) and v.get("status") == "awakened")}
+    return carryManifests(pool, {
+        k: v for k, v in (pool or {}).items() if not (isinstance(v, dict) and v.get("status") == "awakened")
+    })
 
 
 def bucketContenders(bucketRef: str, pool: dict) -> list[dict]:
@@ -189,7 +218,7 @@ def _frozenIn(pool: dict) -> set[str]:
         e for e in (pool or {}).values()
         if _isContender(e) or (isinstance(e, dict) and e.get("contributor"))
     ]
-    frozen = frozenIds(values)
+    frozen = frozenIds(values, extraComponents=getattr(pool, "custodyEdges", None))
     requireFrozenLocks(values, frozen)
     return frozen
 
@@ -221,7 +250,7 @@ def holdsBucketOrigin(named: dict, pool: Optional[dict] = None, level=None) -> b
     sid = named.get("id")
     if not ref or not sid:
         return False
-    pool = dict(pool or {})
+    pool = carryManifests(pool, dict(pool or {}))
     pool[sid] = {**pool.get(sid, {}), **named}
     overrides = {sid: level} if level is not None else None
     return sid in bucketHolders(ref, pool, overrides)

@@ -363,7 +363,9 @@ def _historical_attribution_names(
         ) from exc
 
 
-def verify_latest_sample(pins: Sequence[tuple[int, int]], workflow: str, repository: str, gh: Gh) -> None:
+def verify_latest_sample(
+    pins: Sequence[tuple[int, int]], workflow: str, repository: str, gh: Gh
+) -> dict[tuple[int, int], str]:
     """Prove that the pinned runs are exactly the latest completed sample, now.
 
     The pins are never trusted as a sample. The current latest RUN_SAMPLE completed
@@ -372,9 +374,13 @@ def verify_latest_sample(pins: Sequence[tuple[int, int]], workflow: str, reposit
     attempt, or a newer run that completed after the build sampled) raises
     SampleMismatch: the recompute stops rather than accept a sample it cannot prove
     is the latest, and a fresh build takes a fresh sample.
+
+    Returns the headSha the same run list reported for each pinned (run id,
+    attempt), so the pinned build needs no per-run lookup.
     """
 
-    latest = sample_runs(workflow, repository, gh, limit=RUN_SAMPLE)
+    listed = sample_runs_with_sha(workflow, repository, gh, limit=RUN_SAMPLE)
+    latest = [(run_id, attempt) for run_id, attempt, _ in listed]
     if not latest:
         raise HistoryUnavailable("the workflow has no completed runs; history cannot be read")
     if set(latest) != set(pins) or len(pins) != len(latest):
@@ -383,6 +389,7 @@ def verify_latest_sample(pins: Sequence[tuple[int, int]], workflow: str, reposit
             f"pinned runs are not the latest {RUN_SAMPLE} completed runs "
             f"({len(newer)} listed run(s) absent from the pins, e.g. {newer[:3]})"
         )
+    return {(run_id, attempt): head_sha for run_id, attempt, head_sha in listed}
 
 
 def run_jobs(run_id: int, attempt: int, repository: str, gh: Gh) -> list[dict[str, Any]]:
@@ -452,13 +459,18 @@ def build_document(
     *,
     repository: str = DEFAULT_REPOSITORY,
     pins: Sequence[tuple[int, int]] | None = None,
+    pinShas: Mapping[tuple[int, int], str] | None = None,
     gh: Gh = run_gh,
 ) -> dict[str, Any]:
-    """The canonical rows document for one job, or raise."""
+    """The canonical rows document for one job, or raise.
+
+    ``pinShas`` (from :func:`verify_latest_sample`) supplies the pinned runs' headSha;
+    a pin without one is looked up per run.
+    """
 
     key, names = resolve_job(workflow_text, job)
     sampled_with_sha: list[tuple[int, int, str | None]] = (
-        [(run_id, attempt, None) for run_id, attempt in pins]
+        [(run_id, attempt, (pinShas or {}).get((run_id, attempt))) for run_id, attempt in pins]
         if pins is not None
         else [(run_id, attempt, head_sha) for run_id, attempt, head_sha in sample_runs_with_sha(workflow, repository, gh)]
     )
@@ -577,10 +589,10 @@ def fetch_main(args: Any, *, cwd: Path | None = None, gh: Gh = run_gh) -> int:
             raise HistoryRefused(f"{workflow} does not exist in this checkout")
         out = check_out_path(Path(args.out), checkout)
         pins = parse_run_ids(args.run_ids) if args.run_ids else None
-        if pins is not None:
-            verify_latest_sample(pins, workflow, args.repo, gh)
+        pinShas = verify_latest_sample(pins, workflow, args.repo, gh) if pins is not None else None
         document = build_document(
-            workflow, path.read_text(encoding="utf-8"), args.job, repository=args.repo, pins=pins, gh=gh
+            workflow, path.read_text(encoding="utf-8"), args.job, repository=args.repo, pins=pins,
+            pinShas=pinShas, gh=gh,
         )
     except HistoryRefused as exc:
         print(f"refused: {exc}")

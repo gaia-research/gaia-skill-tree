@@ -236,6 +236,54 @@ def test_aliases_follow_rename_chains_and_never_shadow_a_live_id():
     assert renamedFrom({"action": "rename", "details": "Renamed from skill-old to skill-new"}) is None
 
 
+def test_aliases_cover_reattributions_and_legacy_note_logged_renames():
+    """S3-F1: "Reattributed from" rename events and legacy note-logged renames alias too."""
+    entries = [
+        {"id": "balukosuri/autoresearch-universal", "timeline": [
+            {"action": "rename", "details": "Renamed from karpathy/autoresearch to karpathy/autoresearch-universal"},
+            {"action": "rename",
+             "details": "Reattributed from karpathy/autoresearch-universal to balukosuri/autoresearch-universal"},
+        ]},
+        {"id": "firecrawl/firecrawl-build-scrape", "timeline": [
+            {"action": "note", "details": "Renamed from firecrawl/web-scrape-integration to "
+                                          "firecrawl/firecrawl-build-scrape — aligned to official naming"},
+            # A note about another record, a mid-sentence mention and a non-anchored form never alias.
+            {"action": "note", "details": "Renamed from other/old to other/new"},
+            {"action": "note", "details": "See: Renamed from firecrawl/free to firecrawl/firecrawl-build-scrape"},
+            {"action": "note", "details": "Renamed named skill from firecrawl/wordy to firecrawl/firecrawl-build-scrape"},
+            {"action": "note", "details": "Reattributed from firecrawl/credit to firecrawl/firecrawl-build-scrape"},
+        ]},
+        {"id": "a/live", "timeline": []},
+        {"id": "b/one", "timeline": [{"action": "note", "details": "Renamed from a/live to b/one"}]},
+        {"id": "c/one", "timeline": [{"action": "note", "details": "Renamed from z/twice to c/one"}]},
+        {"id": "c/two", "timeline": [{"action": "rename", "details": "Reattributed from z/twice to c/two"}]},
+    ]
+    assert buildAliases(entries) == {
+        "firecrawl/web-scrape-integration": "firecrawl/firecrawl-build-scrape",
+        "karpathy/autoresearch": "balukosuri/autoresearch-universal",
+        "karpathy/autoresearch-universal": "balukosuri/autoresearch-universal",
+    }
+    from gaia_cli.identityAliases import reusedIds
+
+    assert reusedIds(entries) == ["a/live"]
+    # Alone, a note event never counts: it needs the record's ids to check its target.
+    assert renamedFrom({"action": "note", "details": "Renamed from a/b to c/d"}) is None
+    assert renamedFrom({"action": "note", "details": "Renamed from a/b to c/d"}, {"c/d"}) == "a/b"
+
+
+def test_published_aliases_include_the_historical_id_changes():
+    published = json.loads((REPO / "docs" / "graph" / "named" / "index.json").read_text(encoding="utf-8"))
+    aliases = published.get("aliases") or {}
+    for old, current in {
+        "karpathy/autoresearch-universal": "balukosuri/autoresearch-universal",
+        "firecrawl/academic-literature-retrieval": "firecrawl/firecrawl-research-index",
+        "firecrawl/web-search-integration": "firecrawl/firecrawl-build-search",
+        "firecrawl/browser-interaction-integration": "firecrawl/firecrawl-build-interact",
+        "firecrawl/web-scrape-integration": "firecrawl/firecrawl-build-scrape",
+    }.items():
+        assert aliases.get(old) == current, old
+
+
 def loadGenerator():
     sys.path.insert(0, str(REPO / "scripts"))
     spec = importlib.util.spec_from_file_location("generateNamedIndexAliasTest", REPO / "scripts" / "generateNamedIndex.py")

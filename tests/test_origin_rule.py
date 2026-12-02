@@ -309,6 +309,7 @@ _FORBIDDEN = [
     r"Origin on a node in the generic parent's prerequisites",
     r"first published the technique",
     r"--origin true",
+    r"Support skills never lead a bucket",  # retired supportSkill mark (S1-F3)
 ]
 
 
