@@ -20,9 +20,10 @@
       "source": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md",
       "evaluator": "codex",
       "date": "2026-05-10",
-      "notes": "Anthropic mcp-builder skill gives a reproducible guide for building high-quality MCP servers in Python FastMCP or the Node/TypeScript MCP SDK. (backfilled — class-to-type migration)",
-      "type": "repo",
-      "trustNumber": 70.0
+      "notes": "Anthropic mcp-builder skill gives a reproducible guide for building structured MCP servers in Python FastMCP or the Node/TypeScript MCP SDK. (backfilled — class-to-type migration)",
+      "type": "repo-own",
+      "trustNumber": 70.0,
+      "grade": "B"
     },
     {
       "class": "B",
@@ -48,7 +49,7 @@
   ],
   "status": "provisional",
   "createdAt": "2026-05-10",
-  "updatedAt": "2026-07-16",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -82,6 +83,12 @@
       "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
       "metaEpoch": "yggdrasil-ii",
       "migrationBatch": "yggdrasil-ii@2026-07-16"
+    },
+    {
+      "timestamp": "2026-11-27T20:51:07Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md; changed grade, notes, type (grade: ungraded → B)"
     }
   ]
 }

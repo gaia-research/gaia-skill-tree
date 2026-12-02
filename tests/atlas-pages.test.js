@@ -120,9 +120,115 @@ test('Home is built from live data and withholds subjects that are not yet named
   hidden.forEach((id) => assert.ok(!(out.top + out.bottom).includes(id), id + ' must not be shown'));
 });
 
+// Founder ruling 2026-12-01: the Tree Explorer's drag turns the tree the way Yggdrasil in 3D reads,
+// and its wheel zooms on the 3D view's curve. The dossier's small tree keeps the older turn.
+test('the Tree Explorer drag and wheel follow Yggdrasil in 3D', () => {
+  const S = context(['atlas-scene.js']).GaiaAtlasScene;
+  const start = { yaw: 0, pitch: 0.08 };
+  const right = S.dragPose('explore', start, 100, 0);
+  const down = S.dragPose('explore', start, 0, 50);
+  assert.ok(right.yaw < 0, 'explore: dragging right turns the yaw negative');
+  assert.strictEqual(right.pitch, 0.08, 'a level drag leaves the pitch alone');
+  assert.ok(down.pitch > 0.08, 'explore: dragging down raises the pitch');
+  assert.strictEqual(S.dragPose('explore', start, 0, 5000).pitch, 0.5, 'pitch stays inside its range');
+  assert.strictEqual(S.dragPose('explore', start, 0, -5000).pitch, -0.35);
+  const mini = S.dragPose('mini', start, 100, 50);
+  assert.ok(mini.yaw > 0 && mini.pitch < 0.08, 'the dossier tree keeps the previous turn');
+  // Wheel: down moves away, up moves closer, in proportion to the delta, inside 0.6 to 3.
+  assert.ok(S.wheelZoom(1, 100) < 1 && S.wheelZoom(1, -100) > 1);
+  assert.ok(Math.abs(S.wheelZoom(1, 4) - 1) < Math.abs(S.wheelZoom(1, 40) - 1), 'a small delta zooms less');
+  assert.strictEqual(S.wheelZoom(1, 60), S.wheelZoom(1, 600), 'one event moves at most one step');
+  assert.strictEqual(S.wheelZoom(0.61, 1000), 0.6);
+  assert.strictEqual(S.wheelZoom(2.99, -1000), 3);
+});
+
 test('the committed pages match a fresh build', () => {
   const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/atlas/prerender.mjs'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(result.status, 0, result.stdout + result.stderr);
+});
+
+// Review N2 (#2615/#2617): a link published before a rename (#explorer/<old>, report.html?id=<old>)
+// resolves through the named index's `aliases` to the current record. A link-target fix only.
+function aliasFiles() {
+  return {
+    'graph/gaia.json': { skills: [{ id: 'one', name: 'One' }] },
+    'graph/named/index.json': {
+      buckets: { one: [{ id: 'newco/tool', contributor: 'newco', level: '3★', genericSkillRef: 'one', title: 'Tool' }] },
+      aliases: { 'oldco/tool': 'newco/tool', 'oldco/gone': 'nobody/missing' },
+    },
+    'api/v1/leaderboard.json': { rows: [] },
+    'graph/arbor/runtime/index.json': { subjects: [] },
+    'graph/arbor/edges.json': { edges: [] },
+  };
+}
+
+function captureViews(files, globals) {
+  const sandbox = context(['atlas-core.js'], { files: files, globals: globals });
+  const views = {};
+  const core = sandbox.GaiaAtlas;  // frozen: page scripts get a copy whose define records the view
+  sandbox.GaiaAtlas = Object.assign({}, core, { define(name, view) { views[name] = view; return core.define(name, view); } });
+  return { sandbox, views };
+}
+
+test('legacy ids resolve through the published aliases, and only to a current record', async () => {
+  const A = context(['atlas-core.js'], { files: aliasFiles() }).GaiaAtlas;
+  const reg = await A.registry();
+  assert.strictEqual(reg.resolveId('oldco/tool'), 'newco/tool');
+  assert.strictEqual(reg.resolveId('newco/tool'), 'newco/tool');
+  assert.strictEqual(reg.resolveId('oldco/gone'), 'oldco/gone', 'an alias to no current record is ignored');
+});
+
+test('an #explorer deep link to a renamed skill opens the current dossier', async () => {
+  let replaced = '';
+  const { sandbox, views } = captureViews(aliasFiles(), {
+    location: { hash: '#explorer/oldco/tool', href: 'https://example.test/named/#explorer/oldco/tool', search: '',
+                replace(url) { replaced = url; } },
+  });
+  vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', 'atlas-skills.js'), 'utf8'), sandbox, { filename: 'atlas-skills.js' });
+  const state = views.skills.state(await views.skills.load());
+  views.skills.mounted({ state: state, set() {}, el: null });
+  assert.ok(replaced.endsWith('named/report.html?id=newco%2Ftool'), replaced);
+});
+
+test('report.html?id=<old id> loads the renamed skill', async () => {
+  const { sandbox, views } = captureViews(aliasFiles(), {
+    location: { hash: '', href: 'https://example.test/named/report.html?id=oldco%2Ftool', search: '?id=oldco%2Ftool' },
+    URLSearchParams,
+  });
+  vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', 'atlas-dossier.js'), 'utf8'), sandbox, { filename: 'atlas-dossier.js' });
+  const state = await views.dossier.load();
+  assert.ok(state.skill, 'the dossier finds a skill');
+  assert.strictEqual(state.skill.id, 'newco/tool');
+});
+
+test('the dossier counts admission reviews filed under an old id, never under a reused one', async () => {
+  const files = aliasFiles();
+  files['graph/named/index.json'] = {
+    buckets: { one: [
+      { id: 'newco/tool', contributor: 'newco', level: '3★', genericSkillRef: 'one', title: 'Tool' },
+      { id: 'reused/id', contributor: 'reused', level: '3★', genericSkillRef: 'one', title: 'Reused' },
+    ] },
+    aliases: { 'oldco/tool': 'newco/tool' },
+    reusedIds: ['reused/id'],
+  };
+  const challenge = {
+    projection: { status: 'verified', subjects: [] },
+    reviews: { reviews: [{ subjectId: 'oldco/tool' }, { subjectId: 'newco/tool' }, { subjectId: 'reused/id' }] },
+  };
+  async function line(search) {
+    const { sandbox, views } = captureViews(files, {
+      location: { hash: '', href: 'https://example.test/named/report.html' + search, search: search },
+      URLSearchParams,
+    });
+    ['evidence-provenance.js', 'atlas-dossier.js'].forEach((name) => vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', name), 'utf8'), sandbox, { filename: name }));
+    const state = views.dossier.state(await views.dossier.load());
+    state.challenge = challenge;
+    return views.dossier.render(state, { world: 'yggdrasil', state: state }).text;
+  }
+  const renamed = await line('?id=newco%2Ftool');
+  assert.ok(renamed.includes('2 admission review records on file'), 'the old-id review joins the renamed record');
+  const reused = await line('?id=reused%2Fid');
+  assert.ok(!reused.includes('admission review record'), 'a reused id carries no review');
 });
 
 test('edgeEvidence reads observations and the governed reading from the projection only', () => {

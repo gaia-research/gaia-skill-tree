@@ -2,14 +2,14 @@
   "id": "panniantong/agent-reach",
   "name": "Agent Reach",
   "contributor": "panniantong",
-  "level": "3★",
+  "level": "4★",
   "type": "basic",
   "status": "named",
   "trustMagnitude": 260.83,
   "overallTrustGrade": "A",
-  "branch": "standard",
-  "rankWord": "Evolved",
-  "medallion": "◇",
+  "branch": "unique",
+  "rankWord": "Unique",
+  "medallion": "◉",
   "_links": {
     "self": "/api/v1/skills/panniantong/agent-reach.json",
     "contributor": "/api/v1/contributors/panniantong.json",
@@ -221,6 +221,12 @@
       "action": "note",
       "contributor": "mbtiongson1",
       "details": "Founder ruling 2026-10-30 (r3-adj-judgement, ADJ-126; agent-reach is a highly regarded skill, rederive): basis for the 3-star level, re-derived from verified evidence. Live skill-file blob link (HTTP 200); GitHub Panniantong/Agent-Reach has 106,622 stars, 9,463 forks, 444 commits, 38 contributors (REST API, 2026-10-30); independent Wavect review (2026-09-02); Better Stack tutorial (12,681 views). TM 53.86 (B) -> 260.83 (A) after adding the missing github-stars-own, repo-own and peer-review rows. Level not lowered and not changed (3-star); the G7 mapping of the new grade would allow 4-star, which is left for a calibration decision. Supersedes the unrecorded basis of the 2026-09-09 restoration."
+    },
+    {
+      "timestamp": "2026-11-24T10:29:23Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 3★ to 4★"
     }
   ],
   "links": {

@@ -21,9 +21,10 @@
       "source": "https://github.com/huggingface/peft",
       "evaluator": "mbtiongson1",
       "date": "2026-04-30",
-      "notes": "HuggingFace PEFT -- state-of-the-art LoRA/QLoRA/IA3 fine-tuning; 100k+ stars, CI, active maintenance. (backfilled — class-to-type migration)",
-      "type": "repo",
-      "trustNumber": 70.0
+      "notes": "HuggingFace PEFT -- parameter-efficient LoRA/QLoRA/IA3 fine-tuning; 100k+ stars, CI, active maintenance. (backfilled — class-to-type migration)",
+      "type": "repo-own",
+      "trustNumber": 70.0,
+      "grade": "B"
     },
     {
       "class": "B",
@@ -38,7 +39,7 @@
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-30",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -72,6 +73,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://github.com/hiyouga/LlamaFactory as B (trustNumber: 70.0)"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:03Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #1 from https://github.com/huggingface/peft; changed grade, notes, type (grade: ungraded → B)"
     }
   ]
 }

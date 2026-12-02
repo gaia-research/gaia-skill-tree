@@ -8,6 +8,7 @@ what the runner observes.
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import shutil
@@ -24,6 +25,7 @@ from gaia_cli.steward.fullrun import (
     BUILDERMODELS,
     MODEPHASES,
     VERIFIERMODELS,
+    CampaignAuthorizationError,
     FullRunConfig,
     FullRunError,
     FullRunner,
@@ -41,11 +43,16 @@ INTEGRATION = "dev/integration"
 CAMPAIGN_BRANCH = "dev/steward-integration"
 CAMPAIGN_CLOCK = "2026-11-22T18:00:00+00:00"
 HYDROGEN_ROSTER_DECISION = "steward-agy-hydrogen-roster-2026-11-22"
+CONTINUATION_BRANCH = "dev/steward-continuation-2026-11-23"
+CONTINUATION_CLOCK = "2026-11-23T12:00:00+00:00"
+HYDROGEN_ROSTER_2026_11_23 = "steward-agy-hydrogen-roster-2026-11-23"
+CAP_10_DECISION = "steward-class-b-cap-10-campaign-2026-11-23"
 
 
 @pytest.fixture(autouse=True)
 def noRosterEnv(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GAIA_STEWARD_ROSTER_DECISION", raising=False)
+    monkeypatch.delenv("GAIA_STEWARD_DISPATCH_CAP_DECISION", raising=False)
 
 
 def writeRosterDecision(
@@ -216,6 +223,24 @@ def makeCampaignRunner(repo: Path, store: Any, sensors: Sequence[Any], **overrid
         trigger="manual",
         clock=Clock(CAMPAIGN_CLOCK),
         roster_decision=HYDROGEN_ROSTER_DECISION,
+    )
+    options.update(overrides)
+    return makeRunner(repo, store, sensors, **options)
+
+
+def makeContinuationFixture(tmp_path: Path, *, mirrorDrift: bool = False) -> tuple[Path, Path]:
+    repo, bare = makeFixture(tmp_path, mirrorDrift=mirrorDrift)
+    git(repo, "push", "-q", "origin", f"main:refs/heads/{CONTINUATION_BRANCH}")
+    return repo, bare
+
+
+def makeContinuationRunner(repo: Path, store: Any, sensors: Sequence[Any], **overrides: Any) -> FullRunner:
+    options: dict[str, Any] = dict(
+        integration_branch=CONTINUATION_BRANCH,
+        trigger="manual",
+        clock=Clock(CONTINUATION_CLOCK),
+        roster_decision=HYDROGEN_ROSTER_2026_11_23,
+        dispatch_cap_decision=CAP_10_DECISION,
     )
     options.update(overrides)
     return makeRunner(repo, store, sensors, **options)
@@ -597,6 +622,792 @@ def test_hydrogen_roster_decision_enforces_persisted_run_scope_on_resume_and_rec
             buildStep,
             {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
         )
+
+
+@pytest.mark.parametrize("bad", ["other", "../steward-class-b-cap-10-campaign-2026-11-23", "", "  "])
+def test_unknown_or_path_traversal_dispatch_cap_decision_fails_closed(tmp_path: Path, bad: str) -> None:
+    repo, _ = makeFixture(tmp_path)
+    with pytest.raises(FullRunError, match="unknown or unauthorized campaign dispatch cap decision"):
+        FullRunConfig(repo_root=repo, store=fileStore(tmp_path), dispatch_cap_decision=bad)
+
+
+def test_unknown_dispatch_cap_decision_in_env_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo, _ = makeFixture(tmp_path)
+    monkeypatch.setenv("GAIA_STEWARD_DISPATCH_CAP_DECISION", "../steward-class-b-cap-10-campaign-2026-11-23")
+    with pytest.raises(FullRunError, match="unknown or unauthorized campaign dispatch cap decision"):
+        FullRunConfig(repo_root=repo, store=fileStore(tmp_path))
+
+
+def test_global_default_caps_remain_8_when_no_dispatch_cap_decision(tmp_path: Path) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    subjects = [f"leak-{i:02d}" for i in range(10)]
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", subjects)
+    runner = makeContinuationRunner(repo, store, [sensor], dispatch_cap_decision=None)
+
+    view = runner.start("full")
+    assert actionTypes(view) == ["agent.build"] * 8
+    assert "dispatchCapDecision" not in ledgerDoc(store)["runs"][view.runId]
+
+
+@pytest.mark.parametrize(
+    "recordOverrides",
+    [
+        None,
+        {"status": "open", "resolution": None},
+        {"status": "decided", "resolution": "rejected"},
+        {"status": "decided", "resolution": None},
+    ],
+)
+def test_missing_open_or_rejected_dispatch_cap_decision_fails_closed_on_start_and_record(
+    tmp_path: Path, recordOverrides: dict[str, Any] | None
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    if recordOverrides is not None:
+        writeRosterDecision(repo, CAP_10_DECISION, **recordOverrides)
+
+    runner = makeContinuationRunner(repo, store, [sensor])
+    with pytest.raises(FullRunError):
+        runner.start("full")
+    assert not store.path.exists()
+
+    decisionPath = writeRosterDecision(repo, CAP_10_DECISION, status="decided", resolution="approved")
+    liveRunner = makeContinuationRunner(repo, store, [sensor])
+    view = liveRunner.start("full")
+    buildStep = view.actions[0]["stepId"]
+
+    if recordOverrides is None:
+        decisionPath.unlink()
+    else:
+        writeRosterDecision(repo, CAP_10_DECISION, **recordOverrides)
+
+    with pytest.raises(RecordRefused):
+        liveRunner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
+    with pytest.raises(FullRunError):
+        liveRunner.resume(view.runId)
+
+
+def test_default_run_cannot_be_retroactively_widened_with_dispatch_cap_decision(tmp_path: Path) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    defaultRunner = makeContinuationRunner(repo, store, [sensor], dispatch_cap_decision=None)
+    view = defaultRunner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    assert "dispatchCapDecision" not in ledgerDoc(store)["runs"][view.runId]
+
+    widenedRunner = makeContinuationRunner(repo, store, [sensor])
+    with pytest.raises(FullRunError, match="conflicting"):
+        widenedRunner.resume(view.runId)
+    with pytest.raises(RecordRefused, match="conflicting"):
+        widenedRunner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": "gemini-4-hydrogen", "noChange": True, "summary": "nope"},
+        )
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"integration_branch": "dev/integration"},
+        {"integration_branch": CAMPAIGN_BRANCH},
+        {"integration_branch": None},
+        {"trigger": "scheduled"},
+        {"clock": Clock("2026-11-22T23:59:59+00:00")},
+        {"clock": Clock("2026-11-26T00:00:00+00:00")},
+    ],
+)
+def test_dispatch_cap_decision_enforces_campaign_scope_on_start(
+    tmp_path: Path, overrides: dict[str, Any]
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeContinuationRunner(
+        repo, store, [sensor], roster_decision=None, **overrides
+    )
+    with pytest.raises(FullRunError):
+        runner.start("full")
+    assert not store.path.exists()
+
+
+@pytest.mark.parametrize(
+    "field,badValue",
+    [
+        ("integrationBranch", "dev/integration"),
+        ("integrationBranch", CAMPAIGN_BRANCH),
+        ("integrationBranch", None),
+        ("trigger", "scheduled"),
+        ("startedAt", "2026-11-22T23:59:59Z"),
+        ("startedAt", "2026-11-26T00:00:00Z"),
+        ("startedAt", "not-a-timestamp"),
+        ("startedAt", None),
+    ],
+)
+def test_dispatch_cap_decision_enforces_persisted_run_scope_on_resume_and_record(
+    tmp_path: Path, field: str, badValue: Any
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeContinuationRunner(repo, store, [sensor], roster_decision=None)
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+
+    def tamper(doc: dict[str, Any]) -> None:
+        doc["runs"][view.runId][field] = badValue
+
+    editLedger(store, tamper)
+
+    with pytest.raises(FullRunError):
+        runner.resume(view.runId)
+    with pytest.raises(RecordRefused):
+        runner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "noChange": True, "summary": "nope"},
+        )
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"integration_branch": CAMPAIGN_BRANCH},
+        {"trigger": "scheduled"},
+        {"clock": Clock("2026-11-22T23:59:59+00:00")},
+        {"clock": Clock("2026-11-26T00:00:00+00:00")},
+    ],
+)
+def test_hydrogen_roster_2026_11_23_enforces_continuation_scope(
+    tmp_path: Path, overrides: dict[str, Any]
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+
+    runner = makeContinuationRunner(
+        repo, store, [sensor], dispatch_cap_decision=None, **overrides
+    )
+    with pytest.raises(FullRunError):
+        runner.start("full")
+    assert not store.path.exists()
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+def test_campaign_decision_cannot_resume_or_record_after_expiry(
+    tmp_path: Path, decisionKind: str
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    clock = Clock("2026-11-25T23:59:00+00:00")
+    overrides: dict[str, Any] = {
+        "clock": clock,
+        "roster_decision": HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else None,
+        "dispatch_cap_decision": CAP_10_DECISION if decisionKind == "dispatch_cap_decision" else None,
+    }
+    runner = makeContinuationRunner(repo, store, [sensor], **overrides)
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    diff, proof = writeBuildArtifacts(repo)
+    model = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "haiku"
+
+    clock.advance(minutes=2)
+
+    with pytest.raises(FullRunError, match="outside authorized campaign window"):
+        runner.resume(view.runId)
+    with pytest.raises(RecordRefused, match="outside authorized campaign window"):
+        runner.record(
+            view.runId,
+            buildStep,
+            {**BUILD, "model": model, "diffPath": str(diff), "proofPath": str(proof)},
+        )
+
+
+def _continuationDecisionRunner(
+    tmp_path: Path,
+    decisionKind: str,
+    sensors: Sequence[Any],
+    *,
+    mirrorDrift: bool = False,
+) -> tuple[Path, Clock, FullRunner]:
+    repo, _ = makeContinuationFixture(tmp_path, mirrorDrift=mirrorDrift)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    clock = Clock("2026-11-25T23:59:00+00:00")
+    runner = makeContinuationRunner(
+        repo,
+        store,
+        sensors,
+        clock=clock,
+        roster_decision=HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else None,
+        dispatch_cap_decision=CAP_10_DECISION if decisionKind == "dispatch_cap_decision" else None,
+    )
+    return repo, clock, runner
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "actionType",
+    ["agent.verify", "lead.integrate"],
+)
+def test_campaign_decision_cannot_record_verify_or_integrate_after_expiry(
+    tmp_path: Path, decisionKind: str, actionType: str
+) -> None:
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    diff, proof = writeBuildArtifacts(repo)
+    buildModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "haiku"
+    verifyModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "sonnet"
+
+    runner.record(
+        view.runId,
+        buildStep,
+        {**BUILD, "model": buildModel, "diffPath": str(diff), "proofPath": str(proof)},
+    )
+    view = runner.resume(view.runId)
+    assert actionTypes(view) == ["agent.verify"]
+    verifyStep = view.actions[0]["stepId"]
+
+    if actionType == "agent.verify":
+        clock.advance(minutes=2)
+        with pytest.raises(RecordRefused, match="outside authorized campaign window"):
+            runner.record(view.runId, verifyStep, {**VERIFY, "model": verifyModel})
+        return
+
+    runner.record(view.runId, verifyStep, {**VERIFY, "model": verifyModel})
+    view = runner.resume(view.runId)
+    assert actionTypes(view) == ["lead.integrate"]
+    integrateStep = view.actions[0]["stepId"]
+
+    clock.advance(minutes=2)
+    with pytest.raises(RecordRefused, match="outside authorized campaign window"):
+        runner.record(
+            view.runId,
+            integrateStep,
+            {"decision": "integrate", "by": "lead", "mergedSha": "a" * 40},
+        )
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+def test_campaign_decision_cannot_record_forge_open_pr_after_expiry(
+    tmp_path: Path, decisionKind: str
+) -> None:
+    from gaia_cli.steward.sensors import AgentSkillMirrorSensor
+
+    _repo, clock, runner = _continuationDecisionRunner(
+        tmp_path, decisionKind, [AgentSkillMirrorSensor()], mirrorDrift=True
+    )
+    view = runner.start("full")
+    assert actionTypes(view) == ["forge.open_pr"]
+    prStep = view.actions[0]["stepId"]
+
+    clock.advance(minutes=2)
+    with pytest.raises(RecordRefused, match="outside authorized campaign window"):
+        runner.record(
+            view.runId,
+            prStep,
+            {"pullRequest": {"number": 7, "url": "https://example.invalid/pr/7"}},
+        )
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+def test_campaign_decision_cannot_reverify_escalated_after_expiry(
+    tmp_path: Path, decisionKind: str
+) -> None:
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    debtId = view.actions[0]["debtId"]
+    diff, proof = writeBuildArtifacts(repo)
+    buildModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "haiku"
+    verifyModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "sonnet"
+
+    runner.record(
+        view.runId,
+        buildStep,
+        {**BUILD, "model": buildModel, "diffPath": str(diff), "proofPath": str(proof)},
+    )
+    view = runner.resume(view.runId)
+    assert actionTypes(view) == ["agent.verify"]
+    runner.record(
+        view.runId,
+        view.actions[0]["stepId"],
+        {**VERIFY, "model": verifyModel, "verdict": "escalate"},
+    )
+    rulingPath = writeRosterDecision(repo, "steward-verification-reverify-2283")
+    rulingData = json.loads(rulingPath.read_text(encoding="utf-8"))
+    rulingData["authorizedDebtIds"] = [debtId]
+    rulingData["authorizedTargets"] = [{"runId": view.runId, "debtId": debtId}]
+    rulingPath.write_text(json.dumps(rulingData), encoding="utf-8")
+
+    clock.advance(minutes=2)
+    with pytest.raises(FullRunError, match="outside authorized campaign window"):
+        runner.reverify_escalated(view.runId, [debtId])
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "failureMode",
+    ["expired", "revoked"],
+)
+def test_direct_advance_on_open_run_refuses_without_mutation(
+    tmp_path: Path, decisionKind: str, failureMode: str
+) -> None:
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+    view = runner.start("full")
+    before = copy.deepcopy(ledgerDoc(runner.config.store))
+    assert before["runs"][view.runId]["status"] == "awaiting-action"
+
+    decisionId = HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else CAP_10_DECISION
+    if failureMode == "expired":
+        clock.advance(minutes=2)
+        match = "outside authorized campaign window"
+    else:
+        writeRosterDecision(repo, decisionId, status="decided", resolution="rejected")
+        match = "not decided and approved"
+
+    with pytest.raises(FullRunError, match=match):
+        runner.advance(view.runId)
+
+    assert ledgerDoc(runner.config.store) == before
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+def test_advance_revalidates_campaign_decisions_between_phases(
+    tmp_path: Path, decisionKind: str
+) -> None:
+    class ExpiryDuringObserveSensor(StubSensor):
+        def __init__(self, targetClock: Clock) -> None:
+            super().__init__("repository-hygiene", "repository_hygiene", ["leak"])
+            self._clock = targetClock
+
+        def scan(self, repo_root: Path, observed_at: str) -> list[Observation]:
+            observations = super().scan(repo_root, observed_at)
+            self._clock.advance(minutes=2)
+            return observations
+
+    repo, _ = makeContinuationFixture(tmp_path)
+    store = fileStore(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+    clock = Clock("2026-11-25T23:59:00+00:00")
+    sensor = ExpiryDuringObserveSensor(clock)
+    runner = makeContinuationRunner(
+        repo,
+        store,
+        [sensor],
+        clock=clock,
+        roster_decision=HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else None,
+        dispatch_cap_decision=CAP_10_DECISION if decisionKind == "dispatch_cap_decision" else None,
+    )
+
+    with pytest.raises(FullRunError, match="outside authorized campaign window"):
+        runner.start("full")
+
+    runs = list(ledgerDoc(store)["runs"].values())
+    assert len(runs) == 1
+    assert runs[0]["status"] == "active"
+    assert runs[0]["phase"] == "observe"
+    assert "observe" not in runs[0]["phases"]
+    assert "triage" not in runs[0]["phases"]
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "failureMode",
+    ["expired", "revoked"],
+)
+def test_advance_propagates_campaign_authorization_error_during_class_b_without_failing_run(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    decisionKind: str,
+    failureMode: str,
+) -> None:
+    class StopBeforeClassB(BaseException):
+        pass
+
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+
+    def stopAtClassB(name: str) -> None:
+        if name == "phase:class_b":
+            raise StopBeforeClassB()
+
+    monkeypatch.setattr(fullrun, "_checkpoint", stopAtClassB)
+    with pytest.raises(StopBeforeClassB):
+        runner.start("full")
+    monkeypatch.undo()
+
+    docBefore = ledgerDoc(runner.config.store)
+    ((runId, runBefore),) = docBefore["runs"].items()
+    assert runBefore["status"] == "active"
+    assert runBefore["phase"] == "class_b"
+    before = copy.deepcopy(docBefore)
+
+    decisionId = HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else CAP_10_DECISION
+    realChooseCandidate = runner._chooseCandidate
+    tripped = False
+
+    def chooseThenExpireOrRevoke(*args: Any, **kwargs: Any) -> Any:
+        nonlocal tripped
+        result = realChooseCandidate(*args, **kwargs)
+        if not tripped:
+            tripped = True
+            if failureMode == "expired":
+                clock.advance(minutes=2)
+            else:
+                writeRosterDecision(repo, decisionId, status="decided", resolution="rejected")
+        return result
+
+    monkeypatch.setattr(runner, "_chooseCandidate", chooseThenExpireOrRevoke)
+    match = "outside authorized campaign window" if failureMode == "expired" else "not decided and approved"
+    with pytest.raises(CampaignAuthorizationError, match=match) as excInfo:
+        runner.advance(runId)
+
+    assert isinstance(excInfo.value, FullRunError)
+    assert tripped is True
+    after = ledgerDoc(runner.config.store)
+    assert after == before
+    assert after["runs"][runId]["status"] == "active"
+    assert after["runs"][runId]["phase"] == "class_b"
+    assert "class_b" not in after["runs"][runId]["phases"]
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "failureMode",
+    ["expired", "revoked"],
+)
+def test_class_b_no_candidate_keep_lane_propagates_campaign_authorization_error_without_mutation(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    decisionKind: str,
+    failureMode: str,
+) -> None:
+    class StopBeforeClassB(BaseException):
+        pass
+
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", [])
+    sensor.heal("leak")
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+
+    def stopAtClassB(name: str) -> None:
+        if name == "phase:class_b":
+            raise StopBeforeClassB()
+
+    monkeypatch.setattr(fullrun, "_checkpoint", stopAtClassB)
+    with pytest.raises(StopBeforeClassB):
+        runner.start("full")
+    monkeypatch.undo()
+
+    docBefore = ledgerDoc(runner.config.store)
+    ((runId, runBefore),) = docBefore["runs"].items()
+    assert runBefore["status"] == "active"
+    assert runBefore["phase"] == "class_b"
+    before = copy.deepcopy(docBefore)
+
+    decisionId = HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else CAP_10_DECISION
+    realChooseCandidate = runner._chooseCandidate
+    tripped = False
+
+    def chooseNoneThenExpireOrRevoke(*args: Any, **kwargs: Any) -> Any:
+        nonlocal tripped
+        lane, candidate, reason = realChooseCandidate(*args, **kwargs)
+        assert candidate is None
+        if not tripped:
+            tripped = True
+            if failureMode == "expired":
+                clock.advance(minutes=2)
+            else:
+                writeRosterDecision(repo, decisionId, status="decided", resolution="rejected")
+        return lane, candidate, reason
+
+    monkeypatch.setattr(runner, "_chooseCandidate", chooseNoneThenExpireOrRevoke)
+    match = "outside authorized campaign window" if failureMode == "expired" else "not decided and approved"
+    with pytest.raises(CampaignAuthorizationError, match=match) as excInfo:
+        runner.advance(runId)
+
+    assert isinstance(excInfo.value, FullRunError)
+    assert tripped is True
+    after = ledgerDoc(runner.config.store)
+    assert after == before
+    assert after["lane"] == before["lane"]
+    assert after["runs"][runId]["status"] == "active"
+    assert after["runs"][runId]["phase"] == "class_b"
+    assert "class_b" not in after["runs"][runId]["phases"]
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "failureMode",
+    ["expired", "revoked"],
+)
+def test_class_b_no_candidate_finish_propagates_campaign_authorization_error_without_mutation(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    decisionKind: str,
+    failureMode: str,
+) -> None:
+    class StopBeforeClassB(BaseException):
+        pass
+
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", [])
+    sensor.heal("leak")
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+
+    def stopAtClassB(name: str) -> None:
+        if name == "phase:class_b":
+            raise StopBeforeClassB()
+
+    monkeypatch.setattr(fullrun, "_checkpoint", stopAtClassB)
+    with pytest.raises(StopBeforeClassB):
+        runner.start("full")
+    monkeypatch.undo()
+
+    docBefore = ledgerDoc(runner.config.store)
+    ((runId, runBefore),) = docBefore["runs"].items()
+    assert runBefore["status"] == "active"
+    assert runBefore["phase"] == "class_b"
+
+    decisionId = HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else CAP_10_DECISION
+    realFinish = runner._finish
+    beforeFinish: dict[str, Any] | None = None
+    tripped = False
+
+    def finishAfterExpireOrRevoke(targetRunId: str, phase: str, *args: Any, **kwargs: Any) -> bool:
+        nonlocal beforeFinish, tripped
+        if phase == "class_b" and not tripped:
+            tripped = True
+            beforeFinish = copy.deepcopy(ledgerDoc(runner.config.store))
+            if failureMode == "expired":
+                clock.advance(minutes=2)
+            else:
+                writeRosterDecision(repo, decisionId, status="decided", resolution="rejected")
+        return realFinish(targetRunId, phase, *args, **kwargs)
+
+    monkeypatch.setattr(runner, "_finish", finishAfterExpireOrRevoke)
+    match = "outside authorized campaign window" if failureMode == "expired" else "not decided and approved"
+    with pytest.raises(CampaignAuthorizationError, match=match) as excInfo:
+        runner.advance(runId)
+
+    assert isinstance(excInfo.value, FullRunError)
+    assert tripped is True
+    assert beforeFinish is not None
+    after = ledgerDoc(runner.config.store)
+    assert after == beforeFinish
+    assert after["runs"][runId]["status"] == "active"
+    assert after["runs"][runId]["phase"] == "class_b"
+    assert "class_b" not in after["runs"][runId]["phases"]
+
+
+@pytest.mark.parametrize(
+    "decisionKind",
+    ["roster_decision", "dispatch_cap_decision"],
+)
+@pytest.mark.parametrize(
+    "failureMode",
+    ["expired", "revoked"],
+)
+def test_reverify_escalated_refuses_in_apply_after_verification_without_consuming_ruling(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    decisionKind: str,
+    failureMode: str,
+) -> None:
+    import gaia_cli.steward.routing as routing_mod
+
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak"])
+    repo, clock, runner = _continuationDecisionRunner(tmp_path, decisionKind, [sensor])
+    view = runner.start("full")
+    buildStep = view.actions[0]["stepId"]
+    debtId = view.actions[0]["debtId"]
+    diff, proof = writeBuildArtifacts(repo)
+    buildModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "haiku"
+    verifyModel = "gemini-4-hydrogen" if decisionKind == "roster_decision" else "sonnet"
+
+    runner.record(
+        view.runId,
+        buildStep,
+        {**BUILD, "model": buildModel, "diffPath": str(diff), "proofPath": str(proof)},
+    )
+    view = runner.resume(view.runId)
+    assert actionTypes(view) == ["agent.verify"]
+    runner.record(
+        view.runId,
+        view.actions[0]["stepId"],
+        {**VERIFY, "model": verifyModel, "verdict": "escalate"},
+    )
+    rulingPath = writeRosterDecision(repo, "steward-verification-reverify-2283")
+    rulingData = json.loads(rulingPath.read_text(encoding="utf-8"))
+    rulingData["authorizedDebtIds"] = [debtId]
+    rulingData["authorizedTargets"] = [{"runId": view.runId, "debtId": debtId}]
+    rulingPath.write_text(json.dumps(rulingData), encoding="utf-8")
+
+    before = copy.deepcopy(ledgerDoc(runner.config.store))
+    decisionId = HYDROGEN_ROSTER_2026_11_23 if decisionKind == "roster_decision" else CAP_10_DECISION
+    realRender = routing_mod.render_verification
+
+    def renderThenExpireOrRevoke(*args: Any, **kwargs: Any) -> Any:
+        result = realRender(*args, **kwargs)
+        if failureMode == "expired":
+            clock.advance(minutes=2)
+        else:
+            writeRosterDecision(repo, decisionId, status="decided", resolution="rejected")
+        return result
+
+    monkeypatch.setattr(routing_mod, "render_verification", renderThenExpireOrRevoke)
+    match = "outside authorized campaign window" if failureMode == "expired" else "not decided and approved"
+    with pytest.raises(FullRunError, match=match):
+        runner.reverify_escalated(view.runId, [debtId])
+
+    after = ledgerDoc(runner.config.store)
+    assert after["work"][debtId] == before["work"][debtId]
+    assert after["runs"][view.runId]["actions"] == before["runs"][view.runId]["actions"]
+
+    # Ruling remained unconsumed: restoring validity allows reverify_escalated to succeed.
+    monkeypatch.undo()
+    if failureMode == "expired":
+        clock.advance(minutes=-2)
+    else:
+        writeRosterDecision(repo, decisionId, status="decided", resolution="approved")
+    reverifyResult = runner.reverify_escalated(view.runId, [debtId])
+    assert reverifyResult["reopened"] == [debtId]
+
+
+@pytest.mark.parametrize(
+    ("policyInFlight", "policyPerRun", "expectedInFlight", "expectedPerRun"),
+    [
+        (8, 5, 10, 5),
+        (4, 4, 4, 4),
+        (8, 8, 10, 10),
+    ],
+)
+def test_campaign_dispatch_cap_preserves_narrowed_policy_limits_below_8(
+    tmp_path: Path,
+    policyInFlight: int,
+    policyPerRun: int,
+    expectedInFlight: int,
+    expectedPerRun: int,
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    pinMaxInFlight(repo, policyInFlight, perRun=policyPerRun)
+    git(repo, "push", "-q", "origin", f"main:refs/heads/{CONTINUATION_BRANCH}")
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+
+    store = fileStore(tmp_path)
+    sensor = StubSensor("repository-hygiene", "repository_hygiene", [f"leak-{i:02d}" for i in range(12)])
+    runner = makeContinuationRunner(repo, store, [sensor])
+
+    maxDispatches, lanePolicy = runner._effectiveDispatchCaps(runner._policyLoaded())
+    assert maxDispatches == expectedPerRun
+    assert lanePolicy.max_in_flight == expectedInFlight
+
+    view = runner.start("full")
+    assert actionTypes(view) == ["agent.build"] * expectedPerRun
+    status = runner.status()
+    assert status.lane is not None
+    assert status.lane["policy"]["maxInFlight"] == expectedInFlight
+
+
+def test_status_reports_effective_cap_10_and_falls_back_to_8_by_default_or_when_expired(
+    tmp_path: Path,
+) -> None:
+    repo, _ = makeContinuationFixture(tmp_path)
+    writeRosterDecision(repo, HYDROGEN_ROSTER_2026_11_23)
+    writeRosterDecision(repo, CAP_10_DECISION)
+
+    capStore = fileStore(tmp_path / "cap10")
+    capClock = Clock("2026-11-25T23:59:00+00:00")
+    capSensor = StubSensor("repository-hygiene", "repository_hygiene", [f"leak-{i:02d}" for i in range(10)])
+    capRunner = makeContinuationRunner(repo, capStore, [capSensor], clock=capClock)
+    capRunner.start("full")
+
+    activeStatus = capRunner.status()
+    assert activeStatus.lane is not None
+    assert activeStatus.lane["policy"]["maxInFlight"] == 10
+    assert activeStatus.lane["counts"]["dispatched"] == 10
+    assert activeStatus.lane["capacity"] == 0
+
+    # Advancing past expiresAt makes _effectiveDispatchCaps refuse; status() remains read-only and falls back to 8.
+    capClock.advance(minutes=2)
+    expiredStatus = capRunner.status()
+    assert expiredStatus.lane is not None
+    assert expiredStatus.lane["policy"]["maxInFlight"] == 8
+    assert expiredStatus.lane["counts"]["dispatched"] == 10
+    assert expiredStatus.lane["capacity"] == 0
+
+    defaultStore = fileStore(tmp_path / "default")
+    defaultSensor = StubSensor("repository-hygiene", "repository_hygiene", ["leak-00", "leak-01"])
+    defaultRunner = makeContinuationRunner(
+        repo,
+        defaultStore,
+        [defaultSensor],
+        roster_decision=None,
+        dispatch_cap_decision=None,
+    )
+    defaultRunner.start("full")
+
+    defaultStatus = defaultRunner.status()
+    assert defaultStatus.lane is not None
+    assert defaultStatus.lane["policy"]["maxInFlight"] == 8
+    assert defaultStatus.lane["counts"]["dispatched"] == 2
+    assert defaultStatus.lane["capacity"] == 6
 
 
 # --- landing target, idempotency keys, phases ---------------------------------------

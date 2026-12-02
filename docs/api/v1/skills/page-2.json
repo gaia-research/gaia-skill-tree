@@ -1,6 +1,57 @@
 {
   "skills": [
     {
+      "id": "k-dense-ai/deepchem",
+      "name": "DeepChem Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 220.0,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/deepchem.json"
+      },
+      "genericSkillRef": "molecular-machine-learning"
+    },
+    {
+      "id": "k-dense-ai/torch-geometric",
+      "name": "Torch Geometric Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 111.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 220.0,
+      "contributor": "k-dense-ai",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/torch-geometric.json"
+      },
+      "genericSkillRef": "graph-neural-network-modeling"
+    },
+    {
+      "id": "obra/brainstorming",
+      "name": "Brainstorming",
+      "level": "4★",
+      "trustMagnitude": 110.15,
+      "overallTrustGrade": "A",
+      "fusionScore": 40.0,
+      "contributor": "obra",
+      "type": "fusion",
+      "branch": "unique",
+      "rankWord": "Unique",
+      "medallion": "◉",
+      "_links": {
+        "self": "/api/v1/skills/obra/brainstorming.json"
+      },
+      "genericSkillRef": "brainstorming"
+    },
+    {
       "id": "obra/writing-plans",
       "name": "Writing Plans",
       "level": "4★",
@@ -40,7 +91,7 @@
       "level": "4★",
       "trustMagnitude": 102.4,
       "overallTrustGrade": "A",
-      "fusionScore": 326.49,
+      "fusionScore": 337.11,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -51,13 +102,18 @@
       },
       "genericSkillRef": "engineering-discipline",
       "suiteComponents": [
+        "mattpocock/ask-matt",
         "mattpocock/code-review",
+        "mattpocock/codebase-design",
         "mattpocock/diagnose",
+        "mattpocock/diagnosing-bugs",
+        "mattpocock/domain-modeling",
         "mattpocock/grill-with-docs",
+        "mattpocock/implement",
         "mattpocock/improve-codebase-architecture",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
+        "mattpocock/tdd",
         "mattpocock/to-spec",
         "mattpocock/to-tickets",
         "mattpocock/triage",
@@ -486,7 +542,7 @@
       "level": "3★",
       "trustMagnitude": 72.86,
       "overallTrustGrade": "B",
-      "fusionScore": 240.0,
+      "fusionScore": 234.64,
       "contributor": "firecrawl",
       "type": "fusion",
       "branch": "suite",
@@ -498,7 +554,6 @@
       "genericSkillRef": "firecrawl",
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",
-        "firecrawl/firecrawl-build-onboarding",
         "firecrawl/firecrawl-build-scrape",
         "firecrawl/firecrawl-build-search",
         "firecrawl/firecrawl-research-index"
@@ -709,23 +764,6 @@
       "genericSkillRef": "test-driven-development"
     },
     {
-      "id": "mattpocock/setup-matt-pocock-skills",
-      "name": "Setup Matt Pocock Skills",
-      "level": "3★",
-      "trustMagnitude": 56.21,
-      "overallTrustGrade": "B",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/setup-matt-pocock-skills.json"
-      },
-      "genericSkillRef": "agent-environment-setup"
-    },
-    {
       "id": "mattpocock/triage",
       "name": "Triage",
       "level": "3★",
@@ -777,19 +815,19 @@
       "genericSkillRef": "postgres-best-practices"
     },
     {
-      "id": "gsd-build/gsd-verify-work",
+      "id": "open-gsd/gsd-verify-work",
       "name": "GSD Verify Work",
       "level": "3★",
       "trustMagnitude": 52.56,
       "overallTrustGrade": "B",
       "fusionScore": 40.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Evolved",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-verify-work.json"
+        "self": "/api/v1/skills/open-gsd/gsd-verify-work.json"
       },
       "genericSkillRef": "verification-before-completion"
     },
@@ -860,45 +898,11 @@
         "self": "/api/v1/skills/heygen-com/hyperframes-animation.json"
       },
       "genericSkillRef": "timeline-animation"
-    },
-    {
-      "id": "heygen-com/hyperframes-audio",
-      "name": "Hyperframes Audio",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/hyperframes-audio.json"
-      },
-      "genericSkillRef": "audio-mixing"
-    },
-    {
-      "id": "heygen-com/hyperframes-core",
-      "name": "HyperFrames Core",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/hyperframes-core.json"
-      },
-      "genericSkillRef": "video-rendering"
     }
   ],
   "page": 2,
-  "totalPages": 7,
-  "totalSkills": 348,
+  "totalPages": 8,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-2.json",
     "prev": "/api/v1/skills/index.json",

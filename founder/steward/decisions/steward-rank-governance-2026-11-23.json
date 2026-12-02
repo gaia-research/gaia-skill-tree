@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-rank-governance-2026-11-23",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
+  "decision": "Conditionally approve evidence-backed non-1-star rank actions while explicitly refusing automatic 1-star demotions pending individual WHY dossiers and lost-link reconciliation.",
+  "whyItMatters": "1-star demotions can result from missing or lost evidence links rather than genuine quality regressions. Separating evidence-backed non-1-star calibrations/promotions from 1-star demotions protects contributors from uninvestigated rank drops while allowing verified rank alignment to proceed.",
+  "evidence": [
+    "Founder directive comment on PR #2491 (2026-11-23): https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086992513.",
+    "Verbatim founder directive: \"all approved except the 1 star demotions. this needs a \\\"why\\\" with it. If evidence is lacking, potentially its a lost link which needs reconciliation.\"",
+    "Conditionally approved non-1-star actions: google-deepmind/workflow-skill-creator -> 3-star if current evidence and preflights support it, plus eligible F3 promotion proposals; existing freeze, L4, and non-skill rulings (including gaiabot/repo-docs-before-pr non-skill ruling) are preserved.",
+    "Explicitly refused automatic 1-star demotions: cis2042/product-design-harness, jpoutrin/create-plugin, and kishorkukreja/inventory-optimization remain refused pending individual WHY dossiers (including lost-link reconciliation checks) and separate founder rulings."
+  ],
+  "recommended": "Apply only evidence-backed non-1-star rank actions (including google-deepmind/workflow-skill-creator -> 3-star if current evidence and preflights support it, and eligible F3 promotion proposals) while preserving freeze/L4/non-skill rulings including gaiabot/repo-docs-before-pr; hold and refuse automatic 1-star demotions for cis2042/product-design-harness, jpoutrin/create-plugin, and kishorkukreja/inventory-optimization pending individual WHY dossiers and separate founder rulings.",
+  "alternative": "Hold all rank actions across the registry until every 1-star demotion dossier is completed.",
+  "unblocks": "Proceeding with evidence-backed non-1-star calibrations and F3 promotions while gating cis2042/product-design-harness, jpoutrin/create-plugin, and kishorkukreja/inventory-optimization behind individual WHY dossiers.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086992513",
+    "founder/steward/decisions/steward-workflow-skill-creator-demote-1699.json",
+    "founder/steward/decisions/steward-remove-gaiabot-repo-docs-before-pr.json",
+    "founder/steward/decisions/steward-evidence-before-demotion-2201.json"
+  ]
+}

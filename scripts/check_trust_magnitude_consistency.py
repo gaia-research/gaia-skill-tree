@@ -58,7 +58,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter  # noqa: E402
-from gaia_cli.frozen import frozenIds, frozenLock  # noqa: E402
+from gaia_cli.frozen import frozenLock, registryFrozenIds  # noqa: E402
 from gaia_cli.registry import named_skills_dir, named_skills_index_path  # noqa: E402
 from gaia_cli.registryMaps import buildMergedSkillMap  # noqa: E402
 from gaia_cli.trustMagnitude import (  # noqa: E402
@@ -202,13 +202,13 @@ def _validateNamedRecord(path: Path, meta, schema: SchemaContext) -> dict:
     return meta
 
 
-def _validateStamps(records: list[dict], paths: dict[str, Path]) -> None:
+def _validateStamps(records: list[dict], paths: dict[str, Path], registryPath: str | None = None) -> None:
     """A non-frozen named skill's stamp and hash are what the cache check reads: both required.
 
     Stricter than the schema (which requires neither). Frozen skills are exempt here:
     their lock is validated by ``frozenLock`` and a bad lock is a violation.
     """
-    frozen = frozenIds(records)
+    frozen = registryFrozenIds(records, registryPath)
     for meta in records:
         if meta.get("status") != GATED_STATUS or meta["id"] in frozen:
             continue
@@ -241,7 +241,7 @@ def _loadNamedSkills(registryPath: str) -> list[dict]:
             raise InputError(f"{mdFile}: field 'id' {record['id']!r} duplicates {paths[record['id']]}")
         paths[record["id"]] = mdFile
         records.append(record)
-    _validateStamps(records, paths)
+    _validateStamps(records, paths, registryPath)
     return records
 
 
@@ -283,18 +283,21 @@ def findViolations(
     mergedMap: dict,
     generatedIndex: dict[str, dict] | None,
     allowMissingIndex: bool = False,
+    registryPath: str | None = None,
 ) -> tuple[list[str], int, int]:
     """Return ``(violations, cacheChecked, indexChecked)`` for the named skills.
 
     ``generatedIndex`` is ``None`` when the index was never built. A missing
     publication artifact is not agreement: unless ``allowMissingIndex`` is set, every
     frozen skill is reported as unpublished. A built index, even an empty one, must
-    contain every frozen skill.
+    contain every frozen skill. ``registryPath`` adds the suite manifest custody
+    edges to the frozen census, the same set the index generator publishes locks for.
     """
     indexBuilt = generatedIndex is not None
     if generatedIndex is None:
         generatedIndex = {}
-    frozen = frozenIds(namedSkills)  # census: every status, plus suite inheritance
+    # census: every status, plus suite inheritance and manifest custody edges
+    frozen = registryFrozenIds(namedSkills, registryPath)
     violations: list[str] = []
     cacheChecked = 0
     indexChecked = 0
@@ -416,7 +419,8 @@ def main(argv: list[str] | None = None) -> int:
     mergedMap = buildMergedSkillMap(registryPath)
 
     violations, cacheChecked, indexChecked = findViolations(
-        namedSkills, mergedMap, generatedIndex, allowMissingIndex=args.allow_missing_index
+        namedSkills, mergedMap, generatedIndex, allowMissingIndex=args.allow_missing_index,
+        registryPath=registryPath,
     )
 
     if generatedIndex is None:

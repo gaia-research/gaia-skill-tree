@@ -30,19 +30,20 @@ def test_registry_load_and_deduplication():
     assert "contributors" in reg
     manifest = plan_campaign(reg, {})
 
-    # Snapshot of the committed docs/badges/registry.json: 59 distinct repositories
+    # Snapshot of the committed docs/badges/registry.json: 62 distinct repositories
     # after deduplication. A badge PR that adds or removes a contributor repository
     # must update these pinned counts in the same PR (leonxlnx/cook, #2519, made it 44;
-    # the November closeout badge refresh, #2558, made it 59).
-    assert manifest["total_unique_repositories"] == 59
+    # the November closeout badge refresh, #2558, made it 59; the support-retire
+    # badge pass, #2623, made it 62).
+    assert manifest["total_unique_repositories"] == 62
 
     # Invariant: Sum of classifications equals total repositories
     counts = manifest["classification_counts"]
-    assert sum(counts.values()) == 59
+    assert sum(counts.values()) == 62
     assert counts["PILOT_CANDIDATE"] == 3
     assert counts["REVIEW"] == 4
     assert counts["SKIP"] == 4
-    assert counts["READY"] == 48
+    assert counts["READY"] == 51
 
 
 def test_unique_single_skill_mapping():
@@ -225,7 +226,7 @@ def test_pilot_candidates_resolved_with_valid_urls():
     reg = load_registry(DEFAULT_REGISTRY)
     manifest = plan_campaign(reg, {})
 
-    pilots = ["pbakaus/impeccable", "Graphify-Labs/graphify", "trailhq/Graft"]
+    pilots = ["pbakaus/impeccable", "Graphify-Labs/graphify", "trailhq/trail-code"]
     for p in pilots:
         record = manifest["repositories"][p]
         assert record["status"] == "PILOT_CANDIDATE"
@@ -387,8 +388,9 @@ def test_lifecycle_preserves_contacted_and_outbound_states():
     assert graph["provisioning"]["outcome"] == "DECLINED"
     assert graph["canonical_skill"]["id"] == "safishamsi/graphify"
 
-    # trailhq/Graft must remain ADOPTED
-    graft = manifest["repositories"]["trailhq/Graft"]
+    # trailhq/Graft moved to trailhq/trail-code and must remain ADOPTED
+    assert "trailhq/Graft" not in manifest["repositories"]
+    graft = manifest["repositories"]["trailhq/trail-code"]
     assert graft["status"] == "ADOPTED"
     assert graft["eligibility"] == "PILOT_CANDIDATE"
 
@@ -542,6 +544,8 @@ def test_multi_badge_five_to_eight_skill_repo():
     reg = load_registry(DEFAULT_REGISTRY)
     manifest = plan_campaign(reg, {})
 
+    # firecrawl-build-onboarding became a support piece (#2614) and
+    # firecrawl-skills moved here from firecrawl/firecrawl, leaving 6.
     rec = manifest["repositories"]["firecrawl/skills"]
     assert rec["eligible_skill_count"] == 6
     assert len(rec["eligible_skills"]) == 6
@@ -700,7 +704,7 @@ def test_case_insensitive_lookup_preserves_state():
     reg = load_registry(DEFAULT_REGISTRY)
     existing_manifest = {
         "repositories": {
-            "TRAILHQ/GRAFT": {
+            "TRAILHQ/TRAIL-CODE": {
                 "status": "PR_OPEN",
                 "provisioning": {
                     "approved": True,
@@ -711,7 +715,7 @@ def test_case_insensitive_lookup_preserves_state():
         }
     }
     manifest = plan_campaign(reg, existing_manifest)
-    graft_record = manifest["repositories"]["trailhq/Graft"]
+    graft_record = manifest["repositories"]["trailhq/trail-code"]
     assert graft_record["status"] == "PR_OPEN"
     assert graft_record["provisioning"]["pr_url"] == "https://github.com/trailhq/graft/pull/99"
 
@@ -759,7 +763,7 @@ def test_graphify_upstream_migration_preserves_history_and_state():
     # Must appear only once under the new canonical repo
     assert "safishamsi/graphify" not in manifest["repositories"]
     assert "Graphify-Labs/graphify" in manifest["repositories"]
-    assert manifest["total_unique_repositories"] == 59
+    assert manifest["total_unique_repositories"] == 62
 
     record = manifest["repositories"]["Graphify-Labs/graphify"]
     assert record["eligibility"] == "PILOT_CANDIDATE"

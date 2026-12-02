@@ -165,7 +165,7 @@ def calibrate_evidence_grades_command(args):
     frozen_named_ids: set[str] = set()
     named_dir = Path(named_skills_dir(registry_path))
     if named_dir.exists():
-        from gaia_cli.frozen import frozenIds
+        from gaia_cli.frozen import registryFrozenIds
 
         named_metas = []
         for md_file in named_dir.rglob("*.md"):
@@ -175,7 +175,7 @@ def calibrate_evidence_grades_command(args):
                 continue
             if isinstance(meta_fm, dict) and meta_fm.get("id"):
                 named_metas.append(meta_fm)
-        frozen_named_ids = frozenIds(named_metas)
+        frozen_named_ids = registryFrozenIds(named_metas, registry_path)
 
     total_updated = 0
     total_skipped = 0
@@ -352,8 +352,8 @@ def _calibrateTrustMagnitudeLocked(args):
             meta, _ = _parse_md(md_file)
             if isinstance(meta, dict) and meta.get("id"):
                 all_metas.append(meta)
-        from gaia_cli.frozen import frozenIds
-        frozen_ids = frozenIds(all_metas)
+        from gaia_cli.frozen import registryFrozenIds
+        frozen_ids = registryFrozenIds(all_metas, registry_path)
 
         if refresh_all:
             skill_ids = []

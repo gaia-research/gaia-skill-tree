@@ -45,8 +45,9 @@ Decisions are made through Pull Requests. Most PRs require one Maintainer approv
 ## 2.1 Named Skill Governance
 
 ### Naming Rights
-- Origin is **automatic** (founder rulings 2026-10-30, `META.md` §4.1). An approved claim creates a named implementation; the build then derives each bucket's Origin from merit — highest published level, then Trust Magnitude. It is never set by hand (`gaia dev update-named --origin` refuses) and never by earliest claim.
-- **Every contender tied at the top merit holds Origin.** There is no star floor (a 1★ skill can hold it) and no vacancy: a bucket with a named implementation always has an Origin. Frozen skills compete with their locked Trust Magnitude and grade. A challenge alone cannot vacate Origin; Origin moves only when the merit inputs (evidence, level) change.
+- Origin is **automatic** (`META.md` §4.1). The build considers only named implementations published at 2★ or above, ranked by published level and then Trust Magnitude. Origin is never set by hand (`gaia dev update-named --origin` refuses) or by earliest claim.
+- **Support skills hold no rank and cannot hold Origin.** A support skill is not a named implementation: it is an unranked support piece in `registry/support/components.json` that must name the skill it supports (`gaia dev support`, `META.md` §4.1).
+- **Every eligible contender tied at the top merit holds Origin.** With no eligible contender, the bucket has no Origin. Frozen skills use their stored level and locked Trust Magnitude and grade but do not bypass eligibility. A challenge alone cannot vacate Origin; eligibility or merit must change.
 - **Historical attribution remains permanent as source attribution.** Frontmatter `origin` is historical, non-authoritative attribution of where a skill came from; builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 
 ### Promotion Process
@@ -57,7 +58,7 @@ Decisions are made through Pull Requests. Most PRs require one Maintainer approv
 - Existing valid demerits use `META.md` §3.1's **0★** effective floor, not the stale 1★ floor. Neither age nor unverified link failure can automatically create a demerit.
 
 ### Named Skill Disputes
-- Origin is **automatic** (founder rulings 2026-10-30, `META.md` §4.1): the build assigns it to the highest-merit implementation in each bucket (published level, then Trust Magnitude), never by earliest `createdAt` and never by hand. Tied top contenders all hold Origin. A dispute about Origin is therefore a dispute about the merit inputs (evidence, level), handled through the normal evidence and calibration process.
+- Origin is **automatic** (`META.md` §4.1): the build derives it from eligibility and merit, never by earliest `createdAt` or by hand. A dispute about Origin is handled through the normal classification, evidence and calibration process.
 - Disputes follow the same 14-day resolution process as generic skill disputes (see § 3).
 
 ### Unclaimed Capstone Claiming

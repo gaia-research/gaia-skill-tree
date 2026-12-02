@@ -1,8 +1,8 @@
 {
   "counts_by_code": {
     "E722": 1,
-    "F401": 254,
-    "S110": 71,
+    "F401": 252,
+    "S110": 70,
     "S112": 14
   },
   "file_counts": {
@@ -40,9 +40,6 @@
       "F401": 1
     },
     "founder/scanner.py": {
-      "S110": 1
-    },
-    "scripts/add_post.py": {
       "S110": 1
     },
     "scripts/archive/add_hermes_batch.py": {
@@ -359,7 +356,7 @@
       "F401": 1
     },
     "tests/test_dev_upstream_verbs.py": {
-      "F401": 2
+      "F401": 1
     },
     "tests/test_docs_site.py": {
       "F401": 1
@@ -442,9 +439,6 @@
     "tests/test_suiteref_guard.py": {
       "F401": 1
     },
-    "tests/test_support_components.py": {
-      "F401": 1
-    },
     "tests/test_timeline_routing.py": {
       "F401": 3
     },
@@ -491,7 +485,7 @@
       "F401": 2
     }
   },
-  "total_ratchet_violations": 340,
+  "total_ratchet_violations": 337,
   "version": 1,
   "violations": [
     {
@@ -526,7 +520,7 @@
       "code": "S110",
       "column": 5,
       "file": "evidence/scripts/generate_source_dump.py",
-      "line": 59,
+      "line": 61,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -568,7 +562,7 @@
       "code": "F401",
       "column": 41,
       "file": "founder/reports/yggdrasil-iv-october-2026/adjudication/tools/build_adjudication.py",
-      "line": 305,
+      "line": 335,
       "message": "`gaia_cli.trustMagnitude.passesSuiteApexGate` imported but unused"
     },
     {
@@ -590,13 +584,6 @@
       "column": 5,
       "file": "founder/scanner.py",
       "line": 80,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "scripts/add_post.py",
-      "line": 439,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -652,28 +639,28 @@
       "code": "S110",
       "column": 13,
       "file": "scripts/build_docs.py",
-      "line": 1094,
+      "line": 1145,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "scripts/build_docs.py",
-      "line": 1143,
+      "line": 1194,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "scripts/build_docs.py",
-      "line": 1225,
+      "line": 1276,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "scripts/build_docs.py",
-      "line": 1325,
+      "line": 1376,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -806,7 +793,7 @@
       "code": "F401",
       "column": 32,
       "file": "scripts/generateNamedIndex.py",
-      "line": 31,
+      "line": 32,
       "message": "`gaia_cli.redaction.is_redacted` imported but unused"
     },
     {
@@ -932,21 +919,21 @@
       "code": "F401",
       "column": 35,
       "file": "scripts/trust_appraise.py",
-      "line": 37,
+      "line": 38,
       "message": "`gaia_cli.registryMaps.buildMergedSkillMap` imported but unused"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "scripts/trust_appraise.py",
-      "line": 235,
+      "line": 236,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "scripts/trust_appraise.py",
-      "line": 249,
+      "line": 250,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -981,7 +968,7 @@
       "code": "S110",
       "column": 9,
       "file": "scripts/validate.py",
-      "line": 711,
+      "line": 733,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1296,21 +1283,21 @@
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 721,
+      "line": 785,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 740,
+      "line": 804,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 21,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 1445,
+      "line": 1671,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1457,77 +1444,77 @@
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/impl.py",
-      "line": 314,
+      "line": 316,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/impl.py",
-      "line": 327,
+      "line": 329,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/impl.py",
-      "line": 340,
+      "line": 342,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "E722",
       "column": 13,
       "file": "src/gaia_cli/impl.py",
-      "line": 1024,
+      "line": 1026,
       "message": "Do not use bare `except`"
     },
     {
       "code": "S110",
       "column": 13,
       "file": "src/gaia_cli/impl.py",
-      "line": 1024,
+      "line": 1026,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/impl.py",
-      "line": 1672,
+      "line": 1674,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/impl.py",
-      "line": 1690,
+      "line": 1692,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 21,
       "file": "src/gaia_cli/impl.py",
-      "line": 1815,
+      "line": 1817,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 21,
       "file": "src/gaia_cli/impl.py",
-      "line": 1856,
+      "line": 1858,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/install.py",
-      "line": 68,
+      "line": 70,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/install.py",
-      "line": 649,
+      "line": 1014,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -2386,13 +2373,6 @@
     },
     {
       "code": "F401",
-      "column": 16,
-      "file": "tests/test_dev_upstream_verbs.py",
-      "line": 651,
-      "message": "`shutil` imported but unused"
-    },
-    {
-      "code": "F401",
       "column": 8,
       "file": "tests/test_docs_site.py",
       "line": 2,
@@ -2458,14 +2438,14 @@
       "code": "F401",
       "column": 5,
       "file": "tests/test_grading.py",
-      "line": 14,
+      "line": 15,
       "message": "`gaia_cli.grading.load_grade_thresholds` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_grading.py",
-      "line": 15,
+      "line": 16,
       "message": "`gaia_cli.grading.load_ultimate_gate` imported but unused"
     },
     {
@@ -2680,13 +2660,6 @@
     },
     {
       "code": "F401",
-      "column": 46,
-      "file": "tests/test_support_components.py",
-      "line": 15,
-      "message": "`gaia_cli.install.load_manifest` imported but unused"
-    },
-    {
-      "code": "F401",
       "column": 8,
       "file": "tests/test_timeline_routing.py",
       "line": 13,
@@ -2759,28 +2732,28 @@
       "code": "F401",
       "column": 5,
       "file": "tests/test_trust_restamp.py",
-      "line": 31,
+      "line": 32,
       "message": "`gaia_cli.trustRestamp.RestampVerificationError` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_trust_restamp.py",
-      "line": 37,
+      "line": 38,
       "message": "`gaia_cli.trustRestamp.protectedState` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_trust_restamp.py",
-      "line": 38,
+      "line": 39,
       "message": "`gaia_cli.trustRestamp.restampAfterEvidenceChange` imported but unused"
     },
     {
       "code": "F401",
       "column": 5,
       "file": "tests/test_trust_restamp.py",
-      "line": 39,
+      "line": 40,
       "message": "`gaia_cli.trustRestamp.verifyRestamp` imported but unused"
     },
     {

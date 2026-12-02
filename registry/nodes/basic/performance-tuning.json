@@ -6,21 +6,11 @@
   "prerequisites": [],
   "derivatives": [],
   "conditions": "",
-  "evidence": [
-    {
-      "class": "B",
-      "source": "https://github.com/ruvnet/ruflo",
-      "evaluator": "mbtiongson1",
-      "date": "2026-05-19",
-      "notes": "Ruflo orchestration platform — 34k+ GitHub stars. (backfilled — class-to-type migration)",
-      "type": "github-stars",
-      "trustNumber": 50.0
-    }
-  ],
+  "evidence": [],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-05-19",
-  "updatedAt": "2026-06-21",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -42,6 +32,12 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as C (trustNumber: 50.0)"
+    },
+    {
+      "timestamp": "2026-11-27T21:21:05Z",
+      "action": "evidence_removed",
+      "contributor": "mbtiongson1",
+      "details": "Removed dead/invalid evidence: https://github.com/ruvnet/ruflo"
     }
   ]
 }

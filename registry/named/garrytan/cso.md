@@ -13,7 +13,7 @@ description: Infrastructure-first security audit focusing on secrets archaeology
   modeling, and active verification with daily (zero-noise) and monthly (comprehensive)
   scan modes.
 links:
-  github: https://github.com/garrytan/gstack/blob/main/cso/SKILL.md
+  github: https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md
 tags:
 - security
 - infrastructure
@@ -21,7 +21,7 @@ tags:
 - threat-modeling
 - cso
 createdAt: '2026-05-12'
-updatedAt: '2026-11-09'
+updatedAt: '2026-11-30'
 evidence:
 - class: B
   source: https://github.com/garrytan/gstack/blob/main/cso/SKILL.md
@@ -123,6 +123,19 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-29T19:50:41Z'
+  action: note
+  contributor: mbtiongson1
+  details: Updated GitHub link to https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md
+- timestamp: '2026-11-29T19:51:19Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  previousValue: null
+  newValue: null
+  details: 'Founder decision #2527 HOLD-050: freeze at 2★ on the last verified upstream
+    copy in gstack v1.91.318.0 (skill v3.0.0). The recorded main path is gone; retain
+    https://github.com/garrytan/gstack/blob/1bd2330350a6aa978f5c91de3c0be97004d0617b/cso/SKILL.md
+    as historical source.'
 trustMagnitude: 49.9
 overallTrustGrade: C
 apexGateStatus:
@@ -138,6 +151,7 @@ verification:
   firstEvidenceAt: '2026-06-03T05:51:31Z'
 trustMagnitudeInputHash: 013c4e5c339b025ed9a231d74681222702be2cc28a9ef82d9b94335facb79ea7
 suiteRef: garrytan/gstack
+installable: false
 ---
 
 ## Overview

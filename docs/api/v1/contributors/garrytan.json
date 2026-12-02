@@ -7,7 +7,7 @@
       "level": "5★",
       "trustMagnitude": 356.11,
       "overallTrustGrade": "S",
-      "fusionScore": 392.87,
+      "fusionScore": 387.62,
       "contributor": "garrytan",
       "type": "fusion",
       "branch": "suite",
@@ -36,7 +36,6 @@
         "garrytan/document-release",
         "garrytan/freeze",
         "garrytan/garrytan",
-        "garrytan/gstack-upgrade",
         "garrytan/guard",
         "garrytan/health",
         "garrytan/investigate",
@@ -57,12 +56,8 @@
         "garrytan/retro",
         "garrytan/review",
         "garrytan/scrape",
-        "garrytan/setup-browser-cookies",
-        "garrytan/setup-deploy",
-        "garrytan/setup-gbrain",
         "garrytan/ship",
         "garrytan/skillify",
-        "garrytan/sync-gbrain",
         "garrytan/unfreeze"
       ]
     },
@@ -939,23 +934,6 @@
       "genericSkillRef": "route-intent"
     },
     {
-      "id": "garrytan/gbrain-upgrade",
-      "name": "gbrain-upgrade",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gbrain-upgrade.json"
-      },
-      "genericSkillRef": "framework-upgrade"
-    },
-    {
       "id": "garrytan/google-loops",
       "name": "google-loops",
       "level": "2★",
@@ -1778,23 +1756,6 @@
       ]
     },
     {
-      "id": "garrytan/gstack-upgrade",
-      "name": "GStack Upgrade",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gstack-upgrade.json"
-      },
-      "genericSkillRef": "workspace-automation"
-    },
-    {
       "id": "garrytan/guard",
       "name": "Guard",
       "level": "2★",
@@ -1965,74 +1926,6 @@
       "genericSkillRef": "web-scrape"
     },
     {
-      "id": "garrytan/setup-browser-cookies",
-      "name": "Setup Browser Cookies",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/setup-browser-cookies.json"
-      },
-      "genericSkillRef": "browser-control"
-    },
-    {
-      "id": "garrytan/setup-deploy",
-      "name": "Setup Deploy",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 100.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/setup-deploy.json"
-      },
-      "genericSkillRef": "deployment-automation"
-    },
-    {
-      "id": "garrytan/setup-gbrain",
-      "name": "Setup GBrain",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/setup-gbrain.json"
-      },
-      "genericSkillRef": "knowledge-management"
-    },
-    {
-      "id": "garrytan/sync-gbrain",
-      "name": "Sync GBrain",
-      "level": "2★",
-      "trustMagnitude": 36.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/sync-gbrain.json"
-      },
-      "genericSkillRef": "knowledge-management"
-    },
-    {
       "id": "garrytan/unfreeze",
       "name": "Unfreeze",
       "level": "2★",
@@ -2050,18 +1943,18 @@
       "genericSkillRef": "guardrails"
     }
   ],
-  "namedSkillsCount": 117,
+  "namedSkillsCount": 111,
   "topSkill": {
     "id": "garrytan/gstack",
     "level": "5★",
     "trustMagnitude": 356.11
   },
-  "prestigeScore": 5997.15,
+  "prestigeScore": 5767.25,
   "gradeDistribution": {
     "S": 1,
     "A": 1,
     "B": 8,
-    "C": 107
+    "C": 101
   },
   "_links": {
     "self": "/api/v1/contributors/garrytan.json",

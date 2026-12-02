@@ -1529,6 +1529,7 @@ def build_arbor_skill_index(check: bool) -> bool:
     """
     from buildArborSkillIndex import (
         ARTIFACT, CLASS_P, expectedSkillIndexBytes, futureDatedSkills, publishIndexBytes,
+        renamedExpansionKeys,
     )
     from gaia_cli.arbor import assertManagedTree, managedChild, managedPath
     from gaia_cli.arborSkillIndex import evaluateSkillIndexFreshness
@@ -1545,6 +1546,18 @@ def build_arbor_skill_index(check: bool) -> bool:
     flagged = futureDatedSkills(json.loads(source.read_bytes()))
     if flagged:
         message = f"skill index: future-dated updatedAt: {', '.join(flagged)}"
+        if check:
+            raise RuntimeError(message)
+        print(f"::warning::{message}", file=sys.stderr)
+    # A key that is a renamed skill's old id means a refresh skipped the re-key
+    # step: the skill's phrases are stranded under an id the index never reads.
+    renamed = renamedExpansionKeys(
+        json.loads(source.read_bytes()),
+        json.loads(managedPath(ROOT, "registry", "arbor", "retrieval", "expansions.json").read_bytes()),
+    )
+    if renamed:
+        message = ("skill index: registry/arbor/retrieval/expansions.json keyed by renamed id(s) "
+                   f"(re-key with scripts/rekeyArborExpansions.py): {', '.join(renamed)}")
         if check:
             raise RuntimeError(message)
         print(f"::warning::{message}", file=sys.stderr)

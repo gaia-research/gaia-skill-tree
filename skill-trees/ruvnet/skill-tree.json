@@ -321,7 +321,7 @@
         },
         {
           "level": "2★",
-          "achievedAt": "2026-08-30T00:00:01Z",
+          "achievedAt": "2026-09-09T20:31:20Z",
           "source": "demote"
         }
       ]
@@ -416,7 +416,7 @@
         },
         {
           "level": "2★",
-          "achievedAt": "2026-08-30T00:00:01Z",
+          "achievedAt": "2026-09-09T20:31:20Z",
           "source": "demote"
         }
       ]
@@ -651,7 +651,7 @@
         },
         {
           "level": "4★",
-          "achievedAt": "2026-09-04T00:00:01Z",
+          "achievedAt": "2026-09-09T20:14:43Z",
           "source": "demote"
         }
       ]
@@ -1727,22 +1727,6 @@
     {
       "timestamp": "2026-08-30T00:00:01Z",
       "action": "demote",
-      "previousValue": "3★",
-      "newValue": "2★",
-      "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
-      "skillId": "ruvnet/flow-nexus"
-    },
-    {
-      "timestamp": "2026-08-30T00:00:01Z",
-      "action": "demote",
-      "previousValue": "3★",
-      "newValue": "2★",
-      "details": "Reconciled to current registry level 2★ (registry-side recalibration; no source event recorded).",
-      "skillId": "ruvnet/github-suite"
-    },
-    {
-      "timestamp": "2026-08-30T00:00:01Z",
-      "action": "demote",
       "previousValue": "4★",
       "newValue": "3★",
       "details": "Reconciled to current registry level 3★ (registry-side recalibration; no source event recorded).",
@@ -1781,12 +1765,28 @@
       "skillId": "ruvnet/ruflo-v3"
     },
     {
-      "timestamp": "2026-09-04T00:00:01Z",
+      "timestamp": "2026-09-09T20:14:43Z",
       "action": "demote",
       "previousValue": "5★",
       "newValue": "4★",
-      "details": "Reconciled to current registry level 4★ (registry-side recalibration; no source event recorded).",
+      "details": "Calibrated level from 5★ to 4★",
       "skillId": "ruvnet/ruflo"
+    },
+    {
+      "timestamp": "2026-09-09T20:31:20Z",
+      "action": "demote",
+      "previousValue": "3★",
+      "newValue": "2★",
+      "details": "Calibrated level from 3★ to 2★",
+      "skillId": "ruvnet/flow-nexus"
+    },
+    {
+      "timestamp": "2026-09-09T20:31:20Z",
+      "action": "demote",
+      "previousValue": "3★",
+      "newValue": "2★",
+      "details": "Calibrated level from 3★ to 2★",
+      "skillId": "ruvnet/github-suite"
     }
   ],
   "stats": {

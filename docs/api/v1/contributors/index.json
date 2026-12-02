@@ -2,26 +2,26 @@
   "contributors": [
     {
       "handle": "garrytan",
-      "namedSkills": 117,
+      "namedSkills": 111,
       "topSkill": {
         "id": "garrytan/gstack",
         "level": "5★",
         "trustMagnitude": 356.11
       },
-      "prestigeScore": 5997.15,
+      "prestigeScore": 5767.25,
       "_links": {
         "self": "/api/v1/contributors/garrytan.json"
       }
     },
     {
       "handle": "mattpocock",
-      "namedSkills": 39,
+      "namedSkills": 38,
       "topSkill": {
         "id": "mattpocock/skills",
         "level": "5★",
         "trustMagnitude": 280.39
       },
-      "prestigeScore": 2390.13,
+      "prestigeScore": 2333.92,
       "_links": {
         "self": "/api/v1/contributors/mattpocock.json"
       }
@@ -79,19 +79,6 @@
       }
     },
     {
-      "handle": "heygen-com",
-      "namedSkills": 20,
-      "topSkill": {
-        "id": "heygen-com/hyperframes",
-        "level": "4★",
-        "trustMagnitude": 171.92
-      },
-      "prestigeScore": 1071.32,
-      "_links": {
-        "self": "/api/v1/contributors/heygen-com.json"
-      }
-    },
-    {
       "handle": "t3dotgg",
       "namedSkills": 10,
       "topSkill": {
@@ -102,6 +89,19 @@
       "prestigeScore": 1031.88,
       "_links": {
         "self": "/api/v1/contributors/t3dotgg.json"
+      }
+    },
+    {
+      "handle": "heygen-com",
+      "namedSkills": 19,
+      "topSkill": {
+        "id": "heygen-com/hyperframes",
+        "level": "4★",
+        "trustMagnitude": 171.92
+      },
+      "prestigeScore": 1021.42,
+      "_links": {
+        "self": "/api/v1/contributors/heygen-com.json"
       }
     },
     {
@@ -118,29 +118,42 @@
       }
     },
     {
-      "handle": "firecrawl",
-      "namedSkills": 7,
+      "handle": "k-dense-ai",
+      "namedSkills": 8,
       "topSkill": {
-        "id": "firecrawl/firecrawl-build-scrape",
-        "level": "4★",
-        "trustMagnitude": 109.92
+        "id": "k-dense-ai/pymc",
+        "level": "3★",
+        "trustMagnitude": 120.0
       },
-      "prestigeScore": 455.9,
+      "prestigeScore": 581.96,
       "_links": {
-        "self": "/api/v1/contributors/firecrawl.json"
+        "self": "/api/v1/contributors/k-dense-ai.json"
       }
     },
     {
-      "handle": "gsd-build",
+      "handle": "open-gsd",
       "namedSkills": 6,
       "topSkill": {
-        "id": "gsd-build/get-shit-done",
+        "id": "open-gsd/get-shit-done",
         "level": "4★",
         "trustMagnitude": 169.31
       },
       "prestigeScore": 421.47,
       "_links": {
-        "self": "/api/v1/contributors/gsd-build.json"
+        "self": "/api/v1/contributors/open-gsd.json"
+      }
+    },
+    {
+      "handle": "firecrawl",
+      "namedSkills": 6,
+      "topSkill": {
+        "id": "firecrawl/firecrawl-build-scrape",
+        "level": "4★",
+        "trustMagnitude": 109.92
+      },
+      "prestigeScore": 406.0,
+      "_links": {
+        "self": "/api/v1/contributors/firecrawl.json"
       }
     },
     {
@@ -174,7 +187,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "panniantong/agent-reach",
-        "level": "3★",
+        "level": "4★",
         "trustMagnitude": 260.83
       },
       "prestigeScore": 260.83,
@@ -303,7 +316,7 @@
       "handle": "trailhq",
       "namedSkills": 1,
       "topSkill": {
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "level": "4★",
         "trustMagnitude": 145.16
       },
@@ -369,7 +382,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "zhaoxuya520/reverse-skill",
-        "level": "2★",
+        "level": "4★",
         "trustMagnitude": 127.37
       },
       "prestigeScore": 127.37,
@@ -382,7 +395,7 @@
       "namedSkills": 1,
       "topSkill": {
         "id": "browser-use/browser-harness",
-        "level": "3★",
+        "level": "4★",
         "trustMagnitude": 118.59
       },
       "prestigeScore": 118.59,
@@ -427,6 +440,19 @@
       "prestigeScore": 82.62,
       "_links": {
         "self": "/api/v1/contributors/gaia-research.json"
+      }
+    },
+    {
+      "handle": "yylo-dev",
+      "namedSkills": 2,
+      "topSkill": {
+        "id": "yylo-dev/plan-ledger-tasks-yylo",
+        "level": "2★",
+        "trustMagnitude": 40.45
+      },
+      "prestigeScore": 77.05,
+      "_links": {
+        "self": "/api/v1/contributors/yylo-dev.json"
       }
     },
     {
@@ -495,6 +521,19 @@
       }
     },
     {
+      "handle": "xquik-dev",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "xquik-dev/hermes-tweet",
+        "level": "2★",
+        "trustMagnitude": 42.47
+      },
+      "prestigeScore": 42.47,
+      "_links": {
+        "self": "/api/v1/contributors/xquik-dev.json"
+      }
+    },
+    {
       "handle": "bradautomates",
       "namedSkills": 1,
       "topSkill": {
@@ -505,19 +544,6 @@
       "prestigeScore": 37.47,
       "_links": {
         "self": "/api/v1/contributors/bradautomates.json"
-      }
-    },
-    {
-      "handle": "yylo-dev",
-      "namedSkills": 1,
-      "topSkill": {
-        "id": "yylo-dev/ledger-tasks-yylo",
-        "level": "2★",
-        "trustMagnitude": 36.6
-      },
-      "prestigeScore": 36.6,
-      "_links": {
-        "self": "/api/v1/contributors/yylo-dev.json"
       }
     },
     {
@@ -625,6 +651,19 @@
       }
     },
     {
+      "handle": "kishorkukreja",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "kishorkukreja/inventory-optimization",
+        "level": "2★",
+        "trustMagnitude": 35.3
+      },
+      "prestigeScore": 35.3,
+      "_links": {
+        "self": "/api/v1/contributors/kishorkukreja.json"
+      }
+    },
+    {
       "handle": "dralgorhythm",
       "namedSkills": 1,
       "topSkill": {
@@ -648,6 +687,19 @@
       "prestigeScore": 33.06,
       "_links": {
         "self": "/api/v1/contributors/omer-metin.json"
+      }
+    },
+    {
+      "handle": "martin-stepanoski",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "martin-stepanoski/nielsen-heuristics-audit",
+        "level": "2★",
+        "trustMagnitude": 31.93
+      },
+      "prestigeScore": 31.93,
+      "_links": {
+        "self": "/api/v1/contributors/martin-stepanoski.json"
       }
     },
     {
@@ -690,7 +742,7 @@
       }
     }
   ],
-  "totalContributors": 53,
+  "totalContributors": 57,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

@@ -5,11 +5,11 @@ contributor: k-dense-ai
 origin: false
 genericSkillRef: quantum-circuit-programming
 status: named
-level: 1★
+level: 2★
 description: Build, simulate, transpile, and execute quantum circuits with Qiskit
   and IBM Quantum Runtime.
 createdAt: '2026-07-31'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-01'
 title: Qiskit Prompt Wrapper
 links:
   github: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md
@@ -58,6 +58,10 @@ timeline:
   contributor: unknown
   details: 'TM 5.0 -> 48.96, grade ungraded -> C (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-01T07:44:47Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 2★
 evidence:
 - source: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/qiskit/SKILL.md
   evaluator: mbtiongson1

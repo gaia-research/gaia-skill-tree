@@ -1,0 +1,2064 @@
+{
+  "generator": "scripts/run_meta_sweep.py at 817f029a8, run in a scratch copy (git archive of registry/, src/, scripts/, docs/graph/named/) with check_liveness replaced by an empty result",
+  "sourceSha": "817f029a804f0d0f9245fc5a4707019b010bc873",
+  "runAtUtc": "2026-12-02T09:25:33Z",
+  "linkProbing": "disabled (Lead ruling 2026-12-02: no burst to github.com)",
+  "livenessCarriedFrom": {
+    "file": "founder/reports/november-closeout-2026-11/meta/inputs/sweep-13d-canonical.json",
+    "runAtUtc": "2026-11-27T15:57:00Z",
+    "findings": 17
+  },
+  "frozenCount": 28,
+  "snapshot": {
+    "totalNamedSkills": 468,
+    "totalGenerics": 318,
+    "starDistribution": {
+      "4★": 49,
+      "1★": 116,
+      "2★": 239,
+      "3★": 61,
+      "5★": 3
+    }
+  },
+  "dimensions": {
+    "star-bar": 6,
+    "liveness": 17,
+    "origin-attribution": 0,
+    "unbacked-star": 1,
+    "brand-coupled": 4,
+    "heavy-deps": 0,
+    "installability": 0,
+    "placeholder-bodies": 180,
+    "testuser-timelines": 1,
+    "origin-cluster": 0,
+    "unique-isolation": 0,
+    "grade-mismatch": 0,
+    "product-attribution": 10
+  },
+  "dimensionSource": {
+    "star-bar": "tip-run",
+    "liveness": "carried-2026-11-27",
+    "origin-attribution": "tip-run",
+    "unbacked-star": "tip-run",
+    "brand-coupled": "tip-run",
+    "heavy-deps": "tip-run",
+    "installability": "tip-run",
+    "placeholder-bodies": "tip-run",
+    "testuser-timelines": "tip-run",
+    "origin-cluster": "tip-run",
+    "unique-isolation": "tip-run",
+    "grade-mismatch": "tip-run",
+    "product-attribution": "tip-run"
+  },
+  "totalFindings": 219,
+  "findings": {
+    "star-bar": [
+      {
+        "target": "mattpocock/engineering",
+        "priority": "P1",
+        "reason": "4★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/mattpocock/engineering.md"
+        ]
+      },
+      {
+        "target": "mattpocock/productivity",
+        "priority": "P1",
+        "reason": "4★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/mattpocock/productivity.md"
+        ]
+      },
+      {
+        "target": "mattpocock/misc",
+        "priority": "P1",
+        "reason": "4★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/mattpocock/misc.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-skills",
+        "priority": "P1",
+        "reason": "3★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-skills.md"
+        ]
+      },
+      {
+        "target": "open-gsd/get-shit-done",
+        "priority": "P1",
+        "reason": "4★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/open-gsd/get-shit-done.md"
+        ]
+      },
+      {
+        "target": "garrytan/gbrain",
+        "priority": "P1",
+        "reason": "4★ skill has no links.github",
+        "suggestedAction": "Add canonical SKILL.md blob URL or demote to 1★",
+        "sources": [
+          "registry/named/garrytan/gbrain.md"
+        ]
+      }
+    ],
+    "liveness": [
+      {
+        "target": "langgenius/frontend-code-review",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/langgenius/dify/blob/main/.agents/skills/frontend-code-review/SKILL.md"
+        ],
+        "overlapPr2524": true
+      },
+      {
+        "target": "mattpocock/ubiquitous-language",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/deprecated/ubiquitous-language/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mattpocock/obsidian-vault",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/personal/obsidian-vault"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mattpocock/write-a-skill",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/productivity/write-a-skill/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mattpocock/zoom-out",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/engineering/zoom-out/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mattpocock/resolving-merge-conflicts",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/engineering/resolving-merge-conflicts/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mattpocock/edit-article",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/mattpocock/skills/blob/main/skills/personal/edit-article/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "majiayu000/edge-model-compression",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mbtiongson1/gaia-wiki-sync",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-wiki-sync/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "mbtiongson1/gaia-integrity",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-integrity/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "leonxlnx/output-skill",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "yonatangross/rag-retrieval",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/yonatangross/orchestkit/blob/main/plugins/ork/skills/rag-retrieval/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "trailhq/graft",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "gooseworks/browser-automation-notte",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/gooseworks-ai/goose-skills/blob/main/skills/research-tools/capabilities/browser-automation-notte/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "huggingface/huggingface-llm-trainer",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "garrytan/cso",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/garrytan/gstack/blob/main/cso/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/garrytan/gstack/blob/main/cso/SKILL.md"
+        ],
+        "overlapPr2524": false
+      },
+      {
+        "target": "garrytan/investigate",
+        "priority": "P1",
+        "reason": "Dead evidence/source URL (links.github): HTTP 404 on https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md",
+        "suggestedAction": "Repair broken upstream link or excise dead evidence row",
+        "sources": [
+          "https://github.com/garrytan/gstack/blob/main/investigate/SKILL.md"
+        ],
+        "overlapPr2524": false
+      }
+    ],
+    "origin-attribution": [],
+    "unbacked-star": [
+      {
+        "target": "jpoutrin/create-plugin",
+        "priority": "P1",
+        "reason": "Level 2★ exceeds TM Grade ungraded ceiling (max 1★, TM 7.14)",
+        "suggestedAction": "Calibrate level down to 1★ or ingest verified independent witness evidence",
+        "sources": [
+          "registry/named/jpoutrin/create-plugin.md"
+        ]
+      }
+    ],
+    "brand-coupled": [
+      {
+        "target": "firecrawl",
+        "priority": "P2",
+        "reason": "Generic skill node 'firecrawl' is brand-coupled to vendor/product 'firecrawl'",
+        "suggestedAction": "Rename to vendor-neutral abstract capability (META §1)",
+        "sources": [
+          "registry/nodes/fusion/firecrawl.json"
+        ]
+      },
+      {
+        "target": "postgres-best-practices",
+        "priority": "P2",
+        "reason": "Generic skill node 'postgres-best-practices' is brand-coupled to vendor/product 'postgres'",
+        "suggestedAction": "Rename to vendor-neutral abstract capability (META §1)",
+        "sources": [
+          "registry/nodes/basic/postgres-best-practices.json"
+        ]
+      },
+      {
+        "target": "supabase",
+        "priority": "P2",
+        "reason": "Generic skill node 'supabase' is brand-coupled to vendor/product 'supabase'",
+        "suggestedAction": "Rename to vendor-neutral abstract capability (META §1)",
+        "sources": [
+          "registry/nodes/basic/supabase.json"
+        ]
+      },
+      {
+        "target": "react-performance-optimization",
+        "priority": "P2",
+        "reason": "Generic skill node 'react-performance-optimization' is brand-coupled to vendor/product 'react'",
+        "suggestedAction": "Rename to vendor-neutral abstract capability (META §1)",
+        "sources": [
+          "registry/nodes/basic/react-performance-optimization.json"
+        ]
+      }
+    ],
+    "heavy-deps": [],
+    "installability": [],
+    "placeholder-bodies": [
+      {
+        "target": "anthropics/canvas-design",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/anthropics/canvas-design.md"
+        ]
+      },
+      {
+        "target": "anthropics/brand-guidelines",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/anthropics/brand-guidelines.md"
+        ]
+      },
+      {
+        "target": "anthropics/creating-financial-models",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/anthropics/creating-financial-models.md"
+        ]
+      },
+      {
+        "target": "mattpocock/wizard",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/wizard.md"
+        ]
+      },
+      {
+        "target": "mattpocock/wait-what",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/wait-what.md"
+        ]
+      },
+      {
+        "target": "mattpocock/research",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/research.md"
+        ]
+      },
+      {
+        "target": "mattpocock/code-review",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/code-review.md"
+        ]
+      },
+      {
+        "target": "mattpocock/misc",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/misc.md"
+        ]
+      },
+      {
+        "target": "mattpocock/to-questionnaire",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mattpocock/to-questionnaire.md"
+        ]
+      },
+      {
+        "target": "gaia-research/cost",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/gaia-research/cost.md"
+        ]
+      },
+      {
+        "target": "gaia-research/ci-churn",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/gaia-research/ci-churn.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/find-animation-opportunities",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/find-animation-opportunities.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/write-swift",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/write-swift.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/improve-animations",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/improve-animations.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/prototype",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/prototype.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/animation-performance",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/animation-performance.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/emil-design-eng",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/emil-design-eng.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/break-ui",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/break-ui.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/apple-design",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/apple-design.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/animate",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/animate.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/animate-expo",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/animate-expo.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/mobile-native",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/mobile-native.md"
+        ]
+      },
+      {
+        "target": "emilkowalski/review-animations",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/emilkowalski/review-animations.md"
+        ]
+      },
+      {
+        "target": "oso95/scroll-world",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/oso95/scroll-world.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/idea-refine",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/idea-refine.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/browser-testing-with-devtools",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/browser-testing-with-devtools.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/documentation-and-adrs",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/documentation-and-adrs.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/security-and-hardening",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/security-and-hardening.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/constraint-driven-development",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/constraint-driven-development.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/interview-me",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/interview-me.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/deprecation-and-migration",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/deprecation-and-migration.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/debugging-and-error-recovery",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/debugging-and-error-recovery.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/api-and-interface-design",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/api-and-interface-design.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/observability-and-instrumentation",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/observability-and-instrumentation.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/frontend-ui-engineering",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/frontend-ui-engineering.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/doubt-driven-development",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/doubt-driven-development.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/context-engineering",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/context-engineering.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/source-driven-development",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/source-driven-development.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/ci-cd-and-automation",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/ci-cd-and-automation.md"
+        ]
+      },
+      {
+        "target": "addy-osmani/git-workflow-and-versioning",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/addy-osmani/git-workflow-and-versioning.md"
+        ]
+      },
+      {
+        "target": "dralgorhythm/compliance",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/dralgorhythm/compliance.md"
+        ]
+      },
+      {
+        "target": "nateherkai/scroll-craft",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/nateherkai/scroll-craft.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-build",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-build.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-research-index",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-research-index.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-build-search",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-build-search.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-build-interact",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-build-interact.md"
+        ]
+      },
+      {
+        "target": "firecrawl/firecrawl-build-scrape",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/firecrawl/firecrawl-build-scrape.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/brandkit",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/brandkit.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/image-to-code-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/image-to-code-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/soft-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/soft-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/imagegen-frontend-web",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/imagegen-frontend-web.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/cook",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/cook.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/gpt-tasteskill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/gpt-tasteskill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/redesign-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/redesign-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/stitch-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/stitch-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/unlazy",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/unlazy.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/brutalist-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/brutalist-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/minimalist-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/minimalist-skill.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/imagegen-frontend-mobile",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/imagegen-frontend-mobile.md"
+        ]
+      },
+      {
+        "target": "leonxlnx/taste-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/leonxlnx/taste-skill.md"
+        ]
+      },
+      {
+        "target": "zhaoxuya520/reverse-skill",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/zhaoxuya520/reverse-skill.md"
+        ]
+      },
+      {
+        "target": "caioribeiroclw-pixel/evidence-attestation",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/caioribeiroclw-pixel/evidence-attestation.md"
+        ]
+      },
+      {
+        "target": "nextlevelbuilder/ui-ux-pro-max",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/nextlevelbuilder/ui-ux-pro-max.md"
+        ]
+      },
+      {
+        "target": "ayghri/i-have-adhd",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/ayghri/i-have-adhd.md"
+        ]
+      },
+      {
+        "target": "wheresryan22/anatomy",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/wheresryan22/anatomy.md"
+        ]
+      },
+      {
+        "target": "kishorkukreja/inventory-optimization",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/kishorkukreja/inventory-optimization.md"
+        ]
+      },
+      {
+        "target": "obra/writing-skills",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/obra/writing-skills.md"
+        ]
+      },
+      {
+        "target": "obra/test-driven-development",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/obra/test-driven-development.md"
+        ]
+      },
+      {
+        "target": "cathrynlavery/diagram-design",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/cathrynlavery/diagram-design.md"
+        ]
+      },
+      {
+        "target": "supabase/supabase-postgres-best-practices",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/supabase/supabase-postgres-best-practices.md"
+        ]
+      },
+      {
+        "target": "supabase/supabase",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/supabase/supabase.md"
+        ]
+      },
+      {
+        "target": "nvidia/accelerated-computing-cudf",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/nvidia/accelerated-computing-cudf.md"
+        ]
+      },
+      {
+        "target": "trailhq/trail-code",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/trailhq/trail-code.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-docs",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-docs.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-saas",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-saas.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-studio",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-studio.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-create",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-create.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-render",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-render.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-best-practices",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-best-practices.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-interactivity",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-interactivity.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-maps",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-maps.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-markup",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-markup.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-captions",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-captions.md"
+        ]
+      },
+      {
+        "target": "remotion-dev/remotion-multimedia",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/remotion-dev/remotion-multimedia.md"
+        ]
+      },
+      {
+        "target": "theqtcompanyrnd/qt-qml-review",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/theqtcompanyrnd/qt-qml-review.md"
+        ]
+      },
+      {
+        "target": "aj-geddes/causal-inference",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/aj-geddes/causal-inference.md"
+        ]
+      },
+      {
+        "target": "dietrichgebert/ponytail",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/dietrichgebert/ponytail.md"
+        ]
+      },
+      {
+        "target": "citrolabs/ego-browser",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/citrolabs/ego-browser.md"
+        ]
+      },
+      {
+        "target": "vercel-labs/vercel-react-best-practices",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/vercel-labs/vercel-react-best-practices.md"
+        ]
+      },
+      {
+        "target": "mksglu/context-mode",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/mksglu/context-mode.md"
+        ]
+      },
+      {
+        "target": "disler/plan-synthesis",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/disler/plan-synthesis.md"
+        ]
+      },
+      {
+        "target": "disler/opinion",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/disler/opinion.md"
+        ]
+      },
+      {
+        "target": "disler/agent-fusion",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/disler/agent-fusion.md"
+        ]
+      },
+      {
+        "target": "disler/auto-review",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/disler/auto-review.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/qiskit",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/qiskit.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/stable-baselines3",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/stable-baselines3.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/deepchem",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/deepchem.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/scanpy",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/scanpy.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/rdkit",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/rdkit.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/transformers",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/transformers.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/scvi-tools",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/scvi-tools.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/torch-geometric",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/torch-geometric.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/pymc",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/pymc.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/pytorch-lightning",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/k-dense-ai/pytorch-lightning.md"
+        ]
+      },
+      {
+        "target": "jpoutrin/create-plugin",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/jpoutrin/create-plugin.md"
+        ]
+      },
+      {
+        "target": "juliusbrussee/caveman",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/juliusbrussee/caveman.md"
+        ]
+      },
+      {
+        "target": "omer-metin/synthetic-data",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/omer-metin/synthetic-data.md"
+        ]
+      },
+      {
+        "target": "arcmira/find-quotes",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/arcmira/find-quotes.md"
+        ]
+      },
+      {
+        "target": "cis2042/product-design-harness",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/cis2042/product-design-harness.md"
+        ]
+      },
+      {
+        "target": "yylo-dev/plan-ledger-tasks-yylo",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/yylo-dev/plan-ledger-tasks-yylo.md"
+        ]
+      },
+      {
+        "target": "aplaceforallmystuff/log-to-daily",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/aplaceforallmystuff/log-to-daily.md"
+        ]
+      },
+      {
+        "target": "garrytan/mcp-access",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/mcp-access.md"
+        ]
+      },
+      {
+        "target": "garrytan/resolve-before-asking",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/resolve-before-asking.md"
+        ]
+      },
+      {
+        "target": "garrytan/minion-orchestrator",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/minion-orchestrator.md"
+        ]
+      },
+      {
+        "target": "garrytan/cross-modal-review",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/cross-modal-review.md"
+        ]
+      },
+      {
+        "target": "garrytan/skill-creator",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/skill-creator.md"
+        ]
+      },
+      {
+        "target": "garrytan/db-repair",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/db-repair.md"
+        ]
+      },
+      {
+        "target": "garrytan/reports",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/reports.md"
+        ]
+      },
+      {
+        "target": "garrytan/idea-lineage",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/idea-lineage.md"
+        ]
+      },
+      {
+        "target": "garrytan/conversation-archive",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/conversation-archive.md"
+        ]
+      },
+      {
+        "target": "garrytan/brain-ops",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/brain-ops.md"
+        ]
+      },
+      {
+        "target": "garrytan/strategic-reading",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/strategic-reading.md"
+        ]
+      },
+      {
+        "target": "garrytan/brain-ingest-gate",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/brain-ingest-gate.md"
+        ]
+      },
+      {
+        "target": "garrytan/capture",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/capture.md"
+        ]
+      },
+      {
+        "target": "garrytan/correction-pipeline",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/correction-pipeline.md"
+        ]
+      },
+      {
+        "target": "garrytan/eiirp",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/eiirp.md"
+        ]
+      },
+      {
+        "target": "garrytan/media-ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/media-ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/publish",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/publish.md"
+        ]
+      },
+      {
+        "target": "garrytan/article-enrichment",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/article-enrichment.md"
+        ]
+      },
+      {
+        "target": "garrytan/academic-verify",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/academic-verify.md"
+        ]
+      },
+      {
+        "target": "garrytan/functional-area-resolver",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/functional-area-resolver.md"
+        ]
+      },
+      {
+        "target": "garrytan/briefing",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/briefing.md"
+        ]
+      },
+      {
+        "target": "garrytan/citation-fixer",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/citation-fixer.md"
+        ]
+      },
+      {
+        "target": "garrytan/webhook-transforms",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/webhook-transforms.md"
+        ]
+      },
+      {
+        "target": "garrytan/gbrain",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/gbrain.md"
+        ]
+      },
+      {
+        "target": "garrytan/voice-note-ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/voice-note-ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/frontmatter-guard",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/frontmatter-guard.md"
+        ]
+      },
+      {
+        "target": "garrytan/daily-task-prep",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/daily-task-prep.md"
+        ]
+      },
+      {
+        "target": "garrytan/idea-ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/idea-ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/fact-check",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/fact-check.md"
+        ]
+      },
+      {
+        "target": "garrytan/soul-audit",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/soul-audit.md"
+        ]
+      },
+      {
+        "target": "garrytan/testing",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/testing.md"
+        ]
+      },
+      {
+        "target": "garrytan/remote-mcp",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/remote-mcp.md"
+        ]
+      },
+      {
+        "target": "garrytan/daily-task-manager",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/daily-task-manager.md"
+        ]
+      },
+      {
+        "target": "garrytan/draft-in-voice",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/draft-in-voice.md"
+        ]
+      },
+      {
+        "target": "garrytan/google-loops",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/google-loops.md"
+        ]
+      },
+      {
+        "target": "garrytan/cold-start",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/cold-start.md"
+        ]
+      },
+      {
+        "target": "garrytan/skill-autobench",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/skill-autobench.md"
+        ]
+      },
+      {
+        "target": "garrytan/two-tier-extraction",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/two-tier-extraction.md"
+        ]
+      },
+      {
+        "target": "garrytan/enrich",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/enrich.md"
+        ]
+      },
+      {
+        "target": "garrytan/repo-architecture",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/repo-architecture.md"
+        ]
+      },
+      {
+        "target": "garrytan/query",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/query.md"
+        ]
+      },
+      {
+        "target": "garrytan/skill-optimizer",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/skill-optimizer.md"
+        ]
+      },
+      {
+        "target": "garrytan/ask-user",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/ask-user.md"
+        ]
+      },
+      {
+        "target": "garrytan/meeting-ingestion",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/meeting-ingestion.md"
+        ]
+      },
+      {
+        "target": "garrytan/concept-synthesis",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/concept-synthesis.md"
+        ]
+      },
+      {
+        "target": "garrytan/schema-author",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/schema-author.md"
+        ]
+      },
+      {
+        "target": "garrytan/bulk-ingestion",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/bulk-ingestion.md"
+        ]
+      },
+      {
+        "target": "garrytan/perplexity-research",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/perplexity-research.md"
+        ]
+      },
+      {
+        "target": "garrytan/chat-connectors",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/chat-connectors.md"
+        ]
+      },
+      {
+        "target": "garrytan/ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/context-audit",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/context-audit.md"
+        ]
+      },
+      {
+        "target": "garrytan/company-brainify",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/company-brainify.md"
+        ]
+      },
+      {
+        "target": "garrytan/cron-scheduler",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/cron-scheduler.md"
+        ]
+      },
+      {
+        "target": "garrytan/smoke-test",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/smoke-test.md"
+        ]
+      },
+      {
+        "target": "garrytan/blog-ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/blog-ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/brain-pdf",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/brain-pdf.md"
+        ]
+      },
+      {
+        "target": "garrytan/signal-detector",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/signal-detector.md"
+        ]
+      },
+      {
+        "target": "garrytan/research-compendium",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/research-compendium.md"
+        ]
+      },
+      {
+        "target": "garrytan/book-mirror",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/book-mirror.md"
+        ]
+      },
+      {
+        "target": "garrytan/brain-taxonomist",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/brain-taxonomist.md"
+        ]
+      },
+      {
+        "target": "garrytan/schema-unify",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/schema-unify.md"
+        ]
+      },
+      {
+        "target": "garrytan/postgres-adopt",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/postgres-adopt.md"
+        ]
+      },
+      {
+        "target": "garrytan/data-loss-gate",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/data-loss-gate.md"
+        ]
+      },
+      {
+        "target": "garrytan/data-research",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/data-research.md"
+        ]
+      },
+      {
+        "target": "garrytan/citation-graph-ingest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/citation-graph-ingest.md"
+        ]
+      },
+      {
+        "target": "garrytan/brain-link-discipline",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/brain-link-discipline.md"
+        ]
+      },
+      {
+        "target": "garrytan/skillpack-harvest",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/skillpack-harvest.md"
+        ]
+      },
+      {
+        "target": "garrytan/archive-crawler",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/archive-crawler.md"
+        ]
+      },
+      {
+        "target": "garrytan/measure-before-you-fix",
+        "priority": "P3",
+        "reason": "Skill documentation body is an empty scaffold stub (lacks ## Overview and operational specification)",
+        "suggestedAction": "Author concrete usage documentation and operational guidance",
+        "sources": [
+          "registry/named/garrytan/measure-before-you-fix.md"
+        ]
+      }
+    ],
+    "testuser-timelines": [
+      {
+        "target": "mbtiongson1/gaia-meta-audit",
+        "priority": "P2",
+        "reason": "Skill frontmatter contains testuser mock fixture in timeline or evaluator field",
+        "suggestedAction": "Purge testuser and replace with canonical contributor or reviewer identity",
+        "sources": [
+          "registry/named/mbtiongson1/gaia-meta-audit.md"
+        ]
+      }
+    ],
+    "origin-cluster": [],
+    "unique-isolation": [],
+    "grade-mismatch": [],
+    "product-attribution": [
+      {
+        "target": "google-deepmind/pymol",
+        "priority": "P1",
+        "reason": "Body documents 'PyMOL' with no credit to its actual maker (Schrödinger/Schrodinger/Warren DeLano/DeLano Scientific) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/google-deepmind/pymol.md"
+        ]
+      },
+      {
+        "target": "google-deepmind/uniprot-database",
+        "priority": "P1",
+        "reason": "Body documents 'UniProt' with no credit to its actual maker (UniProt Consortium/EBI/SIB/PIR) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/google-deepmind/uniprot-database.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/rdkit",
+        "priority": "P1",
+        "reason": "Body documents 'RDKit' with no credit to its actual maker (Greg Landrum/RDKit community/RDKit contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/rdkit.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/deepchem",
+        "priority": "P1",
+        "reason": "Body documents 'DeepChem' with no credit to its actual maker (DeepChem project/DeepChem contributors/DeepChem developers) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/deepchem.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/pymc",
+        "priority": "P1",
+        "reason": "Body documents 'PyMC' with no credit to its actual maker (PyMC Labs/PyMC Developers/PyMC contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/pymc.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/pytorch-lightning",
+        "priority": "P1",
+        "reason": "Body documents 'PyTorch Lightning' with no credit to its actual maker (Lightning AI) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/pytorch-lightning.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/scanpy",
+        "priority": "P1",
+        "reason": "Body documents 'Scanpy' with no credit to its actual maker (Theis Lab/scverse/Scanpy contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/scanpy.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/scvi-tools",
+        "priority": "P1",
+        "reason": "Body documents 'scvi-tools' with no credit to its actual maker (YosefLab/scverse/scvi-tools contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/scvi-tools.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/stable-baselines3",
+        "priority": "P1",
+        "reason": "Body documents 'Stable-Baselines3' with no credit to its actual maker (DLR-RM/Stable-Baselines3 contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/stable-baselines3.md"
+        ]
+      },
+      {
+        "target": "k-dense-ai/torch-geometric",
+        "priority": "P1",
+        "reason": "Body documents 'PyTorch Geometric' with no credit to its actual maker (PyG Team/PyG contributors) anywhere in body or evidence",
+        "suggestedAction": "Add attribution to the tool's actual maker in the skill body, or reclassify/demote per the intake bar applied in #1766",
+        "sources": [
+          "registry/named/k-dense-ai/torch-geometric.md"
+        ]
+      }
+    ]
+  }
+}

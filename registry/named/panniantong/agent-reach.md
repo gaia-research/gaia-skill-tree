@@ -5,11 +5,11 @@ contributor: panniantong
 origin: false
 genericSkillRef: agent-reach
 status: named
-level: 3★
+level: 4★
 description: Gives an AI agent internet access by routing web requests across 16+
   platforms with MCP support and harness-agnostic integration.
 createdAt: '2026-07-30'
-updatedAt: '2026-10-30'
+updatedAt: '2026-11-24'
 title: Agent Reach
 links:
   github: https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/skill/SKILL.md
@@ -102,6 +102,10 @@ timeline:
     and peer-review rows. Level not lowered and not changed (3-star); the G7 mapping
     of the new grade would allow 4-star, which is left for a calibration decision.
     Supersedes the unrecorded basis of the 2026-09-09 restoration.'
+- timestamp: '2026-11-24T10:29:23Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 3★ to 4★
 evidence:
 - source: https://lobehub.com/skills/panniantong-agent-reach-skill
   evaluator: unknown

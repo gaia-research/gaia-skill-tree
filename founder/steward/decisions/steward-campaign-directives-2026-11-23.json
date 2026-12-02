@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-campaign-directives-2026-11-23",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
+  "decision": "Record the 2026-11-23 founder directives from PR #2491 governing Trust Magnitude stamp bulk refresh, closed umbrella children (#1796, #1823, #1996), escalated calibrations, PR #2436 integration review, browser sink trust boundary (#2405), and the continuation campaign roster.",
+  "whyItMatters": "Continuation work on dev/steward-continuation-2026-11-23 must remain strictly bound to the explicit 2026-11-23 founder rulings on PR #2491 so no unsupported demotions, unverified closures, scope widening, or trust-boundary relaxations occur.",
+  "evidence": [
+    "PR #2491 founder directive comment (2026-11-23): https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338.",
+    "TM stamps: bulk — refresh stale Trust Magnitude stamps after verified canonical recalculation plus independent proof; no unsupported demotions or fabricated evidence.",
+    "Closed umbrella children (#1796, #1823, #1996): proof — reconcile only with individual child-level provenance/closure proof; preserve existing holds and closed umbrella history.",
+    "Escalated calibrations (panniantong/agent-reach, theqtcompanyrnd/qt-qml-review, zhaoxuya520/reverse-skill): requeue under legitimate repair envelopes with independent verification and fresh evidence; preserve attempts and receipts.",
+    "PR #2436: review — conditionally approved for integration only after independent review, branch-currency reconciliation, and required checks.",
+    "Browser sink trust boundary (#2405): escape — escape all untrusted raw Markdown HTML rather than trusting author-controlled in-band markers; requires headless/security behavior validation, frontend impact check, independent verification, and protected-main gates.",
+    "Campaign roster: AGY Neon Medium orchestrator; Gemini 4 Hydrogen workers only; Terra Shared (openai-codex/gpt-6.1-terra:high) via canonical pi-reviewer CLI as independent reviewer."
+  ],
+  "recommended": "Execute continuation tasks strictly under these six PR #2491 directives: TM stamps=bulk, closed umbrella children (#1796, #1823, #1996)=proof, escalated calibrations=requeue, PR #2436=review, browser sink (#2405)=escape, and the AGY Neon Medium / Gemini 4 Hydrogen / Terra Shared pi-reviewer roster.",
+  "alternative": "Leave continuation items held on the founder desk without codifying the PR #2491 directives.",
+  "unblocks": "Continuation campaign execution on dev/steward-continuation-2026-11-23 across TM restamping, umbrella child proof reconciliation, escalated calibration requeuing, PR #2436 review, and #2405 HTML escaping.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338",
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2436",
+    "https://github.com/gaia-research/gaia-skill-tree/issues/2405",
+    "https://github.com/gaia-research/gaia-skill-tree/issues/1796",
+    "https://github.com/gaia-research/gaia-skill-tree/issues/1823",
+    "https://github.com/gaia-research/gaia-skill-tree/issues/1996"
+  ]
+}

@@ -115,10 +115,10 @@ def buildRows() -> list[dict]:
     apexState = {"genericSkillMap": mergedMap, "namedSkillMap": namedSkillMap}
     # Origin is derived (gaia_cli.origin), never read from frontmatter; frozen
     # skills keep their locked TM and grade (gaia_cli.frozen).
-    from gaia_cli.frozen import frozenIds, frozenLock
+    from gaia_cli.frozen import frozenLock, registryFrozenIds
     from gaia_cli.origin import contenderPool, registryOrigins
     holders = registryOrigins(contenderPool(REPO_ROOT, mergedMap))
-    frozen = frozenIds(skills)
+    frozen = registryFrozenIds(skills, REPO_ROOT)
     mayStarsMap = buildMayStarsMap()
 
     rows: list[dict] = []
@@ -150,6 +150,8 @@ def buildRows() -> list[dict]:
         from publication_context import rehearsal_context_from_env
         if rehearsal_context_from_env() is None:
             currentStars = clampLevelToGrade(storedStars, grade, frozen=skillId in frozen)
+        if is_redacted(currentStars):
+            continue
         # May meta = stars on the eve of G7 cutover (pre-ratification).
         # June meta = current stars after G7 ratification (which is what
         # `currentStars` already is).
@@ -189,11 +191,11 @@ def buildSummary(rows: list[dict]) -> dict:
     total = len(rows)
     counts = {g: 0 for g in ("S", "A", "B", "C", "ungraded")}
     for r in rows:
-        g = r["grade"]
+        g = r.get("grade")
         if g in counts:
             counts[g] += 1
-    floors = sum(1 for r in rows if r["flag"] == "[floor]")
-    ups = sum(1 for r in rows if r["flag"] == "[up]")
+    floors = sum(1 for r in rows if r.get("flag") == "[floor]")
+    ups = sum(1 for r in rows if r.get("flag") == "[up]")
     return {
         "total":    total,
         "S":        counts["S"],
@@ -222,7 +224,7 @@ def main() -> int:
     # cannot appear as named leaderboard rows (e.g. awakened 1★ Origins).
     from gaia_cli.origin import publicOriginStandings
     named_index = json.loads((REPO_ROOT / "registry" / "named-skills.json").read_text(encoding="utf-8"))
-    standings = publicOriginStandings(named_index.get("buckets", {}), named_index.get("awaitingClassification", []))
+    standings = publicOriginStandings(named_index.get("buckets", {}))
     payload = {
         "originStandings": standings,
         "version":     readGaiaVersion(),

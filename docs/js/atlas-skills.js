@@ -77,6 +77,7 @@
 
       return {
         skills: skills,
+        resolveId: reg.resolveId,
         total: reg.counts.named,
         flow: { g: generics.map(function (g) { return { id: g.id, name: g.name || g.id, fusion: g.type === 'fusion' }; }), index: index, par: par, chi: chi, depth: depth, edges: edges },
       };
@@ -176,6 +177,14 @@
   }
 
   // ── By capability ──────────────────────────────────────────────────────
+  // Within a capability its Origin holders lead, then rank, Trust Magnitude and id (META §6.1, the
+  // same order as originFirstSortKey in scripts/generateNamedIndex.py). Only this view reorders:
+  // the Ledger, Specimens and Flow keep the registry's ranked order. Arbor has no rank and keeps its own.
+  function isOrigin(s) { return s.o === true || !!(s.entry && s.entry.role === 'origin'); }
+  function originFirst(a, b) {
+    return (isOrigin(b) - isOrigin(a)) || (b.lv - a.lv) || ((b.tm || 0) - (a.tm || 0)) || a.id.localeCompare(b.id);
+  }
+
   function byCapability(rows, arbor) {
     const groups = {};
     rows.forEach(function (s) {
@@ -183,6 +192,7 @@
       g.items.push(s);
       g.top = Math.max(g.top, s.lv);
     });
+    if (!arbor) Object.keys(groups).forEach(function (key) { groups[key].items.sort(originFirst); });
     const order = Object.keys(groups).sort(function (a, b) {
       return (arbor ? 0 : groups[b].top - groups[a].top) || groups[b].items.length - groups[a].items.length || groups[a].name.localeCompare(groups[b].name);
     });
@@ -201,27 +211,27 @@
   // rows that match. Lines are drawn after layout, from each prerequisite to what is built on it.
   function flowModel(state, rows, arbor) {
     const fl = state.flow;
-    const champ = new Array(fl.g.length).fill(null);
+    const featured = new Array(fl.g.length).fill(null);
     rows.forEach(function (s) {
       const i = fl.index[s.g];
       if (i == null) return;
-      const c = champ[i];
-      if (!c || (s.o && !c.o) || (s.o === c.o && s.lv > c.lv)) champ[i] = s;
+      const c = featured[i];
+      if (!c || (s.o && !c.o) || (s.o === c.o && s.lv > c.lv)) featured[i] = s;
     });
     function label(i) {
-      const c = champ[i];
+      const c = featured[i];
       return c ? (c.redacted ? REDACTED : c.c) + '/' + c.slug : fl.g[i].id;
     }
-    function rankOf(i) { return champ[i] ? champ[i].lv : 0; }
-    function uniqueOf(i) { return !!champ[i] && champ[i].br === 'unique'; }
+    function rankOf(i) { return featured[i] ? featured[i].lv : 0; }
+    function uniqueOf(i) { return !!featured[i] && featured[i].br === 'unique'; }
     const zones = [];
     if (arbor) {
       const most = Math.max.apply(null, fl.depth);
       for (let d = most; d >= 0; d--) {
         const ids = [];
         fl.depth.forEach(function (value, i) { if (value === d) ids.push(i); });
-        ids.sort(function (x, y) { return (champ[y] ? 1 : 0) - (champ[x] ? 1 : 0) || label(x).localeCompare(label(y)); });
-        const named = ids.filter(function (i) { return champ[i]; }).length;
+        ids.sort(function (x, y) { return (featured[y] ? 1 : 0) - (featured[x] ? 1 : 0) || label(x).localeCompare(label(y)); });
+        const named = ids.filter(function (i) { return featured[i]; }).length;
         zones.push({ word: 'Layer ' + d, kind: d === 0 ? 'No prerequisites' : '', color: 'var(--ink-2)', ids: ids, med: '', named: named });
       }
     } else {
@@ -247,8 +257,8 @@
       }
     }
     let namedNodes = 0;
-    champ.forEach(function (c) { if (c) namedNodes += 1; });
-    return { zones: zones, champ: champ, label: label, namedNodes: namedNodes };
+    featured.forEach(function (c) { if (c) namedNodes += 1; });
+    return { zones: zones, featured: featured, label: label, namedNodes: namedNodes };
   }
 
   function flowView(state, model, arbor) {
@@ -270,7 +280,7 @@
             <span class="hud">${z.ids.length} ${z.ids.length === 1 ? 'skill' : 'skills'}${arbor && z.named ? ' · ' + z.named + ' with a named skill' : ''}</span>
           </div>
           <div class="zone-nodes">${z.ids.map(function (i) {
-            const c = model.champ[i];
+            const c = model.featured[i];
             const colour = arbor ? (c ? (c.pinned ? 'var(--accent)' : 'var(--ink-2)') : 'var(--ink-3)') : (c ? z.color : 'var(--ink-3)');
             let hash = 0;
             const id = fl.g[i].id;
@@ -407,7 +417,7 @@
       return;
     }
     const g = flow.g[i];
-    const c = liveModel.champ[i];
+    const c = liveModel.featured[i];
     const type = g.fusion ? '◇ Fusion capability' : '○ Basic capability';
     q('name').textContent = c ? liveModel.label(i) : g.name;
     q('sub').textContent = (c ? [g.name, type] : [type, 'No named skill yet']).join(' · ');
@@ -520,6 +530,8 @@
       if (legacy) {
         let id = '';
         try { id = decodeURIComponent(legacy[1]); } catch (error) { id = ''; }
+        // A link published before a rename names the old id: follow it to the current record.
+        if (api.state.resolveId) id = api.state.resolveId(id);
         const skill = api.state.skills.filter(function (s) { return s.id === id; })[0];
         if (skill && !skill.redacted) { window.location.replace(A.href('dossier', { id: id })); return; }
       }
@@ -549,7 +561,7 @@
         const orb = orbOf(event);
         if (!orb || !liveModel) return;
         const i = +orb.getAttribute('data-i');
-        const c = liveModel.champ[i];
+        const c = liveModel.featured[i];
         const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         selected = selected === i && !c ? null : i;
         light(api, i);

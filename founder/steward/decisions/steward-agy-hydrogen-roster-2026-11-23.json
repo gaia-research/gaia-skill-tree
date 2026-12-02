@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-agy-hydrogen-roster-2026-11-23",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
+  "decision": "Authorize Gemini 4 Hydrogen builders and verifiers strictly via campaign-scoped rosterDecision opt-in bound to trigger='manual', integrationBranch='dev/steward-continuation-2026-11-23', and campaign window 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z, keeping global BUILDERMODELS and VERIFIERMODELS unchanged.",
+  "whyItMatters": "steward-agy-hydrogen-roster-2026-11-22 was scoped to dev/steward-integration and 2026-11-22 to 2026-11-25. Extending continuation execution onto dev/steward-continuation-2026-11-23 requires an explicit campaign-scoped record bound to the continuation branch and 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z window without altering global BUILDERMODELS or VERIFIERMODELS.",
+  "evidence": [
+    "PR #2491 founder campaign roster directive (2026-11-23): https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338 (AGY Neon Medium orchestrator; Gemini 4 Hydrogen workers only; Terra Shared via canonical pi-reviewer CLI as independent reviewer).",
+    "Campaign-scoped opt-in in src/gaia_cli/steward/fullrun.py and src/gaia_cli/commands/steward.py (--roster-decision steward-agy-hydrogen-roster-2026-11-23 / GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-23) enforcing trigger='manual', integrationBranch='dev/steward-continuation-2026-11-23', and campaign window 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z while keeping global BUILDERMODELS and VERIFIERMODELS unchanged and preserving forbiddenAgentIds independence and all Class C / L4 gates."
+  ],
+  "recommended": "Keep global BUILDERMODELS and VERIFIERMODELS unchanged and gate 'gemini-4-hydrogen' for the continuation campaign behind --roster-decision steward-agy-hydrogen-roster-2026-11-23 / GAIA_STEWARD_ROSTER_DECISION=steward-agy-hydrogen-roster-2026-11-23 verified against this decided, approved record and bound to trigger: manual, integrationBranch: dev/steward-continuation-2026-11-23, and campaign window 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z.",
+  "alternative": "Modify global BUILDERMODELS/VERIFIERMODELS or reuse the 2026-11-22 record on a mismatched branch (prohibited).",
+  "unblocks": "Authentic recording of Gemini 4 Hydrogen Class B build and verify outcomes during manual continuation campaign runs on dev/steward-continuation-2026-11-23.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338",
+    "founder/steward/decisions/steward-agy-hydrogen-roster-2026-11-22.json",
+    "src/gaia_cli/steward/fullrun.py",
+    "src/gaia_cli/commands/steward.py"
+  ]
+}

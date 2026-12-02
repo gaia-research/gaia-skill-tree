@@ -416,7 +416,10 @@ def test_real_registry_named_index_is_unchanged_by_a_bundle(tmp_path, monkeypatc
     plain, bundled = outputs
     assert stripChannels(plain) == stripChannels(bundled)
     subjects = [e["id"] for group in bundled["buckets"].values() for e in group if "challengeReviews" in e]
-    assert subjects == ["trailhq/graft"]  # registry/named/trailhq/graft.md exists in this repo
+    # The bundle names trailhq/graft; HOLD-049 renamed that record to trailhq/trail-code, and the
+    # named index joins the review to the current id through the published rename aliases.
+    assert bundled["aliases"]["trailhq/graft"] == "trailhq/trail-code"
+    assert subjects == ["trailhq/trail-code"]
 
 
 def test_projection_pipeline_keeps_the_review_channel_in_the_named_index(tmp_path):

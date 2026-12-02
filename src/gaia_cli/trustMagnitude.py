@@ -287,6 +287,61 @@ def _githubRepositoryFromRow(row: dict) -> Optional[str]:
     return None
 
 
+# Evidence types whose rows from different repositories in one declared
+# lineage collapse into one source (founder ratification 2026-12-01, HOLD-037).
+LINEAGE_SOURCE_TYPES = frozenset({"github-stars-own"})
+
+
+def lineageRepositories(skill: Optional[dict]) -> frozenset:
+    """Lower-case owner/repo identities in the skill's declared repository lineage.
+
+    Founder ratification 2026-12-01 (HOLD-037, RFC #2567, lineage rule only): a
+    declared rename or successor whose public archive is still reachable counts
+    as ONE source with the archive (higher row kept), and the 49.9 TM
+    suite-component cap applies across the lineage. ``repositoryLineage`` is
+    written only by ``gaia dev lineage``, which requires the approval reference
+    and the reachability receipt; the engine makes no network call and has no
+    star threshold. Records without a declaration (or without a predecessor)
+    get an empty set and score exactly as before.
+    """
+    lineage = (skill or {}).get("repositoryLineage")
+    if not isinstance(lineage, dict):
+        return frozenset()
+    predecessors = lineage.get("predecessors")
+    if not isinstance(predecessors, list):
+        return frozenset()
+    names = [lineage.get("repo")] + [
+        entry.get("repo") for entry in predecessors if isinstance(entry, dict)
+    ]
+    repos = {name.strip().lower() for name in names if isinstance(name, str) and name.strip()}
+    if len(repos) < 2:
+        return frozenset()
+    return frozenset(repos)
+
+
+def sourceKey(row: dict, lineageRepos: frozenset = frozenset()) -> Optional[tuple[str, str]]:
+    """Same-source key: ``(type, canonical URL)``, or the lineage identity.
+
+    A ``github-stars-own`` row from any repository of the declared lineage keys
+    on the lineage as a whole, so the archive and its successor are one source.
+    Every other row keeps the ``(type, canonical URL)`` key. ``None`` when the
+    row has no usable URL.
+    """
+    url = (
+        _canonicalUrl(row.get("source"))
+        or _canonicalUrl(row.get("url"))
+        or _canonicalUrl(row.get("sourceUrl"))
+    )
+    if url is None:
+        return None
+    rowType = _typeOf(row) or ""
+    if lineageRepos and rowType in LINEAGE_SOURCE_TYPES:
+        repo = _githubRepositoryFromRow(row)
+        if repo and repo.lower() in lineageRepos:
+            return (rowType, "repository-lineage")
+    return (rowType, url)
+
+
 CANONICAL_ROOT_SUITES: dict[str, str] = {
     "garrytan/garrytan": "garrytan/gstack",
     "garrytan/gstack": "garrytan/gstack",
@@ -307,16 +362,47 @@ CANONICAL_ROOT_SUITES: dict[str, str] = {
 }
 
 
-def _isSuiteRootRepositoryEvidence(row: dict, skill: dict) -> bool:
+def componentSuiteRef(skill: dict, skillMap: Optional[dict] = None) -> Optional[str]:
+    """The capstone whose suite-component cap applies to ``skill``, or None.
+
+    - A ``suiteRef`` naming another record is the capstone, as before.
+    - A ``suiteRef`` equal to the skill's own id is self-reference, not
+      membership: a capstone is never capped as its own component (#2601 L5).
+    - A record with a declared repository lineage but no ``suiteRef`` is a
+      component when the union membership that ``gaia dev lineage`` writes to
+      (``gaia_cli.suiteMembership``: the capstone's ``suiteComponents``, its
+      suite manifest and ``suiteRef`` references) names it, so a one-sided
+      member cannot escape the cap (#2601 L4). ``skillMap`` is the merged
+      skill map; manifests come from its ``suiteManifests`` attribute.
+
+    Records without a lineage keep the plain ``suiteRef`` rule unchanged.
+    """
+    skillId = (skill or {}).get("id")
+    suiteRef = (skill or {}).get("suiteRef")
+    if isinstance(suiteRef, str) and suiteRef and suiteRef != skillId:
+        return suiteRef
+    if not lineageRepositories(skill) or not isinstance(skillId, str) or not skillMap:
+        return None
+    from gaia_cli.suiteMembership import suiteCapstonesOf
+
+    capstones = suiteCapstonesOf(
+        skillId, skillMap, getattr(skillMap, "suiteManifests", None), record=skill,
+    )
+    return capstones[0] if capstones else None
+
+
+def _isSuiteRootRepositoryEvidence(row: dict, skill: dict, suiteRef: Optional[str] = None) -> bool:
     """Whether a component row is shared own-repository evidence from suiteRef.
 
     Sub-suites and intermediate categories cannot evade the 49.9 TM component
     cap: if a row is from the suite repository or if the repository owner
     matches the suiteRef owner (or canonical root suite), it is properly capped.
     A component's own specific repository evidence (matching skill.id) remains
-    uncapped.
+    uncapped. ``suiteRef`` is the capstone from :func:`componentSuiteRef`;
+    when omitted it is resolved from the record alone.
     """
-    suiteRef = skill.get("suiteRef")
+    if suiteRef is None:
+        suiteRef = componentSuiteRef(skill)
     if not isinstance(suiteRef, str) or "/" not in suiteRef:
         return False
     if _typeOf(row) not in {"github-stars-own", "repo-own"}:
@@ -325,6 +411,12 @@ def _isSuiteRootRepositoryEvidence(row: dict, skill: dict) -> bool:
     if not rowRepo:
         return False
     rowRepo = rowRepo.strip().lower()
+    # A declared repository lineage is one suite root: archive and successor
+    # rows stay under the shared cap after a rename (HOLD-037, 2026-12-01).
+    # Checked before the own-repository exemption, so a component whose id
+    # happens to equal a lineage repository cannot escape the cap.
+    if rowRepo in lineageRepositories(skill):
+        return True
     skillId = (skill.get("id") or "").strip().lower()
     if skillId and rowRepo == skillId:
         return False
@@ -671,26 +763,22 @@ def _rawMagnitudeForType(
 # ---------------------------------------------------------------------------
 
 
-def _dedupeSameSource(rows: list[dict]) -> list[dict]:
+def _dedupeSameSource(rows: list[dict], lineageRepos: frozenset = frozenset()) -> list[dict]:
     """Collapse evidence rows pointing at the same canonical URL into one.
 
     Highest pre-weight magnitude wins. Source URLs are preserved on the merged
-    entry as `_collapsedSources`.
+    entry as `_collapsedSources`. ``lineageRepos`` (see ``sourceKey``) makes
+    star rows from one declared repository lineage a single source.
     """
     if not rows:
         return []
     seen: dict[tuple[str, str], int] = {}
     out: list[dict] = []
     for row in rows:
-        url = (
-            _canonicalUrl(row.get("source"))
-            or _canonicalUrl(row.get("url"))
-            or _canonicalUrl(row.get("sourceUrl"))
-        )
-        if url is None:
+        key = sourceKey(row, lineageRepos)  # dedup within type
+        if key is None:
             out.append(row)
             continue
-        key = (_typeOf(row) or "", url)  # dedup within type
         if key in seen:
             existingIdx = seen[key]
             existing = out[existingIdx]
@@ -708,7 +796,7 @@ def _dedupeSameSource(rows: list[dict]) -> list[dict]:
     return out
 
 
-def _shadowDeduplicate(rows: list[dict], scoreFn=None) -> list[dict]:
+def _shadowDeduplicate(rows: list[dict], scoreFn=None, lineageRepos: frozenset = frozenset()) -> list[dict]:
     """Select the highest eligible final-magnitude row per type+canonical URL.
 
     ``scoreFn`` is supplied by the shadow scoring pipeline so representatives
@@ -718,23 +806,25 @@ def _shadowDeduplicate(rows: list[dict], scoreFn=None) -> list[dict]:
     groups: dict[tuple[str, str], list[dict]] = {}
     unkeyed: list[dict] = []
     for row in rows:
-        url = (
-            _canonicalUrl(row.get("source"))
-            or _canonicalUrl(row.get("url"))
-            or _canonicalUrl(row.get("sourceUrl"))
-        )
-        if url is None:
+        key = sourceKey(row, lineageRepos)
+        if key is None:
             unkeyed.append(row)
         else:
-            groups.setdefault((_typeOf(row) or "", url), []).append(row)
+            groups.setdefault(key, []).append(row)
     winners = list(unkeyed)
     for key in sorted(groups):
         choices = groups[key]
-        def rank(row):
+        lineageGroup = key[1] == "repository-lineage"
+        def rank(row, lineageGroup=lineageGroup):
             score = scoreFn(row) if scoreFn is not None else _rowComparableMagnitude(row)
             # Stable canonical tie-break: equal scoring magnitude cannot depend
             # on evidence input order. Invalid values are never a valid winner.
             canonical = json.dumps(row, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+            if lineageGroup:
+                # A declared lineage keeps the higher star row, as legacy dedup does:
+                # after eligibility, star count decides before the (possibly
+                # saturated) final score (HOLD-037, 2026-12-01).
+                return (score is not None, _rowComparableMagnitude(row), float(score or 0.0), canonical)
             return (score is not None, float(score or 0.0), canonical)
         winners.append(max(choices, key=rank))
     return winners
@@ -847,6 +937,7 @@ def _applyPlateauAndCreatorDedup(
 def _applySuiteComponentRepositoryCap(
     rowsWithScores: list[tuple[dict, Optional[float]]],
     skill: dict,
+    skillMap: Optional[dict] = None,
 ) -> list[tuple[dict, Optional[float]]]:
     """Bound shared suite-root own-repository evidence to 50 TM per component.
 
@@ -857,12 +948,15 @@ def _applySuiteComponentRepositoryCap(
     cap, preserve their relative final contributions for row and by-type
     reporting.
     """
+    suiteRef = componentSuiteRef(skill, skillMap)
+    if suiteRef is None:
+        return rowsWithScores
     cappedIndices = [
         index
         for index, (row, score) in enumerate(rowsWithScores)
         if score is not None
         and score > 0.0
-        and _isSuiteRootRepositoryEvidence(row, skill)
+        and _isSuiteRootRepositoryEvidence(row, skill, suiteRef)
     ]
     sharedTotal = sum(rowsWithScores[index][1] or 0.0 for index in cappedIndices)
     if sharedTotal <= SUITE_COMPONENT_REPOSITORY_CAP:
@@ -893,6 +987,7 @@ def _scoredEvidenceRows(
     """Resolve, score, and bound the effective evidence pool once for all TM views."""
     pool = _effectivePool(skill, genericSkillMap, shadowCorrections=shadowCorrections)
     evidence = enforceAntiAutoMint({"evidence": pool})
+    lineageRepos = lineageRepositories(skill)
     if shadowCorrections:
         # Exclude ineligible rows before representative selection.
         evidence = [
@@ -908,9 +1003,10 @@ def _scoredEvidenceRows(
                 row, skill, genericSkillMap, evaluationAtUTC=evaluationAtUTC,
                 benchmarkCatalog=benchmarkCatalog,
             ),
+            lineageRepos=lineageRepos,
         )
     else:
-        deduped = _dedupeSameSource(evidence)
+        deduped = _dedupeSameSource(evidence, lineageRepos)
 
     # Retain an auto-derived fusion row for provenance and structural reports.
     suiteComponents = skill.get("suiteComponents") or []
@@ -931,7 +1027,7 @@ def _scoredEvidenceRows(
         )
         rowsWithScores.append((row, score))
     rowsWithScores = _applyPlateauAndCreatorDedup(rowsWithScores)
-    return _applySuiteComponentRepositoryCap(rowsWithScores, skill)
+    return _applySuiteComponentRepositoryCap(rowsWithScores, skill, genericSkillMap)
 
 
 # ---------------------------------------------------------------------------
@@ -1004,6 +1100,11 @@ def computeTrustMagnitudeInputHash(skill: dict) -> str:
     rows.sort()
     suitePayload = "suiteRef=" + str(skill.get("suiteRef") or "")
     payload = sid + "::" + "||".join(rows) + "::" + suitePayload
+    # A declared repository lineage changes dedup and the component cap, so it
+    # joins the hash; records without one hash exactly as before.
+    lineageRepos = lineageRepositories(skill)
+    if lineageRepos:
+        payload += "::repositoryLineage=" + ",".join(sorted(lineageRepos))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -1411,7 +1512,12 @@ def checkSourceTenureDaysGte180AorS(
     """
     nowDt = evaluationAtUTC or now or _utcNow()
     evidence = enforceAntiAutoMint(skill)
-    deduped = _shadowDeduplicate(evidence) if shadowCorrections else _dedupeSameSource(evidence)
+    lineageRepos = lineageRepositories(skill)
+    deduped = (
+        _shadowDeduplicate(evidence, lineageRepos=lineageRepos)
+        if shadowCorrections
+        else _dedupeSameSource(evidence, lineageRepos)
+    )
     aOrSAges: list[int] = []
     for row in deduped:
         g = _grade(row)
@@ -1835,15 +1941,24 @@ def explainTrustMagnitude(
         lines.append(f"  [social-signal A-cap applied: {socialTotal:.2f} -> 80.00]")
         lines.append("")
 
+    capstoneRef = componentSuiteRef(skill, genericSkillMap)
     suiteRepositoryTotal = sum(
         score or 0.0
         for row, score in rowsWithScores
-        if _isSuiteRootRepositoryEvidence(row, skill)
+        if capstoneRef is not None and _isSuiteRootRepositoryEvidence(row, skill, capstoneRef)
     )
     if suiteRepositoryTotal > 0.0:
         lines.append(
             "  [suite component repository baseline: "
             f"{suiteRepositoryTotal:.2f} / {SUITE_COMPONENT_REPOSITORY_CAP:.2f} TM]"
+        )
+        lines.append("")
+
+    lineageRepos = lineageRepositories(skill)
+    if lineageRepos:
+        lines.append(
+            "  [declared repository lineage, one github-stars-own source: "
+            + ", ".join(sorted(lineageRepos)) + "]"
         )
         lines.append("")
 
@@ -1875,4 +1990,8 @@ __all__ = [
     "SELF_PRODUCIBLE_TYPES",
     "INDEPENDENT_S_WITNESS_TYPES",
     "SUITE_COMPONENT_REPOSITORY_CAP",
+    "LINEAGE_SOURCE_TYPES",
+    "lineageRepositories",
+    "sourceKey",
+    "componentSuiteRef",
 ]

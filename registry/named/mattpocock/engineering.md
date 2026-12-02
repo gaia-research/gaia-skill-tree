@@ -7,10 +7,14 @@ title: The Matt Pocock Engineering Discipline
 genericSkillRef: engineering-discipline
 status: named
 level: 4★
-description: Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills
-  suite in v1.0.1.
+description: 'Engineering suite from mattpocock/skills: the skills Matt Pocock uses
+  daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets,
+  wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase
+  design and review (codebase-design, domain-modeling, improve-codebase-architecture,
+  code-review), issue triage, research, repository setup, routing between skills (ask-matt)
+  and generated setup wizards (wizard).'
 createdAt: '2026-05-21'
-updatedAt: '2026-11-09'
+updatedAt: '2026-12-02'
 trustMagnitude: 102.4
 overallTrustGrade: A
 apexGateStatus:
@@ -138,23 +142,29 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 102.5 -> 102.4, grade A -> A (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-01T07:48:25Z'
+  action: note
+  contributor: mbtiongson1
+  details: 'Updated the named skill description. DEF-1 (#2527): description refreshed
+    from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30)
+    after six members joined in #2580; replaces the stale ''Removed from mattpocock/skills
+    suite in v1.0.1'' text. No rank, evidence or component change.'
+- timestamp: '2026-12-02T04:39:03Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component mattpocock/setup-matt-pocock-skills permanently removed (not
+    frozen) from this suite: migrated to unranked support piece ''setup-matt-pocock-skills''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
+- timestamp: '2026-12-02T04:39:06Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-matt-pocock-skills' attached (unranked; formerly named
+    skill mattpocock/setup-matt-pocock-skills, last rank 3★). Founder ruling 2026-12-01
+    HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support
+    candidates
 suiteRef: mattpocock/skills
 trustMagnitudeInputHash: a48ad461e783a92f5de7bd7a37d311a35ae26914889e164f043630c2f8a054ad
-suiteComponents:
-- mattpocock/code-review
-- mattpocock/diagnose
-- mattpocock/grill-with-docs
-- mattpocock/improve-codebase-architecture
-- mattpocock/prototype
-- mattpocock/research
-- mattpocock/setup-matt-pocock-skills
-- mattpocock/to-spec
-- mattpocock/to-tickets
-- mattpocock/triage
-- mattpocock/ubiquitous-language
-- mattpocock/wayfinder
-- mattpocock/wizard
-- mattpocock/zoom-out
 evidence:
 - source: https://github.com/mattpocock/skills
   updatedAt: '2026-10-01'
@@ -212,6 +222,26 @@ evidence:
   grade: C
 verification:
   firstEvidenceAt: '2026-09-06T09:50:13Z'
+suiteComponents:
+- mattpocock/ask-matt
+- mattpocock/code-review
+- mattpocock/codebase-design
+- mattpocock/diagnose
+- mattpocock/diagnosing-bugs
+- mattpocock/domain-modeling
+- mattpocock/grill-with-docs
+- mattpocock/implement
+- mattpocock/improve-codebase-architecture
+- mattpocock/prototype
+- mattpocock/research
+- mattpocock/tdd
+- mattpocock/to-spec
+- mattpocock/to-tickets
+- mattpocock/triage
+- mattpocock/ubiquitous-language
+- mattpocock/wayfinder
+- mattpocock/wizard
+- mattpocock/zoom-out
 ---
 ## Overview
 

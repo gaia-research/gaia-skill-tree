@@ -169,8 +169,8 @@ def checkUniqueBranchGate(
 
     ``Origin present`` means the skill would be the derived Origin of its own
     generic bucket at the target level (highest merit: published level, then
-    TM; see :mod:`gaia_cli.origin`). There is no fusion-prerequisite Origin
-    requirement and no star floor on Origin.
+    TM among eligible named implementations; see :mod:`gaia_cli.origin`). There
+    is no fusion-prerequisite Origin requirement.
 
     ``suiteRef`` membership does NOT disqualify — a world-renowned standalone
     skill that happens to live inside a suite is still Unique. Branch membership
@@ -235,8 +235,7 @@ def checkUniqueBranchGate(
 
     # One Origin predicate at every Unique gate: the skill is its bucket's
     # derived Origin when placed at the target level.
-    # ``originPool`` adds awakened records (gaia_cli.origin.contenderPool); they
-    # compete for Origin but stay out of the Trust Magnitude map.
+    # ``originPool`` can carry extra context for frozen-suite membership.
     pool = originPool if originPool is not None else (mergedMap if namedSkillMap else None)
     origin_present = _holds_bucket_origin(named, pool, level=level)
 

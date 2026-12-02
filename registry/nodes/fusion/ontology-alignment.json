@@ -33,15 +33,16 @@
       "source": "https://skillsmp.com/skills/qhjqhj00-research-skills-pool-skill-factory-output-ontology-alignment-eval-skill-md",
       "evaluator": "unknown",
       "date": "2026-06-03",
-      "notes": "ontology-alignment-eval skill on SkillsMP — benchmarks semantic/lexical mapping of topic labels to 13 scientific ontologies, F1 vs 300-item gold standard (backfilled — class-to-type migration)",
-      "type": "repo",
-      "trustNumber": 70.0
+      "notes": "ontology-alignment-eval skill on SkillsMP — benchmarks semantic/lexical mapping of topic labels to 13 scientific ontologies, F1 vs 300-item curated reference set (backfilled — class-to-type migration)",
+      "type": "repo-own",
+      "trustNumber": 70.0,
+      "grade": "B"
     }
   ],
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-06-03",
-  "updatedAt": "2026-07-16",
+  "updatedAt": "2026-11-28",
   "version": "0.1.0",
   "timeline": [
     {
@@ -93,6 +94,12 @@
       "details": "Reclassified from extra to fusion (Yggdrasil II taxonomy migration #997)",
       "metaEpoch": "yggdrasil-ii",
       "migrationBatch": "yggdrasil-ii@2026-07-16"
+    },
+    {
+      "timestamp": "2026-11-27T20:51:13Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #2 from https://skillsmp.com/skills/qhjqhj00-research-skills-pool-skill-factory-output-ontology-alignment-eval-skill-md; changed grade, notes, type (grade: ungraded → B)"
     }
   ]
 }

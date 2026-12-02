@@ -80,6 +80,9 @@ INDEX_SKILL_FIELDS = [
     "type",
     "suiteRef",
     "suiteComponents",
+    # Declared repository lineage (META §2.1c, HOLD-037): TM reads it for
+    # same-source dedup and the suite-component cap, so the index carries it.
+    "repositoryLineage",
     # G7 trust fields — frontmatter values are canonical (written by the migration
     # with full named-skill-map context); the index propagates them as-is.
     # Including them here means _inject_trust_grades() reads them via fm_tm/fm_grade
@@ -93,17 +96,20 @@ INDEX_SKILL_FIELDS = [
 ]
 
 
-def championSortKey(entry):
-    """Order key that makes a bucket's first entry its (derived) Champion.
+def originFirstSortKey(entry):
+    """Order key that puts a bucket's derived Origin holders first (META §6.1).
 
-    Champion is never a stored field: each bucket is ordered rank descending,
-    Origin first, then id, and every consumer takes the first entry. This is
-    the single definition; ``scripts/run_meta_sweep.py`` (champion-cluster)
+    The featured entry is never a stored field: each bucket lists its Origin
+    holders first, then the rest; within each group, rank descending, then
+    id. Every consumer takes the first entry, so a non-Origin entry with a
+    higher stored rank (for example a rank above its Trust Grade ceiling)
+    never leads a bucket that has an Origin holder. This is the
+    single definition; ``scripts/run_meta_sweep.py`` (origin-cluster)
     imports it rather than restating the rule.
     """
     return (
-        -level_num(entry.get("level", "")),
         0 if entry.get("origin") else 1,
+        -level_num(entry.get("level", "")),
         entry.get("id", ""),
     )
 
@@ -284,9 +290,14 @@ def _write_frontmatter_updates(filepath, updates):
             f.write(new_content)
 
 
-def update_markdown_files_with_suite_metadata(named_skills, skill_to_suite, suite_to_components):
-    """Sync suite metadata on live records, preserving every frozen source byte."""
-    protected = frozenIds(fm for _fp, fm in named_skills)
+def update_markdown_files_with_suite_metadata(named_skills, skill_to_suite, suite_to_components, custody=None):
+    """Sync suite metadata on live records, preserving every frozen source byte.
+
+    ``custody`` is the registry's manifest custody edges
+    (``gaia_cli.frozen.manifestCustodyEdges``), so a member frozen only through
+    a suite manifest is protected too.
+    """
+    protected = frozenIds((fm for _fp, fm in named_skills), extraComponents=custody)
     for fp, fm in named_skills:
         if "_parse_error" in fm or fm.get("id") in protected:
             continue
@@ -429,13 +440,12 @@ def validate_and_group(named_skills, graph_data, skill_to_suite=None, suite_to_c
                 by_contributor[contributor] = []
             by_contributor[contributor].append(skill_id_fm)
 
-    # Order each bucket champion-first. Origin is not final here: it is derived
+    # Order each bucket Origin-first. Origin is not final here: it is derived
     # from merit in write_index() once Trust Magnitude is known (gaia_cli.origin),
     # and the bucket is re-sorted then. The frontmatter flag read here
-    # is ignored (it only mirrors the derived value). There is no star floor on Origin
-    # (founder ruling 2026-10-30); ≤1★ handles stay redacted by the display layer.
+    # is historical; the derived rule considers only named entries at published 2★+.
     for ref, entries in buckets.items():
-        entries.sort(key=championSortKey)
+        entries.sort(key=originFirstSortKey)
 
     # No Origin-uniqueness check: Origin is derived later, and tied top
     # contenders all hold it (founder ruling 2026-10-30).
@@ -535,11 +545,11 @@ def _inject_trust_grades(buckets, generic_skills_map, gate_config, repo_root=Non
     #
     # Strip the display-only `role` key ("origin"/"variant", injected by
     # role_for_entry() in validate_and_group() to mark which bucket entry is
-    # the champion shown first in the UI) before storing. _gradedOriginCount
+    # the Origin holder shown first in the UI) before storing. _gradedOriginCount
     # (RFC §C-2) also reads a `role` field, but its "variant" there means
     # something unrelated (a reclassified/redirected duplicate skill, not
-    # "not this bucket's champion") — leaking the display role through this
-    # map silently zeroed out every non-champion suiteComponents origin's
+    # "not this bucket's Origin holder") — leaking the display role through this
+    # map silently zeroed out every non-first suiteComponents origin's
     # contribution to the graded-origin count, undercounting fusion recipes
     # with many components down to a fraction of their real Trust Magnitude.
     # See PR retro 2026-08-18 (Hall of Heroes TM drift investigation).
@@ -692,89 +702,49 @@ def _inject_trust_grades(buckets, generic_skills_map, gate_config, repo_root=Non
     return injected_merged_map
 
 
-def frozen_ids_for(buckets, awaiting_classification):
-    """Frozen ids among every indexed skill (gaia_cli.frozen is the one definition)."""
-    from gaia_cli.frozen import frozenIds, requireFrozenLocks
+def frozen_ids_for(buckets, awaiting_classification, registryRoot=None):
+    """Frozen ids among every indexed skill (gaia_cli.frozen is the one definition).
+
+    With ``registryRoot`` the suite manifest custody edges count too.
+    """
+    from gaia_cli.frozen import registryFrozenIds, requireFrozenLocks
 
     entries = [e for group in buckets.values() for e in group] + list(awaiting_classification)
-    frozen = frozenIds(entries)
+    frozen = registryFrozenIds(entries, registryRoot)
     requireFrozenLocks(entries, frozen)
     return frozen
 
 
-def awaiting_merit(awaiting_classification, frozen, generic_skills_map, repo_root):
-    """(published level, TM) for awakened records, which compete for Origin too.
+def apply_derived_origins(buckets, awaiting_classification, frozen=frozenset()):
+    """Set derived Origin and bucket roles; historical frontmatter is ignored.
 
-    Computed live against the same Trust Magnitude map the leaderboard and gates
-    use (frozen records keep their lock). Nothing here is published; the
-    awakened entries keep their stored fields.
-    """
-    from gaia_cli.frozen import frozenLock
-    from gaia_cli.origin import publishedLevelNumber
-
-    tm_map = None
-    if generic_skills_map is not None:
-        from gaia_cli.registryMaps import buildMergedSkillMap
-        tm_map = buildMergedSkillMap(repo_root) if repo_root is not None else dict(generic_skills_map)
-    out = {}
-    for e in awaiting_classification:
-        lock = frozenLock(e) if e.get("id") in frozen else None
-        if lock is not None:
-            tm, grade = lock
-        elif tm_map is not None:
-            from gaia_cli.trustMagnitude import computeOverallTrustGradeFromSkill, computeTrustMagnitude
-            tm = float(computeTrustMagnitude(e, tm_map))
-            grade = computeOverallTrustGradeFromSkill(e, tm_map) or "ungraded"
-        else:
-            tm, grade = float(e.get("trustMagnitude") or 0.0), e.get("overallTrustGrade")
-        out[e.get("id")] = (publishedLevelNumber(e.get("level"), grade, frozen=e.get("id") in frozen), tm)
-    return out
-
-
-def apply_derived_origins(buckets, awaiting_classification, awaiting_merits=None):
-    """Set ``origin``/``role`` on every entry from the automatic Origin rule.
-
-    The holder of each bucket is the highest-merit entry by (published level,
-    Trust Magnitude); every entry tied at the top holds Origin. See
-    ``gaia_cli.origin``. Frozen entries already carry their locked TM/grade here.
-    The incoming frontmatter ``origin`` value is ignored. Awakened records
-    (``awaiting_classification``) compete too, using ``awaiting_merits``
-    ({id: (published level, TM)}); founder: "It is still the origin, it is just
-    not 'named'." Returns {bucket: frozenset of holder ids}.
+    Frozen entries carry their locked TM/grade. Their stored level bypasses the
+    grade ceiling but still has to meet the 2★ floor. Awakened entries never
+    compete. Returns
+    {bucket: frozenset of holder ids}.
     """
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
-    awaiting_merits = awaiting_merits or {}
-    contenders = {}
+    holders = {}
     for ref, entries in buckets.items():
-        contenders[ref] = [
+        candidates = (
             {
                 "id": e.get("id"),
-                "levelNumber": publishedLevelNumber(e.get("level"), e.get("overallTrustGrade")),
+                "status": e.get("status", "named"),
+                "levelNumber": publishedLevelNumber(
+                    e.get("level"), e.get("overallTrustGrade"), frozen=e.get("id") in frozen,
+                ),
                 "tm": e.get("trustMagnitude") or 0.0,
             }
             for e in entries
-        ]
-    for e in awaiting_classification:
-        ref = e.get("genericSkillRef")
-        if not ref:
-            continue
-        level_number, tm = awaiting_merits.get(e.get("id"), (
-            publishedLevelNumber(e.get("level"), e.get("overallTrustGrade")),
-            float(e.get("trustMagnitude") or 0.0),
-        ))
-        contenders.setdefault(ref, []).append({"id": e.get("id"), "levelNumber": level_number, "tm": tm})
-
-    holders = {}
-    for ref, pool in contenders.items():
-        holders[ref] = frozenset() if ref == "__unknown__" else deriveBucketOrigins(pool)
-    for ref, entries in buckets.items():
+        )
+        holders[ref] = frozenset() if ref == "__unknown__" else deriveBucketOrigins(candidates)
         for e in entries:
             e["origin"] = e.get("id") in holders[ref]
             e["role"] = role_for_entry(e)
-        entries.sort(key=championSortKey)
+        entries.sort(key=originFirstSortKey)
     for e in awaiting_classification:
-        e["origin"] = e.get("id") in holders.get(e.get("genericSkillRef"), frozenset())
+        e["origin"] = False
     return holders
 
 
@@ -798,7 +768,7 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
                 generic_skills_map=None, gate_config=None, repo_root=None, lifecycle_ports=None,
                 challenge_reviews=None):
     """Write the named skill index JSON file."""
-    frozen = frozen_ids_for(buckets, awaiting_classification)
+    frozen = frozen_ids_for(buckets, awaiting_classification, repo_root)
     if generic_skills_map is not None:
         merged_map = _inject_trust_grades(
             buckets, generic_skills_map, gate_config or {}, repo_root=repo_root, frozen=frozen
@@ -806,16 +776,33 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
         # Structural lane, computed after and independently of the trust lane.
         _inject_fusion_scores(buckets, merged_map)
     # Origin is derived from merit now that TM, grade and level are final.
-    apply_derived_origins(
-        buckets, awaiting_classification,
-        awaiting_merit(awaiting_classification, frozen, generic_skills_map, repo_root),
-    )
+    apply_derived_origins(buckets, awaiting_classification, frozen=frozen)
     for entry in awaiting_classification:
         _inject_resolved_taxonomy(entry)
 
+    # Old ids a rename left behind resolve to the current record (review N1). Frozen review
+    # records keep the subject id they were written with; they join through this map.
+    # A reused id (renamed away, then taken by another record) is ambiguous: its reviews attach
+    # to neither record, and the build says so.
+    from gaia_cli.identityAliases import buildAliases, reusedIds
+    entries = [item for group in buckets.values() for item in group] + list(awaiting_classification)
+    aliases = buildAliases(entries)
+    reused = reusedIds(entries)
+    reviewsByCurrent: dict = {}
+    for subject, reviews in sorted((challenge_reviews or {}).items()):
+        if subject in reused:
+            cases = ", ".join(sorted(str(review.get("caseId", "?")) for review in reviews))
+            print(f"Warning: {len(reviews)} challenge review(s) filed under reused id {subject} "
+                  f"({cases}) withheld: the id was renamed away and now names another record.",
+                  file=sys.stderr)
+            continue
+        reviewsByCurrent.setdefault(aliases.get(subject, subject), []).extend(reviews)
+    for reviews in reviewsByCurrent.values():
+        reviews.sort(key=lambda review: str(review.get("caseId", "")))
+
     # Never publish contributor-supplied lifecycle metadata. The only optional
     # source is the explicitly injected in-process producer boundary.
-    for entry in [item for group in buckets.values() for item in group] + list(awaiting_classification):
+    for entry in entries:
         entry.pop("trustLifecycle", None)
         entry.pop("challengeReviews", None)
         lifecycle = produce_lifecycle(entry, lifecycle_ports)
@@ -823,18 +810,22 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
             entry["trustLifecycle"] = lifecycle
         # Held admissions travel ONLY on this separate channel (gaia-challenge-review/v1);
         # they never feed trustLifecycle, and no numeric field depends on them.
-        reviews = (challenge_reviews or {}).get(entry.get("id"))
+        reviews = reviewsByCurrent.get(entry.get("id"))
         if reviews:
             entry["challengeReviews"] = reviews
 
     from gaia_cli.origin import publicOriginStandings
     index = {
         "generatedAt": today,
-        "originStandings": publicOriginStandings(buckets, awaiting_classification),
+        "originStandings": publicOriginStandings(buckets),
         "buckets": buckets,
         "awaitingClassification": awaiting_classification,
         "byContributor": by_contributor,
     }
+    if aliases:
+        index["aliases"] = aliases
+    if reused:
+        index["reusedIds"] = reused
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2, ensure_ascii=False)
@@ -888,13 +879,14 @@ def main():
     skill_to_suite, suite_to_components = load_suite_mappings(suites_dir)
 
     print("Syncing named skill frontmatters with suite definitions...")
-    from gaia_cli.frozen import frozenIds
-    frozen_files = frozenIds([fm for _fp, fm in named_skills if "_parse_error" not in fm])
+    from gaia_cli.frozen import frozenIds, manifestCustodyEdges
+    custody = manifestCustodyEdges(repo_root)
+    frozen_files = frozenIds([fm for _fp, fm in named_skills if "_parse_error" not in fm], extraComponents=custody)
     if pinned_evaluation is None:
         # Frozen files are never written (founder ruling 2026-10-30).
         update_markdown_files_with_suite_metadata(
             [(fp, fm) for fp, fm in named_skills if fm.get("id") not in frozen_files],
-            skill_to_suite, suite_to_components,
+            skill_to_suite, suite_to_components, custody,
         )
     # Rehearsal uses validate_and_group's in-memory suite projection only;
     # a docs producer must never rewrite copied canonical Markdown.
@@ -943,7 +935,7 @@ def main():
     # generator never rewrites canonical named files; projections above carry
     # the derived automatic result instead.
     if pinned_evaluation is None:
-        frozen_now = frozen_ids_for(buckets, awaiting_classification)
+        frozen_now = frozen_ids_for(buckets, awaiting_classification, repo_root)
         drift = origin_frontmatter_drift(named_skills, buckets, awaiting_classification, frozen_now)
         if drift:
             print(f"  note: {len(drift)} historical origin source value(s) differ from the derived projection")

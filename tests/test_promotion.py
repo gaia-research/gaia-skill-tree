@@ -263,13 +263,17 @@ class TestTrustMagnitudeIsTheSoleGate:
 # Unique-branch Origin gate (founder ruling 2026-10-30, EPIC #2189).
 # The ONLY Origin requirement for a Unique at 4★ and 5★ is being the derived
 # Origin of its own generic bucket (highest merit: published level, then TM).
-# There is no fusion-prerequisite Origin requirement ("thats from suites") and
-# no star floor. The stored frontmatter flag is never read.
+# There is no fusion-prerequisite Origin requirement ("thats from suites").
+# Origin requires a published 2★+ named implementation, not a frontmatter flag.
 # ---------------------------------------------------------------------------
 class TestBucketOrigin:
-    def test_sole_contender_holds_origin_even_with_stored_false(self):
+    def test_sole_eligible_contender_holds_origin_even_with_stored_false(self, monkeypatch):
+        import gaia_cli.trustMagnitude as tmm
+
+        monkeypatch.setattr(tmm, "computeTrustMagnitude", lambda *a, **k: 25.0)
+        monkeypatch.setattr(tmm, "computeOverallTrustGradeFromSkill", lambda *a, **k: "C")
         assert _holds_bucket_origin(
-            {"id": "a/x", "contributor": "a", "genericSkillRef": "kg", "origin": False, "level": "1★"}
+            {"id": "a/x", "contributor": "a", "genericSkillRef": "kg", "origin": False, "level": "2★"}
         ) is True
 
     def test_no_generic_ref_has_no_bucket(self):

@@ -10,8 +10,9 @@ def meta_list_command(args):
     named_index_path = named_skills_index_path(registry_path)
 
     results = []
+    named = getattr(args, "named", False)
 
-    if getattr(args, "generic", False) or not getattr(args, "named", False):
+    if getattr(args, "generic", False) or not named:
         checkout_nodes = Path(registry_path) / "registry" / "nodes"
         nodes_path = checkout_nodes if checkout_nodes.is_dir() else Path(registry_nodes_dir(registry_path))
         if nodes_path.is_dir():
@@ -40,30 +41,34 @@ def meta_list_command(args):
                             item[field] = skill[field]
                 results.append(item)
 
-    if getattr(args, "named", False):
+    if named:
         if os.path.exists(named_index_path):
             with open(named_index_path, "r", encoding="utf-8") as f:
                 named_data = json.load(f)
-            for bucket_id, bucket_items in named_data.get("buckets", {}).items():
-                for skill in bucket_items:
-                    item = {
-                        "id": skill["id"],
-                        "name": skill.get("name"),
-                        "kind": "named",
-                        "genericSkillRef": bucket_id,
-                    }
-                    if getattr(args, "description", False):
-                        item["description"] = skill.get("description")
-                    if getattr(args, "level", False):
-                        item["level"] = skill.get("level")
-                    if getattr(args, "contributor", False):
-                        item["contributor"] = skill.get("contributor")
+            records = [
+                (bucket_id, skill)
+                for bucket_id, bucket_items in named_data.get("buckets", {}).items()
+                for skill in bucket_items
+            ]
+            for bucket_id, skill in records:
+                item = {
+                    "id": skill["id"],
+                    "name": skill.get("name"),
+                    "kind": "named",
+                    "genericSkillRef": bucket_id,
+                }
+                if getattr(args, "description", False):
+                    item["description"] = skill.get("description")
+                if getattr(args, "level", False):
+                    item["level"] = skill.get("level")
+                if getattr(args, "contributor", False):
+                    item["contributor"] = skill.get("contributor")
 
-                    if getattr(args, "extra", None):
-                        for field in args.extra:
-                            if field in skill:
-                                item[field] = skill[field]
-                    results.append(item)
+                if getattr(args, "extra", None):
+                    for field in args.extra:
+                        if field in skill:
+                            item[field] = skill[field]
+                results.append(item)
 
     if not results:
         print("[]" if getattr(args, "json", False) else "No skills found.")

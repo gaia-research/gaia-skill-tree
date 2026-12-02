@@ -11,7 +11,7 @@ level: 2★
 description: Implement a piece of work based on a PRD or issues using TDD at pre-agreed
   seams.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T13:00:19Z'
   action: add
@@ -79,11 +79,22 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:41:35Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md'
+- timestamp: '2026-11-27T20:41:46Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:57Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,8 +131,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: a0237d3738ff473744c5d1702e663ae41625c744ee323b62396d7cf52462dbf6
+trustMagnitudeInputHash: d8e9597fdfa4402792ce066901893c3b438de8b637bb5db712b985e56b6a7f22
 title: Implement
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

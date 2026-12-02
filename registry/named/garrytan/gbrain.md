@@ -9,10 +9,8 @@ level: 4★
 description: The installable GBrain router and capstone for knowledge capture, operations,
   and concept synthesis.
 createdAt: '2026-09-07'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-01'
 title: GBrain — Knowledge Intelligence Suite
-links:
-  github: https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md
 timeline:
 - timestamp: '2026-09-06T17:51:46Z'
   action: add
@@ -61,6 +59,28 @@ timeline:
   previousValue: v0.60.474.0
   newValue: v0.60.531.0
   details: synced from https://github.com/garrytan/gbrain/releases/tag/v0.60.531.0
+- timestamp: '2026-12-01T14:26:01Z'
+  action: note
+  contributor: mbtiongson1
+  details: Cleared GitHub link.
+- timestamp: '2026-12-02T03:19:56Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'gbrain-upgrade' attached (unranked; formerly named skill
+    garrytan/gbrain-upgrade, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option
+    A (support skills are unranked) + founder ruling 2026-12-02 support candidates
+- timestamp: '2026-12-02T04:36:42Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-gbrain' attached (unranked; formerly named skill garrytan/setup-gbrain,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
+- timestamp: '2026-12-02T04:37:04Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'sync-gbrain' attached (unranked; formerly named skill garrytan/sync-gbrain,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
 suiteComponents:
 - garrytan/brain-ops
 - garrytan/capture

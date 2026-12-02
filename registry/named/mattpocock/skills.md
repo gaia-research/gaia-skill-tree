@@ -13,7 +13,7 @@ description: The ultimate capstone suite encompassing all of Matt Pocock's engin
 links:
   github: https://github.com/mattpocock/skills
 createdAt: '2026-05-22'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-02'
 trustMagnitude: 280.39
 overallTrustGrade: S
 apexGateStatus:
@@ -192,6 +192,13 @@ timeline:
   previousValue: v1.3.1
   newValue: v1.3.2
   details: synced from https://github.com/mattpocock/skills/releases/tag/v1.3.2
+- timestamp: '2026-12-02T04:39:03Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component mattpocock/setup-matt-pocock-skills permanently removed (not
+    frozen) from this suite: migrated to unranked support piece ''setup-matt-pocock-skills''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
 evidence:
 - source: https://arxiv.org/abs/2607.03238
   evaluator: mbtiongson1
@@ -259,20 +266,25 @@ upstream:
   syncedAt: '2026-11-02T22:17:11Z'
   version: v1.3.2
 suiteComponents:
+- mattpocock/ask-matt
 - mattpocock/code-review
+- mattpocock/codebase-design
 - mattpocock/diagnose
+- mattpocock/diagnosing-bugs
+- mattpocock/domain-modeling
 - mattpocock/edit-article
 - mattpocock/engineering
 - mattpocock/grill-me
 - mattpocock/grill-with-docs
 - mattpocock/handoff
+- mattpocock/implement
 - mattpocock/improve-codebase-architecture
 - mattpocock/obsidian-vault
 - mattpocock/personal
 - mattpocock/productivity
 - mattpocock/prototype
 - mattpocock/research
-- mattpocock/setup-matt-pocock-skills
+- mattpocock/tdd
 - mattpocock/teach
 - mattpocock/to-questionnaire
 - mattpocock/to-spec

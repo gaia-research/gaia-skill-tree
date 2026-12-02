@@ -257,7 +257,7 @@ def test_leaderboard_tm_field_renamed(tmp_path):
     (ledger_dir / "data.json").write_text(json.dumps(ledger), encoding="utf-8")
 
     # Re-run just the leaderboard builder
-    bap.build_leaderboard(out_dir, ledger_dir / "data.json")
+    bap.build_leaderboard(out_dir, ledger_dir / "data.json", {"alice/foo"})
 
     lb = json.loads((out_dir / "leaderboard.json").read_text())
     assert lb["rows"], "Expected at least one row"
@@ -291,11 +291,35 @@ def test_leaderboard_strips_internal_fields(tmp_path):
     }
     (ledger_dir / "data.json").write_text(json.dumps(ledger), encoding="utf-8")
 
-    bap.build_leaderboard(out_dir, ledger_dir / "data.json")
+    bap.build_leaderboard(out_dir, ledger_dir / "data.json", {"alice/foo"})
     lb = json.loads((out_dir / "leaderboard.json").read_text())
     row = lb["rows"][0]
     for banned in ("mayStars", "juneStars", "g7Stars", "flag", "apexResults"):
         assert banned not in row, f"Internal field should be stripped: {banned}"
+
+
+def test_leaderboard_only_contains_public_skill_detail_rows(tmp_path):
+    public, private, clamped = "alice/public", "bob/private", "carol/clamped"
+    ledger = tmp_path / "docs/graph/ledger/data.json"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text(json.dumps({
+        "rows": [
+            {"skillId": public, "currentStars": "2★", "grade": "B"},
+            {"skillId": private, "currentStars": "2★", "grade": "B"},  # stale ledger
+            {"skillId": clamped, "currentStars": "1★", "grade": "ungraded"},
+        ],
+        "summary": {"total": 3},
+        "originStandings": {"named": [{"id": private, "contributor": "bob"}]},
+    }), encoding="utf-8")
+    outDir = _run_projection(tmp_path, [_make_skill(public, "Public"),
+                                       _make_skill(private, "Private", level="1★"),
+                                       _make_skill(clamped, "Clamped", level="1★")])
+    data = json.loads((outDir / "leaderboard.json").read_text(encoding="utf-8"))
+    assert [row["id"] for row in data["rows"]] == [public]
+    assert (outDir / "skills" / f"{public}.json").is_file()
+    assert data["distribution"]["total"] == 1
+    assert data["distribution"]["B"] == 1
+    assert private not in json.dumps(data["originStandings"])
 
 
 # 15. Evidence types output has 'types' array
