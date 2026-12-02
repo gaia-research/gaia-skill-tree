@@ -1296,6 +1296,23 @@ def test_report_rejects_linked_output_before_writing(tmp_path, monkeypatch):
     assert outside.read_text(encoding="utf-8") == "unchanged"
 
 
+def test_report_rejects_linked_reports_directory(tmp_path, monkeypatch):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, [])
+    source = tmp_path / "report.md"
+    source.write_text("---\ndate: 2026-12-02\n---\n\nBody.\n", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["add_post.py", "report", "Closeout", "S", "--source", str(source)])
+    outside = tmp_path / "unrelated"
+    outside.mkdir()
+    (docs / "meta").mkdir(parents=True, exist_ok=True)
+    (docs / "meta/reports").symlink_to(outside, target_is_directory=True)
+
+    with pytest.raises(SystemExit, match="report output must be a direct file"):
+        module.main()
+
+    assert list(outside.iterdir()) == []
+
+
 def test_inject_structured_data_stays_inside_docs(tmp_path, monkeypatch, capsys):
     module = _load_add_post()
     docs = _isolatedMain(module, tmp_path, monkeypatch, ["report", "x", "y"])

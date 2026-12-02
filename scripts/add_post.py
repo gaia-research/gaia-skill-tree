@@ -1177,8 +1177,11 @@ def create_report(args) -> dict:
     slug = slugify(title)
     filename = f"{post_date}-{slug}.html"
     out_path = REPORTS_DIR / filename
-    if out_path.is_symlink() or out_path.resolve().parent != REPORTS_DIR.resolve():
-        sys.exit("error: report output must be a direct file inside the reports directory")
+    expectedReports = ROOT.resolve() / "docs" / "meta" / "reports"
+    reportPaths = (expectedReports.parent.parent, expectedReports.parent, expectedReports, out_path)
+    if (any(path.is_symlink() for path in reportPaths)
+            or out_path.resolve().parent != expectedReports):
+        sys.exit("error: report output must be a direct file inside the reports directory (no symlinks)")
     rel_url = f"meta/reports/{filename}"
 
     global INCLUDE_BASE
