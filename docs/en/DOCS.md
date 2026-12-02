@@ -1,6 +1,6 @@
 # DOCS.md — Gaia Documentation Information Architecture
 
-Maintained by the technical documentation agent (docs/routines/).
+Maintained under Gaia Steward recurring documentation ownership (inherited from the retired standalone `docs/routines/` schedules; see `founder/ROUTINES.md` and `founder/steward/routines/knowledge-contradiction.md`).
 All docs live under `docs/en/`. Never generate or modify files outside this directory.
 
 ---

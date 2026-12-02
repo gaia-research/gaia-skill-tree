@@ -1,13 +1,22 @@
-# Gaia Technical Documentation Agent Prompt
+# Gaia Technical Documentation Agent Prompt (Retired Standalone Schedule)
 
-Use this prompt to configure a scheduled agent (e.g., in Antigravity or Claude Code) to perform daily documentation routine updates for `docs/en/`.
+> **Status: Retired standalone schedule (#2658).**
+> Do **not** configure an independent daily (`0 8 * * *`) or Tuesday weekly editor schedule from this file.
+> Gaia Steward now owns recurring `docs/en/` documentation maintenance through existing routines and attention ceilings (never manufacturing work on a quiet cycle):
+>
+> - **Routine 17 (`knowledge-contradiction`, `founder/steward/routines/knowledge-contradiction.md`)** — observes `docs/en/DOCS.md` Page Map parity, internal `docs/en/*.html` links and `#anchors`, local asset `?v=` / `.nav-version` parity with `pyproject.toml`, and retired trust/CLI/Yggdrasil I guidance; routes bounded diagnoses/proposals under the existing `POLICY.yaml` Class B envelope (`gaia steward lane next --prompt`).
+> - **Routine 15 (`frontend-contract`, `browser-render`)** — observes hand-authored HTML contracts and headless renders across `docs/en/*.html`; structural/visual/new-page changes remain founder-gated.
+> - **Routine 19 (`pr-maintenance`, producer `scheduled-docs-routine`, `gaia-steward-pr-maintenance`)** — governs any in-flight or Steward-routed `docs/routines/<NNN>` PR with unchanged approval, draft-hold (Class C), and independent `docs-accuracy` verification gates.
+> - **Version/projection sync** — run `gaia dev docs` (`gaia-docs-sync`) rather than hand-bumping version chips.
+>
+> The instructions below are retained as the reference style, merge-not-rebase, and **words-only** contract for Steward-routed or human `docs/en/` updates.
 
 ---
 
-## Trigger Configuration
+## Historical Trigger Configuration (Retired)
 
-- **Schedule Cadence**: Daily (e.g., `0 8 * * *` - 8:00 AM UTC).
-- **Branch Strategy**:
+- **Former Schedule Cadence**: Daily (`0 8 * * *` UTC) plus Tuesday weekly editor/ship-gate pass — **retired; do not re-enable**.
+- **Branch Strategy (for any Steward-routed or human `docs/routines/<NNN>` PR)**:
   1. If the previous routine's PR is already merged: Start from `origin/main` and create a dedicated branch `docs/routines/<routine_number>`. (Never use the `documentation` branch).
   2. If the previous routine's PR is NOT yet merged: Merge `origin/main` into the existing branch (`git merge origin/main`; never rebase or force-push) and continue work on that same branch. This ensures only a single pull request is active for the documentation routines at one time.
 
