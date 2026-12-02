@@ -1331,13 +1331,6 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
     return count
 
 
-def _atlas_region(text: str) -> str | None:
-    """The built markup between the gaia:atlas markers, or None when the page has none."""
-    if ATLAS_START not in text or ATLAS_END not in text:
-        return None
-    return text.split(ATLAS_START, 1)[1].split(ATLAS_END, 1)[0]
-
-
 def prerender_pages(out_dir: Path, named_path: Path) -> bool:
     """Fill every generated shell with its view, rendered from the current data.
 
@@ -1347,8 +1340,8 @@ def prerender_pages(out_dir: Path, named_path: Path) -> bool:
     into docs/graph/gaia.json, so the pages read registry/gaia.json, which the assembly
     step has already written. They then depend only on data produced at or before this
     step, and are never one build behind.
-    Without Node the shells cannot be rendered; the last committed render is carried
-    over instead, so a build on such a machine does not blank or restamp the pages.
+    Without Node, keep fresh shells from the selected snapshot. A previous
+    Atlas render may contain identities that the new snapshot withholds.
     Returns True when the pages were rendered.
     """
     import shutil
@@ -1371,27 +1364,8 @@ def prerender_pages(out_dir: Path, named_path: Path) -> bool:
             raise RuntimeError("atlas prerender failed for the contributor pages")
         return True
 
-    if named_path.resolve() != NAMED_JSON.resolve():
-        print("WARNING: Node.js not found; keeping shells from the supplied named index.", file=sys.stderr)
-        return False
-
-    print("WARNING: Node.js not found; keeping the last committed render of the contributor pages.",
+    print("WARNING: Atlas prerender unavailable; keeping fresh contributor shells without stale rendered HTML.",
           file=sys.stderr)
-    for page in sorted(out_dir.rglob("index.html")):
-        committed = OUT_DIR / page.relative_to(out_dir)
-        if committed.resolve() == page.resolve() or not committed.exists():
-            continue
-        region = _atlas_region(committed.read_text(encoding="utf-8"))
-        text = page.read_text(encoding="utf-8")
-        if region is None or _atlas_region(text) is None:
-            continue
-        before, rest = text.split(ATLAS_START, 1)
-        after = rest.split(ATLAS_END, 1)[1]
-        # The render's snapshot stamp on <main> travels with the render it describes.
-        stamp = re.search(r'<main\b[^>]*?(\sdata-snapshot="[^"]*")', committed.read_text(encoding="utf-8"))
-        if stamp and "data-snapshot=" not in before:
-            before = re.sub(r'(<main\b[^>]*)>(?![\s\S]*<main\b)', lambda m: m.group(1) + stamp.group(1) + ">", before, count=1)
-        page.write_text(before + ATLAS_START + region + ATLAS_END + after, encoding="utf-8")
     return False
 
 

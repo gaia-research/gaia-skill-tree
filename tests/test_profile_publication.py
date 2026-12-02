@@ -73,3 +73,27 @@ def test_real_prerender_uses_empty_named_snapshot_not_stale_docs_index(tmp_path,
     assert "Contributors</h1>" in landing
     assert "0 on the record" in landing
     assert "@alice" not in landing
+
+
+def test_no_node_keeps_fresh_shells_for_the_changed_default_snapshot(tmp_path, monkeypatch):
+    defaultIndex = tmp_path / "docs/graph/named/index.json"
+    defaultIndex.parent.mkdir(parents=True)
+    public = {"id": "alice/active", "contributor": "alice", "level": "2★"}
+    demoted = {"id": "bob/demoted", "contributor": "bob", "level": "1★"}
+    defaultIndex.write_text(json.dumps({"buckets": {"test": [public, demoted]}}))
+    committed = tmp_path / "docs/u"
+    committed.mkdir()
+    (committed / "index.html").write_text(profiles.build_directory_page({
+        "alice": [public], "bob": [{**demoted, "level": "2★"}],
+    }), encoding="utf-8")
+    monkeypatch.setattr(profiles, "NAMED_JSON", defaultIndex)
+    monkeypatch.setattr(profiles, "OUT_DIR", committed)
+    monkeypatch.setattr(shutil, "which", lambda *_: None)
+    out = tmp_path / "staging/u"
+
+    assert profiles.generate_pages(defaultIndex, out) == 1
+    assert (out / "alice/index.html").is_file()
+    assert not (out / "bob/index.html").exists()
+    landing = (out / "index.html").read_text(encoding="utf-8")
+    assert "@alice" in landing
+    assert "@bob" not in landing
