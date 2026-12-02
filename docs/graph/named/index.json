@@ -795,6 +795,16 @@
         "contributor": "mbtiongson1"
       }
     ],
+    "graph-neural-network-modeling": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "grill-with-docs": [
       {
         "origin": true,
@@ -1185,6 +1195,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "molecular-machine-learning": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "multi-agent-debate": [
       {
         "origin": true,
@@ -1233,6 +1253,16 @@
         "redacted": false,
         "id": "ruvnet/ruflo",
         "contributor": "ruvnet"
+      }
+    ],
+    "neural-training-orchestration": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
       }
     ],
     "observability-instrumentation": [
@@ -1363,6 +1393,16 @@
         "contributor": "addy-osmani"
       }
     ],
+    "probabilistic-programming": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "productivity": [
       {
         "origin": true,
@@ -1421,6 +1461,16 @@
         "redacted": false,
         "id": "t3dotgg/file-pr",
         "contributor": "t3dotgg"
+      }
+    ],
+    "quantum-circuit-programming": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
       }
     ],
     "question-answer": [
@@ -1529,6 +1579,16 @@
         "redacted": false,
         "id": "dralgorhythm/compliance",
         "contributor": "dralgorhythm"
+      }
+    ],
+    "reinforcement-learning-training": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -1663,6 +1723,16 @@
         "contributor": "aplaceforallmystuff"
       }
     ],
+    "single-cell-analysis": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "skill-authoring": [
       {
         "origin": true,
@@ -1763,6 +1833,16 @@
         "contributor": "obra"
       }
     ],
+    "supply-chain-optimization": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
+      }
+    ],
     "swarm-topology-management": [
       {
         "origin": true,
@@ -1849,6 +1929,16 @@
         "redacted": false,
         "id": "mattpocock/write-a-skill",
         "contributor": "mattpocock"
+      }
+    ],
+    "transformer-model-engineering": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
@@ -3632,7 +3722,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:38Z",
@@ -3733,12 +3823,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:53Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "2ef0809b80bb09fc75d2bf37e8b348c39c4d2b3e1114b26068f5a4bf5f1edd12",
+        "trustMagnitudeInputHash": "e8fc97a091ee548266401e4d9afc3e2a8dec387ebe36d68adc9f571056df199f",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -8794,7 +8890,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:59Z",
@@ -8895,12 +8991,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:54Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "812fabd43bd53ff4fba81753a0f78adf3ccf7e006cc7ae70f6b01dbebb2193a8",
+        "trustMagnitudeInputHash": "999f7bbea677ef46c5e3738dcb313dd312e42f1f9003199ad5bee4ea95909947",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12785,7 +12887,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:00:19Z",
@@ -12886,12 +12988,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:57Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "52799b5bb409534886da9966e5a37aede1f5d088725db9f23cb6a7bafe6268d4",
+        "trustMagnitudeInputHash": "d8e9597fdfa4402792ce066901893c3b438de8b637bb5db712b985e56b6a7f22",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -16794,7 +16902,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T13:02:23Z",
@@ -16907,12 +17015,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:59Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 50.0,
         "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "34d32822cd15747399583d4dd6627213d7851cf28e60c5b19fa125c34b6ea9d8",
+        "trustMagnitudeInputHash": "c4399162539216dd0ad64c967db8a9afdfc92244fa94211978272b8fdb64ecaf",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -34450,7 +34564,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:58:22Z",
@@ -34581,12 +34695,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:51Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "ad762687f43c352e12bb7f0ed7a3237518e4ce054dfbdd063c6a5ca57b9b7700",
+        "trustMagnitudeInputHash": "1aacf9e3772c39447b42a530cfdf18ea08583e97812fafee4da4c9a096e64ab0",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -34870,230 +34990,6 @@
           "maxDepth": 0,
           "nestedSuiteCount": 0
         }
-      },
-      {
-        "id": "laravel/upgrade-laravel-v13",
-        "name": "Upgrade Laravel v13",
-        "contributor": "laravel",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "1★",
-        "description": "Guides an AI agent through upgrading a Laravel 12 application to Laravel 13 safely, covering breaking changes, dependency updates, config migrations, and post-upgrade test validation.",
-        "title": "The Versionist's Trial",
-        "catalogRef": "laravel-upgrade-laravel-v13",
-        "installable": false,
-        "tags": [
-          "laravel",
-          "php",
-          "framework-upgrade",
-          "migration"
-        ],
-        "evidence": [
-          {
-            "source": "https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "github-stars-own",
-            "notes": "Source of the /upgrade-laravel-v13 prompt (name = 'upgrade-laravel-v13') in the first-party laravel/boost MCP server, one of 10 prompts under src/Mcp/Prompts; blob URL verified HTTP 200. Stars: GitHub REST stargazers_count of laravel/boost at 2026-10-29. Also referenced by the official Laravel 13 upgrade guide (laravel/docs upgrade.md). Founder ruling 2026-10-30 FD-14.",
-            "stars": 3670,
-            "skillCountInRepo": 10,
-            "sourceStartedAt": "2025-07-15",
-            "grade": "A"
-          },
-          {
-            "source": "https://github.com/laravel/boost",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "repo-own",
-            "notes": "GitHub REST default-branch commit count and contributor count of laravel/boost at 2026-10-29; host-repository maintenance, not independent quality evidence. Founder ruling 2026-10-30 FD-14.",
-            "commits": 1125,
-            "contributors": 140,
-            "sourceStartedAt": "2025-07-15",
-            "grade": "B"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=CH8y8nR_uTI",
-            "evaluator": "mbtiongson1",
-            "date": "2026-10-29",
-            "type": "social-signal",
-            "notes": "Laravel Daily (independent creator) hands-on test of the Laravel Boost /upgrade command (upgrade-laravel-v13) against Laravel Shift; 5,094 views and 115 likes retrieved via firecrawl scrape 2026-10-29, uploaded 2026-03-23. Founder ruling 2026-10-30 FD-14.",
-            "views": 5094,
-            "likes": 115,
-            "sourceStartedAt": "2026-03-23",
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-04-30",
-        "updatedAt": "2026-10-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:42Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/laravel/boost/issues/698 as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:18Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:52:12Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:40Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-06T04:54:18Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to false"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:51Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:07Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          },
-          {
-            "timestamp": "2026-10-29T16:57:43Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/laravel/boost/blob/main/src/Mcp/Prompts/UpgradeLaravelv13/UpgradeLaravelV13.php (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-10-29T16:57:44Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/laravel/boost (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-10-29T16:58:47Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://www.youtube.com/watch?v=CH8y8nR_uTI (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-10-29T16:59:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 0.0 -> 159.24, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 159.24,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "5ff51c677b6a29221af9a24ca8410f23cf2b79804bdaca356ed5a0f3455069f6",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": true,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "basic",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "remotion-dev/remotion-upgrade",
-        "name": "Remotion Upgrade",
-        "contributor": "remotion-dev",
-        "origin": false,
-        "genericSkillRef": "framework-upgrade",
-        "status": "named",
-        "level": "1★",
-        "description": "remotion-dev named skill for remotion-upgrade",
-        "title": "Remotion Upgrade",
-        "createdAt": "2026-08-10",
-        "updatedAt": "2026-11-30",
-        "timeline": [
-          {
-            "timestamp": "2026-08-10T14:48:07Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill remotion-dev/remotion-upgrade"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:57Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-09T20:31:19Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 2★ to 1★"
-          },
-          {
-            "timestamp": "2026-11-30T07:18:02Z",
-            "action": "note",
-            "contributor": "mbtiongson1",
-            "details": "Marked as a support skill: rank 1★ is kept, but it can no longer hold Origin in framework-upgrade. Support skill per founder ruling HOLD-047 and Lead decision 2026-11-30 14:15 (#2527); rank preserved."
-          }
-        ],
-        "suiteRef": "remotion-dev/remotion-best-practices",
-        "supportSkill": true,
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "17b5e80201454812ce0baf7c193213ff568cdb7ecb04da34ed66a1b7f3d635cf",
-        "type": "basic",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 0.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 0,
-          "transitiveCount": 0,
-          "maxDepth": 0,
-          "nestedSuiteCount": 0
-        }
       }
     ],
     "gbrain": [
@@ -35107,9 +35003,6 @@
         "level": "4★",
         "description": "The installable GBrain router and capstone for knowledge capture, operations, and concept synthesis.",
         "title": "GBrain — Knowledge Intelligence Suite",
-        "links": {
-          "github": "https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md"
-        },
         "evidence": [
           {
             "source": "https://github.com/garrytan/gbrain/blob/8c70f6255047a7647adb30b1d6333a48068d9fa5/README.md",
@@ -35125,7 +35018,7 @@
           }
         ],
         "createdAt": "2026-09-07",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-09-06T17:51:46Z",
@@ -35188,6 +35081,12 @@
             "previousValue": "v0.60.474.0",
             "newValue": "v0.60.531.0",
             "details": "synced from https://github.com/garrytan/gbrain/releases/tag/v0.60.531.0"
+          },
+          {
+            "timestamp": "2026-12-01T14:26:01Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Cleared GitHub link."
           }
         ],
         "suiteComponents": [
@@ -41694,7 +41593,7 @@
         "description": "remotion-dev named skill for remotion-best-practices",
         "title": "Remotion Best Practices",
         "createdAt": "2026-08-10",
-        "updatedAt": "2026-09-10",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-08-10T14:48:24Z",
@@ -41725,6 +41624,12 @@
             "action": "demote",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 2★ to 1★"
+          },
+          {
+            "timestamp": "2026-12-01T09:10:24Z",
+            "action": "upstream_deprecated",
+            "contributor": "mbtiongson1",
+            "details": "Component remotion-dev/remotion-upgrade permanently removed (not frozen) from this suite: Founder ruling 2026-12-01 (#2527 support-skills Q-A, choice remove): support skill with nothing to support; removed entirely."
           }
         ],
         "suiteComponents": [
@@ -41737,8 +41642,7 @@
           "remotion-dev/remotion-multimedia",
           "remotion-dev/remotion-render",
           "remotion-dev/remotion-saas",
-          "remotion-dev/remotion-studio",
-          "remotion-dev/remotion-upgrade"
+          "remotion-dev/remotion-studio"
         ],
         "trustMagnitude": 0.0,
         "overallTrustGrade": "ungraded",
@@ -41765,11 +41669,11 @@
           "passes": false,
           "reason": "only 0/3 components carry graded evidence"
         },
-        "fusionScore": 274.83,
+        "fusionScore": 272.11,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
-          "directCount": 19,
-          "transitiveCount": 24,
+          "directCount": 18,
+          "transitiveCount": 23,
           "maxDepth": 2,
           "nestedSuiteCount": 0
         }
@@ -44286,10 +44190,10 @@
         "id": "k-dense-ai/deepchem",
         "name": "DeepChem Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "molecular-machine-learning",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Run molecular machine learning workflows with DeepChem for property prediction, featurization, and benchmarked datasets.",
         "title": "DeepChem Prompt Wrapper",
         "links": {
@@ -44306,7 +44210,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:39Z",
@@ -44357,6 +44261,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:01Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 111.0,
@@ -44364,7 +44274,7 @@
         "trustMagnitudeInputHash": "379adb60f9f8e9c9938ac1477a5e985d20b1e1cb058a3ff33a611f1e19cca096",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": true,
@@ -44376,8 +44286,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -44395,10 +44305,10 @@
         "id": "k-dense-ai/pymc",
         "name": "PyMC Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "probabilistic-programming",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Build Bayesian models with PyMC using hierarchical models, MCMC, variational inference, and posterior checks.",
         "title": "PyMC Prompt Wrapper",
         "links": {
@@ -44415,7 +44325,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:35Z",
@@ -44466,6 +44376,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 120.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:10Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 120.0,
@@ -44473,7 +44389,7 @@
         "trustMagnitudeInputHash": "236b9caaad1dfa414abe6870d14c2e76e4f162c0880c0ea663328cfbeeb8f2c0",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": true,
@@ -44485,8 +44401,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -44504,10 +44420,10 @@
         "id": "k-dense-ai/pytorch-lightning",
         "name": "PyTorch Lightning Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "neural-training-orchestration",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Orchestrate scalable PyTorch training with Lightning modules, trainers, callbacks, and distributed execution.",
         "title": "PyTorch Lightning Prompt Wrapper",
         "links": {
@@ -44524,7 +44440,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:38Z",
@@ -44581,6 +44497,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 41.0, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:38Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
           }
         ],
         "trustMagnitude": 41.0,
@@ -44588,7 +44510,7 @@
         "trustMagnitudeInputHash": "ccec33b58c810b676d66a7c31c0fd6e2be9d886e4c36bfa3657cae50e330ee50",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -44600,8 +44522,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 248.99,
@@ -44619,10 +44541,10 @@
         "id": "k-dense-ai/qiskit",
         "name": "Qiskit Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "quantum-circuit-programming",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Build, simulate, transpile, and execute quantum circuits with Qiskit and IBM Quantum Runtime.",
         "title": "Qiskit Prompt Wrapper",
         "links": {
@@ -44639,7 +44561,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:34Z",
@@ -44696,6 +44618,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 48.96, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:47Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 2★"
           }
         ],
         "trustMagnitude": 48.96,
@@ -44703,7 +44631,7 @@
         "trustMagnitudeInputHash": "1a4f09b4ac1cd81e9e0fd27d8a17b2e909449fb10826d8834c44a1a773bc592a",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -44715,8 +44643,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -44837,10 +44765,10 @@
         "id": "k-dense-ai/scanpy",
         "name": "Scanpy Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "single-cell-analysis",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Run standard single-cell RNA-seq analysis with Scanpy for QC, clustering, visualization, and differential expression.",
         "title": "Scanpy Prompt Wrapper",
         "links": {
@@ -44857,7 +44785,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:40Z",
@@ -44914,6 +44842,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:44:58Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -44921,7 +44855,7 @@
         "trustMagnitudeInputHash": "b182c807b18ccdcf801c5e20ca6d99a682dc40156900d9d504c54ca8df197b92",
         "type": "basic",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -44933,8 +44867,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 0.0,
@@ -45055,10 +44989,10 @@
         "id": "k-dense-ai/stable-baselines3",
         "name": "Stable Baselines3 Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "reinforcement-learning-training",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Train reinforcement learning agents with Stable-Baselines3 using PPO, SAC, DQN, TD3, and related algorithms.",
         "title": "Stable Baselines3 Prompt Wrapper",
         "links": {
@@ -45075,7 +45009,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:43Z",
@@ -45132,6 +45066,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:45:07Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -45139,7 +45079,7 @@
         "trustMagnitudeInputHash": "018be677bb1d6c7cb284f8a5aa6cbfe2e1507e7167fd422bd39a56eae301ef4d",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -45151,8 +45091,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -45170,10 +45110,10 @@
         "id": "k-dense-ai/torch-geometric",
         "name": "Torch Geometric Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "graph-neural-network-modeling",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Build graph neural network workflows with PyTorch Geometric for node, link, and graph prediction.",
         "title": "Torch Geometric Prompt Wrapper",
         "links": {
@@ -45190,7 +45130,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:36Z",
@@ -45241,6 +45181,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T09:09:20Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 111.0,
@@ -45248,7 +45194,7 @@
         "trustMagnitudeInputHash": "9298c09d2c3979683358faf98847428715667ea91220cdfe16f19935fbc021ab",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": true,
@@ -45260,8 +45206,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 220.0,
@@ -45279,10 +45225,10 @@
         "id": "k-dense-ai/transformers",
         "name": "Transformers Prompt Wrapper",
         "contributor": "k-dense-ai",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "transformer-model-engineering",
         "status": "named",
-        "level": "1★",
+        "level": "3★",
         "description": "Work with Hugging Face Transformers for model loading, pipeline inference, generation, and trainer fine-tuning.",
         "title": "Transformers Prompt Wrapper",
         "links": {
@@ -45299,7 +45245,7 @@
           }
         ],
         "createdAt": "2026-07-31",
-        "updatedAt": "2026-09-04",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-07-31T14:48:42Z",
@@ -45356,6 +45302,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "unknown",
             "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:45:15Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 1★ to 3★"
           }
         ],
         "trustMagnitude": 50.0,
@@ -45363,7 +45315,7 @@
         "trustMagnitudeInputHash": "3d027c0ed7f456243a050ee46ed2920a8733455607ed2399f1170b9cfe1c1ea8",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -45375,8 +45327,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 3,
+        "rankWord": "Evolved",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 228.28,
@@ -45394,10 +45346,10 @@
         "id": "kishorkukreja/inventory-optimization",
         "name": "inventory-optimization",
         "contributor": "kishorkukreja",
-        "origin": false,
+        "origin": true,
         "genericSkillRef": "supply-chain-optimization",
         "status": "named",
-        "level": "1★",
+        "level": "2★",
         "description": "Optimizes multi-echelon inventory levels, safety stocks, and replenishment policies using demand modeling and supply chain heuristics.",
         "title": "Inventory Optimization",
         "links": {
@@ -45407,14 +45359,15 @@
           {
             "source": "https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md",
             "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
+            "date": "2026-12-01",
             "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 24
+            "notes": "Stage-1 github-stars-own refresh (HOLD-002): 102 stargazers verified 2026-12-01T07:46:01Z via GitHub REST repos/kishorkukreja/awesome-supply-chain stargazers_count; repo not renamed (owner id 16728318); main @ 397d95172e374225574f1fb580c1a77376fff836; SKILL.md blob de8502e1 unchanged at this path since 11ce2ddb (2026-01-26)",
+            "stars": 102,
+            "grade": "B"
           }
         ],
         "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-11-02T21:53:34Z",
@@ -45433,14 +45386,26 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 13.31, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:46:17Z",
+            "action": "evidence_graded",
+            "contributor": "mbtiongson1",
+            "details": "Updated evidence #0 from https://github.com/kishorkukreja/awesome-supply-chain/blob/main/skills/inventory-optimization/SKILL.md; changed date, grade, notes, stars (grade: ungraded → B)"
+          },
+          {
+            "timestamp": "2026-12-01T07:46:50Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 13.31 -> 35.3, grade ungraded -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
-        "trustMagnitude": 13.31,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "b0422c26075e3e3ef3fbda8dc68f71f6ff24e5331a13141a6cf89caa3213901f",
+        "trustMagnitude": 35.3,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "f871576270726b35808f2083f82935cfef8a14dde9faf88b29af184618c661b4",
         "type": "fusion",
         "installBody": "Add installation instructions here.",
-        "role": "variant",
+        "role": "origin",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -45452,8 +45417,8 @@
           "systemWideCap": null
         },
         "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
+        "rank": 2,
+        "rankWord": "Named",
         "medallion": "◇",
         "contractVersion": "gaia-public-v1",
         "fusionScore": 160.0,
@@ -46398,83 +46363,6 @@
         }
       }
     ],
-    "edge-optimization": [
-      {
-        "id": "majiayu000/edge-model-compression",
-        "name": "edge-model-compression",
-        "contributor": "majiayu000",
-        "origin": false,
-        "genericSkillRef": "edge-optimization",
-        "status": "named",
-        "level": "1★",
-        "description": "Applies pruning, quantization, distillation, and architecture search to optimize models for edge deployment.",
-        "title": "Edge Model Compression",
-        "links": {
-          "github": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-11-03",
-            "type": "github-stars-own",
-            "notes": "Stage-1 github-stars-own evidence: verified repository stars at tag",
-            "stars": 8
-          }
-        ],
-        "createdAt": "2026-11-03",
-        "updatedAt": "2026-11-03",
-        "timeline": [
-          {
-            "timestamp": "2026-11-02T21:53:39Z",
-            "action": "add",
-            "contributor": "mbtiongson1",
-            "details": "Added named skill majiayu000/edge-model-compression"
-          },
-          {
-            "timestamp": "2026-11-02T21:55:30Z",
-            "action": "evidence_added",
-            "contributor": "mbtiongson1",
-            "details": "Added evidence from https://github.com/majiayu000/claude-skill-registry-data/blob/main/ai-ml/edge-model-compression/SKILL.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-11-02T22:16:22Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 0.0, grade (none) -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "trustMagnitude": 0.0,
-        "overallTrustGrade": "ungraded",
-        "trustMagnitudeInputHash": "fd0ee9e7eea3ec48ae610b6baf746523ad6009d87c49c49c3c8af6443a0f539d",
-        "type": "fusion",
-        "installBody": "Add installation instructions here.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 1,
-        "rankWord": "Awakened",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 60.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 3,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "requesting-code-review": [
       {
         "id": "obra/requesting-code-review",
@@ -46921,7 +46809,7 @@
           }
         ],
         "createdAt": "2026-06-19",
-        "updatedAt": "2026-11-28",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-19T12:59:14Z",
@@ -47022,12 +46910,18 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-01T10:12:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteRef": "mattpocock/skills",
         "trustMagnitude": 41.0,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "529df5e64dba07c888f0a47d78ad18d732cda7cfb3a3414ae520c44aa052d315",
+        "trustMagnitudeInputHash": "db77260ec8fa81a33deab4e837c1b7b18c7d60bfe7c8bc39441cd8e5d382bd7c",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -47065,7 +46959,7 @@
         "genericSkillRef": "engineering-discipline",
         "status": "named",
         "level": "4★",
-        "description": "Engineering category suite for Matt Pocock's skills. Removed from mattpocock/skills suite in v1.0.1.",
+        "description": "Engineering suite from mattpocock/skills: the skills Matt Pocock uses daily for code work. It covers planning and specs (grill-with-docs, to-spec, to-tickets, wayfinder), building (implement, tdd, prototype), debugging (diagnosing-bugs), codebase design and review (codebase-design, domain-modeling, improve-codebase-architecture, code-review), issue triage, research, repository setup, routing between skills (ask-matt) and generated setup wizards (wizard).",
         "title": "The Matt Pocock Engineering Discipline",
         "evidence": [
           {
@@ -47122,7 +47016,7 @@
           }
         ],
         "createdAt": "2026-05-21",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "action": "migrate_trust_magnitude",
@@ -47278,6 +47172,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 102.5 -> 102.4, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T07:48:25Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated the named skill description. DEF-1 (#2527): description refreshed from the upstream README Engineering section (mattpocock/skills @fe3b143, 2026-11-30) after six members joined in #2580; replaces the stale 'Removed from mattpocock/skills suite in v1.0.1' text. No rank, evidence or component change."
           }
         ],
         "suiteRef": "mattpocock/skills",
@@ -57889,7 +57789,7 @@
         "description": "This repo is indexed by graft/. For ANY task here, whether understanding how something works, finding where code lives, tracing what calls a symbol or what a change breaks, or scoping an edit, get your context from graft before grepping or reading source files.",
         "title": "Graft",
         "links": {
-          "github": "https://github.com/trailhq/Graft/blob/main/.claude/skills/graft/SKILL.md"
+          "github": "https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
         },
         "evidence": [
           {
@@ -57935,7 +57835,7 @@
           }
         ],
         "createdAt": "2026-09-10",
-        "updatedAt": "2026-10-30",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-09-10T15:53:00Z",
@@ -57990,6 +57890,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM (none) -> 145.16, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-01T10:16:07Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Updated GitHub link to https://github.com/trailhq/trail-code/blob/main/test/fixtures/skills/graft/SKILL.md"
           }
         ],
         "trustMagnitude": 145.16,
@@ -58639,7 +58545,7 @@
           }
         ],
         "createdAt": "2026-05-15",
-        "updatedAt": "2026-11-30",
+        "updatedAt": "2026-12-01",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:33:03Z",
@@ -58709,11 +58615,17 @@
             "action": "rank_up",
             "contributor": "mbtiongson1",
             "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-12-01T10:13:00Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 42.47 -> 42.47, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "trustMagnitude": 42.47,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "82c059503b931e9976c915db303466cf7e3ced117f3e1b8637f86d0b59436e74",
+        "trustMagnitudeInputHash": "b873e04eef3b482bc2d1c39f3b3f863180a499b52b53376318e2257786e98c87",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -58852,76 +58764,6 @@
     ]
   },
   "awaitingClassification": [
-    {
-      "id": "gaiabot/gaia-triage",
-      "name": "Gaia Triage (Internal)",
-      "contributor": "gaiabot",
-      "origin": false,
-      "genericSkillRef": "issue-triage",
-      "status": "awakened",
-      "level": "1★",
-      "description": "Automates repository triage for the Gaia Skill Tree, including fixing documentation drift, managing build dependencies (build, setuptools, wheel), and synchronizing generated graph projections and GEXF exports.",
-      "tags": [
-        "maintenance",
-        "triage",
-        "automation",
-        "ci-fix",
-        "packaging"
-      ],
-      "links": {
-        "github": "https://github.com/gaia-research/gaia-skill-tree/blob/main/.agents/skills/gaia-triage/SKILL.md"
-      },
-      "createdAt": "2026-05-10",
-      "updatedAt": "2026-11-24",
-      "timeline": [
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-18T11:27:14Z",
-          "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:19:37Z",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "action": "migrate_trust_magnitude",
-          "timestamp": "2026-06-19T13:26:36Z",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-        },
-        {
-          "timestamp": "2026-06-20T06:31:20Z",
-          "action": "demote",
-          "contributor": "mbtiongson1",
-          "details": "Level updated from 2★ to 1★ per G7 final rankings calibration."
-        },
-        {
-          "timestamp": "2026-11-24T10:28:24Z",
-          "action": "recalibrate_trust_magnitude",
-          "contributor": "mbtiongson1",
-          "details": "TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
-        }
-      ],
-      "trustMagnitude": 0.0,
-      "overallTrustGrade": "ungraded",
-      "trustMagnitudeInputHash": "e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3",
-      "apexGateStatus": {
-        "aGradedOriginsGte5": false,
-        "sourceTenureDaysGte180AorS": false,
-        "directNestedSuiteGte1": false,
-        "depth2OnlyReachableGte1": false,
-        "overallGradeS": false,
-        "apexPromotionPrSigned": false,
-        "crossOrgVerifier": null,
-        "systemWideCap": null
-      },
-      "type": "basic",
-      "branch": "standard",
-      "rank": 1,
-      "rankWord": "Awakened",
-      "medallion": "◇",
-      "contractVersion": "gaia-public-v1"
-    },
     {
       "id": "google-deepmind/alphafold-database-fetch-and-analyze",
       "name": "Alphafold-Database-Fetch-And-Analyze",
@@ -64484,9 +64326,6 @@
       "gaia-research/cost",
       "gaia-research/fuse"
     ],
-    "gaiabot": [
-      "gaiabot/gaia-triage"
-    ],
     "garrytan": [
       "garrytan/academic-verify",
       "garrytan/archive-crawler",
@@ -64730,9 +64569,6 @@
       "langgenius/frontend-code-review",
       "langgenius/frontend-testing"
     ],
-    "laravel": [
-      "laravel/upgrade-laravel-v13"
-    ],
     "latent-spaces": [
       "latent-spaces/brag"
     ],
@@ -64751,9 +64587,6 @@
       "leonxlnx/stitch-skill",
       "leonxlnx/taste-skill",
       "leonxlnx/unlazy"
-    ],
-    "majiayu000": [
-      "majiayu000/edge-model-compression"
     ],
     "martin-stepanoski": [
       "martin-stepanoski/nielsen-heuristics-audit"
@@ -64875,8 +64708,7 @@
       "remotion-dev/remotion-multimedia",
       "remotion-dev/remotion-render",
       "remotion-dev/remotion-saas",
-      "remotion-dev/remotion-studio",
-      "remotion-dev/remotion-upgrade"
+      "remotion-dev/remotion-studio"
     ],
     "rico-favor": [
       "rico-favor/implement-with-discernment"

@@ -998,6 +998,23 @@
       ]
     },
     {
+      "id": "k-dense-ai/pymc",
+      "name": "PyMC Prompt Wrapper",
+      "level": "3★",
+      "trustMagnitude": 120.0,
+      "overallTrustGrade": "A",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/pymc.json"
+      },
+      "genericSkillRef": "probabilistic-programming"
+    },
+    {
       "id": "browser-use/browser-harness",
       "name": "Browser Harness",
       "level": "4★",
@@ -1047,28 +1064,11 @@
         "self": "/api/v1/skills/obra/using-git-worktrees.json"
       },
       "genericSkillRef": "using-git-worktrees"
-    },
-    {
-      "id": "obra/brainstorming",
-      "name": "Brainstorming",
-      "level": "4★",
-      "trustMagnitude": 110.15,
-      "overallTrustGrade": "A",
-      "fusionScore": 40.0,
-      "contributor": "obra",
-      "type": "fusion",
-      "branch": "unique",
-      "rankWord": "Unique",
-      "medallion": "◉",
-      "_links": {
-        "self": "/api/v1/skills/obra/brainstorming.json"
-      },
-      "genericSkillRef": "brainstorming"
     }
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 351,
+  "totalSkills": 360,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1868,6 +1868,16 @@
         "contributor": "mbtiongson1"
       }
     ],
+    "graph-neural-network-modeling": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "grill-with-docs": [
       {
         "origin": true,
@@ -2258,6 +2268,16 @@
         "contributor": "t3dotgg"
       }
     ],
+    "molecular-machine-learning": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "multi-agent-debate": [
       {
         "origin": true,
@@ -2306,6 +2326,16 @@
         "redacted": false,
         "id": "ruvnet/ruflo",
         "contributor": "ruvnet"
+      }
+    ],
+    "neural-training-orchestration": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
       }
     ],
     "observability-instrumentation": [
@@ -2436,6 +2466,16 @@
         "contributor": "addy-osmani"
       }
     ],
+    "probabilistic-programming": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "productivity": [
       {
         "origin": true,
@@ -2494,6 +2534,16 @@
         "redacted": false,
         "id": "t3dotgg/file-pr",
         "contributor": "t3dotgg"
+      }
+    ],
+    "quantum-circuit-programming": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
       }
     ],
     "question-answer": [
@@ -2602,6 +2652,16 @@
         "redacted": false,
         "id": "dralgorhythm/compliance",
         "contributor": "dralgorhythm"
+      }
+    ],
+    "reinforcement-learning-training": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -2736,6 +2796,16 @@
         "contributor": "aplaceforallmystuff"
       }
     ],
+    "single-cell-analysis": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
+      }
+    ],
     "skill-authoring": [
       {
         "origin": true,
@@ -2836,6 +2906,16 @@
         "contributor": "obra"
       }
     ],
+    "supply-chain-optimization": [
+      {
+        "origin": true,
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
+      }
+    ],
     "swarm-topology-management": [
       {
         "origin": true,
@@ -2922,6 +3002,16 @@
         "redacted": false,
         "id": "mattpocock/write-a-skill",
         "contributor": "mattpocock"
+      }
+    ],
+    "transformer-model-engineering": [
+      {
+        "origin": true,
+        "level": "3★",
+        "status": "named",
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [

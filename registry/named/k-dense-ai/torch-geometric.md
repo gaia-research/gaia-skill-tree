@@ -5,11 +5,11 @@ contributor: k-dense-ai
 origin: false
 genericSkillRef: graph-neural-network-modeling
 status: named
-level: 1★
+level: 3★
 description: Build graph neural network workflows with PyTorch Geometric for node,
   link, and graph prediction.
 createdAt: '2026-07-31'
-updatedAt: '2026-09-04'
+updatedAt: '2026-12-01'
 title: Torch Geometric Prompt Wrapper
 links:
   github: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md
@@ -54,6 +54,10 @@ timeline:
   contributor: unknown
   details: 'TM 5.0 -> 111.0, grade ungraded -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-01T09:09:20Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 3★
 evidence:
 - source: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/torch-geometric/SKILL.md
   evaluator: mbtiongson1

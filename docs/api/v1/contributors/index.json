@@ -118,6 +118,19 @@
       }
     },
     {
+      "handle": "k-dense-ai",
+      "namedSkills": 8,
+      "topSkill": {
+        "id": "k-dense-ai/pymc",
+        "level": "3★",
+        "trustMagnitude": 120.0
+      },
+      "prestigeScore": 581.96,
+      "_links": {
+        "self": "/api/v1/contributors/k-dense-ai.json"
+      }
+    },
+    {
       "handle": "firecrawl",
       "namedSkills": 7,
       "topSkill": {
@@ -638,6 +651,19 @@
       }
     },
     {
+      "handle": "kishorkukreja",
+      "namedSkills": 1,
+      "topSkill": {
+        "id": "kishorkukreja/inventory-optimization",
+        "level": "2★",
+        "trustMagnitude": 35.3
+      },
+      "prestigeScore": 35.3,
+      "_links": {
+        "self": "/api/v1/contributors/kishorkukreja.json"
+      }
+    },
+    {
       "handle": "dralgorhythm",
       "namedSkills": 1,
       "topSkill": {
@@ -716,7 +742,7 @@
       }
     }
   ],
-  "totalContributors": 55,
+  "totalContributors": 57,
   "_links": {
     "self": "/api/v1/contributors/index.json"
   }

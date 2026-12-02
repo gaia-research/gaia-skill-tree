@@ -73,7 +73,7 @@ Registry development commands (requires Verifier authorization):
   gaia dev add <name> [--type <type>] [--description <desc>] [--named]
   gaia dev merge <target> <source1> [source2...] [--named] [--yes]
   gaia dev split <source> <target1> <target2>... [--yes]
-  gaia dev rename <old_id> <new_id>
+  gaia dev rename <old_id> <new_id> [--notes TEXT] [--keep-name] [--with-suite]
   gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
            --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
   gaia dev calibrate <skill_id> <level>
@@ -566,6 +566,23 @@ class DevCommand(Command):
         )
         dev_rename.add_argument("old_id", help="Original skill ID")
         dev_rename.add_argument("new_id", help="New skill ID")
+        dev_rename.add_argument(
+            "--notes",
+            help="Rationale written into the rename timeline event",
+        )
+        dev_rename.add_argument(
+            "--keep-name",
+            action="store_true",
+            help="Named skills: keep the existing name/title even when the slug changes",
+        )
+        dev_rename.add_argument(
+            "--with-suite",
+            action="store_true",
+            help=(
+                "Named suite capstones: also move every same-namespace suite component to the new "
+                "contributor (each keeps its slug), with the suite manifest"
+            ),
+        )
         _add_build_flags(dev_rename, "renaming")
 
         dev_verify = dev_sub.add_parser(
@@ -773,6 +790,11 @@ class DevCommand(Command):
         dev_update_named.add_argument(
             "--github-link",
             help="New GitHub URL link for the named skill (must be a blob link for 3★+)",
+        )
+        dev_update_named.add_argument(
+            "--docs-link",
+            help="Documentation or landing page URL written to links.docs (https only; provenance, "
+                 "never read by the installer). Pass '' to clear it",
         )
         dev_update_named.add_argument(
             "--installable",

@@ -675,3 +675,55 @@ def test_first_target_ruling_wins_and_exemptions_skip():
     cd = stubCandidate("ADJ-001", "owner/skill")
     ba.mapApproval(cd, approvals, StubCtx())
     assert cd["decision"]["id"] == "first"
+
+
+class RemovedCtx:
+    """Minimal context: one live named record and one removed after the sweep."""
+
+    def __init__(self, pinned=None):
+        self.reg = ac.Registry({}, {"owner/live": {"id": "owner/live"}})
+        self.removedNamed = {"owner/gone"}
+        self.pinned = pinned or {}
+
+
+def removedFinding(key="F1", dimension="rank"):
+    return {"key": key, "dimension": dimension, "priority": "P1", "reason": "r", "suggestedAction": "s",
+            "votes": [], "upheld": True, "verdictReasons": []}
+
+
+def test_a_removed_named_target_keeps_its_own_identity():
+    """A finding on a record removed after the sweep is not folded into a systemic bucket."""
+    ctx = RemovedCtx()
+    assert ba.normTarget(ctx, "owner/live") == ("owner/live", "named")
+    assert ba.normTarget(ctx, "registry/named/owner/gone.md") == ("owner/gone", ba.REMOVED)
+    assert ba.normTarget(ctx, "owner/unknown")[1] == "systemic"
+
+
+def test_a_removed_candidate_pins_its_before_state_and_recomputes_nothing():
+    before = {"stored": {"level": "1★", "status": "named"}, "derived": {"tm": 0.0, "grade": "ungraded"}}
+    ctx = RemovedCtx({"owner/gone": {"before": before, "registryRevision": "abc", "candidateId": "ADJ-001"}})
+    cd = ba.removedCandidate(ctx, "owner/gone", [removedFinding("F2", "origin")], ["origin"])
+    assert cd["removedAfterAdjudication"] is True
+    assert cd["outcome"] == cd["proposed"]["kind"] == "removed-after-adjudication"
+    assert {k: v for k, v in cd["before"].items() if k != "pinnedLedger"} == before
+    assert cd["before"]["pinnedLedger"] == {"registryRevision": "abc", "candidateId": "ADJ-001"}
+    assert [r["verdict"] for r in cd["recheck"]] == ["removed-after-adjudication"]
+    assert cd["requiredDecision"]["packet"] == "FD-16"
+    assert ba.one(cd).startswith("removed after adjudication")
+    unpinned = ba.removedCandidate(RemovedCtx(), "owner/gone", [], [])
+    assert unpinned["before"] == {"removed": True} and ba.bef(unpinned) == "removed"
+
+
+@pytest.mark.slow
+def test_the_removed_laravel_record_keeps_its_fd14_candidate():
+    """laravel/upgrade-laravel-v13 was removed on 2026-12-01 (#2527 HOLD-017) after FD-14 was held."""
+    c = ba.buildCtx()
+    if "laravel/upgrade-laravel-v13" not in c.removedNamed:
+        pytest.skip("record is present in this registry")
+    cd = next(cd for cd in ba.build(c) if cd["target"] == "laravel/upgrade-laravel-v13")
+    committed = json.loads((ADJ_TOOLS.parent / "ledger.json").read_text(encoding="utf-8"))
+    old = next(x for x in committed["candidates"] if x["target"] == "laravel/upgrade-laravel-v13")
+    assert cd["outcome"] == "removed-after-adjudication"
+    assert cd["status"] == "held" and cd["decision"]["id"] == "FD-14"
+    assert {k: v for k, v in cd["before"].items() if k != "pinnedLedger"} == {
+        k: v for k, v in old["before"].items() if k != "pinnedLedger"}

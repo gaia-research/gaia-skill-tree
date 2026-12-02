@@ -779,22 +779,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:2d842ff21dd2"
   },
-  "gaiabot/gaia-triage": {
-    "expansions": [
-      "our issue tracker is a mess and I don't know what's stale",
-      "help me sort the backlog into priorities",
-      "which of these pending skill proposals should actually get merged",
-      "clean up old issues that are probably already fixed",
-      "I need to size and prioritize a pile of tickets across repos",
-      "what's clogging up our GitHub issues right now",
-      "review draft skill batches waiting for approval",
-      "gate new skills before they enter the registry",
-      "figure out which issues are P0 versus nice-to-have",
-      "sweep multiple repos and consolidate everything into one tracker"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:6268b34918ad"
-  },
   "garrytan/academic-verify": {
     "expansions": [
       "trace a cited study from the claim back through its methodology, raw data, and replication record",
@@ -3040,22 +3024,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:64cac235be67"
   },
-  "laravel/upgrade-laravel-v13": {
-    "expansions": [
-      "walk me through upgrading a Laravel app to the next major version without breaking things",
-      "what changed between Laravel 12 and 13 that could break my app",
-      "I need to bump my Laravel dependencies and fix whatever breaks after a major version jump",
-      "help me migrate my config files to the new Laravel version's expected format",
-      "run the test suite after a framework upgrade to catch regressions before I ship",
-      "safely move a production app onto a new Laravel major release",
-      "identify breaking changes in a framework upgrade before I touch any code",
-      "update composer dependencies for a Laravel major version bump and resolve conflicts",
-      "validate that nothing broke after upgrading the underlying framework version",
-      "step-by-step guide for a risky framework version migration"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:8907ec40e32b"
-  },
   "latent-spaces/brag": {
     "expansions": [
       "turn this project repo into a short, polished launch video using HyperFrames without needing screenshots",
@@ -3352,7 +3320,7 @@
       "group these coding skills under one engineering heading"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:b1fb5cceffd1"
+    "expandedFrom": "sha256:9c82d5be301f"
   },
   "mattpocock/git-guardrails-claude-code": {
     "expansions": [
@@ -3840,19 +3808,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:44b587366c15"
   },
-  "mbtiongson1/gaia-integrity": {
-    "expansions": [
-      "check the registry for broken schema or duplicate IDs",
-      "validate that our data files won't break the build",
-      "find inconsistencies before we ship a registry change",
-      "are there dangling cross-references in this dataset",
-      "run a structural integrity check on the skill registry",
-      "catch a bad ID collision before it merges",
-      "verify the registry is internally consistent"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:af1aa36df155"
-  },
   "mbtiongson1/gaia-meta-audit": {
     "expansions": [
       "what parts of our catalog are overdue for a review pass",
@@ -3893,18 +3848,6 @@
     ],
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:72a58ee5dd30"
-  },
-  "mbtiongson1/gaia-wiki-sync": {
-    "expansions": [
-      "the wiki is out of date, bring it in line with the registry",
-      "update the contributor pages to match what's actually approved now",
-      "refresh the changelog on the wiki after these registry changes",
-      "make sure the wiki reflects the latest curation state",
-      "sync documentation pages so they're not stale",
-      "push the newest registry state out to the project wiki"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:27e31d9b2999"
   },
   "mbtiongson1/graphify-triage": {
     "expansions": [
@@ -4390,16 +4333,6 @@
     ],
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:b9c6bc9729b1"
-  },
-  "remotion-dev/remotion-upgrade": {
-    "expansions": [
-      "bump my Remotion project to the latest version",
-      "update the Remotion package and fix anything that breaks",
-      "migrate my video project to a newer Remotion release",
-      "my Remotion setup is behind, bring it current"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:7a1c6d5f0288"
   },
   "rico-favor/implement-with-discernment": {
     "expansions": [
@@ -5192,7 +5125,7 @@
       "post a tweet after I confirm it"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:08c082d6b357"
+    "expandedFrom": "sha256:cd83b8360dcf"
   },
   "yonatangross/rag-retrieval": {
     "expansions": [

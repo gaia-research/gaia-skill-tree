@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-12-01T07:20:50Z",
+  "generatedAt": "2026-12-01T14:26:06Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -9300,6 +9300,11 @@
           -0.0007057001701448479
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -12398,6 +12403,11 @@
           -0.00019545985712331762
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -13031,6 +13041,11 @@
           -0.0008514807742216108
         ]
       },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★",
       "overallTrustGrade": "B"
     },
     {
@@ -14861,6 +14876,11 @@
           -0.08775109531603253
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "S"
     },
     {
@@ -15895,6 +15915,11 @@
           0.0010059991219128824
         ]
       },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★",
       "overallTrustGrade": "B"
     },
     {
@@ -17324,6 +17349,11 @@
           -1.0710233164818385e-05
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {
@@ -19265,6 +19295,11 @@
           -0.0006807140210239522
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {
@@ -20810,7 +20845,12 @@
           -0.10015286674756455,
           -0.1725615961111476
         ]
-      }
+      },
+      "branch": "standard",
+      "rank": 2,
+      "rankWord": "Named",
+      "medallion": "◇",
+      "namedMaxLevel": "2★"
     },
     {
       "id": "swarm-topology-management",
@@ -22292,6 +22332,11 @@
           7.365886391551182e-05
         ]
       },
+      "branch": "standard",
+      "rank": 3,
+      "rankWord": "Evolved",
+      "medallion": "◇",
+      "namedMaxLevel": "3★",
       "overallTrustGrade": "B"
     },
     {

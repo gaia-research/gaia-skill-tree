@@ -1,0 +1,117 @@
+{
+  "id": "k-dense-ai/scanpy",
+  "name": "Scanpy Prompt Wrapper",
+  "contributor": "k-dense-ai",
+  "level": "3★",
+  "type": "basic",
+  "status": "named",
+  "trustMagnitude": 50.0,
+  "overallTrustGrade": "B",
+  "branch": "standard",
+  "rankWord": "Evolved",
+  "medallion": "◇",
+  "_links": {
+    "self": "/api/v1/skills/k-dense-ai/scanpy.json",
+    "contributor": "/api/v1/contributors/k-dense-ai.json",
+    "list": "/api/v1/skills/index.json"
+  },
+  "fusionScore": 0.0,
+  "fusionScoreVersion": "yggdrasil-iii-v1",
+  "fusionBreakdown": {
+    "directCount": 0,
+    "transitiveCount": 0,
+    "maxDepth": 0,
+    "nestedSuiteCount": 0
+  },
+  "title": "Scanpy Prompt Wrapper",
+  "genericSkillRef": "single-cell-analysis",
+  "origin": true,
+  "description": "Run standard single-cell RNA-seq analysis with Scanpy for QC, clustering, visualization, and differential expression.",
+  "apexGateStatus": {
+    "aGradedOriginsGte5": false,
+    "sourceTenureDaysGte180AorS": false,
+    "directNestedSuiteGte1": false,
+    "depth2OnlyReachableGte1": false,
+    "overallGradeS": false,
+    "apexPromotionPrSigned": false,
+    "crossOrgVerifier": null,
+    "systemWideCap": null
+  },
+  "evidence": [
+    {
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md",
+      "evaluator": "mbtiongson1",
+      "date": "2026-07-31",
+      "type": "self-attestation",
+      "notes": "Public K-Dense SKILL.md for the named implementation approved in #813 Group B.",
+      "grade": "C"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-07-31T14:48:40Z",
+      "action": "add",
+      "contributor": "unknown",
+      "details": "Added named skill k-dense-ai/scanpy"
+    },
+    {
+      "timestamp": "2026-07-31T14:48:58Z",
+      "action": "evidence_added",
+      "contributor": "unknown",
+      "details": "Added evidence from https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md (type: self-attestation)"
+    },
+    {
+      "timestamp": "2026-07-31T16:18:02Z",
+      "action": "evidence_added",
+      "contributor": "unknown",
+      "details": "Added evidence from https://github.com/K-Dense-AI/scientific-agent-skills (type: repo-own)"
+    },
+    {
+      "timestamp": "2026-07-31T16:18:04Z",
+      "action": "evidence_added",
+      "contributor": "unknown",
+      "details": "Added evidence from https://github.com/K-Dense-AI/scientific-agent-skills?tab=stars (type: github-stars-own)"
+    },
+    {
+      "timestamp": "2026-07-31T16:20:15Z",
+      "action": "rank_up",
+      "contributor": "unknown",
+      "details": "Calibrated level from 2★ to 3★"
+    },
+    {
+      "timestamp": "2026-08-29T17:15:50Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM (none) -> 197.06, grade (none) -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-09-02T15:11:32Z",
+      "action": "rank_up",
+      "contributor": "unknown",
+      "details": "Calibrated level from 3★ to 4★"
+    },
+    {
+      "timestamp": "2026-09-04T00:00:00Z",
+      "action": "demote",
+      "contributor": "mbtiongson1",
+      "previousValue": "4★",
+      "newValue": "1★",
+      "details": "Demoted to 1★ and stripped unearned monorepo stars; retitled as prompt wrapper"
+    },
+    {
+      "timestamp": "2026-09-04T09:13:44Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "unknown",
+      "details": "TM 5.0 -> 50.0, grade ungraded -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-01T07:44:58Z",
+      "action": "rank_up",
+      "contributor": "mbtiongson1",
+      "details": "Calibrated level from 1★ to 3★"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scanpy/SKILL.md"
+  }
+}

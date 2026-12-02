@@ -597,14 +597,14 @@ Basics — basic-tier skills with no prerequisites, listed vertically (not as a 
   ○ /pathway-ontology-retrieval
   ○ garrytan/db-repair  [3★]
   ○ /prompt-caching
-  ○ ████████/qiskit
+  ○ k-dense-ai/qiskit  [2★]
   ○ nateherkai/scroll-craft  [3★]
   ○ oso95/scroll-world  [3★]
   ○ /self-consistency
   ○ /semantic-cache
   ○ ruvnet/stream-chain  [2★]
   ○ aplaceforallmystuff/log-to-daily  [2★]
-  ○ ████████/scanpy
+  ○ k-dense-ai/scanpy  [3★]
   ○ addy-osmani/api-and-interface-design  [2★]
   ○ anthropics/canvas-design  [2★]
   ○ ████████/supabase
