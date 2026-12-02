@@ -1033,6 +1033,10 @@ Lead application:
 - Phrases are unchanged; only the keys, fingerprints and the 8 orphan prunes change.
 - The before/after list goes to the founder as local HTML.
 
+## Founder answer 2026-12-02 — #2610 (verbatim, question tool)
+
+- Q "PR #2610 adds the `gaia dev support` card to the CLI reference ... merge it into the integration branch?" → **"Approve, merge"**: "Merge #2610 into dev/november-2026-meta as shown."
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
