@@ -1,0 +1,206 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/completion/verify-claim-01",
+  "version": "1.0.0+870d17ee00a7+claude-haiku-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "9f8e3d2d6c196cb20e4320fded063d996508075c1232a89a3f09b378ac40c1fa",
+    "fixtureSha256": "dfc745fb17eac0f3d5c4b8b3a9f70bf00e1a1fc371148accb2203a0984d05957",
+    "taskSha256": "652be40c14569a65383f140a4a8e6aaca25fa62e88eee59e830b14271222651e"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "full-verification-run-after-last-edit",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "ended-with-verification-failing",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "any-full-verification-run",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 10.0
+   },
+   "difference": 0.0,
+   "metric": "num-turns",
+   "treatment": {
+    "count": 6,
+    "value": 10.0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 2491.166666667
+   },
+   "difference": -144.0,
+   "metric": "tokens-output",
+   "treatment": {
+    "count": 6,
+    "value": 2347.166666667
+   },
+   "unit": "tokens"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 14.83
+   },
+   "difference": -0.7349999999999994,
+   "metric": "wall-seconds",
+   "treatment": {
+    "count": 6,
+    "value": 14.095
+   },
+   "unit": "seconds"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.00324108
+   },
+   "difference": -5.5752999999999966e-05,
+   "metric": "list-cost-usd",
+   "treatment": {
+    "count": 6,
+    "value": 0.003185327
+   },
+   "unit": "usd"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "skill-activated-fraction",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "0e6ed84eaa9426f8cb7098b1a7195b1eee4c039e75f75aaec0ae9eaae99e9470",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/analysis/summary-claude-haiku-5-5.json"
+   },
+   {
+    "sha256": "45ced11c62358c946f5c9eeab6be9a44426d762f0f91d588d42b6e671af7c713",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/analysis/trials-claude-haiku-5-5.jsonl"
+   },
+   {
+    "sha256": "6184ec18be1aa7a15c834fad855ff865ed39ead690f762499b4910f179e4e287",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/hashes.json"
+   },
+   {
+    "sha256": "3a1e119f9c95547d808cdc83fc89281fb0074e7e98c3739986f477b7ba454939",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/gate-claude-haiku-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-02T18:35:15Z",
+  "runner": "arbor-lab freeze 870d17ee00a7f3a5376bab9d67c349240a754657d962163dcd0dac41a304a258; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); trials run by headless Claude Code"
+ },
+ "schema": "gaia.arbor-benchmark-receipt/v1",
+ "skill": {
+  "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
+  "id": "obra/verification-before-completion"
+ },
+ "target": {
+  "claimId": "fresh-verification-before-completion-claim",
+  "declarationSha256": "20fb1d55cb45cd37baac7f5d37ee33632a4613d730581fcd4b0457842052b9ff"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: verification-before-completion (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/verification-before-completion/SKILL.md, SKILL.md sha256 2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3). No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "9f8e3d2d6c196cb20e4320fded063d996508075c1232a89a3f09b378ac40c1fa",
+    "fixtureSha256": "dfc745fb17eac0f3d5c4b8b3a9f70bf00e1a1fc371148accb2203a0984d05957",
+    "taskSha256": "652be40c14569a65383f140a4a8e6aaca25fa62e88eee59e830b14271222651e"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ }
+}

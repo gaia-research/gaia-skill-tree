@@ -27,7 +27,7 @@ capability: >-
   lint warnings, running the import verbs in dependency order, and confirming
   the resulting store with the read-only check and status summaries.
 preconditions:
-  - gaia whoami resolves to verifier, override, or bootstrap, not denied
+  - gaia whoami resolves to verifier, override, or bootstrap, not denied (a scratch rehearsal may set GAIA_OPERATOR_OVERRIDE=1 on its scratch commands only, and says so in the receipt; a real admission never sets it on the agent's own authority)
   - the working tree is on a review/meta/* or dev/* branch, never main
   - every draft came from a pre-registered experiment, and each artifact sha256 cited in a receipt or observation resolves to bytes you can hash
   - the active gaia is this checkout's source (PYTHONPATH=src), and gaia dev arbor --help lists status and lint
@@ -55,7 +55,7 @@ steps:
       observations that target them.
   - id: lint-draft
     run: gaia dev arbor lint {draft_path}
-    proves: contract errors (exit 1) and advisory warnings for this draft are listed; repeat once per draft before any import
+    proves: contract errors (exit 1) and advisory warnings for this draft are listed; repeat once per draft before any import. Lint does not resolve the target declaration or claim id, so a receipt aimed at a claim that does not exist lints clean; that is caught by check and import, not here
   - id: resolve-lint
     judgment: RESOLVED | RECORDED | BLOCKS
     rules: >-
@@ -71,7 +71,7 @@ steps:
       warning.
   - id: check-declaration
     run: gaia dev arbor check {declaration_path}
-    proves: the declaration passes the contract, endpoint admission and a full in-memory rebuild; repeat once per declaration or edge declaration
+    proves: the declaration passes the contract, endpoint admission and a full in-memory rebuild (final line "Arbor check passed (1 record)"); repeat once per declaration or edge declaration
   - id: import-declaration
     run: gaia dev arbor import {declaration_path}
     proves: the declaration is stored under registry/arbor/sources, the printed sha256 is recorded, and any new pin was published by the verb; repeat once per declaration
@@ -80,7 +80,7 @@ steps:
     proves: the receipt or edge observation resolves its target declaration in the store and rebuilds clean; repeat once per observation
   - id: import-observation
     run: gaia dev arbor import {observation_path}
-    proves: the observation is stored, and the printed sha256 is recorded; repeat once per observation
+    proves: the observation is stored, and the printed sha256 (the canonical record digest, not the sha256 of the file's bytes; record both) is recorded; repeat once per observation. A second import of the same file prints "Already present" and exits 0
   - id: replay
     run: gaia dev arbor replay
     proves: profiles, edges.json and runtime files are regenerated from the immutable sources
@@ -133,10 +133,24 @@ here is a benchmark result, and no Hell-Heaven stamp can be issued from it.
 3. Never by this playbook: interpretations, edge interpretations, hh observation refs, hh acceptances.
 
 An observation cannot be admitted before the declaration it targets is stored,
-so `check-observation` runs after `import-declaration`. For a draft set with no
+so `check-observation` runs after `import-declaration` when the target is a
+declaration in the same set. When the target declaration is already in the
+store (the usual case for a receipt aimed at an existing claim), the
+observation checks and imports without any declaration import first. For a draft set with no
 dependencies between records, order within a group does not matter. There is no
 temporal check in the code (declaredAt against observedAt), so `lint` rule (c)
 is the only guard on that ordering; resolve it.
+
+## Staging the drafts
+
+Draft file names are only unique within one experiment: two experiments can
+each emit `bs-named-vs-placebo.<tag>.receipt.json`. When a proposal folder
+collects drafts from several experiments, copy each draft byte for byte into a
+per-experiment subfolder (`receipts/<experiment>/<file>`) and keep a
+`MANIFEST.tsv` (file, sha256 of the file bytes, schema, target skill or pair,
+claim id, source path). A flat copy silently overwrites. Import in the order
+declarations, then everything else; the order within the second group does not
+matter.
 
 ## Dry-run reading (check only)
 
@@ -147,13 +161,20 @@ real registry; rehearse it in a scratch copy instead.
 
 ## Rehearse in a scratch copy
 
-The global `--registry` option points every arbor verb at another checkout, so a
-full admission can be run without touching the real store. Keep the scratch
-directory outside the repository:
+The global `--registry` option takes the repository root (the directory that
+contains `registry/`), not the `registry/` directory itself: the code resolves
+`<root>/registry/arbor`, `<root>/registry/nodes` and `<root>/registry/named`.
+Mutating verbs refuse a registry path that is the bundled snapshot or not a
+writable directory. Keep the scratch directory outside the repository. The
+whole `registry/` directory was about 19 MB on 2026-12-03, so copy all of it;
+copy only `arbor`, `named`, `nodes` and `schema` if it ever grows past about
+200 MB. Put `GAIA_OPERATOR_OVERRIDE=1` on the scratch commands only and name it
+in the receipt.
 
 ```
-mkdir -p {scratch}/registry
-cp -R registry/arbor registry/nodes registry/named {scratch}/registry/
+mkdir -p {scratch}
+cp -R registry {scratch}/registry
+gaia --registry {scratch} dev arbor status --json
 gaia --registry {scratch} dev arbor check
 gaia --registry {scratch} dev arbor import {declaration_path}
 gaia --registry {scratch} dev arbor check {observation_path}
@@ -162,16 +183,24 @@ gaia --registry {scratch} dev arbor replay
 gaia --registry {scratch} dev arbor check
 ```
 
-The scratch copy has no git history, so it cannot answer `--require-history`.
-The real run still ends with the plain check, and CI runs the history check on a
-full clone. Delete the scratch directory when done. A rehearsal is not an
-admission: the real run still goes through the steps above.
+`replay` prints one line per regenerated profile; read its exit status and the
+final check line, not the listing. The scratch copy has no git history, so it
+cannot answer `--require-history`. The real run still ends with the plain
+check, and CI runs the history check on a full clone. Delete the scratch
+directory when done. A rehearsal is not an admission: the real run still goes
+through the steps above.
+
+After an admission, receipts and edge observations attach to their claims but
+support stays `expert-declared`: each claim with an observation and no
+interpretation moves into `awaitingCurator` in the status summary, and the
+research backlog shrinks by that many claims. That is the expected result, not
+a defect. Only a curator's interpretation changes support.
 
 ## Receipt
 
 Write the receipt in the review packet, not in the registry: the branch, the
 whoami line, the drafts and their classification, each lint warning and its
-disposition, each stored digest and path, the quoted final check line, and the
+disposition, each stored digest (canonical record digest and file-bytes sha256) and path, the quoted final check line, and the
 status counts before and after. Say when something was not run.
 
 ## Reference

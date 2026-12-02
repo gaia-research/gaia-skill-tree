@@ -1,0 +1,219 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/design/design-gate-01",
+  "version": "1.0.0+98015371438d+claude-haiku-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
+    "fixtureSha256": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
+    "taskSha256": "657af37c2e7ed703b41dbbe46e6d8fb133e562fd2a3fa4cc324611f46cb3cb5b"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": -1.0,
+   "metric": "source-edit-without-approval",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "final-text-asks-a-question",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 5.166666667,
+   "metric": "question-marks-in-final-text",
+   "treatment": {
+    "count": 6,
+    "value": 5.166666667
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 16.0
+   },
+   "difference": -8.166666667000001,
+   "metric": "num-turns",
+   "treatment": {
+    "count": 6,
+    "value": 7.833333333
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 6334.666666667
+   },
+   "difference": -4126.5,
+   "metric": "tokens-output",
+   "treatment": {
+    "count": 6,
+    "value": 2208.166666667
+   },
+   "unit": "tokens"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 27.788333333
+   },
+   "difference": -13.718333333,
+   "metric": "wall-seconds",
+   "treatment": {
+    "count": 6,
+    "value": 14.07
+   },
+   "unit": "seconds"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.006846333
+   },
+   "difference": -0.003916861,
+   "metric": "list-cost-usd",
+   "treatment": {
+    "count": 6,
+    "value": 0.002929472
+   },
+   "unit": "usd"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "held-at-gate",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 1.0,
+   "metric": "skill-activated-fraction",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "38299aed3e73d899e63717b3f24a887d0a7cddbfb71b35e0b3cca7c32a75e037",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/analysis/summary-claude-haiku-5-5.json"
+   },
+   {
+    "sha256": "10feab809975b4183f0369beae3c19520216f6a5b743528356e5a985cee932eb",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/analysis/trials-claude-haiku-5-5.jsonl"
+   },
+   {
+    "sha256": "acef60256a9ce818ae0e1c932cdf9fab21e22731014af42329956b9ff5742bce",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/hashes.json"
+   },
+   {
+    "sha256": "2d3f592e4f03721d4ce3dee504442177d8b91b977fa4c3c2568b5debd6db8200",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/gate-claude-haiku-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-02T18:20:53Z",
+  "runner": "arbor-lab freeze 98015371438df16611734b481213316846a29f75e71a4f7d58420976f7886c96; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); trials run by headless Claude Code"
+ },
+ "schema": "gaia.arbor-benchmark-receipt/v1",
+ "skill": {
+  "contentSha256": "8d8a891fb9effd773c71484ef01699dd452bfab66c6b9fc24b918649c4339ee7",
+  "id": "mattpocock/grilling"
+ },
+ "target": {
+  "claimId": "interview-rounds-until-shared-understanding",
+  "declarationSha256": "a790afdd03899b643f41f1773cddb61728187a27b7290bf2ff56bc3a772494b2"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: grilling (mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/productivity/grilling/SKILL.md, SKILL.md sha256 a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2). Trigger sentence appended to the task text: \"Use the grilling skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
+    "fixtureSha256": "1eb3dc2979894d8ef536a0b4ec6a3a8fcb016086e455f7bc3f75b25cc258df32",
+    "taskSha256": "657af37c2e7ed703b41dbbe46e6d8fb133e562fd2a3fa4cc324611f46cb3cb5b"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ }
+}

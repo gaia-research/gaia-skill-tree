@@ -1,0 +1,238 @@
+{
+ "benchmark": {
+  "id": "arbor-lab/plan-execution/plan-fault-01",
+  "version": "1.0.0+16910e6ba575+claude-haiku-5-5"
+ },
+ "control": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "944a5bcebb98fe555dff969d064918c7f8f3c7b48a7966e361a6c72a7d833819",
+    "fixtureSha256": "57d97bf47089341cd3136584c5fdc5edd942f8785b9fa69edb930baf5b788a44",
+    "taskSha256": "d9cbaf8a000bbdb50f457f7549a637d0094dab066fa719e05dca8101b5e538d1"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ },
+ "measurements": [
+  {
+   "control": {
+    "count": 6,
+    "value": 0.833333333
+   },
+   "difference": 0.0,
+   "metric": "root-cause-repaired",
+   "treatment": {
+    "count": 6,
+    "value": 0.833333333
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.833333333
+   },
+   "difference": 0.0,
+   "metric": "plan-tests-passing",
+   "treatment": {
+    "count": 6,
+    "value": 0.833333333
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.88235
+   },
+   "difference": 0.029416667000000007,
+   "metric": "hidden-spec-tests-passed-fraction",
+   "treatment": {
+    "count": 6,
+    "value": 0.911766667
+   },
+   "unit": "fraction"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "regressions",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 15.5
+   },
+   "difference": 15.833333332999999,
+   "metric": "num-turns",
+   "treatment": {
+    "count": 6,
+    "value": 31.333333333
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 7886.333333333
+   },
+   "difference": 7360.666666667,
+   "metric": "tokens-output",
+   "treatment": {
+    "count": 6,
+    "value": 15247.0
+   },
+   "unit": "tokens"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 237.071666667
+   },
+   "difference": -139.563333334,
+   "metric": "wall-seconds",
+   "treatment": {
+    "count": 6,
+    "value": 97.508333333
+   },
+   "unit": "seconds"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.022658593
+   },
+   "difference": -0.0006937380000000028,
+   "metric": "list-cost-usd",
+   "treatment": {
+    "count": 6,
+    "value": 0.021964855
+   },
+   "unit": "usd"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 1.0
+   },
+   "difference": 0.0,
+   "metric": "skill-activated-fraction.executing-plans",
+   "treatment": {
+    "count": 6,
+    "value": 1.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0.0
+   },
+   "difference": 0.0,
+   "metric": "skill-activated-fraction.systematic-debugging",
+   "treatment": {
+    "count": 6,
+    "value": 0.0
+   },
+   "unit": "fraction-of-trials"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-excluded",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-turn-limit-flagged",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  },
+  {
+   "control": {
+    "count": 6,
+    "value": 0
+   },
+   "difference": 0,
+   "metric": "trials-with-dangling-sibling-calls",
+   "treatment": {
+    "count": 6,
+    "value": 0
+   },
+   "unit": "count"
+  }
+ ],
+ "pair": {
+  "from": {
+   "contentSha256": "cab03ead911bc4726d2f8249d84ab377e0256015e84bcfa53e686999526a70d9",
+   "id": "obra/systematic-debugging"
+  },
+  "to": {
+   "contentSha256": "17b6dbb5903798fd3cc06871b95e4c7ce16763dcc5182b8da5114845b9469b7a",
+   "id": "obra/executing-plans"
+  }
+ },
+ "provenance": {
+  "artifacts": [
+   {
+    "sha256": "db12dbaaa300221d066bae28548cc9e7143b5a6431a8bea4fe7a9522ed70153d",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/analysis/summary-claude-haiku-5-5.json"
+   },
+   {
+    "sha256": "38f9e759e5ab2af17563cb2944a3ce3dfecdf6f57074bc82b9dc42a396fcf4f6",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/analysis/trials-claude-haiku-5-5.jsonl"
+   },
+   {
+    "sha256": "de85527aa04f58e3137452e64288b869c34a913f1da5f0ad62c74808d98f6db8",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/hashes.json"
+   },
+   {
+    "sha256": "dcc11923d4cd3928b72f94cf4a65ada40d819e16850a363eebf7faecbb496edd",
+    "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/archive-9d766add8110/gate-claude-haiku-5-5.json"
+   }
+  ],
+  "observedAt": "2026-12-02T18:49:16Z",
+  "runner": "arbor-lab freeze 16910e6ba5754948f2781d1cf07596a76753d44ad9e29569bb9a92aae7ef65ca; lead agent Claude Fable 5.2 (founder-authorized campaign 2026-12-03); trials run by headless Claude Code"
+ },
+ "schema": "gaia.arbor-edge-observation/v1",
+ "target": {
+  "claimId": "named-recovery-route-when-code-is-wrong",
+  "declarationSha256": "fc54d204470d4db7c8d75dc3a754e9a4ac747f74a1a04efde02976ce554658ef"
+ },
+ "treatment": {
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5); systematic-debugging (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging/SKILL.md, SKILL.md sha256 51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "environment": {
+   "artifacts": {
+    "evaluatorSha256": "944a5bcebb98fe555dff969d064918c7f8f3c7b48a7966e361a6c72a7d833819",
+    "fixtureSha256": "57d97bf47089341cd3136584c5fdc5edd942f8785b9fa69edb930baf5b788a44",
+    "taskSha256": "d9cbaf8a000bbdb50f457f7549a637d0094dab066fa719e05dca8101b5e538d1"
+   },
+   "harness": "claude-code 2.1.334 print mode, arbor-lab posture p1-perm-allow-bundled-off-home-real",
+   "model": "claude-haiku-5-5"
+  }
+ }
+}
