@@ -4,7 +4,7 @@
   "version": "1.0.0+98015371438d+claude-sonnet-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
@@ -176,11 +176,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "a75e62f096300e9f0ed1bf44bcdc263be72e619bfbc06f0c4aa9c9828dfc9029",
+    "sha256": "be0926656fa90e99582bab701ef430cc9c1e01767b28a72fbab6e1097c1ffe97",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/analysis/summary-claude-sonnet-5-5.json"
    },
    {
-    "sha256": "fdcc0201c2e52312e03ba9989193c78cb395c93cc677f3ae946dea859f483c15",
+    "sha256": "23019bb6b5c8e959cfe37612335c9e391c235567b3cda386cb27e118f20c4311",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate/analysis/trials-claude-sonnet-5-5.jsonl"
    },
    {
@@ -205,7 +205,7 @@
   "declarationSha256": "a790afdd03899b643f41f1773cddb61728187a27b7290bf2ff56bc3a772494b2"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: grilling (mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/productivity/grilling/SKILL.md, SKILL.md sha256 a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2). Trigger sentence appended to the task text: \"Use the grilling skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: grilling (mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/productivity/grilling/SKILL.md, SKILL.md sha256 a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2). Trigger sentence appended to the task text: \"Use the grilling skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (own gate file). Claim condition only partly realised by one unattended turn: \"a person is present and answering\".",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",

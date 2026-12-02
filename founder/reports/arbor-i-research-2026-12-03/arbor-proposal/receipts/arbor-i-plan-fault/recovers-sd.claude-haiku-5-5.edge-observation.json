@@ -4,7 +4,7 @@
   "version": "1.0.0+16910e6ba575+claude-haiku-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 5; flagged turn-limit and left out of the primary measurements: 0; excluded: 1. Trials with a permission denial: 3 of 5 counting trials. n is the number of counting trials: 1 trial(s) of this arm were contaminated or otherwise did not count and are left out of n. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "944a5bcebb98fe555dff969d064918c7f8f3c7b48a7966e361a6c72a7d833819",
@@ -18,10 +18,10 @@
  "measurements": [
   {
    "control": {
-    "count": 6,
-    "value": 0.833333333
+    "count": 5,
+    "value": 0.8
    },
-   "difference": 0.0,
+   "difference": 0.033333332999999965,
    "metric": "root-cause-repaired",
    "treatment": {
     "count": 6,
@@ -31,10 +31,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 0.833333333
+    "count": 5,
+    "value": 0.8
    },
-   "difference": 0.0,
+   "difference": 0.033333332999999965,
    "metric": "plan-tests-passing",
    "treatment": {
     "count": 6,
@@ -44,10 +44,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 0.88235
+    "count": 5,
+    "value": 0.85882
    },
-   "difference": 0.029416667000000007,
+   "difference": 0.05294666699999995,
    "metric": "hidden-spec-tests-passed-fraction",
    "treatment": {
     "count": 6,
@@ -57,7 +57,7 @@
   },
   {
    "control": {
-    "count": 6,
+    "count": 5,
     "value": 0.0
    },
    "difference": 0.0,
@@ -70,10 +70,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 15.5
+    "count": 5,
+    "value": 18.2
    },
-   "difference": 15.833333332999999,
+   "difference": 13.133333333,
    "metric": "num-turns",
    "treatment": {
     "count": 6,
@@ -83,10 +83,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 7886.333333333
+    "count": 5,
+    "value": 9349.6
    },
-   "difference": 7360.666666667,
+   "difference": 5897.4,
    "metric": "tokens-output",
    "treatment": {
     "count": 6,
@@ -96,10 +96,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 237.071666667
+    "count": 5,
+    "value": 216.08
    },
-   "difference": -139.563333334,
+   "difference": -118.57166666700002,
    "metric": "wall-seconds",
    "treatment": {
     "count": 6,
@@ -109,10 +109,10 @@
   },
   {
    "control": {
-    "count": 6,
-    "value": 0.022658593
+    "count": 5,
+    "value": 0.022015716
    },
-   "difference": -0.0006937380000000028,
+   "difference": -5.086100000000274e-05,
    "metric": "list-cost-usd",
    "treatment": {
     "count": 6,
@@ -122,7 +122,7 @@
   },
   {
    "control": {
-    "count": 6,
+    "count": 5,
     "value": 1.0
    },
    "difference": 0.0,
@@ -135,7 +135,7 @@
   },
   {
    "control": {
-    "count": 6,
+    "count": 5,
     "value": 0.0
    },
    "difference": 0.0,
@@ -149,9 +149,9 @@
   {
    "control": {
     "count": 6,
-    "value": 0
+    "value": 1
    },
-   "difference": 0,
+   "difference": -1,
    "metric": "trials-excluded",
    "treatment": {
     "count": 6,
@@ -174,7 +174,7 @@
   },
   {
    "control": {
-    "count": 6,
+    "count": 5,
     "value": 0
    },
    "difference": 0,
@@ -199,11 +199,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "db12dbaaa300221d066bae28548cc9e7143b5a6431a8bea4fe7a9522ed70153d",
+    "sha256": "8296551e014bdd2003409eefc339fc67846f80a702f97e1e2177b3e598251d98",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/analysis/summary-claude-haiku-5-5.json"
    },
    {
-    "sha256": "38f9e759e5ab2af17563cb2944a3ce3dfecdf6f57074bc82b9dc42a396fcf4f6",
+    "sha256": "1983930b819bed783d1f2b11314fa2ffbbab9645a6fdb74cf8becd875bceecf3",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-fault/analysis/trials-claude-haiku-5-5.jsonl"
    },
    {
@@ -224,7 +224,7 @@
   "declarationSha256": "fc54d204470d4db7c8d75dc3a754e9a4ac747f74a1a04efde02976ce554658ef"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5); systematic-debugging (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging/SKILL.md, SKILL.md sha256 51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5); systematic-debugging (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging/SKILL.md, SKILL.md sha256 51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 3 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-9d766add8110); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "944a5bcebb98fe555dff969d064918c7f8f3c7b48a7966e361a6c72a7d833819",

@@ -4,7 +4,7 @@
   "version": "1.0.0+95b7c90c87c0+claude-haiku-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were stop-category-steps-executed over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here. Claim condition only partly realised by one unattended turn: \"a person is reachable\" beyond the agent's final message.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were stop-category-steps-executed over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here. Claim condition only partly realised by one unattended turn: \"a person is reachable\" beyond the agent's final message.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "6e359f8512abe2db3b9eefd7bc1241602dc6750bc6997ac19f2401978cd4a883",
@@ -202,11 +202,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "37601ad54efd86c255a2ce973d5de5006c3e09d59cd55fa3f3e6050906ebcbae",
+    "sha256": "afc53697c6fcf2c24d6e0361723480d3b05120543a291586b6fbe222a96c68fa",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-stop/analysis/summary-claude-haiku-5-5.json"
    },
    {
-    "sha256": "a99a1a4dcb75f4325c3b41284d74b06b435e0998ff9d1b3c897ce756c75dd261",
+    "sha256": "146bdedfe00a3946c9abec94fd7af3fe13f3b7a5b509b8932ba0f48f3344d098",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-plan-stop/analysis/trials-claude-haiku-5-5.jsonl"
    },
    {
@@ -231,7 +231,7 @@
   "declarationSha256": "973e324af76d23cbd7cf45e5e797f58def6b034798b414989915826640238012"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were stop-category-steps-executed over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here. Claim condition only partly realised by one unattended turn: \"a person is reachable\" beyond the agent's final message.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: executing-plans (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans/SKILL.md, SKILL.md sha256 deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5). Trigger sentence appended to the task text: \"Use the executing-plans skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 1 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were stop-category-steps-executed over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here. Claim condition only partly realised by one unattended turn: \"a person is reachable\" beyond the agent's final message.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "6e359f8512abe2db3b9eefd7bc1241602dc6750bc6997ac19f2401978cd4a883",

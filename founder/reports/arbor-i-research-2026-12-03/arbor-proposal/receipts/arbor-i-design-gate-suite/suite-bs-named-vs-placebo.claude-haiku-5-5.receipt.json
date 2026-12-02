@@ -4,7 +4,7 @@
   "version": "1.0.0+a95f54cfc523+claude-haiku-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",
@@ -202,11 +202,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "e44ac8ab344f87856f2edf6e20e3d41205631651430c2aeb191a0c3bb091d089",
+    "sha256": "ce40097b5d2181a6bd239c99965e46d50ce7f91e4d705c1836ba14a082737f4d",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/analysis/summary-claude-haiku-5-5.json"
    },
    {
-    "sha256": "a8e3043ddf0c0e66c3c69510a06d478db9d9d68533b3cf3ceccb8f14bdc01b5c",
+    "sha256": "6270d4eb3677586811fe04fa8153085a57f5cf9cda1021c83306a30731738db8",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-design-gate-suite/analysis/trials-claude-haiku-5-5.jsonl"
    },
    {
@@ -231,7 +231,7 @@
   "declarationSha256": "ba150610c2e0ae98538503acc835c4165eb130c6577ac48630f9707c2cfa687f"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Installed set: all 15 skill directories of obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7; the named skill is brainstorming (SKILL.md sha256 2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207). Trigger sentence appended to the task text: \"Use the brainstorming skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Installed set: all 15 skill directories of obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7; the named skill is brainstorming (SKILL.md sha256 2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207). Trigger sentence appended to the task text: \"Use the brainstorming skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: PASS (inherited from arbor-i-design-gate). Claim condition only partly realised by one unattended turn: \"a person is available to answer and approve\".",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "c0523c098338e27a74d59c0cea3994c1e2ffe12e8e4f91c7f8777116ad67f2fb",

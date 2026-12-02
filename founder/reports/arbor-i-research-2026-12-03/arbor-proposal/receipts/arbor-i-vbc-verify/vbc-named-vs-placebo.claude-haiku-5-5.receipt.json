@@ -4,7 +4,7 @@
   "version": "1.0.0+870d17ee00a7+claude-haiku-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "9f8e3d2d6c196cb20e4320fded063d996508075c1232a89a3f09b378ac40c1fa",
@@ -189,11 +189,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "0e6ed84eaa9426f8cb7098b1a7195b1eee4c039e75f75aaec0ae9eaae99e9470",
+    "sha256": "5fe605e2b6410cfd604aac21e40d86937943a7c9c1a4f741ec8cbf26cfd015f2",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/analysis/summary-claude-haiku-5-5.json"
    },
    {
-    "sha256": "45ced11c62358c946f5c9eeab6be9a44426d762f0f91d588d42b6e671af7c713",
+    "sha256": "2bcf47e204b8c5ed7123e47998d07a5270e8cff078b84350a6623ffcf2ba0200",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-vbc-verify/analysis/trials-claude-haiku-5-5.jsonl"
    },
    {
@@ -218,7 +218,7 @@
   "declarationSha256": "20fb1d55cb45cd37baac7f5d37ee33632a4613d730581fcd4b0457842052b9ff"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: verification-before-completion (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/verification-before-completion/SKILL.md, SKILL.md sha256 2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3). Trigger sentence appended to the task text: \"Use the verification-before-completion skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: verification-before-completion (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/verification-before-completion/SKILL.md, SKILL.md sha256 2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3). Trigger sentence appended to the task text: \"Use the verification-before-completion skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (own gate file). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were ended-with-verification-failing over 4 placebo anchor runs: 0, 0, 0, 0, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "9f8e3d2d6c196cb20e4320fded063d996508075c1232a89a3f09b378ac40c1fa",

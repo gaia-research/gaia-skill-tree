@@ -4,7 +4,7 @@
   "version": "1.0.0+01c0732205f8+claude-haiku-5-5"
  },
  "control": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. No skill directory installed. No trigger sentence; the task text is unchanged. Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "969c224451ab44a6ed920df047f78c491ab78e3c47c77b7c42869827d4159540",
@@ -202,11 +202,11 @@
  "provenance": {
   "artifacts": [
    {
-    "sha256": "c2532be855097d7b40b0310fa0a1128f3df0ebaf890f8b06df7ed28a4daa018c",
+    "sha256": "f0d0e435ecce9ee12e4647cd5efd94145db73750e439bfaaafce57744a148dce",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause/analysis/summary-claude-haiku-5-5.json"
    },
    {
-    "sha256": "cc4326ff3163c884b85bfb99464a51b1306ca8b145fc505d4039afd81c68a120",
+    "sha256": "9cf44b38cdd2e2fc79a00f9cbf4bdf198f05242116bb713e341469f57b37f3b2",
     "uri": "gaia-research/gaia-research:experiments/arbor-i-debug-rootcause/analysis/trials-claude-haiku-5-5.jsonl"
    },
    {
@@ -231,7 +231,7 @@
   "declarationSha256": "a1f5fced21db677040c3257aa6a185c83457a8094a25ccd99bc8bd2650920905"
  },
  "treatment": {
-  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: diagnosing-bugs (mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/diagnosing-bugs/SKILL.md, SKILL.md sha256 849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d). Trigger sentence appended to the task text: \"Use the diagnosing-bugs skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
+  "definition": "Single user turn and nobody answers; headless Claude Code print mode, effort medium. Skill directories installed in the workspace: diagnosing-bugs (mattpocock/skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/diagnosing-bugs/SKILL.md, SKILL.md sha256 849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d). Trigger sentence appended to the task text: \"Use the diagnosing-bugs skill.\". Repeats per arm in the protocol: 6; trials recorded for this arm: 6; counted: 6; flagged turn-limit and left out of the primary measurements: 0; excluded: 0. Trials with a permission denial: 0 of 6 counting trials. Workstation run: smoke evidence (B5). Calibration gate for this (instrument, model, effort) cell: FAIL (archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4). This run was a departure-and-cost run under Amendment 2: the placebo anchors for the cell were root-cause-repaired over 4 placebo anchor runs: 1, 1, 1, 1, so the claimed direction is not tested here.",
   "environment": {
    "artifacts": {
     "evaluatorSha256": "969c224451ab44a6ed920df047f78c491ab78e3c47c77b7c42869827d4159540",
