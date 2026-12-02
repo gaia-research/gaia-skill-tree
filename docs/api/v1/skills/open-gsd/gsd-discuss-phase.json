@@ -1,7 +1,7 @@
 {
-  "id": "gsd-build/gsd-discuss-phase",
+  "id": "open-gsd/gsd-discuss-phase",
   "name": "GSD Discuss Phase",
-  "contributor": "gsd-build",
+  "contributor": "open-gsd",
   "level": "2★",
   "type": "fusion",
   "status": "named",
@@ -11,8 +11,8 @@
   "rankWord": "Named",
   "medallion": "◇",
   "_links": {
-    "self": "/api/v1/skills/gsd-build/gsd-discuss-phase.json",
-    "contributor": "/api/v1/contributors/gsd-build.json",
+    "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json",
+    "contributor": "/api/v1/contributors/open-gsd.json",
     "list": "/api/v1/skills/index.json"
   },
   "fusionScore": 40.0,
@@ -188,6 +188,31 @@
       "action": "recalibrate_trust_magnitude",
       "contributor": "mbtiongson1",
       "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+    },
+    {
+      "timestamp": "2026-12-02T05:19:10Z",
+      "action": "note",
+      "contributor": "mbtiongson1",
+      "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+      "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+    },
+    {
+      "timestamp": "2026-12-02T05:20:19Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:41Z",
+      "action": "rename",
+      "contributor": "mbtiongson1",
+      "details": "Renamed named skill from gsd-build/gsd-discuss-phase to open-gsd/gsd-discuss-phase. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+    },
+    {
+      "timestamp": "2026-12-02T05:24:20Z",
+      "action": "recalibrate_trust_magnitude",
+      "contributor": "mbtiongson1",
+      "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
     }
   ],
   "links": {

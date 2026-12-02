@@ -3315,9 +3315,9 @@
         }
       },
       {
-        "id": "gsd-build/get-shit-done",
+        "id": "open-gsd/get-shit-done",
         "name": "Get Shit Done",
-        "contributor": "gsd-build",
+        "contributor": "open-gsd",
         "origin": false,
         "genericSkillRef": "git-ship-done-pipeline",
         "status": "named",
@@ -3360,7 +3360,7 @@
           }
         ],
         "createdAt": "2026-07-03",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-07-02T18:04:57Z",
@@ -3506,18 +3506,55 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 169.36 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c).",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+          },
+          {
+            "timestamp": "2026-12-02T05:20:16Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:39Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/get-shit-done to open-gsd/get-shit-done. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:18Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
         "suiteComponents": [
-          "gsd-build/gsd-discuss-phase",
-          "gsd-build/gsd-execute-phase",
-          "gsd-build/gsd-plan-phase",
-          "gsd-build/gsd-ship",
-          "gsd-build/gsd-verify-work"
+          "open-gsd/gsd-discuss-phase",
+          "open-gsd/gsd-execute-phase",
+          "open-gsd/gsd-plan-phase",
+          "open-gsd/gsd-ship",
+          "open-gsd/gsd-verify-work"
         ],
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
         "trustMagnitude": 169.31,
         "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "55b5d92f63267985502a6f12e8baacd9ac95ced43fce43de8f87ac7323fbb0ee",
+        "trustMagnitudeInputHash": "2848b46d8c21a83718d9a8ed557ec2b6f7b353dee01dc0d03d597ab4a6ecfeaa",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -3529,7 +3566,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "installBody": "Install all 5 components of the Get Shit Done suite into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/get-shit-done\n```\n\nThis fans out and installs each individual component skill:\n- `gsd-build/gsd-discuss-phase`\n- `gsd-build/gsd-plan-phase`\n- `gsd-build/gsd-execute-phase`\n- `gsd-build/gsd-verify-work`\n- `gsd-build/gsd-ship`\n\n### Runtime Prerequisite\n\nThe GSD skills execute workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definitions across the suite components, but does not install the GSD runtime itself.\n\nInstall the GSD runtime separately before invoking the skills:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
+        "installBody": "Install all 5 components of the Get Shit Done suite into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/get-shit-done\n```\n\nThis fans out and installs each individual component skill:\n- `open-gsd/gsd-discuss-phase`\n- `open-gsd/gsd-plan-phase`\n- `open-gsd/gsd-execute-phase`\n- `open-gsd/gsd-verify-work`\n- `open-gsd/gsd-ship`\n\n### Runtime Prerequisite\n\nThe GSD skills execute workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definitions across the suite components, but does not install the GSD runtime itself.\n\nInstall the GSD runtime separately before invoking the skills:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
         "role": "variant",
         "branch": "suite",
         "rank": 4,
@@ -12250,9 +12287,9 @@
         }
       },
       {
-        "id": "gsd-build/gsd-discuss-phase",
+        "id": "open-gsd/gsd-discuss-phase",
         "name": "GSD Discuss Phase",
-        "contributor": "gsd-build",
+        "contributor": "open-gsd",
         "origin": false,
         "genericSkillRef": "brainstorming",
         "status": "named",
@@ -12284,7 +12321,7 @@
           }
         ],
         "createdAt": "2026-07-03",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-07-02T18:04:47Z",
@@ -12416,12 +12453,49 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+          },
+          {
+            "timestamp": "2026-12-02T05:20:19Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:41Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/gsd-discuss-phase to open-gsd/gsd-discuss-phase. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:20Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
-        "suiteRef": "gsd-build/get-shit-done",
+        "suiteRef": "open-gsd/get-shit-done",
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
         "trustMagnitude": 49.9,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "6c22c9310d8e545afa50df1c478e3a18df2e56adfd3403eb509e603f77f421b1",
+        "trustMagnitudeInputHash": "b482980a17d627163db3438f3c75d2886530639aad9ec89c240f1e4a158ca616",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -12433,7 +12507,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
-        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/gsd-discuss-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
+        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/gsd-discuss-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
         "role": "variant",
         "branch": "standard",
         "rank": 2,
@@ -15640,9 +15714,148 @@
         }
       },
       {
-        "id": "gsd-build/gsd-ship",
+        "id": "obra/finishing-a-development-branch",
+        "name": "Finishing a Development Branch",
+        "contributor": "obra",
+        "origin": false,
+        "genericSkillRef": "finishing-a-development-branch",
+        "status": "named",
+        "level": "2★",
+        "description": "Guides completion of development work by verifying tests first, then presenting structured options for merge, PR creation, or cleanup — never declaring done without a passing build.",
+        "title": "The Clean Landing",
+        "tags": [
+          "branch-management",
+          "pull-request",
+          "merge",
+          "testing",
+          "completion"
+        ],
+        "links": {
+          "github": "https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-05-18",
+            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 609,
+            "contributors": 36,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1574",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Feature request involves finishing-a-development-branch in plan-tune coordination."
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1609",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "finishing-a-development-branch Option 2 hardcodes gh pr, fails on non-GitHub platforms."
+          }
+        ],
+        "createdAt": "2026-05-18",
+        "updatedAt": "2026-08-30",
+        "timeline": [
+          {
+            "timestamp": "2026-06-02T23:32:59Z",
+            "action": "demote",
+            "contributor": "unknown",
+            "details": "Origin status removed. Transferred to garrytan/ship."
+          },
+          {
+            "timestamp": "2026-06-14T12:32:47Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:19Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T12:48:58Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1574 (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T12:49:15Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1609 (type: social-signal)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T12:53:50Z",
+            "details": "TM 36.0 -> 36.0, grade C -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:38Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:42Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "obra/superpowers",
+        "trustMagnitude": 36.0,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "c1c40ea6632559c4e6bc92f4578bce72943f292bde6c4769028a3b6a7edd8631",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 80.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 4,
+          "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "open-gsd/gsd-ship",
         "name": "GSD Ship",
-        "contributor": "gsd-build",
+        "contributor": "open-gsd",
         "origin": false,
         "genericSkillRef": "finishing-a-development-branch",
         "status": "named",
@@ -15674,7 +15887,7 @@
           }
         ],
         "createdAt": "2026-07-03",
-        "updatedAt": "2026-11-09",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-07-02T18:04:52Z",
@@ -15800,152 +16013,49 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "gsd-build/get-shit-done",
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "d3e432e3208265ed3aff2b9642037aad064ac2bc2731bcec7027d0ccfb458f38",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/gsd-ship\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 80.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 4,
-          "maxDepth": 2,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "obra/finishing-a-development-branch",
-        "name": "Finishing a Development Branch",
-        "contributor": "obra",
-        "origin": false,
-        "genericSkillRef": "finishing-a-development-branch",
-        "status": "named",
-        "level": "2★",
-        "description": "Guides completion of development work by verifying tests first, then presenting structured options for merge, PR creation, or cleanup — never declaring done without a passing build.",
-        "title": "The Clean Landing",
-        "tags": [
-          "branch-management",
-          "pull-request",
-          "merge",
-          "testing",
-          "completion"
-        ],
-        "links": {
-          "github": "https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-05-18",
-            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 609,
-            "contributors": 36,
-            "grade": "B"
           },
           {
-            "source": "https://github.com/obra/superpowers/issues/1574",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Feature request involves finishing-a-development-branch in plan-tune coordination."
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
           },
           {
-            "source": "https://github.com/obra/superpowers/issues/1609",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "finishing-a-development-branch Option 2 hardcodes gh pr, fails on non-GitHub platforms."
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-02T23:32:59Z",
-            "action": "demote",
-            "contributor": "unknown",
-            "details": "Origin status removed. Transferred to garrytan/ship."
-          },
-          {
-            "timestamp": "2026-06-14T12:32:47Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T12:48:58Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1574 (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T12:49:15Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1609 (type: social-signal)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T12:53:50Z",
-            "details": "TM 36.0 -> 36.0, grade C -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:42Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:56Z",
+            "timestamp": "2026-12-02T05:20:27Z",
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:47Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/gsd-ship to open-gsd/gsd-ship. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:34Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
           }
         ],
-        "suiteRef": "obra/superpowers",
-        "trustMagnitude": 36.0,
+        "suiteRef": "open-gsd/get-shit-done",
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
+        "trustMagnitude": 49.9,
         "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "c1c40ea6632559c4e6bc92f4578bce72943f292bde6c4769028a3b6a7edd8631",
+        "trustMagnitudeInputHash": "0e6f82e17de58e6336bac2d5b2699ba7c83a6037af2ee371c5a776e4a0f1ea22",
         "apexGateStatus": {
           "aGradedOriginsGte5": false,
           "sourceTenureDaysGte180AorS": false,
@@ -15957,6 +16067,7 @@
           "systemWideCap": null
         },
         "type": "fusion",
+        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/gsd-ship\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
         "role": "variant",
         "branch": "standard",
         "rank": 2,
@@ -38758,1626 +38869,6 @@
         }
       }
     ],
-    "subagent-driven-development": [
-      {
-        "id": "obra/subagent-driven-development",
-        "name": "Subagent-Driven Development",
-        "contributor": "obra",
-        "origin": true,
-        "genericSkillRef": "subagent-driven-development",
-        "status": "named",
-        "level": "4★",
-        "description": "Executes plans by dispatching a fresh subagent per task with a two-stage review (spec compliance then code quality), keeping the orchestrator context clean throughout.",
-        "title": "The Swarm Architect",
-        "tags": [
-          "subagent",
-          "orchestration",
-          "plan-execution",
-          "two-stage-review",
-          "multi-agent"
-        ],
-        "links": {
-          "github": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-05-18",
-            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 609,
-            "contributors": 36,
-            "grade": "B"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1809",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "Fixes #1799 by adding -C DIR flag to review-package script to allow better harness allowlisting.",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1804",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "SDD: treatment arm 3/3 correct, control arm 0/3.",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1799",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "SDD review-package friction with worktree workflows, resolved by -C DIR flag."
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1772",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "Fixes task-brief path collision in SDD; repeated runs overwrite previous briefs."
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
-            "views": 4402,
-            "grade": "B"
-          },
-          {
-            "source": "https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026",
-            "evaluator": "unknown",
-            "date": "2026-07-31",
-            "type": "peer-review",
-            "notes": "Agentailor peer review recommends subagent-driven-development for per-task isolation with spec-compliance and code-quality review.",
-            "reviewers": 1,
-            "sourceStartedAt": "2026-06-19",
-            "grade": "C"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-11-28",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:48Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T12:41:59Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1809 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:42:16Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1804 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:42:32Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1799 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:42:48Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1772 (type: peer-review)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T12:53:50Z",
-            "details": "TM 36.0 -> 88.5, grade C -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 88.5, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:43Z",
-            "details": "TM 0.0 -> 88.5, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T14:25:53Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T14:26:11Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:31:47Z",
-            "details": "TM 88.5 -> 117.65, grade B -> A (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:32:19Z",
-            "details": "TM 117.65 -> 117.65, grade A -> A (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-07-16T08:36:44Z",
-            "action": "type_change",
-            "contributor": "mbtiongson1",
-            "details": "Generic parent 'subagent-driven-development' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
-            "metaEpoch": "yggdrasil-ii",
-            "migrationBatch": "yggdrasil-ii@2026-07-16"
-          },
-          {
-            "timestamp": "2026-07-20T18:16:45Z",
-            "action": "type_change",
-            "contributor": "mbtiongson1",
-            "details": "Generic parent 'subagent-driven-development' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
-            "metaEpoch": "yggdrasil-ii",
-            "migrationBatch": "yggdrasil-ii@2026-07-20"
-          },
-          {
-            "timestamp": "2026-07-31T13:21:13Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:56Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-27T20:45:46Z",
-            "action": "evidence_removed",
-            "contributor": "mbtiongson1",
-            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "timestamp": "2026-11-27T20:45:58Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
-          }
-        ],
-        "suiteRef": "obra/superpowers",
-        "trustMagnitude": 117.65,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "37546e933a79b89b5b7ed1179afcfe6c20e14f0224be37e14d1e18ed58e5afb3",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "origin",
-        "branch": "unique",
-        "rank": 4,
-        "rankWord": "Unique",
-        "medallion": "◉",
-        "contractVersion": "gaia-public-v1",
-        "ultimateGateStatus": {
-          "passes": false,
-          "reason": "need ≥1 graded source(s) at S+, have 0"
-        },
-        "fusionScore": 220.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 11,
-          "maxDepth": 3,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "gsd-build/gsd-execute-phase",
-        "name": "GSD Execute Phase",
-        "contributor": "gsd-build",
-        "origin": false,
-        "genericSkillRef": "subagent-driven-development",
-        "status": "named",
-        "level": "2★",
-        "description": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
-        "title": "GSD Execute Phase",
-        "installable": true,
-        "links": {
-          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "github-stars-own",
-            "stars": 64413,
-            "skillCountInRepo": 5
-          },
-          {
-            "source": "https://github.com/gsd-build/get-shit-done",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "repo-own",
-            "commits": 2888,
-            "contributors": 136,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-07-03",
-        "updatedAt": "2026-11-09",
-        "timeline": [
-          {
-            "timestamp": "2026-07-02T18:04:49Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill gsd-build/execute-phase"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:04Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:57Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md"
-          },
-          {
-            "timestamp": "2026-07-02T18:09:47Z",
-            "action": "suite_ref_set",
-            "contributor": "unknown",
-            "details": "Set suiteRef to gsd-build/get-shit-done"
-          },
-          {
-            "timestamp": "2026-07-02T20:53:08Z",
-            "action": "name",
-            "contributor": "unknown",
-            "details": "Promoted from awakened to named."
-          },
-          {
-            "timestamp": "2026-07-02T20:53:09Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 1★ to 2★"
-          },
-          {
-            "timestamp": "2026-07-02T20:59:01Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to false"
-          },
-          {
-            "timestamp": "2026-07-02T21:04:07Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to true"
-          },
-          {
-            "timestamp": "2026-07-02T21:07:14Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-07-02T21:30:15Z",
-            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-07-02T21:33:53Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md"
-          },
-          {
-            "timestamp": "2026-07-02T21:34:09Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-08-06T04:54:31Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/execute-phase.md"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:44Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:11Z",
-            "action": "rename",
-            "contributor": "unknown",
-            "details": "Renamed named skill from gsd-build/execute-phase to gsd-build/gsd-execute-phase"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:17Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Replaced ## Installation section from /tmp/gsd-install-execute-phase.md"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:17Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md"
-          },
-          {
-            "timestamp": "2026-10-30T04:58:33Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T09:26:51Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 2★"
-          },
-          {
-            "timestamp": "2026-11-08T18:18:46Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "gsd-build/get-shit-done",
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "0c07940435d4a3bafba856c2b5b97d14b6c36c8341c67f7c637c912b44f3915e",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/gsd-execute-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 220.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 11,
-          "maxDepth": 3,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "ruvnet/pair-programming",
-        "name": "Pair Programming",
-        "contributor": "ruvnet",
-        "origin": false,
-        "genericSkillRef": "subagent-driven-development",
-        "status": "named",
-        "level": "2★",
-        "description": "Structures collaborative coding sessions between a primary implementation agent and a review subagent with continuous feedback loops.",
-        "title": "The Coding Companion",
-        "catalogRef": "ruvnet-pair-programming",
-        "tags": [
-          "pair-programming",
-          "subagent",
-          "code-review",
-          "collaborative",
-          "feedback-loops"
-        ],
-        "links": {
-          "github": "https://github.com/ruvnet/ruflo"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/ruvnet/ruflo",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-10",
-            "notes": "Part of the Ruflo orchestration platform (public repo); two-agent implement/review pattern documented in the suite. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 6899,
-            "contributors": 32,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-19",
-        "updatedAt": "2026-08-30",
-        "timeline": [
-          {
-            "timestamp": "2026-06-10T05:38:18Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/ruvnet/ruflo"
-          },
-          {
-            "timestamp": "2026-06-14T12:32:57Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:20Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:39Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:44Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:59Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "ruvnet/ruflo",
-        "trustMagnitude": 36.0,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "80b62ae356b457cb9ee4ba0815e67fe0366193c8e2d3feaab77a3e1a72425b23",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "This skill is part of the Ruflo orchestration platform.\n\n```bash\nnpx ruflo@latest init\n```\n\nSee the [Ruflo (ruvnet/ruflo)](../ruvnet/ruflo.md) capstone for full multi-topology installation options.",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 220.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 3,
-          "transitiveCount": 11,
-          "maxDepth": 3,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
-    "writing-plans": [
-      {
-        "id": "obra/writing-plans",
-        "name": "Writing Plans",
-        "contributor": "obra",
-        "origin": true,
-        "genericSkillRef": "writing-plans",
-        "status": "named",
-        "level": "4★",
-        "description": "Writes comprehensive implementation plans that break multi-step tasks into bite-sized, independently executable sub-tasks before any code is touched.",
-        "title": "The Blueprint Writer",
-        "tags": [
-          "planning",
-          "decomposition",
-          "implementation-plan",
-          "pre-coding",
-          "task-breakdown"
-        ],
-        "links": {
-          "github": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-05-18",
-            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 609,
-            "contributors": 36,
-            "grade": "B"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1808",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "Requires writing-plans outputs to start with WHAT/WHY bullets.",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1803",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Detailed Phase 4 checkpoint and Phase 5 adversarial review workflow across 90+ sessions."
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1746",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "Adds Global Constraints and per-task Interfaces to writing-plans template.",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1690",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Security concern shows widespread writing-plans usage and integration."
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1574",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Enhancement to coordinate plan-tune preferences across writing-plans, finishing-a-development-branch, executing-plans."
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
-            "views": 4402,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-11-28",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:49Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T12:43:14Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1808 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:43:29Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1803 (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T12:43:46Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1746 (type: peer-review)"
-          },
-          {
-            "timestamp": "2026-06-19T12:44:03Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1690 (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T12:44:19Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1574 (type: social-signal)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T12:53:51Z",
-            "details": "TM 36.0 -> 81.0, grade C -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 81.0, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:43Z",
-            "details": "TM 0.0 -> 81.0, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T14:25:54Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T14:26:28Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:31:47Z",
-            "details": "TM 81.0 -> 110.15, grade B -> A (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:32:19Z",
-            "details": "TM 110.15 -> 110.15, grade A -> A (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-20T06:31:35Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Level updated from 2★ to 4★ per G7 final rankings calibration."
-          },
-          {
-            "timestamp": "2026-07-16T08:36:44Z",
-            "action": "type_change",
-            "contributor": "mbtiongson1",
-            "details": "Generic parent 'writing-plans' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
-            "metaEpoch": "yggdrasil-ii",
-            "migrationBatch": "yggdrasil-ii@2026-07-16"
-          },
-          {
-            "timestamp": "2026-07-16T08:36:44Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "previousValue": "4★",
-            "newValue": "3★",
-            "details": "Yggdrasil II recalibration: 4★ unique-branch gate failed (unique-branch origin=False TM=110.1 (≥ 100.0)) — demoted to 3★ Evolved",
-            "metaEpoch": "yggdrasil-ii",
-            "migrationBatch": "yggdrasil-ii@2026-07-16"
-          },
-          {
-            "timestamp": "2026-07-19T01:38:24Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 3★ to 4★"
-          },
-          {
-            "timestamp": "2026-07-20T18:16:45Z",
-            "action": "type_change",
-            "contributor": "mbtiongson1",
-            "details": "Generic parent 'writing-plans' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
-            "metaEpoch": "yggdrasil-ii",
-            "migrationBatch": "yggdrasil-ii@2026-07-20"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:56Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-27T20:47:31Z",
-            "action": "evidence_removed",
-            "contributor": "mbtiongson1",
-            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "timestamp": "2026-11-27T20:47:42Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
-          }
-        ],
-        "suiteRef": "obra/superpowers",
-        "trustMagnitude": 110.15,
-        "overallTrustGrade": "A",
-        "trustMagnitudeInputHash": "7f4e55d312e1b34b8ca29bf7f4eb5f48ecb74206294c651d3cadc83b26fe4e67",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "origin",
-        "branch": "unique",
-        "rank": 4,
-        "rankWord": "Unique",
-        "medallion": "◉",
-        "contractVersion": "gaia-public-v1",
-        "ultimateGateStatus": {
-          "passes": false,
-          "reason": "need ≥1 graded source(s) at S+, have 0"
-        },
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "gsd-build/gsd-plan-phase",
-        "name": "GSD Plan Phase",
-        "contributor": "gsd-build",
-        "origin": false,
-        "genericSkillRef": "writing-plans",
-        "status": "named",
-        "level": "2★",
-        "description": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
-        "title": "GSD Plan Phase",
-        "installable": true,
-        "links": {
-          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "github-stars-own",
-            "stars": 64413,
-            "skillCountInRepo": 5
-          },
-          {
-            "source": "https://github.com/gsd-build/get-shit-done",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "repo-own",
-            "commits": 2888,
-            "contributors": 136,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-07-03",
-        "updatedAt": "2026-11-09",
-        "timeline": [
-          {
-            "timestamp": "2026-07-02T18:04:48Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill gsd-build/plan-phase"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:02Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:57Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md"
-          },
-          {
-            "timestamp": "2026-07-02T18:09:47Z",
-            "action": "suite_ref_set",
-            "contributor": "unknown",
-            "details": "Set suiteRef to gsd-build/get-shit-done"
-          },
-          {
-            "timestamp": "2026-07-02T20:53:07Z",
-            "action": "name",
-            "contributor": "unknown",
-            "details": "Promoted from awakened to named."
-          },
-          {
-            "timestamp": "2026-07-02T20:53:07Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 1★ to 2★"
-          },
-          {
-            "timestamp": "2026-07-02T20:59:00Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to false"
-          },
-          {
-            "timestamp": "2026-07-02T21:04:06Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to true"
-          },
-          {
-            "timestamp": "2026-07-02T21:07:13Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-07-02T21:30:15Z",
-            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-07-02T21:33:53Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md"
-          },
-          {
-            "timestamp": "2026-07-02T21:34:08Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-08-06T04:54:31Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/plan-phase.md"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:49Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:44Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:29Z",
-            "action": "rename",
-            "contributor": "unknown",
-            "details": "Renamed named skill from gsd-build/plan-phase to gsd-build/gsd-plan-phase"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:34Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Replaced ## Installation section from /tmp/gsd-install-plan-phase.md"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:34Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md"
-          },
-          {
-            "timestamp": "2026-10-30T04:58:33Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T09:27:00Z",
-            "action": "demote",
-            "contributor": "mbtiongson1",
-            "details": "Calibrated level from 3★ to 2★"
-          },
-          {
-            "timestamp": "2026-11-08T18:18:48Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "gsd-build/get-shit-done",
-        "trustMagnitude": 49.9,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "df1a491d35967e7cb51ce3426c8e5b7a75d2aaecfe472ce16d6e0e1246748384",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/gsd-plan-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
-    "verification-before-completion": [
-      {
-        "id": "obra/verification-before-completion",
-        "name": "Verification Before Completion",
-        "contributor": "obra",
-        "origin": true,
-        "genericSkillRef": "verification-before-completion",
-        "status": "named",
-        "level": "3★",
-        "description": "Requires running verification commands and confirming their output before claiming any work is complete, fixed, or passing — no claim without evidence.",
-        "title": "The Completion Gate",
-        "tags": [
-          "verification",
-          "completion",
-          "testing",
-          "quality-gate",
-          "discipline"
-        ],
-        "links": {
-          "github": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
-            "evaluator": "mbtiongson1",
-            "date": "2026-05-18",
-            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 609,
-            "contributors": 36,
-            "grade": "B"
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1783",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Design-Fidelity Gate framed as UI-specific instance of verification-before-completion."
-          },
-          {
-            "source": "https://github.com/obra/superpowers/issues/1755",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-19",
-            "type": "peer-review",
-            "class": "A",
-            "notes": "Updates verification-before-completion to require outcome checks, not just command success.",
-            "grade": "C"
-          },
-          {
-            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
-            "evaluator": "unknown",
-            "date": "2026-06-19",
-            "type": "social-signal",
-            "class": "A",
-            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
-            "views": 4402,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-18",
-        "updatedAt": "2026-11-28",
-        "timeline": [
-          {
-            "timestamp": "2026-06-14T12:32:49Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:19Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T12:47:33Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1783 (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T12:47:50Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/obra/superpowers/issues/1755 (type: peer-review)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T12:53:51Z",
-            "details": "TM 36.0 -> 66.0, grade C -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:38Z",
-            "details": "TM 0.0 -> 66.0, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:43Z",
-            "details": "TM 0.0 -> 66.0, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-19T14:26:01Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
-          },
-          {
-            "timestamp": "2026-06-19T14:27:36Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:31:47Z",
-            "details": "TM 66.0 -> 95.15, grade B -> B (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T14:32:19Z",
-            "details": "TM 95.15 -> 95.15, grade B -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-06-20T06:31:35Z",
-            "action": "rank_up",
-            "contributor": "mbtiongson1",
-            "details": "Level updated from 2★ to 3★ per G7 final rankings calibration."
-          },
-          {
-            "timestamp": "2026-08-29T17:15:56Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-08T21:41:41Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 95.15 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-27T20:47:05Z",
-            "action": "evidence_removed",
-            "contributor": "mbtiongson1",
-            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
-          },
-          {
-            "timestamp": "2026-11-27T20:47:16Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 97.81 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
-          }
-        ],
-        "suiteRef": "obra/superpowers",
-        "trustMagnitude": 97.81,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "96af9a43f48a0de9fda2d48f9f93ef30d5c5ac688515b67517b546274d5d82d2",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "role": "origin",
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "gsd-build/gsd-verify-work",
-        "name": "GSD Verify Work",
-        "contributor": "gsd-build",
-        "origin": false,
-        "genericSkillRef": "verification-before-completion",
-        "status": "named",
-        "level": "3★",
-        "description": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
-        "title": "GSD Verify Work",
-        "installable": true,
-        "links": {
-          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md",
-            "updatedAt": "2026-10-01",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "github-stars-own",
-            "stars": 64413,
-            "skillCountInRepo": 5
-          },
-          {
-            "source": "https://github.com/gsd-build/get-shit-done",
-            "evaluator": "unknown",
-            "date": "2026-07-03",
-            "type": "repo-own",
-            "commits": 2888,
-            "contributors": 136,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-07-03",
-        "updatedAt": "2026-11-09",
-        "timeline": [
-          {
-            "timestamp": "2026-07-02T18:04:50Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill gsd-build/verify-work"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:05Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-07-02T18:05:58Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md"
-          },
-          {
-            "timestamp": "2026-07-02T18:09:48Z",
-            "action": "suite_ref_set",
-            "contributor": "unknown",
-            "details": "Set suiteRef to gsd-build/get-shit-done"
-          },
-          {
-            "timestamp": "2026-07-02T20:53:09Z",
-            "action": "name",
-            "contributor": "unknown",
-            "details": "Promoted from awakened to named."
-          },
-          {
-            "timestamp": "2026-07-02T20:53:10Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 1★ to 2★"
-          },
-          {
-            "timestamp": "2026-07-02T20:59:01Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to false"
-          },
-          {
-            "timestamp": "2026-07-02T21:04:07Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Set installable to true"
-          },
-          {
-            "timestamp": "2026-07-02T21:07:14Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-07-02T21:30:15Z",
-            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-07-02T21:33:54Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md"
-          },
-          {
-            "timestamp": "2026-07-02T21:34:09Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 2★ to 3★"
-          },
-          {
-            "timestamp": "2026-08-06T04:54:33Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/verify-work.md"
-          },
-          {
-            "timestamp": "2026-08-29T17:15:49Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-09-04T10:58:44Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-08T20:43:57Z",
-            "action": "rename",
-            "contributor": "unknown",
-            "details": "Renamed named skill from gsd-build/verify-work to gsd-build/gsd-verify-work"
-          },
-          {
-            "timestamp": "2026-10-08T20:44:02Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Replaced ## Installation section from /tmp/gsd-install-verify-work.md"
-          },
-          {
-            "timestamp": "2026-10-08T20:44:02Z",
-            "action": "note",
-            "contributor": "unknown",
-            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md"
-          },
-          {
-            "timestamp": "2026-10-24T04:37:55Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 50.0 -> 52.66, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-11-08T18:10:00Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 52.66 -> 52.56, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "gsd-build/get-shit-done",
-        "trustMagnitude": 52.56,
-        "overallTrustGrade": "B",
-        "trustMagnitudeInputHash": "488e81e5ee951bbe04831cd48731b41866bdeacf1c0b015ef793a12095e0f296",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install gsd-build/gsd-verify-work\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 3,
-        "rankWord": "Evolved",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "hikari9/office-submit",
-        "name": "Office Submit",
-        "contributor": "hikari9",
-        "origin": false,
-        "genericSkillRef": "verification-before-completion",
-        "status": "named",
-        "level": "2★",
-        "description": "Finish an Auto Office executor task: behavior-preserving simplify pass, adversarial self-review of the diff, fix and mutation-prove medium+ findings, run the brief's checks, commit and push, `office preflight`, `office submit`, and end with one status line. Use when you are an Office executor (inside a task worktree with an Office brief) and your work is ready to submit, or when asked to submit, resubmit, or finish an Office task.",
-        "title": "Office Submit",
-        "links": {
-          "github": "https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md"
-        },
-        "evidence": [
-          {
-            "source": "https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md",
-            "evaluator": "unknown",
-            "date": "2026-10-08",
-            "type": "repo-own",
-            "notes": "Explicit shared whole-repository baseline, not exclusive component activity or independent implementation corroboration. suiteRef bounds combined repo-own plus github-stars-own baseline to 50 TM, NOT 50 commits or contributors. Supplemental path history: 11 commits / 1 contributor; SHA-256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2.",
-            "commits": 826,
-            "contributors": 4,
-            "skillCountInRepo": 21,
-            "sourceStartedAt": "2026-10-08",
-            "grade": "C"
-          },
-          {
-            "source": "https://github.com/Hikari9/auto-office",
-            "evaluator": "unknown",
-            "date": "2026-10-08",
-            "type": "github-stars-own",
-            "notes": "Explicit shared suite repository adoption baseline (1 star, 21 skills). Not independent component adoption. Combined repo-own plus github-stars-own maximum is 50 TM, not a count limit.",
-            "stars": 1,
-            "skillCountInRepo": 21,
-            "sourceStartedAt": "2026-10-08"
-          }
-        ],
-        "createdAt": "2026-10-09",
-        "updatedAt": "2026-10-30",
-        "timeline": [
-          {
-            "timestamp": "2026-10-08T21:36:12Z",
-            "action": "add",
-            "contributor": "unknown",
-            "details": "Added named skill hikari9/office-submit"
-          },
-          {
-            "timestamp": "2026-10-08T21:36:17Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md (type: repo-own)"
-          },
-          {
-            "timestamp": "2026-10-08T21:36:19Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added evidence from https://github.com/Hikari9/auto-office (type: github-stars-own)"
-          },
-          {
-            "timestamp": "2026-10-08T21:36:55Z",
-            "action": "rank_up",
-            "contributor": "unknown",
-            "details": "Calibrated level from 1★ to 2★"
-          },
-          {
-            "timestamp": "2026-10-08T21:37:24Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Replaced ## Installation section from generated-output/2054-installation.md"
-          },
-          {
-            "timestamp": "2026-10-08T21:47:58Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Replaced ## Installation section from generated-output/2054-installation.md"
-          },
-          {
-            "timestamp": "2026-10-09T07:00:00Z",
-            "action": "installation_updated",
-            "contributor": "unknown",
-            "details": "Updated suite member installation instructions referencing auto-office capstone"
-          },
-          {
-            "timestamp": "2026-10-30T04:58:33Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM (none) -> 24.34, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "hikari9/auto-office",
-        "trustMagnitude": 24.34,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "6ebe2a62b64e96f81fe0ed80d230217309b06569e59e7353101bf232f5a16db9",
-        "type": "fusion",
-        "installBody": "This skill is part of the Auto Office suite.\n\n```bash\nuv tool install git+https://github.com/Hikari9/auto-office.git\noffice install\n```\n\nSee the [Auto Office (hikari9/auto-office)](../hikari9/auto-office.md) capstone for full multi-harness installation options and plugin configuration.",
-        "role": "variant",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      },
-      {
-        "id": "ruvnet/verification-quality",
-        "name": "Verification Quality",
-        "contributor": "ruvnet",
-        "origin": false,
-        "genericSkillRef": "verification-before-completion",
-        "status": "named",
-        "level": "2★",
-        "description": "Implements structured pre-completion verification checklists ensuring quality gates are met before task finalization.",
-        "title": "The Quality Sentinel",
-        "catalogRef": "ruvnet-verification-quality",
-        "tags": [
-          "verification",
-          "quality",
-          "checklists",
-          "quality-gates",
-          "completion"
-        ],
-        "links": {
-          "github": "https://github.com/ruvnet/ruflo"
-        },
-        "evidence": [
-          {
-            "class": "B",
-            "source": "https://github.com/ruvnet/ruflo",
-            "evaluator": "mbtiongson1",
-            "date": "2026-06-10",
-            "notes": "Part of the Ruflo orchestration platform (public repo); pre-completion quality gates documented in the suite. (backfilled — class-to-type migration)",
-            "type": "repo",
-            "trustNumber": 70.0,
-            "commits": 6899,
-            "contributors": 32,
-            "grade": "B"
-          }
-        ],
-        "createdAt": "2026-05-19",
-        "updatedAt": "2026-10-09",
-        "timeline": [
-          {
-            "timestamp": "2026-06-10T05:38:18Z",
-            "action": "evidence_added",
-            "contributor": "unknown",
-            "details": "Added B evidence from https://github.com/ruvnet/ruflo"
-          },
-          {
-            "timestamp": "2026-06-14T12:33:02Z",
-            "action": "evidence_graded",
-            "contributor": "unknown",
-            "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber: 70.0)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-18T11:27:21Z",
-            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T11:07:58Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:19:39Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "action": "migrate_trust_magnitude",
-            "timestamp": "2026-06-19T13:26:45Z",
-            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
-          },
-          {
-            "timestamp": "2026-08-29T17:16:00Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "mbtiongson1",
-            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          },
-          {
-            "timestamp": "2026-10-08T21:41:41Z",
-            "action": "recalibrate_trust_magnitude",
-            "contributor": "unknown",
-            "details": "TM 36.0 -> 38.66, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
-          }
-        ],
-        "suiteRef": "ruvnet/ruflo",
-        "trustMagnitude": 38.66,
-        "overallTrustGrade": "C",
-        "trustMagnitudeInputHash": "7d922e93a493252d7de60bada75423b28b85bec9b933810978bfa85f1c517ec2",
-        "apexGateStatus": {
-          "aGradedOriginsGte5": false,
-          "sourceTenureDaysGte180AorS": false,
-          "directNestedSuiteGte1": false,
-          "depth2OnlyReachableGte1": false,
-          "overallGradeS": false,
-          "apexPromotionPrSigned": false,
-          "crossOrgVerifier": null,
-          "systemWideCap": null
-        },
-        "type": "fusion",
-        "installBody": "This skill is part of the Ruflo orchestration platform.\n\n```bash\nnpx ruflo@latest init\n```\n\nSee the [Ruflo (ruvnet/ruflo)](../ruvnet/ruflo.md) capstone for full multi-topology installation options.",
-        "role": "variant",
-        "branch": "standard",
-        "rank": 2,
-        "rankWord": "Named",
-        "medallion": "◇",
-        "contractVersion": "gaia-public-v1",
-        "fusionScore": 40.0,
-        "fusionScoreVersion": "yggdrasil-iii-v1",
-        "fusionBreakdown": {
-          "directCount": 2,
-          "transitiveCount": 2,
-          "maxDepth": 1,
-          "nestedSuiteCount": 0
-        }
-      }
-    ],
     "video-captions": [
       {
         "id": "heygen-com/embedded-captions",
@@ -43181,6 +41672,657 @@
           "directCount": 2,
           "transitiveCount": 4,
           "maxDepth": 2,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "verification-before-completion": [
+      {
+        "id": "obra/verification-before-completion",
+        "name": "Verification Before Completion",
+        "contributor": "obra",
+        "origin": true,
+        "genericSkillRef": "verification-before-completion",
+        "status": "named",
+        "level": "3★",
+        "description": "Requires running verification commands and confirming their output before claiming any work is complete, fixed, or passing — no claim without evidence.",
+        "title": "The Completion Gate",
+        "tags": [
+          "verification",
+          "completion",
+          "testing",
+          "quality-gate",
+          "discipline"
+        ],
+        "links": {
+          "github": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-05-18",
+            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 609,
+            "contributors": 36,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1783",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Design-Fidelity Gate framed as UI-specific instance of verification-before-completion."
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1755",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "Updates verification-before-completion to require outcome checks, not just command success.",
+            "grade": "C"
+          },
+          {
+            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
+            "evaluator": "unknown",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
+            "views": 4402,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-05-18",
+        "updatedAt": "2026-11-28",
+        "timeline": [
+          {
+            "timestamp": "2026-06-14T12:32:49Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:19Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T12:47:33Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1783 (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T12:47:50Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1755 (type: peer-review)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T12:53:51Z",
+            "details": "TM 36.0 -> 66.0, grade C -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:38Z",
+            "details": "TM 0.0 -> 66.0, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:43Z",
+            "details": "TM 0.0 -> 66.0, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T14:26:01Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T14:27:36Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:31:47Z",
+            "details": "TM 66.0 -> 95.15, grade B -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:32:19Z",
+            "details": "TM 95.15 -> 95.15, grade B -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-20T06:31:35Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Level updated from 2★ to 3★ per G7 final rankings calibration."
+          },
+          {
+            "timestamp": "2026-08-29T17:15:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 95.15 -> 95.15, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-08T21:41:41Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 95.15 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:05Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:16Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 97.81 -> 97.81, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          }
+        ],
+        "suiteRef": "obra/superpowers",
+        "trustMagnitude": 97.81,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "96af9a43f48a0de9fda2d48f9f93ef30d5c5ac688515b67517b546274d5d82d2",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "role": "origin",
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "open-gsd/gsd-verify-work",
+        "name": "GSD Verify Work",
+        "contributor": "open-gsd",
+        "origin": false,
+        "genericSkillRef": "verification-before-completion",
+        "status": "named",
+        "level": "3★",
+        "description": "Walks through built work, diagnoses gaps, and fixes issues before completion is declared.",
+        "title": "GSD Verify Work",
+        "installable": true,
+        "links": {
+          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "github-stars-own",
+            "stars": 64413,
+            "skillCountInRepo": 5
+          },
+          {
+            "source": "https://github.com/gsd-build/get-shit-done",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "repo-own",
+            "commits": 2888,
+            "contributors": 136,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-07-03",
+        "updatedAt": "2026-12-02",
+        "timeline": [
+          {
+            "timestamp": "2026-07-02T18:04:50Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill gsd-build/verify-work"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:05Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:58Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md"
+          },
+          {
+            "timestamp": "2026-07-02T18:09:48Z",
+            "action": "suite_ref_set",
+            "contributor": "unknown",
+            "details": "Set suiteRef to gsd-build/get-shit-done"
+          },
+          {
+            "timestamp": "2026-07-02T20:53:09Z",
+            "action": "name",
+            "contributor": "unknown",
+            "details": "Promoted from awakened to named."
+          },
+          {
+            "timestamp": "2026-07-02T20:53:10Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-07-02T20:59:01Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to false"
+          },
+          {
+            "timestamp": "2026-07-02T21:04:07Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to true"
+          },
+          {
+            "timestamp": "2026-07-02T21:07:14Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-07-02T21:30:15Z",
+            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-07-02T21:33:54Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/verify-work.md"
+          },
+          {
+            "timestamp": "2026-07-02T21:34:09Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-08-06T04:54:33Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/verify-work.md"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:49Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-04T10:58:44Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:57Z",
+            "action": "rename",
+            "contributor": "unknown",
+            "details": "Renamed named skill from gsd-build/verify-work to gsd-build/gsd-verify-work"
+          },
+          {
+            "timestamp": "2026-10-08T20:44:02Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Replaced ## Installation section from /tmp/gsd-install-verify-work.md"
+          },
+          {
+            "timestamp": "2026-10-08T20:44:02Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md"
+          },
+          {
+            "timestamp": "2026-10-24T04:37:55Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 52.66, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-08T18:10:00Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.66 -> 52.56, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+          },
+          {
+            "timestamp": "2026-12-02T05:20:29Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.56 -> 52.56, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:49Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/gsd-verify-work to open-gsd/gsd-verify-work. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:37Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.56 -> 52.56, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "open-gsd/get-shit-done",
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
+        "trustMagnitude": 52.56,
+        "overallTrustGrade": "B",
+        "trustMagnitudeInputHash": "7614bf0297e30856d01e470ff0919e31bdfa22da616c739e38411e7bbfe30026",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/gsd-verify-work\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 3,
+        "rankWord": "Evolved",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "hikari9/office-submit",
+        "name": "Office Submit",
+        "contributor": "hikari9",
+        "origin": false,
+        "genericSkillRef": "verification-before-completion",
+        "status": "named",
+        "level": "2★",
+        "description": "Finish an Auto Office executor task: behavior-preserving simplify pass, adversarial self-review of the diff, fix and mutation-prove medium+ findings, run the brief's checks, commit and push, `office preflight`, `office submit`, and end with one status line. Use when you are an Office executor (inside a task worktree with an Office brief) and your work is ready to submit, or when asked to submit, resubmit, or finish an Office task.",
+        "title": "Office Submit",
+        "links": {
+          "github": "https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md",
+            "evaluator": "unknown",
+            "date": "2026-10-08",
+            "type": "repo-own",
+            "notes": "Explicit shared whole-repository baseline, not exclusive component activity or independent implementation corroboration. suiteRef bounds combined repo-own plus github-stars-own baseline to 50 TM, NOT 50 commits or contributors. Supplemental path history: 11 commits / 1 contributor; SHA-256 261a30a5bc0b1b5c9211634bd96ab3e2b497255cb3336b924b55a91d0ecd7ea2.",
+            "commits": 826,
+            "contributors": 4,
+            "skillCountInRepo": 21,
+            "sourceStartedAt": "2026-10-08",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/Hikari9/auto-office",
+            "evaluator": "unknown",
+            "date": "2026-10-08",
+            "type": "github-stars-own",
+            "notes": "Explicit shared suite repository adoption baseline (1 star, 21 skills). Not independent component adoption. Combined repo-own plus github-stars-own maximum is 50 TM, not a count limit.",
+            "stars": 1,
+            "skillCountInRepo": 21,
+            "sourceStartedAt": "2026-10-08"
+          }
+        ],
+        "createdAt": "2026-10-09",
+        "updatedAt": "2026-10-30",
+        "timeline": [
+          {
+            "timestamp": "2026-10-08T21:36:12Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill hikari9/office-submit"
+          },
+          {
+            "timestamp": "2026-10-08T21:36:17Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/Hikari9/auto-office/blob/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/skills/office-submit/SKILL.md (type: repo-own)"
+          },
+          {
+            "timestamp": "2026-10-08T21:36:19Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/Hikari9/auto-office (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-10-08T21:36:55Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-10-08T21:37:24Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Replaced ## Installation section from generated-output/2054-installation.md"
+          },
+          {
+            "timestamp": "2026-10-08T21:47:58Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Replaced ## Installation section from generated-output/2054-installation.md"
+          },
+          {
+            "timestamp": "2026-10-09T07:00:00Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Updated suite member installation instructions referencing auto-office capstone"
+          },
+          {
+            "timestamp": "2026-10-30T04:58:33Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM (none) -> 24.34, grade (none) -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "hikari9/auto-office",
+        "trustMagnitude": 24.34,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "6ebe2a62b64e96f81fe0ed80d230217309b06569e59e7353101bf232f5a16db9",
+        "type": "fusion",
+        "installBody": "This skill is part of the Auto Office suite.\n\n```bash\nuv tool install git+https://github.com/Hikari9/auto-office.git\noffice install\n```\n\nSee the [Auto Office (hikari9/auto-office)](../hikari9/auto-office.md) capstone for full multi-harness installation options and plugin configuration.",
+        "role": "variant",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "ruvnet/verification-quality",
+        "name": "Verification Quality",
+        "contributor": "ruvnet",
+        "origin": false,
+        "genericSkillRef": "verification-before-completion",
+        "status": "named",
+        "level": "2★",
+        "description": "Implements structured pre-completion verification checklists ensuring quality gates are met before task finalization.",
+        "title": "The Quality Sentinel",
+        "catalogRef": "ruvnet-verification-quality",
+        "tags": [
+          "verification",
+          "quality",
+          "checklists",
+          "quality-gates",
+          "completion"
+        ],
+        "links": {
+          "github": "https://github.com/ruvnet/ruflo"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/ruvnet/ruflo",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-10",
+            "notes": "Part of the Ruflo orchestration platform (public repo); pre-completion quality gates documented in the suite. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 6899,
+            "contributors": 32,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-05-19",
+        "updatedAt": "2026-10-09",
+        "timeline": [
+          {
+            "timestamp": "2026-06-10T05:38:18Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added B evidence from https://github.com/ruvnet/ruflo"
+          },
+          {
+            "timestamp": "2026-06-14T12:33:02Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:21Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:39Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:45Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-08-29T17:16:00Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-08T21:41:41Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 36.0 -> 38.66, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "ruvnet/ruflo",
+        "trustMagnitude": 38.66,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "7d922e93a493252d7de60bada75423b28b85bec9b933810978bfa85f1c517ec2",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "installBody": "This skill is part of the Ruflo orchestration platform.\n\n```bash\nnpx ruflo@latest init\n```\n\nSee the [Ruflo (ruvnet/ruflo)](../ruvnet/ruflo.md) capstone for full multi-topology installation options.",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
           "nestedSuiteCount": 0
         }
       }
@@ -51312,6 +50454,590 @@
         }
       }
     ],
+    "subagent-driven-development": [
+      {
+        "id": "obra/subagent-driven-development",
+        "name": "Subagent-Driven Development",
+        "contributor": "obra",
+        "origin": true,
+        "genericSkillRef": "subagent-driven-development",
+        "status": "named",
+        "level": "4★",
+        "description": "Executes plans by dispatching a fresh subagent per task with a two-stage review (spec compliance then code quality), keeping the orchestrator context clean throughout.",
+        "title": "The Swarm Architect",
+        "tags": [
+          "subagent",
+          "orchestration",
+          "plan-execution",
+          "two-stage-review",
+          "multi-agent"
+        ],
+        "links": {
+          "github": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-05-18",
+            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 609,
+            "contributors": 36,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1809",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "Fixes #1799 by adding -C DIR flag to review-package script to allow better harness allowlisting.",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1804",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "SDD: treatment arm 3/3 correct, control arm 0/3.",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1799",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "SDD review-package friction with worktree workflows, resolved by -C DIR flag."
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1772",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "Fixes task-brief path collision in SDD; repeated runs overwrite previous briefs."
+          },
+          {
+            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
+            "evaluator": "unknown",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
+            "views": 4402,
+            "grade": "B"
+          },
+          {
+            "source": "https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026",
+            "evaluator": "unknown",
+            "date": "2026-07-31",
+            "type": "peer-review",
+            "notes": "Agentailor peer review recommends subagent-driven-development for per-task isolation with spec-compliance and code-quality review.",
+            "reviewers": 1,
+            "sourceStartedAt": "2026-06-19",
+            "grade": "C"
+          }
+        ],
+        "createdAt": "2026-05-18",
+        "updatedAt": "2026-11-28",
+        "timeline": [
+          {
+            "timestamp": "2026-06-14T12:32:48Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:19Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T12:41:59Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1809 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-06-19T12:42:16Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1804 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-06-19T12:42:32Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1799 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-06-19T12:42:48Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1772 (type: peer-review)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T12:53:50Z",
+            "details": "TM 36.0 -> 88.5, grade C -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:38Z",
+            "details": "TM 0.0 -> 88.5, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:43Z",
+            "details": "TM 0.0 -> 88.5, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T14:25:53Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T14:26:11Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:31:47Z",
+            "details": "TM 88.5 -> 117.65, grade B -> A (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:32:19Z",
+            "details": "TM 117.65 -> 117.65, grade A -> A (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-07-16T08:36:44Z",
+            "action": "type_change",
+            "contributor": "mbtiongson1",
+            "details": "Generic parent 'subagent-driven-development' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
+            "metaEpoch": "yggdrasil-ii",
+            "migrationBatch": "yggdrasil-ii@2026-07-16"
+          },
+          {
+            "timestamp": "2026-07-20T18:16:45Z",
+            "action": "type_change",
+            "contributor": "mbtiongson1",
+            "details": "Generic parent 'subagent-driven-development' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
+            "metaEpoch": "yggdrasil-ii",
+            "migrationBatch": "yggdrasil-ii@2026-07-20"
+          },
+          {
+            "timestamp": "2026-07-31T13:21:13Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://blog.agentailor.com/posts/top-agent-skills-for-agentic-engineering-2026 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:46Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:45:58Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 117.65 -> 117.65, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          }
+        ],
+        "suiteRef": "obra/superpowers",
+        "trustMagnitude": 117.65,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "37546e933a79b89b5b7ed1179afcfe6c20e14f0224be37e14d1e18ed58e5afb3",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "role": "origin",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 graded source(s) at S+, have 0"
+        },
+        "fusionScore": 220.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 11,
+          "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "open-gsd/gsd-execute-phase",
+        "name": "GSD Execute Phase",
+        "contributor": "open-gsd",
+        "origin": false,
+        "genericSkillRef": "subagent-driven-development",
+        "status": "named",
+        "level": "2★",
+        "description": "Runs implementation plans in parallel executor waves where each executor starts from a clean context.",
+        "title": "GSD Execute Phase",
+        "installable": true,
+        "links": {
+          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "github-stars-own",
+            "stars": 64413,
+            "skillCountInRepo": 5
+          },
+          {
+            "source": "https://github.com/gsd-build/get-shit-done",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "repo-own",
+            "commits": 2888,
+            "contributors": 136,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-07-03",
+        "updatedAt": "2026-12-02",
+        "timeline": [
+          {
+            "timestamp": "2026-07-02T18:04:49Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill gsd-build/execute-phase"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:04Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:57Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md"
+          },
+          {
+            "timestamp": "2026-07-02T18:09:47Z",
+            "action": "suite_ref_set",
+            "contributor": "unknown",
+            "details": "Set suiteRef to gsd-build/get-shit-done"
+          },
+          {
+            "timestamp": "2026-07-02T20:53:08Z",
+            "action": "name",
+            "contributor": "unknown",
+            "details": "Promoted from awakened to named."
+          },
+          {
+            "timestamp": "2026-07-02T20:53:09Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-07-02T20:59:01Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to false"
+          },
+          {
+            "timestamp": "2026-07-02T21:04:07Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to true"
+          },
+          {
+            "timestamp": "2026-07-02T21:07:14Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-07-02T21:30:15Z",
+            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-07-02T21:33:53Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/execute-phase.md"
+          },
+          {
+            "timestamp": "2026-07-02T21:34:09Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-08-06T04:54:31Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/execute-phase.md"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:48Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-04T10:58:44Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:11Z",
+            "action": "rename",
+            "contributor": "unknown",
+            "details": "Renamed named skill from gsd-build/execute-phase to gsd-build/gsd-execute-phase"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:17Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Replaced ## Installation section from /tmp/gsd-install-execute-phase.md"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:17Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md"
+          },
+          {
+            "timestamp": "2026-10-30T04:58:33Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-08T09:26:51Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          {
+            "timestamp": "2026-11-08T18:18:46Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+          },
+          {
+            "timestamp": "2026-12-02T05:20:21Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:43Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/gsd-execute-phase to open-gsd/gsd-execute-phase. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:23Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "open-gsd/get-shit-done",
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "699634db7c92feb89e6dc1359918e583d3c5e2c422a3a52a770f385a161b84fa",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/gsd-execute-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 220.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 11,
+          "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "ruvnet/pair-programming",
+        "name": "Pair Programming",
+        "contributor": "ruvnet",
+        "origin": false,
+        "genericSkillRef": "subagent-driven-development",
+        "status": "named",
+        "level": "2★",
+        "description": "Structures collaborative coding sessions between a primary implementation agent and a review subagent with continuous feedback loops.",
+        "title": "The Coding Companion",
+        "catalogRef": "ruvnet-pair-programming",
+        "tags": [
+          "pair-programming",
+          "subagent",
+          "code-review",
+          "collaborative",
+          "feedback-loops"
+        ],
+        "links": {
+          "github": "https://github.com/ruvnet/ruflo"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/ruvnet/ruflo",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-10",
+            "notes": "Part of the Ruflo orchestration platform (public repo); two-agent implement/review pattern documented in the suite. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 6899,
+            "contributors": 32,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-05-19",
+        "updatedAt": "2026-08-30",
+        "timeline": [
+          {
+            "timestamp": "2026-06-10T05:38:18Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added B evidence from https://github.com/ruvnet/ruflo"
+          },
+          {
+            "timestamp": "2026-06-14T12:32:57Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/ruvnet/ruflo as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:20Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:39Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:44Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:59Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 36.0 -> 36.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "ruvnet/ruflo",
+        "trustMagnitude": 36.0,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "80b62ae356b457cb9ee4ba0815e67fe0366193c8e2d3feaab77a3e1a72425b23",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "installBody": "This skill is part of the Ruflo orchestration platform.\n\n```bash\nnpx ruflo@latest init\n```\n\nSee the [Ruflo (ruvnet/ruflo)](../ruvnet/ruflo.md) capstone for full multi-topology installation options.",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
+        "fusionScore": 220.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 3,
+          "transitiveCount": 11,
+          "maxDepth": 3,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
     "superpowers": [
       {
         "id": "obra/superpowers",
@@ -51833,6 +51559,502 @@
           "passes": false,
           "reason": "need ≥1 graded source(s) at S+, have 0"
         },
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      }
+    ],
+    "writing-plans": [
+      {
+        "id": "obra/writing-plans",
+        "name": "Writing Plans",
+        "contributor": "obra",
+        "origin": true,
+        "genericSkillRef": "writing-plans",
+        "status": "named",
+        "level": "4★",
+        "description": "Writes comprehensive implementation plans that break multi-step tasks into bite-sized, independently executable sub-tasks before any code is touched.",
+        "title": "The Blueprint Writer",
+        "tags": [
+          "planning",
+          "decomposition",
+          "implementation-plan",
+          "pre-coding",
+          "task-breakdown"
+        ],
+        "links": {
+          "github": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md"
+        },
+        "evidence": [
+          {
+            "class": "B",
+            "source": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md",
+            "evaluator": "mbtiongson1",
+            "date": "2026-05-18",
+            "notes": "obra/superpowers — complete software development methodology for coding agents, 196k+ stars, v5.1.0, adopted across Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot CLI. (backfilled — class-to-type migration)",
+            "type": "repo",
+            "trustNumber": 70.0,
+            "commits": 609,
+            "contributors": 36,
+            "grade": "B"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1808",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "Requires writing-plans outputs to start with WHAT/WHY bullets.",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1803",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Detailed Phase 4 checkpoint and Phase 5 adversarial review workflow across 90+ sessions."
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1746",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "peer-review",
+            "class": "A",
+            "notes": "Adds Global Constraints and per-task Interfaces to writing-plans template.",
+            "grade": "C"
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1690",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Security concern shows widespread writing-plans usage and integration."
+          },
+          {
+            "source": "https://github.com/obra/superpowers/issues/1574",
+            "evaluator": "mbtiongson1",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Enhancement to coordinate plan-tune preferences across writing-plans, finishing-a-development-branch, executing-plans."
+          },
+          {
+            "source": "https://www.youtube.com/watch?v=6YltXh12W-g",
+            "evaluator": "unknown",
+            "date": "2026-06-19",
+            "type": "social-signal",
+            "class": "A",
+            "notes": "Larridin podcast: Jesse Vincent explains obra/superpowers methodology covering brainstorming, plans, subagents, debugging, and git worktrees. 4,402 views (2026-06-19).",
+            "views": 4402,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-05-18",
+        "updatedAt": "2026-11-28",
+        "timeline": [
+          {
+            "timestamp": "2026-06-14T12:32:49Z",
+            "action": "evidence_graded",
+            "contributor": "unknown",
+            "details": "Re-graded evidence from https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md as B (trustNumber: 70.0)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-18T11:27:19Z",
+            "details": "TM None -> 0.0, grade ungraded -> ungraded (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T11:07:58Z",
+            "details": "TM 0.0 -> 36.0, grade ungraded -> C (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T12:43:14Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1808 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-06-19T12:43:29Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1803 (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T12:43:46Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1746 (type: peer-review)"
+          },
+          {
+            "timestamp": "2026-06-19T12:44:03Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1690 (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T12:44:19Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/obra/superpowers/issues/1574 (type: social-signal)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T12:53:51Z",
+            "details": "TM 36.0 -> 81.0, grade C -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:19:38Z",
+            "details": "TM 0.0 -> 81.0, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T13:26:43Z",
+            "details": "TM 0.0 -> 81.0, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-19T14:25:54Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g (type: social-signal)"
+          },
+          {
+            "timestamp": "2026-06-19T14:26:28Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:31:47Z",
+            "details": "TM 81.0 -> 110.15, grade B -> A (direct edit -- CLI gap)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-06-19T14:32:19Z",
+            "details": "TM 110.15 -> 110.15, grade A -> A (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-06-20T06:31:35Z",
+            "action": "rank_up",
+            "contributor": "mbtiongson1",
+            "details": "Level updated from 2★ to 4★ per G7 final rankings calibration."
+          },
+          {
+            "timestamp": "2026-07-16T08:36:44Z",
+            "action": "type_change",
+            "contributor": "mbtiongson1",
+            "details": "Generic parent 'writing-plans' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
+            "metaEpoch": "yggdrasil-ii",
+            "migrationBatch": "yggdrasil-ii@2026-07-16"
+          },
+          {
+            "timestamp": "2026-07-16T08:36:44Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "previousValue": "4★",
+            "newValue": "3★",
+            "details": "Yggdrasil II recalibration: 4★ unique-branch gate failed (unique-branch origin=False TM=110.1 (≥ 100.0)) — demoted to 3★ Evolved",
+            "metaEpoch": "yggdrasil-ii",
+            "migrationBatch": "yggdrasil-ii@2026-07-16"
+          },
+          {
+            "timestamp": "2026-07-19T01:38:24Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 3★ to 4★"
+          },
+          {
+            "timestamp": "2026-07-20T18:16:45Z",
+            "action": "type_change",
+            "contributor": "mbtiongson1",
+            "details": "Generic parent 'writing-plans' type: extra/ultimate → fusion (Yggdrasil II taxonomy migration #997)",
+            "metaEpoch": "yggdrasil-ii",
+            "migrationBatch": "yggdrasil-ii@2026-07-20"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:56Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:31Z",
+            "action": "evidence_removed",
+            "contributor": "mbtiongson1",
+            "details": "Removed dead/invalid evidence: https://www.youtube.com/watch?v=6YltXh12W-g"
+          },
+          {
+            "timestamp": "2026-11-27T20:47:42Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 110.15 -> 110.15, grade A -> A (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star level unchanged; Issue #1642)"
+          }
+        ],
+        "suiteRef": "obra/superpowers",
+        "trustMagnitude": 110.15,
+        "overallTrustGrade": "A",
+        "trustMagnitudeInputHash": "7f4e55d312e1b34b8ca29bf7f4eb5f48ecb74206294c651d3cadc83b26fe4e67",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "role": "origin",
+        "branch": "unique",
+        "rank": 4,
+        "rankWord": "Unique",
+        "medallion": "◉",
+        "contractVersion": "gaia-public-v1",
+        "ultimateGateStatus": {
+          "passes": false,
+          "reason": "need ≥1 graded source(s) at S+, have 0"
+        },
+        "fusionScore": 40.0,
+        "fusionScoreVersion": "yggdrasil-iii-v1",
+        "fusionBreakdown": {
+          "directCount": 2,
+          "transitiveCount": 2,
+          "maxDepth": 1,
+          "nestedSuiteCount": 0
+        }
+      },
+      {
+        "id": "open-gsd/gsd-plan-phase",
+        "name": "GSD Plan Phase",
+        "contributor": "open-gsd",
+        "origin": false,
+        "genericSkillRef": "writing-plans",
+        "status": "named",
+        "level": "2★",
+        "description": "Researches, decomposes, and verifies an implementation plan against a fresh context window before execution.",
+        "title": "GSD Plan Phase",
+        "installable": true,
+        "links": {
+          "github": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md"
+        },
+        "evidence": [
+          {
+            "source": "https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md",
+            "updatedAt": "2026-10-01",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "github-stars-own",
+            "stars": 64413,
+            "skillCountInRepo": 5
+          },
+          {
+            "source": "https://github.com/gsd-build/get-shit-done",
+            "evaluator": "unknown",
+            "date": "2026-07-03",
+            "type": "repo-own",
+            "commits": 2888,
+            "contributors": 136,
+            "grade": "B"
+          }
+        ],
+        "createdAt": "2026-07-03",
+        "updatedAt": "2026-12-02",
+        "timeline": [
+          {
+            "timestamp": "2026-07-02T18:04:48Z",
+            "action": "add",
+            "contributor": "unknown",
+            "details": "Added named skill gsd-build/plan-phase"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:02Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md (type: github-stars-own)"
+          },
+          {
+            "timestamp": "2026-07-02T18:05:57Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md"
+          },
+          {
+            "timestamp": "2026-07-02T18:09:47Z",
+            "action": "suite_ref_set",
+            "contributor": "unknown",
+            "details": "Set suiteRef to gsd-build/get-shit-done"
+          },
+          {
+            "timestamp": "2026-07-02T20:53:07Z",
+            "action": "name",
+            "contributor": "unknown",
+            "details": "Promoted from awakened to named."
+          },
+          {
+            "timestamp": "2026-07-02T20:53:07Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 1★ to 2★"
+          },
+          {
+            "timestamp": "2026-07-02T20:59:00Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to false"
+          },
+          {
+            "timestamp": "2026-07-02T21:04:06Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Set installable to true"
+          },
+          {
+            "timestamp": "2026-07-02T21:07:13Z",
+            "action": "evidence_added",
+            "contributor": "unknown",
+            "details": "Added evidence from https://github.com/gsd-build/get-shit-done (type: repo-own)"
+          },
+          {
+            "action": "migrate_trust_magnitude",
+            "timestamp": "2026-07-02T21:30:15Z",
+            "details": "TM None -> 52.16, grade ungraded -> B (direct edit -- CLI gap)"
+          },
+          {
+            "timestamp": "2026-07-02T21:33:53Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md"
+          },
+          {
+            "timestamp": "2026-07-02T21:34:08Z",
+            "action": "rank_up",
+            "contributor": "unknown",
+            "details": "Calibrated level from 2★ to 3★"
+          },
+          {
+            "timestamp": "2026-08-06T04:54:31Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/commands/gsd/plan-phase.md"
+          },
+          {
+            "timestamp": "2026-08-29T17:15:49Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 52.16 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-09-04T10:58:44Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "unknown",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:29Z",
+            "action": "rename",
+            "contributor": "unknown",
+            "details": "Renamed named skill from gsd-build/plan-phase to gsd-build/gsd-plan-phase"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:34Z",
+            "action": "installation_updated",
+            "contributor": "unknown",
+            "details": "Replaced ## Installation section from /tmp/gsd-install-plan-phase.md"
+          },
+          {
+            "timestamp": "2026-10-08T20:43:34Z",
+            "action": "note",
+            "contributor": "unknown",
+            "details": "Updated GitHub link to https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md"
+          },
+          {
+            "timestamp": "2026-10-30T04:58:33Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 50.0, grade B -> B (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-11-08T09:27:00Z",
+            "action": "demote",
+            "contributor": "mbtiongson1",
+            "details": "Calibrated level from 3★ to 2★"
+          },
+          {
+            "timestamp": "2026-11-08T18:18:48Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T05:19:10Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Declared repository lineage: gsd-build/get-shit-done (publicly reachable 2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage count as one source and the suite-component cap spans it (META.md section 2.1c); declared on suite capstone gsd-build/get-shit-done.",
+            "decisionRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)"
+          },
+          {
+            "timestamp": "2026-12-02T05:20:24Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600; event-driven restamp after gaia dev lineage, recomputation only, star level unchanged; Issue #1642)"
+          },
+          {
+            "timestamp": "2026-12-02T05:23:45Z",
+            "action": "rename",
+            "contributor": "mbtiongson1",
+            "details": "Renamed named skill from gsd-build/gsd-plan-phase to open-gsd/gsd-plan-phase. HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable) to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout, HOLD-037 'Lineage rule only'). Historical attribution, archive evidence and repositoryLineage kept."
+          },
+          {
+            "timestamp": "2026-12-02T05:24:29Z",
+            "action": "recalibrate_trust_magnitude",
+            "contributor": "mbtiongson1",
+            "details": "TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          }
+        ],
+        "suiteRef": "open-gsd/get-shit-done",
+        "repositoryLineage": {
+          "repo": "open-gsd/gsd-core",
+          "predecessors": [
+            {
+              "repo": "gsd-build/get-shit-done",
+              "reachableAt": "2026-12-02",
+              "reachabilityRef": "git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31, 1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)"
+            }
+          ],
+          "approvalRef": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim (HOLD-037 'Lineage rule only', founder 2026-12-01)",
+          "declaredAt": "2026-12-02"
+        },
+        "trustMagnitude": 49.9,
+        "overallTrustGrade": "C",
+        "trustMagnitudeInputHash": "e292d4f7e8bfd036cc7dd4bfa5860fdddf8972c0e0fa002315acc51b0e4d79ad",
+        "apexGateStatus": {
+          "aGradedOriginsGte5": false,
+          "sourceTenureDaysGte180AorS": false,
+          "directNestedSuiteGte1": false,
+          "depth2OnlyReachableGte1": false,
+          "overallGradeS": false,
+          "apexPromotionPrSigned": false,
+          "crossOrgVerifier": null,
+          "systemWideCap": null
+        },
+        "type": "fusion",
+        "installBody": "Install the agent skill into your agent harness with Gaia:\n\n```bash\ngaia install open-gsd/gsd-plan-phase\n```\n\n### Runtime Prerequisite\n\nThis skill executes workflow definitions that require the externally installed `@opengsd/gsd-core` runtime in `~/.claude/gsd-core`. Gaia installs the agent skill definition, but does not install the GSD runtime.\n\nInstall the GSD runtime separately before invoking the skill:\n\n```bash\nnpx -y @opengsd/gsd-core@latest --claude --local\n```",
+        "role": "variant",
+        "branch": "standard",
+        "rank": 2,
+        "rankWord": "Named",
+        "medallion": "◇",
+        "contractVersion": "gaia-public-v1",
         "fusionScore": 40.0,
         "fusionScoreVersion": "yggdrasil-iii-v1",
         "fusionBreakdown": {
@@ -64489,14 +64711,6 @@
     "gooseworks": [
       "gooseworks/browser-automation-notte"
     ],
-    "gsd-build": [
-      "gsd-build/get-shit-done",
-      "gsd-build/gsd-discuss-phase",
-      "gsd-build/gsd-execute-phase",
-      "gsd-build/gsd-plan-phase",
-      "gsd-build/gsd-ship",
-      "gsd-build/gsd-verify-work"
-    ],
     "heygen-com": [
       "heygen-com/embedded-captions",
       "heygen-com/faceless-explainer",
@@ -64685,6 +64899,14 @@
     "omer-metin": [
       "omer-metin/synthetic-data"
     ],
+    "open-gsd": [
+      "open-gsd/get-shit-done",
+      "open-gsd/gsd-discuss-phase",
+      "open-gsd/gsd-execute-phase",
+      "open-gsd/gsd-plan-phase",
+      "open-gsd/gsd-ship",
+      "open-gsd/gsd-verify-work"
+    ],
     "oso95": [
       "oso95/scroll-world"
     ],
@@ -64869,11 +65091,17 @@
     "google-deepmind/uniprot_database": "google-deepmind/uniprot-database",
     "google-deepmind/workflow_skill_creator": "google-deepmind/workflow-skill-creator",
     "gooseworks/notte-browser": "gooseworks/browser-automation-notte",
-    "gsd-build/discuss-phase": "gsd-build/gsd-discuss-phase",
-    "gsd-build/execute-phase": "gsd-build/gsd-execute-phase",
-    "gsd-build/plan-phase": "gsd-build/gsd-plan-phase",
-    "gsd-build/ship": "gsd-build/gsd-ship",
-    "gsd-build/verify-work": "gsd-build/gsd-verify-work",
+    "gsd-build/discuss-phase": "open-gsd/gsd-discuss-phase",
+    "gsd-build/execute-phase": "open-gsd/gsd-execute-phase",
+    "gsd-build/get-shit-done": "open-gsd/get-shit-done",
+    "gsd-build/gsd-discuss-phase": "open-gsd/gsd-discuss-phase",
+    "gsd-build/gsd-execute-phase": "open-gsd/gsd-execute-phase",
+    "gsd-build/gsd-plan-phase": "open-gsd/gsd-plan-phase",
+    "gsd-build/gsd-ship": "open-gsd/gsd-ship",
+    "gsd-build/gsd-verify-work": "open-gsd/gsd-verify-work",
+    "gsd-build/plan-phase": "open-gsd/gsd-plan-phase",
+    "gsd-build/ship": "open-gsd/gsd-ship",
+    "gsd-build/verify-work": "open-gsd/gsd-verify-work",
     "karpathy/autoresearch": "balukosuri/autoresearch-universal",
     "mattpocock/to-issues": "mattpocock/to-tickets",
     "mattpocock/to-prd": "mattpocock/to-spec",

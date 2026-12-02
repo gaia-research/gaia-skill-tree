@@ -309,8 +309,12 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
 # inapplicable. Nothing is deleted from the store.
 #   gaiabot/gaia-triage           HOLD-082 (#2527): `gaia dev rm`, not a skill;
 #                                 mbtiongson1/gaia-triage stays.
+#   gsd-build/gsd-ship            HOLD-037: `gaia dev rename` to open-gsd/gsd-ship.
+#                                 Declarations bind the exact old id; carrying the
+#                                 guidance needs a new declaration for the new id.
 REMOVED_SUBJECTS = frozenset({
     ("gaiabot/gaia-triage", "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9"),
+    ("gsd-build/gsd-ship", "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8"),
 })
 
 

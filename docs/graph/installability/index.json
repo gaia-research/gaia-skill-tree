@@ -4715,118 +4715,6 @@
       "resolvedRevision": null,
       "deliveredContentSha256": null
     },
-    "gsd-build/get-shit-done": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": null,
-      "currentSkillContentSha256": "cdfc675a0c5ef0e9f5a58fe5a8297b0cb99126c89fba31ed8fa862a50b235bc7",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-discuss-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-discuss-phase",
-        "entrypoint": "skills/gsd-discuss-phase/SKILL.md",
-        "installSubpath": "skills/gsd-discuss-phase"
-      },
-      "currentSkillContentSha256": "df5649b60302cd71c596b826304c46a903db7d702099bae52a04cc468a606c21",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-execute-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-execute-phase",
-        "entrypoint": "skills/gsd-execute-phase/SKILL.md",
-        "installSubpath": "skills/gsd-execute-phase"
-      },
-      "currentSkillContentSha256": "c096c891ecc9081fe6fe16d71cd33d368cc7764b9c820ce316824fc2fd051055",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-plan-phase": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-plan-phase",
-        "entrypoint": "skills/gsd-plan-phase/SKILL.md",
-        "installSubpath": "skills/gsd-plan-phase"
-      },
-      "currentSkillContentSha256": "3c0834ed09229ad1f2d950344c8c1528a2bcc742f8fe10b8007021e271855180",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-ship": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-ship/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-ship",
-        "entrypoint": "skills/gsd-ship/SKILL.md",
-        "installSubpath": "skills/gsd-ship"
-      },
-      "currentSkillContentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
-    "gsd-build/gsd-verify-work": {
-      "state": "unknown",
-      "reason": "not-observed",
-      "observationDigest": null,
-      "observedAt": null,
-      "currentSourceRoute": {
-        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md",
-        "owner": "open-gsd",
-        "repo": "gsd-core",
-        "ref": "next",
-        "subpath": "skills/gsd-verify-work",
-        "entrypoint": "skills/gsd-verify-work/SKILL.md",
-        "installSubpath": "skills/gsd-verify-work"
-      },
-      "currentSkillContentSha256": "7766dfabc5bde8d1c27e7b6dc23e712c6c071c28b51b0fd38f97464d9e9fbb77",
-      "observedSourceRoute": null,
-      "observedSkillContentSha256": null,
-      "resolvedRevision": null,
-      "deliveredContentSha256": null
-    },
     "heygen-com/embedded-captions": {
       "state": "unknown",
       "reason": "not-observed",
@@ -7622,6 +7510,118 @@
         "installSubpath": "skills/synthetic-data"
       },
       "currentSkillContentSha256": "01a50054a3b0c5eda820df946f534e3937b0a5e5c5f2a35fe104be79cc3a3363",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/get-shit-done": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": null,
+      "currentSkillContentSha256": "ee887ee5fe84efc0c767a2ba1b7d147f6e20d9e63a5dd74a6f3621a88a464b89",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-discuss-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-discuss-phase",
+        "entrypoint": "skills/gsd-discuss-phase/SKILL.md",
+        "installSubpath": "skills/gsd-discuss-phase"
+      },
+      "currentSkillContentSha256": "1aef93cb75f9df68d120a7aae977c793021bdfd996d427adfcf92bdc49b70bdd",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-execute-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-execute-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-execute-phase",
+        "entrypoint": "skills/gsd-execute-phase/SKILL.md",
+        "installSubpath": "skills/gsd-execute-phase"
+      },
+      "currentSkillContentSha256": "d31c7b1f87742108825d4a3a740d8669bf78851293e3cad9b36115dd47d00dd5",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-plan-phase": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-plan-phase",
+        "entrypoint": "skills/gsd-plan-phase/SKILL.md",
+        "installSubpath": "skills/gsd-plan-phase"
+      },
+      "currentSkillContentSha256": "380e4b99454af74bffa8bef9ed0b5e9eb7ecc440759544a436c3e177c1e36f13",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-ship": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-ship/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-ship",
+        "entrypoint": "skills/gsd-ship/SKILL.md",
+        "installSubpath": "skills/gsd-ship"
+      },
+      "currentSkillContentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+      "observedSourceRoute": null,
+      "observedSkillContentSha256": null,
+      "resolvedRevision": null,
+      "deliveredContentSha256": null
+    },
+    "open-gsd/gsd-verify-work": {
+      "state": "unknown",
+      "reason": "not-observed",
+      "observationDigest": null,
+      "observedAt": null,
+      "currentSourceRoute": {
+        "url": "https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-verify-work/SKILL.md",
+        "owner": "open-gsd",
+        "repo": "gsd-core",
+        "ref": "next",
+        "subpath": "skills/gsd-verify-work",
+        "entrypoint": "skills/gsd-verify-work/SKILL.md",
+        "installSubpath": "skills/gsd-verify-work"
+      },
+      "currentSkillContentSha256": "45c340585aba011a05a2478a195f0ccde98630fc9b8c7a8ee9d493d32f08fb5f",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,

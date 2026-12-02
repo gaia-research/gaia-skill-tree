@@ -141,7 +141,7 @@
       "id": "garrytan/ship"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "442b6af515e0ddeb7e68ef3055d475b330fb906d609c3d76ba76838ea7b88696",
       "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
       "id": "gsd-build/gsd-ship"
