@@ -1006,6 +1006,12 @@ Lead application:
 - **Targets:** gstack pieces → `garrytan/gstack` (setup-gbrain and sync-gbrain also → `garrytan/gbrain`; setup-browser-cookies also → `garrytan/browse`; setup-deploy also → `garrytan/land-and-deploy`). setup-matt-pocock-skills → `mattpocock/engineering`. firecrawl-build-onboarding → `firecrawl/firecrawl-skills`.
 - **Origin:** `agent-environment-setup` Origin re-derives automatically.
 
+## Founder answer 2026-12-02 — worktree authorization (verbatim, question tool)
+
+- Q "New agent worktrees fail `gaia whoami` ... How should agents be authorized in their worktrees for the rest of this sprint?" → **"Copy my config (Recommended)"**: "Agents copy the main checkout's gitignored .gaia/config.json into each new ~/nov-wt worktree for this sprint. Commands run as you (verifier), the same identity the main checkout already uses; timeline events credit mbtiongson1. The file is never committed."
+
+**Lead reading.** This applies for the rest of the November closeout sprint only. It also retroactively covers #2613's earlier copy.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
