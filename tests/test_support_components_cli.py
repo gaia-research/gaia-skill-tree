@@ -18,7 +18,8 @@ import gaia_cli.commands.dev.supportCmd as supportCmd
 import gaia_cli.support as support
 from gaia_cli.commands.dev.build import meta_remove_command
 from gaia_cli.commands.dev.renameSurfaces import rewriteJsonSurfaces
-from gaia_cli.support import readSupportManifestRaw, shallowFetchPinned, validate_support_manifest
+from gaia_cli.install import fetchPinnedCommit, pinnedCacheName
+from gaia_cli.support import readSupportManifestRaw, validate_support_manifest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLTEXT = "---\nname: upgrade-thing\n---\nKeep the thing current.\n"
@@ -57,14 +58,14 @@ def upstream(tmp_path):
 @pytest.fixture
 def redirect(monkeypatch, upstream):
     """Serve https://github.com/example/tools from the local upstream fixture."""
-    real = shallowFetchPinned
+    real = fetchPinnedCommit
 
-    def fake(repository, commit, paths, dest):
-        assert repository == "https://github.com/example/tools"
-        return real(upstream.fileUrl, commit, paths, dest)
+    def fake(repoUrl, commit, dest):
+        assert repoUrl == "https://github.com/example/tools.git"
+        return real(upstream.fileUrl, commit, dest)
 
-    monkeypatch.setattr(supportCmd, "shallowFetchPinned", fake)
-    monkeypatch.setattr(support, "shallowFetchPinned", fake)
+    monkeypatch.setattr(supportCmd, "fetchPinnedCommit", fake)
+    monkeypatch.setattr(support, "fetchPinnedCommit", fake)
     return upstream
 
 
@@ -327,16 +328,34 @@ def test_rename_repoints_supports_but_not_history_or_distribution(tmp_path):
 # installer: shallow pinned fetch and linkless suite roots
 # ---------------------------------------------------------------------------
 
-def test_shallow_pinned_fetch_gets_one_commit_and_only_requested_paths(upstream, tmp_path):
-    dest = tmp_path / "cache" / "example" / f"tools-{upstream.commit}"
-    assert shallowFetchPinned(upstream.fileUrl, upstream.commit, ["skills/upgrade-thing", "LICENSE"], dest)
-    assert git("rev-parse", "HEAD", cwd=dest) == upstream.commit
+def test_support_piece_fetches_into_the_named_pin_cache_folder(registry, redirect, tmp_path):
+    """S1: a support piece uses the same <repo>@<sha12> folder a pinned named skill does."""
+    supportCmd.supportMigrateCommand(migrateArgs(registry.root))
+    [piece] = readSupportManifestRaw(str(registry.root))["components"]
+    cacheRoot = tmp_path / "installcache"
+    assert support._fetch_pinned_source(piece, cacheRoot) is not None
+    dest = cacheRoot / "example" / pinnedCacheName("tools", redirect.commit)
+    assert dest.name == f"tools@{redirect.commit[:12]}"
+    assert git("rev-parse", "HEAD", cwd=dest) == redirect.commit
     assert git("rev-parse", "--is-shallow-repository", cwd=dest) == "true"
-    assert git("rev-list", "--count", "HEAD", cwd=dest) == "1"
-    assert (dest / "skills/upgrade-thing/SKILL.md").read_text(encoding="utf-8") == SKILLTEXT
-    assert (dest / "LICENSE").is_file()
-    assert not (dest / "packages").exists()
-    assert not (dest / "NOTES.md").exists()  # from the later, unpinned commit
+    assert not (cacheRoot / "example" / f"tools-{redirect.commit}").exists()
+    assert not (cacheRoot / "example" / "tools").exists()  # the branch cache is never touched
+
+
+def test_support_piece_reuses_a_complete_pin_cache_and_rebuilds_a_broken_one(registry, redirect, tmp_path, monkeypatch):
+    supportCmd.supportMigrateCommand(migrateArgs(registry.root))
+    [piece] = readSupportManifestRaw(str(registry.root))["components"]
+    cacheRoot = tmp_path / "installcache"
+    dest = cacheRoot / "example" / pinnedCacheName("tools", redirect.commit)
+    assert fetchPinnedCommit(redirect.fileUrl, redirect.commit, str(dest))  # as a named install would
+    fetches = []
+    counting = support.fetchPinnedCommit
+    monkeypatch.setattr(support, "fetchPinnedCommit", lambda *a: fetches.append(a) or counting(*a))
+    assert support._fetch_pinned_source(piece, cacheRoot) is not None
+    assert fetches == []
+    (dest / piece["source"]["path"] / "SKILL.md").unlink()  # an incomplete checkout
+    assert support._fetch_pinned_source(piece, cacheRoot) is not None
+    assert len(fetches) == 1
 
 
 def test_installer_verifies_a_migrated_piece_from_a_shallow_fetch(registry, redirect, tmp_path):

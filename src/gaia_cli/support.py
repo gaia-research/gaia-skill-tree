@@ -11,7 +11,15 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gaia_cli.install import _run_git, get_gaia_home
+from gaia_cli.install import (
+    _run_git,
+    fetchPinnedCommit,
+    get_gaia_home,
+    get_global_cache_dir,
+    isCommitPin,
+    pinnedCacheName,
+    pinnedCacheReady,
+)
 
 
 _SCHEMA_NAME = "supportComponent.schema.json"
@@ -197,32 +205,17 @@ def _fetch_pinned_source(record: dict, cache_root: Path) -> tuple[Path, Path] | 
     if len(repo_parts) != 2 or any(part in ("", ".", "..") for part in repo_parts):
         return None
     owner, repo_name = repo_parts
-    cache = cache_root / owner / f"{repo_name}-{source['commit']}"
-    sparsePaths = [source["path"], source["licensePath"]]
-    if not (cache / ".git").is_dir():
-        if cache.exists():
-            shutil.rmtree(cache)
-        if not shallowFetchPinned(source["repository"], source["commit"], sparsePaths, cache):
-            return None
-    else:
-        # A shared repo@commit cache may have been sparse-checked-out for a
-        # sibling piece; widen it to this piece's paths without refetching history.
-        if not ensureSparsePaths(cache, sparsePaths):
-            return None
-        # Never pull/update a support checkout: the record pins its exact commit.
-        result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-        )
-        if result.returncode != 0:
-            return None
-        head = result.stdout.strip()
-        if head != source["commit"] and not _run_git(["checkout", "--detach", source["commit"]], cwd=str(cache)):
-            return None
-    result = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-    )
-    if result.returncode != 0 or result.stdout.strip() != source["commit"]:
+    if not isCommitPin(source["commit"]):
         return None
+    # The same <repo>@<sha12> folder a commit-pinned named skill installs from
+    # (install.pinnedCacheName): reused only when it is a complete checkout of the
+    # pin, otherwise rebuilt; never pulled.
+    cache = cache_root / owner / pinnedCacheName(repo_name, source["commit"])
+    if not pinnedCacheReady(str(cache), source["commit"]):
+        if os.path.lexists(cache):
+            shutil.rmtree(cache, ignore_errors=True)
+        if not fetchPinnedCommit(source["repository"] + ".git", source["commit"], str(cache)):
+            return None
     skill_dir = cache / source["path"]
     skill_file = skill_dir / "SKILL.md"
     license_file = cache / source["licensePath"]
@@ -265,7 +258,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
     if not records:
         return True
     root = _support_root(location)
-    cache = Path(get_gaia_home()) / "support-sources"
+    cache = Path(get_global_cache_dir())
     try:
         receipts = _read_receipts(location)
     except (OSError, ValueError) as exc:
@@ -407,63 +400,6 @@ def uninstall_target_support(target_id: str, location: str = "local") -> None:
                 path.unlink()
         except OSError as exc:
             print(f"Warning: could not remove support payload {path}: {exc}", file=sys.stderr)
-
-
-# ---------------------------------------------------------------------------
-# Shallow, sparse fetch of one pinned commit (no full-history clone).
-# ---------------------------------------------------------------------------
-
-def sparsePatterns(paths) -> list[str]:
-    """Non-cone sparse-checkout patterns: a directory payload and root files."""
-    patterns = []
-    for item in paths:
-        clean = item.strip("/")
-        patterns.append(f"/{clean}/")
-        patterns.append(f"/{clean}")
-    return sorted(set(patterns))
-
-
-def shallowFetchPinned(repository: str, commit: str, paths, dest: Path) -> bool:
-    """Fetch exactly ``commit`` (depth 1, blobs on demand) and check out ``paths``.
-
-    Replaces a full clone: a monorepo pin downloads one commit's tree and only
-    the blobs under the requested paths, never the repository history.
-    """
-    dest = Path(dest)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if not _run_git(["init", "-q", str(dest)]):
-        return False
-    steps = [
-        ["remote", "add", "origin", repository + ".git"],
-        ["config", "core.sparseCheckout", "true"],
-    ]
-    for step in steps:
-        if not _run_git(step, cwd=str(dest)):
-            shutil.rmtree(dest, ignore_errors=True)
-            return False
-    sparseFile = dest / ".git" / "info" / "sparse-checkout"
-    sparseFile.parent.mkdir(parents=True, exist_ok=True)
-    sparseFile.write_text("\n".join(sparsePatterns(paths)) + "\n", encoding="utf-8")
-    fetchArgs = ["-c", "advice.detachedHead=false", "fetch", "-q", "--depth", "1",
-                 "--filter=blob:none", "origin", commit]
-    checkoutArgs = ["-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit]
-    if not _run_git(fetchArgs, cwd=str(dest)) or not _run_git(checkoutArgs, cwd=str(dest)):
-        shutil.rmtree(dest, ignore_errors=True)
-        return False
-    return True
-
-
-def ensureSparsePaths(cache: Path, paths) -> bool:
-    """Widen an existing sparse cache to include ``paths``; full checkouts pass."""
-    sparseFile = Path(cache) / ".git" / "info" / "sparse-checkout"
-    if not sparseFile.is_file():
-        return True
-    current = {line.strip() for line in sparseFile.read_text(encoding="utf-8").splitlines() if line.strip()}
-    wanted = set(sparsePatterns(paths))
-    if wanted <= current:
-        return True
-    sparseFile.write_text("\n".join(sorted(current | wanted)) + "\n", encoding="utf-8")
-    return _run_git(["read-tree", "-mu", "HEAD"], cwd=str(cache))
 
 
 # ---------------------------------------------------------------------------

@@ -34,6 +34,7 @@ from gaia_cli.commands.dev.helpers import (
     preflightRemoveNamedCommand,
 )
 from gaia_cli.registry import named_skills_dir, registry_dir
+from gaia_cli.install import fetchPinnedCommit, pinnedCacheName
 from gaia_cli.support import (
     LICENSECANDIDATES,
     _fetch_pinned_source,
@@ -42,7 +43,6 @@ from gaia_cli.support import (
     parsePinnedBlobUrl,
     pieceIdsTargeting,
     readSupportManifestRaw,
-    shallowFetchPinned,
     support_manifest_path,
     writeSupportManifest,
 )
@@ -201,9 +201,9 @@ def resolvePinnedSource(args, pin: dict, pieceId: str, cacheRoot: Path) -> dict:
     written is exactly what `gaia skills install` will accept.
     """
     owner, repoName = pin["distribution"].split("/", 1)
-    cache = cacheRoot / owner / f"{repoName}-{pin['commit']}"
+    cache = cacheRoot / owner / pinnedCacheName(repoName, pin["commit"])
     licenseChoices = [args.license_path] if args.license_path else list(LICENSECANDIDATES)
-    if not shallowFetchPinned(pin["repository"], pin["commit"], [pin["path"], *licenseChoices], cache):
+    if not fetchPinnedCommit(pin["repository"] + ".git", pin["commit"], str(cache)):
         _fail_dev_preflight(
             f"Could not fetch commit {pin['commit']} of {pin['repository']}.",
             fix="Check that the commit exists upstream and that the network is reachable.",

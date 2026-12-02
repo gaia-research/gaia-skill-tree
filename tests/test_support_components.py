@@ -201,7 +201,7 @@ def test_support_payload_is_not_discovered_by_capability_scan(tmp_path):
 
 
 def test_pinned_fetch_verifies_skill_and_root_license_hashes(tmp_path, monkeypatch):
-    source_dir = tmp_path / "cache" / "example" / f"skills-{COMMIT}"
+    source_dir = tmp_path / "cache" / "example" / f"skills@{COMMIT[:12]}"
     (source_dir / ".git").mkdir(parents=True)
     skill_dir = source_dir / "skills" / "synthetic-support"
     skill_dir.mkdir(parents=True)
@@ -212,6 +212,7 @@ def test_pinned_fetch_verifies_skill_and_root_license_hashes(tmp_path, monkeypat
         "gaia_cli.support.subprocess.run",
         lambda *_args, **_kwargs: SimpleNamespace(returncode=0, stdout=COMMIT),
     )
+    monkeypatch.setattr("gaia_cli.support.pinnedCacheReady", lambda path, commit: commit == COMMIT)
     pinned = record()
     pinned["source"]["skillSha256"] = hashlib.sha256(b"pinned skill").hexdigest()
 
