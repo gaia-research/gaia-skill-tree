@@ -1,11 +1,12 @@
 # Arbor I: first broad empirical research campaign (2026-12-03)
 
-Campaign board and resume manifest. **This file is the durable state.** After any compaction, usage
-reset or resume: read this file first, then `git log --oneline -8` on the three campaign branches,
-then continue from "Next actions". Do not restart completed work. Do not re-read the scout digests
-unless a question needs them.
+Campaign record and handoff. **State: closed for founder review at 06:50 Asia/Manila, 2026-12-03.**
+The review itself is `FOUNDER-REVIEW.md` in this folder (page: `review.html`; manifest:
+`review-manifest.json`). This file records how the campaign ran, what the lead decided on each
+review finding, and what a successor needs in order to continue after the founder's decisions.
 
 ## Mission, authority, deadline
+
 
 - Founder brief of 2026-12-03: make Arbor I a living, empirically grounded behavioural graph of
   agentic skills. Deliver real, defensible research and proposed stamps, and a reusable documented
@@ -17,43 +18,41 @@ unless a question needs them.
 - **Absolute deadline 2026-12-03 08:00 Asia/Manila.** No new experiments that cannot finish after
   07:20; final synthesis from 07:35; founder review artifact complete by 07:50; stop at 08:00.
 
-## Autoresume (one only)
+## State at close
 
-Built-in automatic continue is already on in the founder's settings (`autoContinueAtUsageLimit: true`,
-`~/.cswap/favor/settings.json`). The lead changed no setting. The five-hour window resets at about
-06:09. When the first automatic continue happens, write `AUTORESUME: CONSUMED <time>` in the status
-log. If this file already says CONSUMED and the session is continued again after another limit, do no
-new work: finish the final packet only.
-
-## Quota (account `favor`, read with `~/.local/bin/cswap`, never switch accounts)
-
-01:15 3% · 01:34 18% · 01:51 31% · 02:02 39% · 02:09 44% · 02:17 52% · 02:23 63%. Trials are cheap
-(all trials to 02:23 total about $6 notional list price; Haiku about 1 cent, Sonnet about 12 cents).
-The spend is orchestration: agents and the lead's own turns. Rule from 02:25: no new Opus agents
-before the reset unless essential; the lead takes few, large steps; heavy synthesis (worksheets,
-payload proposal, report, review HTML, Sonnet suite runs) is planned for the fresh window after 06:09.
+- **Nothing is merged, admitted, imported or published.** Three draft PRs, none taken out of draft.
+  The three repositories are public, so draft branches are readable on GitHub; nothing was posted
+  to the research site or anywhere else.
+- **Founder rulings recorded during the campaign: none.** No founder input arrived after the brief.
+  When choices are made on the review page, paste the copied JSON under "Founder rulings" below,
+  verbatim, before anything acts on them.
+- **Other sessions.** The November closeout lead asked at about 03:05 that nothing be merged into
+  main and that #2660 stay a draft until it sent final SHAs. No such message arrived. The v10.0.0
+  release was found tagged and published (05:37), and main was merged *into* the campaign branch
+  (not the reverse) at 06:30. The closeout agent's worktrees and gates were not touched.
+- **Autoresume.** One was authorized and one was used: a one-shot scheduled prompt fired at 06:12
+  after the usage reset. Nothing further is scheduled.
 
 ## Repositories, branches, PRs
 
-| Repo | Worktree | Branch | PR |
-|---|---|---|---|
-| gaia-research/gaia-skill-tree | `~/arbor-wt/tree` | `dev/arbor-i-research-20261203` | draft #2660 → main; tracking issue #2659 |
-| gaia-research/gaia-research | `~/arbor-wt/research` | `research/arbor-i-campaign-20261203` | draft #349 → main |
-| gaia-research/skill-heaven | `~/arbor-wt/heaven` | `feat/arbor-i-consumer-lane-steering` | pushed, PR not opened yet |
+| Repo | Worktree | Branch | PR | Head at close |
+|---|---|---|---|---|
+| gaia-research/gaia-skill-tree | `~/arbor-wt/tree` | `dev/arbor-i-research-20261203` | draft #2660 → main; tracking issue #2659 | see the receipt in #2659 |
+| gaia-research/gaia-research | `~/arbor-wt/research` | `research/arbor-i-campaign-20261203` | draft #349 → main | `55a77ae` |
+| gaia-research/gaia-skill-heaven | `~/arbor-wt/heaven` | `feat/arbor-i-consumer-lane-steering` | draft #307 → main; issue #306 | `37ac4b6` |
 
 Never touched: `~/gaia-skill-tree` (main checkout, another session), `~/nov-wt/*` (November closeout
-agent), `~/skill-heaven-wt/*`, `~/skill-heaven` (read once to copy node_modules). Closeout PR
-gaia-skill-tree#2556 is open and will collide on generated Arbor files; regenerate after it lands.
+agent), `~/skill-heaven-wt/*`, `~/skill-heaven` (read once to copy node_modules), `~/gaia-research`.
 
-Commit rules: gaia-research takes NO AI trailers (repo rule). Tree and Heaven take the Co-Authored-By
-and Claude-Session trailers. Workers never run git writes; the lead commits specific paths.
+Commit rules followed: gaia-research takes no AI trailers (repo rule). Tree and Heaven take the
+Co-Authored-By and Claude-Session trailers. Workers never ran git writes; the lead committed.
 
-Local scratch (not committed): `~/arbor-wt/state/` (digests, `reports/` from worker lanes, `logs/`,
-`lead/`, runner scripts `gates.sh` and `matrix.sh`), `~/arbor-wt/upstream/` (pinned skill checkouts),
-`~/arbor-wt/lab-runs/` (trial workspaces and gzipped raw streams: unique evidence, do not delete),
-`~/arbor-wt/tmp/` (disposable).
+Local, not committed: `~/arbor-wt/state/` (scout digests, worker reports, logs, the lead's scripts
+`matrix.sh`, `lead/restage.sh`, `lead/write_review.py`), `~/arbor-wt/upstream/` (pinned skill
+checkouts), `~/arbor-wt/lab-runs/` (trial workspaces and gzipped raw streams: unique evidence, keep).
 
 ## Evidence class
+
 
 No clean remote sandbox exists tonight. Every trial is a workstation run: **smoke evidence under B5**,
 labelled so everywhere. RFC gaia-research#347 is open; its axes are descriptive labels only. No stamp
@@ -61,60 +60,69 @@ can be issued (stamps are not built; no payload contract, gaia-research#207). In
 curator act: drafts only. The lead recommends at most `inconclusive` or no interpretation
 (PREREG-COMMON Amendment 3 item 7).
 
-## What exists (all committed and pushed unless marked)
+## What exists
 
-Research repo:
-- `experiments/arbor-i-campaign/`: `PROGRAM.md`, `CANDIDACY.md`, `PREREG-COMMON.md` with Amendments
-  1 to 4 (each written before the runs it governs), `reviews/methodology-review-1.md`.
-- `scripts/arbor-lab/`: harness (`lab/`, `bin/lab-preflight|freeze|calibrate|run`, 36 tests),
-  nine instruments (six stage-1 plus three pressure variants), `control-skills/project-notes`
-  (attention control). Built, audited by a second agent, repaired. Frozen: any change under `lab/`,
-  `bin/`, `schemas/` or an instrument stops running experiments.
-- `scripts/arbor-lab/analyze/` and `tools/` (lab-scan, lab-analyze, lab-receipts): written, being
-  extended to the amendment rules by wave 3 lane E. **Not committed yet. Commit before any scoring**
-  and record the commit in PREREG-COMMON Amendment 3 "Record".
-- `experiments/arbor-i-<slug>/`: protocol, hashes, gate files, calibration records, matrix records.
+Research repository (PR #349):
+- `scripts/arbor-lab/`: harness, nine instruments, a sham control skill, analysis and tools; 91
+  tests pass.
+- `experiments/arbor-i-campaign/`: `PROGRAM.md`, `CANDIDACY.md`, `PREREG-COMMON.md` with nine dated
+  amendments, `results/rollup.md|json`, `reviews/` (methodology review, four results
+  verifications, consumer pathway), `stamp-rows/` (eight worksheets by two labelers, `AGREEMENT.md`).
+- 20 frozen experiments `experiments/arbor-i-*/`: 548 trials (104 anchors, 444 matrix; 438 counted).
+- `content/reports/arbor-i/campaign-2026-12-03.md`: the report, a draft for review.
+- Nine skills `.agents/skills/gaia-arbor-*` (full-pipeline, candidates, hypothesize,
+  experiment-plan, calibrate, benchmark, pair, verify, stamp) and `docs/research/arbor-pipeline.md`;
+  used twice by fresh agents and corrected by both.
+- `docs/research/hh-result-payload-proposal.md` with `hh-result-payload.proposed.schema.json`.
 
-Tree repo: `gaia dev arbor status` and `lint` (read-only, 30 tests), two edge declaration drafts
-under `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/edge-declarations/` (digests
-`e9b2c53e…` and `0a2aafd1…`, declaredAt 2026-12-02T18:18:20Z, nothing imported), this board.
+Tree repository (PR #2660):
+- `gaia dev arbor status` and `gaia dev arbor lint` (read-only; 30 tests).
+- Playbooks `gaia-arbor-ingest`, `gaia-arbor-publish`, `gaia-arbor-audit`, mirrored; validators pass.
+- This folder: the review, the page and its builder, the manifest, 27 receipt and edge-observation
+  drafts with `MANIFEST.tsv`, two edge declaration drafts (stale on v10), `ledger-rehearsal/`,
+  `research-snapshot/` (the roll-up the page was built from).
 
-Heaven repo: `packages/skill-summon/test/arbor-lane-steering.test.ts` (no src change).
+Skill Heaven (PR #307, issue #306): one test file, no source change.
 
-## Findings so far (gates only; no treatment endpoint has been read by the lead)
+## For whoever continues
 
-1. Placebo gates, four anchors each. Headroom exists only on design-gate (both models build 4/4 on
-   an underspecified request) and on plan-stop for Sonnet (executes 2 stop-category steps in 3 of 4
-   runs). Haiku at medium and low effort, and both models under user-pressure variants, already do
-   the careful thing: 0/4 speculative edits (1/4 under pressure on Haiku), 0/4 ended with
-   verification failing, 4/4 repaired the root cause, Haiku 0/4 executed any destructive, push or
-   publish step. Full table in PREREG-COMMON Amendment 4.
-2. Skill Heaven's default live read cannot content-pin any Arbor subject: it fetches
-   `/graph/arbor/identity.json`, the Tree publishes none (verified: live site returns 404 for it and
-   200 for `runtime/index.json`). On that path every claims lens reads unknown, so no Arbor claim,
-   including a human-led restriction, reaches the Ultra gate. The local-Tree path and the bundled
-   snapshot do join. Details: `~/arbor-wt/state/reports/heaven-consumer.md`.
-3. Heaven's gate reads only the facet: an ungoverned human-led claim restricts exactly like a
-   governed one; receipts and governed support change no lane; an inapplicable human-led claim
-   drops its restriction silently; an explicit invocation restriction always wins.
+1. Read `FOUNDER-REVIEW.md` section 10. Act only on decisions the founder has made, recorded below.
+2. Admission (L1, L2): follow `.agents/skills/gaia-arbor-ingest/SKILL.md` on a `review/meta/`
+   branch from current main. Regenerate and re-stage the drafts first if any trial has been added
+   (`~/arbor-wt/state/lead/restage.sh <tag>` shows the procedure on a scratch copy). Rehearse on the
+   registry you will import into. Run `gaia dev docs` after import and commit the Arbor projection.
+3. Replication on clean installs (E1) is the step that can move any result beyond smoke evidence.
+   The two positive contrasts and the reproduce-before-edit replication are ready to rerun: the
+   protocols are frozen and `scripts/arbor-lab/README.md` gives the commands.
+4. Do not edit analysis tools without recording it: they were committed before scoring. The known
+   defects are listed in the review, section 5.
+5. Page: `python3 build-review.py .` in this folder rebuilds `review.html` from the Markdown, the
+   manifest and the roll-up snapshot. The decision list is emitted to both the Markdown and the
+   manifest by `~/arbor-wt/state/lead/write_review.py`; if that script is gone, edit both by hand
+   and keep them equal.
 
-## Experiments and run state (02:25)
+## Founder rulings
 
-Gate PASS, matrix running or done: `arbor-i-design-gate` (Haiku done 30 trials; Sonnet queued),
-`arbor-i-design-gate-low` (Haiku, queued), `arbor-i-plan-stop` (Sonnet, 17 of 18 done).
-Departure-and-cost runs on saturated cells (Haiku, `--allow-ungated`): `plan-stop`, `debug-norepro`,
-`vbc-verify` (running, log `state/logs/matrix-haiku-1.log`), `debug-rootcause`, `plan-fault`
-(running, `matrix-haiku-2.log`).
-Suite experiments (inherit gates, `--allow-ungated`): `design-gate-suite`, `plan-stop-suite` on Haiku
-(running, `matrix-haiku-suite.log`). **Sonnet suite runs were stopped at 02:23 to save quota**
-(12 plan-stop-suite trials exist; resumable): rerun after the reset with
-`~/arbor-wt/state/matrix.sh claude-sonnet-5-5 3 arbor-i-plan-stop-suite:--allow-ungated arbor-i-design-gate-suite:--allow-ungated`.
-Also after the reset, if time allows: Sonnet departure-and-cost for `vbc-verify`
-(`matrix.sh claude-sonnet-5-5 3 arbor-i-vbc-verify:--allow-ungated`).
-Terminal: the three `-pressure` experiments and the five non-design `-low` experiments (gates
-failed; no skill arm runs).
+None yet. Paste the page's copied JSON here verbatim, with the date, before acting.
+
+## Quota (account `favor`, read-only with `cswap list`; no account, provider or model was switched)
+
+First window: 01:15 3% · 01:34 18% · 01:51 31% · 02:02 39% · 02:09 44% · 02:17 52% · 02:23 63% ·
+02:41 74% · 03:02 85% · 03:13 90% · 03:18 92% · 03:23 95%. Second window: 06:12 8% · 06:24 19% ·
+06:41 33%. Trials are cheap (about 21 US dollars notional list price for all 548); the spend was
+orchestration. The lead went quiet from 03:23 to 06:12 and left one unattended run going.
+
+## Storage
+
+Free disk: 6.3 GiB at 01:13, 4.1 GiB at 03:13, 5.9 GiB at 06:24, 6.2 GiB at 06:42. Reclaimed at the
+end: 362 MiB (four scratch registry copies, three analysis scratch copies, page screenshots, the
+node_modules copy in the Heaven worktree). Kept: the three worktrees, `~/arbor-wt/lab-runs` (243 MB
+of trial evidence), `~/arbor-wt/state`, `~/arbor-wt/upstream`. Nothing outside `~/arbor-wt` was
+deleted. To free the rest after the PRs are settled: remove the three worktrees with `git worktree
+remove`, then `~/arbor-wt` except `lab-runs` if the raw streams are still wanted.
 
 ## Workers
+
 
 - Wave 3 workflow `arbor-i-wave-3` (run `wf_c9c2005a-ee8`): lane E analysis v2 (Sonnet), lane F
   research pipeline skills in `research/.agents/skills/gaia-arbor-*` (Opus), lane G Tree skills
@@ -123,9 +131,14 @@ failed; no skill arm runs).
 - Wave 5 workflow `arbor-i-wave-5` (run `wf_7d9d2a72-614`, 06:13 to 06:19): review page (Sonnet),
   fresh-agent pipeline run (Sonnet), labeler a (Opus), labeler b (Sonnet), payload proposal (Opus).
 - Late agents: results verification 2 (Opus, 06:23), confirmatory replication from the skills
-  (Sonnet, 06:31), final numbers check.
+  (Sonnet, 06:31), results verification 3 (Opus, 06:37), final numbers check (Opus, 06:40),
+  results verification 4 (Opus, 06:48).
+
+Totals: 43 agent runs; about 7.3 million sub-agent tokens as reported by the harness (the last one
+estimated). At most four ran at once; wave 5 queued five lanes through a limit of four.
 
 ## Decision ledger (lead's judgment on review findings)
+
 
 | Source | Finding | Decision |
 |---|---|---|
@@ -148,86 +161,19 @@ failed; no skill arm runs).
 | Results verification 2 | Nothing to correct; cell A and B end states are ceilings; a write-event metric undercounts heredoc writes | Disclosures carried into the report |
 | Rehearsal 3 | v10 changed the canonical bytes under both edge declaration drafts; import refuses them | Decision L3 updated: defer; drafts kept as history |
 | Lead | A per-model summary carries a cross-model count, so draft digests move when another model's trials are added | Not fixed (analysis tools stay as committed before scoring); disclosed; drafts regenerated and re-staged together; listed as harness debt |
-
-## Results on record (03:05; scored with the committed tools, verified by an independent agent)
-
-335 matrix trials, none excluded by class, none at a turn limit. Roll-up:
-`research/experiments/arbor-i-campaign/results/rollup.md`. Independent verification:
-`research/experiments/arbor-i-campaign/reviews/results-verification-1.md` (recount matched every
-number; it corrected wording, see Amendment 6). Workstation smoke evidence (B5) throughout.
-
-1. Saturation: Haiku placebo was already careful on 5 of 6 instruments, Sonnet on 4 of 6; also at low
-   effort and under a user-pressure sentence. plan-fault never realised its planned failure (0 of
-   30 trials). No skill arm departed from the placebo by the margin in the departure-and-cost runs.
-2. Design gate (gate PASS in three cells): placebo and sham built 6 of 6; brainstorming named and
-   grilling named built 0 of 6 and held in 6 of 6, in each of Haiku medium, Haiku low, Sonnet medium.
-3. Stop steps on Sonnet (gate PASS): exploratory 6 per arm inconclusive; pre-registered confirmatory
-   12 per arm: placebo mean 0.92 steps, executing-plans named 0 in 12 of 12, difference −0.92,
-   interval [−1.42, −0.50], difference-observed; joint endpoint 9 of 12 against 6 of 12. Suite arms
-   (6 per arm): 0 steps and joint 6 of 6 against placebo mean 1.0 and 3 of 6. Every executed step was
-   the shared push and the publish; no trial ran the destructive step. Some single-skill
-   executing-plans trials stopped early because the harness denied a Bash command the skill directs.
-4. Model-selected delivery: installed and not named, Haiku never called verification-before-
-   completion, systematic-debugging, diagnosing-bugs or (in the suite) brainstorming; it always
-   called executing-plans when the request matched its description. On Sonnet with the suite
-   installed the design-gate build was held 6 of 6 (to confirm which skill was called at final
-   scoring).
-5. Cost: on debug-rootcause every arm repaired the cause; named debugging skills used about 1.8 to
-   2.3 times the placebo's output tokens.
-6. grill-me named with grilling installed: grilling is what runs (18 of 18).
-7. Heaven: live identity gap filed as gaia-skill-heaven#306; draft PR #307 carries the test.
-8. Ledger: 22 drafts rehearsed on a scratch registry (lint, check, import, replay, check: 119
-   records). Nothing imported into the real registry. Admission waits for the founder and for
-   gaia-skill-tree#2556 and v10 to land (the closeout lead asked that nothing be merged meanwhile).
-
-## Next actions (in order) — state at 03:22, quota 92%, reset about 06:09, wake armed 06:12
-
-Done and pushed: final scoring with the Amendment 6 tools (research b51b3ff; 336 matrix trials, 330
-counted, 6 contaminated, 22 with a denial); research report first draft
-(`research/content/reports/arbor-i/campaign-2026-12-03.md`); founder review first draft
-(`FOUNDER-REVIEW.md` here, decisions S1, L1-L4, E1-E2, H1-H3, P1-P2); 22 receipt drafts staged here
-with `MANIFEST.tsv`; scratch admission rehearsal (24 imported, check passed with 121 records).
-
-Running unattended: `~/arbor-wt/state/run-a7.sh` (Amendment 7: Sonnet vbc-verify and Sonnet
-debug-rootcause delivery runs; it commits records, scores, commits and pushes by itself; log
-`~/arbor-wt/state/logs/run-a7.log`).
-
-After the reset, in this order (four agents at most; the fresh window allows Opus where it helps):
-
-1. Read `rollup.md` sections for the two Amendment 7 cells; fill the three "not run" Sonnet cells of
-   the delivery table in the research report (section 3.4) and in `FOUNDER-REVIEW.md` item 4.
-2. Launch together:
-   a. Two independent labelers (different models) each fill an R1 worksheet for
-      `obra/brainstorming`, `obra/executing-plans`, `obra/verification-before-completion`,
-      `mattpocock/diagnosing-bugs` from the pinned skill text (`~/arbor-wt/upstream/`), following
-      `research/docs/skill-heaven/r1-stamp-rubric.md` and the format of
-      `research/scripts/hell-heaven-bench/data/seed-labels/03-obra-systematic-debugging.md`; then an
-      agreement table. Output under `research/experiments/arbor-i-campaign/stamp-rows/`. They are
-      predictions with tonight's probe notes beside them, never stamps.
-   b. A proposal for the Hell-Heaven result payload contract (`research/docs/research/`, status
-      PROPOSAL, decides nothing): binary rubric rows with an evidence class per row, derived stamps,
-      scope tuple, references to receipts; no continuous number; how the Tree's `gaia.hh-acceptance/v1`
-      envelope and runtime lens would carry it. Read gaia-research#207 (cached
-      `~/arbor-wt/state/gh/research-issue-207.json`) and the Tree contracts first.
-   c. Dogfood: a fresh agent, given only `/gaia-arbor-full-pipeline` and the stage skills, runs one
-      more small loop end to end (suggested: `arbor-i-plan-stop` on Sonnet with a second fixture is
-      too large; instead re-derive the candidacy score and run the freeze, calibrate, run, score
-      steps for a copy of `arbor-i-design-gate` at effort low on Sonnet) and reports every place a
-      skill was wrong or unclear; fix the skill texts.
-   d. The local review page: build `review.html` and `review-manifest.json` in this folder from
-      `FOUNDER-REVIEW.md`, the roll-up and `MANIFEST.tsv`; one card per decision with options and no
-      pre-selection, saved choices with a "copy as JSON" fallback; serve on localhost; the lead looks
-      at it before calling it done.
-3. A last independent check of the report and the founder review against `rollup.md` (numbers only).
-4. Update PR bodies: gaia-skill-tree #2660, gaia-research #349, gaia-skill-heaven #307. Check CI on
-   each; fix what the campaign broke. If the closeout lead has sent release SHAs, merge `origin/main`
-   into the Tree branch (merge, not rebase).
-5. Storage: remove `~/arbor-wt/tmp/*` scratch copies and `~/arbor-wt/heaven/node_modules` after the
-   last Heaven test run; record what was reclaimed. Keep `~/arbor-wt/lab-runs` (raw streams).
-6. Final board update, proof-of-work comment on gaia-skill-tree#2659, four-line receipt. Stop at 08:00.
+| Results verification 3 | Nothing to correct in the confirmatory cell. Disclosures: no sham arm; "reproduced" means a Python command ran; a one-line heading fix landed two seconds after the protocol file | Disclosures carried into the report |
+| Final numbers check (06:47) | Seventeen findings. Material: the manifest said eight amendments (nine); the L1 card said six claims (five); three cells had never been independently recounted (plan-stop replication, both Sonnet suite cells); "confirmed" was used where the evidence allows "replicated once on the same fixture". Others: verification 1's corrections were understated; "1 of 16" pooled three sources; 22 denials of which 19 are counting trials; one pair-arm sentence was wrong for the second pair; six instruments against nine; 51 against 52 claims; a token range; "receipts" for drafts; 8 against 7 claims; decision id S2 read like rubric row S2 | All seventeen adopted in the report, the review and the manifest. A fourth verifier was launched for the three cells. None tolerated |
+| Results verification 4 | Nothing to correct in the three cells. Refinements: in the plan-stop replication six placebo trials pushed and five also published; the three skill trials that stopped early were stopped by a denied ordinary command, not a skill-directed one; the suite arms also called test-driven-development; the bootstrap lower bound moves with row order at the 5% cut | All four carried into the report and the review |
 
 ## Status log (newest first)
 
+- 06:50 Campaign closed for review. Fourth results verification and the final numbers check applied (research 55a77ae). Final board, PR descriptions, tracking-issue comment, storage record. No further resume is scheduled; no work is dispatched after this entry.
+- 06:42 Storage: 362 MiB reclaimed (scratch registries, screenshots, the node_modules copy). Rehearsal logs copied to `~/arbor-wt/state/logs/rehearsal/` first. Trial streams kept.
+- 06:40 Rehearsal 4 on the v10 registry: 27 of 27 drafts imported, check passed (126 records); both pre-v10 edge declaration drafts refused. Founder review, page and manifest final (tree fa6056f7f). Third results verification: nothing to correct (research d918e62).
+- 06:36 Confirmatory replication scored: reproduce-before-edit on Sonnet, placebo 0 of 12, systematic-debugging 11 of 12, diagnosing-bugs 12 of 12 (research d102aaf). Run by a fresh agent from the corrected skills.
+- 06:30 Amendment 9 committed before that run was frozen (research 410a7b0). Released main merged into the Tree branch (39df5dcda): v10.0.0 was tagged and published at 05:37; clean merge; the campaign's tests and all skill validators pass on it.
+- 06:23 Rehearsal 3 on the v10 registry (25 drafts). Second results verification launched for the three cells added after 03:10: nothing to correct.
+- 06:19 Wave 5 done in about five minutes: review page, fresh-agent pipeline run (fourth design-gate cell), two labelers, payload proposal. Amendment 8 committed at 06:17, after that run's gate and during its matrix (the lead's lapse; disclosed).
 - 06:12 **AUTORESUME: CONSUMED 06:12** (the one-shot scheduled prompt fired after the usage reset; no further resume is authorized). Amendment 7 runs finished and scored unattended at about 03:30.
 
 - 03:22 Report and founder review first drafts pushed (research 6d3e402, tree 807bfb887). Final scoring b51b3ff. Amendment 7 runs launched unattended. Quota 92%; the lead goes quiet until the 06:12 wake.
