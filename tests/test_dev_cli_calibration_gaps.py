@@ -16,6 +16,8 @@ from gaia_cli.commands.dev.calibrate import meta_calibrate_command
 pytestmark = [pytest.mark.integration]
 
 BLOB = "https://github.com/alice/repo/blob/main/skills/s/SKILL.md"
+# META.md 2.4 live-usage gate (founder ruling 2026-12-01): one own live-usage row.
+LIVE = "evidence:\n- type: repo-own\n  source: https://github.com/alice/repo\n"
 
 
 def _registry(tmp_path: Path, slug: str, frontmatter: str) -> str:
@@ -81,7 +83,7 @@ def test_suite_4star_is_judged_by_suite_rules_not_unique_origin(tmp_path, capsys
 
 
 def test_suite_4star_passes_when_grade_a(tmp_path, monkeypatch):
-    root = _registry(tmp_path, "alice/suite", "level: 3★\nsuiteComponents:\n  - alice/a\n")
+    root = _registry(tmp_path, "alice/suite", "level: 3★\nsuiteComponents:\n  - alice/a\n" + LIVE)
     monkeypatch.setattr("gaia_cli.trustMagnitude.computeTrustMagnitude", lambda *a, **kw: 150.0)
     monkeypatch.setattr("gaia_cli.trustMagnitude.computeOverallTrustGradeFromSkill", lambda *a, **kw: "A")
     _calibrate(root, "alice/suite", "4★")
@@ -110,7 +112,7 @@ def test_suite_5star_refused_when_origin_held_by_other_contributor(tmp_path, mon
 
 
 def test_suite_5star_passes_when_proposer_holds_component_origin(tmp_path, monkeypatch):
-    root = _registry(tmp_path, "alice/suite", "level: 4★\nsuiteComponents:\n  - alice/a\n")
+    root = _registry(tmp_path, "alice/suite", "level: 4★\nsuiteComponents:\n  - alice/a\n" + LIVE)
     own = tmp_path / "registry/named/alice"
     (own / "a.md").write_text("---\nid: alice/a\ncontributor: alice\nstatus: named\norigin: true\ngenericSkillRef: ga\nlevel: 2★\n---\n")
     monkeypatch.setattr("gaia_cli.trustMagnitude.computeTrustMagnitude", lambda *a, **kw: 300.0)
