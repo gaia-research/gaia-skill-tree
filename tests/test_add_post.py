@@ -1205,3 +1205,40 @@ def test_hero_flag_is_still_accepted(tmp_path, monkeypatch):
         monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
         monkeypatch.setattr(module.subprocess, "run", _fakeRun([], {"check": ("", 0), "write": ("", 0)}))
         module.main()
+
+
+def test_inject_structured_data_adds_block_once(tmp_path, monkeypatch, capsys):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, ["report", "x", "y"])
+    page = docs / "meta" / "reports" / "2026-12-02-p.html"
+    page.parent.mkdir(parents=True)
+    page.write_text("<html><head><title>T</title></head><body></body></html>\n", encoding="utf-8")
+
+    first = module.injectStructuredData([page, docs / "missing.html"])
+    second = module.injectStructuredData([page])
+
+    assert first == ["docs/meta/reports/2026-12-02-p.html"]
+    assert second == []
+    text = page.read_text(encoding="utf-8")
+    assert text.count('data-injector="gaia-json-ld"') == 1
+    assert "[ok] JSON-LD refreshed on 1 page(s)" in capsys.readouterr().out
+
+
+def test_main_report_gets_json_ld(tmp_path, monkeypatch):
+    module = _load_add_post()
+    docs = _isolatedMain(module, tmp_path, monkeypatch, [])
+    source = tmp_path / "report.md"
+    source.write_text("---\ntitle: Closeout\nsummary: S\n---\n\nBody text.\n", encoding="utf-8")
+    monkeypatch.setattr(
+        "sys.argv",
+        ["add_post.py", "report", "Closeout", "S", "--source", str(source), "--date", "2026-12-02", "--no-hero"],
+    )
+    calls = []
+    monkeypatch.setattr(module.shutil, "which", lambda name: "/usr/bin/node")
+    monkeypatch.setattr(module.subprocess, "run", _fakeRun(calls, {"check": ("", 0), "write": ("", 0)}))
+
+    module.main()
+
+    page = docs / "meta" / "reports" / "2026-12-02-closeout.html"
+    assert page.exists()
+    assert 'data-injector="gaia-json-ld"' in page.read_text(encoding="utf-8")

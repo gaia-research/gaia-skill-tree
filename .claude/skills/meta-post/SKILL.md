@@ -96,6 +96,7 @@ The script will:
 3. Prepend the new post to `docs/meta/posts.json`.
 4. Run `node scripts/atlas/prerender.mjs` (the step `gaia dev docs` uses) and print `[ok] Refreshed N prerendered page(s): ...`. Node is required; without it the post is saved, the script exits 1, and you run `gaia dev docs`.
 5. Patch the legacy `gaia-posts` / `gaia-hero-post` / `gaia-meta-cards` zones only on a page that still carries those markers.
+6. Add the JSON-LD block (`scripts/injectJsonLd.py`, the step `gaia dev docs` uses) to the new report page and the refreshed pages, and print `[ok] JSON-LD refreshed on N page(s)`. A page without it fails `tests/test_seo.py` and `build_docs.py --check`.
 
 ### Step 3 — (Optional) Add Chart.js timeline data
 

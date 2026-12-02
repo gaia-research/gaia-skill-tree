@@ -29,6 +29,7 @@ the script exits 1 telling you to run `gaia dev docs`.
 
 import argparse
 import html
+import importlib.util
 import json
 import re
 import shutil
@@ -163,6 +164,30 @@ def refreshPages() -> list[str]:
         + (f": {', '.join(stale)}" if stale else " (already current)")
     )
     return stale
+
+
+def injectStructuredData(pages: list[Path]) -> list[str]:
+    """Add or refresh the JSON-LD block on the given docs pages; return those that changed.
+
+    Uses the same injector as scripts/build_docs.py (build_jsonld), limited to the
+    pages this post wrote or refreshed, so a new report never ships without its
+    structured data (tests/test_seo.py, `build_docs.py --check`).
+    """
+    spec = importlib.util.spec_from_file_location(
+        "injectJsonLd", Path(__file__).resolve().parent / "injectJsonLd.py"
+    )
+    injector = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(injector)
+    injector.DOCS_DIR = ROOT / "docs"
+    changed = []
+    for page in pages:
+        if page.is_file() and injector.inject_file(page, check=False):
+            changed.append(page.relative_to(ROOT).as_posix())
+    print(
+        f"  [ok] JSON-LD refreshed on {len(changed)} page(s)"
+        + (f": {', '.join(changed)}" if changed else " (already current)")
+    )
+    return changed
 
 
 # ---------------------------------------------------------------------------
@@ -1207,10 +1232,15 @@ def main() -> None:
     patch_index(posts, hero_url=hero_url, hero_label=hero_label)
     patch_meta_html(posts)
     try:
-        refreshPages()
+        stale = refreshPages()
     except PrerenderError as err:
         print(f"  [error] {err}", file=sys.stderr)
         sys.exit(1)
+    pages = [ROOT / rel for rel in stale]
+    url = post.get("url", "")
+    if url.endswith(".html") and not url.startswith(("http://", "https://")):
+        pages.insert(0, ROOT / "docs" / url)
+    injectStructuredData(pages)
     print(f"\n[done] Post id: {post['id']}\n")
 
 
