@@ -1,0 +1,182 @@
+[
+ {
+  "check": "A1 no call key appears twice (h,key)",
+  "ok": true,
+  "detail": "56670 rows, 56670 distinct keys, 0 duplicates"
+ },
+ {
+  "check": "A1b no call key appears twice (key alone)",
+  "ok": true,
+  "detail": "0 duplicates"
+ },
+ {
+  "check": "A2 totals.rows ledger == aggregates",
+  "ok": true,
+  "detail": "56670 vs 56670"
+ },
+ {
+  "check": "A2 totals.calls ledger == aggregates",
+  "ok": true,
+  "detail": "68893 vs 68893"
+ },
+ {
+  "check": "A2 totals.input ledger == aggregates",
+  "ok": true,
+  "detail": "227377026 vs 227377026"
+ },
+ {
+  "check": "A2 totals.output ledger == aggregates",
+  "ok": true,
+  "detail": "54776189 vs 54776189"
+ },
+ {
+  "check": "A2 totals.cache_read ledger == aggregates",
+  "ok": true,
+  "detail": "11817340814 vs 11817340814"
+ },
+ {
+  "check": "A2 totals.cache_write_5m ledger == aggregates",
+  "ok": true,
+  "detail": "128210711 vs 128210711"
+ },
+ {
+  "check": "A2 totals.cache_write_1h ledger == aggregates",
+  "ok": true,
+  "detail": "47285947 vs 47285947"
+ },
+ {
+  "check": "A2 totals.usd_public ledger == aggregates",
+  "ok": true,
+  "detail": "3665.3730 vs 3665.3730"
+ },
+ {
+  "check": "A2 totals.usd_harness ledger == aggregates",
+  "ok": true,
+  "detail": "433.2008 vs 433.2008"
+ },
+ {
+  "check": "A3 by cls ledger == aggregates.by_class",
+  "ok": true,
+  "detail": "5 groups; mismatches=[] extra=[]"
+ },
+ {
+  "check": "A3 by h ledger == aggregates.by_harness",
+  "ok": true,
+  "detail": "4 groups; mismatches=[] extra=[]"
+ },
+ {
+  "check": "A3 by bk ledger == aggregates.by_time_bucket",
+  "ok": true,
+  "detail": "3 groups; mismatches=[] extra=[]"
+ },
+ {
+  "check": "A3 by harness|model ledger == aggregates.by_model",
+  "ok": true,
+  "detail": "27 groups; mismatches=[]"
+ },
+ {
+  "check": "A3 campaign-core by workstream ledger == aggregates",
+  "ok": true,
+  "detail": "14 workstreams, mismatches=[]"
+ },
+ {
+  "check": "A3 by UTC date ledger == aggregates",
+  "ok": true,
+  "detail": "28 dates, mismatches=[]"
+ },
+ {
+  "check": "A4 class calls sum to grand total",
+  "ok": true,
+  "detail": "68893 vs 68893"
+ },
+ {
+  "check": "A4 bucket calls sum to grand total",
+  "ok": true,
+  "detail": "68893 vs 68893"
+ },
+ {
+  "check": "A4 harness calls sum to grand total",
+  "ok": true,
+  "detail": "68893 vs 68893"
+ },
+ {
+  "check": "A5 no ledger row before window start",
+  "ok": true,
+  "detail": "0 rows before 2026-11-01T00:00:00"
+ },
+ {
+  "check": "B-claude 8cc04514 (main checkout other-EPIC branch with subagents)",
+  "ok": true,
+  "detail": "files=7 independent calls=403 ledger calls=403; tokens in/out/cr/cw5/cw1 independent=[860, 334175, 99035185, 855005, 1074524] ledger=[860, 334175, 99035185, 855005, 1074524]"
+ },
+ {
+  "check": "B-claude 8cc04514 priced rows",
+  "ok": true,
+  "detail": "403 of 403 rows priced, usd=20.3211"
+ },
+ {
+  "check": "B-claude 4628a813 (Atlas P1-WEB-ATLAS)",
+  "ok": true,
+  "detail": "files=1 independent calls=808 ledger calls=808; tokens in/out/cr/cw5/cw1 independent=[1688, 847269, 384515747, 0, 2294433] ledger=[1688, 847269, 384515747, 0, 2294433]"
+ },
+ {
+  "check": "B-claude 4628a813 priced rows",
+  "ok": true,
+  "detail": "808 of 808 rows priced, usd=147.5183"
+ },
+ {
+  "check": "B-claude 2e4630ba (Rive lane)",
+  "ok": true,
+  "detail": "files=1 independent calls=220 ledger calls=220; tokens in/out/cr/cw5/cw1 independent=[470, 145352, 35364180, 0, 974536] ledger=[470, 145352, 35364180, 0, 974536]"
+ },
+ {
+  "check": "B-claude 2e4630ba priced rows",
+  "ok": true,
+  "detail": "220 of 220 rows priced, usd=17.7780"
+ },
+ {
+  "check": "B-claude 4b0126c5 (Motion lane (extra))",
+  "ok": true,
+  "detail": "files=4 independent calls=238 ledger calls=238; tokens in/out/cr/cw5/cw1 independent=[538, 344157, 38797710, 907480, 748602] ledger=[538, 344157, 38797710, 907480, 748602]"
+ },
+ {
+  "check": "B-claude 4b0126c5 priced rows",
+  "ok": true,
+  "detail": "238 of 238 rows priced, usd=30.8842"
+ },
+ {
+  "check": "B-pi P1-WEB main assistant messages",
+  "ok": true,
+  "detail": "independent n=624 in/out/cr=(1642036, 197604, 129751296) cost=25.706013; ledger n=624 in/out/cr=(1642036, 197604, 129751296) cost=25.706013"
+ },
+ {
+  "check": "B-pi P1-WEB children set equal",
+  "ok": true,
+  "detail": "independent children=27 ledger child ids=27 (toolResults with results=38)"
+ },
+ {
+  "check": "B-pi P1-WEB children cost (independent run split vs ledger run rows)",
+  "ok": true,
+  "detail": "independent runs=29 cost=5.7165; ledger run rows=29 cost=5.7165"
+ },
+ {
+  "check": "B-pi P1-WEB digest-tail rows (independent digest minus snapshot vs ledger tail rows)",
+  "ok": true,
+  "detail": "independent tail children=['01a2172e-4663'] cost=0.6711; ledger tail rows=1 cost=0.6711"
+ },
+ {
+  "check": "B-pi P1-WEB run rows + tail rows equal the digest sum (children with digests)",
+  "ok": true,
+  "detail": "ledger run+tail=6.3876; digest sum=6.3876"
+ },
+ {
+  "check": "B-agy E-COND 9cea37d5 python recount",
+  "ok": true,
+  "detail": "independent steps=124 in/out/cr=(3167751, 162227, 22695064); ledger rows=124 in/out/cr=(3167751, 162227, 22695064)"
+ },
+ {
+  "check": "B-agy E-COND 9cea37d5 jq recount (second implementation)",
+  "ok": true,
+  "detail": "jq steps,in,out,cr=(124, 3167751, 162227, 22695064) ledger=(124, 3167751, 162227, 22695064)"
+ }
+]

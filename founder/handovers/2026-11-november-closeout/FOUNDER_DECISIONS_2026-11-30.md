@@ -30,7 +30,7 @@ DEF-5 · Standby Cloudflare Worker gaia-skill-tree-backup
 Routes removed; Worker kept (workers.dev only, frozen snapshot of main cdc9c32ad). Runbook: founder/SITE_FAILOVER_RUNBOOK.md. Options: keep — keep as standby · delete — remove it Choice: Note:
 easy keep
 DEF-6 · Repo git identity
-Local repo identity is still milim-gaia (set during suspension); pushes go as mbtiongson1. Options: founder — switch back to your identity · keep — leave milim-gaia Choice: Note:
+Local repo identity is still milim-gaia [set on 2026-11-28]; pushes go as mbtiongson1. Options: founder — switch back to your identity · keep — leave milim-gaia Choice: Note:
 Bring back mbtiongson1. Milim-gaia is a bot identity for routine bot account pushes.
 Part B — Phase II hold verdicts
 Stored vs published rank discrepancies (5)

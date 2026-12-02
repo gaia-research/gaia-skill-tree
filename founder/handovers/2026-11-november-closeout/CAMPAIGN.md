@@ -96,43 +96,43 @@ Workflow `wf_dfef632a-f92` result (20:23, Lead-checked): spec at `~/gaia-archive
 
 Terra r1 on `infra/upstream-change-sensor` (20:25): FAIL (review: `~/gaia-archive/november-closeout-2026-11/reviews/upstream-trace-terra-r1.md`). Lead decision ledger: P1 negated succession ("never/not actually replaced by") → fix; P1 removal concluded without same-repo same-name search and with failed search read as negative → fix (failed search = unobserved, not removed); P1 probe clock keyed only by skill id → fix (key by id + URL + failure kind); P2 transfer "proven" without repo-id comparison on first run → fix (no stored id = hold, never auto); P2 retries bypass request budget → fix (count every HTTP attempt). One fix round (in-harness Opus high, same local worktree, no push), then Terra r2; no further loops.
 
-Auth (20:25): `gh` keyring token for mbtiongson1 is invalid ("gh auth refresh -h github.com" needed by the founder). SSH authenticates as mbtiongson1, so the Lead pushes the campaign branch over SSH (same identity). The Lead does not switch `gh` to the other logged-in account (nova-gaia). `gh` reads (PR/CI checks) are unavailable until the founder refreshes.
+Auth (20:25): the `gh` token for the pushing account is invalid (a founder-side refresh is needed). SSH still authenticates as the same identity, so the Lead pushes the campaign branch over SSH and does not switch `gh` to any other account. `gh` reads (PR/CI checks) are unavailable until the founder refreshes.
 
 Fix round 1 (21:28): head `6f95a5f32`, Lead verified (scope, 39 trace tests, ruff). Terra r2 (21:29, final round): FAIL (`reviews/upstream-trace-terra-r2.md`); r1 #1, #3, #5 closed. Lead decision ledger (no r3): #4 not closed (first-seen id taken from the redirect destination would let a later run auto-propose an unproven transfer) → fix: only an id recorded while the old full_name resolved without redirect can prove a transfer, else always hold; #2 residual (404 on a cross-repo search hit read as definite non-candidate) → fix: unknown, never concludes removal; new P2 (one match from an incomplete move scan presented as destination) → fix: ambiguous candidate when moveStatus incomplete. Final small fix by the same agent; Lead verifies the diff and tests; no further review loop.
 
 Final fix (21:32): head `0ecf190f1` on LOCAL `infra/upstream-change-sensor` (worktree `.claude/worktrees/wf_dfef632a-f92-2`). Lead verified: scope (trace modules, tests, watcher doc only), 41 trace tests pass, ruff clean, `storedRepoId` accepts only a pre-redirect id (repeated redirects stay hold). Agent reports tests/upstream_watcher 1181 passed, 2 skipped. Backup bundle: `~/gaia-archive/november-closeout-2026-11/infra-upstream-change-sensor-0ecf190f1.bundle`. Not pushed. Landing decided by the founder in the learnings phase; live Jev not approved.
 
-## URGENT 2026-11-28 ~21:50 PST — founder message (verbatim)
+## URGENT 2026-11-28 ~21:50 PST — founder message (redacted 2026-12-02)
 
-"Hmm. We have an urgent issue, and I believe this is something we did on our end. mbtiongson1 is suspended for "suspicious activity" in github. Research on what this may be. I won't need to appeal, lets set up my milim-gaia account instead as backup. But I do need you to dispatch a scout to research about this and check my email if available"
+[redacted 2026-12-02] Subject: a GitHub access incident affecting the organisation; the founder asked for a read-only scout to research it. The founder's words are kept in the private campaign archive, not in this repository (see "Founder answer 2026-12-02 — private details in the campaign records").
 
-Lead (21:51): all Lead-side GitHub activity stopped (no sensor, trace or gh calls running; the idle Pi slot has no GitHub task). This entry is committed locally only; the campaign branch cannot be pushed while the pushing account is suspended. Activity timeline for the scout: gh token first reported invalid at ~20:25 PST; refreshed by the founder ~21:25; invalid again at 21:51. Heavy automated read traffic in the preceding hours from this machine: upstream sensor and identity enrichment (~1,000+ REST calls incl. repeated code-search calls, 18:00–19:00), workflow build agent live dry runs (~900 requests + code search, 19:32–20:23), fix agent (gh 401 → ~127 unauthenticated raw.githubusercontent.com downloads, ~21:2x), several Terra/pi reviews, plus a second gh account (nova-gaia) logged in on the same machine.
+Lead (21:51): all Lead-side GitHub activity stopped (no sensor, trace or gh calls running; the idle Pi slot has no GitHub task). This entry was committed locally only until access returned. [redacted 2026-12-02] (activity timeline).
 
-Scout report (read-only; 22:0x): most likely trigger = the scraper-shaped automated bursts with the personal token (agent live dry runs 19:32–20:23 ending two minutes before the token failed; the 18:00–19:00 crawl of ~80 third-party repos with sustained search/code near its 10/min limit and retries after rate limiting), compounded by concurrent agent sessions sharing one token (ToS §H "You may not share API tokens to exceed GitHub's rate limitations"). The refresh-then-invalid pattern indicates an account-level action. Email could not be checked (the Gmail connector failed auth). ToS §B.3: "One person or legal entity may maintain no more than one free Account" (+ one machine account used "exclusively for performing automated tasks"); using milim-gaia or nova-gaia as a backup for the founder's own work carries real risk of linked suspension. Appeal path: https://support.github.com/contact/reinstatement (up to six months; decided by humans). Lead: milim-gaia not set up; awaiting founder decision. All GitHub automation on this machine stays stopped.
+Scout report (read-only; 22:0x): [redacted 2026-12-02]; kept in the private campaign archive. Operational outcome kept in force: agents make no bulk GitHub API calls on the personal token (no sweeps, no looping code search, no parallel agents on one token; clone instead, serial requests only).
 
-## Founder decision 2026-11-28 ~22:00 PST (verbatim)
+## Founder decision 2026-11-28 ~22:00 PST (redacted 2026-12-02)
 
-"Ok I'm setting up the appeal. Draft me one. In the meantime, use milim-gaia not to do bulk activity, but to at least get the gaiaskilltree.com site up in the gaia-research repo. No API sweeps, have it disable all "suspicious" workflows before the deploy. This is a separate pr to fix the website only. Subagent."
+[redacted 2026-12-02] Operational content kept: restore gaiaskilltree.com through a separate, website-only route; no bulk activity and no API sweeps; disable bulk-read workflows before any deploy; hand it to a subagent.
 
-Lead finding (22:02): the gaia-research org, its repo and Pages all return 404 publicly (org hidden/suspended with its owner), so a milim-gaia PR cannot restore the site. Domain DNS is on Cloudflare; local wrangler login exists. Appeal draft: `~/gaia-archive/november-closeout-2026-11/github-appeal-draft-2026-11-28.md`.
+Lead finding (22:02): the gaia-research org, its repo and Pages all return 404 publicly, so a pull request cannot restore the site. Domain DNS is on Cloudflare; local wrangler login exists.
 
-## Founder decision 2026-11-28 ~22:06 PST (verbatim, answer to the Lead's route question)
+## Founder decision 2026-11-28 ~22:06 PST (answer to the Lead's route question; one clause redacted 2026-12-02)
 
-"Cloudflare from main, but make this the backup. Keep it frozen until mbtiongson1 is reinstated."
+"Cloudflare from main, but make this the backup. Keep it frozen until [GitHub access is restored]."
 
-Lead plan: a subagent deploys main's `docs/` at `cdc9c32ad` (what was live) with local wrangler to a SEPARATE Worker `gaia-skill-tree-backup` (temp config outside the repo; the preview Worker is untouched), routed for gaiaskilltree.com/* and www.gaiaskilltree.com/*. No GitHub calls, no repo change. Frozen: no redeploys until mbtiongson1 is reinstated; then the routes are removed and Pages resumes.
+Lead plan: a subagent deploys main's `docs/` at `cdc9c32ad` (what was live) with local wrangler to a SEPARATE Worker `gaia-skill-tree-backup` (temp config outside the repo; the preview Worker is untouched), routed for gaiaskilltree.com/* and www.gaiaskilltree.com/*. No GitHub calls, no repo change. Frozen: no redeploys until GitHub access is restored; then the routes are removed and Pages resumes.
 
-- 22:12 gaiaskilltree.com restored as a FROZEN BACKUP: Cloudflare Worker `gaia-skill-tree-backup` serving main `cdc9c32ad` docs/ (3192 files; deployment `02de4e68-de9d-4401-a169-569bdc9c2249`, wrangler 4.95.0), Worker routes `gaiaskilltree.com/*` and `www.gaiaskilltree.com/*`; no DNS, zone-setting or repo change; no GitHub calls. Lead verified: /, /about, /named/, /graph/, gstack.png all 200; homepage rendered, 0 page errors. Differences from Pages: `.html` URLs 307 to extensionless paths; www serves directly. Receipt and rollback: `~/gaia-archive/november-closeout-2026-11/cloudflare-backup-receipt.md` (on reinstatement: `npx wrangler@4.95.0 delete --name gaia-skill-tree-backup`, purge cache). Frozen: no redeploys until mbtiongson1 is reinstated.
+- 22:12 gaiaskilltree.com restored as a FROZEN BACKUP: Cloudflare Worker `gaia-skill-tree-backup` serving main `cdc9c32ad` docs/ (3192 files; deployment `02de4e68-de9d-4401-a169-569bdc9c2249`, wrangler 4.95.0), Worker routes `gaiaskilltree.com/*` and `www.gaiaskilltree.com/*`; no DNS, zone-setting or repo change; no GitHub calls. Lead verified: /, /about, /named/, /graph/, gstack.png all 200; homepage rendered, 0 page errors. Differences from Pages: `.html` URLs 307 to extensionless paths; www serves directly. Receipt and rollback: `~/gaia-archive/november-closeout-2026-11/cloudflare-backup-receipt.md` (when access returns: `npx wrangler@4.95.0 delete --name gaia-skill-tree-backup`, purge cache). Frozen: no redeploys until GitHub access is restored.
 
-## Founder decision 2026-11-28 ~22:14 PST (verbatim)
+## Founder decision 2026-11-28 ~22:14 PST (redacted 2026-12-02)
 
-"Good. Now we are only going to work locally without gh CLI until further notice. Commits will be done by milim-gaia, not to circumvent github, but to at least have us locally working on something. If mbtiongson1 work can be done locally, then we do so. Git identity can be milim-gaia. Do the minimal thing just to get us to start working in the assumption that this is fair. To be honest, these free accounts are technically for very lightweight bots and automations, and they are meant for visibility purposes of automations and other activity in other environments. I've sent the appeal already. Next step is doing our tasks as is, and wait for my verdicts on the current skills. Anything that requires API are deferred until our account is reinstated."
+[redacted 2026-12-02] Operational content kept: work locally without the gh CLI until further notice; commits may be made under a local-only bot git identity; work that can be done locally continues; anything that needs the GitHub API is deferred until access is restored; carry on with the current tasks and wait for the founder's verdicts on the current skills.
 
-Lead (minimal setup): local-only git identity `milim-gaia` set in the repo's local config (shared by its worktrees); no global config change, no gh CLI, no pushes, no GitHub API. Deferred until reinstatement: all pushes, PRs, CI reads, the post-2026-12-01 seal, the release, and the Cloudflare rollback.
+Lead (minimal setup): a local-only bot git identity set in the repo's local config (shared by its worktrees); no global config change, no gh CLI, no pushes, no GitHub API. Deferred until access returned: all pushes, PRs, CI reads, the post-2026-12-01 seal, the release, and the Cloudflare rollback.
 
-**2026-11-29 ~11:05 PST — Founder directive (relayed verbatim by the Unraid git-failover pane at the founder's request):**
+**2026-11-29 ~11:05 PST — Founder directive (relayed verbatim by another session at the founder's request; one sentence redacted 2026-12-02):**
 
-"GitHub access appears restored. The GitHub connector successfully authenticated as `mbtiongson1` and verified private-repository permissions. GitHub `origin` remains our primary remote. Unraid will be maintained separately as a standby backup. You may resume GitHub-related repository operations within your previously authorized task scope after a single controlled authentication and push preflight. Push committed work to GitHub when safe, prioritizing preservation of existing local commits and branches. Do not perform mass API requests, automated repository-wide reconciliation, or aggressive retry loops. Do not interpret this authorization as permission to merge PRs, deploy production, or expand the original task scope. Report any remaining GitHub authentication or permission errors immediately."
+"GitHub access appears restored. The GitHub connector successfully authenticated as `mbtiongson1` and verified private-repository permissions. GitHub `origin` remains our primary remote. [One sentence about a private standby backup redacted.] You may resume GitHub-related repository operations within your previously authorized task scope after a single controlled authentication and push preflight. Push committed work to GitHub when safe, prioritizing preservation of existing local commits and branches. Do not perform mass API requests, automated repository-wide reconciliation, or aggressive retry loops. Do not interpret this authorization as permission to merge PRs, deploy production, or expand the original task scope. Report any remaining GitHub authentication or permission errors immediately."
 
 Lead (11:06–11:08 PST): one `gh auth status` (active account mbtiongson1), one `git push --dry-run` (fast-forward `ef8d08986..acc4c7ff8`), then one normal push of this branch. No errors, no force, no merges, no deploys. Still frozen pending founder word: the Cloudflare backup (rollback is a deploy action), the local `infra/upstream-change-sensor` branch (bundled), #2556, the release.
 
@@ -181,7 +181,7 @@ Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-w
 |---|---|---|---|---|
 | C0 campaign record | this commit | #2529 (open, living record) | current | — |
 | P1-SKILL #2485 | `ddc67eaee` | #2530 **merged** → cosmetics `cc3af2b2d` | done | closes on cosmetics → main |
-| P1-WEB #2528 | `c6399b8ad` (`design/nov26-web`) | #2532 draft | shell + search + imported A1/A2/A5 done; homepage partial (`b90cdb61f` WIP) | **needs founder seat decision** (Pi Antigravity provider disabled for ToS). Then: finish Home, remaining inventory, evidence matrix, Terra review, preview. Resume point in `lanes/P1-WEB.md` on that branch. |
+| P1-WEB #2528 | `c6399b8ad` (`design/nov26-web`) | #2532 draft | shell + search + imported A1/A2/A5 done; homepage partial (`b90cdb61f` WIP) | **needs founder seat decision** (Pi Antigravity provider unavailable). Then: finish Home, remaining inventory, evidence matrix, Terra review, preview. Resume point in `lanes/P1-WEB.md` on that branch. |
 | P1-DOCS #2484 | `f400bdaa5` (`docs/website-design-intent`) | none yet | Waves 1–4 reviewed by Neon; Wave 5 drafts preserved unreviewed (ARBOR-WEATHER 81 lines, below the 120 floor) | after Agy reset: Neon reviews Wave 5, writes MOTION-AND-ACCESS, ASSET-REGISTER, DESIGN.md section, gates, PR, Terra |
 | E-COND #2194 | `9d90b4acd` (`infra/gaia-monthly-closeout-2194`) | none yet | first pass `82e8c47b9`; Terra CHANGES REQUESTED (8); fix pass preserved unreviewed | after Agy reset: verify fix pass against the 8 findings, tests, independent Terra re-review, PR |
 | P1-ART A3 #2482 | gaia-research `76d640b` | gaia-research #343 (+ handoff PR #2531, stale BLOCKED text) | Terra FAIL: beam angles 180° off the prototype slits | **ready-for-review → handoff merged.** gaia-research #343 rewritten PNG-free @ `d314eec` (Lead verified: 0 `.png` objects on the branch, WebP `d5e2ff18…` unchanged, master `ee1127fe…` in gitignored `assets/workbench/masters/`; Terra PASS https://github.com/gaia-research/gaia-research/pull/343#issuecomment-7198636676). Backup **done** 2026-11-27 after the founder reconnected rclone: private archive Drive file `1Ntv4B3f1LZPzMNq147K8XzpQFWL3k66e`, re-download SHA-256 matches `ee1127fe…`. Canonical skill PR gaia-research #344 @ `19e62d0` (`.agents` + `.pi` copies, to `main`, founder-gated). Handoff PR #2534 merged → cosmetics `55a95ef92`. Agy slot now free |
@@ -189,9 +189,9 @@ Nothing is dispatched. No monitor or wake timer is armed. Herdr agents `nov-pi-w
 | P1-RIVE #2483 | — | — | on hold (Opus-only, founder) | founder frees an Opus agent |
 | Phase II / III | — | — | Phase II **dispatched** 2026-11-27 (lane P2-META); Phase III not started | see lane ledger |
 
-Capacity at pause: Agy CLI (Neon and Hydrogen) at "Individual quota reached", reset ~21:30 PST 2026-11-26. Pi `antigravity` provider: account disabled for ToS (appeal is the founder's). Codex (Pi lead Sol, `reviewer` Terra): ~61% used per Pi statusline.
+Capacity at pause: Agy CLI (Neon and Hydrogen) at "Individual quota reached", reset ~21:30 PST 2026-11-26. Pi `antigravity` provider: unavailable (access denied at the provider; the founder's to resolve). Codex (Pi lead Sol, `reviewer` Terra): ~61% used per Pi statusline.
 
-Open founder decisions: (1) P1-WEB executor seat — Lead recommends the Pi lead (Sol) implementing directly on Codex; alternatives: Hydrogen via the Agy CLI, or pause until the appeal; (2) whether the Agy CLI account is the one under the ToS action; (3) where the A3 master lives (committed 9 MB PNG in gaia-research vs Drive, as #338 did); (4) canonical gaia-research image skill still lists Nano Banana 2 as unauthorized.
+Open founder decisions: (1) P1-WEB executor seat — Lead recommends the Pi lead (Sol) implementing directly on Codex; alternatives: Hydrogen via the Agy CLI, or pause until provider access is resolved; (2) which account the provider denial applies to; (3) where the A3 master lives (committed 9 MB PNG in gaia-research vs Drive, as #338 did); (4) canonical gaia-research image skill still lists Nano Banana 2 as unauthorized.
 
 To resume: `/gaia-orchestrator`, read this section, `git fetch`, check each lane's SHA above against its remote, then re-prompt the idle Herdr agent for the lane with its brief plus the resume step. Re-arm the lane monitor.
 
@@ -297,12 +297,12 @@ Lead reading, applied:
 
 **2026-11-27 ~00:35 PST, in session, after a side-agent note that the A3 9 MB PNG master was committed twice on gaia-research #343:**
 
-> /gaia-image-production requires webp for png assets. All should go through here to minimize repo size. PNG should go to workbenches locally, backed up frequently either to google drive rclone or unraid.
+> /gaia-image-production requires webp for png assets. All should go through here to minimize repo size. PNG should go to workbenches locally, backed up frequently either to google drive rclone or [the private backup server].
 
 Lead reading, applied:
-- **Only WebP enters git.** PNG masters live in the gitignored local workbench (`assets/workbench/`) and are backed up to Google Drive (rclone) or Unraid, with SHA-256 recorded in the ledger notes (the #338 pattern). This holds in both repos and for every lane.
+- **Only WebP enters git.** PNG masters live in the gitignored local workbench (`assets/workbench/`) and are backed up to Google Drive (rclone) or the private backup server, with SHA-256 recorded in the ledger notes (the #338 pattern). This holds in both repos and for every lane.
 - **#343 is rewritten before it merges** so no commit on it carries a PNG (both the original and the rotated 9 MB masters leave the branch history). The WebP bytes and the master bytes do not change, only where the master lives; Terra gets a short re-check of the new head.
-- **Backup route at the time of the ruling:** the rclone `Gdrive:` remote's token is expired (`invalid_grant`; `rclone config reconnect Gdrive:` is interactive, the founder's to run). Agy's Unraid gate identity is Tier 0 (read-only). Until one route is open the master stays in the local workbench, with its hash recorded.
+- **Backup route at the time of the ruling:** the rclone `Gdrive:` remote's token is expired (`invalid_grant`; `rclone config reconnect Gdrive:` is interactive, the founder's to run). Agy's identity on the private backup server is read-only. Until one route is open the master stays in the local workbench, with its hash recorded.
 - **Canonical skill text conflicts:** gaia-research `main` `.agents/skills/gaia-image-production/SKILL.md` (last changed `09595d7`) still says "Approved/generated masters: `assets/generated/`". A small gaia-research PR to encode this ruling is queued, ready and unmerged for the founder.
 - **Checked on the Skill Tree side:** `design/nov26-web` adds no PNG or JPEG.
 
@@ -346,14 +346,14 @@ Lead reading, applied:
 
 **2026-11-27 ~16:45 PST, in session:**
 
-> Hello I'm back. Wrap up the Pi team now, we are changing rosters. Rive logged in, not sure where the export thing you needed is but this is it, I renamed it . /Users/marcotiongson/Documents/lens-glyph.riv . New roster: in-harness Opus, Sonnet, and Haiku for normal tasks. Prefer the most economical options. Opus rive will still run, Pi will be wrapped up then decommisioned. Pi-reviewer will still be our go-to reviewer. New: herdr pane ->  Fable 5.2 High with /rc and /rename now allowed to work on blender assets. Fable plans and leads, and Opus/Sonnet are available in its disposal.. Be careful with RAM, we are very low. Do move files and back up to /unraid-ssh if we do need space, just be organized. I opened Blender, try Blender MCP to preflight. Required for subagents is a deliberate effort setting, mostly medium but increase as you need. agy hydrogen agents are allowed for long running "routine" tasks so you can delegate ownership to them without using precious Opus or orchestrator tokens. You may technically continue the agy lanes, but you cannot dispatch Neon leads anymore--only hydrogen solos. New task: gaia-skill-tree security pr is now also in your hands. Merge anytime to dev branch, or queue in the end if you want. If pi-reviewer is gone, switch pi-reviewer to "openai" provider. Otherwise, use /code-review. Now these are very operational requests, but keep in mind the main goal which is the November Closeout. If you need anything from me, let me know -- especially if we might have lost some instructions along the way since we compact a lot.
+> Hello I'm back. Wrap up the Pi team now, we are changing rosters. Rive logged in, not sure where the export thing you needed is but this is it, I renamed it . /Users/marcotiongson/Documents/lens-glyph.riv . New roster: in-harness Opus, Sonnet, and Haiku for normal tasks. Prefer the most economical options. Opus rive will still run, Pi will be wrapped up then decommisioned. Pi-reviewer will still be our go-to reviewer. New: herdr pane ->  Fable 5.2 High with /rc and /rename now allowed to work on blender assets. Fable plans and leads, and Opus/Sonnet are available in its disposal.. Be careful with RAM, we are very low. Do move files and back up to [the private backup server] if we do need space, just be organized. I opened Blender, try Blender MCP to preflight. Required for subagents is a deliberate effort setting, mostly medium but increase as you need. agy hydrogen agents are allowed for long running "routine" tasks so you can delegate ownership to them without using precious Opus or orchestrator tokens. You may technically continue the agy lanes, but you cannot dispatch Neon leads anymore--only hydrogen solos. New task: gaia-skill-tree security pr is now also in your hands. Merge anytime to dev branch, or queue in the end if you want. If pi-reviewer is gone, switch pi-reviewer to "openai" provider. Otherwise, use /code-review. Now these are very operational requests, but keep in mind the main goal which is the November Closeout. If you need anything from me, let me know -- especially if we might have lost some instructions along the way since we compact a lot.
 
 Lead reading, applied:
 - **Roster change.** The Pi team is wrapped up (lead quit, session archived) and decommissioned as an implementation team. Implementation now runs on in-harness Claude subagents (Haiku, Sonnet, Opus), cheapest model that fits, each dispatched with an explicit effort setting (medium by default). Agy: Hydrogen solos only, for long-running routine work the Lead hands over whole; no Neon leads. This supersedes the 2026-11-26 roster table for the rest of the campaign.
 - **Review seat unchanged:** Pi `reviewer` (Terra) stays the independent verifier, run as `pi --model openai-codex/gpt-6.1-terra`; if that provider is gone, `pi --model openai/gpt-6.1-terra`; if neither answers, `/code-review`.
 - **P1-RIVE resumes:** `rive login` done; the founder's runtime export is `~/Documents/lens-glyph.riv`.
 - **P1-MOTION (Blender, #2463) gets its own lead:** a Claude Code session on Fable 5.2, High effort, in a Herdr pane, with `/rc` and `/rename` allowed. It plans and leads and may use Opus or Sonnet subagents. The Lead preflights the Blender MCP first.
-- **RAM is low:** keep few sessions open; move bulky files to the Unraid server (organized, recorded) if space is needed.
+- **RAM is low:** keep few sessions open; move bulky files to the private backup server (organized, recorded) if space is needed.
 - **Security PR** joins the campaign under the Lead: merge to the integration branch at any point, or queue it for the end.
 
 **2026-11-27 ~17:00 PST, in session:**
@@ -413,26 +413,26 @@ Lead reading, applied: the founder lifts the mission's "do not take over" bounda
 
 **2026-11-27 ~23:55 PST, in session:**
 
-> Clear our ram if we don't need blender and rive, quit them safely (saving files of course). Quick backup as well of our work if needed in /unraid-ssh especially on uncommited assets and masters
+> Clear our ram if we don't need blender and rive, quit them safely (saving files of course). Quick backup as well of our work if needed in [the private backup server] especially on uncommited assets and masters
 
 Lead reading, applied (receipts):
 - **Blender app:** open file `/tmp/nov-motion/work/arbor-states.blend` was saved (not dirty) and is byte-identical to the archived master `motion/masters/arbor-states.blend`; the whole `/tmp/nov-motion` scratch was copied to `motion/scratch-snapshot-20261128/` before quitting. **Rive app** quit (files live in the Rive cloud workspace). Free memory went from 34% to 53%.
 - **Sessions closed and archived:** `nov-rive` (`2e4630ba-…`, Opus 5.5 medium) and `nov-blender` (`4b0126c5-…`, Fable 5.2 high), both worktrees clean and pushed; tabs closed; logs copied to `sessions/P1-RIVE__claude__…` and `sessions/P1-MOTION__claude__…`, `MANIFEST.tsv` updated. Either resumes with `claude --resume <id>`.
-- **Unraid backup** (superadmin route on the founder's instruction; copy only, nothing moved or deleted): `/mnt/disk2/backups/mac-archive/20261128/gaia-november-closeout/` (written to disk2 directly, not the cache pool, which `memory/now.md` treats as at risk), 485 MB, 2,761 files, `sha256sum -c SHA256SUMS` ALL-OK on the server. Contents: `gaia-archive/` (this campaign's local archive: Blender masters and sources, founder-review screenshots, Terra reviews, archived sessions), `rive/` (`lens-glyph.riv`, the watermarked publish build, read-only pulled cloud copies, view sheets), `art-workbench/` (gr-art masters, A3 master incl.), `atlas-scratch/` (Atlas's working renders and OG output, browser profiles excluded), `atlas-uncommitted/` (non-invasive `git diff HEAD --binary` of `design/nov26-atlas` at backup time), `lead-look/`. Manifest copy: `~/gaia-archive/november-closeout-2026-11/unraid-backup-20261128.SHA256SUMS`. A read-only parity check was running on TOWER during the copy.
+- **Off-machine backup** (on the founder's instruction; copy only, nothing moved or deleted): a copy written to the founder's private backup server on 2026-11-28, 485 MB, 2,761 files, every checksum verified on the server. Contents: `gaia-archive/` (this campaign's local archive: Blender masters and sources, founder-review screenshots, Terra reviews, archived sessions), `rive/` (`lens-glyph.riv`, the watermarked publish build, read-only pulled cloud copies, view sheets), `art-workbench/` (gr-art masters, A3 master incl.), `atlas-scratch/` (Atlas's working renders and OG output, browser profiles excluded), `atlas-uncommitted/` (non-invasive `git diff HEAD --binary` of `design/nov26-atlas` at backup time), `lead-look/`. Server path and checksum manifest: private campaign archive [redacted 2026-12-02].
 
 **2026-11-28 ~00:22 PST, in session (Steward key):**
 
-> **Steward PR #2524 — recovery key ready for pickup.** On Tower, open the `transfers` share and look in the `termux-2311drk48g` device area for: `steward/november-closeout/pr-2524/recovery.key`. The file is **32 bytes**. Expected SHA-256: `d86cfafea9f8bac3cb976b6c69ba8355ce4aacdd9d673c0f256f8d512f0bfa0b`
+> **Steward PR #2524 — recovery key ready for pickup.** [Pickup location on the founder's private storage, file size and expected SHA-256 redacted 2026-12-02.]
 > 1. **Copy**, don’t move, the key into a private directory on the closeout workstation, outside Git. Set the file to mode `600`.
 > 2. Verify the **local copy** with `shasum -a 256` on macOS or `sha256sum` on Linux. Use it with the pinned checkpoint restore instructions and confirm the capsule decrypts.
-> 3. **Only after successful local recovery**, record the path, date, and size in Tower’s cleanup manifest, delete **only the Tower copy** of `recovery.key`, and confirm it is absent. Do not post the key itself in Git, chat, or logs.
+> 3. **Only after successful local recovery**, record the path, date, and size in [the storage host]’s cleanup manifest, delete **only the [storage-host] copy** of `recovery.key`, and confirm it is absent. Do not post the key itself in Git, chat, or logs.
 
 (The founder's preceding message forwarded the checkpoint owner's pickup note for #2524 @ `049ea0859`: take ownership, continue this PR and ledger, do not restart; first fix the duplicate Stepanoski demotion and remove the 3D-layout churn, then CI and Terra at the exact SHA; Wave 2A needs restored evidence and current recorded authority before any runner mutation. Pinned handoff: `founder/handovers/2026-11-27-steward-closeout-pickup.md` at that SHA.)
 
 Receipt, applied:
-- Key copied (not moved) to `~/.gaia-private/steward-2524/recovery.key`, mode 600, 32 bytes, SHA-256 matches. `~/.gaia-private/` is excluded from the home-directory Git repo (`~/.git/info/exclude`; `check-ignore` confirmed). The key's bytes were never printed.
-- Recovery: capsule blob `7dd0622a…` matches `853d1549…`; decrypted; `SHA256SUMS` matches `1b3434cf…`; **all 191 entries verify**; final Terra receipt `review/final-terra-review.txt` matches `82b00db9…`; pending `verify-cec3dbdfa8d9.prompt.md` present for `run-20261125T010822Z-0f335ab2`. Restored tree: `~/.gaia-private/steward-2524/recovery-20261128b/restored/` (private, ignored). Lesson: extract the capsule with `git cat-file blob <blob-id>`; `git show <commit>:<path>` altered the binary bytes on this machine and the first attempt failed its hash check before any decryption was trusted.
-- Tower: manifest `backups/cleanup-logs/20261128-steward-recovery-key/manifest.tsv` (path, 32 bytes, mtime 00:23:09, deleted 00:26:27 +0800, reason), then only `recovery.key` deleted; confirmed absent through the user share and on the cache and every array disk.
+- Key copied (not moved) to a private directory on the closeout workstation, outside Git, mode 600; size and SHA-256 match the pickup note. The directory is excluded from version control (`check-ignore` confirmed). The key's bytes were never printed.
+- Recovery: capsule blob `7dd0622a…` matches `853d1549…`; decrypted; `SHA256SUMS` matches `1b3434cf…`; **all 191 entries verify**; final Terra receipt `review/final-terra-review.txt` matches `82b00db9…`; pending `verify-cec3dbdfa8d9.prompt.md` present for `run-20261125T010822Z-0f335ab2`. Restored tree: a private, ignored directory on the closeout workstation. Lesson: extract the capsule with `git cat-file blob <blob-id>`; `git show <commit>:<path>` altered the binary bytes on this machine and the first attempt failed its hash check before any decryption was trusted.
+- Storage host: cleanup manifest written (path, size, timestamps, reason), then only the host's copy of `recovery.key` deleted; confirmed absent.
 - Not yet done: execution on a destination host (the ledger's absolute paths are Termux paths) and any runner mutation. Branch fixes start next; Wave 2A waits for current recorded authority.
 
 **2026-11-28 ~03:50 PST, in session (answers to the Lead's two questions):**
@@ -1059,6 +1059,271 @@ Lead application:
 
 **Lead finding (same day):** the playbook route cannot carry this out. `founder/steward/POLICY.yaml` has `issueHygiene.writesEnabled: false` (rollout waits for independent verification; no pilot authorized), and the executor closes only census-proven Class A items, while #1957 is Class B. The Lead did not close it by any other route. #1957 stays open; closing it is a founder action (a human-review close with the support-piece note), or it waits for issue-hygiene writes to be enabled.
 
+## Founder mission 2026-12-02 — Final Integration & Release (verbatim)
+
+Recorded before acting. Received 2026-12-02 in the Lead session, with `/ultracode` on for the session.
+
+> Mission: November 2026 Closeout — Final Integration & Release
+>
+> Lead Orchestrator: Claude Fable 5.2 High
+> Execution framework: "/ultracode"
+> Harness: Claude Code cloud agents
+> Authorized delegation: Fable, Opus, Sonnet, and Haiku
+> Repository: "gaia-research/gaia-skill-tree"
+> Governing EPIC: #2527
+> Integration PR: #2556
+> Branch: "dev/november-2026-meta" → "main"
+>
+> 1. Mission
+>
+> Take ownership of the November 2026 campaign's final integration, release preparation, and canonical closeout.
+>
+> This has been an unusually long, multi-harness campaign. Your responsibility is not merely to land the integration PR, but to ensure the entire campaign is properly verified, documented, released, archived, and financially accounted for.
+>
+> Invoke "/ultracode" and operate as the accountable lead orchestrator. Delegate execution and independent verification across authorized Claude cloud agents.
+>
+> Do not merge yet. The founder will authorize the merge separately after the final code review.
+>
+> 2. Canonical authority
+>
+> Read and reconcile the current versions of:
+>
+> - "/epic-close"
+> - "/gaia-monthly-closeout"
+> - "/gaia-release"
+> - "/gaia-post"
+> - "/gaia-orchestrator"
+> - "/memory-snapshot"
+> - "/cost"
+> - "CLAUDE.md", "META.md", "CONTEXT.md"
+> - Founder governance and campaign records
+>
+> These are governing instructions, not optional references. Resolve discrepancies against their current canonical definitions.
+>
+> 3. Known starting state
+>
+> The preceding independent GitHub audit established:
+>
+> - PR #2556 is open, mergeable, and CI-green at "8c271ab57".
+> - 563 commits and 850 changed files.
+> - Zero open child PRs targeting the integration branch.
+> - Final monthly ledger sealed at "817f029a8".
+> - 786/786 registry records reviewed.
+> - 110 independent finding verifications.
+> - Zero reported projection mismatches.
+> - 92 founder decisions reconciled:
+>   - 52 executed
+>   - 20 no-op
+>   - 20 intentionally founder-gated
+> - Two contested challengers remain isolated without canonical penalties.
+>
+> Refresh all live state before relying on these figures.
+>
+> The monthly verdict is correctly "held", rather than an unconditional pass. Do not reopen or execute intentionally held proposals merely to manufacture a clean closeout.
+>
+> 4. UltraCode delegation
+>
+> Use adaptive parallelism with clearly bounded ownership.
+>
+> Agent| Primary responsibility
+> Fable 5.2 High| Campaign orchestration, synthesis, final judgment and accountability
+> Opus| Release architecture, semantic versioning, governance and complex verification
+> Sonnet| Historical reconstruction, documentation, reconciliation and engineering audits
+> Haiku| Session inventory, mechanical checks, reference collection and hygiene
+>
+> Use independent reviewers who did not author the changes they inspect. Parallelize read-only discovery and assign non-overlapping write scopes.
+>
+> Preflight actual model availability and permissions. Do not silently substitute unavailable models.
+>
+> 5. Phase A: Pre-merge preparation
+>
+> Complete the outstanding canonical "/epic-close" requirements.
+>
+> A1. Final integration reconciliation
+>
+> - Refresh PR metadata, CI, ancestry and child PR state.
+> - Reconcile the sealed audit snapshot against the latest integration HEAD.
+> - Specifically inspect #2637 and #2638 and any subsequent changes.
+> - Verify relevant source-to-projection parity and rendered surfaces.
+> - Preserve the historical monthly seal; record subsequent release changes separately.
+> - Assess the reused November 27 link-liveness evidence and document its limitation. Do not launch uncontrolled upstream API probes.
+>
+> A2. November Meta announcement
+>
+> Prepare the fact-verified November Meta report using the canonical publication pipeline.
+>
+> Cover the website redesign, November reappraisal, Steward continuation, support-piece architecture, retirement of Champion, registry changes, and relevant governance decisions.
+>
+> Use concrete before/after examples and independently verify every material numerical claim.
+>
+> November is not a new Yggdrasil generation.
+>
+> Prepare and preview the report without independently publishing it to production.
+>
+> A3. Founder records
+>
+> - Archive completed campaign handovers appropriately.
+> - Preserve forward-looking and intentionally deferred records.
+> - Create the standalone November EPIC closeout record.
+> - Reconcile archive indexes and founder documentation references.
+> - Prepare an additive orchestrator memory snapshot.
+> - Update "CHANGELOG.md".
+> - Refresh the aggregate PR description.
+>
+> A4. Release classification
+>
+> Determine the correct semantic version bump from actual compatibility changes, particularly the unranked support-piece architecture.
+>
+> Prepare the correct conventional merge-commit message. Preserve integration topology; never squash or rebase the integration PR.
+>
+> Present the proposed release version and rationale to the founder.
+>
+> 6. Phase B: Full historical cost reconstruction
+>
+> This is a first-class workstream, not an incidental accounting task.
+>
+> The November campaign involved numerous scattered sessions across multiple harnesses, worktrees, agents, retries, interruptions, and handoffs.
+>
+> Reconstruct campaign usage across all attributable sources, including:
+>
+> - Claude Code local and cloud sessions.
+> - UltraCode workflows and delegated agents.
+> - Pi sessions, including lead, planner, worker and reviewer transcripts.
+> - Google Antigravity / AGY sessions and delegated workers.
+> - Codex and other independently executed review sessions.
+> - Website, design, image, motion, Steward, Meta and publication workstreams.
+> - Failed, interrupted, superseded and resumed sessions.
+> - Prior handovers, campaign ledgers and existing cost reports.
+>
+> Search campaign references, session identifiers, PRs, branches, worktrees, JSONL transcripts, archived session logs and available provider usage records.
+>
+> Cloud agents may lack access to local Pi, AGY or archived transcripts. In that case, prepare a precise collection manifest for the founder or local harness. Do not silently exclude these sessions.
+>
+> Accounting requirements
+>
+> - Deduplicate by session ID, message/event ID, and parent-child attribution.
+> - Avoid counting nested subagent usage twice.
+> - Attribute consumption by provider, harness, model, date and workstream.
+> - Separate input, output, cached input, cache writes and other billable usage where available.
+> - Distinguish actual billed expenditure from public-rate API-equivalent cost.
+> - Do not imply subscription usage was billed at API rates.
+> - Keep pre-merge campaign costs distinct from final review and post-merge closeout costs.
+> - Preserve source references, pricing assumptions and uncertainty.
+> - Mark unavailable usage as unknown, never zero.
+>
+> Produce a consolidated campaign cost report containing model totals, workstream totals, session coverage, retry/review overhead, missing records and operational efficiency observations.
+>
+> Record the final accounting in the canonical founder cost ledger and EPIC proof-of-work record.
+>
+> 7. Phase C: Final code review and sanity pass
+>
+> Before merge, conduct a bounded, independent final code review of the integration delta against current "main".
+>
+> Prioritize:
+>
+> - Registry and governance correctness.
+> - Frozen skill preservation.
+> - Rank, TM, Origin and support-piece invariants.
+> - Migration and alias integrity.
+> - CLI compatibility and installation safety.
+> - Security, redaction and public-surface exposure.
+> - Timeline integrity.
+> - Generated artifacts and projection parity.
+> - Release workflows and CI/CD readiness.
+>
+> Use historical review receipts to avoid unnecessarily repeating already-resolved review rounds.
+>
+> Critical security, correctness, data-integrity and release-blocking findings must be resolved. Noncritical findings may be accepted with an explicit, evidence-backed disposition.
+>
+> Report against the exact reviewed HEAD. Any subsequent changes require appropriate delta verification.
+>
+> 8. HARD STOP: Founder merge gate
+>
+> Present one consolidated readiness packet containing:
+>
+> - Integration PR URL and exact HEAD SHA.
+> - Final code review verdict.
+> - CI results.
+> - Canonical closeout checklist.
+> - Proposed version and merge-commit message.
+> - Meta report preview.
+> - Cost reconstruction coverage.
+> - Remaining holds and accepted residual risks.
+>
+> STOP AND WAIT FOR EXPLICIT FOUNDER MERGE AUTHORIZATION.
+>
+> Do not enable auto-merge, merge the PR, push directly to main, or publish production artifacts prematurely.
+>
+> Readiness is not merge authorization.
+>
+> 9. Phase D: Post-merge closeout
+>
+> After explicit authorization and confirmation that PR #2556 has merged, Fable retains ownership of the campaign through completion.
+>
+> Re-engage UltraCode agents as necessary to:
+>
+> 1. Verify main CI and release CD.
+> 2. Confirm the intended version, release tag and manifest lockstep.
+> 3. Verify PyPI publication and the bundled registry snapshot.
+> 4. Verify production website, Meta announcement, badges, OG assets and public APIs.
+> 5. Reconcile EPIC issues and completed child work. Investigate the blocked #1957 closure route without bypassing governance.
+> 6. Publish the canonical EPIC #2527 proof-of-work comment.
+> 7. Finalize archival records, release references and orchestrator memory.
+> 8. Reconcile merged branches, campaign worktrees and preservation refs without deleting unmerged or unrecoverable work.
+> 9. Finalize the campaign cost report, including this final UltraCode execution.
+> 10. Close the EPIC only when its mandatory closeout requirements are satisfied.
+>
+> Do not interpret intentionally deferred governance decisions as permission to execute them.
+>
+> 10. Definition of done
+>
+> The November campaign is complete when it is:
+>
+> Reviewed → Founder-approved → Merged → Released → Production-verified → Documented → Archived → Financially accounted for.
+>
+> No silent omissions. No invented verification receipts. No fabricated cost totals.
+>
+> Deliver a final founder handoff containing:
+>
+> - PR number and URL
+> - Integration and merge commit SHAs
+> - Release version
+> - Production verification receipts
+> - Campaign and cost report paths
+> - Remaining governed holds
+> - Known limitations
+> - Final status: "READY FOR REVIEW", "AWAITING FOUNDER MERGE APPROVAL", "BLOCKED", or "CLOSEOUT COMPLETE"
+>
+> Begin with preflight and a read-only campaign census. Execute Phases A through C, then stop at the founder merge gate.
+
+### Lead notes on this mission (2026-12-02)
+
+- **Harness.** The mission names Claude Code cloud agents. This Lead session is a local Claude Code session on the founder's machine, so delegated agents run locally and can read the local Pi, Antigravity and Codex transcripts. No collection manifest is needed for those unless a store turns out to be missing.
+- **GitHub API.** The standing rule holds: no bulk GitHub API on the personal token. The Lead makes the few capped `gh` calls and hands results to agents; agents work from local git.
+- **Review packet surface.** Local HTML on localhost, never a claude.ai Artifact (founder 2026-11-06 and 2026-11-08, later than the 2026-10-30 Artifact ruling in `CLAUDE.md`).
+- **Concurrency.** This mission's "adaptive parallelism" replaces the earlier cap of two agents for this mission's workflows.
+
+## Founder answer 2026-12-02 — private details in the campaign records (verbatim)
+
+Recorded before acting. Asked by the Lead through the question tool after the final code review (privacy finding S9; the review is committed under `founder/reports/november-closeout-2026-11/final-review/`).
+
+Question, summarised (the wording as asked named the private topics, so it is kept in the private campaign archive): the campaign records in this public repository spelled out three kinds of private operational detail: (1) a GitHub access incident and how it was handled; (2) the founder's private storage layout and where the Steward recovery key was kept (no credentials or addresses); (3) Cloudflare zone and deployment IDs in the failover runbook (no tokens). What should happen before the merge?
+
+Options offered: "Redact all three (Recommended)"; "Redact 1 and 2, keep the IDs"; "Keep everything as is".
+
+Founder answer:
+
+> Redact 1 and 2, keep the IDs
+
+**Lead reading, applied.**
+
+- Items 1 and 2 are redacted at the tip of the integration branch before the merge. Each affected line is replaced in place, so line references into this file stay valid. A redacted line carries `[redacted 2026-12-02]`; a bracketed phrase inside a founder quote is an editorial substitution for a redacted phrase. Everything else in a quoted ruling is unchanged.
+- The operational content of each redacted ruling is kept beside the marker, so the record still says what was decided and done.
+- Item 3 stays as written.
+- Files touched: this file, `founder/SITE_FAILOVER_RUNBOOK.md` (preamble), `founder/MEMORY.md` (one line of the 2026-11-26 snapshot), `FOUNDER_DECISIONS_2026-11-30.md` and its dispositions record (one clause of DEF-6), and lane files `P1-ART.md`, `P1-ART.update-2.md`, `P1-MOTION.update-1.md`, `P2-META.md`, `P2-META.update-1.md`, `P2-META.update-3.md`.
+- The unredacted files are kept outside the repository in the founder's private campaign archive, with checksums.
+- Limits: earlier commits on the campaign and integration branches still contain the original text, and a merge commit carries that history to `main`. No history was rewritten.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
@@ -1131,7 +1396,7 @@ PR #2524 (Steward continuation) is paused and stays in Steward custody: no Phase
 | When (PST) | Provider / seat | Event | Effect |
 |---|---|---|---|
 | 2026-11-26 ~17:33 | Agy Orchestrator Neon (both sessions) | "Individual quota reached … Resets in 3h58m" | P1-DOCS and E-COND paused; Hydrogen sessions still running; Pi unaffected |
-| 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial**, verbatim: "Antigravity denied this request … This service has been disabled in this account for violation of Terms of Service. Please submit an appeal to continue using this product." | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
+| 2026-11-26 ~17:30 | Pi `antigravity` provider (`worker-hydrogen`, runtime `gemini-4-hydrogen-high`) | **Account-access denial** (provider message redacted 2026-12-02) | P1-WEB execution stopped (Pi lead did not relogin, retry or substitute). Pi `worker-neon` is the same provider: treated as unavailable. Pi lead (Codex) and `reviewer` (Codex) unaffected. Founder decision requested. |
 | 2026-11-26 ~17:36 | Agy CLI Hydrogen (`nov-agy-art`) | "Individual quota reached … Resets in 3h54m" | P1-ART paused after Terra's verdict. **Agy fully exhausted until ~21:30 PST.** |
 | 2026-11-26 ~18:00 | Pi lead (`openai-codex/gpt-6.2-sol`, `nov-pi-web`) | verbatim: "Codex error: The usage limit has been reached" after `worker-terra` finished "Wire Observatory and Hall art" (uncommitted `docs/heroes/*` diff left for the lead's review) | P1-WEB stopped at `0064c97b2`. Resumed 2026-11-27 on `openai/gpt-6.2-sol` per founder ruling |
 | 2026-11-27 ~00:45 | Pi lead `openai/gpt-6.2-sol` + `worker-terra` (`openai/gpt-6.1-terra`) | statusline `Openai 5h ████████ 100% ↻ Fri 5:23 AM` about 15 min after the restart | Founder stopped the Pi lane; Lead quit `nov-pi-web` |
@@ -1160,3 +1425,88 @@ Closed sessions are copied (not moved) to `~/gaia-archive/november-closeout-2026
 ## Founder decisions requested
 
 See the "Founder decisions requested" section of [`founder/reports/november-closeout-2026-11/README.md`](../../reports/november-closeout-2026-11/README.md).
+
+## CLOSEOUT STATE — 2026-12-02
+
+Appended on 2026-12-02. This section replaces the three RESUME blocks above as the place to start; it does not delete or edit them. The file is an audit log, the registry records and `META.md` cite sections of it by anchor, and the RESUME blocks are stale (the last one still names integration `6fcededfb`). If this section and an older block disagree, this section is current as of its date.
+
+**Status: AWAITING FOUNDER MERGE APPROVAL.** Nothing below says the merge, the release or any post-merge check has happened. The Lead updates this line after the merge.
+
+### Where things stand
+
+- **Integration PR [#2556](https://github.com/gaia-research/gaia-skill-tree/pull/2556)** (`dev/november-2026-meta` into `main`): head `8c271ab57eff599dae4450990faa506c87bc1ef6`, open, mergeable, `mergeStateStatus: CLEAN`; 24 checks pass, 3 skipping, 0 failing. 563 commits, 850 files changed, +175,940 and -47,662 lines. `main` (`5e5aad73e`) is an ancestor of the head. There are no open child PRs targeting the integration branch.
+- **Phase I, the website:** already on `main` since 2026-11-28 (PR #2537, `3eba99640`). Rive motion (#2483) and the Yggdrasil Blender world (#2463) were paused by the founder as open issues.
+- **Phase II, the November Meta reappraisal:** sealed once, `final`, on `817f029a8` (run 2026-12-02T09:37:14Z), verdict **`held`**: 786 of 786 records reviewed, 110 independent verifications (102 verified, 8 refuted), 0 projection mismatches, 92 founder decisions (52 executed, 20 no-op, 20 founder-gated).
+- **After the seal:** exactly three first-parent merges, #2634 (the seal), #2637 (main's #2589, the Arbor pair `t3dotgg/sol-loop` x `hikari9/auto-office`) and #2638 (one stale lint baseline entry). No registry source or sealed figure changed. Record: `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md`.
+- **Final code review:** Final review of `8c271ab57`: 9 independent slice reviewers, 30 findings (7 confirmed by two verifiers each, 0 refuted). Lead decision ledger: 15 fixed (#2640, #2642, #2641, the redaction and the records), 2 mitigated in operation at the merge, 1 done at the gate (stale release PRs closed), 6 accepted with reasons, 7 pre-existing filed as tech debt #2644 to #2646, and 1 (S2-F1) shown to the founder. Independent delta review of everything merged after `8c271ab57` (#2639 to #2643; Pi `reviewer`, Terra): 1 critical and 2 warnings, all reproduced and fixed in #2647. Re-review: clean. No finding is unresolved at critical or high severity. Ledger: `founder/reports/november-closeout-2026-11/final-review/FINAL-REVIEW.md`.
+- **Release (proposal, not decided):** 10.0.0, a major, from 9.5.1. The CLI surface is additive; the major comes from breaks in public data and URLs (22 named ids leave the public named index, Origin semantics change, support skills stop being Named Skills). The merge-commit message that makes the classifier cut a major is in the close-out record. A default GitHub merge message would cut a patch (9.5.2) on the Canary channel and only update the stale PR #2554.
+- **Cost:** Campaign-core: **1,039.20 USD public-rate API equivalent, not a bill (billed spend unknown)**, at the 2026-12-02T13:38:35Z snapshot: pre-merge 908.01 USD; final integration and review 131.18 USD (a floor, the session was still running). Post-merge closeout is added after the merge. Across every call in the window and every class, 3,665.37 USD is counted, plus about 133.5 USD of known uncounted adjacent and unrelated logs. Self-check 36 of 36; two independent verification rounds. Report: `../../reports/november-closeout-2026-11/cost/COST-REPORT.md`.
+- **Founder records written:** close-out record, archive index marker, memory snapshot, cost ledger entry, reference reconciliation (below).
+
+### What waits on the founder
+
+1. **The merge of #2556** (the one mandated human gate), with the proposed message and version 10.0.0, or a different version.
+2. **20 intentionally held items.** Held, not follow-ups: DEF-3; HOLD-039, 042, 045 and 069 to 077 (twelve taxonomy cases awaiting L4 review: 3 existing brand-coupled generics, 4 proposed Fusions, 5 proposed generics); HOLD-066 (46 Awakened records as the gate was written, 44 at the head; next L4 page); HOLD-068 (`garrytan` suite breadth, its own founder document); HOLD-078, 080, 081 (Steward and security custody); HOLD-083 (issue #1996); HOLD-084 (`ruvnet/dual-mode` timelines). One line each, with ids and reasons, is in the close-out record.
+3. **#1957** (`[intake] garrytan/gbrain-upgrade`): open. The issue-hygiene route cannot run (`issueHygiene.writesEnabled` is false and the issue is Class B), so closing it is a founder action, or it waits for issue-hygiene writes.
+4. **`GAIA_JEV_ENABLED=true`**, after draft PR #2587 (base `main`) lands, which happens only after #2556.
+5. **`trailhq/Trail-Code#581`** embeds the old badge URL `graft.svg`, which returns 404 once #2556 is live. The fix is in that repository.
+6. Rive R1 branding and the Blender world: paused, to be reopened or left.
+
+### After the merge (the Lead's checklist, from the founder's 2026-12-02 mission)
+
+Keep `main` frozen until the v10.0.0 release PR is merged. Then: confirm the merge commit and the auto-sync bump; confirm the release PR, tag, GitHub Release (Latest), manifest lockstep and the PyPI wheel with the bundled registry; verify the production site, badges, share cards and public APIs; close release PRs #2554 and #2595 and draft #2611 unmerged; land #2587 only on the founder's word; close #2562 and #2261 with the epic and close the EPIC only when its mandatory closeout requirements are met; post the proof-of-work comment on #2527; finalize the cost report including the final sessions; reconcile merged branches, worktrees and preservation refs without deleting unmerged or unrecoverable work. Do not read a held item as permission to execute it.
+
+### Where each record lives
+
+| Record | Path |
+|---|---|
+| This campaign record (stays in place permanently; cited by `META.md`, the Yggdrasil IV ratification, six `open-gsd` records, `trail-code`, Arbor profiles and the sealed ledger) | `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` |
+| Founder answers of 30 November and 1 and 2 December, verbatim | `FOUNDER_DECISIONS_2026-11-30.md` and `founder-choices-*.json` in this folder; the "Founder rulings (verbatim)" sections above |
+| Lead decision ledgers | `lead-ledger-2026-12-01-review-r2.md`, `lead-ledger-2026-12-02-review-r3.md` in this folder |
+| Lane hand-offs | `lanes/` in this folder |
+| Standalone close-out record (what shipped, release, held items, lessons, open questions) | `founder/handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md` |
+| Archive index marker | `founder/handovers/archive/README.md`, section "EPIC 2527 (November 2026 Closeout)" |
+| Proof of work | `founder/reports/november-closeout-2026-11/README.md` |
+| Sealed ledger, checkpoint, report | `founder/reports/november-closeout-2026-11/meta/closeout-ledger.json`, `checkpoint.json`, `closeout-report.md` (not edited) |
+| Dispositions for the 92 decisions | `founder/reports/november-closeout-2026-11/meta/founder-decisions-2026-11-30-dispositions.json` |
+| Post-seal addendum | `founder/reports/november-closeout-2026-11/POST-SEAL-ADDENDUM-2026-12-02.md` |
+| Cost report | `founder/reports/november-closeout-2026-11/cost/COST-REPORT.md` (campaign totals), and the summary entry at the top of `founder/handovers/archive/COST.md` |
+| Memory snapshot | `founder/MEMORY.md`, the 2026-12-02 State Snapshot at the top |
+| Support-piece plan and records | `founder/reports/november-closeout-2026-11/meta/support-unranked/` |
+| Website evidence | `founder/reports/november-closeout-2026-11/phase-1-website/` |
+| Site failover method (kept as a standby) | `founder/SITE_FAILOVER_RUNBOOK.md` |
+| November Meta report | `docs/meta/2026-11-NOVEMBER-CLOSEOUT.md`, published with `scripts/add_post.py report` after the founder approved the design gate on 2026-12-02 (#2639; JSON-LD and the alias count corrected in #2643). Page: `docs/meta/reports/2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked.html`, live on the site once #2556 reaches `main`. |
+| Changelog | `CHANGELOG.md`, entry `[10.0.0]`, written as a proposal on the integration branch; its date and version stay provisional until the release is approved |
+
+## Founder message 2026-12-02 ~22:05 PST — design gate approved, merge pre-stamped (verbatim)
+
+Recorded before acting. Sent in the Lead session while Phases A to C were still running. At that moment: the Meta report was open as draft PR #2639 (founder-gated, with its preview), the installer fixes were open as PR #2640, and the integration PR #2556 was still at `8c271ab57`.
+
+> Approved the design gate. Founder gate merge also pre-stamped (once you finish). Finish strong. Continue end to end.
+
+**Lead reading.**
+
+- **Design gate.** The founder-gated Meta report PR #2639 (a new public page, the homepage's featured report) is approved. The Lead merges it into the integration branch once its CI is green.
+- **Merge gate.** The founder has authorized the merge of #2556 in advance, on one condition: the Lead finishes first. "Finished" means Phases A to C as the mission of 2026-12-02 defines them: every fix and record landed on the integration branch, the delta after `8c271ab57` independently verified, CI green on the exact head, no unresolved critical finding, and the readiness packet written against that head. The packet is still produced and kept as the record of what was merged.
+- **What the pre-stamp does not cover.** It does not waive a blocker. If the delta verification or CI finds something critical that the Lead cannot resolve inside the sprint, the Lead stops and reports instead of merging. It does not execute any of the 20 founder-gated holds, and it does not extend to anything outside this closeout.
+- **After the merge.** "Continue end to end" is read as Phase D of the mission: the release the founder already ruled on ("do a Major release using the canonical skill /gaia-release complete with changelog and pypi publishing", recorded above), production verification, EPIC reconciliation and proof-of-work, archive and cost finalization.
+- **How the merge is made.** A merge commit (never squash or rebase), pinned to the verified head with `--match-head-commit`, with the conventional message that classifies the release as a major. No auto-merge is enabled.
+
+### Founder message 2026-12-03 (Manila), verbatim
+
+> Use your judgement to discern if a review truly blocks the release. For tech debt issues, tell them to me now--I'm thinking of finishing them off independently before the final merge stamp as we do not really do "follow ups" for the epic
+
+Lead reading:
+- The Lead judges whether a review finding blocks the release.
+- The tech-debt issues filed from the final review (#2644, #2645, #2646) are reported to the founder now. The founder may finish them independently before the final merge stamp, because the epic takes no follow-ups.
+- Phases A to C continue to the gate, but the #2556 merge waits for the founder's word on those issues.
+
+### Founder ruling 2026-12-03 (Manila), verbatim — S5-F3 and S8-4
+
+> Redact please. 1 stars = redact default
+
+Lead reading:
+- **S5-F3:** the 18 handles whose skills are all at 1★ or below lose their public `/u/<handle>/` pages and their sitemap entries.
+- **S8-4:** the 1★ leaderboard row (`jpoutrin/create-plugin`) is withheld, as the skills API already withholds it.
+- The default for 1★ on every public surface is redaction (META §1).
+- Implemented under issue #2645 by the Sol lane. Each change gets independent review before it is integrated into #2556.

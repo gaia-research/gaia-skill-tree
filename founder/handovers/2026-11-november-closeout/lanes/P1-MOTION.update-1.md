@@ -15,7 +15,7 @@ Read `P1-MOTION.brief.md` and `_COMMON.md` first. This update replaces the brief
 
 ## Machine limits
 - **RAM is very low.** Keep one Blender instance, no parallel heavy renders, render small first (posters at web size, short clips), close scenes you are done with, and clean `/tmp` scratch.
-- Masters (`.blend`, glTF, large textures, renders) live outside git: `~/gaia-archive/november-closeout-2026-11/motion/` locally. If disk or RAM needs room, move bulky files to the Unraid server through the `unraid-ssh` skill (your scoped identity, not root), in one organized folder for this lane, and record every path and SHA-256 in the handoff.
+- Masters (`.blend`, glTF, large textures, renders) live outside git: `~/gaia-archive/november-closeout-2026-11/motion/` locally. If disk or RAM needs room, move bulky files to the private backup server (your scoped identity only), in one organized folder for this lane, and record every path and SHA-256 in the handoff.
 - The A1 Blender candidates' Drive links are on gaia-research PR #338. The local `rclone` Drive remote currently fails (`invalid_grant`); if you need those files, stop and ask the Lead for the founder's reconnect rather than working around it.
 
 ## Scope reminder
