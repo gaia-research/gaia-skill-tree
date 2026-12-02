@@ -147,3 +147,14 @@ Also assigned: a firecrawl-skills root-link data PR, the same treatment as #2613
 Dispatched: a rebuild of #2621 on the new base, the #2610 M1/M2 text fixes, and the badge-removal draft (step 5, founder-gated).
 
 Queue 13 reviews #2620, #2617, #2615 and #2622.
+
+## Reviews of #2620, #2617, #2615 and #2622 (2026-12-02)
+
+| PR | Verdict | Finding | Lead decision |
+|---|---|---|---|
+| #2617 | PASS | none | Waits for #2620 (stacked). |
+| #2620 | FAIL | The destination tree already holds the old id, so a duplicate unlock follows the move. | **Accept:** refuse atomically, naming the tree. |
+| #2620 | FAIL | After an id is reused, frozen reviews attach to the unrelated new record. | **Accept:** withhold those ambiguous reviews and emit a build warning. |
+| #2615 | FAIL | `atlas-dossier.js` matches reviews by exact id, so Graft shows no admission count. | **Accept:** resolve review ids through the alias map. Fixed in #2620. |
+| #2615 | FAIL | The profile OG/Twitter image `og/trailhq/trail-code.png` is missing. | **Accept, routed.** It is rendered in the founder-gated OG PR together with the `open-gsd` cards and the three new 2★ cards. |
+| #2622 | FAIL | The declaration cites CAMPAIGN.md, which was absent on integration. | **Accept:** campaign record #2529 merged into integration (`4b65a184c`) so the citation is durable. Its branch was recreated for later updates; the new record PR will be opened at closeout. |
