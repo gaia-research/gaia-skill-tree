@@ -40,10 +40,10 @@ UPSTREAM_CONFIG = {
         "heading_keywords": ["Quick Start", "Installation"],
         "path": "registry/named/addy-osmani/agent-skills.md"
     },
-    "gsd-build/get-shit-done": {
+    "open-gsd/get-shit-done": {
         "url": "https://raw.githubusercontent.com/open-gsd/gsd-core/main/README.md",
         "heading_keywords": ["Quickstart", "Installation"],
-        "path": "registry/named/gsd-build/get-shit-done.md"
+        "path": "registry/named/open-gsd/get-shit-done.md"
     },
     "hikari9/auto-office": {
         "url": "https://raw.githubusercontent.com/Hikari9/auto-office/da6aa9a93dbab98c03d2fbb3593f994acf85d7a7/README.md",
@@ -325,7 +325,7 @@ def main():
         if suite_id == "addy-osmani/agent-skills":
             surgical_update(info["path"], ADDY_CAPSTONE_TEMPLATE)
             continue
-        if suite_id == "gsd-build/get-shit-done":
+        if suite_id == "open-gsd/get-shit-done":
             surgical_update(info["path"], GSD_CAPSTONE_TEMPLATE)
             continue
         if suite_id == "hikari9/auto-office":
@@ -357,7 +357,7 @@ def main():
                 surgical_update(fp, RUFLO_MEMBER_TEMPLATE)
             elif "/addy-osmani/" in fp and "id: addy-osmani/agent-skills" not in content:
                 surgical_update(fp, ADDY_MEMBER_TEMPLATE)
-            elif "/gsd-build/" in fp and "id: gsd-build/get-shit-done" not in content:
+            elif "/open-gsd/" in fp and "id: open-gsd/get-shit-done" not in content:
                 surgical_update(fp, GSD_MEMBER_TEMPLATE)
             elif "/hikari9/" in fp and "id: hikari9/auto-office" not in content:
                 surgical_update(fp, HIKARI9_MEMBER_TEMPLATE)
