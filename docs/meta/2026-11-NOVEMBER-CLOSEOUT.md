@@ -164,7 +164,7 @@ Two renames used it:
 - **`gsd-build` to `open-gsd`.** Six records moved: `get-shit-done`, `gsd-discuss-phase`, `gsd-execute-phase`, `gsd-plan-phase`, `gsd-ship` and `gsd-verify-work`. The move itself changed no value. `open-gsd/get-shit-done` is 4★, TM 169.31, grade A, as `gsd-build/get-shit-done` was; `gsd-verify-work` is 3★, TM 52.56, B; the other four are 2★, TM 49.9, C, having dropped from 3★ under the suite-component cap before the move. Each history still begins with its original `gsd-build` entry.
 - **`trailhq/graft` to `trailhq/trail-code`.** The record keeps 4★, TM 145.16, grade A, and Origin of `codebase-graph-retrieval`. The new repository has no top-level skill file, so the source link points to the skill file kept there as a test fixture, as the founder chose.
 
-Old ids keep resolving: the published named-skill data now carries an alias table of 64 old ids, 12 from these two renames and the rest from earlier ones. A proposed rename of `jpoutrin/create-plugin` was withdrawn before it ran.
+Old ids keep resolving: the published named-skill data now carries an alias table of 69 old ids, 12 from these two renames and the rest from earlier id changes. A proposed rename of `jpoutrin/create-plugin` was withdrawn before it ran.
 
 One dead link was repaired by founder ruling. `huggingface/huggingface-llm-trainer` pointed at a skill file that returned "not found"; it now links to a pinned copy in the Hugging Face Space where the skill lives and is marked not installable. Its standing did not change: 1★, TM 0.0, ungraded.
 
