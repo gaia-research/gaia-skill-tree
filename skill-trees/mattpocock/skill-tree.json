@@ -297,20 +297,6 @@
       ]
     },
     {
-      "skillId": "mattpocock/setup-matt-pocock-skills",
-      "level": "3★",
-      "unlockedAt": "2026-05-21T00:00:00Z",
-      "unlockedIn": "mattpocock/gaia-skill-tree",
-      "combinedFrom": [],
-      "levelHistory": [
-        {
-          "level": "3★",
-          "achievedAt": "2026-05-21T00:00:00Z",
-          "source": "promotion"
-        }
-      ]
-    },
-    {
       "skillId": "mattpocock/skills",
       "level": "5★",
       "unlockedAt": "2026-05-22T00:00:00Z",
@@ -1646,10 +1632,16 @@
       "newValue": "3★",
       "details": "Calibrated level from 2★ to 3★",
       "skillId": "mattpocock/tdd"
+    },
+    {
+      "timestamp": "2026-12-02T04:39:03Z",
+      "action": "demote",
+      "skillId": "mattpocock/setup-matt-pocock-skills",
+      "details": "Retired from the registry: migrated to unranked support piece 'setup-matt-pocock-skills' (last rank 3★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support candidates"
     }
   ],
   "stats": {
-    "totalUnlocked": 34,
+    "totalUnlocked": 33,
     "deepestLineage": 1
   },
   "pendingCombinations": []

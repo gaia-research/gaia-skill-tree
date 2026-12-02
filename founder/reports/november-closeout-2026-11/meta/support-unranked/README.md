@@ -19,8 +19,9 @@ Both are recorded verbatim in
 
 - `records/<contributor>/<slug>.md`: each retired Named Skill's final file (frontmatter,
   evidence and timeline) exactly as it stood at `b86da4b5f`, copied before
-  `gaia dev support migrate` ran. Six of the nine were refused (see the table) and still exist
-  in `registry/named/`; their copies are the pre-migration snapshot for the follow-up run.
+  `gaia dev support migrate` ran. Six of the nine were first refused because they were still
+  unlocked in a user skill tree; #2616 taught `migrate` to drop that entry and log a `demote`
+  event, and they were rerun with the same pins.
 - `records.json`: each record's last rank, Trust Magnitude, grade, bucket, evidence-row count
   and install link.
 - `records/remotion-dev/remotion-upgrade.md`: founder Q-A "remove". It was already removed with
@@ -32,16 +33,16 @@ manifest entry's `formerNamedId` points back to the retired id.
 
 ## Records
 
-| Named Skill | Last rank / TM / grade | Support piece of | Status in this PR |
+| Named Skill | Last rank / TM / grade | Support piece of | Status |
 |---|---|---|---|
 | `garrytan/gbrain-upgrade` | 2★ / 49.90 / C | `garrytan/gbrain` | migrated |
 | `heygen-com/remotion-to-hyperframes` | 2★ / 49.90 / C | `heygen-com/hyperframes` | migrated |
-| `garrytan/gstack-upgrade` | 2★ / 36.00 / C | `garrytan/gstack` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
-| `garrytan/setup-gbrain` | 2★ / 36.00 / C | `garrytan/gbrain`, `garrytan/gstack` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
-| `garrytan/sync-gbrain` | 2★ / 36.00 / C | `garrytan/gbrain`, `garrytan/gstack` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
-| `garrytan/setup-browser-cookies` | 2★ / 36.00 / C | `garrytan/browse`, `garrytan/gstack` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
-| `garrytan/setup-deploy` | 2★ / 36.00 / C | `garrytan/land-and-deploy`, `garrytan/gstack` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
-| `mattpocock/setup-matt-pocock-skills` | 3★ / 56.21 / B | `mattpocock/engineering` | **refused** by `gaia dev support migrate` (still unlocked in a user skill tree); record unchanged |
+| `garrytan/gstack-upgrade` | 2★ / 36.00 / C | `garrytan/gstack` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
+| `garrytan/setup-gbrain` | 2★ / 36.00 / C | `garrytan/gbrain`, `garrytan/gstack` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
+| `garrytan/sync-gbrain` | 2★ / 36.00 / C | `garrytan/gbrain`, `garrytan/gstack` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
+| `garrytan/setup-browser-cookies` | 2★ / 36.00 / C | `garrytan/browse`, `garrytan/gstack` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
+| `garrytan/setup-deploy` | 2★ / 36.00 / C | `garrytan/land-and-deploy`, `garrytan/gstack` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
+| `mattpocock/setup-matt-pocock-skills` | 3★ / 56.21 / B | `mattpocock/engineering` | migrated (rerun after #2616; user-tree entry dropped with a `demote` event) |
 | `firecrawl/firecrawl-build-onboarding` | 2★ / 49.90 / C | `firecrawl/firecrawl-skills` | migrated |
 | `remotion-dev/remotion-upgrade` | 1★ / 0 / ungraded | removed (Q-A), #2602 | removed in #2602 |
 

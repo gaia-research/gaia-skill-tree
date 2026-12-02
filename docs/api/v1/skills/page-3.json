@@ -1,23 +1,6 @@
 {
   "skills": [
     {
-      "id": "heygen-com/hyperframes-animation",
-      "name": "HyperFrames Animation",
-      "level": "3★",
-      "trustMagnitude": 50.0,
-      "overallTrustGrade": "B",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Evolved",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/hyperframes-animation.json"
-      },
-      "genericSkillRef": "timeline-animation"
-    },
-    {
       "id": "heygen-com/hyperframes-audio",
       "name": "Hyperframes Audio",
       "level": "3★",
@@ -849,11 +832,28 @@
         "self": "/api/v1/skills/garrytan/bulk-ingestion.json"
       },
       "genericSkillRef": "knowledge-harvest"
+    },
+    {
+      "id": "garrytan/canary",
+      "name": "Canary",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/canary.json"
+      },
+      "genericSkillRef": "detect-anomaly"
     }
   ],
   "page": 3,
   "totalPages": 8,
-  "totalSkills": 357,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-3.json",
     "prev": "/api/v1/skills/page-2.json",

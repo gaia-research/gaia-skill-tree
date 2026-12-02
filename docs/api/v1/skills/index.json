@@ -6,7 +6,7 @@
       "level": "5★",
       "trustMagnitude": 356.11,
       "overallTrustGrade": "S",
-      "fusionScore": 392.87,
+      "fusionScore": 387.62,
       "contributor": "garrytan",
       "type": "fusion",
       "branch": "suite",
@@ -35,7 +35,6 @@
         "garrytan/document-release",
         "garrytan/freeze",
         "garrytan/garrytan",
-        "garrytan/gstack-upgrade",
         "garrytan/guard",
         "garrytan/health",
         "garrytan/investigate",
@@ -56,12 +55,8 @@
         "garrytan/retro",
         "garrytan/review",
         "garrytan/scrape",
-        "garrytan/setup-browser-cookies",
-        "garrytan/setup-deploy",
-        "garrytan/setup-gbrain",
         "garrytan/ship",
         "garrytan/skillify",
-        "garrytan/sync-gbrain",
         "garrytan/unfreeze"
       ]
     },
@@ -88,7 +83,7 @@
       "level": "5★",
       "trustMagnitude": 280.39,
       "overallTrustGrade": "S",
-      "fusionScore": 374.36,
+      "fusionScore": 373.21,
       "contributor": "mattpocock",
       "type": "fusion",
       "branch": "suite",
@@ -117,7 +112,6 @@
         "mattpocock/productivity",
         "mattpocock/prototype",
         "mattpocock/research",
-        "mattpocock/setup-matt-pocock-skills",
         "mattpocock/tdd",
         "mattpocock/teach",
         "mattpocock/to-questionnaire",
@@ -1067,7 +1061,7 @@
   ],
   "page": 1,
   "totalPages": 8,
-  "totalSkills": 357,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/index.json",
     "next": "/api/v1/skills/page-2.json"
@@ -1114,11 +1108,11 @@
     "agent-environment-setup": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "2★",
         "status": "named",
         "redacted": false,
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "contributor": "mattpocock"
+        "id": "addy-osmani/context-engineering",
+        "contributor": "addy-osmani"
       }
     ],
     "agent-fusion": [

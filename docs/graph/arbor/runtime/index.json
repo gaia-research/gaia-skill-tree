@@ -93,13 +93,13 @@
       "id": "garrytan/freeze"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "059be75ab722adcde758c761d747d714b7b58aaf578b065a3c4bb07469698578",
       "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
       "id": "garrytan/gstack-upgrade"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "331d7319f9073f9e30c75250953a89a598adbb3f4b481fbaf0fc4de24ac7dc24",
       "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
       "id": "garrytan/gstack"

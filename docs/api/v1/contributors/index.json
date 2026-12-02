@@ -2,26 +2,26 @@
   "contributors": [
     {
       "handle": "garrytan",
-      "namedSkills": 116,
+      "namedSkills": 111,
       "topSkill": {
         "id": "garrytan/gstack",
         "level": "5★",
         "trustMagnitude": 356.11
       },
-      "prestigeScore": 5947.25,
+      "prestigeScore": 5767.25,
       "_links": {
         "self": "/api/v1/contributors/garrytan.json"
       }
     },
     {
       "handle": "mattpocock",
-      "namedSkills": 39,
+      "namedSkills": 38,
       "topSkill": {
         "id": "mattpocock/skills",
         "level": "5★",
         "trustMagnitude": 280.39
       },
-      "prestigeScore": 2390.13,
+      "prestigeScore": 2333.92,
       "_links": {
         "self": "/api/v1/contributors/mattpocock.json"
       }
