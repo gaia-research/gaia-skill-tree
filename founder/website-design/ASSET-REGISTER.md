@@ -2,7 +2,7 @@
 
 - **Issue:** [#2484](https://github.com/gaia-research/gaia-skill-tree/issues/2484) (umbrella [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), epic [#2481](https://github.com/gaia-research/gaia-skill-tree/issues/2481))
 - **Branch:** `docs/website-design-intent`
-- **Status:** Design-intent asset inventory for the approved **20 Nov 2026** redesign prototype (`founder/handovers/2026-11-20-skill-tree-redesign/prototype/`), incorporating campaign status and founder rulings through **2026-11-27** (closeout campaign record `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` on `docs/november-closeout-campaign`, [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), PR `#2529`). **Describes and aligns; never stamps assets and never decides open items.**
+- **Status:** Design-intent asset inventory for the approved **20 Nov 2026** redesign prototype (`founder/handovers/2026-11-20-skill-tree-redesign/prototype/`), incorporating campaign status and founder rulings through **2026-11-27** (closeout campaign record `founder/handovers/2026-11-november-closeout/CAMPAIGN.md`, [#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), PR `#2529`, merged into the integration branch on 2026-12-02). **Describes and aligns; never stamps assets and never decides open items.**
 - **Data snapshot:** **17 Nov 2026** (`prototype/README.md`).
 
 > **Internal naming note:** `Atlas.dc.html`, `atlas.css`, and `.atlas` are internal prototype identifiers only. Never use `"Atlas"` or `"Living Atlas"` as a product or page name in visitor-facing copy; the public explorer is **Tree Explorer** (`Explore`).
@@ -30,7 +30,7 @@
 - Rive request brief: [`../handovers/2026-11-20-skill-tree-redesign/rive-claude-local.md`](../handovers/2026-11-20-skill-tree-redesign/rive-claude-local.md) ([#2483](https://github.com/gaia-research/gaia-skill-tree/issues/2483))
 - Prototype handoff board: `founder/handovers/2026-11-20-skill-tree-redesign/prototype/project/Handoff.dc.html`
 - Prototype `/_blob/<id>` mapping: [`../handovers/2026-11-20-skill-tree-redesign/prototype/BLOBS.md`](../handovers/2026-11-20-skill-tree-redesign/prototype/BLOBS.md)
-- Campaign record: closeout campaign record `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` on `docs/november-closeout-campaign` ([#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), PR `#2529`)
+- Campaign record: closeout campaign record `founder/handovers/2026-11-november-closeout/CAMPAIGN.md` ([#2527](https://github.com/gaia-research/gaia-skill-tree/issues/2527), PR `#2529`, merged into the integration branch on 2026-12-02)
 
 ---
 

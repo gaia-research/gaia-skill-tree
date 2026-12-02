@@ -6,7 +6,7 @@ origin: true
 genericSkillRef: browser-control
 status: named
 title: The Dom Whispering
-level: 3★
+level: 4★
 description: Self-healing harness for direct browser control via CDP, enabling agents
   to write custom helpers at runtime.
 links:
@@ -16,7 +16,7 @@ tags:
 - cdp
 - automation
 createdAt: '2026-05-14'
-updatedAt: '2026-11-03'
+updatedAt: '2026-11-28'
 evidence:
 - class: B
   source: https://github.com/browser-use/browser-harness
@@ -30,14 +30,6 @@ evidence:
   contributors: 59
   trustNumber: 70.0
   grade: B
-- source: https://browser-use.com/posts/online-mind2web-benchmark
-  evaluator: mbtiongson1
-  date: '2026-06-19'
-  type: benchmark-result
-  class: A
-  notes: 'BU Bench V1 (100 verified tasks from WebArena/Mind2Web): 78-97% task success
-    rate using bu-ultra/max. 80% using Claude Fable 5 (Mid-2026).'
-  trustNumber: 85.0
 - source: https://www.youtube.com/watch?v=XQn6yGq6oN8
   evaluator: mbtiongson1
   date: '2026-06-19'
@@ -169,6 +161,20 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 73.59 -> 118.59, grade B -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-24T10:30:10Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 3★ to 4★
+- timestamp: '2026-11-27T20:48:22Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://browser-use.com/posts/online-mind2web-benchmark'
+- timestamp: '2026-11-27T20:48:34Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 118.59 -> 118.59, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600; event-driven restamp after gaia dev rm-evidence, recomputation only,
+    star level unchanged; Issue #1642)'
 trustMagnitude: 118.59
 overallTrustGrade: A
 apexGateStatus:
@@ -182,7 +188,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-19T10:39:17Z'
-trustMagnitudeInputHash: b08291592d16bc49fcc9ad9ffb6c013e71a187067c2b955f287e6118bf02f607
+trustMagnitudeInputHash: a9054d992ea6b9300583f2a8c186052c48b222265521fc3b95974ee371c7c156
 provisional: true
 ---
 

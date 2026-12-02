@@ -4,7 +4,7 @@ title: "MCP Server Creation"
 description: "Designs and implements Model Context Protocol servers that expose external APIs, files, or services as well-typed tools with clear schemas, authentication, and testable agent workflows."
 resource: "https://gaiaskilltree.com/codex.html#mcp-server-creation"
 tags: ["gaia-skill-tree", "fusion-skill"]
-timestamp: "2026-07-16T00:00:00Z"
+timestamp: "2026-11-28T00:00:00Z"
 ---
 
 # MCP Server Creation

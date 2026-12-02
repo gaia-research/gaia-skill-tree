@@ -73,9 +73,11 @@ Registry development commands (requires Verifier authorization):
   gaia dev add <name> [--type <type>] [--description <desc>] [--named]
   gaia dev merge <target> <source1> [source2...] [--named] [--yes]
   gaia dev split <source> <target1> <target2>... [--yes]
-  gaia dev rename <old_id> <new_id>
+  gaia dev rename <old_id> <new_id> [--notes TEXT] [--keep-name] [--with-suite]
+  gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
+           --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
   gaia dev calibrate <skill_id> <level>
-  gaia dev rm <skill_id> [--yes]
+  gaia dev rm <skill_id> [--with-support] [--yes]
   gaia dev link <target> <prereqs> [--reset]
   gaia dev reclassify <skill_id> <new_type>
   gaia dev update-named <skill_id> [--status <status>] [--generic-ref <ref>]
@@ -92,6 +94,9 @@ Registry development commands (requires Verifier authorization):
   gaia dev arbor pin <skill_id> [--content-sha256 HEX] [--from-git REV]
   gaia dev arbor observe-instruction <skill_id> --content-sha256 HEX --commit SHA [--expect-sha256 HEX]
   gaia dev arbor upstream-check --record
+  gaia dev support migrate <named_id> --supports a,b [--pin URL] --reason ... [--yes]
+  gaia dev support add <piece_id> --name ... --supports a,b --pin URL --reason ... [--yes]
+  gaia dev support rm <piece_id> --reason ... [--yes]
 
 Read-only (no Verifier required):
   gaia dev list
@@ -100,6 +105,7 @@ Read-only (no Verifier required):
   gaia dev validate [--intake] [--meta-sync] [--allow-missing-index]
   gaia dev arbor check [record.json]
   gaia dev arbor upstream-check          # report-only; network
+  gaia dev support list [--target <named_id>] [--json]
   gaia dev frontier match --lead <lead.json> [--top N] [--repo-root <dir>]
   gaia dev frontier dedupe --lead <lead.json> [--repo-root <dir>] [--fail-on-duplicate]
   gaia dev frontier meta-validate --record <record.json> --receipt <receipt.json> [--request <request.json>] [--artifact-root <dir>]
@@ -131,6 +137,9 @@ class DevCommand(Command):
 
         from gaia_cli.commands.dev.frontierCmd import configureFrontier
         configureFrontier(dev_sub.add_parser("frontier", help="Advisory registry match and ledger dedupe for challenger leads (read-only)"))
+
+        from gaia_cli.commands.dev.lineageCmd import configureLineage
+        configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
 
         dev_list = dev_sub.add_parser(
             "list", help="List skills in the registry with filtering"
@@ -456,6 +465,9 @@ class DevCommand(Command):
             help="ISO 8601 date-time for the stage event (defaults to now)",
         )
 
+        from gaia_cli.commands.dev.supportCmd import addSupportParser
+        addSupportParser(dev_sub)
+
         dev_arbor = dev_sub.add_parser(
             "arbor",
             help="Import, validate, and replay declaration-first Arbor sidecar records",
@@ -555,6 +567,23 @@ class DevCommand(Command):
         )
         dev_rename.add_argument("old_id", help="Original skill ID")
         dev_rename.add_argument("new_id", help="New skill ID")
+        dev_rename.add_argument(
+            "--notes",
+            help="Rationale written into the rename timeline event",
+        )
+        dev_rename.add_argument(
+            "--keep-name",
+            action="store_true",
+            help="Named skills: keep the existing name/title even when the slug changes",
+        )
+        dev_rename.add_argument(
+            "--with-suite",
+            action="store_true",
+            help=(
+                "Named suite capstones: also move every same-namespace suite component to the new "
+                "contributor (each keeps its slug), with the suite manifest"
+            ),
+        )
         _add_build_flags(dev_rename, "renaming")
 
         dev_verify = dev_sub.add_parser(
@@ -692,6 +721,12 @@ class DevCommand(Command):
         dev_rm.add_argument(
             "--yes", "-y", "--y", action="store_true", help="Skip confirmation prompt"
         )
+        dev_rm.add_argument(
+            "--with-support",
+            action="store_true",
+            help="Named-skill removal only: also remove support pieces whose only "
+                 "supported skill is this one (otherwise the removal is refused)",
+        )
 
         dev_link = dev_sub.add_parser("link", help="Link skills by adding prerequisites")
         dev_link.add_argument(
@@ -724,6 +759,7 @@ class DevCommand(Command):
         )
         dev_update_named.add_argument("skill_id", help="Named skill ID (e.g. author/skill)")
         dev_update_named.add_argument("--status", help="New status (e.g. awakened, named)")
+        dev_update_named.add_argument("--description", help="New named skill description (at least 10 characters)")
         dev_update_named.add_argument(
             "--name",
             help="Human-readable name of the skill (frontmatter 'name' field)",
@@ -763,11 +799,20 @@ class DevCommand(Command):
             help="New GitHub URL link for the named skill (must be a blob link for 3★+)",
         )
         dev_update_named.add_argument(
+            "--docs-link",
+            help="Documentation or landing page URL written to links.docs (https only; provenance, "
+                 "never read by the installer). Pass '' to clear it",
+        )
+        dev_update_named.add_argument(
             "--installable",
             choices=["true", "false"],
             help="Set the installable flag to true or false",
         )
         _add_build_flags(dev_update_named, "updating")
+        from gaia_cli.commands.dev.repairNamedMetadata import configureRepairNamedMetadata
+        configureRepairNamedMetadata(dev_sub)
+        from gaia_cli.commands.dev.nestedSuite import configureNestedSuiteMembers
+        configureNestedSuiteMembers(dev_sub)
 
         dev_timeline = dev_sub.add_parser(
             "timeline",
@@ -1248,6 +1293,9 @@ class DevCommand(Command):
             "link",
             "reclassify",
             "update-named",
+            "repair-named-metadata",
+            "add-nested-suite-members",
+            "remove-nested-suite-members",
             "timeline",
             "timeline-resort",
             "rm",
@@ -1262,6 +1310,7 @@ class DevCommand(Command):
             "embed",
             "provenance",
             "evidence-seed",
+            "lineage",
         }
         # `embed --check` only reads the embeddings artifact and reports freshness: it
         # writes nothing, so it is never gated and takes no canonical writer lock.
@@ -1279,12 +1328,22 @@ class DevCommand(Command):
                     )
                 )
             )
+            or (
+                dev_cmd == "support"
+                and getattr(args, "support_command", None) in {"migrate", "add", "rm"}
+            )
         ):
             from gaia_cli.authz import require_operator
             operation = (
-                f"dev arbor {args.arbor_command}" if dev_cmd == "arbor" else f"dev {dev_cmd}"
+                f"dev arbor {args.arbor_command}" if dev_cmd == "arbor"
+                else f"dev support {args.support_command}" if dev_cmd == "support"
+                else f"dev {dev_cmd}"
             )
             require_operator(operation, args.registry)
+            # This command takes its own lock only on apply; dry runs must not
+            # create the canonical lock state on the selected checkout.
+            if dev_cmd in {"add-nested-suite-members", "remove-nested-suite-members"}:
+                return self._dispatch(args)
             from gaia_cli.canonicalTransaction import canonicalTransactionLock, TransactionError
             try:
                 with canonicalTransactionLock(args.registry):
@@ -1305,6 +1364,9 @@ class DevCommand(Command):
         if dev_cmd == "frontier":
             from gaia_cli.commands.dev.frontierCmd import frontierCommand
             return frontierCommand(args)
+        if dev_cmd == "lineage":
+            from gaia_cli.commands.dev.lineageCmd import lineageCommand
+            return lineageCommand(args)
         if dev_cmd == "list":
             from gaia_cli.commands.dev.list import meta_list_command
             meta_list_command(args)
@@ -1320,6 +1382,9 @@ class DevCommand(Command):
         elif dev_cmd == "arbor":
             from gaia_cli.commands.dev.arborCmd import arborCommand
             return arborCommand(args)
+        elif dev_cmd == "support":
+            from gaia_cli.commands.dev.supportCmd import supportCommand
+            return supportCommand(args)
         elif dev_cmd == "merge":
             from gaia_cli.commands.dev.merge import meta_merge_command
             meta_merge_command(args)
@@ -1359,6 +1424,15 @@ class DevCommand(Command):
         elif dev_cmd == "update-named":
             from gaia_cli.commands.dev.named import meta_update_named_command
             meta_update_named_command(args)
+        elif dev_cmd == "repair-named-metadata":
+            from gaia_cli.commands.dev.repairNamedMetadata import repairNamedMetadataCommand
+            return repairNamedMetadataCommand(args)
+        elif dev_cmd == "add-nested-suite-members":
+            from gaia_cli.commands.dev.nestedSuite import addNestedSuiteMembersCommand
+            return addNestedSuiteMembersCommand(args)
+        elif dev_cmd == "remove-nested-suite-members":
+            from gaia_cli.commands.dev.nestedSuite import removeNestedSuiteMembersCommand
+            return removeNestedSuiteMembersCommand(args)
         elif dev_cmd == "timeline":
             from gaia_cli.commands.dev.timeline import meta_timeline_command
             meta_timeline_command(args)

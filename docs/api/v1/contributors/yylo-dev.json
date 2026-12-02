@@ -2,6 +2,23 @@
   "handle": "yylo-dev",
   "namedSkills": [
     {
+      "id": "yylo-dev/plan-ledger-tasks-yylo",
+      "name": "plan-ledger-tasks-yylo",
+      "level": "2★",
+      "trustMagnitude": 40.45,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "yylo-dev",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/yylo-dev/plan-ledger-tasks-yylo.json"
+      },
+      "genericSkillRef": "project-management"
+    },
+    {
       "id": "yylo-dev/ledger-tasks-yylo",
       "name": "Ledger Tasks (yylo)",
       "level": "2★",
@@ -19,15 +36,15 @@
       "genericSkillRef": "project-management"
     }
   ],
-  "namedSkillsCount": 1,
+  "namedSkillsCount": 2,
   "topSkill": {
-    "id": "yylo-dev/ledger-tasks-yylo",
+    "id": "yylo-dev/plan-ledger-tasks-yylo",
     "level": "2★",
-    "trustMagnitude": 36.6
+    "trustMagnitude": 40.45
   },
-  "prestigeScore": 36.6,
+  "prestigeScore": 77.05,
   "gradeDistribution": {
-    "C": 1
+    "C": 2
   },
   "_links": {
     "self": "/api/v1/contributors/yylo-dev.json",

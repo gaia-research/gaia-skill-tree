@@ -1,0 +1,4928 @@
+{
+  "capturedAtUtc": "2026-12-02T09:27:44Z",
+  "calls": [
+    "gh pr list --repo gaia-research/gaia-skill-tree --state all --limit 200 --json number,title,state,baseRefName,headRefName,createdAt,mergedAt,closedAt,mergeCommit,url,isDraft",
+    "gh issue list --repo gaia-research/gaia-skill-tree --state all --limit 200 --json number,title,state,createdAt,closedAt,updatedAt,url,labels"
+  ],
+  "coverage": {
+    "prs": {
+      "count": 200,
+      "minNumber": 2358,
+      "maxNumber": 2633,
+      "oldestCreatedAt": "2026-11-07T11:40:40Z"
+    },
+    "issues": {
+      "count": 200,
+      "minNumber": 2019,
+      "maxNumber": 2625,
+      "oldestCreatedAt": "2026-09-26T10:28:27Z"
+    },
+    "limit": "Capped at 200 each, newest first. PRs before #2358 and issues before #2019 are outside the snapshot."
+  },
+  "prs": [
+    {
+      "number": 2358,
+      "title": "fix(steward): remove unused import in misc.py (d6b5f6051378)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-d6b5f6051378",
+      "createdAt": "2026-11-07T11:40:40Z",
+      "mergedAt": "2026-11-07T11:40:44Z",
+      "closedAt": "2026-11-07T11:40:44Z",
+      "mergeCommit": "c9b09b0b322d5f88efe3251ea9d199a0c75210d9",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2358",
+      "isDraft": false
+    },
+    {
+      "number": 2359,
+      "title": "fix(steward): remove unused import in main.py (ce70d2a904b1)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-ce70d2a904b1",
+      "createdAt": "2026-11-07T11:40:57Z",
+      "mergedAt": "2026-11-07T11:41:01Z",
+      "closedAt": "2026-11-07T11:41:01Z",
+      "mergeCommit": "bd0c4dbcf03b725c56d82d678f088d2cf56ab40a",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2359",
+      "isDraft": false
+    },
+    {
+      "number": 2360,
+      "title": "steward: campaign wave 7 to main, 5 canonical B repairs [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/steward-main-delivery-7-2283",
+      "createdAt": "2026-11-07T11:48:56Z",
+      "mergedAt": "2026-11-07T14:12:17Z",
+      "closedAt": "2026-11-07T14:12:17Z",
+      "mergeCommit": "7842be5c33fc5e4ef00307dcdae2a37f42b47609",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2360",
+      "isDraft": false
+    },
+    {
+      "number": 2361,
+      "title": "fix(steward): remove unused import in steward_issue_reconcile.py (d179e1da2ecc)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-d179e1da2ecc",
+      "createdAt": "2026-11-07T14:40:26Z",
+      "mergedAt": "2026-11-07T14:40:30Z",
+      "closedAt": "2026-11-07T14:40:30Z",
+      "mergeCommit": "86545f8b29767dbfef181acd0da4c027ad760271",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2361",
+      "isDraft": false
+    },
+    {
+      "number": 2362,
+      "title": "fix(steward): remove unused import in test_challenge_watch.py (6daedf9b733f)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-6daedf9b733f",
+      "createdAt": "2026-11-07T14:40:43Z",
+      "mergedAt": "2026-11-07T14:40:46Z",
+      "closedAt": "2026-11-07T14:40:46Z",
+      "mergeCommit": "b74c713d2e57908e7900e2772f617e4879b11e61",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2362",
+      "isDraft": false
+    },
+    {
+      "number": 2363,
+      "title": "fix(steward): remove unused import in transport.py (e32db45574f4)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-e32db45574f4",
+      "createdAt": "2026-11-07T14:41:00Z",
+      "mergedAt": "2026-11-07T14:41:03Z",
+      "closedAt": "2026-11-07T14:41:03Z",
+      "mergeCommit": "342ce2e9dfc8807e15131a23bc7a27e8e6d88da7",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2363",
+      "isDraft": false
+    },
+    {
+      "number": 2364,
+      "title": "fix(steward): remove unused import in workflowproof.py (e1ea235755db)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-e1ea235755db",
+      "createdAt": "2026-11-07T14:41:16Z",
+      "mergedAt": "2026-11-07T14:41:19Z",
+      "closedAt": "2026-11-07T14:41:19Z",
+      "mergeCommit": "7726336af16a509c9cfaca86f8ab23ad7168c908",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2364",
+      "isDraft": false
+    },
+    {
+      "number": 2365,
+      "title": "steward: campaign wave 8 to main, 4 canonical B repairs [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/steward-main-delivery-8-2283",
+      "createdAt": "2026-11-07T14:51:57Z",
+      "mergedAt": "2026-11-07T15:35:42Z",
+      "closedAt": "2026-11-07T15:35:42Z",
+      "mergeCommit": "236a4afb74db34170c75b88c5ca8bbcc85c51714",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2365",
+      "isDraft": false
+    },
+    {
+      "number": 2366,
+      "title": "docs(steward): record founder rulings 2026-11-08 verbatim (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-founder-rulings-2026-11-08",
+      "createdAt": "2026-11-07T15:58:52Z",
+      "mergedAt": "2026-11-07T16:39:39Z",
+      "closedAt": "2026-11-07T16:39:39Z",
+      "mergeCommit": "1a264cdd5d3a2c54d9bfb81c2da09dc0c2a0c326",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2366",
+      "isDraft": false
+    },
+    {
+      "number": 2367,
+      "title": "test(upstream): mid-cycle rollback from staged hold to unstaged execution (#2283)",
+      "state": "CLOSED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-upstream-2283",
+      "createdAt": "2026-11-07T16:22:23Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-08T09:16:45Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2367",
+      "isDraft": false
+    },
+    {
+      "number": 2368,
+      "title": "fix(steward): remove unused import in executor.py (f6d1a832e6e8)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/unused-import-f6d1a832e6e8",
+      "createdAt": "2026-11-07T16:31:07Z",
+      "mergedAt": "2026-11-07T16:31:10Z",
+      "closedAt": "2026-11-07T16:31:10Z",
+      "mergeCommit": "ae769767efba8939c14f1aa312293275d4bf6622",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2368",
+      "isDraft": false
+    },
+    {
+      "number": 2369,
+      "title": "steward: campaign wave 9, dev to main (#2330 #2315 dormant R19 safeguards, records) [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/steward-main-delivery-9-2283",
+      "createdAt": "2026-11-07T17:01:42Z",
+      "mergedAt": "2026-11-07T19:58:09Z",
+      "closedAt": "2026-11-07T19:58:10Z",
+      "mergeCommit": "3778d37bfcf93f25174c528cde78e20151ac21ef",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2369",
+      "isDraft": false
+    },
+    {
+      "number": 2370,
+      "title": "docs(steward): checkpoint 2026-11-08 (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-checkpoint-2026-11-08",
+      "createdAt": "2026-11-07T17:03:15Z",
+      "mergedAt": "2026-11-07T20:04:48Z",
+      "closedAt": "2026-11-07T20:04:48Z",
+      "mergeCommit": "ae504faf87dbe11b78b4df74732472c583700c33",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2370",
+      "isDraft": false
+    },
+    {
+      "number": 2371,
+      "title": "feat(steward): attributable reverification and founder-ruled escalation release (#2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-reverify-2283",
+      "createdAt": "2026-11-07T17:57:39Z",
+      "mergedAt": "2026-11-08T09:32:18Z",
+      "closedAt": "2026-11-08T09:32:18Z",
+      "mergeCommit": "781fe4e9f4813806f62047390e747146a60ee8cc",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2371",
+      "isDraft": false
+    },
+    {
+      "number": 2372,
+      "title": "fix(steward): sensor precision S1–S9 without weakening detection (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-sensor-precision-2283",
+      "createdAt": "2026-11-07T18:08:38Z",
+      "mergedAt": "2026-11-07T20:04:38Z",
+      "closedAt": "2026-11-07T20:04:38Z",
+      "mergeCommit": "503fe5c86506184aa6bc9dfa73c1b6f03bdbf999",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2372",
+      "isDraft": false
+    },
+    {
+      "number": 2373,
+      "title": "registry(freeze): garrytan/investigate removed upstream",
+      "state": "MERGED",
+      "base": "main",
+      "head": "review/meta/freeze-garrytan-investigate",
+      "createdAt": "2026-11-07T18:19:39Z",
+      "mergedAt": "2026-11-07T18:37:50Z",
+      "closedAt": "2026-11-07T18:37:50Z",
+      "mergeCommit": "73cb0617659c3cee04472c75b9a3c724100abc5e",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2373",
+      "isDraft": false
+    },
+    {
+      "number": 2374,
+      "title": "feat(steward): record whether a resolution came from a verified lane repair (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-resolved-by-2283",
+      "createdAt": "2026-11-07T18:27:21Z",
+      "mergedAt": "2026-11-07T18:47:04Z",
+      "closedAt": "2026-11-07T18:47:04Z",
+      "mergeCommit": "2e59ca5076f5ce2067dc75d99538c3533688ca83",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2374",
+      "isDraft": false
+    },
+    {
+      "number": 2375,
+      "title": "fix(steward): coverage checker resolves comprehension-bound debt kinds",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-coverage-credreview-2283",
+      "createdAt": "2026-11-07T18:29:23Z",
+      "mergedAt": "2026-11-07T18:46:58Z",
+      "closedAt": "2026-11-07T18:46:58Z",
+      "mergeCommit": "cd6403502801285b680b55709ab3be97e7d8cc61",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2375",
+      "isDraft": false
+    },
+    {
+      "number": 2376,
+      "title": "feat(cli): canonical structured-file reader with explicit failure modes (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-strict-loader-2283",
+      "createdAt": "2026-11-07T18:33:44Z",
+      "mergedAt": "2026-11-07T20:04:33Z",
+      "closedAt": "2026-11-07T20:04:33Z",
+      "mergeCommit": "f238cfd813ffc16317f8aa553dcb0b634eccbe35",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2376",
+      "isDraft": false
+    },
+    {
+      "number": 2377,
+      "title": "docs(steward): founder root-cause rulings F1–F10, verbatim (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-rootcause-rulings-2283",
+      "createdAt": "2026-11-07T18:34:57Z",
+      "mergedAt": "2026-11-07T20:04:23Z",
+      "closedAt": "2026-11-07T20:04:23Z",
+      "mergeCommit": "faceb47db10a0151fdeccfeae5b2e37511c62223",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2377",
+      "isDraft": false
+    },
+    {
+      "number": 2378,
+      "title": "feat(trust): suite-component repository cap 49.9, just below Grade B (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/suite-cap-499-2283",
+      "createdAt": "2026-11-07T18:43:02Z",
+      "mergedAt": "2026-11-08T07:48:17Z",
+      "closedAt": "2026-11-08T07:48:17Z",
+      "mergeCommit": "8cda81bf56ecfb43233cb386ddab37fde1140b3c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2378",
+      "isDraft": false
+    },
+    {
+      "number": 2379,
+      "title": "feat(steward): executable trust-calibration route for below-ceiling promotions (F1, Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-f1-calibration-route-2283",
+      "createdAt": "2026-11-07T19:09:45Z",
+      "mergedAt": "2026-11-07T20:05:20Z",
+      "closedAt": "2026-11-07T20:05:20Z",
+      "mergeCommit": "91b1bf93fab314717677961aaea77852f97b34e6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2379",
+      "isDraft": false
+    },
+    {
+      "number": 2381,
+      "title": "Fail closed on invalid verifier index; gate challenge",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-r4-boundaries-2283",
+      "createdAt": "2026-11-07T19:41:59Z",
+      "mergedAt": "2026-11-07T20:04:28Z",
+      "closedAt": "2026-11-07T20:04:28Z",
+      "mergeCommit": "5f15ab25b815a93aa21b910708cb5651ebd6e60f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2381",
+      "isDraft": false
+    },
+    {
+      "number": 2382,
+      "title": "feat(steward): no-history workflow timeout default (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-workflow-no-history-2283",
+      "createdAt": "2026-11-07T20:06:50Z",
+      "mergedAt": "2026-11-07T22:24:43Z",
+      "closedAt": "2026-11-07T22:24:43Z",
+      "mergeCommit": "9f2d14a188b4ddd4d9f7de931818a7ed13ee9521",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2382",
+      "isDraft": false
+    },
+    {
+      "number": 2383,
+      "title": "registry(steward): calibrate below-ceiling skill to its grade target (F1 route) — diagram-design.md (822c8b94f475)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-822c8b94f475",
+      "createdAt": "2026-11-07T22:00:04Z",
+      "mergedAt": "2026-11-07T22:00:08Z",
+      "closedAt": "2026-11-07T22:00:08Z",
+      "mergeCommit": "c823d9867b565ead3140eda9682730d33f95e399",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2383",
+      "isDraft": false
+    },
+    {
+      "number": 2384,
+      "title": "registry(steward): calibrate below-ceiling skill to its grade target (F1 route) — animate-expo.md (a03c7caa5984)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-a03c7caa5984",
+      "createdAt": "2026-11-07T22:00:22Z",
+      "mergedAt": "2026-11-07T22:00:26Z",
+      "closedAt": "2026-11-07T22:00:26Z",
+      "mergeCommit": "1bc40a3a509f3e70b66d47eba50a6474a11ced5c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2384",
+      "isDraft": false
+    },
+    {
+      "number": 2385,
+      "title": "registry(steward): calibrate below-ceiling skill to its grade target (F1 route) — animate.md (2e74c6a45dfa)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-2e74c6a45dfa",
+      "createdAt": "2026-11-07T22:00:39Z",
+      "mergedAt": "2026-11-07T22:00:43Z",
+      "closedAt": "2026-11-07T22:00:43Z",
+      "mergeCommit": "631578deeff288c1f6c3e992a1d721dea06d0242",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2385",
+      "isDraft": false
+    },
+    {
+      "number": 2386,
+      "title": "registry(steward): calibrate below-ceiling skill to its grade target (F1 route) — find-animation-opportunities.md (1e663b27095b)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-1e663b27095b",
+      "createdAt": "2026-11-07T22:00:57Z",
+      "mergedAt": "2026-11-07T22:01:00Z",
+      "closedAt": "2026-11-07T22:01:00Z",
+      "mergeCommit": "fab2343e7e8b1d1e51e8649649d452164d1de909",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2386",
+      "isDraft": false
+    },
+    {
+      "number": 2387,
+      "title": "registry(steward): calibrate below-ceiling skill to its grade target (F1 route) — improve-animations.md (a02ebafd4927)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-a02ebafd4927",
+      "createdAt": "2026-11-07T22:01:14Z",
+      "mergedAt": "2026-11-07T22:01:17Z",
+      "closedAt": "2026-11-07T22:01:18Z",
+      "mergeCommit": "d19094d19034a9f9c6f22428692e4c3d52e25378",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2387",
+      "isDraft": false
+    },
+    {
+      "number": 2388,
+      "title": "regen(steward): Class S after calibration wave 1 (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-regen-batch10-2283",
+      "createdAt": "2026-11-07T22:07:20Z",
+      "mergedAt": "2026-11-07T22:07:24Z",
+      "closedAt": "2026-11-07T22:07:24Z",
+      "mergeCommit": "8baca351ac6d536b95254e8b6e716192657b2803",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2388",
+      "isDraft": false
+    },
+    {
+      "number": 2389,
+      "title": "docs(steward): founder F7/F9 confirmations, verbatim (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-rulings-f7f9-2283",
+      "createdAt": "2026-11-07T22:10:54Z",
+      "mergedAt": "2026-11-07T22:24:47Z",
+      "closedAt": "2026-11-07T22:24:47Z",
+      "mergeCommit": "b4381ab70f0e156527575b525b7f6f4078a00ebd",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2389",
+      "isDraft": false
+    },
+    {
+      "number": 2390,
+      "title": "feat(steward): recompile gh-aw agent locks from source, pause in source (F7, Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-f7-ghaw-recompile-2283",
+      "createdAt": "2026-11-07T22:16:38Z",
+      "mergedAt": "2026-11-07T22:24:52Z",
+      "closedAt": "2026-11-07T22:24:52Z",
+      "mergeCommit": "b9028e9a667ddb172f280bc7b20a78afdc00a586",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2390",
+      "isDraft": false
+    },
+    {
+      "number": 2391,
+      "title": "ci(gate): establish ruff prevention gate and fix NameError crashers (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-lint-gate-2283",
+      "createdAt": "2026-11-07T22:17:59Z",
+      "mergedAt": "2026-11-08T12:38:07Z",
+      "closedAt": "2026-11-08T12:38:08Z",
+      "mergeCommit": "f2af1b3bd97550b85fe99efa41db2b93b01028a4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2391",
+      "isDraft": false
+    },
+    {
+      "number": 2392,
+      "title": "ci(gate): workflow-hygiene ratchet for missing-timeout + zizmor advisory (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-workflow-gate-2283",
+      "createdAt": "2026-11-07T22:36:48Z",
+      "mergedAt": "2026-11-08T07:48:23Z",
+      "closedAt": "2026-11-08T07:48:23Z",
+      "mergeCommit": "771811d0bad028727cf9c01a593990ce434d0073",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2392",
+      "isDraft": false
+    },
+    {
+      "number": 2393,
+      "title": "feat(steward): wire 64 MiB ledger cap, monitor latency and strip git hints (Refs #2283)",
+      "state": "CLOSED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-ledgercap-2283",
+      "createdAt": "2026-11-07T22:42:34Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-08T12:40:15Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2393",
+      "isDraft": false
+    },
+    {
+      "number": 2394,
+      "title": "fix(steward): rr3 review findings — F6 nested-definition ambiguity, DiagnosticLog reentrant report (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-rr3-fixes-2283",
+      "createdAt": "2026-11-07T22:56:10Z",
+      "mergedAt": "2026-11-08T00:26:52Z",
+      "closedAt": "2026-11-08T00:26:52Z",
+      "mergeCommit": "e146dc8e43bc7dc750d5c284d0bbbf86c60a611b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2394",
+      "isDraft": false
+    },
+    {
+      "number": 2395,
+      "title": "feat(guards): eliminate generator sinks in add_post.py and arm check_html_sinks.py as CI ratchet (Refs #2283)",
+      "state": "CLOSED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-sinks-gate-2283",
+      "createdAt": "2026-11-07T22:58:01Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-08T08:49:51Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2395",
+      "isDraft": false
+    },
+    {
+      "number": 2396,
+      "title": "feat(steward): bounded swallowed_exception route, browser sink desk disposition, Class B reconciliation (Refs #2283)",
+      "state": "CLOSED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-b-routes-2283",
+      "createdAt": "2026-11-07T23:11:31Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-08T08:45:57Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2396",
+      "isDraft": false
+    },
+    {
+      "number": 2397,
+      "title": "fix(steward): make the workflow-timeout history proof satisfiable via workflowproof fetch (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-workflow-history-route-2283",
+      "createdAt": "2026-11-07T23:52:30Z",
+      "mergedAt": "2026-11-08T12:38:59Z",
+      "closedAt": "2026-11-08T12:38:59Z",
+      "mergeCommit": "f9ce88698269620c7a7e7114a951a7fee64e7af4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2397",
+      "isDraft": false
+    },
+    {
+      "number": 2398,
+      "title": "fix(steward): add job timeout to auto-label-bot-prs.yml (2933fea8b223)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/workflow-hygiene-2933fea8b223",
+      "createdAt": "2026-11-08T00:15:51Z",
+      "mergedAt": "2026-11-08T00:15:55Z",
+      "closedAt": "2026-11-08T00:15:55Z",
+      "mergeCommit": "545da3e80c96bff2e7fc659b30c34fd88f711c52",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2398",
+      "isDraft": false
+    },
+    {
+      "number": 2399,
+      "title": "fix(steward): add job timeout to branch-scope.yml (79f5e518ae90)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/workflow-hygiene-79f5e518ae90",
+      "createdAt": "2026-11-08T00:16:09Z",
+      "mergedAt": "2026-11-08T00:16:12Z",
+      "closedAt": "2026-11-08T00:16:12Z",
+      "mergeCommit": "aec8820499ce05b1e5add4833ee63ca19e9bdfce",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2399",
+      "isDraft": false
+    },
+    {
+      "number": 2400,
+      "title": "fix(steward): calibrate trust level of creating-financial-models.md (4e35681dda17)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-4e35681dda17",
+      "createdAt": "2026-11-08T07:40:15Z",
+      "mergedAt": "2026-11-08T07:40:18Z",
+      "closedAt": "2026-11-08T07:40:18Z",
+      "mergeCommit": "225e0c4f53dc7a2c7b4651e1df665b8ca8e917cd",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2400",
+      "isDraft": false
+    },
+    {
+      "number": 2401,
+      "title": "fix(steward): calibrate trust level of animation-performance.md (94b4c68a20c6)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-94b4c68a20c6",
+      "createdAt": "2026-11-08T07:40:31Z",
+      "mergedAt": "2026-11-08T07:40:34Z",
+      "closedAt": "2026-11-08T07:40:34Z",
+      "mergeCommit": "7ab62960b570b9a15407e78c214c58f575909db4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2401",
+      "isDraft": false
+    },
+    {
+      "number": 2402,
+      "title": "chore(regen): Class S regeneration after batch 12",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "review/meta/steward-regen-12-2283",
+      "createdAt": "2026-11-08T07:54:32Z",
+      "mergedAt": "2026-11-08T07:54:36Z",
+      "closedAt": "2026-11-08T07:54:36Z",
+      "mergeCommit": "575bb1ed9fb074bcdc806f272dd8af9944173d85",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2402",
+      "isDraft": false
+    },
+    {
+      "number": 2406,
+      "title": "feat(ci): calibration drift prevention gate (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "dev/steward-calibration-gate-2283",
+      "createdAt": "2026-11-08T08:54:41Z",
+      "mergedAt": "2026-11-08T12:47:33Z",
+      "closedAt": "2026-11-08T12:47:34Z",
+      "mergeCommit": "700c545f5756656ce7acf662cb1da0ba1805e7b4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2406",
+      "isDraft": false
+    },
+    {
+      "number": 2407,
+      "title": "fix(steward): calibrate trust level of break-ui.md (3435f8d0b7d1)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-3435f8d0b7d1",
+      "createdAt": "2026-11-08T09:23:05Z",
+      "mergedAt": "2026-11-08T09:23:08Z",
+      "closedAt": "2026-11-08T09:23:08Z",
+      "mergeCommit": "fa63bf01912451c1bd6b0f9e1b42b18841595a0c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2407",
+      "isDraft": false
+    },
+    {
+      "number": 2408,
+      "title": "fix(steward): calibrate trust level of mobile-native.md (4eef6ecc6d5f)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-4eef6ecc6d5f",
+      "createdAt": "2026-11-08T09:23:21Z",
+      "mergedAt": "2026-11-08T09:23:25Z",
+      "closedAt": "2026-11-08T09:23:25Z",
+      "mergeCommit": "96c4695f5eb2611d4ab1b8e4f740fec7b722d52e",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2408",
+      "isDraft": false
+    },
+    {
+      "number": 2409,
+      "title": "fix(steward): calibrate trust level of prototype.md (f305491821be)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-f305491821be",
+      "createdAt": "2026-11-08T09:23:38Z",
+      "mergedAt": "2026-11-08T09:23:42Z",
+      "closedAt": "2026-11-08T09:23:42Z",
+      "mergeCommit": "10ebc1d5e75217c2261d59fd88cf43e345a0af56",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2409",
+      "isDraft": false
+    },
+    {
+      "number": 2410,
+      "title": "fix(steward): calibrate trust level of review-animations.md (c7f685970a7a)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-c7f685970a7a",
+      "createdAt": "2026-11-08T09:23:55Z",
+      "mergedAt": "2026-11-08T09:23:58Z",
+      "closedAt": "2026-11-08T09:23:58Z",
+      "mergeCommit": "9a384bb8872f5d112fa37f6cd51d4e68e26e68bc",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2410",
+      "isDraft": false
+    },
+    {
+      "number": 2411,
+      "title": "fix(steward): calibrate trust level of write-swift.md (808541080ee9)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-808541080ee9",
+      "createdAt": "2026-11-08T09:24:11Z",
+      "mergedAt": "2026-11-08T09:24:16Z",
+      "closedAt": "2026-11-08T09:24:16Z",
+      "mergeCommit": "621fe30659007c942f3a6941ffec90e23b8aa9a2",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2411",
+      "isDraft": false
+    },
+    {
+      "number": 2412,
+      "title": "fix(steward): calibrate trust level of db-repair.md (2db0f48e182c)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-2db0f48e182c",
+      "createdAt": "2026-11-08T09:24:31Z",
+      "mergedAt": "2026-11-08T09:24:34Z",
+      "closedAt": "2026-11-08T09:24:34Z",
+      "mergeCommit": "b11730f7725873949f5a5155153155fe31fe5098",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2412",
+      "isDraft": false
+    },
+    {
+      "number": 2413,
+      "title": "fix(steward): calibrate trust level of postgres-adopt.md (1a270c78f6d1)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-1a270c78f6d1",
+      "createdAt": "2026-11-08T09:24:47Z",
+      "mergedAt": "2026-11-08T09:24:50Z",
+      "closedAt": "2026-11-08T09:24:50Z",
+      "mergeCommit": "a8c39b856c144fcf05a36e955e6e4182006dc38c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2413",
+      "isDraft": false
+    },
+    {
+      "number": 2414,
+      "title": "fix(steward): calibrate trust level of test-driven-development.md (1a2bc86f3fbb)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "steward/b/trust-calibration-drift-1a2bc86f3fbb",
+      "createdAt": "2026-11-08T09:25:04Z",
+      "mergedAt": "2026-11-08T09:25:08Z",
+      "closedAt": "2026-11-08T09:25:08Z",
+      "mergeCommit": "38fcb43c6e9f2edd65dde53dceb1f07161d79066",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2414",
+      "isDraft": false
+    },
+    {
+      "number": 2417,
+      "title": "chore(meta): decision A — demote 45 cap-only suite components to 2★",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "review/meta/steward-decision-a-2283",
+      "createdAt": "2026-11-08T12:05:40Z",
+      "mergedAt": "2026-11-08T12:44:24Z",
+      "closedAt": "2026-11-08T12:44:24Z",
+      "mergeCommit": "5983de0b4e7cc588b69ea86491bb574cf4da481c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2417",
+      "isDraft": false
+    },
+    {
+      "number": 2421,
+      "title": "chore(regen): Class S regeneration after batch 13 and decision A",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "review/meta/steward-regen-13-2283",
+      "createdAt": "2026-11-08T12:47:40Z",
+      "mergedAt": "2026-11-08T12:47:44Z",
+      "closedAt": "2026-11-08T12:47:45Z",
+      "mergeCommit": "75954c9be7a6636b1fe905386da811e857811128",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2421",
+      "isDraft": false
+    },
+    {
+      "number": 2422,
+      "title": "Integrate Gaia Security governance and defensive scanner checks",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/gaia-security-integration",
+      "createdAt": "2026-11-08T13:28:45Z",
+      "mergedAt": "2026-11-09T07:55:45Z",
+      "closedAt": "2026-11-09T07:55:45Z",
+      "mergeCommit": "f27bfd1881ee96d14c28c7474914f11743f741c3",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2422",
+      "isDraft": false
+    },
+    {
+      "number": 2423,
+      "title": "fix(steward): attribution sees sensor inputs; fail closed only on asymmetric coverage (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "fix/steward-attribution-inputs-2283",
+      "createdAt": "2026-11-08T13:36:38Z",
+      "mergedAt": "2026-11-08T17:27:56Z",
+      "closedAt": "2026-11-08T17:27:56Z",
+      "mergeCommit": "17938c3e92ed2fd841fcdd4a88f69dd23b2903e4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2423",
+      "isDraft": false
+    },
+    {
+      "number": 2424,
+      "title": "docs(founder): Gaia Control Room first, cross-ecosystem control-plane direction",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/gaia-control-plane-founder-2026-11-08",
+      "createdAt": "2026-11-08T15:18:40Z",
+      "mergedAt": "2026-11-10T20:34:37Z",
+      "closedAt": "2026-11-10T20:34:38Z",
+      "mergeCommit": "0b426aa448450024cdc0920a815181f7f373b093",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2424",
+      "isDraft": false
+    },
+    {
+      "number": 2425,
+      "title": "test(steward): rename variable tripping credential scan (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-campaign-2026-11-05",
+      "head": "fix/steward-credential-fp-2283",
+      "createdAt": "2026-11-08T17:37:20Z",
+      "mergedAt": "2026-11-08T17:39:11Z",
+      "closedAt": "2026-11-08T17:39:11Z",
+      "mergeCommit": "0ba1a8bafa082006da1b36257d895060d837e3c4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2425",
+      "isDraft": false
+    },
+    {
+      "number": 2427,
+      "title": "Steward #2283 closeout: deliver campaign to main (Class B 323→191, 48 repairs) [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/steward-closeout-2283",
+      "createdAt": "2026-11-08T17:47:39Z",
+      "mergedAt": "2026-11-08T21:25:16Z",
+      "closedAt": "2026-11-08T21:25:16Z",
+      "mergeCommit": "af57c7f6d6b796364d485688d35c1f5c871f1b04",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2427",
+      "isDraft": false
+    },
+    {
+      "number": 2428,
+      "title": "fix(ci): code-side CI failures on #2427 (ruff, hygiene, CodeQL, embed --check)",
+      "state": "MERGED",
+      "base": "dev/steward-closeout-2283",
+      "head": "fix/steward-closeout-ci-code-2283",
+      "createdAt": "2026-11-08T17:55:52Z",
+      "mergedAt": "2026-11-08T18:03:37Z",
+      "closedAt": "2026-11-08T18:03:37Z",
+      "mergeCommit": "82726735de0eaf638d845f52930e4b84bd262b0f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2428",
+      "isDraft": false
+    },
+    {
+      "number": 2429,
+      "title": "chore(meta): land suite-cap restamp and decision A timeline backfill (Refs #2283)",
+      "state": "MERGED",
+      "base": "dev/steward-closeout-2283",
+      "head": "review/meta/steward-closeout-landing-2283",
+      "createdAt": "2026-11-08T18:24:10Z",
+      "mergedAt": "2026-11-08T19:33:08Z",
+      "closedAt": "2026-11-08T19:33:08Z",
+      "mergeCommit": "815ce074f3c2d140e05a4effa5d5056a493e7d4c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2429",
+      "isDraft": false
+    },
+    {
+      "number": 2430,
+      "title": "fix(trust): check frozen skills against their locked TM, not a recomputation",
+      "state": "MERGED",
+      "base": "dev/steward-closeout-2283",
+      "head": "fix/steward-closeout-frozen-tm-2283",
+      "createdAt": "2026-11-08T18:28:07Z",
+      "mergedAt": "2026-11-08T19:23:07Z",
+      "closedAt": "2026-11-08T19:23:07Z",
+      "mergeCommit": "617fd7b7a8524704b61cc48b8a56808fcb9454da",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2430",
+      "isDraft": false
+    },
+    {
+      "number": 2432,
+      "title": "fix(tests): authorization index helper, frozen locks in adjudication tools (full-tests failures on #2427)",
+      "state": "MERGED",
+      "base": "dev/steward-closeout-2283",
+      "head": "fix/steward-closeout-fulltests-2283",
+      "createdAt": "2026-11-08T20:32:10Z",
+      "mergedAt": "2026-11-08T20:50:24Z",
+      "closedAt": "2026-11-08T20:50:24Z",
+      "mergeCommit": "dd80e939a14ac81f56d4d2ac9a210cf93f54c38b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2432",
+      "isDraft": false
+    },
+    {
+      "number": 2435,
+      "title": "chore(intake): land ratified topology batches for #2274 and #2275 on dev branch",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/intake-2274-2275-ratified-topology",
+      "createdAt": "2026-11-08T23:11:20Z",
+      "mergedAt": "2026-11-09T07:08:26Z",
+      "closedAt": "2026-11-09T07:08:26Z",
+      "mergeCommit": "b404b1ae9494d2a95e2d9c3bb48c85b705d43165",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2435",
+      "isDraft": false
+    },
+    {
+      "number": 2436,
+      "title": "docs(en): weekly docs pass — routines 071–080 + editor review",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/routines/071",
+      "createdAt": "2026-11-09T01:03:04Z",
+      "mergedAt": "2026-11-24T00:17:40Z",
+      "closedAt": "2026-11-24T00:17:40Z",
+      "mergeCommit": "2547c166eb9be865a1b673f9ee012cd6ba0a3109",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2436",
+      "isDraft": false
+    },
+    {
+      "number": 2437,
+      "title": "feat(steward): optimize batch scanning (#2316)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "fix/2316-steward-batch-scanning",
+      "createdAt": "2026-11-09T22:06:02Z",
+      "mergedAt": "2026-11-10T15:51:51Z",
+      "closedAt": "2026-11-10T15:51:51Z",
+      "mergeCommit": "0dbb13a8a82e60440681923184ca199ce110d3fb",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2437",
+      "isDraft": false
+    },
+    {
+      "number": 2439,
+      "title": "feat(arbor): Arbor I declaration-first behavioral seed (20 skills, 27 claims, 3 source-declared relations)",
+      "state": "MERGED",
+      "base": "dev/arbor-i-reconciliation-2026-11-14",
+      "head": "ccr-280a766f-1tkchh",
+      "createdAt": "2026-11-10T13:38:47Z",
+      "mergedAt": "2026-11-14T06:36:02Z",
+      "closedAt": "2026-11-14T06:36:02Z",
+      "mergeCommit": "a1fecb19379d06ee629ebadf66dfc7116246984d",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2439",
+      "isDraft": false
+    },
+    {
+      "number": 2442,
+      "title": "chore(release): propose version and artifact changes via PR [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "chore/repair-sync-artifacts-pr-flow",
+      "createdAt": "2026-11-10T19:56:55Z",
+      "mergedAt": "2026-11-10T20:32:18Z",
+      "closedAt": "2026-11-10T20:32:18Z",
+      "mergeCommit": "c5717d286f92c55d8754c842cbab85dd5d457dff",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2442",
+      "isDraft": false
+    },
+    {
+      "number": 2443,
+      "title": "fix(ci): robust git auth and token fallback in sync-artifacts.yml [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "chore/fix-sync-artifacts-auth-fallback",
+      "createdAt": "2026-11-10T20:41:02Z",
+      "mergedAt": "2026-11-10T21:14:50Z",
+      "closedAt": "2026-11-10T21:14:50Z",
+      "mergeCommit": "dee67814c158146601a1d1a69048eb3428f5219f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2443",
+      "isDraft": false
+    },
+    {
+      "number": 2444,
+      "title": "chore(auto): release v9.4.0 [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "chore/auto-release-v9.4.0",
+      "createdAt": "2026-11-10T21:26:26Z",
+      "mergedAt": "2026-11-10T22:14:36Z",
+      "closedAt": "2026-11-10T22:14:36Z",
+      "mergeCommit": "795360b21cb9486045575f990c1ede00638d9881",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2444",
+      "isDraft": false
+    },
+    {
+      "number": 2445,
+      "title": "steward(B): daily pass 2026-11-11 — calibrate qt-qml-review to 3★",
+      "state": "MERGED",
+      "base": "dev/arbor-i-reconciliation-2026-11-14",
+      "head": "ccr-70acdf38-ze9mu5",
+      "createdAt": "2026-11-11T02:56:20Z",
+      "mergedAt": "2026-11-14T06:17:12Z",
+      "closedAt": "2026-11-14T06:17:12Z",
+      "mergeCommit": "a3895994fdc449f5e0449e49b0a598d4d68ad142",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2445",
+      "isDraft": false
+    },
+    {
+      "number": 2449,
+      "title": "feat(steward): durable evidence custody for ephemeral cloud runs (#2448)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/steward-cloud-receipt-preflight-2448",
+      "createdAt": "2026-11-12T22:55:08Z",
+      "mergedAt": "2026-11-13T13:09:51Z",
+      "closedAt": "2026-11-13T13:09:51Z",
+      "mergeCommit": "086d385bdd499a59cd0ab4047fcd57d01ba8f050",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2449",
+      "isDraft": false
+    },
+    {
+      "number": 2450,
+      "title": "chore(auto): release v9.5.0 [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "chore/auto-release-v9.5.0",
+      "createdAt": "2026-11-13T13:13:01Z",
+      "mergedAt": "2026-11-14T07:46:06Z",
+      "closedAt": "2026-11-14T07:46:06Z",
+      "mergeCommit": "e9cd6f754f0eb4a3b211bef497a5b967238b6d42",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2450",
+      "isDraft": false
+    },
+    {
+      "number": 2451,
+      "title": "docs(founder): Arbor I reconciliation gates and integration handoff",
+      "state": "MERGED",
+      "base": "dev/arbor-i-reconciliation-2026-11-14",
+      "head": "founder/arbor-i-reconciliation-2026-11-14",
+      "createdAt": "2026-11-13T21:16:27Z",
+      "mergedAt": "2026-11-13T21:18:56Z",
+      "closedAt": "2026-11-13T21:18:56Z",
+      "mergeCommit": "13923197406d8854a722bd9352d297aa65d5e686",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2451",
+      "isDraft": false
+    },
+    {
+      "number": 2455,
+      "title": "[intake] evidence-approved batch #2452",
+      "state": "MERGED",
+      "base": "main",
+      "head": "review/meta/intake-2452",
+      "createdAt": "2026-11-14T02:21:49Z",
+      "mergedAt": "2026-11-24T00:47:42Z",
+      "closedAt": "2026-11-24T00:47:42Z",
+      "mergeCommit": "7e76be1435db75cf11161f65da09a8c601f851a3",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2455",
+      "isDraft": false
+    },
+    {
+      "number": 2456,
+      "title": "feat(playbook): dev-ingest-named for approved single-skill intake ingest",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/playbook-dev-ingest-named",
+      "createdAt": "2026-11-14T02:27:49Z",
+      "mergedAt": "2026-11-14T02:31:17Z",
+      "closedAt": "2026-11-14T02:31:17Z",
+      "mergeCommit": "69697dc68781eaa7e8c48bf05fb7892b3964555e",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2456",
+      "isDraft": false
+    },
+    {
+      "number": 2457,
+      "title": "test(shadow-corpus): judge future-dated evidence against the real clock",
+      "state": "MERGED",
+      "base": "dev/arbor-i-reconciliation-2026-11-14",
+      "head": "infra/shadow-corpus-census-clock",
+      "createdAt": "2026-11-14T02:51:44Z",
+      "mergedAt": "2026-11-14T06:17:09Z",
+      "closedAt": "2026-11-14T06:17:09Z",
+      "mergeCommit": "0cc681edf5cac18e565f087f2e8448ba9b2e8fbe",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2457",
+      "isDraft": false
+    },
+    {
+      "number": 2458,
+      "title": "feat(arbor): PR reconciliation — Arbor identity repair, doctrine, Arbor I seed, Steward calibration, shadow-corpus clock",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/arbor-i-reconciliation-2026-11-14",
+      "createdAt": "2026-11-14T06:17:25Z",
+      "mergedAt": "2026-11-14T07:13:18Z",
+      "closedAt": "2026-11-14T07:13:19Z",
+      "mergeCommit": "02895acf5c62f83c86fd311b1d9d051b0816d313",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2458",
+      "isDraft": false
+    },
+    {
+      "number": 2459,
+      "title": "fix(arbor): behavioural identity pins, coherent projection and CI gate; doctrine reconciliation",
+      "state": "MERGED",
+      "base": "dev/arbor-i-reconciliation-2026-11-14",
+      "head": "cli/arbor-behavioral-identity",
+      "createdAt": "2026-11-14T06:27:32Z",
+      "mergedAt": "2026-11-14T06:36:00Z",
+      "closedAt": "2026-11-14T06:36:00Z",
+      "mergeCommit": "40fb58ccfe80383a1129740f7c27c25e3fc50e76",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2459",
+      "isDraft": false
+    },
+    {
+      "number": 2461,
+      "title": "fix(release): normalized Class S check in release finalization",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/release-finalize-normalized-docs-check",
+      "createdAt": "2026-11-14T07:53:49Z",
+      "mergedAt": "2026-11-14T08:59:11Z",
+      "closedAt": "2026-11-14T08:59:11Z",
+      "mergeCommit": "9b4d9b98043140188f00b14d0ac8fa6bc02491b7",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2461",
+      "isDraft": false
+    },
+    {
+      "number": 2465,
+      "title": "docs(founder): adaptive multi-Tree website Endgame and issue-fog reconciliation",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/multi-tree-web-endgame-2026-11-14",
+      "createdAt": "2026-11-14T08:42:32Z",
+      "mergedAt": "2026-11-19T16:59:16Z",
+      "closedAt": "2026-11-19T16:59:16Z",
+      "mergeCommit": "a98025fe574f257acdaf1fe68135e2c048e227f5",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2465",
+      "isDraft": false
+    },
+    {
+      "number": 2466,
+      "title": "docs(founder): upstream backlog plan, founder rulings and executor prompt (2026-11-15)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "ccr-406be9e2-yp9pvz",
+      "createdAt": "2026-11-15T15:10:46Z",
+      "mergedAt": "2026-11-22T17:09:17Z",
+      "closedAt": "2026-11-22T17:09:18Z",
+      "mergeCommit": "2bf1f780eb609e828db410c7190a8bb6add9fb8b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2466",
+      "isDraft": true
+    },
+    {
+      "number": 2467,
+      "title": "P0: upstream backlog authority, preflight and scoped C2/C3 release",
+      "state": "MERGED",
+      "base": "dev/upstream-backlog-2026-11",
+      "head": "dev/upstream-backlog-authority-2026-11",
+      "createdAt": "2026-11-15T16:26:57Z",
+      "mergedAt": "2026-11-15T17:45:25Z",
+      "closedAt": "2026-11-15T17:45:25Z",
+      "mergeCommit": "bfed2d777b76448f6ede5d40e1a834050dff07d0",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2467",
+      "isDraft": false
+    },
+    {
+      "number": 2468,
+      "title": "P1: upstream watcher source and tracking repair",
+      "state": "MERGED",
+      "base": "dev/upstream-backlog-2026-11",
+      "head": "dev/upstream-backlog-watcher-2026-11",
+      "createdAt": "2026-11-15T17:48:32Z",
+      "mergedAt": "2026-11-23T23:53:03Z",
+      "closedAt": "2026-11-23T23:53:03Z",
+      "mergeCommit": "61cdf086516c7c8dece0ef652a81c038f13f22cc",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2468",
+      "isDraft": false
+    },
+    {
+      "number": 2469,
+      "title": "schema: reconcile canonical named persistence contract",
+      "state": "MERGED",
+      "base": "dev/upstream-backlog-2026-11",
+      "head": "schema/upstream-contract-2026-11",
+      "createdAt": "2026-11-15T20:55:40Z",
+      "mergedAt": "2026-11-23T23:53:05Z",
+      "closedAt": "2026-11-23T23:53:05Z",
+      "mergeCommit": "ca564c0afcd8a911b7ea51b704a31861c2d5a721",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2469",
+      "isDraft": true
+    },
+    {
+      "number": 2471,
+      "title": "feat(content-engine): weekly report 2026-47",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/content-engine-2026-47",
+      "createdAt": "2026-11-16T17:59:55Z",
+      "mergedAt": "2026-11-23T00:11:05Z",
+      "closedAt": "2026-11-23T00:11:05Z",
+      "mergeCommit": "9ef06ede20db64c658e4f8d30a0c69c564b44d98",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2471",
+      "isDraft": false
+    },
+    {
+      "number": 2474,
+      "title": "integration(tstack): suite curation (#2472) + G7 social/proxy policy repair (#2473)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "integration/tstack-suite-2472",
+      "createdAt": "2026-11-16T20:43:34Z",
+      "mergedAt": "2026-11-18T02:24:33Z",
+      "closedAt": "2026-11-18T02:24:33Z",
+      "mergeCommit": "80fb535bb7d77840fe9a52be558e6127e03f3850",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2474",
+      "isDraft": false
+    },
+    {
+      "number": 2475,
+      "title": "fix(policy): repair G7 first-party social ban, 30-day cooldown, and external proxy boundary (#2473)",
+      "state": "MERGED",
+      "base": "integration/tstack-suite-2472",
+      "head": "fix/g7-social-proxy-policy-2473",
+      "createdAt": "2026-11-16T21:19:30Z",
+      "mergedAt": "2026-11-16T21:41:07Z",
+      "closedAt": "2026-11-16T21:41:07Z",
+      "mergeCommit": "e9993a7b514c7a87712c188901c9d51dc0171de1",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2475",
+      "isDraft": false
+    },
+    {
+      "number": 2478,
+      "title": "chore(curation): curate t3dotgg/tstack 10-skill suite View 2 (#2472)",
+      "state": "MERGED",
+      "base": "integration/tstack-suite-2472",
+      "head": "review/meta/tstack-suite-2472",
+      "createdAt": "2026-11-17T19:28:22Z",
+      "mergedAt": "2026-11-18T01:46:05Z",
+      "closedAt": "2026-11-18T01:46:05Z",
+      "mergeCommit": "e360eeaf9aa4b929da4e8200a1e81c5c3a583bbb",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2478",
+      "isDraft": false
+    },
+    {
+      "number": 2479,
+      "title": "chore(auto): release v9.5.1 [skip-gen]",
+      "state": "MERGED",
+      "base": "main",
+      "head": "chore/auto-release-v9.5.1",
+      "createdAt": "2026-11-18T02:27:48Z",
+      "mergedAt": "2026-11-24T05:07:45Z",
+      "closedAt": "2026-11-24T05:07:45Z",
+      "mergeCommit": "5eafdeb71ae1b706afd5e83035eb6ac5f5c626df",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2479",
+      "isDraft": false
+    },
+    {
+      "number": 2486,
+      "title": "docs(founder): redesign prototype snapshot and team handoffs",
+      "state": "MERGED",
+      "base": "main",
+      "head": "ccr-19165c4a-3v2t8a",
+      "createdAt": "2026-11-20T13:24:24Z",
+      "mergedAt": "2026-11-20T13:30:25Z",
+      "closedAt": "2026-11-20T13:30:25Z",
+      "mergeCommit": "153f6db67bd9aca817ab1c5d8c746c784898b753",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2486",
+      "isDraft": false
+    },
+    {
+      "number": 2487,
+      "title": "Recover weekly upstream watcher evidence and reconcile the backlog",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/upstream-backlog-recovery-2026-11",
+      "createdAt": "2026-11-21T16:34:48Z",
+      "mergedAt": "2026-11-22T17:09:15Z",
+      "closedAt": "2026-11-22T17:09:15Z",
+      "mergeCommit": "5af59020cdca6125dc5d24eba84cfee1d786da92",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2487",
+      "isDraft": false
+    },
+    {
+      "number": 2490,
+      "title": "feat(arbor): Tree-owned retrieval index projection (Skill Ultra #126, TREE-INDEX)",
+      "state": "MERGED",
+      "base": "dev/arbor-ultra-126",
+      "head": "infra/arbor-ultra-126-retrieval-index",
+      "createdAt": "2026-11-22T01:13:35Z",
+      "mergedAt": "2026-11-24T01:34:19Z",
+      "closedAt": "2026-11-24T01:34:19Z",
+      "mergeCommit": "04f9617c635de9f8b4fe2ada310631c73ffb255a",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2490",
+      "isDraft": false
+    },
+    {
+      "number": 2491,
+      "title": "chore(steward): consolidated Steward Full campaign integration (2026-11-22)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/steward-integration",
+      "createdAt": "2026-11-22T21:47:19Z",
+      "mergedAt": "2026-11-23T00:11:03Z",
+      "closedAt": "2026-11-23T00:11:03Z",
+      "mergeCommit": "5e9e12d74976679d2b269b2e61d42402caa23862",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2491",
+      "isDraft": false
+    },
+    {
+      "number": 2492,
+      "title": "feat(arbor): propose source-backed human-led claims for Skill Ultra",
+      "state": "MERGED",
+      "base": "dev/arbor-ultra-126",
+      "head": "review/meta/arbor-ultra-126-human-led",
+      "createdAt": "2026-11-23T02:54:04Z",
+      "mergedAt": "2026-11-24T01:05:24Z",
+      "closedAt": "2026-11-24T01:05:24Z",
+      "mergeCommit": "9f22e70c5d86407490a8ea3f71caaeb3f47e2570",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2492",
+      "isDraft": false
+    },
+    {
+      "number": 2493,
+      "title": "infra(watcher): weekly-gated legacy fanout cutover (inert until UPSTREAM_BATCH_STAGING=weekly)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "ccr-210135a3-ylvaqi",
+      "createdAt": "2026-11-23T07:29:16Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2493",
+      "isDraft": true
+    },
+    {
+      "number": 2494,
+      "title": "infra(steward): issue-bound pilot actions and hygiene pilot readiness (2026-11-23)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/hygiene-pilot-readiness-2026-11-23",
+      "createdAt": "2026-11-23T07:30:46Z",
+      "mergedAt": "2026-11-24T02:20:05Z",
+      "closedAt": "2026-11-24T02:20:05Z",
+      "mergeCommit": "415e1dd4de53e0c5d32f85212e7664eee800b21b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2494",
+      "isDraft": false
+    },
+    {
+      "number": 2506,
+      "title": "docs(founder): PR reconciliation round 2026-11-23 — handoff and records",
+      "state": "OPEN",
+      "base": "main",
+      "head": "claude/gaia-skill-tree-reconcile-w6vakl",
+      "createdAt": "2026-11-23T19:03:40Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2506",
+      "isDraft": true
+    },
+    {
+      "number": 2507,
+      "title": "infra(steward): harden pilot replay safety (R4/R6/R7) — stacked on #2494",
+      "state": "MERGED",
+      "base": "infra/hygiene-pilot-readiness-2026-11-23",
+      "head": "claude/steward-pilot-hardening-2494",
+      "createdAt": "2026-11-23T19:18:08Z",
+      "mergedAt": "2026-11-24T01:43:56Z",
+      "closedAt": "2026-11-24T01:43:56Z",
+      "mergeCommit": "9db0742188c4f1d6e9c55bc218cb01b4dff955db",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2507",
+      "isDraft": false
+    },
+    {
+      "number": 2509,
+      "title": "feat(content-engine): weekly report 2026-48",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/content-engine-2026-48",
+      "createdAt": "2026-11-23T19:54:08Z",
+      "mergedAt": "2026-11-24T00:23:07Z",
+      "closedAt": "2026-11-24T00:23:07Z",
+      "mergeCommit": "6d3cfa5202d9184258db105cac48684ddb601939",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2509",
+      "isDraft": false
+    },
+    {
+      "number": 2511,
+      "title": "docs(governance): align Origin and trust scale with META §4.1; retire two-Core approval rule",
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/governance-origin-alignment-2026-11",
+      "createdAt": "2026-11-24T00:00:27Z",
+      "mergedAt": "2026-11-24T00:00:52Z",
+      "closedAt": "2026-11-24T00:00:52Z",
+      "mergeCommit": "ee0d9979fc5bbcc7951126f5efbaafcc44505b6a",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2511",
+      "isDraft": false
+    },
+    {
+      "number": 2514,
+      "title": "docs(founder): land leonxlnx/cook intake record (#2446)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "claude/cook-intake-record-2446",
+      "createdAt": "2026-11-24T00:13:48Z",
+      "mergedAt": "2026-11-24T00:14:48Z",
+      "closedAt": "2026-11-24T00:14:48Z",
+      "mergeCommit": "ce76920b8e6af0d25121e01d927899f50246df22",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2514",
+      "isDraft": false
+    },
+    {
+      "number": 2518,
+      "title": "chore(auto): release v9.6.0 [skip-gen]",
+      "state": "CLOSED",
+      "base": "main",
+      "head": "chore/auto-release-v9.6.0",
+      "createdAt": "2026-11-24T00:26:59Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-24T05:07:54Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2518",
+      "isDraft": false
+    },
+    {
+      "number": 2519,
+      "title": "infra(badges): add leonxlnx/cook 4★ badge",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/badge-leonxlnx-cook",
+      "createdAt": "2026-11-24T00:51:32Z",
+      "mergedAt": "2026-11-24T00:55:30Z",
+      "closedAt": "2026-11-24T00:55:30Z",
+      "mergeCommit": "a3af116965d32f9a173d0ad2d170cf7023dc7969",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2519",
+      "isDraft": false
+    },
+    {
+      "number": 2522,
+      "title": "test(badges): update pinned badge-registry counts for leonxlnx/cook",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/badge-plan-test-live-count",
+      "createdAt": "2026-11-24T01:13:36Z",
+      "mergedAt": "2026-11-24T01:49:21Z",
+      "closedAt": "2026-11-24T01:49:21Z",
+      "mergeCommit": "874bc7c118c7dda7d417816e4fd7080e143d7484",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2522",
+      "isDraft": false
+    },
+    {
+      "number": 2523,
+      "title": "Arbor Ultra (#126): human-led claims + Tree-owned retrieval index — integration",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/arbor-ultra-126",
+      "createdAt": "2026-11-24T01:58:48Z",
+      "mergedAt": "2026-11-24T04:25:13Z",
+      "closedAt": "2026-11-24T04:25:13Z",
+      "mergeCommit": "2f6e572685c56b602b4af1a1bfc7b332fd2047bf",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2523",
+      "isDraft": false
+    },
+    {
+      "number": 2524,
+      "title": "steward: campaign continuation through Wave 2D (#2405 sinks, Wave 2B Trust Magnitude, Wave 2A/C governance)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/steward-continuation-2026-11-23",
+      "createdAt": "2026-11-24T12:04:09Z",
+      "mergedAt": "2026-11-27T20:23:57Z",
+      "closedAt": "2026-11-27T20:23:57Z",
+      "mergeCommit": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2524",
+      "isDraft": false
+    },
+    {
+      "number": 2525,
+      "title": "docs(en): routine 081 — star-change wording on contributing page",
+      "state": "OPEN",
+      "base": "main",
+      "head": "docs/routines/072",
+      "createdAt": "2026-11-25T01:09:29Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2525",
+      "isDraft": true
+    },
+    {
+      "number": 2526,
+      "title": "fix(watcher): route scheduled runs to repo-envelope batch settlement (#2495 / #2512)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "fix/watcher-repo-envelope-2512",
+      "createdAt": "2026-11-25T06:18:36Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2526",
+      "isDraft": false
+    },
+    {
+      "number": 2529,
+      "title": "docs(founder): November 2026 closeout campaign record",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "docs/november-closeout-campaign",
+      "createdAt": "2026-11-26T09:03:29Z",
+      "mergedAt": "2026-12-02T06:00:45Z",
+      "closedAt": "2026-12-02T06:00:45Z",
+      "mergeCommit": "4b65a184cd8fa91bb301016ce516bedc467359e3",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2529",
+      "isDraft": false
+    },
+    {
+      "number": 2530,
+      "title": "infra(skills): gaia-image-production defers its model rule to the canonical skill",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "infra/image-production-skill-sync-2485",
+      "createdAt": "2026-11-26T09:08:40Z",
+      "mergedAt": "2026-11-26T09:10:44Z",
+      "closedAt": "2026-11-26T09:10:44Z",
+      "mergeCommit": "cc3af2b2d6ed4551de646d8678c9b591e19ae844",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2530",
+      "isDraft": false
+    },
+    {
+      "number": 2531,
+      "title": "docs(handover): P1-ART handoff — A3 Observatory floor ready (#2482)",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "docs/nov26-art-handoff",
+      "createdAt": "2026-11-26T09:19:20Z",
+      "mergedAt": "2026-11-26T16:31:15Z",
+      "closedAt": "2026-11-26T16:31:15Z",
+      "mergeCommit": "a282f24d8173fae7ab9c76cad6f3d0284249aa24",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2531",
+      "isDraft": false
+    },
+    {
+      "number": 2532,
+      "title": "P1-WEB: wire the November Skill Tree redesign",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-web",
+      "createdAt": "2026-11-26T09:25:05Z",
+      "mergedAt": "2026-11-27T10:51:06Z",
+      "closedAt": "2026-11-27T10:51:06Z",
+      "mergeCommit": "ade6dae85628a85adbf41115e09ed6d2081b9ead",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2532",
+      "isDraft": false
+    },
+    {
+      "number": 2533,
+      "title": "docs(founder): website design intent for the approved redesign",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "docs/website-design-intent",
+      "createdAt": "2026-11-26T16:32:35Z",
+      "mergedAt": "2026-11-26T17:34:23Z",
+      "closedAt": "2026-11-26T17:34:23Z",
+      "mergeCommit": "3c7c8d540886d4d914ef4b0420542f750070f33b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2533",
+      "isDraft": false
+    },
+    {
+      "number": 2534,
+      "title": "docs(handover): P1-ART handoff — PNG-free #343 and skill PR #344 (#2482)",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "docs/nov26-art-handoff-2",
+      "createdAt": "2026-11-26T17:13:04Z",
+      "mergedAt": "2026-11-26T17:17:51Z",
+      "closedAt": "2026-11-26T17:17:51Z",
+      "mergeCommit": "55a95ef926319c68853444ad35ea4632ecbdc411",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2534",
+      "isDraft": false
+    },
+    {
+      "number": 2535,
+      "title": "design(redesign): Rive deliverables R1–R3",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/skill-tree-redesign-rive",
+      "createdAt": "2026-11-26T23:38:31Z",
+      "mergedAt": "2026-11-27T15:28:48Z",
+      "closedAt": "2026-11-27T15:28:48Z",
+      "mergeCommit": "d43f5cc9686764ef67d4519e94bac184c2a8d291",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2535",
+      "isDraft": false
+    },
+    {
+      "number": 2536,
+      "title": "feat(skills): /gaia-monthly-closeout conductor",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "infra/gaia-monthly-closeout-2194",
+      "createdAt": "2026-11-27T00:03:12Z",
+      "mergedAt": "2026-11-27T00:05:40Z",
+      "closedAt": "2026-11-27T00:05:40Z",
+      "mergeCommit": "ba132db376b2bcbef870f101c78f29ec4cfe5b2d",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2536",
+      "isDraft": false
+    },
+    {
+      "number": 2537,
+      "title": "November 2026 closeout — Phase I: the redesigned website (cosmetics aggregate)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/november-2026-cosmetics",
+      "createdAt": "2026-11-27T00:26:14Z",
+      "mergedAt": "2026-11-28T00:11:04Z",
+      "closedAt": "2026-11-28T00:11:04Z",
+      "mergeCommit": "3eba996400525595799b6a0fc6d27111502d2d5b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2537",
+      "isDraft": false
+    },
+    {
+      "number": 2538,
+      "title": "fix(infra): cosmetics base fixes — revert leaked host .claude files; Guard B test literal",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "infra/cosmetics-base-fixes",
+      "createdAt": "2026-11-27T00:27:23Z",
+      "mergedAt": "2026-11-27T00:28:51Z",
+      "closedAt": "2026-11-27T00:28:51Z",
+      "mergeCommit": "0d313a9a59b523d28215786718ee934f058403c6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2538",
+      "isDraft": false
+    },
+    {
+      "number": 2539,
+      "title": "P0 security: policy-only authorization gate for unattended PR merges (#2175)",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "ccr-fd0696b1-7xxifl",
+      "createdAt": "2026-11-27T05:31:54Z",
+      "mergedAt": "2026-11-27T09:14:14Z",
+      "closedAt": "2026-11-27T09:14:14Z",
+      "mergeCommit": "146cf085c5d5ff72c82283fe8fa12a5360a43427",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2539",
+      "isDraft": false
+    },
+    {
+      "number": 2540,
+      "title": "design(motion): Blender canon candidates (#2463)",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-motion",
+      "createdAt": "2026-11-27T08:57:56Z",
+      "mergedAt": "2026-11-27T15:09:19Z",
+      "closedAt": "2026-11-27T15:09:19Z",
+      "mergeCommit": "1cc9519557815793951f20a3403fa55ea8a96f8b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2540",
+      "isDraft": false
+    },
+    {
+      "number": 2541,
+      "title": "fix(cli): confine share-bundle install paths to the cloned repo",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "cli/share-install-path-confinement",
+      "createdAt": "2026-11-27T10:55:30Z",
+      "mergedAt": "2026-11-27T11:04:19Z",
+      "closedAt": "2026-11-27T11:04:19Z",
+      "mergeCommit": "cd6a2809e3152e844520879125eb63d56297b978",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2541",
+      "isDraft": false
+    },
+    {
+      "number": 2542,
+      "title": "docs(meta): Phase II November 2026 Meta plan and appraisal ledger (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "docs/nov26-meta-appraisal",
+      "createdAt": "2026-11-27T15:35:03Z",
+      "mergedAt": "2026-11-28T09:17:11Z",
+      "closedAt": "2026-11-28T09:17:11Z",
+      "mergeCommit": "45d96ea4dcb3adaccfe3b66cb2d9224a7bf5bd6b",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2542",
+      "isDraft": false
+    },
+    {
+      "number": 2543,
+      "title": "design(web): port the stamped redesign into production",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-atlas",
+      "createdAt": "2026-11-27T16:07:36Z",
+      "mergedAt": "2026-11-27T17:14:30Z",
+      "closedAt": "2026-11-27T17:14:30Z",
+      "mergeCommit": "b8d280993fee1c6df450540eb6b9b19bf0018c91",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2543",
+      "isDraft": false
+    },
+    {
+      "number": 2544,
+      "title": "fix(timelines): exempt approved replacements from the twin hold",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/trace-timeline-twin-exemption",
+      "createdAt": "2026-11-27T20:37:52Z",
+      "mergedAt": "2026-11-27T20:39:25Z",
+      "closedAt": "2026-11-27T20:39:25Z",
+      "mergeCommit": "cb5c81a7c5a751157a146429d0198116198bb9fe",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2544",
+      "isDraft": false
+    },
+    {
+      "number": 2545,
+      "title": "meta(nov26): 41 zero-delta evidence/note/link fixes and 10 timeline supersessions (#2262, #2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov26-evidence-and-timelines",
+      "createdAt": "2026-11-27T20:59:12Z",
+      "mergedAt": "2026-11-27T21:04:06Z",
+      "closedAt": "2026-11-27T21:04:06Z",
+      "mergeCommit": "49f07ec08bdd8b1eaa5dd67accc1a22d23994ed5",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2545",
+      "isDraft": false
+    },
+    {
+      "number": 2546,
+      "title": "chore(registry): remove 3 legacy github-stars generic evidence rows (zero-delta) (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov26-generic-github-stars",
+      "createdAt": "2026-11-27T21:25:52Z",
+      "mergedAt": "2026-11-27T21:33:25Z",
+      "closedAt": "2026-11-27T21:33:25Z",
+      "mergeCommit": "fda5d2723e529f2fce15d33b705ac6de4509c55f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2546",
+      "isDraft": false
+    },
+    {
+      "number": 2547,
+      "title": "Founder pass 2: slash names, grouped Home leaderboard, Unique Ultimate black hole, Skill Heaven entrance",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-atlas-pass2",
+      "createdAt": "2026-11-27T21:39:44Z",
+      "mergedAt": "2026-11-27T21:55:32Z",
+      "closedAt": "2026-11-27T21:55:32Z",
+      "mergeCommit": "e71022dab1801a62d4a41c64b3e61a6997f64d48",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2547",
+      "isDraft": false
+    },
+    {
+      "number": 2548,
+      "title": "Founder pass 3: Trust Methodology math, tree linking and views, random skill, balanced 5★, 6★ chip",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-atlas-pass3",
+      "createdAt": "2026-11-27T22:31:13Z",
+      "mergedAt": "2026-11-27T23:16:18Z",
+      "closedAt": "2026-11-27T23:16:19Z",
+      "mergeCommit": "b4abf23ce762b1d9e56676070d7cbf3bc5d3fb88",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2548",
+      "isDraft": false
+    },
+    {
+      "number": 2551,
+      "title": "fix(og): Origin holders' share cards rasterize again (main-CI blocker on #2537)",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-atlas-og-raster",
+      "createdAt": "2026-11-27T23:31:39Z",
+      "mergedAt": "2026-11-27T23:32:56Z",
+      "closedAt": "2026-11-27T23:32:56Z",
+      "mergeCommit": "d2d01b7229c74a1d38c8ca585fc4f58dab5bad3a",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2551",
+      "isDraft": false
+    },
+    {
+      "number": 2552,
+      "title": "fix(og): Origin value stays inside the card; title spacing in cairosvg investigated",
+      "state": "MERGED",
+      "base": "dev/november-2026-cosmetics",
+      "head": "design/nov26-atlas-og-title",
+      "createdAt": "2026-11-27T23:36:36Z",
+      "mergedAt": "2026-11-27T23:37:31Z",
+      "closedAt": "2026-11-27T23:37:31Z",
+      "mergeCommit": "a4c3d046125aeceefc935a47d5863003f74a2002",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2552",
+      "isDraft": false
+    },
+    {
+      "number": 2553,
+      "title": "docs(handoff): cairosvg title spacing recorded as a known local-render limitation",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "design/nov26-atlas-og-note",
+      "createdAt": "2026-11-27T23:37:56Z",
+      "mergedAt": "2026-11-28T00:24:17Z",
+      "closedAt": "2026-11-28T00:24:17Z",
+      "mergeCommit": "6bcb4a8139ba5e8a906c1b3c024ddd74d83e9153",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2553",
+      "isDraft": false
+    },
+    {
+      "number": 2554,
+      "title": "chore(auto): release v9.5.2 [skip-gen]",
+      "state": "OPEN",
+      "base": "main",
+      "head": "chore/auto-release-v9.5.2",
+      "createdAt": "2026-11-28T00:15:15Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2554",
+      "isDraft": false
+    },
+    {
+      "number": 2556,
+      "title": "November 2026 closeout — Phase II: November Meta reappraisal (meta aggregate)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "dev/november-2026-meta",
+      "createdAt": "2026-11-28T00:24:21Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2556",
+      "isDraft": true
+    },
+    {
+      "number": 2557,
+      "title": "test: fix four main-CI failures on the Phase II PR (Unique count, report golden, Arbor pin oracle)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "fix/nov26-meta-main-ci",
+      "createdAt": "2026-11-28T00:43:09Z",
+      "mergedAt": "2026-11-28T00:46:49Z",
+      "closedAt": "2026-11-28T00:46:49Z",
+      "mergeCommit": "fa3db6df5f33e25e9fe862c41785231aad7344d3",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2557",
+      "isDraft": false
+    },
+    {
+      "number": 2558,
+      "title": "infra(badges): refresh badge ranks to the published index (November closeout)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/badge-refresh-2026-11",
+      "createdAt": "2026-11-28T01:02:52Z",
+      "mergedAt": "2026-11-28T01:07:07Z",
+      "closedAt": "2026-11-28T01:07:07Z",
+      "mergeCommit": "340ec39db71c98d78b2109b048713abe7796fe8d",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2558",
+      "isDraft": false
+    },
+    {
+      "number": 2559,
+      "title": "fix(share): regenerate share cards in the new design; absolute og:image on profile pages (#2555)",
+      "state": "MERGED",
+      "base": "main",
+      "head": "design/share-cards-refresh",
+      "createdAt": "2026-11-28T01:05:14Z",
+      "mergedAt": "2026-11-28T02:04:38Z",
+      "closedAt": "2026-11-28T02:04:38Z",
+      "mergeCommit": "f7bb02cc3a9a71de28ff7eb547263d9fac3186e6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2559",
+      "isDraft": false
+    },
+    {
+      "number": 2560,
+      "title": "fix(nav): brand no longer overlaps the first link between desktop breakpoints",
+      "state": "MERGED",
+      "base": "main",
+      "head": "design/nav-overlap-fix",
+      "createdAt": "2026-11-28T01:11:41Z",
+      "mergedAt": "2026-11-28T01:17:43Z",
+      "closedAt": "2026-11-28T01:17:43Z",
+      "mergeCommit": "0a82cb4eab93d32d7fdd0b9674a533e02591dc51",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2560",
+      "isDraft": false
+    },
+    {
+      "number": 2561,
+      "title": "test(badges): update provisioning snapshot pins for the #2558 badge refresh",
+      "state": "MERGED",
+      "base": "main",
+      "head": "infra/badge-provisioning-pins",
+      "createdAt": "2026-11-28T08:31:31Z",
+      "mergedAt": "2026-11-28T09:16:38Z",
+      "closedAt": "2026-11-28T09:16:38Z",
+      "mergeCommit": "cdc9c32ad14ccac24b8ff75cbc970113d9ba6e89",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2561",
+      "isDraft": false
+    },
+    {
+      "number": 2565,
+      "title": "feat(arbor): propose Sol Loop x Auto Office pair drafts (edge declaration + 2 observations)",
+      "state": "CLOSED",
+      "base": "main",
+      "head": "review/meta/arbor-sol-loop-x-auto-office-pair-20261129",
+      "createdAt": "2026-11-29T07:56:24Z",
+      "mergedAt": null,
+      "closedAt": "2026-12-01T06:16:12Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2565",
+      "isDraft": false
+    },
+    {
+      "number": 2566,
+      "title": "founder(arbor): dependency audit + decision log, and D1 verified relinks (#2563)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "claude/arbor-dependency-heaven-integration-dp6s82",
+      "createdAt": "2026-11-29T07:57:03Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2566",
+      "isDraft": true
+    },
+    {
+      "number": 2568,
+      "title": "Require published Named 2★+ for Origin (#2527)",
+      "state": "CLOSED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-origin-eligibility",
+      "createdAt": "2026-11-29T19:44:31Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-30T07:28:56Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2568",
+      "isDraft": true
+    },
+    {
+      "number": 2569,
+      "title": "curation(meta): restore Hermes Tweet to Named 2 stars (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-hermes-tweet",
+      "createdAt": "2026-11-29T20:43:28Z",
+      "mergedAt": "2026-12-01T05:30:18Z",
+      "closedAt": "2026-12-01T05:30:18Z",
+      "mergeCommit": "1732a1f9b07bfe67b71377368993b628464c6c73",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2569",
+      "isDraft": false
+    },
+    {
+      "number": 2570,
+      "title": "curation(meta): freeze retired Dify frontend review skill (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-dify-frontend-freeze",
+      "createdAt": "2026-11-29T20:51:50Z",
+      "mergedAt": "2026-11-30T06:08:51Z",
+      "closedAt": "2026-11-30T06:08:51Z",
+      "mergeCommit": "bb152547daa9d8b1bdcb66c8653cc4076a6042e9",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2570",
+      "isDraft": false
+    },
+    {
+      "number": 2571,
+      "title": "curation(meta): freeze retired Gooseworks Notte skill (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-notte-freeze",
+      "createdAt": "2026-11-30T01:20:36Z",
+      "mergedAt": "2026-11-30T07:01:50Z",
+      "closedAt": "2026-11-30T07:01:50Z",
+      "mergeCommit": "825118791aaacd549fb8c3bb5010770427a51ba0",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2571",
+      "isDraft": false
+    },
+    {
+      "number": 2572,
+      "title": "cli(origin): published Named 2★+ Origin eligibility and support skills (#2527 HOLD-086/047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/nov30-origin-eligibility",
+      "createdAt": "2026-11-30T06:17:33Z",
+      "mergedAt": "2026-12-01T06:30:46Z",
+      "closedAt": "2026-12-01T06:30:46Z",
+      "mergeCommit": "b103fc64a4031de05d4e7ea8ae7664c328703d5d",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2572",
+      "isDraft": false
+    },
+    {
+      "number": 2573,
+      "title": "fix(infra): check OG PNG parity without writing to main (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/nov30-og-png-parity",
+      "createdAt": "2026-11-30T06:24:39Z",
+      "mergedAt": "2026-12-01T07:18:17Z",
+      "closedAt": "2026-12-01T07:18:17Z",
+      "mergeCommit": "56d990d9dadfd4aa6ca1fa2ce4be66c3869f0793",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2573",
+      "isDraft": false
+    },
+    {
+      "number": 2574,
+      "title": "test(cli): derive Awakened census count from canonical records (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/nov30-shadow-census-test",
+      "createdAt": "2026-11-30T06:27:41Z",
+      "mergedAt": "2026-11-30T07:14:27Z",
+      "closedAt": "2026-11-30T07:14:27Z",
+      "mergeCommit": "66deafaee71037e753380158b4d13da7a5218f32",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2574",
+      "isDraft": false
+    },
+    {
+      "number": 2575,
+      "title": "feat(cli): update named skill descriptions through gaia dev (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/nov30-named-description",
+      "createdAt": "2026-11-30T06:31:02Z",
+      "mergedAt": "2026-11-30T07:14:37Z",
+      "closedAt": "2026-11-30T07:14:37Z",
+      "mergeCommit": "5567c85eb058d7b68987d2b6e6cd6e032a29b6e5",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2575",
+      "isDraft": false
+    },
+    {
+      "number": 2576,
+      "title": "feat(cli): guard additions to existing nested suites (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/nov30-nested-suite-members",
+      "createdAt": "2026-11-30T06:50:44Z",
+      "mergedAt": "2026-11-30T08:51:57Z",
+      "closedAt": "2026-11-30T08:51:57Z",
+      "mergeCommit": "60db5e573d2ca8701524f459c562ffb18634dba4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2576",
+      "isDraft": false
+    },
+    {
+      "number": 2577,
+      "title": "schema(named): optional supportSkill boolean (#2527 HOLD-047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "schema/nov30-support-skill",
+      "createdAt": "2026-11-30T07:27:14Z",
+      "mergedAt": "2026-12-01T06:19:08Z",
+      "closedAt": "2026-12-01T06:19:08Z",
+      "mergeCommit": "2f85bd935349165fc6eac695b1e07bf8fff1e1da",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2577",
+      "isDraft": false
+    },
+    {
+      "number": 2578,
+      "title": "infra(scripts): Origin eligibility and support skills in the projection scripts (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/nov30-origin-scripts",
+      "createdAt": "2026-11-30T07:27:28Z",
+      "mergedAt": "2026-12-01T06:43:44Z",
+      "closedAt": "2026-12-01T06:43:44Z",
+      "mergeCommit": "6fcededfba3abc56fc35246405a8d3c1a66c6660",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2578",
+      "isDraft": false
+    },
+    {
+      "number": 2579,
+      "title": "curation(meta): Origin eligibility regeneration + framework-upgrade support skills (#2527 HOLD-086/047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-origin-regen",
+      "createdAt": "2026-11-30T07:27:55Z",
+      "mergedAt": "2026-12-01T09:41:02Z",
+      "closedAt": "2026-12-01T09:41:02Z",
+      "mergeCommit": "018cc3835ace304ecced0a2a8e69b9a30b6575ad",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2579",
+      "isDraft": false
+    },
+    {
+      "number": 2580,
+      "title": "curation(meta): refresh mattpocock Engineering suite with six curated members (#2527, DEF-1)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-mattpocock-engineering-refresh",
+      "createdAt": "2026-11-30T07:30:50Z",
+      "mergedAt": "2026-11-30T09:21:40Z",
+      "closedAt": "2026-11-30T09:21:40Z",
+      "mergeCommit": "dfcc9ce7457650ff07bf4e00626b17e489dd7363",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2580",
+      "isDraft": false
+    },
+    {
+      "number": 2581,
+      "title": "curation(meta): apply approved November clear-CLI closeout cards (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-clear-cli",
+      "createdAt": "2026-11-30T07:34:26Z",
+      "mergedAt": "2026-12-01T04:53:22Z",
+      "closedAt": "2026-12-01T04:53:22Z",
+      "mergeCommit": "af303bd79853097115f4a62d4b99dbbc01629520",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2581",
+      "isDraft": false
+    },
+    {
+      "number": 2582,
+      "title": "curation(meta): add verified external proxy-containment evidence for yylo plan-ledger-tasks (#2527, HOLD-005)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov30-yylo-containment",
+      "createdAt": "2026-11-30T07:42:20Z",
+      "mergedAt": "2026-12-01T06:08:24Z",
+      "closedAt": "2026-12-01T06:08:24Z",
+      "mergeCommit": "4aea889c83dcd42c1a68f2ce8e0ede06c5c80c94",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2582",
+      "isDraft": false
+    },
+    {
+      "number": 2584,
+      "title": "test(arbor): explicit exceptions for the two ruled behaviour-changed subjects (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/nov30-arbor-behaviour-changed-subjects",
+      "createdAt": "2026-11-30T08:15:09Z",
+      "mergedAt": "2026-11-30T08:52:15Z",
+      "closedAt": "2026-11-30T08:52:15Z",
+      "mergeCommit": "fda4145f81fc4a279876b34552b45890d423eb72",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2584",
+      "isDraft": false
+    },
+    {
+      "number": 2585,
+      "title": "fix(adjudication): match founder approvals by target first (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/nov30-adjudication-target-first",
+      "createdAt": "2026-12-01T03:44:32Z",
+      "mergedAt": "2026-12-01T04:16:59Z",
+      "closedAt": "2026-12-01T04:16:59Z",
+      "mergeCommit": "26a20bf7c00f977f8036dc3fb69fe95a567ece3f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2585",
+      "isDraft": false
+    },
+    {
+      "number": 2586,
+      "title": "infra(upstream): change sensor and trace ledger (DEF-2, #2527)",
+      "state": "CLOSED",
+      "base": "main",
+      "head": "infra/upstream-change-sensor",
+      "createdAt": "2026-12-01T03:55:34Z",
+      "mergedAt": null,
+      "closedAt": "2026-12-01T04:20:42Z",
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2586",
+      "isDraft": true
+    },
+    {
+      "number": 2587,
+      "title": "Jev: single on/off switch with fallback; drop the monthly dollar envelope (DEF-3, #2527)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "cli/dec01-jev-switch",
+      "createdAt": "2026-12-01T04:13:52Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2587",
+      "isDraft": true
+    },
+    {
+      "number": 2588,
+      "title": "Sprint follow-through: Origin wording, nested-suite remover, CLI docs, #2562 flake (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/dec01-sprint-followthrough",
+      "createdAt": "2026-12-01T04:39:50Z",
+      "mergedAt": "2026-12-01T07:17:51Z",
+      "closedAt": "2026-12-01T07:17:51Z",
+      "mergeCommit": "19d01abc488b7185c82e75581513a0433fad411c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2588",
+      "isDraft": false
+    },
+    {
+      "number": 2589,
+      "title": "feat(arbor): Auto Office x Sol Loop pair findings (declaration, 2 observations, founder reading) + observed-relation labels",
+      "state": "MERGED",
+      "base": "main",
+      "head": "dev/arbor-sol-loop-x-auto-office-findings-20261201",
+      "createdAt": "2026-12-01T04:41:54Z",
+      "mergedAt": "2026-12-01T06:15:52Z",
+      "closedAt": "2026-12-01T06:15:52Z",
+      "mergeCommit": "5e5aad73e097512f9d6279e528888b51d68bb727",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2589",
+      "isDraft": false
+    },
+    {
+      "number": 2590,
+      "title": "test(arbor): pin the two ruled subjects to their landed state (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec01-arbor-exception-tighten",
+      "createdAt": "2026-12-01T04:54:24Z",
+      "mergedAt": "2026-12-01T05:26:42Z",
+      "closedAt": "2026-12-01T05:26:42Z",
+      "mergeCommit": "909378e8d19b907c82c173ef94b08e1f36c83809",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2590",
+      "isDraft": false
+    },
+    {
+      "number": 2595,
+      "title": "chore(auto): release v9.6.0 [skip-gen]",
+      "state": "OPEN",
+      "base": "main",
+      "head": "chore/auto-release-v9.6.0",
+      "createdAt": "2026-12-01T06:19:08Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2595",
+      "isDraft": false
+    },
+    {
+      "number": 2596,
+      "title": "cli: update-named --docs-link (links.docs); --installable false keeps provenance links (HOLD-055, #2593)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec01-docs-link",
+      "createdAt": "2026-12-01T07:28:20Z",
+      "mergedAt": "2026-12-02T02:29:51Z",
+      "closedAt": "2026-12-02T02:29:51Z",
+      "mergeCommit": "d6fd52af3141a50d2ad1a913940bf5ae7a0f449d",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2596",
+      "isDraft": false
+    },
+    {
+      "number": 2597,
+      "title": "docs(meta): retire Champion; META §6.1 features the Origin holder first (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/dec01-retire-champion",
+      "createdAt": "2026-12-01T07:33:09Z",
+      "mergedAt": "2026-12-01T08:18:46Z",
+      "closedAt": "2026-12-01T08:18:47Z",
+      "mergeCommit": "6361c62c4e37ecec259008d621a9adc3efb2cdf4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2597",
+      "isDraft": false
+    },
+    {
+      "number": 2598,
+      "title": "schema(named): optional repositoryLineage declaration (HOLD-037)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "schema/dec01-evidence-lineage",
+      "createdAt": "2026-12-01T07:41:14Z",
+      "mergedAt": "2026-12-02T02:54:35Z",
+      "closedAt": "2026-12-02T02:54:35Z",
+      "mergeCommit": "2d937193fe4120614bf9043313e6d7e37fd91c21",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2598",
+      "isDraft": false
+    },
+    {
+      "number": 2599,
+      "title": "design(web): remove unloaded named-skills.js and plaque-reveal.js; fix stale Skills guidance (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "design/dec01-origin-first-grid",
+      "createdAt": "2026-12-01T07:41:40Z",
+      "mergedAt": "2026-12-01T09:41:35Z",
+      "closedAt": "2026-12-01T09:41:35Z",
+      "mergeCommit": "c3184a6ce89ab4e04044dd6c7aa907573ebd12b4",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2599",
+      "isDraft": false
+    },
+    {
+      "number": 2600,
+      "title": "cli(rename): safe cross-namespace and suite renames for gaia dev rename (#2592)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec01-rename-namespace",
+      "createdAt": "2026-12-01T07:41:57Z",
+      "mergedAt": "2026-12-02T02:53:05Z",
+      "closedAt": "2026-12-02T02:53:05Z",
+      "mergeCommit": "8a74deec11ba184e462143df5d8978bbd4ad56d8",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2600",
+      "isDraft": false
+    },
+    {
+      "number": 2601,
+      "title": "feat(trust,cli): declared repository lineage, one source + cap across it (HOLD-037)",
+      "state": "MERGED",
+      "base": "schema/dec01-evidence-lineage",
+      "head": "cli/dec01-evidence-lineage",
+      "createdAt": "2026-12-01T07:41:59Z",
+      "mergedAt": "2026-12-02T02:53:15Z",
+      "closedAt": "2026-12-02T02:53:15Z",
+      "mergeCommit": "b7a8392beab2f8a2d3af21f2f52cb51d9070e2c6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2601",
+      "isDraft": false
+    },
+    {
+      "number": 2602,
+      "title": "curation(meta): December 1 packet dispositions (HOLD-017, HOLD-082, HOLD-001, K-Dense, HOLD-002, DEF-1)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec01-packet-dispositions",
+      "createdAt": "2026-12-01T08:15:08Z",
+      "mergedAt": "2026-12-01T11:01:35Z",
+      "closedAt": "2026-12-01T11:01:35Z",
+      "mergeCommit": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2602",
+      "isDraft": false
+    },
+    {
+      "number": 2603,
+      "title": "schema(support): optional formerNamedId on support components (HOLD-047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "schema/dec01-support-former-id",
+      "createdAt": "2026-12-01T09:02:33Z",
+      "mergedAt": "2026-12-02T03:03:52Z",
+      "closedAt": "2026-12-02T03:03:52Z",
+      "mergeCommit": "b86da4b5ff9b5ed0055fdce2266628022d58384a",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2603",
+      "isDraft": false
+    },
+    {
+      "number": 2604,
+      "title": "design(graph): Tree Explorer mouse controls follow Yggdrasil 3D (founder-gated)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "design/dec01-graph-mouse-controls",
+      "createdAt": "2026-12-01T09:41:28Z",
+      "mergedAt": "2026-12-01T10:03:34Z",
+      "closedAt": "2026-12-01T10:03:34Z",
+      "mergeCommit": "242a2fce3c89481abcaa2660b38d4538a95b3dd8",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2604",
+      "isDraft": false
+    },
+    {
+      "number": 2605,
+      "title": "design(skills): By capability lists Origin holders first (founder-gated)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "design/dec01-bycap-origin-first",
+      "createdAt": "2026-12-01T09:45:42Z",
+      "mergedAt": "2026-12-01T10:03:44Z",
+      "closedAt": "2026-12-01T10:03:44Z",
+      "mergeCommit": "2c20b3c62302684fff9d6e41f11a32f02435e996",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2605",
+      "isDraft": false
+    },
+    {
+      "number": 2606,
+      "title": "fix(gate): calibration toward the same target narrows drift, not new drift",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/dec01-calibration-gate-narrowing",
+      "createdAt": "2026-12-01T10:09:01Z",
+      "mergedAt": "2026-12-01T11:01:22Z",
+      "closedAt": "2026-12-01T11:01:22Z",
+      "mergeCommit": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2606",
+      "isDraft": false
+    },
+    {
+      "number": 2607,
+      "title": "curation(meta): refresh hash-only TM stamps, re-stamp hermes-tweet expansion, redirect Graft link (HOLD-049)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec01-stamps-graft-redirect",
+      "createdAt": "2026-12-01T10:25:46Z",
+      "mergedAt": "2026-12-01T12:05:37Z",
+      "closedAt": "2026-12-01T12:05:37Z",
+      "mergeCommit": "c38395ccd789eecbe5b040f28956f1cd1ea0bf46",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2607",
+      "isDraft": false
+    },
+    {
+      "number": 2609,
+      "title": "cli(support): gaia dev support migrate|add|rm|list, rm cascade, installer fixes (HOLD-047)",
+      "state": "MERGED",
+      "base": "schema/dec01-support-former-id",
+      "head": "cli/dec01-support-verbs",
+      "createdAt": "2026-12-01T11:17:02Z",
+      "mergedAt": "2026-12-02T03:03:30Z",
+      "closedAt": "2026-12-02T03:03:30Z",
+      "mergeCommit": "248bdd6668198b3671d0bb90099f0867945c8e6f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2609",
+      "isDraft": false
+    },
+    {
+      "number": 2610,
+      "title": "infra(support): meta-guard covers registry/support/**; CLI reference for dev support (HOLD-047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/dec01-support-meta-guard",
+      "createdAt": "2026-12-01T11:19:39Z",
+      "mergedAt": "2026-12-02T06:13:47Z",
+      "closedAt": "2026-12-02T06:13:47Z",
+      "mergeCommit": "e2155efb47a3e6958b8fa7ae23a75535f11b674c",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2610",
+      "isDraft": false
+    },
+    {
+      "number": 2611,
+      "title": "fix(install): commit-pinned links.github fail to install (git clone -b <sha>)",
+      "state": "OPEN",
+      "base": "main",
+      "head": "cli/hotfix-commit-pinned-install",
+      "createdAt": "2026-12-01T12:34:47Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "mergeCommit": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2611",
+      "isDraft": true
+    },
+    {
+      "number": 2612,
+      "title": "feat(cli): 4★+ live-usage gate (META §2.4, founder ruling 2026-12-01)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec01-live-usage-gate",
+      "createdAt": "2026-12-01T13:21:46Z",
+      "mergedAt": "2026-12-02T02:55:48Z",
+      "closedAt": "2026-12-02T02:55:48Z",
+      "mergeCommit": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2612",
+      "isDraft": false
+    },
+    {
+      "number": 2613,
+      "title": "fix(registry): clear README link on garrytan/gbrain suite root",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec01-gbrain-root-link",
+      "createdAt": "2026-12-01T14:33:55Z",
+      "mergedAt": "2026-12-01T14:34:41Z",
+      "closedAt": "2026-12-01T14:34:41Z",
+      "mergeCommit": "2f2ede730619c31c84bed5285bd703b9825a2424",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2613",
+      "isDraft": false
+    },
+    {
+      "number": 2614,
+      "title": "curation(meta): migrate support skills to unranked support pieces — 9 of 9 (HOLD-047 step 4)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec02-support-migrate",
+      "createdAt": "2026-12-02T03:52:13Z",
+      "mergedAt": "2026-12-02T05:55:24Z",
+      "closedAt": "2026-12-02T05:55:24Z",
+      "mergeCommit": "002a53c4f94ee73ad37d36d4dfd5142d76586f59",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2614",
+      "isDraft": false
+    },
+    {
+      "number": 2615,
+      "title": "meta(HOLD-049): rename trailhq/graft -> trailhq/trail-code (keep name)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec02-graft-trail-code",
+      "createdAt": "2026-12-02T04:23:00Z",
+      "mergedAt": "2026-12-02T06:37:12Z",
+      "closedAt": "2026-12-02T06:37:12Z",
+      "mergeCommit": "0bcfde53f6536c9b21707fb36966130d05f0fd71",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2615",
+      "isDraft": false
+    },
+    {
+      "number": 2616,
+      "title": "cli: support migrate retires a record still unlocked in a user tree (HOLD-047)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec02-support-migrate-unlocked",
+      "createdAt": "2026-12-02T04:34:58Z",
+      "mergedAt": "2026-12-02T05:54:52Z",
+      "closedAt": "2026-12-02T05:54:52Z",
+      "mergeCommit": "3292421ecabc2a683502f0141109b84db4426ddc",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2616",
+      "isDraft": false
+    },
+    {
+      "number": 2617,
+      "title": "meta(HOLD-037): GSD lineage declaration + move to open-gsd",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec02-gsd-open-gsd",
+      "createdAt": "2026-12-02T04:43:07Z",
+      "mergedAt": "2026-12-02T06:31:12Z",
+      "closedAt": "2026-12-02T06:31:12Z",
+      "mergeCommit": "5644b1ad7a1ec1fe8534f9ed412fbcd77c66a552",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2617",
+      "isDraft": false
+    },
+    {
+      "number": 2619,
+      "title": "refactor(cli): retire the supportSkill mark and close HOLD-047 (option A steps 6–7)",
+      "state": "MERGED",
+      "base": "review/meta/dec02-support-migrate",
+      "head": "cli/dec02-retire-support-mark",
+      "createdAt": "2026-12-02T05:05:02Z",
+      "mergedAt": "2026-12-02T05:55:04Z",
+      "closedAt": "2026-12-02T05:55:04Z",
+      "mergeCommit": "8440c23245e2ec394d6eaf7907fe72e9f81ca6dd",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2619",
+      "isDraft": false
+    },
+    {
+      "number": 2620,
+      "title": "cli(rename): keep history, move unlocks to the new owner, publish id aliases",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec02-rename-fidelity",
+      "createdAt": "2026-12-02T05:17:08Z",
+      "mergedAt": "2026-12-02T06:25:45Z",
+      "closedAt": "2026-12-02T06:25:45Z",
+      "mergeCommit": "00e0a48cad020ee0822320ebf8809dd9c12d9dbc",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2620",
+      "isDraft": false
+    },
+    {
+      "number": 2621,
+      "title": "fix(registry): clear bare-repo link on firecrawl/firecrawl-skills suite root",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec02-firecrawl-root-link",
+      "createdAt": "2026-12-02T05:51:14Z",
+      "mergedAt": "2026-12-02T06:06:50Z",
+      "closedAt": "2026-12-02T06:06:51Z",
+      "mergeCommit": "7060b1e99ada97ada313cdb6cb77cc63339ec871",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2621",
+      "isDraft": false
+    },
+    {
+      "number": 2622,
+      "title": "arbor(HOLD-037): new declaration for open-gsd/gsd-ship",
+      "state": "MERGED",
+      "base": "review/meta/dec02-gsd-open-gsd",
+      "head": "review/meta/dec02-arbor-open-gsd-ship",
+      "createdAt": "2026-12-02T05:53:33Z",
+      "mergedAt": "2026-12-02T06:25:57Z",
+      "closedAt": "2026-12-02T06:25:57Z",
+      "mergeCommit": "790118aea9c281281a15e7c931de135d492bc541",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2622",
+      "isDraft": false
+    },
+    {
+      "number": 2623,
+      "title": "chore(badges): November closeout badge and OG pass (support retire, counts, ranks, new contributors, renames)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "infra/badge-support-retire",
+      "createdAt": "2026-12-02T06:06:01Z",
+      "mergedAt": "2026-12-02T07:23:24Z",
+      "closedAt": "2026-12-02T07:23:24Z",
+      "mergeCommit": "a61d30f969ff7ef5b1b327a7e6b57e71868d823f",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2623",
+      "isDraft": false
+    },
+    {
+      "number": 2624,
+      "title": "docs(cli): supportCmd docstring matches post-transaction --build",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "cli/dec02-support-docstring",
+      "createdAt": "2026-12-02T06:07:39Z",
+      "mergedAt": "2026-12-02T06:07:52Z",
+      "closedAt": "2026-12-02T06:07:52Z",
+      "mergeCommit": "10ad82193937116b4f6b4822471cdee0cb3c1019",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2624",
+      "isDraft": false
+    },
+    {
+      "number": 2626,
+      "title": "review(meta): re-key 7 renamed skills' Arbor expansions, prune 8 orphans",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/dec02-expansions-refresh",
+      "createdAt": "2026-12-02T06:55:34Z",
+      "mergedAt": "2026-12-02T07:26:55Z",
+      "closedAt": "2026-12-02T07:26:55Z",
+      "mergeCommit": "9fffa47d52c4660d84c1446cec73285dd7fa2eaf",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2626",
+      "isDraft": false
+    },
+    {
+      "number": 2627,
+      "title": "docs(campaign): November closeout record — 2026-12-02 founder answers",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "docs/november-closeout-campaign",
+      "createdAt": "2026-12-02T07:27:32Z",
+      "mergedAt": "2026-12-02T07:27:45Z",
+      "closedAt": "2026-12-02T07:27:45Z",
+      "mergeCommit": "cf493d06f74b15c4e55bcaa1182ab21cff36db15",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2627",
+      "isDraft": false
+    },
+    {
+      "number": 2628,
+      "title": "arbor: scripted re-key step for renamed skills' expansion phrases (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/nov-expansions-rekey-step",
+      "createdAt": "2026-12-02T07:40:16Z",
+      "mergedAt": "2026-12-02T09:01:56Z",
+      "closedAt": "2026-12-02T09:01:56Z",
+      "mergeCommit": "c83337bb76f86ba3c20a2a209e257af863f1d821",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2628",
+      "isDraft": false
+    },
+    {
+      "number": 2629,
+      "title": "docs(closeout): dispositions ledger for DEF-1..6 and HOLD-001..086",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/nov-closeout-dispositions",
+      "createdAt": "2026-12-02T07:43:42Z",
+      "mergedAt": "2026-12-02T09:22:35Z",
+      "closedAt": "2026-12-02T09:22:35Z",
+      "mergeCommit": "75a0b5194d76fb16cfbabd2cb6d7140d67113e58",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2629",
+      "isDraft": false
+    },
+    {
+      "number": 2630,
+      "title": "curation(meta): HOLD-055 huggingface-llm-trainer to registry-only with its Space docs link",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "review/meta/nov-hold055-hf-llm-trainer",
+      "createdAt": "2026-12-02T09:09:52Z",
+      "mergedAt": "2026-12-02T09:15:40Z",
+      "closedAt": "2026-12-02T09:15:40Z",
+      "mergeCommit": "4f4bd90d2ec0ed684af73792ef316ec9596377a6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2630",
+      "isDraft": false
+    },
+    {
+      "number": 2631,
+      "title": "fix: close the November rename/migration remainders (#2527)",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "dev/nov-rename-remainders",
+      "createdAt": "2026-12-02T09:10:39Z",
+      "mergedAt": "2026-12-02T09:16:06Z",
+      "closedAt": "2026-12-02T09:16:06Z",
+      "mergeCommit": "c7fe7630c655329ef584ef690ae9cea19d4c17e6",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2631",
+      "isDraft": false
+    },
+    {
+      "number": 2632,
+      "title": "docs(campaign): November closeout record — #2623, #2626, HOLD-055 answers",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "docs/november-closeout-campaign",
+      "createdAt": "2026-12-02T09:16:23Z",
+      "mergedAt": "2026-12-02T09:16:32Z",
+      "closedAt": "2026-12-02T09:16:32Z",
+      "mergeCommit": "9012b5d43311bd0271831a041a630d230ffbf810",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2632",
+      "isDraft": false
+    },
+    {
+      "number": 2633,
+      "title": "docs(campaign): Steward A1 answer and #1957 route",
+      "state": "MERGED",
+      "base": "dev/november-2026-meta",
+      "head": "docs/november-closeout-campaign",
+      "createdAt": "2026-12-02T09:23:10Z",
+      "mergedAt": "2026-12-02T09:23:15Z",
+      "closedAt": "2026-12-02T09:23:16Z",
+      "mergeCommit": "817f029a804f0d0f9245fc5a4707019b010bc873",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/pull/2633",
+      "isDraft": false
+    }
+  ],
+  "issues": [
+    {
+      "number": 2019,
+      "title": "[intake] addy-osmani/using-agent-skills",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T10:28:27Z",
+      "closedAt": "2026-11-02T22:16:33Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2019",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2020,
+      "title": "[upstream] obra/superpowers → v7.0.1",
+      "state": "OPEN",
+      "createdAt": "2026-09-26T10:29:12Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2020",
+      "labels": [
+        "needs-triage",
+        "upstream:release"
+      ]
+    },
+    {
+      "number": 2021,
+      "title": "[intake] obra/diagnosing-superpowers",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T10:29:14Z",
+      "closedAt": "2026-11-02T22:16:55Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2021",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2022,
+      "title": "[intake] obra/test-driven-development",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T10:29:15Z",
+      "closedAt": "2026-10-27T21:47:34Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2022",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2023,
+      "title": "[intake] obra/using-superpowers",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T10:29:17Z",
+      "closedAt": "2026-11-02T22:16:58Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2023",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2024,
+      "title": "[intake] obra/writing-skills",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T10:29:18Z",
+      "closedAt": "2026-10-27T21:47:30Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2024",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2025,
+      "title": "[intake] single: project-launch-video-production",
+      "state": "CLOSED",
+      "createdAt": "2026-09-26T16:29:31Z",
+      "closedAt": "2026-09-26T17:40:51Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2025",
+      "labels": [
+        "needs-review",
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review",
+        "intake:evidence-ready",
+        "intake:evidence-approved"
+      ]
+    },
+    {
+      "number": 2030,
+      "title": "Bounded semantic advisory CI workflow and run-history budget gate",
+      "state": "CLOSED",
+      "createdAt": "2026-10-01T00:43:58Z",
+      "closedAt": "2026-10-01T01:29:10Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2030",
+      "labels": [
+        "infrastructure",
+        "ci-cd",
+        "P2",
+        "ready-for-agent"
+      ]
+    },
+    {
+      "number": 2039,
+      "title": "audit(agent): evolve skills + cached instructions for GPT-6-family prompting",
+      "state": "OPEN",
+      "createdAt": "2026-10-04T13:19:11Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2039",
+      "labels": []
+    },
+    {
+      "number": 2040,
+      "title": "[upstream] mattpocock/skills → v1.3.1",
+      "state": "CLOSED",
+      "createdAt": "2026-10-05T12:56:45Z",
+      "closedAt": "2026-10-27T23:42:46Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2040",
+      "labels": [
+        "needs-triage",
+        "upstream:release"
+      ]
+    },
+    {
+      "number": 2042,
+      "title": "docs(en): extend build_html_cache_busting() to cover all docs/en/*.html pages, not just 3",
+      "state": "OPEN",
+      "createdAt": "2026-10-07T03:03:07Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2042",
+      "labels": []
+    },
+    {
+      "number": 2044,
+      "title": "[intake] 2 skills: auto-office, office-submit",
+      "state": "CLOSED",
+      "createdAt": "2026-10-07T10:41:00Z",
+      "closedAt": "2026-10-08T22:07:06Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2044",
+      "labels": [
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review",
+        "intake:evidence-ready",
+        "intake:evidence-approved"
+      ]
+    },
+    {
+      "number": 2046,
+      "title": "[Design frontier] Your Skill Tree: personal Gaia DAG from local, repo, plugin & cloud skills",
+      "state": "OPEN",
+      "createdAt": "2026-10-08T15:10:02Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2046",
+      "labels": []
+    },
+    {
+      "number": 2047,
+      "title": "feat(skills): pre-curation /ev-scout evidence reconnaissance before every Gaia pipeline",
+      "state": "CLOSED",
+      "createdAt": "2026-10-08T19:14:10Z",
+      "closedAt": "2026-10-08T19:16:07Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2047",
+      "labels": []
+    },
+    {
+      "number": 2049,
+      "title": "Duplicate of #1445: graphify registry link points to a source file, not an installable skill",
+      "state": "CLOSED",
+      "createdAt": "2026-10-08T19:52:50Z",
+      "closedAt": "2026-10-08T20:00:28Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2049",
+      "labels": []
+    },
+    {
+      "number": 2050,
+      "title": "Allow issue-backed recovery for gaia push intakes without the original local batch",
+      "state": "OPEN",
+      "createdAt": "2026-10-08T20:31:04Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2050",
+      "labels": [
+        "CLI",
+        "tech-debt",
+        "needs-triage",
+        "intake",
+        "P1"
+      ]
+    },
+    {
+      "number": 2052,
+      "title": "Curation pollution controls: canonical context, metric provenance and appraisal scope",
+      "state": "OPEN",
+      "createdAt": "2026-10-08T21:06:22Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2052",
+      "labels": [
+        "CLI",
+        "tech-debt",
+        "P2"
+      ]
+    },
+    {
+      "number": 2053,
+      "title": "Jev evidence advisory: bounded pre-calibration semantic anomaly coverage",
+      "state": "OPEN",
+      "createdAt": "2026-10-08T21:06:24Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2053",
+      "labels": [
+        "CLI",
+        "tech-debt",
+        "P2"
+      ]
+    },
+    {
+      "number": 2055,
+      "title": "fix(cli): add rejects case-preserved contributor IDs accepted by ratify (blocks #2044)",
+      "state": "OPEN",
+      "createdAt": "2026-10-08T21:34:03Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2055",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2063,
+      "title": "Gaia install: dependency manifests, read-only preflight, and truthful skill installability",
+      "state": "OPEN",
+      "createdAt": "2026-10-09T18:00:00Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2063",
+      "labels": []
+    },
+    {
+      "number": 2065,
+      "title": "Arbor: opt-in offline JSONL behavioral observation for Graft × Context Mode",
+      "state": "OPEN",
+      "createdAt": "2026-10-09T20:53:14Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2065",
+      "labels": []
+    },
+    {
+      "number": 2067,
+      "title": "fix(attribution): migrate Graphify upstream repo link and automation canon without changing Origin Contributor",
+      "state": "CLOSED",
+      "createdAt": "2026-10-10T23:09:06Z",
+      "closedAt": "2026-10-11T00:55:24Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2067",
+      "labels": []
+    },
+    {
+      "number": 2069,
+      "title": "feat(badges): upstream reconciliation receipts and duplicate-safe routine provisioning",
+      "state": "CLOSED",
+      "createdAt": "2026-10-10T23:50:47Z",
+      "closedAt": "2026-10-11T10:59:59Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2069",
+      "labels": []
+    },
+    {
+      "number": 2074,
+      "title": "feat(badges): policy-aware PR/issue-first preflight and cross-channel duplicate safety",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:03:53Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2074",
+      "labels": []
+    },
+    {
+      "number": 2075,
+      "title": "chore(badges): queue provisioning Batch B · individual skill authors",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:04:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2075",
+      "labels": []
+    },
+    {
+      "number": 2076,
+      "title": "chore(badges): queue provisioning Batch C · agent and research tools",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:04:19Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2076",
+      "labels": []
+    },
+    {
+      "number": 2077,
+      "title": "chore(badges): queue provisioning Batch D · web and design tooling",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:04:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2077",
+      "labels": []
+    },
+    {
+      "number": 2078,
+      "title": "chore(badges): queue provisioning Batch E · agent workflows",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:04:23Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2078",
+      "labels": []
+    },
+    {
+      "number": 2079,
+      "title": "chore(badges): queue provisioning Batch F · remaining platforms and authors",
+      "state": "OPEN",
+      "createdAt": "2026-10-11T11:04:25Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2079",
+      "labels": []
+    },
+    {
+      "number": 2081,
+      "title": "[intake] Timestamped spoken quote retrieval — Arcmira find-quotes",
+      "state": "OPEN",
+      "createdAt": "2026-10-12T18:50:12Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2081",
+      "labels": []
+    },
+    {
+      "number": 2082,
+      "title": "[intake] single: qml-code-review — TheQtCompanyRnD qt-qml-review",
+      "state": "OPEN",
+      "createdAt": "2026-10-13T08:15:54Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2082",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2083,
+      "title": "[intake] single: branded-diagram-authoring — cathrynlavery diagram-design",
+      "state": "OPEN",
+      "createdAt": "2026-10-13T08:15:56Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2083",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2084,
+      "title": "[Design frontier] Explore supporting skills as a first-class Gaia skill type",
+      "state": "OPEN",
+      "createdAt": "2026-10-13T13:34:37Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2084",
+      "labels": [
+        "schema",
+        "infrastructure",
+        "P2"
+      ]
+    },
+    {
+      "number": 2085,
+      "title": "[Research] Audit Gaia tree and upstream suites for supporting skill components",
+      "state": "OPEN",
+      "createdAt": "2026-10-13T13:39:48Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2085",
+      "labels": []
+    },
+    {
+      "number": 2086,
+      "title": "[Frontend frontier][Deferred] Give Yggdrasil support components a distinct visual identity",
+      "state": "OPEN",
+      "createdAt": "2026-10-13T13:39:51Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2086",
+      "labels": []
+    },
+    {
+      "number": 2088,
+      "title": "CLI: support canonical multi-packet named intake and human-approved MAP overrides",
+      "state": "OPEN",
+      "createdAt": "2026-10-14T04:02:11Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2088",
+      "labels": [
+        "CLI",
+        "tech-debt",
+        "P1"
+      ]
+    },
+    {
+      "number": 2091,
+      "title": "[upstream:bootstrap] leonxlnx/taste-skill → baseline at v2.1.5",
+      "state": "CLOSED",
+      "createdAt": "2026-10-14T10:48:51Z",
+      "closedAt": "2026-10-27T23:42:49Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2091",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2104,
+      "title": "[P2] Mobile responsive layout audit and repair: Yggdrasil III leaderboard + site shell",
+      "state": "CLOSED",
+      "createdAt": "2026-10-15T21:29:48Z",
+      "closedAt": "2026-10-15T22:44:23Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2104",
+      "labels": []
+    },
+    {
+      "number": 2105,
+      "title": "[Sprint][P1] Gaia Steward routine-to-sensor coverage (Sol architecture → Luna/Flash delivery)",
+      "state": "CLOSED",
+      "createdAt": "2026-10-15T22:21:12Z",
+      "closedAt": "2026-10-16T00:08:54Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2105",
+      "labels": [
+        "infrastructure",
+        "planning",
+        "epic",
+        "P1"
+      ]
+    },
+    {
+      "number": 2114,
+      "title": "fix(steward): calibration sensor omits inherited evidence and proposes false demotions",
+      "state": "CLOSED",
+      "createdAt": "2026-10-16T11:02:05Z",
+      "closedAt": "2026-10-21T07:37:11Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2114",
+      "labels": [
+        "bug",
+        "needs-triage",
+        "P1"
+      ]
+    },
+    {
+      "number": 2115,
+      "title": "Spike: explore Pi Durable for Gaia Steward Class B incident workflows",
+      "state": "OPEN",
+      "createdAt": "2026-10-16T20:46:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2115",
+      "labels": []
+    },
+    {
+      "number": 2117,
+      "title": "[P1] Lean curation: Scout Core, inference-first fast lane, assisted low-inference lane",
+      "state": "OPEN",
+      "createdAt": "2026-10-20T11:55:28Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2117",
+      "labels": [
+        "P1"
+      ]
+    },
+    {
+      "number": 2118,
+      "title": "[P1] Curation safety minimum: no candidate loss, authentic L4, replay-safe batch handoff",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T11:55:39Z",
+      "closedAt": "2026-10-22T13:07:54Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2118",
+      "labels": [
+        "P1"
+      ]
+    },
+    {
+      "number": 2120,
+      "title": "Steward: operational sensor activation and coverage evidence for all 30 detectors",
+      "state": "OPEN",
+      "createdAt": "2026-10-21T10:24:08Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2120",
+      "labels": []
+    },
+    {
+      "number": 2126,
+      "title": "[aw] Detection Runs",
+      "state": "OPEN",
+      "createdAt": "2026-10-21T17:47:27Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2126",
+      "labels": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "number": 2127,
+      "title": "[aw] Steward Build Copilot: hit Copilot organization billing error",
+      "state": "OPEN",
+      "createdAt": "2026-10-21T17:47:32Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2127",
+      "labels": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "number": 2130,
+      "title": "[P1][Steward] Deterministic GitHub issue reconciliation, A/B/C classification, and proof-based closure",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T18:49:03Z",
+      "closedAt": "2026-10-29T21:59:59Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2130",
+      "labels": [
+        "enhancement",
+        "P1"
+      ]
+    },
+    {
+      "number": 2131,
+      "title": "[P1][Upstream] Stop child-issue fanout and coalesce release/candidate noise before GitHub issue writes",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T18:49:06Z",
+      "closedAt": "2026-10-29T22:00:09Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2131",
+      "labels": [
+        "enhancement",
+        "P1"
+      ]
+    },
+    {
+      "number": 2132,
+      "title": "[P2][Steward] One-time evidence-backed backlog burn-down for upstream families and obsolete bot reports",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T18:49:08Z",
+      "closedAt": "2026-10-29T22:00:19Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2132",
+      "labels": [
+        "tech-debt",
+        "P2"
+      ]
+    },
+    {
+      "number": 2135,
+      "title": "[intake] garrytan/skill-autobench",
+      "state": "OPEN",
+      "createdAt": "2026-10-22T10:48:18Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2135",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2137,
+      "title": "[intake] single: bounded-product-execution-review — UX3 complete MIT source",
+      "state": "OPEN",
+      "createdAt": "2026-10-23T03:57:18Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2137",
+      "labels": []
+    },
+    {
+      "number": 2138,
+      "title": "Founder-scoped Steward ruling: evaluate 1★ exception for addy-osmani/api-and-interface-design",
+      "state": "OPEN",
+      "createdAt": "2026-10-23T06:07:07Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2138",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2148,
+      "title": "RFC: Trust degradation, deterministic downward recalculation, and governance",
+      "state": "CLOSED",
+      "createdAt": "2026-10-24T19:15:40Z",
+      "closedAt": "2026-10-27T21:18:18Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2148",
+      "labels": [
+        "RFC",
+        "backend"
+      ]
+    },
+    {
+      "number": 2152,
+      "title": "[P2][CLI] Match GitHub repositories case-insensitively in sync-upstream preflight",
+      "state": "OPEN",
+      "createdAt": "2026-10-25T23:20:26Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2152",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2158,
+      "title": "[RFC/Pilot] Gaia Economic Orchestration: Pi-first deterministic dispatch, shared context, and verification-aware escalation",
+      "state": "OPEN",
+      "createdAt": "2026-10-26T15:45:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2158",
+      "labels": []
+    },
+    {
+      "number": 2162,
+      "title": "[intake] interactive mechanism illustration — wheresryan22/anatomy",
+      "state": "CLOSED",
+      "createdAt": "2026-10-27T00:59:00Z",
+      "closedAt": "2026-10-27T15:45:59Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2162",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2163,
+      "title": "[intake] GPU DataFrame acceleration — NVIDIA accelerated-computing-cudf",
+      "state": "CLOSED",
+      "createdAt": "2026-10-27T00:59:15Z",
+      "closedAt": "2026-10-27T16:46:09Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2163",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2168,
+      "title": "[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0",
+      "state": "CLOSED",
+      "createdAt": "2026-10-27T11:13:06Z",
+      "closedAt": "2026-10-27T23:42:52Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2168",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2169,
+      "title": "[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0",
+      "state": "CLOSED",
+      "createdAt": "2026-10-27T11:13:50Z",
+      "closedAt": "2026-10-27T23:42:55Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2169",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2175,
+      "title": "P0: Harden bot PR merge authorization before unattended Gaia execution",
+      "state": "OPEN",
+      "createdAt": "2026-10-27T14:24:24Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2175",
+      "labels": []
+    },
+    {
+      "number": 2189,
+      "title": "[EPIC] Yggdrasil IV product launch readiness: full October Meta re-audit, challenges and release",
+      "state": "CLOSED",
+      "createdAt": "2026-10-27T21:16:42Z",
+      "closedAt": "2026-11-03T13:18:56Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2189",
+      "labels": []
+    },
+    {
+      "number": 2194,
+      "title": "feat(skills): /gaia-monthly-closeout — comprehensive reusable Gaia month-end audit and publication workflow",
+      "state": "OPEN",
+      "createdAt": "2026-10-27T21:44:05Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2194",
+      "labels": []
+    },
+    {
+      "number": 2201,
+      "title": "Steward: discover qualifying evidence before treating zero-row trust calibration as demotion",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T08:40:40Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2201",
+      "labels": []
+    },
+    {
+      "number": 2203,
+      "title": "[upstream:bootstrap] garrytan/garrytan → baseline at v1.91.242.0",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:07Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2203",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2204,
+      "title": "[intake] garrytan/academic-verify",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:15Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2204",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2205,
+      "title": "[intake] garrytan/archive-crawler",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2205",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2206,
+      "title": "[intake] garrytan/blog-ingest",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:19Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2206",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2207,
+      "title": "[intake] garrytan/book-mirror",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2207",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2208,
+      "title": "[intake] garrytan/bulk-ingestion",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:26Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2208",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2209,
+      "title": "[intake] garrytan/citation-graph-ingest",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:29Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2209",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2210,
+      "title": "[intake] garrytan/context-audit",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:32Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2210",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2211,
+      "title": "[intake] garrytan/conversation-archive",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:34Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2211",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2212,
+      "title": "[intake] garrytan/data-research",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:39Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2212",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2213,
+      "title": "[intake] garrytan/draft-in-voice",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:41Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2213",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2214,
+      "title": "[intake] garrytan/fact-check",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:44Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2214",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2215,
+      "title": "[intake] garrytan/functional-area-resolver",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:46Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2215",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2216,
+      "title": "[intake] garrytan/idea-lineage",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:50Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2216",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2217,
+      "title": "[intake] garrytan/measure-before-you-fix",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:54Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2217",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2218,
+      "title": "[intake] garrytan/meeting-ingestion",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:56Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2218",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2219,
+      "title": "[intake] garrytan/minion-orchestrator",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:47:59Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2219",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2220,
+      "title": "[intake] garrytan/remote-mcp",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:03Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2220",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2221,
+      "title": "[intake] garrytan/research-compendium",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:06Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2221",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2222,
+      "title": "[intake] garrytan/signal-detector",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:09Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2222",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2223,
+      "title": "[intake] garrytan/skill-optimizer",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:12Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2223",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2224,
+      "title": "[intake] garrytan/strategic-reading",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:17Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2224",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2225,
+      "title": "[intake] garrytan/two-tier-extraction",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:19Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2225",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2226,
+      "title": "[upstream:bootstrap] garrytan/gstack → baseline at v1.91.242.0",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:24Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2226",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2227,
+      "title": "[upstream] heygen-com/hyperframes → v0.8.216",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:28Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2227",
+      "labels": [
+        "needs-triage",
+        "upstream:release"
+      ]
+    },
+    {
+      "number": 2228,
+      "title": "[upstream:bootstrap] leonxlnx/taste-skill → baseline at v2.1.5",
+      "state": "OPEN",
+      "createdAt": "2026-10-28T11:48:31Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2228",
+      "labels": [
+        "upstream:bootstrap",
+        "upstream:approved"
+      ]
+    },
+    {
+      "number": 2229,
+      "title": "[upstream] mattpocock/skills → v1.3.2",
+      "state": "CLOSED",
+      "createdAt": "2026-10-28T11:48:34Z",
+      "closedAt": "2026-11-23T01:27:51Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2229",
+      "labels": [
+        "needs-triage",
+        "upstream:release"
+      ]
+    },
+    {
+      "number": 2236,
+      "title": "[intake] addy-osmani/api-and-interface-design",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:09Z",
+      "closedAt": "2026-11-02T21:45:24Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2236",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2237,
+      "title": "[intake] addy-osmani/browser-testing-with-devtools",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:10Z",
+      "closedAt": "2026-11-02T21:45:27Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2237",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2238,
+      "title": "[intake] addy-osmani/ci-cd-and-automation",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:12Z",
+      "closedAt": "2026-11-02T21:45:31Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2238",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2239,
+      "title": "[intake] addy-osmani/constraint-driven-development",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:13Z",
+      "closedAt": "2026-11-02T21:45:34Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2239",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2240,
+      "title": "[intake] addy-osmani/context-engineering",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:15Z",
+      "closedAt": "2026-11-02T21:45:37Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2240",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2241,
+      "title": "[intake] addy-osmani/deprecation-and-migration",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:17Z",
+      "closedAt": "2026-11-02T21:45:40Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2241",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2242,
+      "title": "[intake] addy-osmani/documentation-and-adrs",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:18Z",
+      "closedAt": "2026-11-02T21:45:43Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2242",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2243,
+      "title": "[intake] addy-osmani/doubt-driven-development",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:21Z",
+      "closedAt": "2026-11-02T21:45:47Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2243",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2244,
+      "title": "[intake] addy-osmani/frontend-ui-engineering",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:23Z",
+      "closedAt": "2026-11-02T21:45:50Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2244",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2245,
+      "title": "[intake] addy-osmani/observability-and-instrumentation",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:25Z",
+      "closedAt": "2026-11-02T21:45:53Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2245",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2246,
+      "title": "[intake] addy-osmani/security-and-hardening",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:27Z",
+      "closedAt": "2026-11-02T21:45:56Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2246",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2247,
+      "title": "[intake] addy-osmani/source-driven-development",
+      "state": "CLOSED",
+      "createdAt": "2026-10-29T11:55:28Z",
+      "closedAt": "2026-11-02T21:46:00Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2247",
+      "labels": [
+        "needs-triage",
+        "intake",
+        "upstream:child"
+      ]
+    },
+    {
+      "number": 2261,
+      "title": "Intake: verified upstream authors get recommended L4 defaults, then evidence, Meta audit next cycle",
+      "state": "OPEN",
+      "createdAt": "2026-10-30T07:11:06Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2261",
+      "labels": [
+        "enhancement",
+        "intake",
+        "P2"
+      ]
+    },
+    {
+      "number": 2262,
+      "title": "November: deferred evidence corrections (ADJ-152, ADJ-179, ADJ-090)",
+      "state": "OPEN",
+      "createdAt": "2026-10-30T07:11:09Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2262",
+      "labels": [
+        "evidence",
+        "technical-debt",
+        "P3"
+      ]
+    },
+    {
+      "number": 2263,
+      "title": "Audit: suite-component repository TM cap (50 per component, META §2.1a)",
+      "state": "OPEN",
+      "createdAt": "2026-10-30T13:11:34Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2263",
+      "labels": [
+        "tech-debt",
+        "evidence",
+        "P2"
+      ]
+    },
+    {
+      "number": 2265,
+      "title": "Meta report template overflows horizontally at 390px (add_post.py)",
+      "state": "OPEN",
+      "createdAt": "2026-10-30T13:27:18Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2265",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2267,
+      "title": "Origin is automatic (highest merit; ties share Origin)",
+      "state": "CLOSED",
+      "createdAt": "2026-10-30T18:26:34Z",
+      "closedAt": "2026-11-02T21:05:25Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2267",
+      "labels": []
+    },
+    {
+      "number": 2269,
+      "title": "Trust grade comparison is unrounded: float noise at TM=50.0 flips B→C and triggers calibration drift (gsd-build/gsd-discuss-phase)",
+      "state": "CLOSED",
+      "createdAt": "2026-11-02T03:04:40Z",
+      "closedAt": "2026-11-02T21:46:03Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2269",
+      "labels": []
+    },
+    {
+      "number": 2272,
+      "title": "CLI tech debt surfaced during October 2026 calibration (#2251 C9)",
+      "state": "OPEN",
+      "createdAt": "2026-11-02T20:57:24Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2272",
+      "labels": []
+    },
+    {
+      "number": 2274,
+      "title": "[intake] single: reader-adapted-technical-explanation — mizchi/explainer",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T00:57:57Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2274",
+      "labels": [
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review"
+      ]
+    },
+    {
+      "number": 2275,
+      "title": "[intake] single: mutation-guided-change-verification — timini/agentic-verification",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T00:57:59Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2275",
+      "labels": [
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review"
+      ]
+    },
+    {
+      "number": 2276,
+      "title": "Audit: prune garrytan suite breadth to keep the tree curated (future pass)",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T11:14:11Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2276",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2277,
+      "title": "[CLI] No gaia dev verb can correct a frozen record (no restore or thaw); forced a hand-edit under founder waiver",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T12:21:26Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2277",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2278,
+      "title": "[CI] Upstream Watcher fails every scheduled run: open-issue listing 215 vs repository 218 (refusing)",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T13:18:13Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2278",
+      "labels": [
+        "tech-debt",
+        "infrastructure",
+        "P1"
+      ]
+    },
+    {
+      "number": 2279,
+      "title": "[Governance][Yggdrasil IV] Reconcile ratification implementation-status header after v9.0.0 release",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T15:09:03Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2279",
+      "labels": []
+    },
+    {
+      "number": 2280,
+      "title": "[Evidence integrity] Frozen output-skill retains a dead upstream evidence URL: establish historical-link handling",
+      "state": "OPEN",
+      "createdAt": "2026-11-03T15:09:42Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2280",
+      "labels": []
+    },
+    {
+      "number": 2283,
+      "title": "[Steward Full][P1] Ledger memory/archival repair + 43 Class C decision queue (Nov 5 Termux)",
+      "state": "OPEN",
+      "createdAt": "2026-11-04T18:00:58Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2283",
+      "labels": [
+        "P1"
+      ]
+    },
+    {
+      "number": 2301,
+      "title": "fix(cli): gaia dev list --generic --json must work without generated registry/gaia.json",
+      "state": "OPEN",
+      "createdAt": "2026-11-06T10:46:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2301",
+      "labels": []
+    },
+    {
+      "number": 2305,
+      "title": "tech-debt(intake): make approved L4 receipts durable beyond Actions artifact retention",
+      "state": "OPEN",
+      "createdAt": "2026-11-06T12:21:35Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2305",
+      "labels": []
+    },
+    {
+      "number": 2306,
+      "title": "tech-debt(curation): implement trustworthy L4 authorization for new-discovery ratify route",
+      "state": "OPEN",
+      "createdAt": "2026-11-06T12:21:37Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2306",
+      "labels": []
+    },
+    {
+      "number": 2316,
+      "title": "Steward batched dispatch rescans the repo once per packet (~3 min each)",
+      "state": "CLOSED",
+      "createdAt": "2026-11-06T21:06:00Z",
+      "closedAt": "2026-11-10T15:51:53Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2316",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2318,
+      "title": "tech-debt(steward): #1981 closed by an agent under a personal token; Upstream Watcher neither detects nor self-corrects an out-of-band child closure",
+      "state": "OPEN",
+      "createdAt": "2026-11-06T22:43:13Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2318",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2322,
+      "title": "sync-artifacts.yml dispatches non-existent cloudflare-deploy.yml on every main push (swallowed 422)",
+      "state": "CLOSED",
+      "createdAt": "2026-11-06T23:11:28Z",
+      "closedAt": "2026-11-07T04:20:45Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2322",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2338,
+      "title": "Steward workflows upload hidden .gaia paths that upload-artifact@v4 skips",
+      "state": "OPEN",
+      "createdAt": "2026-11-07T01:26:24Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2338",
+      "labels": [
+        "tech-debt",
+        "ci-cd"
+      ]
+    },
+    {
+      "number": 2380,
+      "title": "docs(orchestration): reconcile Founder Orchestrator guide with Agent Playbook memory-first practice",
+      "state": "CLOSED",
+      "createdAt": "2026-11-07T19:15:36Z",
+      "closedAt": "2026-11-07T19:27:16Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2380",
+      "labels": []
+    },
+    {
+      "number": 2403,
+      "title": "RFC: count upstream framework/CLI package downloads as a separate, ungraded evidence category",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T08:33:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2403",
+      "labels": [
+        "RFC",
+        "evidence"
+      ]
+    },
+    {
+      "number": 2404,
+      "title": "Steward route: swallowed_exception repair route (allowlist proof + read-only opens)",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T08:45:54Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2404",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2405,
+      "title": "Steward route: browser_sink_risk repair route + sink ratchet gate (renderer trust boundary needs founder design call)",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T08:49:49Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2405",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2415,
+      "title": "[Steward][Design] One run, one integration PR: batch Class A and verified Class B safely",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T09:55:00Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2415",
+      "labels": []
+    },
+    {
+      "number": 2416,
+      "title": "[Steward][Proposal] Five narrowly scoped deterministic Class A routes and prevention gates",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T09:55:04Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2416",
+      "labels": []
+    },
+    {
+      "number": 2418,
+      "title": "Steward improvement: scope re-observation to the change and drop the repo-wide merge freeze",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T12:08:37Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2418",
+      "labels": [
+        "enhancement",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2419,
+      "title": "Steward improvement: shared ratchet-gate kit + a prevention gate per repairable debt kind",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T12:08:39Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2419",
+      "labels": [
+        "enhancement",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2420,
+      "title": "Steward leftover: 64 MiB ledger cap default + durable ledger telemetry (from closed #2393)",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T12:40:12Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2420",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2426,
+      "title": "Steward #2283 closeout: routable leftovers",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T17:45:00Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2426",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2431,
+      "title": "namedSkill schema has drifted from the registry: 472/472 named files fail full schema validation",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T19:17:40Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2431",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2433,
+      "title": "docs(Claude): clarify API-equivalent cost reporting in CLAUDE.md",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T20:36:03Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2433",
+      "labels": []
+    },
+    {
+      "number": 2434,
+      "title": "steward: reduce full-campaign orchestration overhead through scheduling and coordination",
+      "state": "OPEN",
+      "createdAt": "2026-11-08T20:39:39Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2434",
+      "labels": []
+    },
+    {
+      "number": 2438,
+      "title": "[intake] Cloudflare security-audit — adversarial vulnerability verification",
+      "state": "OPEN",
+      "createdAt": "2026-11-10T01:03:19Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2438",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2440,
+      "title": "Arbor docs: reconcile four points with the founder review of 2026-11-11",
+      "state": "CLOSED",
+      "createdAt": "2026-11-10T18:16:01Z",
+      "closedAt": "2026-11-14T07:13:22Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2440",
+      "labels": [
+        "documentation",
+        "needs-review"
+      ]
+    },
+    {
+      "number": 2441,
+      "title": "Arbor: declarations go dark on any curation edit, and registry/arbor projections are not regenerated or checked in CI",
+      "state": "CLOSED",
+      "createdAt": "2026-11-10T18:16:17Z",
+      "closedAt": "2026-11-14T07:13:20Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2441",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2446,
+      "title": "[intake-request] Leonxlnx /cook — canonical from-file discovery and L4 mapping",
+      "state": "CLOSED",
+      "createdAt": "2026-11-12T19:08:46Z",
+      "closedAt": "2026-11-24T00:54:49Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2446",
+      "labels": [
+        "needs-triage"
+      ]
+    },
+    {
+      "number": 2447,
+      "title": "Steward: cloud subagent runs must durably persist scan/dispatch/proof/verifier evidence, and fail closed",
+      "state": "OPEN",
+      "createdAt": "2026-11-12T22:52:14Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2447",
+      "labels": []
+    },
+    {
+      "number": 2448,
+      "title": "[Steward][P1] Persist authentic dispatch + proof across daily cloud subagents",
+      "state": "CLOSED",
+      "createdAt": "2026-11-12T22:53:39Z",
+      "closedAt": "2026-11-13T13:09:53Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2448",
+      "labels": []
+    },
+    {
+      "number": 2452,
+      "title": "[intake] single: reference-guided-visual-iteration",
+      "state": "CLOSED",
+      "createdAt": "2026-11-14T01:41:10Z",
+      "closedAt": "2026-11-24T00:47:44Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2452",
+      "labels": [
+        "needs-review",
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review",
+        "intake:evidence-ready",
+        "intake:evidence-approved"
+      ]
+    },
+    {
+      "number": 2453,
+      "title": "Docs/tooling drift: CONTRIBUTING and CURATION-CORE describe an unwired L4 authorization-envelope route",
+      "state": "OPEN",
+      "createdAt": "2026-11-14T01:42:06Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2453",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2454,
+      "title": "gaia dev build rewrites hundreds of tracked Class S files; ratify freshness error hides stale-catalog cause",
+      "state": "OPEN",
+      "createdAt": "2026-11-14T01:42:08Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2454",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2460,
+      "title": "Release finalization always fails on timestamp-only docs drift; v9.5.0 merged but untagged",
+      "state": "CLOSED",
+      "createdAt": "2026-11-14T07:53:42Z",
+      "closedAt": "2026-11-14T08:59:12Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2460",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2462,
+      "title": "[Website Endgame][EPIC] Adaptive multi-Tree Gaia Atlas (Yggdrasil IV default)",
+      "state": "OPEN",
+      "createdAt": "2026-11-14T08:38:27Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2462",
+      "labels": [
+        "enhancement"
+      ]
+    },
+    {
+      "number": 2463,
+      "title": "[Website Endgame] Blender Tree canon, web export and graph-anchor contract",
+      "state": "OPEN",
+      "createdAt": "2026-11-14T08:38:29Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2463",
+      "labels": [
+        "enhancement"
+      ]
+    },
+    {
+      "number": 2464,
+      "title": "[Website Endgame] Adaptive homepage, Tree experience manifests and semantic design invariants",
+      "state": "OPEN",
+      "createdAt": "2026-11-14T08:38:31Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2464",
+      "labels": [
+        "enhancement",
+        "javascript"
+      ]
+    },
+    {
+      "number": 2470,
+      "title": "[intake] 9 skills from t3dotgg",
+      "state": "CLOSED",
+      "createdAt": "2026-11-16T17:13:48Z",
+      "closedAt": "2026-11-18T02:26:32Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2470",
+      "labels": [
+        "needs-review",
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review",
+        "intake:evidence-ready"
+      ]
+    },
+    {
+      "number": 2472,
+      "title": "[intake] 10 skills from t3dotgg",
+      "state": "CLOSED",
+      "createdAt": "2026-11-16T19:54:40Z",
+      "closedAt": "2026-11-18T02:26:28Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2472",
+      "labels": [
+        "needs-review",
+        "intake",
+        "intake:topology-approved",
+        "intake:evidence-review",
+        "intake:evidence-ready"
+      ]
+    },
+    {
+      "number": 2473,
+      "title": "bug(policy): legacy G7 social first-party ban and 30-day cooldown pollute curation evidence guidance",
+      "state": "CLOSED",
+      "createdAt": "2026-11-16T20:15:02Z",
+      "closedAt": "2026-11-18T02:24:35Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2473",
+      "labels": []
+    },
+    {
+      "number": 2476,
+      "title": "[intake] single: fastify-api-development — mcollina/fastify-best-practices",
+      "state": "OPEN",
+      "createdAt": "2026-11-17T01:03:34Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2476",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2477,
+      "title": "[intake] single: modern-web-platform-guidance — GoogleChrome/modern-web-guidance",
+      "state": "OPEN",
+      "createdAt": "2026-11-17T01:03:35Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2477",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2480,
+      "title": "World Tree layout: 31 Unique skills collapse onto 6 outside anchors, so only 6 black holes can be seen or clicked",
+      "state": "OPEN",
+      "createdAt": "2026-11-19T23:05:57Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2480",
+      "labels": [
+        "bug"
+      ]
+    },
+    {
+      "number": 2481,
+      "title": "Skill Tree redesign: stamped assets, Rive and design docs before wiring",
+      "state": "OPEN",
+      "createdAt": "2026-11-20T13:17:11Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2481",
+      "labels": [
+        "frontend",
+        "epic"
+      ]
+    },
+    {
+      "number": 2482,
+      "title": "Redesign image assets A1 to A5 (Codex Sol, Terra verifies, Claude stamps)",
+      "state": "OPEN",
+      "createdAt": "2026-11-20T13:17:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2482",
+      "labels": [
+        "enhancement",
+        "frontend"
+      ]
+    },
+    {
+      "number": 2483,
+      "title": "Redesign Rive requests R1 to R3 (local Claude team)",
+      "state": "OPEN",
+      "createdAt": "2026-11-20T13:17:26Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2483",
+      "labels": [
+        "enhancement",
+        "frontend"
+      ]
+    },
+    {
+      "number": 2484,
+      "title": "Redesign design-intent documentation (Agy docs team)",
+      "state": "OPEN",
+      "createdAt": "2026-11-20T13:17:29Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2484",
+      "labels": [
+        "documentation"
+      ]
+    },
+    {
+      "number": 2485,
+      "title": "gaia-image-production skill copy drifts from the canonical gaia-research skill",
+      "state": "OPEN",
+      "createdAt": "2026-11-20T13:17:33Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2485",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2488,
+      "title": "Arbor: carry what Skill Ultra needs to keep human-led and publishing skills off a campaign's automatic path",
+      "state": "OPEN",
+      "createdAt": "2026-11-21T22:02:09Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2488",
+      "labels": [
+        "enhancement"
+      ]
+    },
+    {
+      "number": 2489,
+      "title": "Arbor: Hell/Heaven stamps supersede the invocation facets as what Skill Ultra campaigns consume",
+      "state": "OPEN",
+      "createdAt": "2026-11-21T23:04:08Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2489",
+      "labels": [
+        "enhancement"
+      ]
+    },
+    {
+      "number": 2495,
+      "title": "[CI] Scheduled Upstream Watcher refuses on shared-source sibling suites (garrytan/gstack): legacy fanout writer cannot represent repo_envelope siblings",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:57:04Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2495",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2496,
+      "title": "[CI] sync-artifacts: RELEASE_PAT is set but fails validation on every run and silently falls back to GITHUB_TOKEN; release PR checks then need manual approval (action_required)",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:57:31Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2496",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2497,
+      "title": "[CI] Release bump classifier reads only main's HEAD commit message, so feat commits inside merged PRs never produce a minor bump",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:57:44Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2497",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2498,
+      "title": "[CLI] gaia dev docs (build_docs.py write mode) exits 0 when build steps fail, so partial regenerations look successful",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:57:58Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2498",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2499,
+      "title": "[infra] review_meta_close.py: stage allowlist diverges from CLAUDE.md curation artifact list; check flags main's incoming founder/handovers files as leaks mid-merge",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:58:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2499",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2500,
+      "title": "[infra] Merging main into a curation branch can silently revert main's warn-only Class S artifacts (docs/api/v1/trending/**); no guard catches it",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:59:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2500",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2501,
+      "title": "[docs] Release commits contradict CLAUDE.md Class S rules: sync-artifacts `git add .` commits trending/layouts_3d/og, and ledger/layouts carry version stamps",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T18:59:31Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2501",
+      "labels": [
+        "tech-debt",
+        "docs"
+      ]
+    },
+    {
+      "number": 2502,
+      "title": "[docs] CONTEXT.md and GOVERNANCE.md drift from META.md/meta.json on trust-number thresholds and Origin rules",
+      "state": "CLOSED",
+      "createdAt": "2026-11-23T18:59:49Z",
+      "closedAt": "2026-11-24T00:00:53Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2502",
+      "labels": [
+        "tech-debt",
+        "docs"
+      ]
+    },
+    {
+      "number": 2503,
+      "title": "[CI] og-png-regen.yml pushes directly to main and is now rejected by the Main Ruleset (GH013); 108 OG SVGs on main have no PNG",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T19:00:07Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2503",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2504,
+      "title": "[CI] Weekly Evidence Health Check has failed on all 30 retained runs: issue step uses nonexistent 'automated' label",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T19:00:21Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2504",
+      "labels": [
+        "tech-debt",
+        "infrastructure",
+        "evidence"
+      ]
+    },
+    {
+      "number": 2505,
+      "title": "Arbor upstream drift unrecorded: 9 garrytan Arbor subjects changed upstream; scheduled drift check red since 2026-11-16",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T19:00:35Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2505",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2508,
+      "title": "tests: issue-hygiene conftest fixtures are skipped when its files follow a tests/steward/*.py file on the pytest command line",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T19:19:47Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2508",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2510,
+      "title": "Flaky: test_trusted_certificate_sends_one_bearer_request_and_ignores_proxy_environment fails on an unrelated markdown-only change",
+      "state": "OPEN",
+      "createdAt": "2026-11-23T20:11:43Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2510",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2512,
+      "title": "[watcher] Implement the repo_envelope writer: one umbrella per upstream repo for sibling suites",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:00:49Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2512",
+      "labels": [
+        "tech-debt",
+        "infrastructure"
+      ]
+    },
+    {
+      "number": 2513,
+      "title": "CLI gap: no verb normalizes a URL-valued `origin` in named-skill frontmatter to the required boolean",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:04:40Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2513",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2515,
+      "title": "trustMagnitudeInputHash leaves out `creator`, so a creator edit changes TM but not the hash",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:14:22Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2515",
+      "labels": []
+    },
+    {
+      "number": 2516,
+      "title": "[CLI] `gaia trust explain` crashes: ImportError for load_registry from gaia_cli.registry",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:14:26Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2516",
+      "labels": []
+    },
+    {
+      "number": 2517,
+      "title": "Arbor retrieval index: expand the 83 missing skill documents (backlog)",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:14:34Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2517",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2520,
+      "title": "[badges] Committed docs/badges tree is stale since 2026-10-11; a full regeneration rewrites many contributors",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:55:41Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2520",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2521,
+      "title": "[intake] single: model-serving-performance-tuning — sybil-solutions/inference-optimisation",
+      "state": "OPEN",
+      "createdAt": "2026-11-24T00:56:02Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2521",
+      "labels": [
+        "needs-triage",
+        "intake"
+      ]
+    },
+    {
+      "number": 2527,
+      "title": "[EPIC] November 2026 Closeout — website redesign, November Meta, closeout report",
+      "state": "OPEN",
+      "createdAt": "2026-11-26T08:59:18Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2527",
+      "labels": [
+        "epic"
+      ]
+    },
+    {
+      "number": 2528,
+      "title": "Wire the approved redesign into docs/ (November 2026 closeout, Phase I)",
+      "state": "OPEN",
+      "createdAt": "2026-11-26T08:59:33Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2528",
+      "labels": [
+        "enhancement",
+        "frontend"
+      ]
+    },
+    {
+      "number": 2549,
+      "title": "Website TM_CONFIG lacks the npm-downloads and engagement evidence types the engine scores",
+      "state": "OPEN",
+      "createdAt": "2026-11-27T22:57:12Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2549",
+      "labels": [
+        "tech-debt",
+        "frontend"
+      ]
+    },
+    {
+      "number": 2550,
+      "title": "Origin contenders: origin.py counts awakened records, META.md §4.1 says they do not compete",
+      "state": "OPEN",
+      "createdAt": "2026-11-27T23:07:50Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2550",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2555,
+      "title": "Profile pages set a relative og:image and pick an arbitrary skill card",
+      "state": "CLOSED",
+      "createdAt": "2026-11-28T00:21:55Z",
+      "closedAt": "2026-11-28T02:04:40Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2555",
+      "labels": [
+        "bug",
+        "frontend"
+      ]
+    },
+    {
+      "number": 2562,
+      "title": "Flaky test: legacy fanout parity compares second-resolution generatedAt",
+      "state": "OPEN",
+      "createdAt": "2026-11-28T08:44:16Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2562",
+      "labels": [
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2563,
+      "title": "[Arbor ownership] Operational skill/dependency map, installation authority, and Skill Heaven summon readiness",
+      "state": "OPEN",
+      "createdAt": "2026-11-29T07:36:30Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2563",
+      "labels": []
+    },
+    {
+      "number": 2564,
+      "title": "Arbor: Sol Loop x Auto Office skill-pair evaluation and a reusable pair-experiment workflow",
+      "state": "CLOSED",
+      "createdAt": "2026-11-29T07:54:53Z",
+      "closedAt": "2026-12-01T06:16:15Z",
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2564",
+      "labels": [
+        "enhancement"
+      ]
+    },
+    {
+      "number": 2567,
+      "title": "RFC (Yggdrasil V): how multi-repo adoption evidence scores — additive, saturated, or diminishing",
+      "state": "OPEN",
+      "createdAt": "2026-11-29T19:27:56Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2567",
+      "labels": []
+    },
+    {
+      "number": 2583,
+      "title": "CLI gap: no relink path for frozen records; CLAUDE.md names a nonexistent `gaia dev relink`",
+      "state": "OPEN",
+      "createdAt": "2026-11-30T07:58:28Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2583",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2591,
+      "title": "[CLI] update-named --github-link accepts a commit SHA ref that the installer cannot clone",
+      "state": "OPEN",
+      "createdAt": "2026-12-01T06:09:46Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2591",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2592,
+      "title": "[CLI] gaia dev rename never rewrites contributor, has no --notes, and leaves a stale TM stamp",
+      "state": "OPEN",
+      "createdAt": "2026-12-01T06:09:52Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2592",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2593,
+      "title": "[CLI] update-named --installable false deletes all links, leaving no provenance pointer",
+      "state": "OPEN",
+      "createdAt": "2026-12-01T06:09:57Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2593",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2594,
+      "title": "[CLI] schema meta.json cites a nonexistent 'gaia refresh-stars'; in-place evidence refresh warns as a duplicate",
+      "state": "OPEN",
+      "createdAt": "2026-12-01T06:10:03Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2594",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2608,
+      "title": "CLI: one malformed named record makes dev verbs crash with a YAML traceback (_find_named_file)",
+      "state": "OPEN",
+      "createdAt": "2026-12-01T10:34:33Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2608",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2618,
+      "title": "gaia trust explain crashes: ImportError load_registry",
+      "state": "OPEN",
+      "createdAt": "2026-12-02T04:45:02Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2618",
+      "labels": [
+        "CLI",
+        "tech-debt"
+      ]
+    },
+    {
+      "number": 2625,
+      "title": "generateBadges.py never prunes SVGs for retired skills",
+      "state": "OPEN",
+      "createdAt": "2026-12-02T06:07:58Z",
+      "closedAt": null,
+      "url": "https://github.com/gaia-research/gaia-skill-tree/issues/2625",
+      "labels": [
+        "tech-debt"
+      ]
+    }
+  ]
+}

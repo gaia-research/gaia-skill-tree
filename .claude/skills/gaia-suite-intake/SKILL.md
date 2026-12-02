@@ -13,7 +13,7 @@ End-to-end playbook for ingesting, structuring, and calibrating multi-component 
 suites under **Yggdrasil III**.
 
 A **suite** is a cohesive collection of specialized skills authored by a contributor or team,
-anchored by a central **capstone** skill that coordinates or unifies them (e.g. `gsd-build/get-shit-done`,
+anchored by a central **capstone** skill that coordinates or unifies them (e.g. `open-gsd/get-shit-done`,
 `leonxlnx/taste-skill`, `obra/superpowers`). Ingesting a suite requires orchestrating multiple
 interlocking layers: component installability, generic capability mappings, shared repository
 evidence capping, suite manifestation via `gaia dev fuse`, branch-aware calibration, and Class S
@@ -51,7 +51,7 @@ Before executing any intake steps, verify understanding of these foundational in
      than a single generic bucket monopoly. Suite origin requirements apply at **5★ Ultimate**
      (proposer must hold Origin on ≥1 of the `suiteComponents` per `META.md` §4.2).
    - *Precedents*: `leonxlnx/taste-skill` (4★ Extra, `origin: false` on generic `design-generation`),
-     `gsd-build/get-shit-done` (4★ Extra).
+     `open-gsd/get-shit-done` (4★ Extra).
 
 ---
 
@@ -119,8 +119,7 @@ For each component:
      ```bash
      grep -rl "genericSkillRef: <generic-id>$" registry/named/
      ```
-   - If bucket has no implementations, the incoming component will be its Origin once built.
-   - If bucket has implementations, Origin goes automatically to the highest merit (published level, then TM; ties all hold it). Do not set `origin` yourself.
+   - Origin is automatic (META.md §4.1). Only a named implementation published at 2★ or above that is not a support skill is eligible; among those, the highest merit holds it (published level, then TM; ties all hold it). A bucket with no eligible implementation has no Origin, so an incoming component below 2★ or marked as a support skill does not take it. Do not set `origin` yourself.
 3. If no matching generic capability exists:
    - Create a starless generic `basic` node:
      ```bash
@@ -130,7 +129,7 @@ For each component:
        --type basic \
        --no-build
      ```
-   - The incoming component is the sole implementation and therefore becomes the Origin automatically.
+   - The incoming component is the bucket's only implementation. It holds Origin automatically once it is a named implementation published at 2★ or above that is not a support skill (`META.md` §4.1); until then the bucket has no Origin.
 
 ---
 

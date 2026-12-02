@@ -53,6 +53,16 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 0.0 -> 0.0, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-30T01:12:32Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  previousValue: null
+  newValue: null
+  details: 'Founder #2527 HOLD-054 and 09:06 Lead ruling: the Gooseworks skill is
+    absent from gooseworks-ai/goose-skills@885edb542d6e4e526d4a9ad2844a3771be248810.
+    The first-party nottelabs/notte-skills browser skill (4c0fa658cf86d8907f9bf82ba631b93729e69cca)
+    is a separate candidate, not a proven successor; no relink, attribution transfer,
+    or intake. Preserve the historical Named 1-star record.'
 trustMagnitude: 0.0
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -65,6 +75,7 @@ apexGateStatus:
   crossOrgVerifier: null
   systemWideCap: null
 trustMagnitudeInputHash: 2a4de103a125897d09e882caed4ab8453d4a50dfb4d498fe342adccaccbb7ae7
+installable: false
 ---
 
 ## Overview

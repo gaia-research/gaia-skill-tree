@@ -17,8 +17,7 @@
     "remotion-dev/remotion-multimedia",
     "remotion-dev/remotion-render",
     "remotion-dev/remotion-saas",
-    "remotion-dev/remotion-studio",
-    "remotion-dev/remotion-upgrade"
+    "remotion-dev/remotion-studio"
   ],
   "createdAt": "2026-08-10",
   "updatedAt": "2026-08-10"

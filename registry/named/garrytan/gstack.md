@@ -23,7 +23,7 @@ tags:
 - orchestration
 - ultimate
 createdAt: '2026-05-18'
-updatedAt: '2026-10-24'
+updatedAt: '2026-12-02'
 suiteComponents:
 - garrytan/benchmark
 - garrytan/benchmark-models
@@ -43,7 +43,6 @@ suiteComponents:
 - garrytan/document-release
 - garrytan/freeze
 - garrytan/garrytan
-- garrytan/gstack-upgrade
 - garrytan/guard
 - garrytan/health
 - garrytan/investigate
@@ -64,12 +63,8 @@ suiteComponents:
 - garrytan/retro
 - garrytan/review
 - garrytan/scrape
-- garrytan/setup-browser-cookies
-- garrytan/setup-deploy
-- garrytan/setup-gbrain
 - garrytan/ship
 - garrytan/skillify
-- garrytan/sync-gbrain
 - garrytan/unfreeze
 evidence:
 - source: https://arxiv.org/abs/2607.18970
@@ -220,6 +215,72 @@ timeline:
   previousValue: v1.91.242.0
   newValue: v1.91.318.0
   details: synced from https://github.com/garrytan/gstack/releases/tag/v1.91.318.0
+- timestamp: '2026-12-02T04:36:05Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component garrytan/gstack-upgrade permanently removed (not frozen) from
+    this suite: migrated to unranked support piece ''gstack-upgrade''. Founder ruling
+    2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02
+    support candidates'
+- timestamp: '2026-12-02T04:36:09Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'gstack-upgrade' attached (unranked; formerly named skill
+    garrytan/gstack-upgrade, last rank 2★). Founder ruling 2026-12-01 HOLD-047 option
+    A (support skills are unranked) + founder ruling 2026-12-02 support candidates
+- timestamp: '2026-12-02T04:36:36Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component garrytan/setup-gbrain permanently removed (not frozen) from
+    this suite: migrated to unranked support piece ''setup-gbrain''. Founder ruling
+    2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02
+    support candidates'
+- timestamp: '2026-12-02T04:36:45Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-gbrain' attached (unranked; formerly named skill garrytan/setup-gbrain,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
+- timestamp: '2026-12-02T04:37:00Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component garrytan/sync-gbrain permanently removed (not frozen) from this
+    suite: migrated to unranked support piece ''sync-gbrain''. Founder ruling 2026-12-01
+    HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support
+    candidates'
+- timestamp: '2026-12-02T04:37:05Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'sync-gbrain' attached (unranked; formerly named skill garrytan/sync-gbrain,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
+- timestamp: '2026-12-02T04:38:14Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component garrytan/setup-browser-cookies permanently removed (not frozen)
+    from this suite: migrated to unranked support piece ''setup-browser-cookies''.
+    Founder ruling 2026-12-01 HOLD-047 option A (support skills are unranked) + founder
+    ruling 2026-12-02 support candidates'
+- timestamp: '2026-12-02T04:38:18Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-browser-cookies' attached (unranked; formerly named
+    skill garrytan/setup-browser-cookies, last rank 2★). Founder ruling 2026-12-01
+    HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02 support
+    candidates
+- timestamp: '2026-12-02T04:38:54Z'
+  action: upstream_deprecated
+  contributor: mbtiongson1
+  details: 'Component garrytan/setup-deploy permanently removed (not frozen) from
+    this suite: migrated to unranked support piece ''setup-deploy''. Founder ruling
+    2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02
+    support candidates'
+- timestamp: '2026-12-02T04:38:59Z'
+  action: note
+  contributor: mbtiongson1
+  details: Support piece 'setup-deploy' attached (unranked; formerly named skill garrytan/setup-deploy,
+    last rank 2★). Founder ruling 2026-12-01 HOLD-047 option A (support skills are
+    unranked) + founder ruling 2026-12-02 support candidates
 trustMagnitude: 356.11
 overallTrustGrade: S
 trustMagnitudeInputHash: 1feb9c20dc9b63ce9c286b423de593b491dfdeb420baa79a33b37d7e920462c7

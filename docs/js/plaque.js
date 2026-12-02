@@ -25,8 +25,8 @@
  * - Rank surfaces: window.rankBadge(level, opts).
  * - Slug/handle/profile helpers: window.namedSlug / window.handleLink.
  *
- * Loaded AFTER icons.js and rank-badge.js, BEFORE named-skills.js,
- * skill-explorer.js, page-ia.js.
+ * Loaded AFTER icons.js and rank-badge.js, BEFORE skill-explorer.js and
+ * page-ia.js.
  */
 (function () {
   'use strict';
@@ -323,8 +323,8 @@
 
   // Install row — shared mini-terminal block (used by tile / detail / settled).
   // The copy button is wired in via inline onclick that delegates to
-  // window.nsInstCopy (defined by named-skills.js). If that's not present
-  // we fall back to navigator.clipboard inline.
+  // window.nsInstCopy when a page defines it (the retired named-skills.js did;
+  // no current page does), else falls back to navigator.clipboard inline.
   function _fieldInstallRow(ns) {
     if (!ns || !ns.id || ns.installable === false) return '';
     // Pre-named/demoted (≤1★): withhold the handle in the install command —
@@ -445,7 +445,7 @@
     // Static initial display = the real magnitude (not "0"). Hover triggers a
     // count-up animation that resets to 0 then eases back to tmVal — see
     // _wireTrustNotches(). When _wireTrustNotches isn't called (e.g. plaques
-    // injected outside the named-skills.js render path), the static value
+    // injected outside a render path that calls it), the static value
     // remains visible so MAG never shows as a literal "0".
     var initialDisplay = tmVal % 1 === 0 ? String(Math.round(tmVal)) : tmVal.toFixed(1);
     var gradeName = GRADE_NAMES[tg] || 'Ungraded';

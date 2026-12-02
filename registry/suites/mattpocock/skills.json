@@ -20,11 +20,16 @@
         "mattpocock/zoom-out",
         "mattpocock/grill-with-docs",
         "mattpocock/prototype",
-        "mattpocock/setup-matt-pocock-skills",
         "mattpocock/code-review",
         "mattpocock/research",
         "mattpocock/wayfinder",
-        "mattpocock/wizard"
+        "mattpocock/wizard",
+        "mattpocock/ask-matt",
+        "mattpocock/codebase-design",
+        "mattpocock/diagnosing-bugs",
+        "mattpocock/domain-modeling",
+        "mattpocock/implement",
+        "mattpocock/tdd"
       ]
     },
     {
@@ -52,5 +57,5 @@
   ],
   "standalones": [],
   "createdAt": "2026-05-22",
-  "updatedAt": "2026-08-20"
+  "updatedAt": "2026-11-30"
 }

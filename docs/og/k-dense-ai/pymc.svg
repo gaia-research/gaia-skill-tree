@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1200" height="630" viewBox="0 0 1200 630"
+  class="plate plate--standard" data-branch="standard" data-level="3"
+  aria-label="Share card: /pymc by @k-dense-ai, Evolved · 3★, Trust Magnitude 120.0">
+  <defs>
+    <linearGradient id="card-ground-k-dense-ai-pymc" x2="1" y2="1"><stop offset="0" stop-color="#1c1915"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
+    <radialGradient id="card-glow-k-dense-ai-pymc" cx="300" cy="315" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2b55f" stop-opacity="0.16"/><stop offset="1" stop-color="#e2b55f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#card-ground-k-dense-ai-pymc)"/>
+  <rect width="1200" height="630" fill="url(#card-glow-k-dense-ai-pymc)"/>
+  <rect x="24.5" y="24.5" width="1151" height="581" rx="6" fill="none" stroke="#e2b55f" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="32.5" y="32.5" width="1135" height="565" rx="3" fill="none" stroke="#e2b55f" stroke-opacity="0.16" stroke-width="1"/>
+  <defs><clipPath id="crest-clip-k-dense-ai-pymc"><circle cx="300" cy="315" r="170"/></clipPath></defs><image x="81.2" y="96.2" width="437.6" height="437.6" href="/assets/ascension-overdrive/aov4-c3-suite-evolved-hero.webp" xlink:href="/assets/ascension-overdrive/aov4-c3-suite-evolved-hero.webp" preserveAspectRatio="xMidYMid slice" clip-path="url(#crest-clip-k-dense-ai-pymc)"/><circle cx="300" cy="315" r="182" fill="none" stroke="#e2b55f" stroke-opacity="0.6" stroke-width="2"/>
+  <svg x="82" y="97" width="436" height="436" viewBox="0 0 100 100">
+  <!--
+    Gaia origin wreath — GOLD avatar frame (Yggdrasil II).
+
+    Replaces the deprecated honor-red origin badge (rubric E4: red then gold).
+    A circular laurel FRAME with an OPEN center so a contributor avatar shows
+    through. Rendered in gold: callers tint via `color` (currentColor) or by
+    overriding the seal-gold / tier-fusion tokens; the built-in gradient uses
+    those tokens with hex fallbacks so it looks correct even standalone.
+
+    Usage — overlay a wreath border around an avatar image; the open center
+    reveals the avatar underneath.
+
+    N-13 remediation: the leaf glyph is now a VEINED, PAIRED laurel leaf —
+    a fuller lanceolate blade split by a central vein (the sliver gap between
+    the two half-blades reads as the midrib), plus a smaller companion leaf at
+    every node so the ring reads as recognizable paired laurel at avatar-frame
+    size, not thin radiating slivers.
+  -->
+  <defs>
+    <linearGradient id="gaiaWreathGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="0.55" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#d4af37"/>
+    </linearGradient>
+
+    <!-- A single laurel leaf blade, pointing straight up from its base at the
+         origin. A fuller lanceolate outline (pointed at both base and apex,
+         bulging to ±2.7u, ~13.5u long) with a thin diamond MIDRIB carved out
+         along the axis via fill-rule="evenodd" — the negative-space vein is
+         what makes it read as a real laurel leaf, not a flat sliver. -->
+    <path id="gaiaLeafBlade" fill-rule="evenodd"
+          d="M0 -0.5 C 2.7 -3.6 2.7 -10 0 -14 C -2.7 -10 -2.7 -3.6 0 -0.5 Z
+             M0 -2.6 L 0.42 -7.2 L 0 -11.8 L -0.42 -7.2 Z"/>
+
+    <!-- A laurel NODE = a primary leaf (rotated up-and-inward to match the
+         stem tangent the old placements were computed for) PAIRED with a
+         smaller companion leaf fanned beside it. Every wreath position renders
+         this pair, so leaves come in recognizable laurel pairs along the stem. -->
+    <g id="gaiaWreathLeaf">
+      <use href="#gaiaLeafBlade" transform="rotate(30.26)"/>
+      <use href="#gaiaLeafBlade" transform="rotate(6) scale(0.58)"/>
+    </g>
+  </defs>
+
+  <g fill="url(#gaiaWreathGold)" stroke="none">
+    <!-- Left stem arc (bottom → upper-left). Open gap at top for symmetry. -->
+    <path d="M50 87 C 30 86 15 70 14.4 39.8" fill="none"
+          stroke="url(#gaiaWreathGold)" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Right stem arc (bottom → upper-right). -->
+    <path d="M50 87 C 70 86 85 70 85.6 39.8" fill="none"
+          stroke="url(#gaiaWreathGold)" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Left-side leaf pairs (tangential to the arc, pointing up-and-inward). -->
+    <use href="#gaiaWreathLeaf" transform="translate(43.58 86.44) rotate(190.0)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(30.39 81.38) rotate(212.0)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(20.07 71.75) rotate(234.0)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(14.10 58.95) rotate(256.0)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(13.36 44.85) rotate(278.0)"/>
+
+    <!-- Right-side leaf pairs (mirror of the left branch). -->
+    <use href="#gaiaWreathLeaf" transform="translate(56.42 86.44) rotate(170.0) scale(-1 1)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(69.61 81.38) rotate(148.0) scale(-1 1)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(79.93 71.75) rotate(126.0) scale(-1 1)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(85.90 58.95) rotate(104.0) scale(-1 1)"/>
+    <use href="#gaiaWreathLeaf" transform="translate(86.64 44.85) rotate(82.0) scale(-1 1)"/>
+
+    <!-- Bottom tie: a small berry cluster where the two branches meet. -->
+    <circle cx="50" cy="88.5" r="2.4"/>
+    <circle cx="45.6" cy="86.2" r="1.7"/>
+    <circle cx="54.4" cy="86.2" r="1.7"/>
+  </g>
+</svg>
+  <text x="560" y="112" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="18" letter-spacing="1.4" fill="#a59e92">GAIA SKILL TREE · NAMED SKILL</text>
+  <text x="560" y="150" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="20" letter-spacing="1" fill="#a78bfa">Evolved · 3<tspan font-family="'Apple Symbols','Arial Unicode MS','Noto Sans Symbols 2',sans-serif">★</tspan></text>
+  <text x="556" y="236" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-style="italic" font-weight="500" font-size="92" fill="#ece8df">/pymc</text>
+  <text x="560" y="286" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-size="30" fill="#c8c1b5">PyMC Prompt Wrapper</text>
+  <text x="560" y="338" font-family="'Bricolage Grotesque','DejaVu Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="28" fill="#ef4444">@k-dense-ai</text>
+  <text x="560" y="400" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" letter-spacing="1" fill="#a59e92">TRUST MAGNITUDE</text>
+  <text x="560" y="430" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="22" fill="#ece8df">120.0 · Grade A</text>
+  <text x="850" y="400" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="15" letter-spacing="1" fill="#a59e92">ORIGIN OF</text>
+  <text x="850" y="430" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="17" fill="#ece8df">Probabilistic Programming</text>
+  <text x="70" y="574" font-family="'Departure Mono','JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace" font-size="18" fill="#a59e92">gaiaskilltree.com/u/k-dense-ai</text>
+  <text x="1130" y="574" text-anchor="end" font-family="'PT Serif','DejaVu Serif','Times New Roman',serif" font-weight="600" font-size="24" fill="#e2b55f">Gaia</text>
+</svg>

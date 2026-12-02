@@ -51,13 +51,13 @@
       "id": "favorchurch/update-unique-churches"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "37a68e0afc99b866886e4903a782afda9014d51c3763545d993ae32396456614",
       "contentSha256": "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577",
       "id": "firecrawl/firecrawl-build-onboarding"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "0747f490923c43ce84f9f697a310445f8af6d0cfcf29ff88125db43a7f1ac4cf",
       "contentSha256": "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9",
       "id": "gaiabot/gaia-triage"
@@ -81,7 +81,7 @@
       "id": "garrytan/context-save"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "d84585d20b925d06188e8a95118fc9a19a113a2353f2b28f10366dd981c9d840",
       "contentSha256": "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc",
       "id": "garrytan/cso"
@@ -93,13 +93,13 @@
       "id": "garrytan/freeze"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "059be75ab722adcde758c761d747d714b7b58aaf578b065a3c4bb07469698578",
       "contentSha256": "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6",
       "id": "garrytan/gstack-upgrade"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "331d7319f9073f9e30c75250953a89a598adbb3f4b481fbaf0fc4de24ac7dc24",
       "contentSha256": "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694",
       "id": "garrytan/gstack"
@@ -141,7 +141,7 @@
       "id": "garrytan/ship"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "442b6af515e0ddeb7e68ef3055d475b330fb906d609c3d76ba76838ea7b88696",
       "contentSha256": "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8",
       "id": "gsd-build/gsd-ship"
@@ -165,7 +165,7 @@
       "id": "hikari9/office-submit"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "d31438ce7e8d700f7805dba468ef90e8d5a0320892a0d3d25d405e72a0ff3cc9",
       "contentSha256": "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a",
       "id": "huggingface/huggingface-llm-trainer"
@@ -177,7 +177,7 @@
       "id": "huggingface/huggingface-vision-trainer"
     },
     {
-      "applicable": true,
+      "applicable": false,
       "behavioralSha256": "02c126392d9f7f3a1278a85465874c4cf900cda2529b460bda19b722840184cd",
       "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
       "id": "mattpocock/diagnosing-bugs"
@@ -271,6 +271,18 @@
       "behavioralSha256": "adcfd7878624974bbef37fc9aa1fb6383c05622fdda9bc1bb20360d5f4dfd57f",
       "contentSha256": "c5a7509a90d254f630fde69d1a1dbf05e3c238bcd113b5257e642094a6d27326",
       "id": "obra/verification-before-completion"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "9d93ea9558dec5e65f7eaeb9d7182753c7a1fceea1fcdfefe973ad64a547f5b9",
+      "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+      "id": "open-gsd/gsd-ship"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "c6ebc07986206479c7f01430eb0f05200e6df9ee7b65792635a661ece50e4553",
+      "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+      "id": "t3dotgg/sol-loop"
     }
   ]
 }

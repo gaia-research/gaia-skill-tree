@@ -4,7 +4,7 @@ title: "Few-Shot Learning"
 description: "Conditions a language model on a small number of input-output demonstrations within the prompt, enabling task adaptation without weight updates."
 resource: "https://gaiaskilltree.com/codex.html#few-shot-learning"
 tags: ["gaia-skill-tree", "basic-skill"]
-timestamp: "2026-06-21T00:00:00Z"
+timestamp: "2026-11-28T00:00:00Z"
 ---
 
 # Few-Shot Learning

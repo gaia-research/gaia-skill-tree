@@ -257,7 +257,7 @@
 
           var originHtml = '';
           if (claim.origin && typeof window.gaiaIcon === 'function') {
-            originHtml = '<span class="plaque__origin" data-tooltip="Origin: Current highest-merit implementation (ties share Origin)" aria-label="Origin: Current highest-merit implementation (ties share Origin)">' +
+            originHtml = '<span class="plaque__origin" data-tooltip="Origin: the highest-merit eligible implementation of its generic skill (named, 2★ or above, not a support skill). Ties share Origin; a generic skill with no eligible implementation has none." aria-label="Origin: the highest-merit eligible implementation of its generic skill (named, 2★ or above, not a support skill). Ties share Origin; a generic skill with no eligible implementation has none.">' +
               window.gaiaIcon('origin-badge', { size: 16 }) +
               '<span class="origin-info" style="margin-left: 3px; color: var(--muted); opacity: 0.7;">' + window.gaiaIcon('info', { size: 10 }) + '</span>' +
               '</span>';

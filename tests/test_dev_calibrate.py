@@ -22,7 +22,7 @@ pytestmark = [pytest.mark.integration]
 
 
 def _write_named_skill(named_dir: Path, slug: str = "alice/test-skill", level: str = "2★",
-                       github_link: str = "") -> Path:
+                       github_link: str = "", evidence: str = "") -> Path:
     contributor, name = slug.split("/", 1)
     skill_dir = named_dir / contributor
     skill_dir.mkdir(parents=True, exist_ok=True)
@@ -31,15 +31,15 @@ def _write_named_skill(named_dir: Path, slug: str = "alice/test-skill", level: s
     path.write_text(
         f"---\nid: {slug}\nname: Test Skill\ncontributor: {contributor}\n"
         f"origin: true\ngenericSkillRef: test-skill\nstatus: named\nlevel: {level}\n"
-        f"description: A test named skill for calibrate tests.{links_block}---\n",
+        f"description: A test named skill for calibrate tests.{links_block}{evidence}---\n",
         encoding="utf-8",
     )
     return path
 
 
-def _make_registry(tmp_path: Path, *, level: str = "2★", github_link: str = "") -> str:
+def _make_registry(tmp_path: Path, *, level: str = "2★", github_link: str = "", evidence: str = "") -> str:
     named_dir = tmp_path / "registry" / "named"
-    _write_named_skill(named_dir, level=level, github_link=github_link)
+    _write_named_skill(named_dir, level=level, github_link=github_link, evidence=evidence)
     schema = tmp_path / "registry" / "schema"
     schema.mkdir(parents=True)
     (schema / "meta.json").write_text(json.dumps({}))
@@ -164,6 +164,8 @@ def test_starbar_passes_with_blob_url(tmp_path, monkeypatch):
     root = _make_registry(
         tmp_path,
         github_link="https://github.com/alice/repo/blob/main/skills/SKILL.md",
+        # META.md 2.4 live-usage gate (founder ruling 2026-12-01): one own live-usage row.
+        evidence="\nevidence:\n- type: github-stars-own\n  source: https://github.com/alice/repo\n",
     )
     monkeypatch.setattr("gaia_cli.commands.dev.calibrate._get_contributor", lambda: "alice")
     monkeypatch.setattr("gaia_cli.commands.dev.calibrate._run_docs_build", lambda *a, **kw: None)

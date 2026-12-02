@@ -41,11 +41,11 @@
     "agent-environment-setup": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "2★",
         "status": "named",
         "redacted": false,
-        "id": "mattpocock/setup-matt-pocock-skills",
-        "contributor": "mattpocock"
+        "id": "addy-osmani/context-engineering",
+        "contributor": "addy-osmani"
       }
     ],
     "agent-fusion": [
@@ -68,20 +68,6 @@
         "contributor": "mattpocock"
       }
     ],
-    "agent-memory-learning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "agent-memory-platform": [
       {
         "origin": true,
@@ -95,19 +81,11 @@
     "agent-reach": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "panniantong/agent-reach",
         "contributor": "panniantong"
-      }
-    ],
-    "agentic-workflow-design": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "animation-performance": [
@@ -118,14 +96,6 @@
         "redacted": false,
         "id": "emilkowalski/animation-performance",
         "contributor": "emilkowalski"
-      }
-    ],
-    "api-call": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "architecture-diagram": [
@@ -216,14 +186,6 @@
         "contributor": "mvanhorn"
       }
     ],
-    "bioinformatic-sequence-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "brain-publishing": [
       {
         "origin": true,
@@ -267,7 +229,7 @@
     "browser-control": [
       {
         "origin": true,
-        "level": "3★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "browser-use/browser-harness",
@@ -292,14 +254,6 @@
         "redacted": false,
         "id": "aj-geddes/causal-inference",
         "contributor": "aj-geddes"
-      }
-    ],
-    "cheminformatics-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "ci-churn-analysis": [
@@ -332,32 +286,6 @@
         "contributor": "ruvnet"
       }
     ],
-    "clinical-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "cloud-platform-management": [
       {
         "origin": true,
@@ -366,14 +294,6 @@
         "redacted": false,
         "id": "ruvnet/flow-nexus-platform",
         "contributor": "ruvnet"
-      }
-    ],
-    "code-explain": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "code-generation": [
@@ -402,7 +322,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
@@ -414,34 +334,6 @@
         "redacted": false,
         "id": "garrytan/company-brainify",
         "contributor": "garrytan"
-      }
-    ],
-    "computational-biology-workflows": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "computational-science-platform": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "concept-synthesis": [
@@ -500,22 +392,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-creative",
         "contributor": "heygen-com"
-      }
-    ],
-    "crm-data-cleanup": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "data-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "decision-ticket-planning": [
@@ -720,14 +596,6 @@
         "contributor": "garrytan"
       }
     ],
-    "edge-optimization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "engineering-discipline": [
       {
         "origin": true,
@@ -766,52 +634,6 @@
         "contributor": "garrytan"
       }
     ],
-    "event-attendance-metrics": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-attendee-management": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-support-triage": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "event-ticket-transfer": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "evidence-attestation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "executing-plans": [
       {
         "origin": true,
@@ -840,14 +662,6 @@
         "redacted": false,
         "id": "anthropics/creating-financial-models",
         "contributor": "anthropics"
-      }
-    ],
-    "fine-tune": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "finishing-a-development-branch": [
@@ -890,24 +704,6 @@
         "contributor": "garrytan"
       }
     ],
-    "framework-upgrade": [
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "garrytan/gbrain-upgrade",
-        "contributor": "garrytan"
-      },
-      {
-        "origin": true,
-        "level": "2★",
-        "status": "named",
-        "redacted": false,
-        "id": "heygen-com/remotion-to-hyperframes",
-        "contributor": "heygen-com"
-      }
-    ],
     "gbrain": [
       {
         "origin": true,
@@ -926,70 +722,6 @@
         "redacted": false,
         "id": "upsonic/unittest-generator",
         "contributor": "upsonic"
-      }
-    ],
-    "generative-media": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "genomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "ghostwrite": [
@@ -1052,14 +784,6 @@
         "contributor": "nvidia"
       }
     ],
-    "grant-application-processing": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "graph-driven-issue-triage": [
       {
         "origin": true,
@@ -1073,9 +797,11 @@
     "graph-neural-network-modeling": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/torch-geometric",
+        "contributor": "k-dense-ai"
       }
     ],
     "grill-with-docs": [
@@ -1152,14 +878,6 @@
         "redacted": false,
         "id": "ruvnet/dual-spawn",
         "contributor": "ruvnet"
-      }
-    ],
-    "humanize-prose": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "hybrid-workflow-coordination": [
@@ -1388,14 +1106,6 @@
         "contributor": "garrytan"
       }
     ],
-    "literature-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "literature-search": [
       {
         "origin": true,
@@ -1404,14 +1114,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-research-index",
         "contributor": "firecrawl"
-      }
-    ],
-    "map-animation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "mattpocock-misc": [
@@ -1440,14 +1142,6 @@
         "redacted": false,
         "id": "garrytan/mcp-access",
         "contributor": "garrytan"
-      }
-    ],
-    "mcp-server-creation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "mcp-server-deployment": [
@@ -1500,34 +1194,14 @@
         "contributor": "t3dotgg"
       }
     ],
-    "molecular-databases": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "molecular-machine-learning": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "molecular-visualization": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/deepchem",
+        "contributor": "k-dense-ai"
       }
     ],
     "multi-agent-debate": [
@@ -1580,28 +1254,14 @@
         "contributor": "ruvnet"
       }
     ],
-    "multimodal-reasoning": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "neural-training-orchestration": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "object-detection": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pytorch-lightning",
+        "contributor": "k-dense-ai"
       }
     ],
     "observability-instrumentation": [
@@ -1622,34 +1282,6 @@
         "redacted": false,
         "id": "disler/opinion",
         "contributor": "disler"
-      }
-    ],
-    "parallel-execution": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "pathway-ontology-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "performance-tuning": [
@@ -1763,17 +1395,11 @@
     "probabilistic-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "product-design-review": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/pymc",
+        "contributor": "k-dense-ai"
       }
     ],
     "productivity": [
@@ -1816,46 +1442,6 @@
         "contributor": "garrytan"
       }
     ],
-    "protein-structure-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
-    "proteomic-data-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "prototype": [
       {
         "origin": true,
@@ -1879,9 +1465,11 @@
     "quantum-circuit-programming": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/qiskit",
+        "contributor": "k-dense-ai"
       }
     ],
     "question-answer": [
@@ -1902,14 +1490,6 @@
         "redacted": false,
         "id": "garrytan/ask-user",
         "contributor": "garrytan"
-      }
-    ],
-    "rag-pipeline": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "react-performance-optimization": [
@@ -1962,44 +1542,6 @@
         "contributor": "leonxlnx"
       }
     ],
-    "registry-curation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "registry-entry-audit": [
       {
         "origin": true,
@@ -2041,17 +1583,11 @@
     "reinforcement-learning-training": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "release-automation": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/stable-baselines3",
+        "contributor": "k-dense-ai"
       }
     ],
     "requesting-code-review": [
@@ -2062,14 +1598,6 @@
         "redacted": false,
         "id": "obra/requesting-code-review",
         "contributor": "obra"
-      }
-    ],
-    "requirements-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "research": [
@@ -2144,38 +1672,6 @@
         "contributor": "garrytan"
       }
     ],
-    "scientific-literature-retrieval": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      },
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
-      }
-    ],
     "scroll-driven-web-design": [
       {
         "origin": true,
@@ -2199,19 +1695,11 @@
     "security-audit": [
       {
         "origin": true,
-        "level": "2★",
+        "level": "4★",
         "status": "named",
         "redacted": false,
         "id": "zhaoxuya520/reverse-skill",
         "contributor": "zhaoxuya520"
-      }
-    ],
-    "sentiment-analysis": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
       }
     ],
     "sequential-agent-pipeline": [
@@ -2237,17 +1725,11 @@
     "single-cell-analysis": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
-      }
-    ],
-    "single-cell-omics-modeling": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/scanpy",
+        "contributor": "k-dense-ai"
       }
     ],
     "skill-authoring": [
@@ -2340,14 +1822,6 @@
         "contributor": "obra"
       }
     ],
-    "supabase": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "superpowers": [
       {
         "origin": true,
@@ -2361,9 +1835,11 @@
     "supply-chain-optimization": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "2★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "kishorkukreja/inventory-optimization",
+        "contributor": "kishorkukreja"
       }
     ],
     "swarm-topology-management": [
@@ -2444,14 +1920,6 @@
         "contributor": "emilkowalski"
       }
     ],
-    "token-observability": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "tool-creation": [
       {
         "origin": true,
@@ -2462,20 +1930,14 @@
         "contributor": "mattpocock"
       }
     ],
-    "transactional-email-resend": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "transformer-model-engineering": [
       {
         "origin": true,
-        "level": "1★",
+        "level": "3★",
         "status": "named",
-        "redacted": true
+        "redacted": false,
+        "id": "k-dense-ai/transformers",
+        "contributor": "k-dense-ai"
       }
     ],
     "ubiquitous-language": [
@@ -2614,22 +2076,6 @@
         "contributor": "bradautomates"
       }
     ],
-    "video-interactivity": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
-    "video-preview": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
-      }
-    ],
     "video-rendering": [
       {
         "origin": true,
@@ -2638,14 +2084,6 @@
         "redacted": false,
         "id": "heygen-com/hyperframes-core",
         "contributor": "heygen-com"
-      }
-    ],
-    "video-saas": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "video-scaffolding": [
@@ -2706,14 +2144,6 @@
         "redacted": false,
         "id": "firecrawl/firecrawl-build-search",
         "contributor": "firecrawl"
-      }
-    ],
-    "wiki-search": [
-      {
-        "origin": true,
-        "level": "1★",
-        "status": "named",
-        "redacted": true
       }
     ],
     "worker-agent-dispatch": [
@@ -2777,23 +2207,25 @@
     "x-twitter-automation": [
       {
         "origin": true,
-        "level": "1★",
-        "status": "awakened",
-        "redacted": true
+        "level": "2★",
+        "status": "named",
+        "redacted": false,
+        "id": "xquik-dev/hermes-tweet",
+        "contributor": "xquik-dev"
       }
     ]
   },
-  "version": "9.5.1",
-  "generatedAt": "2026-11-24T04:26:21Z",
+  "version": "10.0.0",
+  "generatedAt": "2026-12-02T20:42:47Z",
   "summary": {
-    "total": 353,
+    "total": 351,
     "S": 3,
-    "A": 51,
-    "B": 55,
-    "C": 237,
-    "ungraded": 7,
+    "A": 54,
+    "B": 57,
+    "C": 235,
+    "ungraded": 2,
     "floor": 0,
-    "up": 6
+    "up": 5
   },
   "rows": [
     {
@@ -2887,12 +2319,12 @@
       "skillId": "panniantong/agent-reach",
       "tm": 260.83,
       "grade": "A",
-      "currentStars": "3★",
-      "storedStars": "3★",
-      "mayStars": "3★",
-      "juneStars": "3★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "social-signal": 48.86,
@@ -2902,7 +2334,7 @@
         "peer-review": 30.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "nextlevelbuilder/ui-ux-pro-max",
@@ -3149,7 +2581,7 @@
       "branch": "unique"
     },
     {
-      "skillId": "gsd-build/get-shit-done",
+      "skillId": "open-gsd/get-shit-done",
       "tm": 169.31,
       "grade": "A",
       "currentStars": "4★",
@@ -3224,7 +2656,7 @@
       "branch": "unique"
     },
     {
-      "skillId": "trailhq/graft",
+      "skillId": "trailhq/trail-code",
       "tm": 145.16,
       "grade": "A",
       "currentStars": "4★",
@@ -3577,18 +3009,18 @@
       "skillId": "zhaoxuya520/reverse-skill",
       "tm": 127.37,
       "grade": "A",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "4★",
+      "juneStars": "4★",
       "g7Stars": "4★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "github-stars-own": 127.37
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "t3dotgg/full-send",
@@ -3665,15 +3097,35 @@
       "branch": "suite"
     },
     {
-      "skillId": "browser-use/browser-harness",
-      "tm": 118.59,
+      "skillId": "k-dense-ai/pymc",
+      "tm": 120.0,
       "grade": "A",
       "currentStars": "3★",
       "storedStars": "3★",
-      "mayStars": "2★",
+      "mayStars": "3★",
       "juneStars": "3★",
       "g7Stars": "4★",
       "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "arxiv": 70.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "browser-use/browser-harness",
+      "tm": 118.59,
+      "grade": "A",
+      "currentStars": "4★",
+      "storedStars": "4★",
+      "mayStars": "2★",
+      "juneStars": "4★",
+      "g7Stars": "4★",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "repo-own": 36.0,
@@ -3681,7 +3133,7 @@
         "peer-review": 45.0
       },
       "origin": true,
-      "branch": "standard"
+      "branch": "unique"
     },
     {
       "skillId": "obra/subagent-driven-development",
@@ -3720,6 +3172,44 @@
       },
       "origin": true,
       "branch": "unique"
+    },
+    {
+      "skillId": "k-dense-ai/deepchem",
+      "tm": 111.0,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "arxiv": 70.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/torch-geometric",
+      "tm": 111.0,
+      "grade": "A",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "4★",
+      "flag": "[up]",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "arxiv": 70.0
+      },
+      "origin": true,
+      "branch": "standard"
     },
     {
       "skillId": "obra/brainstorming",
@@ -4464,24 +3954,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "mattpocock/setup-matt-pocock-skills",
-      "tm": 56.21,
-      "grade": "B",
-      "currentStars": "3★",
-      "storedStars": "3★",
-      "mayStars": "3★",
-      "juneStars": "3★",
-      "g7Stars": "3★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 11.21,
-        "peer-review": 45.0
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
       "skillId": "mattpocock/triage",
       "tm": 56.21,
       "grade": "B",
@@ -4536,7 +4008,7 @@
       "branch": "standard"
     },
     {
-      "skillId": "gsd-build/gsd-verify-work",
+      "skillId": "open-gsd/gsd-verify-work",
       "tm": 52.56,
       "grade": "B",
       "currentStars": "3★",
@@ -4789,6 +4261,63 @@
       "branch": "standard"
     },
     {
+      "skillId": "k-dense-ai/scanpy",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/stable-baselines3",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/transformers",
+      "tm": 50.0,
+      "grade": "B",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
+      "g7Stars": "3★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0,
+        "peer-review": 9.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "leonxlnx/output-skill",
       "tm": 50.0,
       "grade": "B",
@@ -4810,12 +4339,12 @@
       "skillId": "mattpocock/tdd",
       "tm": 50.0,
       "grade": "B",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
+      "currentStars": "3★",
+      "storedStars": "3★",
+      "mayStars": "3★",
+      "juneStars": "3★",
       "g7Stars": "3★",
-      "flag": "[up]",
+      "flag": "",
       "apexResults": null,
       "typeBreakdown": {
         "repo-own": 36.0,
@@ -4930,7 +4459,7 @@
         "github-stars-own": 39.79,
         "repo-own": 10.11
       },
-      "origin": false,
+      "origin": true,
       "branch": "standard"
     },
     {
@@ -5165,24 +4694,6 @@
     },
     {
       "skillId": "firecrawl/firecrawl-build-interact",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 24.66,
-        "github-stars-own": 25.24
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "firecrawl/firecrawl-build-onboarding",
       "tm": 49.9,
       "grade": "C",
       "currentStars": "2★",
@@ -5951,23 +5462,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "garrytan/gbrain-upgrade",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 49.9
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
       "skillId": "garrytan/google-loops",
       "tm": 49.9,
       "grade": "C",
@@ -6650,78 +6144,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "gsd-build/gsd-discuss-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-execute-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-plan-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-ship",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "skillId": "heygen-com/figma",
       "tm": 49.9,
       "grade": "C",
@@ -6777,24 +6199,6 @@
     },
     {
       "skillId": "heygen-com/media-use",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.14,
-        "repo-own": 10.76
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
-      "skillId": "heygen-com/remotion-to-hyperframes",
       "tm": 49.9,
       "grade": "C",
       "currentStars": "2★",
@@ -7046,6 +6450,78 @@
       "branch": "standard"
     },
     {
+      "skillId": "open-gsd/gsd-discuss-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-execute-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-plan-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-ship",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
       "skillId": "t3dotgg/file-pr",
       "tm": 49.9,
       "grade": "C",
@@ -7079,6 +6555,24 @@
         "github-stars-own": 49.24
       },
       "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/qiskit",
+      "tm": 48.96,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "arxiv": 43.96
+      },
+      "origin": true,
       "branch": "standard"
     },
     {
@@ -7187,6 +6681,24 @@
       "branch": "standard"
     },
     {
+      "skillId": "xquik-dev/hermes-tweet",
+      "tm": 42.47,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "4★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 6.12,
+        "social-signal": 36.35
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "gaia-research/fuse",
       "tm": 41.62,
       "grade": "C",
@@ -7236,6 +6748,24 @@
       "typeBreakdown": {
         "repo-own": 36.0,
         "self-attestation": 5.0
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "k-dense-ai/pytorch-lightning",
+      "tm": 41.0,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "self-attestation": 5.0,
+        "repo-own": 36.0
       },
       "origin": true,
       "branch": "standard"
@@ -7452,6 +6982,23 @@
       "typeBreakdown": {
         "repo-own": 36.0,
         "self-attestation": 5.0
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "yylo-dev/plan-ledger-tasks-yylo",
+      "tm": 40.45,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "proxy-containment": 40.45
       },
       "origin": false,
       "branch": "standard"
@@ -7817,23 +7364,6 @@
       "branch": "suite"
     },
     {
-      "skillId": "garrytan/gstack-upgrade",
-      "tm": 36.0,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "skillId": "garrytan/guard",
       "tm": 36.0,
       "grade": "C",
@@ -7993,74 +7523,6 @@
       "currentStars": "2★",
       "storedStars": "2★",
       "mayStars": "3★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "garrytan/setup-browser-cookies",
-      "tm": 36.0,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "garrytan/setup-deploy",
-      "tm": 36.0,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "garrytan/setup-gbrain",
-      "tm": 36.0,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "repo-own": 36.0
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "garrytan/sync-gbrain",
-      "tm": 36.0,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
       "juneStars": "2★",
       "g7Stars": "2★",
       "flag": "",
@@ -8735,6 +8197,23 @@
       "branch": "standard"
     },
     {
+      "skillId": "kishorkukreja/inventory-optimization",
+      "tm": 35.3,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 35.3
+      },
+      "origin": true,
+      "branch": "standard"
+    },
+    {
       "skillId": "dralgorhythm/compliance",
       "tm": 34.38,
       "grade": "C",
@@ -8766,6 +8245,24 @@
         "github-stars-own": 33.06
       },
       "origin": true,
+      "branch": "standard"
+    },
+    {
+      "skillId": "martin-stepanoski/nielsen-heuristics-audit",
+      "tm": 31.93,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "repo-own": 4.95,
+        "github-stars-own": 26.98
+      },
+      "origin": false,
       "branch": "standard"
     },
     {
@@ -8958,57 +8455,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "kishorkukreja/inventory-optimization",
-      "tm": 13.31,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 13.31
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
-      "skillId": "cis2042/product-design-harness",
-      "tm": 9.76,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 9.76
-      },
-      "origin": true,
-      "branch": "standard"
-    },
-    {
-      "skillId": "jpoutrin/create-plugin",
-      "tm": 7.14,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 7.14
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "skillId": "heygen-com/general-video",
       "tm": 0.0,
       "grade": "ungraded",
@@ -9021,21 +8467,6 @@
       "apexResults": null,
       "typeBreakdown": {},
       "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "majiayu000/edge-model-compression",
-      "tm": 0.0,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {},
-      "origin": true,
       "branch": "standard"
     },
     {
@@ -9052,21 +8483,6 @@
       "typeBreakdown": {},
       "origin": true,
       "branch": "suite"
-    },
-    {
-      "skillId": "yylo-dev/plan-ledger-tasks-yylo",
-      "tm": 0.0,
-      "grade": "ungraded",
-      "currentStars": "1★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "1★",
-      "g7Stars": "1★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {},
-      "origin": false,
-      "branch": "standard"
     }
   ]
 }

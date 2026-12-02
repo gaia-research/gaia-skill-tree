@@ -1,6 +1,57 @@
 {
   "skills": [
     {
+      "id": "garrytan/schema-author",
+      "name": "schema-author",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/schema-author.json"
+      },
+      "genericSkillRef": "schema-design"
+    },
+    {
+      "id": "garrytan/schema-unify",
+      "name": "schema-unify",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/schema-unify.json"
+      },
+      "genericSkillRef": "schema-design"
+    },
+    {
+      "id": "garrytan/ship",
+      "name": "Ship",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/ship.json"
+      },
+      "genericSkillRef": "finishing-a-development-branch"
+    },
+    {
       "id": "garrytan/signal-detector",
       "name": "signal-detector",
       "level": "2★",
@@ -222,74 +273,6 @@
       "genericSkillRef": "workflow-automation"
     },
     {
-      "id": "gsd-build/gsd-discuss-phase",
-      "name": "GSD Discuss Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-discuss-phase.json"
-      },
-      "genericSkillRef": "brainstorming"
-    },
-    {
-      "id": "gsd-build/gsd-execute-phase",
-      "name": "GSD Execute Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 220.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-execute-phase.json"
-      },
-      "genericSkillRef": "subagent-driven-development"
-    },
-    {
-      "id": "gsd-build/gsd-plan-phase",
-      "name": "GSD Plan Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-plan-phase.json"
-      },
-      "genericSkillRef": "writing-plans"
-    },
-    {
-      "id": "gsd-build/gsd-ship",
-      "name": "GSD Ship",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 80.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-ship.json"
-      },
-      "genericSkillRef": "finishing-a-development-branch"
-    },
-    {
       "id": "heygen-com/figma",
       "name": "Figma",
       "level": "2★",
@@ -356,23 +339,6 @@
         "self": "/api/v1/skills/heygen-com/media-use.json"
       },
       "genericSkillRef": "media-asset-orchestration"
-    },
-    {
-      "id": "heygen-com/remotion-to-hyperframes",
-      "name": "Remotion To Hyperframes",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "heygen-com",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/heygen-com/remotion-to-hyperframes.json"
-      },
-      "genericSkillRef": "framework-upgrade"
     },
     {
       "id": "heygen-com/slideshow",
@@ -596,6 +562,74 @@
       "genericSkillRef": "skill-authoring"
     },
     {
+      "id": "open-gsd/gsd-discuss-phase",
+      "name": "GSD Discuss Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json"
+      },
+      "genericSkillRef": "brainstorming"
+    },
+    {
+      "id": "open-gsd/gsd-execute-phase",
+      "name": "GSD Execute Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 220.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-execute-phase.json"
+      },
+      "genericSkillRef": "subagent-driven-development"
+    },
+    {
+      "id": "open-gsd/gsd-plan-phase",
+      "name": "GSD Plan Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-plan-phase.json"
+      },
+      "genericSkillRef": "writing-plans"
+    },
+    {
+      "id": "open-gsd/gsd-ship",
+      "name": "GSD Ship",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-ship.json"
+      },
+      "genericSkillRef": "finishing-a-development-branch"
+    },
+    {
       "id": "t3dotgg/file-pr",
       "name": "file-pr",
       "level": "2★",
@@ -628,6 +662,23 @@
         "self": "/api/v1/skills/t3dotgg/leaving-pr-comments.json"
       },
       "genericSkillRef": "format-output"
+    },
+    {
+      "id": "k-dense-ai/qiskit",
+      "name": "Qiskit Prompt Wrapper",
+      "level": "2★",
+      "trustMagnitude": 48.96,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "k-dense-ai",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/k-dense-ai/qiskit.json"
+      },
+      "genericSkillRef": "quantum-circuit-programming"
     },
     {
       "id": "aj-geddes/causal-inference",
@@ -732,6 +783,23 @@
       "genericSkillRef": "static-artwork-design"
     },
     {
+      "id": "xquik-dev/hermes-tweet",
+      "name": "Hermes Tweet",
+      "level": "2★",
+      "trustMagnitude": 42.47,
+      "overallTrustGrade": "C",
+      "fusionScore": 200.0,
+      "contributor": "xquik-dev",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/xquik-dev/hermes-tweet.json"
+      },
+      "genericSkillRef": "x-twitter-automation"
+    },
+    {
       "id": "gaia-research/fuse",
       "name": "Fuse",
       "level": "2★",
@@ -781,79 +849,11 @@
         "self": "/api/v1/skills/gaia-research/ci-churn.json"
       },
       "genericSkillRef": "ci-churn-analysis"
-    },
-    {
-      "id": "mattpocock/ask-matt",
-      "name": "Ask Matt",
-      "level": "2★",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "mattpocock",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/ask-matt.json"
-      },
-      "genericSkillRef": "route-intent"
-    },
-    {
-      "id": "mattpocock/codebase-design",
-      "name": "Codebase Design",
-      "level": "2★",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "mattpocock",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/codebase-design.json"
-      },
-      "genericSkillRef": "software-design"
-    },
-    {
-      "id": "mattpocock/diagnosing-bugs",
-      "name": "Diagnosing Bugs",
-      "level": "2★",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "mattpocock",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/diagnosing-bugs.json"
-      },
-      "genericSkillRef": "systematic-debugging"
-    },
-    {
-      "id": "mattpocock/domain-modeling",
-      "name": "Domain Modeling",
-      "level": "2★",
-      "trustMagnitude": 41.0,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "mattpocock",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/mattpocock/domain-modeling.json"
-      },
-      "genericSkillRef": "domain-modeling"
     }
   ],
   "page": 5,
-  "totalPages": 7,
-  "totalSkills": 348,
+  "totalPages": 8,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-5.json",
     "prev": "/api/v1/skills/page-4.json",

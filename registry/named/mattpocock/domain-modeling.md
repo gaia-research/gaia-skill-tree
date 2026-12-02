@@ -11,7 +11,7 @@ level: 2★
 description: Build and sharpen a project domain model with ubiquitous language and
   CONTEXT.md maintenance.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-12-01'
 timeline:
 - timestamp: '2026-06-19T12:59:14Z'
   action: add
@@ -79,11 +79,22 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:40:21Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md'
+- timestamp: '2026-11-27T20:40:31Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
+- timestamp: '2026-12-01T10:12:56Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,8 +131,9 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 7abdd529495aebbe05cb71e8ca7853bae1bec52ea0954936111703e5905275b5
+trustMagnitudeInputHash: db77260ec8fa81a33deab4e837c1b7b18c7d60bfe7c8bc39441cd8e5d382bd7c
 title: Domain Modeling
+suiteRef: mattpocock/skills
 ---
 
 ## Installation

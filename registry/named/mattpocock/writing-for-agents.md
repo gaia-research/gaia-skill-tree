@@ -11,7 +11,7 @@ level: 2★
 description: Reference for writing and editing skills to be predictable — vocabulary
   and principles for deterministic skills.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T13:03:02Z'
   action: add
@@ -87,11 +87,17 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:44:04Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md'
+- timestamp: '2026-11-27T20:44:15Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-great-skills/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -128,7 +134,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 11aca17a2e96303090ee3600618013e6512dfc2e717b7b4fb5d086de5002d669
+trustMagnitudeInputHash: f2cce34a1969f436a2908cfa2af3cca7a6b4b5f2c99408a85e8a49a4d46285fe
 title: Writing For Agents
 ---
 

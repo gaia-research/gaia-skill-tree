@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "steward-decision-v1",
+  "id": "steward-class-b-cap-10-campaign-2026-11-23",
+  "status": "decided",
+  "resolution": "approved",
+  "landedIn": "branch:dev/steward-continuation-2026-11-23",
+  "decision": "Authorize raising Class B routing.maxDispatchesPerRun and routing.lane.maxInFlight from 8 to 10 strictly via campaign-scoped opt-in (--dispatch-cap-decision / GAIA_STEWARD_DISPATCH_CAP_DECISION) for manual Steward runs targeting dev/steward-continuation-2026-11-23 inside 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z.",
+  "whyItMatters": "Global POLICY.yaml and policy.py pin maxDispatchesPerRun and maxInFlight at 8 to prevent unattended widening on scheduled or general runs. Campaign-scoped opt-in raises the ceiling to 10 only when backed by this decided and approved record and when trigger='manual', integrationBranch='dev/steward-continuation-2026-11-23', and the campaign window hold, preserving global defaults, cooldowns, maxAttempts: 2, and ledger/receipt history.",
+  "evidence": [
+    "PR #2491 founder directives (2026-11-23): https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338 and https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086992513.",
+    "Campaign-scoped implementation in src/gaia_cli/steward/fullrun.py and src/gaia_cli/commands/steward.py (--dispatch-cap-decision steward-class-b-cap-10-campaign-2026-11-23 / GAIA_STEWARD_DISPATCH_CAP_DECISION=steward-class-b-cap-10-campaign-2026-11-23) enforces trigger='manual', integrationBranch='dev/steward-continuation-2026-11-23', and window 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z.",
+    "Global defaults in founder/steward/POLICY.yaml (maxDispatchesPerRun: 8, maxInFlight: 8), _LANE_LIMITS in src/gaia_cli/steward/policy.py, lane cooldowns, maxAttempts: 2, and prior ledger/receipt history remain unchanged. Supersedes open amendment steward-class-b-cap-10-amendment-2026-11-22."
+  ],
+  "recommended": "Keep global defaults 8/8 unchanged in POLICY.yaml and policy.py, and authorize maxDispatchesPerRun: 10 and maxInFlight: 10 strictly via --dispatch-cap-decision steward-class-b-cap-10-campaign-2026-11-23 (or GAIA_STEWARD_DISPATCH_CAP_DECISION) bound to trigger='manual', integrationBranch='dev/steward-continuation-2026-11-23', and window 2026-11-23T00:00:00Z to 2026-11-26T00:00:00Z.",
+  "alternative": "Modify global POLICY.yaml and _LANE_LIMITS ceilings to 10 across all branches and scheduled runs (rejected to preserve unattended run bounds).",
+  "unblocks": "Dispatching up to 10 distinct eligible Class B items in a single manual continuation campaign run on dev/steward-continuation-2026-11-23.",
+  "links": [
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086929338",
+    "https://github.com/gaia-research/gaia-skill-tree/pull/2491#issuecomment-7086992513",
+    "src/gaia_cli/steward/fullrun.py",
+    "src/gaia_cli/commands/steward.py",
+    "founder/steward/decisions/steward-class-b-cap-10-amendment-2026-11-22.json"
+  ]
+}

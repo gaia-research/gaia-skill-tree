@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-02",
   "schema": "gaia-badges-registry/2",
   "description": "Approved repos per contributor for Gaia README badges. Derived from registry/named-skills.json `links.github` URLs. The site Worker at worker/index.js handles /badges/<handle>/<file>.svg (the real SVGs live at /badges/_assets/<handle>/<file>.svg) and serves the `validating\u2026` SVG (docs/badges/not-found.svg) when the `?repo=` query string doesn't match a repo listed here. Schema v2 adds `fileSeal` for the seal-only (no 'Gaia' wordmark) variant.",
   "contributors": {
@@ -47,7 +47,6 @@
           "garrytan/frontmatter-guard",
           "garrytan/functional-area-resolver",
           "garrytan/gbrain",
-          "garrytan/gbrain-upgrade",
           "garrytan/google-loops",
           "garrytan/idea-ingest",
           "garrytan/idea-lineage",
@@ -101,7 +100,6 @@
           "garrytan/freeze",
           "garrytan/garrytan",
           "garrytan/gstack",
-          "garrytan/gstack-upgrade",
           "garrytan/guard",
           "garrytan/health",
           "garrytan/investigate",
@@ -122,19 +120,15 @@
           "garrytan/retro",
           "garrytan/review",
           "garrytan/scrape",
-          "garrytan/setup-browser-cookies",
-          "garrytan/setup-deploy",
-          "garrytan/setup-gbrain",
           "garrytan/ship",
           "garrytan/skillify",
-          "garrytan/sync-gbrain",
           "garrytan/unfreeze"
         ]
       },
       "topSkill": "garrytan/gstack",
       "topRank": 5,
       "topIsUnique": false,
-      "count": 117,
+      "count": 111,
       "namedSkills": [
         {
           "id": "garrytan/gstack",
@@ -747,16 +741,6 @@
           "fileSeal": "garrytan-seal.svg"
         },
         {
-          "id": "garrytan/gbrain-upgrade",
-          "name": "gbrain-upgrade",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/gbrain-upgrade",
-          "file": "gbrain-upgrade.svg",
-          "fileSeal": "gbrain-upgrade-seal.svg"
-        },
-        {
           "id": "garrytan/google-loops",
           "name": "google-loops",
           "rank": 2,
@@ -765,16 +749,6 @@
           "slash": "/google-loops",
           "file": "google-loops.svg",
           "fileSeal": "google-loops-seal.svg"
-        },
-        {
-          "id": "garrytan/gstack-upgrade",
-          "name": "GStack Upgrade",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/gstack-upgrade",
-          "file": "gstack-upgrade.svg",
-          "fileSeal": "gstack-upgrade-seal.svg"
         },
         {
           "id": "garrytan/guard",
@@ -1117,36 +1091,6 @@
           "fileSeal": "scrape-seal.svg"
         },
         {
-          "id": "garrytan/setup-browser-cookies",
-          "name": "Setup Browser Cookies",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/setup-browser-cookies",
-          "file": "setup-browser-cookies.svg",
-          "fileSeal": "setup-browser-cookies-seal.svg"
-        },
-        {
-          "id": "garrytan/setup-deploy",
-          "name": "Setup Deploy",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/setup-deploy",
-          "file": "setup-deploy.svg",
-          "fileSeal": "setup-deploy-seal.svg"
-        },
-        {
-          "id": "garrytan/setup-gbrain",
-          "name": "Setup GBrain",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/setup-gbrain",
-          "file": "setup-gbrain.svg",
-          "fileSeal": "setup-gbrain-seal.svg"
-        },
-        {
           "id": "garrytan/ship",
           "name": "Ship",
           "rank": 2,
@@ -1245,16 +1189,6 @@
           "slash": "/strategic-reading",
           "file": "strategic-reading.svg",
           "fileSeal": "strategic-reading-seal.svg"
-        },
-        {
-          "id": "garrytan/sync-gbrain",
-          "name": "Sync GBrain",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/sync-gbrain",
-          "file": "sync-gbrain.svg",
-          "fileSeal": "sync-gbrain-seal.svg"
         },
         {
           "id": "garrytan/testing",
@@ -1808,30 +1742,30 @@
         }
       ]
     },
-    "gsd-build": {
+    "open-gsd": {
       "repos": [
         "gsd-build/get-shit-done",
         "open-gsd/gsd-core"
       ],
       "skillsByRepo": {
         "gsd-build/get-shit-done": [
-          "gsd-build/get-shit-done"
+          "open-gsd/get-shit-done"
         ],
         "open-gsd/gsd-core": [
-          "gsd-build/gsd-discuss-phase",
-          "gsd-build/gsd-execute-phase",
-          "gsd-build/gsd-plan-phase",
-          "gsd-build/gsd-ship",
-          "gsd-build/gsd-verify-work"
+          "open-gsd/gsd-discuss-phase",
+          "open-gsd/gsd-execute-phase",
+          "open-gsd/gsd-plan-phase",
+          "open-gsd/gsd-ship",
+          "open-gsd/gsd-verify-work"
         ]
       },
-      "topSkill": "gsd-build/get-shit-done",
+      "topSkill": "open-gsd/get-shit-done",
       "topRank": 4,
       "topIsUnique": false,
       "count": 6,
       "namedSkills": [
         {
-          "id": "gsd-build/get-shit-done",
+          "id": "open-gsd/get-shit-done",
           "name": "Get Shit Done",
           "rank": 4,
           "type": "fusion",
@@ -1841,7 +1775,7 @@
           "fileSeal": "get-shit-done-seal.svg"
         },
         {
-          "id": "gsd-build/gsd-verify-work",
+          "id": "open-gsd/gsd-verify-work",
           "name": "GSD Verify Work",
           "rank": 3,
           "type": "fusion",
@@ -1851,7 +1785,7 @@
           "fileSeal": "gsd-verify-work-seal.svg"
         },
         {
-          "id": "gsd-build/gsd-discuss-phase",
+          "id": "open-gsd/gsd-discuss-phase",
           "name": "GSD Discuss Phase",
           "rank": 2,
           "type": "fusion",
@@ -1861,7 +1795,7 @@
           "fileSeal": "gsd-discuss-phase-seal.svg"
         },
         {
-          "id": "gsd-build/gsd-execute-phase",
+          "id": "open-gsd/gsd-execute-phase",
           "name": "GSD Execute Phase",
           "rank": 2,
           "type": "fusion",
@@ -1871,7 +1805,7 @@
           "fileSeal": "gsd-execute-phase-seal.svg"
         },
         {
-          "id": "gsd-build/gsd-plan-phase",
+          "id": "open-gsd/gsd-plan-phase",
           "name": "GSD Plan Phase",
           "rank": 2,
           "type": "fusion",
@@ -1881,7 +1815,7 @@
           "fileSeal": "gsd-plan-phase-seal.svg"
         },
         {
-          "id": "gsd-build/gsd-ship",
+          "id": "open-gsd/gsd-ship",
           "name": "GSD Ship",
           "rank": 2,
           "type": "fusion",
@@ -1921,7 +1855,6 @@
           "mattpocock/research",
           "mattpocock/resolving-merge-conflicts",
           "mattpocock/scaffold-exercises",
-          "mattpocock/setup-matt-pocock-skills",
           "mattpocock/setup-pre-commit",
           "mattpocock/skills",
           "mattpocock/tdd",
@@ -1941,7 +1874,7 @@
       "topSkill": "mattpocock/skills",
       "topRank": 5,
       "topIsUnique": false,
-      "count": 40,
+      "count": 39,
       "namedSkills": [
         {
           "id": "mattpocock/skills",
@@ -2054,14 +1987,14 @@
           "fileSeal": "personal-seal.svg"
         },
         {
-          "id": "mattpocock/setup-matt-pocock-skills",
-          "name": "Setup Matt Pocock Skills",
+          "id": "mattpocock/tdd",
+          "name": "TDD",
           "rank": 3,
-          "type": "fusion",
+          "type": "basic",
           "branch": "standard",
-          "slash": "/setup-matt-pocock-skills",
-          "file": "setup-matt-pocock-skills.svg",
-          "fileSeal": "setup-matt-pocock-skills-seal.svg"
+          "slash": "/tdd",
+          "file": "tdd.svg",
+          "fileSeal": "tdd-seal.svg"
         },
         {
           "id": "mattpocock/to-spec",
@@ -2254,16 +2187,6 @@
           "fileSeal": "setup-pre-commit-seal.svg"
         },
         {
-          "id": "mattpocock/tdd",
-          "name": "TDD",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/tdd",
-          "file": "tdd.svg",
-          "fileSeal": "tdd-seal.svg"
-        },
-        {
           "id": "mattpocock/teach",
           "name": "Teach",
           "rank": 2,
@@ -2345,16 +2268,16 @@
         ]
       },
       "topSkill": "browser-use/browser-harness",
-      "topRank": 3,
-      "topIsUnique": false,
+      "topRank": 4,
+      "topIsUnique": true,
       "count": 1,
       "namedSkills": [
         {
           "id": "browser-use/browser-harness",
           "name": "Browser Harness",
-          "rank": 3,
+          "rank": 4,
           "type": "basic",
-          "branch": "standard",
+          "branch": "unique",
           "slash": "/browser-harness",
           "file": "browser-harness.svg",
           "fileSeal": "browser-harness-seal.svg"
@@ -2389,26 +2312,22 @@
     },
     "firecrawl": {
       "repos": [
-        "firecrawl/firecrawl",
         "firecrawl/skills"
       ],
       "skillsByRepo": {
         "firecrawl/skills": [
           "firecrawl/firecrawl-build",
           "firecrawl/firecrawl-build-interact",
-          "firecrawl/firecrawl-build-onboarding",
           "firecrawl/firecrawl-build-scrape",
           "firecrawl/firecrawl-build-search",
-          "firecrawl/firecrawl-research-index"
-        ],
-        "firecrawl/firecrawl": [
+          "firecrawl/firecrawl-research-index",
           "firecrawl/firecrawl-skills"
         ]
       },
       "topSkill": "firecrawl/firecrawl-build-scrape",
       "topRank": 4,
       "topIsUnique": true,
-      "count": 7,
+      "count": 6,
       "namedSkills": [
         {
           "id": "firecrawl/firecrawl-build-scrape",
@@ -2461,16 +2380,6 @@
           "fileSeal": "firecrawl-build-interact-seal.svg"
         },
         {
-          "id": "firecrawl/firecrawl-build-onboarding",
-          "name": "Firecrawl Onboarding",
-          "rank": 2,
-          "type": "fusion",
-          "branch": "standard",
-          "slash": "/firecrawl-build-onboarding",
-          "file": "firecrawl-build-onboarding.svg",
-          "fileSeal": "firecrawl-build-onboarding-seal.svg"
-        },
-        {
           "id": "firecrawl/firecrawl-research-index",
           "name": "Firecrawl Research Index",
           "rank": 2,
@@ -2498,7 +2407,7 @@
       "topSkill": "mbtiongson1/gaia-audit",
       "topRank": 2,
       "topIsUnique": false,
-      "count": 12,
+      "count": 10,
       "namedSkills": [
         {
           "id": "mbtiongson1/gaia-audit",
@@ -3330,16 +3239,16 @@
         ]
       },
       "topSkill": "zhaoxuya520/reverse-skill",
-      "topRank": 2,
-      "topIsUnique": false,
+      "topRank": 4,
+      "topIsUnique": true,
       "count": 1,
       "namedSkills": [
         {
           "id": "zhaoxuya520/reverse-skill",
           "name": "reverse-skill-router",
-          "rank": 2,
+          "rank": 4,
           "type": "fusion",
-          "branch": "standard",
+          "branch": "unique",
           "slash": "/reverse-skill",
           "file": "reverse-skill.svg",
           "fileSeal": "reverse-skill-seal.svg"
@@ -3901,7 +3810,6 @@
           "heygen-com/music-to-video",
           "heygen-com/pr-to-video",
           "heygen-com/product-launch-video",
-          "heygen-com/remotion-to-hyperframes",
           "heygen-com/slideshow",
           "heygen-com/talking-head-recut"
         ]
@@ -3909,7 +3817,7 @@
       "topSkill": "heygen-com/hyperframes",
       "topRank": 4,
       "topIsUnique": false,
-      "count": 20,
+      "count": 19,
       "namedSkills": [
         {
           "id": "heygen-com/hyperframes",
@@ -4092,16 +4000,6 @@
           "fileSeal": "media-use-seal.svg"
         },
         {
-          "id": "heygen-com/remotion-to-hyperframes",
-          "name": "Remotion To Hyperframes",
-          "rank": 2,
-          "type": "basic",
-          "branch": "standard",
-          "slash": "/remotion-to-hyperframes",
-          "file": "remotion-to-hyperframes.svg",
-          "fileSeal": "remotion-to-hyperframes-seal.svg"
-        },
-        {
           "id": "heygen-com/slideshow",
           "name": "Slideshow",
           "rank": 2,
@@ -4185,7 +4083,8 @@
       ],
       "skillsByRepo": {
         "yylo-dev/yylo-skills": [
-          "yylo-dev/ledger-tasks-yylo"
+          "yylo-dev/ledger-tasks-yylo",
+          "yylo-dev/plan-ledger-tasks-yylo"
         ]
       },
       "topSkill": "yylo-dev/ledger-tasks-yylo",
@@ -4202,6 +4101,16 @@
           "slash": "/ledger-tasks-yylo",
           "file": "ledger-tasks-yylo.svg",
           "fileSeal": "ledger-tasks-yylo-seal.svg"
+        },
+        {
+          "id": "yylo-dev/plan-ledger-tasks-yylo",
+          "name": "plan-ledger-tasks-yylo",
+          "rank": 2,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/plan-ledger-tasks-yylo",
+          "file": "plan-ledger-tasks-yylo.svg",
+          "fileSeal": "plan-ledger-tasks-yylo-seal.svg"
         }
       ]
     },
@@ -4231,6 +4140,32 @@
         }
       ]
     },
+    "martin-stepanoski": {
+      "repos": [
+        "mastepanoski/claude-skills"
+      ],
+      "skillsByRepo": {
+        "mastepanoski/claude-skills": [
+          "martin-stepanoski/nielsen-heuristics-audit"
+        ]
+      },
+      "topSkill": "martin-stepanoski/nielsen-heuristics-audit",
+      "topRank": 2,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "martin-stepanoski/nielsen-heuristics-audit",
+          "name": "Nielsen Heuristics Audit",
+          "rank": 2,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/nielsen-heuristics-audit",
+          "file": "nielsen-heuristics-audit.svg",
+          "fileSeal": "nielsen-heuristics-audit-seal.svg"
+        }
+      ]
+    },
     "google-deepmind": {
       "repos": [
         "google-deepmind/science-skills"
@@ -4254,6 +4189,32 @@
           "slash": "/workflow-skill-creator",
           "file": "workflow-skill-creator.svg",
           "fileSeal": "workflow-skill-creator-seal.svg"
+        }
+      ]
+    },
+    "vercel": {
+      "repos": [
+        "vercel-labs/skills"
+      ],
+      "skillsByRepo": {
+        "vercel-labs/skills": [
+          "vercel/find-skills"
+        ]
+      },
+      "topSkill": "vercel/find-skills",
+      "topRank": 2,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "vercel/find-skills",
+          "name": "Find Skills",
+          "rank": 2,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/find-skills",
+          "file": "find-skills.svg",
+          "fileSeal": "find-skills-seal.svg"
         }
       ]
     },
@@ -4294,29 +4255,132 @@
         }
       ]
     },
-    "vercel": {
+    "k-dense-ai": {
       "repos": [
-        "vercel-labs/skills"
+        "K-Dense-AI/scientific-agent-skills"
       ],
       "skillsByRepo": {
-        "vercel-labs/skills": [
-          "vercel/find-skills"
+        "K-Dense-AI/scientific-agent-skills": [
+          "k-dense-ai/deepchem",
+          "k-dense-ai/pymc",
+          "k-dense-ai/pytorch-lightning",
+          "k-dense-ai/qiskit",
+          "k-dense-ai/scanpy",
+          "k-dense-ai/stable-baselines3",
+          "k-dense-ai/torch-geometric",
+          "k-dense-ai/transformers"
         ]
       },
-      "topSkill": "vercel/find-skills",
+      "topSkill": "k-dense-ai/deepchem",
+      "topRank": 3,
+      "topIsUnique": false,
+      "count": 10,
+      "namedSkills": [
+        {
+          "id": "k-dense-ai/deepchem",
+          "name": "DeepChem Prompt Wrapper",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/deepchem",
+          "file": "deepchem.svg",
+          "fileSeal": "deepchem-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/pymc",
+          "name": "PyMC Prompt Wrapper",
+          "rank": 3,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/pymc",
+          "file": "pymc.svg",
+          "fileSeal": "pymc-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/scanpy",
+          "name": "Scanpy Prompt Wrapper",
+          "rank": 3,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/scanpy",
+          "file": "scanpy.svg",
+          "fileSeal": "scanpy-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/stable-baselines3",
+          "name": "Stable Baselines3 Prompt Wrapper",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/stable-baselines3",
+          "file": "stable-baselines3.svg",
+          "fileSeal": "stable-baselines3-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/torch-geometric",
+          "name": "Torch Geometric Prompt Wrapper",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/torch-geometric",
+          "file": "torch-geometric.svg",
+          "fileSeal": "torch-geometric-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/transformers",
+          "name": "Transformers Prompt Wrapper",
+          "rank": 3,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/transformers",
+          "file": "transformers.svg",
+          "fileSeal": "transformers-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/pytorch-lightning",
+          "name": "PyTorch Lightning Prompt Wrapper",
+          "rank": 2,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/pytorch-lightning",
+          "file": "pytorch-lightning.svg",
+          "fileSeal": "pytorch-lightning-seal.svg"
+        },
+        {
+          "id": "k-dense-ai/qiskit",
+          "name": "Qiskit Prompt Wrapper",
+          "rank": 2,
+          "type": "basic",
+          "branch": "standard",
+          "slash": "/qiskit",
+          "file": "qiskit.svg",
+          "fileSeal": "qiskit-seal.svg"
+        }
+      ]
+    },
+    "kishorkukreja": {
+      "repos": [
+        "kishorkukreja/awesome-supply-chain"
+      ],
+      "skillsByRepo": {
+        "kishorkukreja/awesome-supply-chain": [
+          "kishorkukreja/inventory-optimization"
+        ]
+      },
+      "topSkill": "kishorkukreja/inventory-optimization",
       "topRank": 2,
       "topIsUnique": false,
       "count": 1,
       "namedSkills": [
         {
-          "id": "vercel/find-skills",
-          "name": "Find Skills",
+          "id": "kishorkukreja/inventory-optimization",
+          "name": "inventory-optimization",
           "rank": 2,
-          "type": "basic",
+          "type": "fusion",
           "branch": "standard",
-          "slash": "/find-skills",
-          "file": "find-skills.svg",
-          "fileSeal": "find-skills-seal.svg"
+          "slash": "/inventory-optimization",
+          "file": "inventory-optimization.svg",
+          "fileSeal": "inventory-optimization-seal.svg"
         }
       ]
     },
@@ -4506,16 +4570,16 @@
         ]
       },
       "topSkill": "panniantong/agent-reach",
-      "topRank": 3,
-      "topIsUnique": false,
+      "topRank": 4,
+      "topIsUnique": true,
       "count": 1,
       "namedSkills": [
         {
           "id": "panniantong/agent-reach",
           "name": "Agent Reach",
-          "rank": 3,
+          "rank": 4,
           "type": "basic",
-          "branch": "standard",
+          "branch": "unique",
           "slash": "/agent-reach",
           "file": "agent-reach.svg",
           "fileSeal": "agent-reach-seal.svg"
@@ -4550,27 +4614,27 @@
     },
     "trailhq": {
       "repos": [
-        "trailhq/Graft"
+        "trailhq/trail-code"
       ],
       "skillsByRepo": {
-        "trailhq/Graft": [
-          "trailhq/graft"
+        "trailhq/trail-code": [
+          "trailhq/trail-code"
         ]
       },
-      "topSkill": "trailhq/graft",
+      "topSkill": "trailhq/trail-code",
       "topRank": 4,
       "topIsUnique": true,
       "count": 1,
       "namedSkills": [
         {
-          "id": "trailhq/graft",
+          "id": "trailhq/trail-code",
           "name": "graft",
           "rank": 4,
           "type": "fusion",
           "branch": "unique",
-          "slash": "/graft",
-          "file": "graft.svg",
-          "fileSeal": "graft-seal.svg"
+          "slash": "/trail-code",
+          "file": "trail-code.svg",
+          "fileSeal": "trail-code-seal.svg"
         }
       ]
     },
@@ -4643,6 +4707,32 @@
           "slash": "/anatomy",
           "file": "anatomy.svg",
           "fileSeal": "anatomy-seal.svg"
+        }
+      ]
+    },
+    "xquik-dev": {
+      "repos": [
+        "Xquik-dev/hermes-tweet"
+      ],
+      "skillsByRepo": {
+        "Xquik-dev/hermes-tweet": [
+          "xquik-dev/hermes-tweet"
+        ]
+      },
+      "topSkill": "xquik-dev/hermes-tweet",
+      "topRank": 2,
+      "topIsUnique": false,
+      "count": 1,
+      "namedSkills": [
+        {
+          "id": "xquik-dev/hermes-tweet",
+          "name": "Hermes Tweet",
+          "rank": 2,
+          "type": "fusion",
+          "branch": "standard",
+          "slash": "/hermes-tweet",
+          "file": "hermes-tweet.svg",
+          "fileSeal": "hermes-tweet-seal.svg"
         }
       ]
     }

@@ -92,6 +92,21 @@
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function smooth(a, b, x) { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
   function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  /* Pointer and wheel controls. The dossier's small tree (mini) still turns the way the previous
+     tree did. The Tree Explorer (explore) turns the way Yggdrasil in 3D reads (founder ruling
+     2026-12-01): its low, nearly flat view puts the near side of the tree higher on screen, so the
+     old mapping read backwards there. Both of its drag axes are reversed to match. */
+  function dragPose(mode, start, dx, dy) {
+    const sign = mode === 'explore' ? -1 : 1;
+    return { yaw: start.yaw + sign * dx * 0.006, pitch: Math.max(-0.35, Math.min(0.5, start.pitch - sign * dy * 0.003)) };
+  }
+  /* Wheel zoom on Yggdrasil in 3D's curve: in proportion to the wheel delta, so a trackpad zooms
+     smoothly and a mouse notch moves one step. Scrolling down (deltaY > 0) moves away. */
+  function wheelZoom(zoom, deltaY) {
+    const k = Math.exp(Math.max(-60, Math.min(60, deltaY || 0)) * 0.0022);
+    return Math.max(0.6, Math.min(3, zoom / k));
+  }
   function polyLen(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], p[i][2] - p[i - 1][2]); return L; }
 
   /* Capabilities one link away from i: its prerequisites and what is built on it. Built once. */
@@ -430,15 +445,15 @@
       this.io = new IntersectionObserver((es) => { this.visible = es[0].isIntersecting; if (this.visible) this.kick(); }, { threshold: 0 });
       this.io.observe(c);
       this.resize(); this.start();
-      this.onWheel = (e) => { if ((this.props.mode || 'explore') !== 'explore') return; e.preventDefault(); this.zoom = Math.max(0.6, Math.min(3, this.zoom * (e.deltaY > 0 ? 0.92 : 1.08))); this.kick(); };
+      this.onWheel = (e) => { if ((this.props.mode || 'explore') !== 'explore') return; e.preventDefault(); this.zoom = wheelZoom(this.zoom, e.deltaY); this.kick(); };
       this.onDown = (e) => { this.drag = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: false }; try { c.setPointerCapture(e.pointerId); } catch (err) {} };
       this.onMove = (e) => {
         const r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
         if (this.drag) {
           const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y;
           if (Math.abs(dx) + Math.abs(dy) > 4) this.drag.moved = true;
-          /* as the previous tree turned: dragging right carries the front to the left, dragging down pulls it down */
-          if ((this.props.mode || 'explore') !== 'hero') { this.yaw = this.drag.yaw + dx * 0.006; this.pitch = Math.max(-0.35, Math.min(0.5, this.drag.pitch - dy * 0.003)); }
+          const mode = this.props.mode || 'explore';
+          if (mode !== 'hero') { const pose = dragPose(mode, this.drag, dx, dy); this.yaw = pose.yaw; this.pitch = pose.pitch; }
           this.kick();
           return;
         }
@@ -1148,5 +1163,5 @@
   // The overlay the transition plays on, and the polite line that names the new weather.
   const weatherFxMarkup = '<p class="wx-live" aria-live="polite" data-wx-live></p><div class="wxfx" data-wxfx data-keep aria-hidden="true"><i class="fx-sheet"></i><i class="fx-sheet2"></i><i class="fx-burst"></i><i class="fx-wedge"></i><i class="fx-wedge2"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-slice"></i><i class="fx-scan"></i><i class="fx-mark"></i><b class="fx-stamp">Ultra</b></div>';
 
-  window.GaiaAtlasScene = { mount: mount, data: sceneData, weatherFx: weatherFx, weatherFxMarkup: weatherFxMarkup };
+  window.GaiaAtlasScene = { mount: mount, data: sceneData, weatherFx: weatherFx, weatherFxMarkup: weatherFxMarkup, dragPose: dragPose, wheelZoom: wheelZoom };
 }());

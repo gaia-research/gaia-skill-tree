@@ -11,7 +11,17 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gaia_cli.install import _run_git, get_gaia_home
+from gaia_cli.install import (
+    fetchPinnedCommit,
+    get_gaia_home,
+    get_global_cache_dir,
+    isCommitPin,
+    load_manifest,
+    pinnedCacheName,
+    pinnedCacheReady,
+    save_manifest,
+)
+from gaia_cli.windowsLinks import isLinkOrJunction
 
 
 _SCHEMA_NAME = "supportComponent.schema.json"
@@ -197,30 +207,17 @@ def _fetch_pinned_source(record: dict, cache_root: Path) -> tuple[Path, Path] | 
     if len(repo_parts) != 2 or any(part in ("", ".", "..") for part in repo_parts):
         return None
     owner, repo_name = repo_parts
-    cache = cache_root / owner / f"{repo_name}-{source['commit']}"
-    if not (cache / ".git").is_dir():
-        if cache.exists():
-            shutil.rmtree(cache)
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        if not _run_git(["clone", "--no-checkout", "--", source["repository"] + ".git", str(cache)]):
-            return None
-        if not _run_git(["checkout", "--detach", source["commit"]], cwd=str(cache)):
-            return None
-    else:
-        # Never pull/update a support checkout: the record pins its exact commit.
-        result = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-        )
-        if result.returncode != 0:
-            return None
-        head = result.stdout.strip()
-        if head != source["commit"] and not _run_git(["checkout", "--detach", source["commit"]], cwd=str(cache)):
-            return None
-    result = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=cache, capture_output=True, text=True
-    )
-    if result.returncode != 0 or result.stdout.strip() != source["commit"]:
+    if not isCommitPin(source["commit"]):
         return None
+    # The same <repo>@<sha12> folder a commit-pinned named skill installs from
+    # (install.pinnedCacheName): reused only when it is a complete checkout of the
+    # pin, otherwise rebuilt; never pulled.
+    cache = cache_root / owner / pinnedCacheName(repo_name, source["commit"])
+    if not pinnedCacheReady(str(cache), source["commit"]):
+        if os.path.lexists(cache):
+            shutil.rmtree(cache, ignore_errors=True)
+        if not fetchPinnedCommit(source["repository"] + ".git", source["commit"], str(cache)):
+            return None
     skill_dir = cache / source["path"]
     skill_file = skill_dir / "SKILL.md"
     license_file = cache / source["licensePath"]
@@ -250,6 +247,52 @@ def _fetch_pinned_source(record: dict, cache_root: Path) -> tuple[Path, Path] | 
     return skill_dir, license_file
 
 
+def samePath(recorded: object, destination: Path) -> bool:
+    """True when a manifest localPath names ``destination`` (lexically; no link is followed)."""
+    if not isinstance(recorded, str) or not recorded:
+        return False
+    return os.path.normcase(os.path.abspath(recorded)) == os.path.normcase(os.path.abspath(str(destination)))
+
+
+def manifestOccupant(destination: Path) -> str | None:
+    """The id of the named install the install manifest records at ``destination``, if any."""
+    for entry in load_manifest().get("installed", []):
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str) and samePath(entry.get("localPath"), destination):
+            return entry["id"]
+    return None
+
+
+def preUpgradeInstall(record: dict, destination: Path, location: str) -> bool:
+    """True when ``destination`` is the pre-upgrade named install of this piece.
+
+    That is the install manifest entry filed under the piece's ``formerNamedId``
+    (the Named Skill it was migrated from) with the same location and path.
+    """
+    formerId = record.get("formerNamedId")
+    if not isinstance(formerId, str) or not formerId:
+        return False
+    return any(
+        isinstance(entry, dict)
+        and entry.get("id") == formerId
+        and entry.get("location", "local") == location
+        and samePath(entry.get("localPath"), destination)
+        for entry in load_manifest().get("installed", [])
+    )
+
+
+def removeReplacedPath(path: Path) -> None:
+    """Delete a replaced sibling under the skills root: unlink a link, never follow it."""
+    if path.is_symlink() or isLinkOrJunction(str(path)):
+        try:
+            os.remove(path)
+        except OSError:
+            os.rmdir(path)
+    elif path.is_dir():
+        shutil.rmtree(path, ignore_errors=True)
+    else:
+        path.unlink(missing_ok=True)
+
+
 def install_support_components(target_id: str, registry_path: str, location: str = "local") -> bool:
     """Install declared support SKILL.md payloads into the harness skill directory."""
     try:
@@ -263,7 +306,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
     if not records:
         return True
     root = _support_root(location)
-    cache = Path(get_gaia_home()) / "support-sources"
+    cache = Path(get_global_cache_dir())
     try:
         receipts = _read_receipts(location)
     except (OSError, ValueError) as exc:
@@ -271,6 +314,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
         return False
     failures = []
     committed_paths = []
+    migrated = []
     for record in records:
         # Validate identifiers again at the filesystem boundary.
         support_id = record["id"]
@@ -292,10 +336,21 @@ def install_support_components(target_id: str, registry_path: str, location: str
         if prior and prior.get("commit") == record["source"]["commit"] and prior.get("localPath") == expected_path and (destination / ".gaia-support-component").is_file() and (destination / "SKILL.md").is_file():
             prior["targets"] = sorted(set(prior.get("targets", [])) | {target_id})
             continue
-        # Never overwrite an unrelated harness skill or a symlink at the target.
-        if destination.is_symlink() or (destination.exists() and (prior is None or not (destination / ".gaia-support-component").is_file())):
+        # Never overwrite an unrelated harness skill or a symlink at the target,
+        # except the pre-upgrade named install of this very piece, which is replaced.
+        migrating = prior is None and os.path.lexists(destination) and preUpgradeInstall(record, destination, location)
+        if not migrating and (destination.is_symlink() or (destination.exists() and (prior is None or not (destination / ".gaia-support-component").is_file()))):
             failures.append(support_id)
-            print(f"Error: refusing to overwrite existing skill path for support component '{support_id}'.", file=sys.stderr)
+            occupant = manifestOccupant(destination)
+            remedy = (
+                f"run `gaia skills uninstall {occupant}` to remove the old copy"
+                if occupant else f"move or remove {destination} yourself"
+            )
+            print(
+                f"Error: refusing to overwrite existing skill path for support component '{support_id}' "
+                f"({destination}); {remedy}, then rerun the install.",
+                file=sys.stderr,
+            )
             continue
         if prior and prior.get("localPath") != expected_path:
             failures.append(support_id)
@@ -303,7 +358,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         staging = destination.with_name(destination.name + ".gaia-support-tmp")
-        backup = destination.with_name(destination.name + ".gaia-support-backup") if destination.exists() else None
+        backup = destination.with_name(destination.name + ".gaia-support-backup") if os.path.lexists(destination) else None
         # lexists also catches dangling symlinks. These sibling names are not
         # ours until this invocation creates them, so collisions must be left alone.
         if os.path.lexists(staging) or (backup is not None and os.path.lexists(backup)):
@@ -329,6 +384,8 @@ def install_support_components(target_id: str, registry_path: str, location: str
             staging.replace(destination)
             staging_owned = False
             committed_paths.append((destination, backup))
+            if migrating:
+                migrated.append((record["formerNamedId"], support_id, destination))
         except OSError:
             if staging_owned and os.path.lexists(staging):
                 if staging.is_dir() and not staging.is_symlink():
@@ -357,13 +414,32 @@ def install_support_components(target_id: str, registry_path: str, location: str
         for destination, backup in reversed(committed_paths):
             if destination.exists() and (destination / ".gaia-support-component").is_file():
                 shutil.rmtree(destination, ignore_errors=True)
-            if backup and backup.exists():
+            if backup and os.path.lexists(backup):
                 backup.replace(destination)
         print(f"Error: could not write support install receipt: {exc}", file=sys.stderr)
         return False
     for _destination, backup in committed_paths:
-        if backup and backup.exists():
-            shutil.rmtree(backup, ignore_errors=True)
+        if backup and os.path.lexists(backup):
+            removeReplacedPath(backup)
+    if migrated:
+        manifest = load_manifest()
+        manifest["installed"] = [
+            entry for entry in manifest.get("installed", [])
+            if not any(
+                isinstance(entry, dict) and entry.get("id") == formerId and samePath(entry.get("localPath"), destination)
+                for formerId, pieceId, destination in migrated
+            )
+        ]
+        try:
+            save_manifest(manifest)
+        except OSError as exc:
+            print(f"Warning: could not update the install manifest: {exc}", file=sys.stderr)
+        for formerId, supportId, destination in migrated:
+            print(
+                f"Note: {formerId} is now the support piece '{supportId}'; "
+                f"replaced its pre-upgrade install at {destination} with the pinned copy.",
+                file=sys.stderr,
+            )
     if failures:
         print(f"Error: support component install failed: {', '.join(failures)}", file=sys.stderr)
         return False
@@ -405,3 +481,141 @@ def uninstall_target_support(target_id: str, location: str = "local") -> None:
                 path.unlink()
         except OSError as exc:
             print(f"Warning: could not remove support payload {path}: {exc}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------------------
+# Manifest authoring (gaia dev support ...). The manifest is the only writer
+# surface for support pieces; every write is schema-validated first.
+# ---------------------------------------------------------------------------
+
+PINNEDBLOBPATTERN = re.compile(
+    r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/blob/([a-f0-9]{40})/"
+    r"((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+)/SKILL\.md$"
+)
+LICENSECANDIDATES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
+
+
+def parsePinnedBlobUrl(url: str) -> dict:
+    """Split a commit-pinned SKILL.md blob URL into manifest source fields."""
+    match = PINNEDBLOBPATTERN.match(url or "")
+    if not match:
+        raise ValueError(
+            f"'{url}' is not a commit-pinned blob URL: expected "
+            "https://github.com/<owner>/<repo>/blob/<40-hex commit>/<dir>/SKILL.md"
+        )
+    owner, repo, commit, path = match.groups()
+    if any(part in (".", "..") for part in [owner, repo, *path.split("/")]):
+        raise ValueError(f"'{url}' contains a relative path segment")
+    return {
+        "distribution": f"{owner}/{repo}",
+        "repository": f"https://github.com/{owner}/{repo}",
+        "commit": commit,
+        "path": path,
+        "pinnedBlobUrl": url,
+    }
+
+
+def detectLicenseName(text: str) -> str | None:
+    """Recognise a few unambiguous licence headers; anything else needs --license."""
+    head = text[:600]
+    if re.search(r"^\s*MIT License", head, re.IGNORECASE):
+        return "MIT"
+    if "Apache License" in head and "Version 2.0" in head:
+        return "Apache-2.0"
+    return None
+
+
+def readSupportManifestRaw(registryPath: str) -> dict:
+    """Read the manifest without catalog checks; a missing file is an empty manifest."""
+    path = support_manifest_path(registryPath)
+    if not path.exists():
+        return {"schemaVersion": 1, "components": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Invalid support manifest {path}: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("components"), list):
+        raise ValueError(f"Invalid support manifest {path}: missing components list")
+    return data
+
+
+def writeSupportManifest(registryPath: str, data: dict, namedIds: set[str] | None = None) -> Path:
+    """Validate then atomically replace registry/support/components.json."""
+    from gaia_cli.registry import registry_dir
+
+    schemaPath = Path(registry_dir(registryPath)) / "schema" / _SCHEMA_NAME
+    errors = validate_support_manifest(
+        data, schemaPath if schemaPath.is_file() else None, named_ids=namedIds
+    )
+    if errors:
+        raise ValueError("support manifest would be invalid: " + "; ".join(errors))
+    path = support_manifest_path(registryPath)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data["components"] = sorted(data["components"], key=lambda item: item["id"])
+    fd, tempName = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as temp:
+            temp.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        Path(tempName).replace(path)
+    finally:
+        Path(tempName).unlink(missing_ok=True)
+    return path
+
+
+def pieceIdsTargeting(registryPath: str, skillId: str) -> tuple[list[str], list[str]]:
+    """Support pieces naming ``skillId``: (only target, one of several targets)."""
+    sole, shared = [], []
+    for component in readSupportManifestRaw(registryPath)["components"]:
+        supports = component.get("supports") or []
+        if skillId in supports:
+            (sole if len(supports) == 1 else shared).append(component["id"])
+    return sole, shared
+
+
+def dropSupportTarget(registryPath: str, skillId: str, removeSole: bool) -> list[str]:
+    """Apply the rm cascade: drop ``skillId`` from shared pieces, remove sole-target pieces.
+
+    Callers run the refusal preflight first; with ``removeSole`` False a
+    sole-target piece is a programming error, not a silent orphan.
+    """
+    data = readSupportManifestRaw(registryPath)
+    messages, kept = [], []
+    for component in data["components"]:
+        supports = component.get("supports") or []
+        if skillId not in supports:
+            kept.append(component)
+        elif len(supports) == 1:
+            if not removeSole:
+                raise ValueError(f"support piece '{component['id']}' would be left with no supported skill")
+            messages.append(f"Removed support piece '{component['id']}' (its only supported skill was removed)")
+        else:
+            component["supports"] = [item for item in supports if item != skillId]
+            kept.append(component)
+            messages.append(f"Dropped '{skillId}' from support piece '{component['id']}' supports")
+    if messages:
+        data["components"] = kept
+        writeSupportManifest(registryPath, data)
+    return messages
+
+
+def repointSupportTargets(registryPath: str, oldId: str, newId: str) -> list[str]:
+    """Rename hook: repoint ``supports`` only. ``formerNamedId`` is history and stays."""
+    path = support_manifest_path(registryPath)
+    if "/" not in oldId or not path.exists():
+        return []
+    data = readSupportManifestRaw(registryPath)
+    changed = []
+    for component in data["components"]:
+        supports = component.get("supports") or []
+        if oldId in supports:
+            repointed = []
+            for item in supports:
+                value = newId if item == oldId else item
+                if value not in repointed:
+                    repointed.append(value)
+            component["supports"] = repointed
+            changed.append(component["id"])
+    if not changed:
+        return []
+    writeSupportManifest(registryPath, data)
+    return [f"Repointed support piece(s) {', '.join(changed)} from {oldId} to {newId} in {path}"]

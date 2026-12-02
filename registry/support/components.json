@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "firecrawl-build-onboarding",
+      "name": "Firecrawl Onboarding",
+      "distribution": "firecrawl/skills",
+      "source": {
+        "repository": "https://github.com/firecrawl/skills",
+        "commit": "1d4b0728d0f448cafef2eb8370c907fde7cb6f42",
+        "path": "skills/build/firecrawl-build-onboarding",
+        "pinnedBlobUrl": "https://github.com/firecrawl/skills/blob/1d4b0728d0f448cafef2eb8370c907fde7cb6f42/skills/build/firecrawl-build-onboarding/SKILL.md",
+        "skillSha256": "49858ccd6ec157c8b5ece3b7dbefdb4cb7b5f31378dab041eac77088cf3058aa",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8db975b9d59274cd37f19d3f7fec9ce0f2d96daf71e0c69d48dc5358f55dd691"
+      },
+      "upstreamAuthor": "firecrawl",
+      "license": "ISC",
+      "supports": [
+        "firecrawl/firecrawl-skills"
+      ],
+      "formerNamedId": "firecrawl/firecrawl-build-onboarding"
+    },
+    {
+      "id": "gbrain-upgrade",
+      "name": "gbrain-upgrade",
+      "distribution": "garrytan/gbrain",
+      "source": {
+        "repository": "https://github.com/garrytan/gbrain",
+        "commit": "d458d8dc2cb7384476bacad5379bf48c3f44e0a1",
+        "path": "skills/gbrain-upgrade",
+        "pinnedBlobUrl": "https://github.com/garrytan/gbrain/blob/d458d8dc2cb7384476bacad5379bf48c3f44e0a1/skills/gbrain-upgrade/SKILL.md",
+        "skillSha256": "c68187b205ed2f5d097c62cb05b0a80ec70a2cdbd9fe3ca09fc6bc3cc73d4d34",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/gbrain"
+      ],
+      "formerNamedId": "garrytan/gbrain-upgrade"
+    },
+    {
+      "id": "gstack-upgrade",
+      "name": "GStack Upgrade",
+      "distribution": "garrytan/gstack",
+      "source": {
+        "repository": "https://github.com/garrytan/gstack",
+        "commit": "2402a652da5b678b1e7154bc2ac433b3ec26d9c2",
+        "path": "gstack-upgrade",
+        "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/2402a652da5b678b1e7154bc2ac433b3ec26d9c2/gstack-upgrade/SKILL.md",
+        "skillSha256": "75d3f2552facc6420153b75578b5b47a1a767c9a758489d757fcb08c0205b77f",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/gstack"
+      ],
+      "formerNamedId": "garrytan/gstack-upgrade"
+    },
+    {
+      "id": "remotion-to-hyperframes",
+      "name": "Remotion To Hyperframes",
+      "distribution": "heygen-com/hyperframes",
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "commit": "7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd",
+        "path": "skills/remotion-to-hyperframes",
+        "pinnedBlobUrl": "https://github.com/heygen-com/hyperframes/blob/7a2a6917367e6dd7ce22f4c321c4a852dcf58dfd/skills/remotion-to-hyperframes/SKILL.md",
+        "skillSha256": "d19ed15fa329954f35cff7b412cb2d5f12c34589794ecceb8e00ca9e0295c24a",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+      },
+      "upstreamAuthor": "heygen-com",
+      "license": "Apache-2.0",
+      "supports": [
+        "heygen-com/hyperframes"
+      ],
+      "formerNamedId": "heygen-com/remotion-to-hyperframes"
+    },
+    {
+      "id": "setup-browser-cookies",
+      "name": "Setup Browser Cookies",
+      "distribution": "garrytan/gstack",
+      "source": {
+        "repository": "https://github.com/garrytan/gstack",
+        "commit": "2402a652da5b678b1e7154bc2ac433b3ec26d9c2",
+        "path": "setup-browser-cookies",
+        "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/2402a652da5b678b1e7154bc2ac433b3ec26d9c2/setup-browser-cookies/SKILL.md",
+        "skillSha256": "149f493f9fd84e91ad0719600f74ad3e55d2bc200d2f3ddea20b7798f31cf680",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/browse",
+        "garrytan/gstack"
+      ],
+      "formerNamedId": "garrytan/setup-browser-cookies"
+    },
+    {
+      "id": "setup-deploy",
+      "name": "Setup Deploy",
+      "distribution": "garrytan/gstack",
+      "source": {
+        "repository": "https://github.com/garrytan/gstack",
+        "commit": "2402a652da5b678b1e7154bc2ac433b3ec26d9c2",
+        "path": "setup-deploy",
+        "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/2402a652da5b678b1e7154bc2ac433b3ec26d9c2/setup-deploy/SKILL.md",
+        "skillSha256": "338c5e34fcddc3a679fe5ef75992369db1165d6eb472b9ec1002d0f3bc7d29c4",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/land-and-deploy",
+        "garrytan/gstack"
+      ],
+      "formerNamedId": "garrytan/setup-deploy"
+    },
+    {
+      "id": "setup-gbrain",
+      "name": "Setup GBrain",
+      "distribution": "garrytan/gstack",
+      "source": {
+        "repository": "https://github.com/garrytan/gstack",
+        "commit": "2402a652da5b678b1e7154bc2ac433b3ec26d9c2",
+        "path": "setup-gbrain",
+        "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/2402a652da5b678b1e7154bc2ac433b3ec26d9c2/setup-gbrain/SKILL.md",
+        "skillSha256": "0c3b9656de6c137226409aec024a9ded31fa0d22481800897679266932eceb5a",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/gbrain",
+        "garrytan/gstack"
+      ],
+      "formerNamedId": "garrytan/setup-gbrain"
+    },
+    {
+      "id": "setup-matt-pocock-skills",
+      "name": "Setup Matt Pocock Skills",
+      "distribution": "mattpocock/skills",
+      "source": {
+        "repository": "https://github.com/mattpocock/skills",
+        "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+        "path": "skills/engineering/setup-matt-pocock-skills",
+        "pinnedBlobUrl": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+        "skillSha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+      },
+      "upstreamAuthor": "mattpocock",
+      "license": "MIT",
+      "supports": [
+        "mattpocock/engineering"
+      ],
+      "formerNamedId": "mattpocock/setup-matt-pocock-skills"
+    },
+    {
+      "id": "sync-gbrain",
+      "name": "Sync GBrain",
+      "distribution": "garrytan/gstack",
+      "source": {
+        "repository": "https://github.com/garrytan/gstack",
+        "commit": "2402a652da5b678b1e7154bc2ac433b3ec26d9c2",
+        "path": "sync-gbrain",
+        "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/2402a652da5b678b1e7154bc2ac433b3ec26d9c2/sync-gbrain/SKILL.md",
+        "skillSha256": "31bef242c560762a83fdf0cf5919ee07ac05722f7b20b84cd9aadcf6858a8028",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      },
+      "upstreamAuthor": "garrytan",
+      "license": "MIT",
+      "supports": [
+        "garrytan/gbrain",
+        "garrytan/gstack"
+      ],
+      "formerNamedId": "garrytan/sync-gbrain"
+    }
+  ]
+}

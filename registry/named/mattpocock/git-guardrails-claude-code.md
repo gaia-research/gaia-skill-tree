@@ -11,7 +11,7 @@ level: 2★
 description: Set up Claude Code hooks to block dangerous git commands before they
   execute.
 createdAt: '2026-06-19'
-updatedAt: '2026-09-05'
+updatedAt: '2026-11-28'
 timeline:
 - timestamp: '2026-06-19T12:59:34Z'
   action: add
@@ -79,11 +79,17 @@ timeline:
   contributor: unknown
   details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-27T20:40:45Z'
+  action: evidence_removed
+  contributor: mbtiongson1
+  details: 'Removed dead/invalid evidence: https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md'
+- timestamp: '2026-11-27T20:40:56Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 41.0 -> 41.0, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev rm-evidence, recomputation only, star
+    level unchanged; Issue #1642)'
 evidence:
-- source: https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md
-  evaluator: unknown
-  date: '2026-06-19'
-  class: B
 - source: https://github.com/mattpocock/skills/blob/main/skills/misc/git-guardrails-claude-code/SKILL.md
   evaluator: mbtiongson1
   date: '2026-06-20'
@@ -120,7 +126,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: fa9a0814f1e0984e06c4fa5c5c79ca79fba37b5a823aa436700bdaa85b184169
+trustMagnitudeInputHash: ea8c7ce6eaa89efee61a706232583bf7ae4417113794788a922a8fc35c0dbb20
 title: Git Guardrails for Claude Code
 suiteRef: mattpocock/misc
 ---

@@ -48,9 +48,11 @@
 
   // ── Data ───────────────────────────────────────────────────────────────
   function load() {
-    const id = requestedId();
+    const requested = requestedId();
     return Promise.all([A.registry(), A.load('leaderboard'), A.load('arborRuntime'), A.load('arborEdges')]).then(function (parts) {
       const reg = parts[0];
+      // A link published before a rename names the old id: the dossier is the current record's.
+      const id = requested && reg.resolveId ? reg.resolveId(requested) : requested;
       const skill = id ? reg.byId[id] : null;
       const shown = skill && !skill.redacted ? skill : null;
       const base = { id: id, reg: reg, skill: shown, hall: reg.plates, total: reg.counts.named, snapshot: reg.counts.snapshot };
@@ -65,7 +67,9 @@
         const other = edge.pair.from.id === id ? edge.pair.to.id : edge.pair.from.id;
         const otherSkill = reg.byId[other];
         const open = !!otherSkill && !otherSkill.redacted;
+        const ev = A.edgeEvidence(edge);
         return {
+          obs: ev.obs, evidence: ev.label, readHref: open ? ev.href : '',
           from: edge.pair.from.id === id || open ? edge.pair.from.id : 'Classified subject',
           to: edge.pair.to.id === id || open ? edge.pair.to.id : 'Classified subject',
           rel: edge.relation, claim: edge.support || '',
@@ -91,12 +95,15 @@
   // Availability is reported on its own: an unavailable projection can neither confirm
   // nor deny a challenge, whatever the review records say. Never a standing, and never
   // "contested" unless an admitted, unresolved challenge says so.
-  function challengeLine(result, id, page) {
+  // `join` maps a subject id on a record to the current skill id (renamed ids resolve through
+  // the published aliases; a reused id joins nothing). Without it, ids must match exactly.
+  function challengeLine(result, id, page, join) {
+    const current = typeof join === 'function' ? join : function (subjectId) { return subjectId; };
     const projection = (result && result.projection) || { status: 'unavailable', subjects: [] };
     let subject = null;
-    (projection.subjects || []).forEach(function (s) { if (s.subjectId === id) subject = s; });
+    (projection.subjects || []).forEach(function (s) { if (current(s.subjectId) === id) subject = s; });
     const reviewSet = result && result.reviews;
-    const reviews = ((reviewSet && reviewSet.reviews) || []).filter(function (r) { return r.subjectId === id; });
+    const reviews = ((reviewSet && reviewSet.reviews) || []).filter(function (r) { return current(r.subjectId) === id; });
     const verified = projection.status === 'verified';
     const parts = [];
     if (verified && subject) {
@@ -212,7 +219,7 @@
           })}</div>` : ''}
           <div class="row gap-2 challenge-line">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19L21 5V19L19 21H5L3 19V5Z" fill="none" stroke="var(--ink-3)" stroke-width="1.3"></path></svg>
-            <span class="small" role="status">${state.challenge ? challengeLine(state.challenge, s.id, A.href('challenges')) : html`<b>Challenge record:</b> loading. <a class="link" href="${A.href('challenges')}">All challenges</a>`}</span>
+            <span class="small" role="status">${state.challenge ? challengeLine(state.challenge, s.id, A.href('challenges'), state.reg.reviewSubject) : html`<b>Challenge record:</b> loading. <a class="link" href="${A.href('challenges')}">All challenges</a>`}</span>
           </div>
         </section>
 
@@ -287,6 +294,7 @@
     const instruction = applicability.instruction || {};
     const claims = lensState(lenses.claims) ? ((lenses.claims.profile || {}).claims || []).length : 0;
     const relations = state.relations;
+    const observed = relations.filter(function (r) { return r.obs > 0; }).length;
     const row = function (name, present, word, note) {
       return html`<div><span>${name}</span><span class="state ${present ? 'present' : ''}">${word}</span><span class="${note.mono ? 'hud lens-mono' : 'fine'}">${note.text}</span></div>`;
     };
@@ -299,17 +307,18 @@
             ${row('Instruction baseline', !!instruction.status, String(instruction.status || 'unknown').replace(/-/g, ' '), { text: instruction.status ? 'The instructions have a recorded baseline.' : 'No baseline is recorded.' })}
             ${row('Claims', claims > 0, claims > 0 ? 'present' : 'absent', { text: claims > 0 ? claims + (claims === 1 ? ' source-declared claim, unmeasured.' : ' source-declared claims, unmeasured.') : 'No accepted claims record.' })}
             ${row('Hell-Heaven', lensState(lenses.hellHeaven), lensState(lenses.hellHeaven) ? 'present' : 'absent', { text: lensState(lenses.hellHeaven) ? 'An accepted record exists.' : 'No accepted record. Not measured, which is not the same as safe.' })}
-            ${row('Interactions', relations.length > 0, relations.length ? 'present' : 'none', { text: relations.length ? relations.length + (relations.length === 1 ? ' declared relation, unmeasured' : ' declared relations, unmeasured') : 'No relation declared.' })}
+            ${row('Interactions', relations.length > 0, relations.length ? 'present' : 'none', { text: relations.length ? relations.length + (relations.length === 1 ? ' declared relation, ' : ' declared relations, ') + (observed ? observed + ' observed' : 'unmeasured') : 'No relation declared.' })}
           </div>
         </section>
 
         <section class="blk" aria-labelledby="rel-h">
-          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">expert-declared · unmeasured</span></div>
+          <div class="blk-head"><h2 class="h2" id="rel-h">Declared relations</h2><span class="hud">${observed ? observed + ' of ' + relations.length + ' observed' + (observed < relations.length ? ' · rest unmeasured' : '') : 'expert-declared · unmeasured'}</span></div>
           ${relations.length ? html`<div class="stack gap-2">${relations.map(function (r) {
             return html`<div class="rel-card">
               <div class="row gap-2 wrapx"><span class="slug">${r.from}</span><span class="state">${r.rel}</span><span class="slug">${r.to}</span></div>
               <p class="small">${r.cond}</p>
-              <span class="hud">claim · ${r.claim} · never grants a stamp</span>
+              <span class="hud">claim · ${r.claim} · ${r.evidence} · never grants a stamp</span>
+              ${r.readHref ? html`<a class="fine" href="${r.readHref}" rel="noopener">Read the governed interpretation record</a>` : ''}
             </div>`;
           })}</div>` : html`<p class="small">No relation is declared for this skill. Absence means not evaluated.</p>`}
         </section>

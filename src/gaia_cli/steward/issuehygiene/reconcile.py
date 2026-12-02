@@ -578,6 +578,23 @@ def evaluateUmbrella(ctx: Context, draft: Draft) -> None:
         if not (versionMatch or sync is not None):
             failures.append("registry-version-differs")
 
+    if payload is not None and payload.get("payloadVersion") != 2:
+        legacyAdds = payload.get("componentAdds")
+        if legacyAdds is not None:
+            if not isinstance(legacyAdds, list) or not all(isinstance(slug, str) and slug.strip() for slug in legacyAdds):
+                failures.append("legacy-component-adds-malformed")
+            elif legacyAdds:
+                suiteIds = set(record.suiteComponents) if record is not None else set()
+                contributor = repoId.split("/", 1)[0] if repoId and "/" in repoId else ""
+                for rawSlug in legacyAdds:
+                    slug = rawSlug.strip()
+                    if "/" in slug:
+                        ok = slug in suiteIds
+                    else:
+                        ok = bool(contributor) and f"{contributor}/{slug}" in suiteIds
+                    if not ok:
+                        failures.append(f"legacy-component-add-unresolved:{slug}")
+
     if not failures:
         draft.proofRule = RULE_A2
         draft.confidence = "proven"

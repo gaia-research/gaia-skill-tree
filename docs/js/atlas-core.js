@@ -57,6 +57,23 @@
     return typeof from === 'string' && from && typeof to === 'string' && to ? { from: from, to: to } : null;
   }
 
+  /**
+   * What is on record behind an Arbor edge, read only from the published projection:
+   * how many observations it has, whether a governed interpretation exists, a short
+   * label for the pair, and where the interpretation record can be read.
+   */
+  function edgeEvidence(edge) {
+    const obs = edge && Array.isArray(edge.observationSources) ? edge.observationSources.length : 0;
+    const source = edge && typeof edge.interpretationSource === 'string' && /^[a-f0-9]{64}$/.test(edge.interpretationSource) ? edge.interpretationSource : '';
+    const label = obs ? obs + (obs === 1 ? ' observation' : ' observations') + (source ? ' · governed reading' : ' · not yet interpreted') : 'unmeasured';
+    return {
+      obs: obs,
+      read: !!source,
+      label: label,
+      href: source ? 'https://github.com/gaia-research/gaia-skill-tree/blob/main/registry/arbor/sources/edge-interpretations/' + source + '.json' : '',
+    };
+  }
+
   // ── Escaped templating ─────────────────────────────────────────────────
   function Raw(text) { this.text = text; }
   function raw(text) { return new Raw(text == null ? '' : String(text)); }
@@ -648,6 +665,26 @@
 
       const byId = {};
       skills.forEach(function (skill) { byId[skill.id] = skill; });
+      // Ids a rename left behind (named index `aliases`, derived from rename events). Only an
+      // alias whose target is a current record is kept, so a link never resolves to nothing.
+      const aliases = {};
+      const published = named.aliases && typeof named.aliases === 'object' ? named.aliases : {};
+      Object.keys(published).forEach(function (old) {
+        const target = published[old];
+        if (typeof target === 'string' && Object.prototype.hasOwnProperty.call(byId, target) && !byId[old]) aliases[old] = target;
+      });
+      // The current id for an id that may be old (a published link, a frozen review record).
+      function resolveId(id) {
+        return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
+      }
+      // Ids renamed away and later taken by another record (named index `reusedIds`): a record
+      // filed under one may concern either skill, so it is attached to neither.
+      const reused = {};
+      (Array.isArray(named.reusedIds) ? named.reusedIds : []).forEach(function (id) { if (typeof id === 'string') reused[id] = true; });
+      // The current id a review or challenge subject joins, or null when the id is reused.
+      function reviewSubject(id) {
+        return Object.prototype.hasOwnProperty.call(reused, id) ? null : resolveId(id);
+      }
       const levels = {};
       skills.forEach(function (skill) { levels[skill.lv] = (levels[skill.lv] || 0) + 1; });
       const contributors = {};
@@ -665,6 +702,9 @@
         generics: generics,
         skills: skills,
         byId: byId,
+        aliases: aliases,
+        resolveId: resolveId,
+        reviewSubject: reviewSubject,
         ranked: ranked,
         plates: ranked.filter(function (skill) { return skill.lv >= 4; }),
         counts: {
@@ -691,6 +731,7 @@
     raw: raw,
     esc: esc,
     edgeEnds: edgeEnds,
+    edgeEvidence: edgeEvidence,
     copyButton: copyButton,
     heaven: heaven,
     morph: morph,

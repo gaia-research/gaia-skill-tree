@@ -2,7 +2,7 @@
 <html lang="en" data-icon-base="../assets/icons.svg">
 
 <head>
-  <script>window.GAIA_VERSION = "9.5.1";</script>
+  <script>window.GAIA_VERSION = "10.0.0";</script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -16,10 +16,10 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="icon" type="image/svg+xml" href="../assets/marks/diamond-seal.svg">
-  <link rel="stylesheet" href="../css/tokens.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/styles.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/atlas.css?v=9.5.1">
-  <link rel="stylesheet" href="../css/atlas-docs.css?v=9.5.1">
+  <link rel="stylesheet" href="../css/tokens.css?v=10.0.0">
+  <link rel="stylesheet" href="../css/styles.css?v=10.0.0">
+  <link rel="stylesheet" href="../css/atlas.css?v=10.0.0">
+  <link rel="stylesheet" href="../css/atlas-docs.css?v=10.0.0">
   <style>
     *::before, *::after {
       box-sizing: border-box;
@@ -692,10 +692,10 @@
 
   <!-- Main site nav (hamburger on mobile, full menu on desktop) -->
   <nav id="site-nav"></nav>
-  <script src="../js/mounts.js?v=9.5.1"></script>
-  <script src="../js/site-nav.js?v=9.5.1"></script>
-  <script src="../js/icons.js?v=9.5.1"></script>
-  <script src="../js/ui.js?v=9.5.1"></script>
+  <script src="../js/mounts.js?v=10.0.0"></script>
+  <script src="../js/site-nav.js?v=10.0.0"></script>
+  <script src="../js/icons.js?v=10.0.0"></script>
+  <script src="../js/ui.js?v=10.0.0"></script>
 
   <main class="atlas atlas-static docs-article" data-root="../">
     <div class="wrap art">
@@ -800,9 +800,13 @@
             <li><a href="#dev-split"><code>dev split</code> — Split node</a></li>
             <li><a href="#dev-rename"><code>dev rename</code> — Rename a skill</a></li>
             <li><a href="#dev-rm"><code>dev rm</code> — Remove a skill</a></li>
+            <li><a href="#dev-support"><code>dev support</code> — Manage unranked support pieces</a></li>
             <li><a href="#dev-link"><code>dev link</code> — Link prerequisite edges</a></li>
             <li><a href="#dev-reclassify"><code>dev reclassify</code> — Reclassify structural type</a></li>
             <li><a href="#dev-update-named"><code>dev update-named</code> — Update named frontmatter</a></li>
+            <li><a href="#dev-lineage"><code>dev lineage</code> — Declare a repository lineage</a></li>
+            <li><a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code> — Add nested suite members</a></li>
+            <li><a href="#dev-remove-nested-suite-members"><code>dev remove-nested-suite-members</code> — Remove nested suite members</a></li>
             <li><a href="#dev-timeline"><code>dev timeline</code> — Add timeline log</a></li>
             <li><a href="#dev-timeline-resort"><code>dev timeline-resort</code> — Re-sort timeline</a></li>
             <li><a href="#dev-prefill"><code>dev prefill</code> — Prefill a discovery packet</a></li>
@@ -2474,7 +2478,7 @@
         <div class="cmd-card" id="dev-rename">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev rename</span>
-            <span class="cmd-signature">&lt;old-id&gt; &lt;new-id&gt;</span>
+            <span class="cmd-signature">&lt;old-id&gt; &lt;new-id&gt; [--notes &lt;text&gt;] [--keep-name] [--with-suite]</span>
             <span class="gate-badge verifier">◇ verifier</span>
           </div>
           <div class="cmd-body">
@@ -2486,8 +2490,19 @@
               <li>Rewrites prose references (install commands, cross-links) but leaves changelog/history sections
                 untouched — they record what the skill was called at the time.</li>
               <li>Logs a <code>rename</code> timeline event automatically. No separate
-                <code>gaia dev timeline</code> call needed.</li>
-              <li>Fails if <code>new-id</code> already exists in the registry.</li>
+                <code>gaia dev timeline</code> call needed; <code>--notes</code> adds your rationale to it.</li>
+              <li>A Named Skill moved to another contributor gets its <code>contributor</code> rewritten. Its
+                name and title follow a changed slug only while they still mirror the old one;
+                <code>--keep-name</code> keeps them, and a same-slug move never changes them.</li>
+              <li><code>--with-suite</code> moves a suite capstone to a new contributor together with every
+                same-namespace component (each keeps its slug) and the suite manifest. A rename that would split a
+                suite across contributors is refused.</li>
+              <li>Refreshes each stamped Trust Magnitude through <code>gaia dev calibrate-trust-magnitude</code>
+                (the stamp hash covers the id). Refuses before writing when the rename would move any computed
+                Trust Magnitude or grade, or when the stamp is already stale.</li>
+              <li>Fails if <code>new-id</code> already exists, if a touched skill is frozen, or if a renamed record
+                would gain a schema violation. Prints the follow-ups it does not do itself
+                (<code>gaia dev embed</code>, Arbor, user trees).</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
@@ -2495,7 +2510,10 @@
 <span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">web-search web-search-and-retrieval</span>
 
 <span class="c"># Rename a Named Skill</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">marco/old-slug marco/new-slug</span></pre>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">marco/old-slug marco/new-slug</span>
+
+<span class="c"># Move a suite to its new contributor, with the rationale on each timeline event</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rename</span> <span class="arg">alice/kit bob/kit --with-suite --notes "Upstream moved to bob."</span></pre>
             </div>
           </div>
         </div>
@@ -2504,7 +2522,7 @@
         <div class="cmd-card" id="dev-rm">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev rm</span>
-            <span class="cmd-signature">&lt;skill-id&gt; [--reason &lt;text&gt;] [--yes] [--build]</span>
+            <span class="cmd-signature">&lt;skill-id&gt; [--reason &lt;text&gt;] [--with-support] [--yes] [--build]</span>
             <span class="gate-badge verifier">◇ verifier</span>
           </div>
           <div class="cmd-body">
@@ -2512,6 +2530,7 @@
               <li>Removes a generic skill node or a Named Skill (<code>contributor/slug</code>) from the registry.</li>
               <li>Cleans up prerequisite and derivative links across adjacent nodes automatically.</li>
               <li>Logs a removal timeline event. For named skills, <code>--reason</code> is recorded in the timeline.</li>
+              <li>Refuses a named skill while a support piece names it as its only supported skill; <code>--with-support</code> removes those pieces too.</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -2533,6 +2552,11 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--with-support</td>
+                  <td style="max-width: 420px;">Named skills only: also remove support pieces whose only supported skill is this one. A piece with other targets just drops this one.</td>
+                  <td>false</td>
+                </tr>
+                <tr>
                   <td>--yes, -y</td>
                   <td style="max-width: 420px;">Skip interactive confirmation prompt.</td>
                   <td>false</td>
@@ -2548,6 +2572,109 @@
               <div class="example-label">examples</div>
               <pre><span class="c"># Remove a deprecated named skill</span>
 <span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev rm</span> <span class="arg">contributor/old-skill --reason "Replaced by new upstream suite" --yes</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev support -->
+        <div class="cmd-card" id="dev-support">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev support</span>
+            <span class="cmd-signature">migrate | add | rm | list</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Manages unranked support pieces in <code>registry/support/components.json</code>. A support piece has no stars, Trust Magnitude, grade, Origin or badge, and must name at least one registered Named Skill it supports.</li>
+              <li><code>gaia skills install &lt;supported skill&gt;</code> installs its support pieces, pinned to one upstream commit with SKILL.md and licence hashes checked.</li>
+              <li><code>list</code> is read-only; <code>migrate</code>, <code>add</code> and <code>rm</code> need verifier authorization and log a timeline note on each supported skill.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Subcommand / flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>migrate &lt;named-id&gt;</td>
+                  <td style="max-width: 420px;">Turns a Named Skill into a support piece in one step: writes the manifest entry and a migration record, then removes the Named Skill and its suite references. Refuses before writing if the record, a target or a parent suite listing it is frozen, if the record is a suite capstone, if the source is not commit-pinned, or if a user skill tree cannot be read. A user tree that still unlocks the record has that entry removed, with a <code>demote</code> event logged on the tree. These writes form one transaction: if a step fails, every file is restored. <code>--build</code> runs after the transaction, so a build failure exits non-zero with the migration already committed; run <code>gaia dev docs</code> to recover.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>add &lt;piece-id&gt; --name &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Adds a new support piece with no Named Skill record.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>rm &lt;piece-id&gt;</td>
+                  <td style="max-width: 420px;">Removes a support piece.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>list [--target &lt;id&gt;] [--json]</td>
+                  <td style="max-width: 420px;">Lists support pieces, optionally only those supporting one skill.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--id &lt;piece-id&gt;</td>
+                  <td style="max-width: 420px;">migrate: the support piece id.</td>
+                  <td>the named slug</td>
+                </tr>
+                <tr>
+                  <td>--name &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Display name. Required for add; migrate defaults to the record's name.</td>
+                  <td>the record's name</td>
+                </tr>
+                <tr>
+                  <td>--supports &lt;a,b&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: the registered, non-frozen Named Skill(s) the piece supports. Required.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--pin &lt;url&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/blob/&lt;40-hex commit&gt;/&lt;dir&gt;/SKILL.md</code>. migrate defaults to the record's <code>links.github</code> when it is already commit-pinned.</td>
+                  <td>required for add</td>
+                </tr>
+                <tr>
+                  <td>--license-path / --license</td>
+                  <td style="max-width: 420px;">Licence file at the repository root and its name. The path defaults to the first of LICENSE, LICENSE.md, LICENSE.txt and COPYING; the name is detected for MIT and Apache-2.0.</td>
+                  <td>LICENSE…</td>
+                </tr>
+                <tr>
+                  <td>--upstream-author &lt;handle&gt;</td>
+                  <td style="max-width: 420px;">migrate/add: the upstream author.</td>
+                  <td>repository owner</td>
+                </tr>
+                <tr>
+                  <td>--expect-skill-sha256 / --expect-license-sha256</td>
+                  <td style="max-width: 420px;">Refuse unless the pinned files have these hashes.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reason &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Rationale logged on each supported skill's timeline. Required for migrate, add and rm.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run / --yes</td>
+                  <td style="max-width: 420px;">Run every preflight and print the plan, writing nothing / skip the confirmation prompt.</td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td>--build / --no-build</td>
+                  <td style="max-width: 420px;">migrate: rebuild docs and graph assets after the migration is committed. Not part of the transaction.</td>
+                  <td>--no-build</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Move an upgrade helper under the suite it keeps current</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev support migrate</span> <span class="arg">contributor/tool-upgrade --supports contributor/tool --pin https://github.com/contributor/tool/blob/&lt;commit&gt;/skills/tool-upgrade/SKILL.md --reason "Support skills are unranked" --yes</span>
+<span class="cmd">gaia dev support list</span></pre>
             </div>
           </div>
         </div>
@@ -2660,8 +2787,9 @@
           <div class="cmd-body">
             <ul class="cmd-desc">
               <li>Updates frontmatter properties of an existing Named Skill (<code>registry/named/&lt;contributor&gt;/&lt;slug&gt;.md</code>).</li>
-              <li>Supports updating title, status, genericRef, suiteRef, suiteComponents, origin, github-link, and installable flags.</li>
-              <li>Logs an update timeline event automatically.</li>
+              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, docs-link and installable flags.</li>
+              <li>Logs an update timeline event automatically; <code>--notes</code> adds your rationale to it.</li>
+              <li>Origin is automatic and never set here: <code>--origin</code> refuses and writes nothing (META.md §4.1).</li>
             </ul>
             <table class="flag-table">
               <thead>
@@ -2688,6 +2816,11 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--description &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Replace the named skill description (at least 10 characters). Logs a timeline note.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
                   <td>--generic-ref &lt;id&gt;</td>
                   <td style="max-width: 420px;">Generic skill reference ID fulfilled by this implementation.</td>
                   <td>—</td>
@@ -2698,13 +2831,23 @@
                   <td>—</td>
                 </tr>
                 <tr>
+                  <td>--docs-link &lt;url&gt;</td>
+                  <td style="max-width: 420px;">Documentation or landing page URL, written to <code>links.docs</code> (<code>https://</code> only). Provenance only: the installer never reads it, so it never makes a skill installable. Pass <code>''</code> to clear it. Refused on frozen skills. Logs a timeline note.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
                   <td>--origin {true,false}</td>
-                  <td style="max-width: 420px;">Set whether this implementation is the canonical Origin.</td>
+                  <td style="max-width: 420px;">Retired; refuses and writes nothing. Origin is automatic: the build derives it from merit (META.md §4.1). Change evidence or level, then run <code>gaia dev docs</code>.</td>
                   <td>—</td>
                 </tr>
                 <tr>
                   <td>--installable {true,false}</td>
-                  <td style="max-width: 420px;">Set installability status in share bundles and manifests.</td>
+                  <td style="max-width: 420px;">Set installability status in share bundles and manifests. <code>false</code> removes only <code>links.github</code> (logged in the timeline note, even when the flag was already false) and keeps <code>links.docs</code> and other provenance links; it cannot be combined with a non-empty <code>--github-link</code>. Removing <code>links.github</code> from a non-suite 3★+ skill is refused (Star Bar, META.md §2.4); change the rank with <code>gaia dev calibrate</code> first.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--notes &lt;text&gt;</td>
+                  <td style="max-width: 420px;">Rationale appended to the timeline events this update logs.</td>
                   <td>—</td>
                 </tr>
                 <tr>
@@ -2716,8 +2859,191 @@
             </table>
             <div class="example-block">
               <div class="example-label">examples</div>
-              <pre><span class="c"># Update generic reference and origin flag</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --origin true</span></pre>
+              <pre><span class="c"># Update the generic reference and record why</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --notes "bucket correction after review"</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev lineage -->
+        <div class="cmd-card" id="dev-lineage">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev lineage</span>
+            <span class="cmd-signature">&lt;skill-id&gt; --repo &lt;owner/repo&gt; --predecessor &lt;owner/repo&gt; --reachable-at &lt;date&gt; --reachability-ref &lt;receipt&gt; --approval-ref &lt;ruling&gt; [--remove-predecessor &lt;owner/repo&gt;] [--dry-run] [--no-restamp]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Declares a founder-approved repository lineage: a renamed or archived predecessor whose public archive is still reachable, and the repository that continues it (META.md §2.1c, founder ratification 2026-12-01, HOLD-037).</li>
+              <li>Trust Magnitude then counts <code>github-stars-own</code> rows across the lineage as one source (higher row kept), and a suite component's 49.9 TM shared-repository cap covers every lineage repository.</li>
+              <li>On a suite capstone it writes <code>repositoryLineage</code> to the capstone and every direct component, each with a <code>note</code> timeline event that carries the approval as <code>decisionRef</code>. Components, nested suites and frozen records are refused. No star threshold; no network call.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;skill-id&gt;</td>
+                  <td style="max-width: 420px;">Standalone named skill or suite capstone ID.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--repo</td>
+                  <td style="max-width: 420px;">Continuing repository, as <code>owner/repo</code> or a GitHub URL.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--predecessor</td>
+                  <td style="max-width: 420px;">Renamed or archived repository it continues.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reachable-at</td>
+                  <td style="max-width: 420px;">Date the predecessor was verified publicly reachable; at most 30 days old.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reachability-ref</td>
+                  <td style="max-width: 420px;">Receipt for that check (URL, command receipt or report path).</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--approval-ref</td>
+                  <td style="max-width: 420px;">Founder ruling that approves the change.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--remove-predecessor</td>
+                  <td style="max-width: 420px;">Withdraw one predecessor; the lineage is removed when none remain.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Print the declaration and timeline events without writing.</td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td>--no-restamp</td>
+                  <td style="max-width: 420px;">Leave affected trust stamps for the stale-stamp sensor.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then declare a rename on a suite capstone</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev lineage</span> <span class="arg">alice/suite --repo alice-org/suite --predecessor alice/suite --reachable-at 2026-12-01 --reachability-ref "gh repo view alice/suite: public, archived" --approval-ref "founder ruling ref" --dry-run</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev add-nested-suite-members -->
+        <div class="cmd-card" id="dev-add-nested-suite-members">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev add-nested-suite-members</span>
+            <span class="cmd-signature">&lt;parent-id&gt; &lt;nested-id&gt; &lt;members...&gt; [--dry-run]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Appends existing Named leaves to one nested fusion in its parent suite manifest (<code>registry/suites/&lt;contributor&gt;/&lt;slug&gt;.json</code>). Never creates a manifest.</li>
+              <li>Refuses frozen suites and frozen members, members assigned elsewhere, other contributors and suites as members. Validates the manifest schema before writing.</li>
+              <li>Writes only the manifest. <code>gaia dev docs</code> then syncs <code>suiteRef</code> and <code>suiteComponents</code>. Members already present are skipped.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;parent-id&gt;</td>
+                  <td style="max-width: 420px;">Existing parent suite ID, such as <code>mattpocock/skills</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;nested-id&gt;</td>
+                  <td style="max-width: 420px;">Existing nested fusion ID inside that parent, such as <code>mattpocock/engineering</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;members...&gt;</td>
+                  <td style="max-width: 420px;">Named skill IDs of the same contributor, appended in order.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Report the proposed membership without writing.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then append two leaves to a nested suite</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev add-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd alice/implement --dry-run</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev add-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd alice/implement</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev remove-nested-suite-members -->
+        <div class="cmd-card" id="dev-remove-nested-suite-members">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev remove-nested-suite-members</span>
+            <span class="cmd-signature">&lt;parent-id&gt; &lt;nested-id&gt; &lt;members...&gt; [--dry-run]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>The inverse of <a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code></a>: removes current members from one nested fusion in its parent suite manifest.</li>
+              <li>Errors if a named member is not currently in that nested fusion, and refuses to empty it. Refuses frozen suites and frozen members. Validates the manifest schema before writing.</li>
+              <li>Clears a removed member's stored <code>suiteRef</code> when it names the parent, with a timeline note; <code>gaia dev docs</code> cannot unset it. Then run <code>gaia dev docs</code>.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;parent-id&gt;</td>
+                  <td style="max-width: 420px;">Existing parent suite ID, such as <code>mattpocock/skills</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;nested-id&gt;</td>
+                  <td style="max-width: 420px;">Existing nested fusion ID inside that parent, such as <code>mattpocock/engineering</code>.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>&lt;members...&gt;</td>
+                  <td style="max-width: 420px;">Current members of that nested fusion to remove.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Report the proposed removal and any <code>suiteRef</code> clear without writing.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then remove a wrongly added leaf</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev remove-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd --dry-run</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev remove-nested-suite-members</span> <span class="arg">alice/skills alice/engineering alice/tdd</span></pre>
             </div>
           </div>
         </div>
@@ -3364,6 +3690,8 @@
         <a href="#dev-link"><code>dev link</code></a>
         <a href="#dev-reclassify"><code>dev reclassify</code></a>
         <a href="#dev-update-named"><code>dev update-named</code></a>
+        <a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code></a>
+        <a href="#dev-remove-nested-suite-members"><code>dev remove-nested-suite-members</code></a>
         <a href="#dev-timeline"><code>dev timeline</code></a>
         <a href="#dev-timeline-resort"><code>dev timeline-resort</code></a>
         <a href="#dev-prefill"><code>dev prefill</code></a>
@@ -3387,8 +3715,8 @@
   </main>
 
   <div id="site-footer-mount"></div>
-  <script src="../js/site-footer.js?v=9.5.1"></script>
-  <script src="../js/atlas-docs-article.js?v=9.5.1" defer></script>
+  <script src="../js/site-footer.js?v=10.0.0"></script>
+  <script src="../js/atlas-docs-article.js?v=10.0.0" defer></script>
 
 
   <script>

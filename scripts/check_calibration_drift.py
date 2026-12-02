@@ -16,6 +16,14 @@ from introducing NEW drift relative to its base:
   to run in the same PR. Both directions count: a below-ceiling promotion
   candidate (founder ruling F1) and a stored level above the ceiling;
 * drift already present at the base is tolerated, so the set can only shrink;
+* a skill whose stored level moved strictly toward the same target it already
+  drifted from at the base (same direction, no overshoot) is "narrowed", not
+  new: the PR reduced the gap. This covers a governed partial calibration, e.g.
+  1★ -> 3★ against a 4★ grade ceiling when another 4★ gate (e.g. the Unique
+  branch Origin requirement) fails; the remaining gap stays visible as tolerated
+  drift. The META 2.4 live-usage gate is not such a case: the sensor caps the
+  target at 3★ itself when the record has no own live-usage evidence
+  (``gaia_cli.liveUsage``, founder ruling 2026-12-01);
 * frozen skills (``gaia_cli.frozen``, as the sensor marks them) are skipped;
 * it fails closed (exit 2) when the base cannot be resolved to exactly one
   commit, when either scan is unavailable, or when the head leaves a named
@@ -193,14 +201,43 @@ def scan_drift(root: Path) -> tuple[dict[tuple[str, str, str], dict[str, Any]], 
     return drift, skipped
 
 
+LEVEL_ORDER = {"1★": 1, "2★": 2, "3★": 3, "4★": 4, "5★": 5, "6★": 6}
+
+
+def narrowedFrom(
+    key: tuple[str, str, str], base: dict[tuple[str, str, str], dict[str, Any]]
+) -> tuple[str, str, str] | None:
+    """The base drift ``key`` narrows, or None.
+
+    ``key`` narrows a base drift when it is the same skill and the same target,
+    and its stored level sits strictly between the base's stored level and that
+    target: the gap shrank in the same direction without reaching or crossing it.
+    """
+
+    skillId, level, target = key
+    head = LEVEL_ORDER.get(level)
+    goal = LEVEL_ORDER.get(target)
+    if head is None or goal is None:
+        return None
+    for baseKey in sorted(base):
+        baseSkill, baseLevel, baseTarget = baseKey
+        prior = LEVEL_ORDER.get(baseLevel)
+        if baseSkill != skillId or baseTarget != target or prior is None:
+            continue
+        if prior < head < goal or goal < head < prior:
+            return baseKey
+    return None
+
+
 def evaluate(
     base: dict[tuple[str, str, str], dict[str, Any]],
     head: dict[tuple[str, str, str], dict[str, Any]],
-) -> tuple[list[tuple[tuple[str, str, str], dict[str, Any]]], int, int, int]:
-    """``(new drift, tolerated, resolved, frozen skipped)``. Pure; no I/O."""
+) -> tuple[list[tuple[tuple[str, str, str], dict[str, Any]]], int, int, int, int]:
+    """``(new drift, tolerated, narrowed, resolved, frozen skipped)``. Pure; no I/O."""
 
     new: list[tuple[tuple[str, str, str], dict[str, Any]]] = []
-    tolerated = frozen = 0
+    tolerated = narrowed = frozen = 0
+    carried: set[tuple[str, str, str]] = set()
     for key in sorted(head):
         state = head[key]
         if state.get("frozen"):
@@ -208,10 +245,16 @@ def evaluate(
             continue
         if key in base:
             tolerated += 1
+            carried.add(key)
+            continue
+        prior = narrowedFrom(key, base)
+        if prior is not None:
+            narrowed += 1
+            carried.add(prior)
         else:
             new.append((key, state))
-    resolved = sum(1 for key in base if key not in head)
-    return new, tolerated, resolved, frozen
+    resolved = sum(1 for key in base if key not in head and key not in carried)
+    return new, tolerated, narrowed, resolved, frozen
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -234,7 +277,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     blind = sorted(head_skipped - base_skipped)
-    new, tolerated, resolved, frozen = evaluate(base_drift, head_drift)
+    new, tolerated, narrowed, resolved, frozen = evaluate(base_drift, head_drift)
     for (skill_id, level, target), state in new:
         print(
             f"[NEW DRIFT] {skill_id}: stored {level}, computed grade {state.get('trustGrade')} "
@@ -249,6 +292,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"Base:                 {label} @ {base_sha[:12]}")
     print(f"New drift:            {len(new)} (fails if > 0)")
     print(f"Tolerated (at base):  {tolerated}")
+    print(f"Narrowed (toward the same target): {narrowed}")
     print(f"Resolved since base:  {resolved}")
     print(f"Frozen (skipped):     {frozen}")
     print(f"Unevaluated at head:  {len(blind)} (fails closed if > 0)")

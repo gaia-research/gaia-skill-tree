@@ -1,6 +1,74 @@
 {
   "skills": [
     {
+      "id": "garrytan/capture",
+      "name": "Capture",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/capture.json"
+      },
+      "genericSkillRef": "personal-knowledge-management"
+    },
+    {
+      "id": "garrytan/chat-connectors",
+      "name": "chat-connectors",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/chat-connectors.json"
+      },
+      "genericSkillRef": "mcp-integration"
+    },
+    {
+      "id": "garrytan/citation-fixer",
+      "name": "citation-fixer",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 0.0,
+      "contributor": "garrytan",
+      "type": "basic",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/citation-fixer.json"
+      },
+      "genericSkillRef": "cite-sources"
+    },
+    {
+      "id": "garrytan/citation-graph-ingest",
+      "name": "citation-graph-ingest",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "garrytan",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/garrytan/citation-graph-ingest.json"
+      },
+      "genericSkillRef": "knowledge-graph-build"
+    },
+    {
       "id": "garrytan/cold-start",
       "name": "cold-start",
       "level": "2★",
@@ -392,23 +460,6 @@
       "genericSkillRef": "route-intent"
     },
     {
-      "id": "garrytan/gbrain-upgrade",
-      "name": "gbrain-upgrade",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/gbrain-upgrade.json"
-      },
-      "genericSkillRef": "framework-upgrade"
-    },
-    {
       "id": "garrytan/google-loops",
       "name": "google-loops",
       "level": "2★",
@@ -798,62 +849,11 @@
         "self": "/api/v1/skills/garrytan/review.json"
       },
       "genericSkillRef": "code-review-pipeline"
-    },
-    {
-      "id": "garrytan/schema-author",
-      "name": "schema-author",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/schema-author.json"
-      },
-      "genericSkillRef": "schema-design"
-    },
-    {
-      "id": "garrytan/schema-unify",
-      "name": "schema-unify",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 0.0,
-      "contributor": "garrytan",
-      "type": "basic",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/schema-unify.json"
-      },
-      "genericSkillRef": "schema-design"
-    },
-    {
-      "id": "garrytan/ship",
-      "name": "Ship",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 80.0,
-      "contributor": "garrytan",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/garrytan/ship.json"
-      },
-      "genericSkillRef": "finishing-a-development-branch"
     }
   ],
   "page": 4,
-  "totalPages": 7,
-  "totalSkills": 348,
+  "totalPages": 8,
+  "totalSkills": 351,
   "_links": {
     "self": "/api/v1/skills/page-4.json",
     "prev": "/api/v1/skills/page-3.json",

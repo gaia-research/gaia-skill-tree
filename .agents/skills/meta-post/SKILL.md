@@ -5,7 +5,7 @@ description: Publish a new post (announcement, link, or LaTeX-style meta report)
 
 # Gaia Post
 
-Publish a post to the Gaia Skill Tree site. Posts appear in the `path-meta-queue` on the landing page and, for reports, also update the hero notification badge. All post data is tracked in `docs/meta/posts.json` (newest-first) and `docs/index.html` is patched programmatically — no hand-editing HTML.
+Publish a post to the Gaia Skill Tree site. All post data is tracked in `docs/meta/posts.json` (newest-first). The pages that list posts (landing page, meta page, changelog) are rendered from it by the atlas prerender, which the script runs for you — no hand-editing HTML.
 
 ## Post Types
 
@@ -34,7 +34,7 @@ python scripts/add_post.py report "Title" "Short summary." \
   [--hero | --no-hero]
 ```
 
-**`--hero` / `--no-hero`**: controls whether the floating hero notification badge in the landing page is updated to point to this post. Defaults to yes for `report` type, no for others.
+**`--hero` / `--no-hero`**: legacy. Patches the `gaia-hero-post` zone only on a page that still has those markers; the redesigned landing page has none, so the flag is accepted and does nothing there.
 
 ## Step-by-Step: Adding a Meta Report
 
@@ -94,8 +94,9 @@ The script will:
 1. Parse the frontmatter and Markdown body.
 2. Render `docs/meta/reports/YYYY-MM-DD-slug.html` using the embedded LaTeX-style academic template.
 3. Prepend the new post to `docs/meta/posts.json`.
-4. Patch the `<!-- gaia-posts-start / end -->` zone in `docs/index.html` (up to 3 most recent posts shown).
-5. Patch the `<!-- gaia-hero-post-start / end -->` zone (hero badge) to point to the new report.
+4. Run `node scripts/atlas/prerender.mjs` (the step `gaia dev docs` uses) and print `[ok] Refreshed N prerendered page(s): ...`. Node is required; without it the post is saved, the script exits 1, and you run `gaia dev docs`.
+5. Patch the legacy `gaia-posts` / `gaia-hero-post` / `gaia-meta-cards` zones only on a page that still carries those markers.
+6. Add the JSON-LD block (`scripts/injectJsonLd.py`, the step `gaia dev docs` uses) to the new report page and the refreshed pages, and print `[ok] JSON-LD refreshed on N page(s)`. A page without it fails `tests/test_seo.py` and `build_docs.py --check`.
 
 ### Step 3 — (Optional) Add Chart.js timeline data
 
@@ -122,7 +123,8 @@ The JSON format mirrors `may-2026-timeline.json`:
 ### Step 4 — Commit
 
 ```bash
-git add docs/meta/posts.json docs/meta/reports/ docs/index.html
+git add docs/meta/posts.json docs/meta/reports/ docs/meta/<source>.md   # plus each page step 4 listed
+# e.g. docs/index.html docs/meta.html docs/changelog/index.html
 git commit -m "post: add <type> — <title> [skip-gen]"
 ```
 

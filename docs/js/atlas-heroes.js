@@ -42,7 +42,9 @@
           });
         });
       });
-      const report = ((parts[1] && parts[1].posts) || []).filter(function (post) { return post.type === 'report' && post.url; })[0] || null;
+      const reports = ((parts[1] && parts[1].posts) || []).filter(function (post) { return post.type === 'report' && post.url; });
+      // The note on this page names Yggdrasil IV, so it links to that report; the newest report is only the fallback.
+      const report = reports.filter(function (post) { return /^Yggdrasil IV\b/.test(post.title || ''); })[0] || reports[0] || null;
       return { plates: plates, report: report };
     });
   }

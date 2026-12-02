@@ -238,6 +238,13 @@ class StewardCommand(Command):
                 "(default: $GAIA_STEWARD_ROSTER_DECISION)."
             ),
         )
+        run.add_argument(
+            "--dispatch-cap-decision", dest="dispatchCapDecision", metavar="ID", default=None,
+            help=(
+                "Campaign-scoped founder decision id authorizing a temporary Class B dispatch cap override "
+                "(default: $GAIA_STEWARD_DISPATCH_CAP_DECISION)"
+            ),
+        )
         run.add_argument("--push", action="store_true", help="Push Class A landing branches to the remote")
         ledgerOptions(run)
         evidenceFlags(run)
@@ -862,6 +869,11 @@ class StewardCommand(Command):
                 roster_decision=(
                     getattr(args, "rosterDecision", None)
                     or os.environ.get("GAIA_STEWARD_ROSTER_DECISION")
+                    or None
+                ),
+                dispatch_cap_decision=(
+                    getattr(args, "dispatchCapDecision", None)
+                    or os.environ.get("GAIA_STEWARD_DISPATCH_CAP_DECISION")
                     or None
                 ),
             )

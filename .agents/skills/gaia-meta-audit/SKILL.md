@@ -42,7 +42,7 @@ Work through these checks in order. Stop when you have enough candidates to fill
 
 ### P0 — Critical integrity violations
 - **Unsupported top-rank claim**: a named skill at 5★ whose Trust Magnitude is < 250 (S-grade), or a 6★ skill that fails its branch gate — Suite 6-predicate Apex (META §4.3) or Unique 5-predicate Unique Impossible (META §4.4). TM is the sole numeric gate; there is no repository-star floor.
-- **Origin derivation defect**: the published Origin differs from what `META.md` §4.1 derives (highest published level, then TM; tied top contenders all hold it; no star floor; frozen skills locked), or a contested holder whose material challenge has not been surfaced. That is a build bug to file, not a manual reassignment. **Never** infer Origin from earliest `createdAt`.
+- **Origin derivation defect**: the published Origin differs from what `META.md` §4.1 derives (eligible: `status: named`, published 2★ or above, not a support skill; then highest published level, then TM; tied top contenders all hold it; no eligible contender means no Origin; frozen skills locked), or a contested holder whose material challenge has not been surfaced. That is a build bug to file, not a manual reassignment. **Never** infer Origin from earliest `createdAt`.
 - **Named claim with no implementation file**: `links.github` points to a repo root, a 404, or a path that doesn't contain a `SKILL.md`.
 
 ### P1 — Structural correctness

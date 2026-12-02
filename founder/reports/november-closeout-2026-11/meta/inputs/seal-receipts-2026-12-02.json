@@ -1,0 +1,102 @@
+{
+  "cutoff": {
+    "tip": "817f029a804f0d0f9245fc5a4707019b010bc873",
+    "tipCommitAtUtc": "2026-12-02T09:23:15Z",
+    "cutoffUtc": "2026-12-02T09:30:00Z",
+    "recordedAtUtc": "2026-12-02T09:23:40Z",
+    "rule": "Lead decision 4: a recorded instant a few minutes after the final tip's commit time, written down before the run. dev/nov-closeout-seal was cut from the tip, not stacked."
+  },
+  "githubCalls": [
+    {
+      "atUtc": "2026-12-02T09:23:54Z",
+      "call": "gh workflow run cf-pr-preview.yml --ref dev/nov-closeout-seal -f branch=dev/nov-closeout-seal",
+      "why": "preview dispatch required by the task"
+    },
+    {
+      "atUtc": "2026-12-02T09:27:44Z",
+      "call": "gh pr list --state all --limit 200",
+      "why": "Lead-approved capped list call 1 of 2"
+    },
+    {
+      "atUtc": "2026-12-02T09:27:44Z",
+      "call": "gh issue list --state all --limit 200",
+      "why": "Lead-approved capped list call 2 of 2"
+    },
+    {
+      "atUtc": "2026-12-02T09:28:30Z",
+      "call": "gh run view 46850572340",
+      "why": "one status read of the preview run"
+    }
+  ],
+  "gapNote": "The gh snapshot was taken at 09:27:44Z, 2m16s before the cutoff. A git fetch at 09:34:32Z found no commit on any branch after the tip (origin/dev/november-2026-meta still 817f029a8; origin/main unchanged since 2026-12-01). Issues opened or closed between 09:27:44Z and 09:30:00Z are not covered.",
+  "sweep": {
+    "runAtUtc": "2026-12-02T09:25:33Z",
+    "finishedAtUtc": "2026-12-02T09:25:40Z",
+    "exit": 0,
+    "scratch": "/tmp copy built with git archive; liveness probing replaced by an empty result; 440 URLs not probed",
+    "log": "Loaded 318 generic nodes and 468 named skills; 202/202 findings survived the sweep's own skeptic pass"
+  },
+  "newFindings": [
+    {
+      "findingId": "VER-2026-11-108",
+      "targetId": "firecrawl/firecrawl-skills",
+      "verifier": "independent read-only subagent (seal lane, 2026-12-02; given the files and META.md §2.4 / CLAUDE.md rules, not the expected answer)",
+      "outcome": "refuted",
+      "notes": "[star-bar][P1] Seal-tip sweep: '3★ skill has no links.github'. Refuted: suite capstone with 4 suiteComponents, all 4 component records carry concrete blob/ SKILL.md links.github (META.md §2.4 suite exemption). The bare repo-root link was cleared on purpose in #2621. The sweep's star-bar branch for a missing link does not apply its suite exemption (scripts/run_meta_sweep.py, dimension 1)."
+    },
+    {
+      "findingId": "VER-2026-11-109",
+      "targetId": "garrytan/gbrain",
+      "verifier": "independent read-only subagent (seal lane, 2026-12-02; given the files and META.md §2.4 / CLAUDE.md rules, not the expected answer)",
+      "outcome": "refuted",
+      "notes": "[star-bar][P1] Seal-tip sweep: '4★ skill has no links.github'. Refuted: suite capstone with 3 suiteComponents, all 3 carry pinned blob/ SKILL.md links.github (META.md §2.4). The README link was cleared on purpose in #2613. Same sweep gap as VER-2026-11-108."
+    },
+    {
+      "findingId": "VER-2026-11-110",
+      "targetId": "open-gsd/get-shit-done",
+      "verifier": "independent read-only subagent (seal lane, 2026-12-02; given the files and META.md §2.4 / CLAUDE.md rules, not the expected answer)",
+      "outcome": "refuted",
+      "notes": "[star-bar][P1] Seal-tip sweep: '4★ skill has no links.github'. Refuted: this is gsd-build/get-shit-done after the #2617 rename (VER-2026-11-004, refuted on 2026-11-27); suite capstone with 5 suiteComponents, all 5 carry blob/ SKILL.md links.github. Same sweep gap as VER-2026-11-108."
+    }
+  ],
+  "sweepNotMaterial": "placeholder-bodies at the tip: 180 (184 on 2026-11-27). trailhq/trail-code is trailhq/graft after the #2615 rename and is still a stub (P3, upheld by the same subagent); placeholder-bodies is not a material dimension in the November inputs.",
+  "preview": {
+    "url": "https://gaia-skill-tree.marco-tngsn.workers.dev/",
+    "workflowRun": "https://github.com/gaia-research/gaia-skill-tree/actions/runs/46850572340",
+    "deployedSha": "817f029a804f0d0f9245fc5a4707019b010bc873",
+    "httpParity": {
+      "atUtc": "2026-12-02T09:29:27Z",
+      "matched": 14,
+      "total": 14,
+      "recheckAtUtc": "2026-12-02T09:31:44Z",
+      "recheckMatched": 3,
+      "recheckTotal": 3
+    },
+    "browserCaptures": {
+      "startedAtUtc": "2026-12-02T09:30:06Z",
+      "finishedAtUtc": "2026-12-02T09:31:32Z",
+      "tool": "Ego Browser (live Chromium)",
+      "desktop": "1440x960",
+      "mobile": "390x844, reduced motion",
+      "routes": [
+        "/",
+        "/about",
+        "/evidence/",
+        "/trust/leaderboard/",
+        "/trust/ledger/",
+        "/u/garrytan/",
+        "/u/huggingface/",
+        "/badges/?u=mattpocock&s=grill-me (page and badge output focus)"
+      ]
+    },
+    "limitation": "Sampled preview of exactly 817f029a8 (workflow run 46850572340), not a crawl of every route or asset. The preview slot is shared; byte parity was checked before (14/14, 09:29:27Z) and after (3/3, 09:31:44Z) the browser captures. Captures started at 09:30:06Z, just after the cutoff, against unchanged tip bytes. Preview /about redirects differently from production (recorded 2026-11-28). The 13-D sweep liveness dimension carries the 2026-11-27 link results (link probing off by Lead ruling)."
+  },
+  "activityCheckedAtUtc": {
+    "upstreamUpdates": "2026-12-02T09:27:44Z",
+    "challengerLeads": "2026-12-02T09:27:44Z",
+    "metaFindings": "2026-12-02T09:25:40Z",
+    "intakeQueue": "2026-12-02T09:29:07Z",
+    "issuesAndPrs": "2026-12-02T09:27:44Z",
+    "stewardReceipts": "2026-12-02T09:27:44Z"
+  }
+}

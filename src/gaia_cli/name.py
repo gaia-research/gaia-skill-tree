@@ -104,7 +104,9 @@ def promote_to_named(skill_data, contributor, skill_name, registry_path):
         "## Origin\n"
         "\n"
         f"Implementation by @{contributor} for the \"{skill_data['id']}\" skill bucket. "
-        "Origin is assigned automatically to the bucket's highest-merit implementation.\n"
+        "Origin is assigned automatically to the bucket's highest-merit eligible implementation "
+        "(named, published at 2★ or above; ties all hold it; a bucket with no "
+        "eligible implementation has no Origin).\n"
     )
 
     # Canonical-namespace write: serialize with, and refuse during, a pending

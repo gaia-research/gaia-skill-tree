@@ -201,7 +201,7 @@ def test_support_payload_is_not_discovered_by_capability_scan(tmp_path):
 
 
 def test_pinned_fetch_verifies_skill_and_root_license_hashes(tmp_path, monkeypatch):
-    source_dir = tmp_path / "cache" / "example" / f"skills-{COMMIT}"
+    source_dir = tmp_path / "cache" / "example" / f"skills@{COMMIT[:12]}"
     (source_dir / ".git").mkdir(parents=True)
     skill_dir = source_dir / "skills" / "synthetic-support"
     skill_dir.mkdir(parents=True)
@@ -212,6 +212,7 @@ def test_pinned_fetch_verifies_skill_and_root_license_hashes(tmp_path, monkeypat
         "gaia_cli.support.subprocess.run",
         lambda *_args, **_kwargs: SimpleNamespace(returncode=0, stdout=COMMIT),
     )
+    monkeypatch.setattr("gaia_cli.support.pinnedCacheReady", lambda path, commit: commit == COMMIT)
     pinned = record()
     pinned["source"]["skillSha256"] = hashlib.sha256(b"pinned skill").hexdigest()
 
@@ -358,3 +359,113 @@ def test_named_uninstall_releases_only_its_support_reference(tmp_path, monkeypat
     assert uninstall_skill("example/target") is True
     assert not target.exists()
     assert json.loads(receipt_path.read_text(encoding="utf-8"))["installed"] == []
+
+
+# ---------------------------------------------------------------------------
+# S4-F1: a pre-upgrade named install of a skill that is now a support piece
+# (recorded in .gaia/install-manifest.json under the piece's formerNamedId)
+# is migrated, not refused; any other occupant is refused with a remedy.
+# ---------------------------------------------------------------------------
+
+FORMER = "example/synthetic-support"
+
+
+def stagePayload(tmp_path, monkeypatch, components=None):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+    monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+    write_manifest(tmp_path, [record(formerNamedId=FORMER)] if components is None else components)
+    payload = tmp_path / "source" / "synthetic-support"
+    payload.mkdir(parents=True)
+    (payload / "SKILL.md").write_text("pinned payload\n", encoding="utf-8")
+    (payload / "LICENSE").write_text(LICENSE_TEXT, encoding="utf-8")
+    monkeypatch.setattr("gaia_cli.support._fetch_pinned_source", lambda _record, _cache: (payload, payload / "LICENSE"))
+    return payload
+
+
+def stagePreUpgradeInstall(tmp_path, kind, ownerId=FORMER):
+    """The pre-upgrade named install: a link into a branch cache, or a copied directory."""
+    cacheSkill = tmp_path / "home" / "skills" / "example" / "skills" / "synthetic-support"
+    cacheSkill.mkdir(parents=True)
+    (cacheSkill / "SKILL.md").write_text("old branch content\n", encoding="utf-8")
+    skills = tmp_path / ".agents" / "skills"
+    skills.mkdir(parents=True, exist_ok=True)
+    destination = skills / "synthetic-support"
+    if kind == "link":
+        destination.symlink_to(cacheSkill, target_is_directory=True)
+    else:
+        destination.mkdir()
+        (destination / "SKILL.md").write_text("old copied content\n", encoding="utf-8")
+    save_manifest({"installed": [
+        {"id": ownerId, "localPath": os.path.abspath(str(destination)), "location": "local",
+         "repoUrl": "https://github.com/example/skills.git", "subpath": "skills/synthetic-support"},
+        {"id": "example/unrelated", "localPath": os.path.abspath(str(skills / "unrelated")), "location": "local"},
+    ]})
+    return destination, cacheSkill
+
+
+@pytest.mark.parametrize("kind", ["link", "dir"])
+def test_support_install_migrates_pre_upgrade_named_install(tmp_path, monkeypatch, capsys, kind):
+    stagePayload(tmp_path, monkeypatch)
+    destination, cacheSkill = stagePreUpgradeInstall(tmp_path, kind)
+
+    assert install_support_components("example/target", str(tmp_path)) is True
+
+    assert not destination.is_symlink()
+    assert (destination / ".gaia-support-component").is_file()
+    assert (destination / "SKILL.md").read_text(encoding="utf-8") == "pinned payload\n"
+    # The branch cache the old link pointed into is never deleted through the link.
+    assert (cacheSkill / "SKILL.md").read_text(encoding="utf-8") == "old branch content\n"
+    assert [entry["id"] for entry in load_manifest()["installed"]] == ["example/unrelated"]
+    receipt = json.loads((tmp_path / ".gaia" / "support-install-manifest.json").read_text(encoding="utf-8"))
+    assert [entry["id"] for entry in receipt["installed"]] == ["synthetic-support"]
+    assert not any(name.endswith(".gaia-support-backup") for name in os.listdir(destination.parent))
+    assert f"{FORMER} is now the support piece 'synthetic-support'" in capsys.readouterr().err
+
+
+def test_support_migration_rolls_back_when_receipt_write_fails(tmp_path, monkeypatch, capsys):
+    stagePayload(tmp_path, monkeypatch)
+    destination, cacheSkill = stagePreUpgradeInstall(tmp_path, "link")
+    monkeypatch.setattr("gaia_cli.support._write_receipts", lambda *_args: (_ for _ in ()).throw(OSError("read-only")))
+
+    assert install_support_components("example/target", str(tmp_path)) is False
+    assert destination.is_symlink() and destination.resolve() == cacheSkill.resolve()
+    assert [entry["id"] for entry in load_manifest()["installed"]] == [FORMER, "example/unrelated"]
+
+
+def test_support_install_refuses_other_occupant_with_uninstall_command(tmp_path, monkeypatch, capsys):
+    stagePayload(tmp_path, monkeypatch)
+    destination, cacheSkill = stagePreUpgradeInstall(tmp_path, "link", ownerId="someone/synthetic-support")
+
+    assert install_support_components("example/target", str(tmp_path)) is False
+    err = capsys.readouterr().err
+    assert "gaia skills uninstall someone/synthetic-support" in err
+    assert destination.is_symlink()
+    assert {entry["id"] for entry in load_manifest()["installed"]} == {"someone/synthetic-support", "example/unrelated"}
+
+
+def test_support_install_refuses_unrecorded_occupant_with_remedy(tmp_path, monkeypatch, capsys):
+    stagePayload(tmp_path, monkeypatch)
+    destination = tmp_path / ".agents" / "skills" / "synthetic-support"
+    destination.mkdir(parents=True)
+    (destination / "SKILL.md").write_text("hand-made\n", encoding="utf-8")
+
+    assert install_support_components("example/target", str(tmp_path)) is False
+    err = capsys.readouterr().err
+    assert str(destination) in err and "move or remove" in err
+    assert (destination / "SKILL.md").read_text(encoding="utf-8") == "hand-made\n"
+
+
+def test_suite_install_succeeds_over_migratable_pre_upgrade_copy(tmp_path, monkeypatch):
+    stagePayload(tmp_path, monkeypatch, [record(formerNamedId=FORMER, supports=["example/suite"])])
+    destination, _cacheSkill = stagePreUpgradeInstall(tmp_path, "link")
+    (tmp_path / "registry" / "named-skills.json").write_text(json.dumps({
+        "buckets": {"suite": [{"id": "example/suite", "name": "Suite", "suiteComponents": ["example/member"]}]},
+        "awaitingClassification": [],
+    }), encoding="utf-8")
+    monkeypatch.setattr("gaia_cli.support._load_named_catalog_ids", lambda _path: {"example/suite"})
+    monkeypatch.setattr("gaia_cli.install.install_skill", lambda *_args, **_kwargs: True)
+
+    from gaia_cli.install import install_suite
+    assert install_suite("example/suite", str(tmp_path)) is True
+    assert (destination / ".gaia-support-component").is_file()

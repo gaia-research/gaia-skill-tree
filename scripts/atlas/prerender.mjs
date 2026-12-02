@@ -11,9 +11,9 @@
  * Usage:
  *   node scripts/atlas/prerender.mjs            write
  *   node scripts/atlas/prerender.mjs --check    exit 1 if a page is stale
- *   node scripts/atlas/prerender.mjs --docs DIR [--only SUB] [--data DIR] [--graph FILE]
+ *   node scripts/atlas/prerender.mjs --docs DIR [--only SUB] [--data DIR] [--graph FILE] [--named-index FILE]
  *                                               render a docs tree elsewhere, reading data from DIR;
- *                                               --graph reads graph/gaia.json from FILE instead
+ *                                               --graph and --named-index override the individual inputs
  *
  * Called by scripts/build_docs.py (step "atlas-pages"). It reads only local files:
  * the page's fetch is mapped onto the docs tree and anything else is refused.
@@ -38,6 +38,8 @@ const dataRoot = path.resolve(dataFlag >= 0 ? args[dataFlag + 1] : docs);
 // (registry/gaia.json) rather than the copy a previous build left behind.
 const graphFlag = args.indexOf('--graph');
 const graphFile = graphFlag >= 0 ? path.resolve(args[graphFlag + 1]) : '';
+const namedFlag = args.indexOf('--named-index');
+const namedFile = namedFlag >= 0 ? path.resolve(args[namedFlag + 1]) : '';
 
 // --only DIR renders just that subtree of the docs tree (the profile generator uses it).
 const onlyFlag = args.indexOf('--only');
@@ -63,7 +65,8 @@ function readData(relative) {
   const clean = relative.split('?')[0].replace(/^(\.\.\/)+/, '').replace(/^\//, '');
   if (/^[a-z]+:/i.test(clean) || clean.includes('..')) throw new Error('prerender refuses non-local data: ' + relative);
   if (!jsonCache.has(clean)) {
-    const file = graphFile && clean === 'graph/gaia.json' ? graphFile : path.join(dataRoot, clean);
+    const override = clean === 'graph/gaia.json' ? graphFile : clean === 'graph/named/index.json' ? namedFile : '';
+    const file = override || path.join(dataRoot, clean);
     jsonCache.set(clean, fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null);
   }
   return jsonCache.get(clean);

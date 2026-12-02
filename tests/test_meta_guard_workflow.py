@@ -48,3 +48,12 @@ def test_apex_gate_builds_base_index_before_verifier_signoffs():
     # Verifiers come from the base registry, not the PR's own.
     assert steps[build]["env"]["BASE_SHA"] == "${{ github.event.pull_request.base.sha }}"
     assert 'git worktree add --no-checkout --detach "$BASE_TREE" "$BASE_SHA"' in steps[build]["run"]
+
+
+def test_meta_guard_covers_the_support_manifest():
+    """HOLD-047: registry/support/ is authorized-actor-only, like registry/named/."""
+    doc = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert "registry/support/**" in doc["on"]["pull_request"]["paths"]
+    steps = job("meta-guard")["steps"]
+    run = next(s["run"] for s in steps if "git diff-tree" in s.get("run", ""))
+    assert "|registry/support/)" in run

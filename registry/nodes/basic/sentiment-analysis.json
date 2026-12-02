@@ -15,17 +15,17 @@
       "source": "https://arxiv.org/abs/1810.04805",
       "evaluator": "mbtiongson1",
       "date": "2026-04-28",
-      "notes": "BERT paper — achieves SOTA on SST-2 sentiment benchmark (93.5% accuracy), foundational evidence for LLM-based sentiment analysis. (backfilled — class-to-type migration)",
+      "notes": "BERT paper — achieves benchmark-leading results on SST-2 sentiment benchmark (93.5% accuracy), foundational evidence for LLM-based sentiment analysis. (backfilled — class-to-type migration)",
       "type": "arxiv",
       "trustNumber": 85.0,
-      "grade": "S"
+      "grade": "B"
     },
     {
       "class": "A",
       "source": "https://arxiv.org/abs/2202.03829",
       "evaluator": "pexp13",
       "date": "2026-05-17",
-      "notes": "TimeLMs: Diachronic Language Models from Twitter (Barbieri et al., 2022) — 366 citations; Twitter-RoBERTa SOTA baseline for social-media SA.",
+      "notes": "TimeLMs: Diachronic Language Models from Twitter (Barbieri et al., 2022) — 366 citations; Twitter-RoBERTa benchmark baseline for social-media SA.",
       "type": "arxiv",
       "trustNumber": 85.0,
       "citations": 366,
@@ -108,7 +108,7 @@
   "knownAgents": [],
   "status": "provisional",
   "createdAt": "2026-04-28",
-  "updatedAt": "2026-07-05",
+  "updatedAt": "2026-11-28",
   "version": "1.0.0",
   "timeline": [
     {
@@ -248,6 +248,18 @@
       "action": "evidence_graded",
       "contributor": "unknown",
       "details": "Updated evidence #4 metadata from https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment; changed notes, stars, type"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:31Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #0 from https://arxiv.org/abs/1810.04805; changed grade, notes (grade: S → B)"
+    },
+    {
+      "timestamp": "2026-11-27T20:50:38Z",
+      "action": "evidence_graded",
+      "contributor": "mbtiongson1",
+      "details": "Updated evidence #1 metadata from https://arxiv.org/abs/2202.03829; changed notes"
     }
   ]
 }

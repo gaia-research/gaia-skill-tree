@@ -7,7 +7,7 @@ genericSkillRef: ux-audit
 status: named
 title: The Ten Laws of Sight
 catalogRef: martin-stepanoski-nielsen-heuristics-audit
-level: 1★
+level: 2★
 description: Audits a UI interface against Jakob Nielsen's 10 usability heuristics
   step-by-step, scoring each heuristic, surfacing violations, and producing a prioritized
   remediation report.
@@ -20,7 +20,7 @@ tags:
 - heuristics
 - accessibility
 createdAt: '2026-04-30'
-updatedAt: '2026-11-03'
+updatedAt: '2026-11-24'
 evidence:
 - class: B
   source: https://github.com/mastepanoski/claude-skills/blob/main/skills/nielsen-heuristics-audit/SKILL.md
@@ -158,6 +158,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 31.93 -> 31.93, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-11-24T10:30:38Z'
+  action: rank_up
+  contributor: mbtiongson1
+  details: Calibrated level from 1★ to 2★
 trustMagnitude: 31.93
 overallTrustGrade: C
 apexGateStatus:

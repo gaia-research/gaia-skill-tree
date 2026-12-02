@@ -31,6 +31,19 @@ from gaia_cli.frontmatter import load_yaml_simple, split_frontmatter
 from gaia_cli.registry import named_skills_dir, registry_nodes_dir
 
 
+class MergedSkillMap(dict):
+    """``{id: skillDict}`` plus the registry's suite manifests.
+
+    ``suiteManifests`` maps each manifest capstone to the ids it lists
+    (``gaia_cli.suiteMembership.suiteManifests``). The Trust Magnitude engine
+    reads it to find suite components that only a manifest names (#2601 L4).
+    It is an attribute, not an entry, so every consumer that iterates the map
+    sees exactly the skills it saw before; a plain-dict copy simply drops it.
+    """
+
+    suiteManifests: dict = {}
+
+
 def buildMergedSkillMap(registryPath: str | Path = ".") -> dict[str, dict[str, Any]]:
     """Return {id: skillDict} merging generic nodes with every named skill.
 
@@ -44,7 +57,7 @@ def buildMergedSkillMap(registryPath: str | Path = ".") -> dict[str, dict[str, A
     marks a suite component that must be EXCLUDED from the graded-origin
     count in fusion-recipe Trust Magnitude scoring (`_gradedOriginCount` in
     `trustMagnitude.py` reads it for exactly this). It must NOT be confused
-    with the unrelated, display-only "champion vs variant" UI role that
+    with the unrelated, display-only "origin vs variant" UI role that
     `generateNamedIndex.py::role_for_entry()` injects into its own in-memory
     bucket entries (`entry["role"] = "origin" | "variant"`) to pick which
     named skill a bucket shows first — that UI role is never read from
@@ -62,7 +75,10 @@ def buildMergedSkillMap(registryPath: str | Path = ".") -> dict[str, dict[str, A
     Named entries win over a generic entry on id collision, mirroring
     `generateNamedIndex.py`'s `{**generic_skills_map, **named_skill_map}`.
     """
-    mergedMap: dict[str, dict[str, Any]] = {}
+    from gaia_cli.suiteMembership import suiteManifests
+
+    mergedMap = MergedSkillMap()
+    mergedMap.suiteManifests = suiteManifests(registryPath)
 
     nodesDir = Path(registry_nodes_dir(registryPath))
     if nodesDir.exists():

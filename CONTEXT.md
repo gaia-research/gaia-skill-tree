@@ -45,7 +45,7 @@ _Avoid_: composite skill, compound skill, extra skill (post-Yggdrasil II).
 
 ### Taxonomy v6 (Yggdrasil II)
 
-Ratified 2026-07-07 (`founder/handovers/YGGDRASIL_II_RATIFICATION_2026-07-07.md`). Splits the single legacy `type` axis into two orthogonal axes.
+Ratified 2026-07-07 (`founder/handovers/archive/YGGDRASIL_II_RATIFICATION_2026-07-07.md`). Splits the single legacy `type` axis into two orthogonal axes.
 
 **Type axis** (structural — starless only):
 Values: `basic` (0 prerequisites) or `fusion` (≥1 prerequisite). Lives on starless nodes only. **Named skills have no `type` field** — they inherit via `genericSkillRef` walk (**Option D**). Simplifies both axes: starless is purely structural, named is purely progression.
@@ -194,8 +194,11 @@ A canonical skill that has been claimed by a real contributor with Class C evide
 _Avoid_: claimed skill, owned skill.
 
 **Origin Contributor**:
-The contributor whose qualified Named Skill holds current Origin in a generic bucket. Origin is **automatic** (founder rulings 2026-10-30, `META.md` §4.1): the build derives it from merit — highest published level, then Trust Magnitude — never from chronology and never by hand (`gaia dev update-named --origin` refuses). Every contender tied at the top merit holds Origin; there is no star floor (a 1★ skill can hold it), and frozen skills compete with their locked Trust Magnitude and grade. A challenge alone never transfers or vacates Origin; it moves only when the merit inputs (evidence, level) change. Historical attribution remains permanent as **source attribution**: frontmatter `origin` is historical, non-authoritative attribution of where a skill came from, and builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
+The contributor whose qualified Named Skill holds current Origin in a generic bucket. Origin is **automatic** (`META.md` §4.1): only Named Skills published at **2★+** compete, by published level then Trust Magnitude, never by chronology or by hand (`gaia dev update-named --origin` refuses). Every eligible contender tied at the top holds Origin; if none qualifies the bucket has no Origin. Frozen skills use their stored level and locked Trust Magnitude and grade without bypassing eligibility. A challenge alone never transfers or vacates Origin; eligibility or merit must change. Historical attribution remains permanent as **source attribution**: frontmatter `origin` is historical, non-authoritative attribution of where a skill came from, and builds never rewrite it to assign current Origin. No change log of past Origin holders is kept.
 _Avoid_: owner, author, creator.
+
+**Support Skill**:
+A skill that exists to support other skills (for example an installer, setup or framework-upgrade helper). It is not a Named Skill and holds no rank: it is an unranked **support piece** in `registry/support/components.json`, pinned to a commit, that must name at least one registered skill it supports, or it is removed (`META.md` §4.1, founder rulings 2026-11-30 and 2026-12-01, #2527 HOLD-047). It installs with the skill it supports and never competes for Origin. Written only by `gaia dev support migrate|add|rm`; `gaia dev support list` lists them. The earlier `supportSkill: true` mark on Named Skills is retired.
 
 **Named Contributors**:
 The collective noun for contributors who hold one or more Named Skills — used as a page-level heading (e.g. on the Hunter's Atlas) and in product copy when referring to the cohort. Per-skill attribution remains **Origin Contributor**; one Origin Contributor per skill, many Named Contributors across the registry.

@@ -1,0 +1,240 @@
+{
+  "userId": "open-gsd",
+  "updatedAt": "2026-12-02",
+  "unlockedSkills": [
+    {
+      "skillId": "open-gsd/get-shit-done",
+      "level": "4★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:53:12Z",
+          "source": "promotion"
+        },
+        {
+          "level": "4★",
+          "achievedAt": "2026-07-02T21:34:10Z",
+          "source": "promotion"
+        },
+        {
+          "level": "4★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-16T00:00:01Z",
+          "source": "demote"
+        },
+        {
+          "level": "4★",
+          "achievedAt": "2026-07-30T22:37:20Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-31T00:00:01Z",
+          "source": "demote"
+        },
+        {
+          "level": "4★",
+          "achievedAt": "2026-07-31T00:00:02Z",
+          "source": "promotion"
+        }
+      ]
+    },
+    {
+      "skillId": "open-gsd/gsd-discuss-phase",
+      "level": "2★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:52:54Z",
+          "source": "promotion"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:53:06Z",
+          "source": "demote"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-02T21:34:07Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-11-08T09:26:44Z",
+          "source": "demote"
+        }
+      ]
+    },
+    {
+      "skillId": "open-gsd/gsd-execute-phase",
+      "level": "2★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:53:09Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-02T21:34:09Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-11-08T09:26:51Z",
+          "source": "demote"
+        }
+      ]
+    },
+    {
+      "skillId": "open-gsd/gsd-plan-phase",
+      "level": "2★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:53:07Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-02T21:34:08Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-11-08T09:27:00Z",
+          "source": "demote"
+        }
+      ]
+    },
+    {
+      "skillId": "open-gsd/gsd-ship",
+      "level": "2★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "2★",
+          "achievedAt": "2026-07-02T20:53:11Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-02T21:34:10Z",
+          "source": "promotion"
+        },
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        },
+        {
+          "level": "2★",
+          "achievedAt": "2026-11-08T09:27:10Z",
+          "source": "demote"
+        }
+      ]
+    },
+    {
+      "skillId": "open-gsd/gsd-verify-work",
+      "level": "3★",
+      "unlockedAt": "2026-07-03T00:00:00Z",
+      "unlockedIn": "gsd-build/gaia-skill-tree",
+      "combinedFrom": [],
+      "levelHistory": [
+        {
+          "level": "3★",
+          "achievedAt": "2026-07-03T00:00:00Z",
+          "source": "promotion"
+        }
+      ]
+    }
+  ],
+  "pendingCombinations": [],
+  "stats": {
+    "totalUnlocked": 6,
+    "deepestLineage": 1
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/get-shit-done",
+      "previousValue": "4★",
+      "newValue": "4★",
+      "details": "Renamed from gsd-build/get-shit-done to open-gsd/get-shit-done; the unlock moved from skill-trees/gsd-build/"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/gsd-discuss-phase",
+      "previousValue": "2★",
+      "newValue": "2★",
+      "details": "Renamed from gsd-build/gsd-discuss-phase to open-gsd/gsd-discuss-phase; the unlock moved from skill-trees/gsd-build/"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/gsd-execute-phase",
+      "previousValue": "2★",
+      "newValue": "2★",
+      "details": "Renamed from gsd-build/gsd-execute-phase to open-gsd/gsd-execute-phase; the unlock moved from skill-trees/gsd-build/"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/gsd-plan-phase",
+      "previousValue": "2★",
+      "newValue": "2★",
+      "details": "Renamed from gsd-build/gsd-plan-phase to open-gsd/gsd-plan-phase; the unlock moved from skill-trees/gsd-build/"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/gsd-ship",
+      "previousValue": "2★",
+      "newValue": "2★",
+      "details": "Renamed from gsd-build/gsd-ship to open-gsd/gsd-ship; the unlock moved from skill-trees/gsd-build/"
+    },
+    {
+      "timestamp": "2026-12-02T05:23:37Z",
+      "action": "rename",
+      "skillId": "open-gsd/gsd-verify-work",
+      "previousValue": "3★",
+      "newValue": "3★",
+      "details": "Renamed from gsd-build/gsd-verify-work to open-gsd/gsd-verify-work; the unlock moved from skill-trees/gsd-build/"
+    }
+  ]
+}

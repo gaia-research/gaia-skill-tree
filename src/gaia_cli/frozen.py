@@ -27,13 +27,14 @@ Every batch tool that skips frozen skills must call :func:`frozenIds` or
 from __future__ import annotations
 
 import math
-from typing import Iterable, Optional
+from typing import Iterable, Mapping, Optional
 
 
 _VALID_GRADES = frozenset({"S", "A", "B", "C", "ungraded"})
 
 
-def _hasUpstreamDeprecated(meta: dict) -> bool:
+def hasUpstreamDeprecated(meta: dict) -> bool:
+    """Whether a timeline records the upstream deprecation lifecycle event."""
     timeline = meta.get("timeline")
     if not isinstance(timeline, list):
         return False
@@ -46,19 +47,40 @@ def isSelfFrozen(meta: dict) -> bool:
         return False
     if meta.get("frozen") is True or meta.get("frozenAt"):
         return True
-    if not _hasUpstreamDeprecated(meta):
+    if not hasUpstreamDeprecated(meta):
         return False
     activeCapstone = bool(meta.get("suiteComponents")) and meta.get("installable") is not False
     return not activeCapstone
 
 
-def frozenIds(metas: Iterable[dict]) -> set[str]:
-    """Return the ids of every frozen skill among ``metas`` (self or via a frozen suite)."""
+def frozenIds(
+    metas: Iterable[dict], *, extraComponents: Optional[Mapping[str, Iterable[str]]] = None,
+) -> set[str]:
+    """Resolve frozen closure; optional manifest edges never change self-freeze detection."""
     byId: dict[str, dict] = {}
     for meta in metas:
         if isinstance(meta, dict) and meta.get("id"):
             byId[meta["id"]] = meta
     frozen = {sid for sid, meta in byId.items() if isSelfFrozen(meta)}
+    extra = {sid: tuple(components) for sid, components in (extraComponents or {}).items()}
+
+    def edges(sid: str) -> tuple:
+        stored = byId[sid].get("suiteComponents") or () if sid in byId else ()
+        return (*stored, *extra.get(sid, ()))
+
+    def reached(start: str) -> set[str]:
+        # Walk stored and manifest edges, passing through ids with no named record.
+        seen: set[str] = set()
+        stack = list(edges(start))
+        while stack:
+            component = stack.pop()
+            if not isinstance(component, str) or component in seen or component == start:
+                continue
+            seen.add(component)
+            if component not in byId:
+                stack.extend(edges(component))
+        return seen
+
     changed = True
     while changed:
         changed = False
@@ -69,11 +91,71 @@ def frozenIds(metas: Iterable[dict]) -> set[str]:
                 frozen.add(sid)
                 changed = True
         for sid in list(frozen):
-            for component in byId.get(sid, {}).get("suiteComponents") or []:
-                if isinstance(component, str) and component in byId and component not in frozen:
+            for component in reached(sid):
+                if component in byId and component not in frozen:
                     frozen.add(component)
                     changed = True
     return frozen
+
+
+def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
+    """Parent-to-child edges the suite manifests under ``registry/suites/`` declare.
+
+    A manifest owner (its path, ``id`` and ``capstone``) holds every id it lists:
+    standalones, components, nested fusions and their members; a nested fusion
+    holds its members. These edges let frozen custody reach a member that only a
+    manifest names (no ``suiteComponents`` or ``suiteRef`` on a named record yet).
+    Unreadable manifests add no edges; edges only ever add frozen ids.
+    """
+    import json
+    from pathlib import Path
+
+    from gaia_cli.registry import registry_dir
+
+    def items(value):
+        return value if isinstance(value, list) else ()
+
+    edges: dict[str, set[str]] = {}
+    suitesDir = Path(registry_dir(registryPath)) / "suites"
+    if not suitesDir.is_dir():
+        return edges
+    for manifest in sorted(suitesDir.rglob("*.json")):
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        owners = {manifest.relative_to(suitesDir).with_suffix("").as_posix()}
+        owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
+        listed: set[str] = set()
+        for key in ("standalones", "components"):
+            listed |= {item for item in items(data.get(key)) if isinstance(item, str)}
+        for group in items(data.get("suites")):
+            if not isinstance(group, dict):
+                continue
+            members = {item for item in items(group.get("members")) if isinstance(item, str)}
+            listed |= members
+            fusion = group.get("fusion")
+            if isinstance(fusion, str):
+                listed.add(fusion)
+                edges.setdefault(fusion, set()).update(members)
+        for owner in owners:
+            edges.setdefault(owner, set()).update(listed - {owner})
+    return edges
+
+
+def registryFrozenIds(metas: Iterable[dict], registryPath=None) -> set[str]:
+    """:func:`frozenIds` with the registry's manifest custody edges (S1-F2).
+
+    The one frozen set for every consumer that reads a registry: mutation
+    preflights (including ``gaia dev freeze``), Origin derivation, the scoring
+    projections, ``trust_appraise`` and the TM consistency gate. With no
+    ``registryPath`` it is exactly :func:`frozenIds`. Manifest edges only add
+    custody, so the result is always a superset of ``frozenIds(metas)``.
+    """
+    edges = manifestCustodyEdges(registryPath) if registryPath is not None else None
+    return frozenIds(metas, extraComponents=edges)
 
 
 def isFrozen(meta: dict, allMetas: Optional[Iterable[dict]] = None) -> bool:

@@ -11,8 +11,8 @@ Runs 13 parallel/concurrent audit dimensions:
   7. installability     — 3★+ non-suite skills with installable: false or missing install
   8. placeholder-bodies — named skills with stub ## Installation only
   9. testuser-timelines — testuser mock fixtures in timelines/evaluators
- 10. champion-cluster   — derived Champion (rank, Origin, id) has lower Trust Magnitude
-                           than another implementation of the same generic (META §6.1)
+ 10. origin-cluster     — the bucket's first entry (Origin, rank, id; META §6.1) has lower
+                           Trust Magnitude than another implementation of the same generic
  11. unique-isolation   — unique branch validation
  12. grade-mismatch     — evidence row declared grade vs calculated score
  13. product-attribution — named skill body documents a specific third-party
@@ -132,26 +132,33 @@ def is_skill_frozen(data: dict) -> bool:
         return data.get("id") in _FROZEN_IDS
     return isSelfFrozen(data)
 
-def championClusterFindings(named, tmById=None):
-    """Champion review findings for multi-implementation generics (META §6.1).
+def originClusterFindings(named, tmById=None, gradeById=None):
+    """Origin-ordering review findings for multi-implementation generics (META §6.1).
 
-    Champion is DERIVED, never stored: ``registry/nodes/**`` carries no
-    ``champion`` field and the old "no Champion designated" check flagged every
-    multi-child cluster (ADJ-180 / F73). The Champion of a generic is the first
-    entry of its named bucket under ``generateNamedIndex.championSortKey``
-    (rank descending, Origin first, id), over ``status: named`` skills.
+    The featured implementation is DERIVED, never stored: ``registry/nodes/**``
+    carries no such field and the old "none designated" check flagged every
+    multi-child cluster (ADJ-180 / F73). The featured implementation of a generic
+    is the first entry of its named bucket under
+    ``generateNamedIndex.originFirstSortKey`` (Origin first, then rank descending,
+    id), over ``status: named`` skills: its first-listed implementation.
 
-    A cluster is only flagged when that derived Champion's Trust Magnitude is
-    LOWER than another implementation's, i.e. the display ordering disagrees
-    with META §6.1's "highest trust" definition. The finding is a review item
-    (rank / Origin ordering), not a missing field: never write a champion
-    field into registry/nodes (programmatic-first policy).
+    A cluster is only flagged when that first-listed implementation's Trust
+    Magnitude is LOWER than another implementation's. A
+    finding means rank outweighs a higher Trust Magnitude in the display order.
+    It is a review item (rank / Origin ordering), not a missing field: never
+    write an ordering field into registry/nodes (programmatic-first policy).
 
-    ``tmById`` maps named skill id -> Trust Magnitude. When omitted it is
-    recomputed live with the Trust Magnitude engine over the merged registry
-    map; if the engine is unavailable no cluster is flagged.
+    ``tmById`` and ``gradeById`` map named skill id -> live Trust Magnitude and
+    live Overall Trust Grade. An omitted map is recomputed with the Trust
+    Magnitude engine over the merged registry map, exactly as
+    ``gaia_cli.origin.contenderMerit`` does, so the published level and Origin
+    eligibility here match ``origin.py`` and the named index. The stored
+    ``overallTrustGrade`` cache is never read: a stale or missing cache would
+    pick a different Origin. Frozen skills use their locked TM and grade. If the
+    engine is unavailable no cluster is flagged.
     """
-    from generateNamedIndex import championSortKey
+    from generateNamedIndex import originFirstSortKey
+    from gaia_cli.frozen import frozenLock, registryFrozenIds, requireFrozenLocks
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
 
     clusters = collections.defaultdict(list)
@@ -164,53 +171,70 @@ def championClusterFindings(named, tmById=None):
     if not clusters:
         return []
 
-    if tmById is None:
+    metas = [item["meta"] for item in named.values()]
+    frozen = registryFrozenIds(metas, REPO_ROOT)
+    requireFrozenLocks(metas, frozen)
+
+    if tmById is None or gradeById is None:
         try:
             from gaia_cli.registryMaps import buildMergedSkillMap
-            from gaia_cli.trustMagnitude import computeTrustMagnitude
+            from gaia_cli.trustMagnitude import computeOverallTrustGradeFromSkill, computeTrustMagnitude
             merged = buildMergedSkillMap(REPO_ROOT)
-            tmById = {
-                meta["id"]: round(float(computeTrustMagnitude(merged.get(meta["id"], meta), merged)), 2)
-                for members in clusters.values() for meta, _ in members
-            }
-        except Exception as exc:  # engine unavailable -> never guess a champion
-            print(f"  champion-cluster skipped: Trust Magnitude unavailable ({exc})")
+            live = [meta for members in clusters.values() for meta, _ in members if meta["id"] not in frozen]
+            if tmById is None:
+                tmById = {
+                    meta["id"]: round(float(computeTrustMagnitude(merged.get(meta["id"], meta), merged)), 2)
+                    for meta in live
+                }
+            if gradeById is None:
+                gradeById = {
+                    meta["id"]: computeOverallTrustGradeFromSkill(merged.get(meta["id"], meta), merged) or "ungraded"
+                    for meta in live
+                }
+        except Exception as exc:  # engine unavailable -> never guess an ordering
+            print(f"  origin-cluster skipped: Trust Magnitude unavailable ({exc})")
             return []
 
     out = []
     for gen in sorted(clusters):
         members = clusters[gen]
 
-        holders = deriveBucketOrigins([
-            {"id": meta["id"],
-             "levelNumber": publishedLevelNumber(meta.get("level"), meta.get("overallTrustGrade")),
-             "tm": tmById.get(meta["id"], 0.0)}
-            for meta, _path in members
-        ])
+        candidates = {}
+        for meta, _path in members:
+            sid = meta["id"]
+            if sid in frozen:
+                tm, grade = frozenLock(meta)  # validated above; do not fall back to live data
+            else:
+                tm, grade = tmById.get(sid, 0.0), gradeById.get(sid) or "ungraded"
+            level = publishedLevelNumber(meta.get("level"), grade, frozen=sid in frozen)
+            candidates[sid] = {"id": sid, "levelNumber": level, "tm": tm}
+        holders = deriveBucketOrigins(candidates.values())
 
         def sortKey(member):
-            entry = {**member[0], "origin": member[0]["id"] in holders}
-            return championSortKey(entry)
+            sid = member[0]["id"]
+            return originFirstSortKey({"id": sid, "level": candidates[sid]["levelNumber"], "origin": sid in holders})
 
-        ordered = sorted(members, key=sortKey)
-        champ, champPath = ordered[0]
-        best = max(members, key=lambda m: (tmById.get(m[0]["id"], 0.0), m[0]["id"]))
-        champTm = tmById.get(champ["id"], 0.0)
-        bestTm = tmById.get(best[0]["id"], 0.0)
-        if champTm < bestTm:
+        def meritTm(member):
+            return candidates[member[0]["id"]]["tm"]
+
+        lead, leadPath = min(members, key=sortKey)
+        best = max(members, key=lambda m: (meritTm(m), m[0]["id"]))
+        leadTm = candidates[lead["id"]]["tm"]
+        bestTm = meritTm(best)
+        if leadTm < bestTm:
             out.append({
                 "target": gen,
                 "priority": "P3",
                 "reason": (
-                    f"Derived Champion '{champ['id']}' ({champ.get('level')}, TM {champTm:.2f}) has lower Trust "
+                    f"First-listed implementation '{lead['id']}' ({lead.get('level')}, TM {leadTm:.2f}) has lower Trust "
                     f"Magnitude than '{best[0]['id']}' ({best[0].get('level')}, TM {bestTm:.2f}) among "
                     f"{len(members)} implementations of '{gen}'"
                 ),
                 "suggestedAction": (
-                    "Review rank / Origin ordering for this bucket (META §6.1). Champion is derived from "
-                    "rank, Origin and id; do not write a champion field into registry/nodes."
+                    "Review rank / Origin ordering for this bucket (META §6.1). The featured implementation "
+                    "is derived from Origin, rank and id; do not write an ordering field into registry/nodes."
                 ),
-                "sources": [champPath, best[1]],
+                "sources": [leadPath, best[1]],
             })
     return out
 
@@ -249,8 +273,8 @@ def run_meta_sweep():
     nodes, named = load_registry()
     print(f"Loaded {len(nodes)} generic nodes and {len(named)} named skills.")
     global _FROZEN_IDS
-    from gaia_cli.frozen import frozenIds
-    _FROZEN_IDS = frozenIds(item["meta"] for item in named.values())
+    from gaia_cli.frozen import registryFrozenIds
+    _FROZEN_IDS = registryFrozenIds((item["meta"] for item in named.values()), REPO_ROOT)
 
     findings = collections.defaultdict(list)
 
@@ -432,10 +456,10 @@ def run_meta_sweep():
                 "sources": [item["path"]],
             })
 
-    # 10. Champion Clusters (META §6.1)
-    print("Dimension 10: Champion Clusters...")
-    for finding in championClusterFindings(named):
-        findings["champion-cluster"].append(finding)
+    # 10. Origin Clusters (META §6.1)
+    print("Dimension 10: Origin Clusters...")
+    for finding in originClusterFindings(named):
+        findings["origin-cluster"].append(finding)
 
     # 11. Unique Isolation (META §1.2)
     print("Dimension 11: Unique Isolation...")
@@ -631,7 +655,7 @@ def get_meta_ref(dim):
         "installability": "§2.4",
         "placeholder-bodies": "§4.1",
         "testuser-timelines": "§5",
-        "champion-cluster": "§6.1",
+        "origin-cluster": "§6.1",
         "unique-isolation": "§1.2",
         "grade-mismatch": "§2.1b/§2.1c",
         "product-attribution": "§2.4",

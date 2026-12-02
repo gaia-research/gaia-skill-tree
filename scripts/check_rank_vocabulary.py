@@ -63,7 +63,7 @@ HARD EXCLUSIONS  (never scanned — see inline comments for each)
   **/*.html                — HTML files; out of scope per task spec
   registry/schema/**       — schema definitions; require coordinated #996 CLI work
   registry/render/**       — generated render artifacts
-  registry/real-skills.*   — generated catalog dump
+  registry/real-skills.*   — curated catalog and its rendered views
   registry/similarity.json — generated similarity index
 
 PRE-EXISTING VIOLATIONS (allowlist — warn, do NOT fail CI)
@@ -218,7 +218,7 @@ ALLOWLIST_PATHS = {
     'registry/named/google-deepmind/alphafold-database-fetch-and-analyze.md',  # #994
     'registry/named/google-deepmind/alphagenome-single-variant-analysis.md',   # #994
     'registry/named/google-deepmind/workflow-skill-creator.md',        # #994
-    'registry/named/gsd-build/get-shit-done.md',                       # #994
+    'registry/named/open-gsd/get-shit-done.md',                        # #994 (renamed from gsd-build/, HOLD-037)
     'registry/named/mattpocock/engineering.md',                        # #994
     'registry/named/mattpocock/productivity.md',                       # #994
     'registry/named/mattpocock/skills.md',                             # #994

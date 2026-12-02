@@ -17,16 +17,16 @@ tags:
 - frontend
 - polishing
 createdAt: '2026-05-14'
-updatedAt: '2026-10-24'
+updatedAt: '2026-11-28'
 evidence:
 - class: B
   source: https://github.com/pbakaus/impeccable
   evaluator: mbtiongson1
   date: '2026-05-14'
-  notes: 'Paul Bakaus /impeccable -- Elite design vocabulary and audit tool with 23
-    specialized polishing commands. (backfilled — class-to-type migration) (CLI gap:
-    commits+contributors not writable via gaia dev evidence)'
-  type: repo
+  notes: 'Paul Bakaus /impeccable -- Specialized design vocabulary and audit tool
+    with 23 specialized polishing commands. (backfilled — class-to-type migration)
+    (CLI gap: commits+contributors not writable via gaia dev evidence)'
+  type: repo-own
   commits: 804
   contributors: 27
   trustNumber: 70.0
@@ -137,6 +137,17 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 169.34 -> 171.27, grade A -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-11-27T20:49:08Z'
+  action: evidence_graded
+  contributor: mbtiongson1
+  details: 'Updated evidence #0 metadata from https://github.com/pbakaus/impeccable;
+    changed notes, type'
+- timestamp: '2026-11-27T20:49:20Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 171.27 -> 171.27, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600; event-driven restamp after gaia dev evidence, recomputation only,
+    star level unchanged; Issue #1642)'
 trustMagnitude: 171.27
 overallTrustGrade: A
 apexGateStatus:
@@ -150,7 +161,7 @@ apexGateStatus:
   systemWideCap: null
 verification:
   firstEvidenceAt: '2026-06-19T09:20:18Z'
-trustMagnitudeInputHash: a184ae8b4a7d800fb7b610672ff93f50d3820c8d37db1804d79f277ca77d040f
+trustMagnitudeInputHash: d67e2ea11a9514e08b856659f0c0c47414946a4ca6363d06b479744b2e95de7b
 ---
 
 ## Overview

@@ -109,7 +109,11 @@ test('live Unique fruit positions are distinct, stable, and grounded in real edg
   const reversed = buildWorldTreeLayout({ ...canonicalGraph,
     skills: canonicalGraph.skills.slice().reverse(), edges: canonicalGraph.edges.slice().reverse() });
   const ids = result.nodes.filter(({ id }) => result.nodeMeta[id].isUnique).map(({ id }) => id);
-  assert.equal(ids.length, 32);
+  // Every capability the canonical graph emits on the Unique branch is a fruit: the count follows
+  // the registry (a skill reaching 4★ Unique adds one), so it is read from the graph, not fixed.
+  const emittedUnique = canonicalGraph.skills.filter((skill) => skill.branch === 'unique').map((skill) => skill.id);
+  assert.ok(emittedUnique.length > 0, 'the canonical graph carries Unique capabilities');
+  assert.deepEqual(ids.slice().sort(), emittedUnique.slice().sort());
   const positions = new Set();
   const loads = new Map();
   ids.forEach((id) => {
@@ -124,7 +128,7 @@ test('live Unique fruit positions are distinct, stable, and grounded in real edg
       assert.ok(loads.get(parent) <= 3);
     }
   });
-  assert.equal(positions.size, 32);
+  assert.equal(positions.size, ids.length, 'every Unique fruit has its own position');
   assert.deepEqual(result.edges, reversed.edges);
 });
 

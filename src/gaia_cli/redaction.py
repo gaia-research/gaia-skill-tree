@@ -75,6 +75,19 @@ def is_redacted(level) -> bool:
     return level_num(level) <= REDACT_AT_OR_BELOW
 
 
+def publicProfileHandles(namedIndex: dict) -> set[str]:
+    """Handles with a publishable skill in the effective named-index snapshot."""
+    from itertools import chain
+
+    groups = namedIndex.get("buckets", {}).values()
+    awaiting = namedIndex.get("awaitingClassification", [])
+    return {
+        entry["contributor"]
+        for entry in chain.from_iterable(chain(groups, (awaiting,)))
+        if entry.get("contributor") and not is_redacted(entry.get("level"))
+    }
+
+
 def redact_handle(handle: str, level, *, block: bool = False) -> str:
     """Return the handle, or its redacted placeholder when ``level`` ≤ 1★.
 
