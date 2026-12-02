@@ -1,6 +1,6 @@
 {
   "$schema": "https://gaiaskilltree.com/schema/graph.schema.json",
-  "generatedAt": "2026-12-02T05:31:50Z",
+  "generatedAt": "2026-12-02T06:11:09Z",
   "meta": {
     "typeLabels": {
       "basic": "Basic",
@@ -515,10 +515,10 @@
         ]
       },
       "branch": "standard",
-      "rank": 3,
-      "rankWord": "Evolved",
+      "rank": 2,
+      "rankWord": "Named",
       "medallion": "◇",
-      "namedMaxLevel": "3★"
+      "namedMaxLevel": "2★"
     },
     {
       "id": "agent-eval",

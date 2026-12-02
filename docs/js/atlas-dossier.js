@@ -93,12 +93,15 @@
   // Availability is reported on its own: an unavailable projection can neither confirm
   // nor deny a challenge, whatever the review records say. Never a standing, and never
   // "contested" unless an admitted, unresolved challenge says so.
-  function challengeLine(result, id, page) {
+  // `join` maps a subject id on a record to the current skill id (renamed ids resolve through
+  // the published aliases; a reused id joins nothing). Without it, ids must match exactly.
+  function challengeLine(result, id, page, join) {
+    const current = typeof join === 'function' ? join : function (subjectId) { return subjectId; };
     const projection = (result && result.projection) || { status: 'unavailable', subjects: [] };
     let subject = null;
-    (projection.subjects || []).forEach(function (s) { if (s.subjectId === id) subject = s; });
+    (projection.subjects || []).forEach(function (s) { if (current(s.subjectId) === id) subject = s; });
     const reviewSet = result && result.reviews;
-    const reviews = ((reviewSet && reviewSet.reviews) || []).filter(function (r) { return r.subjectId === id; });
+    const reviews = ((reviewSet && reviewSet.reviews) || []).filter(function (r) { return current(r.subjectId) === id; });
     const verified = projection.status === 'verified';
     const parts = [];
     if (verified && subject) {
@@ -214,7 +217,7 @@
           })}</div>` : ''}
           <div class="row gap-2 challenge-line">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19L21 5V19L19 21H5L3 19V5Z" fill="none" stroke="var(--ink-3)" stroke-width="1.3"></path></svg>
-            <span class="small" role="status">${state.challenge ? challengeLine(state.challenge, s.id, A.href('challenges')) : html`<b>Challenge record:</b> loading. <a class="link" href="${A.href('challenges')}">All challenges</a>`}</span>
+            <span class="small" role="status">${state.challenge ? challengeLine(state.challenge, s.id, A.href('challenges'), state.reg.reviewSubject) : html`<b>Challenge record:</b> loading. <a class="link" href="${A.href('challenges')}">All challenges</a>`}</span>
           </div>
         </section>
 

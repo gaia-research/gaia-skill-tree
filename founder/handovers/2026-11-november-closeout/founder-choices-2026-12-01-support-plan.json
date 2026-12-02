@@ -1,0 +1,18 @@
+{
+  "plan": {
+    "choice": "option-a",
+    "note": ""
+  },
+  "q-a": {
+    "choice": "remove",
+    "note": ""
+  },
+  "q-b": {
+    "choice": "support",
+    "note": ""
+  },
+  "q-c": {
+    "choice": "this-sprint",
+    "note": ""
+  }
+}

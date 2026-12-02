@@ -256,7 +256,6 @@
           "type": { "type": "string", "enum": ["basic", "extra", "unique", "ultimate"], "description": "Skill tier", "example": "ultimate" },
           "genericSkillRef": { "type": "string", "description": "ID of the canonical generic skill this named skill implements. Omitted when absent. Carried in list responses so clients never fan out to per-skill detail files just to read it.", "example": "founder-mode-orchestration" },
           "suiteComponents": { "type": "array", "items": { "type": "string" }, "description": "Component skill IDs when this skill is a suite capstone. Omitted when absent. Carried in list responses so clients never fan out to per-skill detail files just to read it.", "example": ["garrytan/gstack-ship"] },
-          "supportSkill": { "type": "boolean", "description": "True when curators marked this named skill as a support skill (META.md §4.1): it keeps its rank, Trust Magnitude and grade but can never hold Origin. Omitted when absent (absent means not a support skill). Carried in list responses and on the skill detail record.", "example": true },
           "_links": {
             "type": "object",
             "properties": {
@@ -334,7 +333,7 @@
           "genericSkillRef": { "type": "string", "description": "ID of the canonical generic skill this named skill implements", "example": "founder-mode-orchestration" },
           "description": { "type": "string", "description": "Long-form skill description" },
           "tags": { "type": "array", "items": { "type": "string" }, "description": "Searchable tag keywords" },
-          "origin": { "type": ["boolean", "null"], "description": "True when this skill currently holds the automatic Origin of its generic skill (META.md §4.1), derived at build time and never set by hand. Only named skills published at 2★ or above that are not support skills (`supportSkill`) are eligible; among them the highest published level, then Trust Magnitude, holds it, and ties all hold it. False for every other implementation; a generic skill with no eligible implementation has no Origin holder." },
+          "origin": { "type": ["boolean", "null"], "description": "True when this skill currently holds the automatic Origin of its generic skill (META.md §4.1), derived at build time and never set by hand. Only named skills published at 2★ or above are eligible (support skills are unranked support pieces, not named skills); among them the highest published level, then Trust Magnitude, holds it, and ties all hold it. False for every other implementation; a generic skill with no eligible implementation has no Origin holder." },
           "evidence": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/EvidenceEntry" },

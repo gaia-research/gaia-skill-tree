@@ -173,6 +173,32 @@ def test_failed_rename_rolls_back_the_move_and_the_created_tree(tmp_path, monkey
     assert "every touched file was restored" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("held", ["alice/x-tool", "bob/x-tool"])
+def test_move_refuses_when_the_new_owner_tree_already_holds_the_skill(tmp_path, capsys, held):
+    """Bob's own unlock of the old (or new) id would become a second bob/x-tool: refuse before any write."""
+    root = registryRoot(tmp_path)
+    writeNamed(root, "alice/x-tool")
+    writeTree(root, "alice", ["alice/x-tool"])
+    writeTree(root, "bob", [held])
+    before = stateOf(root)
+    with pytest.raises(SystemExit):
+        meta_rename_command(args(root, "alice/x-tool", "bob/x-tool"))
+    assert stateOf(root) == before
+    err = capsys.readouterr().err
+    assert "skill-trees/bob/skill-tree.json" in err and held in err
+
+
+def test_rename_refuses_when_a_tree_holds_both_the_old_and_the_new_id(tmp_path, capsys):
+    root = registryRoot(tmp_path)
+    writeNamed(root, "alice/x-tool")
+    writeTree(root, "carol", ["alice/x-tool", "alice/y-tool"])
+    before = stateOf(root)
+    with pytest.raises(SystemExit):
+        meta_rename_command(args(root, "alice/x-tool", "alice/y-tool"))
+    assert stateOf(root) == before
+    assert "skill-trees/carol/skill-tree.json" in capsys.readouterr().err
+
+
 def test_frozen_record_still_refuses_before_any_tree_write(tmp_path, capsys):
     root = registryRoot(tmp_path)
     writeNamed(root, "alice/x-tool", frozen=True)
@@ -240,3 +266,25 @@ def test_named_index_without_renames_has_no_alias_key(tmp_path):
     module.write_index({"g": [{"id": "a/b", "genericSkillRef": "g", "level": "2★", "contributor": "a"}]},
                        [], {}, str(out), "2026-12-02")
     assert "aliases" not in json.loads(out.read_text(encoding="utf-8"))
+
+
+def test_reviews_of_a_reused_id_attach_to_neither_record(tmp_path, capsys):
+    """alice/x was renamed to carol/x; an unrelated record now holds alice/x. Reviews filed under
+    alice/x may concern either, so the build withholds them from both and warns."""
+    module = loadGenerator()
+    buckets = {"g": [
+        {"id": "carol/x", "genericSkillRef": "g", "level": "3★", "contributor": "carol", "timeline": [
+            {"action": "rename", "details": "Renamed named skill from alice/x to carol/x"}]},
+        {"id": "alice/x", "genericSkillRef": "g", "level": "2★", "contributor": "alice", "timeline": []},
+    ]}
+    review = {"caseId": "c9", "subjectId": "alice/x", "status": "admission-held"}
+    out = tmp_path / "index.json"
+    module.write_index(buckets, [], {}, str(out), "2026-12-02", challenge_reviews={"alice/x": [review]})
+
+    index = json.loads(out.read_text(encoding="utf-8"))
+    assert all("challengeReviews" not in entry for entry in index["buckets"]["g"])
+    assert index["reusedIds"] == ["alice/x"]
+    assert "aliases" not in index, "a reused id is never an alias"
+    err = capsys.readouterr().err
+    assert "alice/x" in err and "withheld" in err
+

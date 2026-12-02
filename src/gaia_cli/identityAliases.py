@@ -8,8 +8,10 @@ event, i.e. at its current id, so a chain of renames (a -> b -> c) maps both a a
 Records that are frozen, or that hold history under an old id (challenge reviews, published
 links), are never edited: readers join through this map instead.
 
-An old id is dropped from the map when it is a live id (the live record wins) or when two
-records claim it (ambiguous). The map is derived only from canonical timelines, so it is
+An old id is dropped from the map when it is a live id or when two records claim it
+(ambiguous). A live id that is also a rename source is *reused*: a later, unrelated record took
+it. Records filed under a reused id (challenge reviews) may concern either record, so readers
+attach them to neither (`reusedIds`). The map is derived only from canonical timelines, so it is
 deterministic and never set by hand.
 """
 from __future__ import annotations
@@ -41,6 +43,19 @@ def buildAliases(entries: Iterable[Mapping]) -> dict[str, str]:
                 claims.setdefault(old, set()).add(entry["id"])
     return {old: next(iter(owners)) for old, owners in sorted(claims.items())
             if old not in live and len(owners) == 1}
+
+
+def reusedIds(entries: Iterable[Mapping]) -> list[str]:
+    """Live ids that another record's rename events name as its former id. Sorted."""
+    records = [entry for entry in entries if isinstance(entry, Mapping) and isinstance(entry.get("id"), str)]
+    live = {entry["id"] for entry in records}
+    reused = set()
+    for entry in records:
+        for event in entry.get("timeline") or []:
+            old = renamedFrom(event)
+            if old and old != entry["id"] and old in live:
+                reused.add(old)
+    return sorted(reused)
 
 
 def resolveId(skillId: str, aliases: Mapping[str, str]) -> str:
