@@ -13,14 +13,10 @@ from pathlib import Path
 
 import pytest
 
+import scripts.jev_ci_budget as ciGate
 from scripts.jev_ci_budget import (
-    LOCAL_DEFAULT_CAP_USD,
     MAX_CALLS_PER_RUN,
     MAX_MONTHLY_RUNS,
-    MONTHLY_CI_CAP_USD,
-    PER_RUN_LIMIT_USD,
-    RESERVATION_USD_PER_CALL,
-    UNUSED_BUFFER_USD,
     evaluate_ci_budget,
 )
 
@@ -36,13 +32,19 @@ def _make_run(run_id: int, created_at: str, attempt: int = 1) -> dict:
     }
 
 
-def test_budget_constants_math():
-    """Verify budget math invariants: $3.60 CI + $0.50 local + $0.90 buffer = $5.00 envelope."""
-    ci_calc = MAX_MONTHLY_RUNS * MAX_CALLS_PER_RUN * RESERVATION_USD_PER_CALL
-    assert round(ci_calc, 2) == round(MONTHLY_CI_CAP_USD, 2)
-    assert round(PER_RUN_LIMIT_USD, 4) == round(MAX_CALLS_PER_RUN * RESERVATION_USD_PER_CALL, 4)
-    total_envelope = MONTHLY_CI_CAP_USD + LOCAL_DEFAULT_CAP_USD + UNUSED_BUFFER_USD
-    assert round(total_envelope, 2) == 5.00
+def test_runaway_ceilings_without_dollar_envelope():
+    """DEF-3: the gate keeps count-based runaway ceilings and carries no dollar envelope."""
+    assert MAX_MONTHLY_RUNS == 60
+    assert MAX_CALLS_PER_RUN == 20
+    for removed in (
+        "MONTHLY_CI_CAP_USD",
+        "LOCAL_DEFAULT_CAP_USD",
+        "UNUSED_BUFFER_USD",
+        "PER_RUN_LIMIT_USD",
+        "RESERVATION_USD_PER_CALL",
+    ):
+        assert not hasattr(ciGate, removed), removed
+    assert "$5" not in (ciGate.__doc__ or "")
 
 
 def test_approved_run():
@@ -69,9 +71,8 @@ def test_approved_run():
     assert res["month"] == "2026-10"
     assert res["monthly_runs_count"] == 10
     assert res["max_monthly_runs"] == 60
-    assert res["per_run_limit_usd"] == 0.06
     assert res["max_calls_per_run"] == 20
-    assert res["estimated_spent_usd"] == 0.60
+    assert not [key for key in res if key.endswith("_usd")]
     assert len(res["limitations"]) >= 2
 
 
@@ -223,7 +224,7 @@ def test_cli_execution_with_fixture(tmp_path: Path):
     assert "allowed=true" in output_content
     assert "reason=budget_approved" in output_content
     assert "month=2026-10" in output_content
-    assert "per_run_limit_usd=0.06" in output_content
+    assert "usd" not in output_content
     assert "max_calls=20" in output_content
 
 

@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """
-jev_ci_budget.py — GitHub Actions run-history budget gate for Jev advisory CI lane.
+jev_ci_budget.py — GitHub Actions run-history ceiling for the Jev advisory CI lane.
 
-Enforces a conservative monthly run ceiling using GitHub Actions workflow run
-history (NOT cache) as the spending ledger. Fails closed on API errors,
-malformed payloads, missing current runs, created-month mismatches, or run attempts > 1.
+This is a runaway guard, not a spending cap. Whether CI uses Jev at all is one
+switch: the GAIA_JEV_ENABLED repository variable for scheduled runs, or the
+`live` input for a manual run. There is no monthly dollar envelope (founder
+ruling 2026-11-30, DEF-3: "use jev or dont"). This gate only stops a dispatch
+or rerun loop from making unbounded live calls:
 
-Budget math:
-  <=60 runs/month * <=20 calls/run * $0.003 reservation/call = $3.60/month CI ceiling.
-  Local default envelope: $0.50/month.
-  Unallocated buffer: $0.90 of the $5.00/month provider envelope.
-  Per approved run: --monthly-limit-usd 0.06 --max-calls 20.
+  - Run ceiling: once this workflow has more than MAX_MONTHLY_RUNS (60) runs in
+    the current UTC month, counted from GitHub Actions run history (NOT
+    cache), later runs take the dry-run route. The weekly schedule uses about 5.
+  - Per-run call ceiling: MAX_CALLS_PER_RUN (20) Jev calls per run, enforced by
+    the runner's --max-calls flag.
+  - Reruns (run_attempt > 1) never call Jev live, so a rerun loop cannot get
+    around the run count.
+
+Fails closed (the run takes the normal dry-run route) on API errors, malformed
+payloads, missing current runs, created-month mismatches, or run attempts > 1.
 
 Limitations:
-  - External shared account usage outside this workflow cannot be tracked by run history.
-  - Deletion of GitHub Actions run history would bypass this count; require provider-side caps.
+  - Deleting GitHub Actions run history resets the run count; keep repository
+    administrative permissions strict.
 """
 
 from __future__ import annotations
@@ -33,11 +40,6 @@ from typing import Any, Dict, Optional, Union
 
 MAX_MONTHLY_RUNS = 60
 MAX_CALLS_PER_RUN = 20
-RESERVATION_USD_PER_CALL = 0.003
-MONTHLY_CI_CAP_USD = 3.60
-LOCAL_DEFAULT_CAP_USD = 0.50
-UNUSED_BUFFER_USD = 0.90
-PER_RUN_LIMIT_USD = 0.06
 DEFAULT_WORKFLOW = "jev-advisory.yml"
 
 
@@ -49,7 +51,7 @@ def evaluate_ci_budget(
     max_monthly_runs: int = MAX_MONTHLY_RUNS,
 ) -> Dict[str, Any]:
     """
-    Evaluate whether the current CI run is authorized to make paid Jev calls.
+    Evaluate whether the current CI run is under the run ceiling for live Jev calls.
     Fails closed on any unexpected, missing, or mismatched data.
     """
     # 0. Validate cap: must be a positive integer, hard-capped at MAX_MONTHLY_RUNS (60)
@@ -73,7 +75,7 @@ def evaluate_ci_budget(
             "reason": "invalid_cap",
             "message": f"Cap max_monthly_runs ({cap_int}) must be positive.",
         }
-    # Enforce hard ceiling of MAX_MONTHLY_RUNS (60); never relax budget beyond 60
+    # Enforce hard ceiling of MAX_MONTHLY_RUNS (60); never relax the run ceiling beyond 60
     effective_cap = min(cap_int, MAX_MONTHLY_RUNS)
 
     # 1. Parse run_attempt — fail closed if not first attempt (no paid reruns)
@@ -104,7 +106,7 @@ def evaluate_ci_budget(
         return {
             "allowed": False,
             "reason": "missing_run_id",
-            "message": "Current run ID is required for CI budget validation.",
+            "message": "Current run ID is required for CI run-ceiling validation.",
         }
     if isinstance(current_run_id, bool):
         return {
@@ -283,8 +285,7 @@ def evaluate_ci_budget(
             ),
         }
 
-    # 9. Approved
-    estimated_spent = round(total_count * PER_RUN_LIMIT_USD, 4)
+    # 9. Approved (reason code kept stable for workflow summaries and tests)
     return {
         "allowed": True,
         "reason": "budget_approved",
@@ -293,17 +294,10 @@ def evaluate_ci_budget(
         "run_attempt": attempt_int,
         "monthly_runs_count": total_count,
         "max_monthly_runs": effective_cap,
-        "per_run_limit_usd": PER_RUN_LIMIT_USD,
         "max_calls_per_run": MAX_CALLS_PER_RUN,
-        "reservation_usd_per_call": RESERVATION_USD_PER_CALL,
-        "monthly_ci_cap_usd": MONTHLY_CI_CAP_USD,
-        "local_default_cap_usd": LOCAL_DEFAULT_CAP_USD,
-        "unused_buffer_usd": UNUSED_BUFFER_USD,
-        "estimated_spent_usd": estimated_spent,
         "limitations": [
-            "Shared account usage outside this workflow is not tracked by run history",
-            "Configure account spend caps if supported by provider rather than assuming dashboard enforcement",
-            "Deletion of GitHub Actions run history would bypass this count; enforce administrative controls",
+            "Run ceiling and per-run call ceiling are runaway guards, not a spending cap",
+            "Deletion of GitHub Actions run history would reset this count; enforce administrative controls",
         ],
     }
 
@@ -403,14 +397,13 @@ def write_github_output(result: Dict[str, Any]) -> None:
             f.write(f"month={result.get('month', '')}\n")
             f.write(f"monthly_runs={result.get('monthly_runs_count', 0)}\n")
             f.write(f"max_calls={result.get('max_calls_per_run', MAX_CALLS_PER_RUN)}\n")
-            f.write(f"per_run_limit_usd={result.get('per_run_limit_usd', PER_RUN_LIMIT_USD)}\n")
     except Exception as exc:
         sys.stderr.write(f"Warning: could not write to GITHUB_OUTPUT: {exc}\n")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check GitHub Actions run history budget gate for Jev advisory lane."
+        description="Check the GitHub Actions run-history ceiling (runaway guard) for the Jev advisory lane."
     )
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "gaia-research/gaia-skill-tree"))
     parser.add_argument("--workflow", default=DEFAULT_WORKFLOW)
@@ -420,7 +413,7 @@ def main() -> int:
     parser.add_argument("--current-time", help="ISO 8601 UTC timestamp for testing month alignment")
     parser.add_argument("--token", default=os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
     parser.add_argument("--max-monthly-runs", type=int, default=MAX_MONTHLY_RUNS)
-    parser.add_argument("--strict", action="store_true", help="Exit 1 if budget check is blocked")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 if the run-ceiling check is blocked")
     parser.add_argument("--json", action="store_true", help="Emit raw JSON evaluation result")
 
     args = parser.parse_args()
@@ -459,7 +452,7 @@ def main() -> int:
     else:
         runs_data = fetch_runs(args.repo, args.workflow, current_time, args.token)
 
-    # Enforce hard ceiling on max_monthly_runs; never relax budget beyond MAX_MONTHLY_RUNS (60)
+    # Enforce hard ceiling on max_monthly_runs; never relax the run ceiling beyond MAX_MONTHLY_RUNS (60)
     if args.max_monthly_runs is not None:
         if args.max_monthly_runs > MAX_MONTHLY_RUNS:
             sys.stderr.write(
@@ -482,15 +475,14 @@ def main() -> int:
         print(json.dumps(result, indent=2))
     else:
         status_label = "ALLOWED" if result["allowed"] else "BLOCKED"
-        print(f"Jev CI Budget Gate: {status_label}")
+        print(f"Jev CI Run Ceiling: {status_label}")
         print(f"Reason: {result['reason']}")
         if "message" in result:
             print(f"Details: {result['message']}")
         if result["allowed"]:
             print(f"Current UTC Month: {result['month']}")
             print(f"Monthly Runs Count: {result['monthly_runs_count']} / {result['max_monthly_runs']}")
-            print(f"Per-Run Limit: ${result['per_run_limit_usd']:.2f} ({result['max_calls_per_run']} calls max)")
-            print(f"Estimated Monthly CI Spent: ${result['estimated_spent_usd']:.4f} / ${result['monthly_ci_cap_usd']:.2f}")
+            print(f"Per-Run Call Ceiling: {result['max_calls_per_run']} calls")
 
     if args.strict and not result["allowed"]:
         return 1

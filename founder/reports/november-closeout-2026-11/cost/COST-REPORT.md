@@ -12,7 +12,7 @@ EPIC #2527, integration PR #2556. Prepared 2026-12-02 by the Lead for the founde
 | Self-check | 36 of 36 independent checks pass (`selfcheck-results.json`). |
 | Independent verification | Two rounds by a separate verifier, each with new parsers written from scratch (`verify/VERIFY-r1.md`, `verify/VERIFY-r2.md`). In round 2 every recount of the agreed stores matched the ledger exactly: the Lead session, all Claude Code, Pi, Antigravity and Codex files. Double counting, prices, time buckets and attribution all checked out. |
 | Open verifier finding | D1 (blocking in round 2): local logs outside the agreed stores hold about 2,035 calls and about 133.5 USD. None of it is campaign-core work. The finding's own fix allows listing them as known uncounted; section 6 does that, by source. The round-3 rebuild that would have added them did not run, because the builder stopped on a usage limit. |
-| Post-merge | Not yet incurred at this snapshot. After the merge the build is rerun with `--merge-at`, and the figures go in section 8. |
+| Post-merge | Rerun after the release with `--merge-at 2026-12-02T20:40:53Z`, snapshot 2026-12-02T23:32:19Z: campaign-core 1,100.72 USD (1,111.77 with the tech-debt lane lead). See section 8. |
 
 ## 2. Classes (whole window, 2026-11-01 to the snapshot)
 
@@ -44,7 +44,7 @@ Periods are assigned per call by its own UTC timestamp. Pre-merge runs from the 
 | Lead session, main | final integration and review | 104 | 212 | 150,770 | 23,184,906 | 562,677 | 19.67 |
 | Lead session, subagents and workflows | final integration and review | 2,184 | 4,378 | 1,876,291 | 372,721,993 | 10,131,494 | 111.51 |
 | **Final integration and review subtotal** (to 13:38:35Z; still running, so a floor) | | **2,288** | 4,590 | 2,027,061 | 395,906,899 | 10,694,171 | **131.18** |
-| Post-merge closeout | | section 8 | | | | | |
+| Post-merge closeout | | 80 (section 8) | 178 | 29,958 | 11,798,094 | 74,372 | 3.55 |
 | **Campaign-core total at the snapshot** | | **16,804** | 35,432,448 | 12,094,274 | 3,133,454,943 | 44,318,707 | **1,039.20** |
 
 The Lead session `4dd5d72e` (main plus its subagents) accounts for 572.72 USD of pre-merge and all 131.18 USD of final integration.
@@ -106,7 +106,25 @@ With these added, adjacent-other-work is about 10.9% higher and the grand total 
 
 ## 8. Post-merge closeout
 
-Added after the #2556 merge: the build rerun with `--merge-at <merge time>`, and the post-merge and final figures with their snapshot time.
+Build rerun after the release: `campaign_cost.py` v1.1 with `--merge-at 2026-12-02T20:40:53Z` (the #2556 merge), snapshot **2026-12-02T23:32:19Z**, same LiteLLM catalog (sha256 `aff7e461…`). Every dollar figure is still a public-rate API equivalent, not a bill.
+
+| Campaign-core period | Calls | Input | Output | Cache read | Cache write | API-eq USD |
+|---|---:|---:|---:|---:|---:|---:|
+| Pre-merge (unchanged) | 14,516 | 35,427,858 | 10,067,213 | 2,737,548,044 | 33,624,536 | 908.01 |
+| Final integration and review, 12:07:01Z to the merge at 20:40:53Z (now closed) | 3,152 | 438,770 | 2,699,610 | 562,241,991 | 13,327,260 | 189.16 |
+| Post-merge closeout, from 20:40:53Z to the snapshot (merge, v10.0.0 and v10.0.1 releases, production checks, DEF-3; still running, so a floor) | 80 | 178 | 29,958 | 11,798,094 | 74,372 | 3.55 |
+| **Campaign-core total at the final snapshot** | **17,748** | **35,866,806** | **12,796,781** | **3,311,588,129** | **47,026,168** | **1,100.72** |
+
+Final integration by component: Lead main session 500 calls (52.28 USD), Lead sub-agents 61 (1.78), Lead workflow agents 2,548 (134.54), Pi reviewer runs in the tech-debt worktrees 43 (0.56). The Lead session `4dd5d72e` now totals 764.87 USD (572.72 pre-merge, 188.60 final integration, 3.55 post-merge).
+
+Usage the build leaves unattributed, attributed here by the Lead from session metadata only (session id, model, working directory, time; no content read):
+
+- **Tech-debt lane lead (campaign-core by role, not in the 1,100.72 above):** Pi session `01a23786`, model `gpt-6.2-sol`, 2026-12-02 16:15 to 17:12 UTC, 284 calls, 11.05 USD API-equivalent. With it, campaign-core is **1,111.77 USD**.
+- **Arbor Full Pipeline session (not campaign-core):** Claude Code session `6b77da16`, 17:13 to 23:17 UTC, 1,279 calls, 138.82 USD. It is the separate Arbor I research campaign (#2660), which shares the checkout.
+
+Whole window at the final snapshot (2026-11-01 to 23:32:19Z): campaign-core 1,100.72; inherited or preparatory 622.27; adjacent other work 1,446.64; unattributed 252.52 (including the two sessions above); unrelated 732.96 (counts only). Total counted 4,155.11 USD across 78,073 calls; harness-logged 570.24 USD (Pi only; never added to the API-equivalent).
+
+Self-check: 46 of 47 pass. The failure, A3 (workstream totals), is a label difference, not missing usage: the 43 Pi reviewer rows above carry an empty workstream in the ledger and are grouped as `(none)` (0.56 USD) in `aggregates.json`. No independent verifier round was run on this rerun; the pre-merge figures it reproduces exactly were verified twice.
 
 ## Files
 

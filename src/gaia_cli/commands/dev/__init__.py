@@ -227,12 +227,12 @@ class DevCommand(Command):
             "--jev",
             choices=("off", "offline", "live"),
             default="off",
-            help="Jev evaluation mode (default: off)",
+            help="Use Jev or not: live = use Jev; off (default) = normal route; offline = cached answers only",
         )
         dev_assess.add_argument(
             "--state-dir",
             default=".gaia/jev",
-            help="State directory for Jev cache, lock, and budget (default: .gaia/jev)",
+            help="State directory for Jev cache, lock, and usage ledger (default: .gaia/jev)",
         )
 
         dev_ratify = dev_sub.add_parser(

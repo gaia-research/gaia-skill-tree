@@ -602,20 +602,59 @@ class TestNativeJevIntegration:
         assert receipt["jevAdvice"]["reason"] == "missing_api_key"
         assert receipt["proposedDisposition"]["value"] == "DEFER"
 
-    def test_native_jev_budget_exceeded_fallback(self, tmp_path, monkeypatch):
+    def test_native_jev_no_monthly_dollar_cap(self, tmp_path, monkeypatch):
+        """DEF-3: `--jev live` is the whole switch; no init step and no dollar cap block it."""
         reg = _make_test_registry(tmp_path)
         state_dir = tmp_path / "jev_state"
         monkeypatch.setenv("TYPESAFE_API_KEY", "synthetic-test-token-123")
 
-        # Set monthly limit smaller than reservation amount (0.003)
-        client = JevClient(state_dir, live=True, maxCalls=2, monthlyLimitUsd=0.001)
-        client.initializeBudget()
+        # A heavily used month and no initializeBudget() call: neither stops live advice.
+        from gaia_cli.jev import _current_utc_month
+        state_dir.mkdir(parents=True)
+        heavy = {"reserved_usd": 500.0, "spent_usd": 5.0, "attempts": 50000, "successes": 50000}
+        (state_dir / "budget.json").write_text(json.dumps({_current_utc_month(): heavy}), encoding="utf-8")
+        client = JevClient(state_dir, live=True, maxCalls=2)
 
+        recorded_calls = []
+
+        def transport(url, headers, body_bytes, timeout):
+            recorded_calls.append(url)
+            return _make_transport_response(body_bytes, choice_map={
+                "target": "graph-traversal", "relation": "narrower", "shape": "single",
+                "transferability": "yes", "distinction": "material", "atomicity": "basic",
+            })
+
+        client.transport = transport
         packet = _make_test_packet()
         receipt = buildAssessment(packet, registryPath=reg, client=client)
 
+        assert len(recorded_calls) == 2
+        assert receipt["jevAdvice"]["status"] == "advisory"
+        assert receipt["jevAdvice"]["reason"] == "ok"
+        # Still advisory only: the receipt proposes, a human L4 decides.
+        assert receipt["proposedDisposition"]["value"] == "MAP_CANDIDATE"
+        assert receipt["proposedDisposition"]["advisoryOnly"] is True
+
+    def test_native_jev_call_ceiling_still_bounds_run(self, tmp_path, monkeypatch):
+        """The per-run call ceiling (runaway guard) is kept: maxCalls=0 falls back to DEFER."""
+        reg = _make_test_registry(tmp_path)
+        state_dir = tmp_path / "jev_state"
+        monkeypatch.setenv("TYPESAFE_API_KEY", "synthetic-test-token-123")
+
+        client = JevClient(state_dir, live=True, maxCalls=0)
+        recorded_calls = []
+
+        def transport(url, headers, body_bytes, timeout):
+            recorded_calls.append(url)
+            return _make_transport_response(body_bytes)
+
+        client.transport = transport
+        packet = _make_test_packet()
+        receipt = buildAssessment(packet, registryPath=reg, client=client)
+
+        assert recorded_calls == []
         assert receipt["jevAdvice"]["status"] == "fallback"
-        assert receipt["jevAdvice"]["reason"] == "budget_exceeded"
+        assert receipt["jevAdvice"]["reason"] == "max_calls_exceeded"
         assert receipt["proposedDisposition"]["value"] == "DEFER"
 
     def test_native_jev_http_failure_fallback(self, tmp_path, monkeypatch):
@@ -787,6 +826,45 @@ class TestAssessCommandCLI:
         with open(packet_path, "r", encoding="utf-8") as f:
             unmodified_packet = json.load(f)
         assert "l4Resolution" not in unmodified_packet
+
+    def test_assess_off_ignores_cache_and_offline_replays_it(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        reg = _make_test_registry(tmp_path)
+        packet = _make_test_packet(candidate_id="alice/graph-tool")
+        packet_path = tmp_path / "packet.json"
+        packet_path.write_text(json.dumps(packet), encoding="utf-8")
+        state_dir = tmp_path / ".gaia" / "jev"
+        monkeypatch.setenv("TYPESAFE_API_KEY", "synthetic-test-token-123")
+
+        choice_map = {
+            "target": "graph-traversal", "relation": "narrower", "shape": "single",
+            "transferability": "yes", "distinction": "material", "atomicity": "basic",
+        }
+        seeder = JevClient(
+            state_dir, live=True, maxCalls=10,
+            transport=lambda url, headers, body, timeout: _make_transport_response(body, choice_map=choice_map),
+        )
+        seeded = buildAssessment(packet, registryPath=reg, client=seeder)
+        assert seeded["jevAdvice"]["status"] == "advisory"
+        monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+
+        def run(mode, name):
+            output = tmp_path / name
+            args = type("Args", (), {
+                "packet_path": str(packet_path), "output": str(output), "jev": mode,
+                "state_dir": str(state_dir), "registry": reg,
+            })()
+            assert assessCommand(args) == 0
+            return json.loads(output.read_text(encoding="utf-8"))
+
+        off = run("off", "off.assessment.json")
+        assert off["jevAdvice"]["status"] == "skipped"
+        assert off["jevAdvice"]["reason"] == "jev_off"
+        assert off["jevAdvice"]["answers"] == {}
+
+        replay = run("offline", "offline.assessment.json")
+        assert replay["jevAdvice"]["status"] == "advisory"
+        assert all(call["cached"] is True for call in replay["jevAdvice"]["calls"])
 
     def test_assess_command_custom_output(self, tmp_path):
         reg = _make_test_registry(tmp_path)

@@ -319,4 +319,4 @@ gh issue list --json number,title,body,labels > /tmp/issues.json
 python scripts/jev_advisory.py --mode issues --input /tmp/issues.json
 ```
 
-The runner provides non-binding duplicate shortlists and advisory P0–P4 priority recommendations. It never labels, comments on, or closes issues. If unauthenticated, ambiguous, or over budget, it generates a bounded handoff packet to `worker-luna`.
+The runner provides non-binding duplicate shortlists and advisory P0–P4 priority recommendations. It never labels, comments on, or closes issues. If Jev is off, unauthenticated, ambiguous, or past its per-run call ceiling, it generates a bounded handoff packet to `worker-luna`.

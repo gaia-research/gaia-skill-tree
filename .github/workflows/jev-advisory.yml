@@ -6,13 +6,20 @@ name: Jev Advisory Lane
 # open issue triage. All execution is read-only sidecar and never mutates registry
 # data or changes decision authority.
 #
+# The switch (founder ruling 2026-11-30, DEF-3: "use jev or dont"):
+# - Scheduled runs use Jev only when the repository variable GAIA_JEV_ENABLED is "true".
+# - A manual run uses Jev only when its `live` input is true.
+# - Otherwise every item takes the normal dry-run fallback route. There is no
+#   monthly dollar cap.
+#
 # Safety invariants:
 # - Default-branch only (main). No PR triggers, no checkout of untrusted refs.
 # - Global serialization (concurrency group independent of ref, cancel-in-progress: false).
-# - Run-history budget gate: monthly ceiling <= 60 runs ($3.60/month CI ceiling).
-# - Reruns (run_attempt > 1) are strictly rejected from paid execution.
-# - TYPESAFE_API_KEY is scoped strictly to paid execution steps.
-# - Offline/dry-run fallback on missing key, exhausted budget, or uncertainty.
+# - Run-history ceiling (runaway guard): more than 60 runs in a UTC month fall back to dry-run.
+# - Per-run call ceiling: --max-calls bounds Jev calls in each advisory step.
+# - Reruns (run_attempt > 1) never make live calls.
+# - TYPESAFE_API_KEY is scoped strictly to live execution steps.
+# - Offline/dry-run fallback on missing key, run ceiling reached, Jev failure, or uncertainty.
 
 on:
   schedule:
@@ -21,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       live:
-        description: "Run live paid Jev calls (requires TYPESAFE_API_KEY and budget clearance)"
+        description: "Use Jev (live calls; needs TYPESAFE_API_KEY). Off = normal dry-run fallback route."
         type: boolean
         default: false
 
@@ -68,7 +75,7 @@ jobs:
           echo "requested_live=$REQUESTED_LIVE" >> "$GITHUB_OUTPUT"
           echo "Requested live mode: $REQUESTED_LIVE"
 
-      - name: Evaluate run-history budget gate
+      - name: Evaluate run-history ceiling
         id: budget
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -97,34 +104,22 @@ jobs:
             if [ -n "$BUDGET_MONTH" ] && [ "$CURRENT_UTC_MONTH" != "$BUDGET_MONTH" ]; then
               echo "execute_live=false" >> "$GITHUB_OUTPUT"
               echo "month_rollover=true" >> "$GITHUB_OUTPUT"
-              echo "Execution mode: DRY-RUN / OFFLINE (cross-midnight month rollover: budget=$BUDGET_MONTH vs current=$CURRENT_UTC_MONTH)"
+              echo "Execution mode: DRY-RUN / OFFLINE (cross-midnight month rollover: ceiling=$BUDGET_MONTH vs current=$CURRENT_UTC_MONTH)"
             else
               echo "execute_live=true" >> "$GITHUB_OUTPUT"
               echo "month_rollover=false" >> "$GITHUB_OUTPUT"
-              echo "Execution mode: LIVE (budget approved for $CURRENT_UTC_MONTH, key present)"
+              echo "Execution mode: LIVE (switch on, under run ceiling for $CURRENT_UTC_MONTH, key present)"
             fi
           else
             echo "execute_live=false" >> "$GITHUB_OUTPUT"
             echo "month_rollover=false" >> "$GITHUB_OUTPUT"
-            echo "Execution mode: DRY-RUN / OFFLINE (requested=$REQUESTED_LIVE, key=$HAS_KEY, budget=$BUDGET_ALLOWED)"
+            echo "Execution mode: DRY-RUN / OFFLINE (switch=$REQUESTED_LIVE, key=$HAS_KEY, run_ceiling=$BUDGET_ALLOWED)"
           fi
 
       - name: Prepare workspace directories
         run: |
           mkdir -p generated-output/jev
           mkdir -p .gaia/jev-ci
-
-      - name: Initialize ephemeral CI budget ledger
-        if: steps.auth.outputs.execute_live == 'true'
-        env:
-          PYTHONPATH: src
-        run: |
-          python scripts/jev_advisory.py \
-            --mode mapping \
-            --init-budget \
-            --state-dir .gaia/jev-ci \
-            --monthly-limit-usd 0.06 \
-            --max-calls 20
 
       - name: Collect open issues for triage advisory
         id: collect_issues
@@ -155,7 +150,6 @@ jobs:
             --collect-repo \
             --output generated-output/jev/mapping-report.json \
             --state-dir .gaia/jev-ci \
-            --monthly-limit-usd 0.06 \
             --max-calls 10 \
             $LIVE_ARG
 
@@ -173,7 +167,6 @@ jobs:
             --input generated-output/jev/open-issues.json \
             --output generated-output/jev/issues-report.json \
             --state-dir .gaia/jev-ci \
-            --monthly-limit-usd 0.06 \
             --max-calls 10 \
             $LIVE_ARG
 
@@ -209,13 +202,13 @@ jobs:
 
           rollover = "${{ steps.auth.outputs.month_rollover }}"
           if rollover == "true":
-              print("⚠️ **Notice:** Cross-midnight UTC month rollover occurred between budget check and execution; safely fell back to dry-run.\n")
+              print("⚠️ **Notice:** Cross-midnight UTC month rollover occurred between run-ceiling check and execution; safely fell back to dry-run.\n")
 
           budget_allowed = "${{ steps.budget.outputs.allowed }}"
           budget_reason = "${{ steps.budget.outputs.reason }}"
           budget_month = "${{ steps.budget.outputs.month }}"
           monthly_runs = "${{ steps.budget.outputs.monthly_runs }}"
-          print(f"**Budget Gate:** `allowed={budget_allowed}`, reason=`{budget_reason}`, month=`{budget_month}`")
+          print(f"**Run Ceiling:** `allowed={budget_allowed}`, reason=`{budget_reason}`, month=`{budget_month}`")
           print(f"**Runs This Month:** `{monthly_runs} / 60`\n")
 
           issues_status = "${{ steps.collect_issues.outputs.status }}"
@@ -252,7 +245,7 @@ jobs:
                       print(f"- **Processed Items:** `{processed}` of `{total_avail}` (overflow: `{overflow}`)")
                       print(f"- **Outcomes:** `{advisory_count}` advisory, `{fallback_count}` fallback to worker-luna")
                       print(f"- **Total Calls:** `{total_calls}`")
-                      print(f"- **Reserved / Estimated USD:** `${total_reserved:.4f}` / `${total_est_cost:.4f}`")
+                      print(f"- **Reserved / Estimated USD (accounting only):** `${total_reserved:.4f}` / `${total_est_cost:.4f}`")
                   except Exception as e:
                       print(f"- Error reading report: {e}")
               else:

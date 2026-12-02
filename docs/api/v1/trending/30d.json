@@ -1,6 +1,6 @@
 {
   "window": "30d",
-  "generatedAt": "2026-12-02T20:42:48Z",
+  "generatedAt": "2026-12-02T22:55:47Z",
   "firstRun": false,
   "skills": [
     {
@@ -116,188 +116,6 @@
       }
     },
     {
-      "id": "cathrynlavery/diagram-design",
-      "name": "diagram-design",
-      "level": "4★",
-      "contributor": "cathrynlavery",
-      "trustMagnitude": 132.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/cathrynlavery/diagram-design.json"
-      }
-    },
-    {
-      "id": "emilkowalski/animate",
-      "name": "animate",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animate.json"
-      }
-    },
-    {
-      "id": "emilkowalski/animate-expo",
-      "name": "animate-expo",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animate-expo.json"
-      }
-    },
-    {
-      "id": "emilkowalski/animation-performance",
-      "name": "animation-performance",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/animation-performance.json"
-      }
-    },
-    {
-      "id": "emilkowalski/break-ui",
-      "name": "break-ui",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/break-ui.json"
-      }
-    },
-    {
-      "id": "emilkowalski/find-animation-opportunities",
-      "name": "find-animation-opportunities",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/find-animation-opportunities.json"
-      }
-    },
-    {
-      "id": "emilkowalski/improve-animations",
-      "name": "improve-animations",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/improve-animations.json"
-      }
-    },
-    {
-      "id": "emilkowalski/mobile-native",
-      "name": "mobile-native",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/mobile-native.json"
-      }
-    },
-    {
-      "id": "emilkowalski/prototype",
-      "name": "prototype",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/prototype.json"
-      }
-    },
-    {
-      "id": "emilkowalski/review-animations",
-      "name": "review-animations",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/review-animations.json"
-      }
-    },
-    {
-      "id": "emilkowalski/write-swift",
-      "name": "write-swift",
-      "level": "4★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/write-swift.json"
-      }
-    },
-    {
-      "id": "anthropics/creating-financial-models",
-      "name": "creating-financial-models",
-      "level": "4★",
-      "contributor": "anthropics",
-      "trustMagnitude": 127.83,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/anthropics/creating-financial-models.json"
-      }
-    },
-    {
-      "id": "zhaoxuya520/reverse-skill",
-      "name": "reverse-skill-router",
-      "level": "4★",
-      "contributor": "zhaoxuya520",
-      "trustMagnitude": 127.37,
-      "overallTrustGrade": "A",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
-      }
-    },
-    {
       "id": "k-dense-ai/pymc",
       "name": "PyMC Prompt Wrapper",
       "level": "3★",
@@ -309,48 +127,6 @@
       "new": true,
       "_links": {
         "self": "/api/v1/skills/k-dense-ai/pymc.json"
-      }
-    },
-    {
-      "id": "theqtcompanyrnd/qt-qml-review",
-      "name": "qt-qml-review",
-      "level": "3★",
-      "contributor": "theqtcompanyrnd",
-      "trustMagnitude": 59.74,
-      "overallTrustGrade": "B",
-      "trendingScore": 60.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/theqtcompanyrnd/qt-qml-review.json"
-      }
-    },
-    {
-      "id": "garrytan/db-repair",
-      "name": "db-repair",
-      "level": "3★",
-      "contributor": "garrytan",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "trendingScore": 59.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/db-repair.json"
-      }
-    },
-    {
-      "id": "garrytan/postgres-adopt",
-      "name": "postgres-adopt",
-      "level": "3★",
-      "contributor": "garrytan",
-      "trustMagnitude": 54.9,
-      "overallTrustGrade": "B",
-      "trendingScore": 59.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/postgres-adopt.json"
       }
     },
     {
@@ -396,6 +172,188 @@
       }
     },
     {
+      "id": "cathrynlavery/diagram-design",
+      "name": "diagram-design",
+      "level": "4★",
+      "contributor": "cathrynlavery",
+      "trustMagnitude": 132.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/cathrynlavery/diagram-design.json"
+      }
+    },
+    {
+      "id": "emilkowalski/animate",
+      "name": "animate",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/animate.json"
+      }
+    },
+    {
+      "id": "emilkowalski/animate-expo",
+      "name": "animate-expo",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/animate-expo.json"
+      }
+    },
+    {
+      "id": "emilkowalski/animation-performance",
+      "name": "animation-performance",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/animation-performance.json"
+      }
+    },
+    {
+      "id": "emilkowalski/break-ui",
+      "name": "break-ui",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/break-ui.json"
+      }
+    },
+    {
+      "id": "emilkowalski/find-animation-opportunities",
+      "name": "find-animation-opportunities",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/find-animation-opportunities.json"
+      }
+    },
+    {
+      "id": "emilkowalski/improve-animations",
+      "name": "improve-animations",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/improve-animations.json"
+      }
+    },
+    {
+      "id": "emilkowalski/mobile-native",
+      "name": "mobile-native",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/mobile-native.json"
+      }
+    },
+    {
+      "id": "emilkowalski/prototype",
+      "name": "prototype",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/prototype.json"
+      }
+    },
+    {
+      "id": "emilkowalski/review-animations",
+      "name": "review-animations",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/review-animations.json"
+      }
+    },
+    {
+      "id": "emilkowalski/write-swift",
+      "name": "write-swift",
+      "level": "4★",
+      "contributor": "emilkowalski",
+      "trustMagnitude": 129.67,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/emilkowalski/write-swift.json"
+      }
+    },
+    {
+      "id": "anthropics/creating-financial-models",
+      "name": "creating-financial-models",
+      "level": "4★",
+      "contributor": "anthropics",
+      "trustMagnitude": 127.83,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/anthropics/creating-financial-models.json"
+      }
+    },
+    {
+      "id": "zhaoxuya520/reverse-skill",
+      "name": "reverse-skill-router",
+      "level": "4★",
+      "contributor": "zhaoxuya520",
+      "trustMagnitude": 127.37,
+      "overallTrustGrade": "A",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/zhaoxuya520/reverse-skill.json"
+      }
+    },
+    {
       "id": "browser-use/browser-harness",
       "name": "Browser Harness",
       "level": "4★",
@@ -407,6 +365,20 @@
       "new": false,
       "_links": {
         "self": "/api/v1/skills/browser-use/browser-harness.json"
+      }
+    },
+    {
+      "id": "theqtcompanyrnd/qt-qml-review",
+      "name": "qt-qml-review",
+      "level": "3★",
+      "contributor": "theqtcompanyrnd",
+      "trustMagnitude": 59.74,
+      "overallTrustGrade": "B",
+      "trendingScore": 50.0,
+      "tmDelta": 0.0,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/theqtcompanyrnd/qt-qml-review.json"
       }
     },
     {
@@ -449,6 +421,34 @@
       "new": false,
       "_links": {
         "self": "/api/v1/skills/obra/test-driven-development.json"
+      }
+    },
+    {
+      "id": "garrytan/db-repair",
+      "name": "db-repair",
+      "level": "3★",
+      "contributor": "garrytan",
+      "trustMagnitude": 54.9,
+      "overallTrustGrade": "B",
+      "trendingScore": 49.86,
+      "tmDelta": -0.1,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/garrytan/db-repair.json"
+      }
+    },
+    {
+      "id": "garrytan/postgres-adopt",
+      "name": "postgres-adopt",
+      "level": "3★",
+      "contributor": "garrytan",
+      "trustMagnitude": 54.9,
+      "overallTrustGrade": "B",
+      "trendingScore": 49.86,
+      "tmDelta": -0.1,
+      "new": false,
+      "_links": {
+        "self": "/api/v1/skills/garrytan/postgres-adopt.json"
       }
     },
     {
@@ -1264,34 +1264,6 @@
       }
     },
     {
-      "id": "emilkowalski/apple-design",
-      "name": "apple-design",
-      "level": "2★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/apple-design.json"
-      }
-    },
-    {
-      "id": "emilkowalski/emil-design-eng",
-      "name": "emil-design-eng",
-      "level": "2★",
-      "contributor": "emilkowalski",
-      "trustMagnitude": 129.67,
-      "overallTrustGrade": "A",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/emilkowalski/emil-design-eng.json"
-      }
-    },
-    {
       "id": "leonxlnx/output-skill",
       "name": "output-skill",
       "level": "3★",
@@ -1304,695 +1276,9 @@
       "_links": {
         "self": "/api/v1/skills/leonxlnx/output-skill.json"
       }
-    },
-    {
-      "id": "aj-geddes/causal-inference",
-      "name": "causal-inference",
-      "level": "2★",
-      "contributor": "aj-geddes",
-      "trustMagnitude": 48.62,
-      "overallTrustGrade": "C",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/aj-geddes/causal-inference.json"
-      }
-    },
-    {
-      "id": "firecrawl/firecrawl-build",
-      "name": "firecrawl-build",
-      "level": "2★",
-      "contributor": "firecrawl",
-      "trustMagnitude": 39.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/firecrawl/firecrawl-build.json"
-      }
-    },
-    {
-      "id": "dralgorhythm/compliance",
-      "name": "compliance",
-      "level": "2★",
-      "contributor": "dralgorhythm",
-      "trustMagnitude": 34.38,
-      "overallTrustGrade": "C",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/dralgorhythm/compliance.json"
-      }
-    },
-    {
-      "id": "omer-metin/synthetic-data",
-      "name": "synthetic-data",
-      "level": "2★",
-      "contributor": "omer-metin",
-      "trustMagnitude": 33.06,
-      "overallTrustGrade": "C",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/omer-metin/synthetic-data.json"
-      }
-    },
-    {
-      "id": "arcmira/find-quotes",
-      "name": "find-quotes",
-      "level": "2★",
-      "contributor": "arcmira",
-      "trustMagnitude": 30.83,
-      "overallTrustGrade": "C",
-      "trendingScore": 10.0,
-      "tmDelta": 0.0,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/arcmira/find-quotes.json"
-      }
-    },
-    {
-      "id": "addy-osmani/debugging-and-error-recovery",
-      "name": "debugging-and-error-recovery",
-      "level": "2★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/debugging-and-error-recovery.json"
-      }
-    },
-    {
-      "id": "addy-osmani/git-workflow-and-versioning",
-      "name": "git-workflow-and-versioning",
-      "level": "2★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/git-workflow-and-versioning.json"
-      }
-    },
-    {
-      "id": "addy-osmani/idea-refine",
-      "name": "idea-refine",
-      "level": "2★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/idea-refine.json"
-      }
-    },
-    {
-      "id": "addy-osmani/interview-me",
-      "name": "interview-me",
-      "level": "2★",
-      "contributor": "addy-osmani",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/addy-osmani/interview-me.json"
-      }
-    },
-    {
-      "id": "garrytan/article-enrichment",
-      "name": "article-enrichment",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/article-enrichment.json"
-      }
-    },
-    {
-      "id": "garrytan/ask-user",
-      "name": "ask-user",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/ask-user.json"
-      }
-    },
-    {
-      "id": "garrytan/brain-ingest-gate",
-      "name": "brain-ingest-gate",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/brain-ingest-gate.json"
-      }
-    },
-    {
-      "id": "garrytan/brain-link-discipline",
-      "name": "brain-link-discipline",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/brain-link-discipline.json"
-      }
-    },
-    {
-      "id": "garrytan/brain-pdf",
-      "name": "brain-pdf",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/brain-pdf.json"
-      }
-    },
-    {
-      "id": "garrytan/brain-taxonomist",
-      "name": "brain-taxonomist",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/brain-taxonomist.json"
-      }
-    },
-    {
-      "id": "garrytan/briefing",
-      "name": "briefing",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/briefing.json"
-      }
-    },
-    {
-      "id": "garrytan/chat-connectors",
-      "name": "chat-connectors",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/chat-connectors.json"
-      }
-    },
-    {
-      "id": "garrytan/citation-fixer",
-      "name": "citation-fixer",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/citation-fixer.json"
-      }
-    },
-    {
-      "id": "garrytan/cold-start",
-      "name": "cold-start",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/cold-start.json"
-      }
-    },
-    {
-      "id": "garrytan/company-brainify",
-      "name": "company-brainify",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/company-brainify.json"
-      }
-    },
-    {
-      "id": "garrytan/correction-pipeline",
-      "name": "correction-pipeline",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/correction-pipeline.json"
-      }
-    },
-    {
-      "id": "garrytan/cron-scheduler",
-      "name": "cron-scheduler",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/cron-scheduler.json"
-      }
-    },
-    {
-      "id": "garrytan/cross-modal-review",
-      "name": "cross-modal-review",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/cross-modal-review.json"
-      }
-    },
-    {
-      "id": "garrytan/daily-task-manager",
-      "name": "daily-task-manager",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/daily-task-manager.json"
-      }
-    },
-    {
-      "id": "garrytan/daily-task-prep",
-      "name": "daily-task-prep",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/daily-task-prep.json"
-      }
-    },
-    {
-      "id": "garrytan/data-loss-gate",
-      "name": "data-loss-gate",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/data-loss-gate.json"
-      }
-    },
-    {
-      "id": "garrytan/eiirp",
-      "name": "eiirp",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/eiirp.json"
-      }
-    },
-    {
-      "id": "garrytan/enrich",
-      "name": "enrich",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/enrich.json"
-      }
-    },
-    {
-      "id": "garrytan/frontmatter-guard",
-      "name": "frontmatter-guard",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/frontmatter-guard.json"
-      }
-    },
-    {
-      "id": "garrytan/google-loops",
-      "name": "google-loops",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/google-loops.json"
-      }
-    },
-    {
-      "id": "garrytan/idea-ingest",
-      "name": "idea-ingest",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/idea-ingest.json"
-      }
-    },
-    {
-      "id": "garrytan/ingest",
-      "name": "ingest",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/ingest.json"
-      }
-    },
-    {
-      "id": "garrytan/mcp-access",
-      "name": "mcp-access",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/mcp-access.json"
-      }
-    },
-    {
-      "id": "garrytan/media-ingest",
-      "name": "media-ingest",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/media-ingest.json"
-      }
-    },
-    {
-      "id": "garrytan/perplexity-research",
-      "name": "perplexity-research",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/perplexity-research.json"
-      }
-    },
-    {
-      "id": "garrytan/publish",
-      "name": "publish",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/publish.json"
-      }
-    },
-    {
-      "id": "garrytan/query",
-      "name": "query",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/query.json"
-      }
-    },
-    {
-      "id": "garrytan/repo-architecture",
-      "name": "repo-architecture",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/repo-architecture.json"
-      }
-    },
-    {
-      "id": "garrytan/reports",
-      "name": "reports",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/reports.json"
-      }
-    },
-    {
-      "id": "garrytan/resolve-before-asking",
-      "name": "resolve-before-asking",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/resolve-before-asking.json"
-      }
-    },
-    {
-      "id": "garrytan/schema-author",
-      "name": "schema-author",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/schema-author.json"
-      }
-    },
-    {
-      "id": "garrytan/schema-unify",
-      "name": "schema-unify",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/schema-unify.json"
-      }
-    },
-    {
-      "id": "garrytan/skill-creator",
-      "name": "skill-creator",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/skill-creator.json"
-      }
-    },
-    {
-      "id": "garrytan/skillpack-harvest",
-      "name": "skillpack-harvest",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/skillpack-harvest.json"
-      }
-    },
-    {
-      "id": "garrytan/smoke-test",
-      "name": "smoke-test",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/smoke-test.json"
-      }
-    },
-    {
-      "id": "garrytan/soul-audit",
-      "name": "soul-audit",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/soul-audit.json"
-      }
-    },
-    {
-      "id": "garrytan/testing",
-      "name": "testing",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/testing.json"
-      }
-    },
-    {
-      "id": "garrytan/voice-note-ingest",
-      "name": "voice-note-ingest",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/voice-note-ingest.json"
-      }
-    },
-    {
-      "id": "garrytan/webhook-transforms",
-      "name": "webhook-transforms",
-      "level": "2★",
-      "contributor": "garrytan",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "trendingScore": 9.86,
-      "tmDelta": -0.1,
-      "new": false,
-      "_links": {
-        "self": "/api/v1/skills/garrytan/webhook-transforms.json"
-      }
     }
   ],
-  "totalTrending": 142,
+  "totalTrending": 91,
   "_links": {
     "self": "/api/v1/trending/30d.json"
   }
