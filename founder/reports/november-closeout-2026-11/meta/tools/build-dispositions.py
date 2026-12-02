@@ -48,7 +48,7 @@ for pr, ref in {
     2607: "c38395ccd", 2596: "d6fd52af3", 2600: "8a74deec1", 2598: "2d937193f", 2612: "a7cdc61ef",
     2609: "248bdd666", 2603: "b86da4b5f", 2616: "3292421ec", 2614: "002a53c4f", 2619: "8440c2324",
     2610: "e2155efb4", 2620: "00e0a48ca", 2617: "5644b1ad7", 2622: "790118aea", 2615: "0bcfde53f",
-    2623: "a61d30f96", 2626: "9fffa47d5",
+    2623: "a61d30f96", 2626: "9fffa47d5", 2630: "4f4bd90d2",
 }.items():
     M[pr] = merge(ref, pr)
 # #2558 landed on main and entered the integration branch with this merge of main.
@@ -298,11 +298,12 @@ add("HOLD-054", "gooseworks/browser-automation-notte", "executed", [phoneRuling(
     execution=[ex(2571, "Frozen at Named 1★ (card said Awakened; canonical record is Named); no relink to nottelabs")],
     verification="in the frozen closure; level 1★",
     dossiers=[DOS + "/p2-meta-relinks.md"])
-add("HOLD-055", "huggingface/huggingface-llm-trainer", "approved-not-executed", [phoneRuling("HOLD-055"), packetRuling("hold055")],
-    execution=[ex(2596, "CLI half only: gaia dev update-named --docs-link (closes #2593)")],
-    verification="NOT DONE at the tip: links.github still https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md (dead), no links.docs, installable not false; not frozen",
-    dossiers=[DOS + "/p2-meta-relinks.md"],
-    notes="Outstanding data step, not founder-gated: update-named --installable false --docs-link https://huggingface.co/spaces/hf-skills/llm-trainer/blob/020f3b46f46f3c8bb4a534ee33076a0b942cbd56/SKILL.md on a review/meta PR (" + CAMP_REF("Lead actions and decisions 2026-12-01 15:12–15:29 PST — after the packet") + ").")
+add("HOLD-055", "huggingface/huggingface-llm-trainer", "executed", [phoneRuling("HOLD-055"), packetRuling("hold055"),
+    {"source": CAMP_REF("Founder answer 2026-12-02 — HOLD-055 Arbor exception (verbatim, question tool)") + " (recorded on docs/november-closeout-campaign at b770ca220; not yet on the integration branch at sourceCommit)", "recordedAt": "2026-12-02", "verbatim": "\"Accept the exception (Recommended)\": \"Merge #2630 as is. The old guidance stays in history, marked behaviour-changed. A new declaration adds little, because the record is now registry-only and can't be installed.\""}],
+    execution=[ex(2596, "CLI half: gaia dev update-named --docs-link (closes #2593)"),
+               ex(2630, "Data step: update-named --installable false --docs-link <pinned Space SKILL.md>; dead links.github dropped by the CLI; level 1★, TM 0.0, grade ungraded unchanged; Arbor pin marked behaviour-changed (founder-accepted exception)")],
+    verification="links.docs = https://huggingface.co/spaces/hf-skills/llm-trainer/blob/020f3b46f46f3c8bb4a534ee33076a0b942cbd56/SKILL.md, no links.github, installable: false; level 1★, TM 0.0; not frozen",
+    dossiers=[DOS + "/p2-meta-relinks.md"])
 for i in ("HOLD-056", "HOLD-057"):
     resolvedEarly(i, 2545)
 add("HOLD-058", "zhaoxuya520/reverse-skill", "no-op", [phoneRuling("HOLD-058")],

@@ -22,14 +22,13 @@ Finding → proposal → approval → applied change → published change. Each 
 
 ## Phase II founder decisions (30 November packet and later rulings)
 
-Counts come from `meta/founder-decisions-2026-11-30-dispositions.json` at integration `cf493d06f`. All 92 items are traced in local git or the record. No item is `unresolved`.
+Counts come from `meta/founder-decisions-2026-11-30-dispositions.json` at integration `c7fe7630c`. All 92 items are traced in local git or the record. No item is `unresolved`.
 
 | Disposition | Count | Items |
 |---|---|---|
-| executed (merge SHA on `dev/november-2026-meta`) | 51 | DEF-1, DEF-4, DEF-6; HOLD-001, 002, 004, 005, 006, 009–020, 022, 023, 027–030, 032–034, 037, 047–054, 056, 057, 059–065, 079, 082, 085, 086 |
+| executed (merge SHA on `dev/november-2026-meta`) | 52 | DEF-1, DEF-4, DEF-6; HOLD-001, 002, 004, 005, 006, 009–020, 022, 023, 027–030, 032–034, 037, 047–057, 059–065, 079, 082, 085, 086 |
 | no-op (no write needed: retain, keep, withdrawn, or dossier only) | 20 | DEF-2, DEF-5; HOLD-003, 007, 008, 021, 024, 025, 026, 031, 035, 036, 038, 040, 041, 043, 044, 046, 058, 067 |
 | founder-gated (stays held) | 20 | DEF-3 (learnings phase, `GAIA_JEV_ENABLED`); HOLD-039, 042, 045, 069–077 (L4 review); HOLD-066 (next L4 page); HOLD-068 (own founder document); HOLD-078, 080, 081 (Steward/security custody); HOLD-083 (#1996 close); HOLD-084 (timeline proposal) |
-| approved, not yet executed | 1 | HOLD-055: the `cli/` half landed (#2596); the `review/meta/` data step (`update-named --installable false --docs-link <pinned Space SKILL.md>`) has not |
 
 DEF-6 has no PR. It was a local git configuration change, seen as the current state on 2026-12-02.
 
