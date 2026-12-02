@@ -160,41 +160,14 @@ def frozenParentSuites(registryPath, namedId: str, named: dict) -> list[str]:
     is resolved with the manifest edges too, which the plain named-record frozen
     set does not see, so a manifest-only frozen parent is still caught.
     """
-    from gaia_cli.frozen import frozenIds, isSelfFrozen
+    from gaia_cli.frozen import frozenIds, manifestCustodyEdges
 
     metas = {sid: meta for sid, (_path, meta) in named.items()}
     parents = {sid for sid, meta in metas.items() if namedId in (meta.get("suiteComponents") or [])}
-    edges: dict[str, set[str]] = {}
-    suitesDir = Path(registry_dir(registryPath)) / "suites"
-    for path in sorted(suitesDir.glob("**/*.json")) if suitesDir.exists() else []:
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        if not isinstance(data, dict):
-            continue
-        owners = {path.relative_to(suitesDir).with_suffix("").as_posix()}
-        owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
-        constituents = set()
-        for key in ("standalones", "components"):
-            constituents |= {item for item in data.get(key) or [] if isinstance(item, str)}
-        for group in data.get("suites") or []:
-            if not isinstance(group, dict):
-                continue
-            members = {item for item in group.get("members") or [] if isinstance(item, str)}
-            constituents |= members
-            fusion = group.get("fusion")
-            if isinstance(fusion, str):
-                edges.setdefault(fusion, set()).update(members)
-                if namedId in members:
-                    parents.add(fusion)
-        for owner in owners:
-            edges.setdefault(owner, set()).update(constituents)
-        if namedId in constituents:
-            parents |= owners
+    edges = manifestCustodyEdges(registryPath)
+    parents.update(owner for owner, children in edges.items() if namedId in children)
     frozen = frozenIds(metas.values(), extraComponents=edges)
-    return sorted(parent for parent in parents
-                  if parent != namedId and (parent in frozen or isSelfFrozen(metas.get(parent, {}))))
+    return sorted((parents & frozen) - {namedId})
 
 
 def unlockedInTrees(registryPath, namedId: str) -> list[tuple[str, Path]]:

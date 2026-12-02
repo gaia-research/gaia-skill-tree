@@ -155,7 +155,7 @@
         {
           "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
           "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
-          "cardVerbatim": "DEF-6 · Repo git identity\nLocal repo identity is still milim-gaia (set during suspension); pushes go as mbtiongson1. Options: founder — switch back to your identity · keep — leave milim-gaia Choice: Note:\nBring back mbtiongson1. Milim-gaia is a bot identity for routine bot account pushes."
+          "cardVerbatim": "DEF-6 · Repo git identity\nLocal repo identity is still milim-gaia [set on 2026-11-28]; pushes go as mbtiongson1. Options: founder — switch back to your identity · keep — leave milim-gaia Choice: Note:\nBring back mbtiongson1. Milim-gaia is a bot identity for routine bot account pushes."
         }
       ],
       "verifiedAtTip": "Local main checkout: git config --local user.name = mbtiongson1, user.email = 153011150+mbtiongson1@users.noreply.github.com (observed 2026-12-02). Local configuration only: no PR, and the time of the switch is not recorded in CAMPAIGN.md.",

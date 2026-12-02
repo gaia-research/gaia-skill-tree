@@ -27,8 +27,8 @@ as needed. No substitution.
   `--admin`; never push to `main`; do not land #2556 or merge #2554.
 - **Never touch a frozen skill**, even if it "needs" recomputation (HOLD-082, DEF-1).
 - **GitHub: one shallow clone per third-party repo, cached. No `gh api` sweeps, no looping
-  `search/code`, no parallel agents hitting GitHub, serial requests only.** The founder's
-  account was suspended on 2026-11-28 for exactly this. Non-GitHub pages (huggingface.co etc.)
+  `search/code`, no parallel agents hitting GitHub, serial requests only.** This is a standing
+  founder rule since 2026-11-28. Non-GitHub pages (huggingface.co etc.)
   may be fetched normally, one at a time.
 - No invented evidence. Every new evidence row has a URL you actually read.
 - Independent review (Terra / `reviewer`) on each PR; the Lead makes the final merge call

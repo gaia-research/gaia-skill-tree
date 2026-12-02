@@ -16,7 +16,7 @@ Read `P2-META.brief.md` first; this update adds to it. Authority: founder, 2026-
 
 ## Custody
 
-The decrypted Steward custody (receipts, proofs, rendered prompts, the pending verifier prompt) is private on this Mac at `~/.gaia-private/steward-2524/recovery-20261128b/restored/` (191 files, all hashes verified). Read it in place when you need evidence. Never copy it, or the key beside it, into Git, a PR, an issue, CI logs or your handoff; cite file names and SHA-256 only.
+The decrypted Steward custody (receipts, proofs, rendered prompts, the pending verifier prompt) is private on the closeout workstation, in a directory outside Git (191 files, all hashes verified). Read it in place when you need evidence. Never copy it, or the key beside it, into Git, a PR, an issue, CI logs or your handoff; cite file names and SHA-256 only.
 
 ## Unchanged
 

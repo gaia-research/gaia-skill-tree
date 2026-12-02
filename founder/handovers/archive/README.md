@@ -9,6 +9,31 @@
 
 Completed handovers, specs, and roadmaps. **Historical record — not live guidance.**
 
+## EPIC 2527 (November 2026 Closeout) — sprint done: 2026-12-02 (merge awaiting founder)
+
+The November 2026 monthly closeout is **recorded and its ledger sealed** (verdict `held`: 20 items are intentionally held for the founder). It is a closeout inside Yggdrasil IV, **not a new Yggdrasil generation**. The rules it settled (Origin needs a Named skill at 2★ or above, support pieces hold no rank, "Champion" retired, the repository-lineage rule) are **folded into the live source of truth** (`../../../META.md` + `../../../CONTEXT.md`). Standalone close-out record: [`EPIC2527_CLOSEOUT_2026-12-02.md`](EPIC2527_CLOSEOUT_2026-12-02.md). The merge of PR #2556 into `main` is the founder's gate and is recorded in that file, not here.
+
+What this archive pass covered (2026-12-02, EPIC 2527 close-out):
+
+- **Cook intake** — the whole `2026-11-14-leonxlnx-cook-intake-2446/` folder (8 entries: `HANDOFF.md`, `status.json`, `FOUNDER-RULING.md`, `L4-REVIEW.md`, `assessment-receipt.json`, `ev-scout-packet.md`, `intake-skills.yml`, `evidence/`), moved with `git mv` from `founder/handovers/2026-11-14-leonxlnx-cook-intake-2446/`. Basenames are unchanged. **Its `HANDOFF.md` and `status.json` are superseded**: they still say "BLOCKED: L4 PENDING" and "awaiting founder calibration decision", but `leonxlnx/cook` reached 4★ (`registry/named/leonxlnx/cook.md`) and PRs #2514 (intake record) and #2519 (badge) merged. `status.json` keeps its own historical path strings unchanged. No file outside the folder cited the old folder path (checked with `git grep`).
+- **Index by marker, not by move** — the November campaign folder and its lane files were not moved. `../2026-11-november-closeout/` is cited by path from 34 other files (462 lines): `META.md`, the Yggdrasil IV ratification, six `registry/named/open-gsd/*.md` records (as `decisionRef`/`approvalRef` anchors) and `registry/named/trailhq/trail-code.md` (in a timeline note), Arbor profiles, generated site data and the sealed ledger. Moving it would need hand edits to registry records and a regeneration, so it stays put permanently and is closed by this marker and by a closeout-state section in its `CAMPAIGN.md`.
+- **`done/` was not used.** It holds older handovers; the only EPIC closeout there is EPIC 780's (June). The convention from EPIC 1002 on is this folder.
+- **Token ledger** — `COST.md` has a new November close-out summary entry. The full campaign cost report is `../../reports/november-closeout-2026-11/cost/COST-REPORT.md`. `founder/COST.md` is not recreated: the cumulative ledger lives here (moved 2026-08-09).
+- **Reference reconciliation** — `founder/CLAUDE.md` Key References (November row; four stale rows fixed), `CONTEXT.md` (Yggdrasil II ratification path), the `gaia-image-production` skill (both trees), `founder/website-design/` status text, and the `founder/COST.md` path in the `epic-close` and `memory-snapshot` skills (both trees, byte-identical).
+
+**Kept live (not archived):**
+
+- `../2026-11-november-closeout/` — the campaign record, founder rulings, lane ledger and lead ledgers. Path-locked (above). It also carries the post-merge items that are still ahead (the learnings phase, the `#1957` close route, the release).
+- `../2026-11-20-skill-tree-redesign/` — the design source of truth. `docs/css/atlas.css` (line 3) ports from it and 34 files cite it, mostly `../../website-design/**`. The Rive R1 branding decision is parked and issues #2483 and #2463 are paused.
+- `../2026-11-13-issue-2448-cloud-evidence-custody.md` — section 15 lists rollout steps that are all founder-side and not deployed; cited by `gaia-steward-full/cloud-custody.md` (both skill trees) and `../../steward/CLOUD_DAILY_BRIEF.md`.
+- `../2026-11-23-steward-continuation-checkpoint.md` — superseded (its Steward PR #2524 merged 2026-11-27 UTC) but cited by the 2026-11-24 handoff, `../../reports/upstream-backlog-2026-11/HYGIENE_PILOT_READINESS_2026-11-23.md` and a decided Steward decision record; closed in place.
+- `../2026-11-24-steward-campaign-continuation-handoff.md` — a historical campaign log, cited with line anchors by the sealed `meta/holds.json`; moving or editing it breaks sealed evidence.
+- `../2026-11-27-steward-closeout-pickup.md` — the escalated builds `pr-guards` and `meta-guard` and the credential-custody item are still founder-gated holds (HOLD-078, 080, 081); cited with line anchors by the sealed `meta/holds.json`.
+- `../2026-11-27-issue-2175-merge-authorization.md` — delivered, but section 5 lists accepted residual risks.
+- `../2026-10-27-steward-evolution-post-yggdrasil-iv.md` — a separate forward-looking Steward program (unchanged from the EPIC 2189 marker).
+- `../../reports/november-closeout-2026-11/` — the proof-of-work tree (sealed ledger, dispositions, dossiers, Phase I browser evidence, post-seal addendum; the cost report is added here when it is written).
+- `../../MEMORY.md` and `../../ORCHESTRATOR.md` — operational files.
+
 ## EPIC 2189 (Yggdrasil IV) — sprint done: 2026-11-03
 
 Yggdrasil IV (challenge-driven, reversible trust governance) is **ratified and folded into the live source of truth** (`../../../META.md` + `../../../CONTEXT.md`). Standalone close-out record: [`EPIC2189_CLOSEOUT_2026-11-03.md`](EPIC2189_CLOSEOUT_2026-11-03.md).
