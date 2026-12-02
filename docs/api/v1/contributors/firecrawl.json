@@ -41,7 +41,7 @@
       "level": "3★",
       "trustMagnitude": 72.86,
       "overallTrustGrade": "B",
-      "fusionScore": 240.0,
+      "fusionScore": 234.64,
       "contributor": "firecrawl",
       "type": "fusion",
       "branch": "suite",
@@ -53,7 +53,6 @@
       "genericSkillRef": "firecrawl",
       "suiteComponents": [
         "firecrawl/firecrawl-build-interact",
-        "firecrawl/firecrawl-build-onboarding",
         "firecrawl/firecrawl-build-scrape",
         "firecrawl/firecrawl-build-search",
         "firecrawl/firecrawl-research-index"
@@ -75,23 +74,6 @@
         "self": "/api/v1/skills/firecrawl/firecrawl-build-interact.json"
       },
       "genericSkillRef": "browser-control"
-    },
-    {
-      "id": "firecrawl/firecrawl-build-onboarding",
-      "name": "Firecrawl Onboarding",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "firecrawl",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/firecrawl/firecrawl-build-onboarding.json"
-      },
-      "genericSkillRef": "agent-environment-setup"
     },
     {
       "id": "firecrawl/firecrawl-research-index",
@@ -128,17 +110,17 @@
       "genericSkillRef": "browser-automation"
     }
   ],
-  "namedSkillsCount": 7,
+  "namedSkillsCount": 6,
   "topSkill": {
     "id": "firecrawl/firecrawl-build-scrape",
     "level": "4★",
     "trustMagnitude": 109.92
   },
-  "prestigeScore": 455.9,
+  "prestigeScore": 406.0,
   "gradeDistribution": {
     "A": 1,
     "B": 2,
-    "C": 4
+    "C": 3
   },
   "_links": {
     "self": "/api/v1/contributors/firecrawl.json",

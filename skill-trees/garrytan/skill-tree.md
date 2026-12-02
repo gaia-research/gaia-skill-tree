@@ -1,6 +1,6 @@
 # Skill Tree — garrytan
 **Last Updated:** 2026-05-25
-**Total Skills Unlocked:** 47
+**Total Skills Unlocked:** 42
 **Highest Tier:** —
 **Deepest Lineage:** 1
 
@@ -28,7 +28,6 @@
 | ○ garrytan/document-release | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/freeze | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/garrytan | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-12T00:00:00Z |
-| ○ garrytan/gstack-upgrade | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/gstack | Basic | 5★ | Ultimate | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/guard | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/health | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
@@ -50,12 +49,8 @@
 | ○ garrytan/retro | Basic | 3★ | Evolved | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/review | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/scrape | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
-| ○ garrytan/setup-browser-cookies | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
-| ○ garrytan/setup-deploy | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
-| ○ garrytan/setup-gbrain | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/ship | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/skillify | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
-| ○ garrytan/sync-gbrain | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 | ○ garrytan/unfreeze | Basic | 2★ | Named | garrytan/gaia-skill-tree | 2026-05-18T00:00:00Z |
 
 ---
@@ -144,11 +139,11 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  ├─ ✓ ○ garrytan/benchmark  [2★]  (↑ see above)
   │  ├─ · ○ /classify
   │  └─ · ○ /structured-output  (↑ see above)
-  ├─ ✓ · garrytan/brain-ingest-gate  [2★]
+  ├─ · · garrytan/brain-ingest-gate  [2★]
   │  ├─ · ○ ████████/hf-cli  (↑ see above)
   │  └─ · ○ arcmira/find-quotes  [2★]  (↑ see above)
   ├─ ✓ ○ ayghri/i-have-adhd  [4★]
-  ├─ ✓ · garrytan/daily-task-prep  [2★]
+  ├─ · · garrytan/daily-task-prep  [2★]
   │  ├─ · ○ ████████/hf-cli  (↑ see above)
   │  └─ ✓ ○ mattpocock/edit-article  [3★]  (↑ see above)
   ├─ ✓ · garrytan/daily-task-manager  [2★]
@@ -161,7 +156,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 · ◆ mattpocock/skills  [5★]
   ├─ · ○ mattpocock/domain-modeling  [2★]
   ├─ · · mattpocock/engineering  [4★]
-  │  ├─ · · mattpocock/setup-matt-pocock-skills  [3★]
+  │  ├─ · · addy-osmani/context-engineering  [2★]
   │  │  ├─ ✓ ○ mattpocock/edit-article  [3★]
   │  │  └─ · ○ /tool-use
   │  ├─ · · mattpocock/diagnose  [3★]
@@ -225,7 +220,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  ├─ · · mattpocock/write-a-skill  [2★]
   │  │  ├─ ✓ ○ emilkowalski/write-swift  [4★]  (↑ see above)
   │  │  └─ · ○ /tool-use  (↑ see above)
-  │  ├─ ✓ · garrytan/brain-ingest-gate  [2★]
+  │  ├─ · · garrytan/brain-ingest-gate  [2★]
   │  │  ├─ · ○ ████████/hf-cli
   │  │  └─ · ○ arcmira/find-quotes  [2★]
   │  ├─ · ○ garrytan/ask-user  [2★]
@@ -415,11 +410,11 @@ Shared prerequisites marked (↑ see above) on second occurrence.
 · ◆ garrytan/gbrain  [4★]
   ├─ · ○ garrytan/publish  [2★]
   ├─ · · garrytan/concept-synthesis  [2★]
-  │  ├─ ✓ · garrytan/brain-ingest-gate  [2★]
+  │  ├─ · · garrytan/brain-ingest-gate  [2★]
   │  │  ├─ · ○ ████████/hf-cli
   │  │  └─ · ○ arcmira/find-quotes  [2★]
   │  └─ · ○ /logical-inference
-  ├─ ✓ · garrytan/brain-ingest-gate  [2★]  (↑ see above)
+  ├─ · · garrytan/brain-ingest-gate  [2★]  (↑ see above)
   ├─ · ○ garrytan/query  [2★]
   └─ · · mattpocock/obsidian-vault  [3★]
      ├─ · ○ arcmira/find-quotes  [2★]  (↑ see above)
@@ -432,7 +427,7 @@ Shared prerequisites marked (↑ see above) on second occurrence.
   │  └─ · ○ /extract-entities
   ├─ · ○ firecrawl/firecrawl-build-search  [3★]  (↑ see above)
   ├─ ✓ ○ browser-use/browser-harness  [4★]
-  ├─ · · mattpocock/setup-matt-pocock-skills  [3★]
+  ├─ · · addy-osmani/context-engineering  [2★]
   │  ├─ ✓ ○ mattpocock/edit-article  [3★]
   │  └─ · ○ /tool-use
   └─ · ○ firecrawl/firecrawl-research-index  [2★]

@@ -80,8 +80,6 @@ INDEX_SKILL_FIELDS = [
     "type",
     "suiteRef",
     "suiteComponents",
-    # Support skill mark (META §4.1, #2527 HOLD-047): rank kept, never Origin.
-    "supportSkill",
     # Declared repository lineage (META §2.1c, HOLD-037): TM reads it for
     # same-source dedup and the suite-component cap, so the index carries it.
     "repositoryLineage",
@@ -104,8 +102,8 @@ def originFirstSortKey(entry):
     The featured entry is never a stored field: each bucket lists its Origin
     holders first, then the rest; within each group, rank descending, then
     id. Every consumer takes the first entry, so a non-Origin entry with a
-    higher stored rank (a support skill, or a rank above its Trust Grade
-    ceiling) never leads a bucket that has an Origin holder. This is the
+    higher stored rank (for example a rank above its Trust Grade ceiling)
+    never leads a bucket that has an Origin holder. This is the
     single definition; ``scripts/run_meta_sweep.py`` (origin-cluster)
     imports it rather than restating the rule.
     """
@@ -713,8 +711,8 @@ def apply_derived_origins(buckets, awaiting_classification, frozen=frozenset()):
     """Set derived Origin and bucket roles; historical frontmatter is ignored.
 
     Frozen entries carry their locked TM/grade. Their stored level bypasses the
-    grade ceiling but still has to meet the 2★ floor. Awakened entries and
-    support skills (``supportSkill: true``) never compete. Returns
+    grade ceiling but still has to meet the 2★ floor. Awakened entries never
+    compete. Returns
     {bucket: frozenset of holder ids}.
     """
     from gaia_cli.origin import deriveBucketOrigins, publishedLevelNumber
@@ -729,7 +727,6 @@ def apply_derived_origins(buckets, awaiting_classification, frozen=frozenset()):
                     e.get("level"), e.get("overallTrustGrade"), frozen=e.get("id") in frozen,
                 ),
                 "tm": e.get("trustMagnitude") or 0.0,
-                "supportSkill": e.get("supportSkill") is True,
             }
             for e in entries
         )
@@ -777,11 +774,20 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
 
     # Old ids a rename left behind resolve to the current record (review N1). Frozen review
     # records keep the subject id they were written with; they join through this map.
-    from gaia_cli.identityAliases import buildAliases
+    # A reused id (renamed away, then taken by another record) is ambiguous: its reviews attach
+    # to neither record, and the build says so.
+    from gaia_cli.identityAliases import buildAliases, reusedIds
     entries = [item for group in buckets.values() for item in group] + list(awaiting_classification)
     aliases = buildAliases(entries)
+    reused = reusedIds(entries)
     reviewsByCurrent: dict = {}
     for subject, reviews in sorted((challenge_reviews or {}).items()):
+        if subject in reused:
+            cases = ", ".join(sorted(str(review.get("caseId", "?")) for review in reviews))
+            print(f"Warning: {len(reviews)} challenge review(s) filed under reused id {subject} "
+                  f"({cases}) withheld: the id was renamed away and now names another record.",
+                  file=sys.stderr)
+            continue
         reviewsByCurrent.setdefault(aliases.get(subject, subject), []).extend(reviews)
     for reviews in reviewsByCurrent.values():
         reviews.sort(key=lambda review: str(review.get("caseId", "")))
@@ -810,6 +816,8 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
     }
     if aliases:
         index["aliases"] = aliases
+    if reused:
+        index["reusedIds"] = reused
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2, ensure_ascii=False)

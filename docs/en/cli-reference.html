@@ -2677,7 +2677,7 @@
           <div class="cmd-body">
             <ul class="cmd-desc">
               <li>Updates frontmatter properties of an existing Named Skill (<code>registry/named/&lt;contributor&gt;/&lt;slug&gt;.md</code>).</li>
-              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, docs-link, installable and support-skill flags.</li>
+              <li>Supports updating title, status, description, genericRef, suiteRef, suiteComponents, github-link, docs-link and installable flags.</li>
               <li>Logs an update timeline event automatically; <code>--notes</code> adds your rationale to it.</li>
               <li>Origin is automatic and never set here: <code>--origin</code> refuses and writes nothing (META.md §4.1).</li>
             </ul>
@@ -2736,11 +2736,6 @@
                   <td>—</td>
                 </tr>
                 <tr>
-                  <td>--support-skill {true,false}</td>
-                  <td style="max-width: 420px;">Mark (<code>true</code>) or clear (<code>false</code>) a support skill. It keeps its rank but cannot hold Origin (META.md §4.1). Logs a timeline note.</td>
-                  <td>—</td>
-                </tr>
-                <tr>
                   <td>--notes &lt;text&gt;</td>
                   <td style="max-width: 420px;">Rationale appended to the timeline events this update logs.</td>
                   <td>—</td>
@@ -2755,10 +2750,7 @@
             <div class="example-block">
               <div class="example-label">examples</div>
               <pre><span class="c"># Update the generic reference and record why</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --notes "bucket correction after review"</span>
-
-<span class="c"># Mark a support skill: rank kept, never Origin</span>
-<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">alice/upgrade-helper --support-skill true</span></pre>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">karpathy/web-scrape --generic-ref web-scrape --notes "bucket correction after review"</span></pre>
             </div>
           </div>
         </div>
@@ -3210,7 +3202,7 @@
         <div class="cmd-card" id="dev-list">
           <div class="cmd-card-header">
             <span class="cmd-name">gaia dev list</span>
-            <span class="cmd-signature">[--generic] [--named] [--support-skills] [--description] [--json] ...</span>
+            <span class="cmd-signature">[--generic] [--named] [--description] [--json] ...</span>
             <span class="gate-badge open">● open</span>
           </div>
           <div class="cmd-body">
@@ -3218,7 +3210,6 @@
               <li>Lists all skills registered in the database.</li>
               <li>Projects custom metadata fields for scripting and automation.</li>
               <li>Combines flags to retrieve different skill tiers simultaneously.</li>
-              <li><code>--support-skills</code> lists only support skills (rank kept, never Origin), whatever their status, including awakened records; it implies <code>--named</code>. Every listing marks them.</li>
             </ul>
             <div class="example-block">
               <div class="example-label">examples</div>
@@ -3226,10 +3217,7 @@
 <span class="cmd">gaia dev list</span> <span class="arg">--generic --description</span>
 
 <span class="c"># List named skills with contributor info as JSON</span>
-<span class="cmd">gaia dev list</span> <span class="arg">--named --contributor --json</span>
-
-<span class="c"># List only support skills (implies --named)</span>
-<span class="cmd">gaia dev list</span> <span class="arg">--support-skills</span></pre>
+<span class="cmd">gaia dev list</span> <span class="arg">--named --contributor --json</span></pre>
             </div>
           </div>
         </div>

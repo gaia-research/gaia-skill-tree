@@ -48,18 +48,3 @@ def test_awakened_records_have_no_origin_even_if_their_id_wins_in_the_named_buck
     ]
     assert apply_derived_origins(buckets, awaiting) == {"b": {"n/x"}}
     assert all(e["origin"] is False for e in awaiting)
-
-
-def test_named_index_support_skills_never_hold_origin_and_keep_their_level():
-    from scripts.generateNamedIndex import INDEX_SKILL_FIELDS, apply_derived_origins
-
-    assert "supportSkill" in INDEX_SKILL_FIELDS
-    buckets = {"framework-upgrade": [
-        {"id": "a/x", "level": "2★", "overallTrustGrade": "C", "trustMagnitude": 49.9, "supportSkill": True},
-        {"id": "b/y", "level": "2★", "overallTrustGrade": "C", "trustMagnitude": 49.9, "supportSkill": True},
-        {"id": "c/z", "level": "1★", "overallTrustGrade": "A", "trustMagnitude": 159.24},
-    ]}
-    assert apply_derived_origins(buckets, []) == {"framework-upgrade": frozenset()}
-    assert {e["id"]: (e["origin"], e["level"]) for e in buckets["framework-upgrade"]} == {
-        "a/x": (False, "2★"), "b/y": (False, "2★"), "c/z": (False, "1★"),
-    }

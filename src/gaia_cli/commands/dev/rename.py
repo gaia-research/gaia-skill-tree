@@ -27,6 +27,7 @@ from gaia_cli.commands.dev.renamePlan import (
     preflightSchemas,
     preflightSuiteOwnership,
     preflightTrust,
+    preflightUnlockCollisions,
     userTreesLeftBehind,
 )
 from gaia_cli.commands.dev.renameSurfaces import (
@@ -153,6 +154,7 @@ def lockedNamedRename(args, old_id: str, new_id: str, *, keepName: bool, withSui
         lambda: preflightSuiteOwnership(plan),
         lambda: preflightSchemas(registry_path, plan),
         lambda: preflightTrust(registry_path, plan, keepName=keepName),
+        lambda: preflightUnlockCollisions(registry_path, renames),
     ])
 
     if len(renames) > 1:
