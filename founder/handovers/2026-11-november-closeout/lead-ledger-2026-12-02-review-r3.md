@@ -136,3 +136,14 @@ pi reviews of #2616, #2614 and #2619 are queued (queue 11).
 | #2619 | `registry/render/gaia.html` still embeds two retired records with `supportSkill`. | **Accept; fixed in #2614.** It is a tracked semantic artifact, regenerated together with the embeddings (precedent `8d2bb74b4`). #2614 runs `gaia dev embed` and regenerates the render. |
 
 Also assigned: a firecrawl-skills root-link data PR, the same treatment as #2613.
+
+## Support stack merged (2026-12-02)
+
+- #2616 r2 PASS → merged `3292421ec`.
+- #2619 → merged into #2614's branch (`8440c2324`). Its one finding was fixed in #2614.
+- #2614 r2 PASS → merged `002a53c4f`.
+- Integration is now `002a53c4f`.
+
+Dispatched: a rebuild of #2621 on the new base, the #2610 M1/M2 text fixes, and the badge-removal draft (step 5, founder-gated).
+
+Queue 13 reviews #2620, #2617, #2615 and #2622.

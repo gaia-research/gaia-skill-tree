@@ -1023,6 +1023,16 @@ Lead application:
 - `scripts/plan_badge_provisioning.py` hard-codes `trailhq/graft`. It is fixed in the Lead's badge step.
 - `gaia trust explain` ImportError: pre-existing on `main`, filed as tech debt #2618.
 
+## Founder answers 2026-12-02 — Arbor expansions and gstack (verbatim, question tool)
+
+- Q "Arbor retrieval expansions ... the 7 renamed skills ... now have NO search phrases. The 9 migrated support skills also left 8 orphaned keys behind ... What should happen?" → **"Reviewed refresh now (Recommended)"**: "This sprint: re-key the 7 renamed skills' existing phrases to their new ids and fingerprints (the phrases themselves unchanged) and prune the 8 orphans, in one review/meta PR shown to you as a before/after list. Search quality is restored before the seal."
+- Q "Moving 5 support pieces out of the gstack suite changed gstack's Arbor fingerprint ... Do you accept that, or should gstack get a fresh declaration like gsd-ship did?" → **"Accept the exception (Recommended)"**: "Keep the ruled exception. gstack's guidance stays in history, marked behaviour-changed because its component list shrank under your Option A ruling. No new declaration."
+
+**Lead reading:**
+- The expansions refresh is one `review/meta/` PR, opened after #2615 and #2617 merge so the new ids exist on integration.
+- Phrases are unchanged; only the keys, fingerprints and the 8 orphan prunes change.
+- The before/after list goes to the founder as local HTML.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
