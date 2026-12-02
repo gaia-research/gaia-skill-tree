@@ -1,0 +1,562 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>HOLD-068: garrytan suite breadth</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5c5c66;--card:#ffffff;--line:#dcdad3;--accent:#2f5d8a;--accentbg:#eef3f9;--rec:#f4f8ee;--recline:#7d9a4d;--warn:#fdf5e6;--warnline:#c08a2a;--quote:#f3f1ec;--chip:#ecebe6;--sel:#e7f0fa}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececef;--muted:#a3a3ad;--card:#1d1d21;--line:#34343a;--accent:#8fb6e0;--accentbg:#1f2833;--rec:#1d2618;--recline:#86a85a;--warn:#2a2316;--warnline:#c9a053;--quote:#232326;--chip:#2a2a2f;--sel:#1f2b38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:940px;margin:0 auto;padding:20px 16px 140px}
+h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .4em}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 .5em}
+h3{font-size:.95rem;margin:1em 0 .3em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+p{margin:.45em 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;word-break:break-word}
+a{color:var(--accent)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0 22px}
+.lead ul{margin:.3em 0 .3em 1.1em;padding:0}
+.meta{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 22px}
+.card.answered{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.num{display:inline-block;min-width:1.9em;padding:.05em .45em;margin-right:.4em;border-radius:6px;background:var(--chip);font-weight:600;text-align:center}
+.tag{display:inline-block;font-size:.75rem;padding:.1em .5em;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:.3em;vertical-align:middle}
+blockquote{margin:.5em 0;padding:.55em .8em;background:var(--quote);border-left:3px solid var(--line);border-radius:4px}
+.rec{background:var(--rec);border-left:4px solid var(--recline);padding:.6em .8em;border-radius:6px;margin:.8em 0}
+.rec b:first-child{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15em}
+.warn{background:var(--warn);border-left:4px solid var(--warnline);padding:.55em .8em;border-radius:6px;margin:.7em 0}
+.ev{margin:.2em 0 .2em 1.1em;padding:0;font-size:.92rem}
+.ev li{margin:.2em 0}
+.tbl{overflow-x:auto;margin:.5em 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:.35em .5em;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+fieldset{border:0;margin:.8em 0 0;padding:0}
+legend{font-size:.95rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0;margin-bottom:.3em}
+.opt{display:flex;gap:.65em;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:.6em .75em;margin:.4em 0;cursor:pointer}
+.opt:has(input:checked){background:var(--sel);border-color:var(--accent)}
+.opt input{margin-top:.3em;width:1.15em;height:1.15em;flex:0 0 auto}
+.opt .ol{font-weight:600}
+.opt .oid{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);margin-left:.35em}
+.opt .oe{display:block;font-size:.9rem;color:var(--muted);margin-top:.1em}
+textarea{width:100%;min-height:4.2em;margin-top:.5em;padding:.5em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin-top:.45em}
+button{font:inherit;font-size:.92rem;padding:.45em .9em;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:940px;margin:0 auto;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.bar .count{color:var(--muted);font-size:.9rem;margin-right:auto}
+#out{display:none;width:100%;min-height:9em;margin-top:.5em;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.linkcard a.big{display:inline-block;margin-top:.6em;font-weight:600;font-size:1.05rem}
+.small{font-size:.86rem;color:var(--muted)}
+nav.toc{columns:2;column-gap:2em;font-size:.92rem;margin:.4em 0}
+nav.toc a{display:block;margin:.1em 0}
+@media (max-width:640px){nav.toc{columns:1}h1{font-size:1.3rem}}
+</style></head><body><main><p class="meta"><a href="index.html">&larr; Back to the December 1 packet</a> &middot; built 2026-12-01 12:41 PST</p><h1>HOLD-068: garrytan suite breadth (#2276)</h1><div class="lead"><p><b>Why this exists.</b> On 30 November you deferred HOLD-068 "at the end" and asked for its own decision document. This is that document, and the last item of the November closeout.</p><p><b>Which gate.</b> A structural curation decision (META &sect;&sect;1.2, 6; GOVERNANCE &sect;&sect;2, 4.3). Merging, splitting or remapping named skills needs your approval, and an L4 review for remaps.</p><p><b>What happens after you choose.</b> Choices are recorded verbatim. "Consolidate" and "remap" only start a proposal, which comes back to you with the actual upstream files before any write. "Keep" and "defer" change nothing. Frozen skills are never touched. Nothing is pre-selected.</p><p class="small">One card per bucket where garrytan has two or more siblings (30 buckets, 86 skills). The 31 single-sibling buckets are listed at the bottom for completeness. Levels are published levels. Choices are saved in this browser and included in the main page's "Copy as JSON".</p></div><nav class="toc"><a href="#card-hold068-overall">0. Overall approach to #2276</a><a href="#card-hold068-knowledge-management">1. <code>knowledge-management</code></a><a href="#card-hold068-knowledge-harvest">2. <code>knowledge-harvest</code></a><a href="#card-hold068-guardrails">3. <code>guardrails</code></a><a href="#card-hold068-personal-knowledge-management">4. <code>personal-knowledge-management</code></a><a href="#card-hold068-automated-testing">5. <code>automated-testing</code></a><a href="#card-hold068-browser-control">6. <code>browser-control</code></a><a href="#card-hold068-context-compression">7. <code>context-compression</code></a><a href="#card-hold068-document-analyst">8. <code>document-analyst</code></a><a href="#card-hold068-mcp-integration">9. <code>mcp-integration</code></a><a href="#card-hold068-research">10. <code>research</code></a><a href="#card-hold068-skill-authoring">11. <code>skill-authoring</code></a><a href="#card-hold068-ux-audit">12. <code>ux-audit</code></a><a href="#card-hold068-write-report">13. <code>write-report</code></a><a href="#card-hold068-code-review-pipeline">14. <code>code-review-pipeline</code></a><a href="#card-hold068-concept-synthesis">15. <code>concept-synthesis</code></a><a href="#card-hold068-deployment-automation">16. <code>deployment-automation</code></a><a href="#card-hold068-document-editing">17. <code>document-editing</code></a><a href="#card-hold068-e2e-testing">18. <code>e2e-testing</code></a><a href="#card-hold068-evaluate-output">19. <code>evaluate-output</code></a><a href="#card-hold068-format-output">20. <code>format-output</code></a><a href="#card-hold068-grounding">21. <code>grounding</code></a><a href="#card-hold068-postgres-best-practices">22. <code>postgres-best-practices</code></a><a href="#card-hold068-project-management">23. <code>project-management</code></a><a href="#card-hold068-prompt-optimization">24. <code>prompt-optimization</code></a><a href="#card-hold068-route-intent">25. <code>route-intent</code></a><a href="#card-hold068-schema-design">26. <code>schema-design</code></a><a href="#card-hold068-skill-performance-benchmarking">27. <code>skill-performance-benchmarking</code></a><a href="#card-hold068-systematic-debugging">28. <code>systematic-debugging</code></a><a href="#card-hold068-workflow-automation">29. <code>workflow-automation</code></a><a href="#card-hold068-workspace-automation">30. <code>workspace-automation</code></a></nav><section class="card" id="card-hold068-overall">
+<div data-card="hold068-overall">
+<h2><span class="num">0</span>Overall approach to #2276<span class="tag">HOLD-068</span><span class="tag">overall</span></h2>
+<h3>What you asked</h3><blockquote>Heavy. Might need its own founder decision docs. Low priority, do the others first. defer, but do so at the end.</blockquote><p class="small">Verbatim, FOUNDER_DECISIONS_2026-11-30.md:163</p>
+<h3>What the registry shows</h3><p>#2276 asks whether garrytan's breadth should be pruned so the tree stays curated. garrytan has 117 of 483 named or awakened records (24.2%). The star spread is 107 at 2&#9733;, 8 at 3&#9733;, 1 at 4&#9733; (<code>gbrain</code>) and 1 at 5&#9733; (<code>gstack</code>). 82 records sit at TM 49.9 (the suite cap) and 25 at 36.0. 70 have placeholder bodies (all <code>gbrain</code>). One is frozen (<code>garrytan/investigate</code>), and #2581, not merged, would freeze <code>garrytan/cso</code> at 2&#9733; (HOLD-050).</p><p>The Origin stack (#2579) changes no holder in these 30 buckets.</p>
+<h3>Evidence</h3><ul class="ev"><li>Computed from <code>registry/named/garrytan/*.md</code> (frontmatter, bodies) and <code>docs/graph/named/index.json</code> on dev/november-2026-meta @ 26a20bf7c (merge of #2585, 2026-12-01 12:16 PST); frozen set from <code>src/gaia_cli/frozen.py</code> <code>frozenIds</code> of that tree; "after" from review/meta/nov30-origin-regen @ fdbe8e9a6 (#2579, not merged)</li><li><code>founder/reports/november-closeout-2026-11/meta/holds.json</code> HOLD-068; <code>.../meta/inputs/phase2-2-reconciliation.json</code> <code>issue2276_garrytanSuiteBreadth</code> (117 of 483, 24.22%)</li><li>Suite membership: 69 <code>garrytan/gbrain</code>, 46 <code>garrytan/gstack</code>, and the two capstones themselves</li></ul>
+<div class="warn"><b>Not verified for this packet:</b> no upstream <code>SKILL.md</code> was read for this page, and the bucket recommendations are rule-based from registry data only. A consolidation or remap proposal reads the actual files before it comes back to you.</div>
+<div class="rec"><b>Agent recommendation</b><p><b>Decide per bucket below</b> (option <code>per-bucket</code>). The rule-based recommendation is consolidation review for 12 buckets and keep for the other 18.</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-overall" value="per-bucket"><span><span class="ol">Decide per bucket below</span><span class="oid">per-bucket</span><span class="oe">Only the buckets you mark are acted on, and only as each card states.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-overall" value="keep-all"><span><span class="ol">Keep all; close #2276 with no change</span><span class="oid">keep-all</span><span class="oe">Breadth stays as is; the bucket cards are ignored.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-overall" value="defer"><span><span class="ol">Defer the whole question to a later cycle</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-overall">Note (optional, recorded verbatim)</label><textarea id="n-hold068-overall" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-knowledge-management">
+<div data-card="hold068-knowledge-management">
+<h2><span class="num">1</span><code>knowledge-management</code><span class="tag">8 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/brain-ingest-gate</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/brain-link-discipline</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/brain-ops</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/brain-taxonomist</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/eiirp</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/repo-architecture</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/setup-gbrain</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>167 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/sync-gbrain</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>157 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/brain-ingest-gate</code> (2★, 49.9), <code>garrytan/brain-link-discipline</code> (2★, 49.9), <code>garrytan/brain-ops</code> (2★, 49.9), <code>garrytan/brain-taxonomist</code> (2★, 49.9), <code>garrytan/eiirp</code> (2★, 49.9), <code>garrytan/repo-architecture</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>mattpocock/teach</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 6 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-management" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-management" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-management" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-management" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-knowledge-management">Note (optional, recorded verbatim)</label><textarea id="n-hold068-knowledge-management" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-knowledge-harvest">
+<div data-card="hold068-knowledge-harvest">
+<h2><span class="num">2</span><code>knowledge-harvest</code><span class="tag">7 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/archive-crawler</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/blog-ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/bulk-ingestion</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/cold-start</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/idea-ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/media-ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/two-tier-extraction</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/archive-crawler</code> (2★, 49.9), <code>garrytan/blog-ingest</code> (2★, 49.9), <code>garrytan/bulk-ingestion</code> (2★, 49.9), <code>garrytan/cold-start</code> (2★, 49.9), <code>garrytan/idea-ingest</code> (2★, 49.9), <code>garrytan/media-ingest</code> (2★, 49.9), <code>garrytan/two-tier-extraction</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 7 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-harvest" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-harvest" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-harvest" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-knowledge-harvest" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-knowledge-harvest">Note (optional, recorded verbatim)</label><textarea id="n-hold068-knowledge-harvest" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-guardrails">
+<div data-card="hold068-guardrails">
+<h2><span class="num">3</span><code>guardrails</code><span class="tag">6 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/careful</code></td><td>3★</td><td>66.0 / B</td><td>gstack</td><td>182 chars</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/data-loss-gate</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/freeze</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>164 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/guard</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>178 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/resolve-before-asking</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/unfreeze</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>151 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/careful</code> (3★, 66.0). <b>Other implementations in this bucket:</b> 3 (<code>addy-osmani/constraint-driven-development</code> 2★, <code>mattpocock/git-guardrails-claude-code</code> 2★, <code>mattpocock/setup-pre-commit</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-guardrails" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-guardrails" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-guardrails" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-guardrails" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-guardrails">Note (optional, recorded verbatim)</label><textarea id="n-hold068-guardrails" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-personal-knowledge-management">
+<div data-card="hold068-personal-knowledge-management">
+<h2><span class="num">4</span><code>personal-knowledge-management</code><span class="tag">4 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/capture</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/conversation-archive</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/meeting-ingestion</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/signal-detector</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>mattpocock/obsidian-vault</code> (3★, 94.92). <b>Other implementations in this bucket:</b> 1 (<code>mattpocock/obsidian-vault</code> 3★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-personal-knowledge-management" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-personal-knowledge-management" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-personal-knowledge-management" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-personal-knowledge-management" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-personal-knowledge-management">Note (optional, recorded verbatim)</label><textarea id="n-hold068-personal-knowledge-management" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-automated-testing">
+<div data-card="hold068-automated-testing">
+<h2><span class="num">5</span><code>automated-testing</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/health</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>173 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/smoke-test</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/testing</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/smoke-test</code> (2★, 49.9), <code>garrytan/testing</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>0xdarkmatter/pytest-patterns</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-automated-testing" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-automated-testing" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-automated-testing" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-automated-testing" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-automated-testing">Note (optional, recorded verbatim)</label><textarea id="n-hold068-automated-testing" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-browser-control">
+<div data-card="hold068-browser-control">
+<h2><span class="num">6</span><code>browser-control</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/browse</code></td><td>3★</td><td>88.5 / B</td><td>gstack</td><td>176 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/open-gstack-browser</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>165 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/setup-browser-cookies</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>162 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>browser-use/browser-harness</code> (4★, 118.59). <b>Other implementations in this bucket:</b> 4 (<code>browser-use/browser-harness</code> 4★, <code>addy-osmani/browser-testing-with-devtools</code> 2★, <code>citrolabs/ego-browser</code> 2★, <code>firecrawl/firecrawl-build-interact</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-browser-control" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-browser-control" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-browser-control" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-browser-control" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-browser-control">Note (optional, recorded verbatim)</label><textarea id="n-hold068-browser-control" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-context-compression">
+<div data-card="hold068-context-compression">
+<h2><span class="num">7</span><code>context-compression</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/context-audit</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/context-restore</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>168 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/context-save</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>173 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/context-audit</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>juliusbrussee/caveman</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-context-compression" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-context-compression" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-context-compression" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-context-compression" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-context-compression">Note (optional, recorded verbatim)</label><textarea id="n-hold068-context-compression" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-document-analyst">
+<div data-card="hold068-document-analyst">
+<h2><span class="num">8</span><code>document-analyst</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/article-enrichment</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/book-mirror</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/strategic-reading</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/article-enrichment</code> (2★, 49.9), <code>garrytan/book-mirror</code> (2★, 49.9), <code>garrytan/strategic-reading</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 3 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-document-analyst" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-analyst" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-analyst" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-analyst" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-document-analyst">Note (optional, recorded verbatim)</label><textarea id="n-hold068-document-analyst" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-mcp-integration">
+<div data-card="hold068-mcp-integration">
+<h2><span class="num">9</span><code>mcp-integration</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/chat-connectors</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/mcp-access</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/pair-agent</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>161 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/chat-connectors</code> (2★, 49.9), <code>garrytan/mcp-access</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 2 (<code>intelligentcode-ai/mcp-client</code> 1★, <code>ruvnet/v3-mcp-optimization</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-mcp-integration" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-mcp-integration" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-mcp-integration" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-mcp-integration" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-mcp-integration">Note (optional, recorded verbatim)</label><textarea id="n-hold068-mcp-integration" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-research">
+<div data-card="hold068-research">
+<h2><span class="num">10</span><code>research</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/data-research</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/perplexity-research</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/research-compendium</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/data-research</code> (2★, 49.9), <code>garrytan/perplexity-research</code> (2★, 49.9), <code>garrytan/research-compendium</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>mattpocock/research</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 3 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-research" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-research" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-research" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-research" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-research">Note (optional, recorded verbatim)</label><textarea id="n-hold068-research" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-skill-authoring">
+<div data-card="hold068-skill-authoring">
+<h2><span class="num">11</span><code>skill-authoring</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/skill-creator</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/skillify</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>212 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/skillpack-harvest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>google-deepmind/workflow-skill-creator</code> (3★, 59.65). <b>Other implementations in this bucket:</b> 6 (<code>google-deepmind/workflow-skill-creator</code> 3★, <code>mattpocock/scaffold-exercises</code> 2★, <code>mattpocock/writing-for-agents</code> 2★, <code>obra/writing-skills</code> 2★, <code>jpoutrin/create-plugin</code> 1★, <code>ruvnet/skill-builder</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-skill-authoring" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-authoring" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-authoring" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-authoring" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-skill-authoring">Note (optional, recorded verbatim)</label><textarea id="n-hold068-skill-authoring" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-ux-audit">
+<div data-card="hold068-ux-audit">
+<h2><span class="num">12</span><code>ux-audit</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/devex-review</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>160 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/plan-design-review</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>367 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/plan-devex-review</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>375 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>nextlevelbuilder/ui-ux-pro-max</code> (4★, 227.51). <b>Other implementations in this bucket:</b> 2 (<code>nextlevelbuilder/ui-ux-pro-max</code> 4★, <code>martin-stepanoski/nielsen-heuristics-audit</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-ux-audit" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-ux-audit" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-ux-audit" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-ux-audit" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-ux-audit">Note (optional, recorded verbatim)</label><textarea id="n-hold068-ux-audit" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-write-report">
+<div data-card="hold068-write-report">
+<h2><span class="num">13</span><code>write-report</code><span class="tag">3 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/briefing</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/reports</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/retro</code></td><td>3★</td><td>81.0 / B</td><td>gstack</td><td>159 chars</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/retro</code> (3★, 81.0). <b>Other implementations in this bucket:</b> 3 (<code>addy-osmani/documentation-and-adrs</code> 2★, <code>spring-ai/readme-generate</code> 2★, <code>glincker/readme-generator</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-write-report" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-write-report" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-write-report" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-write-report" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-write-report">Note (optional, recorded verbatim)</label><textarea id="n-hold068-write-report" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-code-review-pipeline">
+<div data-card="hold068-code-review-pipeline">
+<h2><span class="num">14</span><code>code-review-pipeline</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/plan-eng-review</code></td><td>3★</td><td>66.0 / B</td><td>gstack</td><td>378 chars</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/review</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>388 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/plan-eng-review</code> (3★, 66.0). <b>Other implementations in this bucket:</b> 3 (<code>theqtcompanyrnd/qt-qml-review</code> 3★, <code>addy-osmani/code-review-and-quality</code> 2★, <code>ruvnet/github-code-review</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-code-review-pipeline" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-code-review-pipeline" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-code-review-pipeline" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-code-review-pipeline" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-code-review-pipeline">Note (optional, recorded verbatim)</label><textarea id="n-hold068-code-review-pipeline" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-concept-synthesis">
+<div data-card="hold068-concept-synthesis">
+<h2><span class="num">15</span><code>concept-synthesis</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/concept-synthesis</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/idea-lineage</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/concept-synthesis</code> (2★, 49.9), <code>garrytan/idea-lineage</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-concept-synthesis" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-concept-synthesis" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-concept-synthesis" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-concept-synthesis" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-concept-synthesis">Note (optional, recorded verbatim)</label><textarea id="n-hold068-concept-synthesis" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-deployment-automation">
+<div data-card="hold068-deployment-automation">
+<h2><span class="num">16</span><code>deployment-automation</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/land-and-deploy</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>339 chars</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/setup-deploy</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>177 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>addy-osmani/ci-cd-and-automation</code> (2★, 49.9), <code>garrytan/land-and-deploy</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 3 (<code>addy-osmani/ci-cd-and-automation</code> 2★, <code>mbtiongson1/gaia-preview</code> 2★, <code>intelligentcode-ai/devops-engineer</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-deployment-automation" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-deployment-automation" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-deployment-automation" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-deployment-automation" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-deployment-automation">Note (optional, recorded verbatim)</label><textarea id="n-hold068-deployment-automation" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-document-editing">
+<div data-card="hold068-document-editing">
+<h2><span class="num">17</span><code>document-editing</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/document-generate</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>383 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/document-release</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>137 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>mattpocock/edit-article</code> (3★, 94.92). <b>Other implementations in this bucket:</b> 2 (<code>mattpocock/edit-article</code> 3★, <code>anthropic/pptx</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-document-editing" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-editing" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-editing" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-document-editing" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-document-editing">Note (optional, recorded verbatim)</label><textarea id="n-hold068-document-editing" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-e2e-testing">
+<div data-card="hold068-e2e-testing">
+<h2><span class="num">18</span><code>e2e-testing</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/qa</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>360 chars</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/qa-only</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>157 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/qa</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>intelligentcode-ai/user-tester</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-e2e-testing" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-e2e-testing" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-e2e-testing" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-e2e-testing" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-e2e-testing">Note (optional, recorded verbatim)</label><textarea id="n-hold068-e2e-testing" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-evaluate-output">
+<div data-card="hold068-evaluate-output">
+<h2><span class="num">19</span><code>evaluate-output</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/benchmark</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>332 chars</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/plan-ceo-review</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>439 chars</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/benchmark</code> (2★, 49.9), <code>garrytan/plan-ceo-review</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-evaluate-output" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-evaluate-output" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-evaluate-output" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-evaluate-output" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-evaluate-output">Note (optional, recorded verbatim)</label><textarea id="n-hold068-evaluate-output" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-format-output">
+<div data-card="hold068-format-output">
+<h2><span class="num">20</span><code>format-output</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/brain-pdf</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/make-pdf</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>168 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>ayghri/i-have-adhd</code> (4★, 130.23). <b>Other implementations in this bucket:</b> 3 (<code>ayghri/i-have-adhd</code> 4★, <code>leonxlnx/output-skill</code> 3★, <code>t3dotgg/leaving-pr-comments</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-format-output" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-format-output" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-format-output" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-format-output" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-format-output">Note (optional, recorded verbatim)</label><textarea id="n-hold068-format-output" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-grounding">
+<div data-card="hold068-grounding">
+<h2><span class="num">21</span><code>grounding</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/academic-verify</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/fact-check</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>addy-osmani/source-driven-development</code> (2★, 49.9), <code>garrytan/academic-verify</code> (2★, 49.9), <code>garrytan/fact-check</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>addy-osmani/source-driven-development</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-grounding" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-grounding" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-grounding" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-grounding" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-grounding">Note (optional, recorded verbatim)</label><textarea id="n-hold068-grounding" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-postgres-best-practices">
+<div data-card="hold068-postgres-best-practices">
+<h2><span class="num">22</span><code>postgres-best-practices</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/db-repair</code></td><td>3★</td><td>54.9 / B</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/postgres-adopt</code></td><td>3★</td><td>54.9 / B</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/db-repair</code> (3★, 54.9), <code>garrytan/postgres-adopt</code> (3★, 54.9). <b>Other implementations in this bucket:</b> 1 (<code>supabase/supabase-postgres-best-practices</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 54.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-postgres-best-practices" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-postgres-best-practices" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-postgres-best-practices" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-postgres-best-practices" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-postgres-best-practices">Note (optional, recorded verbatim)</label><textarea id="n-hold068-postgres-best-practices" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-project-management">
+<div data-card="hold068-project-management">
+<h2><span class="num">23</span><code>project-management</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/daily-task-manager</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/landing-report</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>173 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/daily-task-manager</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 3 (<code>yylo-dev/ledger-tasks-yylo</code> 2★, <code>ruvnet/github-project-management</code> 1★, <code>yylo-dev/plan-ledger-tasks-yylo</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-project-management" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-project-management" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-project-management" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-project-management" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-project-management">Note (optional, recorded verbatim)</label><textarea id="n-hold068-project-management" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-prompt-optimization">
+<div data-card="hold068-prompt-optimization">
+<h2><span class="num">24</span><code>prompt-optimization</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/plan-tune</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>169 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/skill-optimizer</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/skill-optimizer</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-prompt-optimization" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-prompt-optimization" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-prompt-optimization" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-prompt-optimization" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-prompt-optimization">Note (optional, recorded verbatim)</label><textarea id="n-hold068-prompt-optimization" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-route-intent">
+<div data-card="hold068-route-intent">
+<h2><span class="num">25</span><code>route-intent</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/functional-area-resolver</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/functional-area-resolver</code> (2★, 49.9), <code>garrytan/ingest</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>mattpocock/ask-matt</code> 2★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-route-intent" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-route-intent" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-route-intent" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-route-intent" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-route-intent">Note (optional, recorded verbatim)</label><textarea id="n-hold068-route-intent" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-schema-design">
+<div data-card="hold068-schema-design">
+<h2><span class="num">26</span><code>schema-design</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/schema-author</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/schema-unify</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/schema-author</code> (2★, 49.9), <code>garrytan/schema-unify</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>intelligentcode-ai/database-engineer</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-schema-design" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-schema-design" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-schema-design" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-schema-design" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-schema-design">Note (optional, recorded verbatim)</label><textarea id="n-hold068-schema-design" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-skill-performance-benchmarking">
+<div data-card="hold068-skill-performance-benchmarking">
+<h2><span class="num">27</span><code>skill-performance-benchmarking</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/benchmark-models</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>178 chars</td><td>no</td><td>no</td></tr><tr><td><code>garrytan/skill-autobench</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/skill-autobench</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 1 (<code>ruvnet/worker-benchmarks</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-skill-performance-benchmarking" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-performance-benchmarking" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-performance-benchmarking" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-skill-performance-benchmarking" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-skill-performance-benchmarking">Note (optional, recorded verbatim)</label><textarea id="n-hold068-skill-performance-benchmarking" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-systematic-debugging">
+<div data-card="hold068-systematic-debugging">
+<h2><span class="num">28</span><code>systematic-debugging</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/investigate</code></td><td>3★</td><td>50.0 / B</td><td>gstack</td><td>377 chars</td><td>yes</td><td>no</td></tr><tr><td><code>garrytan/measure-before-you-fix</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>obra/systematic-debugging</code> (3★, 65.15). <b>Other implementations in this bucket:</b> 3 (<code>obra/systematic-debugging</code> 3★, <code>addy-osmani/debugging-and-error-recovery</code> 2★, <code>mattpocock/diagnosing-bugs</code> 2★).</p><div class="warn"><b>Frozen sibling:</b> <code>garrytan/investigate</code> is frozen and is never touched; any option applies to the others only.</div>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-systematic-debugging" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-systematic-debugging" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-systematic-debugging" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-systematic-debugging" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-systematic-debugging">Note (optional, recorded verbatim)</label><textarea id="n-hold068-systematic-debugging" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-workflow-automation">
+<div data-card="hold068-workflow-automation">
+<h2><span class="num">29</span><code>workflow-automation</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/cron-scheduler</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/webhook-transforms</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/cron-scheduler</code> (2★, 49.9), <code>garrytan/webhook-transforms</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 2 (<code>ruvnet/github-workflow-automation</code> 1★, <code>ruvnet/hooks-automation</code> 1★).</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Consolidation review</b> (rule: 2 garrytan siblings share Origin on identical TM 49.9 with placeholder bodies, so the registry cannot tell them apart).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-workflow-automation" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workflow-automation" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workflow-automation" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workflow-automation" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-workflow-automation">Note (optional, recorded verbatim)</label><textarea id="n-hold068-workflow-automation" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section>
+<section class="card" id="card-hold068-workspace-automation">
+<div data-card="hold068-workspace-automation">
+<h2><span class="num">30</span><code>workspace-automation</code><span class="tag">2 siblings</span></h2>
+<h3>What the registry shows</h3><div class="tbl"><table><thead><tr><th>garrytan sibling</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>frozen</th><th>Origin</th></tr></thead><tbody><tr><td><code>garrytan/daily-task-prep</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td>no</td><td>yes</td></tr><tr><td><code>garrytan/gstack-upgrade</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>161 chars</td><td>no</td><td>no</td></tr></tbody></table></div><p><b>Origin holder(s) now:</b> <code>garrytan/daily-task-prep</code> (2★, 49.9). <b>Other implementations in this bucket:</b> 0.</p>
+<div class="rec"><b>Agent recommendation</b><p><b>Keep</b> (rule: the siblings are not an identical-evidence placeholder tie, so the registry data alone does not show a duplicate).</p></div>
+<fieldset><legend>Options</legend>
+<label class="opt"><input type="radio" name="c-hold068-workspace-automation" value="keep"><span><span class="ol">Keep all siblings</span><span class="oid">keep</span><span class="oe">No change.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workspace-automation" value="consolidate"><span><span class="ol">Prepare a consolidation proposal</span><span class="oid">consolidate</span><span class="oe">The team drafts a <code>gaia dev merge</code> plan for these siblings that keeps suite installability. It comes back to you before any write.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workspace-automation" value="remap"><span><span class="ol">Prepare a remap proposal</span><span class="oid">remap</span><span class="oe">The team checks whether some siblings belong under another generic (L4 page). Name them in the note if you know.</span></span></label>
+<label class="opt"><input type="radio" name="c-hold068-workspace-automation" value="defer"><span><span class="ol">Defer</span><span class="oid">defer</span><span class="oe">Nothing changes.</span></span></label>
+</fieldset>
+<label class="small" for="n-hold068-workspace-automation">Note (optional, recorded verbatim)</label><textarea id="n-hold068-workspace-automation" placeholder="Anything in your own words"></textarea>
+<div class="row"><button type="button" class="clear">Clear this card</button></div>
+</div></section><section class="card"><h2>Single-sibling garrytan buckets (no choice)</h2><div class="tbl"><table><thead><tr><th>bucket</th><th>skill</th><th>published</th><th>TM / grade</th><th>suite</th><th>body</th><th>Origin holder(s) now</th></tr></thead><tbody><tr><td><code>adversarial-review</code></td><td><code>garrytan/cross-modal-review</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>addy-osmani/doubt-driven-development</code>, <code>garrytan/cross-modal-review</code></td></tr><tr><td><code>brain-publishing</code></td><td><code>garrytan/publish</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/publish</code></td></tr><tr><td><code>cite-sources</code></td><td><code>garrytan/citation-fixer</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/citation-fixer</code></td></tr><tr><td><code>code-generation</code></td><td><code>garrytan/design-html</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>emilkowalski/write-swift</code></td></tr><tr><td><code>company-knowledge-management</code></td><td><code>garrytan/company-brainify</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/company-brainify</code></td></tr><tr><td><code>design-review</code></td><td><code>garrytan/design-shotgun</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>emilkowalski/prototype</code></td></tr><tr><td><code>design-system-extraction</code></td><td><code>garrytan/design-consultation</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>garrytan/design-consultation</code>, <code>leonxlnx/stitch-skill</code></td></tr><tr><td><code>detect-anomaly</code></td><td><code>garrytan/canary</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>garrytan/canary</code></td></tr><tr><td><code>error-interpretation</code></td><td><code>garrytan/correction-pipeline</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/correction-pipeline</code></td></tr><tr><td><code>finishing-a-development-branch</code></td><td><code>garrytan/ship</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>t3dotgg/takeover</code></td></tr><tr><td><code>founder-mode-orchestration</code></td><td><code>garrytan/gstack</code></td><td>5★</td><td>356.11 / S</td><td>capstone</td><td>body</td><td><code>garrytan/gstack</code></td></tr><tr><td><code>framework-upgrade</code></td><td><code>garrytan/gbrain-upgrade</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/gbrain-upgrade</code>, <code>heygen-com/remotion-to-hyperframes</code> &rarr; after #2579: none</td></tr><tr><td><code>gbrain</code></td><td><code>garrytan/gbrain</code></td><td>4★</td><td>121.94 / A</td><td>capstone</td><td>placeholder</td><td><code>garrytan/gbrain</code></td></tr><tr><td><code>ghostwrite</code></td><td><code>garrytan/draft-in-voice</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/draft-in-voice</code></td></tr><tr><td><code>google-workspace-automation</code></td><td><code>garrytan/google-loops</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/google-loops</code></td></tr><tr><td><code>interview-me</code></td><td><code>garrytan/soul-audit</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>mattpocock/grill-me</code></td></tr><tr><td><code>knowledge-aware-frontend</code></td><td><code>garrytan/frontmatter-guard</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/frontmatter-guard</code></td></tr><tr><td><code>knowledge-enrichment</code></td><td><code>garrytan/enrich</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/enrich</code></td></tr><tr><td><code>knowledge-graph-build</code></td><td><code>garrytan/citation-graph-ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>safishamsi/graphify</code></td></tr><tr><td><code>knowledge-query</code></td><td><code>garrytan/query</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/query</code></td></tr><tr><td><code>mcp-server-deployment</code></td><td><code>garrytan/remote-mcp</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/remote-mcp</code></td></tr><tr><td><code>memory-manage</code></td><td><code>garrytan/learn</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>body</td><td><code>garrytan/learn</code></td></tr><tr><td><code>multi-agent-debate</code></td><td><code>garrytan/codex</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>body</td><td><code>t3dotgg/council</code></td></tr><tr><td><code>multi-agent-orchestration-v</code></td><td><code>garrytan/minion-orchestrator</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/minion-orchestrator</code></td></tr><tr><td><code>question-answer</code></td><td><code>garrytan/office-hours</code></td><td>3★</td><td>66.0 / B</td><td>gstack</td><td>body</td><td><code>garrytan/office-hours</code></td></tr><tr><td><code>questionnaire-generation</code></td><td><code>garrytan/ask-user</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/ask-user</code></td></tr><tr><td><code>security-audit</code></td><td><code>garrytan/cso</code></td><td>2★</td><td>49.9 / C</td><td>gstack</td><td>body</td><td><code>zhaoxuya520/reverse-skill</code></td></tr><tr><td><code>ui-audit</code></td><td><code>garrytan/design-review</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>body</td><td><code>emilkowalski/find-animation-opportunities</code>, <code>emilkowalski/improve-animations</code>, <code>emilkowalski/review-animations</code></td></tr><tr><td><code>vertical-slice-planning</code></td><td><code>garrytan/garrytan</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>body</td><td><code>addy-osmani/planning-and-task-breakdown</code></td></tr><tr><td><code>voice-knowledge-ingestion</code></td><td><code>garrytan/voice-note-ingest</code></td><td>2★</td><td>49.9 / C</td><td>gbrain</td><td>placeholder</td><td><code>garrytan/voice-note-ingest</code></td></tr><tr><td><code>web-scrape</code></td><td><code>garrytan/scrape</code></td><td>2★</td><td>36.0 / C</td><td>gstack</td><td>body</td><td><code>firecrawl/firecrawl-build-scrape</code></td></tr></tbody></table></div><p class="small"><code>framework-upgrade</code> is the only one of these buckets whose Origin changes under #2579 (support skills, HOLD-047).</p></section></main><div class="bar"><div class="in"><span class="count" id="count"></span><button type="button" class="primary" id="copy">Copy as JSON</button><button type="button" id="dl">Download JSON</button></div><div class="in"><textarea id="out" readonly aria-label="Exported choices"></textarea></div></div><script>
+(function(){
+  var KEY = 'gaia-dec01-hold068-v1';
+  var OTHER = null;
+  var mem = {};
+  var storageOk = true;
+  function load(k){ try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (err) { storageOk = false; return mem[k] || {}; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (err) { storageOk = false; mem[k] = v; } }
+  var state = load(KEY);
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-card]'));
+  function mark(card){
+    var id = card.getAttribute('data-card');
+    var s = state[id];
+    var on = !!(s && (s.choice || (s.note && s.note.trim())));
+    var box = document.getElementById('card-' + id);
+    if (box) { box.classList.toggle('answered', on); }
+  }
+  function count(){
+    var n = 0;
+    cards.forEach(function(c){ var s = state[c.getAttribute('data-card')]; if (s && s.choice) { n++; } });
+    var el = document.getElementById('count');
+    if (el) { el.textContent = n + ' of ' + cards.length + ' cards have a choice' + (storageOk ? '' : ' (not saved: browser storage unavailable)'); }
+  }
+  cards.forEach(function(card){
+    var id = card.getAttribute('data-card');
+    var s = state[id] || {};
+    var radios = card.querySelectorAll('input[type=radio]');
+    var note = card.querySelector('textarea');
+    Array.prototype.forEach.call(radios, function(r){
+      if (s.choice && r.value === s.choice) { r.checked = true; }
+      r.addEventListener('change', function(){
+        var cur = state[id] || {}; cur.choice = r.value; cur.note = note ? note.value : (cur.note || '');
+        state[id] = cur; save(KEY, state); mark(card); count();
+      });
+    });
+    if (note) {
+      if (s.note) { note.value = s.note; }
+      note.addEventListener('input', function(){
+        var cur = state[id] || {}; cur.note = note.value; if (!('choice' in cur)) { cur.choice = null; }
+        state[id] = cur; save(KEY, state); mark(card);
+      });
+    }
+    var clear = card.querySelector('button.clear');
+    if (clear) {
+      clear.addEventListener('click', function(){
+        Array.prototype.forEach.call(radios, function(r){ r.checked = false; });
+        if (note) { note.value = ''; }
+        delete state[id]; save(KEY, state); mark(card); count();
+      });
+    }
+    mark(card);
+  });
+  count();
+  function exportMap(){
+    var all = {};
+    function add(src){ Object.keys(src).forEach(function(k){ var v = src[k]; if (v && (v.choice || (v.note && v.note.trim()))) { all[k] = { choice: v.choice || null, note: v.note || '' }; } }); }
+    add(state);
+    if (OTHER) { add(load(OTHER)); }
+    return JSON.stringify(all, null, 2);
+  }
+  var out = document.getElementById('out');
+  document.getElementById('copy').addEventListener('click', function(){
+    var text = exportMap();
+    out.value = text;
+    function shown(){ out.style.display = 'block'; out.focus(); out.select(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ document.getElementById('copy').textContent = 'Copied'; setTimeout(function(){ document.getElementById('copy').textContent = 'Copy as JSON'; }, 1500); }, shown);
+    } else { shown(); }
+  });
+  document.getElementById('dl').addEventListener('click', function(){
+    var blob = new Blob([exportMap()], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'dec01-hold068-choices.json'; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+})();
+</script></body></html>
