@@ -115,10 +115,10 @@ def buildRows() -> list[dict]:
     apexState = {"genericSkillMap": mergedMap, "namedSkillMap": namedSkillMap}
     # Origin is derived (gaia_cli.origin), never read from frontmatter; frozen
     # skills keep their locked TM and grade (gaia_cli.frozen).
-    from gaia_cli.frozen import frozenIds, frozenLock
+    from gaia_cli.frozen import frozenLock, registryFrozenIds
     from gaia_cli.origin import contenderPool, registryOrigins
     holders = registryOrigins(contenderPool(REPO_ROOT, mergedMap))
-    frozen = frozenIds(skills)
+    frozen = registryFrozenIds(skills, REPO_ROOT)
     mayStarsMap = buildMayStarsMap()
 
     rows: list[dict] = []

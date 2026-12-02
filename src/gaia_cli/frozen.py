@@ -97,6 +97,62 @@ def frozenIds(
     return frozen
 
 
+def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
+    """Parent-to-child edges the suite manifests under ``registry/suites/`` declare.
+
+    A manifest owner (its path, ``id`` and ``capstone``) holds every id it lists:
+    standalones, components, nested fusions and their members; a nested fusion
+    holds its members. These edges let frozen custody reach a member that only a
+    manifest names (no ``suiteComponents`` or ``suiteRef`` on a named record yet).
+    Unreadable manifests add no edges; edges only ever add frozen ids.
+    """
+    import json
+    from pathlib import Path
+
+    from gaia_cli.registry import registry_dir
+
+    edges: dict[str, set[str]] = {}
+    suitesDir = Path(registry_dir(registryPath)) / "suites"
+    if not suitesDir.is_dir():
+        return edges
+    for manifest in sorted(suitesDir.rglob("*.json")):
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        owners = {manifest.relative_to(suitesDir).with_suffix("").as_posix()}
+        owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
+        listed: set[str] = set()
+        for key in ("standalones", "components"):
+            listed |= {item for item in data.get(key) or [] if isinstance(item, str)}
+        for group in data.get("suites") or []:
+            if not isinstance(group, dict):
+                continue
+            members = {item for item in group.get("members") or [] if isinstance(item, str)}
+            listed |= members
+            fusion = group.get("fusion")
+            if isinstance(fusion, str):
+                listed.add(fusion)
+                edges.setdefault(fusion, set()).update(members)
+        for owner in owners:
+            edges.setdefault(owner, set()).update(listed - {owner})
+    return edges
+
+
+def registryFrozenIds(metas: Iterable[dict], registryPath=None) -> set[str]:
+    """:func:`frozenIds` with the registry's manifest custody edges (S1-F2).
+
+    The one frozen set for every consumer that reads a registry: mutation
+    preflights, Origin derivation and the scoring projections. With no
+    ``registryPath`` it is exactly :func:`frozenIds`. Manifest edges only add
+    custody, so the result is always a superset of ``frozenIds(metas)``.
+    """
+    edges = manifestCustodyEdges(registryPath) if registryPath is not None else None
+    return frozenIds(metas, extraComponents=edges)
+
+
 def isFrozen(meta: dict, allMetas: Optional[Iterable[dict]] = None) -> bool:
     """True when ``meta`` is frozen. Pass ``allMetas`` to resolve suite inheritance."""
     if isSelfFrozen(meta):

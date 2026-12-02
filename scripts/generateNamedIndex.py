@@ -290,9 +290,14 @@ def _write_frontmatter_updates(filepath, updates):
             f.write(new_content)
 
 
-def update_markdown_files_with_suite_metadata(named_skills, skill_to_suite, suite_to_components):
-    """Sync suite metadata on live records, preserving every frozen source byte."""
-    protected = frozenIds(fm for _fp, fm in named_skills)
+def update_markdown_files_with_suite_metadata(named_skills, skill_to_suite, suite_to_components, custody=None):
+    """Sync suite metadata on live records, preserving every frozen source byte.
+
+    ``custody`` is the registry's manifest custody edges
+    (``gaia_cli.frozen.manifestCustodyEdges``), so a member frozen only through
+    a suite manifest is protected too.
+    """
+    protected = frozenIds((fm for _fp, fm in named_skills), extraComponents=custody)
     for fp, fm in named_skills:
         if "_parse_error" in fm or fm.get("id") in protected:
             continue
@@ -697,12 +702,15 @@ def _inject_trust_grades(buckets, generic_skills_map, gate_config, repo_root=Non
     return injected_merged_map
 
 
-def frozen_ids_for(buckets, awaiting_classification):
-    """Frozen ids among every indexed skill (gaia_cli.frozen is the one definition)."""
-    from gaia_cli.frozen import frozenIds, requireFrozenLocks
+def frozen_ids_for(buckets, awaiting_classification, registryRoot=None):
+    """Frozen ids among every indexed skill (gaia_cli.frozen is the one definition).
+
+    With ``registryRoot`` the suite manifest custody edges count too.
+    """
+    from gaia_cli.frozen import registryFrozenIds, requireFrozenLocks
 
     entries = [e for group in buckets.values() for e in group] + list(awaiting_classification)
-    frozen = frozenIds(entries)
+    frozen = registryFrozenIds(entries, registryRoot)
     requireFrozenLocks(entries, frozen)
     return frozen
 
@@ -760,7 +768,7 @@ def write_index(buckets, awaiting_classification, by_contributor, output_path, t
                 generic_skills_map=None, gate_config=None, repo_root=None, lifecycle_ports=None,
                 challenge_reviews=None):
     """Write the named skill index JSON file."""
-    frozen = frozen_ids_for(buckets, awaiting_classification)
+    frozen = frozen_ids_for(buckets, awaiting_classification, repo_root)
     if generic_skills_map is not None:
         merged_map = _inject_trust_grades(
             buckets, generic_skills_map, gate_config or {}, repo_root=repo_root, frozen=frozen
@@ -871,13 +879,14 @@ def main():
     skill_to_suite, suite_to_components = load_suite_mappings(suites_dir)
 
     print("Syncing named skill frontmatters with suite definitions...")
-    from gaia_cli.frozen import frozenIds
-    frozen_files = frozenIds([fm for _fp, fm in named_skills if "_parse_error" not in fm])
+    from gaia_cli.frozen import frozenIds, manifestCustodyEdges
+    custody = manifestCustodyEdges(repo_root)
+    frozen_files = frozenIds([fm for _fp, fm in named_skills if "_parse_error" not in fm], extraComponents=custody)
     if pinned_evaluation is None:
         # Frozen files are never written (founder ruling 2026-10-30).
         update_markdown_files_with_suite_metadata(
             [(fp, fm) for fp, fm in named_skills if fm.get("id") not in frozen_files],
-            skill_to_suite, suite_to_components,
+            skill_to_suite, suite_to_components, custody,
         )
     # Rehearsal uses validate_and_group's in-memory suite projection only;
     # a docs producer must never rewrite copied canonical Markdown.
@@ -926,7 +935,7 @@ def main():
     # generator never rewrites canonical named files; projections above carry
     # the derived automatic result instead.
     if pinned_evaluation is None:
-        frozen_now = frozen_ids_for(buckets, awaiting_classification)
+        frozen_now = frozen_ids_for(buckets, awaiting_classification, repo_root)
         drift = origin_frontmatter_drift(named_skills, buckets, awaiting_classification, frozen_now)
         if drift:
             print(f"  note: {len(drift)} historical origin source value(s) differ from the derived projection")
