@@ -124,7 +124,7 @@ snapshot verbatim.
 - **Proof-of-work:** post one comment on the governing EPIC issue — what shipped, key
   decisions (especially registry-semantics/policy changes), merged PR/commit refs.
 - **Token spend:** log input/output by model + date to the EPIC comment and
-  `founder/COST.md` per the token-spend-logging directive.
+  `founder/handovers/archive/COST.md` per the token-spend-logging directive.
 
 ## Hard boundaries (survive any "all auto" instruction)
 

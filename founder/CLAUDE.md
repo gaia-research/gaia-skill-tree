@@ -38,14 +38,15 @@ The Orchestrator: tracks high-level goals against the roadmap, audits GitHub sta
 | File | Purpose |
 |---|---|
 | `GAIA_ROADMAP v5 (BUILD).md` | **Current build roadmap (v5) — RATIFIED 2026-07-28.** Seven permanent concurrent programs, five arcs, ecosystem federation. v1–v4 archived under `handovers/archive/roadmaps/`. |
-| `handovers/ARC_I.md` | **Arc I execution handover** — the doc builder/worker agents read. Three lanes: Skill Heaven, Lexicon, Adoption. |
+| `handovers/done/ARC_I.md` | **Arc I execution handover** — the doc builder/worker agents read. Three lanes: Skill Heaven, Lexicon, Adoption. |
 | `GIT.md` | GitHub operations guide: milestones, board, PR rules, stale triage |
 | `MEMORY.md` | Orchestrator memory: goals, decisions, session log, open questions |
-| `BACKLOG_ERADICATION_TRACKER.md` | Post-#1185 clean-state / issue-tracking plan (the one operational tracker kept after EPIC 1002) |
-| `handovers/GAIA_BENCH_VISION.md` | Forward-looking gaia bench vision (kept live; exempt from the EPIC-1002 archive pass) |
-| `handovers/archive/` | All completed handovers (Ygg II ratification/authority, G7 specs, Sprint B/D, phase-1.5, roadmaps v1–v3, and the Yggdrasil IV campaign handovers under `archive/yggdrasil-iv/`, close-out in `archive/EPIC2189_CLOSEOUT_2026-11-03.md`). Ygg II and Ygg IV are now ratified into `../../META.md` — treat that as the live source of truth, not these. |
+| `handovers/archive/BACKLOG_ERADICATION_TRACKER_2026-08-04.md` | Post-#1185 clean-state / issue-tracking plan (archived; historical) |
+| `GAIA_BENCH_VISION.md` | Forward-looking gaia bench vision (kept live; exempt from the EPIC-1002 archive pass) |
+| `handovers/archive/` | All completed handovers (Ygg II ratification/authority, G7 specs, Sprint B/D, phase-1.5, roadmaps v1–v3, and the Yggdrasil IV campaign handovers under `archive/yggdrasil-iv/`, close-outs in `archive/EPIC2189_CLOSEOUT_2026-11-03.md` and `archive/EPIC2527_CLOSEOUT_2026-12-02.md`, plus the archived 2026-11-14 cook intake). Ygg II and Ygg IV are now ratified into `../../META.md` — treat that as the live source of truth, not these. |
 | `handovers/done/` | Older archived handovers (Phase 1 pre-G7 plans, hygiene batch, G7 proposals) |
-| `sources/` | Pre-collected evidence data lake (tiers 1–6) — verify before ingesting into registry |
+| `handovers/2026-11-november-closeout/` | **November 2026 closeout (EPIC #2527), kept live and in place.** Campaign record `CAMPAIGN.md` (verbatim founder rulings, lane ledger, lead ledgers) and `FOUNDER_DECISIONS_2026-11-30.md`. Do not move it: `META.md`, the Yggdrasil IV ratification, six `registry/named/open-gsd/*.md` records, the Arbor profiles and the sealed ledger cite its path. Proof of work: `reports/november-closeout-2026-11/` (sealed ledger, verdict `held`, 20 founder-gated holds). Close-out record: `handovers/archive/EPIC2527_CLOSEOUT_2026-12-02.md`. A monthly closeout inside Yggdrasil IV, not a new generation. |
+| `../evidence/` | Pre-collected evidence data lake (tiers 1–6; relocated from `founder/sources/` to the repo-root `evidence/` on 2026-06-24, commit cc2eaf46e) — verify before ingesting into registry |
 
 ## Project Facts
 

@@ -192,8 +192,10 @@ Two categorically different classes of generated files. The distinction is load-
 
 | Class | Members | Storage | Why |
 |---|---|---|---|
-| **Class P** (pipeline-internal) | `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `registry/real-skills.{json,md}`, `base_gaia.json`, `src/gaia_cli/data/registry/*` | **Gitignored.** Regenerated from `registry/nodes/` + `registry/named/` by `gaia dev docs`. Bundled into PyPI wheels at vX.Y.0 minor releases. | Pipeline output consumed only by tooling. Tracking would manufacture merge conflicts on every PR. |
+| **Class P** (pipeline-internal) | `registry/gaia.json`, `registry/named-skills.json`, `registry/gaia.gexf`, `registry/gaia.svg`, `registry/layouts_3d.json`, `registry/real-skills.md`, `base_gaia.json`, `src/gaia_cli/data/registry/*` | **Gitignored.** Regenerated from `registry/nodes/` + `registry/named/` by `gaia dev docs`. Bundled into PyPI wheels at vX.Y.0 minor releases. | Pipeline output consumed only by tooling. Tracking would manufacture merge conflicts on every PR. |
 | **Class S** (site-served) | `docs/graph/gaia.json`, `docs/graph/named/index.json`, `docs/graph/gaia.gexf`, `docs/graph/gaia.svg` | **Tracked in git.** Regenerated alongside Class P by `gaia dev docs`. Marked `linguist-generated=true` in `.gitattributes` so PR diffs collapse them. | GitHub Pages publishes `main:/docs` as-is. These ARE the bytes the website serves. Untracking them takes the site dark. |
+
+`registry/real-skills.json` is a tracked, curated catalog input, not Class P build output.
 
 **Rule of thumb:** if browsers fetch the file at runtime, it's Class S and belongs in git. If only `gaia` tooling reads it, it's Class P and stays gitignored.
 

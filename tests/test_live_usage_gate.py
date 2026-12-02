@@ -278,29 +278,111 @@ def _addArgs(root: str, level: str, extra: dict | None = None) -> SimpleNamespac
     return SimpleNamespace(
         registry=root, name="New Skill", id="new-skill", named=True, contributor="alice",
         description="A new named skill for the live-usage gate.", level=level, status="named",
-        title="New Skill", generic_ref=None, extra_fields=json.dumps(extra) if extra else None,
+        title="New Skill", generic_ref=None, extra_fields=json.dumps(extra) if extra else None, no_build=True,
     )
 
 
-@pytest.mark.parametrize("level,extra", [("4★", None), ("3★", {"level": "5★"}),
+@pytest.mark.parametrize("level,extra", [("4★", {}), ("3★", {"level": "5★"}),
                                          ("4★", {"evidence": [{"type": "repo", "source": EXTERNAL}]})])
 def test_add_refuses_a_new_4_star_record_without_live_usage(tmp_path, capsys, level, extra):
-    from gaia_cli.commands.dev.helpers import _run_dev_preflights, preflightAddCommand
+    from gaia_cli.commands.dev.build import meta_add_command
 
     root, _ = _registry(tmp_path, "bob/other", "level: 2★\n")
     with pytest.raises(SystemExit):
-        _run_dev_preflights([lambda: preflightAddCommand(_addArgs(root, level, extra))])
+        meta_add_command(_addArgs(root, level, {"links": {"github": BLOB}, **extra}))
     assert not (tmp_path / "registry/named/alice/new-skill.md").exists()
-    assert "gaia dev evidence alice/new-skill" in capsys.readouterr().err
+    assert "live, verifiable usage evidence" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("level,extra", [("3★", None), ("2★", None),
-                                         ("4★", {"evidence": [{"type": "social-signal", "source": "https://x.com/a/status/1"}]})])
-def test_add_allows_below_4_stars_or_with_live_usage(tmp_path, level, extra):
+@pytest.mark.parametrize("level,extra", [("3★", {"links": {"github": BLOB}}), ("2★", None)])
+def test_add_accepts_valid_lower_levels(tmp_path, level, extra):
     from gaia_cli.commands.dev.helpers import preflightAddCommand
 
     root, _ = _registry(tmp_path, "bob/other", "level: 2★\n")
     preflightAddCommand(_addArgs(root, level, extra))
+
+
+@pytest.mark.parametrize("level,overrides,grade,problem", [
+    ("3★", {"links": {"github": EXTERNAL}}, "A", "missing or not a `blob/` URL"),
+    ("3★", {"status": "awakened"}, "A", "must have status='named'"),
+    ("4★", {}, "B", "below the required Grade A"),
+    ("5★", {}, "A", "below the required Grade S"),
+    ("4★", {"genericSkillRef": "g"}, "A", "Origin of its own generic bucket"),
+    ("5★", {"suiteComponents": ["bob/other"]}, "S", "hold Origin on at least one suiteComponent"),
+])
+def test_add_and_calibrate_refuse_the_same_target(tmp_path, monkeypatch, capsys, level, overrides, grade, problem):
+    from gaia_cli.commands.dev.build import meta_add_command
+    from gaia_cli.commands.dev.helpers import _write_md
+
+    root, _ = _registry(tmp_path, "bob/other", "level: 5★\n")
+    nodes = tmp_path / "registry/nodes/basic"
+    nodes.mkdir(parents=True)
+    (nodes / "g.json").write_text('{"id":"g","type":"basic"}')
+    monkeypatch.setattr("gaia_cli.trustMagnitude.computeTrustMagnitude",
+                        lambda skill, *a, **kw: 320.0 if skill["id"] == "bob/other" else 260.0)
+    monkeypatch.setattr("gaia_cli.trustMagnitude.computeOverallTrustGradeFromSkill",
+                        lambda skill, *a, **kw: "S" if skill["id"] == "bob/other" else grade)
+    extra = {"links": {"github": BLOB}, "evidence": [{"type": "repo-own", "source": EXTERNAL}], **overrides}
+    path = tmp_path / "registry/named/alice/new-skill.md"
+    with pytest.raises(SystemExit):
+        meta_add_command(_addArgs(root, "2★", {**extra, "level": level}))
+    assert not path.parent.exists()
+    assert problem in capsys.readouterr().err
+
+    path.parent.mkdir()
+    _write_md(path, {"id": "alice/new-skill", "contributor": "alice", "status": "named",
+                     "level": "2★", "genericSkillRef": "unknown", **extra}, "\n")
+    before = path.read_bytes()
+    with pytest.raises(SystemExit):
+        _calibrate(root, "alice/new-skill", level)
+    assert path.read_bytes() == before
+    assert problem in capsys.readouterr().err
+
+
+def test_add_writes_a_valid_prospective_origin(tmp_path, gradeA):
+    from gaia_cli.commands.dev.build import meta_add_command
+    from gaia_cli.commands.dev.helpers import _parse_md
+
+    root, _ = _registry(tmp_path, "bob/other", "level: 2★\n")
+    nodes = tmp_path / "registry/nodes/basic"
+    nodes.mkdir(parents=True)
+    (nodes / "g.json").write_text('{"id":"g","type":"basic"}')
+    args = _addArgs(root, "2★", {"level": "4★", "links": {"github": BLOB}, "genericSkillRef": "g",
+                                 "evidence": [{"type": "repo-own", "source": EXTERNAL}]})
+    meta_add_command(args)
+
+    record, _ = _parse_md(tmp_path / "registry/named/alice/new-skill.md")
+    assert (record["level"], record["genericSkillRef"], record["origin"]) == ("4★", "g", False)
+
+
+@pytest.mark.parametrize("extra,problem", [
+    ({"frozen": True}, "frozen"), ({"frozenAt": "2026-01-01"}, "frozenAt"),
+    ({"trustMagnitude": 300.0}, "trustMagnitude"), ({"overallTrustGrade": "S"}, "overallTrustGrade"),
+    ({"trustMagnitudeInputHash": "lock"}, "trustMagnitudeInputHash"),
+    ({"suiteComponents": ["alice/member"], "timeline": [{"action": "upstream_deprecated"}]}, "upstream_deprecated"),
+    ({"id": "bob/other"}, "system-managed named fields"),
+])
+def test_add_refuses_prospective_frozen_state_at_any_level(tmp_path, capsys, extra, problem):
+    from gaia_cli.commands.dev.build import meta_add_command
+
+    root, _ = _registry(tmp_path, "bob/other", "level: 2★\n")
+    with pytest.raises(SystemExit):
+        meta_add_command(_addArgs(root, "2★", extra))
+    assert not (tmp_path / "registry/named/alice").exists()
+    assert problem in capsys.readouterr().err
+
+
+def test_add_refuses_to_create_a_manifest_held_record(tmp_path, capsys):
+    from gaia_cli.commands.dev.build import meta_add_command
+
+    root, _ = _registry(tmp_path, "bob/other", "level: 2★\nfrozen: true\n")
+    suites = tmp_path / "registry/suites/bob"
+    suites.mkdir(parents=True)
+    (suites / "other.json").write_text('{"standalones":["alice/new-skill"]}')
+    with pytest.raises(SystemExit):
+        meta_add_command(_addArgs(root, "2★"))
+    assert not (tmp_path / "registry/named/alice").exists()
+    assert "through a frozen suite" in capsys.readouterr().err
 
 
 # --- Steward TrustCalibrationDriftSensor -------------------------------------

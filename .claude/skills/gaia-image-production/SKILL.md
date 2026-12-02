@@ -44,9 +44,9 @@ toolchain documented below.
 ## Canonical Ascension v3 paths
 
 - Commission source of truth:
-  `founder/handovers/design-v6.1.1-ascension-overdrive-commissions-v3.md`
+  `founder/handovers/archive/design-v6.1.1-ascension-overdrive-commissions-v3.md`
 - Section shape:
-  `founder/handovers/design-v6.1.1-ascension-overdrive-shape-v3.md`
+  `founder/handovers/archive/design-v6.1.1-ascension-overdrive-shape-v3.md`
 - Existing v2 implementation reference:
   `docs/css/ascension-overdrive-v2.css` and
   `docs/js/ascension-overdrive-v2.js`

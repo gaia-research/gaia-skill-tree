@@ -45,7 +45,7 @@ _Avoid_: composite skill, compound skill, extra skill (post-Yggdrasil II).
 
 ### Taxonomy v6 (Yggdrasil II)
 
-Ratified 2026-07-07 (`founder/handovers/YGGDRASIL_II_RATIFICATION_2026-07-07.md`). Splits the single legacy `type` axis into two orthogonal axes.
+Ratified 2026-07-07 (`founder/handovers/archive/YGGDRASIL_II_RATIFICATION_2026-07-07.md`). Splits the single legacy `type` axis into two orthogonal axes.
 
 **Type axis** (structural — starless only):
 Values: `basic` (0 prerequisites) or `fusion` (≥1 prerequisite). Lives on starless nodes only. **Named skills have no `type` field** — they inherit via `genericSkillRef` walk (**Option D**). Simplifies both axes: starless is purely structural, named is purely progression.

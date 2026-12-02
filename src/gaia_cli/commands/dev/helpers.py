@@ -159,6 +159,7 @@ def _preflight_star_gate(
     *,
     mergedMap: dict | None = None,
     originPool=None,
+    creating: bool = False,
 ) -> None:
     """Refuse to set a level (4★+) whose Trust Magnitude / branch gate fails.
 
@@ -183,7 +184,8 @@ def _preflight_star_gate(
     reuse it; when omitted they are built here exactly as before.
     """
     target = _starNumber(level)
-    current = _starNumber(skill_data.get("level"))
+    # A prospective record carries its requested level, but does not yet hold it.
+    current = 0 if creating else _starNumber(skill_data.get("level"))
     if target < 4 or target < current:
         return
 
@@ -848,7 +850,7 @@ def _find_named_file(named_dir, skill_id):
     return None
 
 
-def namedFrozenIds(registry_path) -> frozenset[str]:
+def namedFrozenIds(registry_path, *, prospective: dict | None = None) -> frozenset[str]:
     """Every frozen named skill id, by the one suite-aware frozen definition.
 
     Frozen custody includes the suite manifest edges (``registryFrozenIds``), so
@@ -865,6 +867,8 @@ def namedFrozenIds(registry_path) -> frozenset[str]:
             continue
         if isinstance(meta, dict) and meta.get("id"):
             metas.append(meta)
+    if prospective is not None:
+        metas.append(prospective)
     return frozenset(registryFrozenIds(metas, registry_path))
 
 
@@ -1346,40 +1350,36 @@ def preflightGithubLink(githubLink: str | None) -> None:
         )
 
 
-def preflightAddLiveUsage(fullId: str, levelVal: str, extraFieldsStr) -> None:
-    """Refuse creating a named record at 4★+ without META.md 2.4 live-usage evidence.
+def namedAddExtraFields(raw: str | None) -> dict:
+    """Decode named add extras without allowing caller-supplied locks or identity."""
+    from gaia_cli.frozen import hasUpstreamDeprecated
 
-    `gaia dev add --named` writes the record exactly as given (``--extra-fields``
-    overrides ``--level`` and may carry ``evidence``), so the prospective record is
-    judged here by the same predicate as `gaia dev calibrate` (founder ruling
-    2026-12-01). A prospective record that is itself frozen is never gated.
-    """
-    import json
-
-    from gaia_cli.frozen import isSelfFrozen
-    from gaia_cli.liveUsage import liveUsageFix, liveUsageRequired, passesLiveUsageGate
-
-    prospective = {"id": fullId, "level": levelVal}
-    if extraFieldsStr:
-        try:
-            extra = json.loads(extraFieldsStr)
-        except json.JSONDecodeError:
-            extra = None
-        if isinstance(extra, dict):
-            prospective.update({k: v for k, v in extra.items() if v is not None and k != "origin"})
-    level = prospective.get("level")
-    if not liveUsageRequired(level) or isSelfFrozen(prospective):
-        return
-    if passesLiveUsageGate(prospective):
-        return
-    _fail_dev_preflight(
-        f"Cannot add {fullId} at {level}: 4★+ requires live, verifiable usage evidence (META.md 2.4), "
-        "and the new record has no own live-usage evidence row whose source is outside the Gaia repo.",
-        fix=(
-            "Add it at 3★ or lower (`--level 3★`), add the evidence, then raise it with "
-            f"`gaia dev calibrate {fullId} {level}`. {liveUsageFix(fullId)}"
-        ),
-    )
+    if not raw:
+        return {}
+    try:
+        extra = json.loads(raw)
+    except json.JSONDecodeError:
+        extra = None
+    if not isinstance(extra, dict):
+        _fail_dev_preflight("--extra-fields must be a JSON object.", fix="Pass a JSON object or omit --extra-fields.")
+    if "origin" in extra:
+        _fail_dev_preflight(
+            "--extra-fields cannot set 'origin' on a named skill: Origin is automatic.",
+            fix="Omit origin; projections derive Origin from merit.",
+        )
+    reserved = {"id", "contributor", "frozen", "frozenAt", "trustMagnitude",
+                "overallTrustGrade", "trustMagnitudeInputHash"}
+    if protected := sorted(reserved.intersection(extra)):
+        _fail_dev_preflight(
+            f"--extra-fields cannot set system-managed named fields: {', '.join(protected)}.",
+            fix="Omit these fields; named add cannot import identity overrides, freeze state, or Trust Magnitude caches.",
+        )
+    if hasUpstreamDeprecated(extra):
+        _fail_dev_preflight(
+            "--extra-fields cannot supply an upstream_deprecated event for a new named skill.",
+            fix="Omit the event; only the upstream lifecycle can record a deprecation.",
+        )
+    return {key: value for key, value in extra.items() if value is not None}
 
 
 def namedSkillLinksSchema(registryPath) -> dict:
@@ -1493,10 +1493,10 @@ def preflightStarBarLinkRemoval(skillId: str, meta: dict, installable: str | Non
     )
 
 
-def preflightAddCommand(args) -> None:
-    """Validate arguments for the add command."""
+def preflightAddCommand(args) -> dict | None:
+    """Validate an add; for named adds return the exact preflighted record to write."""
     import re
-    import json
+    from datetime import date
     registryPath = args.registry
     skillName = args.name
     isNamed = getattr(args, "named", False)
@@ -1534,50 +1534,43 @@ def preflightAddCommand(args) -> None:
                 f"Named skill '{fullId}' collides with an existing identity: {collision}.",
                 fix=COLLISION_FIX
             )
-        levelVal = getattr(args, "level", "2★")
-        if levelVal is None:
-            levelVal = "2★"
-        validLevels = {"1★", "2★", "3★", "4★", "5★", "6★"}
+        today = date.today().isoformat()
+        prospective = {
+            "id": fullId,
+            "name": skillName,
+            "contributor": contributorVal,
+            "origin": False,
+            "genericSkillRef": getattr(args, "generic_ref", None) or "unknown",
+            "status": getattr(args, "status", None) or "named",
+            "level": getattr(args, "level", None) or "2★",
+            "description": descriptionText,
+            "createdAt": today,
+            "updatedAt": today,
+        }
+        if title := getattr(args, "title", None):
+            prospective["title"] = title
+        prospective.update(namedAddExtraFields(getattr(args, "extra_fields", None)))
+        levelVal = prospective["level"]
+        validLevels = ("1★", "2★", "3★", "4★", "5★", "6★")
         if levelVal not in validLevels:
             _fail_dev_preflight(
                 f"Level '{levelVal}' is invalid.",
-                fix=f"Level must be one of: {', '.join(sorted(validLevels))}"
+                fix=f"Level must be one of: {', '.join(validLevels)}",
             )
-        statusVal = getattr(args, "status", "named")
-        if statusVal is None:
-            statusVal = "named"
-        validStatuses = {"awakened", "named"}
-        if statusVal not in validStatuses:
+        statusVal = prospective["status"]
+        if statusVal not in ("awakened", "named"):
             _fail_dev_preflight(
                 f"Status '{statusVal}' is invalid for named skill.",
-                fix="Status must be 'awakened' or 'named'."
+                fix="Status must be 'awakened' or 'named'.",
             )
-        titleVal = getattr(args, "title", None)
-        catalogRefVal = None
-        extraFieldsStr = getattr(args, "extra_fields", None)
-        if extraFieldsStr:
-            try:
-                extra = json.loads(extraFieldsStr)
-                if isinstance(extra, dict):
-                    if "origin" in extra:
-                        _fail_dev_preflight(
-                            "--extra-fields cannot set 'origin' on a named skill: Origin is automatic.",
-                            fix="Omit origin; the required legacy initializer remains false and projections derive Origin from merit.",
-                        )
-                    catalogRefVal = extra.get("catalogRef")
-            except json.JSONDecodeError:
-                pass
-        if statusVal == "named" and not titleVal and not catalogRefVal:
+        if statusVal == "named" and not (prospective.get("title") or prospective.get("catalogRef")):
             _fail_dev_preflight(
                 f"status='named' requires 'title' or 'catalogRef' on {fullId}.",
-                fix="Pass --title '<lore title>' or include catalogRef in --extra-fields."
+                fix="Pass --title '<lore title>' or include catalogRef in --extra-fields.",
             )
-        preflightAddLiveUsage(fullId, levelVal, extraFieldsStr)
-        genericRef = getattr(args, "generic_ref", "unknown")
-        if genericRef is None:
-            genericRef = "unknown"
+        genericRef = prospective["genericSkillRef"]
         if genericRef != "unknown":
-            if not re.match(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$", genericRef):
+            if not isinstance(genericRef, str) or not re.fullmatch(r"[a-z][a-z0-9]*(-[a-z0-9]+)*", genericRef):
                 _fail_dev_preflight(
                     f"Generic skill reference '{genericRef}' has an invalid ID pattern.",
                     fix="Use a valid lowercase, hyphenated slug pattern."
@@ -1587,6 +1580,12 @@ def preflightAddCommand(args) -> None:
                     f"Referenced generic skill '{genericRef}' does not exist.",
                     fix="Ensure the generic skill exists before referencing it as genericSkillRef."
                 )
+        preflightNamedSkillMutable(registryPath, fullId, knownFrozen=namedFrozenIds(registryPath, prospective=prospective))
+        if _starNumber(levelVal) >= 3:
+            _preflight_starbar_blob_link(fullId, prospective, levelVal)
+            _preflight_calibrate_status(fullId, prospective, levelVal)
+            _preflight_star_gate(fullId, prospective, levelVal, registryPath, creating=True)
+        return prospective
     else:
         if not re.match(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$", skillId):
             _fail_dev_preflight(

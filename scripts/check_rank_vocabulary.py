@@ -63,7 +63,7 @@ HARD EXCLUSIONS  (never scanned — see inline comments for each)
   **/*.html                — HTML files; out of scope per task spec
   registry/schema/**       — schema definitions; require coordinated #996 CLI work
   registry/render/**       — generated render artifacts
-  registry/real-skills.*   — generated catalog dump
+  registry/real-skills.*   — curated catalog and its rendered views
   registry/similarity.json — generated similarity index
 
 PRE-EXISTING VIOLATIONS (allowlist — warn, do NOT fail CI)

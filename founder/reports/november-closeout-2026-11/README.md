@@ -4,6 +4,8 @@ Campaign record: [`founder/handovers/2026-11-november-closeout/CAMPAIGN.md`](../
 
 **Status: FINAL, verdict `held`.** Timezone UTC. The month cutoff was 2026-11-30T23:59:59Z. The founder extended it on 2026-12-01 ("Cutoff extended just so we can post cleanly"; CAMPAIGN.md, "Founder ruling 2026-12-01 ~12:30 PST — cutoff extended"). The `final` seal ran once, on the final integration tip `817f029a8` (commit time 2026-12-02T09:23:15Z), with `--cutoff 2026-12-02T09:30:00Z`. That instant was recorded at 09:23:40Z, before any seal input was refreshed. `held` means the month is sealed and 20 founder-gated items are still waiting on the founder; nothing was approved on their behalf.
 
+**Note added 2026-12-02, after the seal:** `817f029a8` was the final integration tip at the time of the seal, and the sealed statement above is unchanged. The integration branch moved afterwards (three more merges, final head `8c271ab57`, the head of PR #2556). What changed after the seal, what was re-checked at the final head and what is still limited are recorded in [`POST-SEAL-ADDENDUM-2026-12-02.md`](POST-SEAL-ADDENDUM-2026-12-02.md). The sealed ledger, checkpoint, report and inputs were not edited.
+
 ## Layout
 
 | Path | Holds |
@@ -17,6 +19,7 @@ Campaign record: [`founder/handovers/2026-11-november-closeout/CAMPAIGN.md`](../
 | `meta/inputs/seal-*.json`, `gh-snapshot-2026-12-02.json`, `sweep-13d-tip-817f029a8.json` | Seal inputs: cutoff record, GitHub calls, record re-key against the provisional run, the capped PR/issue snapshot, and the 13-D sweep at the tip |
 | `meta/tools/` | Generators: `build-dispositions.py` (the dispositions ledger) and `build-seal-inputs.py` (the seal inputs) |
 | `preflight-2026-11-26.md` | Roster and provider preflight |
+| `POST-SEAL-ADDENDUM-2026-12-02.md` | What changed after the seal, the gates re-run at the final head, and the limits that remain (outside `meta/`; not a sealed artifact) |
 
 ## Distinctions this report keeps
 

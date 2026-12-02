@@ -30,63 +30,28 @@ def meta_build_command(args):
 
 
 def meta_add_command(args):
-    _run_dev_preflights([
-        lambda: preflightAddCommand(args),
-    ])
+    meta = None
+
+    def checkAdd():
+        nonlocal meta
+        meta = preflightAddCommand(args)
+
+    _run_dev_preflights([checkAdd])
     registry_path = args.registry
     skill_name = args.name
     skill_id = args.id or skill_name.lower().replace(" ", "-")
 
-    if getattr(args, "named", False):
-        contributor = getattr(args, "contributor", "gaiabot")
-        dest_dir = Path(named_skills_dir(registry_path)) / contributor
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        dest_file = dest_dir / f"{skill_id}.md"
-
-        desc = (getattr(args, "description", None) or "").strip()
-        if len(desc) < 10:
-            print(
-                "Error: --description must be at least 10 characters (schema requirement)."
-            )
-            sys.exit(1)
-
-        meta = {
-            "id": f"{contributor}/{skill_id}",
-            "name": skill_name,
-            "contributor": contributor,
-            "origin": False,
-            "genericSkillRef": getattr(args, "generic_ref", "unknown"),
-            "status": getattr(args, "status", None) or "named",
-            "level": getattr(args, "level", None) or "2★",
-            "description": desc,
-            "createdAt": datetime.date.today().isoformat(),
-            "updatedAt": datetime.date.today().isoformat(),
-        }
-
-        # Apply --title if provided
-        title = getattr(args, "title", None)
-        if title:
-            meta["title"] = title
-
-        # Apply --extra-fields for named skills (links, tags, catalogRef, etc.; origin is automatic)
-        if getattr(args, "extra_fields", None):
-            try:
-                extra = json.loads(args.extra_fields)
-                if isinstance(extra, dict):
-                    meta.update({k: v for k, v in extra.items() if v is not None and k != "origin"})
-                else:
-                    print("Warning: --extra-fields must be a JSON object. Skipping.")
-            except json.JSONDecodeError:
-                print("Warning: Could not parse extra-fields JSON. Skipping.")
-
+    if meta is not None:
+        dest_file = Path(named_skills_dir(registry_path)) / f"{meta['id']}.md"
+        dest_file.parent.mkdir(parents=True, exist_ok=True)
         body = "\n\n## Installation\nAdd installation instructions here.\n"
         _write_md(dest_file, meta, body)
         print(f"Created named skill: {dest_file}")
         append_skill_event(
-            f"{contributor}/{skill_id}",
+            meta["id"],
             "add",
             _get_contributor(),
-            f"Added named skill {contributor}/{skill_id}",
+            f"Added named skill {meta['id']}",
             registry_path=registry_path,
         )
     else:

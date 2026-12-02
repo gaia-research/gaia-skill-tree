@@ -2,7 +2,7 @@
 
 - **Umbrella:** `#2527`
 - **Deferred issues in scope:** `#2261`, `#2262`, `#2263`, `#2276`
-- **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. **Wave 2A runner steps (`verify:cec3dbdfa8d9:2` + queued `python-package`): dropped by founder 2026-11-28**, 06:30 PST (campaign PR #2529, Founder rulings); previous authority withdrawn unused. No runner or Steward ledger writes; the three separate escalations `HOLD-078..080` stay held; private custody (`~/.gaia-private/steward-2524/recovery-20261128b/restored/`) is cited by filenames/SHA-256 only.
+- **Paused Steward PR (read-only boundary):** `#2524` **MERGED** into `dev/november-2026-meta` at `ab18be4d4` (2026-11-28) and merged into `docs/nov26-meta-appraisal`. **Wave 2A runner steps (`verify:cec3dbdfa8d9:2` + queued `python-package`): dropped by founder 2026-11-28**, 06:30 PST (campaign PR #2529, Founder rulings); previous authority withdrawn unused. No runner or Steward ledger writes; the three separate escalations `HOLD-078..080` stay held; private custody (a private directory on the closeout workstation, outside Git) is cited by filenames/SHA-256 only.
 - **Integration base:** `dev/november-2026-meta` @ `d97750c3a` (Phase II appraisal source `fda5d2723`, CI fixes #2557, and `main` through `f7bb02cc3`; the website landed on `main` first in #2537 before main-to-meta integration). Appraisal merge `d04687545` (`--no-ff`, no conflicts).
 - **Feature branches & PRs:**
   - `docs/nov26-meta-appraisal` -> `dev/november-2026-meta` (**PR `#2542`**, open draft — living Phase II record until Phase II closes)

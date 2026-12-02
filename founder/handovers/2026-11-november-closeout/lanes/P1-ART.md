@@ -12,7 +12,7 @@
 
 1. **Moved A3 PNG master out of Git & checked backup (`P1-ART.update-2.md` §1):**
    - Copied the 180°-rotated `3000 × 3000` master (`9,078,549` B, SHA-256 `ee1127fe4f28048caeb7bbf69284cad05b34c9c34aa56b8f53a4b59db78f6b1a`) to gitignored `assets/workbench/masters/skill-tree-redesign/st-redesign-a3-observatory-floor.png` and verified SHA-256.
-   - Tested `rclone lsf Gdrive:` without running `rclone config reconnect`; failed with `invalid_grant: maybe token expired?`. Did not use any Unraid identity beyond Tier 0 gate. Recorded `backup: pending (rclone token expired)`.
+   - Tested `rclone lsf Gdrive:` without running `rclone config reconnect`; failed with `invalid_grant: maybe token expired?`. Did not use any identity on the private backup server beyond the scoped read-only one. Recorded `backup: pending (rclone token expired)`.
 
 2. **Rebuilt `gaia-research` PR #343 PNG-free (`P1-ART.update-2.md` §2):**
    - Rebuilt `assets/skill-tree-redesign-a3-2482` from `origin/assets/skill-tree-redesign-2482` (`bbc1f0a`) as one commit (`d314eecca4103367d381e7d185cfaa87e8fc0608`, authored by `mbtiongson1 <marco.tngsn@gmail.com>`, no AI trailers) containing only:
