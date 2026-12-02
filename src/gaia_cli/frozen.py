@@ -145,7 +145,8 @@ def registryFrozenIds(metas: Iterable[dict], registryPath=None) -> set[str]:
     """:func:`frozenIds` with the registry's manifest custody edges (S1-F2).
 
     The one frozen set for every consumer that reads a registry: mutation
-    preflights, Origin derivation and the scoring projections. With no
+    preflights (including ``gaia dev freeze``), Origin derivation, the scoring
+    projections, ``trust_appraise`` and the TM consistency gate. With no
     ``registryPath`` it is exactly :func:`frozenIds`. Manifest edges only add
     custody, so the result is always a superset of ``frozenIds(metas)``.
     """

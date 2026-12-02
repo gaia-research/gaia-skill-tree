@@ -116,30 +116,33 @@ def _all_named_metas(named_dir: Path) -> list[dict]:
     return metas
 
 
-def _pf_not_already_frozen(skill_id: str, meta: dict, all_metas: list[dict]) -> None:
-    from gaia_cli.frozen import frozenIds, isSelfFrozen
+def _pf_not_already_frozen(skill_id: str, meta: dict, all_metas: list[dict], registryPath=None) -> None:
+    from gaia_cli.frozen import isSelfFrozen, registryFrozenIds
 
     if isSelfFrozen(meta):
         _fail_dev_preflight(
             f"Skill '{skill_id}' is already frozen. No change.",
             fix="Nothing was written. The skill is already frozen.",
         )
-    if skill_id in frozenIds(all_metas):
+    # Manifest custody edges count: a member frozen only through a suite manifest is frozen.
+    if skill_id in registryFrozenIds(all_metas, registryPath):
         _fail_dev_preflight(
             f"Skill '{skill_id}' is already frozen through a frozen suite. No change.",
             fix="Nothing was written. Its suite is frozen, so it is frozen too.",
         )
 
 
-def _pf_suite_closure_has_locks(skill_id: str, all_metas: list[dict], meta: dict) -> tuple[list[str], list[str]]:
+def _pf_suite_closure_has_locks(
+    skill_id: str, all_metas: list[dict], meta: dict, registryPath=None
+) -> tuple[list[str], list[str]]:
     """Require valid frozen locks for the target's complete post-freeze closure."""
-    from gaia_cli.frozen import frozenIds, missingFrozenLocks
+    from gaia_cli.frozen import missingFrozenLocks, registryFrozenIds
 
-    before = frozenIds(all_metas)
+    before = registryFrozenIds(all_metas, registryPath)
     after_metas = [m for m in all_metas if m.get("id") != skill_id] + [
         {**meta, "installable": False, "frozen": True}
     ]
-    after = frozenIds(after_metas)
+    after = registryFrozenIds(after_metas, registryPath)
     inherited = sorted(after - before - {skill_id})
     missing = missingFrozenLocks(after_metas, after)
     if missing:
@@ -187,11 +190,11 @@ def freeze_command(args) -> None:
 
     def _check_locks() -> None:
         nonlocal inherited
-        inherited, _missing = _pf_suite_closure_has_locks(skill_id, all_metas, meta)
+        inherited, _missing = _pf_suite_closure_has_locks(skill_id, all_metas, meta, registry_path)
 
     _run_dev_preflights([
         lambda: _pf_reason_non_empty(reason),
-        lambda: _pf_not_already_frozen(skill_id, meta, all_metas),
+        lambda: _pf_not_already_frozen(skill_id, meta, all_metas, registry_path),
         _check_locks,
     ])
 
