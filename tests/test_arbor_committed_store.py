@@ -318,10 +318,14 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
 #                                 migrated to an unranked support piece of
 #                                 firecrawl/firecrawl-skills (`gaia dev support migrate`).
 #   garrytan/gstack-upgrade       HOLD-047: same, support piece of garrytan/gstack.
+#   gsd-build/gsd-ship            HOLD-037: `gaia dev rename` to open-gsd/gsd-ship.
+#                                 Declarations bind the exact old id; carrying the
+#                                 guidance needs a new declaration for the new id.
 REMOVED_SUBJECTS = frozenset({
     ("gaiabot/gaia-triage", "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9"),
     ("firecrawl/firecrawl-build-onboarding", "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577"),
     ("garrytan/gstack-upgrade", "2d966a9b14f237b4a2e53c4cfd61e0f44b93a81d8460486fde0960894260aef6"),
+    ("gsd-build/gsd-ship", "29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8"),
 })
 
 

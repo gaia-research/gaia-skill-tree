@@ -31,9 +31,13 @@ CHANGELOGHEADING = re.compile(r"^#{1,6}\s+.*(changelog|history)", re.IGNORECASE)
 MARKDOWNHEADING = re.compile(r"^(#{1,6})\s")
 
 # (globRoot, glob, skipKeys, proseKeys, namedOnly)
+# A user tree's `timeline` is history: what happened, under the id the skill had then. A rename
+# rewrites id fields (`unlockedSkills`, `pendingCombinations`) and never free-text history or a
+# past event (founder ruling 2026-12-02, HOLD-037 follow-up "Fix: keep old text"). `unlockedIn`
+# is an owner/repo string that can equal a named id.
 JSONSURFACES = (
     ("registry/suites", "**/*.json", frozenset(), (), True),
-    ("skill-trees", "*/skill-tree.json", frozenset({"unlockedIn"}), ("details",), False),
+    ("skill-trees", "*/skill-tree.json", frozenset({"unlockedIn", "timeline"}), (), False),
 )
 
 
@@ -218,14 +222,101 @@ def rewriteJsonSurfaces(registryPath, oldId: str, newId: str) -> list[str]:
 
             if globRoot == "skill-trees":
                 username = path.parent.name
+                level = unlockedLevel(updated, newId)
+                # Past events keep the old id, so the rename event carries the unchanged level: it
+                # is the latest level-bearing event for the new id (the Transparency Gate's read).
                 append_skill_tree_event(
                     username, newId, "rename", f"Renamed from {oldId} to {newId}", registry_path=registryPath,
+                    previous_value=level, new_value=level,
                 )
                 messages.append(f"Logged rename timeline event for {username}")
 
     # Support pieces follow the skill they support (HOLD-047); formerNamedId is history.
     from gaia_cli.support import repointSupportTargets
     messages.extend(repointSupportTargets(registryPath, oldId, newId))
+    return messages
+
+
+def unlockedLevel(tree: dict, skillId: str):
+    """The level a tree lists for `skillId` in `unlockedSkills`, or None."""
+    for entry in tree.get("unlockedSkills") or []:
+        if isinstance(entry, dict) and entry.get("skillId") == skillId and isinstance(entry.get("level"), str):
+            return entry["level"]
+    return None
+
+
+def ownerTreePath(registryPath, owner: str) -> Path:
+    return Path(registryPath) / "skill-trees" / owner / "skill-tree.json"
+
+
+def emptyTree(owner: str, today: str) -> dict:
+    """A new user tree, in the shape `gaia init` writes."""
+    return {
+        "userId": owner,
+        "updatedAt": today,
+        "unlockedSkills": [],
+        "pendingCombinations": [],
+        "stats": {"totalUnlocked": 0, "deepestLineage": 0},
+        "timeline": [],
+    }
+
+
+def moveOwnedUnlocks(registryPath, renames: dict[str, str], today: str, timestamp: str) -> list[str]:
+    """Move each cross-namespace renamed skill's unlock to its new owner's tree (review N5).
+
+    The old owner's tree loses the `unlockedSkills` entry and gains a `rename` event; its past
+    timeline is history and is kept as written. The new owner's tree (created when missing)
+    gains the entry, with ids repointed, and a `rename` event carrying the unchanged level so
+    the Transparency Gate can read the skill's current rank from the new tree. Runs inside the
+    rename's canonical transaction; the caller's snapshot covers both trees.
+    """
+    from gaia_cli.treeManager import load_tree, save_tree
+
+    messages: list[str] = []
+    moves = [(old, new) for old, new in renames.items() if "/" in old and old.split("/", 1)[0] != new.split("/", 1)[0]]
+    for old, new in moves:
+        oldOwner, newOwner = old.split("/", 1)[0], new.split("/", 1)[0]
+        source = load_tree(oldOwner, registryPath)
+        if not source:
+            continue
+        entries = source.get("unlockedSkills") or []
+        moving = [entry for entry in entries if isinstance(entry, dict) and entry.get("skillId") == old]
+        if not moving:
+            continue
+        target = load_tree(newOwner, registryPath) or emptyTree(newOwner, today)
+        held = {entry.get("skillId") for entry in target.get("unlockedSkills") or [] if isinstance(entry, dict)}
+        if new in held:
+            raise ValueError(f"skill-trees/{newOwner}/skill-tree.json already lists {new}; refusing to duplicate it")
+
+        source["unlockedSkills"] = [entry for entry in entries if entry not in moving]
+        for entry in moving:
+            moved, _changed = replaceRefsDeep(entry, old, new, skipKeys=frozenset({"unlockedIn"}))
+            for otherOld, otherNew in renames.items():
+                moved, _changed = replaceRefsDeep(moved, otherOld, otherNew, skipKeys=frozenset({"unlockedIn"}))
+            target.setdefault("unlockedSkills", []).append(moved)
+        level = moving[0].get("level") if isinstance(moving[0].get("level"), str) else None
+
+        for tree, owner, skillId, details in (
+            (source, oldOwner, old, f"Renamed to {new}; the unlock moved to skill-trees/{newOwner}/"),
+            (target, newOwner, new, f"Renamed from {old} to {new}; the unlock moved from skill-trees/{oldOwner}/"),
+        ):
+            event = {"timestamp": timestamp, "action": "rename", "skillId": skillId}
+            if tree is target and level:
+                event["previousValue"] = level
+                event["newValue"] = level
+            event["details"] = details
+            tree.setdefault("timeline", []).append(event)
+            tree["timeline"].sort(key=lambda item: item.get("timestamp", ""))
+            stats = tree.setdefault("stats", {"totalUnlocked": 0, "deepestLineage": 0})
+            stats["totalUnlocked"] = len(tree.get("unlockedSkills") or [])
+            stats.setdefault("deepestLineage", 0)
+            tree["updatedAt"] = today
+        target["stats"]["deepestLineage"] = max(
+            target["stats"].get("deepestLineage") or 0, (source.get("stats") or {}).get("deepestLineage") or 0,
+        )
+        save_tree(oldOwner, source, registryPath)
+        save_tree(newOwner, target, registryPath)
+        messages.append(f"Moved the unlock of {old} from skill-trees/{oldOwner}/ to skill-trees/{newOwner}/ as {new}")
     return messages
 
 

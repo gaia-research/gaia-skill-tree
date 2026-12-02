@@ -486,27 +486,27 @@
       "genericSkillRef": "design-generation"
     },
     {
-      "id": "gsd-build/get-shit-done",
+      "id": "open-gsd/get-shit-done",
       "name": "Get Shit Done",
       "level": "4★",
       "trustMagnitude": 169.31,
       "overallTrustGrade": "A",
       "fusionScore": 272.11,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "suite",
       "rankWord": "Extra",
       "medallion": "◆",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/get-shit-done.json"
+        "self": "/api/v1/skills/open-gsd/get-shit-done.json"
       },
       "genericSkillRef": "git-ship-done-pipeline",
       "suiteComponents": [
-        "gsd-build/gsd-discuss-phase",
-        "gsd-build/gsd-execute-phase",
-        "gsd-build/gsd-plan-phase",
-        "gsd-build/gsd-ship",
-        "gsd-build/gsd-verify-work"
+        "open-gsd/gsd-discuss-phase",
+        "open-gsd/gsd-execute-phase",
+        "open-gsd/gsd-plan-phase",
+        "open-gsd/gsd-ship",
+        "open-gsd/gsd-verify-work"
       ]
     },
     {
@@ -561,7 +561,7 @@
       "genericSkillRef": "context-safe-execution"
     },
     {
-      "id": "trailhq/graft",
+      "id": "trailhq/trail-code",
       "name": "graft",
       "level": "4★",
       "trustMagnitude": 145.16,
@@ -573,7 +573,7 @@
       "rankWord": "Unique",
       "medallion": "◉",
       "_links": {
-        "self": "/api/v1/skills/trailhq/graft.json"
+        "self": "/api/v1/skills/trailhq/trail-code.json"
       },
       "genericSkillRef": "codebase-graph-retrieval"
     },
@@ -1389,7 +1389,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],

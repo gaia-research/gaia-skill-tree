@@ -1,0 +1,17 @@
+{
+ "source": "31d1aa6ea532af61a18c050989f8d6c6968ee060",
+ "choices": {
+  "HOLD-001": {
+   "choice": "retain",
+   "note": "npx -y skills add majiayu000/claude-skill-registry --skill edge-model-compression --agent claude-code\n\n-> skill exists, maybe repo renamed. retain the skill name, find the correct pointer, and fix the TM. Then the actual TM should be recalibrated, whether 2 star or anything. Good chance as well to find additional evidence and run a tight /ev-pipeline."
+  },
+  "HOLD-002": {
+   "choice": "retain",
+   "note": "Possibly renamed https://github.com/kishorkukreja -> find the actual skill based on description. If renamed, rename the actual skill slug, then recalibrate. If under 2 star, calibrate to 1 star."
+  },
+  "HOLD-003": {
+   "choice": "retain",
+   "note": "I think the name is https://github.com/jpoutrin/product-forge, not create-plugin."
+  }
+ }
+}

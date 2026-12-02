@@ -322,7 +322,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/graft",
+        "id": "trailhq/trail-code",
         "contributor": "trailhq"
       }
     ],
@@ -2216,7 +2216,7 @@
     ]
   },
   "version": "9.5.1",
-  "generatedAt": "2026-12-02T04:40:08Z",
+  "generatedAt": "2026-12-02T06:32:18Z",
   "summary": {
     "total": 352,
     "S": 3,
@@ -2581,7 +2581,7 @@
       "branch": "unique"
     },
     {
-      "skillId": "gsd-build/get-shit-done",
+      "skillId": "open-gsd/get-shit-done",
       "tm": 169.31,
       "grade": "A",
       "currentStars": "4★",
@@ -2656,7 +2656,7 @@
       "branch": "unique"
     },
     {
-      "skillId": "trailhq/graft",
+      "skillId": "trailhq/trail-code",
       "tm": 145.16,
       "grade": "A",
       "currentStars": "4★",
@@ -4008,7 +4008,7 @@
       "branch": "standard"
     },
     {
-      "skillId": "gsd-build/gsd-verify-work",
+      "skillId": "open-gsd/gsd-verify-work",
       "tm": 52.56,
       "grade": "B",
       "currentStars": "3★",
@@ -6144,78 +6144,6 @@
       "branch": "standard"
     },
     {
-      "skillId": "gsd-build/gsd-discuss-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-execute-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-plan-phase",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "skillId": "gsd-build/gsd-ship",
-      "tm": 49.9,
-      "grade": "C",
-      "currentStars": "2★",
-      "storedStars": "2★",
-      "mayStars": "2★",
-      "juneStars": "2★",
-      "g7Stars": "2★",
-      "flag": "",
-      "apexResults": null,
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "skillId": "heygen-com/figma",
       "tm": 49.9,
       "grade": "C",
@@ -6517,6 +6445,78 @@
       "typeBreakdown": {
         "github-stars-own": 40.6,
         "repo-own": 9.3
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-discuss-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-execute-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-plan-phase",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "skillId": "open-gsd/gsd-ship",
+      "tm": 49.9,
+      "grade": "C",
+      "currentStars": "2★",
+      "storedStars": "2★",
+      "mayStars": "2★",
+      "juneStars": "2★",
+      "g7Stars": "2★",
+      "flag": "",
+      "apexResults": null,
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
       },
       "origin": false,
       "branch": "standard"

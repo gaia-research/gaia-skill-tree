@@ -12,6 +12,7 @@ on:
       - 'registry/arbor/sources/**'
       - 'registry/arbor/pins/**'
       - 'registry/arbor/instruction-observations/**'
+      - 'registry/support/**'
 
 # A new push or label event cancels the run it supersedes (same PR head).
 concurrency:
@@ -114,7 +115,7 @@ jobs:
               [ -z "$sha" ] && continue
               git diff-tree --no-commit-id -r --name-only "$sha"
             done <<< "$HUMAN_COMMITS" \
-              | grep -E '^(registry/nodes/|registry/named/|registry/named-skills\.json|skill-trees/|evidence/frontier-challenges/|registry/arbor/(sources|pins|instruction-observations)/)' \
+              | grep -E '^(registry/nodes/|registry/named/|registry/named-skills\.json|skill-trees/|evidence/frontier-challenges/|registry/arbor/(sources|pins|instruction-observations)/|registry/support/)' \
               | sort -u || true
           )
 
