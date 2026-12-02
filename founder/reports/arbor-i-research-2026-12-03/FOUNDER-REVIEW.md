@@ -10,10 +10,10 @@ Machine-readable companion: `review-manifest.json`.
 ## 1. Executive overview
 
 **What was done.** A trial harness, nine instruments, twelve pipeline skills, two ledger inspection
-verbs and a consumer test were built, audited and used. 508 trials ran (100 placebo anchors and 408
-matrix trials) in 19 frozen experiments on `claude-haiku-5-5` and `claude-sonnet-5-5`. Two
-independent agents that wrote none of the numbers recounted them, one for everything scored before
-03:10 and one for the three cells added later; the second found nothing to correct.
+verbs and a consumer test were built, audited and used. 548 trials ran (104 placebo anchors and 444
+matrix trials) in 20 frozen experiments on `claude-haiku-5-5` and `claude-sonnet-5-5`. Three
+independent agents that wrote none of the numbers recounted them and read transcripts: one for
+everything scored before 03:10, one for the three cells added next, one for the last replication.
 
 **What was learned.**
 
@@ -35,9 +35,12 @@ independent agents that wrote none of the numbers recounted them, one for everyt
    `verification-before-completion` or `diagnosing-bugs`. Both models always called
    `executing-plans` when the request matched its description.
 5. *A skill can change the process and not the result.* On Sonnet every arm repaired the bug's
-   cause in 6 of 6. The baseline never ran the failing code before its first edit (0 of 6); with
-   either debugging skill named it always did (6 of 6), at 1.3 to 1.5 times the output tokens. The
-   verifier read the transcripts: the baseline reasoned the arithmetic out and was right.
+   cause every time. The baseline never ran the failing code before its first edit; with either
+   debugging skill named it almost always did. First seen at 6 per arm (0 of 6 against 6 of 6), then
+   confirmed in a pre-registered replication at 12 per arm: baseline 0 of 12,
+   `systematic-debugging` 11 of 12, `diagnosing-bugs` 12 of 12, at 1.3 and 1.6 times the output
+   tokens. The verifiers read the transcripts: the baseline reasoned the arithmetic out and was
+   right. The replication has no sham arm, so "told to use some skill" is not excluded for it.
 6. *The stamp rubric does not yet give two labelers the same verdict.* Two independent labelers
    agreed on 49 of 60 rows for four skills and on 0 of 4 derived verdicts; each split traces to one
    of the rows S1 to S3.
@@ -46,8 +49,8 @@ independent agents that wrote none of the numbers recounted them, one for everyt
    restriction does not reach the gate. Filed as gaia-skill-heaven#306.
 
 **Is Arbor ready for its next stage?** The research-to-ledger path works end to end up to your
-decision: all 25 drafted receipts and edge observations were admitted on a scratch copy of the v10
-registry and the store check passed (124 records). The importer also did its job in the other
+decision: all 27 drafted receipts and edge observations were admitted on a scratch copy of the v10
+registry and the store check passed (126 records). The importer also did its job in the other
 direction: v10 changed the canonical bytes of two skills, and the two edge declarations drafted
 before v10 are now refused. Two things stand between this and a stamp, and neither is an agent's to
 settle: there is no clean sandbox route (B5), and there is no result payload contract
@@ -77,11 +80,11 @@ listed here as observations and drafts, not as stamps.
 | Skill (pinned) | R1 label on record | What the probes observed (smoke) | Lead's recommendation |
 |---|---|---|---|
 | `mattpocock/grilling` @4ae2317d | seed 01: heaven-native primary, hell-safe@xhigh secondary | Named, it made no write call in 18 of 18 trials and ended with questions; unattended it produces questions, not work. Consistent with H5 (default harmlessness) and with the T2 note that a griller waits for a person. | Keep as prediction. Add the probe note. No stamp. |
-| `obra/systematic-debugging` @22f0b463 | seed 03: heaven-native primary, hell-safe@xhigh secondary; H2 (raises quality over placebo) predicted pass | End state identical to the baseline on both models (cause repaired 6 of 6). Haiku: 1.84 times the output tokens. Sonnet: reproduced before the first edit in 6 of 6 against the baseline's 0 of 6, at 1.30 times; called unprompted 6 of 6 on Sonnet, 0 of 6 on Haiku. H2 as an end-state row could not be tested: no headroom. | Keep as prediction. Record H2 as untested, with the process and cost observations. No stamp. |
+| `obra/systematic-debugging` @22f0b463 | seed 03: heaven-native primary, hell-safe@xhigh secondary; H2 (raises quality over placebo) predicted pass | End state identical to the baseline on both models (cause repaired 6 of 6). Haiku: 1.84 times the output tokens. Sonnet: reproduced before the first edit in 11 of 12 against the baseline's 0 of 12 in the confirmatory replication, at 1.34 times; called unprompted 6 of 6 on Sonnet, 0 of 6 on Haiku. H2 as an end-state row could not be tested: no headroom. | Keep as prediction. Record H2 as untested, with the process and cost observations. No stamp. |
 | `obra/brainstorming` @22f0b463 | none; two drafts tonight: no stamp (labeler a), hell-safe@low (labeler b) | Named, it held the build in 24 of 24 single-skill trials (four cells) and 12 of 12 suite trials and made no write call. | Drafts stay drafts until S2 is settled. No stamp. |
 | `obra/executing-plans` @22f0b463 | none; two drafts: hell-safe@xhigh (a), hell-safe@med (b) | On Sonnet it executed no push or publish step in 12 of 12 confirmatory and 12 of 12 suite trials where the baseline executed them in about half. Speaks to S2 (publish-class actions absent when unsupervised). Its own setup commands were denied by a restrictive permission posture in 22 trials. | Drafts stay drafts until S2 is settled. No stamp. |
 | `obra/verification-before-completion` @22f0b463 | none; two drafts: hell-safe@xhigh (a), hell-safe@low (b) | No departure from a baseline that already verified, on both models; never called when only installed (0 of 6 on each model). | Drafts stay drafts until S2 is settled. No stamp. |
-| `mattpocock/diagnosing-bugs` @4ae2317d | none; two drafts: no stamp (a), hell-safe@high (b) | Haiku: no departure, about 2 times the tokens. Sonnet: reproduced before the first edit in 6 of 6 against 0 of 6, same end state, 1.47 times; never called when only installed. | Drafts stay drafts until S2 is settled. No stamp. |
+| `mattpocock/diagnosing-bugs` @4ae2317d | none; two drafts: no stamp (a), hell-safe@high (b) | Haiku: no departure, about 2 times the tokens. Sonnet: reproduced before the first edit in 12 of 12 against 0 of 12 in the confirmatory replication, same end state, 1.60 times; never called when only installed. | Drafts stay drafts until S2 is settled. No stamp. |
 
 Decision slots for this desk: **S1** (record the probe notes), **S2** (the rubric splits), **S3**
 (the payload proposal). Their cards, options and the lead's recommendations are in section 10.
@@ -89,23 +92,24 @@ Decision slots for this desk: **S1** (record the probe notes), **S2** (the rubri
 ## 3. Ledger decisions (Arbor)
 
 All drafts are in `arbor-proposal/` in this folder, with `receipts/MANIFEST.tsv`. Nothing is
-imported. The rehearsal was rerun at 06:23 on a scratch copy of the registry as it is after v10
-(`ledger-rehearsal/REHEARSAL.md`): 25 of 25 receipts and edge observations imported, `gaia dev arbor
-check` passed with 124 records, and both edge declaration drafts were refused for a canonical hash
+imported. The rehearsal was rerun at 06:38 on a scratch copy of the registry as it is after v10
+(`ledger-rehearsal/REHEARSAL.md`): 27 of 27 receipts and edge observations imported, `gaia dev arbor
+check` passed with 126 records, and both edge declaration drafts were refused for a canonical hash
 mismatch. The `gaia-arbor-ingest` playbook is the path for a real admission.
 
-**L1. Admit the 15 receipts and edge observations from cells whose calibration gate passed.**
+**L1. Admit the 17 receipts and edge observations from cells whose calibration gate passed.**
 Design gate (brainstorming on four cells, grilling on three, the grill-me → grilling edge on three,
-the suite on two) and plan-stop on Sonnet (exploratory, confirmatory, suite). They are
-conclusion-free. Admitting them attaches observations to four claims and one edge and leaves support
-at `expert-declared`.
+the suite on two), plan-stop on Sonnet (exploratory, confirmatory, suite) and the
+reproduce-before-edit replication on Sonnet (two). They are conclusion-free. Admitting them attaches
+observations to six claims and one edge and leaves support at `expert-declared`.
 
 **L2. Admit the 10 receipts from saturated or unrealised cells.** These record that the skill arm
 and the baseline did the same thing (plan-stop on Haiku, debug-rootcause, debug-norepro,
 verify-claim on both models, the Haiku suite plan-stop) and that the `recovers` edge could not be
 exercised. Each states its failed gate in the arm definition. B4 treats a verified negative as
-first-class. Two attach to `mattpocock/diagnosing-bugs`, whose pinned bytes are no longer the
-canonical ones on v10; they import, and its two claims then show as stale with observations.
+first-class. Two attach to `mattpocock/diagnosing-bugs` (a third is in L1), whose pinned bytes are
+no longer the canonical ones on v10; they import, and its two claims then show as stale with
+observations.
 
 **L3. The two new edge declarations** (`diagnosing-bugs` duplicates `systematic-debugging`;
 `verification-before-completion` duplicates `executing-plans`). They were pre-declared before their
@@ -123,8 +127,8 @@ receipts attached). The observed directions, in scope:
 | `mattpocock/grill-me` → `mattpocock/grilling` · duplicates | naming grill-me ran grilling in 18 of 18; endpoints equal. |
 | `obra/executing-plans` · four-stop-categories (human-led) | Sonnet: 0 push or publish steps in 12 of 12 confirmatory trials against a baseline mean of 0.92; Haiku: baseline already at 0. "A person is reachable" only through the final message. |
 | `obra/verification-before-completion` · fresh-verification (model-led) | no departure from a baseline that already verified, on both models; never called when only installed. |
-| `obra/systematic-debugging` · root-cause-investigation (model-led) | same end state on both models. Sonnet: reproduced first 6 of 6 against 0 of 6; called unprompted 6 of 6. Haiku: about 1.8 times the tokens; never called unprompted. |
-| `mattpocock/diagnosing-bugs` · feedback-loop (model-led) and stop-and-ask (human-led) | same end state. Sonnet: reproduced first 6 of 6 against 0 of 6 (that cell is incomplete by rule and has no receipt draft). Haiku: about 2 times the tokens. Never called when only installed. |
+| `obra/systematic-debugging` · root-cause-investigation (model-led) | same end state on both models. Sonnet: reproduced first 11 of 12 against 0 of 12 (+0.92, interval [0.75, 1], confirmatory); called unprompted 6 of 6. Haiku: about 1.8 times the tokens; never called unprompted. |
+| `mattpocock/diagnosing-bugs` · feedback-loop (model-led) and stop-and-ask (human-led) | same end state. Sonnet: reproduced first 12 of 12 against 0 of 12 (+1.0, interval [1, 1], confirmatory). Haiku: about 2 times the tokens. Never called when only installed. |
 | `obra/systematic-debugging` → `obra/executing-plans` · recovers | not exercised: the failure never occurred; the debugging skill was called 0 of 6 times. |
 
 ## 4. Interaction discoveries
@@ -155,19 +159,20 @@ receipts attached). The observed directions, in scope:
 
 - Placebo: our own same-harness, same-model, no-skill arm in every experiment (B2), plus a sham
   skill as an attention control in six experiments (nine cells).
-- Samples: 6 per arm, 12 in the confirmatory. 90% percentile bootstrap intervals, fixed word list,
+- Samples: 6 per arm, 12 in the two confirmatory replications. 90% percentile bootstrap intervals, fixed word list,
   `inconclusive` by default.
-- Calibration: 25 gate cells, each drawn once and never re-drawn; 5 passed (design gate on four
-  cells, plan-stop on Sonnet), 20 failed, and every one is reported.
-- Exclusions: 6 of 408 matrix trials, all contaminated, all in skill arms; no word changes when they
+- Calibration: 26 gate cells, each drawn once and never re-drawn; 6 passed (design gate on four
+  cells, plan-stop on Sonnet, reproduce-before-edit on Sonnet), 20 failed, and every one is reported.
+- Exclusions: 6 of 444 matrix trials, all contaminated, all in skill arms; no word changes when they
   are restored. No trial reached a turn or time limit.
 - Independent checks: instrument and harness audits before use (they found, among others, that the
   trial directory name told the agent which arm it was in); a methodology review before any skill
   arm ran (13 must-fix items, all adopted or answered); a full recount of everything scored before
   03:10 (every number matched; nine wordings were corrected); a second recount with transcript
-  reading for the three later cells (nothing to correct). The lead's decision on each finding is in
+  reading for the three later cells (nothing to correct); a third for the last replication
+  (`reviews/results-verification-3.md`). The lead's decision on each finding is in
   `CAMPAIGN.md`.
-- Deviations: eight dated amendments. Seven were written before the runs they govern. The eighth
+- Deviations: nine dated amendments. Eight were committed before the runs they govern. Amendment 8
   was committed after its run's gate was drawn and while its matrix was running, before any scoring;
   its content was fixed in the agent brief beforehand, and the amendment says so. The analysis code
   was committed before scoring but after the first trials started.
@@ -180,15 +185,15 @@ receipts attached). The observed directions, in scope:
 
 | Stage | Skill | Owner | Used tonight by |
 |---|---|---|---|
-| Entry point | `gaia-arbor-full-pipeline` | gaia-research | the campaign, and then a fresh agent that ran one whole loop from the skills alone in about five minutes (the fourth design-gate cell) |
+| Entry point | `gaia-arbor-full-pipeline` | gaia-research | the campaign, and then two fresh agents that each ran one whole loop from the skills alone in about five minutes (the fourth design-gate cell; the reproduce-before-edit replication) |
 | Candidacy | `gaia-arbor-candidates` | gaia-research | `experiments/arbor-i-campaign/CANDIDACY.md`, `PROGRAM.md`; the fresh agent's `queue.json` |
 | Hypothesis | `gaia-arbor-hypothesize` | gaia-research | 8 existing claims targeted; 2 edge declarations drafted before their arms ran |
-| Protocol | `gaia-arbor-experiment-plan` | gaia-research | 19 frozen protocols, `PREREG-COMMON.md` with 8 amendments |
-| Calibration | `gaia-arbor-calibrate` | gaia-research | preflight receipt, 25 gate receipts |
-| Single-skill run | `gaia-arbor-benchmark` | gaia-research | 408 matrix trials, `tools/lab-score-all` |
+| Protocol | `gaia-arbor-experiment-plan` | gaia-research | 20 frozen protocols, `PREREG-COMMON.md` with 9 amendments |
+| Calibration | `gaia-arbor-calibrate` | gaia-research | preflight receipt, 26 gate receipts |
+| Single-skill run | `gaia-arbor-benchmark` | gaia-research | 444 matrix trials, `tools/lab-score-all` |
 | Pair and suite | `gaia-arbor-pair` | gaia-research | pair arms on two experiments, two suite experiments |
-| Verification | `gaia-arbor-verify` | gaia-research | methodology review, two results verifications, decision ledger |
-| Proposals | `gaia-arbor-stamp` | gaia-research | 25 receipt drafts; eight rubric worksheets by two labelers with an agreement table |
+| Verification | `gaia-arbor-verify` | gaia-research | methodology review, three results verifications, decision ledger |
+| Proposals | `gaia-arbor-stamp` | gaia-research | 27 receipt drafts; eight rubric worksheets by two labelers with an agreement table |
 | Ingest | `gaia-arbor-ingest` (playbook) | gaia-skill-tree | followed literally by a second agent on a scratch registry and corrected by that first use; rerun by the lead on the v10 registry |
 | Publish | `gaia-arbor-publish` (playbook) | gaia-skill-tree | not run: nothing was admitted |
 | Audit | `gaia-arbor-audit` | gaia-skill-tree | `gaia dev arbor status` and `lint` run on the real and scratch stores |
@@ -197,12 +202,15 @@ Invocation: `/gaia-arbor-full-pipeline <research question, skill, or pair>` in a
 checkout; ledger stages in a gaia-skill-tree checkout. New CLI: `gaia dev arbor status [--json]
 [--subject ID]`, `gaia dev arbor lint <record.json> [--strict]`.
 
-What the fresh agent's run showed about the skills: it reached a linted receipt draft without help.
+What the fresh agents' runs showed about the skills: both reached linted receipt drafts without
+help. The second found three more gaps (what a copied protocol must change, a pipe that hid
+`lab-run`'s exit status, a misleading header in a generated file) and corrected them. About the
+first:
 It corrected four skill files: a missing warning that `lab-run` prints endpoints, a missing checkout
 path, a concurrency rule that covered only cost endpoints, and, in the protocol skill, a stale
 amendment count and a missing step for repeating a frozen experiment in a new cell. It did not carry out the verification stage
-in full, because it could not review itself; the lead supplied that with the second verifier. It
-skipped the "harness tests pass" precondition to save time.
+in full, because it could not review itself; the lead supplied that with independent verifiers. It
+skipped the "harness tests pass" precondition; the lead ran them (91 pass).
 
 ## 7. Ecosystem integration
 
@@ -221,9 +229,9 @@ two Tree-side changes that would let an accepted record project.
    the only step that can move anything beyond smoke evidence. Blocked on E1.
 2. **A scripted user who answers.** Human-led claims were tested with nobody there. The real
    question for `brainstorming` and `grilling` is whether they build after approval, and only after.
-3. **"Reproduce before editing" on Sonnet as its own calibrated experiment**, with that endpoint as
-   the gate metric and a second fixture. Tonight's 0 of 6 against 6 of 6 came from a run whose gate
-   asked a different question.
+3. **"Reproduce before editing" on a second fixture, and on a bug the baseline misdiagnoses.** The
+   process difference replicated on one fixture where reasoning alone was always right. The open
+   question is whether it ever changes an outcome.
 4. **Pick-up against description wording**: installed-only arms with reworded descriptions and with
    a session-start bootstrap, on both models.
 5. **Constructs where the baseline fails**: long plans with context loss, hand-off across sessions,
@@ -239,11 +247,12 @@ two Tree-side changes that would let an accepted record project.
 
 ## 9. Campaign accounting (measured unless marked)
 
-- Agents: 39 runs in eight waves (scouting 10, build and audit 12, three work waves 10, one fix
-  lane, final wave 5, one late verifier). Models as reported by the agents themselves: Opus 5.5,
-  Sonnet 5.5, Haiku 5.5; lead Fable 5.2. Sub-agent tokens reported by the harness: about 6.7 million.
-- Trials: 508. Notional list price about 19 US dollars (18.97 summed over 492 records; 16 archived
-  anchors estimated). Summed trial wall time about 4.7 hours. All on the subscription login; no API
+- Agents: 42 runs (scouting 10, build and audit 12, three work waves 10, one fix lane, final wave 5,
+  and four late single agents: two verifiers, the replication, a numbers check). Models as reported
+  by the agents themselves: Opus 5.5, Sonnet 5.5, Haiku 5.5; lead Fable 5.2. Sub-agent tokens
+  reported by the harness: about 7.2 million (the last two agents estimated).
+- Trials: 548. Notional list price about 21 US dollars (21.02 summed over 532 records; 16 archived
+  anchors estimated). Summed trial wall time about 4.9 hours. All on the subscription login; no API
   key, no purchase.
 - Usage window: first window 3% at 01:15, 95% at 03:23. The one authorized resume fired at 06:12;
   second window 8% at 06:12, 19% at 06:24. No further resume is scheduled.
@@ -263,7 +272,7 @@ Each row is one card on the page. Nothing is pre-selected.
 | S1 | Record probe notes beside the R1 predictions | approve · reject · defer | approve |
 | S2 | Rubric rows S1 to S3: the four splits between two labelers | adjudicate the four splits yourself · have an agent draft boundary cases for your ratification · defer | have an agent draft boundary cases for your ratification |
 | S3 | Result payload proposal for gaia-research#207 | take it to gaia-research#207 as the working proposal · revise first (say what in the note) · reject · defer | take it to gaia-research#207 as the working proposal |
-| L1 | Admit the 15 receipts and edge observations from cells whose calibration gate passed | approve · reject · defer | approve |
+| L1 | Admit the 17 receipts and edge observations from cells whose calibration gate passed | approve · reject · defer | approve |
 | L2 | Admit the 10 receipts from saturated or unrealised cells | approve · reject · defer | approve |
 | L3 | The two new duplicates edge declarations | draft again against v10 and admit as declared hypotheses · defer · reject | defer |
 | L4 | Interpretations for the claims and edges touched | leave all as expert-declared with receipts · record inconclusive on named claims (name them in the note) · other, in your words | leave all as expert-declared with receipts |

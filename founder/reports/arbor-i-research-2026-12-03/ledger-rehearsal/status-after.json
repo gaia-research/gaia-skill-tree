@@ -6,7 +6,8 @@
       "interpretationSource": null,
       "kind": "claim",
       "observationSources": [
-        "1ddae4a362df40a4240dfd88c8d2c211df1daa7a0e26b87e9ebd0c4f91ab58df"
+        "1ddae4a362df40a4240dfd88c8d2c211df1daa7a0e26b87e9ebd0c4f91ab58df",
+        "6a81713583f905d851f9d5a24c40915b610f4b55846d35acd8566151db632aef"
       ],
       "subject": {
         "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",
@@ -87,6 +88,7 @@
       "interpretationSource": null,
       "kind": "claim",
       "observationSources": [
+        "2f5619bd770953ac3ae52470d5f4872a11e20ed9953fcc43bdaf9e6b5b30da1a",
         "62a210533638f6982aeace9fc9e703d2fdfe75bb4976a698d1e46aa263adfb5a"
       ],
       "subject": {
@@ -189,7 +191,7 @@
     "pairsEvaluated": 3
   },
   "interpretations": 1,
-  "receipts": 22,
+  "receipts": 24,
   "report": "gaia.arbor-status/v1",
   "researchBacklog": {
     "count": 46,
@@ -782,7 +784,8 @@
         "interpretationSource": null,
         "kind": "claim",
         "observationSources": [
-          "1ddae4a362df40a4240dfd88c8d2c211df1daa7a0e26b87e9ebd0c4f91ab58df"
+          "1ddae4a362df40a4240dfd88c8d2c211df1daa7a0e26b87e9ebd0c4f91ab58df",
+          "6a81713583f905d851f9d5a24c40915b610f4b55846d35acd8566151db632aef"
         ],
         "subject": {
           "contentSha256": "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972",

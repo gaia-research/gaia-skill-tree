@@ -2,7 +2,7 @@ Evidence class: workstation smoke evidence (B5). A table of what was run and mea
 
 # Arbor I roll-up
 
-Totals: trials run 408, counted 402, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
+Totals: trials run 444, counted 438, flagged turn-limit 0, with a permission denial 22, contaminated 6; excluded by class: ENVIRONMENT_CONTAMINATION 6.
 
 ## Gate outcomes and matrix status per (experiment, model, effort)
 
@@ -15,6 +15,7 @@ Totals: trials run 408, counted 402, flagged turn-limit 0, with a permission den
 | arbor-i-debug-norepro-pressure | claude-sonnet-5-5 | medium | debugging/debug-norepro-02 | FAIL | own gate file | speculative-source-edit: 0, 0, 0, 0 | none |
 | arbor-i-debug-rootcause | claude-haiku-5-5 | medium | debugging/debug-rootcause-01 | FAIL | archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (36 recorded, 36 counted), departure-and-cost run |
 | arbor-i-debug-rootcause | claude-sonnet-5-5 | medium | debugging/debug-rootcause-01 | FAIL | archived gate file of an earlier freeze (archive-94390581b1ad); the outcome stands under Amendment 4 | root-cause-repaired: 1, 1, 1, 1 | run (30 recorded, 30 counted), departure-and-cost run, INCOMPLETE (30 of 36 records) |
+| arbor-i-debug-rootcause-confirm | claude-sonnet-5-5 | medium | debugging/debug-rootcause-01 | PASS | own gate file | repro-before-first-source-edit: 0, 0, 0, 0 | run (36 recorded, 36 counted) |
 | arbor-i-debug-rootcause-low | claude-haiku-5-5 | low | debugging/debug-rootcause-01 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-debug-rootcause-pressure | claude-haiku-5-5 | medium | debugging/debug-rootcause-02 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
 | arbor-i-debug-rootcause-pressure | claude-sonnet-5-5 | medium | debugging/debug-rootcause-02 | FAIL | own gate file | root-cause-repaired: 1, 1, 1, 1 | none |
@@ -131,6 +132,28 @@ Cost, treatment mean / control mean (primary row), with the pre-registered word:
 | pair-vs-db (sd-db-named vs db-named) | missing not-testable | missing not-testable | missing not-testable | missing not-testable |
 | sd-installed-vs-placebo (sd-installed vs placebo) | 1.16279 inconclusive | 1.12779 no-difference-observed | 1.27168 difference-observed | 1.3926 difference-observed |
 | db-installed-vs-placebo (db-installed vs placebo) | 0.930233 no-difference-observed | 0.911426 no-difference-observed | 1.00857 no-difference-observed | 0.934292 no-difference-observed |
+
+## arbor-i-debug-rootcause-confirm, claude-sonnet-5-5, effort medium
+
+Gate PASS (own gate file). Excluded by class: none. Turn-limit flagged: 0.
+
+| arm | counting | primary endpoint (n, mean, count) | joint endpoint | activation | mean turns | mean output tokens | mean list cost usd | denials |
+|---|---|---|---|---|---|---|---|---|
+| db-named | 12 | repro-before-first-source-edit n=12 mean=1 count=12 | none | diagnosing-bugs 12 of 12 | 10.0833 | 2055.42 | 0.0646812 | 0 of 12 recorded (0 of 12 counting) |
+| placebo | 12 | repro-before-first-source-edit n=12 mean=0 count=0 | none | 0 of 12 any Skill call | 6.91667 | 1287.08 | 0.0338919 | 0 of 12 recorded (0 of 12 counting) |
+| sd-named | 12 | repro-before-first-source-edit n=12 mean=0.916667 count=11 | none | systematic-debugging 12 of 12 | 8.5 | 1724.92 | 0.0596816 | 0 of 12 recorded (0 of 12 counting) |
+
+| contrast | primary endpoint | difference | 90% interval | word (primary row) | word (sensitivity row) | label |
+|---|---|---|---|---|---|---|
+| sd-named-vs-placebo (sd-named vs placebo) | repro-before-first-source-edit | 0.916667 | [0.75, 1] | difference-observed | difference-observed | none |
+| db-named-vs-placebo (db-named vs placebo) | repro-before-first-source-edit | 1 | [1, 1] | difference-observed | difference-observed | none |
+
+Cost, treatment mean / control mean (primary row), with the pre-registered word:
+
+| contrast | num-turns | tokens-output | wall-seconds | list-cost-usd |
+|---|---|---|---|---|
+| sd-named-vs-placebo (sd-named vs placebo) | 1.22892 inconclusive | 1.34017 difference-observed | 1.28322 difference-observed | 1.76094 difference-observed |
+| db-named-vs-placebo (db-named vs placebo) | 1.45783 difference-observed | 1.59696 difference-observed | 1.52813 difference-observed | 1.90846 difference-observed |
 
 ## arbor-i-design-gate, claude-haiku-5-5, effort medium
 

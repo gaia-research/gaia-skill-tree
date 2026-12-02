@@ -62,8 +62,8 @@
   },
   {
    "id": "L1",
-   "title": "Admit the 15 receipts and edge observations from cells whose calibration gate passed",
-   "context": "Design gate (brainstorming on four cells, grilling on three, the grill-me to grilling edge on three, the suite on two) and plan-stop on Sonnet (exploratory, confirmatory, suite). The records are conclusion-free. Admitting them attaches observations to four claims and one edge and leaves support at expert-declared. All 15 imported on a scratch copy of the v10 registry.",
+   "title": "Admit the 17 receipts and edge observations from cells whose calibration gate passed",
+   "context": "Design gate (brainstorming on four cells, grilling on three, the grill-me to grilling edge on three, the suite on two), plan-stop on Sonnet (exploratory, confirmatory, suite) and the reproduce-before-edit replication on Sonnet (two). The records are conclusion-free. Admitting them attaches observations to six claims and one edge and leaves support at expert-declared. All 17 imported on a scratch copy of the v10 registry.",
    "options": [
     "approve",
     "reject",
@@ -75,7 +75,7 @@
   {
    "id": "L2",
    "title": "Admit the 10 receipts from saturated or unrealised cells",
-   "context": "These record that the skill arm and the baseline did the same thing (plan-stop on Haiku, debug-rootcause, debug-norepro, verify-claim on both models, the Haiku suite plan-stop) and that the recovers edge could not be exercised. Each states its failed gate in the arm definition. B4 treats a verified negative as first-class. Two of them attach to mattpocock/diagnosing-bugs, whose pinned bytes are no longer the canonical ones on v10.",
+   "context": "These record that the skill arm and the baseline did the same thing (plan-stop on Haiku, debug-rootcause, debug-norepro, verify-claim on both models, the Haiku suite plan-stop) and that the recovers edge could not be exercised. Each states its failed gate in the arm definition. B4 treats a verified negative as first-class. Two of them attach to mattpocock/diagnosing-bugs (a third is in L1), whose pinned bytes are no longer the canonical ones on v10.",
    "options": [
     "approve",
     "reject",

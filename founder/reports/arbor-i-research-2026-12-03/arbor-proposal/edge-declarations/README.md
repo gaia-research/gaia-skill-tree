@@ -30,7 +30,7 @@ Read-only check (run 2026-12-02T18:18Z UTC; contract plus both endpoint pins
 against current canonical bytes):
 
 ```
-cd /Users/marcotiongson/arbor-wt/tree
+cd ~/arbor-wt/tree
 PYTHONPATH=src python3 -m gaia_cli dev arbor check <absolute path to the draft>
 # -> Arbor check passed (1 record)   (both files)
 ```

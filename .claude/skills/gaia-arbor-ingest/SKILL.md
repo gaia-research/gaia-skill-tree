@@ -196,6 +196,16 @@ interpretation moves into `awaitingCurator` in the status summary, and the
 research backlog shrinks by that many claims. That is the expected result, not
 a defect. Only a curator's interpretation changes support.
 
+A draft can go stale between drafting and admission. A release that changes a
+named skill's canonical bytes makes `check` and `import` refuse a declaration
+pinned to the old bytes (`canonical skill hash mismatch`); seen on 2026-12-03,
+when v10 landed between two rehearsals. Rehearse again on the registry you will
+import into, never on an older copy. A refused declaration is drafted again by
+its author against the current bytes; do not edit a hash to make it pass. A
+receipt pinned to the old bytes still imports and attaches to that pinned
+subject, and its claim then shows under stale or inapplicable in the status
+summary. Say so in the receipt.
+
 ## Receipt
 
 Write the receipt in the review packet, not in the registry: the branch, the

@@ -120,6 +120,11 @@ failed; no skill arm runs).
   research pipeline skills in `research/.agents/skills/gaia-arbor-*` (Opus), lane G Tree skills
   `gaia-arbor-ingest|publish|audit` with mirrors (Sonnet). Reports land in `~/arbor-wt/state/reports/`.
 
+- Wave 5 workflow `arbor-i-wave-5` (run `wf_7d9d2a72-614`, 06:13 to 06:19): review page (Sonnet),
+  fresh-agent pipeline run (Sonnet), labeler a (Opus), labeler b (Sonnet), payload proposal (Opus).
+- Late agents: results verification 2 (Opus, 06:23), confirmatory replication from the skills
+  (Sonnet, 06:31), final numbers check.
+
 ## Decision ledger (lead's judgment on review findings)
 
 | Source | Finding | Decision |
@@ -131,6 +136,18 @@ failed; no skill arm runs).
 | Instrument audits | Hidden test for an undocumented client reply; round-trip test in the cause endpoint | Declined by the repair agent with reasons; lead agrees |
 | Methodology review 1 | 13 must-fix items | All adopted in Amendment 3, except: analysis code is committed before scoring rather than frozen before the trials (item 5, disclosed); plan-fault departure run kept for a stated reason (item 9) |
 | Lead | Lead added the turn and time limits of the two plan instruments and wrote the three pressure sentences | Disclosed in Amendments 1 and 2; pressure variants failed their gates so no skill arm used them |
+| Results verification 1 | Denial undercount, interim data in the roll-up, nine wordings | Fixed (Amendment 6, tools a62079b); six trials excluded as contaminated |
+| Page worker (06:19) | Seven decisions had no option labels in the review | Adopted: the lead wrote explicit options for all 14 and now emits the queue and the manifest from one list |
+| Page worker | Nobody had clicked through the page | Done by the lead: headless Chrome exercised radios, note, counter, saved state and copy; the lead looked at the top, the cards and the results |
+| Labelers a and b | 49 of 60 rows agree, 0 of 4 derived verdicts | Reported as a finding (decision S2); the eight worksheets stay drafts; no adjudication by the lead |
+| Labeler a | Added two columns to the seed table format | Tolerated; the rubric asks for an evidence line per row |
+| Payload proposal | Worked example used one labeler's rows | Lead's dated note added to the proposal pointing at the split |
+| Fresh agent 1 (06:19) | Amendment 8 was not in the file when it froze and ran | Lead's lapse. Amendment 8 committed at 06:17 with its timing stated (after the gate, during the matrix, before scoring); disclosed in the report and the review. Amendment 9 was committed before its run was frozen |
+| Fresh agent 1 | Verification stage not done in full; harness tests skipped | Lead launched results verification 2 (nothing to correct) and ran the harness tests (91 pass) |
+| Fresh agent 1 | Four skill corrections | Three accepted as written. Two reworded by the lead: a workstation path in a skill was replaced by a neutral instruction, and "the lead may name an amendment that is not written yet" was replaced by "stop until it is committed" |
+| Results verification 2 | Nothing to correct; cell A and B end states are ceilings; a write-event metric undercounts heredoc writes | Disclosures carried into the report |
+| Rehearsal 3 | v10 changed the canonical bytes under both edge declaration drafts; import refuses them | Decision L3 updated: defer; drafts kept as history |
+| Lead | A per-model summary carries a cross-model count, so draft digests move when another model's trials are added | Not fixed (analysis tools stay as committed before scoring); disclosed; drafts regenerated and re-staged together; listed as harness debt |
 
 ## Results on record (03:05; scored with the committed tools, verified by an independent agent)
 
