@@ -31,9 +31,8 @@ from gaia_cli.commands.dev.helpers import (
     _run_dev_preflights,
     _run_docs_build,
     namedFrozenIds,
-    preflightRemoveNamedCommand,
 )
-from gaia_cli.registry import named_skills_dir, registry_dir
+from gaia_cli.registry import named_skills_dir, registry_dir, skill_trees_dir
 from gaia_cli.install import fetchPinnedCommit, pinnedCacheName
 from gaia_cli.support import (
     LICENSECANDIDATES,
@@ -46,7 +45,8 @@ from gaia_cli.support import (
     support_manifest_path,
     writeSupportManifest,
 )
-from gaia_cli.timeline import append_skill_event
+from gaia_cli.timeline import append_skill_event, append_skill_tree_event
+from gaia_cli.treeManager import load_tree, save_tree
 
 PIECEIDPATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHAPATTERN = re.compile(r"^[a-f0-9]{64}$")
@@ -97,8 +97,11 @@ def addSupportParser(devSub) -> None:
         description=(
             "Writes the manifest entry (with formerNamedId) and a migration record under "
             "registry/support/migrations/, removes the Named Skill through the `gaia dev rm` path "
-            "(stripping suite references), and logs a note on each supported skill. Refuses before "
-            "writing if the record, a target or any parent suite listing it is frozen. "
+            "(stripping suite references), and logs a note on each supported skill. If a user's "
+            "skill-trees/<user>/skill-tree.json still unlocks the record, the entry is removed and a "
+            "`demote` event is logged on that tree, inside the same transaction. Refuses before "
+            "writing if the record, a target or any parent suite listing it is frozen, or if a user "
+            "tree cannot be read. "
             "--build is not part of the transaction: the migration is committed first, and if the "
             "rebuild then fails the command exits non-zero and asks you to run `gaia dev docs`."
         ),
@@ -189,6 +192,47 @@ def frozenParentSuites(registryPath, namedId: str, named: dict) -> list[str]:
     frozen = frozenIds(metas.values(), extraComponents=edges)
     return sorted(parent for parent in parents
                   if parent != namedId and (parent in frozen or isSelfFrozen(metas.get(parent, {}))))
+
+
+def unlockedInTrees(registryPath, namedId: str) -> list[tuple[str, Path]]:
+    """Users whose ``skill-trees/<user>/skill-tree.json`` still unlocks ``namedId``.
+
+    An unreadable tree refuses (preflight): migrate must not leave a tree that
+    may still unlock the retired id, and must not guess at its contents.
+    """
+    treesDir = Path(skill_trees_dir(registryPath))
+    found = []
+    for treeFile in sorted(treesDir.glob("*/skill-tree.json")) if treesDir.exists() else []:
+        try:
+            treeData = json.loads(treeFile.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            _fail_dev_preflight(
+                f"Cannot read skill-trees/{treeFile.parent.name}/skill-tree.json ({exc}); "
+                "it may still unlock the record. Nothing was written.",
+                fix="Repair that tree file, then retry.",
+            )
+        unlocked = treeData.get("unlockedSkills") if isinstance(treeData, dict) else None
+        if any(isinstance(entry, dict) and entry.get("skillId") == namedId for entry in unlocked or []):
+            found.append((treeFile.parent.name, treeFile))
+    return found
+
+
+def dropUnlockedEntry(registryPath, user: str, namedId: str, details: str) -> None:
+    """Remove ``namedId`` from a user's unlockedSkills and log the ``demote`` event.
+
+    The event goes through ``append_skill_tree_event``, the writer behind
+    ``gaia dev timeline <id> --user <user> --action demote``.
+    """
+    treeData = load_tree(user, registryPath)
+    before = treeData.get("unlockedSkills") or []
+    treeData["unlockedSkills"] = [entry for entry in before
+                                  if not (isinstance(entry, dict) and entry.get("skillId") == namedId)]
+    removed = len(before) - len(treeData["unlockedSkills"])
+    stats = treeData.get("stats")
+    if isinstance(stats, dict) and isinstance(stats.get("totalUnlocked"), int):
+        stats["totalUnlocked"] = max(0, stats["totalUnlocked"] - removed)
+    save_tree(user, treeData, registryPath)
+    append_skill_tree_event(user, namedId, "demote", details, registry_path=registryPath)
 
 
 def parseSupportsFlag(raw: str) -> list[str]:
@@ -405,9 +449,15 @@ def supportMigrateCommand(args) -> int:
         lambda: checkExpectedHashes(args),
         lambda: (args.reason or "").strip() or _fail_dev_preflight("--reason must not be empty."),
     ]
-    if recordPath is not None:
-        checks.append(lambda: preflightRemoveNamedCommand(SimpleNamespace(registry=registryPath, skill_id=namedId)))
+
+    def checkTrees():
+        # Runs after checkRecord, so a frozen record or frozen parent suite has
+        # already refused and no tree is ever touched for it.
+        state["trees"] = unlockedInTrees(registryPath, namedId)
+
+    checks.append(checkTrees)
     runChecks(checks)
+    trees = state["trees"]
 
     pin = state["pin"]
     with tempfile.TemporaryDirectory(prefix="gaia-support-pin-") as tempRoot:
@@ -442,6 +492,8 @@ def supportMigrateCommand(args) -> int:
     print(f"  pinned:   {pin['pinnedBlobUrl']}")
     print(f"  SKILL.md sha256 {resolved['source']['skillSha256']}")
     print(f"  licence   {resolved['source']['licensePath']} ({resolved['license']}) sha256 {resolved['source']['licenseSha256']}")
+    for user, _treeFile in trees:
+        print(f"  unlocked: skill-trees/{user}/skill-tree.json (entry removed, `demote` event logged)")
     if args.dry_run:
         print("Dry run: nothing was written.")
         return 0
@@ -454,6 +506,7 @@ def supportMigrateCommand(args) -> int:
     namedDir = Path(named_skills_dir(registryPath))
     suitesDir = Path(registry_dir(registryPath)) / "suites"
     touched = {recordPath, support_manifest_path(registryPath), migrationRecordPath(registryPath, namedId)}
+    touched |= {treeFile for _user, treeFile in trees}
     touched |= {named[target][0] for target in targets}
     touched |= {path for path in namedDir.glob("**/*.md") if namedId in path.read_text(encoding="utf-8")}
     if suitesDir.exists():
@@ -478,6 +531,12 @@ def supportMigrateCommand(args) -> int:
             "body": _parse_md(recordPath)[1],
         }, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
         writeSupportManifest(registryPath, newManifest, namedIds=remainingIds)
+        for user, _treeFile in trees:
+            dropUnlockedEntry(
+                registryPath, user, namedId,
+                f"Retired from the registry: migrated to unranked support piece '{pieceId}' "
+                f"(last rank {lastRank}). {args.reason.strip()}",
+            )
         from gaia_cli.commands.dev.build import _remove_named_skill
         _remove_named_skill(SimpleNamespace(
             registry=registryPath, skill_id=namedId, yes=True, no_build=True,
