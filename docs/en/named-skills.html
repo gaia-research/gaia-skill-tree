@@ -842,7 +842,7 @@ links:
           </thead>
           <tbody>
             <tr><td>links.repo</td><td>Rename to <code>links.github</code></td></tr>
-            <tr><td>links.docs</td><td>Rename to <code>links.github</code> (strip any <code>#fragment</code>)</td></tr>
+            <tr><td>links.docs</td><td>If it holds the install source, rename it to <code>links.github</code> (strip any <code>#fragment</code>). A real documentation or landing page stays in <code>links.docs</code>, set with <code>gaia dev update-named &lt;id&gt; --docs-link &lt;url&gt;</code>; the installer never reads it</td></tr>
             <tr><td>links.arxiv</td><td>Add <code>links.github</code> alongside — keep arxiv</td></tr>
             <tr><td>origin: https://…</td><td>Move the URL to <code>links.github</code> with <code>gaia dev update-named &lt;id&gt; --github-link &lt;url&gt;</code>. <code>origin</code> must be a boolean and must become <code>false</code>, but no CLI verb does that yet (tracked in issue #2513). Do not hand-edit it; flag the skill in your PR</td></tr>
           </tbody>

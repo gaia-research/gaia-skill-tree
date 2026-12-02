@@ -770,6 +770,11 @@ class DevCommand(Command):
             help="New GitHub URL link for the named skill (must be a blob link for 3★+)",
         )
         dev_update_named.add_argument(
+            "--docs-link",
+            help="Documentation or landing page URL written to links.docs (https only; provenance, "
+                 "never read by the installer). Pass '' to clear it",
+        )
+        dev_update_named.add_argument(
             "--installable",
             choices=["true", "false"],
             help="Set the installable flag to true or false",

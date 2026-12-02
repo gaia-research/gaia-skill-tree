@@ -1364,6 +1364,117 @@ def preflightGithubLink(githubLink: str | None) -> None:
         )
 
 
+def namedSkillLinksSchema(registryPath) -> dict:
+    """Return the ``links`` sub-schema of namedSkill.schema.json.
+
+    Reads the registry's own schema when present, else the bundled copy that
+    ships in the wheel (schema/ PRs keep the two byte-identical).
+    """
+    from gaia_cli.registry import registry_schema_dir
+    candidates = [
+        Path(registry_schema_dir(registryPath)) / "namedSkill.schema.json",
+        Path(__file__).resolve().parents[2] / "data" / "registry" / "schema" / "namedSkill.schema.json",
+    ]
+    for schemaPath in candidates:
+        if schemaPath.is_file():
+            schema = json.loads(schemaPath.read_text(encoding="utf-8"))
+            return schema.get("properties", {}).get("links", {})
+    return {}
+
+
+def preflightDocsLink(registryPath, docsLink: str | None) -> None:
+    """Validate a ``links.docs`` value before update-named writes it.
+
+    ``links.docs`` is a documentation or landing-page URL kept for provenance.
+    The installer never reads it, so it never makes a record installable. An
+    empty string is the explicit clear (same convention as ``--github-link ''``).
+    """
+    if docsLink is None or docsLink == "":
+        return
+    if any(ch.isspace() or ord(ch) < 32 for ch in docsLink):
+        _fail_dev_preflight(
+            f"Documentation link must not contain whitespace or control characters; got {docsLink!r}.",
+            fix="Pass a single https:// URL with no spaces (percent-encode them as %20).",
+        )
+    try:
+        parsed = urlparse(docsLink)
+        host = parsed.hostname
+    except ValueError as error:
+        _fail_dev_preflight(
+            f"Documentation link is not a valid URL ({error}): {docsLink!r}.",
+            fix="Pass a complete https:// URL; check brackets around any IPv6 host.",
+        )
+        return
+    if parsed.scheme != "https":
+        _fail_dev_preflight(
+            f"Documentation link must be an https:// URL; got {docsLink!r}.",
+            fix="Use the https:// form of the documentation or landing page URL.",
+        )
+    if not host:
+        _fail_dev_preflight(
+            f"Documentation link has no host: {docsLink!r}.",
+            fix="Use a complete URL such as https://example.com/docs/skill.",
+        )
+    linksSchema = namedSkillLinksSchema(registryPath)
+    if "docs" not in linksSchema.get("properties", {}):
+        _fail_dev_preflight(
+            "The named skill schema does not declare links.docs. Nothing was written.",
+            fix="links.docs must exist in registry/schema/namedSkill.schema.json before it can be set.",
+        )
+    from jsonschema import Draft7Validator, FormatChecker
+    validator = Draft7Validator(linksSchema, format_checker=FormatChecker())
+    errors = list(validator.iter_errors({"docs": docsLink}))
+    if errors:
+        _fail_dev_preflight(
+            f"Documentation link fails the named skill schema: {errors[0].message}",
+            fix="Provide a valid absolute https:// URL.",
+        )
+
+
+def preflightInstallableLinks(installable: str | None, githubLink: str | None) -> None:
+    """Refuse ``--installable false`` together with a new ``--github-link``.
+
+    Registry-only records (CONTRIBUTING.md §12) carry no installer link, so
+    setting both would write a link that the same command then removes.
+    """
+    if installable is None or installable.lower() != "false" or not githubLink:
+        return
+    _fail_dev_preflight(
+        "--installable false cannot be combined with a non-empty --github-link: "
+        "registry-only records carry no links.github. Nothing was written.",
+        fix="Drop --github-link, or use --docs-link to keep a documentation or landing page URL.",
+    )
+
+
+def preflightStarBarLinkRemoval(skillId: str, meta: dict, installable: str | None,
+                                githubLink: str | None) -> None:
+    """Refuse removing ``links.github`` from a non-suite named skill at 3★+.
+
+    The Star Bar (META.md §2.4) requires a verified GitHub blob URL for 3★+
+    skills; suite capstones (``suiteComponents``) are exempt, as in
+    ``_preflight_starbar_blob_link``. ``--installable false`` and
+    ``--github-link ''`` both remove the link, so either is refused until the
+    rank itself is changed through the calibration workflow.
+    """
+    links = meta.get("links") if isinstance(meta.get("links"), dict) else {}
+    if not links.get("github"):
+        return
+    removing = (installable is not None and installable.lower() == "false") or githubLink == ""
+    level = meta.get("level")
+    if not removing or level not in {"3★", "4★", "5★", "6★"} or meta.get("suiteComponents"):
+        return
+    flag = "--installable false" if installable is not None and installable.lower() == "false" else "--github-link ''"
+    _fail_dev_preflight(
+        f"{flag} would remove links.github from {skillId}, a {level} non-suite named skill. The Star Bar "
+        "(META.md §2.4) requires a verified GitHub blob URL at 3★+. Nothing was written.",
+        fix=(
+            "Change the rank first through the calibration workflow (the dev-calibrate playbook, "
+            f"`gaia dev calibrate {skillId} <level>` to 2★ or below), then remove the link; or keep the "
+            "link and add --docs-link for a documentation page."
+        ),
+    )
+
+
 def preflightAddCommand(args) -> None:
     """Validate arguments for the add command."""
     import re
