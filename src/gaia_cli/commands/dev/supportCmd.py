@@ -7,8 +7,11 @@ removed. Support pieces live only in ``registry/support/components.json``
 with SKILL.md and licence hashes; ``gaia skills install <supported skill>``
 installs them alongside it.
 
-Every mutating verb runs all of its preflights before writing anything, and
-``migrate`` restores every file it touched if any later step fails.
+Every mutating verb runs all of its preflights before writing anything.
+``migrate`` holds the canonical transaction lock and restores every file it
+touched if any step inside the transaction fails. The optional ``--build`` runs
+after the transaction commits: if it fails, the migration stands and the
+recovery is ``gaia dev docs``.
 """
 
 from __future__ import annotations
