@@ -1491,3 +1491,12 @@ Recorded before acting. Sent in the Lead session while Phases A to C were still 
 - **What the pre-stamp does not cover.** It does not waive a blocker. If the delta verification or CI finds something critical that the Lead cannot resolve inside the sprint, the Lead stops and reports instead of merging. It does not execute any of the 20 founder-gated holds, and it does not extend to anything outside this closeout.
 - **After the merge.** "Continue end to end" is read as Phase D of the mission: the release the founder already ruled on ("do a Major release using the canonical skill /gaia-release complete with changelog and pypi publishing", recorded above), production verification, EPIC reconciliation and proof-of-work, archive and cost finalization.
 - **How the merge is made.** A merge commit (never squash or rebase), pinned to the verified head with `--match-head-commit`, with the conventional message that classifies the release as a major. No auto-merge is enabled.
+
+### Founder message 2026-12-03 (Manila), verbatim
+
+> Use your judgement to discern if a review truly blocks the release. For tech debt issues, tell them to me now--I'm thinking of finishing them off independently before the final merge stamp as we do not really do "follow ups" for the epic
+
+Lead reading:
+- The Lead judges whether a review finding blocks the release.
+- The tech-debt issues filed from the final review (#2644, #2645, #2646) are reported to the founder now. The founder may finish them independently before the final merge stamp, because the epic takes no follow-ups.
+- Phases A to C continue to the gate, but the #2556 merge waits for the founder's word on those issues.
