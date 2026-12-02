@@ -32,7 +32,10 @@ The repository is matched as ``gaia-research/gaia-skill-tree`` or its former
 name ``mbtiongson1/gaia-skill-tree`` (GitHub redirects the old name to the same
 repository). Host, owner and repository compare case-insensitively; a trailing
 ``.git`` on the repository segment, a trailing slash, query and fragment are
-ignored. Lookalike hosts (``github.com.evil.example``) and other repositories
+ignored. Before matching, one trailing dot is stripped from the host
+(``github.com.`` is ``github.com``), and the path is percent-decoded and its
+dot segments resolved as a rooted POSIX path, so ``/gaia-research/%67aia-skill-tree``
+is the Gaia repo and ``/gaia-research/gaia-skill-tree/../skill-cost`` is not. Lookalike hosts (``github.com.evil.example``) and other repositories
 (``gaia-research/skill-cost``, a fork such as ``someone/gaia-skill-tree``, other
 ``*.gaiaskilltree.com`` sites published from other repositories) are not the
 Gaia repo. A fork is a different repository and is judged as one.
@@ -43,8 +46,9 @@ URL) cannot be verified and does not count.
 
 from __future__ import annotations
 
+import posixpath
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 liveUsageEvidenceTypes = frozenset({
     "github-stars-own",
@@ -72,6 +76,20 @@ githubOwnerRepoHosts = frozenset({
 liveUsageMinimumStars = 4
 
 
+def normalisedHost(host: str) -> str:
+    """Lower-case host with one trailing dot (a fully qualified name) removed."""
+
+    host = host.lower()
+    return host[:-1] if host.endswith(".") else host
+
+
+def normalisedPathSegments(path: str) -> list[str]:
+    """Path segments after percent-decoding and resolving ``.``/``..`` as a rooted path."""
+
+    resolved = posixpath.normpath("/" + unquote(path))
+    return [segment for segment in resolved.split("/") if segment]
+
+
 def isGaiaRepoSource(source: Any) -> bool:
     """True when ``source`` is a URL inside the Gaia repository (see module doc)."""
 
@@ -79,14 +97,14 @@ def isGaiaRepoSource(source: Any) -> bool:
         return False
     try:
         parts = urlsplit(source.strip())
-        host = (parts.hostname or "").lower()
+        host = normalisedHost(parts.hostname or "")
     except ValueError:
         return False
     if parts.scheme.lower() not in ("http", "https"):
         return False
     if host in gaiaSiteHosts:
         return True
-    segments = [segment for segment in parts.path.split("/") if segment]
+    segments = normalisedPathSegments(parts.path)
     if host == "api.github.com":
         if len(segments) < 3 or segments[0].lower() != "repos":
             return False

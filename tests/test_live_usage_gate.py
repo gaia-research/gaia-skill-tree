@@ -382,3 +382,41 @@ def test_sensor_never_gates_frozen_records(tmp_path, sensorGradeA):
     assert drift["kd/frozen"]["targetLevel"] == "4★"
     assert drift["kd/frozen"]["frozen"] is True
     assert "liveUsageCapped" not in drift["kd/frozen"]
+
+
+# Review finding G1 (#2612): the path is percent-decoded and its dot segments
+# resolved, and one trailing host dot is stripped, before the repo is matched.
+@pytest.mark.parametrize(
+    "source",
+    [
+        "https://github.com/gaia-research/%67aia-skill-tree/blob/main/README.md",
+        "https://github.com/%67aia-research/gaia-skill-tree",
+        "https://github.com/gaia-research%2Fgaia-skill-tree/blob/main/README.md",
+        "https://github.com/someone/../gaia-research/gaia-skill-tree",
+        "https://github.com/./gaia-research/./gaia-skill-tree/",
+        "https://github.com/../../gaia-research/gaia-skill-tree",
+        "https://github.com./gaia-research/gaia-skill-tree",
+        "https://raw.githubusercontent.com./gaia-research/gaia-skill-tree/main/README.md",
+        "https://api.github.com./repos/gaia-research/gaia-skill-tree",
+        "https://gaiaskilltree.com./named/",
+    ],
+)
+def test_encoded_dotted_and_fully_qualified_gaia_urls_are_the_gaia_repo(source):
+    assert isGaiaRepoSource(source)
+    assert not passesLiveUsageGate({"evidence": [_row("github-stars-own", source)]})
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "https://github.com/gaia-research/gaia-skill-tree/../skill-cost",
+        "https://github.com/gaia-research/gaia-skill-tree/%2E%2E/skill-cost",
+        "https://github.com/gaia-research/gaia-skill-tree/../../alice/repo",
+        "https://github.com/gaia-research/%73kill-cost",
+        "https://github.com../gaia-research/gaia-skill-tree",
+        "https://github.com.evil.example./gaia-research/gaia-skill-tree",
+    ],
+)
+def test_dot_segments_that_leave_the_gaia_repo_are_not_the_gaia_repo(source):
+    assert not isGaiaRepoSource(source)
+    assert passesLiveUsageGate({"evidence": [_row("social-signal", source)]})
