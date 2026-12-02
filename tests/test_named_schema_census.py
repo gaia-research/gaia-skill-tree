@@ -99,3 +99,28 @@ def testSkillTreeExceptionAdmitsNoOtherUppercaseId():
         assert rule.match("manavarya09/design-extract")
         for candidate in ("Manavarya09/other-skill", "SomeUser/design-extract", "manavarya09/Design-Extract"):
             assert not rule.match(candidate), (raw, candidate)
+
+
+def treeErrorKey(tree, error):
+    value = error.instance
+    if isinstance(value, dict):
+        value = sorted(set(value) - set(error.schema.get("properties", {})))
+    return json.dumps(
+        {"tree": tree, "path": "/".join(map(str, error.path)), "validator": error.validator, "value": value},
+        sort_keys=True,
+    )
+
+
+def testEverySkillTreeMatchesTheSchemaExceptPinnedHistory():
+    schema = json.loads((ROOT / "registry" / "schema" / "skillTree.schema.json").read_text(encoding="utf-8"))
+    check = jsonschema.Draft7Validator(schema)
+    pinned = json.loads((ROOT / "tests" / "fixtures" / "skillTreeLegacySchemaExceptions.json").read_text(encoding="utf-8"))
+    allowed = {json.dumps(item, sort_keys=True) for item in pinned["exceptions"]}
+    assert len(allowed) == 11
+    found = set()
+    for path in sorted((ROOT / "skill-trees").glob("*/skill-tree.json")):
+        tree = path.relative_to(ROOT).as_posix()
+        data = json.loads(path.read_text(encoding="utf-8"))
+        found |= {treeErrorKey(tree, error) for error in check.iter_errors(data)}
+    assert found - allowed == set(), "new skill-tree schema errors"
+    assert allowed - found == set(), "a pinned exception no longer occurs; remove it from the fixture"
