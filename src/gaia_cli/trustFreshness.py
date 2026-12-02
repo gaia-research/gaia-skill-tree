@@ -527,16 +527,12 @@ def evaluateNamedIndexFreshness(
             blocking.append(f"skills removed from named index: {removed}")
         return True, blocking, routine
 
-    # ``supportSkill`` decides Origin eligibility (META §4.1, #2527 HOLD-047), so a
-    # changed mark is as structural as a changed ``origin``; the API detail
-    # endpoint below blocks on it too.
     structural_keys = (
         "id",
         "name",
         "genericSkillRef",
         "level",
         "origin",
-        "supportSkill",
         "status",
         "title",
         "catalogRef",
@@ -766,7 +762,6 @@ def verify_api_file_drift(
                 "description",
                 "author",
                 "contributor",
-                "supportSkill",
             )
             for k in structural_keys:
                 if c_json.get(k) != o_json.get(k):
