@@ -1057,6 +1057,8 @@ Lead application:
 
 - Q "Moving garrytan/gbrain-upgrade to a support piece (#2614) changed how Steward issue hygiene sees its intake issue #1957. Rule A1 auto-closes an intake issue only when an exact named record exists, and A1 doesn't read registry/support/. So #1957 dropped from A (auto-closable) to B (human review). Of the 9 migrated support pieces, only this one was affected. Should A1 count a support piece as curated?" → **"Keep rule, review #1957 (Recommended)"**: "A1 doesn't change. #1957 stays B, and the Steward closes it through the issue-hygiene playbook with a note that it was curated as a support piece of garrytan/gbrain. No code change this sprint."
 
+**Lead finding (same day):** the playbook route cannot carry this out. `founder/steward/POLICY.yaml` has `issueHygiene.writesEnabled: false` (rollout waits for independent verification; no pilot authorized), and the executor closes only census-proven Class A items, while #1957 is Class B. The Lead did not close it by any other route. #1957 stays open; closing it is a founder action (a human-review close with the support-piece note), or it waits for issue-hygiene writes to be enabled.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
