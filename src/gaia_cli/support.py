@@ -16,9 +16,12 @@ from gaia_cli.install import (
     get_gaia_home,
     get_global_cache_dir,
     isCommitPin,
+    load_manifest,
     pinnedCacheName,
     pinnedCacheReady,
+    save_manifest,
 )
+from gaia_cli.windowsLinks import isLinkOrJunction
 
 
 _SCHEMA_NAME = "supportComponent.schema.json"
@@ -244,6 +247,52 @@ def _fetch_pinned_source(record: dict, cache_root: Path) -> tuple[Path, Path] | 
     return skill_dir, license_file
 
 
+def samePath(recorded: object, destination: Path) -> bool:
+    """True when a manifest localPath names ``destination`` (lexically; no link is followed)."""
+    if not isinstance(recorded, str) or not recorded:
+        return False
+    return os.path.normcase(os.path.abspath(recorded)) == os.path.normcase(os.path.abspath(str(destination)))
+
+
+def manifestOccupant(destination: Path) -> str | None:
+    """The id of the named install the install manifest records at ``destination``, if any."""
+    for entry in load_manifest().get("installed", []):
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str) and samePath(entry.get("localPath"), destination):
+            return entry["id"]
+    return None
+
+
+def preUpgradeInstall(record: dict, destination: Path, location: str) -> bool:
+    """True when ``destination`` is the pre-upgrade named install of this piece.
+
+    That is the install manifest entry filed under the piece's ``formerNamedId``
+    (the Named Skill it was migrated from) with the same location and path.
+    """
+    formerId = record.get("formerNamedId")
+    if not isinstance(formerId, str) or not formerId:
+        return False
+    return any(
+        isinstance(entry, dict)
+        and entry.get("id") == formerId
+        and entry.get("location", "local") == location
+        and samePath(entry.get("localPath"), destination)
+        for entry in load_manifest().get("installed", [])
+    )
+
+
+def removeReplacedPath(path: Path) -> None:
+    """Delete a replaced sibling under the skills root: unlink a link, never follow it."""
+    if path.is_symlink() or isLinkOrJunction(str(path)):
+        try:
+            os.remove(path)
+        except OSError:
+            os.rmdir(path)
+    elif path.is_dir():
+        shutil.rmtree(path, ignore_errors=True)
+    else:
+        path.unlink(missing_ok=True)
+
+
 def install_support_components(target_id: str, registry_path: str, location: str = "local") -> bool:
     """Install declared support SKILL.md payloads into the harness skill directory."""
     try:
@@ -265,6 +314,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
         return False
     failures = []
     committed_paths = []
+    migrated = []
     for record in records:
         # Validate identifiers again at the filesystem boundary.
         support_id = record["id"]
@@ -286,10 +336,21 @@ def install_support_components(target_id: str, registry_path: str, location: str
         if prior and prior.get("commit") == record["source"]["commit"] and prior.get("localPath") == expected_path and (destination / ".gaia-support-component").is_file() and (destination / "SKILL.md").is_file():
             prior["targets"] = sorted(set(prior.get("targets", [])) | {target_id})
             continue
-        # Never overwrite an unrelated harness skill or a symlink at the target.
-        if destination.is_symlink() or (destination.exists() and (prior is None or not (destination / ".gaia-support-component").is_file())):
+        # Never overwrite an unrelated harness skill or a symlink at the target,
+        # except the pre-upgrade named install of this very piece, which is replaced.
+        migrating = prior is None and os.path.lexists(destination) and preUpgradeInstall(record, destination, location)
+        if not migrating and (destination.is_symlink() or (destination.exists() and (prior is None or not (destination / ".gaia-support-component").is_file()))):
             failures.append(support_id)
-            print(f"Error: refusing to overwrite existing skill path for support component '{support_id}'.", file=sys.stderr)
+            occupant = manifestOccupant(destination)
+            remedy = (
+                f"run `gaia skills uninstall {occupant}` to remove the old copy"
+                if occupant else f"move or remove {destination} yourself"
+            )
+            print(
+                f"Error: refusing to overwrite existing skill path for support component '{support_id}' "
+                f"({destination}); {remedy}, then rerun the install.",
+                file=sys.stderr,
+            )
             continue
         if prior and prior.get("localPath") != expected_path:
             failures.append(support_id)
@@ -297,7 +358,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         staging = destination.with_name(destination.name + ".gaia-support-tmp")
-        backup = destination.with_name(destination.name + ".gaia-support-backup") if destination.exists() else None
+        backup = destination.with_name(destination.name + ".gaia-support-backup") if os.path.lexists(destination) else None
         # lexists also catches dangling symlinks. These sibling names are not
         # ours until this invocation creates them, so collisions must be left alone.
         if os.path.lexists(staging) or (backup is not None and os.path.lexists(backup)):
@@ -323,6 +384,8 @@ def install_support_components(target_id: str, registry_path: str, location: str
             staging.replace(destination)
             staging_owned = False
             committed_paths.append((destination, backup))
+            if migrating:
+                migrated.append((record["formerNamedId"], support_id, destination))
         except OSError:
             if staging_owned and os.path.lexists(staging):
                 if staging.is_dir() and not staging.is_symlink():
@@ -351,13 +414,32 @@ def install_support_components(target_id: str, registry_path: str, location: str
         for destination, backup in reversed(committed_paths):
             if destination.exists() and (destination / ".gaia-support-component").is_file():
                 shutil.rmtree(destination, ignore_errors=True)
-            if backup and backup.exists():
+            if backup and os.path.lexists(backup):
                 backup.replace(destination)
         print(f"Error: could not write support install receipt: {exc}", file=sys.stderr)
         return False
     for _destination, backup in committed_paths:
-        if backup and backup.exists():
-            shutil.rmtree(backup, ignore_errors=True)
+        if backup and os.path.lexists(backup):
+            removeReplacedPath(backup)
+    if migrated:
+        manifest = load_manifest()
+        manifest["installed"] = [
+            entry for entry in manifest.get("installed", [])
+            if not any(
+                isinstance(entry, dict) and entry.get("id") == formerId and samePath(entry.get("localPath"), destination)
+                for formerId, _supportId, destination in migrated
+            )
+        ]
+        try:
+            save_manifest(manifest)
+        except OSError as exc:
+            print(f"Warning: could not update the install manifest: {exc}", file=sys.stderr)
+        for formerId, supportId, destination in migrated:
+            print(
+                f"Note: {formerId} is now the support piece '{supportId}'; "
+                f"replaced its pre-upgrade install at {destination} with the pinned copy.",
+                file=sys.stderr,
+            )
     if failures:
         print(f"Error: support component install failed: {', '.join(failures)}", file=sys.stderr)
         return False
