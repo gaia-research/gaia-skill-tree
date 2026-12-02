@@ -223,6 +223,9 @@ def rewriteJsonSurfaces(registryPath, oldId: str, newId: str) -> list[str]:
                 )
                 messages.append(f"Logged rename timeline event for {username}")
 
+    # Support pieces follow the skill they support (HOLD-047); formerNamedId is history.
+    from gaia_cli.support import repointSupportTargets
+    messages.extend(repointSupportTargets(registryPath, oldId, newId))
     return messages
 
 
