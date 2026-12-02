@@ -1043,6 +1043,10 @@ Lead application:
 
 **Lead reading:** merge #2623 (head `78ce3dfbf`) into integration. The Trail-Code#581 embed URL fix belongs to the founder in that repo; it is not a Tree change.
 
+## Founder answer 2026-12-02 — #2626 expansions refresh (verbatim, question tool)
+
+- Q "PR #2626 carries out your expansions ruling. The before/after list is at http://127.0.0.1:8769/index.html. It moves the 7 renamed skills' 47 search phrases to their new ids (trailhq/graft→trail-code, and gsd-build→open-gsd for 6 skills) with fresh fingerprints. It deletes the 8 support-piece keys and their 57 phrases. I checked myself that the 7 phrase lists are byte-identical and that no other key changed. Search coverage goes from 378 to 385 current entries, and orphaned entries go from 15 to 0. The frozen skill mattpocock/resolving-merge-conflicts stays stale and untouched. The 82 skills with no phrases stay in backlog #2517. If you approve, I'll merge #2626 into dev/november-2026-meta. Approve it?" → **"Approve, merge"**: "Merge #2626 into the integration branch as shown."
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
