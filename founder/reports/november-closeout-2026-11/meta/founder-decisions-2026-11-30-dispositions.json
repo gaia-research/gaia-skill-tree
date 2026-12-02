@@ -2,8 +2,8 @@
   "schemaVersion": "gaia-nov-closeout-dispositions/v1",
   "month": "2026-11",
   "sourceBranch": "dev/november-2026-meta",
-  "sourceCommit": "c7fe7630c655329ef584ef690ae9cea19d4c17e6",
-  "sourceCommitTimeUtc": "2026-12-02T09:16:06Z",
+  "sourceCommit": "817f029a804f0d0f9245fc5a4707019b010bc873",
+  "sourceCommitTimeUtc": "2026-12-02T09:23:15Z",
   "method": "Every PR/SHA was read from local git (first-parent merge commits on the integration branch, each checked as an ancestor of sourceCommit and naming its PR in the subject). Every ruling is cut verbatim from the recorded files; tip state was read from registry/named at sourceCommit. No GitHub API was used.",
   "dispositionVocabulary": {
     "executed": "The ruling's stated action landed on the integration branch (merge SHA given).",
@@ -1924,7 +1924,7 @@
           }
         },
         {
-          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder answer 2026-12-02 — HOLD-055 Arbor exception (verbatim, question tool) (recorded on docs/november-closeout-campaign at b770ca220; not yet on the integration branch at sourceCommit)",
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder answer 2026-12-02 — HOLD-055 Arbor exception (verbatim, question tool) (on the integration branch via campaign PR #2632, merge 9012b5d43)",
           "recordedAt": "2026-12-02",
           "verbatim": "\"Accept the exception (Recommended)\": \"Merge #2630 as is. The old guidance stays in history, marked behaviour-changed. A new declaration adds little, because the record is now registry-only and can't be installed.\""
         }
