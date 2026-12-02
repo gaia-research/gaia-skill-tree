@@ -33,7 +33,8 @@ from typing import Iterable, Mapping, Optional
 _VALID_GRADES = frozenset({"S", "A", "B", "C", "ungraded"})
 
 
-def _hasUpstreamDeprecated(meta: dict) -> bool:
+def hasUpstreamDeprecated(meta: dict) -> bool:
+    """Whether a timeline records the upstream deprecation lifecycle event."""
     timeline = meta.get("timeline")
     if not isinstance(timeline, list):
         return False
@@ -46,7 +47,7 @@ def isSelfFrozen(meta: dict) -> bool:
         return False
     if meta.get("frozen") is True or meta.get("frozenAt"):
         return True
-    if not _hasUpstreamDeprecated(meta):
+    if not hasUpstreamDeprecated(meta):
         return False
     activeCapstone = bool(meta.get("suiteComponents")) and meta.get("installable") is not False
     return not activeCapstone
@@ -111,6 +112,9 @@ def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
 
     from gaia_cli.registry import registry_dir
 
+    def items(value):
+        return value if isinstance(value, list) else ()
+
     edges: dict[str, set[str]] = {}
     suitesDir = Path(registry_dir(registryPath)) / "suites"
     if not suitesDir.is_dir():
@@ -126,11 +130,11 @@ def manifestCustodyEdges(registryPath) -> dict[str, set[str]]:
         owners |= {value for value in (data.get("id"), data.get("capstone")) if isinstance(value, str)}
         listed: set[str] = set()
         for key in ("standalones", "components"):
-            listed |= {item for item in data.get(key) or [] if isinstance(item, str)}
-        for group in data.get("suites") or []:
+            listed |= {item for item in items(data.get(key)) if isinstance(item, str)}
+        for group in items(data.get("suites")):
             if not isinstance(group, dict):
                 continue
-            members = {item for item in group.get("members") or [] if isinstance(item, str)}
+            members = {item for item in items(group.get("members")) if isinstance(item, str)}
             listed |= members
             fusion = group.get("fusion")
             if isinstance(fusion, str):
