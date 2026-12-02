@@ -18,7 +18,7 @@ tags:
 - cross-browser
 - user-journey
 - visual-regression
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-02'
 evidence:
 - class: C
   source: https://github.com/intelligentcode-ai/skills/blob/main/skills/user-tester/SKILL.md
@@ -84,6 +84,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-02T16:36:51Z'
+  action: note
+  contributor: mbtiongson1
+  details: Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca.
 trustMagnitude: 6.3
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -98,6 +102,7 @@ apexGateStatus:
 trustMagnitudeInputHash: a6c1e6eabef6c235652fa4cedcd9cf70bc1d6a79ce01198ae310d863947195e2
 verification:
   firstEvidenceAt: '2026-06-19T17:10:52Z'
+createdAt: '2026-04-30'
 ---
 
 ## Overview

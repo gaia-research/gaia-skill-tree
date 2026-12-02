@@ -19,7 +19,7 @@ tags:
 - compliance
 - owasp
 - penetration-testing
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-02'
 evidence:
 - class: C
   source: https://github.com/intelligentcode-ai/skills/blob/main/skills/security-engineer/SKILL.md
@@ -85,6 +85,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-02T16:36:48Z'
+  action: note
+  contributor: mbtiongson1
+  details: Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca.
 trustMagnitude: 6.3
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -99,6 +103,7 @@ apexGateStatus:
 trustMagnitudeInputHash: b05e03b4627d8728537c91aa62a802d65ea284ee95543d07fb715155a9c7a5e1
 verification:
   firstEvidenceAt: '2026-06-19T17:10:51Z'
+createdAt: '2026-04-30'
 ---
 
 ## Overview

@@ -1357,7 +1357,7 @@
         "entrypoint": "speak-like-favor/SKILL.md",
         "installSubpath": "speak-like-favor"
       },
-      "currentSkillContentSha256": "4b87ba3c376dd126c8d3eae5f5d3636448e1b9f2e84f87bfad6f01e5df90e5a5",
+      "currentSkillContentSha256": "344bfa85d208ac574884e25a7dfcbf0b94bce8d87c2e671985f5896557eb1fa8",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5113,7 +5113,7 @@
         "entrypoint": "skills/database-engineer/SKILL.md",
         "installSubpath": "skills/database-engineer"
       },
-      "currentSkillContentSha256": "bad6345ce163e280ca6a73c1ec6e5b860e42dc1014f3e5eba207bc4907b0e6ad",
+      "currentSkillContentSha256": "111a13b3ffb5d7cc7a9d1d20203da35b4d84127532a90e689cdf1dc419ff6976",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5133,7 +5133,7 @@
         "entrypoint": "skills/devops-engineer/SKILL.md",
         "installSubpath": "skills/devops-engineer"
       },
-      "currentSkillContentSha256": "7fb794e6aeeca32ac55a67891dd4749decb46158fd65521eb7c117e226fb195f",
+      "currentSkillContentSha256": "862c67f94d923b918453b3aae8ed513f28649ce02e037bfe178ed3fc8c8bfbd2",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5153,7 +5153,7 @@
         "entrypoint": "skills/mcp-client/SKILL.md",
         "installSubpath": "skills/mcp-client"
       },
-      "currentSkillContentSha256": "b782ea915de2fdabba22889a553a45666d793cf1ef54dcfd14ad8398583b451a",
+      "currentSkillContentSha256": "6fc42a82e00949b2c53b244c21db673c8e5ed7eedad76b6cfe76f502adf6e99c",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5173,7 +5173,7 @@
         "entrypoint": "skills/parallel-execution/SKILL.md",
         "installSubpath": "skills/parallel-execution"
       },
-      "currentSkillContentSha256": "070d22560c991dece4f668826e890b937c63151befde9e316161ca51d05e8804",
+      "currentSkillContentSha256": "0dfe65e1f042d9be892fbe5b83f46737ad84812a0141c0e83bc4a481407f838d",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5193,7 +5193,7 @@
         "entrypoint": "skills/release/SKILL.md",
         "installSubpath": "skills/release"
       },
-      "currentSkillContentSha256": "890fc881208285045e29a5e51515c283027c357a3db29379b3e574ab16150abf",
+      "currentSkillContentSha256": "6dd659bb3f8b6cb39ad2f348e8ff5a276b3ca9b3d67193d8841447fd0f86cece",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5213,7 +5213,7 @@
         "entrypoint": "skills/requirements-engineer/SKILL.md",
         "installSubpath": "skills/requirements-engineer"
       },
-      "currentSkillContentSha256": "a386ae070890893510ac8f6645dc031ee32e9182c3a99c228e7c117413121531",
+      "currentSkillContentSha256": "086b59bf269c5e69bf40d41c0b26ab56a5521e9bee3e428b08704c22dafe918e",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5233,7 +5233,7 @@
         "entrypoint": "skills/security-engineer/SKILL.md",
         "installSubpath": "skills/security-engineer"
       },
-      "currentSkillContentSha256": "dbefc0a23d67a9f0697ed5cdb248696dff5e6c7867b6192255df6f868f4f268a",
+      "currentSkillContentSha256": "df5f9e64b0761b314d4823184204bd464a7c7341dced46068c84348d24738737",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
@@ -5253,7 +5253,7 @@
         "entrypoint": "skills/user-tester/SKILL.md",
         "installSubpath": "skills/user-tester"
       },
-      "currentSkillContentSha256": "a727bc245d500ee0cdce25986bb835fab8669cf9775e9a4913916792876d9ac7",
+      "currentSkillContentSha256": "8e16c0eb62daa9dcb9d7f687d95b02ba69120ad33a0a2b1f3e97628321fac6b1",
       "observedSourceRoute": null,
       "observedSkillContentSha256": null,
       "resolvedRevision": null,
