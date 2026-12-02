@@ -984,6 +984,28 @@ Consequences:
 
 Awaiting founder choices.
 
+## Founder ruling 2026-12-02 — support candidates (second packet)
+
+Verbatim (stored in `founder-choices-2026-12-02-support-candidates.json`):
+
+```json
+{
+  "garrytan/gstack-upgrade": "support",
+  "garrytan/setup-gbrain": "support",
+  "garrytan/sync-gbrain": "support",
+  "garrytan/setup-browser-cookies": "support",
+  "garrytan/setup-deploy": "support",
+  "mattpocock/setup-matt-pocock-skills": "support",
+  "firecrawl/firecrawl-build-onboarding": "support"
+}
+```
+
+All 7 move to support, overriding the agent's "keep ranked" on sync-gbrain and firecrawl-build-onboarding. They migrate with `gaia dev support migrate` after #2603/#2609 merge.
+
+Lead application:
+- **Targets:** gstack pieces → `garrytan/gstack` (setup-gbrain and sync-gbrain also → `garrytan/gbrain`; setup-browser-cookies also → `garrytan/browse`; setup-deploy also → `garrytan/land-and-deploy`). setup-matt-pocock-skills → `mattpocock/engineering`. firecrawl-build-onboarding → `firecrawl/firecrawl-skills`.
+- **Origin:** `agent-environment-setup` Origin re-derives automatically.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
