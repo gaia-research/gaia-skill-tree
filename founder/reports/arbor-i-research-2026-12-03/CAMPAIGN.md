@@ -183,6 +183,7 @@ estimated). At most four ran at once; wave 5 queued five lanes through a limit o
 
 ## Status log (newest first)
 
+- 07:45 After close, on the founder's relayed instruction (see Founder rulings): final main `0e3320886` merged into this branch (clean; `registry/` unchanged since the v10 merge base, so the rehearsal stands; the campaign's 30 tests, the Arbor store check, version lockstep and the skill validators pass locally). The November Closeout pane `w3F:p1` was closed after its last screen was saved. CI on the new head was started by the push and had not finished when the lead stopped at 08:00.
 - 06:50 Campaign closed for review. Fourth results verification and the final numbers check applied (research 55a77ae). Final board, PR descriptions, tracking-issue comment, storage record. No further resume is scheduled; no work is dispatched after this entry.
 - 06:42 Storage: 362 MiB reclaimed (scratch registries, screenshots, the node_modules copy). Rehearsal logs copied to `~/arbor-wt/state/logs/rehearsal/` first. Trial streams kept.
 - 06:40 Rehearsal 4 on the v10 registry: 27 of 27 drafts imported, check passed (126 records); both pre-v10 edge declaration drafts refused. Founder review, page and manifest final (tree fa6056f7f). Third results verification: nothing to correct (research d918e62).
