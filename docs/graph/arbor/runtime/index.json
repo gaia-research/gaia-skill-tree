@@ -277,6 +277,12 @@
       "behavioralSha256": "9d93ea9558dec5e65f7eaeb9d7182753c7a1fceea1fcdfefe973ad64a547f5b9",
       "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
       "id": "open-gsd/gsd-ship"
+    },
+    {
+      "applicable": true,
+      "behavioralSha256": "c6ebc07986206479c7f01430eb0f05200e6df9ee7b65792635a661ece50e4553",
+      "contentSha256": "292a2a4c944f1ee8ce1c7cb5c04912e8a067254725562544f087193a2b163fdb",
+      "id": "t3dotgg/sol-loop"
     }
   ]
 }
