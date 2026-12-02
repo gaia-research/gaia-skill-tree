@@ -68,10 +68,6 @@
       "job": "system-wide-cap"
     },
     {
-      "workflow": ".github/workflows/og-png-regen.yml",
-      "job": "regen"
-    },
-    {
       "workflow": ".github/workflows/pr-first-time-contributor.yml",
       "job": "advisory"
     },
