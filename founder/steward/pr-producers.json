@@ -162,7 +162,7 @@
       "id": "scheduled-docs-routine",
       "family": "B",
       "repo": "gaia-research/gaia-skill-tree",
-      "workflow": "docs/en/ROUTINE_PROMPT.md (scheduled routine, runs under the founder account)",
+      "workflow": "Retired standalone docs/en/ROUTINE_PROMPT.md & Tuesday editor schedules (inherited by Gaia Steward #2658); retained here to govern in-flight and Steward-routed docs/routines/* PRs under the same approval and independent-verification gates",
       "commitMarker": null,
       "identity": {
         "login": "mbtiongson1",
@@ -191,7 +191,7 @@
         "do-not-merge",
         "founder-hold"
       ],
-      "cadence": "daily scheduled routine appends commits to one rolling draft branch",
+      "cadence": "retired standalone schedule (#2658); Routine 19 observes any open in-flight or Steward-routed docs/routines/* PR on each PR census refresh",
       "allowedFiles": [
         "docs/en/**"
       ],

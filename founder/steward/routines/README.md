@@ -93,8 +93,9 @@ once; paste the prompt every time.
 | [CLI contract drift](cli-contract-drift.md) | `cli_contract_drift` | **Yes** | Every scan; matters most before a release | A command exists but is unlisted, is listed but absent, or is documented and gone |
 | [Trust calibration drift](trust-calibration-drift.md) | `trust_calibration_drift` | **Partial** | Every scan | Stored rank differs from computed grade; not cache-hash freshness |
 | [Repository hygiene](repository-hygiene.md) | `repository_hygiene` | **Partial** | Every scan; weekly review ceiling | One of eight explicitly enumerated Class P paths is tracked in Git |
-| [Knowledge contradiction](knowledge-contradiction.md) | `knowledge_contradiction` | **Partial** | Every scan; especially after a contract change | Selected policy/schema contradictions or exact retired trust-guidance claims |
+| [Knowledge contradiction](knowledge-contradiction.md) | `knowledge_contradiction` | **Partial** | Every scan; weekly `docs/en/` ceiling and after contract changes | Selected policy/schema contradictions, retired trust-guidance claims, or inherited `docs/en/` Page Map/link/version/retired-guidance drift |
 | [GitHub issue hygiene](issue-hygiene.md) | `issue_suite_review` (also `issue_closure_ready`, `issue_founder_decision`) | **Partial** | Each census refresh | A suite batch gains candidates, an umbrella is superseded, or a founder question is answered |
+| [Routine PR maintenance](pr-maintenance.md) | `routine_pr_*` | **Partial** | Each PR census refresh | Registered producer PRs (including retired-schedule/in-flight `docs/routines/*` under `scheduled-docs-routine`) need verification, hold escalation, or eligible merge/close |
 
 [**Heartbeat**](heartbeat.md) is not a repair routine and is not in that table.
 It is the standing scheduled question — *is anything happening a person should
@@ -116,8 +117,13 @@ forbidden-path floor, and grant no deletion or canonical mutation. Changes to
 still has exactly two mirror repair executors.
 
 Hygiene does not assess stale branches, unused code, all generated outputs or
-untracked caller files. Knowledge checks only their explicitly listed active
-surfaces, not general semantic consistency or historical handovers. Evidence-link
+untracked caller files. Knowledge checks only its explicitly listed active
+surfaces (including deterministic `docs/en/` Page Map, link/anchor, version-stamp
+and retired-guidance checks inherited from the retired standalone docs schedules
+in #2658), not general semantic consistency, prose rewrites, or historical
+handovers. `docs/en/**` remains outside `knowledge-contradiction`'s Class B
+`allowedPaths`, so findings there are diagnosed/proposed under existing approval
+and visual review gates rather than autonomously edited. Evidence-link
 checks do not establish external HTTP liveness, and metadata checks do not prove
 an installation succeeded. Curation assurance (#1922), installability
 (#1445/#2063) and trust-cache refresh (#1642) keep their existing owners; missing
