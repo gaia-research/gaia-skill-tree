@@ -1511,6 +1511,16 @@ Lead reading:
 - The default for 1★ on every public surface is redaction (META §1).
 - Implemented under issue #2645 by the Sol lane. Each change gets independent review before it is integrated into #2556.
 
+### Founder ruling 2026-12-03 (Manila), verbatim — #2645 frozen residual
+
+Asked whether #2645 stays open over the frozen `Manavarya09/design-extract` record (uppercase id) or the record is edited:
+
+> yep leave it frozen as is. add an exception
+
+Lead reading:
+- The frozen record is not edited (FD-7 stands).
+- Its uppercase id becomes a named, narrow exception in the check that reports it, pinned to that one frozen record, so it no longer reads as open work.
+
 ### Tech-debt lane landed, 2026-12-03
 
 Sol implemented #2644, #2645 and #2646 in six child PRs; the Pi `reviewer` (Terra) reviewed each clean at its exact head, and the Lead merged them into `dev/november-2026-meta` with `--match-head-commit`: #2649 `b34b67603`, #2650 `503dd5f84`, #2651 `ba8257889`, #2652 `32618f0cf`, #2653 `ebdd7c575`, #2654 `f82d64473`. The Lead looked at the #2654 renders (contributor directory, Trust Ledger at 351, leaderboard at 349 graded): no layout change. #2644 and #2646 close when the release reaches `main`. #2645 stays open for the frozen `Manavarya09/design-extract` id and 13 legacy user-tree errors, which need the founder's approval to change. Ledger: `../../reports/november-closeout-2026-11/final-review/FINAL-REVIEW.md` § Tech-debt lane.
