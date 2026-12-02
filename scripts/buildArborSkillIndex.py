@@ -152,6 +152,20 @@ def expectedSkillIndexBytes(root: Path, projectionPath: Path) -> bytes:
     return payload
 
 
+def renamedExpansionKeys(projection: dict, expansions: dict) -> list[str]:
+    """`expansions.json` keys that are a renamed skill's old id, as `old -> current`.
+
+    The projection's `aliases` (`gaia_cli.identityAliases.buildAliases`, published by
+    generateNamedIndex.py) names every old id. A key there means a refresh skipped
+    the re-key step (`scripts/rekeyArborExpansions.py`): the filter drops unknown
+    ids, so the skill silently loses its phrases. Sorted.
+    """
+    aliases = projection.get("aliases")
+    if not isinstance(aliases, dict):
+        return []
+    return [f"{key} -> {aliases[key]}" for key in sorted(expansions) if key in aliases]
+
+
 def expansionPlan(projection: dict, expansions: dict) -> dict:
     """Report the same expansion states the publisher uses, without generation."""
     skills = sorted(allProjectionSkills(normalizeProjection(projection)), key=lambda row: row["id"])
@@ -222,6 +236,12 @@ def execute(args: argparse.Namespace, scratch: Path) -> int:
     flagged = futureDatedSkills(readObject(projectionPath))
     if flagged:
         print(f"Arbor skill index: future-dated updatedAt: {', '.join(flagged)}", file=sys.stderr)
+        if args.mode == "check":
+            return 1
+    renamed = renamedExpansionKeys(*loadInputs(ROOT, projectionPath))
+    if renamed:
+        print(f"Arbor skill index: expansions.json keyed by renamed id(s), re-key with "
+              f"scripts/rekeyArborExpansions.py: {', '.join(renamed)}", file=sys.stderr)
         if args.mode == "check":
             return 1
     destination = managedPath(ROOT, "docs", "graph", "arbor", ARTIFACT)

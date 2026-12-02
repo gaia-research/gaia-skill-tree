@@ -13,7 +13,7 @@ End-to-end playbook for ingesting, structuring, and calibrating multi-component 
 suites under **Yggdrasil III**.
 
 A **suite** is a cohesive collection of specialized skills authored by a contributor or team,
-anchored by a central **capstone** skill that coordinates or unifies them (e.g. `gsd-build/get-shit-done`,
+anchored by a central **capstone** skill that coordinates or unifies them (e.g. `open-gsd/get-shit-done`,
 `leonxlnx/taste-skill`, `obra/superpowers`). Ingesting a suite requires orchestrating multiple
 interlocking layers: component installability, generic capability mappings, shared repository
 evidence capping, suite manifestation via `gaia dev fuse`, branch-aware calibration, and Class S
@@ -51,7 +51,7 @@ Before executing any intake steps, verify understanding of these foundational in
      than a single generic bucket monopoly. Suite origin requirements apply at **5★ Ultimate**
      (proposer must hold Origin on ≥1 of the `suiteComponents` per `META.md` §4.2).
    - *Precedents*: `leonxlnx/taste-skill` (4★ Extra, `origin: false` on generic `design-generation`),
-     `gsd-build/get-shit-done` (4★ Extra).
+     `open-gsd/get-shit-done` (4★ Extra).
 
 ---
 

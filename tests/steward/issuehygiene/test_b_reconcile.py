@@ -864,7 +864,7 @@ def test_workflow_runnables_maps_md_to_lock_yml():
 # (registry plugin/skills/<name>/SKILL.md, intake skills/<name>/SKILL.md) and stay B.
 LIVE_A1_CHILDREN = {
     1925, 1926, 1929, 1930, 1931, 1932, 1933, 1935, 1936, 1938, 1939, 1942,
-    1943, 1944, 1945, 1946, 1947, 1949, 1951, 1952, 1954, 1957, 1958, 1959,
+    1943, 1944, 1945, 1946, 1947, 1949, 1951, 1952, 1954, 1958, 1959,
     1961, 1964, 1968, 1969, 1970, 1971, 1973, 1974, 1976, 1977, 1978, 1981,
     1982, 1986, 1987, 1988, 1990, 1992, 1993, 1994, 1995, 1997, 2003, 2004,
     2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016,
@@ -875,6 +875,11 @@ LIVE_PATH_ONLY_CHILDREN = {
     1955, 1960, 1963, 1965, 1967, 1972, 1975, 1980, 1983, 1989, 1991,
 }
 LIVE_REPO_AND_PATH_CHILDREN = {1984}
+# #2614 (HOLD-047 option A, founder rulings 2026-12-01/02) migrated garrytan/gbrain-upgrade from a
+# named record to an unranked support piece of garrytan/gbrain. Its intake child 1957 lost the exact
+# named record A1 needs, so it moved from A to B for human review: support pieces are not named
+# records and A1 does not read registry/support/.
+SUPPORT_MIGRATED_CHILDREN = {1957: "garrytan/gbrain-upgrade"}
 
 
 def test_fixture_census_reconciles_to_known_counts():
@@ -888,8 +893,9 @@ def test_fixture_census_reconciles_to_known_counts():
     assert stats["botOpen"] == 2
     # dev/yggdrasil-iv synced upstream suites through the October cutoff and curated the 76 October L4
     # topology choices into registry/named/: classA 18 -> 64, classB 79 -> 34, classC 7 -> 6.
-    assert stats["classA"] == 64
-    assert stats["classB"] == 34
+    # The November support migration (#2614) moved child 1957 from A to B: classA 64 -> 63, classB 34 -> 35.
+    assert stats["classA"] == 64 - len(SUPPORT_MIGRATED_CHILDREN)
+    assert stats["classB"] == 34 + len(SUPPORT_MIGRATED_CHILDREN)
     assert stats["classC"] == 6
     assert stats["notEvaluated"] == 0
     children = {entry["issue"]: entry for entry in manifest["items"] if entry["kind"] == "child"}
@@ -903,6 +909,15 @@ def test_fixture_census_reconciles_to_known_counts():
     for number in LIVE_REPO_AND_PATH_CHILDREN:
         assert children[number]["authority"] == "B"
         assert {"registry-repo-differs", "registry-path-differs"} <= set(children[number]["notProven"])
+    for number, formerId in SUPPORT_MIGRATED_CHILDREN.items():
+        assert children[number]["authority"] == "B"
+        assert children[number]["notProven"] == ["no-exact-registry-record"]
+        # Tie the expectation to its cause: the record is gone and its migration record exists.
+        owner, slug = formerId.split("/")
+        assert not (REPO_ROOT / "registry" / "named" / owner / f"{slug}.md").exists()
+        migration = json.loads((REPO_ROOT / "registry" / "support" / "migrations" / owner / f"{slug}.json")
+                               .read_text(encoding="utf-8"))
+        assert migration["formerNamedId"] == formerId
     questions = {tuple(q["affected"]) for q in manifest["founderQuestions"]}
     assert (2126, 2127) in questions
     assert (1835,) in questions and (1823,) in questions

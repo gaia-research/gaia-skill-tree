@@ -13,7 +13,7 @@ Branch calibration rules (Issue #1741 / META.md §4):
   - Suite branch (suite capstone carrying suiteComponents): 4★ Extra does NOT require
     bucket-level Origin on its generic bucket. Suite origin requirements apply at
     5★ Ultimate (holding Origin on >=1 of the suiteComponents per META.md §4.2).
-    Precedents: leonxlnx/taste-skill, gsd-build/get-shit-done.
+    Precedents: leonxlnx/taste-skill, open-gsd/get-shit-done.
 
 What it does (all read-only unless --apply):
 

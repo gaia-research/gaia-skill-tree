@@ -51,7 +51,7 @@ REPO_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$")
 
 
 def configureLineage(parser) -> None:
-    parser.add_argument("skill_id", help="Standalone named skill or suite capstone ID (e.g. gsd-build/get-shit-done)")
+    parser.add_argument("skill_id", help="Standalone named skill or suite capstone ID (e.g. open-gsd/get-shit-done)")
     parser.add_argument("--repo", dest="lineageRepo", metavar="OWNER/REPO", help="Continuing (active) repository: owner/repo or GitHub URL")
     parser.add_argument("--predecessor", dest="predecessorRepo", metavar="OWNER/REPO", help="Renamed or archived predecessor repository: owner/repo or GitHub URL")
     parser.add_argument("--reachable-at", dest="reachableAt", metavar="YYYY-MM-DD", help="Date (YYYY-MM-DD) the predecessor was verified publicly reachable")

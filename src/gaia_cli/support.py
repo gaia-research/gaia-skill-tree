@@ -12,7 +12,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from gaia_cli.install import (
-    _run_git,
     fetchPinnedCommit,
     get_gaia_home,
     get_global_cache_dir,
