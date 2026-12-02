@@ -1,8 +1,8 @@
 {
   "counts_by_code": {
     "E722": 1,
-    "F401": 253,
-    "S110": 71,
+    "F401": 252,
+    "S110": 70,
     "S112": 14
   },
   "file_counts": {
@@ -40,9 +40,6 @@
       "F401": 1
     },
     "founder/scanner.py": {
-      "S110": 1
-    },
-    "scripts/add_post.py": {
       "S110": 1
     },
     "scripts/archive/add_hermes_batch.py": {
@@ -442,9 +439,6 @@
     "tests/test_suiteref_guard.py": {
       "F401": 1
     },
-    "tests/test_support_components.py": {
-      "F401": 1
-    },
     "tests/test_timeline_routing.py": {
       "F401": 3
     },
@@ -491,7 +485,7 @@
       "F401": 2
     }
   },
-  "total_ratchet_violations": 339,
+  "total_ratchet_violations": 337,
   "version": 1,
   "violations": [
     {
@@ -590,13 +584,6 @@
       "column": 5,
       "file": "founder/scanner.py",
       "line": 80,
-      "message": "`try`-`except`-`pass` detected, consider logging the exception"
-    },
-    {
-      "code": "S110",
-      "column": 13,
-      "file": "scripts/add_post.py",
-      "line": 588,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1296,21 +1283,21 @@
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 783,
+      "line": 785,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 5,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 802,
+      "line": 804,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
       "code": "S110",
       "column": 21,
       "file": "src/gaia_cli/commands/dev/helpers.py",
-      "line": 1668,
+      "line": 1671,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -1527,7 +1514,7 @@
       "code": "S110",
       "column": 9,
       "file": "src/gaia_cli/install.py",
-      "line": 893,
+      "line": 1014,
       "message": "`try`-`except`-`pass` detected, consider logging the exception"
     },
     {
@@ -2670,13 +2657,6 @@
       "file": "tests/test_suiteref_guard.py",
       "line": 2,
       "message": "`json` imported but unused"
-    },
-    {
-      "code": "F401",
-      "column": 46,
-      "file": "tests/test_support_components.py",
-      "line": 15,
-      "message": "`gaia_cli.install.load_manifest` imported but unused"
     },
     {
       "code": "F401",
