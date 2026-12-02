@@ -37,3 +37,22 @@ Lead decisions on the agent's points:
 - **Kept:** the `steward/sensors.py` change, so the Steward cap check agrees with scoring.
 
 Focused pi re-reviews are queued (queue 8). These are the last rounds; only realistic findings will be acted on.
+
+## Merges and lane B (2026-12-02)
+
+**Merged** at their reviewed heads after focused pi PASS verdicts:
+- #2600 → `8a74deec1`
+- #2601 → #2598 branch → `2d937193f`
+- #2612 → `a7cdc61ef`
+
+Two merge conflicts with the integration branch were resolved by the Lead, keeping both sides:
+- #2598: help text in `DEV.md` and `dev/__init__.py`.
+- #2612: `dev/helpers.py`, where each side added its own new preflight function. Every function from both parents survives, and 234 related tests pass.
+
+**Lane B fixes:**
+- #2611 → `bde6989fe` (H1, H2).
+- #2609 → `23c982199` (S1 aligned by cherry-picking #2611; S2, S4, S5).
+
+The Lead accepts the S1 trade-off: support pieces do a full shallow checkout instead of a sparse one, so they can share the `<repo>@<sha12>` folder with named installs. Focused pi re-reviews are in queue 9.
+
+**Started:** the Graft rename (HOLD-049) and the GSD lineage and rename to `open-gsd` (HOLD-037), now that #2600 and #2601 have landed.
