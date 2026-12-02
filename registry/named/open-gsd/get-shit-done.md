@@ -1,7 +1,7 @@
 ---
-id: gsd-build/get-shit-done
+id: open-gsd/get-shit-done
 name: Get Shit Done
-contributor: gsd-build
+contributor: open-gsd
 origin: false
 genericSkillRef: git-ship-done-pipeline
 status: named
@@ -136,6 +136,19 @@ timeline:
   details: 'TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600; event-driven restamp after gaia dev lineage, recomputation only,
     star level unchanged; Issue #1642)'
+- timestamp: '2026-12-02T05:23:39Z'
+  action: rename
+  contributor: mbtiongson1
+  details: 'Renamed named skill from gsd-build/get-shit-done to open-gsd/get-shit-done.
+    HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable)
+    to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout,
+    HOLD-037 ''Lineage rule only''). Historical attribution, archive evidence and
+    repositoryLineage kept.'
+- timestamp: '2026-12-02T05:24:18Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/gsd-build/get-shit-done/stargazers
   updatedAt: '2026-10-01'
@@ -164,11 +177,11 @@ verification:
 title: Get Shit Done
 installable: true
 suiteComponents:
-- gsd-build/gsd-discuss-phase
-- gsd-build/gsd-execute-phase
-- gsd-build/gsd-plan-phase
-- gsd-build/gsd-ship
-- gsd-build/gsd-verify-work
+- open-gsd/gsd-discuss-phase
+- open-gsd/gsd-execute-phase
+- open-gsd/gsd-plan-phase
+- open-gsd/gsd-ship
+- open-gsd/gsd-verify-work
 trustMagnitude: 169.31
 overallTrustGrade: A
 apexGateStatus:
@@ -180,7 +193,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: b6a4530b6e24dd37b269ef9efdef11e2f2ebeec65759e69c78701ac039c1cfe5
+trustMagnitudeInputHash: 2848b46d8c21a83718d9a8ed557ec2b6f7b353dee01dc0d03d597ab4a6ecfeaa
 upstream:
   mode: components
   releasedAt: '2026-05-16T04:36:09Z'
@@ -206,15 +219,15 @@ repositoryLineage:
 Install all 5 components of the Get Shit Done suite into your agent harness with Gaia:
 
 ```bash
-gaia install gsd-build/get-shit-done
+gaia install open-gsd/get-shit-done
 ```
 
 This fans out and installs each individual component skill:
-- `gsd-build/gsd-discuss-phase`
-- `gsd-build/gsd-plan-phase`
-- `gsd-build/gsd-execute-phase`
-- `gsd-build/gsd-verify-work`
-- `gsd-build/gsd-ship`
+- `open-gsd/gsd-discuss-phase`
+- `open-gsd/gsd-plan-phase`
+- `open-gsd/gsd-execute-phase`
+- `open-gsd/gsd-verify-work`
+- `open-gsd/gsd-ship`
 
 ### Runtime Prerequisite
 

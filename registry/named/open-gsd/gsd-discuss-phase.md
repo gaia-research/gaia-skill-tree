@@ -1,7 +1,7 @@
 ---
-id: gsd-build/gsd-discuss-phase
+id: open-gsd/gsd-discuss-phase
 name: GSD Discuss Phase
-contributor: gsd-build
+contributor: open-gsd
 origin: false
 genericSkillRef: brainstorming
 status: named
@@ -119,6 +119,19 @@ timeline:
   details: 'TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600; event-driven restamp after gaia dev lineage, recomputation only, star level
     unchanged; Issue #1642)'
+- timestamp: '2026-12-02T05:23:41Z'
+  action: rename
+  contributor: mbtiongson1
+  details: 'Renamed named skill from gsd-build/gsd-discuss-phase to open-gsd/gsd-discuss-phase.
+    HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable)
+    to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout,
+    HOLD-037 ''Lineage rule only''). Historical attribution, archive evidence and
+    repositoryLineage kept.'
+- timestamp: '2026-12-02T05:24:20Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/discuss-phase.md
   updatedAt: '2026-10-01'
@@ -138,7 +151,7 @@ verification:
   firstEvidenceAt: '2026-07-02T18:05:01Z'
 title: GSD Discuss Phase
 installable: true
-suiteRef: gsd-build/get-shit-done
+suiteRef: open-gsd/get-shit-done
 trustMagnitude: 49.9
 overallTrustGrade: C
 apexGateStatus:
@@ -150,7 +163,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 8d504d4574eb4957eda70816bb1247d5cb8e0cad39cf00a8dfffddc456ac815c
+trustMagnitudeInputHash: b482980a17d627163db3438f3c75d2886530639aad9ec89c240f1e4a158ca616
 links:
   github: https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-discuss-phase/SKILL.md
 repositoryLineage:
@@ -172,7 +185,7 @@ repositoryLineage:
 Install the agent skill into your agent harness with Gaia:
 
 ```bash
-gaia install gsd-build/gsd-discuss-phase
+gaia install open-gsd/gsd-discuss-phase
 ```
 
 ### Runtime Prerequisite
