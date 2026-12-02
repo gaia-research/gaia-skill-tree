@@ -174,3 +174,16 @@ Queue 13 reviews #2620, #2617, #2615 and #2622.
   - the trailhq repo change.
 
   **Lead plan:** after #2615 and #2617 merge, regenerate badges and OG cards once on the final registry, in one founder-gated `infra/badge-*` PR. That PR folds #2623 together with the sprint's badge/OG remainder (RESUME item 4: hermes-tweet, plan-ledger-tasks-yylo and inventory-optimization cards; trail-code and open-gsd OG cards). The founder gets one local HTML preview of every changed badge and card, then decides.
+
+## Rename stack merged (2026-12-02)
+
+- Final focused pi verdicts: #2620 r2 PASS, #2615 r3 PASS, #2622 r2 PASS. #2617 had passed in r2.
+- Merged:
+  - #2620 → `00e0a48ca`.
+  - #2622 → into the GSD branch, `790118aea`.
+  - #2617 → `5644b1ad7`, after the Lead merged integration in. Generated-file conflicts were taken from integration and regenerated with `gaia dev docs`; deterministic set only; `build_docs --check` 0, arbor check 95, 75 tests passed.
+  - #2615 → `0bcfde53f`, merged the same way, plus `gaia dev embed`. The embeddings carry `trailhq/trail-code` and `open-gsd/*` and no old ids; `embed --check` fresh; 85 tests passed.
+- The "challenge source is unavailable" text in the agent's scratch dossier render is a script artefact: the real loader maps `sourceStatus` "verified" to `status`. No action.
+- Dispatched:
+  - the Arbor expansions reviewed refresh (founder ruling);
+  - the sprint's single badge and OG regeneration on #2623, with a founder preview page.
