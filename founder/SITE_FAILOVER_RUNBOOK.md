@@ -1,8 +1,8 @@
 # gaiaskilltree.com failover runbook (GitHub Pages ⇄ Cloudflare Worker)
 
-Proven 2026-11-28/29: GitHub hid the gaia-research org after the owner account was
-suspended, so Pages returned 404. The site was served from a Cloudflare Worker for
-about 21 hours, then switched back to Pages once the account was reinstated.
+Proven 2026-11-28/29: the gaia-research org was not publicly reachable on GitHub,
+so Pages returned 404. The site was served from a Cloudflare Worker for
+about 21 hours, then switched back to Pages once GitHub access was restored.
 
 ## Normal state (default)
 

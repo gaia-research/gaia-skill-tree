@@ -22,7 +22,7 @@ Maintained by the Orchestrator agent. Newest entries first within each section.
 - Founder rulings 2026-11-26 recorded verbatim in CAMPAIGN.md: website built now, one founder-gated dev PR; **the dev preview is the stamp**; image generation via Pi/Agy on founder-attested routes (codex = gpt-image-2.6, agy = Nano Banana 2); Rive is Opus-only and on hold; Blender stays in closeout until Phase II lands.
 - Art A1/A1-Hell/A2/A5 exist on gaia-research #338 (Terra PASS, candidate). A3 on gaia-research #343: Terra FAIL, beams 180° off the prototype slits (brief error); deterministic rotate fix pending.
 - #2530 (#2485 skill drift) merged into cosmetics. P1-WEB draft #2532 at `c6399b8ad`; P1-DOCS at `f400bdaa5`; E-COND at `9d90b4acd`.
-- **Blockers:** Pi `antigravity` provider disabled for ToS (worker-hydrogen/neon unusable); Agy CLI quota until ~21:30 PST. Founder asked to choose the P1-WEB executor seat.
+- **Blockers:** Pi `antigravity` provider unavailable (worker-hydrogen/neon unusable); Agy CLI quota until ~21:30 PST. Founder asked to choose the P1-WEB executor seat.
 
 ### Lessons
 - Asset handoffs that deliver into another repo must be scouted there (the Lead missed gaia-research #338 at bootstrap).
