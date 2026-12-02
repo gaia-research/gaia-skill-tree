@@ -1047,6 +1047,12 @@ Lead application:
 
 - Q "PR #2626 carries out your expansions ruling. The before/after list is at http://127.0.0.1:8769/index.html. It moves the 7 renamed skills' 47 search phrases to their new ids (trailhq/graft→trail-code, and gsd-build→open-gsd for 6 skills) with fresh fingerprints. It deletes the 8 support-piece keys and their 57 phrases. I checked myself that the 7 phrase lists are byte-identical and that no other key changed. Search coverage goes from 378 to 385 current entries, and orphaned entries go from 15 to 0. The frozen skill mattpocock/resolving-merge-conflicts stays stale and untouched. The 82 skills with no phrases stay in backlog #2517. If you approve, I'll merge #2626 into dev/november-2026-meta. Approve it?" → **"Approve, merge"**: "Merge #2626 into the integration branch as shown."
 
+## Founder answer 2026-12-02 — HOLD-055 Arbor exception (verbatim, question tool)
+
+- Q "HOLD-055 (approved by you on 2026-12-01) is ready as PR #2630. It changes huggingface/huggingface-llm-trainer: the dead GitHub link is dropped, links.docs now points to the pinned Hugging Face Space SKILL.md, and the record is marked installable: false. Level 1★, TM and grade are unchanged. The record is a pinned Arbor subject, so this marks its pinned guidance as behaviour-changed. The agent added it to the Arbor test's exception list, the same way you accepted for gstack. The alternative is a fresh Arbor declaration, as you chose for gsd-ship. Which do you want?" → **"Accept the exception (Recommended)"**: "Merge #2630 as is. The old guidance stays in history, marked behaviour-changed. A new declaration adds little, because the record is now registry-only and can't be installed."
+
+**Lead notes (same day):** #2628 (rename-safe expansions re-key step and CI guard) merged at `c83337bb7` after Lead review. Dispositions ledger #2629 is open (51 executed, 20 no-op, 20 founder-gated, HOLD-055 executed by #2630). Lead seal decisions: cutoff is a recorded instant a few minutes after the final tip's commit time; 13-D sweep re-run with github.com link probing off (carrying the 2026-11-27 link results, stated as a limitation, to avoid a bulk burst on the personal token); two capped `gh` list calls allowed for the activity refresh.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
