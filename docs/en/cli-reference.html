@@ -803,6 +803,7 @@
             <li><a href="#dev-link"><code>dev link</code> — Link prerequisite edges</a></li>
             <li><a href="#dev-reclassify"><code>dev reclassify</code> — Reclassify structural type</a></li>
             <li><a href="#dev-update-named"><code>dev update-named</code> — Update named frontmatter</a></li>
+            <li><a href="#dev-lineage"><code>dev lineage</code> — Declare a repository lineage</a></li>
             <li><a href="#dev-add-nested-suite-members"><code>dev add-nested-suite-members</code> — Add nested suite members</a></li>
             <li><a href="#dev-remove-nested-suite-members"><code>dev remove-nested-suite-members</code> — Remove nested suite members</a></li>
             <li><a href="#dev-timeline"><code>dev timeline</code> — Add timeline log</a></li>
@@ -2739,6 +2740,83 @@
 
 <span class="c"># Mark a support skill: rank kept, never Origin</span>
 <span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev update-named</span> <span class="arg">alice/upgrade-helper --support-skill true</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- dev lineage -->
+        <div class="cmd-card" id="dev-lineage">
+          <div class="cmd-card-header">
+            <span class="cmd-name">gaia dev lineage</span>
+            <span class="cmd-signature">&lt;skill-id&gt; --repo &lt;owner/repo&gt; --predecessor &lt;owner/repo&gt; --reachable-at &lt;date&gt; --reachability-ref &lt;receipt&gt; --approval-ref &lt;ruling&gt; [--remove-predecessor &lt;owner/repo&gt;] [--dry-run] [--no-restamp]</span>
+            <span class="gate-badge verifier">◇ verifier</span>
+          </div>
+          <div class="cmd-body">
+            <ul class="cmd-desc">
+              <li>Declares a founder-approved repository lineage: a renamed or archived predecessor whose public archive is still reachable, and the repository that continues it (META.md §2.1c, founder ratification 2026-12-01, HOLD-037).</li>
+              <li>Trust Magnitude then counts <code>github-stars-own</code> rows across the lineage as one source (higher row kept), and a suite component's 49.9 TM shared-repository cap covers every lineage repository.</li>
+              <li>On a suite capstone it writes <code>repositoryLineage</code> to the capstone and every direct component, each with a <code>note</code> timeline event that carries the approval as <code>decisionRef</code>. Components, nested suites and frozen records are refused. No star threshold; no network call.</li>
+            </ul>
+            <table class="flag-table">
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Description</th>
+                  <th>Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;skill-id&gt;</td>
+                  <td style="max-width: 420px;">Standalone named skill or suite capstone ID.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--repo</td>
+                  <td style="max-width: 420px;">Continuing repository, as <code>owner/repo</code> or a GitHub URL.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--predecessor</td>
+                  <td style="max-width: 420px;">Renamed or archived repository it continues.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reachable-at</td>
+                  <td style="max-width: 420px;">Date the predecessor was verified publicly reachable; at most 30 days old.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--reachability-ref</td>
+                  <td style="max-width: 420px;">Receipt for that check (URL, command receipt or report path).</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--approval-ref</td>
+                  <td style="max-width: 420px;">Founder ruling that approves the change.</td>
+                  <td>required</td>
+                </tr>
+                <tr>
+                  <td>--remove-predecessor</td>
+                  <td style="max-width: 420px;">Withdraw one predecessor; the lineage is removed when none remain.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>--dry-run</td>
+                  <td style="max-width: 420px;">Print the declaration and timeline events without writing.</td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td>--no-restamp</td>
+                  <td style="max-width: 420px;">Leave affected trust stamps for the stale-stamp sensor.</td>
+                  <td>false</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="example-block">
+              <div class="example-label">examples</div>
+              <pre><span class="c"># Preview, then declare a rename on a suite capstone</span>
+<span class="kw">GAIA_OPERATOR_OVERRIDE=1</span> <span class="cmd">gaia dev lineage</span> <span class="arg">alice/suite --repo alice-org/suite --predecessor alice/suite --reachable-at 2026-12-01 --reachability-ref "gh repo view alice/suite: public, archived" --approval-ref "founder ruling ref" --dry-run</span></pre>
             </div>
           </div>
         </div>
