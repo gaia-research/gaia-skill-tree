@@ -1,0 +1,24 @@
+# Lead decision ledger: pi review round 3, plus the first reviews of #2609, #2611 and #2612 (2026-12-02)
+
+The pi queue hung for 15½ h: pi was waiting on stdin while running in the background. The review wrapper now passes `</dev/null` and has a 45-minute watchdog. All six reviews were then re-run.
+
+| PR | Verdict | Finding | Lead decision |
+|---|---|---|---|
+| #2596 | PASS | none | **Merged** at head `6fee67fc4`. |
+| #2600 | FAIL | R4: the GitHub URL guard protects only non-nested `( )` and `[ ]` pairs. | **Accept.** Parse balanced, nested delimiters; add tests for nested and mixed delimiters. |
+| #2601 | FAIL | L4 (critical): a one-sided member (listed in suiteComponents or the manifest, but with no `suiteRef`) escapes the 49.9 cap in scoring, giving 169.24. | **Accept.** Scoring must recognise accepted one-sided members as components; add an end-to-end scoring test. |
+| #2601 | FAIL | L5: a self-referential capstone (`suiteRef` = its own id) is capped like a component. | **Accept.** Exclude self-referential capstones from the component cap; add a scoring test. |
+| #2612 | FAIL | G1: the Gaia-repo matcher does not decode percent-escapes or resolve dot segments; trailing-dot hostnames are not handled. | **Accept.** Normalise the path (unquote, then resolve dot segments) and strip a trailing host dot before matching; add tests. |
+| #2611 | FAIL | H1: an interrupted pinned fetch can leave a `.git` directory that is then trusted as the cache. | **Accept.** Verify that the cache's `HEAD` equals the requested SHA; rebuild the cache if it is incomplete or mismatched. |
+| #2611 | FAIL | H2: `gaia update` rebuilds the shared branch-cache path for pinned entries and can pull another project's checkout. | **Accept.** Record the pin in the install manifest, and skip pulls for pinned entries. |
+| #2609 | FAIL | S1 (critical): pinned skills share one cache per repository. | **Accept, by alignment.** Drop #2609's own pinned-install change and rely on #2611's separate `repo@sha12` cache folders (Lead decision recorded 2026-12-01). The support installer must use the same path. |
+| #2609 | FAIL | S2 (critical): migrate does not check frozen parent suites before `_remove_named_skill` rewrites them. | **Accept.** Preflight every parent suite that lists the source; refuse before writing if any is frozen. |
+| #2609 | FAIL | S3 (critical): meta-guard does not cover `registry/support/**`. | **Decline as duplicate.** #2610 adds exactly this (trigger paths and guarded-file filter). It merges with the support stack. |
+| #2609 | FAIL | S4: `migrate --build` runs outside the rollback block. | **Accept, by separation.** The migration transaction ends before the build. If the build fails, the command says so plainly: the migration is committed, run `gaia dev docs`. The docs and help text say the build is not part of the transaction. |
+| #2609 | FAIL | S5: uninstalling a linkless suite root by its bare slug leaves its support pieces behind. | **Accept.** Resolve bare slugs against support receipts, with the same ambiguity protection used for ordinary installs. |
+
+Fix lanes, with concurrency held at 2:
+- **A:** #2600, #2601, #2612.
+- **B:** #2611 first, then #2609 rebased onto #2611's cache design.
+
+Each PR returns to pi for a focused re-review of only these findings.
