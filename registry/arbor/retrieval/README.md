@@ -75,6 +75,51 @@ fingerprints when present), counts current expansions, and lists orphan IDs.
 It does not generate data. Expansion changes remain reviewed data changes; the
 builder and CI do not contact a model or the network.
 
+## Refresh procedure
+
+`expansions.raw.jsonl` keeps the ids its phrases were generated under, and
+Skill Heaven's `packages/core/scripts/filter-expansions.ts` skips every id it
+does not find in the named projection. A skill renamed since generation
+(`gaia dev rename`) would therefore lose its phrases on every refresh. Step 2,
+the re-key, is **required** before the filter runs, even when no rename is
+expected: it is a no-op when no raw id is an old id.
+
+```sh
+# 1. Fresh named candidate: the same input `gaia dev docs` uses.
+mkdir -p /tmp/arbor-refresh
+python scripts/generateNamedIndex.py --no-frontmatter-sync \
+  --out /tmp/arbor-refresh/named-skills.json
+
+# 2. Required: rewrite renamed ids to their current ids (phrases unchanged).
+python scripts/rekeyArborExpansions.py \
+  --in registry/arbor/retrieval/expansions.raw.jsonl \
+  --out /tmp/arbor-refresh/expansions.rekeyed.jsonl \
+  --projection /tmp/arbor-refresh/named-skills.json
+
+# 3. In the Skill Heaven checkout, with its named-projection.json replaced by
+#    /tmp/arbor-refresh/named-skills.json under the original snapshot header:
+npx tsx@4.23.1 packages/core/scripts/filter-expansions.ts --rank-cutoff none \
+  --in /tmp/arbor-refresh/expansions.rekeyed.jsonl
+```
+
+The re-key reads the old → current map from the projection's `aliases`, which
+`generateNamedIndex.py` derives from `rename` timeline events
+(`gaia_cli.identityAliases.buildAliases`), and follows rename chains. It prints
+each re-keyed row with its phrase count, copies every other row verbatim, never
+writes inside `registry/`, and exits non-zero without writing when an old id and
+its current id both have rows (decide which phrases to keep first). Without
+`--projection` it reads the committed mirror `docs/graph/named/index.json`.
+
+Then review the filter output row by row as in the refresh records below, write
+the taken rows to `expansions.json`, and run `python scripts/buildArborSkillIndex.py
+plan` and `gaia dev docs`. A missed re-key is caught: `gaia dev docs --check`
+(the `arbor-skill-index` step) and the standalone `check` fail when an
+`expansions.json` key is an old id in the projection's `aliases`, naming each
+`old -> current` pair; `build` and `gaia dev docs` only warn.
+
+`expansions.raw.jsonl` itself is not re-keyed: it stays the unfiltered
+generator record under the ids its phrases were generated for.
+
 ## Expansion provenance
 
 The three expansion files were imported as byte-for-byte copies of
@@ -155,7 +200,9 @@ run with `tsx@4.23.1`, `named-projection.json` replaced by the Tree's fresh
 `generateNamedIndex.py` candidate under the original snapshot header) was run
 with `--in` pointing at a scratch copy of `expansions.raw.jsonl` in which only
 the seven renamed IDs were rewritten to their new IDs; every phrase is
-byte-identical. Its output was taken except for one row:
+byte-identical. (That hand rewrite is now step 2 of the refresh procedure above;
+`scripts/rekeyArborExpansions.py` reproduces it: 7 rows, 47 phrases.) Its output
+was taken except for one row:
 
 - Re-keyed, `expandedFrom` stamped by the tool for the new record:
   `trailhq/graft` → `trailhq/trail-code` (`sha256:e699a00cec66` →

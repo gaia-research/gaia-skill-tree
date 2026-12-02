@@ -218,7 +218,7 @@ ALLOWLIST_PATHS = {
     'registry/named/google-deepmind/alphafold-database-fetch-and-analyze.md',  # #994
     'registry/named/google-deepmind/alphagenome-single-variant-analysis.md',   # #994
     'registry/named/google-deepmind/workflow-skill-creator.md',        # #994
-    'registry/named/gsd-build/get-shit-done.md',                       # #994
+    'registry/named/open-gsd/get-shit-done.md',                        # #994 (renamed from gsd-build/, HOLD-037)
     'registry/named/mattpocock/engineering.md',                        # #994
     'registry/named/mattpocock/productivity.md',                       # #994
     'registry/named/mattpocock/skills.md',                             # #994
