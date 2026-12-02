@@ -300,11 +300,17 @@ def test_committed_runtime_and_edges_match_a_fresh_replay(store):
 #   garrytan/gstack               HOLD-047 (founder ruling 2026-12-02): five
 #                                 components became unranked support pieces, so
 #                                 suiteComponents changed.
+#   huggingface/huggingface-llm-trainer
+#                                 HOLD-055 (founder card hold055 "cli-docs-link",
+#                                 2026-12-01): the dead links.github was dropped,
+#                                 links.docs points at the pinned Space SKILL.md
+#                                 and the record became installable: false.
 # Keyed on the old pinned contentSha256 so no other subject or version slips in.
 BEHAVIOR_CHANGED_SUBJECTS = frozenset({
     ("garrytan/cso", "322f0a0f31931a7b6313b173c6ab5b779ed9a5ddfde9378a7f1559e6f9e19cfc"),
     ("mattpocock/diagnosing-bugs", "df77b1351da3886ab547a226d8d0b33a00842bca1e541b805b4e0169e7453972"),
     ("garrytan/gstack", "defd78bb88fda1f14e66274aab7a86361550bee540a57337d025bc1990a88694"),
+    ("huggingface/huggingface-llm-trainer", "2049574b22c767a5f6e88cd7a669c6843cbcaf239deff3437b3a3b617d28ec7a"),
 })
 
 # Pinned subjects whose canonical record was removed by a founder ruling. The
