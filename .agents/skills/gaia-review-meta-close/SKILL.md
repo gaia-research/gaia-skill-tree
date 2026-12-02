@@ -114,7 +114,7 @@ However, **Origin requirements fork by branch**:
   **5★ Ultimate** (where the proposer must hold Origin on ≥1 of the `suiteComponents`
   per `META.md` §4.2). Existing 4★ suite capstone precedents include `leonxlnx/taste-skill`
   (4★ Extra, `origin: false` on generic `design-generation`, TM 172.43 Grade A) and
-  `gsd-build/get-shit-done` (4★ Extra).
+  `open-gsd/get-shit-done` (4★ Extra).
 
 **STOP.** Present a table (skill | branch | TM | grade | bucket occupancy / suite status | proposed star)
 and get explicit operator approval. Then apply approved calibrations:
