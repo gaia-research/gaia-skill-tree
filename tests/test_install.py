@@ -1231,6 +1231,17 @@ class TestSupportPayloadProtection:
         assert piece.is_symlink()
 
 
+    def test_uninstall_of_stale_entry_keeps_support_piece(self, tmp_path, monkeypatch, capsys):
+        piece = self._stage(tmp_path, monkeypatch, marker=True, receipt=True)
+        save_manifest({"installed": [{"id": "garrytan/setup-deploy", "localPath": str(piece), "location": "local"}]})
+
+        assert uninstall_skill("garrytan/setup-deploy") is True
+
+        assert (piece / "SKILL.md").read_text(encoding="utf-8") == "pinned payload\n"
+        assert load_manifest()["installed"] == []
+        assert "kept" in capsys.readouterr().err
+
+
 class TestOldIdResolution:
     """S4-F3: an old id resolves through the published aliases map, and the id
     of a Named Skill that is now a support piece is refused, never cloned."""
@@ -1349,3 +1360,39 @@ class TestOldIdResolution:
         with pytest.raises(SystemExit):
             impl.skills_command(args)
         assert "now a support piece of" in capsys.readouterr().err
+
+
+class TestAliasesFromPublishedIndex:
+    """Delta review 2026-12-02: a source checkout without the compiled
+    registry/named-skills.json still resolves old ids through the tracked
+    docs/graph/named/index.json."""
+
+    def test_falls_back_to_tracked_site_index(self, tmp_path):
+        from gaia_cli.install import namedAliases
+        index = tmp_path / "docs" / "graph" / "named" / "index.json"
+        index.parent.mkdir(parents=True)
+        index.write_text(json.dumps({"aliases": {"old/id": "new/id"}}), encoding="utf-8")
+        assert namedAliases(str(tmp_path)) == {"old/id": "new/id"}
+
+    def test_compiled_index_wins_when_present(self, tmp_path):
+        from gaia_cli.install import namedAliases
+        index = tmp_path / "docs" / "graph" / "named" / "index.json"
+        index.parent.mkdir(parents=True)
+        index.write_text(json.dumps({"aliases": {"old/id": "site/id"}}), encoding="utf-8")
+        (tmp_path / "registry").mkdir()
+        (tmp_path / "registry" / "named-skills.json").write_text(json.dumps({"aliases": {"old/id": "compiled/id"}}), encoding="utf-8")
+        assert namedAliases(str(tmp_path)) == {"old/id": "compiled/id"}
+
+    def test_real_checkout_without_compiled_index(self, monkeypatch):
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        siteIndex = os.path.join(root, "docs", "graph", "named", "index.json")
+        with open(siteIndex, encoding="utf-8") as f:
+            aliases = json.load(f)["aliases"]
+        realIsfile = os.path.isfile
+        monkeypatch.setattr(
+            "gaia_cli.install.os.path.isfile",
+            lambda p: False if str(p).endswith(os.path.join("registry", "named-skills.json")) else realIsfile(p),
+        )
+        available = {sid for sid, _ in __import__("gaia_cli.install", fromlist=["list_available"]).list_available(root)}
+        old, new = next((o, n) for o, n in sorted(aliases.items()) if n in available and o not in available)
+        assert resolve_named_skill_reference(old, root)[0] == new

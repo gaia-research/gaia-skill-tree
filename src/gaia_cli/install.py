@@ -373,8 +373,18 @@ class SupportPieceIdError(ValueError):
 
 
 def namedAliases(registry_path) -> dict[str, str]:
-    """The published ``aliases`` map (old named id -> current id) of the named index."""
-    candidates = [os.path.join(registry_path, "registry", "named-skills.json"), named_skills_index_path(registry_path)]
+    """The published ``aliases`` map (old named id -> current id) of the named index.
+
+    The compiled index (``registry/named-skills.json``, Class P) is absent in a
+    source checkout until ``gaia dev docs`` runs, while current ids still resolve
+    from ``registry/named/``; the tracked site copy of the same index
+    (``docs/graph/named/index.json``, Class S) keeps old ids resolving there too.
+    """
+    candidates = [
+        os.path.join(registry_path, "registry", "named-skills.json"),
+        named_skills_index_path(registry_path),
+        os.path.join(registry_path, "docs", "graph", "named", "index.json"),
+    ]
     for candidate in dict.fromkeys(candidates):
         if not os.path.isfile(candidate):
             continue
@@ -923,7 +933,13 @@ def uninstall_skill(skill_id):
     target_id = entry["id"]
     if "localPath" in entry:
         lp = entry["localPath"]
-        if os.path.exists(lp) or os.path.islink(lp) or isLinkOrJunction(lp):
+        present = os.path.exists(lp) or os.path.islink(lp) or isLinkOrJunction(lp)
+        # A stale entry (for example a former Named Skill whose folder a support
+        # migration took over) must never delete a support piece.
+        refusal = supportPieceRefusal(lp, entry.get("location", "local")) if present else None
+        if refusal:
+            print(f"Note: kept {lp}; {refusal.split(': ', 1)[-1]}", file=sys.stderr)
+        elif present:
             if os.path.islink(lp) or isLinkOrJunction(lp):
                 try:
                     os.remove(lp)
