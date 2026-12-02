@@ -13,7 +13,8 @@ Written 2026-12-02, before any removal, on branch `review/meta/dec02-support-mig
   all seven candidates → `support`.
 
 Both are recorded verbatim in
-`founder/handovers/2026-11-november-closeout/CAMPAIGN.md`.
+`founder/handovers/2026-11-november-closeout/CAMPAIGN.md` on the campaign branch
+`docs/november-closeout-campaign` (#2529).
 
 ## What this directory holds
 
@@ -47,3 +48,13 @@ manifest entry's `formerNamedId` points back to the retired id.
 | `remotion-dev/remotion-upgrade` | 1★ / 0 / ungraded | removed (Q-A), #2602 | removed in #2602 |
 
 Evidence rows retire with each record; they stay in git history and in the copies above.
+
+## HOLD-047 closed
+
+HOLD-047 (`framework-upgrade` Origin cluster) is closed in `../holds.json` as
+`resolved-by-founder-ruling`, and its intake row in `../inputs/inputs-2026-11.json` is replaced by
+a `PR#2614` receipt. Every row it named is gone: the support skills are now unranked pieces, and
+`remotion-dev/remotion-upgrade` and `laravel/upgrade-laravel-v13` were removed in #2602. The
+`supportSkill` mark is retired in the same PR as this closure. `closeout-ledger.json`,
+`closeout-report.md` and `checkpoint.json` are run outputs; they still show the hold until
+the next `scripts.monthly_closeout run` (post-cutoff reconciliation).
