@@ -1,0 +1,18 @@
+{
+  "id": "open-gsd/get-shit-done",
+  "name": "Get Shit Done",
+  "contributor": "open-gsd",
+  "description": "GSD's repeatable software-delivery loop for AI agents: discuss, plan, execute, verify, and ship.",
+  "version": "1.0.0",
+  "capstone": "open-gsd/get-shit-done",
+  "suites": [],
+  "standalones": [
+    "open-gsd/gsd-discuss-phase",
+    "open-gsd/gsd-plan-phase",
+    "open-gsd/gsd-execute-phase",
+    "open-gsd/gsd-verify-work",
+    "open-gsd/gsd-ship"
+  ],
+  "createdAt": "2026-07-03",
+  "updatedAt": "2026-12-02"
+}

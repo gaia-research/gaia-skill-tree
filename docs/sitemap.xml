@@ -296,11 +296,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gaiaskilltree.com/u/gsd-build/</loc>
-    <lastmod>2026-07-05</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://gaiaskilltree.com/u/heygen-com/</loc>
     <lastmod>2026-07-05</lastmod>
     <priority>0.7</priority>
@@ -412,6 +407,11 @@
   </url>
   <url>
     <loc>https://gaiaskilltree.com/u/omer-metin/</loc>
+    <lastmod>2026-07-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gaiaskilltree.com/u/open-gsd/</loc>
     <lastmod>2026-07-05</lastmod>
     <priority>0.7</priority>
   </url>

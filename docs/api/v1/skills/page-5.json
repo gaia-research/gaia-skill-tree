@@ -273,74 +273,6 @@
       "genericSkillRef": "workflow-automation"
     },
     {
-      "id": "gsd-build/gsd-discuss-phase",
-      "name": "GSD Discuss Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-discuss-phase.json"
-      },
-      "genericSkillRef": "brainstorming"
-    },
-    {
-      "id": "gsd-build/gsd-execute-phase",
-      "name": "GSD Execute Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 220.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-execute-phase.json"
-      },
-      "genericSkillRef": "subagent-driven-development"
-    },
-    {
-      "id": "gsd-build/gsd-plan-phase",
-      "name": "GSD Plan Phase",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 40.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-plan-phase.json"
-      },
-      "genericSkillRef": "writing-plans"
-    },
-    {
-      "id": "gsd-build/gsd-ship",
-      "name": "GSD Ship",
-      "level": "2★",
-      "trustMagnitude": 49.9,
-      "overallTrustGrade": "C",
-      "fusionScore": 80.0,
-      "contributor": "gsd-build",
-      "type": "fusion",
-      "branch": "standard",
-      "rankWord": "Named",
-      "medallion": "◇",
-      "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-ship.json"
-      },
-      "genericSkillRef": "finishing-a-development-branch"
-    },
-    {
       "id": "heygen-com/figma",
       "name": "Figma",
       "level": "2★",
@@ -628,6 +560,74 @@
         "self": "/api/v1/skills/obra/writing-skills.json"
       },
       "genericSkillRef": "skill-authoring"
+    },
+    {
+      "id": "open-gsd/gsd-discuss-phase",
+      "name": "GSD Discuss Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json"
+      },
+      "genericSkillRef": "brainstorming"
+    },
+    {
+      "id": "open-gsd/gsd-execute-phase",
+      "name": "GSD Execute Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 220.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-execute-phase.json"
+      },
+      "genericSkillRef": "subagent-driven-development"
+    },
+    {
+      "id": "open-gsd/gsd-plan-phase",
+      "name": "GSD Plan Phase",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 40.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-plan-phase.json"
+      },
+      "genericSkillRef": "writing-plans"
+    },
+    {
+      "id": "open-gsd/gsd-ship",
+      "name": "GSD Ship",
+      "level": "2★",
+      "trustMagnitude": 49.9,
+      "overallTrustGrade": "C",
+      "fusionScore": 80.0,
+      "contributor": "open-gsd",
+      "type": "fusion",
+      "branch": "standard",
+      "rankWord": "Named",
+      "medallion": "◇",
+      "_links": {
+        "self": "/api/v1/skills/open-gsd/gsd-ship.json"
+      },
+      "genericSkillRef": "finishing-a-development-branch"
     },
     {
       "id": "t3dotgg/file-pr",
