@@ -1059,6 +1059,250 @@ Lead application:
 
 **Lead finding (same day):** the playbook route cannot carry this out. `founder/steward/POLICY.yaml` has `issueHygiene.writesEnabled: false` (rollout waits for independent verification; no pilot authorized), and the executor closes only census-proven Class A items, while #1957 is Class B. The Lead did not close it by any other route. #1957 stays open; closing it is a founder action (a human-review close with the support-piece note), or it waits for issue-hygiene writes to be enabled.
 
+## Founder mission 2026-12-02 — Final Integration & Release (verbatim)
+
+Recorded before acting. Received 2026-12-02 in the Lead session, with `/ultracode` on for the session.
+
+> Mission: November 2026 Closeout — Final Integration & Release
+>
+> Lead Orchestrator: Claude Fable 5.2 High
+> Execution framework: "/ultracode"
+> Harness: Claude Code cloud agents
+> Authorized delegation: Fable, Opus, Sonnet, and Haiku
+> Repository: "gaia-research/gaia-skill-tree"
+> Governing EPIC: #2527
+> Integration PR: #2556
+> Branch: "dev/november-2026-meta" → "main"
+>
+> 1. Mission
+>
+> Take ownership of the November 2026 campaign's final integration, release preparation, and canonical closeout.
+>
+> This has been an unusually long, multi-harness campaign. Your responsibility is not merely to land the integration PR, but to ensure the entire campaign is properly verified, documented, released, archived, and financially accounted for.
+>
+> Invoke "/ultracode" and operate as the accountable lead orchestrator. Delegate execution and independent verification across authorized Claude cloud agents.
+>
+> Do not merge yet. The founder will authorize the merge separately after the final code review.
+>
+> 2. Canonical authority
+>
+> Read and reconcile the current versions of:
+>
+> - "/epic-close"
+> - "/gaia-monthly-closeout"
+> - "/gaia-release"
+> - "/gaia-post"
+> - "/gaia-orchestrator"
+> - "/memory-snapshot"
+> - "/cost"
+> - "CLAUDE.md", "META.md", "CONTEXT.md"
+> - Founder governance and campaign records
+>
+> These are governing instructions, not optional references. Resolve discrepancies against their current canonical definitions.
+>
+> 3. Known starting state
+>
+> The preceding independent GitHub audit established:
+>
+> - PR #2556 is open, mergeable, and CI-green at "8c271ab57".
+> - 563 commits and 850 changed files.
+> - Zero open child PRs targeting the integration branch.
+> - Final monthly ledger sealed at "817f029a8".
+> - 786/786 registry records reviewed.
+> - 110 independent finding verifications.
+> - Zero reported projection mismatches.
+> - 92 founder decisions reconciled:
+>   - 52 executed
+>   - 20 no-op
+>   - 20 intentionally founder-gated
+> - Two contested challengers remain isolated without canonical penalties.
+>
+> Refresh all live state before relying on these figures.
+>
+> The monthly verdict is correctly "held", rather than an unconditional pass. Do not reopen or execute intentionally held proposals merely to manufacture a clean closeout.
+>
+> 4. UltraCode delegation
+>
+> Use adaptive parallelism with clearly bounded ownership.
+>
+> Agent| Primary responsibility
+> Fable 5.2 High| Campaign orchestration, synthesis, final judgment and accountability
+> Opus| Release architecture, semantic versioning, governance and complex verification
+> Sonnet| Historical reconstruction, documentation, reconciliation and engineering audits
+> Haiku| Session inventory, mechanical checks, reference collection and hygiene
+>
+> Use independent reviewers who did not author the changes they inspect. Parallelize read-only discovery and assign non-overlapping write scopes.
+>
+> Preflight actual model availability and permissions. Do not silently substitute unavailable models.
+>
+> 5. Phase A: Pre-merge preparation
+>
+> Complete the outstanding canonical "/epic-close" requirements.
+>
+> A1. Final integration reconciliation
+>
+> - Refresh PR metadata, CI, ancestry and child PR state.
+> - Reconcile the sealed audit snapshot against the latest integration HEAD.
+> - Specifically inspect #2637 and #2638 and any subsequent changes.
+> - Verify relevant source-to-projection parity and rendered surfaces.
+> - Preserve the historical monthly seal; record subsequent release changes separately.
+> - Assess the reused November 27 link-liveness evidence and document its limitation. Do not launch uncontrolled upstream API probes.
+>
+> A2. November Meta announcement
+>
+> Prepare the fact-verified November Meta report using the canonical publication pipeline.
+>
+> Cover the website redesign, November reappraisal, Steward continuation, support-piece architecture, retirement of Champion, registry changes, and relevant governance decisions.
+>
+> Use concrete before/after examples and independently verify every material numerical claim.
+>
+> November is not a new Yggdrasil generation.
+>
+> Prepare and preview the report without independently publishing it to production.
+>
+> A3. Founder records
+>
+> - Archive completed campaign handovers appropriately.
+> - Preserve forward-looking and intentionally deferred records.
+> - Create the standalone November EPIC closeout record.
+> - Reconcile archive indexes and founder documentation references.
+> - Prepare an additive orchestrator memory snapshot.
+> - Update "CHANGELOG.md".
+> - Refresh the aggregate PR description.
+>
+> A4. Release classification
+>
+> Determine the correct semantic version bump from actual compatibility changes, particularly the unranked support-piece architecture.
+>
+> Prepare the correct conventional merge-commit message. Preserve integration topology; never squash or rebase the integration PR.
+>
+> Present the proposed release version and rationale to the founder.
+>
+> 6. Phase B: Full historical cost reconstruction
+>
+> This is a first-class workstream, not an incidental accounting task.
+>
+> The November campaign involved numerous scattered sessions across multiple harnesses, worktrees, agents, retries, interruptions, and handoffs.
+>
+> Reconstruct campaign usage across all attributable sources, including:
+>
+> - Claude Code local and cloud sessions.
+> - UltraCode workflows and delegated agents.
+> - Pi sessions, including lead, planner, worker and reviewer transcripts.
+> - Google Antigravity / AGY sessions and delegated workers.
+> - Codex and other independently executed review sessions.
+> - Website, design, image, motion, Steward, Meta and publication workstreams.
+> - Failed, interrupted, superseded and resumed sessions.
+> - Prior handovers, campaign ledgers and existing cost reports.
+>
+> Search campaign references, session identifiers, PRs, branches, worktrees, JSONL transcripts, archived session logs and available provider usage records.
+>
+> Cloud agents may lack access to local Pi, AGY or archived transcripts. In that case, prepare a precise collection manifest for the founder or local harness. Do not silently exclude these sessions.
+>
+> Accounting requirements
+>
+> - Deduplicate by session ID, message/event ID, and parent-child attribution.
+> - Avoid counting nested subagent usage twice.
+> - Attribute consumption by provider, harness, model, date and workstream.
+> - Separate input, output, cached input, cache writes and other billable usage where available.
+> - Distinguish actual billed expenditure from public-rate API-equivalent cost.
+> - Do not imply subscription usage was billed at API rates.
+> - Keep pre-merge campaign costs distinct from final review and post-merge closeout costs.
+> - Preserve source references, pricing assumptions and uncertainty.
+> - Mark unavailable usage as unknown, never zero.
+>
+> Produce a consolidated campaign cost report containing model totals, workstream totals, session coverage, retry/review overhead, missing records and operational efficiency observations.
+>
+> Record the final accounting in the canonical founder cost ledger and EPIC proof-of-work record.
+>
+> 7. Phase C: Final code review and sanity pass
+>
+> Before merge, conduct a bounded, independent final code review of the integration delta against current "main".
+>
+> Prioritize:
+>
+> - Registry and governance correctness.
+> - Frozen skill preservation.
+> - Rank, TM, Origin and support-piece invariants.
+> - Migration and alias integrity.
+> - CLI compatibility and installation safety.
+> - Security, redaction and public-surface exposure.
+> - Timeline integrity.
+> - Generated artifacts and projection parity.
+> - Release workflows and CI/CD readiness.
+>
+> Use historical review receipts to avoid unnecessarily repeating already-resolved review rounds.
+>
+> Critical security, correctness, data-integrity and release-blocking findings must be resolved. Noncritical findings may be accepted with an explicit, evidence-backed disposition.
+>
+> Report against the exact reviewed HEAD. Any subsequent changes require appropriate delta verification.
+>
+> 8. HARD STOP: Founder merge gate
+>
+> Present one consolidated readiness packet containing:
+>
+> - Integration PR URL and exact HEAD SHA.
+> - Final code review verdict.
+> - CI results.
+> - Canonical closeout checklist.
+> - Proposed version and merge-commit message.
+> - Meta report preview.
+> - Cost reconstruction coverage.
+> - Remaining holds and accepted residual risks.
+>
+> STOP AND WAIT FOR EXPLICIT FOUNDER MERGE AUTHORIZATION.
+>
+> Do not enable auto-merge, merge the PR, push directly to main, or publish production artifacts prematurely.
+>
+> Readiness is not merge authorization.
+>
+> 9. Phase D: Post-merge closeout
+>
+> After explicit authorization and confirmation that PR #2556 has merged, Fable retains ownership of the campaign through completion.
+>
+> Re-engage UltraCode agents as necessary to:
+>
+> 1. Verify main CI and release CD.
+> 2. Confirm the intended version, release tag and manifest lockstep.
+> 3. Verify PyPI publication and the bundled registry snapshot.
+> 4. Verify production website, Meta announcement, badges, OG assets and public APIs.
+> 5. Reconcile EPIC issues and completed child work. Investigate the blocked #1957 closure route without bypassing governance.
+> 6. Publish the canonical EPIC #2527 proof-of-work comment.
+> 7. Finalize archival records, release references and orchestrator memory.
+> 8. Reconcile merged branches, campaign worktrees and preservation refs without deleting unmerged or unrecoverable work.
+> 9. Finalize the campaign cost report, including this final UltraCode execution.
+> 10. Close the EPIC only when its mandatory closeout requirements are satisfied.
+>
+> Do not interpret intentionally deferred governance decisions as permission to execute them.
+>
+> 10. Definition of done
+>
+> The November campaign is complete when it is:
+>
+> Reviewed → Founder-approved → Merged → Released → Production-verified → Documented → Archived → Financially accounted for.
+>
+> No silent omissions. No invented verification receipts. No fabricated cost totals.
+>
+> Deliver a final founder handoff containing:
+>
+> - PR number and URL
+> - Integration and merge commit SHAs
+> - Release version
+> - Production verification receipts
+> - Campaign and cost report paths
+> - Remaining governed holds
+> - Known limitations
+> - Final status: "READY FOR REVIEW", "AWAITING FOUNDER MERGE APPROVAL", "BLOCKED", or "CLOSEOUT COMPLETE"
+>
+> Begin with preflight and a read-only campaign census. Execute Phases A through C, then stop at the founder merge gate.
+
+### Lead notes on this mission (2026-12-02)
+
+- **Harness.** The mission names Claude Code cloud agents. This Lead session is a local Claude Code session on the founder's machine, so delegated agents run locally and can read the local Pi, Antigravity and Codex transcripts. No collection manifest is needed for those unless a store turns out to be missing.
+- **GitHub API.** The standing rule holds: no bulk GitHub API on the personal token. The Lead makes the few capped `gh` calls and hands results to agents; agents work from local git.
+- **Review packet surface.** Local HTML on localhost, never a claude.ai Artifact (founder 2026-11-06 and 2026-11-08, later than the 2026-10-30 Artifact ruling in `CLAUDE.md`).
+- **Concurrency.** This mission's "adaptive parallelism" replaces the earlier cap of two agents for this mission's workflows.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
