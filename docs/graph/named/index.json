@@ -5275,7 +5275,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -5337,6 +5338,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:34Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -14532,7 +14539,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -14594,6 +14602,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:48Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -23504,11 +23518,11 @@
             "notes": "Production Favor Church AI Skills repository hosting speak-like-favor, active since June 2026",
             "commits": 26,
             "contributors": 1,
-            "source_started_at": "2026-06-22"
+            "sourceStartedAt": "2026-06-22"
           }
         ],
         "createdAt": "2026-07-14",
-        "updatedAt": "2026-10-24",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-07-13T16:26:04Z",
@@ -23545,6 +23559,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 5.0 -> 6.28, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:53Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Normalized source_started_at to sourceStartedAt on 1 evidence row(s); stored dates unchanged."
           }
         ],
         "trustMagnitude": 6.28,
@@ -28914,7 +28934,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -28976,6 +28997,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:37Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -35941,7 +35968,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -36003,6 +36031,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:51Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -36472,7 +36506,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -36534,6 +36569,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:32Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -41927,7 +41968,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -41989,6 +42031,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:41Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -42066,7 +42114,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -42128,6 +42177,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:43Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,
@@ -42292,7 +42347,8 @@
             "sourceStartedAt": "2025-01-01"
           }
         ],
-        "updatedAt": "2026-08-30",
+        "createdAt": "2026-04-30",
+        "updatedAt": "2026-12-02",
         "timeline": [
           {
             "timestamp": "2026-06-14T12:32:41Z",
@@ -42354,6 +42410,12 @@
             "action": "recalibrate_trust_magnitude",
             "contributor": "mbtiongson1",
             "details": "TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude; Issue #1600)"
+          },
+          {
+            "timestamp": "2026-12-02T16:36:46Z",
+            "action": "note",
+            "contributor": "mbtiongson1",
+            "details": "Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca."
           }
         ],
         "trustMagnitude": 6.3,

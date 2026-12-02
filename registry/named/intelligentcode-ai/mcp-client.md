@@ -17,7 +17,7 @@ tags:
 - model-context-protocol
 - tool-integration
 - cli
-updatedAt: '2026-08-30'
+updatedAt: '2026-12-02'
 evidence:
 - class: C
   source: https://github.com/intelligentcode-ai/skills/blob/main/skills/mcp-client/SKILL.md
@@ -83,6 +83,10 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 6.3 -> 6.3, grade ungraded -> ungraded (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-02T16:36:37Z'
+  action: note
+  contributor: mbtiongson1
+  details: Backfilled createdAt=2026-04-30 from Git introduction 502e37a5f05962e127226dd53fee3159d5c53eca.
 trustMagnitude: 6.3
 overallTrustGrade: ungraded
 apexGateStatus:
@@ -97,6 +101,7 @@ apexGateStatus:
 trustMagnitudeInputHash: a9aefe7a7ce6e20b6f6dfa99f1c19b829aec85871e9f17cf1dab94b5e24497d5
 verification:
   firstEvidenceAt: '2026-06-19T17:10:45Z'
+createdAt: '2026-04-30'
 ---
 
 ## Overview
