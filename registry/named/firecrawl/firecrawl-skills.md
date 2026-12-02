@@ -12,7 +12,6 @@ description: 'Suite of Firecrawl skills for web scraping, search, browser intera
   environment setup, and research. Install all skills: `npx -y firecrawl-cli@latest
   init --all --browser`'
 links:
-  github: https://github.com/firecrawl/firecrawl
   docs: https://docs.firecrawl.dev/sdks/cli
 tags:
 - web-scrape
@@ -131,6 +130,10 @@ timeline:
     named skill firecrawl/firecrawl-build-onboarding, last rank 2★). Founder ruling
     2026-12-01 HOLD-047 option A (support skills are unranked) + founder ruling 2026-12-02
     support candidates
+- timestamp: '2026-12-02T05:29:27Z'
+  action: note
+  contributor: mbtiongson1
+  details: Cleared GitHub link.
 evidence:
 - class: B
   source: https://github.com/firecrawl/firecrawl

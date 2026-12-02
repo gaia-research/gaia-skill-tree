@@ -1,119 +1,119 @@
 {
-  "handle": "gsd-build",
+  "handle": "open-gsd",
   "namedSkills": [
     {
-      "id": "gsd-build/get-shit-done",
+      "id": "open-gsd/get-shit-done",
       "name": "Get Shit Done",
       "level": "4★",
       "trustMagnitude": 169.31,
       "overallTrustGrade": "A",
       "fusionScore": 272.11,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "suite",
       "rankWord": "Extra",
       "medallion": "◆",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/get-shit-done.json"
+        "self": "/api/v1/skills/open-gsd/get-shit-done.json"
       },
       "genericSkillRef": "git-ship-done-pipeline",
       "suiteComponents": [
-        "gsd-build/gsd-discuss-phase",
-        "gsd-build/gsd-execute-phase",
-        "gsd-build/gsd-plan-phase",
-        "gsd-build/gsd-ship",
-        "gsd-build/gsd-verify-work"
+        "open-gsd/gsd-discuss-phase",
+        "open-gsd/gsd-execute-phase",
+        "open-gsd/gsd-plan-phase",
+        "open-gsd/gsd-ship",
+        "open-gsd/gsd-verify-work"
       ]
     },
     {
-      "id": "gsd-build/gsd-verify-work",
+      "id": "open-gsd/gsd-verify-work",
       "name": "GSD Verify Work",
       "level": "3★",
       "trustMagnitude": 52.56,
       "overallTrustGrade": "B",
       "fusionScore": 40.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Evolved",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-verify-work.json"
+        "self": "/api/v1/skills/open-gsd/gsd-verify-work.json"
       },
       "genericSkillRef": "verification-before-completion"
     },
     {
-      "id": "gsd-build/gsd-discuss-phase",
+      "id": "open-gsd/gsd-discuss-phase",
       "name": "GSD Discuss Phase",
       "level": "2★",
       "trustMagnitude": 49.9,
       "overallTrustGrade": "C",
       "fusionScore": 40.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Named",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-discuss-phase.json"
+        "self": "/api/v1/skills/open-gsd/gsd-discuss-phase.json"
       },
       "genericSkillRef": "brainstorming"
     },
     {
-      "id": "gsd-build/gsd-execute-phase",
+      "id": "open-gsd/gsd-execute-phase",
       "name": "GSD Execute Phase",
       "level": "2★",
       "trustMagnitude": 49.9,
       "overallTrustGrade": "C",
       "fusionScore": 220.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Named",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-execute-phase.json"
+        "self": "/api/v1/skills/open-gsd/gsd-execute-phase.json"
       },
       "genericSkillRef": "subagent-driven-development"
     },
     {
-      "id": "gsd-build/gsd-plan-phase",
+      "id": "open-gsd/gsd-plan-phase",
       "name": "GSD Plan Phase",
       "level": "2★",
       "trustMagnitude": 49.9,
       "overallTrustGrade": "C",
       "fusionScore": 40.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Named",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-plan-phase.json"
+        "self": "/api/v1/skills/open-gsd/gsd-plan-phase.json"
       },
       "genericSkillRef": "writing-plans"
     },
     {
-      "id": "gsd-build/gsd-ship",
+      "id": "open-gsd/gsd-ship",
       "name": "GSD Ship",
       "level": "2★",
       "trustMagnitude": 49.9,
       "overallTrustGrade": "C",
       "fusionScore": 80.0,
-      "contributor": "gsd-build",
+      "contributor": "open-gsd",
       "type": "fusion",
       "branch": "standard",
       "rankWord": "Named",
       "medallion": "◇",
       "_links": {
-        "self": "/api/v1/skills/gsd-build/gsd-ship.json"
+        "self": "/api/v1/skills/open-gsd/gsd-ship.json"
       },
       "genericSkillRef": "finishing-a-development-branch"
     }
   ],
   "namedSkillsCount": 6,
   "topSkill": {
-    "id": "gsd-build/get-shit-done",
+    "id": "open-gsd/get-shit-done",
     "level": "4★",
     "trustMagnitude": 169.31
   },
@@ -124,7 +124,7 @@
     "C": 4
   },
   "_links": {
-    "self": "/api/v1/contributors/gsd-build.json",
+    "self": "/api/v1/contributors/open-gsd.json",
     "list": "/api/v1/contributors/index.json"
   }
 }

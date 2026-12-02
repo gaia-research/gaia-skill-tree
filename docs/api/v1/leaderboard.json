@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:17:00Z",
+  "generatedAt": "2026-12-02T06:27:07Z",
   "distribution": {
     "total": 352,
     "S": 3,
@@ -252,7 +252,7 @@
       "branch": "unique"
     },
     {
-      "id": "gsd-build/get-shit-done",
+      "id": "open-gsd/get-shit-done",
       "trustMagnitude": 169.31,
       "grade": "A",
       "level": "4★",
@@ -307,7 +307,7 @@
       "branch": "unique"
     },
     {
-      "id": "trailhq/trail-code",
+      "id": "trailhq/graft",
       "trustMagnitude": 145.16,
       "grade": "A",
       "level": "4★",
@@ -1289,7 +1289,7 @@
       "branch": "standard"
     },
     {
-      "id": "gsd-build/gsd-verify-work",
+      "id": "open-gsd/gsd-verify-work",
       "trustMagnitude": 52.56,
       "grade": "B",
       "level": "3★",
@@ -2820,58 +2820,6 @@
       "branch": "standard"
     },
     {
-      "id": "gsd-build/gsd-discuss-phase",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "gsd-build/gsd-execute-phase",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "gsd-build/gsd-plan-phase",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
-      "id": "gsd-build/gsd-ship",
-      "trustMagnitude": 49.9,
-      "grade": "C",
-      "level": "2★",
-      "storedStars": "2★",
-      "typeBreakdown": {
-        "github-stars-own": 39.29,
-        "repo-own": 10.61
-      },
-      "origin": false,
-      "branch": "standard"
-    },
-    {
       "id": "heygen-com/figma",
       "trustMagnitude": 49.9,
       "grade": "C",
@@ -3088,6 +3036,58 @@
       "typeBreakdown": {
         "github-stars-own": 40.6,
         "repo-own": 9.3
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "id": "open-gsd/gsd-discuss-phase",
+      "trustMagnitude": 49.9,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "id": "open-gsd/gsd-execute-phase",
+      "trustMagnitude": 49.9,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "id": "open-gsd/gsd-plan-phase",
+      "trustMagnitude": 49.9,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
+      },
+      "origin": false,
+      "branch": "standard"
+    },
+    {
+      "id": "open-gsd/gsd-ship",
+      "trustMagnitude": 49.9,
+      "grade": "C",
+      "level": "2★",
+      "storedStars": "2★",
+      "typeBreakdown": {
+        "github-stars-own": 39.29,
+        "repo-own": 10.61
       },
       "origin": false,
       "branch": "standard"
@@ -4821,7 +4821,7 @@
         "level": "4★",
         "status": "named",
         "redacted": false,
-        "id": "trailhq/trail-code",
+        "id": "trailhq/graft",
         "contributor": "trailhq"
       }
     ],

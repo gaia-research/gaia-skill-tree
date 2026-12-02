@@ -1,7 +1,7 @@
 ---
-id: gsd-build/get-shit-done
+id: open-gsd/get-shit-done
 name: Get Shit Done
-contributor: gsd-build
+contributor: open-gsd
 origin: false
 genericSkillRef: git-ship-done-pipeline
 status: named
@@ -9,7 +9,7 @@ level: 4★
 description: 'Git Ship Done pipeline for Claude Code: discuss, plan, execute, verify,
   and ship as a repeatable agentic software delivery loop.'
 createdAt: '2026-07-03'
-updatedAt: '2026-10-24'
+updatedAt: '2026-12-02'
 tags:
 - suite
 - pipeline
@@ -122,6 +122,33 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 169.36 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude;
     Issue #1600)'
+- timestamp: '2026-12-02T05:19:10Z'
+  action: note
+  contributor: mbtiongson1
+  details: 'Declared repository lineage: gsd-build/get-shit-done (publicly reachable
+    2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage
+    count as one source and the suite-component cap spans it (META.md section 2.1c).'
+  decisionRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+- timestamp: '2026-12-02T05:20:16Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600; event-driven restamp after gaia dev lineage, recomputation only,
+    star level unchanged; Issue #1642)'
+- timestamp: '2026-12-02T05:23:39Z'
+  action: rename
+  contributor: mbtiongson1
+  details: 'Renamed named skill from gsd-build/get-shit-done to open-gsd/get-shit-done.
+    HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable)
+    to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout,
+    HOLD-037 ''Lineage rule only''). Historical attribution, archive evidence and
+    repositoryLineage kept.'
+- timestamp: '2026-12-02T05:24:18Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 169.31 -> 169.31, grade A -> A (gaia dev calibrate-trust-magnitude;
+    Issue #1600)'
 evidence:
 - source: https://github.com/gsd-build/get-shit-done/stargazers
   updatedAt: '2026-10-01'
@@ -150,11 +177,11 @@ verification:
 title: Get Shit Done
 installable: true
 suiteComponents:
-- gsd-build/gsd-discuss-phase
-- gsd-build/gsd-execute-phase
-- gsd-build/gsd-plan-phase
-- gsd-build/gsd-ship
-- gsd-build/gsd-verify-work
+- open-gsd/gsd-discuss-phase
+- open-gsd/gsd-execute-phase
+- open-gsd/gsd-plan-phase
+- open-gsd/gsd-ship
+- open-gsd/gsd-verify-work
 trustMagnitude: 169.31
 overallTrustGrade: A
 apexGateStatus:
@@ -166,7 +193,7 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: 55b5d92f63267985502a6f12e8baacd9ac95ced43fce43de8f87ac7323fbb0ee
+trustMagnitudeInputHash: 2848b46d8c21a83718d9a8ed557ec2b6f7b353dee01dc0d03d597ab4a6ecfeaa
 upstream:
   mode: components
   releasedAt: '2026-05-16T04:36:09Z'
@@ -174,21 +201,33 @@ upstream:
   sourceUrl: https://github.com/gsd-build/get-shit-done/releases/tag/v1.42.3
   syncedAt: '2026-07-08T19:56:14Z'
   version: v1.42.3
+repositoryLineage:
+  repo: open-gsd/gsd-core
+  predecessors:
+  - repo: gsd-build/get-shit-done
+    reachableAt: '2026-12-02'
+    reachabilityRef: 'git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done
+      HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31,
+      1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core
+      HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)'
+  approvalRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+  declaredAt: '2026-12-02'
 ---
 ## Installation
 
 Install all 5 components of the Get Shit Done suite into your agent harness with Gaia:
 
 ```bash
-gaia install gsd-build/get-shit-done
+gaia install open-gsd/get-shit-done
 ```
 
 This fans out and installs each individual component skill:
-- `gsd-build/gsd-discuss-phase`
-- `gsd-build/gsd-plan-phase`
-- `gsd-build/gsd-execute-phase`
-- `gsd-build/gsd-verify-work`
-- `gsd-build/gsd-ship`
+- `open-gsd/gsd-discuss-phase`
+- `open-gsd/gsd-plan-phase`
+- `open-gsd/gsd-execute-phase`
+- `open-gsd/gsd-verify-work`
+- `open-gsd/gsd-ship`
 
 ### Runtime Prerequisite
 

@@ -1,7 +1,7 @@
 ---
-id: gsd-build/gsd-plan-phase
+id: open-gsd/gsd-plan-phase
 name: GSD Plan Phase
-contributor: gsd-build
+contributor: open-gsd
 origin: false
 genericSkillRef: writing-plans
 status: named
@@ -9,7 +9,7 @@ level: 2★
 description: Researches, decomposes, and verifies an implementation plan against a
   fresh context window before execution.
 createdAt: '2026-07-03'
-updatedAt: '2026-11-09'
+updatedAt: '2026-12-02'
 timeline:
 - timestamp: '2026-07-02T18:04:48Z'
   action: add
@@ -100,6 +100,34 @@ timeline:
   contributor: mbtiongson1
   details: 'TM 50.0 -> 49.9, grade B -> C (gaia dev calibrate-trust-magnitude; Issue
     #1600)'
+- timestamp: '2026-12-02T05:19:10Z'
+  action: note
+  contributor: mbtiongson1
+  details: 'Declared repository lineage: gsd-build/get-shit-done (publicly reachable
+    2026-12-02) continues at open-gsd/gsd-core. github-stars-own rows across the lineage
+    count as one source and the suite-component cap spans it (META.md section 2.1c);
+    declared on suite capstone gsd-build/get-shit-done.'
+  decisionRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+- timestamp: '2026-12-02T05:20:24Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600; event-driven restamp after gaia dev lineage, recomputation only, star level
+    unchanged; Issue #1642)'
+- timestamp: '2026-12-02T05:23:45Z'
+  action: rename
+  contributor: mbtiongson1
+  details: 'Renamed named skill from gsd-build/gsd-plan-phase to open-gsd/gsd-plan-phase.
+    HOLD-037: GSD moved from gsd-build/get-shit-done (public archive, still reachable)
+    to open-gsd/gsd-core; founder ruling 2026-12-01 (CAMPAIGN 2026-11-november-closeout,
+    HOLD-037 ''Lineage rule only''). Historical attribution, archive evidence and
+    repositoryLineage kept.'
+- timestamp: '2026-12-02T05:24:29Z'
+  action: recalibrate_trust_magnitude
+  contributor: mbtiongson1
+  details: 'TM 49.9 -> 49.9, grade C -> C (gaia dev calibrate-trust-magnitude; Issue
+    #1600)'
 evidence:
 - source: https://github.com/gsd-build/get-shit-done/blob/main/commands/gsd/plan-phase.md
   updatedAt: '2026-10-01'
@@ -119,7 +147,7 @@ verification:
   firstEvidenceAt: '2026-07-02T18:05:02Z'
 title: GSD Plan Phase
 installable: true
-suiteRef: gsd-build/get-shit-done
+suiteRef: open-gsd/get-shit-done
 trustMagnitude: 49.9
 overallTrustGrade: C
 apexGateStatus:
@@ -131,9 +159,21 @@ apexGateStatus:
   apexPromotionPrSigned: false
   crossOrgVerifier: null
   systemWideCap: null
-trustMagnitudeInputHash: df1a491d35967e7cb51ce3426c8e5b7a75d2aaecfe472ce16d6e0e1246748384
+trustMagnitudeInputHash: e292d4f7e8bfd036cc7dd4bfa5860fdddf8972c0e0fa002315acc51b0e4d79ad
 links:
   github: https://github.com/open-gsd/gsd-core/blob/next/skills/gsd-plan-phase/SKILL.md
+repositoryLineage:
+  repo: open-gsd/gsd-core
+  predecessors:
+  - repo: gsd-build/get-shit-done
+    reachableAt: '2026-12-02'
+    reachabilityRef: 'git ls-remote + git clone --depth 1 on 2026-12-02: https://github.com/gsd-build/get-shit-done
+      HEAD bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815 (main, last commit 2026-05-31,
+      1854 files) reachable and distinct from successor https://github.com/open-gsd/gsd-core
+      HEAD 3e11483dd53c7c8107cdca5779d5ee00a2586378 (next)'
+  approvalRef: founder/handovers/2026-11-november-closeout/CAMPAIGN.md#founder-ruling-2026-12-01-1505-pst--december-1-packet-answers-verbatim
+    (HOLD-037 'Lineage rule only', founder 2026-12-01)
+  declaredAt: '2026-12-02'
 ---
 
 ## Installation
@@ -141,7 +181,7 @@ links:
 Install the agent skill into your agent harness with Gaia:
 
 ```bash
-gaia install gsd-build/gsd-plan-phase
+gaia install open-gsd/gsd-plan-phase
 ```
 
 ### Runtime Prerequisite

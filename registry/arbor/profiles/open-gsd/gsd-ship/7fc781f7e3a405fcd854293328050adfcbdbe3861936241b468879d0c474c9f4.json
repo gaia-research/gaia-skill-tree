@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "authority": {
+        "actor": "open-gsd — canonical skill owner (primary attribution; the record moved from gsd-build/gsd-ship under HOLD-037). Supporting author: GPT 6.2 Sol (openai-codex/gpt-6.2-sol, xhigh), Pi session 01a20072-0e4d-729b-bdeb-bee790629c77, who read the instructions and chose the facet and wording.",
+        "basis": "Evidence tier: source-declared (projected support: expert-declared). Read lines 19-29 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:skills/gsd-ship/SKILL.md (sha256 b98d1e2ebb3af60fc052dbb1cff019e106fa34f96b12fa8e26d774c3fbd79b55); canonical link ref 'next'; also read lines 56–117, 119–219, 377–396, 464–484 of open-gsd/gsd-core@9ccfbb498cb1e841cf5f351cbb09f98d784705bd:gsd-core/workflows/ship.md (sha256 b324bfeb0a929d3b4fb90f2850e8cc7e40afe9a99d2f1abaa3913bcb39cc0abb). The interpretation of the instructions and the wording are the supporting author's; no endorsement by the skill owner is asserted. Not benchmark-observed: no execution or outcome was measured. Not governed-interpreted: no curator interpretation exists. Governance: the Tree owns skill facts (D-045 and D-047); the founder authorized drafting proposals, not this wording or any invocation. Record: founder/reports/arbor-ultra-126-2026-11-22/HANDOFF.md. Carried over unchanged from declaration arbor-ultra-126.gsd-build.gsd-ship.v1 (subject gsd-build/gsd-ship, contentSha256 29c94c10d8bee5c32d9637fad9bb50b0a1ee874ce3d7a213b13990e6c7bf6be8) after `gaia dev rename gsd-build/get-shit-done open-gsd/get-shit-done --with-suite` (HOLD-037); the founder ruled \"New declaration\" on 2026-12-02 (founder/handovers/2026-11-november-closeout/CAMPAIGN.md, Founder answers 2026-12-02 — GSD rename follow-ups). The claim, conditions, rationale, facet and cited bytes are the same; only the subject id, its content pin and the owner attribution change."
+      },
+      "benchmarkSources": [],
+      "conditions": "A person invokes shipping on a verified feature branch with a clean tree and configured origin and GitHub access; any applicable phase and blocking checks pass. This covers pushing and opening the pull request, not merging.",
+      "declarationId": "hold-037.open-gsd.gsd-ship.v1",
+      "declarationSource": "c9ff48c5fceb6489b92eec334d79d7c0f0960eafd65a3e92cf7a9b5d7e6cf0a7",
+      "declaredAt": "2026-12-02T05:46:58Z",
+      "facet": "human-led",
+      "id": "push-branch-and-open-pull-request",
+      "interpretationSource": null,
+      "rationale": "The skill directs running the shipping workflow (lines 19–29). That workflow says “Push the current branch to remote” (line 208) and “Create the PR using the generated body” (line 378) before the later review question (`gsd-core/workflows/ship.md` lines 56–117, 119–219, 377–396, 464–484). Falsified if a qualifying run requires fresh confirmation before the first push.",
+      "support": "expert-declared"
+    }
+  ],
+  "inputDigest": "585ef5be0a5e7a9ffd3deff884c4236096e542c74b95d320c4b54427f8bc4b53",
+  "schema": "gaia.arbor-profile/v1",
+  "skill": {
+    "contentSha256": "7fc781f7e3a405fcd854293328050adfcbdbe3861936241b468879d0c474c9f4",
+    "id": "open-gsd/gsd-ship"
+  },
+  "sources": {
+    "benchmarkReceipts": [],
+    "declarations": [
+      "c9ff48c5fceb6489b92eec334d79d7c0f0960eafd65a3e92cf7a9b5d7e6cf0a7"
+    ],
+    "interpretations": []
+  }
+}

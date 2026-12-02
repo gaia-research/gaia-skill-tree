@@ -131,16 +131,16 @@
       }
     },
     {
-      "handle": "gsd-build",
+      "handle": "open-gsd",
       "namedSkills": 6,
       "topSkill": {
-        "id": "gsd-build/get-shit-done",
+        "id": "open-gsd/get-shit-done",
         "level": "4★",
         "trustMagnitude": 169.31
       },
       "prestigeScore": 421.47,
       "_links": {
-        "self": "/api/v1/contributors/gsd-build.json"
+        "self": "/api/v1/contributors/open-gsd.json"
       }
     },
     {
