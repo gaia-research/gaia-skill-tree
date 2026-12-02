@@ -79,3 +79,14 @@ def test_a_new_named_skill_body_states_the_origin_eligibility_rule(tmp_path):
     text = Path(promote_to_named(skill, "alice", "helper", str(tmp_path))).read_text(encoding="utf-8")
     assert "highest-merit eligible implementation" in text and "has no Origin" in text
     assert "support skill" not in text
+
+
+def test_claude_md_lists_the_gated_support_verbs():
+    """S1-F3: dev/__init__ gates `support migrate|add|rm`; the Verifier list must name them."""
+    import re
+
+    text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    match = re.search(r"All mutating `gaia dev` subcommands \((.*?)\) require", text, re.S)
+    assert match, "CLAUDE.md lost its Verifier Guardrail list"
+    listed = {item.strip() for item in " ".join(match.group(1).split()).split(",")}
+    assert {"support migrate", "support add", "support rm"} <= listed
