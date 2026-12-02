@@ -211,6 +211,8 @@ After the reset, in this order (four agents at most; the fresh window allows Opu
 
 ## Status log (newest first)
 
+- 06:12 **AUTORESUME: CONSUMED 06:12** (the one-shot scheduled prompt fired after the usage reset; no further resume is authorized). Amendment 7 runs finished and scored unattended at about 03:30.
+
 - 03:22 Report and founder review first drafts pushed (research 6d3e402, tree 807bfb887). Final scoring b51b3ff. Amendment 7 runs launched unattended. Quota 92%; the lead goes quiet until the 06:12 wake.
 
 - 03:07 One-shot scheduled prompt armed for 06:12 as the single resume after the usage reset (session-only, fires once). Quota 85% at 03:02. Confirmatory replication scored: difference-observed. Amendment 6 recorded (research 80ebe96). Heaven issue #306 and draft PR #307 opened. Closeout lead asked: merge nothing into main until told.
