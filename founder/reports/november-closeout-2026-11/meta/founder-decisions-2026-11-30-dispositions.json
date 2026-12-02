@@ -1,0 +1,2538 @@
+{
+  "schemaVersion": "gaia-nov-closeout-dispositions/v1",
+  "month": "2026-11",
+  "sourceBranch": "dev/november-2026-meta",
+  "sourceCommit": "c7fe7630c655329ef584ef690ae9cea19d4c17e6",
+  "sourceCommitTimeUtc": "2026-12-02T09:16:06Z",
+  "method": "Every PR/SHA was read from local git (first-parent merge commits on the integration branch, each checked as an ancestor of sourceCommit and naming its PR in the subject). Every ruling is cut verbatim from the recorded files; tip state was read from registry/named at sourceCommit. No GitHub API was used.",
+  "dispositionVocabulary": {
+    "executed": "The ruling's stated action landed on the integration branch (merge SHA given).",
+    "no-op": "The ruling required no write (retain, keep, withdrawn, or dossier only with no change warranted).",
+    "founder-gated": "Stays held behind the named gate.",
+    "approved-not-executed": "Approved and not founder-gated, but the write has not landed at sourceCommit.",
+    "unresolved": "Could not be traced in local git or the record."
+  },
+  "rulingSources": [
+    "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+    "founder/handovers/2026-11-november-closeout/CAMPAIGN.md",
+    "founder/handovers/2026-11-november-closeout/founder-choices-2026-11-28-1800.json",
+    "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json",
+    "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json",
+    "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-support-plan.json",
+    "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-02-support-candidates.json"
+  ],
+  "counts": {
+    "total": 92,
+    "byDisposition": {
+      "executed": 52,
+      "no-op": 20,
+      "founder-gated": 20
+    }
+  },
+  "items": [
+    {
+      "id": "DEF-1",
+      "target": "mattpocock/engineering suite",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-1 · mattpocock/engineering suite — freeze candidate?\n4★ suite, TM 102.4 (A), Origin of engineering-discipline. Upstream skills/engineering/ is live (last commit 2026-11-27, release v1.3.2); the registry description \"Removed from mattpocock/skills suite in v1.0.1\" is stale. 14 components: 11 live upstream, 3 frozen (zoom-out: true removal; ubiquitous-language: replaced by domain-modeling, frozen, do not touch; diagnose: frozen, but upstream renamed it to diagnosing-bugs). Upstream engineering skills not in the suite: ask-matt, codebase-design, diagnosing-bugs, domain-modeling, implement, tdd (all already in the registry) and implement-spec, pr, retro (not in the registry). On the freeze policy the suite itself is not a freeze candidate, but its component list is stale. Options: keep — keep the suite live, no change · refresh — keep it live and refresh the description and component list through the CLI (frozen components untouched) · freeze — freeze the suite anyway · investigate — trace upstream further first (clone-based, no API sweeps) Choice: Note:\nInvestigate + Refresh. Here is the link upstream of the canonical skill list. Not all of them got curated in, which is fine--that one is a steward/upstream curation event, not a closeout. https://github.com/mattpocock/skills#engineering\nDo not touch any frozen items."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2576,
+          "mergeSha": "60db5e573d2ca8701524f459c562ffb18634dba4",
+          "mergedAtUtc": "2026-11-30T08:51:57Z",
+          "mergeSubject": "Merge pull request #2576 from gaia-research/cli/nov30-nested-suite-members",
+          "effect": "CLI: guarded additions to existing nested suites, the CLI gap the refresh needed"
+        },
+        {
+          "pr": 2575,
+          "mergeSha": "5567c85eb058d7b68987d2b6e6cd6e032a29b6e5",
+          "mergedAtUtc": "2026-11-30T07:14:37Z",
+          "mergeSubject": "Merge pull request #2575 from gaia-research/cli/nov30-named-description",
+          "effect": "CLI: gaia dev update-named --description"
+        },
+        {
+          "pr": 2580,
+          "mergeSha": "dfcc9ce7457650ff07bf4e00626b17e489dd7363",
+          "mergedAtUtc": "2026-11-30T09:21:39Z",
+          "mergeSubject": "Merge pull request #2580 from gaia-research/review/meta/nov30-mattpocock-engineering-refresh",
+          "effect": "Six curated upstream skills joined mattpocock/engineering; ranks/TM/grade/Origin unchanged; frozen components byte-identical"
+        },
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "Suite description refreshed from upstream text (update-named --description)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/mattpocock/engineering.md: level 4★, TM 102.4, not frozen",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold034-036-mattpocock-suites.md"
+      ],
+      "notes": "Uncurated upstream skills are a later steward/upstream curation event, per the founder note."
+    },
+    {
+      "id": "DEF-2",
+      "target": "infra/upstream-change-sensor",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-2 · infra/upstream-change-sensor — land in the learnings phase?\nBranch now pushed (no PR). Trace ledger, classes C0–C14, dispatch-only workflow. The review finding that retries could exceed the hard request limit is fixed (6f95a5f32: every attempt, including each retry, counts; test_retries_count_against_the_request_budget passes). It has never run live. Options: land — open a PR in the learnings phase · hold — keep branch only · drop — abandon Choice: Note:\nland. Reviewer will decide if this is nowhere near terms of service of Github. If it is near, drop."
+        }
+      ],
+      "notes": "Dropped under the founder's rule (\"If it is near, drop.\"): the shared reviewer ruled DROP at 0ecf190f1 and PR #2586 was closed unmerged. Nothing landed on the integration branch. Recorded in founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Lead decisions 2026-12-01 12:17–12:21 PST."
+    },
+    {
+      "id": "DEF-3",
+      "target": "Live Jev advice switch",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-3 · Live Jev advice for upstream decisions\nPaid, capped at $5/month; currently advisory/off. Options: allow — allow live Jev within the cap · no — keep off Choice: Note:\nAllow with a switch to remove / fallback to normal route. Jev is incredibly cheap, i haven't reached the token limit. Also its not 5 dollars per month anymore. Remove that--just \"use jev or dont\". I care more about the answers."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#def3",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "ci-on",
+            "note": ""
+          }
+        }
+      ],
+      "founderGate": "Learnings phase: draft PR #2587 (cli/dec01-jev-switch, base main) lands after the founder lands #2556; the founder sets the repo variable GAIA_JEV_ENABLED=true (founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder ruling 2026-12-01 ~15:05 PST — December 1 packet answers (verbatim)).",
+      "notes": "Not on the integration branch by design: #2587 targets main. Reviewer PASS recorded in founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Lead actions 2026-12-01 12:30–12:47 PST."
+    },
+    {
+      "id": "DEF-4",
+      "target": "Issue #2562",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-4 · Issue #2562 (follow-up filed before the no-follow-ups ruling)\nFiled by the Lead after merging #2561; conflicts with the epic rule. Options: close — close it, fold into learnings · keep — leave open Choice: Note:\nNo follow-ups by default. Its a rule for agents. Fine to leave, but preferably issue should stay within the same epic and will be added onto the same epic, and will close together with the whole closeout epic. Worst case scenario is to have it finish during the learning phase."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2588,
+          "mergeSha": "19d01abc488b7185c82e75581513a0433fad411c",
+          "mergedAtUtc": "2026-12-01T07:17:51Z",
+          "mergeSubject": "Merge pull request #2588 from gaia-research/dev/dec01-sprint-followthrough",
+          "effect": "Flaky test fixed (test(watcher): stop comparing wall-clock generatedAt in legacy fanout parity (#2562))"
+        }
+      ],
+      "founderGate": "Issue #2562 closes with epic #2527 (added as its sub-issue 2026-11-30 03:28 PST, founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder rulings (verbatim)); closure is part of the epic close, not a separate decision."
+    },
+    {
+      "id": "DEF-5",
+      "target": "Standby Cloudflare Worker gaia-skill-tree-backup",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-5 · Standby Cloudflare Worker gaia-skill-tree-backup\nRoutes removed; Worker kept (workers.dev only, frozen snapshot of main cdc9c32ad). Runbook: founder/SITE_FAILOVER_RUNBOOK.md. Options: keep — keep as standby · delete — remove it Choice: Note:\neasy keep"
+        }
+      ],
+      "notes": "Keep: no change made. Runbook founder/SITE_FAILOVER_RUNBOOK.md."
+    },
+    {
+      "id": "DEF-6",
+      "target": "Repo git identity",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "DEF-6 · Repo git identity\nLocal repo identity is still milim-gaia (set during suspension); pushes go as mbtiongson1. Options: founder — switch back to your identity · keep — leave milim-gaia Choice: Note:\nBring back mbtiongson1. Milim-gaia is a bot identity for routine bot account pushes."
+        }
+      ],
+      "verifiedAtTip": "Local main checkout: git config --local user.name = mbtiongson1, user.email = 153011150+mbtiongson1@users.noreply.github.com (observed 2026-12-02). Local configuration only: no PR, and the time of the switch is not recorded in CAMPAIGN.md.",
+      "notes": "Traceable only as current local state; see the hand-back."
+    },
+    {
+      "id": "HOLD-001",
+      "target": "majiayu000/edge-model-compression",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-11-28-1800.json#HOLD-001",
+          "recordedAt": "2026-11-28 18:00 PST",
+          "verbatim": {
+            "choice": "retain",
+            "note": "npx -y skills add majiayu000/claude-skill-registry --skill edge-model-compression --agent claude-code\n\n-> skill exists, maybe repo renamed. retain the skill name, find the correct pointer, and fix the TM. Then the actual TM should be recalibrated, whether 2 star or anything. Good chance as well to find additional evidence and run a tight /ev-pipeline."
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-001 · majiayu000/edge-model-compression ✅ answered: retain\nIdentity: real skill edge-model-compression · repo majiayu000/claude-skill-registry-data · ★31 · link HTTP 404 · upstream: path-missing, found-elsewhere"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold-001",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": {
+              "A": "registry-only",
+              "B": "remove-record",
+              "C": "apply-now"
+            },
+            "note": "REMOVE the record"
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "Record removed with gaia dev rm (founder: \"REMOVE the record\"); generic edge-optimization evidence untouched"
+        }
+      ],
+      "verifiedAtTip": "registry/named/majiayu000/edge-model-compression.md absent"
+    },
+    {
+      "id": "HOLD-002",
+      "target": "kishorkukreja/inventory-optimization",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-11-28-1800.json#HOLD-002",
+          "recordedAt": "2026-11-28 18:00 PST",
+          "verbatim": {
+            "choice": "retain",
+            "note": "Possibly renamed https://github.com/kishorkukreja -> find the actual skill based on description. If renamed, rename the actual skill slug, then recalibrate. If under 2 star, calibrate to 1 star."
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-002 · kishorkukreja/inventory-optimization ✅ answered: retain\nIdentity: real skill inventory-optimization · repo kishorkukreja/awesome-supply-chain · ★102 · upstream: ok"
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "Not renamed (repo/owner/path unchanged); github-stars-own refreshed 24→102; TM 13.31→35.3 C; stored 2★ unchanged; published 1★→2★"
+        }
+      ],
+      "verifiedAtTip": "registry/named/kishorkukreja/inventory-optimization.md: level 2★, TM 35.3",
+      "notes": "Lead decision: founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Lead decisions 2026-12-01 13:50–13:58 PST — HOLD-001..003 (founder notes of 2026-11-28)"
+    },
+    {
+      "id": "HOLD-003",
+      "target": "jpoutrin/create-plugin",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-11-28-1800.json#HOLD-003",
+          "recordedAt": "2026-11-28 18:00 PST",
+          "verbatim": {
+            "choice": "retain",
+            "note": "I think the name is https://github.com/jpoutrin/product-forge, not create-plugin."
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-003 · jpoutrin/create-plugin ✅ answered: retain\nIdentity: real skill create-plugin · repo jpoutrin/product-forge · ★16 · upstream: ok"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold-003-rename",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "rename",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder messages 2026-12-01 ~16:55 PST (verbatim)",
+          "recordedAt": "2026-12-01 ~16:55 PST",
+          "verbatim": "ok fine lets revert to the create-plugin one"
+        }
+      ],
+      "verifiedAtTip": "registry/named/jpoutrin/create-plugin.md present: level 2★, TM 7.14",
+      "notes": "The founder withdrew the rename before it ran; the record keeps its id and name. Nothing was written or undone."
+    },
+    {
+      "id": "HOLD-004",
+      "target": "cis2042/product-design-harness",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-004 · cis2042/product-design-harness\nIdentity: real skill product-design-harness · repo cis2042/ux3-product-design-harness · ★19 · upstream: ok Now: 2★ stored (clamped 1★ published), TM 9.76 (ungraded); one evidence row, not frozen Team recommends: retain — Pinned own implementation probe returned 200; the only evidence row is own repository stars, with no independently verified degradation. Choice: Note: is TM 9 1 star? dev calibrate to 1 star if so. Otherwise retain."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2581,
+          "mergeSha": "af303bd79853097115f4a62d4b99dbbc01629520",
+          "mergedAtUtc": "2026-12-01T04:53:22Z",
+          "mergeSubject": "Merge pull request #2581 from gaia-research/review/meta/nov30-clear-cli",
+          "effect": "Calibrated to 1★ (TM 9.76 ungraded; GRADE_MAX_STARS caps ungraded at 1★)"
+        }
+      ],
+      "verifiedAtTip": "level 1★, TM 9.76"
+    },
+    {
+      "id": "HOLD-005",
+      "target": "yylo-dev/plan-ledger-tasks-yylo",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-005 · yylo-dev/plan-ledger-tasks-yylo\nIdentity: real skill plan-ledger-tasks-yylo · repo yylo-dev/yylo-skills · ★1 · upstream: ok Now: 2★ stored (clamped 1★ published), TM 0.00 (ungraded); one evidence row, not frozen Team recommends: retain — Own implementation probe returned 200; the generic Hermes documentation is capability context, not direct proof of this implementation's usage or degradation. Choice: Find solid evidence. Then dev calibrate. Stored value is wrong."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2582,
+          "mergeSha": "4aea889c83dcd42c1a68f2ce8e0ede06c5c80c94",
+          "mergedAtUtc": "2026-12-01T06:08:23Z",
+          "mergeSubject": "Merge pull request #2582 from gaia-research/review/meta/nov30-yylo-containment",
+          "effect": "Verified external proxy-containment evidence added via CLI; TM stamp calibrated to C / 40.45; stored 2★ unchanged; published 1★→2★"
+        }
+      ],
+      "verifiedAtTip": "level 2★, TM 40.45",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold005-yylo-containment.md"
+      ]
+    },
+    {
+      "id": "HOLD-006",
+      "target": "browser-use/browser-harness",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): browser-use/browser-harness calibrated 3★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 118.59, grade: A, timeline 2026-11-24T10:30:10Z rank_up; trust_appraise.py confirms grade A). Underlying evidence[1] benchmark-result row remains tracked separately in HOLD-056."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-007",
+      "target": "emilkowalski/apple-design",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-007 · emilkowalski/apple-design\nIdentity: real skill apple-design · repo emilkowalski/skills · ★60710 · upstream: ok Now: 2★, TM 129.67 (A). Proposed: retain 2★, do not execute the proposed 4★. Team recommends: retain — 4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders. Options: retain — Retain 2★ · defer — Defer Choice: Note: Is it sharing the same values as the suite? or is it not a suite? defer until clarified."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold007-008",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "retain",
+            "note": ""
+          }
+        }
+      ],
+      "verifiedAtTip": "level 2★, TM 129.67",
+      "notes": "Retain: both stay 2★ standalone; hold closed."
+    },
+    {
+      "id": "HOLD-008",
+      "target": "emilkowalski/emil-design-eng",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-008 · emilkowalski/emil-design-eng\nIdentity: real skill emil-design-eng · repo emilkowalski/skills · ★60710 · upstream: ok Now: 2★, TM 129.67 (A). Proposed: retain 2★, do not execute the proposed 4★. Team recommends: retain — 4★ remains blocked by attributable usage and hypothetical Origin against stronger design-generation contenders. Options: retain — Retain 2★ · defer — Defer Choice: Note: Same as HOLD-008."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold007-008",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "retain",
+            "note": ""
+          }
+        }
+      ],
+      "verifiedAtTip": "level 2★, TM 129.67",
+      "notes": "Retain: both stay 2★ standalone; hold closed."
+    },
+    {
+      "id": "HOLD-009",
+      "target": "k-dense-ai/deepchem",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-009 · k-dense-ai/deepchem\nIdentity: real skill deepchem · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 111.00 (A). Proposed: retain 1★, do not execute the proposed 4★. Why held: 4★ gates need attributable live usage, grade, live blob, derived Origin if Unique. Team recommends: retain — A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication. Choice: Note: Find the real source of deepchem, not the k-dense-ai registry source. retain until found. If found, recalibrate based on actual TM, and make k-dense-ai a proxy or a different evidence altogether, or simply attributed on a description."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/deepchem.md: level 3★, TM 111.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-010",
+      "target": "k-dense-ai/pymc",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-010 · k-dense-ai/pymc\nIdentity: real skill pymc · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 120.00 (A). Proposed: retain 1★, do not execute the proposed 4★. Why held: 4★ gates need attributable live usage, grade, live blob, derived Origin if Unique. Team recommends: retain — A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication. Choice: Note: This is the same as HOLD-009. Find the real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/pymc.md: level 3★, TM 120.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-011",
+      "target": "k-dense-ai/pytorch-lightning",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-011 · k-dense-ai/pytorch-lightning\nIdentity: real skill pytorch-lightning · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 41.00 (C). Proposed: retain 1★, do not execute the proposed 2★. Why held: 2★: no blob gate; verify status and evidence provenance. Team recommends: retain — Pending Tier 4 generalization and maker-attribution review; Grade C meets the numeric 2★ criteria but does not override the prior adjudication. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→2★ (grade C)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/pytorch-lightning.md: level 2★, TM 41.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-012",
+      "target": "k-dense-ai/qiskit",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-012 · k-dense-ai/qiskit\nIdentity: real skill qiskit · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 48.96 (C). Proposed: retain 1★, do not execute the proposed 2★. Why held: 2★: no blob gate; verify status and evidence provenance. Team recommends: retain — Pending Tier 4 generalization and maker-attribution review; Grade C meets the numeric 2★ criteria but does not override the prior adjudication. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→2★ (grade C)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/qiskit.md: level 2★, TM 48.96",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-013",
+      "target": "k-dense-ai/scanpy",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-013 · k-dense-ai/scanpy\nIdentity: real skill scanpy · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 50.00 (B). Proposed: retain 1★, do not execute the proposed 3★. Why held: 3★: verify concrete live blob and evidence provenance. Team recommends: retain — Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade B, blob verified)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/scanpy.md: level 3★, TM 50.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-014",
+      "target": "k-dense-ai/stable-baselines3",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-014 · k-dense-ai/stable-baselines3\nIdentity: real skill stable-baselines3 · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 50.00 (B). Proposed: retain 1★, do not execute the proposed 3★. Why held: 3★: verify concrete live blob and evidence provenance. Team recommends: retain — Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade B, blob verified)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/stable-baselines3.md: level 3★, TM 50.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-015",
+      "target": "k-dense-ai/torch-geometric",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-015 · k-dense-ai/torch-geometric\nIdentity: real skill torch-geometric · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 111.00 (A). Proposed: retain 1★, do not execute the proposed 4★. Why held: 4★ gates need attributable live usage, grade, live blob, derived Origin if Unique. Team recommends: retain — A-grade numeric TM and prospective Origin do not establish live attributable use or resolve the Tier 4 adjudication. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/torch-geometric.md: level 3★, TM 111.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-016",
+      "target": "k-dense-ai/transformers",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-016 · k-dense-ai/transformers\nIdentity: real skill transformers · repo K-Dense-AI/scientific-agent-skills · ★58746 · upstream: ok Now: 1★, TM 50.00 (B). Proposed: retain 1★, do not execute the proposed 3★. Why held: 3★: verify concrete live blob and evidence provenance. Team recommends: retain — Grade B and reachable blob do not establish wrapper stability or reproducibility; Tier 4 review remains open. Choice: Note: Same as HOLD-009. Find real author."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade B, blob verified)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/transformers.md: level 3★, TM 50.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-017",
+      "target": "laravel/upgrade-laravel-v13",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-017 · laravel/upgrade-laravel-v13\nIdentity: real skill upgrade-laravel-v13 · upstream: no-link (frozen, info only) Now: 1★, TM 159.24 (A). Proposed: retain 1★, do not execute the proposed 4★. Team recommends: retain — 4★ remains blocked by the absent configured blob link and unverified attributable usage. Options: retain — Retain 1★ · defer — Defer Choice: Note: Find the main link. Is it part of the frozen description? i remember these as one of the high ranking skills, so I'm thinking why is it \"frozen at 1 star\" and not in another rank. Find the history, if a new repo has been renamed, and calibrate appropriately. Otherwise, keep freeze at 1 star (sad, I do think this was 4 star or maybe even simply a support skill... find out the truth first, defer until we know what it is)."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold017",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": null,
+            "note": "Remove. This is not a skill, its an MCP. Unless it is a skill. If it is a skill, keep at 1 star as a support. If it is not a skill, remove from the repo."
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "Removed with gaia dev rm: laravel/boost HEAD 5d88075 ships the v13 upgrade only as an MCP prompt, not a SKILL.md (founder: \"If it is not a skill, remove from the repo.\")"
+        }
+      ],
+      "verifiedAtTip": "registry/named/laravel/upgrade-laravel-v13.md absent",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold047-framework-upgrade.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ]
+    },
+    {
+      "id": "HOLD-018",
+      "target": "martin-stepanoski/nielsen-heuristics-audit",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): martin-stepanoski/nielsen-heuristics-audit calibrated 1★ -> 2★ on disk (level: 2★, status: named, updatedAt: '2026-11-24', TM: 31.93, grade: C, timeline 2026-11-24T10:30:38Z rank_up; trust_appraise.py confirms grade C)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-019",
+      "target": "mattpocock/tdd",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): mattpocock/tdd calibrated 2★ -> 3★ on disk (level: 3★, status: named, updatedAt: '2026-11-24', TM: 50.0, grade: B, timeline 2026-11-24T10:30:24Z rank_up; trust_appraise.py confirms grade B). Underlying untyped evidence[0] row remains tracked separately in HOLD-057."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-020",
+      "target": "panniantong/agent-reach",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): panniantong/agent-reach calibrated 3★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 260.83, grade: A, timeline 2026-11-24T10:29:23Z rank_up; trust_appraise.py confirms grade A). Brand-coupled generic node 'agent-reach' remains tracked separately in HOLD-046."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-021",
+      "target": "pexp13/sentiment-analysis",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-021 · pexp13/sentiment-analysis\nIdentity: real skill sentiment-analysis · upstream: no-link (frozen, info only) Now: 1★, TM 126.07 (A). Proposed: retain 1★, do not execute the proposed 4★. Team recommends: retain — Remain Awakened: reviewer naming, configured implementation link and attributable usage are missing. Options: retain — Retain 1★ · defer — Defer Choice: Note: Problematic contributor skill. Retain. There is no upstream at all or became private."
+        }
+      ],
+      "verifiedAtTip": "level 1★, awakened, TM 126.07",
+      "notes": "Retain."
+    },
+    {
+      "id": "HOLD-022",
+      "target": "xquik-dev/hermes-tweet",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-022 · xquik-dev/hermes-tweet\nIdentity: real skill hermes-tweet · repo Xquik-dev/hermes-tweet · ★41 · upstream: ok Now: 1★, TM 42.47 (C). Proposed: retain 1★, do not execute the proposed 2★. Team recommends: retain — Keep Awakened pending reviewer naming and provenance review; C-grade TM alone does not authorize 2★. Options: retain — Retain 1★ · defer — Defer Choice: Note: This is a real skill. calibrate to 2 star, find the history and why it became 1 star. Attribution is not the repo, hermes-tweet was added by another contributor called xquik-dev, so its one of the special cases."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2575,
+          "mergeSha": "5567c85eb058d7b68987d2b6e6cd6e032a29b6e5",
+          "mergedAtUtc": "2026-11-30T07:14:37Z",
+          "mergeSubject": "Merge pull request #2575 from gaia-research/cli/nov30-named-description",
+          "effect": "CLI parent for the batch (named-update notes on both parsers)"
+        },
+        {
+          "pr": 2569,
+          "mergeSha": "1732a1f9b07bfe67b71377368993b628464c6c73",
+          "mergedAtUtc": "2026-12-01T05:30:17Z",
+          "mergeSubject": "Merge pull request #2569 from gaia-research/review/meta/nov30-hermes-tweet",
+          "effect": "Restored to Named 2★; C / 42.47 unchanged; Origin of its bucket"
+        },
+        {
+          "pr": 2607,
+          "mergeSha": "c38395ccd789eecbe5b040f28956f1cd1ea0bf46",
+          "mergedAtUtc": "2026-12-01T12:05:36Z",
+          "mergeSubject": "Merge pull request #2607 from gaia-research/review/meta/dec01-stamps-graft-redirect",
+          "effect": "Retrieval expansion re-stamped after the change"
+        }
+      ],
+      "verifiedAtTip": "level 2★, status named, TM 42.47",
+      "notes": "Census test fix #2574 (66deafaee) was the parent for #2569's CI."
+    },
+    {
+      "id": "HOLD-023",
+      "target": "zhaoxuya520/reverse-skill",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): zhaoxuya520/reverse-skill calibrated 2★ -> 4★ on disk (level: 4★, status: named, updatedAt: '2026-11-24', TM: 127.37, grade: A, timeline 2026-11-24T10:29:49Z rank_up; trust_appraise.py confirms grade A). Underlying 51-char placeholder body remains tracked separately in HOLD-058."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-024",
+      "target": "google-deepmind/pymol",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-024 · google-deepmind/pymol\nIdentity: real skill pymol · repo google-deepmind/science-skills · ★3549 · upstream: ok Now: 1★ (awakened), TM 10.82, body 5728 chars (substantive) Choice: Note: prepare_individual_dossiers"
+        }
+      ],
+      "verifiedAtTip": "level 1★, awakened, TM 10.82",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold024-025-science-provenance.md"
+      ],
+      "notes": "prepare_individual_dossiers: dossier delivered (publisher vs package-maintainer distinction verified); no attribution or rank change warranted."
+    },
+    {
+      "id": "HOLD-025",
+      "target": "google-deepmind/uniprot-database",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-025 · google-deepmind/uniprot-database\nIdentity: real skill uniprot-database · repo google-deepmind/science-skills · ★3549 · upstream: ok Now: 1★ (awakened), TM 10.82, body 11918 chars (substantive) Choice: Note: prepare_individual_dossiers"
+        }
+      ],
+      "verifiedAtTip": "level 1★, awakened, TM 10.82",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold024-025-science-provenance.md"
+      ],
+      "notes": "prepare_individual_dossiers: dossier delivered (publisher vs package-maintainer distinction verified); no attribution or rank change warranted."
+    },
+    {
+      "id": "HOLD-026",
+      "target": "k-dense-ai/rdkit",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-026 · k-dense-ai/rdkit\nIdentity: real skill rdkit · repo K-Dense-AI/scientific-agent-skills · upstream: ok Now: 1★ (named), TM 5.0, body 51 chars (stub) Choice: Note: Find author. K-Dense-AI is a registry I believe."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/rdkit.md: level 1★, TM 5.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "Recalibration evaluated in #2602: ungraded TM 5.0 stays 1★ under the card's rule (ungraded stays 1★). No write."
+    },
+    {
+      "id": "HOLD-027",
+      "target": "k-dense-ai/deepchem",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-027 · k-dense-ai/deepchem\nNow: 1★ (named), TM 111.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/deepchem.md: level 3★, TM 111.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-028",
+      "target": "k-dense-ai/pymc",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-028 · k-dense-ai/pymc\nNow: 1★ (named), TM 120.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/pymc.md: level 3★, TM 120.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-029",
+      "target": "k-dense-ai/pytorch-lightning",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-029 · k-dense-ai/pytorch-lightning\nNow: 1★ (named), TM 41.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→2★ (grade C)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/pytorch-lightning.md: level 2★, TM 41.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-030",
+      "target": "k-dense-ai/scanpy",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-030 · k-dense-ai/scanpy\nNow: 1★ (named), TM 50.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade B, blob verified)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/scanpy.md: level 3★, TM 50.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-031",
+      "target": "k-dense-ai/scvi-tools",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-031 · k-dense-ai/scvi-tools\nNow: 1★ (named), TM 5.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/scvi-tools.md: level 1★, TM 5.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "Recalibration evaluated in #2602: ungraded TM 5.0 stays 1★ under the card's rule (ungraded stays 1★). No write."
+    },
+    {
+      "id": "HOLD-032",
+      "target": "k-dense-ai/stable-baselines3",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-032 · k-dense-ai/stable-baselines3\nNow: 1★ (named), TM 50.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade B, blob verified)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/stable-baselines3.md: level 3★, TM 50.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-033",
+      "target": "k-dense-ai/torch-geometric",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-033 · k-dense-ai/torch-geometric\nNow: 1★ (named), TM 111.0, body 51 chars (stub) · upstream: ok Choice: Note: Same as HOLD-026."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#kdense",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "recalibrate",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-followups.json#kdense-a",
+          "recordedAt": "2026-12-01 ~16:55 PST (CAMPAIGN.md, Founder messages 2026-12-01 ~16:55 PST (verbatim))",
+          "verbatim": {
+            "choice": "three-star",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "dev-calibrate on current TM: 1★→3★ (grade A; 4★ blocked by META §2.4 live usage; founder \"three-star\")"
+        },
+        {
+          "pr": 2606,
+          "mergeSha": "e7c2edef2e24acd79942095a9b3bd108f7b53280",
+          "mergedAtUtc": "2026-12-01T11:01:22Z",
+          "mergeSubject": "Merge pull request #2606 from gaia-research/infra/dec01-calibration-gate-narrowing",
+          "effect": "Calibration drift gate tolerates a move narrowed toward the same target"
+        },
+        {
+          "pr": 2612,
+          "mergeSha": "a7cdc61efeface9442ffba1b3a12a199c2d6f759",
+          "mergedAtUtc": "2026-12-02T02:55:47Z",
+          "mergeSubject": "Merge pull request #2612 from gaia-research/cli/dec01-live-usage-gate",
+          "effect": "META §2.4 live-usage gate encoded; the sensor now targets 3★ for these grade-A records"
+        }
+      ],
+      "verifiedAtTip": "registry/named/k-dense-ai/torch-geometric.md: level 3★, TM 111.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold009-016-hold026-033-kdense-provenance.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/index.html"
+      ],
+      "notes": "K-Dense credited as skill author in the SKILL.md headers; the founder chose recalibrate."
+    },
+    {
+      "id": "HOLD-034",
+      "target": "mattpocock/engineering",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-034 · mattpocock/engineering\nNow: 4★ suite capstone, 14 components: 12 concrete links and 2 directory links (review both). See DEF-1 for the upstream picture. Choice: Note: prepare_individual_dossiers"
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2580,
+          "mergeSha": "dfcc9ce7457650ff07bf4e00626b17e489dd7363",
+          "mergedAtUtc": "2026-11-30T09:21:39Z",
+          "mergeSubject": "Merge pull request #2580 from gaia-research/review/meta/nov30-mattpocock-engineering-refresh",
+          "effect": "Suite component list refreshed (see DEF-1)"
+        },
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "Description refreshed (see DEF-1)"
+        }
+      ],
+      "verifiedAtTip": "level 4★ retained",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold034-036-mattpocock-suites.md"
+      ]
+    },
+    {
+      "id": "HOLD-035",
+      "target": "mattpocock/productivity",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-035 · mattpocock/productivity\nNow: 4★ suite capstone, 6 components; concrete URL shapes, not freshly probed. Choice: Note: Same as HOLD-034. https://github.com/mattpocock/skills#productivity prepare_individual_dossiers"
+        }
+      ],
+      "verifiedAtTip": "level 4★ retained",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold034-036-mattpocock-suites.md"
+      ],
+      "notes": "prepare_individual_dossiers: suite checklist dossier delivered; 4★ retained; no write."
+    },
+    {
+      "id": "HOLD-036",
+      "target": "mattpocock/misc",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-036 · mattpocock/misc\nNow: 4★ suite capstone, 4 components; concrete URL shapes, not freshly probed. Choice: Note: Same as HOLD-034. https://github.com/mattpocock/skills/tree/main/skills/misc#misc prepare_individual_dossiers"
+        }
+      ],
+      "verifiedAtTip": "level 4★ retained",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold034-036-mattpocock-suites.md"
+      ],
+      "notes": "prepare_individual_dossiers: suite checklist dossier delivered; 4★ retained; no write."
+    },
+    {
+      "id": "HOLD-037",
+      "target": "gsd-build/get-shit-done → open-gsd/get-shit-done",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-037 · gsd-build/get-shit-done\nNow: 4★ suite capstone, 5 components; concrete URL shapes, not freshly probed. Choice: Note: Substantial rename for this one. gsd-build is depreciated, its the old version. I'm thinking of a full rename, the skill components as well probably needs new attribution, but TM might be improved and a 5 star candidate. Recalibrate through the full canonical meta shift skill. https://github.com/open-gsd/gsd-core -- present to me the trust magnitude and if there are any structural changes. New name will be open-gsd/get-shit-done for the skill. Add historical attribution in definitions of the old repo. New rule: MULTIPLE repo means MULTIPLE repo or stars evidence. Right now its additive, RFC (not a follow-up!) will be created and filed now for Yggdrasil V decisions (new) -> if multi-repo public archives will have full score added on top of the other one, or will it need to be saturated/maxed out as an evidence type somehow. Tell me your recommendations."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold037",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "rename-keep-archive",
+            "note": "special case, ratify rfc now. Very rare but lineage is accepted if public archive is still reachable (and very high stars in history)"
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder ruling 2026-12-01 ~15:05 PST — December 1 packet answers (verbatim)",
+          "recordedAt": "2026-12-01 ~15:10 PST",
+          "verbatim": "\"Lineage rule only (Recommended)\""
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder answers 2026-12-02 — GSD rename follow-ups (verbatim, question tool)",
+          "recordedAt": "2026-12-02",
+          "verbatim": "\"New declaration (Recommended)\"; \"Fix: keep old text (Recommended)\""
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2598,
+          "mergeSha": "2d937193fe4120614bf9043313e6d7e37fd91c21",
+          "mergedAtUtc": "2026-12-02T02:54:35Z",
+          "mergeSubject": "Merge pull request #2598 from gaia-research/schema/dec01-evidence-lineage",
+          "effect": "Repository lineage rule (RFC #2567, lineage part only) in schema, engine and gaia dev lineage"
+        },
+        {
+          "pr": 2600,
+          "mergeSha": "8a74deec11ba184e462143df5d8978bbd4ad56d8",
+          "mergedAtUtc": "2026-12-02T02:53:04Z",
+          "mergeSubject": "Merge pull request #2600 from gaia-research/cli/dec01-rename-namespace",
+          "effect": "Cross-namespace rename CLI (closes #2592)"
+        },
+        {
+          "pr": 2620,
+          "mergeSha": "00e0a48cad020ee0822320ebf8809dd9c12d9dbc",
+          "mergedAtUtc": "2026-12-02T06:25:44Z",
+          "mergeSubject": "Merge pull request #2620 from gaia-research/cli/dec02-rename-fidelity",
+          "effect": "Rename keeps free-text history, moves unlocks, publishes id aliases"
+        },
+        {
+          "pr": 2617,
+          "mergeSha": "5644b1ad7a1ec1fe8534f9ed412fbcd77c66a552",
+          "mergedAtUtc": "2026-12-02T06:31:11Z",
+          "mergeSubject": "Merge pull request #2617 from gaia-research/review/meta/dec02-gsd-open-gsd",
+          "effect": "Lineage declared; gsd-build/* renamed to open-gsd/* with historical attribution; capstone 169.31 A, 4★"
+        },
+        {
+          "pr": 2622,
+          "mergeSha": "790118aea9c281281a15e7c931de135d492bc541",
+          "mergedAtUtc": "2026-12-02T06:25:56Z",
+          "mergeSubject": "Merge pull request #2622 from gaia-research/review/meta/dec02-arbor-open-gsd-ship",
+          "effect": "New governed Arbor declaration for open-gsd/gsd-ship (merged into #2617's branch)"
+        },
+        {
+          "pr": 2626,
+          "mergeSha": "9fffa47d52c4660d84c1446cec73285dd7fa2eaf",
+          "mergedAtUtc": "2026-12-02T07:26:55Z",
+          "mergeSubject": "Merge pull request #2626 from gaia-research/review/meta/dec02-expansions-refresh",
+          "effect": "Search expansions re-keyed to the new ids"
+        }
+      ],
+      "verifiedAtTip": "registry/named/open-gsd/get-shit-done.md: level 4★, TM 169.31; gsd-build/get-shit-done absent",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold037-gsd-migration.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold037-scenarios.json"
+      ],
+      "notes": "RFC #2567 beyond the lineage rule stays open for Yggdrasil V (new work, not this closeout)."
+    },
+    {
+      "id": "HOLD-038",
+      "target": "firecrawl",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-038 · firecrawl (generic, fusion)\nChildren: firecrawl-skills (firecrawl/firecrawl, upstream: path-missing) Team: paired with HOLD-073. Fusion has five prerequisites and one child; compare full scope including setup and literature. Choice: Note: This is fine. Keep as is."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-039",
+      "target": "postgres-best-practices",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-039 · postgres-best-practices (generic, basic)\nChildren: db-repair, postgres-adopt (garrytan/gbrain), supabase-postgres-best-practices Team: paired with HOLD-074. Three children span schema and security beyond optimization. Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-040",
+      "target": "supabase",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-040 · supabase (generic, basic)\nTeam: paired with HOLD-075. One child, insufficient alone to establish transferable scope. Choice: Note: This is fine."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-041",
+      "target": "react-performance-optimization",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-041 · react-performance-optimization (generic, basic)\nChild: vercel-react-best-practices (vercel-labs/agent-skills) Team: paired with HOLD-076. Compare React performance scope with performance-tuning. Choice: Note: This is fine."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-042",
+      "target": "google-workspace-automation",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-042 · google-workspace-automation (generic, basic)\nChild: google-loops (garrytan/gbrain) Team: compare the meaning with adjacent nodes, not merely the brand token. Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-043",
+      "target": "mattpocock-misc",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-043 · mattpocock-misc (generic, fusion)\nTeam: paired with HOLD-077. Declared Fusion inside basic/ with guardrails, refactor-code and skill-authoring; misc does not establish a workflow. Choice: Note: This is a suite that is merely a folder of skills. Keep. Suite doesn't need to be a skill.md."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-044",
+      "target": "transactional-email-resend",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-044 · transactional-email-resend (generic, basic)\nChild: resend-conference-emails-carefully-with-smtp (favorchurch/favor-skills) Team: the canonical description uses resend as a verb (ticket/confirmation); vendor coupling is unproved. Choice: Note: Keep."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-045",
+      "target": "x-twitter-automation",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-045 · x-twitter-automation (generic, fusion)\nTeam: includes approval-gated writes, not only retrieval. Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-046",
+      "target": "agent-reach",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-046 · agent-reach (generic, basic)\nChild: agent-reach (Panniantong/Agent-Reach, ★115480), 4★ under #2524 custody Team: compare with competing HOLD-070, including read/write scope. Choice: Note: Keep."
+        }
+      ],
+      "notes": "Keep as is; no change."
+    },
+    {
+      "id": "HOLD-047",
+      "target": "framework-upgrade",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-047 · framework-upgrade\nNow: Derived Champion garrytan/gbrain-upgrade (2★, TM 49.90, tied Origin with heygen-com/remotion-to-hyperframes) vs laravel/upgrade-laravel-v13 (1★, TM 159.24, Grade A, installable: false, frozen) Proposed: retain derived Champion and Origin; investigate the missing Laravel install link without calibration. Options: prepare_individual_dossiers — Investigate Laravel install link · defer_review — Defer pending case-specific review Choice: Note: What is Champion? I only know Origin. Do not use the term champion if not ratified in lexicon. Otherwise, depends on laravel. If laravel is frozen at 4 star, it is the origin. Otherwise, these are support skills. Support skills cannot have origin. Set as rule now if you haven't already, and set as support skills if you havent' yet."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder rulings (verbatim) — 2026-11-30 03:22 PST",
+          "recordedAt": "2026-11-30 03:22 PST",
+          "verbatim": "HOLD-047: support skill is a thing! Please find. It dropped during Ygg IV. Make sure its documented and we have no cli gaps--approved in the updates."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#support-skills",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "unranked",
+            "note": "Support skills hold no ranks, but requires a skill that it supports. Otherwise, remove the skill entirely"
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#champion",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "retire",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-support-plan.json#plan",
+          "recordedAt": "2026-12-01 ~16:55 PST",
+          "verbatim": {
+            "choice": "option-a",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-support-plan.json#q-a",
+          "recordedAt": "2026-12-01 ~16:55 PST",
+          "verbatim": {
+            "choice": "remove",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-support-plan.json#q-b",
+          "recordedAt": "2026-12-01 ~16:55 PST",
+          "verbatim": {
+            "choice": "support",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-support-plan.json#q-c",
+          "recordedAt": "2026-12-01 ~16:55 PST",
+          "verbatim": {
+            "choice": "this-sprint",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-02-support-candidates.json",
+          "recordedAt": "2026-12-02",
+          "verbatim": {
+            "garrytan/gstack-upgrade": "support",
+            "garrytan/setup-gbrain": "support",
+            "garrytan/sync-gbrain": "support",
+            "garrytan/setup-browser-cookies": "support",
+            "garrytan/setup-deploy": "support",
+            "mattpocock/setup-matt-pocock-skills": "support",
+            "firecrawl/firecrawl-build-onboarding": "support"
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2577,
+          "mergeSha": "2f85bd935349165fc6eac695b1e07bf8fff1e1da",
+          "mergedAtUtc": "2026-12-01T06:19:07Z",
+          "mergeSubject": "Merge pull request #2577 from gaia-research/schema/nov30-support-skill",
+          "effect": "schema: supportSkill mark"
+        },
+        {
+          "pr": 2572,
+          "mergeSha": "b103fc64a4031de05d4e7ea8ae7664c328703d5d",
+          "mergedAtUtc": "2026-12-01T06:30:45Z",
+          "mergeSubject": "Merge pull request #2572 from gaia-research/cli/nov30-origin-eligibility",
+          "effect": "Support skills never hold Origin; CLI mark/list"
+        },
+        {
+          "pr": 2578,
+          "mergeSha": "6fcededfba3abc56fc35246405a8d3c1a66c6660",
+          "mergedAtUtc": "2026-12-01T06:43:44Z",
+          "mergeSubject": "Merge pull request #2578 from gaia-research/infra/nov30-origin-scripts",
+          "effect": "Projections carry the mark"
+        },
+        {
+          "pr": 2579,
+          "mergeSha": "018cc3835ace304ecced0a2a8e69b9a30b6575ad",
+          "mergedAtUtc": "2026-12-01T09:41:01Z",
+          "mergeSubject": "Merge pull request #2579 from gaia-research/review/meta/nov30-origin-regen",
+          "effect": "Regenerated; framework-upgrade Origin vacated (no eligible holder)"
+        },
+        {
+          "pr": 2597,
+          "mergeSha": "6361c62c4e37ecec259008d621a9adc3efb2cdf4",
+          "mergedAtUtc": "2026-12-01T08:18:46Z",
+          "mergeSubject": "Merge pull request #2597 from gaia-research/dev/dec01-retire-champion",
+          "effect": "\"Champion\" retired (founder: retire)"
+        },
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "remotion-dev/remotion-upgrade removed (founder Q-A)"
+        },
+        {
+          "pr": 2603,
+          "mergeSha": "b86da4b5ff9b5ed0055fdce2266628022d58384a",
+          "mergedAtUtc": "2026-12-02T03:03:52Z",
+          "mergeSubject": "Merge pull request #2603 from gaia-research/schema/dec01-support-former-id",
+          "effect": "Option A: unranked support pieces (gaia dev support), formerNamedId"
+        },
+        {
+          "pr": 2609,
+          "mergeSha": "248bdd6668198b3671d0bb90099f0867945c8e6f",
+          "mergedAtUtc": "2026-12-02T03:03:29Z",
+          "mergeSubject": "Merge pull request #2609 from gaia-research/cli/dec01-support-verbs",
+          "effect": "gaia dev support verbs"
+        },
+        {
+          "pr": 2616,
+          "mergeSha": "3292421ecabc2a683502f0141109b84db4426ddc",
+          "mergedAtUtc": "2026-12-02T05:54:51Z",
+          "mergeSubject": "Merge pull request #2616 from gaia-research/cli/dec02-support-migrate-unlocked",
+          "effect": "support migrate retires records still unlocked in a user tree"
+        },
+        {
+          "pr": 2614,
+          "mergeSha": "002a53c4f94ee73ad37d36d4dfd5142d76586f59",
+          "mergedAtUtc": "2026-12-02T05:55:24Z",
+          "mergeSubject": "Merge pull request #2614 from gaia-research/review/meta/dec02-support-migrate",
+          "effect": "All 9 support skills migrated to unranked support pieces"
+        },
+        {
+          "pr": 2619,
+          "mergeSha": "8440c23245e2ec394d6eaf7907fe72e9f81ca6dd",
+          "mergedAtUtc": "2026-12-02T05:55:03Z",
+          "mergeSubject": "Merge pull request #2619 from gaia-research/cli/dec02-retire-support-mark",
+          "effect": "supportSkill mark retired (option A steps 6-7)"
+        },
+        {
+          "pr": 2610,
+          "mergeSha": "e2155efb47a3e6958b8fa7ae23a75535f11b674c",
+          "mergedAtUtc": "2026-12-02T06:13:46Z",
+          "mergeSubject": "Merge pull request #2610 from gaia-research/infra/dec01-support-meta-guard",
+          "effect": "meta-guard covers registry/support/**; CLI reference card (founder approved)"
+        },
+        {
+          "pr": 2623,
+          "mergeSha": "a61d30f969ff7ef5b1b327a7e6b57e71868d823f",
+          "mergedAtUtc": "2026-12-02T07:23:23Z",
+          "mergeSubject": "Merge pull request #2623 from gaia-research/infra/badge-support-retire",
+          "effect": "Badges of the 9 migrated records retired; badges/OG refreshed (founder approved)"
+        },
+        {
+          "pr": 2626,
+          "mergeSha": "9fffa47d52c4660d84c1446cec73285dd7fa2eaf",
+          "mergedAtUtc": "2026-12-02T07:26:55Z",
+          "mergeSubject": "Merge pull request #2626 from gaia-research/review/meta/dec02-expansions-refresh",
+          "effect": "8 orphaned support-piece expansion keys pruned"
+        }
+      ],
+      "verifiedAtTip": "garrytan/gbrain-upgrade, heygen-com/remotion-to-hyperframes, remotion-dev/remotion-upgrade, laravel/upgrade-laravel-v13 absent from registry/named; registry/support/components.json present; holds.json status resolved-by-founder-ruling (da2704b8c)",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold047-framework-upgrade.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/support.html"
+      ]
+    },
+    {
+      "id": "HOLD-048",
+      "target": "langgenius/frontend-code-review",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-048 · langgenius/frontend-code-review\nIdentity: repo langgenius/dify · link HTTP 404 · upstream: deleted Now: 1★ awakened (TM 0.0); #2524 custody. Proposed: investigate the missing path and source identity; preserve custody. Options: research_case — Prepare case-specific evidence and design dossier · defer_case — Defer this case Choice: Note: Deleted, research alternative here; https://github.com/langgenius/dify otherwise freeze."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2570,
+          "mergeSha": "bb152547daa9d8b1bdcb66c8653cc4076a6042e9",
+          "mergedAtUtc": "2026-11-30T06:08:51Z",
+          "mergeSubject": "Merge pull request #2570 from gaia-research/review/meta/nov30-dify-frontend-freeze",
+          "effect": "Frozen at 1★ (no drop-in alternative in langgenius/dify; RADAR instructions excluded by the 2026-11-30 09:06 Lead ruling)"
+        }
+      ],
+      "verifiedAtTip": "in the frozen closure (src/gaia_cli/frozen.py frozenIds); level 1★",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ]
+    },
+    {
+      "id": "HOLD-049",
+      "target": "trailhq/graft → trailhq/trail-code",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-049 · trailhq/graft\nIdentity: real skill graft · repo trailhq/Trail-Code (Graft redirects there) · ★11532 · link HTTP 404 · upstream: repo-renamed, deleted, found-elsewhere Now: 4★ named; recorded link 404; successor equivalence unverified. At 4★, Star Bar investigation; no demotion without verified source. Choice: Note: what its renamed?? rename the same way. research_case"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold049",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "rename",
+            "note": "rename, keep history"
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder messages 2026-12-01 ~17:56–18:00 PST (verbatim)",
+          "recordedAt": "2026-12-01 ~17:56 PST",
+          "verbatim": "simply redirect to the newest install"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder answers 2026-12-01 ~19:15 PST (verbatim, question tool)",
+          "recordedAt": "2026-12-01 ~19:15 PST",
+          "verbatim": "\"Keep fixture link (Recommended)\""
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2607,
+          "mergeSha": "c38395ccd789eecbe5b040f28956f1cd1ea0bf46",
+          "mergedAtUtc": "2026-12-01T12:05:36Z",
+          "mergeSubject": "Merge pull request #2607 from gaia-research/review/meta/dec01-stamps-graft-redirect",
+          "effect": "links.github redirected to the installable test-fixture SKILL.md in trailhq/trail-code; stays 4★"
+        },
+        {
+          "pr": 2600,
+          "mergeSha": "8a74deec11ba184e462143df5d8978bbd4ad56d8",
+          "mergedAtUtc": "2026-12-02T02:53:04Z",
+          "mergeSubject": "Merge pull request #2600 from gaia-research/cli/dec01-rename-namespace",
+          "effect": "Rename CLI"
+        },
+        {
+          "pr": 2620,
+          "mergeSha": "00e0a48cad020ee0822320ebf8809dd9c12d9dbc",
+          "mergedAtUtc": "2026-12-02T06:25:44Z",
+          "mergeSubject": "Merge pull request #2620 from gaia-research/cli/dec02-rename-fidelity",
+          "effect": "Rename keeps history"
+        },
+        {
+          "pr": 2615,
+          "mergeSha": "0bcfde53f6536c9b21707fb36966130d05f0fd71",
+          "mergedAtUtc": "2026-12-02T06:37:11Z",
+          "mergeSubject": "Merge pull request #2615 from gaia-research/review/meta/dec02-graft-trail-code",
+          "effect": "Renamed trailhq/graft → trailhq/trail-code, name kept, history kept"
+        },
+        {
+          "pr": 2626,
+          "mergeSha": "9fffa47d52c4660d84c1446cec73285dd7fa2eaf",
+          "mergedAtUtc": "2026-12-02T07:26:55Z",
+          "mergeSubject": "Merge pull request #2626 from gaia-research/review/meta/dec02-expansions-refresh",
+          "effect": "Search expansions re-keyed"
+        }
+      ],
+      "verifiedAtTip": "registry/named/trailhq/trail-code.md: level 4★, TM 145.16; trailhq/graft absent",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ],
+      "notes": "Founder action outside this repo: Trail-Code#581 embeds badges/_assets/trailhq/graft.svg and needs trail-code.svg (CAMPAIGN.md, #2623 answer)."
+    },
+    {
+      "id": "HOLD-050",
+      "target": "garrytan/cso",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-050 · garrytan/cso\nIdentity: repo garrytan/gstack · ★142846 · link HTTP 404 · upstream: deleted Now: 2★ (suiteRef garrytan/gstack); main path 404; tag v1.91.318.0 path returned 200, identity unverified. Team: precise relink dossier only. Choice: Note: Freeze on last known upstream version at 2star."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2581,
+          "mergeSha": "af303bd79853097115f4a62d4b99dbbc01629520",
+          "mergedAtUtc": "2026-12-01T04:53:22Z",
+          "mergeSubject": "Merge pull request #2581 from gaia-research/review/meta/nov30-clear-cli",
+          "effect": "Frozen at 2★ on the last known upstream version (pinned gstack blob 1bd23303)"
+        },
+        {
+          "pr": 2584,
+          "mergeSha": "fda4145f81fc4a279876b34552b45890d423eb72",
+          "mergedAtUtc": "2026-11-30T08:52:15Z",
+          "mergeSubject": "Merge pull request #2584 from gaia-research/cli/nov30-arbor-behaviour-changed-subjects",
+          "effect": "Arbor exception for the behaviour-changed pinned subject"
+        }
+      ],
+      "verifiedAtTip": "in the frozen closure; level 2★, upstream_deprecated event present"
+    },
+    {
+      "id": "HOLD-051",
+      "target": "mbtiongson1/gaia-wiki-sync",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-051 · mbtiongson1/gaia-wiki-sync\nNow: 1★ named; link 404 (deleted locally in b91e933ba). Retention vs freeze needs your authority. Choice: Note: DELETE from registry. Should not have been curated."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2581,
+          "mergeSha": "af303bd79853097115f4a62d4b99dbbc01629520",
+          "mergedAtUtc": "2026-12-01T04:53:22Z",
+          "mergeSubject": "Merge pull request #2581 from gaia-research/review/meta/nov30-clear-cli",
+          "effect": "Removed from the registry (gaia dev rm)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/mbtiongson1/gaia-wiki-sync.md absent"
+    },
+    {
+      "id": "HOLD-052",
+      "target": "mbtiongson1/gaia-integrity",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-052 · mbtiongson1/gaia-integrity\nNow: 1★ named; link 404 (deleted locally in b91e933ba). Retention vs freeze needs your authority. Choice: Note: Delete as well."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2581,
+          "mergeSha": "af303bd79853097115f4a62d4b99dbbc01629520",
+          "mergedAtUtc": "2026-12-01T04:53:22Z",
+          "mergeSubject": "Merge pull request #2581 from gaia-research/review/meta/nov30-clear-cli",
+          "effect": "Removed from the registry (gaia dev rm)"
+        }
+      ],
+      "verifiedAtTip": "registry/named/mbtiongson1/gaia-integrity.md absent"
+    },
+    {
+      "id": "HOLD-053",
+      "target": "mattpocock/resolving-merge-conflicts",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-053 · mattpocock/resolving-merge-conflicts\nIdentity: repo mattpocock/skills · link HTTP 404 · upstream: deleted Now: 2★ named; moved upstream to docs/engineering/resolving-merge-conflicts.md (200), which does not establish installability. Choice: Note: Freeze. Now a document. Update definition and why it was frozen. 2 star frozen."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2581,
+          "mergeSha": "af303bd79853097115f4a62d4b99dbbc01629520",
+          "mergedAtUtc": "2026-12-01T04:53:22Z",
+          "mergeSubject": "Merge pull request #2581 from gaia-research/review/meta/nov30-clear-cli",
+          "effect": "Frozen at 2★, pinned to last pre-removal blob 153fc1b93, definition updated to an archived upstream reference with the reason"
+        }
+      ],
+      "verifiedAtTip": "in the frozen closure; level 2★; body states why it is frozen"
+    },
+    {
+      "id": "HOLD-054",
+      "target": "gooseworks/browser-automation-notte",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-054 · gooseworks/browser-automation-notte\nIdentity: repo gooseworks-ai/goose-skills · link HTTP 404 · upstream: deleted Now: 1★ awakened; replacement unverified. Choice: Note: research-case. Maybe changed to a CLI for the automation / notte. otherwise, freeze at 1 star."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2571,
+          "mergeSha": "825118791aaacd549fb8c3bb5010770427a51ba0",
+          "mergedAtUtc": "2026-11-30T07:01:50Z",
+          "mergeSubject": "Merge pull request #2571 from gaia-research/review/meta/nov30-notte-freeze",
+          "effect": "Frozen at Named 1★ (card said Awakened; canonical record is Named); no relink to nottelabs"
+        }
+      ],
+      "verifiedAtTip": "in the frozen closure; level 1★",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ]
+    },
+    {
+      "id": "HOLD-055",
+      "target": "huggingface/huggingface-llm-trainer",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-055 · huggingface/huggingface-llm-trainer\nIdentity: repo huggingface/skills · link HTTP 404 · upstream: deleted Now: 1★ named; replacement unverified. Choice: Note: Still up. https://huggingface.co/spaces/hf-skills/llm-trainer"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold055",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "cli-docs-link",
+            "note": ""
+          }
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder answer 2026-12-02 — HOLD-055 Arbor exception (verbatim, question tool) (recorded on docs/november-closeout-campaign at b770ca220; not yet on the integration branch at sourceCommit)",
+          "recordedAt": "2026-12-02",
+          "verbatim": "\"Accept the exception (Recommended)\": \"Merge #2630 as is. The old guidance stays in history, marked behaviour-changed. A new declaration adds little, because the record is now registry-only and can't be installed.\""
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2596,
+          "mergeSha": "d6fd52af3141a50d2ad1a913940bf5ae7a0f449d",
+          "mergedAtUtc": "2026-12-02T02:29:50Z",
+          "mergeSubject": "Merge pull request #2596 from gaia-research/cli/dec01-docs-link",
+          "effect": "CLI half: gaia dev update-named --docs-link (closes #2593)"
+        },
+        {
+          "pr": 2630,
+          "mergeSha": "4f4bd90d2ec0ed684af73792ef316ec9596377a6",
+          "mergedAtUtc": "2026-12-02T09:15:39Z",
+          "mergeSubject": "Merge pull request #2630 from gaia-research/review/meta/nov-hold055-hf-llm-trainer",
+          "effect": "Data step: update-named --installable false --docs-link <pinned Space SKILL.md>; dead links.github dropped by the CLI; level 1★, TM 0.0, grade ungraded unchanged; Arbor pin marked behaviour-changed (founder-accepted exception)"
+        }
+      ],
+      "verifiedAtTip": "links.docs = https://huggingface.co/spaces/hf-skills/llm-trainer/blob/020f3b46f46f3c8bb4a534ee33076a0b942cbd56/SKILL.md, no links.github, installable: false; level 1★, TM 0.0; not frozen",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ]
+    },
+    {
+      "id": "HOLD-056",
+      "target": "browser-use/browser-harness",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2545,
+          "mergeSha": "49f07ec08bdd8b1eaa5dd67accc1a22d23994ed5",
+          "mergedAtUtc": "2026-11-27T21:04:06Z",
+          "mergeSubject": "Merge pull request #2545: November Meta zero-delta evidence fixes and 10 timeline repairs",
+          "effect": "Removed via CLI --index 1 in PR #2545 (49f07ec08) with verified 0.00 TM / grade / level delta (118.59 A / 4★)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2545); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-057",
+      "target": "mattpocock/tdd",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2545,
+          "mergeSha": "49f07ec08bdd8b1eaa5dd67accc1a22d23994ed5",
+          "mergedAtUtc": "2026-11-27T21:04:06Z",
+          "mergeSubject": "Merge pull request #2545: November Meta zero-delta evidence fixes and 10 timeline repairs",
+          "effect": "Removed via CLI --index 0 in PR #2545 (49f07ec08) with verified 0.00 TM / grade / level delta (50.00 B / 3★)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2545); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-058",
+      "target": "zhaoxuya520/reverse-skill",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-058 · zhaoxuya520/reverse-skill\nIdentity: real skill reverse-skill-router · repo zhaoxuya520/reverse-skill · ★45356 · upstream: skill-renamed Now: 4★ named (calibrated 2★→4★ in PR #2524), 51-char placeholder body. Proposed: check documentation and upstream source; no rank conclusion from body length. Options: prepare_individual_dossiers — Check documentation and upstream source · defer_review — Defer pending case-specific review Choice: Note: prepare_individual_dossiers - I still see it here https://github.com/zhaoxuya520/reverse-skill"
+        }
+      ],
+      "verifiedAtTip": "level 4★, TM 127.37",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ],
+      "notes": "prepare_individual_dossiers: the recorded root SKILL.md exists and names itself reverse-skill-router; no removal evidence; custody kept, no write."
+    },
+    {
+      "id": "HOLD-059",
+      "target": "gaiabot/gaia-triage",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): gaiabot/gaia-triage non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: e599302e8ef7fd2a0c5dfdef56dfc800803a521c7a39cead3b2d833cd35eccb3, timeline 2026-11-24T10:28:24Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-060",
+      "target": "langgenius/backend-code-review",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): langgenius/backend-code-review non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 5df6133d3ac08d61a94ff20cc7bd6555df4f759fa94d66ed842616048ca00268, timeline 2026-11-24T10:28:29Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-061",
+      "target": "langgenius/e2e-cucumber-playwright",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): langgenius/e2e-cucumber-playwright non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 7fe78ef33962195e30428ae965d7deabfceb5863a00497be57fe338800ed6127, timeline 2026-11-24T10:28:34Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-062",
+      "target": "langgenius/frontend-testing",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): langgenius/frontend-testing non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: c267646fac30b782c9d05df56e827c02005811fd4892511b0adcbf2517566d68, timeline 2026-11-24T10:28:44Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-063",
+      "target": "sickn33/ai-dev-jobs-mcp",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): sickn33/ai-dev-jobs-mcp non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 83c348a9158922f11db88f5c8d614ee0c99c51c1fa6c8865444d16db3714fd3c, timeline 2026-11-24T10:28:49Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-064",
+      "target": "sickn33/mcp-builder",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): sickn33/mcp-builder non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: b5e93ed0805696ae74354178570d53680e74eb6137b0571a4f0996a0f7b8e808, timeline 2026-11-24T10:28:54Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-065",
+      "target": "sickn33/n8n-mcp-tools-expert",
+      "disposition": "executed",
+      "founderRulings": [],
+      "execution": [
+        {
+          "pr": 2524,
+          "mergeSha": "ab18be4d4e29c4072049a7d6fa4302c419322b0b",
+          "mergedAtUtc": "2026-11-27T20:23:56Z",
+          "mergeSubject": "Merge pull request #2524: Steward continuation (Waves 2A–2D) into November Meta integration",
+          "effect": "Resolved in PR #2524 (ab18be4d4): sickn33/n8n-mcp-tools-expert non-frozen TM stamp refreshed on disk (level: 1★, status: awakened, updatedAt: '2026-11-24', TM: 0.0, grade: ungraded, trustMagnitudeInputHash: 86b144c0474d812e82a326c5822c3a4dc3dfe486d888a7faaa01fb6a4c7e50ef, timeline 2026-11-24T10:28:59Z recalibrate_trust_magnitude; trust_appraise.py confirms ungraded)."
+        }
+      ],
+      "notes": "Resolved before the 2026-11-30 founder packet (holds.json status resolved-by-pr2524); not a card on the phone doc, so no founder ruling was needed or given."
+    },
+    {
+      "id": "HOLD-066",
+      "target": "issue #2261 verified-contributor intake",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-066 · issue #2261 verified-contributor intake\nNow: 46 awakened records on disk (35 google-deepmind, 5 langgenius, 3 sickn33, 1 gaiabot, 1 pexp13, 1 xquik-dev) + open intake backlog. Preserves L4 gaia dev ratify. Choice: Note: Clarify please. I don't get the foudner decision required. defer_case"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold066",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "page",
+            "note": ""
+          }
+        }
+      ],
+      "founderGate": "The 46 Awakened records go on the next L4 page, not this closeout; #2261 closes with the epic (founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder ruling 2026-12-01 ~15:05 PST — December 1 packet answers (verbatim))."
+    },
+    {
+      "id": "HOLD-067",
+      "target": "issue #2263 suite cap audit",
+      "disposition": "no-op",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-067 · issue #2263 suite cap audit\nNow: META §2.1a cap 49.9 TM active; 292 suiteRef skills (21 frozen, 271 not); 128 components at the 49.9 cap. Raising to 50.0 would affect 128. Choice: Note: Answer: keep 49.9."
+        }
+      ],
+      "notes": "Keep the 49.9 cap; no change."
+    },
+    {
+      "id": "HOLD-068",
+      "target": "issue #2276 garrytan suite breadth pruning",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-068 · issue #2276 garrytan suite breadth pruning\nNow: 117 garrytan/* skills across 61 generic buckets (30 multi-sibling; 70 placeholder stubs; 69 gbrain, 46 gstack). Choice: Note: Heavy. Might need its own founder decision docs. Low priority, do the others first. defer, but do so at the end."
+        }
+      ],
+      "founderGate": "Deferred to the end and its own founder document; the Dec 1 HOLD-068 page carried no choices, so it stays held.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/dec01-packet/hold068.html"
+      ]
+    },
+    {
+      "id": "HOLD-069",
+      "target": "visual-design-quality-loop",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-069 · visual-design-quality-loop\nNo fused generic for design-generation + ui-audit + ux-audit. Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-070",
+      "target": "multi-platform-agent-research",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-070 · multi-platform-agent-research\nNo fused generic for web-search + web-scrape + browser-control + x-twitter-automation. Compare with HOLD-046 agent-reach (4★). Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-071",
+      "target": "automated-pr-quality-gate",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-071 · automated-pr-quality-gate\nNo fused generic for code-review-pipeline + automated-testing + e2e-testing + security-audit. Compare against pr-lifecycle-orchestration. Choice: Note:research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-072",
+      "target": "scientific-target-discovery",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-072 · scientific-target-discovery\nNo fused generic for genomic + proteomic + clinical + scientific-literature retrieval. Compare against computational-biology-workflows. Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-073",
+      "target": "agentic-web-extraction",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-073 · agentic-web-extraction (pair of HOLD-038 firecrawl)\nChoice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-074",
+      "target": "relational-database-optimization",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-074 · relational-database-optimization (pair of HOLD-039 postgres-best-practices)\nChoice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-075",
+      "target": "managed-baas-platform",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-075 · managed-baas-platform (pair of HOLD-040 supabase)\nChoice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-076",
+      "target": "component-ui-performance",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-076 · component-ui-performance (pair of HOLD-041 react-performance-optimization)\nChoice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-077",
+      "target": "developer-workflow-utilities",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-077 · developer-workflow-utilities (pair of HOLD-043 mattpocock-misc)\nChoice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; any Basic/Fusion creation, migration or ratification needs L4 review (META §§1.2, 2.1a; GOVERNANCE §2), which has not happened. The hold stays open.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-topology-research.md"
+      ]
+    },
+    {
+      "id": "HOLD-078",
+      "target": ".github/workflows/pr-guards.yml",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-078 · .github/workflows/pr-guards.yml\nEscalated (attempt 1, mechanical reject against Wave 2C #2405 baseline). Choice: Note: defer_case"
+        }
+      ],
+      "founderGate": "defer_case: held; Steward runner steps dropped by the founder 2026-11-28; any replay needs fresh evidence and separate governance."
+    },
+    {
+      "id": "HOLD-079",
+      "target": ".github/workflows/og-png-regen.yml",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-079 · .github/workflows/og-png-regen.yml\nEscalated (attempt 2, attributionFailed after PR census TTL expiry). Choice: Note: research_case - PRIORITIZE. og pngs are VERY important."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#pr2573",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "approve",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2573,
+          "mergeSha": "56d990d9dadfd4aa6ca1fa2ce4be66c3869f0793",
+          "mergedAtUtc": "2026-12-01T07:18:17Z",
+          "mergeSubject": "Merge pull request #2573 from gaia-research/infra/nov30-og-png-parity",
+          "effect": "OG PNG parity checked without writing to main; PNGs rendered on feature branches"
+        }
+      ],
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold079-og-png-regen.md"
+      ]
+    },
+    {
+      "id": "HOLD-080",
+      "target": ".github/workflows/meta-guard.yml",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-080 · .github/workflows/meta-guard.yml\nEscalated (attempt 2, Terra: apex-gate has no history and uses mutable tags checkout@v4 / setup-python@v5). Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; the timeout/action-pinning question stays with the Lead and Steward governance; no PR authorized.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold080-082-steward.md"
+      ]
+    },
+    {
+      "id": "HOLD-081",
+      "target": "SecretScanSensor (52 historical credential_leak findings)",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-081 · SecretScanSensor (52 historical credential_leak findings)\nNow: 52 findings (39 in docs/agents/security/2283-dispositions.json + 13 newer), not reaudited; founder-only custody; no credential content here. Options: research_case — Prepare case-specific evidence and design dossier · defer_case — Defer this case Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; founder-only custody preserved; dispositions need source-bound verification under steward-credential-reconciliation-2283.",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold080-082-steward.md"
+      ]
+    },
+    {
+      "id": "HOLD-082",
+      "target": "Wave 2B held rank governance and exceptional cases",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-082 · Wave 2B held rank governance and exceptional cases\nNow: 0 1★ demotions executed; held 50.0→49.9 TM stamps; 5 frozen recomputation-only + 16 held stale stamps; preflight-refused candidates; gaiabot/repo-docs-before-pr non-skill ruling preserved. Proposed: keep Steward custody and held ranks pending individual WHY dossiers and lost-link reconciliation. Options: prepare_individual_dossiers — Prepare individual WHY and evidence dossiers · defer_review — Defer pending case-specific review Choice: Note: prepare_individual_dossiers, do not touch any frozen skills even if they \"need\" recomputation. DELETE gaiabot, not a skill. That was one of my tests"
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/founder-choices-2026-12-01-packet.json#hold082",
+          "recordedAt": "2026-12-01 ~15:05 PST (CAMPAIGN.md, Founder ruling 2026-12-01 ~15:05 PST)",
+          "verbatim": {
+            "choice": "remove-triage",
+            "note": ""
+          }
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2602,
+          "mergeSha": "235d0cc8fa6ec223a5dc8a40cb134ac9769ddd31",
+          "mergedAtUtc": "2026-12-01T11:01:34Z",
+          "mergeSubject": "Merge pull request #2602 from gaia-research/review/meta/dec01-packet-dispositions",
+          "effect": "gaiabot/gaia-triage removed (founder: remove-triage); Arbor history replays it as canonical \"missing\""
+        }
+      ],
+      "verifiedAtTip": "gaiabot/gaia-triage and gaiabot/repo-docs-before-pr absent (the latter removed earlier in 58ce323de, 2026-11-07, an ancestor of the tip)",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold080-082-steward.md"
+      ],
+      "notes": "The per-skill WHY dossiers for the held 50.0→49.9 stamps and the 16 stale stamps were not written as separate files; frozen recomputation items untouched per the note. The 7 non-frozen hash-only stamps were refreshed in #2607."
+    },
+    {
+      "id": "HOLD-083",
+      "target": "Issue #1996 (heygen-com/hyperframes-studio)",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-083 · Issue #1996 (heygen-com/hyperframes-studio)\nNow: OPEN child of closed umbrella #1823; upstream skills/hyperframes-studio/SKILL.md returned 404 (~2026-11-27 21:56Z). Path observation is not removal proof. Options: research_case — Prepare case-specific evidence and design dossier · defer_case — Defer this case Choice: research_case Note: most likely renamed. Check https://github.com/heygen-com/hyperframes/tree/main/skills "
+        }
+      ],
+      "founderGate": "research_case dossier delivered: no standalone Studio SKILL.md upstream; guidance lives in skills/hyperframes/SKILL.md. Recommendation is a consolidation note on #1996; closing #1996 needs an explicit founder ruling (holds.json).",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ]
+    },
+    {
+      "id": "HOLD-084",
+      "target": "ruvnet/dual-mode",
+      "disposition": "founder-gated",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-084 · ruvnet/dual-mode\nIdentity: repo ruvnet/ruflo · upstream: link-too-broad Now: 2★ named (TM 36.00 C); 3 timeline placeholders, incl. 2026-07-20 rank_up 3★→4★ paired with 2026-06-20 (a month earlier). No batch supersede. Options: research_case — Prepare case-specific evidence and design dossier · defer_case — Defer this case Choice: Note: research_case"
+        }
+      ],
+      "founderGate": "research_case dossier delivered; three timeline matches have date-order gaps; supersession needs a dedicated proposal and review.",
+      "verifiedAtTip": "level 2★, TM 36.0",
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-relinks.md"
+      ]
+    },
+    {
+      "id": "HOLD-085",
+      "target": "50 named-skill badge ranks disagree with the published index (47 already present on main; 3 present in the October snapshot, including two IDs also mismatched currently). This is a count comparison, not a claim that most mismatches predate November.",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder rulings (verbatim) — 2026-11-28 08:55 PST",
+          "recordedAt": "2026-11-28 08:55 PST",
+          "verbatim": "Good idea to check badges as well for discrepancies, possibly with a simple sonnet just to finish right away (again, public facing so I ld rather expedite)"
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2558,
+          "mergeSha": "340ec39db71c98d78b2109b048713abe7796fe8d",
+          "mergedAtUtc": "2026-11-28T01:07:06Z",
+          "mergeSubject": "Merge pull request #2558: refresh badge ranks to the published index (November closeout)",
+          "enteredIntegrationVia": {
+            "mergeSha": "d97750c3ac5c812d45feba7ee1118e0a1e6e7587",
+            "subject": "Merge main into dev/november-2026-meta (share cards #2559, badges #2558, nav #2560)"
+          },
+          "effect": "Badge ranks refreshed to the published index"
+        },
+        {
+          "pr": 2623,
+          "mergeSha": "a61d30f969ff7ef5b1b327a7e6b57e71868d823f",
+          "mergedAtUtc": "2026-12-02T07:23:23Z",
+          "mergeSubject": "Merge pull request #2623 from gaia-research/infra/badge-support-retire",
+          "effect": "Final November badge and OG pass (founder approved 2026-12-02)"
+        }
+      ],
+      "notes": "Not a phone-doc card (resolved by founder ruling before 2026-11-30)."
+    },
+    {
+      "id": "HOLD-086",
+      "target": "src/gaia_cli/origin.py + META.md §4.1",
+      "disposition": "executed",
+      "founderRulings": [
+        {
+          "source": "founder/handovers/2026-11-november-closeout/FOUNDER_DECISIONS_2026-11-30.md",
+          "recordedAt": "2026-11-30 ~03:10 PST (Lead's reading: CAMPAIGN.md, Founder rulings (verbatim), entry 2026-11-30)",
+          "cardVerbatim": "HOLD-086 · src/gaia_cli/origin.py + META.md §4.1\nNow: META §4.1 and the code disagree on whether awakened records compete for Origin (both from 80150fff8). 38 awakened holder rows across 14 buckets, none with a named contender. Neither option displaces a named skill. Options: A — Follow META §4.1: drop awakened from CONTENDER_STATUSES and regenerate (14 buckets lose a redacted Origin) · B — Keep the code: amend META §4.1 so awakened records compete (published redacted) · defer — Defer Choice: BNote: hmmm this supersedes most 1 star choices. Make sure to listen: you cannot. name \"origin\" something that is 1 star since they are \"redacted\" (meaning it is \"not yet named\" so it cannot be origin)."
+        },
+        {
+          "source": "founder/handovers/2026-11-november-closeout/CAMPAIGN.md § Founder rulings (verbatim) — 2026-11-30 03:22 PST",
+          "recordedAt": "2026-11-30 03:22 PST",
+          "verbatim": "Yep HOLD-086 need that in code and meta."
+        }
+      ],
+      "execution": [
+        {
+          "pr": 2572,
+          "mergeSha": "b103fc64a4031de05d4e7ea8ae7664c328703d5d",
+          "mergedAtUtc": "2026-12-01T06:30:45Z",
+          "mergeSubject": "Merge pull request #2572 from gaia-research/cli/nov30-origin-eligibility",
+          "effect": "Origin requires published Named 2★+ (META §4.1 + origin.py)"
+        },
+        {
+          "pr": 2578,
+          "mergeSha": "6fcededfba3abc56fc35246405a8d3c1a66c6660",
+          "mergedAtUtc": "2026-12-01T06:43:44Z",
+          "mergeSubject": "Merge pull request #2578 from gaia-research/infra/nov30-origin-scripts",
+          "effect": "Scripts/API project eligibility"
+        },
+        {
+          "pr": 2588,
+          "mergeSha": "19d01abc488b7185c82e75581513a0433fad411c",
+          "mergedAtUtc": "2026-12-01T07:17:51Z",
+          "mergeSubject": "Merge pull request #2588 from gaia-research/dev/dec01-sprint-followthrough",
+          "effect": "Docs and agent skills drop \"no star floor\""
+        },
+        {
+          "pr": 2579,
+          "mergeSha": "018cc3835ace304ecced0a2a8e69b9a30b6575ad",
+          "mergedAtUtc": "2026-12-01T09:41:01Z",
+          "mergeSubject": "Merge pull request #2579 from gaia-research/review/meta/nov30-origin-regen",
+          "effect": "Regenerated: 45 buckets vacated"
+        }
+      ],
+      "dossiers": [
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold086-skill-delta.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold086-terra-56f97efd0.md",
+        "founder/reports/november-closeout-2026-11/meta/dossiers/p2-meta-hold086-terra-d77304036.md"
+      ]
+    }
+  ]
+}
