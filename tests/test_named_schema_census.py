@@ -6,7 +6,6 @@ The schema's only id exception is the frozen record Manavarya09/design-extract
 
 import datetime
 import json
-import re
 from pathlib import Path
 
 import jsonschema
