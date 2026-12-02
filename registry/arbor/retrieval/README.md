@@ -145,3 +145,33 @@ were reviewed against the current description (X/Twitter search, reply reading,
 user lookup, monitoring, follower export and approval-gated write actions) and
 kept. `mattpocock/resolving-merge-conflicts` is frozen and stays stale. `plan`
 reports corpus 477, current 393, missing 83, stale 1, orphaned 0.
+
+**Re-key and prune, 2026-12-02 (founder ruling, November closeout).** Founder
+ruling, recorded in `founder/handovers/2026-11-november-closeout/CAMPAIGN.md`:
+"This sprint: re-key the 7 renamed skills' existing phrases to their new ids and
+fingerprints (the phrases themselves unchanged) and prune the 8 orphans". The
+same command (Skill Heaven `cc8888d5` `filter-expansions.ts --rank-cutoff none`,
+run with `tsx@4.23.1`, `named-projection.json` replaced by the Tree's fresh
+`generateNamedIndex.py` candidate under the original snapshot header) was run
+with `--in` pointing at a scratch copy of `expansions.raw.jsonl` in which only
+the seven renamed IDs were rewritten to their new IDs; every phrase is
+byte-identical. Its output was taken except for one row:
+
+- Re-keyed, `expandedFrom` stamped by the tool for the new record:
+  `trailhq/graft` → `trailhq/trail-code` (`sha256:e699a00cec66` →
+  `sha256:6036204ee715`), and `gsd-build/{get-shit-done, gsd-discuss-phase,
+  gsd-execute-phase, gsd-plan-phase, gsd-ship, gsd-verify-work}` →
+  `open-gsd/…` with the same slugs. 47 phrases move unchanged.
+- Pruned, because their named records were support-migrated away (the filter
+  skips every unknown ID): `firecrawl/firecrawl-build-onboarding`,
+  `garrytan/{gstack-upgrade, setup-browser-cookies, setup-deploy, setup-gbrain,
+  sync-gbrain}`, `heygen-com/remotion-to-hyperframes` and
+  `mattpocock/setup-matt-pocock-skills` (57 phrases). `garrytan/gbrain-upgrade`
+  never had an expansion row.
+- `mattpocock/resolving-merge-conflicts` is frozen; the tool's re-stamp of it
+  was not taken and the row stays stale.
+
+`expansions.raw.jsonl` is unchanged: it stays the unfiltered generator record
+under the original IDs. `expansions.json` now holds 386 skills and 2,733
+phrases. `plan` reports corpus 468, current 385, missing 82, stale 1,
+orphaned 0.
