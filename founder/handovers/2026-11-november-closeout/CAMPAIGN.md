@@ -1477,3 +1477,17 @@ Keep `main` frozen until the v10.0.0 release PR is merged. Then: confirm the mer
 | Site failover method (kept as a standby) | `founder/SITE_FAILOVER_RUNBOOK.md` |
 | November Meta report (preview only, not published) | <<LEAD: report source path and publication state>> |
 | Changelog | `CHANGELOG.md`, entry `[10.0.0]`, written as a proposal on the integration branch; its date and version stay provisional until the release is approved |
+
+## Founder message 2026-12-02 ~22:05 PST — design gate approved, merge pre-stamped (verbatim)
+
+Recorded before acting. Sent in the Lead session while Phases A to C were still running. At that moment: the Meta report was open as draft PR #2639 (founder-gated, with its preview), the installer fixes were open as PR #2640, and the integration PR #2556 was still at `8c271ab57`.
+
+> Approved the design gate. Founder gate merge also pre-stamped (once you finish). Finish strong. Continue end to end.
+
+**Lead reading.**
+
+- **Design gate.** The founder-gated Meta report PR #2639 (a new public page, the homepage's featured report) is approved. The Lead merges it into the integration branch once its CI is green.
+- **Merge gate.** The founder has authorized the merge of #2556 in advance, on one condition: the Lead finishes first. "Finished" means Phases A to C as the mission of 2026-12-02 defines them: every fix and record landed on the integration branch, the delta after `8c271ab57` independently verified, CI green on the exact head, no unresolved critical finding, and the readiness packet written against that head. The packet is still produced and kept as the record of what was merged.
+- **What the pre-stamp does not cover.** It does not waive a blocker. If the delta verification or CI finds something critical that the Lead cannot resolve inside the sprint, the Lead stops and reports instead of merging. It does not execute any of the 20 founder-gated holds, and it does not extend to anything outside this closeout.
+- **After the merge.** "Continue end to end" is read as Phase D of the mission: the release the founder already ruled on ("do a Major release using the canonical skill /gaia-release complete with changelog and pypi publishing", recorded above), production verification, EPIC reconciliation and proof-of-work, archive and cost finalization.
+- **How the merge is made.** A merge commit (never squash or rebase), pinned to the verified head with `--match-head-commit`, with the conventional message that classifies the release as a major. No auto-merge is enabled.
