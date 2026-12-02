@@ -15,14 +15,25 @@ Options:
   --source PATH       Markdown source file (required for report type)
   --chart PATH        JSON chart-data file relative to docs/meta/reports/
                         (report type only; triggers Chart.js section)
-  --hero / --no-hero  Force or suppress hero-audit-btn update
-                        (default: auto-update for report type)
+  --hero / --no-hero  Legacy hero-audit-btn zone. Only patched on a page that
+                        still carries the gaia-hero-post markers; the
+                        redesigned homepage has none (its hero is rendered
+                        from posts.json), so the flag is accepted and does
+                        nothing there.
+
+After posts.json is written, the pages that list posts are refreshed by the
+atlas prerender (node scripts/atlas/prerender.mjs), the same step
+`gaia dev docs` runs. Node is required; without it the post is still saved and
+the script exits 1 telling you to run `gaia dev docs`.
 """
 
 import argparse
 import html
+import importlib.util
 import json
 import re
+import shutil
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -33,6 +44,7 @@ POSTS_FILE = ROOT / "docs" / "meta" / "posts.json"
 INDEX_FILE = ROOT / "docs" / "index.html"
 META_FILE = ROOT / "docs" / "meta.html"
 REPORTS_DIR = ROOT / "docs" / "meta" / "reports"
+PRERENDER_SCRIPT = ROOT / "scripts" / "atlas" / "prerender.mjs"
 
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
@@ -103,6 +115,81 @@ def save_posts(posts: list) -> None:
     print(f"  [ok] Updated {POSTS_FILE.relative_to(ROOT)}")
 
 
+class PrerenderError(RuntimeError):
+    """The page prerender could not run; posts.json is already saved."""
+
+
+def isPrerendered(content: str) -> bool:
+    """True when a page is rendered by the atlas prerender (it carries its markers)."""
+    return "<!-- gaia:atlas-start" in content
+
+
+def runPrerender(extraArgs: list[str]) -> subprocess.CompletedProcess:
+    node = shutil.which("node")
+    if not node:
+        raise PrerenderError(
+            "Node.js not found, so the pages that list posts were not refreshed. "
+            "The post and posts.json are saved; install Node and run `gaia dev docs`."
+        )
+    res = subprocess.run(
+        [node, str(PRERENDER_SCRIPT)] + extraArgs,
+        cwd=ROOT, capture_output=True, text=True, check=False,
+        encoding="utf-8", errors="replace",
+    )
+    if res.returncode not in (0, 1):
+        detail = (res.stderr or res.stdout).strip()
+        raise PrerenderError(
+            "atlas prerender failed"
+            + (f": {detail}" if detail else "")
+            + ". The post and posts.json are saved; fix it and run `gaia dev docs`."
+        )
+    return res
+
+
+def refreshPages() -> list[str]:
+    """Re-render the prerendered pages from posts.json; return the pages that changed.
+
+    Runs the same prerender as scripts/build_docs.py (build_atlas_pages). A
+    --check pass first names the stale pages, then the write pass refreshes them.
+    """
+    stale = [
+        line.split()[1]
+        for line in runPrerender(["--check"]).stdout.splitlines()
+        if line.startswith("diff ")
+    ]
+    if stale:
+        runPrerender([])
+    print(
+        f"  [ok] Refreshed {len(stale)} prerendered page(s)"
+        + (f": {', '.join(stale)}" if stale else " (already current)")
+    )
+    return stale
+
+
+def injectStructuredData(pages: list[Path]) -> list[str]:
+    """Add or refresh the JSON-LD block on the given docs pages; return those that changed.
+
+    Uses the same injector as scripts/build_docs.py (build_jsonld), limited to the
+    pages this post wrote or refreshed, so a new report never ships without its
+    structured data (tests/test_seo.py, `build_docs.py --check`).
+    """
+    spec = importlib.util.spec_from_file_location(
+        "injectJsonLd", Path(__file__).resolve().parent / "injectJsonLd.py"
+    )
+    injector = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(injector)
+    injector.DOCS_DIR = ROOT / "docs"
+    changed = []
+    for page in pages:
+        if page.is_file() and injector.inject_file(page, check=False):
+            changed.append(page.relative_to(ROOT).as_posix())
+    print(
+        f"  [ok] JSON-LD refreshed on {len(changed)} page(s)"
+        + (f": {', '.join(changed)}" if changed else " (already current)")
+    )
+    return changed
+
+
 # ---------------------------------------------------------------------------
 # index.html patching
 # ---------------------------------------------------------------------------
@@ -142,7 +229,7 @@ def patch_index(posts: list, hero_url: str | None, hero_label: str | None) -> No
     )
     if n:
         print("  [ok] Patched path-meta-queue in index.html")
-    else:
+    elif not isPrerendered(content):
         print("  [warn] gaia-posts markers not found in index.html -- skipping queue patch")
 
     # --- hero-audit-btn ---
@@ -170,7 +257,7 @@ def patch_index(posts: list, hero_url: str | None, hero_label: str | None) -> No
         )
         if n:
             print("  [ok] Patched hero-audit-btn in index.html")
-        else:
+        elif not isPrerendered(content):
             print("  [warn] gaia-hero-post markers not found in index.html -- skipping hero patch")
 
     INDEX_FILE.write_text(content, encoding="utf-8")
@@ -225,7 +312,7 @@ def patch_meta_html(posts: list) -> None:
     )
     if n:
         print("  [ok] Patched meta-report cards in meta.html")
-    else:
+    elif not isPrerendered(html_content):
         print("  [warn] gaia-meta-cards markers not found in meta.html -- skipping")
     META_FILE.write_text(html_content, encoding="utf-8")
 
@@ -1113,9 +1200,10 @@ def main() -> None:
     parser.add_argument("--chart", metavar="PATH", help="Chart JSON file path relative to reports/ dir")
     hero_grp = parser.add_mutually_exclusive_group()
     hero_grp.add_argument("--hero", action="store_true", default=None,
-                          help="Update hero-audit-btn to this post")
+                          help="Legacy: update the hero-audit-btn zone, only on a page that still "
+                               "has gaia-hero-post markers (the redesigned homepage has none; no-op there)")
     hero_grp.add_argument("--no-hero", dest="hero", action="store_false",
-                          help="Skip hero-audit-btn update")
+                          help="Legacy: skip the hero-audit-btn zone update (accepted; no-op on the redesigned homepage)")
     args = parser.parse_args()
 
     print(f"\n> Creating {args.type} post: {args.title!r}")
@@ -1143,6 +1231,16 @@ def main() -> None:
 
     patch_index(posts, hero_url=hero_url, hero_label=hero_label)
     patch_meta_html(posts)
+    try:
+        stale = refreshPages()
+    except PrerenderError as err:
+        print(f"  [error] {err}", file=sys.stderr)
+        sys.exit(1)
+    pages = [ROOT / rel for rel in stale]
+    url = post.get("url", "")
+    if url.endswith(".html") and not url.startswith(("http://", "https://")):
+        pages.insert(0, ROOT / "docs" / url)
+    injectStructuredData(pages)
     print(f"\n[done] Post id: {post['id']}\n")
 
 

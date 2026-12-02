@@ -463,8 +463,8 @@ Thank you to everyone who has expanded the registry <3 You are the best!
 | [@k-dense-ai](https://github.com/k-dense-ai) | 10 — deepchem, pymc, pytorch-lightning, qiskit, rdkit, and 5 others |
 | [@favorchurch](https://github.com/favorchurch) | 9 — attendees, count-checkin-by-church, export-attendees, financial-assistance, resend-conference-emails-carefully-with-smtp, and 4 others |
 | [@huggingface](https://github.com/huggingface) | 6 — hf-cli, huggingface-datasets, huggingface-llm-trainer, huggingface-papers, huggingface-vision-trainer, and 1 other |
-| [@gsd-build](https://github.com/gsd-build) | 6 — discuss-phase, execute-phase, get-shit-done, plan-phase, ship, and 1 other |
-| [@firecrawl](https://github.com/firecrawl) | 6 — firecrawl-build-interact, firecrawl-build-onboarding, firecrawl-build-scrape, firecrawl-build-search, firecrawl-research-index, and 1 other |
+| [@open-gsd](https://github.com/open-gsd) | 6 — discuss-phase, execute-phase, get-shit-done, plan-phase, ship, and 1 other |
+| [@firecrawl](https://github.com/firecrawl) | 6 — firecrawl-build, firecrawl-build-interact, firecrawl-build-scrape, firecrawl-build-search, firecrawl-research-index, and 1 other |
 | [@langgenius](https://github.com/langgenius) | 5 — backend-code-review, component-refactoring, e2e-cucumber-playwright, frontend-code-review, frontend-testing |
 | [@disler](https://github.com/disler) | 4 — agent-fusion, auto-review, opinion, plan-synthesis |
 | [@sickn33](https://github.com/sickn33) | 3 — ai-dev-jobs-mcp, mcp-builder, n8n-mcp-tools-expert |
