@@ -309,8 +309,13 @@ BEHAVIOR_CHANGED_SUBJECTS = frozenset({
 # inapplicable. Nothing is deleted from the store.
 #   gaiabot/gaia-triage           HOLD-082 (#2527): `gaia dev rm`, not a skill;
 #                                 mbtiongson1/gaia-triage stays.
+#   firecrawl/firecrawl-build-onboarding
+#                                 HOLD-047 (#2527, founder ruling 2026-12-02):
+#                                 migrated to an unranked support piece of
+#                                 firecrawl/firecrawl-skills (`gaia dev support migrate`).
 REMOVED_SUBJECTS = frozenset({
     ("gaiabot/gaia-triage", "81f6312190d3e35fdb73acd6343eafc20b0bb328f0d80917d858d549faf682c9"),
+    ("firecrawl/firecrawl-build-onboarding", "5885e7a769f2e58afa971e67bf87378bfb08e382fbf358bac44f6fd83e146577"),
 })
 
 
