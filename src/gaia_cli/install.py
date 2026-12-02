@@ -287,37 +287,9 @@ def _run_git(args: list[str], cwd: str | None = None) -> bool:
         return False
 
 
-def isCommitPin(ref: str | None) -> bool:
-    """True when a links.github ref is a full 40-hex commit, not a branch or tag."""
-    return bool(ref) and re.fullmatch(r"[0-9a-f]{40}", ref) is not None
-
-
-def cachedHead(dest: str) -> str | None:
-    result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=dest, capture_output=True, text=True)
-    return result.stdout.strip() if result.returncode == 0 else None
-
-
-def fetchPinnedCommit(repo_url: str, commit: str, dest: str) -> bool:
-    """Shallow-fetch exactly ``commit``: `git clone -b` accepts only branches and tags."""
-    os.makedirs(dest, exist_ok=True)
-    steps = (
-        ["init", "-q", dest],
-        ["-C", dest, "remote", "add", "origin", repo_url],
-        ["-C", dest, "fetch", "-q", "--depth", "1", "origin", commit],
-        ["-C", dest, "-c", "advice.detachedHead=false", "checkout", "-q", "--detach", commit],
-    )
-    for step in steps:
-        if not _run_git(list(step)):
-            shutil.rmtree(dest, ignore_errors=True)
-            return False
-    return True
-
-
 def _clone_repo(repo_url: str, branch: str | None, dest: str) -> bool:
     """Clone repo_url into dest, creating parent dirs as needed."""
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    if isCommitPin(branch):
-        return fetchPinnedCommit(repo_url, branch, dest)
     args = ["clone", "--single-branch", "--depth", "1"]
     if branch:
         if branch.startswith("-"):
@@ -412,13 +384,6 @@ def _install_single(sid: str, meta: dict, registry_path: str, visited: set[str],
         print(f"Cloning {repo_url}...")
         if not _clone_repo(repo_url, branch, global_cache):
             return False
-    elif isCommitPin(branch):
-        # A commit-pinned link is never pulled: reuse the cache at that commit, else refetch it.
-        if cachedHead(global_cache) != branch:
-            print(f"Fetching {repo_name} at pinned commit {branch[:12]}...")
-            shutil.rmtree(global_cache, ignore_errors=True)
-            if not _clone_repo(repo_url, branch, global_cache):
-                return False
     else:
         print(f"Updating {repo_name}...")
         if not _run_git(["pull"], cwd=global_cache):
