@@ -809,6 +809,8 @@ class DevCommand(Command):
             help="Set the installable flag to true or false",
         )
         _add_build_flags(dev_update_named, "updating")
+        from gaia_cli.commands.dev.repairNamedMetadata import configureRepairNamedMetadata
+        configureRepairNamedMetadata(dev_sub)
         from gaia_cli.commands.dev.nestedSuite import configureNestedSuiteMembers
         configureNestedSuiteMembers(dev_sub)
 
@@ -1291,6 +1293,7 @@ class DevCommand(Command):
             "link",
             "reclassify",
             "update-named",
+            "repair-named-metadata",
             "add-nested-suite-members",
             "remove-nested-suite-members",
             "timeline",
@@ -1421,6 +1424,9 @@ class DevCommand(Command):
         elif dev_cmd == "update-named":
             from gaia_cli.commands.dev.named import meta_update_named_command
             meta_update_named_command(args)
+        elif dev_cmd == "repair-named-metadata":
+            from gaia_cli.commands.dev.repairNamedMetadata import repairNamedMetadataCommand
+            return repairNamedMetadataCommand(args)
         elif dev_cmd == "add-nested-suite-members":
             from gaia_cli.commands.dev.nestedSuite import addNestedSuiteMembersCommand
             return addNestedSuiteMembersCommand(args)
