@@ -1303,6 +1303,24 @@ Recorded before acting. Received 2026-12-02 in the Lead session, with `/ultracod
 - **Review packet surface.** Local HTML on localhost, never a claude.ai Artifact (founder 2026-11-06 and 2026-11-08, later than the 2026-10-30 Artifact ruling in `CLAUDE.md`).
 - **Concurrency.** This mission's "adaptive parallelism" replaces the earlier cap of two agents for this mission's workflows.
 
+## Founder answer 2026-12-02 — private details in the campaign records (verbatim)
+
+Recorded before acting. Asked by the Lead through the question tool after the final code review (finding S9 of `/tmp/nov-final/review/FINAL-REVIEW.md`, to be committed under `founder/reports/november-closeout-2026-11/final-review/`).
+
+Question as asked:
+
+> The final review found that the campaign records in this PR (public repo) spell out three private things: (1) the GitHub account suspension, the appeal, the terms-of-service analysis and the use of backup accounts; (2) your home-server layout and where the Steward recovery key was kept (no credentials or IP addresses); (3) Cloudflare zone and deployment IDs in the failover runbook (no tokens). They are already visible on the public dev branch; merging puts them on main for good. What should I do before the merge?
+
+Options offered: "Redact all three (Recommended)"; "Redact 1 and 2, keep the IDs"; "Keep everything as is".
+
+Founder answer:
+
+> Redact 1 and 2, keep the IDs
+
+What the option said: "Same as above for the suspension and home-server passages. The Cloudflare zone and deployment IDs stay in the runbook; they are identifiers, not secrets." ("Above": the passages are replaced at the branch tip with neutral wording and a pointer; the full verbatim text is kept in the founder's private archive; rulings unrelated to these topics stay verbatim; older commits on the dev branch still contain the text, and no history rewrite is done.)
+
+**Lead reading.** Items 1 and 2 are redacted at the tip of the integration branch before the merge, line for line, so line references into this file stay valid. The unredacted files are kept outside the repository in the private campaign archive. Item 3 stays as written. This section itself names the topics only at the level the founder's answer does.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
