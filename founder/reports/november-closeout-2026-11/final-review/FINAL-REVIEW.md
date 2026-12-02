@@ -334,3 +334,7 @@ The founder chose to finish the pre-existing findings before the merge rather th
 
 #2644, #2645 and #2646 close when this release reaches `main`. Two #2645 residuals are kept as they are by founder ruling 2026-12-03 ("yep leave it frozen as is. add an exception"; then "Exception, as is"): the frozen `Manavarya09/design-extract` uppercase id, admitted by name in the named-skill and skill-tree schemas, and 11 historical skill-tree errors (gaiabot, jules, mattpocock), pinned in `tests/fixtures/skillTreeLegacySchemaExceptions.json`. A census test now requires every named record and skill tree to validate apart from these (#2656).
 
+
+### #2656 schema exceptions review
+
+Pi `reviewer` (Terra, high), independent. Round 1 at `6371d2e01`: one warning, the skill-tree regex alternative also admitted the id with a trailing newline (`frozen-exception-r1.md`). Fixed at `0fde33b42` by admitting the id with `const` inside `anyOf`; round 2 clean, 129 tests passed (`frozen-exception-r2.md`).
