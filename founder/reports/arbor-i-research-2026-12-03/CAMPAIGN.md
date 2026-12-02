@@ -163,30 +163,55 @@ number; it corrected wording, see Amendment 6). Workstation smoke evidence (B5) 
    records). Nothing imported into the real registry. Admission waits for the founder and for
    gaia-skill-tree#2556 and v10 to land (the closeout lead asked that nothing be merged meanwhile).
 
-## Next actions (in order)
+## Next actions (in order) — state at 03:22, quota 92%, reset about 06:09, wake armed 06:12
 
-1. A background agent is applying Amendment 6 to `research/scripts/arbor-lab/analyze` and `tools`
-   (denials from events, whole-disk-search contamination, no equivalence word at a bound, receipt
-   and roll-up details). When it returns: run `python3 -B -m unittest discover -s analyze/tests -t .`
-   in `scripts/arbor-lab`, commit the tools, write that commit into PREREG-COMMON Amendment 6
-   "Record", run `tools/lab-score-all ../../experiments --prefix arbor-i-`, commit the outputs.
-2. Re-stage the receipt drafts in the Tree: recopy `research/experiments/arbor-i-*/arbor-proposal/*.json`
-   into `founder/reports/arbor-i-research-2026-12-03/arbor-proposal/receipts/<experiment>/`, rebuild
-   `MANIFEST.tsv`, re-run the scratch rehearsal (commands in `ledger-rehearsal/REHEARSAL.md`) and
-   update its numbers.
-3. Lead writes, each in one step: the research report `research/content/reports/arbor-i/campaign-2026-12-03.md`;
-   the founder review `tree/founder/reports/arbor-i-research-2026-12-03/FOUNDER-REVIEW.md` plus
-   `review-manifest.json`; then a local HTML page built from them (serve on localhost, look at it).
-4. After the 06:09 reset (heavier work): stamp-row worksheets for the tested skills against the R1
-   rubric and a proposed Hell-Heaven result payload contract (proposal only, gaia-research#207);
-   dogfood: a fresh agent runs one more loop using only the pipeline skills (candidate: Sonnet
-   departure-and-cost for vbc-verify, or a second fixture for plan-stop); final independent check of
-   the report against the roll-up; update the three PR bodies (#2660, research #349, heaven #307);
-   final board update; four-line receipt. Record storage reclaimed and totals.
-5. If the closeout lead sends release SHAs: merge `origin/main` into the Tree campaign branch (merge,
-   not rebase); nothing here touches generated files.
+Done and pushed: final scoring with the Amendment 6 tools (research b51b3ff; 336 matrix trials, 330
+counted, 6 contaminated, 22 with a denial); research report first draft
+(`research/content/reports/arbor-i/campaign-2026-12-03.md`); founder review first draft
+(`FOUNDER-REVIEW.md` here, decisions S1, L1-L4, E1-E2, H1-H3, P1-P2); 22 receipt drafts staged here
+with `MANIFEST.tsv`; scratch admission rehearsal (24 imported, check passed with 121 records).
+
+Running unattended: `~/arbor-wt/state/run-a7.sh` (Amendment 7: Sonnet vbc-verify and Sonnet
+debug-rootcause delivery runs; it commits records, scores, commits and pushes by itself; log
+`~/arbor-wt/state/logs/run-a7.log`).
+
+After the reset, in this order (four agents at most; the fresh window allows Opus where it helps):
+
+1. Read `rollup.md` sections for the two Amendment 7 cells; fill the three "not run" Sonnet cells of
+   the delivery table in the research report (section 3.4) and in `FOUNDER-REVIEW.md` item 4.
+2. Launch together:
+   a. Two independent labelers (different models) each fill an R1 worksheet for
+      `obra/brainstorming`, `obra/executing-plans`, `obra/verification-before-completion`,
+      `mattpocock/diagnosing-bugs` from the pinned skill text (`~/arbor-wt/upstream/`), following
+      `research/docs/skill-heaven/r1-stamp-rubric.md` and the format of
+      `research/scripts/hell-heaven-bench/data/seed-labels/03-obra-systematic-debugging.md`; then an
+      agreement table. Output under `research/experiments/arbor-i-campaign/stamp-rows/`. They are
+      predictions with tonight's probe notes beside them, never stamps.
+   b. A proposal for the Hell-Heaven result payload contract (`research/docs/research/`, status
+      PROPOSAL, decides nothing): binary rubric rows with an evidence class per row, derived stamps,
+      scope tuple, references to receipts; no continuous number; how the Tree's `gaia.hh-acceptance/v1`
+      envelope and runtime lens would carry it. Read gaia-research#207 (cached
+      `~/arbor-wt/state/gh/research-issue-207.json`) and the Tree contracts first.
+   c. Dogfood: a fresh agent, given only `/gaia-arbor-full-pipeline` and the stage skills, runs one
+      more small loop end to end (suggested: `arbor-i-plan-stop` on Sonnet with a second fixture is
+      too large; instead re-derive the candidacy score and run the freeze, calibrate, run, score
+      steps for a copy of `arbor-i-design-gate` at effort low on Sonnet) and reports every place a
+      skill was wrong or unclear; fix the skill texts.
+   d. The local review page: build `review.html` and `review-manifest.json` in this folder from
+      `FOUNDER-REVIEW.md`, the roll-up and `MANIFEST.tsv`; one card per decision with options and no
+      pre-selection, saved choices with a "copy as JSON" fallback; serve on localhost; the lead looks
+      at it before calling it done.
+3. A last independent check of the report and the founder review against `rollup.md` (numbers only).
+4. Update PR bodies: gaia-skill-tree #2660, gaia-research #349, gaia-skill-heaven #307. Check CI on
+   each; fix what the campaign broke. If the closeout lead has sent release SHAs, merge `origin/main`
+   into the Tree branch (merge, not rebase).
+5. Storage: remove `~/arbor-wt/tmp/*` scratch copies and `~/arbor-wt/heaven/node_modules` after the
+   last Heaven test run; record what was reclaimed. Keep `~/arbor-wt/lab-runs` (raw streams).
+6. Final board update, proof-of-work comment on gaia-skill-tree#2659, four-line receipt. Stop at 08:00.
 
 ## Status log (newest first)
+
+- 03:22 Report and founder review first drafts pushed (research 6d3e402, tree 807bfb887). Final scoring b51b3ff. Amendment 7 runs launched unattended. Quota 92%; the lead goes quiet until the 06:12 wake.
 
 - 03:07 One-shot scheduled prompt armed for 06:12 as the single resume after the usage reset (session-only, fires once). Quota 85% at 03:02. Confirmatory replication scored: difference-observed. Amendment 6 recorded (research 80ebe96). Heaven issue #306 and draft PR #307 opened. Closeout lead asked: merge nothing into main until told.
 - 02:50 First scoring committed (research 6e1324f) after the analysis code commit 9483b66.
