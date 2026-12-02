@@ -1327,7 +1327,7 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
         f.write(dir_html)
     print(f"  Generated: docs/u/index.html ({len(publicHandles)} contributor(s))")
 
-    prerender_pages(out_dir)
+    prerender_pages(out_dir, named_path)
     return count
 
 
@@ -1338,12 +1338,12 @@ def _atlas_region(text: str) -> str | None:
     return text.split(ATLAS_START, 1)[1].split(ATLAS_END, 1)[0]
 
 
-def prerender_pages(out_dir: Path) -> bool:
+def prerender_pages(out_dir: Path, named_path: Path) -> bool:
     """Fill every generated shell with its view, rendered from the current data.
 
-    Runs scripts/atlas/prerender.mjs over the generated tree. The data is always read
-    from the repository's docs/ (the pages may be written to a scratch directory), with
-    one exception: the graph. This step runs before the build copies the assembled graph
+    Runs scripts/atlas/prerender.mjs over the generated tree. The shell and renderer
+    use the same named index; other data comes from the repository's docs/ even if
+    the pages are written to scratch. This step runs before the build copies the assembled graph
     into docs/graph/gaia.json, so the pages read registry/gaia.json, which the assembly
     step has already written. They then depend only on data produced at or before this
     step, and are never one build behind.
@@ -1357,7 +1357,8 @@ def prerender_pages(out_dir: Path) -> bool:
     node = shutil.which("node")
     script = REPO_ROOT / "scripts" / "atlas" / "prerender.mjs"
     if node and script.exists():
-        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name, "--data", str(DOCS_DIR)]
+        command = [node, str(script), "--docs", str(out_dir.parent), "--only", out_dir.name,
+                   "--data", str(DOCS_DIR), "--named-index", str(named_path)]
         assembled = REPO_ROOT / "registry" / "gaia.json"
         if assembled.exists():
             command += ["--graph", str(assembled)]
@@ -1369,6 +1370,10 @@ def prerender_pages(out_dir: Path) -> bool:
             print(res.stdout + res.stderr, file=sys.stderr)
             raise RuntimeError("atlas prerender failed for the contributor pages")
         return True
+
+    if named_path.resolve() != NAMED_JSON.resolve():
+        print("WARNING: Node.js not found; keeping shells from the supplied named index.", file=sys.stderr)
+        return False
 
     print("WARNING: Node.js not found; keeping the last committed render of the contributor pages.",
           file=sys.stderr)

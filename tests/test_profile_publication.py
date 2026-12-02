@@ -1,5 +1,8 @@
 """Contributor pages and sitemap URLs follow effective rank, including demotion."""
 import json
+import shutil
+
+import pytest
 
 from scripts import generateProfilePages as profiles
 from scripts import generateSitemap as sitemap
@@ -48,3 +51,25 @@ def test_profile_generation_and_sitemap_withhold_a_demoted_contributor(tmp_path,
     assert profiles.generate_pages(index, docs / "u") == 0
     assert not public.parent.exists()
     assert not stale.parent.exists()
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="atlas prerender requires Node.js")
+def test_real_prerender_uses_empty_named_snapshot_not_stale_docs_index(tmp_path, monkeypatch):
+    docs = tmp_path / "stale-docs"
+    oldIndex = docs / "graph/named/index.json"
+    oldIndex.parent.mkdir(parents=True)
+    oldIndex.write_text(json.dumps({"buckets": {"test": [
+        {"id": "alice/public", "contributor": "alice", "level": "2★", "name": "Public Skill"},
+    ]}}), encoding="utf-8")
+    (docs / "graph/gaia.json").write_text('{"skills": []}', encoding="utf-8")
+    index = tmp_path / "empty-index.json"
+    index.write_text('{"buckets": {}}', encoding="utf-8")
+    monkeypatch.setattr(profiles, "DOCS_DIR", docs)
+    out = tmp_path / "output/u"
+
+    assert profiles.generate_pages(index, out) == 0
+    landing = (out / "index.html").read_text(encoding="utf-8")
+    # Assert against the prerendered view, not only the fallback shell.
+    assert "Contributors</h1>" in landing
+    assert "0 on the record" in landing
+    assert "@alice" not in landing
