@@ -427,7 +427,7 @@ def install_support_components(target_id: str, registry_path: str, location: str
             entry for entry in manifest.get("installed", [])
             if not any(
                 isinstance(entry, dict) and entry.get("id") == formerId and samePath(entry.get("localPath"), destination)
-                for formerId, _supportId, destination in migrated
+                for formerId, pieceId, destination in migrated
             )
         ]
         try:

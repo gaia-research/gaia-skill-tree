@@ -1229,3 +1229,123 @@ class TestSupportPayloadProtection:
         url = "https://github.com/garrytan/gstack/blob/main/setup-deploy/SKILL.md"
         assert install_skill(url, str(tmp_path)) is True
         assert piece.is_symlink()
+
+
+class TestOldIdResolution:
+    """S4-F3: an old id resolves through the published aliases map, and the id
+    of a Named Skill that is now a support piece is refused, never cloned."""
+
+    PIECE = {
+        "id": "setup-deploy",
+        "name": "Setup deploy",
+        "distribution": "garrytan/gstack",
+        "source": {
+            "repository": "https://github.com/garrytan/gstack",
+            "commit": "a" * 40,
+            "path": "setup-deploy",
+            "pinnedBlobUrl": "https://github.com/garrytan/gstack/blob/" + "a" * 40 + "/setup-deploy/SKILL.md",
+            "skillSha256": "b" * 64,
+            "licensePath": "LICENSE",
+            "licenseSha256": "c" * 64,
+        },
+        "upstreamAuthor": "garrytan",
+        "license": "MIT",
+        "supports": ["garrytan/gstack", "garrytan/land-and-deploy"],
+        "formerNamedId": "garrytan/setup-deploy",
+    }
+
+    def _registry(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr("gaia_cli.install.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr("gaia_cli.support.get_gaia_home", lambda: str(tmp_path / "home"))
+        monkeypatch.setattr(
+            "gaia_cli.install.get_global_cache_dir", lambda: str(tmp_path / ".gaia" / "skills")
+        )
+        clones = []
+
+        def mock_run_git(args, cwd=None):
+            if args and args[0] == "clone":
+                clones.append(args[-2])
+                skill = os.path.join(args[-1], "gsd")
+                os.makedirs(skill, exist_ok=True)
+                with open(os.path.join(skill, "SKILL.md"), "w", encoding="utf-8") as f:
+                    f.write("gsd\n")
+            return True
+
+        monkeypatch.setattr("gaia_cli.install._run_git", mock_run_git)
+        registry = tmp_path / "registry"
+        registry.mkdir()
+        (registry / "named-skills.json").write_text(json.dumps({
+            "buckets": {"gsd": [{
+                "id": "gsd-core/get-shit-done", "name": "GSD",
+                "links": {"github": "https://github.com/gsd-core/gsd/blob/main/gsd/SKILL.md"},
+            }], "gstack": [
+                {"id": "garrytan/gstack", "name": "gstack"},
+                {"id": "garrytan/land-and-deploy", "name": "Land and deploy"},
+            ]},
+            "awaitingClassification": [],
+            "aliases": {"gsd-build/get-shit-done": "gsd-core/get-shit-done"},
+        }), encoding="utf-8")
+        (registry / "support").mkdir()
+        (registry / "support" / "components.json").write_text(
+            json.dumps({"schemaVersion": 1, "components": [self.PIECE]}), encoding="utf-8"
+        )
+        return clones
+
+    def test_alias_resolves_to_current_id_with_notice(self, tmp_path, monkeypatch, capsys):
+        self._registry(tmp_path, monkeypatch)
+        sid, meta = resolve_named_skill_reference("gsd-build/get-shit-done", str(tmp_path))
+        assert sid == "gsd-core/get-shit-done"
+        assert meta["name"] == "GSD"
+        assert "gsd-build/get-shit-done was renamed to gsd-core/get-shit-done" in capsys.readouterr().err
+
+    def test_install_old_id_installs_current_record(self, tmp_path, monkeypatch, capsys):
+        clones = self._registry(tmp_path, monkeypatch)
+        assert install_skill("gsd-build/get-shit-done", str(tmp_path)) is True
+        assert clones == ["https://github.com/gsd-core/gsd.git"]
+        assert [entry["id"] for entry in load_manifest()["installed"]] == ["gsd-core/get-shit-done"]
+        assert "was renamed to gsd-core/get-shit-done" in capsys.readouterr().err
+
+    def test_suite_install_old_id_resolves(self, tmp_path, monkeypatch):
+        clones = self._registry(tmp_path, monkeypatch)
+        from gaia_cli.install import install_suite
+        assert install_suite("gsd-build/get-shit-done", str(tmp_path)) is True
+        assert clones == ["https://github.com/gsd-core/gsd.git"]
+
+    def test_support_former_id_is_refused_not_cloned(self, tmp_path, monkeypatch):
+        clones = self._registry(tmp_path, monkeypatch)
+        with pytest.raises(ValueError) as excinfo:
+            install_skill("garrytan/setup-deploy", str(tmp_path))
+        message = str(excinfo.value)
+        assert "now a support piece of garrytan/gstack, garrytan/land-and-deploy" in message
+        assert "install one of those" in message
+        assert clones == []
+        assert load_manifest()["installed"] == []
+
+    def test_suite_flag_support_former_id_is_refused(self, tmp_path, monkeypatch):
+        self._registry(tmp_path, monkeypatch)
+        from gaia_cli.install import install_suite
+        with pytest.raises(ValueError, match="now a support piece of"):
+            install_suite("garrytan/setup-deploy", str(tmp_path))
+
+    def test_never_registered_id_keeps_direct_fallback(self, tmp_path, monkeypatch):
+        clones = self._registry(tmp_path, monkeypatch)
+        install_skill("someone/elsewhere", str(tmp_path))
+        assert clones == ["https://github.com/someone/elsewhere.git"]
+
+    def test_skills_info_old_id(self, tmp_path, monkeypatch, capsys):
+        from types import SimpleNamespace
+        from gaia_cli import impl
+        self._registry(tmp_path, monkeypatch)
+        monkeypatch.setattr(impl, "load_config", lambda: {})
+        args = SimpleNamespace(skills_command="info", skill_id="gsd-build/get-shit-done",
+                               registry=str(tmp_path), exclude_pending=True)
+        impl.skills_command(args)
+        captured = capsys.readouterr()
+        assert "get-shit-done" in captured.out
+        assert "was renamed to gsd-core/get-shit-done" in captured.err
+
+        args.skill_id = "garrytan/setup-deploy"
+        with pytest.raises(SystemExit):
+            impl.skills_command(args)
+        assert "now a support piece of" in capsys.readouterr().err
