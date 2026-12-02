@@ -126,3 +126,13 @@ The Lead accepts the S1 trade-off: support pieces do a full shallow checkout ins
 - **Step 5 badges:** removing 9 × 2 SVGs plus `registry.json` entries is the Lead's founder-gated `infra/badge-*` PR, after #2614 merges.
 
 pi reviews of #2616, #2614 and #2619 are queued (queue 11).
+
+## Reviews of #2616, #2614 and #2619 (all FAIL, 1 finding each)
+
+| PR | Finding | Lead decision |
+|---|---|---|
+| #2616 | `glob()` silently skips an unreadable `skill-trees/<user>/` directory. | **Decline.** It needs a permission-denied directory inside the repo checkout. |
+| #2614 | The tree scan and the migration writes are not under one canonical transaction lock. | **Accept.** Hold the re-entrant lock across the scan, snapshot, writes and rollback, and recheck state inside it. Same precedent as #2600 R1. The fix goes on #2616 and is merged into #2614. |
+| #2619 | `registry/render/gaia.html` still embeds two retired records with `supportSkill`. | **Accept; fixed in #2614.** It is a tracked semantic artifact, regenerated together with the embeddings (precedent `8d2bb74b4`). #2614 runs `gaia dev embed` and regenerates the render. |
+
+Also assigned: a firecrawl-skills root-link data PR, the same treatment as #2613.
