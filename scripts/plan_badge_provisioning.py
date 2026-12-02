@@ -83,13 +83,14 @@ PILOT_CANDIDATE_REPOS = {
     "pbakaus/impeccable",
     "safishamsi/graphify",
     "graphify-labs/graphify",
-    "trailhq/graft",
+    "trailhq/trail-code",
 }
 
 # Known upstream repository migrations (old_repo -> new_repo)
 # Used to preserve campaign history and state when a repository moves or renames.
 REPO_MIGRATIONS = {
     "safishamsi/graphify": "Graphify-Labs/graphify",
+    "trailhq/Graft": "trailhq/trail-code",
 }
 
 PRESENTATION_TIERS = {
@@ -507,7 +508,7 @@ def plan_campaign(
             preflight["default_branch"] = "main"
         elif norm_key in ("safishamsi/graphify", "graphify-labs/graphify") and preflight["default_branch"] == "UNKNOWN":
             preflight["default_branch"] = "v8"
-        elif norm_key == "trailhq/graft" and preflight["default_branch"] == "UNKNOWN":
+        elif norm_key == "trailhq/trail-code" and preflight["default_branch"] == "UNKNOWN":
             preflight["default_branch"] = "main"
 
         # Case 1: Multi-contributor collision
