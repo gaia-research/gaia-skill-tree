@@ -41,15 +41,54 @@ JSONSURFACES = (
 # even when part of it spells one. Named ids routinely mirror the upstream
 # owner/repo and generic slugs routinely equal a repo name, so a rename must not
 # repoint evidence, install or link URLs at a repository that may not exist (#2592).
-# The span covers the whole URL: balanced ( ) and [ ] inside the path (e.g.
-# `docs/(kit)/SKILL.md`) belong to it, while an unbalanced closer — the `)` of
-# a markdown link `[x](https://github.com/...)` — ends it.
-URLCHAR = r"[^\s<>()\[\]\"'`]"
-GITHUBURL = re.compile(
-    r"(?:https?://)?(?:[A-Za-z0-9-]+\.)*(?:github\.com|githubusercontent\.com)/"
-    rf"(?:{URLCHAR}|\({URLCHAR}*\)|\[{URLCHAR}*\])*",
+# The span covers the whole URL: balanced ( ) and [ ] inside the path, nested
+# to any depth and in any mix (e.g. `docs/(v(2))/` or `docs/[v(2)]/`), belong
+# to it, while an unbalanced or mismatched closer — the `)` of a markdown link
+# `[x](https://github.com/...)` — ends it. A regex cannot express arbitrary
+# nesting, so the start is matched here and the end found by `githubUrlEnd`.
+GITHUBURLSTART = re.compile(
+    r"(?:https?://)?(?:[A-Za-z0-9-]+\.)*(?:github\.com|githubusercontent\.com)/",
     re.IGNORECASE,
 )
+URLSTOPCHARS = frozenset("<>\"'`")
+URLOPENERS = {"(": ")", "[": "]"}
+URLCLOSERS = frozenset(URLOPENERS.values())
+
+
+def githubUrlEnd(text: str, start: int) -> int:
+    """Return the end of a GitHub URL whose path begins at `start`.
+
+    Brackets nest on a stack; an unbalanced or mismatched closer stops the
+    scan. The span never ends inside an open bracket: it ends at the last
+    point where every opener was closed.
+    """
+    expected: list[str] = []
+    end = start
+    for index in range(start, len(text)):
+        char = text[index]
+        if char.isspace() or char in URLSTOPCHARS:
+            break
+        if char in URLOPENERS:
+            expected.append(URLOPENERS[char])
+        elif char in URLCLOSERS:
+            if not expected or expected[-1] != char:
+                break
+            expected.pop()
+        if not expected:
+            end = index + 1
+    return end
+
+
+def githubUrlSpans(text: str):
+    """Yield `(start, end)` for every GitHub URL span in `text`, in order."""
+    position = 0
+    while True:
+        match = GITHUBURLSTART.search(text, position)
+        if match is None:
+            return
+        end = githubUrlEnd(text, match.end())
+        yield match.start(), end
+        position = end
 
 
 def idPattern(skillId: str) -> re.Pattern:
@@ -65,11 +104,11 @@ def replaceIdRefs(text: str, oldId: str, newId: str, pattern: re.Pattern | None 
     """Replace whole-token `oldId` references outside GitHub URL spans. Returns `(text, count)`."""
     pattern = pattern or idPattern(oldId)
     out, count, last = [], 0, 0
-    for url in GITHUBURL.finditer(text):
-        segment, hits = pattern.subn(newId, text[last:url.start()])
-        out.extend((segment, url.group(0)))
+    for start, end in githubUrlSpans(text):
+        segment, hits = pattern.subn(newId, text[last:start])
+        out.extend((segment, text[start:end]))
         count += hits
-        last = url.end()
+        last = end
     segment, hits = pattern.subn(newId, text[last:])
     out.append(segment)
     return "".join(out), count + hits

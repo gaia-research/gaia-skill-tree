@@ -15,6 +15,7 @@ from gaia_cli.commands.dev.renamePlan import (
     RecordPlan,
     preflightSchemas,
 )
+from gaia_cli.commands.dev.renameSurfaces import replaceIdRefs
 from gaia_cli.registryMaps import buildMergedSkillMap
 from gaia_cli.trustMagnitude import (
     computeOverallTrustGradeFromSkill,
@@ -689,3 +690,40 @@ def test_generic_rename_keeps_github_urls_with_brackets_in_the_path(tmp_path, mo
     body = namedPath(tmp_path, "acme/kit-impl").read_text(encoding="utf-8")
     assert "https://github.com/acme/repo/blob/main/docs/(kit)/SKILL.md and" in body
     assert "(https://github.com/acme/repo/blob/main/[kit]/README.md) for toolkit." in body
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Nested parentheses inside a markdown link target; the link's own `)` ends the URL.
+    ("[link](https://github.com/acme/repo/blob/main/docs/(v(2))/alice/tool/SKILL.md) alice/tool",
+     "[link](https://github.com/acme/repo/blob/main/docs/(v(2))/alice/tool/SKILL.md) bob/tool"),
+    # Mixed nesting: parentheses inside square brackets.
+    ("See https://github.com/acme/repo/blob/main/[v(2)]/alice/tool/SKILL.md for alice/tool.",
+     "See https://github.com/acme/repo/blob/main/[v(2)]/alice/tool/SKILL.md for bob/tool."),
+    # Mixed nesting the other way round, deeper, inside a markdown link.
+    ("[x](https://github.com/acme/repo/blob/main/([v(2)])/alice/tool/SKILL.md)alice/tool",
+     "[x](https://github.com/acme/repo/blob/main/([v(2)])/alice/tool/SKILL.md)bob/tool"),
+    # A markdown link whose URL ends straight after a nested group still ends at its `)`.
+    ("[x](https://github.com/acme/repo/tree/main/(a(b)))(alice/tool)",
+     "[x](https://github.com/acme/repo/tree/main/(a(b)))(bob/tool)"),
+    # A mismatched closer ends the URL; the id after it is prose.
+    ("(https://github.com/acme/repo/blob/main/(v]alice/tool)",
+     "(https://github.com/acme/repo/blob/main/(v]bob/tool)"),
+])
+def test_github_url_span_handles_nested_and_mixed_delimiters(text, expected):
+    rewritten, count = replaceIdRefs(text, "alice/tool", "bob/tool")
+    assert rewritten == expected
+    assert count == expected.count("bob/tool")
+
+
+def test_named_rename_keeps_github_urls_with_nested_brackets(tmp_path):
+    root = registryRoot(tmp_path)
+    writeNamed(root, "alice/tool", body=(
+        "\n[link](https://github.com/acme/repo/blob/main/docs/(v(2))/alice/tool/SKILL.md) alice/tool\n"
+        "Also https://github.com/acme/repo/blob/main/[v(2)]/alice/tool/SKILL.md for alice/tool.\n"
+    ))
+
+    meta_rename_command(args(root, "alice/tool", "bob/tool"))
+
+    body = namedPath(root, "bob/tool").read_text(encoding="utf-8")
+    assert "[link](https://github.com/acme/repo/blob/main/docs/(v(2))/alice/tool/SKILL.md) bob/tool" in body
+    assert "https://github.com/acme/repo/blob/main/[v(2)]/alice/tool/SKILL.md for bob/tool." in body
