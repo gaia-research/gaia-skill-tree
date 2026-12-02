@@ -73,7 +73,9 @@ Registry development commands (requires Verifier authorization):
   gaia dev add <name> [--type <type>] [--description <desc>] [--named]
   gaia dev merge <target> <source1> [source2...] [--named] [--yes]
   gaia dev split <source> <target1> <target2>... [--yes]
-  gaia dev rename <old_id> <new_id>
+  gaia dev rename <old_id> <new_id> [--notes TEXT] [--keep-name] [--with-suite]
+  gaia dev lineage <skill_id> --repo <owner/repo> --predecessor <owner/repo> \\
+           --reachable-at YYYY-MM-DD --reachability-ref <receipt> --approval-ref <ruling>
   gaia dev calibrate <skill_id> <level>
   gaia dev rm <skill_id> [--yes]
   gaia dev link <target> <prereqs> [--reset]
@@ -131,6 +133,9 @@ class DevCommand(Command):
 
         from gaia_cli.commands.dev.frontierCmd import configureFrontier
         configureFrontier(dev_sub.add_parser("frontier", help="Advisory registry match and ledger dedupe for challenger leads (read-only)"))
+
+        from gaia_cli.commands.dev.lineageCmd import configureLineage
+        configureLineage(dev_sub.add_parser("lineage", help="Declare or withdraw a founder-approved repository lineage (rename/successor) on a named skill or suite"))
 
         dev_list = dev_sub.add_parser(
             "list", help="List skills in the registry with filtering"
@@ -561,6 +566,23 @@ class DevCommand(Command):
         )
         dev_rename.add_argument("old_id", help="Original skill ID")
         dev_rename.add_argument("new_id", help="New skill ID")
+        dev_rename.add_argument(
+            "--notes",
+            help="Rationale written into the rename timeline event",
+        )
+        dev_rename.add_argument(
+            "--keep-name",
+            action="store_true",
+            help="Named skills: keep the existing name/title even when the slug changes",
+        )
+        dev_rename.add_argument(
+            "--with-suite",
+            action="store_true",
+            help=(
+                "Named suite capstones: also move every same-namespace suite component to the new "
+                "contributor (each keeps its slug), with the suite manifest"
+            ),
+        )
         _add_build_flags(dev_rename, "renaming")
 
         dev_verify = dev_sub.add_parser(
@@ -768,6 +790,11 @@ class DevCommand(Command):
         dev_update_named.add_argument(
             "--github-link",
             help="New GitHub URL link for the named skill (must be a blob link for 3★+)",
+        )
+        dev_update_named.add_argument(
+            "--docs-link",
+            help="Documentation or landing page URL written to links.docs (https only; provenance, "
+                 "never read by the installer). Pass '' to clear it",
         )
         dev_update_named.add_argument(
             "--installable",
@@ -1279,6 +1306,7 @@ class DevCommand(Command):
             "embed",
             "provenance",
             "evidence-seed",
+            "lineage",
         }
         # `embed --check` only reads the embeddings artifact and reports freshness: it
         # writes nothing, so it is never gated and takes no canonical writer lock.
@@ -1326,6 +1354,9 @@ class DevCommand(Command):
         if dev_cmd == "frontier":
             from gaia_cli.commands.dev.frontierCmd import frontierCommand
             return frontierCommand(args)
+        if dev_cmd == "lineage":
+            from gaia_cli.commands.dev.lineageCmd import lineageCommand
+            return lineageCommand(args)
         if dev_cmd == "list":
             from gaia_cli.commands.dev.list import meta_list_command
             meta_list_command(args)
