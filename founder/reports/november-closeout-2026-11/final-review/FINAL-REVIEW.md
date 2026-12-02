@@ -279,7 +279,7 @@ The Lead triaged every finding on 2026-12-02. Fixes landed on the integration br
 | S1-F3 | **Fixed.** META §6.1 sentence and the CLAUDE.md verifier list. | #2642 |
 | S1-F4 | **Fixed** (pre-existing). Named add runs calibrate's 3★+ preflights; one custody loader. | #2649 (#2644) |
 | S2-F1 | **No code change; founder visibility.** The five Steward-custody calibrations stand. The founder saw the resulting state in HOLD-046 ("Keep.") and HOLD-058 and did not reverse it, and the calibration drift gate passes. Listed in the readiness packet so the founder can ratify or re-calibrate. | readiness packet |
-| S2-F2 | **Fixed** (pre-existing) except one frozen record. Nine records repaired through `gaia dev repair-named-metadata`; frozen `Manavarya09/design-extract` keeps its uppercase id (FD-7: never touch frozen skills). | #2653 (#2645) |
+| S2-F2 | **Fixed** (pre-existing). Nine records repaired through `gaia dev repair-named-metadata`; frozen `Manavarya09/design-extract` keeps its uppercase id under a schema exception by founder ruling. | #2653, #2656 (#2645) |
 | S3-F1 | **Fixed.** The alias map covers reattributions and note-logged renames: 64 to 69 entries. | #2642, #2643 |
 | S5-F1 | **Accepted.** The 2026-32 weekly report is a frozen historical page, and three dead ids on it predate this release. A support piece has no alias by design. | — |
 | S5-F2 | **Accepted, as part of the breaking change.** The CHANGELOG 10.0.0 entry and the merge message state that the old badge, OG, API and profile URLs are removed. The graft badge in Trail-Code#581 is the founder's item O12. | CHANGELOG |
@@ -332,5 +332,5 @@ The founder chose to finish the pre-existing findings before the merge rather th
 | #2653 nine record repairs | #2645 | `e057f2e39` | clean | `ebdd7c575` |
 | #2654 profile and leaderboard redaction | #2645 | `6ea8a0236` | clean | `f82d64473` |
 
-#2644 and #2646 are fully fixed and close when this release reaches `main`. #2645 stays open with two residuals the lane may not change on its own authority: the frozen `Manavarya09/design-extract` record (uppercase id; FD-7 forbids touching frozen skills) and 13 errors in four legacy user skill trees (one extra history `note`, seven legacy id patterns, five legacy action values). They predate this release, CI does not gate them, and fixing them means editing user data, which needs the founder's approval.
+#2644, #2645 and #2646 close when this release reaches `main`. Two #2645 residuals are kept as they are by founder ruling 2026-12-03 ("yep leave it frozen as is. add an exception"; then "Exception, as is"): the frozen `Manavarya09/design-extract` uppercase id, admitted by name in the named-skill and skill-tree schemas, and 11 historical skill-tree errors (gaiabot, jules, mattpocock), pinned in `tests/fixtures/skillTreeLegacySchemaExceptions.json`. A census test now requires every named record and skill tree to validate apart from these (#2656).
 
