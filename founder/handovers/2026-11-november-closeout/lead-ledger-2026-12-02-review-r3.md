@@ -147,3 +147,43 @@ Also assigned: a firecrawl-skills root-link data PR, the same treatment as #2613
 Dispatched: a rebuild of #2621 on the new base, the #2610 M1/M2 text fixes, and the badge-removal draft (step 5, founder-gated).
 
 Queue 13 reviews #2620, #2617, #2615 and #2622.
+
+## Reviews of #2620, #2617, #2615 and #2622 (2026-12-02)
+
+| PR | Verdict | Finding | Lead decision |
+|---|---|---|---|
+| #2617 | PASS | none | Waits for #2620 (stacked). |
+| #2620 | FAIL | The destination tree already holds the old id, so a duplicate unlock follows the move. | **Accept:** refuse atomically, naming the tree. |
+| #2620 | FAIL | After an id is reused, frozen reviews attach to the unrelated new record. | **Accept:** withhold those ambiguous reviews and emit a build warning. |
+| #2615 | FAIL | `atlas-dossier.js` matches reviews by exact id, so Graft shows no admission count. | **Accept:** resolve review ids through the alias map. Fixed in #2620. |
+| #2615 | FAIL | The profile OG/Twitter image `og/trailhq/trail-code.png` is missing. | **Accept, routed.** It is rendered in the founder-gated OG PR together with the `open-gsd` cards and the three new 2★ cards. |
+| #2622 | FAIL | The declaration cites CAMPAIGN.md, which was absent on integration. | **Accept:** campaign record #2529 merged into integration (`4b65a184c`) so the citation is durable. Its branch was recreated for later updates; the new record PR will be opened at closeout. |
+
+## Small items (2026-12-02)
+
+- **#2621 merged** (`7060b1e99`). The Lead checked the record diff: it removes the `links.github` bare-repo link and adds one note event. The integration branch's support-migration events are kept. The suite smoke test installed 4/4.
+- **#2624 merged** (`10ad82193`): the Lead's own docstring-only fix to `supportCmd.py`, matching post-transaction `--build`.
+- **#2610:** the M1/M2 fixes are at `1366bf39b`. A focused pi re-review is in queue 14. The CLI reference card then goes to the founder for a look.
+- **Tech debt filed:** #2625. `generateBadges.py` never prunes SVGs for retired skills. Pre-existing.
+- **#2623 badges (draft, founder-gated):** removes the 9 retired skills' 18 SVGs and their `registry.json` entries. The generator also wants other drift:
+  - counts for the 4 affected contributors;
+  - mbtiongson1's count;
+  - rank changes: browser-use, panniantong, zhaoxuya520, mattpocock/tdd;
+  - 4 new contributors: k-dense-ai, kishorkukreja, martin-stepanoski, xquik-dev;
+  - the new yylo badge;
+  - the trailhq repo change.
+
+  **Lead plan:** after #2615 and #2617 merge, regenerate badges and OG cards once on the final registry, in one founder-gated `infra/badge-*` PR. That PR folds #2623 together with the sprint's badge/OG remainder (RESUME item 4: hermes-tweet, plan-ledger-tasks-yylo and inventory-optimization cards; trail-code and open-gsd OG cards). The founder gets one local HTML preview of every changed badge and card, then decides.
+
+## Rename stack merged (2026-12-02)
+
+- Final focused pi verdicts: #2620 r2 PASS, #2615 r3 PASS, #2622 r2 PASS. #2617 had passed in r2.
+- Merged:
+  - #2620 → `00e0a48ca`.
+  - #2622 → into the GSD branch, `790118aea`.
+  - #2617 → `5644b1ad7`, after the Lead merged integration in. Generated-file conflicts were taken from integration and regenerated with `gaia dev docs`; deterministic set only; `build_docs --check` 0, arbor check 95, 75 tests passed.
+  - #2615 → `0bcfde53f`, merged the same way, plus `gaia dev embed`. The embeddings carry `trailhq/trail-code` and `open-gsd/*` and no old ids; `embed --check` fresh; 85 tests passed.
+- The "challenge source is unavailable" text in the agent's scratch dossier render is a script artefact: the real loader maps `sourceStatus` "verified" to `status`. No action.
+- Dispatched:
+  - the Arbor expansions reviewed refresh (founder ruling);
+  - the sprint's single badge and OG regeneration on #2623, with a founder preview page.

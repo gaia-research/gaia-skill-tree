@@ -1033,6 +1033,20 @@ Lead application:
 - Phrases are unchanged; only the keys, fingerprints and the 8 orphan prunes change.
 - The before/after list goes to the founder as local HTML.
 
+## Founder answer 2026-12-02 — #2610 (verbatim, question tool)
+
+- Q "PR #2610 adds the `gaia dev support` card to the CLI reference ... merge it into the integration branch?" → **"Approve, merge"**: "Merge #2610 into dev/november-2026-meta as shown."
+
+## Founder answer 2026-12-02 — #2623 badges and OG cards (verbatim, question tool)
+
+- Q "PR #2623 is the November badge and OG card pass, with before/after previews at http://127.0.0.1:8768/index.html. It removes 9 support-piece badges, updates 5 counts and 18 rank changes, and adds 34 new contributors, 2 new skills and 35 renames. Things to know: (1) trailhq/Trail-Code#581 embeds badges/_assets/trailhq/graft.svg. That file will 404 after this goes live, so its URL needs to change to trail-code.svg. (2) addy-osmani/context-engineering's OG card gains the Origin wreath, because the other two holders of its generic became support pieces. (3) trail-code's display name still reads 'graft'. (4) mbtiongson1's skill count goes from 12 to 10. (5) Six OG folders have PNGs with no matching SVG; this was already the case before. If you approve, I'll merge #2623 into dev/november-2026-meta. It goes live only when that branch merges to main. Approve it?" → **"Approve, merge"**: "Merge #2623 into the integration branch as shown. I'll note the Trail-Code#581 URL fix for you to make in that repo."
+
+**Lead reading:** merge #2623 (head `78ce3dfbf`) into integration. The Trail-Code#581 embed URL fix belongs to the founder in that repo; it is not a Tree change.
+
+## Founder answer 2026-12-02 — #2626 expansions refresh (verbatim, question tool)
+
+- Q "PR #2626 carries out your expansions ruling. The before/after list is at http://127.0.0.1:8769/index.html. It moves the 7 renamed skills' 47 search phrases to their new ids (trailhq/graft→trail-code, and gsd-build→open-gsd for 6 skills) with fresh fingerprints. It deletes the 8 support-piece keys and their 57 phrases. I checked myself that the 7 phrase lists are byte-identical and that no other key changed. Search coverage goes from 378 to 385 current entries, and orphaned entries go from 15 to 0. The frozen skill mattpocock/resolving-merge-conflicts stays stale and untouched. The 82 skills with no phrases stay in backlog #2517. If you approve, I'll merge #2626 into dev/november-2026-meta. Approve it?" → **"Approve, merge"**: "Merge #2626 into the integration branch as shown."
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
