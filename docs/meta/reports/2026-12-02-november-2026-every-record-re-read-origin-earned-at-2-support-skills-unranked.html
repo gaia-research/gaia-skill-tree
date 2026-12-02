@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>November 2026: Every Record Re-read, Origin Earned at 2★, Support Skills Unranked — Gaia</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/marks/diamond-seal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shell-lens.css">
+  <link rel="stylesheet" href="../../css/paper-shell.css">
+  <style>
+    :root {
+      --paper-bg: #ffffff;
+      --paper-text: #111111;
+      --paper-muted: #666666;
+      --paper-accent: #ef4444;
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Bricolage Grotesque', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: #f4f4f2;
+      color: var(--paper-text);
+      font-family: var(--font-serif);
+      font-variant-numeric: oldstyle-nums;
+      line-height: 1.6;
+      margin: 0;
+      padding: 6rem 1rem;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+    }
+    .paper {
+      background: var(--paper-bg);
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6rem 7rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 40px rgba(0,0,0,0.02);
+      position: relative;
+      counter-reset: section;
+      overflow-wrap: break-word;
+    }
+    header { text-align: center; margin-bottom: 5rem; }
+    .paper-journal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid #e0e0dc;
+    }
+    .paper-journal-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #c8a84b;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    .paper-journal-logo img {
+      filter: invert(72%) sepia(40%) saturate(600%) hue-rotate(5deg) brightness(95%);
+    }
+    .paper-journal-series {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .authors {
+      font-family: var(--font-serif);
+      font-variant-caps: small-caps;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .date { font-family: var(--font-serif); font-size: 1.1rem; color: var(--paper-text); }
+    .abstract { margin: 4rem 0; padding: 0 3rem; }
+    .abstract-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      color: var(--paper-muted);
+    }
+    .abstract-content { font-style: italic; text-align: justify; hyphens: auto; font-size: 1.05rem; line-height: 1.5; }
+    h2 {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+      counter-increment: section;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    h2::before { content: counter(section) ". "; }
+    h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; }
+    p { text-align: justify; margin-bottom: 1.5rem; hyphens: auto; overflow-wrap: break-word; }
+    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2.5rem 0; }
+    ul { padding-left: 1.2rem; list-style-type: square; }
+    li { margin-bottom: 0.6rem; }
+    code { font-family: var(--font-mono); background: #f7f7f7; padding: 0.15rem 0.35rem; font-size: 0.85em; border: 1px solid #eee; word-break: break-word; }
+    pre { background: #f7f7f7; border: 1px solid #eee; padding: 1.2rem 1.5rem; overflow-x: auto; margin: 2rem 0; }
+    pre code { background: none; border: none; padding: 0; font-size: 0.85rem; }
+    blockquote { border-left: 3px solid #c8a84b; margin: 2rem 0; padding: 1rem 1.5rem; background: #fafaf8; color: #444; font-style: italic; }
+    .report-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .report-table-scroll:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+    table { width: max-content; min-width: 100%; border-collapse: collapse; margin: 3rem 0; font-family: var(--font-serif); font-size: 1rem; }
+    thead tr { border-top: 2px solid var(--paper-text); border-bottom: 1px solid var(--paper-text); }
+    th { font-weight: 600; text-align: left; padding: 0.8rem 0.5rem; font-variant-caps: small-caps; }
+    td { padding: 0.8rem 0.5rem; border-bottom: 0.5px solid #eee; vertical-align: top; }
+    tbody tr:last-child { border-bottom: 2px solid var(--paper-text); }
+    .chart-container { margin: 4.5rem -2rem; padding: 2.5rem; background: #ffffff; border: 1px solid #eee; }
+    .chart-caption { text-align: center; font-size: 0.85rem; color: var(--paper-muted); margin-top: 1.5rem; line-height: 1.4; }
+    .references { margin-top: 6rem; padding-top: 3rem; border-top: 1px solid #eee; }
+    .ref-item { font-size: 0.9rem; margin-bottom: 1.2rem; text-indent: -1.8rem; padding-left: 1.8rem; text-align: left; }
+    .footer-nav { margin-top: 5rem; text-align: center; font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .footer-nav a { color: var(--paper-text); text-decoration: none; border-bottom: 1px solid #ddd; padding-bottom: 2px; transition: border-color 0.2s; }
+    .footer-nav a:hover { border-color: var(--paper-accent); }
+    .floating-cluster {
+      position: fixed; top: 2rem; right: 2rem; z-index: 1000;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .pja-btn {
+      background: #fff; border: 1px solid #d0d0cc; border-radius: 0; color: #888;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0; text-decoration: none;
+      transition: color 0.15s, border-color 0.15s; flex-shrink: 0;
+    }
+    .pja-btn:hover { color: #111; border-color: #111; }
+    .pja-btn.copied { color: #16a34a; border-color: #16a34a; }
+    .pja-btn svg { width: 15px; height: 15px; display: block; }
+    .floating-changelog-btn {
+      background: #000; color: #fff; border: none;
+      padding: 0.8rem 1.4rem;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .floating-changelog-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); background: #111; }
+    .meta-sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 400px;
+      background: #000; color: #fff; z-index: 2000;
+      transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; border-left: 1px solid #222;
+    }
+    .meta-sidebar.open { transform: translateX(0); }
+    .ms-header { padding: 1.5rem; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+    .ms-header h2 { margin: 0 !important; border: none !important; font-size: 1.2rem !important; font-family: 'EB Garamond', serif !important; counter-reset: none !important; }
+    .ms-header h2::before { content: none !important; }
+    .ms-body { flex: 1; overflow-y: auto; padding: 1.5rem; font-family: 'Bricolage Grotesque', sans-serif; }
+    .ms-close { background: none; border: none; color: #666; font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 768px) {
+      .paper { padding: 3rem 2rem; }
+      body { padding: 1rem 0; }
+      .floating-cluster { top: 0.75rem; right: 0.75rem; }
+      .floating-changelog-btn { padding: 0.4rem 0.8rem; font-size: 0.7rem; }
+      .meta-sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body class="paper-page">
+  <nav id="site-nav"></nav>
+  <script src="../../js/mounts.js"></script>
+  <script src="../../js/site-nav.js"></script>
+
+  <div class="floating-cluster">
+    <button type="button" class="pja-btn" id="reportShareBtn" aria-label="Share report">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="15" cy="5" r="2"/><circle cx="5" cy="10" r="2"/><circle cx="15" cy="15" r="2"/>
+        <line x1="7" y1="9" x2="13" y2="6"/><line x1="7" y1="11" x2="13" y2="14"/>
+      </svg>
+    </button>
+    <a href="2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked.html" download="2026-12-02-november-2026-every-record-re-read-origin-earned-at-2-support-skills-unranked.html" class="pja-btn" aria-label="Download report">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5"/><path d="M4 15h12"/>
+      </svg>
+    </a>
+    <button type="button" class="pja-btn" id="reportCopyLinkBtn" aria-label="Copy link">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.5 11.5a4.5 4.5 0 006.364 0l2-2a4.5 4.5 0 00-6.364-6.364L9 4.636"/>
+        <path d="M11.5 8.5a4.5 4.5 0 00-6.364 0l-2 2a4.5 4.5 0 006.364 6.364L11 15.364"/>
+      </svg>
+    </button>
+    <button type="button" class="floating-changelog-btn" id="viewChangelogBtn">View Changelog</button>
+  </div>
+
+  <aside id="metaSidebar" class="meta-sidebar">
+    <div class="ms-header">
+      <h2>Meta Changelog</h2>
+      <button type="button" class="ms-close" id="closeChangelogBtn">✕</button>
+    </div>
+    <div class="ms-body" id="changelogBody">
+      <div style="color:#666;font-size:0.9rem">Loading Skill Tree history…</div>
+    </div>
+  </aside>
+
+  <article class="paper">
+    <div class="paper-journal-header">
+      <a href="../../index.html" class="paper-journal-logo" aria-label="Gaia Skill Tree">
+        <img src="../../assets/marks/diamond-seal.svg" alt="Gaia" width="28" height="28">
+        <span>Gaia Skill Tree</span>
+      </a>
+      <span class="paper-journal-series">Meta Audit Series</span>
+    </div>
+    <header>
+      <h1>November 2026: Every Record Re-read, Origin Earned at 2★, Support Skills Unranked</h1>
+      <div class="authors">Gaia Research</div>
+      <div class="date">December 2, 2026</div>
+    </header>
+
+    <section class="abstract">
+      <div class="abstract-title">Abstract</div>
+      <div class="abstract-content">November was the monthly closeout under Yggdrasil IV, not a new Yggdrasil generation. Every one of the 786 records in the Gaia Skill Tree registry was read again against the current rules by a 13-dimension sweep, and 110 of its findings were re-checked independently. Five rule changes alter what the registry shows. Origin now goes only to a Named Skill published at 2★ or above. Helper skills that exist only to support another skill became unranked support pieces. The title &quot;Champion&quot; was retired in favour of listing the Origin holder first. Renamed projects keep their history and their old ids. A 4★ or higher rating now needs live-usage evidence from outside this project. The website was rebuilt on new page templates with two views of the same skills. No grade boundary or per-type evidence weight changed; two scoring parameters did. The registry changes are sealed on a separate branch and reach the main branch only when the founder merges them, and 20 decisions remain held for the founder.
+</div>
+    </section>
+
+    <p>November closed one month of work under Yggdrasil IV. It changed who can hold Origin, which skills carry stars, and how renamed projects are counted. It changed no grade boundary, per-type evidence weight or Fusion Score rule. Two scoring parameters changed: the cap on evidence a suite component inherits, and the treatment of a skill author's own public demonstrations.</p>
+<h2>November at a glance</h2>
+<p><strong>November is not a new Yggdrasil generation.</strong> Gaia names its major rule sets Yggdrasil I to IV. Yggdrasil IV, ratified on 25 October, still governs: trust is challenge-driven and reversible, and only an approved decision moves a rating. November was a monthly closeout: a month of work reviewed, reconciled and recorded in one file, the <strong>closeout ledger</strong>. The ledger is sealed, meaning it is tied to a fixed commit and a cutoff of 2 December, 09:30 UTC, so it can be reproduced. Its verdict is <strong>held</strong>: some decisions still wait for the founder. Of the 92 founder decisions traced in the dispositions record that accompanies the ledger, 52 were carried out, 20 needed no change and 20 are held. None of the held items is done, and none was approved on the founder's behalf.</p>
+<p><strong>Most of the closeout reaches the main branch in one merge.</strong> It was sealed on a separate branch and lands through pull request #2556, on the founder's approval; the public site is published from the main branch. Some November changes reached main earlier: the redesigned website (merged 28 November), the suite-component cap (8 November), the rule that frozen skills are not lowered by the grade cap (3 November), the change to how an author's own demonstrations count (#2473), and the registry work done before main's registry data was last rebuilt on 24 November, including 11 new named skills, 7 new generic skills, all 43 star reductions under the cap and 12 of the 13 moves from 2★ to 4★. The rest arrives with that merge: the Origin rule, the support pieces, the retirement of "Champion", the repository-lineage rule, the live-usage rule for 4★ and above, the renames, the four new freezes, six of the seven removals (the seventh was removed on 6 November and is already off main), the K-Dense recalibration and the Steward continuation.</p>
+<p>Terms used throughout:</p>
+<ul>
+  <li>A <strong>generic skill</strong> is a capability in the tree, typed <strong>Basic</strong> (no prerequisites) or <strong>Fusion</strong> (built from other skills).</li>
+  <li>A <strong>Named Skill</strong> is one contributor's real implementation of a generic skill. Named Skills carry 1★ to 6★. New implementations enter as 1★ <strong>Awakened</strong> intake records and become Named at 2★; 3★ is Evolved; 4★ to 6★ are the higher ranks, with 5★ called Ultimate.</li>
+  <li><strong>Trust Magnitude</strong> (TM) is the evidence total behind a skill. It sets the <strong>Trust Grade</strong>: A from 100, B from 50, C from 20, ungraded below 20. S needs at least 250 and independent corroboration, such as a verified benchmark, so a skill can pass 250 and still be A. The grade caps the stars a skill can show (ungraded 1★, C 2★, B 3★, A 4★). <strong>Stored</strong> stars are what a record holds; <strong>published</strong> stars are what the site shows after the cap.</li>
+  <li><strong>Origin</strong> marks the Named Skill of a generic skill with the highest merit: most published stars first, then highest TM. Since 30 November only a Named Skill published at 2★ or above can hold it. The build computes it; nobody sets it by hand.</li>
+  <li>A <strong>suite</strong> is a Named Skill that bundles other skills, its <strong>components</strong>.</li>
+  <li>A <strong>frozen</strong> skill is one whose upstream source was retired, or one inside a frozen suite. It keeps its stored stars and its TM and grade as they were when it was frozen, and the grade cap does not lower its stars.</li>
+  <li>The <strong>Trust Ledger</strong> is the site's public table of named-skill records stored at 2★ or above, with their TM, grade and stars. Records stored at 1★ have no row; at the closeout that leaves out 72 records with status Named and the 44 Awakened ones.</li>
+  <li>The <strong>TM Index</strong> is the public name of the Trust Magnitude scoring method. The <strong>Fusion Score</strong> is a separate score for how much structure a skill composes; it does not affect TM or stars.</li>
+</ul>
+<p>Times are UTC. Founder ruling dates are given as the founder recorded them, in US Pacific time.</p>
+<p>Counts have three points of comparison. "Start of November" is the October baseline (1 November). "Mid-November" is what the main branch held before this closeout's registry work: its registry data was last rebuilt on 24 November, and it already included the suite-component cap (8 November) and the redesigned website (merged 28 November). "After" is the sealed closeout state.</p>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Quantity</th><th>1 Nov</th><th>Mid-Nov</th><th>After</th></tr></thead><tbody><tr><td>Generic skills</td><td>311</td><td>318</td><td>318</td></tr><tr><td>Named-skill records</td><td>473</td><td>483</td><td>468</td></tr><tr><td>Named</td><td>426</td><td>437</td><td>424</td></tr><tr><td>Awakened</td><td>47</td><td>46</td><td>44</td></tr><tr><td>All records</td><td>784</td><td>801</td><td>786</td></tr><tr><td>Support pieces</td><td>0</td><td>0</td><td>9</td></tr><tr><td>Frozen skills</td><td>23</td><td>24</td><td>28</td></tr><tr><td>Generic skills with an Origin</td><td>237</td><td>244</td><td>195</td></tr><tr><td>Origin holders</td><td>295</td><td>309</td><td>228</td></tr><tr><td>Origin shared by a tie</td><td>28</td><td>32</td><td>20</td></tr><tr><td>Contributors at 2★ or above</td><td>52</td><td>53</td><td>57</td></tr><tr><td>Trust Ledger rows</td><td>342</td><td>353</td><td>352</td></tr></tbody></table></div>
+<p>Notes on the rows: the generic skills were 156 Basic and 155 Fusion at the start of November, and 157 Basic and 161 Fusion from mid-November on. Named-skill records are Named plus Awakened; all records are generic skills plus named-skill records. Support pieces are unranked and not counted in those totals. "Origin shared by a tie" counts generic skills whose Origin is held by more than one skill. "Contributors at 2★ or above" counts contributors with a Named Skill shown at 2★ or above.</p>
+<p>The site counts differently from the registry. A preview of the site built from the sealed state shows 424 named skills (records with status Named only) and 57 contributors (only those with a skill shown at 2★ or above). Main's mid-November data gives 437 and 53. The registry holds 468 named-skill records from 75 contributors.</p>
+<p>What changed:</p>
+<ul>
+  <li>The website was rebuilt, with Yggdrasil as the default view and Arbor, a view of how skills behave in an agent, as the second.</li>
+  <li>Every record was read again; 75 stored star values moved since 1 November, 30 up and 45 down.</li>
+  <li>Origin now needs a Named Skill published at 2★ or above. 49 generic skills lost their Origin holder.</li>
+  <li>Nine helper skills became unranked support pieces attached to the skills they serve.</li>
+  <li>"Champion" was retired; each generic skill lists its Origin holder first.</li>
+  <li>Two projects were renamed with their history and old ids kept, under a new repository-lineage rule.</li>
+  <li>A 4★ or higher rating now requires live-usage evidence from a source outside this project.</li>
+</ul>
+<h2>The website was rebuilt</h2>
+<p>The redesigned site was merged into main on 28 November, ahead of the rest of the closeout, by founder decision. One shell and one set of page templates replace the old pages. Each page is rendered to real HTML when the site is built, so it can be read, linked and indexed without JavaScript; the browser then refreshes it from current data. At the closeout state, 94 pages are built this way, including Home, the Tree Explorer, Skills, Hall of Heroes, the Evidence and Trust Ledger pages, contributor pages, Benchmarks and a new Changelog page.</p>
+<p>The site offers two views of the same skills. <strong>Yggdrasil</strong>, the default, shows structure and earned standing: stars, grades and Origin. <strong>Arbor</strong> shows what a skill does to an agent and how skills behave together.</p>
+<p>What a visitor sees differently:</p>
+<ul>
+  <li><strong>A skill's page.</strong> Before, choosing a skill opened a pop-up panel over the Skills list. Now it opens a full page for that skill, <code>/named/report.html?id=&lt;id&gt;</code>, with its trust assessment, evidence, history ("The journey"), classification and, when they exist, other implementations of the same generic skill. Old <code>#explorer/&lt;id&gt;</code> links forward to it.</li>
+  <li><strong>The home page counts.</strong> Main's mid-November data gives the home page 437 named skills and 53 contributors. The preview of the sealed state shows 424 named skills, 57 contributors, 318 capabilities and 3 skills at 5★. The change comes from the registry work below, not from the redesign.</li>
+</ul>
+<p>Two parts of the design were paused by the founder until further notice: animation of the site's moving elements, and a 3D world scene for the Yggdrasil view. Until they resume, those places show still images.</p>
+<h2>Every record was read again</h2>
+<p>All 786 records, 468 named-skill records and 318 generic skills, were read against the current rules, with none missing. The reading was a <strong>sweep</strong> over 13 dimensions, each a check of one rule, from whether stars are backed by evidence to whether links are live, attribution is right and a skill installs.</p>
+<p>The sweep changes nothing by itself. Its important findings are re-checked by a reader who did not produce them: 110 in November, of which 102 were upheld and 8 refuted. Seven of the refuted ones came from one gap in the sweep: it flagged suites for missing source links, although a suite is exempt when its components each have their own link, as theirs do. The seven cover six suites, one of them checked both before and after its rename. The eighth was a test-account match that appeared only in a skill's prose, not in its history.</p>
+<p>The final sweep listed 219 items. Most of them, 180, are skill pages whose body text is still a placeholder, which the November rules treat as cleanup, not a fault in a skill's standing. The rest are 17 dead links (from the 27 November link check; see "How this report was checked"), 10 product-attribution notes, 4 brand-coupling notes, 1 unbacked star (<code>jpoutrin/create-plugin</code>), 6 missing-source-link flags on suites at 3★ or above and 1 test-account match. The last seven are not faults: they are the suite and test-account findings that the independent re-checks refuted. Six dimensions found nothing. The ledger then gave every record a disposition: 725 needed no change, and for 61 (51 named-skill records and 10 generic skills) a change was proposed or a founder hold recorded.</p>
+<h3>What moved, and why</h3>
+<p>This compares stored stars at the start of November with the closeout state, following the seven records that were renamed during the month. 75 records moved: 30 up and 45 down.</p>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Change</th><th>Records</th><th>Cause</th></tr></thead><tbody><tr><td>3★ to 2★</td><td>43</td><td>Suite-component cap</td></tr><tr><td>2★ to 4★</td><td>13</td><td>Grade A evidence</td></tr><tr><td>1★ to 3★</td><td>6</td><td>K-Dense recalibration</td></tr><tr><td>2★ to 3★</td><td>5</td><td>Grade B evidence</td></tr><tr><td>1★ to 2★</td><td>4</td><td>K-Dense (2), other (2)</td></tr><tr><td>3★ to 4★</td><td>2</td><td>Steward calibrations</td></tr><tr><td>2★ to 1★</td><td>1</td><td>No evidence for 2★</td></tr><tr><td>4★ to 3★</td><td>1</td><td>October review debt</td></tr></tbody></table></div>
+<p>The records behind each row:</p>
+<ul>
+  <li><strong>3★ to 2★ (43).</strong> Suite components under the cap; all now have TM 49.9 and grade C. They are counted by suite below.</li>
+  <li><strong>2★ to 4★ (13).</strong> Calibrated to their grade A evidence: ten <code>emilkowalski</code> skills (TM 129.67, A), <code>anthropics/creating-financial-models</code>, <code>cathrynlavery/diagram-design</code> and <code>zhaoxuya520/reverse-skill</code>.</li>
+  <li><strong>1★ to 3★ (6).</strong> The K-Dense recalibration, described below. Example: <code>k-dense-ai/deepchem</code> (TM 111.0, A).</li>
+  <li><strong>2★ to 3★ (5).</strong> Calibrated to their grade B evidence: <code>garrytan/db-repair</code>, <code>garrytan/postgres-adopt</code>, <code>mattpocock/tdd</code> (TM 50.0, B), <code>obra/test-driven-development</code> (TM 58.9, B) and <code>theqtcompanyrnd/qt-qml-review</code>.</li>
+  <li><strong>1★ to 2★ (4).</strong> Two from the K-Dense recalibration, <code>k-dense-ai/pytorch-lightning</code> (TM 41.0, C) and <code>k-dense-ai/qiskit</code> (48.96, C); two from separate calibrations, <code>martin-stepanoski/nielsen-heuristics-audit</code> (31.93, C) and <code>xquik-dev/hermes-tweet</code> (42.47, C).</li>
+  <li><strong>3★ to 4★ (2).</strong> Steward calibrations, described below: <code>panniantong/agent-reach</code> (TM 260.83, A) and <code>browser-use/browser-harness</code> (TM 118.59, A).</li>
+  <li><strong>2★ to 1★ (1).</strong> <code>cis2042/product-design-harness</code> (TM 9.76, ungraded) had no evidence to support 2★.</li>
+  <li><strong>4★ to 3★ (1).</strong> <code>google-deepmind/workflow-skill-creator</code> (TM 59.65, B); this clears October's open review debt.</li>
+</ul>
+<p><strong>The suite-component cap.</strong> A suite's components inherit part of the suite repository's evidence. On 8 November the founder capped that inherited share at 49.9 TM per component, just below the grade B line of 50. Inherited evidence alone now grades a component C, which shows at most 2★; to reach B and 3★ a component needs evidence of its own. In October the cap was 50, which graded B. The 43 components that moved down belong to eight suites: 15 to <code>garrytan/gstack</code>, 10 to <code>leonxlnx/taste-skill</code>, 5 to <code>heygen-com/hyperframes</code>, 4 to <code>open-gsd/get-shit-done</code>, 3 each to <code>addy-osmani/agent-skills</code> and <code>garrytan/gbrain</code>, 2 to <code>firecrawl/firecrawl-skills</code> and 1 to <code>obra/superpowers</code>. For example, <code>garrytan/ship</code> went from 3★ to 2★ at TM 49.9, grade C. At the closeout 125 named-skill records sit at exactly 49.9, all grade C, which is why grade B shrank and grade C grew:</p>
+<div class="report-table-scroll" role="region" aria-label="Scrollable report table" tabindex="0"><table><thead><tr><th>Trust Ledger</th><th>S</th><th>A</th><th>B</th><th>C</th><th>Ungraded</th><th>Total</th></tr></thead><tbody><tr><td>Start of November</td><td>3</td><td>45</td><td>177</td><td>110</td><td>7</td><td>342</td></tr><tr><td>Mid-November</td><td>3</td><td>51</td><td>55</td><td>237</td><td>7</td><td>353</td></tr><tr><td>After</td><td>3</td><td>54</td><td>57</td><td>235</td><td>3</td><td>352</td></tr></tbody></table></div>
+<p><strong>K-Dense recalibration.</strong> All ten <code>k-dense-ai</code> skills stood at 1★ at the start of November, some with grade A evidence. The founder ruled that they be set from current TM: C gives 2★, B gives 3★ with a verified source link, and A gives 4★ only if the live-usage test passes. None passed it, so A-graded skills stopped at 3★: <code>k-dense-ai/deepchem</code> went from 1★ to 3★ with TM unchanged at 111.0 (A), as did <code>k-dense-ai/pymc</code> at 120.0 (A). <code>k-dense-ai/scanpy</code> reached 3★ at 50.0 (B) and <code>k-dense-ai/qiskit</code> 2★ at 48.96 (C). <code>k-dense-ai/rdkit</code> and <code>k-dense-ai/scvi-tools</code> stay at 1★ (TM 5.0, ungraded).</p>
+<p><strong>Evidence refreshes.</strong> <code>kishorkukreja/inventory-optimization</code> held 2★ but showed 1★ while ungraded (TM 13.31). Its own-repository star count was refreshed from 24 to 102; it now stands at TM 35.3, grade C, and shows 2★. <code>yylo-dev/plan-ledger-tasks-yylo</code> gained outside evidence, from TM 0.0 to 40.45 (C), and also shows 2★. In the other direction, <code>cis2042/product-design-harness</code> had nothing to support 2★ and was set to 1★. In October six skills that were not frozen showed fewer stars than they held; now one does, <code>jpoutrin/create-plugin</code> (stored 2★, shown 1★, TM 7.14).</p>
+<p>Separately, 41 evidence rows, notes and links were corrected, 10 history entries replaced and 3 malformed star-count rows removed, without changing any TM, grade or star value.</p>
+<h2>Origin now needs a Named Skill at 2★ or above</h2>
+<p>In October any named implementation could hold Origin, even at 1★. On 30 November the founder reversed that. Origin now requires a record with status Named, published at 2★ or above; Awakened records and records shown at 1★ are not eligible, including those held to 1★ by their grade. How merit is measured is unchanged: published stars first, then TM. Ties still share Origin. Frozen skills still compete at their stored stars and locked TM, but must meet the same eligibility rule. A generic skill with no eligible implementation has no Origin.</p>
+<p>Between mid-November and the closeout, generic skills with an Origin holder fell from 244 to 195. Of the 49 that lost their holder, 48 were held only by 1★ records. The 49th, <code>framework-upgrade</code>, was held jointly by two support skills; both became support pieces, which cannot hold Origin, so it now has none. No generic skill gained a holder for the first time. Origin holders fell from 309 to 228, and shared Origins from 32 to 20. Examples:</p>
+<ul>
+  <li><code>code-explain</code> and <code>fine-tune</code> were held by 1★ records and now have no Origin.</li>
+  <li><code>cheminformatics-analysis</code> and <code>single-cell-omics-modeling</code> were held by <code>k-dense-ai/rdkit</code> and <code>k-dense-ai/scvi-tools</code> at 1★; both stay at 1★, so neither generic skill has an Origin now.</li>
+  <li><code>molecular-machine-learning</code> was held by <code>k-dense-ai/deepchem</code> at 1★. Recalibrated to 3★, it still holds Origin, now under the new rule.</li>
+</ul>
+<h2>Support skills became unranked support pieces</h2>
+<p>Some skills exist only to help another skill work: installers, setup helpers and migration helpers. Until November they carried stars like any Named Skill, and some held Origin. The founder ruled that such a <strong>support skill</strong> is not a Named Skill and is unranked: no stars, TM, grade, Origin, badge or Trust Ledger row. It becomes an unranked <strong>support piece</strong>, pinned to an exact upstream commit with checksums of its skill file and licence. It must name at least one registered skill it supports, and it installs alongside that skill. A support skill with nothing to support is removed. Support pieces are written only through the <code>gaia dev support</code> commands.</p>
+<p>Nine records became support pieces. Their standing in mid-November:</p>
+<ul>
+  <li><code>mattpocock/setup-matt-pocock-skills</code> supports <code>mattpocock/engineering</code>. It stood at 3★, TM 56.21, grade B, and held Origin of <code>agent-environment-setup</code>.</li>
+  <li><code>garrytan/gbrain-upgrade</code> supports <code>garrytan/gbrain</code>. It stood at 2★, TM 49.9, grade C, and shared Origin of <code>framework-upgrade</code>.</li>
+  <li><code>heygen-com/remotion-to-hyperframes</code> supports <code>heygen-com/hyperframes</code>. It stood at 2★, TM 49.9, grade C, and shared Origin of <code>framework-upgrade</code>.</li>
+  <li><code>firecrawl/firecrawl-build-onboarding</code> supports <code>firecrawl/firecrawl-skills</code>. It stood at 2★, TM 49.9, grade C, with no Origin.</li>
+  <li><code>garrytan/setup-deploy</code> supports <code>garrytan/land-and-deploy</code> and <code>garrytan/gstack</code>.</li>
+  <li><code>garrytan/setup-browser-cookies</code> supports <code>garrytan/browse</code> and <code>garrytan/gstack</code>.</li>
+  <li><code>garrytan/setup-gbrain</code> and <code>garrytan/sync-gbrain</code> each support <code>garrytan/gbrain</code> and <code>garrytan/gstack</code>.</li>
+  <li><code>garrytan/gstack-upgrade</code> supports <code>garrytan/gstack</code>.</li>
+</ul>
+<p>The last five, all from <code>garrytan</code>, each stood at 2★, TM 36.0, grade C, with no Origin.</p>
+<p>The skills they support keep their standing: <code>garrytan/gstack</code> stays at 5★, TM 356.11, grade S. Origin of <code>agent-environment-setup</code> passed to <code>addy-osmani/context-engineering</code> (2★, TM 49.9), and <code>framework-upgrade</code> now has no Origin. Where a support skill was unlocked in a user's skill tree, the migration removed the unlock and logged it in that tree's history. One further support skill, <code>remotion-dev/remotion-upgrade</code>, had nothing to support and was removed (see Removals below).</p>
+<h2>"Champion" is retired</h2>
+<p>Until November the rules (META.md section 6.1) featured the implementation of a generic skill with the highest trust as its "Champion". The term was never in the project's vocabulary file, CONTEXT.md. On 1 December the founder retired it. The rule is now <strong>Origin first</strong>: each generic skill lists its Origin holder first and other implementations as variants; tied holders follow by stars, then id; a generic skill with no Origin lists by stars. The Skills page's "By capability" view lists Origin holders first. The word was removed from the rules, the contributor guide, the scripts, a site script and the meta-sweep skill: in mid-November 89 lines in 11 files used it, counting both copies of that skill and a test file since deleted. It survives only as unrelated test values and in dated reports.</p>
+<h2>Renames keep their history</h2>
+<p>The founder ratified one part of an open proposal (RFC #2567) as the <strong>repository-lineage rule</strong>. When a project moves to a new repository and the old one stays publicly reachable as an archive, the two count as one source: star counts from both are counted once, keeping the higher, and the 49.9 suite-component cap applies across both, so a move cannot free extra evidence. The rest of the proposal stays open.</p>
+<p>Two renames used it:</p>
+<ul>
+  <li><strong><code>gsd-build</code> to <code>open-gsd</code>.</strong> Six records moved: <code>get-shit-done</code>, <code>gsd-discuss-phase</code>, <code>gsd-execute-phase</code>, <code>gsd-plan-phase</code>, <code>gsd-ship</code> and <code>gsd-verify-work</code>. The move itself changed no value. <code>open-gsd/get-shit-done</code> is 4★, TM 169.31, grade A, as <code>gsd-build/get-shit-done</code> was; <code>gsd-verify-work</code> is 3★, TM 52.56, B; the other four are 2★, TM 49.9, C, having dropped from 3★ under the suite-component cap before the move. Each history still begins with its original <code>gsd-build</code> entry.</li>
+  <li><strong><code>trailhq/graft</code> to <code>trailhq/trail-code</code>.</strong> The record keeps 4★, TM 145.16, grade A, and Origin of <code>codebase-graph-retrieval</code>. The new repository has no top-level skill file, so the source link points to the skill file kept there as a test fixture, as the founder chose.</li>
+</ul>
+<p>Old ids keep resolving: the published named-skill data now carries an alias table of 64 old ids, 12 from these two renames and the rest from earlier ones. A proposed rename of <code>jpoutrin/create-plugin</code> was withdrawn before it ran.</p>
+<p>One dead link was repaired by founder ruling. <code>huggingface/huggingface-llm-trainer</code> pointed at a skill file that returned "not found"; it now links to a pinned copy in the Hugging Face Space where the skill lives and is marked not installable. Its standing did not change: 1★, TM 0.0, ungraded.</p>
+<h2>Removals and freezes</h2>
+<p>Seven named-skill records were removed:</p>
+<ul>
+  <li><code>majiayu000/edge-model-compression</code>, on the founder's instruction (stored 2★, shown 1★, TM 0.0).</li>
+  <li><code>laravel/upgrade-laravel-v13</code>: upstream ships it only as an MCP prompt, not a skill file, so the founder ruled it is not a skill. It was 1★ at TM 159.24 (A) and not installable.</li>
+  <li><code>remotion-dev/remotion-upgrade</code>: a support skill with nothing registered to support (1★, TM 0.0).</li>
+  <li>Four 1★ records for this project's own maintenance tooling: <code>gaiabot/gaia-triage</code>, <code>mbtiongson1/gaia-wiki-sync</code> and <code>mbtiongson1/gaia-integrity</code> by founder decision, and <code>gaiabot/repo-docs-before-pr</code> on 6 November as not a skill.</li>
+</ul>
+<p>Four skills whose source files were removed upstream were frozen, taking the count from 24 to 28: <code>garrytan/cso</code> and <code>mattpocock/resolving-merge-conflicts</code> at 2★, <code>gooseworks/browser-automation-notte</code> and <code>langgenius/frontend-code-review</code> at 1★. The first two link to a pinned copy of the last verified upstream file. The other two keep their earlier link as a historical record; the file is no longer at that address. None of the 24 skills already frozen was edited.</p>
+<p>Since 1 November, 18 named-skill ids were added (11 new skills, such as <code>leonxlnx/cook</code> and ten <code>t3dotgg</code> skills, plus 7 new ids for renamed records) and 23 left the named-skill records: the 7 old ids of renamed records, the 9 that became support pieces and the 7 removals. Seven generic skills were added, six of them about pull-request work, such as <code>pr-lifecycle-orchestration</code>.</p>
+<h2>The Steward continuation</h2>
+<p>Gaia Steward is the registry's rule-bound maintenance process: it observes the tree and makes only the repairs its written authority allows. Four batches of its work, carried over from an earlier round of Steward work, were finished and merged into the closeout on 27 November:</p>
+<ul>
+  <li><strong>Workflow time limits.</strong> Three automation workflows (release, package publishing and pull-request identity checks) received verified time limits. Two further workflow changes are held for the founder.</li>
+  <li><strong>Trust Magnitude.</strong> Eight out-of-date stored TM values were refreshed and five governed calibrations made, among them <code>panniantong/agent-reach</code> and <code>browser-use/browser-harness</code> from 3★ to 4★ and <code>zhaoxuya520/reverse-skill</code> from 2★ to 4★. <code>browser-use/browser-harness</code> kept TM 118.59 (A); its history records the move on 24 November.</li>
+  <li><strong>Safer report pages.</strong> The tool that renders these reports now escapes any raw HTML in its Markdown source, and a check enforces it.</li>
+  <li><strong>History repairs.</strong> Placeholder entries in skill histories are replaced only when a skill opts in.</li>
+</ul>
+<h2>The rulings behind these changes</h2>
+<ul>
+  <li><strong>Origin needs a Named Skill at 2★ or above (30 November).</strong> Replaces the October rule that a 1★ skill could hold Origin. Effect: generic skills with an Origin holder went from 244 to 195.</li>
+  <li><strong>Support skills are unranked (30 November, detailed 1 and 2 December).</strong> A support skill must support a registered skill, or it is removed. Effect: 9 support pieces and 1 removal.</li>
+  <li><strong>Retire "Champion" (1 December).</strong> Origin comes first in every listing. Effect: the term was removed from the rules and the code.</li>
+  <li><strong>Repository lineage (1 December).</strong> A rename with a reachable archive counts as one source, and the cap applies across both. Effect: the <code>open-gsd</code> and <code>trail-code</code> renames.</li>
+  <li><strong>Live usage for 4★ and above (1 December).</strong> A 4★ or higher rating needs at least one of the skill's own evidence rows of a usage type (such as repository stars, downloads, public demonstrations or benchmarks) from a source outside this project. Lowering is never blocked, and frozen skills are exempt. Effect: the rating tool refuses a raise that fails the test; all 52 records stored at 4★ or above pass.</li>
+  <li><strong>Suite-component cap at 49.9 (8 November).</strong> Inherited suite evidence alone cannot reach grade B. Effect: 43 components moved from 3★ to 2★ since 1 November.</li>
+  <li><strong>K-Dense recalibration (1 December).</strong> Stars are set from current TM, with the 4★ live-usage test. Effect: 8 of 10 moved up.</li>
+</ul>
+<h2>Held for the founder</h2>
+<p>Twenty items are held. Each waits on a decision or a step that only the founder can take, and none was acted on.</p>
+<ul>
+  <li><strong>Proposed new generic skills (12 items).</strong> Research notes are written; each needs the founder's structural review before any skill is created or moved (names below).</li>
+  <li><strong>Awakened intake from verified contributors (1 item).</strong> The 44 Awakened records go to the founder's next review round (46 when the founder's decision note was written on 30 November; two have since left Awakened).</li>
+  <li><strong>Breadth of the <code>garrytan</code> suites (1 item).</strong> A separate founder document on pruning.</li>
+  <li><strong>Steward and repository security (3 items).</strong> Two workflow changes, and one security review kept in the founder's custody.</li>
+  <li><strong>Closing issue #1996 (1 item).</strong> <code>heygen-com/hyperframes-studio</code> has no separate skill file upstream; closing needs a founder ruling.</li>
+  <li><strong>History of <code>ruvnet/dual-mode</code> (1 item).</strong> Three placeholder history entries need a reviewed proposal.</li>
+  <li><strong>Optional advisory check in curation (1 item).</strong> The founder chose on 1 December to turn it on; the founder sets the switch once pull request #2556 and a separate pull request, #2587, are merged.</li>
+</ul>
+<p>The twelve proposed generic skills are <code>postgres-best-practices</code>, <code>google-workspace-automation</code>, <code>x-twitter-automation</code>, <code>visual-design-quality-loop</code>, <code>multi-platform-agent-research</code>, <code>automated-pr-quality-gate</code>, <code>scientific-target-discovery</code>, <code>agentic-web-extraction</code>, <code>relational-database-optimization</code>, <code>managed-baas-platform</code>, <code>component-ui-performance</code> and <code>developer-workflow-utilities</code>.</p>
+<h2>What October left open</h2>
+<p>The October report deferred four items to November:</p>
+<ul>
+  <li><strong>Intake for verified upstream contributors</strong> (#2261): held; the 44 Awakened records go to the next founder review.</li>
+  <li><strong>Three evidence corrections</strong> (#2262): done, through the evidence fixes described above.</li>
+  <li><strong>An audit of the suite cap</strong> (#2263): the founder kept the 49.9 cap unchanged.</li>
+  <li><strong>One link under watch</strong> for <code>mattpocock/skills</code>, a supporting page cited as evidence: not re-checked in November. The 27 November link check covered skills' own source links, not pages cited as evidence. It stays on record as review debt, as October left it.</li>
+</ul>
+<h2>What changed in scoring, and what did not</h2>
+<p>No grade boundary, per-type evidence weight or Fusion Score rule changed, and no new version of the TM Index was issued; the latest remains TM Index (2026 Q3). Two parameters inside it changed:</p>
+<ul>
+  <li><strong>The suite-component cap</strong> moved from 50 to 49.9 (8 November), as described above.</li>
+  <li><strong>An author's own demonstrations.</strong> Public demonstrations of a skill, such as videos (social-signal evidence), used to score zero when made by the skill's own author. Since #2473 they count at a multiplier of 1.0, the same as a creator with topical authority, under the same 1,000-view floor and 80-point cap, and the 30-day wait before such evidence could count was removed.</li>
+</ul>
+<p>Two rules also changed how existing evidence is counted: frozen skills are no longer lowered by the grade cap (founder ruling of 3 November), and the repository-lineage rule counts a renamed repository and its archive as one source (1 December). #2473 also narrowed one evidence type. Proxy-containment evidence, which credits a skill bundled inside a separate, widely starred project, now counts only when that project is external and not the author's own, at or above the existing floor of 10,000 stars; the skill's own repository, an official demo, a citation or a video does not qualify. Before writing, the evidence command rejects a source that belongs to the skill's author, its own repository or its suite's repository, and a star count below 10,000. Its weight and cap did not change. Everything else is about eligibility and structure: who can hold Origin, which skills carry stars, and what a 4★ or higher rating must show.</p>
+<p>No challenge penalised any skill. Two upstream changes, to the <code>gbrain</code> and <code>addy-osmani</code> repositories, were logged as possible challenges; neither was verified or admitted as a Trust Challenge, and neither moved any standing. The three 5★ skills are unchanged: <code>garrytan/gstack</code> (TM 356.11), <code>safishamsi/graphify</code> (318.14) and <code>mattpocock/skills</code> (280.39), all grade S.</p>
+<h2>How this report was checked</h2>
+<p>Every figure was recomputed from the registry files at the three points of comparison and from the sealed ledger.</p>
+<ul>
+  <li><strong>786 of 786 records reviewed.</strong> The ledger's coverage list was compared with the registry files: 468 named-skill records and 318 generic skills, none missing.</li>
+  <li><strong>Generated pages match the registry.</strong> The site's published data was recomputed from the sealed registry and compared entry by entry: 0 mismatches over 352 Trust Ledger rows, 352 rows in <code>leaderboard.json</code> and 228 Origin entries.</li>
+  <li><strong>110 independent re-checks.</strong> The ledger records each re-check and its result: 102 upheld, 8 refuted.</li>
+  <li><strong>Origin counts.</strong> Origin holders in the published data, before and after: 244 to 195 generic skills; 49 lost Origin, 0 gained it.</li>
+  <li><strong>Frozen skills.</strong> The frozen rule was applied to every record: 24 to 28, and the 24 earlier records are byte-identical.</li>
+  <li><strong>4★ live-usage test.</strong> The test was applied to every record stored at 4★ or above: 52 of 52 pass.</li>
+  <li><strong>Site counts.</strong> A browser capture of a preview built from the sealed state shows 424 named skills, 57 contributors and 318 capabilities.</li>
+</ul>
+<p>Limits, stated plainly:</p>
+<ul>
+  <li><strong>Link liveness is from 27 November.</strong> The final sweep did not probe links again; its 17 dead links are carried from the run of 27 November, five days before the seal, and four of those records have since been removed or renamed. Nothing here is a new claim about whether a given link works today.</li>
+  <li><strong>Pull-request and issue activity</strong> comes from two list requests of 200 items each, taken at 09:27 on 2 December. Anything opened or closed later is not in the record.</li>
+  <li><strong>The site check is a sample</strong>: eight pages captured at desktop and mobile widths, and 14 published files compared byte for byte with the sealed state. It is not a crawl of every page.</li>
+  <li><strong>Two merges arrived after the seal.</strong> One (#2637) brought in work already on the main branch: a new Arbor link between <code>t3dotgg/sol-loop</code> and <code>hikari9/auto-office</code>, in 19 changed files that include four site scripts and the Benchmarks page. The other (#2638) removed one entry from a lint baseline. Neither changes a record, count or figure in this report.</li>
+</ul>
+<div class="references">
+  <div class="abstract-title" style="text-align: left; margin-bottom: 1.5rem;">References</div>
+  <div class="ref-item">References [3], [4] and [8] point to the main branch; the content cited there arrives with the merge of pull request #2556.</div>
+  <div class="ref-item">[1] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/founder/YGGDRASIL%5FIV%5FRATIFICATION%5F2026-10-25.md">Yggdrasil IV founder ratification</a>. 2026-10-25.</div>
+  <div class="ref-item">[2] Gaia Research. <a href="2026-10-31-yggdrasil-iv-a-challenge-must-be-earned-and-standing-can-recover.html">Yggdrasil IV: A Challenge Must Be Earned, and Standing Can Recover</a>. 2026-10-31.</div>
+  <div class="ref-item">[3] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/META.md">META.md: suite-component cap (2.1a), repository lineage and social-signal evidence (2.1c), live usage (2.4), Origin (4.1), Origin first (6.1)</a>.</div>
+  <div class="ref-item">[4] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/blob/main/CONTEXT.md">CONTEXT.md: vocabulary, including Support Skill and Origin Contributor</a>.</div>
+  <div class="ref-item">[5] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/issues/2527">EPIC #2527: November 2026 closeout</a>.</div>
+  <div class="ref-item">[6] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/issues/2148">RFC #2148, cited by META.md 2.1a for the 8 November suite-component cap ruling</a>.</div>
+  <div class="ref-item">[7] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/issues/2567">RFC #2567: multi-repository evidence; lineage rule ratified</a>.</div>
+  <div class="ref-item">[8] Gaia Skill Tree. <a href="https://github.com/gaia-research/gaia-skill-tree/tree/main/founder/reports/november-closeout-2026-11">November 2026 closeout record and sealed ledger</a>.</div>
+  <div class="ref-item">[9] Gaia Skill Tree. <a href="../../trust/ledger/">Trust Ledger</a>.</div>
+</div>
+
+    <div class="footer-nav">
+      <a href="../../index.html">← Back to Gaia</a>
+    </div>
+  </article>
+
+  <script>
+    const sidebar = document.getElementById('metaSidebar');
+    const openBtn = document.getElementById('viewChangelogBtn');
+    const closeBtn = document.getElementById('closeChangelogBtn');
+    if (openBtn) openBtn.addEventListener('click', () => sidebar.classList.add('open'));
+    if (closeBtn) closeBtn.addEventListener('click', () => sidebar.classList.remove('open'));
+    async function loadChangelog() {
+      try {
+        const res = await fetch('../../graph/gaia.json');
+        const gaia = await res.json();
+        const body = document.getElementById('changelogBody');
+        body.innerHTML = '';
+        let events = [];
+        gaia.skills.forEach(s => {
+          if (s.timeline) s.timeline.forEach(e => events.push({ ...e, skillName: s.name }));
+        });
+        events.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        events.slice(0, 50).forEach(ev => {
+          const item = document.createElement('div');
+          item.style.cssText = 'margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #111';
+          const header = document.createElement('div');
+          header.style.cssText = "font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#666;margin-bottom:0.3rem";
+          header.textContent = `${new Date(ev.timestamp).toLocaleDateString()} · ${(ev.action || '').toUpperCase()}`;
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:500;font-size:0.9rem;color:#fff';
+          title.textContent = ev.skillName || '';
+          const details = document.createElement('div');
+          details.style.cssText = 'font-size:0.8rem;color:#aaa;margin-top:0.2rem';
+          details.textContent = ev.details || '';
+          item.appendChild(header);
+          item.appendChild(title);
+          item.appendChild(details);
+          body.appendChild(item);
+        });
+      } catch (e) { console.error('Failed to load changelog', e); }
+    }
+    loadChangelog();
+
+    (function() {
+      var shareBtn = document.getElementById('reportShareBtn');
+      var copyBtn = document.getElementById('reportCopyLinkBtn');
+      function flashBtn(b) { b.classList.add('copied'); setTimeout(function() { b.classList.remove('copied'); }, 1500); }
+      if (shareBtn) shareBtn.addEventListener('click', function() {
+        var url = location.href, title = document.title;
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function() {}); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function() { flashBtn(shareBtn); }); }
+      });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function() { flashBtn(copyBtn); });
+      });
+    })();
+
+  </script>
+  <div id="site-footer-mount"></div>
+  <script src="../../js/site-footer.js"></script>
+</body>
+</html>
