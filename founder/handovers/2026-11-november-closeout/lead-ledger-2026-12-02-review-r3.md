@@ -77,3 +77,24 @@ The Lead accepts the S1 trade-off: support pieces do a full shallow checkout ins
   - Six were refused: five gstack pieces and setup-matt-pocock-skills. They are still listed in `unlockedSkills` in `skill-trees/garrytan` and `skill-trees/mattpocock`, and the CLI only offers a hand-edit workaround.
   - **Lead decision:** this is a CLI gap the sprint created, so it is fixed this sprint with no follow-up issue. `support migrate` will remove the unlocked entry and log a `demote` timeline event inside its transaction, refusing when the record is frozen (branch `cli/dec02-support-migrate-unlocked`). Then the 6 migrations are rerun on #2614.
   - HOLD-047 closes only once all 9 records have moved.
+
+## Reviews of #2615 (Graft), #2617 (GSD), #2610 — all FAIL (2026-12-02)
+
+`/tmp/claude-rev` was wiped by the founder's disk cleanup. The review wrapper was recreated. The support plan survives in `~/gaia-archive/november-closeout-2026-11/founder-review/dec01-packet/support.html`.
+
+| PR | Finding | Lead decision |
+|---|---|---|
+| #2615 | N1: Graft's 3 frozen challenge reviews no longer join to `trailhq/trail-code`. | **Accept.** Build an old→new identity alias map from rename timeline events, publish it with the named index, and use it in the challenge-review projection. Frozen review records stay untouched. |
+| #2615 | N2: published report links `#explorer/trailhq/graft` no longer resolve. | **Accept.** The explorer resolves legacy ids through the same alias map. This is a link-target fix with no visual change, so it is not founder-gated. |
+| #2615, #2617 | N3: Arbor retrieval expansions stay keyed by the old ids, so the renamed skills lose their phrases. | **Accept, conditionally.** If the expansion fingerprint does not include the id, the rename re-keys them as a mechanical identity change. If it does, the fix goes to the founder as reviewed data. |
+| #2615, #2617 | N4: `docs/api/v1/trending/*` still lists the old ids. | **Decline.** Trending is a rolling, warn-only artifact: never committed in curation PRs, and recomputed by auto-sync. |
+| #2617 | N5: the new owner `open-gsd` has no `skill-trees/open-gsd/skill-tree.json`, so canonical workflows fail reading the owner's tree. | **Accept.** A cross-namespace rename moves the unlocks to the new owner's tree (creating it) and logs events in both trees. The old tree keeps its history. |
+| #2617 | N6: historical timeline details were rewritten. | **Founder ruled "Fix: keep old text".** Rename rewrites only id fields and `unlockedSkills`, never free-text history. |
+| #2610 | M1: the CLI reference still claims full rollback including the build. | **Accept.** Document the post-transaction build failure and the `gaia dev docs` recovery. |
+| #2610 | M2: `--id` is undocumented. | **Accept.** |
+
+**Plan:**
+- One rename-fidelity CLI PR covering N1, N2, N3, N5 and N6, by the renames agent.
+- Then #2615 and #2617 are redone on the fixed verb.
+- Then the open-gsd/gsd-ship Arbor declaration (founder: "New declaration") as its own PR.
+- The #2610 fixes are small; the Lead assigns them when a slot frees.
