@@ -150,6 +150,8 @@ def buildRows() -> list[dict]:
         from publication_context import rehearsal_context_from_env
         if rehearsal_context_from_env() is None:
             currentStars = clampLevelToGrade(storedStars, grade, frozen=skillId in frozen)
+        if is_redacted(currentStars):
+            continue
         # May meta = stars on the eve of G7 cutover (pre-ratification).
         # June meta = current stars after G7 ratification (which is what
         # `currentStars` already is).
@@ -189,11 +191,11 @@ def buildSummary(rows: list[dict]) -> dict:
     total = len(rows)
     counts = {g: 0 for g in ("S", "A", "B", "C", "ungraded")}
     for r in rows:
-        g = r["grade"]
+        g = r.get("grade")
         if g in counts:
             counts[g] += 1
-    floors = sum(1 for r in rows if r["flag"] == "[floor]")
-    ups = sum(1 for r in rows if r["flag"] == "[up]")
+    floors = sum(1 for r in rows if r.get("flag") == "[floor]")
+    ups = sum(1 for r in rows if r.get("flag") == "[up]")
     return {
         "total":    total,
         "S":        counts["S"],

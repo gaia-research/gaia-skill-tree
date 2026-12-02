@@ -1297,11 +1297,19 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
         print("No contributors found in named-skills.json — no pages generated.")
         return 0
 
+    from gaia_cli.redaction import publicProfileHandles
+
+    publicHandles = publicProfileHandles(data)
     out_dir.mkdir(parents=True, exist_ok=True)
     count = 0
 
     for handle, skills in sorted(by_contributor.items()):
         handle_dir = out_dir / handle
+        if handle not in publicHandles:
+            # A direct regeneration into docs/u must also revoke a demoted
+            # contributor's previously generated page, not just skip new writes.
+            (handle_dir / "index.html").unlink(missing_ok=True)
+            continue
         handle_dir.mkdir(parents=True, exist_ok=True)
         page_html = build_profile_page(handle, skills)
         out_file = handle_dir / "index.html"
@@ -1315,7 +1323,7 @@ def generate_pages(named_path: Path, out_dir: Path) -> int:
     dir_file = out_dir / "index.html"
     with open(dir_file, "w", encoding="utf-8") as f:
         f.write(dir_html)
-    print(f"  Generated: docs/u/index.html ({len(by_contributor)} contributor(s))")
+    print(f"  Generated: docs/u/index.html ({len(publicHandles)} contributor(s))")
 
     prerender_pages(out_dir)
     return count
