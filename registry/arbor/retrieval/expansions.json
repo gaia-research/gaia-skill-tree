@@ -675,18 +675,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:f2d357c58231"
   },
-  "firecrawl/firecrawl-build-onboarding": {
-    "expansions": [
-      "how do I set up API keys and credentials for a web-scraping agent tool",
-      "need to configure client auth before an agent can start crawling pages",
-      "get my Firecrawl account and environment wired up for the first time",
-      "onboarding steps to connect a scraping service to my agent setup",
-      "first-time setup so a coding agent can call a scraping API",
-      "walk me through authenticating a new web-extraction tool for my agent"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:b72486f40eae"
-  },
   "firecrawl/firecrawl-build-scrape": {
     "expansions": [
       "I have a URL and I need the page content as markdown in my app",
@@ -1238,20 +1226,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:cfe52a3badeb"
   },
-  "garrytan/gstack-upgrade": {
-    "expansions": [
-      "check if there's a newer version of gstack and get it",
-      "my gstack tooling feels out of date, bring it current",
-      "install the latest gstack release automatically",
-      "see what changed in the newest gstack version and apply it",
-      "keep my workspace tools patched to the newest release",
-      "update to the latest gstack build without me babysitting it",
-      "refresh my local gstack install to whatever's current",
-      "is my gstack behind, and if so fix it"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:7ac262f9b97e"
-  },
   "garrytan/guard": {
     "expansions": [
       "stop me before I accidentally run rm -rf or force-push to main",
@@ -1590,46 +1564,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:a319ebe41edc"
   },
-  "garrytan/setup-browser-cookies": {
-    "expansions": [
-      "I need my automated browser session to already be logged into a site without doing the login flow again",
-      "copy my real browser's cookies into the headless test session so it's authenticated",
-      "skip the manual login step for automated QA on pages behind auth",
-      "import my Chrome session cookies so the scraper doesn't hit a login wall",
-      "how do I get an automation script to inherit my existing logged-in session",
-      "pull cookies from my real browser profile into the headless one for testing gated pages",
-      "set up an authenticated browser context without re-entering credentials",
-      "give the automation access to a site I'm already logged into on my machine",
-      "transfer session cookies from Chromium into the agent's browser automation tool",
-      "test a page that requires login without hardcoding or typing in credentials each run"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:dc17617eee59"
-  },
-  "garrytan/setup-deploy": {
-    "expansions": [
-      "get this project ready to deploy for the first time",
-      "figure out which hosting platform this repo is set up for and wire it up",
-      "I need my secrets and env vars configured before the first push to prod",
-      "set up health checks and a deploy status command automatically",
-      "onboard a new project onto our deploy pipeline",
-      "detect whether this is Vercel, Netlify, Fly, or something else and configure accordingly"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:e2d120c42104"
-  },
-  "garrytan/setup-gbrain": {
-    "expansions": [
-      "get a persistent memory store wired up for this project",
-      "bootstrap a searchable knowledge base from scratch",
-      "connect the agent to a long-term memory backend",
-      "install and initialize the project's brain/index",
-      "first-time setup for cross-session recall",
-      "register the memory tool as an MCP server"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:7677c1afb557"
-  },
   "garrytan/ship": {
     "expansions": [
       "get this code out the door end to end",
@@ -1706,19 +1640,6 @@
     ],
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:05b8cc0824ea"
-  },
-  "garrytan/sync-gbrain": {
-    "expansions": [
-      "the knowledge base search isn't finding recent code changes",
-      "re-index the repo so search results are current",
-      "refresh the internal docs after a big code change",
-      "make sure new files are searchable by the assistant",
-      "update the embeddings for this codebase",
-      "fix stale search results in our knowledge tool",
-      "reindex everything after a refactor"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:30c3827d38b8"
   },
   "garrytan/two-tier-extraction": {
     "expansions": [
@@ -2261,82 +2182,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:45f82b7626ee"
   },
-  "gsd-build/get-shit-done": {
-    "expansions": [
-      "I need a repeatable way to go from idea to shipped code every time",
-      "walk me through discuss, plan, build, and verify instead of just diving in",
-      "I keep skipping verification and shipping broken stuff, give me a loop that won't let me",
-      "set up a standard delivery process I can run on every feature",
-      "help me turn a rough idea into a planned, executed, and verified change",
-      "stop me from jumping straight to code before the plan is agreed",
-      "give me a consistent software delivery workflow, not ad hoc coding"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:1679c68c77c2"
-  },
-  "gsd-build/gsd-discuss-phase": {
-    "expansions": [
-      "ask me clarifying questions before you start planning this phase",
-      "I don't want the agent guessing at requirements, make it interrogate me first",
-      "capture the tradeoffs and decisions for this phase before research begins",
-      "surface the gray areas in this plan so we can decide them together up front",
-      "don't let planning start until we've agreed on the open questions",
-      "record what we decided so downstream agents don't have to ask me again",
-      "adaptive questioning to lock in scope before implementation starts"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:613ab56a0bb8"
-  },
-  "gsd-build/gsd-execute-phase": {
-    "expansions": [
-      "run all the plans in this phase in parallel instead of one at a time",
-      "I have several independent implementation plans, execute them concurrently in waves",
-      "group my tasks by dependency and run each batch in a clean context",
-      "just re-run the gap-closure fixes flagged by the last verification pass",
-      "step through this phase's work interactively with checkpoints instead of firing everything unattended",
-      "orchestrate a bunch of plan executions without blowing my context budget on the coordinator"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:b575e0bcc5d2"
-  },
-  "gsd-build/gsd-plan-phase": {
-    "expansions": [
-      "turn this roadmap phase into a concrete, executable plan",
-      "I need research done before committing to a planning approach for this phase",
-      "generate a PLAN.md with a built-in verification loop, not just a task list",
-      "research this phase's domain first, then plan it, then check the plan holds up",
-      "iterate on the research alone without re-running the whole planner",
-      "just show me the existing research doc for this phase without regenerating anything",
-      "help me pick the next unplanned phase off the roadmap and flesh it out"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:fb30976127e7"
-  },
-  "gsd-build/gsd-ship": {
-    "expansions": [
-      "wrap up this phase and open the pull request",
-      "move this finished milestone into review",
-      "archive what's done and set up the next iteration",
-      "I finished this chunk of work, get it merge-ready",
-      "close out this phase of the plan and prep for the next",
-      "run review and get this ready to land"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:2535b213c9bd"
-  },
-  "gsd-build/gsd-verify-work": {
-    "expansions": [
-      "I built the feature, now check with me that it actually works from a user's perspective",
-      "walk me through testing this one thing at a time in plain language",
-      "confirm what got built actually does what it's supposed to before I call it done",
-      "if something's broken, diagnose it and get a fix plan ready",
-      "run a conversational UAT pass on the phase I just finished",
-      "don't just tell me it's done, verify it interactively with me",
-      "track test results for this phase so we have a record"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:ae55a320f9f5"
-  },
   "heygen-com/embedded-captions": {
     "expansions": [
       "add word-level animated captions to a video",
@@ -2557,19 +2402,6 @@
     ],
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:277683b1c94f"
-  },
-  "heygen-com/remotion-to-hyperframes": {
-    "expansions": [
-      "migrate an existing Remotion React composition to HyperFrames HTML",
-      "port this Remotion source into a HyperFrames project",
-      "convert a Remotion video component to HTML and CSS",
-      "translate my Remotion composition into the HyperFrames framework",
-      "move a Remotion codebase to a browser-based HyperFrames render",
-      "perform a one-way migration from Remotion to HyperFrames",
-      "rewrite this explicit Remotion source as a HyperFrames composition"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:3ec2071fc9c1"
   },
   "heygen-com/slideshow": {
     "expansions": [
@@ -3524,19 +3356,6 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:0c4a6c92704f"
   },
-  "mattpocock/setup-matt-pocock-skills": {
-    "expansions": [
-      "configure this repo before I start using the other engineering skills",
-      "set up my issue tracker preference and triage labels for this project",
-      "scaffold the per-repo config that the triage and planning skills expect",
-      "I'm running this suite for the first time, get the repo ready",
-      "decide whether this repo uses GitHub issues or local markdown for tracking",
-      "set up where ADRs and domain docs live for a new project",
-      "onboard this codebase onto the team's engineering workflow conventions"
-    ],
-    "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:a4d26c02f047"
-  },
   "mattpocock/setup-pre-commit": {
     "expansions": [
       "wire up formatting and type checks to run automatically before every commit",
@@ -4139,6 +3958,82 @@
     ],
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:28065007941f"
+  },
+  "open-gsd/get-shit-done": {
+    "expansions": [
+      "I need a repeatable way to go from idea to shipped code every time",
+      "walk me through discuss, plan, build, and verify instead of just diving in",
+      "I keep skipping verification and shipping broken stuff, give me a loop that won't let me",
+      "set up a standard delivery process I can run on every feature",
+      "help me turn a rough idea into a planned, executed, and verified change",
+      "stop me from jumping straight to code before the plan is agreed",
+      "give me a consistent software delivery workflow, not ad hoc coding"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:74d8ef8081d1"
+  },
+  "open-gsd/gsd-discuss-phase": {
+    "expansions": [
+      "ask me clarifying questions before you start planning this phase",
+      "I don't want the agent guessing at requirements, make it interrogate me first",
+      "capture the tradeoffs and decisions for this phase before research begins",
+      "surface the gray areas in this plan so we can decide them together up front",
+      "don't let planning start until we've agreed on the open questions",
+      "record what we decided so downstream agents don't have to ask me again",
+      "adaptive questioning to lock in scope before implementation starts"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:a9e456c1e838"
+  },
+  "open-gsd/gsd-execute-phase": {
+    "expansions": [
+      "run all the plans in this phase in parallel instead of one at a time",
+      "I have several independent implementation plans, execute them concurrently in waves",
+      "group my tasks by dependency and run each batch in a clean context",
+      "just re-run the gap-closure fixes flagged by the last verification pass",
+      "step through this phase's work interactively with checkpoints instead of firing everything unattended",
+      "orchestrate a bunch of plan executions without blowing my context budget on the coordinator"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:bbc7a728c0bb"
+  },
+  "open-gsd/gsd-plan-phase": {
+    "expansions": [
+      "turn this roadmap phase into a concrete, executable plan",
+      "I need research done before committing to a planning approach for this phase",
+      "generate a PLAN.md with a built-in verification loop, not just a task list",
+      "research this phase's domain first, then plan it, then check the plan holds up",
+      "iterate on the research alone without re-running the whole planner",
+      "just show me the existing research doc for this phase without regenerating anything",
+      "help me pick the next unplanned phase off the roadmap and flesh it out"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:6260154100e9"
+  },
+  "open-gsd/gsd-ship": {
+    "expansions": [
+      "wrap up this phase and open the pull request",
+      "move this finished milestone into review",
+      "archive what's done and set up the next iteration",
+      "I finished this chunk of work, get it merge-ready",
+      "close out this phase of the plan and prep for the next",
+      "run review and get this ready to land"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:d7f3350e2b8b"
+  },
+  "open-gsd/gsd-verify-work": {
+    "expansions": [
+      "I built the feature, now check with me that it actually works from a user's perspective",
+      "walk me through testing this one thing at a time in plain language",
+      "confirm what got built actually does what it's supposed to before I call it done",
+      "if something's broken, diagnose it and get a fix plan ready",
+      "run a conversational UAT pass on the phase I just finished",
+      "don't just tell me it's done, verify it interactively with me",
+      "track test results for this phase so we have a record"
+    ],
+    "expandedBy": "skill-index-builder/0.1.0",
+    "expandedFrom": "sha256:2baebf0c6cee"
   },
   "oso95/scroll-world": {
     "expansions": [
@@ -5049,7 +4944,7 @@
     "expandedBy": "skill-index-builder/0.1.0",
     "expandedFrom": "sha256:f02b093022b3"
   },
-  "trailhq/graft": {
+  "trailhq/trail-code": {
     "expansions": [
       "query the graft/ codebase graph to see what calls this symbol and what an edit would break before grepping",
       "use the repo graft index to locate where functionality lives and scope a change",
@@ -5060,7 +4955,7 @@
       "understand call paths and impact across this graft-indexed repository"
     ],
     "expandedBy": "skill-index-builder/0.1.0",
-    "expandedFrom": "sha256:e699a00cec66"
+    "expandedFrom": "sha256:6036204ee715"
   },
   "upsonic/unittest-generator": {
     "expansions": [
