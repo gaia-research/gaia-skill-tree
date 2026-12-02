@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from gaia_cli.registry import named_skills_dir, registry_nodes_dir
-from gaia_cli.timeline import append_skill_event
+from gaia_cli.timeline import append_skill_event, get_utc_now_iso
 from gaia_cli.commands.dev.helpers import (
     _parse_md,
     _write_md,
@@ -27,9 +27,12 @@ from gaia_cli.commands.dev.renamePlan import (
     preflightSchemas,
     preflightSuiteOwnership,
     preflightTrust,
+    preflightUnlockCollisions,
     userTreesLeftBehind,
 )
 from gaia_cli.commands.dev.renameSurfaces import (
+    moveOwnedUnlocks,
+    ownerTreePath,
     rewriteProseRefs,
     rewriteJsonSurfaces,
     reportStaleRefs,
@@ -81,8 +84,10 @@ def _rename_named_skill(args, old_id: str, new_id: str) -> None:
     frozen records, target ids, suite ownership, the schema and Trust
     Magnitude. Then each record moves to its new id (rewriting ``contributor``
     when the contributor segment changes), every suiteComponents/suiteRef
-    reference is repointed, suite manifests follow their capstone, user trees
-    are updated, each renamed record logs a ``rename`` event carrying
+    reference is repointed, suite manifests follow their capstone, a
+    cross-namespace move takes its unlock to the new owner's tree, other user
+    trees get their id fields repointed (never their past timeline), each
+    renamed record logs a ``rename`` event carrying
     ``--notes``, and stamped records are restamped through
     ``gaia dev calibrate-trust-magnitude`` (the hash covers id and suiteRef).
     """
@@ -149,6 +154,7 @@ def lockedNamedRename(args, old_id: str, new_id: str, *, keepName: bool, withSui
         lambda: preflightSuiteOwnership(plan),
         lambda: preflightSchemas(registry_path, plan),
         lambda: preflightTrust(registry_path, plan, keepName=keepName),
+        lambda: preflightUnlockCollisions(registry_path, renames),
     ])
 
     if len(renames) > 1:
@@ -217,7 +223,10 @@ def applyNamedRename(args, plan, notes: str, storedTrust: dict) -> None:
         else:
             print(f"Updated references in {manifest.path}")
 
-    # User trees (suite manifests are already current, so that surface is a no-op).
+    # A cross-namespace move takes its unlock to the new owner's tree (review N5), then every
+    # other tree has its id fields repointed (suite manifests are already current: a no-op).
+    for message in moveOwnedUnlocks(registry_path, renames, datetime.date.today().isoformat(), get_utc_now_iso()):
+        print(message)
     for old, new in renames.items():
         for message in rewriteJsonSurfaces(registry_path, old, new):
             print(message)
@@ -264,6 +273,10 @@ def takeSnapshot(registry_path, plan) -> RenameSnapshot:
     trees = Path(registry_path) / "skill-trees"
     if trees.exists():
         paths.update(trees.glob("*/skill-tree.json"))
+    # A cross-namespace move may create the new owner's tree (review N5).
+    for old, new in plan.renames.items():
+        if old.split("/", 1)[0] != new.split("/", 1)[0]:
+            paths.add(ownerTreePath(registry_path, new.split("/", 1)[0]))
     for path in sorted(paths):
         snapshot.files[path] = path.read_bytes() if path.is_file() else None
         # Directories the rename would create, outermost first, so a rollback can remove them.

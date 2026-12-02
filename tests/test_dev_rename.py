@@ -219,8 +219,9 @@ def test_rename_updates_nested_suite_members(tmp_path):
 
 
 def test_rename_updates_user_tree_references(tmp_path):
-    """skillId, combinedFrom[], timeline[].skillId, and timeline[].details
-    all update together for a named-skill rename."""
+    """skillId and combinedFrom[] update for a named-skill rename; past timeline
+    events keep the id and text they were written with (founder ruling
+    2026-12-02, "Fix: keep old text")."""
     _named_registry(tmp_path)
     tree_path = _write_tree(tmp_path, "someuser", "acme/old-slug")
 
@@ -230,8 +231,8 @@ def test_rename_updates_user_tree_references(tmp_path):
     assert tree["unlockedSkills"][0]["skillId"] == "acme/new-slug"
     assert tree["unlockedSkills"][0]["combinedFrom"] == ["acme/new-slug", "acme/other"]
     register_events = [e for e in tree["timeline"] if e["action"] == "register"]
-    assert register_events[0]["skillId"] == "acme/new-slug"
-    assert register_events[0]["details"] == "Registered named skill acme/new-slug"
+    assert register_events[0]["skillId"] == "acme/old-slug"
+    assert register_events[0]["details"] == "Registered named skill acme/old-slug"
 
 
 def test_rename_logs_user_tree_timeline_event(tmp_path):

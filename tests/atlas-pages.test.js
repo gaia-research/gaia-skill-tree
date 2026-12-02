@@ -146,3 +146,87 @@ test('the committed pages match a fresh build', () => {
   const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts/atlas/prerender.mjs'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(result.status, 0, result.stdout + result.stderr);
 });
+
+// Review N2 (#2615/#2617): a link published before a rename (#explorer/<old>, report.html?id=<old>)
+// resolves through the named index's `aliases` to the current record. A link-target fix only.
+function aliasFiles() {
+  return {
+    'graph/gaia.json': { skills: [{ id: 'one', name: 'One' }] },
+    'graph/named/index.json': {
+      buckets: { one: [{ id: 'newco/tool', contributor: 'newco', level: '3★', genericSkillRef: 'one', title: 'Tool' }] },
+      aliases: { 'oldco/tool': 'newco/tool', 'oldco/gone': 'nobody/missing' },
+    },
+    'api/v1/leaderboard.json': { rows: [] },
+    'graph/arbor/runtime/index.json': { subjects: [] },
+    'graph/arbor/edges.json': { edges: [] },
+  };
+}
+
+function captureViews(files, globals) {
+  const sandbox = context(['atlas-core.js'], { files: files, globals: globals });
+  const views = {};
+  const core = sandbox.GaiaAtlas;  // frozen: page scripts get a copy whose define records the view
+  sandbox.GaiaAtlas = Object.assign({}, core, { define(name, view) { views[name] = view; return core.define(name, view); } });
+  return { sandbox, views };
+}
+
+test('legacy ids resolve through the published aliases, and only to a current record', async () => {
+  const A = context(['atlas-core.js'], { files: aliasFiles() }).GaiaAtlas;
+  const reg = await A.registry();
+  assert.strictEqual(reg.resolveId('oldco/tool'), 'newco/tool');
+  assert.strictEqual(reg.resolveId('newco/tool'), 'newco/tool');
+  assert.strictEqual(reg.resolveId('oldco/gone'), 'oldco/gone', 'an alias to no current record is ignored');
+});
+
+test('an #explorer deep link to a renamed skill opens the current dossier', async () => {
+  let replaced = '';
+  const { sandbox, views } = captureViews(aliasFiles(), {
+    location: { hash: '#explorer/oldco/tool', href: 'https://example.test/named/#explorer/oldco/tool', search: '',
+                replace(url) { replaced = url; } },
+  });
+  vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', 'atlas-skills.js'), 'utf8'), sandbox, { filename: 'atlas-skills.js' });
+  const state = views.skills.state(await views.skills.load());
+  views.skills.mounted({ state: state, set() {}, el: null });
+  assert.ok(replaced.endsWith('named/report.html?id=newco%2Ftool'), replaced);
+});
+
+test('report.html?id=<old id> loads the renamed skill', async () => {
+  const { sandbox, views } = captureViews(aliasFiles(), {
+    location: { hash: '', href: 'https://example.test/named/report.html?id=oldco%2Ftool', search: '?id=oldco%2Ftool' },
+    URLSearchParams,
+  });
+  vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', 'atlas-dossier.js'), 'utf8'), sandbox, { filename: 'atlas-dossier.js' });
+  const state = await views.dossier.load();
+  assert.ok(state.skill, 'the dossier finds a skill');
+  assert.strictEqual(state.skill.id, 'newco/tool');
+});
+
+test('the dossier counts admission reviews filed under an old id, never under a reused one', async () => {
+  const files = aliasFiles();
+  files['graph/named/index.json'] = {
+    buckets: { one: [
+      { id: 'newco/tool', contributor: 'newco', level: '3★', genericSkillRef: 'one', title: 'Tool' },
+      { id: 'reused/id', contributor: 'reused', level: '3★', genericSkillRef: 'one', title: 'Reused' },
+    ] },
+    aliases: { 'oldco/tool': 'newco/tool' },
+    reusedIds: ['reused/id'],
+  };
+  const challenge = {
+    projection: { status: 'verified', subjects: [] },
+    reviews: { reviews: [{ subjectId: 'oldco/tool' }, { subjectId: 'newco/tool' }, { subjectId: 'reused/id' }] },
+  };
+  async function line(search) {
+    const { sandbox, views } = captureViews(files, {
+      location: { hash: '', href: 'https://example.test/named/report.html' + search, search: search },
+      URLSearchParams,
+    });
+    ['evidence-provenance.js', 'atlas-dossier.js'].forEach((name) => vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', name), 'utf8'), sandbox, { filename: name }));
+    const state = views.dossier.state(await views.dossier.load());
+    state.challenge = challenge;
+    return views.dossier.render(state, { world: 'yggdrasil', state: state }).text;
+  }
+  const renamed = await line('?id=newco%2Ftool');
+  assert.ok(renamed.includes('2 admission review records on file'), 'the old-id review joins the renamed record');
+  const reused = await line('?id=reused%2Fid');
+  assert.ok(!reused.includes('admission review record'), 'a reused id carries no review');
+});

@@ -510,3 +510,40 @@ def userTreesLeftBehind(registryPath, renames: dict[str, str]) -> list[tuple[str
         if moved:
             out.append((owner, moved))
     return out
+
+
+def preflightUnlockCollisions(registryPath, renames: dict[str, str]) -> None:
+    """Refuse a rename that would leave a user tree listing the same skill twice.
+
+    Two shapes, both checked before any write:
+    - a tree already lists both the old and the new id (the id rewrite merges them);
+    - a cross-namespace move carries the old owner's unlock into the new owner's tree, which
+      already lists the old id (its own unlock, rewritten to the new id) or the new id.
+    """
+    root = Path(registryPath) / "skill-trees"
+    trees: dict[str, set] = {}
+    for path in sorted(root.glob("*/skill-tree.json")):
+        try:
+            tree: Any = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        trees[path.parent.name] = {entry.get("skillId") for entry in tree.get("unlockedSkills") or []
+                                   if isinstance(entry, dict)}
+    for old, new in renames.items():
+        for owner, listed in sorted(trees.items()):
+            if old in listed and new in listed:
+                _fail_dev_preflight(
+                    f"skill-trees/{owner}/skill-tree.json lists both {old} and {new}; renaming would "
+                    f"leave two {new} unlocks.",
+                    fix="Resolve the duplicate unlock in that tree first, then rename.",
+                )
+        oldOwner, newOwner = ownerOf(old), ownerOf(new)
+        if oldOwner == newOwner or old not in trees.get(oldOwner, set()):
+            continue
+        clash = sorted(trees.get(newOwner, set()) & {old, new})
+        if clash:
+            _fail_dev_preflight(
+                f"skill-trees/{newOwner}/skill-tree.json already lists {', '.join(clash)}; moving "
+                f"{oldOwner}'s unlock of {old} there as {new} would leave two {new} unlocks.",
+                fix="Resolve the existing unlock in that tree first, then rename.",
+            )
