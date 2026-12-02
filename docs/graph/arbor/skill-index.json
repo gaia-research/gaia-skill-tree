@@ -2,8 +2,8 @@
   "schema": "gaia.skill-index/v2",
   "generatedAt": "2026-12-02T00:00:00.000Z",
   "source": "https://gaiaskilltree.com",
-  "sourceDigest": "sha256:a6d0bd5d4cf15fc80c51f2c364ce66265093652bdd44335576d00b80cc9fff85",
-  "sourceRevision": "sha256:a6d0bd5d4cf15fc80c51f2c364ce66265093652bdd44335576d00b80cc9fff85",
+  "sourceDigest": "sha256:83130a37b9196de17096877ba90246e9f407621a4c19652bbc7e7bfc89cefda2",
+  "sourceRevision": "sha256:83130a37b9196de17096877ba90246e9f407621a4c19652bbc7e7bfc89cefda2",
   "sourceWorkflow": "gaia-skill-tree/scripts/generateNamedIndex.py -> registry/named-skills.json",
   "builder": {
     "version": "skill-index-builder/0.2.0",
@@ -12,7 +12,7 @@
   "stats": {
     "docs": 468,
     "awaitingClassification": 44,
-    "unreachable": 93,
+    "unreachable": 94,
     "missingTags": 305,
     "expandedDocs": 385,
     "staleExpansions": 1,
@@ -22145,12 +22145,10 @@
         "jobs",
         "trackio"
       ],
-      "links": {
-        "github": "https://github.com/huggingface/skills/blob/main/skills/huggingface-llm-trainer/SKILL.md"
-      },
-      "installable": true,
+      "links": {},
+      "installable": false,
       "suiteComponents": [],
-      "registryOnly": false,
+      "registryOnly": true,
       "classified": true,
       "level": "1★",
       "trust": {
