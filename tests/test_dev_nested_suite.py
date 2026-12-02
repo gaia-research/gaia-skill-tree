@@ -151,6 +151,27 @@ def test_frozen_outer_capstone_propagates_over_manifest_only_edge(registry, caps
     assert _bytes(root) == snapshot
 
 
+def test_all_custody_consumers_follow_the_legacy_manifest_path_owner(registry, capsys):
+    from gaia_cli.commands.dev.supportCmd import frozenParentSuites, loadNamedRecords
+    from gaia_cli.frozen import manifestCustodyEdges, registryFrozenIds
+
+    root, _ = registry
+    owner = "alice/legacy-owner"
+    _named(root, owner, frozen=True)
+    other = _manifest(root, "alice/declared-owner", standalones=[PARENT])
+    other.rename(other.with_name("legacy-owner.json"))
+    records = loadNamedRecords(root)
+    assert manifestCustodyEdges(root)[owner] == {PARENT}
+    assert {owner, PARENT, NESTED} <= registryFrozenIds((meta for _, meta in records.values()), root)
+    assert frozenParentSuites(root, PARENT, records) == [owner]
+
+    before = _bytes(root)
+    with pytest.raises(SystemExit):
+        addNestedSuiteMembersCommand(_args(root, "alice/a"))
+    assert "Frozen named skills" in capsys.readouterr().err
+    assert _bytes(root) == before
+
+
 def test_frozen_custody_propagates_through_a_manifest_without_named_record(registry, capsys):
     root, _ = registry
     _named(root, "alice/outer", frozen=True)

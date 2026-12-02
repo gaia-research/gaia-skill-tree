@@ -24,7 +24,7 @@ from gaia_cli.commands.dev.helpers import (
     _run_dev_preflights,
     serializeMarkdown,
 )
-from gaia_cli.frozen import frozenIds
+from gaia_cli.frozen import frozenIds, manifestCustodyEdges
 from gaia_cli.registry import named_skills_dir, registry_schema_dir
 
 _COMMAND = "add-nested-suite-members"
@@ -134,17 +134,6 @@ def suiteConstituents(document: dict) -> list[str]:
     return constituents
 
 
-def custodyEdges(documents: dict) -> dict[str, set[str]]:
-    """Manifest-only parent-to-child edges, so frozen custody covers unsynced members."""
-    edges: dict[str, set[str]] = {}
-    for manifestId, other in documents.items():
-        for group in other["suites"]:
-            if fusion := group.get("fusion"):
-                edges.setdefault(fusion, set()).update(group["members"])
-        edges.setdefault(manifestId, set()).update(suiteConstituents(other))
-    return edges
-
-
 def _stage(root: Path, parent: str, nested: str, members: list[str]):
     owner, manifest, original, validator, documents, document, entry, rows = loadNestedSuite(
         root, parent, nested, members)
@@ -155,7 +144,7 @@ def _stage(root: Path, parent: str, nested: str, members: list[str]):
             raise ValueError(f"Stored component refs in {sid!r} already own: {', '.join(conflict)}.")
     # Manifest-only relationships propagate frozen custody without altering
     # whether the original canonical record counts as self-frozen.
-    edges = custodyEdges(documents)
+    edges = manifestCustodyEdges(root)
     for manifest_id, other in documents.items():
         constituents = suiteConstituents(other)
         if manifest_id == parent and (len(constituents) != len(set(constituents)) or parent in constituents):
@@ -189,7 +178,7 @@ def stageRemoval(root: Path, parent: str, nested: str, members: list[str]):
         root, parent, nested, members)
     if absent := [sid for sid in members if sid not in entry["members"]]:
         raise ValueError(f"Not current members of {nested!r} in {parent!r}: {', '.join(absent)}. Nothing was removed.")
-    edges = custodyEdges(documents)
+    edges = manifestCustodyEdges(root)
     elsewhere: set[str] = set()
     for manifestId, other in documents.items():
         constituents = suiteConstituents(other)
