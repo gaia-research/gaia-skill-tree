@@ -660,6 +660,14 @@
       function resolveId(id) {
         return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
       }
+      // Ids renamed away and later taken by another record (named index `reusedIds`): a record
+      // filed under one may concern either skill, so it is attached to neither.
+      const reused = {};
+      (Array.isArray(named.reusedIds) ? named.reusedIds : []).forEach(function (id) { if (typeof id === 'string') reused[id] = true; });
+      // The current id a review or challenge subject joins, or null when the id is reused.
+      function reviewSubject(id) {
+        return Object.prototype.hasOwnProperty.call(reused, id) ? null : resolveId(id);
+      }
       const levels = {};
       skills.forEach(function (skill) { levels[skill.lv] = (levels[skill.lv] || 0) + 1; });
       const contributors = {};
@@ -679,6 +687,7 @@
         byId: byId,
         aliases: aliases,
         resolveId: resolveId,
+        reviewSubject: reviewSubject,
         ranked: ranked,
         plates: ranked.filter(function (skill) { return skill.lv >= 4; }),
         counts: {

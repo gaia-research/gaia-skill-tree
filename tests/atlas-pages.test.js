@@ -200,3 +200,33 @@ test('report.html?id=<old id> loads the renamed skill', async () => {
   assert.ok(state.skill, 'the dossier finds a skill');
   assert.strictEqual(state.skill.id, 'newco/tool');
 });
+
+test('the dossier counts admission reviews filed under an old id, never under a reused one', async () => {
+  const files = aliasFiles();
+  files['graph/named/index.json'] = {
+    buckets: { one: [
+      { id: 'newco/tool', contributor: 'newco', level: '3★', genericSkillRef: 'one', title: 'Tool' },
+      { id: 'reused/id', contributor: 'reused', level: '3★', genericSkillRef: 'one', title: 'Reused' },
+    ] },
+    aliases: { 'oldco/tool': 'newco/tool' },
+    reusedIds: ['reused/id'],
+  };
+  const challenge = {
+    projection: { status: 'verified', subjects: [] },
+    reviews: { reviews: [{ subjectId: 'oldco/tool' }, { subjectId: 'newco/tool' }, { subjectId: 'reused/id' }] },
+  };
+  async function line(search) {
+    const { sandbox, views } = captureViews(files, {
+      location: { hash: '', href: 'https://example.test/named/report.html' + search, search: search },
+      URLSearchParams,
+    });
+    ['evidence-provenance.js', 'atlas-dossier.js'].forEach((name) => vm.runInContext(fs.readFileSync(path.join(DOCS, 'js', name), 'utf8'), sandbox, { filename: name }));
+    const state = views.dossier.state(await views.dossier.load());
+    state.challenge = challenge;
+    return views.dossier.render(state, { world: 'yggdrasil', state: state }).text;
+  }
+  const renamed = await line('?id=newco%2Ftool');
+  assert.ok(renamed.includes('2 admission review records on file'), 'the old-id review joins the renamed record');
+  const reused = await line('?id=reused%2Fid');
+  assert.ok(!reused.includes('admission review record'), 'a reused id carries no review');
+});
