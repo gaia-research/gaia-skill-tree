@@ -1012,6 +1012,17 @@ Lead application:
 
 **Lead reading.** This applies for the rest of the November closeout sprint only. It also retroactively covers #2613's earlier copy.
 
+## Founder answers 2026-12-02 — GSD rename follow-ups (verbatim, question tool)
+
+- Q "GSD move to open-gsd (PR #2617): `gsd-build/gsd-ship` had pinned Arbor guidance ... What should happen?" → **"New declaration (Recommended)"**: "This sprint, add a new governed Arbor declaration for open-gsd/gsd-ship carrying the same guidance, through the Arbor CLI, in its own PR reviewed like #2523's declarations. The rename then loses nothing."
+- Q "`gaia dev rename` (built this sprint, #2600) also rewrote old ids inside free-text timeline details in `skill-trees/gsd-build/skill-tree.json` ... Is that acceptable?" → **"Fix: keep old text (Recommended)"**: "Change the rename verb so it rewrites id fields and unlockedSkills but never free-text history; redo #2617's rename with the fixed verb so past entries keep 'gsd-build/…'. Costs one small CLI PR plus a re-run of #2617."
+
+**Lead decisions on the agent's other points:**
+- The GSD capstone stays at **169.31 A, 4★**. The ruling was "lineage rule only". The ≈169.24 replay assumed evidence changes the ruling did not order: refreshing the archive star rows and adding an unverified active-repo row.
+- `skill-trees/gsd-build/` stays under its handle. The profile is already regenerated as `docs/u/open-gsd/`.
+- `scripts/plan_badge_provisioning.py` hard-codes `trailhq/graft`. It is fixed in the Lead's badge step.
+- `gaia trust explain` ImportError: pre-existing on `main`, filed as tech debt #2618.
+
 ## RESUME HERE — Lead paused 2026-12-01 ~14:50 PST (founder switching accounts and compacting)
 
 **Integration `dev/november-2026-meta` = `6fcededfb`.** Merged today:
